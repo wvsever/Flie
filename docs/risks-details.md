@@ -108,7 +108,7 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Mitigation and verification** — Start authority onboarding early under BE1. Until BE3 evidence exists, label the product as internal timekeeping only in the app, README and release notes and point to the official channel.
 
-**Progress** — 29 November 2026: the review in [belgium.md](belgium.md) proposes internal hours only at the transition, with the official CIaO link on each site. A forgotten official registration cannot be corrected, so the app must not let a Flie start look like one.
+**Progress** — 29 November 2026: the review in [belgium.md](belgium.md) proposes internal hours only until an adapter passes BE3, with the official CIaO link on each site. The CIAW adapter is useful only until the CIaO start date, so its BE3 evidence must arrive well before then. A forgotten official registration cannot be corrected, so the app must not let a Flie start look like one.
 
 **Owner / gate** — Integration · BE1/BE3
 

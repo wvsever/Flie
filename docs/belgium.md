@@ -4,7 +4,7 @@ Status: desk review of the official sources on 29 November 2026. Not a certified
 
 ## Position
 
-Flie records internal hours. It makes no official registration. From 1 April 2027 the worker registers arrival and departure personally in the government service Check In and Out at Work (CIaO), and Flie points to that service. Flie builds no Checkinatwork (CIAW) adapter ([D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec](decisions-details.md#d-c6725738-dbf8-4fc3-b344-2e4d1ae609ec)). A CIaO adapter for badge readers is optional later work under BE2 and BE3.
+Flie records internal hours. It makes no official registration. Until an adapter passes BE3, Flie makes no official registration and says so. Flie builds two adapters ([D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec](decisions-details.md#d-c6725738-dbf8-4fc3-b344-2e4d1ae609ec)). The Checkinatwork (CIAW) adapter serves construction until the CIaO start date, after which RSZ no longer accepts those registrations there. The Check In and Out at Work (CIaO) adapter serves badge readers from that date. Where no adapter is enabled, the worker registers in the government service and Flie points to it.
 
 ## What the regulation says
 
@@ -29,13 +29,32 @@ Not read in this review: the consolidated Dutch text of arts. 31bis to 31octies,
 
 ## What Flie does
 
-1. **Internal hours stay separate.** A Flie start or stop is never an official registration and the app never says it is.
-2. **Official link on the site.** An administrator can store the site's official CIaO link or QR target, which the declaring contractor receives for the declaration of works. Today shows **Register official attendance** next to **Start work** when a link is stored. It opens the government service, where the worker signs in and registers. Flie sends nothing and stores no result. This needs no mandate, certificate or national number. It is a proposal for BE2 and awaits the project owner's agreement under [Q-aa539a33-b63a-44f1-b236-c10c0d8795dd](open-questions-details.md#q-aa539a33-b63a-44f1-b236-c10c0d8795dd).
-3. **No late filing.** The web service refuses a registration more than 10 minutes old and a forgotten registration cannot be corrected. An offline Flie event is therefore never sent to CIaO, even after reconnect.
-4. **Foreman crew entry is internal only.** Nobody may register for another person under CIaO.
-5. **Wording.** README, release notes and the app state that Flie does not fulfil the attendance registration duty.
+1. **Internal hours stay separate.** A Flie start or stop alone is never an official registration. An official registration is a separate, explicit action through an enabled adapter and shows the authority's own result.
+2. **Official link on the site.** An administrator can store the site's official CIaO link or QR target, which the declaring contractor receives for the declaration of works. Today shows **Register official attendance** next to **Start work** when a link is stored. It opens the government service, where the worker signs in and registers. Flie sends nothing and stores no result. This needs no mandate, certificate or national number. It works with or without an adapter. It is a proposal for BE2 and awaits the project owner's agreement under [Q-aa539a33-b63a-44f1-b236-c10c0d8795dd](open-questions-details.md#q-aa539a33-b63a-44f1-b236-c10c0d8795dd).
+3. **CIAW adapter until the CIaO start date.** An authorised employer or representative registers a worker for the working day before work begins, and can change or cancel an advance registration until the end of that day. The adapter refuses construction registrations for dates from the configured CIaO start date.
+4. **CIaO adapter from the start date.** Only the worker's own action on a qualified reader is sent. Nobody may register for another person, so foreman crew entry stays internal.
+5. **No late filing.** The CIaO web service refuses a registration more than 10 minutes old and a forgotten registration cannot be corrected. An offline Flie event is never sent to CIaO, even after reconnect. A CIAW registration is due before work begins and is never backdated.
+6. **Wording.** README, release notes and the app state which adapter, if any, is enabled and that Flie alone does not fulfil the attendance registration duty.
 
-## CIaO web service, for an optional badge adapter
+## CIAW web service
+
+From the RSZ Checkinatwork pages and the API portal. Not exercised. The specification itself was not read.
+
+| Topic | Finding |
+|---|---|
+| Operations | Register and cancel presences at the workplace. |
+| Protocol | The API portal lists `PresenceRegistration` version 1.11 as a SOAP service. Confirm the WSDL and the security profile under BE1. |
+| Access | The company requests a GlobalSign certificate and creates a technical user. Tests run in the simulation environment. |
+| Data per registration | The worker's national register number, or the Limosa L1 number for a person not insured in Belgium; the company number; the workplace number from the declaration of works; the registration date. |
+| Timing | Daily, before the person starts work. Registration in advance is allowed and can be changed or cancelled until the end of the day it relates to. No check-out exists. |
+| Who may register | The worker, or an employer, representative, colleague or team leader with secured access. A posted worker can use the QR code on the Limosa L1. A supervisor role in Flie grants no government mandate. |
+| End of use | RSZ accepts no registrations for works in immovable property in CIAW from the CIaO start date. |
+
+Sources: [CIAW how to register](https://www.socialsecurity.be/site_nl/employer/applics/checkinatwork/general/how.htm) · [CIAW in English](https://www.socialsecurity.be/foreign/working_in_belgium/en/checkinatwork.html) · [API portal](https://apiportal.socialsecurity.be/)
+
+Consequences for the adapter: SOAP with a certificate-based security profile may not fit a Worker. BE1 measures it, and if it does not fit, the adapter runs in a separately reviewed backend as the prerequisites below allow. The adapter holds national register or Limosa numbers in the restricted mapping.
+
+## CIaO web service
 
 From the REST user manual version 1.4 of 3 September 2026, which integrates release 2.0.0, and the RSZ REST documentation. Not exercised.
 
@@ -58,7 +77,7 @@ Reviewed 29 November 2026. Resolve the applicable regime for the activity, decla
 
 | Regime and activity | Who acts and when | Route for a worker without a Flie account or personal phone |
 |---|---|---|
-| CIAW, covered construction until the CIaO start date | Flie builds no CIAW adapter. Register the person for each working day before work begins. The worker or an authorised representative can register using a supported channel. | An authorised employer or representative can use the official service. For a posted worker with an applicable Limosa L1, RSZ describes a representative, colleague or team leader scanning the L1 QR. Verify the employer, worker identifier and declaration before filing. A supervisor role in Flie alone grants no government mandate. [CIAW procedure](https://www.socialsecurity.be/foreign/working_in_belgium/en/checkinatwork.html) |
+| CIAW, covered construction until the CIaO start date | Register the person for each working day before work begins. The worker or an authorised representative can register using a supported channel. | An authorised employer or representative can use the official service. For a posted worker with an applicable Limosa L1, RSZ describes a representative, colleague or team leader scanning the L1 QR. Verify the employer, worker identifier and declaration before filing. A supervisor role in Flie alone grants no government mandate. [CIAW procedure](https://www.socialsecurity.be/foreign/working_in_belgium/en/checkinatwork.html) |
 | CIaO, covered cleaning | The worker personally records the start, end and applicable rest breaks at the workplace in real time. The employer supplies a means of registration. | The worker may use their own badge on an employer-provided reader connected to the web service. A foreman may help operate the equipment. Bulk crew entry cannot substitute for each worker's action. [Employer instructions](https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/general/how-to-register.htm) |
 | CIaO, covered construction and ready-mixed concrete deliveries from 1 April 2027 | RSZ announces personal, real-time arrival and departure for covered worksites at or above €500,000 total works excluding VAT. Use the construction event rules. | The worker can register with a badge or other employer-provided means on a qualified system. The official smartphone route is also available. The RSZ leaflet describes its authentication options and geolocation requirement. [Construction worker leaflet](https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/documents/pdf/ciao_leaflet_nl.pdf) · [Scope and date](https://www.socialsecurity.be/citizen/nl/static/applics/check-in-and-out-at-work/index.htm) |
 
@@ -72,18 +91,18 @@ Reviewed 29 November 2026. Resolve the applicable regime for the activity, decla
 ### Simulation and release checks
 
 - **BE1:** confirm current authority documents, sender mandates, identifier requirements for domestic and posted workers, allowed lookup/correction and outage instructions per regime. Verify whether the CIaO contract imposes location fields on the specific badge channel; smartphone instructions alone do not establish that mapping.
-- **BE2:** the official link opens the stored CIaO address and sends nothing. For the optional adapter, synthetic cases cover no email, no login, no phone, a shared reader used by consecutive subcontractors, a revoked badge, a missing declaration and an event older than 10 minutes, which is never sent. A foreman's crew operation makes zero CIaO calls. Test cleaning breaks and construction arrival and departure separately.
+- **BE2:** the official link opens the stored CIaO address and sends nothing. For the optional adapter, synthetic cases cover no email, no login, no phone, a shared reader used by consecutive subcontractors, a revoked badge, a missing declaration and an event older than 10 minutes, which is never sent. A foreman's crew operation makes zero CIaO calls. A CIAW representative scenario requires a valid mandate and is refused for a date on or after the CIaO start date. Test cleaning breaks and construction arrival and departure separately.
 - **BE3:** in authorised simulation, demonstrate the approved badge channel with a worker's own action, successful receipt and later processing remarks, ambiguous timeout and reconciliation. Record the environment, activity, specification version and redacted result. Include the official fallback in the pilot language. No production or simulation access was exercised in this documentation review. [CIaO web service and simulation](https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/introduction/webservice.htm)
 
 ## Adapter contract
-Domain interface: determine capabilities, register permitted attendance action, look up/reconcile status, correct/cancel only when officially allowed. Use one CIaO adapter and a mock adapter for development. No CIAW adapter is built. Do not invent endpoint paths, authentication assertions, certificate schemes or field mappings; generate/validate against official WSDL/OpenAPI and current manuals. Verify worker/site identifiers and required authorisation. Keep regulatory configuration versioned by effective date and jurisdiction.
+Domain interface: determine capabilities, register permitted attendance action, look up/reconcile status, correct/cancel only when officially allowed. Use separate adapters for CIAW and CIaO and a mock adapter for development. Do not invent endpoint paths, authentication assertions, certificate schemes or field mappings; generate/validate against official WSDL/OpenAPI and current manuals. Verify worker/site identifiers and required authorisation. Keep regulatory configuration versioned by effective date and jurisdiction.
 
 ## Workflow and failure handling
 Record explicit user attendance action with capture time. Submit only authorised events under current rules. Persist pending state before request and confirmed state only on documented positive acknowledgement. Separate rejection from unknown outcome; reconcile an unknown outcome before retry. Use upstream idempotency features if available. Do not silently backdate, batch fictional events, or register workers solely from planned hours. If network/provider fails, display official registration fallback instructions and preserve an internal event only as such. Keep an audit trail with minimal sensitive information. Respect real-time/on-site requirements.
 
 ## Prerequisites
 - Verify organisation registration, delegation, communication channel activation (Chaman where applicable), test certificates and production authorisation.
-- Measure the CIaO OAuth client assertion and REST calls against Worker crypto/runtime and free CPU limits. If incompatible, isolate integration in a separately reviewed backend.
+- Measure the CIAW SOAP security profile and the CIaO OAuth client assertion and REST calls against Worker crypto/runtime and free CPU limits. If incompatible, isolate integration in a separately reviewed backend.
 - Keep credentials server-side; no real identifiers or certificates in repository. Use official simulation and synthetic data with explicit permission.
 - Verify response semantics, idempotency, timezones, error handling, retry/correction windows, production endpoints and data retention. Maintain simulation evidence and a fallback runbook.
 

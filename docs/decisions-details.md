@@ -146,14 +146,14 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 ## D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec
 
-**No Checkinatwork adapter**
+**Checkinatwork and CIaO adapters**
 
 **Status** — Accepted by the project owner, 29 November 2026
 
-**Decision and reason** — Flie builds no adapter for Checkinatwork (CIAW). RSZ states that works in immovable property can no longer be registered there from the start of Check In and Out at Work on 1 April 2027, so the adapter would serve construction for a few months at most. Any official integration targets CIaO only.
+**Decision and reason** — Flie builds an adapter for Checkinatwork (CIAW) and one for Check In and Out at Work (CIaO). CIAW is the regime in force for construction today and lets an employer or representative register a worker for the day, so it serves companies now. The owner chose to build it knowing that RSZ closes CIAW for works in immovable property when CIaO starts on 1 April 2027.
 
-**Alternatives considered** — Building both adapters as first planned; building CIAW first as the simpler daily registration. Both declined for the remaining lifetime.
+**Alternatives considered** — Building CIaO only, because of the short remaining lifetime of CIAW for construction. Declined by the owner.
 
-**Affected tickets** — BE1, BE2 and BE3 cover CIaO only.
+**Affected tickets** — BE1, BE2 and BE3 cover both adapters. The CIAW adapter stops offering construction registrations on the configured CIaO start date.
 
 **Owning detail** — [Belgian statutory attendance](belgium.md)
