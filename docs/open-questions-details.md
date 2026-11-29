@@ -42,6 +42,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Progress** — 29 November 2026: T2 implements a proposal ([ADR 0007](adr/0007-offline-outbox.md)). The last confirmed member is remembered for 14 days, so the app opens offline. Unsent actions are kept per account, with a warning at sign-out, and sent when the same member signs in again. Another member on the device never sees them. Browser tests cover airplane mode, a restart, a lost response and switching account. The owner still needs to agree the grace period and the sign-out behaviour.
 
+**Answer** — Closed 29 November 2026. The project owner accepted the 14-day offline grace and keeping unsent actions after sign-out for the same account ([D-f9fa68e0-04ff-4c1b-a475-729dc04eff40](decisions-details.md#d-f9fa68e0-04ff-4c1b-a475-729dc04eff40)).
+
 ## Q-a3193671-d875-40d7-b64e-74d1e3040143
 
 **Belgian adapter onboarding**
@@ -151,3 +153,5 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 **Responsible role / milestone** — Project owner with field pilot feedback · before REL1
 
 **Evidence that closes it** — Agree each value from the field usability pilot and the privacy review. Decide which values an installation may configure. Record the result in the decision register, and move configurable values into company settings with tests.
+
+**Answer** — Closed 29 November 2026 by [D-480db0dd-8f0e-442e-baf6-0cf47d09e391](decisions-details.md#d-480db0dd-8f0e-442e-baf6-0cf47d09e391). The project owner accepted every value in the table as the pilot default. None is configurable per installation yet. REL1 reviews the values against the field pilot and the privacy review and reopens a value only on evidence.

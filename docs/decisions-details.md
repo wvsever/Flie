@@ -128,7 +128,7 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 **Offline outbox and offline grace**
 
-**Status** — Proposed and implemented for T2, 29 November 2026; the grace period and sign-out handling await the project owner's agreement under [Q-7fad07ed-5906-41c7-b36f-084d1cbc1649](open-questions-details.md#q-7fad07ed-5906-41c7-b36f-084d1cbc1649)
+**Status** — Implemented for T2 and accepted by the project owner, 29 November 2026, including the 14-day offline grace and keeping unsent actions after sign-out
 
 **Decision and reason** — Store each time action in an account-scoped IndexedDB outbox before sending. Send it in order with its client mutation ID, so retries are replays. Keep refused actions visible for the person to discard. Remember the last confirmed member for 14 days so the app opens offline. Keep unsent actions after sign-out for the same account. Alternatives considered were Background Sync, which is unavailable on iOS; discarding drafts at sign-out, which loses work; and no offline grace, which blocks the field workflow.
 
@@ -171,3 +171,29 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 **Affected tickets** — BE2 delivers the link first. I2 worksites gain the link field.
 
 **Owning detail** — [Belgian statutory attendance](belgium.md#what-flie-does)
+
+## D-480db0dd-8f0e-442e-baf6-0cf47d09e391
+
+**Pilot limits and lifetimes**
+
+**Status** — Accepted by the project owner, 29 November 2026
+
+**Decision and reason** — The values chosen during implementation are the defaults for the pilot. They are fixed in code and no installation can change them yet.
+
+| Value | Setting |
+|---|---|
+| Late recording window for a worker's own action | 7 days |
+| Device clock tolerance ahead of the server | 5 minutes |
+| Server session lifetime and offline grace | 14 days |
+| Invitation link lifetime | 7 days |
+| Sign-in attempt lifetime | 10 minutes |
+| List sizes without pagination | 500 members or invitations; 1,000 sites, workers or assignments; 90 IDs per lookup |
+| Unsent actions after sign-out | Kept on the device for the same account |
+
+The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open-questions-details.md#q-58284772-1c24-441d-8336-c26728adadce). Accepted exposure: within the 14-day grace, a person holding the unlocked phone can record internal time as the remembered member.
+
+**Alternatives considered** — Shorter session and grace periods, which interrupt crews working without coverage; making the values installation settings now, which adds configuration before the pilot shows a need.
+
+**Affected tickets** — I1, T1 and T2 keep their values. REL1 reviews them against the field pilot and the privacy review.
+
+**Owning detail** — [ADR 0006](adr/0006-internal-time-events.md) and [ADR 0007](adr/0007-offline-outbox.md)

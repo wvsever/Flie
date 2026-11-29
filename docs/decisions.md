@@ -17,3 +17,4 @@
 | [D-8aaecfe9-0211-46fb-902e-e5dc4a6a95ce](decisions-details.md#d-8aaecfe9-0211-46fb-902e-e5dc4a6a95ce) | Weekly approval bound to a revision, exported from snapshots |
 | [D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec](decisions-details.md#d-c6725738-dbf8-4fc3-b344-2e4d1ae609ec) | Checkinatwork and CIaO adapters |
 | [D-bc8847cb-6945-48fe-90cf-5231e77fe3f3](decisions-details.md#d-bc8847cb-6945-48fe-90cf-5231e77fe3f3) | Official CIaO link per worksite |
+| [D-480db0dd-8f0e-442e-baf6-0cf47d09e391](decisions-details.md#d-480db0dd-8f0e-442e-baf6-0cf47d09e391) | Pilot limits and lifetimes |
