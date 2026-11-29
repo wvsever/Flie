@@ -32,7 +32,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Security and privacy | [SECURITY.md](SECURITY.md) |
 | Company deployment with an AI agent | [docs/company-deployment.md](docs/company-deployment.md) |
 | Local development and deployment engineering | [docs/deployment.md](docs/deployment.md) |
-| Claude Code instructions | [CLAUDE.md](CLAUDE.md) |
+| Shared agent instructions | [AGENTS.md](AGENTS.md) |
+| Claude Code entry point | [CLAUDE.md](CLAUDE.md) |
 | Contribution workflow | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Pull request checklist | [.github/pull_request_template.md](.github/pull_request_template.md) |
 

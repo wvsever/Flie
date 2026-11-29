@@ -1,0 +1,38 @@
+# Flie — agent development instructions
+
+## Mission
+Build a genuinely usable, free/open-source workforce management application for small field-service and construction companies. Optimise for usability, security, maintainability, low operating cost and reliable offline operation, in that order when they conflict.
+
+## Non-negotiable constraints
+- Keep the public project company-neutral. Never include real deployment names, customer data, employee identities, production URLs, secrets, certificates or credentials. Use invented fixtures and example.invalid domains.
+- Preserve Apache-2.0 licensing. Check dependencies for compatible terms. Never copy proprietary code.
+- Write all application code in strict TypeScript, including the Angular frontend, domain logic and Worker API. Use Cloudflare D1/R2 adapters and prefer native browser APIs.
+- Use camelCase for TypeScript and JSON contracts, idiomatic snake_case for SQL; use explicit serialization mapping.
+- Strict tenant isolation; derive tenant access from authenticated membership, never from an untrusted request body. Server-side authorization for every resource and mutation.
+- Do not implement authentication cryptography yourself. Prefer standards-based OIDC and audited libraries. Decide the identity provider and validate quota/cost/security before production.
+- Never claim government registration success unless positively confirmed by the authoritative service. No guessed statutory payloads, no fake attendance, no silent backdating.
+- Never deploy to production, create paid services, access real data, or send real government requests without explicit human authorization. Default to local and mock environments.
+- No continuous employee location tracking; request only proportionate data for a defined purpose.
+
+## Workflow
+1. Read README, ARCHITECTURE, ROADMAP, SECURITY and relevant docs. Inspect existing files before changing them.
+2. Pick one small roadmap slice, state assumptions and acceptance criteria. Record significant architecture changes in an ADR under docs/adr/.
+3. Implement end-to-end with synthetic data and tests; keep vendor adapters separate from domain logic.
+4. Run formatters, lint, type checks, tests and applicable build commands. Report actual results and failures. Never invent test results.
+5. Update docs and roadmap only for genuinely completed work. Keep diffs reviewable. Do not commit generated build outputs or secrets.
+
+## Test expectations
+Unit tests for domain rules and state transitions; API integration tests for membership, RBAC, tenant boundaries, idempotency and errors; browser tests for mobile layout, offline reconnection, upload permissions and accessibility. Test cross-tenant resource identifiers and replayed mutations explicitly. Government adapters require mock tests plus separate simulation acceptance evidence.
+
+## First task
+Start with A1 in docs/implementation-plan.md and Phase 0 in ROADMAP.md, not the full product. Scaffold the monorepo and local development, establish CI and build a synthetic demo. Prototype Worker bundle size and CPU, static assets, D1 and R2. Record actual measurements and blockers. Do not deploy or use production credentials.
+
+## Reading the documentation
+
+Start at the tier-one [documentation index](README.md). Open the implementation plan and only the tier-two topic pages relevant to the ticket. When adding a detail page, link it directly from the README and keep detailed requirements in one owning page.
+
+Use the registers linked from the README when a ticket changes an agreed decision, resolves an open question, declines a proposal or changes a material risk. Record the reason and evidence once in the owning register. Routine implementation PRs can simply link an existing entry when applicable.
+
+For decisions, open questions, refusals, risks, security and release evidence, maintain the index/details pair. Keep the index row to a stable linked ID and short description. Put the explanation under a matching ID heading in the details file. Never renumber entries. Link the topic index from the README.
+
+Generate each new governance register ID independently as the existing category prefix, a hyphen and a full lowercase UUID v4 (use `crypto.randomUUID()` in TypeScript). Generate it once and reuse it in the index and detail heading. GitHub heading fragments use the lowercase ID. Before merging, verify uniqueness, one matching heading per index row and valid links. When concurrent changes touch the same file, retain both entries during the merge.
