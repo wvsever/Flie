@@ -39,6 +39,12 @@ export default tseslint.config(
     },
   },
   {
+    files: ['playwright.config.ts'],
+    languageOptions: {
+      parserOptions: { projectService: false, project: './tests/e2e/tsconfig.json' },
+    },
+  },
+  {
     files: ['backend/vitest.config.ts'],
     languageOptions: {
       parserOptions: { projectService: false, project: './backend/tsconfig.node.json' },

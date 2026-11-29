@@ -6,7 +6,7 @@
 
 Flie is a free, open-source workforce management platform for small construction and field-service companies, simplifying attendance registration, timesheets, planning and site documentation.
 
-> Project status: Phase 0. The Angular PWA and TypeScript Worker scaffold ([A1](docs/implementation-plan.md#ticket-a1)) runs locally with emulated D1 and R2, a health endpoint and unit suites. No product feature is implemented yet. The next engineering tickets are [A2](docs/implementation-plan.md#ticket-a2) (CI) and [A3](docs/implementation-plan.md#ticket-a3) (cost workload). To build and test locally, see [local development](docs/deployment.md#local-development).
+> Project status: Phase 0. The Angular PWA and TypeScript Worker scaffold ([A1](docs/implementation-plan.md#ticket-a1)) runs locally with emulated D1 and R2, a health endpoint and unit suites. Pull-request CI ([A2](docs/implementation-plan.md#ticket-a2)) runs lint, type checks, unit, smoke and browser tests. No product feature is implemented yet. To build and test locally, see [local development](docs/deployment.md#local-development).
 
 ## Documentation index
 

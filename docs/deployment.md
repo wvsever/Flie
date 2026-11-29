@@ -41,7 +41,28 @@ The Worker serves static assets and the API from one origin. `run_worker_first` 
 Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings and staging and production environments. Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.
 
 ## CI/CD
-Planned in ticket A2. PR CI: format, lint, type-check, Worker and Angular unit tests and Worker build, local integration tests, Angular build and Playwright smoke tests. Pin GitHub Actions to reviewed versions/commit SHAs and use minimal token permissions; no secrets on untrusted fork PRs. Deployment separate from CI, with protected environment approval and narrowly scoped credentials. Test migrations on a disposable database; backup and plan rollback before production. Verify deployment health and revert code safely, considering schema compatibility.
+
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. In one job it installs with `npm ci`, then runs `npm audit --audit-level=high`, format, lint, type checks, the repository checks, both unit suites, the build, the smoke test and the Playwright browser tests. If browser tests fail, it uploads their report. Each unit suite fails when a test fails or when it finds no tests. The workflow uses no secrets, its token can only read contents, and every action is pinned to a full commit SHA with the release tag in a comment. Update a pin only after reviewing the new release.
+
+The repository checks (`npm run check:repo`) are:
+
+- `check:docs`: relative links and anchors resolve; every register row has a unique `PREFIX-<uuid v4>` ID with exactly one matching heading on its details page, and no heading lacks a row.
+- `check:secrets`: no private keys, common token formats, credentials in URLs, hard-coded secret assignments or forbidden file types (`.env`, `.dev.vars`, certificates, databases, filled-in Wrangler configs). Enable GitHub secret scanning and push protection as well; this check does not replace them.
+- `check:licenses`: runtime dependencies use permissive licences. Development tools may use only the reviewed exceptions in [ADR 0003](adr/0003-scaffold-toolchain.md).
+
+`.github/workflows/deploy.yml` deploys only when a maintainer starts it manually from `main`. Staging and production are separate jobs, each bound to a GitHub environment of the same name. Before first use, give each environment required reviewers, the variables `D1_DATABASE_ID`, `R2_BUCKET_NAME` and `PUBLIC_URL`, and the secrets `CLOUDFLARE_API_TOKEN` (scoped to Workers, D1 and R2 for that account) and `CLOUDFLARE_ACCOUNT_ID`. The job renders `private-deployments/wrangler.jsonc` from the template, applies D1 migrations, deploys, and checks `/api/v1/health` and a JSON 404. Pull requests never reach these secrets.
+
+## Migrations and rollback
+
+Migrations in `database/migrations` are applied in order and never edited after they reach `main`. A release must work with both the previous and the new schema, because migrations run before the new Worker is live and a rollback restores old code without reverting the schema. Use expand, migrate and contract:
+
+1. **Expand:** add nullable columns, new tables or indexes. Old code ignores them.
+2. **Migrate:** ship code that writes both shapes and backfills in bounded batches.
+3. **Contract:** drop old columns only in a later release, after no deployed version reads them.
+
+Test each migration on a disposable local database (`npm run smoke` starts from an empty one). Before a production migration, take a D1 Time Travel bookmark (`wrangler d1 time-travel info DB --env production`) and record it with the release.
+
+**To roll back code**, redeploy the previous release, or use `wrangler rollback --env <target>` for the previous Worker version, then run `scripts/verify-health.ts`. **To roll back data**, which is only needed if a migration corrupted it, restore the bookmark with `wrangler d1 time-travel restore`. That discards every write made after the bookmark, so it needs the operator's explicit decision. R2 objects are not versioned by Time Travel; see [ARCHITECTURE.md](../ARCHITECTURE.md#data-and-files).
 
 ## Operational limits
 Check current official limits and set conservative monitoring thresholds. Free quotas may hard-fail and R2 can incur billable overages. Evaluate CPU for auth/signing, D1 query efficiency, photo size, storage, upload operations and account-wide limits. Establish retention, backup and restoration costs; no assumption of free production availability. For statutory registration, provide direct official fallback in the app and operating procedure.
