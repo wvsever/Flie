@@ -96,6 +96,8 @@ Authorised role-scoped CSV with timezone, units, approvals and spreadsheet formu
 
 **Statutory registration**
 
+For workers without a Flie login or personal phone, use the [official channel and actor matrix](belgium.md#workers-without-a-company-email-flie-login-or-personal-phone).
+
 Feature-gated per jurisdiction and site; actual user action; accepted response required for confirmed status; fallback and reconciliation
 
 **Delivery tickets** [BE1](implementation-plan.md#ticket-be1), [BE2](implementation-plan.md#ticket-be2), [BE3](implementation-plan.md#ticket-be3). [Specification](functional-specification.md).
