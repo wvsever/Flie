@@ -22,7 +22,7 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 **Status** — Proposed pending validation
 
-**Decision and reason** — Qualify Cloudflare first and a portable Node.js deployment separately. Account-wide quotas, storage growth and recovery costs determine which workloads meet the €0 target.
+**Decision and reason** — Qualify Cloudflare first and a portable Node.js deployment separately. Account-wide quotas, storage growth and recovery costs determine what an installation costs. Each company decides what it accepts ([D-617450fd-c57e-4347-8a6c-b8f609c3e3a5](decisions-details.md#d-617450fd-c57e-4347-8a6c-b8f609c3e3a5)).
 
 **Owning detail** — [ADR 0001](adr/0001-initial-platform.md)
 
@@ -211,3 +211,17 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — A3 no longer prices identity providers. I1 is unchanged. REL1 checks the installation guide against at least one provider in staging.
 
 **Owning detail** — [Sign-in configuration](deployment.md#sign-in-configuration)
+
+## D-617450fd-c57e-4347-8a6c-b8f609c3e3a5
+
+**Each company decides its workload, retention and charge exposure**
+
+**Status** — Accepted by the project owner, 29 November 2026
+
+**Decision and reason** — The project promises no €0 installation and defines no supported crew size, photo retention or backup policy. Each company decides, for its own cloud account, how many people and photos it handles, how long it keeps them, where it keeps backups and what charge it accepts. The project keeps resource use low, publishes what it measures and gives the company the means to decide: a cost estimate in the deployment guide, visible storage use, a retention setting and an upload budget that refuses new uploads before the company's chosen limit.
+
+**Alternatives considered** — Publishing a guaranteed €0 profile for a stated workload, which the project cannot guarantee in another party's account; fixing retention in the application.
+
+**Affected tickets** — A3 measures and publishes resource use per action instead of qualifying a €0 profile. F2 and REL1 deliver the upload budget, storage view and retention setting. The company deployment guide carries the estimate and the billing check.
+
+**Owning detail** — [Company deployment](company-deployment.md)

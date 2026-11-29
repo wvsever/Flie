@@ -30,6 +30,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Publish a workload model and staging measurements for storage, operations and Worker CPU, including other account usage.
 
+**Answer** — Closed 29 November 2026 by [D-617450fd-c57e-4347-8a6c-b8f609c3e3a5](decisions-details.md#d-617450fd-c57e-4347-8a6c-b8f609c3e3a5). Each company decides its crew size, photo retention and backup policy for its own account. The project publishes measurements under A3 and promises no €0 profile.
+
 ## Q-7fad07ed-5906-41c7-b36f-084d1cbc1649
 
 **Offline access and draft recovery**
@@ -139,6 +141,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 **Responsible role / milestone** — Deployment maintainer · A3
 
 **Evidence that closes it** — Verify current Cloudflare billing terms and limit controls. State the residual exposure in the company deployment guide and enforce an application-side upload budget.
+
+**Answer** — Closed 29 November 2026 by [D-617450fd-c57e-4347-8a6c-b8f609c3e3a5](decisions-details.md#d-617450fd-c57e-4347-8a6c-b8f609c3e3a5). Each company checks its cloud provider's current billing terms and limit controls with its agent and accepts its own charge exposure. The deployment guide requires that check before provisioning, and the application offers an upload budget.
 
 ## Q-58284772-1c24-441d-8336-c26728adadce
 

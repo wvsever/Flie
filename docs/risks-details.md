@@ -14,6 +14,8 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Mitigation and verification** — Measure realistic retention, alert before limits and exercise upload rejection while keeping local pending state visible.
 
+**Progress** — 29 November 2026: each company decides its workload, retention and charge exposure ([D-617450fd-c57e-4347-8a6c-b8f609c3e3a5](decisions-details.md#d-617450fd-c57e-4347-8a6c-b8f609c3e3a5)). The project still owes the storage view, alerts and upload budget that let the company keep to its decision.
+
 **Owner / gate** — Deployment · A3/REL1
 
 ## K-422b2798-bd80-48d0-8e53-3bd7052473ae
