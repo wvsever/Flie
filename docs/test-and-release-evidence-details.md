@@ -175,6 +175,13 @@ GitHub Actions CI run 12 for the first T3 slice was cancelled when run 13 replac
 
 **CI for F1** — Run 22 on `main` at `4bed7ba305ddc1aa8c9324a985a6a45290afb99c` (https://github.com/wvsever/Flie/actions/runs/46317380263): **success**.
 
+**CI for the message split** — Run 23 on `main` at `c96069fcf161de64e30cb49c07febf7b002e8f66` (https://github.com/wvsever/Flie/actions/runs/46318573896) **failed** in two offline browser tests that pass locally (30 of 30 with `CI=1`):
+
+- The lost-answer test intercepted every time-event request. A retry made while its route was still active could hang in the handler and keep **Send now** disabled. It now intercepts only the first request.
+- The airplane-mode test waited 5 seconds for **Start work** after the first reload under the service worker. That render can now wait for the page messages while the worker is still caching, so it waits up to 15 seconds.
+
+The application behaviour checked by both tests is unchanged.
+
 **Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code and location accuracy outdoors. Offline work-order actions. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246

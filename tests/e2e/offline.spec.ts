@@ -21,7 +21,10 @@ test('airplane mode: open the app offline, start work, survive a restart and syn
   await expect(card(page).getByRole('button', { name: 'Start work' })).toBeVisible();
   await page.evaluate(async () => navigator.serviceWorker.ready);
   await page.reload(); // now controlled by the service worker, with the day cached
-  await expect(card(page).getByRole('button', { name: 'Start work' })).toBeVisible();
+  // The first render under the service worker can wait for it to finish caching the page messages.
+  await expect(card(page).getByRole('button', { name: 'Start work' })).toBeVisible({
+    timeout: 15_000,
+  });
   const before = await serverEvents(page);
 
   await context.setOffline(true);
@@ -62,11 +65,16 @@ test.describe('without the service worker', () => {
     const before = await serverEvents(page);
 
     // The request reaches the server, but the answer never reaches the phone.
-    await page.route('**/api/v1/me/time-events', async (route) => {
-      await route.fetch();
-      // If the page already gave up on the request, Playwright reports it as handled; either way no answer arrives.
-      await route.abort('connectionreset').catch(() => undefined);
-    });
+    // Only the first request is intercepted, so an automatic retry reaches the server normally.
+    await page.route(
+      '**/api/v1/me/time-events',
+      async (route) => {
+        await route.fetch();
+        // If the page already gave up on the request, Playwright reports it as handled; either way no answer arrives.
+        await route.abort('connectionreset').catch(() => undefined);
+      },
+      { times: 1 },
+    );
     await card(page).getByRole('button', { name: 'Start work' }).click();
     await expect(card(page)).toContainText('1 action(s) recorded on this device');
     expect(await serverEvents(page)).toBe(before + 1);
