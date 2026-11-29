@@ -52,6 +52,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Versioned authority references, permitted simulation identities and redacted operation results. Track unresolved operations separately.
 
+**Progress** — 29 November 2026: desk review recorded in [belgium.md](belgium.md). Both adapters are in scope ([D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec](decisions-details.md#d-c6725738-dbf8-4fc3-b344-2e4d1ae609ec)). CIAW access needs a GlobalSign certificate and a technical user. CIaO access needs the company's main access manager, a REST channel with a certificate in Chaman and OAuth client credentials. Each registration needs the worker's national register number, or a Limosa number under CIAW, and the declaration reference. Still open: the CIAW specification and whether its SOAP security fits a Worker, the current CIaO contract version, the place-of-work rule for a fixed reader, simulation identities and whether a company-operated installation needs anything beyond its own certificate.
+
 ## Q-03a6f092-d9fd-4839-86f5-ff32343595e3
 
 **Recovery time and recovery point**
@@ -115,6 +117,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 **Responsible role / milestone** — Project owner and Belgian integration maintainer · BE1
 
 **Evidence that closes it** — Start authority onboarding under BE1, or state in the README and release notes that Flie records internal hours only and name the official registration channel.
+
+**Progress** — 29 November 2026: proposed answer in [belgium.md](belgium.md#position). Until an adapter passes BE3, Flie records internal hours only. A site can carry the official CIaO link, shown as **Register official attendance** on Today. The owner still needs to agree the link feature and the wording for the README and the app.
 
 ## Q-0401460b-cd36-4afa-9269-8e8ea33674de
 

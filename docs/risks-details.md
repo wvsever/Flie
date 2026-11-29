@@ -56,6 +56,8 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Mitigation and verification** — Refresh official specifications, record effective dates and rerun the affected simulation scenarios.
 
+**Progress** — 29 November 2026: the Programme Act of 30 May 2026 as published sets the start "at the latest on 1 January 2027", while RSZ announces 1 April 2027. The instrument that moved the date was not found. The date already moved once, so treat it as able to move again and keep the start date a configured value.
+
 **Owner / gate** — Integration · BE3
 
 ## K-91c281f1-b7c1-4c39-88b4-cdf0065bca2e
@@ -105,6 +107,8 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Failure and consequence** — The Belgian construction rules change on 1 April 2027 before an adapter is qualified, and a company assumes Flie covers the obligation
 
 **Mitigation and verification** — Start authority onboarding early under BE1. Until BE3 evidence exists, label the product as internal timekeeping only in the app, README and release notes and point to the official channel.
+
+**Progress** — 29 November 2026: the review in [belgium.md](belgium.md) proposes internal hours only until an adapter passes BE3, with the official CIaO link on each site. The CIAW adapter is useful only until the CIaO start date, so its BE3 evidence must arrive well before then. A forgotten official registration cannot be corrected, so the app must not let a Flie start look like one.
 
 **Owner / gate** — Integration · BE1/BE3
 

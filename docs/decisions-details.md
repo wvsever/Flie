@@ -143,3 +143,17 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 **Decision and reason** — Approve a worker's week only at the revision the reviewer saw, never one's own, and only when the reviewer can see all of that week's time. Export from snapshots taken at approval, so exports are reproducible and later changes need a visible reopening. Alternatives considered were exporting live totals, which drift after approval, and per-day approval, which is more work for small crews.
 
 **Owning detail** — [ADR 0008](adr/0008-timesheet-approval.md)
+
+## D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec
+
+**Checkinatwork and CIaO adapters**
+
+**Status** — Accepted by the project owner, 29 November 2026
+
+**Decision and reason** — Flie builds an adapter for Checkinatwork (CIAW) and one for Check In and Out at Work (CIaO). CIAW is the regime in force for construction today and lets an employer or representative register a worker for the day, so it serves companies now. The owner chose to build it knowing that RSZ closes CIAW for works in immovable property when CIaO starts on 1 April 2027.
+
+**Alternatives considered** — Building CIaO only, because of the short remaining lifetime of CIAW for construction. Declined by the owner.
+
+**Affected tickets** — BE1, BE2 and BE3 cover both adapters. The CIAW adapter stops offering construction registrations on the configured CIaO start date.
+
+**Owning detail** — [Belgian statutory attendance](belgium.md)

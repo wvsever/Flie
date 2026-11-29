@@ -15,3 +15,4 @@
 | [D-d54f7b14-51ab-4772-b3f7-de81a2ca337a](decisions-details.md#d-d54f7b14-51ab-4772-b3f7-de81a2ca337a) | Immutable time events keyed by client mutation ID |
 | [D-f9fa68e0-04ff-4c1b-a475-729dc04eff40](decisions-details.md#d-f9fa68e0-04ff-4c1b-a475-729dc04eff40) | Offline outbox and offline grace (proposed) |
 | [D-8aaecfe9-0211-46fb-902e-e5dc4a6a95ce](decisions-details.md#d-8aaecfe9-0211-46fb-902e-e5dc4a6a95ce) | Weekly approval bound to a revision, exported from snapshots |
+| [D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec](decisions-details.md#d-c6725738-dbf8-4fc3-b344-2e4d1ae609ec) | Checkinatwork and CIaO adapters |
