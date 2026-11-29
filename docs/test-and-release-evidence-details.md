@@ -184,6 +184,20 @@ The application behaviour checked by both tests is unchanged.
 
 Run 24 at `bda3aa332fe1d640b012a3f3a234c28d21eba6fb` (https://github.com/wvsever/Flie/actions/runs/46319590158) **failed** the same way. **Send now** stayed disabled because the intercepted request itself never finished: aborting it after `route.fetch()` left the browser's request hanging on the runner. The desktop airplane-mode failure followed from it, because the shared database still had Sam working. The test now answers the intercepted request with a bare 504, as the service worker does without a network. The server still records the action, the phone gets no usable answer, and the resend is still recorded only once (24 of 24 local runs with `CI=1`).
 
+Run 25 at `cc62c3bef3c881a794c973760aec8f25331a8e8d` (https://github.com/wvsever/Flie/actions/runs/46320312987): **success**.
+
+**Results: DASH1 dashboard, 29 November 2026** — Commit `8fb399af48d33a12ac92aa1a16cb9cd339278afe`. `npm run check`: pass, with 347 backend tests (5 of them for the dashboard), 81 Angular tests (4 of them for the overview and the week link), the cost workload, 60 Playwright tests (2 of them for the overview) and 14 of 14 smoke checks.
+
+- **Fixture:** Robin is on a break at Harbour Lane, Kim works with the site pending, and Lee works at the yard. Robin's week is handed in, and there is one completed order per site. The administrator saw exactly those three workers, Kim's pending start, Robin's week and both orders.
+- **Scope:** the Harbour Lane supervisor saw Kim and Robin and the Harbour order. Lee's ID and the yard order did not appear anywhere in the response. Workers get 403 and anonymous callers 401.
+- **Edge cases:**
+  - Linking Kim's pending site removes it from the list and shows the site.
+  - A pending start just after a start older than seven days is still listed.
+  - The suite ran at 00:02 on a Monday in Brussels, which showed that a calendar-week window dropped a start made just before midnight. The window is now a rolling seven days.
+- **Browser:** a supervisor sees the overview with its as-of time, passes Axe, and opens a completed order's site from it. A worker has no overview.
+- **Cost:** in the cost workload, `GET /dashboard` read 1,191 rows on average (at most 1,210) for 25 workers, about 48 rows per worker in scope. Daily reads stayed under 1.6 % of the free allowance. A company of about 100 workers would approach the 5,000-row guard, so larger crews need a cheaper query before then.
+- **Time-of-day test:** the full-day time test assumed a four-hour shift fits in today, and failed shortly after local midnight. It now plays the same day in seconds when the day is younger than about four hours.
+
 **Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code and location accuracy outdoors. Offline work-order actions. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
