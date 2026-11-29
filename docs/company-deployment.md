@@ -44,7 +44,7 @@ For later updates, use the release's GitHub Actions workflow in a company-contro
 ## Acceptance the company can witness
 
 - On a phone, sign in as a synthetic worker, see one assigned site, tap **Start work** offline, stop and reconnect. The supervisor sees one timesheet. The UI shows pending and synced states in the selected language.
-- Upload a compressed synthetic photo, open it as an authorised supervisor and verify anonymous access and access from a second synthetic tenant are denied. Confirm the database and file survive a redeploy.
+- Upload a compressed synthetic photo, open it as an authorised supervisor and verify anonymous access and access by a synthetic worker not assigned to that site are denied. Confirm the database and file survive a redeploy.
 - Verify the operator can see the deployed version, storage usage and errors without exposing personal data. Exercise the identity recovery procedure. Confirm alerts reach the company contact.
 - Restore a consistent database backup and object manifest to isolated storage. Check object hashes and an approved timesheet. Record the observed recovery time and latest recoverable timestamp. Keep all external submissions disabled during the drill.
 

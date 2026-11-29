@@ -4,7 +4,7 @@
 
 ## Tests run and actual results
 
-## Security, privacy and tenant isolation impact
+## Security, privacy and access-control impact
 
 ## Migration / configuration / rollback impact
 

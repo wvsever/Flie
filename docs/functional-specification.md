@@ -1,11 +1,11 @@
 # Functional specification — MVP
 
 ## Actors and experience
-Employee: opens app, sees today's assigned site, starts or stops internal work, records breaks, checks statutory registration status where enabled, reviews weekly timesheet, takes photos, submits corrections. Supervisor: reviews assigned crews and sites, approves or requests corrections. Company admin: manages members, roles, worksite settings, planning, exports and integration configuration. Employees must not access unrelated colleagues' or other tenants' data.
+Employee: opens app, sees today's assigned site, starts or stops internal work, records breaks, checks statutory registration status where enabled, reviews weekly timesheet, takes photos, submits corrections. Supervisor: reviews assigned crews and sites, approves or requests corrections. Company admin: manages members, roles, worksite settings, planning, exports and integration configuration. Employees must not access unrelated colleagues' data. One installation serves one company.
 
 ## Requirements and acceptance criteria
 
-The [feature index](features.md) owns each requirement, its delivery tickets and its acceptance scenario. The first twelve entries, from organisation and members to privacy, are the MVP requirements. This page describes the actors and the experience around them.
+The [feature index](features.md) owns each requirement, its delivery tickets and its acceptance scenario. The first twelve entries, from company and members to privacy, are the MVP requirements. This page describes the actors and the experience around them.
 
 ## Employee interface
 Home: today's site, prominent start/stop action, break action, registration state, pending sync indicator. Secondary cards: planning, hours, photos, work orders. Admin interface: attendance overview, exceptions, approvals, projects and settings. Use clear separation of internal timekeeping from statutory registration; avoid implying a single button always submits both.

@@ -30,7 +30,7 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Shared-device data exposure**
 
-**Failure and consequence** — A switch of tenant or worker on a shared device exposes prior records
+**Failure and consequence** — A switch of worker on a shared device exposes the previous worker's records
 
 **Mitigation and verification** — Scope local caches and authorisation, clear the previous session view and test offline switching.
 

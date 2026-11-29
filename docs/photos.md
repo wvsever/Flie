@@ -15,7 +15,7 @@ Targets are not guarantees. Do not enforce tiny output at the expense of readabl
 
 ## Upload flow
 1. Local capture/selection and compression; store pending blob in bounded IndexedDB if offline.
-2. Request server-side upload reservation; authorize tenant/site and check expected MIME/size.
+2. Request server-side upload reservation; authorize the user and site and check expected MIME/size.
 3. Issue short-lived restricted R2 presigned PUT for specific random object key (or stream through Worker). Do not expose bucket keys or make bucket public. Configure narrow CORS for direct upload. Signed headers and post-upload verification; do not rely on a presigned URL alone to enforce byte limits.
 4. Client uploads bytes and finalizes with reservation ID. Backend checks existence, ownership, actual size/type and integrity as supported; validate content independently of supplied metadata. Use trusted hash computation when required, not client hash alone.
 5. Mark attachment available only after validation; authorized thumbnail/download routes. Expire abandoned reservations and purge orphan/quarantined objects. Use separate original/derived keys and record provenance.

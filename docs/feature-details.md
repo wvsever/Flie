@@ -4,13 +4,13 @@
 
 ## FEAT-97ca89fd-6789-466c-bc57-b387a142496f
 
-**Organisation and members**
+**Company and members**
 
-Invitations and membership revocation; role changes enforced server-side; no data leaks across tenants
+Invitations and user deactivation; role changes enforced server-side; no access beyond role and assigned sites
 
 **Delivery tickets** [I1](implementation-plan.md#ticket-i1). [Specification](functional-specification.md).
 
-**Acceptance scenario** — Revoke a synthetic member and replay a write; verify denial and tenant isolation.
+**Acceptance scenario** — Revoke a synthetic member and replay a write; verify denial. Verify a worker cannot read a colleague's records.
 
 ## FEAT-835c7ba8-6360-4796-8d6a-fa1c8e703fe1
 
@@ -70,7 +70,7 @@ Client-side compression, optional original, private storage, retryable uploads a
 
 **Delivery tickets** [F2](implementation-plan.md#ticket-f2). [Specification](functional-specification.md).
 
-**Acceptance scenario** — Compress a synthetic photo, interrupt upload and retry; check orientation and reject a different tenant’s download.
+**Acceptance scenario** — Compress a synthetic photo, interrupt upload and retry; check orientation and reject a download by a worker not assigned to the site.
 
 ## FEAT-ba2caee6-682a-4eb8-bdcf-44d002fc1080
 
@@ -86,7 +86,7 @@ Assigned task, status, notes and completion evidence; signatures deferred pendin
 
 **Export**
 
-Authorised tenant-scoped CSV with timezone, units, approvals and spreadsheet formula injection mitigation
+Authorised role-scoped CSV with timezone, units, approvals and spreadsheet formula injection mitigation
 
 **Delivery tickets** [T3](implementation-plan.md#ticket-t3). [Specification](functional-specification.md).
 
@@ -150,7 +150,7 @@ Apply company-specific name, logo, safe colours and language preference.
 
 **Delivery tickets** [U1](implementation-plan.md#ticket-u1). [Specification](implementation-plan.md).
 
-**Acceptance scenario** — Switch companies and verify the previous brand and private records disappear.
+**Acceptance scenario** — Change the company name and logo in settings and verify the app shows them after sync with no neutral-shell regressions.
 
 ## FEAT-7fd6f096-9772-4000-8e45-706615afd9be
 
@@ -240,7 +240,7 @@ Offer a shared site clock on a company tablet or foreman's device. Identify a wo
 
 **Delivery tickets** [C2](crew-and-site-operations.md#ticket-c2). [Specification](crew-and-site-operations.md).
 
-**Acceptance scenario** — Use two badges consecutively with no personal phone. Test revoked, copied, unknown and foreign-tenant badges, lost connection and repeated taps. A badge identifies a record only; privileged operations require authenticated authorisation. Show no prior worker's hours on reset.
+**Acceptance scenario** — Use two badges consecutively with no personal phone. Test revoked, copied, unknown and other-installation badges, lost connection and repeated taps. A badge identifies a record only; privileged operations require authenticated authorisation. Show no prior worker's hours on reset.
 
 ## FEAT-51bce6a2-fc83-481a-90d7-6f62a3046b56
 
@@ -274,13 +274,13 @@ On a work order, enter labour by task, material quantities, machine ID and opera
 
 ## FEAT-ec1a21d2-e8f5-477a-8103-f7394be90120
 
-**Multi-entity operations and alerts**
+**Operations overview and alerts**
 
-A manager switches explicitly between authorised legal entities. Show planning, leave conflicts, outstanding approvals, registration remarks and alerts per entity. Support an authorised audit export and acknowledgement of an alert.
+Show a manager planning, leave conflicts, outstanding approvals, registration remarks and alerts for the company. Support an authorised audit export and acknowledgement of an alert. Switching between legal entities is not offered: each entity runs its own installation.
 
 **Delivery tickets** [C6](crew-and-site-operations.md#ticket-c6). [Specification](crew-and-site-operations.md).
 
-**Acceptance scenario** — A manager with two memberships sees the selected company's figures and permissions. Test scoped searches, downloads, notifications, logout and device switching. A notification exposes no sensitive payload on a locked screen.
+**Acceptance scenario** — A supervisor sees figures for assigned sites only and an administrator sees the whole company. Test scoped searches, downloads, notifications, logout and device switching. A notification exposes no sensitive payload on a locked screen.
 
 ## FEAT-15b38bb9-efbc-466f-902e-b39053128e1a
 
@@ -346,11 +346,11 @@ Optional measuring-instrument import for service contractors. Map equipment read
 
 **Portable hosting and data migration**
 
-Support company-operated installations, export and migration. For the portable host, supply a tested container installation and a documented manual Node.js installation. Export tenant data, attachments and hashes in documented formats.
+Support company-operated installations, export and migration. For the portable host, supply a tested container installation and a documented manual Node.js installation. Export company data, attachments and hashes in documented formats.
 
 **Delivery tickets** [H1](commercial-and-hosting-options.md#ticket-h1). [Specification](commercial-and-hosting-options.md).
 
-**Acceptance scenario** — Restore onto a clean host, compare hashes and totals, run tenant-isolation tests and prove an interrupted import can resume safely.
+**Acceptance scenario** — Restore onto a clean host, compare hashes and totals, run access-control tests and prove an interrupted import can resume safely.
 
 ## FEAT-e4f278af-30ff-4f8f-9036-0e28967ee76e
 

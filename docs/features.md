@@ -4,7 +4,7 @@ Planned capabilities unless marked declined. Select an ID for the workflow, deli
 
 | Feature ID | Short description |
 |---|---|
-| [FEAT-97ca89fd-6789-466c-bc57-b387a142496f](feature-details.md#feat-97ca89fd-6789-466c-bc57-b387a142496f) | Organisation and members |
+| [FEAT-97ca89fd-6789-466c-bc57-b387a142496f](feature-details.md#feat-97ca89fd-6789-466c-bc57-b387a142496f) | Company and members |
 | [FEAT-835c7ba8-6360-4796-8d6a-fa1c8e703fe1](feature-details.md#feat-835c7ba8-6360-4796-8d6a-fa1c8e703fe1) | Worksite selection |
 | [FEAT-e549d2ed-2df7-48ba-b2d0-d454eff03398](feature-details.md#feat-e549d2ed-2df7-48ba-b2d0-d454eff03398) | Internal time events |
 | [FEAT-3d590b74-61cb-4583-8f0b-c5b5e7c2cce6](feature-details.md#feat-3d590b74-61cb-4583-8f0b-c5b5e7c2cce6) | Timesheets |
@@ -31,7 +31,7 @@ Planned capabilities unless marked declined. Select an ID for the workflow, deli
 | [FEAT-51bce6a2-fc83-481a-90d7-6f62a3046b56](feature-details.md#feat-51bce6a2-fc83-481a-90d7-6f62a3046b56) | Site map and nearby-site suggestions |
 | [FEAT-9db8eff2-49e6-4873-91ef-d0292ad04de9](feature-details.md#feat-9db8eff2-49e6-4873-91ef-d0292ad04de9) | Vehicle and site terminal adapters |
 | [FEAT-b480fa3a-12d4-471c-adfc-aedc731d42b2](feature-details.md#feat-b480fa3a-12d4-471c-adfc-aedc731d42b2) | Machine hours and stock movements |
-| [FEAT-ec1a21d2-e8f5-477a-8103-f7394be90120](feature-details.md#feat-ec1a21d2-e8f5-477a-8103-f7394be90120) | Multi-entity operations and alerts |
+| [FEAT-ec1a21d2-e8f5-477a-8103-f7394be90120](feature-details.md#feat-ec1a21d2-e8f5-477a-8103-f7394be90120) | Operations overview and alerts |
 | [FEAT-15b38bb9-efbc-466f-902e-b39053128e1a](feature-details.md#feat-15b38bb9-efbc-466f-902e-b39053128e1a) | Quotations and project budgets |
 | [FEAT-4f82a403-7774-4a27-9983-3d509255bdc9](feature-details.md#feat-4f82a403-7774-4a27-9983-3d509255bdc9) | Job costs and margins |
 | [FEAT-031f0dfa-0bde-4fac-851e-29c3658b0dd5](feature-details.md#feat-031f0dfa-0bde-4fac-851e-29c3658b0dd5) | Progress billing and credits |

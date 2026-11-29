@@ -8,7 +8,7 @@ Build a genuinely usable, free/open-source workforce management application for 
 - Preserve Apache-2.0 licensing. Check dependencies for compatible terms. Never copy proprietary code.
 - Write all application code in strict TypeScript, including the Angular frontend, domain logic and Worker API. Use Cloudflare D1/R2 adapters and prefer native browser APIs.
 - Use camelCase for TypeScript and JSON contracts, idiomatic snake_case for SQL; use explicit serialization mapping.
-- Strict tenant isolation; derive tenant access from authenticated membership, never from an untrusted request body. Server-side authorization for every resource and mutation.
+- One company per installation. Do not build multi-tenancy: no tenant identifiers, organisation switching or shared multi-company data. Derive access from the authenticated user's role and assignments, never from an untrusted request body. Server-side authorization for every resource and mutation.
 - Do not implement authentication cryptography yourself. Prefer standards-based OIDC and audited libraries. Decide the identity provider and validate quota/cost/security before production.
 - Never claim government registration success unless positively confirmed by the authoritative service. No guessed statutory payloads, no fake attendance, no silent backdating.
 - Never deploy to production, create paid services, access real data, or send real government requests without explicit human authorization. Default to local and mock environments.
@@ -22,7 +22,7 @@ Build a genuinely usable, free/open-source workforce management application for 
 5. Update docs and roadmap only for genuinely completed work. Keep diffs reviewable. Do not commit generated build outputs or secrets.
 
 ## Test expectations
-Unit tests for domain rules and state transitions; API integration tests for membership, RBAC, tenant boundaries, idempotency and errors; browser tests for mobile layout, offline reconnection, upload permissions and accessibility. Test cross-tenant resource identifiers and replayed mutations explicitly. Government adapters require mock tests plus separate simulation acceptance evidence.
+Unit tests for domain rules and state transitions; API integration tests for user status, RBAC, assigned-site and own-record boundaries, idempotency and errors; browser tests for mobile layout, offline reconnection, upload permissions and accessibility. Test other workers' and unassigned sites' resource identifiers and replayed mutations explicitly. Government adapters require mock tests plus separate simulation acceptance evidence.
 
 ## First task
 Start with A1 in docs/implementation-plan.md and Phase 0 in ROADMAP.md, not the full product. Scaffold the monorepo and local development, establish CI and build a synthetic demo. Prototype Worker bundle size and CPU, static assets, D1 and R2. Record actual measurements and blockers. Do not deploy or use production credentials.

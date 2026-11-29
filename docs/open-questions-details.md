@@ -86,7 +86,7 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Record the default in an ADR. Keep tenant-scoped keys and the cross-tenant tests either way, and state which isolation tests gate a shared installation.
 
-**Answer** — Closed 29 November 2026 by [D-d0555bad-2a45-42ee-bc59-d490abe2aae3](decisions-details.md#d-d0555bad-2a45-42ee-bc59-d490abe2aae3). The default installation serves one company in its own account, database and bucket. Tenant-scoped keys and cross-tenant tests stay, because one company can hold several legal entities.
+**Answer** — Closed 29 November 2026 by [D-d0555bad-2a45-42ee-bc59-d490abe2aae3](decisions-details.md#d-d0555bad-2a45-42ee-bc59-d490abe2aae3). An installation serves one company in its own account, database and bucket. Multi-tenancy is dropped by [D-881450cd-dafb-48d8-93c5-4e113c36df12](decisions-details.md#d-881450cd-dafb-48d8-93c5-4e113c36df12), so tenant-scoped keys and cross-tenant tests are not built.
 
 ## Q-6fe46e79-9c9f-4dcb-86a3-ba13e4512df6
 

@@ -29,6 +29,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Delivery and operational risks | [docs/risks.md](docs/risks.md) |
 | Test and release evidence | [docs/test-and-release-evidence.md](docs/test-and-release-evidence.md) |
 | Initial platform decision | [docs/adr/0001-initial-platform.md](docs/adr/0001-initial-platform.md) |
+| Single-company installation decision | [docs/adr/0002-single-company-installation.md](docs/adr/0002-single-company-installation.md) |
 | Data model | [docs/data-model.md](docs/data-model.md) |
 | Security and privacy | [SECURITY.md](SECURITY.md) |
 | Company deployment with an AI agent | [docs/company-deployment.md](docs/company-deployment.md) |

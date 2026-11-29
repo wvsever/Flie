@@ -32,7 +32,7 @@ For each run record date, commit or tag, environment type, scenario, command, ex
 
 **Gate** — Security and privacy
 
-**Required evidence** — Synthetic cross-tenant denial tests for API, file, dashboard and export; revoked membership replay; log redaction; private backup restore. Follow the controls in SECURITY.md.
+**Required evidence** — Synthetic denial tests for another worker's records, unassigned sites and anonymous access across API, file, dashboard and export; replay by a deactivated user; log redaction; private backup restore. Follow the controls in SECURITY.md.
 
 **Owner** — Security reviewer
 

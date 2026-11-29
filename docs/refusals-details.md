@@ -50,7 +50,7 @@ A maintainer can reopen a proposal when its underlying requirement or evidence c
 
 **Project-run hosting and support**
 
-**Declined approach** — The project or its maintainers host Flie for other companies, operate a shared multi-company service or provide support and service levels
+**Declined approach** — The project or its maintainers host Flie for other companies, operate a shared multi-company service, build multi-tenancy into the application or provide support and service levels
 
 **Reason and supported behaviour** — The maintainers take no responsibility for another company's data, availability or recovery. Each company installs Flie in its own cloud account with an AI agent and the [company deployment guide](company-deployment.md). The licence lets a third party host or support Flie under its own name and responsibility.
 
