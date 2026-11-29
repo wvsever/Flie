@@ -40,6 +40,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Shared agent instructions | [AGENTS.md](AGENTS.md) |
 | Claude Code entry point | [CLAUDE.md](CLAUDE.md) |
 | Contribution workflow | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Branch rules and required reviews | [docs/repository-protection.md](docs/repository-protection.md) |
 | Pull request checklist | [.github/pull_request_template.md](.github/pull_request_template.md) |
 
 ## How companies use Flie

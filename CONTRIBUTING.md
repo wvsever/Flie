@@ -2,6 +2,8 @@
 
 Contributions are welcome. Open an issue for a substantial feature or architecture change. Keep pull requests small, include tests and document any user-facing or migration changes.
 
+Nobody pushes to `main` directly. Work on your own branch and open a pull request. It merges once the code owner approves it and CI passes; pushing again after approval needs a fresh review. See [repository protection](docs/repository-protection.md).
+
 - Use synthetic data and generic examples only. No real employee, company, deployment or government credentials.
 - Follow [AGENTS.md](AGENTS.md) and the architecture boundaries. Document significant decisions as ADRs.
 - Use strict TypeScript, formatting and lint checks across Angular and the Worker. Run `npm run check` before opening a pull request; individual commands are in [local development](docs/deployment.md#local-development).
