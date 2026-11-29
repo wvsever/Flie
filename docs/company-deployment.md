@@ -9,7 +9,7 @@
 | Cloudflare, planned first | One TypeScript Worker serves the Angular app and API. D1 holds business records. A private R2 Standard bucket holds photos. | Start here for a small crew targeting €0/month. Estimate total usage in your account, including existing projects, retained photos and backup copies. R2 overages can incur charges. |
 | Portable server, planned second | One Linux VM runs the same Angular build and a TypeScript Node.js API in a container. SQLite lives on a persistent disk. Photos live in private S3-compatible storage. | Use an existing cloud account or hosting provider that meets company requirements. AWS Lightsail with Amazon S3 is the reference installation. Budget for compute, disk, backups, storage and traffic. |
 
-Each company owns its cloud account, data, billing and recovery access. One deployment per company is the simplest initial arrangement. A staging installation has separate data, keys and storage. The production app must never depend on an agent's personal account or the public project's infrastructure.
+Each company owns its cloud account, data, billing and recovery access, and runs its own deployment. Flie is open-source software provided without hosting, support or a service level from the project. Your agent and the company owner do the installation and operation with this guide and the release notes. A staging installation has separate data, keys and storage. The production app must never depend on an agent's personal account or the public project's infrastructure.
 
 ## Give this prompt to your AI agent
 

@@ -38,4 +38,6 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Contribution workflow | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Pull request checklist | [.github/pull_request_template.md](.github/pull_request_template.md) |
 
-Flie is independent open-source software under the [Apache 2.0 licence](LICENSE).
+## How companies use Flie
+
+Flie is independent open-source software under the [Apache 2.0 licence](LICENSE). Each company deploys it into its own cloud account with an AI agent, following the [company deployment guide](docs/company-deployment.md), and operates it there. The project runs no hosted service and provides no support or service level.

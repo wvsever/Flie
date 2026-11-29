@@ -1,6 +1,6 @@
 # Commercial workflows and hosting options
 
-Planned optional modules for companies that want to connect site work to the office. Internal attendance, timesheets and company-owned deployment remain independently usable. Keep integrations behind TypeScript interfaces. Store provider credentials privately per company.
+Planned optional modules for companies that want to connect site work to the office. Internal attendance, timesheets and company-owned deployment remain independently usable. Every installation is operated by the company that uses it. Keep integrations behind TypeScript interfaces. Store provider credentials privately per company.
 
 | Ticket / dependency | Deliverable | Acceptance evidence |
 |---|---|---|
@@ -11,6 +11,6 @@ Planned optional modules for companies that want to connect site work to the off
 | <a id="ticket-b5"></a>B5 · B1 | Optional voice-assisted quotation drafts. The estimator dictates line items, edits quantities and rates and explicitly approves the draft. Keep full keyboard entry. Disclose audio processing and any paid provider before use. | Test NL/FR/EN examples with ambiguous units. Mark uncertain quantities for review. Denied microphone permission leaves manual entry available. No automatic customer dispatch. |
 | <a id="ticket-b6"></a>B6 · C5 | Optional measuring-instrument import for service contractors. Map equipment readings and units to a work order, preserving source and capture time. Qualify vendor-specific adapters separately. | Import a synthetic reading twice with one resulting record. Flag unsupported units and retain a manual-entry path. |
 | <a id="ticket-h1"></a>H1 · REL1, REL2 | Support company-operated installations, export and migration. For the portable host, supply a tested container installation and a documented manual Node.js installation. Export tenant data, attachments and hashes in documented formats. | Restore onto a clean host, compare hashes and totals, run tenant-isolation tests and prove an interrupted import can resume safely. |
-| <a id="ticket-h2"></a>H2 · REL1 | Specify an optional operator-managed offering with onboarding, upgrades, monitoring, recovery and support ownership. Publish a cost worksheet for support, storage, identity, hardware and external integrations. | Another operator restores a synthetic company, applies an upgrade, hands over an export and documents response and recovery commitments. Pricing and service levels require an actual operator agreement. |
+| <a id="ticket-h2"></a>H2 · — | **Declined.** The project offers no managed hosting or support. See [F-R-1f32ef76-0932-40a6-9b5c-636f3816dca0](refusals-details.md#f-r-1f32ef76-0932-40a6-9b5c-636f3816dca0). | None. Company-operated installation is covered by H1 and the [company deployment guide](company-deployment.md). |
 
 **Commercial release gate:** validate calculations against synthetic accounting examples, review local invoicing requirements and qualify any external provider before production. The employee's field app must run with every commercial module disabled.

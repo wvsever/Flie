@@ -22,4 +22,4 @@ Track individual work packages and release gates in the [implementation plan](do
 
 ## Optional extensions and crew pilot
 
-Pilot foreman-assisted entry after individual timekeeping. Sequence shared time clocks, badges, fleet adapters, stock and multi-entity operations by operator need (C1–C6). Follow with quotation and job-costing workflows before billing and optional external integrations (B1–B6). Qualify portable and managed hosting independently (H1–H2). See the [documentation index](README.md) for each work package’s detail page.
+Pilot foreman-assisted entry after individual timekeeping. Sequence shared time clocks, badges, fleet adapters, stock and multi-entity operations by operator need (C1–C6). Follow with quotation and job-costing workflows before billing and optional external integrations (B1–B6). Qualify portable company-operated hosting separately (H1). The project offers no managed hosting or support. See the [documentation index](README.md) for each work package’s detail page.

@@ -9,7 +9,7 @@
 | [Q-03a6f092-d9fd-4839-86f5-ff32343595e3](open-questions-details.md#q-03a6f092-d9fd-4839-86f5-ff32343595e3) | Recovery time and recovery point |
 | [Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8](open-questions-details.md#q-601ecc56-8305-4b13-9de9-fe1332ca4bd8) | Shared-device pilot |
 | [Q-168d1eee-c3fe-4fb7-b61e-937ed725be24](open-questions-details.md#q-168d1eee-c3fe-4fb7-b61e-937ed725be24) | Worker sign-in without company email |
-| [Q-c620047a-9565-4598-bd30-3c62db8b7715](open-questions-details.md#q-c620047a-9565-4598-bd30-3c62db8b7715) | Default tenancy model |
+| [Q-c620047a-9565-4598-bd30-3c62db8b7715](open-questions-details.md#q-c620047a-9565-4598-bd30-3c62db8b7715) | Default tenancy model (closed) |
 | [Q-6fe46e79-9c9f-4dcb-86a3-ba13e4512df6](open-questions-details.md#q-6fe46e79-9c9f-4dcb-86a3-ba13e4512df6) | Logo provenance and size |
 | [Q-aa539a33-b63a-44f1-b236-c10c0d8795dd](open-questions-details.md#q-aa539a33-b63a-44f1-b236-c10c0d8795dd) | Belgian position at the 2027 transition |
 | [Q-0401460b-cd36-4afa-9269-8e8ea33674de](open-questions-details.md#q-0401460b-cd36-4afa-9269-8e8ea33674de) | Charge exposure of the €0 profile |

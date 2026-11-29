@@ -8,3 +8,4 @@
 | [D-1f9fa928-0736-40d7-9424-54eb53c06cb6](decisions-details.md#d-1f9fa928-0736-40d7-9424-54eb53c06cb6) | Separate statutory attendance |
 | [D-40fb9dcb-2aaf-4f4d-b58d-b2f0eda5f022](decisions-details.md#d-40fb9dcb-2aaf-4f4d-b58d-b2f0eda5f022) | Company-independent public repository |
 | [D-07271d50-94f0-4377-969c-7fe7a8473a07](decisions-details.md#d-07271d50-94f0-4377-969c-7fe7a8473a07) | Unit tests from the first scaffold |
+| [D-d0555bad-2a45-42ee-bc59-d490abe2aae3](decisions-details.md#d-d0555bad-2a45-42ee-bc59-d490abe2aae3) | Each company deploys and operates its own installation |

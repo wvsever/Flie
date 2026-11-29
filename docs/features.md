@@ -1,6 +1,6 @@
 # Feature index
 
-Planned capabilities. Select an ID for the workflow, delivery tickets and acceptance scenario.
+Planned capabilities unless marked declined. Select an ID for the workflow, delivery tickets and acceptance scenario.
 
 | Feature ID | Short description |
 |---|---|
@@ -39,4 +39,4 @@ Planned capabilities. Select an ID for the workflow, delivery tickets and accept
 | [FEAT-73bd20e2-cce4-4cda-91ce-d9d00b224afc](feature-details.md#feat-73bd20e2-cce4-4cda-91ce-d9d00b224afc) | Voice-assisted quotation drafts |
 | [FEAT-f2774238-04bb-44c8-8f8f-312f148b2739](feature-details.md#feat-f2774238-04bb-44c8-8f8f-312f148b2739) | Measuring-instrument imports |
 | [FEAT-f92c8b57-b6bc-44b5-b745-a81a22b831cd](feature-details.md#feat-f92c8b57-b6bc-44b5-b745-a81a22b831cd) | Portable hosting and data migration |
-| [FEAT-e4f278af-30ff-4f8f-9036-0e28967ee76e](feature-details.md#feat-e4f278af-30ff-4f8f-9036-0e28967ee76e) | Managed hosting and support |
+| [FEAT-e4f278af-30ff-4f8f-9036-0e28967ee76e](feature-details.md#feat-e4f278af-30ff-4f8f-9036-0e28967ee76e) | Managed hosting and support (declined) |

@@ -1,7 +1,7 @@
 # Flie — agent development instructions
 
 ## Mission
-Build a genuinely usable, free/open-source workforce management application for small field-service and construction companies. Optimise for usability, security, maintainability, low operating cost and reliable offline operation, in that order when they conflict.
+Build a genuinely usable, free/open-source workforce management application for small field-service and construction companies. Each company deploys Flie into its own cloud account with an AI agent and operates it there. The project runs no hosted service for companies and provides no support, so installation, upgrade and recovery must work from the release and its documentation alone. Optimise for usability, security, maintainability, low operating cost and reliable offline operation, in that order when they conflict.
 
 ## Non-negotiable constraints
 - Keep the public project company-neutral. Never include real deployment names, customer data, employee identities, production URLs, secrets, certificates or credentials. Use invented fixtures and example.invalid domains.

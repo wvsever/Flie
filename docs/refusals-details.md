@@ -45,3 +45,13 @@ A maintainer can reopen a proposal when its underlying requirement or evidence c
 **Reason and supported behaviour** — Synthetic fixtures let contributors reproduce behaviour while protecting company information.
 
 **Basis** — [Contribution guide](../CONTRIBUTING.md)
+
+## F-R-1f32ef76-0932-40a6-9b5c-636f3816dca0
+
+**Project-run hosting and support**
+
+**Declined approach** — The project or its maintainers host Flie for other companies, operate a shared multi-company service or provide support and service levels
+
+**Reason and supported behaviour** — The maintainers take no responsibility for another company's data, availability or recovery. Each company installs Flie in its own cloud account with an AI agent and the [company deployment guide](company-deployment.md). The licence lets a third party host or support Flie under its own name and responsibility.
+
+**Basis** — [D-d0555bad-2a45-42ee-bc59-d490abe2aae3](decisions-details.md#d-d0555bad-2a45-42ee-bc59-d490abe2aae3)

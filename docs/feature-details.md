@@ -356,8 +356,8 @@ Support company-operated installations, export and migration. For the portable h
 
 **Managed hosting and support**
 
-Specify an optional operator-managed offering with onboarding, upgrades, monitoring, recovery and support ownership. Publish a cost worksheet for support, storage, identity, hardware and external integrations.
+**Status** — Declined. The project offers no managed hosting or support. See [F-R-1f32ef76-0932-40a6-9b5c-636f3816dca0](refusals-details.md#f-r-1f32ef76-0932-40a6-9b5c-636f3816dca0).
 
-**Delivery tickets** [H2](commercial-and-hosting-options.md#ticket-h2). [Specification](commercial-and-hosting-options.md).
+**Delivery tickets** None. [H2](commercial-and-hosting-options.md#ticket-h2) is declined.
 
-**Acceptance scenario** — Another operator restores a synthetic company, applies an upgrade, hands over an export and documents response and recovery commitments. Pricing and service levels require an actual operator agreement.
+**Acceptance scenario** — None.
