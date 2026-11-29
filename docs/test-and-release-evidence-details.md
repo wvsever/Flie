@@ -100,7 +100,17 @@ GitHub Actions CI run 6 on `main` at merge commit `36a7303cfcd1b0ad4a355a68341dc
 | Mutation checks | Removing the own-event check on site links, or the payload comparison on replays, makes tests fail |
 | Browser (Chromium, mobile and desktop) | Start, break, resume and stop; the state survives a reload; start with the site pending then link it, with the start time unchanged; an administrator without a worker sees no **Start work**. A retry after an offline failure resends the identical request (Angular test). axe finds no violations |
 
-**Not yet evidenced** — Recording offline (T2). Location suggestions and QR (T1 remainder). Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**Results: T2, 29 November 2026** — Commit `97b02d9df15100c0150fa865dbcf6bd29cb095ad`. `npm run check`: pass, with 245 backend tests, 52 Angular tests (12 of them for T2), 40 Playwright tests (8 of them for T2) and 14 of 14 smoke checks.
+
+| Check | Actual result |
+|---|---|
+| Airplane mode (Chromium, mobile and desktop, real IndexedDB and service worker) | Opens offline for the remembered member with today's site; **Start work** shows "Working" and one waiting action at once; closing and reopening the app offline keeps it; reconnecting sends it and the server has exactly one new event |
+| Response lost after the server committed | The action stays waiting while the server already has the event; **Send now** replays it and the server still has exactly one event |
+| Signing out with a waiting action, then another member | A warning appears; the other member sees no waiting action; back as the first member, it is sent |
+| Outbox unit tests | Stored before sending; stops on network failure and resends the identical body; a refused action becomes rejected while later ones continue; an expired session keeps actions; actions survive a restart and other accounts' actions stay hidden |
+| Regressions found while testing | Same-millisecond actions re-ordered after a failure; a success hiding an earlier rejection; a brief fallback to the stale state after confirmation. All fixed, with tests |
+
+**Not yet evidenced** — A browser test of refused storage. Physical iOS and Android devices. Location suggestions and QR (T1 remainder). Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
 
