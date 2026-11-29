@@ -14,6 +14,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 
 | Topic | Detail page |
 |---|---|
+| Feature index and acceptance scenarios | [docs/features.md](docs/features.md) |
 | Daily worker and supervisor workflows | [docs/functional-specification.md](docs/functional-specification.md) |
 | Crew entry, shared clocks, NFC/QR badges, equipment and site operations | [docs/crew-and-site-operations.md](docs/crew-and-site-operations.md) |
 | Quotations, cost versus budget, invoices, payments and hosting options | [docs/commercial-and-hosting-options.md](docs/commercial-and-hosting-options.md) |

@@ -1,0 +1,42 @@
+# Feature index
+
+Planned capabilities. Select an ID for the workflow, delivery tickets and acceptance scenario.
+
+| Feature ID | Short description |
+|---|---|
+| [FEAT-97ca89fd-6789-466c-bc57-b387a142496f](feature-details.md#feat-97ca89fd-6789-466c-bc57-b387a142496f) | Organisation and members |
+| [FEAT-835c7ba8-6360-4796-8d6a-fa1c8e703fe1](feature-details.md#feat-835c7ba8-6360-4796-8d6a-fa1c8e703fe1) | Worksite selection |
+| [FEAT-e549d2ed-2df7-48ba-b2d0-d454eff03398](feature-details.md#feat-e549d2ed-2df7-48ba-b2d0-d454eff03398) | Internal time events |
+| [FEAT-3d590b74-61cb-4583-8f0b-c5b5e7c2cce6](feature-details.md#feat-3d590b74-61cb-4583-8f0b-c5b5e7c2cce6) | Timesheets |
+| [FEAT-cc8d4e06-8876-45cd-903c-eca420fa949e](feature-details.md#feat-cc8d4e06-8876-45cd-903c-eca420fa949e) | Offline |
+| [FEAT-3f1d232f-5b93-412a-9be4-78b3f4f3bf52](feature-details.md#feat-3f1d232f-5b93-412a-9be4-78b3f4f3bf52) | Planning |
+| [FEAT-c8d62f85-f522-4a7f-9bee-233af0d11cc4](feature-details.md#feat-c8d62f85-f522-4a7f-9bee-233af0d11cc4) | Photos |
+| [FEAT-ba2caee6-682a-4eb8-bdcf-44d002fc1080](feature-details.md#feat-ba2caee6-682a-4eb8-bdcf-44d002fc1080) | Work orders |
+| [FEAT-fc47d50a-4bbc-4a39-9753-2585efcdd424](feature-details.md#feat-fc47d50a-4bbc-4a39-9753-2585efcdd424) | Export |
+| [FEAT-2064e5c0-848e-4bf1-a204-5fd1e4dcb3cf](feature-details.md#feat-2064e5c0-848e-4bf1-a204-5fd1e4dcb3cf) | Statutory registration |
+| [FEAT-556c3a63-d7b7-4cb6-acec-ba7a24880a98](feature-details.md#feat-556c3a63-d7b7-4cb6-acec-ba7a24880a98) | Accessibility |
+| [FEAT-c699fe16-c239-4698-a42b-1ff2d38a6305](feature-details.md#feat-c699fe16-c239-4698-a42b-1ff2d38a6305) | Privacy |
+| [FEAT-1ca39d6d-7f67-49f7-ad6b-7fbc71de36e2](feature-details.md#feat-1ca39d6d-7f67-49f7-ad6b-7fbc71de36e2) | Employee and subcontractor records |
+| [FEAT-f5d5a8fd-443b-47f9-bda8-937b95c474b4](feature-details.md#feat-f5d5a8fd-443b-47f9-bda8-937b95c474b4) | Projects and worksite administration |
+| [FEAT-39361737-c577-40ce-9f67-42472f59534a](feature-details.md#feat-39361737-c577-40ce-9f67-42472f59534a) | Company branding |
+| [FEAT-7fd6f096-9772-4000-8e45-706615afd9be](feature-details.md#feat-7fd6f096-9772-4000-8e45-706615afd9be) | Admin and supervisor dashboard |
+| [FEAT-7dcd139a-7ff5-4eef-9b77-67100766aada](feature-details.md#feat-7dcd139a-7ff5-4eef-9b77-67100766aada) | Material consumption |
+| [FEAT-5a594b16-e9cc-470b-9356-3538277c7440](feature-details.md#feat-5a594b16-e9cc-470b-9356-3538277c7440) | Customer signature |
+| [FEAT-3456b23d-a3c4-4bc9-8711-f2bdb2f19736](feature-details.md#feat-3456b23d-a3c4-4bc9-8711-f2bdb2f19736) | Payroll mappings and adjustments |
+| [FEAT-4b9733bf-2aa1-4760-907a-9b9440abc44a](feature-details.md#feat-4b9733bf-2aa1-4760-907a-9b9440abc44a) | Holiday and absence management |
+| [FEAT-72b73530-5561-4d66-97e6-f31f43329b3a](feature-details.md#feat-72b73530-5561-4d66-97e6-f31f43329b3a) | Vehicle and mileage registration |
+| [FEAT-ee0660c1-6f8a-4622-a834-05f8a7276dad](feature-details.md#feat-ee0660c1-6f8a-4622-a834-05f8a7276dad) | AI-assisted company deployment |
+| [FEAT-ca87db18-3d81-446c-95cc-9cc8293099dd](feature-details.md#feat-ca87db18-3d81-446c-95cc-9cc8293099dd) | Foreman crew entry |
+| [FEAT-c4095afa-aabe-4932-9dbf-73a98645069c](feature-details.md#feat-c4095afa-aabe-4932-9dbf-73a98645069c) | Shared clock and NFC/QR badges |
+| [FEAT-51bce6a2-fc83-481a-90d7-6f62a3046b56](feature-details.md#feat-51bce6a2-fc83-481a-90d7-6f62a3046b56) | Site map and nearby-site suggestions |
+| [FEAT-9db8eff2-49e6-4873-91ef-d0292ad04de9](feature-details.md#feat-9db8eff2-49e6-4873-91ef-d0292ad04de9) | Vehicle and site terminal adapters |
+| [FEAT-b480fa3a-12d4-471c-adfc-aedc731d42b2](feature-details.md#feat-b480fa3a-12d4-471c-adfc-aedc731d42b2) | Machine hours and stock movements |
+| [FEAT-ec1a21d2-e8f5-477a-8103-f7394be90120](feature-details.md#feat-ec1a21d2-e8f5-477a-8103-f7394be90120) | Multi-entity operations and alerts |
+| [FEAT-15b38bb9-efbc-466f-902e-b39053128e1a](feature-details.md#feat-15b38bb9-efbc-466f-902e-b39053128e1a) | Quotations and project budgets |
+| [FEAT-4f82a403-7774-4a27-9983-3d509255bdc9](feature-details.md#feat-4f82a403-7774-4a27-9983-3d509255bdc9) | Job costs and margins |
+| [FEAT-031f0dfa-0bde-4fac-851e-29c3658b0dd5](feature-details.md#feat-031f0dfa-0bde-4fac-851e-29c3658b0dd5) | Progress billing and credits |
+| [FEAT-c8f555cb-7a93-40e0-8fc4-f56fd703fe40](feature-details.md#feat-c8f555cb-7a93-40e0-8fc4-f56fd703fe40) | Peppol delivery and payments |
+| [FEAT-73bd20e2-cce4-4cda-91ce-d9d00b224afc](feature-details.md#feat-73bd20e2-cce4-4cda-91ce-d9d00b224afc) | Voice-assisted quotation drafts |
+| [FEAT-f2774238-04bb-44c8-8f8f-312f148b2739](feature-details.md#feat-f2774238-04bb-44c8-8f8f-312f148b2739) | Measuring-instrument imports |
+| [FEAT-f92c8b57-b6bc-44b5-b745-a81a22b831cd](feature-details.md#feat-f92c8b57-b6bc-44b5-b745-a81a22b831cd) | Portable hosting and data migration |
+| [FEAT-e4f278af-30ff-4f8f-9036-0e28967ee76e](feature-details.md#feat-e4f278af-30ff-4f8f-9036-0e28967ee76e) | Managed hosting and support |

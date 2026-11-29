@@ -1,0 +1,363 @@
+# Feature details
+
+[Feature index](features.md). Acceptance scenarios describe planned checks. Release results belong in the evidence register.
+
+## FEAT-97ca89fd-6789-466c-bc57-b387a142496f
+
+**Organisation and members**
+
+Invitations and membership revocation; role changes enforced server-side; no data leaks across tenants
+
+**Delivery tickets** [I1](implementation-plan.md#ticket-i1). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Revoke a synthetic member and replay a write; verify denial and tenant isolation.
+
+## FEAT-835c7ba8-6360-4796-8d6a-fa1c8e703fe1
+
+**Worksite selection**
+
+Always show **Start work**. Prefill the single planned site and allow changing it. With several sites, offer planned sites, manual search and **Use my location**. With no match or no assignment, allow immediate start with site pending. The worker or supervisor can link the site later with an audit trail. QR is optional.
+
+**Delivery tickets** [I2](implementation-plan.md#ticket-i2), [U1](implementation-plan.md#ticket-u1), [T1](implementation-plan.md#ticket-t1). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Start offline with no assigned site or phone permissions, then link the site without changing the recorded start.
+
+## FEAT-e549d2ed-2df7-48ba-b2d0-d454eff03398
+
+**Internal time events**
+
+Start/stop/break; prevent inconsistent overlapping sessions or require audited correction; handle overnight and DST
+
+**Delivery tickets** [T1](implementation-plan.md#ticket-t1). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Record a shift across midnight and a daylight-saving transition; review an overlapping start.
+
+## FEAT-3d590b74-61cb-4583-8f0b-c5b5e7c2cce6
+
+**Timesheets**
+
+Daily and weekly totals derived from events; draft/submitted/approved/reopened; explicit corrections and approval trail
+
+**Delivery tickets** [T3](implementation-plan.md#ticket-t3). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Reopen an approved sheet, correct and reapprove it; retain the earlier revision.
+
+## FEAT-cc8d4e06-8876-45cd-903c-eca420fa949e
+
+**Offline**
+
+Local queue with visible pending state; reconnect and foreground retry; idempotent replay and conflicts shown to user
+
+**Delivery tickets** [T2](implementation-plan.md#ticket-t2). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Interrupt sync after server commit and retry twice; exactly one event appears.
+
+## FEAT-3f1d232f-5b93-412a-9be4-78b3f4f3bf52
+
+**Planning**
+
+Assigned worksite/date/task; employees see changes on sync; no sensitive details in notifications
+
+**Delivery tickets** [F1](implementation-plan.md#ticket-f1). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Change a published assignment while the phone is offline; reconnect and show the revised schedule.
+
+## FEAT-c8d62f85-f522-4a7f-9bee-233af0d11cc4
+
+**Photos**
+
+Client-side compression, optional original, private storage, retryable uploads and accessible previews
+
+**Delivery tickets** [F2](implementation-plan.md#ticket-f2). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Compress a synthetic photo, interrupt upload and retry; check orientation and reject a different tenant’s download.
+
+## FEAT-ba2caee6-682a-4eb8-bdcf-44d002fc1080
+
+**Work orders**
+
+Assigned task, status, notes and completion evidence; signatures deferred pending consent/legal design
+
+**Delivery tickets** [F1](implementation-plan.md#ticket-f1). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Complete an assigned order and verify a stale edit raises a conflict.
+
+## FEAT-fc47d50a-4bbc-4a39-9753-2585efcdd424
+
+**Export**
+
+Authorised tenant-scoped CSV with timezone, units, approvals and spreadsheet formula injection mitigation
+
+**Delivery tickets** [T3](implementation-plan.md#ticket-t3). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Export the same approved revision twice and reconcile durations and identifiers.
+
+## FEAT-2064e5c0-848e-4bf1-a204-5fd1e4dcb3cf
+
+**Statutory registration**
+
+Feature-gated per jurisdiction and site; actual user action; accepted response required for confirmed status; fallback and reconciliation
+
+**Delivery tickets** [BE1](implementation-plan.md#ticket-be1), [BE2](implementation-plan.md#ticket-be2), [BE3](implementation-plan.md#ticket-be3). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Simulate a timeout after dispatch; preserve the unknown outcome and reconcile before retrying. Verify each enabled provider independently.
+
+## FEAT-556c3a63-d7b7-4cb6-acec-ba7a24880a98
+
+**Accessibility**
+
+Dutch/French/English translation keys, large touch targets, keyboard support, labels, contrast and no colour-only state
+
+**Delivery tickets** [U1](implementation-plan.md#ticket-u1). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Complete Today in Dutch, French and English with long labels and a screen reader.
+
+## FEAT-c699fe16-c239-4698-a42b-1ff2d38a6305
+
+**Privacy**
+
+Admin-configured retention with legal constraints; authorised export/deletion and audit controls
+
+**Delivery tickets** [I1](implementation-plan.md#ticket-i1), [R1](implementation-plan.md#ticket-r1). [Specification](functional-specification.md).
+
+**Acceptance scenario** — Exercise authorised export and deletion with synthetic data and check logs for personal fields.
+
+## FEAT-1ca39d6d-7f67-49f7-ad6b-7fbc71de36e2
+
+**Employee and subcontractor records**
+
+Track workers and dated engagements, including subcontractors without a login.
+
+**Delivery tickets** [I2](implementation-plan.md#ticket-i2). [Specification](implementation-plan.md).
+
+**Acceptance scenario** — End an engagement and confirm historical approved time still resolves to the worker.
+
+## FEAT-f5d5a8fd-443b-47f9-bda8-937b95c474b4
+
+**Projects and worksite administration**
+
+Maintain projects, physical sites, assignments and archive status.
+
+**Delivery tickets** [I2](implementation-plan.md#ticket-i2). [Specification](implementation-plan.md).
+
+**Acceptance scenario** — Archive a worksite; retain it in approved exports and remove it from new active selections.
+
+## FEAT-39361737-c577-40ce-9f67-42472f59534a
+
+**Company branding**
+
+Apply company-specific name, logo, safe colours and language preference.
+
+**Delivery tickets** [U1](implementation-plan.md#ticket-u1). [Specification](implementation-plan.md).
+
+**Acceptance scenario** — Switch companies and verify the previous brand and private records disappear.
+
+## FEAT-7fd6f096-9772-4000-8e45-706615afd9be
+
+**Admin and supervisor dashboard**
+
+Show role-scoped attendance, exceptions and pending approvals with an as-of time.
+
+**Delivery tickets** [I1](implementation-plan.md#ticket-i1), [D1](implementation-plan.md#ticket-d1). [Specification](implementation-plan.md).
+
+**Acceptance scenario** — Compare dashboard counts to authorised fixture records and verify a supervisor cannot count another crew.
+
+## FEAT-7dcd139a-7ff5-4eef-9b77-67100766aada
+
+**Material consumption**
+
+Book quantities and units against a work order with auditable reversals.
+
+**Delivery tickets** [E1](implementation-plan.md#ticket-e1), [C5](crew-and-site-operations.md#ticket-c5). [Specification](implementation-plan.md).
+
+**Acceptance scenario** — Reverse a duplicate booking and reconcile the remaining quantity.
+
+## FEAT-5a594b16-e9cc-470b-9356-3538277c7440
+
+**Customer signature**
+
+Bind acceptance to a specific completed work-order revision.
+
+**Delivery tickets** [E1](implementation-plan.md#ticket-e1). [Specification](implementation-plan.md).
+
+**Acceptance scenario** — Amend a signed order and verify that the new revision needs fresh acceptance.
+
+## FEAT-3456b23d-a3c4-4bc9-8711-f2bdb2f19736
+
+**Payroll mappings and adjustments**
+
+Map approved hours and revisions to a versioned payroll format.
+
+**Delivery tickets** [E2](implementation-plan.md#ticket-e2), [T3](implementation-plan.md#ticket-t3). [Specification](implementation-plan.md).
+
+**Acceptance scenario** — Reconcile a synthetic reference file and export a traceable adjustment after correction.
+
+## FEAT-4b9733bf-2aa1-4760-907a-9b9440abc44a
+
+**Holiday and absence management**
+
+Request, approve or cancel leave, including partial days and scheduling conflicts.
+
+**Delivery tickets** [E2](implementation-plan.md#ticket-e2). [Specification](implementation-plan.md).
+
+**Acceptance scenario** — Approve a half-day absence and check the conflict while restricting access to the reason.
+
+## FEAT-72b73530-5561-4d66-97e6-f31f43329b3a
+
+**Vehicle and mileage registration**
+
+Record shared vehicles, trips, units and odometer corrections.
+
+**Delivery tickets** [E3](implementation-plan.md#ticket-e3). [Specification](implementation-plan.md).
+
+**Acceptance scenario** — Reassign a vehicle, flag overlapping trips and reconcile the mileage export.
+
+## FEAT-ee0660c1-6f8a-4622-a834-05f8a7276dad
+
+**AI-assisted company deployment**
+
+Guide an operator through release selection, cost review, staging verification and private handover.
+
+**Delivery tickets** [A2](implementation-plan.md#ticket-a2), [R1](implementation-plan.md#ticket-r1), [R2](implementation-plan.md#ticket-r2). [Specification](company-deployment.md).
+
+**Acceptance scenario** — Have an independent operator install a synthetic company and exercise restore using the release guide.
+
+## FEAT-ca87db18-3d81-446c-95cc-9cc8293099dd
+
+**Foreman crew entry**
+
+A foreman selects the crew present, records internal hours per person or a common interval, allocates time to site/task, and reviews exceptions before submitting. Employees see who recorded their time and can request correction.
+
+**Delivery tickets** [C1](crew-and-site-operations.md#ticket-c1). [Specification](crew-and-site-operations.md).
+
+**Acceptance scenario** — With six people selected offline, one leaves early and one already started on a phone. Sync twice. Preserve individual intervals, flag the overlap, show the recording actor and produce one approved total per person.
+
+## FEAT-c4095afa-aabe-4932-9dbf-73a98645069c
+
+**Shared clock and NFC/QR badges**
+
+Offer a shared site clock on a company tablet or foreman's device. Identify a worker using a revocable opaque NFC or QR badge. Where NFC is unavailable, support camera scanning or an authorised foreman's manual entry. Show a short confirmation and reset the screen between people.
+
+**Delivery tickets** [C2](crew-and-site-operations.md#ticket-c2). [Specification](crew-and-site-operations.md).
+
+**Acceptance scenario** — Use two badges consecutively with no personal phone. Test revoked, copied, unknown and foreign-tenant badges, lost connection and repeated taps. A badge identifies a record only; privileged operations require authenticated authorisation. Show no prior worker's hours on reset.
+
+## FEAT-51bce6a2-fc83-481a-90d7-6f62a3046b56
+
+**Site map and nearby-site suggestions**
+
+Offer a site map with current site addresses, planned crews and timestamps on last reported work status. Optional foreground location can suggest a nearby site on-device. A proximity suggestion or user-initiated geofence check can prefill a site.
+
+**Delivery tickets** [C3](crew-and-site-operations.md#ticket-c3). [Specification](crew-and-site-operations.md).
+
+**Acceptance scenario** — Test two nearby sites, denied permission, poor accuracy and no network. Manual selection and site-pending start work in each case. No continuous worker tracking. No automatic official filing on crossing a boundary.
+
+## FEAT-9db8eff2-49e6-4873-91ef-d0292ad04de9
+
+**Vehicle and site terminal adapters**
+
+Define an optional adapter for vehicle terminals and on-site time clocks. Map device, vehicle, worker and site references within one company. Preview unmatched device events and reconcile offline or repeated deliveries.
+
+**Delivery tickets** [C4](crew-and-site-operations.md#ticket-c4). [Specification](crew-and-site-operations.md).
+
+**Acceptance scenario** — Replay one synthetic terminal event twice. Record one internal event with provenance. Vehicle arrival alone cannot establish which individuals worked or submit their attendance. Qualify each official action independently under BE3.
+
+## FEAT-b480fa3a-12d4-471c-adfc-aedc731d42b2
+
+**Machine hours and stock movements**
+
+On a work order, enter labour by task, material quantities, machine ID and operating hours, trips and kilometres. Allow separate operator labour and machine time. Extend material consumption with receipts, transfers and stock adjustments.
+
+**Delivery tickets** [C5](crew-and-site-operations.md#ticket-c5). [Specification](crew-and-site-operations.md).
+
+**Acceptance scenario** — Reconcile two shifts sharing a machine; flag backwards meter readings. A transfer updates both stock locations exactly once. Correcting a signed order creates a revision. Include readable units and mobile customer sign-off.
+
+## FEAT-ec1a21d2-e8f5-477a-8103-f7394be90120
+
+**Multi-entity operations and alerts**
+
+A manager switches explicitly between authorised legal entities. Show planning, leave conflicts, outstanding approvals, registration remarks and alerts per entity. Support an authorised audit export and acknowledgement of an alert.
+
+**Delivery tickets** [C6](crew-and-site-operations.md#ticket-c6). [Specification](crew-and-site-operations.md).
+
+**Acceptance scenario** — A manager with two memberships sees the selected company's figures and permissions. Test scoped searches, downloads, notifications, logout and device switching. A notification exposes no sensitive payload on a locked screen.
+
+## FEAT-15b38bb9-efbc-466f-902e-b39053128e1a
+
+**Quotations and project budgets**
+
+Prepare itemised quotations with labour, materials, machine hours, quantities, units and tax codes. Version, send for review and freeze the accepted quotation as the project budget.
+
+**Delivery tickets** [B1](commercial-and-hosting-options.md#ticket-b1). [Specification](commercial-and-hosting-options.md).
+
+**Acceptance scenario** — An amendment preserves the accepted version. Role checks prevent workers from reading cost rates or margins. Recompute and test rounding from line to total.
+
+## FEAT-4f82a403-7774-4a27-9983-3d509255bdc9
+
+**Job costs and margins**
+
+Compare estimated and actual labour, material and machine costs by project, task and work order. Show variance, expected margin and last refresh. Use effective-dated cost rates and distinguish provisional hours from approvals.
+
+**Delivery tickets** [B2](commercial-and-hosting-options.md#ticket-b2). [Specification](commercial-and-hosting-options.md).
+
+**Acceptance scenario** — For a synthetic €1,000 accepted job with €600 approved costs, show €400 margin before tax. A later rate change leaves the historical result intact. Reconcile drill-down to approved entries.
+
+## FEAT-031f0dfa-0bde-4fac-851e-29c3658b0dd5
+
+**Progress billing and credits**
+
+Draft fixed-price, time-and-materials and progress invoices. Link a signed work-order revision, accepted quantities and previously billed amounts. Export a draft for accounting or enable a separately qualified invoicing adapter.
+
+**Delivery tickets** [B3](commercial-and-hosting-options.md#ticket-b3). [Specification](commercial-and-hosting-options.md).
+
+**Acceptance scenario** — Create two progress claims and a correcting credit. Bill each approved quantity once, keep approvals auditable and prevent duplicate invoice numbering on retry. Validate jurisdiction-specific tax and document requirements before release.
+
+## FEAT-c8f555cb-7a93-40e0-8fc4-f56fd703fe40
+
+**Peppol delivery and payments**
+
+Add optional Peppol delivery through a company-selected access-point provider and optional payment link or QR on a signed order or invoice. Separate invoice issuance, delivery, payment and reconciliation. Show integration fees before activation.
+
+**Delivery tickets** [B4](commercial-and-hosting-options.md#ticket-b4). [Specification](commercial-and-hosting-options.md).
+
+**Acceptance scenario** — Use provider sandboxes, synthetic parties and duplicate callbacks. A scanned payment QR never marks an invoice paid by itself. Test failed delivery, rejected document, partial payment and refund. No payment card data in Flie.
+
+## FEAT-73bd20e2-cce4-4cda-91ce-d9d00b224afc
+
+**Voice-assisted quotation drafts**
+
+Optional voice-assisted quotation drafts. The estimator dictates line items, edits quantities and rates and explicitly approves the draft. Keep full keyboard entry. Disclose audio processing and any paid provider before use.
+
+**Delivery tickets** [B5](commercial-and-hosting-options.md#ticket-b5). [Specification](commercial-and-hosting-options.md).
+
+**Acceptance scenario** — Test NL/FR/EN examples with ambiguous units. Mark uncertain quantities for review. Denied microphone permission leaves manual entry available. No automatic customer dispatch.
+
+## FEAT-f2774238-04bb-44c8-8f8f-312f148b2739
+
+**Measuring-instrument imports**
+
+Optional measuring-instrument import for service contractors. Map equipment readings and units to a work order, preserving source and capture time. Qualify vendor-specific adapters separately.
+
+**Delivery tickets** [B6](commercial-and-hosting-options.md#ticket-b6). [Specification](commercial-and-hosting-options.md).
+
+**Acceptance scenario** — Import a synthetic reading twice with one resulting record. Flag unsupported units and retain a manual-entry path.
+
+## FEAT-f92c8b57-b6bc-44b5-b745-a81a22b831cd
+
+**Portable hosting and data migration**
+
+Support company-operated installations, export and migration. For the portable host, supply a tested container installation and a documented manual Node.js installation. Export tenant data, attachments and hashes in documented formats.
+
+**Delivery tickets** [H1](commercial-and-hosting-options.md#ticket-h1). [Specification](commercial-and-hosting-options.md).
+
+**Acceptance scenario** — Restore onto a clean host, compare hashes and totals, run tenant-isolation tests and prove an interrupted import can resume safely.
+
+## FEAT-e4f278af-30ff-4f8f-9036-0e28967ee76e
+
+**Managed hosting and support**
+
+Specify an optional operator-managed offering with onboarding, upgrades, monitoring, recovery and support ownership. Publish a cost worksheet for support, storage, identity, hardware and external integrations.
+
+**Delivery tickets** [H2](commercial-and-hosting-options.md#ticket-h2). [Specification](commercial-and-hosting-options.md).
+
+**Acceptance scenario** — Another operator restores a synthetic company, applies an upgrade, hands over an export and documents response and recovery commitments. Pricing and service levels require an actual operator agreement.
