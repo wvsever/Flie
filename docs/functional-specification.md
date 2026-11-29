@@ -8,7 +8,7 @@ Employee: opens app, sees today's assigned site, starts or stops internal work, 
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
 | F01 | Organisation and members | Invitations and membership revocation; role changes enforced server-side; no data leaks across tenants |
-| F02 | Worksite selection | One assigned site today: show name, address and **Start work**. Multiple: choose an assigned site before starting. None: show an empty state and how to request an assignment. Optional QR contains an opaque site reference, requires an authorised assignment and explicit start, and provides no proof of presence |
+| F02 | Worksite selection | Always show **Start work**. Prefill the single planned site and allow changing it. With several sites, offer planned sites, manual search and **Use my location**. With no match or no assignment, allow immediate start with site pending. The worker or supervisor can link the site later with an audit trail. QR is optional. |
 | F03 | Internal time events | Start/stop/break; prevent inconsistent overlapping sessions or require audited correction; handle overnight and DST |
 | F04 | Timesheets | Daily and weekly totals derived from events; draft/submitted/approved/reopened; explicit corrections and approval trail |
 | F05 | Offline | Local queue with visible pending state; reconnect and foreground retry; idempotent replay and conflicts shown to user |
@@ -25,3 +25,9 @@ Home: today's site, prominent start/stop action, break action, registration stat
 
 ## Out of scope initially
 Continuous geolocation, facial recognition, employee surveillance, fully automated payroll calculations, native mobile app stores, invoicing, enterprise ERP, generic document editing and automated government attendance based solely on schedules.
+
+## Starting work at an unexpected site
+
+For an employee already signed into their company, capture the internal start time immediately even if the site is unknown, the schedule is stale or the phone is offline. A pending site is an explicit state. Linking it later preserves the original timestamp. Selecting a site grants no access to its private records. A site-pending entry never initiates an official attendance submission.
+
+When the employee taps **Use my location**, request one foreground position and rank company-visible sites on the device using cached worksite coordinates where available. The employee can override the suggestion. Handle denied permission, timeout and ambiguous matches with the same manual choices. Keep device coordinates out of storage, analytics and sync payloads.

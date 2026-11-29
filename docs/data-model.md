@@ -22,3 +22,5 @@ This is a design, not an executable migration. Add tenant-scoped keys/indexes an
 Government identifiers, if required, belong in a separately access-controlled integration mapping with explicit retention and encryption decisions. Do not add national identifiers to general employee records by default. Secret references are not actual secret values.
 
 Store UTC timestamps and the worksite's IANA timezone. Define effective local dates and duration calculations explicitly. Index tenant/worker/time and tenant/site/time; avoid unbounded scans. Maintain raw time events separately from corrections and derived totals. Use transaction/batch semantics verified for D1, uniqueness for replay protection and version checks for approvals. Avoid orphan R2 data with a reservation/finalize workflow and cleanup.
+
+For internal time events, allow a pending site with a nullable worksite reference. Link it later using a tenant-scoped, audited correction. Worksites can have optional coordinates for on-device suggestions. Device positions are transient.
