@@ -1,0 +1,10 @@
+# Contributing to Flie
+
+Contributions are welcome. Open an issue for a substantial feature or architecture change. Keep pull requests small, include tests and document any user-facing or migration changes.
+
+- Use synthetic data and generic examples only. No real employee, company, deployment or government credentials.
+- Follow CLAUDE.md and the architecture boundaries. Document significant decisions as ADRs.
+- Use Angular strict TypeScript, Rust formatting and Clippy. CI commands will be documented as scaffolding is implemented.
+- Test tenant boundaries, mobile usability and offline behaviour where relevant. Provide reproducible test results.
+- Ensure contributions and dependencies are compatible with Apache-2.0. Do not include proprietary assets or code without permission.
+- Report security issues privately as described in SECURITY.md.

@@ -1,0 +1,68 @@
+# Architecture
+
+Status: proposed baseline (2026-11-29). Implementation decisions must be validated through Phase 0.
+
+## Topology
+
+```mermaid
+flowchart TD
+    U[Employee PWA / Manager portal] --> A[Angular static assets]
+    U -->|Same-origin HTTPS API| W[Rust Wasm Worker]
+    U --> I[IndexedDB outbox / local drafts]
+    W --> D[(D1 SQLite)]
+    W --> R[(Private R2 bucket)]
+    W --> O[OIDC identity provider]
+    W --> G[Country integration adapters]
+    G --> S[Government services]
+```
+
+Prefer one Worker deployment with static assets and same-origin `/api/v1/*` routes. Keep the core domain crate independent of workers-rs. Make cloud bindings explicit. Local development uses Wrangler/Miniflare and local D1/R2 emulation; remote bindings disabled by default. Do not assume full server portability until a second adapter exists.
+
+## Proposed monorepo
+
+```text
+frontend/                  Angular PWA, employee and admin views
+backend/
+  crates/domain/           Pure Rust entities and rules
+  crates/application/      Use cases and repository ports
+  crates/worker/           HTTP routes, Cloudflare adapters
+  crates/integrations/     Country-specific integration adapters
+database/migrations/       Ordered SQLite migrations
+infrastructure/            Wrangler templates and deployment docs
+contracts/                 OpenAPI and shared API examples
+tests/e2e/                 Playwright
+assets/                    Brand assets
+docs/                      Specs and ADRs
+.github/workflows/         CI; explicit deployment approvals
+```
+
+## Tenant and identity model
+Default deployment supports one or multiple organisations. Private deployment per company remains possible. Users may belong to several organisations through memberships. Roles: employee, supervisor (assigned sites), company admin; separate operator role only when needed. Authenticate using a vetted OIDC provider; verify issuer, audience, expiry, nonce/state and membership as applicable. Prefer server-managed secure sessions with HttpOnly, Secure, SameSite cookies and CSRF protection for mutations. No browser-stored long-lived secrets. MFA for administrators where supported. No global admin access to business data by default.
+
+Every tenant-owned table carries tenant_id; use composite unique keys and tenant-aware foreign keys where appropriate. Scope every SELECT/UPDATE/DELETE by tenant, and enforce object authorization before upload/download. D1 does not provide automatic row-level security: test every data path. For higher assurance, offer separate deployment/database/bucket per company. Use prepared statements, indexed tenant queries and pagination.
+
+## API conventions
+`/api/v1` JSON, documented OpenAPI, camelCase, UTC ISO 8601 timestamps plus IANA timezone for display, opaque IDs. Use consistent problem responses, explicit status codes, validation and request IDs. Mutations have idempotency keys scoped to tenant, actor and operation; same key with different payload returns conflict. Never trust client-calculated totals or permissions. Optimistic versions detect concurrent edits. Workflows use immutable raw events and auditable corrections.
+
+## Offline model
+Cache application shell, not sensitive API responses in the service worker. IndexedDB holds bounded, account/tenant-scoped drafts and a durable outbox with client mutation UUIDs, capturedAt and sync state. Retry on app start, reconnect and explicit user action; background sync is optional and not guaranteed on iOS. Clear local data on sign-out/account switch, warning about unsynced drafts. Limit retention and storage, handle quota errors, and display pending/rejected/confirmed separately. Offline statutory attendance must never be represented as successful or queued for blind historical submission; direct users to official fallback when appropriate.
+
+## Data and files
+D1 stores business records and file metadata. R2 stores private binary objects only. Use randomized tenant-prefixed keys and server-authorized short-lived upload/download URLs or a streaming authenticated Worker route. Upload reservations expire; finalize only after object size/type/ownership checks; clean up abandoned uploads. See docs/photos.md. Backup and restore procedures must cover both D1 and R2, including consistency and deletion obligations.
+
+## Statutory attendance
+Internal timekeeping and official submissions are separate bounded contexts. Provide `AttendanceProvider` abstraction and capability discovery, mock by default. Persist official request references, acknowledgement/rejection, idempotency and reconciliation state. After an ambiguous external timeout, reconcile before retrying. See docs/belgium.md.
+
+## Cost and reliability
+Free tier is a target, not an SLA. Monitor Worker CPU, bundle size, requests, D1 scanned/written rows and R2 bytes/operations. Prefer efficient indexes, bounded requests, direct compressed uploads, caching static assets only, and no polling loops. Free quotas can reject requests; provide graceful failure and official statutory fallback. Benchmark signing/authentication within the Worker limits. EU D1/R2 jurisdiction does not ensure EU-only compute; assess transfer terms and alternative EU-hosted deployment before real personal data.
+
+## Portability
+Keep domain rules independent, SQL migrations SQLite-compatible where possible, and storage behind an object-store interface. Document exports in CSV/JSON and object manifest. Cloudflare is first deployment target, not a promise of zero vendor dependencies.
+
+## Official platform references
+- https://developers.cloudflare.com/workers/languages/rust/
+- https://developers.cloudflare.com/workers/platform/limits/
+- https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/
+- https://developers.cloudflare.com/workers/local-development/
+- https://developers.cloudflare.com/d1/platform/pricing/
+- https://developers.cloudflare.com/r2/pricing/
