@@ -6,7 +6,7 @@ Build a genuinely usable, free/open-source workforce management application for 
 ## Non-negotiable constraints
 - Keep the public project company-neutral. Never include real deployment names, customer data, employee identities, production URLs, secrets, certificates or credentials. Use invented fixtures and example.invalid domains.
 - Preserve Apache-2.0 licensing. Check dependencies for compatible terms. Never copy proprietary code.
-- Angular strict TypeScript frontend, TypeScript domain and Worker API; Cloudflare D1/R2 adapters. Use native browser APIs before adding Wasm or heavy dependencies to the frontend.
+- Write all application code in strict TypeScript, including the Angular frontend, domain logic and Worker API. Use Cloudflare D1/R2 adapters and prefer native browser APIs.
 - Use camelCase for TypeScript and JSON contracts, idiomatic snake_case for SQL; use explicit serialization mapping.
 - Strict tenant isolation; derive tenant access from authenticated membership, never from an untrusted request body. Server-side authorization for every resource and mutation.
 - Do not implement authentication cryptography yourself. Prefer standards-based OIDC and audited libraries. Decide the identity provider and validate quota/cost/security before production.

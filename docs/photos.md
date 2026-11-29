@@ -11,7 +11,7 @@ Use native image decode and Canvas/OffscreenCanvas as supported; move expensive 
 | High detail | 2560 px | 300–600 KB |
 | Original | Unchanged | Original size |
 
-Targets are not guarantees. Do not enforce tiny output at the expense of readable electrical labels or evidence. Preserve aspect ratio; no upscaling. Select WebP quality adaptively within a tested quality floor. AVIF/Wasm is an optional benchmark-driven enhancement, not required for MVP. Offer preview and high-detail/original mode. Never misrepresent a transformed photo as original evidence.
+Targets are not guarantees. Do not enforce tiny output at the expense of readable electrical labels or evidence. Preserve aspect ratio; no upscaling. Select WebP quality adaptively within a tested quality floor. Use native browser AVIF encoding only when supported and benchmarks justify it. Offer preview and high-detail/original mode. Never misrepresent a transformed photo as original evidence.
 
 ## Upload flow
 1. Local capture/selection and compression; store pending blob in bounded IndexedDB if offline.
