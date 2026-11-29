@@ -6,8 +6,8 @@ Build a genuinely usable, free/open-source workforce management application for 
 ## Non-negotiable constraints
 - Keep the public project company-neutral. Never include real deployment names, customer data, employee identities, production URLs, secrets, certificates or credentials. Use invented fixtures and example.invalid domains.
 - Preserve Apache-2.0 licensing. Check dependencies for compatible terms. Never copy proprietary code.
-- Angular strict TypeScript frontend, Rust core and workers-rs API; Cloudflare D1/R2 adapters. Use native browser APIs before adding Wasm or heavy dependencies to the frontend.
-- Use camelCase for TypeScript and JSON contracts, idiomatic snake_case for Rust and SQL; use explicit serialization mapping.
+- Angular strict TypeScript frontend, TypeScript domain and Worker API; Cloudflare D1/R2 adapters. Use native browser APIs before adding Wasm or heavy dependencies to the frontend.
+- Use camelCase for TypeScript and JSON contracts, idiomatic snake_case for SQL; use explicit serialization mapping.
 - Strict tenant isolation; derive tenant access from authenticated membership, never from an untrusted request body. Server-side authorization for every resource and mutation.
 - Do not implement authentication cryptography yourself. Prefer standards-based OIDC and audited libraries. Decide the identity provider and validate quota/cost/security before production.
 - Never claim government registration success unless positively confirmed by the authoritative service. No guessed statutory payloads, no fake attendance, no silent backdating.
@@ -25,4 +25,4 @@ Build a genuinely usable, free/open-source workforce management application for 
 Unit tests for domain rules and state transitions; API integration tests for membership, RBAC, tenant boundaries, idempotency and errors; browser tests for mobile layout, offline reconnection, upload permissions and accessibility. Test cross-tenant resource identifiers and replayed mutations explicitly. Government adapters require mock tests plus separate simulation acceptance evidence.
 
 ## First task
-Start with A1 in docs/implementation-plan.md and Phase 0 in ROADMAP.md, not the full product. Scaffold the monorepo and local development, establish CI and build a synthetic demo. Prototype Worker Rust size/CPU, static assets, D1 and R2. Record actual measurements and blockers. Do not deploy or use production credentials.
+Start with A1 in docs/implementation-plan.md and Phase 0 in ROADMAP.md, not the full product. Scaffold the monorepo and local development, establish CI and build a synthetic demo. Prototype Worker bundle size and CPU, static assets, D1 and R2. Record actual measurements and blockers. Do not deploy or use production credentials.

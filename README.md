@@ -24,7 +24,7 @@ Make everyday work administration effortless for field workers and small busines
 
 ## Architecture
 
-Angular PWA, Rust/WebAssembly API, Cloudflare Workers Static Assets, D1 (SQLite), R2 object storage and IndexedDB. Provider-specific code is isolated behind adapters. Small deployments target the free tier; quotas, compliance requirements and production availability can require paid infrastructure.
+Angular PWA, TypeScript Worker API, Cloudflare Workers Static Assets, D1 (SQLite), R2 object storage and IndexedDB. Provider-specific code is isolated behind adapters. Small deployments target the free tier; quotas, compliance requirements and production availability can require paid infrastructure.
 
 ## Getting started
 

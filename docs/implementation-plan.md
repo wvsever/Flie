@@ -18,7 +18,7 @@ Ship an internal field pilot first. Its demonstration starts with a worker scann
 | Concurrent phones and long-disconnected devices can duplicate work | Persist client event UUID as a durable unique business key. Atomically record event and receipt. Reject reused keys with changed content. Use entity versions for edits, bounded delta cursors and deletion tombstones. | Kill app before receipt, resend weeks later, reconnect two tabs, edit on two devices, upgrade pending IndexedDB schema. Duplicate returns original outcome. Conflicting events reach supervisor review. |
 | White-label and translations lack acceptance tests | Begin with tenant name, approved raster logo, safe colour tokens and language preference. Keep shared shell neutral. Add tenant-specific install identity only after testing browser manifest and cache scope. | Switch tenants while offline, verify no previous brand or private records appear. Complete primary flow in NL/FR/EN on narrow screens, with keyboard and screen reader. |
 | Media reservation and upload can race | Issue short-lived staging keys, verify actual bytes and validated snapshot, publish immutable final object. Attachments become visible only after authorisation and finalization. Reap abandoned reservations by age. | Repeated finalize, post-validation overwrite attempt, wrong MIME, quota exhaustion, EXIF removal, deletion and cross-tenant thumbnail access. |
-| Self-hosting and zero cost are unproven | Deliver Cloudflare runtime first. Keep Rust domain/application independent of worker bindings. Use SQLite-compatible migrations, S3-like object-store port and export manifest. | Round-trip synthetic tenant metadata + objects into clean storage. Claim alternate hosting only after native adapter passes same contract tests. |
+| Self-hosting and zero cost are unproven | Deliver Cloudflare runtime first. Keep TypeScript domain/application independent of worker bindings. Use SQLite-compatible migrations, S3-like object-store port and export manifest. | Round-trip synthetic tenant metadata + objects into clean storage. Claim alternate hosting only after native adapter passes same contract tests. |
 
 ## Belgian integration decision record
 
@@ -38,7 +38,7 @@ Persist intent before network dispatch. Track prepared, dispatching, received, r
 
 | Resource | Published free allowance | Qualification method |
 |---|---|---|
-| Static Assets / Workers | Asset requests free; dynamic Workers 100,000 requests/day, 10 ms CPU per request | Route only API traffic through Rust. Report CPU distribution and observed maximum for session, sync, export, signature and photo-validation paths on representative hardware/runtime. Collect real edge measurements in authorised staging. |
+| Static Assets / Workers | Asset requests free; dynamic Workers 100,000 requests/day, 10 ms CPU per request | Route only API traffic through the Worker. Report CPU distribution and observed maximum for session, sync, export, signature and photo-validation paths on representative hardware/runtime. Collect real edge measurements in authorised staging. |
 | D1 | 5M rows read/day, 100k rows written/day, 500 MB/database, 5 GB/account and 10 databases | Seed a full year; capture query plans and D1 rows read/written including indexes, audit receipts, retries and dashboard reads. Test quota rejection and account-wide contention. |
 | R2 Standard | 10 GB-month, 1M Class A and 10M Class B operations/month | Include derivatives, staging, orphan cleanup, backups and all tenants. Set tenant byte reservations and alerts. Reject new uploads gracefully before exceeding the operator's chosen budget. |
 
@@ -51,7 +51,7 @@ Each row is a reviewable outcome. Split implementation by PR when one row spans 
 | ID / priority | Depends on | Agent deliverable and acceptance |
 |---|---|---|
 | A0 / P0 | — | Import reviewed baseline and reconcile README and roadmap. Preserve LICENSE. Add source/provenance inventory, synthetic-fixture convention and CI prohibition on real credentials. Check links and asset metadata. |
-| A1 / P0 | A0 | Pin Angular, Node, Rust, wasm target, workers-rs and Wrangler. Add frontend, pure domain crate, application crate, Worker, migrations, contracts and local scripts. Clean checkout builds PWA and Wasm; local health, D1 migration and private R2 put/get pass; unknown API route returns JSON 404. Ship executable Rust and Angular unit suites with documented non-interactive commands. Cover known and unknown route classification in Rust and healthy and unavailable API states in the Angular component using a test double. Both suites must pass from a clean checkout without cloud credentials. |
+| A1 / P0 | A0 | Pin Angular, Node and Wrangler. Add frontend, domain and application modules, Worker, migrations, contracts and local scripts. Clean checkout builds PWA and Worker; local health, D1 migration and private R2 put/get pass; unknown API route returns JSON 404. Ship executable Worker and Angular unit suites with documented non-interactive commands. Cover known and unknown route classification in the Worker and healthy and unavailable API states in the Angular component using a test double. Both suites must pass from a clean checkout without cloud credentials. |
 | A2 / P0 | A1 | Implement GitHub Actions PR checks, immutable action references, minimum permissions, lockfile builds, licence and secret checks. Run both unit suites on every pull request and fail the check if either suite fails or discovers zero tests. Fork workflow consumes zero secrets. Staging and production deployments are separate protected jobs. Document migration compatibility and rollback. |
 | BE1 / P0 | A0 | Complete Belgian evidence matrix above. Use synthetic keys for local transport/signing probe. Report feasibility for each adapter separately, open questions, access prerequisites and recheck date. |
 | A3 / P0 | A1 | Run local cost workload and capture bundle, call counts and storage growth. Price identity choices with admin MFA, invite, recovery and tenant removal. Generate staged benchmark procedure, keep edge CPU unverified until measured. |
@@ -70,7 +70,7 @@ Each row is a reviewable outcome. Split implementation by PR when one row spans 
 | E2 / P2 | I2, F1, T3 | Holiday and absence requests with partial-day/timezone support, approval, cancellation and schedule conflict. Restrict reasons. Add versioned payroll mappings; reconcile exported totals to approved hours and adjustments using a synthetic reference file. |
 | E3 / P2 | I2, T3 | Vehicle assignment and mileage with unit, dates, start/end readings, overlapping trip checks, odometer correction with reason and tenant-scoped export. Test shared vehicle reassignment. |
 | R1 / pilot gate | I1–I2, U1, T1–T3, F1–F2, D1, A3 | Run recovery, accessibility, capacity and privacy gates below. Produce operator runbook, deployment evidence and release notes listing enabled features and known limitations. BE3 gates statutory features separately. |
-| R2 / portability | R1 | Prove an alternate native Rust host with SQLite and private S3-compatible storage using identical domain/HTTP conformance tests. Document import, object integrity verification and measured operating requirements. |
+| R2 / portability | R1 | Prove an alternate Node.js host with SQLite and private S3-compatible storage using identical domain/HTTP conformance tests. Document import, object integrity verification and measured operating requirements. |
 
 ## Pilot release evidence
 
@@ -89,7 +89,7 @@ Give each agent the ticket ID, dependency commits, allowed paths, synthetic scen
 
 **Next engineering task**
 
-> Implement A1 after A0 merges. Read CLAUDE.md and the approved architecture. Scaffold the Angular PWA and Rust workspace with local Wrangler D1/R2 bindings, pin versions and document exact commands. Demonstrate a synthetic health request, migration and private object round trip in a clean checkout. Verify an unknown API path cannot return the SPA shell. Implement and run both A1 unit suites. Report commands, test counts, actual results and bundle measurements. Leave provider traffic disabled.
+> Implement A1 after A0 merges. Read CLAUDE.md and the approved architecture. Scaffold the Angular PWA and TypeScript Worker with local Wrangler D1/R2 bindings, pin versions and document exact commands. Demonstrate a synthetic health request, migration and private object round trip in a clean checkout. Verify an unknown API path cannot return the SPA shell. Implement and run both A1 unit suites. Report commands, test counts, actual results and bundle measurements. Leave provider traffic disabled.
 
 ## Source register
 
@@ -104,3 +104,7 @@ Reviewed 29 November 2026. Recheck at the indicated deployment or regulatory gat
 - Workers and assets: https://developers.cloudflare.com/workers/platform/limits/ and https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/
 - D1: https://developers.cloudflare.com/d1/platform/pricing/ and https://developers.cloudflare.com/d1/platform/limits/
 - R2: https://developers.cloudflare.com/r2/pricing/
+
+## Field usability pilot
+
+Ask five first-time users to select or scan a site, start work offline, stop and identify whether their hours have synced. Target four of five completing the flow without coaching. Record time, wrong taps and unclear labels using synthetic records. Resolve repeated failures before expanding the pilot.

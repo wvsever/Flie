@@ -4,7 +4,7 @@ All phases are planned. Do not mark a feature done without test evidence. Delive
 
 | Phase | Scope | Exit criteria |
 |---|---|---|
-| 0 — Foundation | Repo, Angular/Rust scaffold, local Wrangler, D1/R2 smoke tests, CI, demo branding | Reproducible local build; tests pass; record bundle/CPU measurements and free-tier feasibility; no remote resources required |
+| 0 — Foundation | Repo, Angular and TypeScript Worker scaffold, local Wrangler, D1/R2 smoke tests, CI, demo branding | Reproducible local build; tests pass; record bundle/CPU measurements and free-tier feasibility; no remote resources required |
 | 1 — Identity and worksites | OIDC/session decision, organisations, membership/RBAC, employees, worksites, assignments | Tenant isolation tests pass; employee sees only assigned data; admins manage own tenant |
 | 2 — Internal timekeeping | Start/stop, breaks, corrections, weekly timesheets, approval, CSV, QR entry, offline drafts | Duplicate/replayed requests safe; DST and overnight cases pass; pending state visible; no government submissions |
 | 3 — Site documentation | Planning, work orders, photos, upload retry and private viewing | Mobile capture and offline retry tested; cross-tenant file access denied; details readable |

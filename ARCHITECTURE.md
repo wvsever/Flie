@@ -7,7 +7,7 @@ Status: proposed baseline (2026-11-29). Implementation decisions must be validat
 ```mermaid
 flowchart TD
     U[Employee PWA / Manager portal] --> A[Angular static assets]
-    U -->|Same-origin HTTPS API| W[Rust Wasm Worker]
+    U -->|Same-origin HTTPS API| W[TypeScript Worker]
     U --> I[IndexedDB outbox / local drafts]
     W --> D[(D1 SQLite)]
     W --> R[(Private R2 bucket)]
@@ -16,17 +16,17 @@ flowchart TD
     G --> S[Government services]
 ```
 
-Prefer one Worker deployment with static assets and same-origin `/api/v1/*` routes. Keep the core domain crate independent of workers-rs. Make cloud bindings explicit. Local development uses Wrangler/Miniflare and local D1/R2 emulation; remote bindings disabled by default. Do not assume full server portability until a second adapter exists.
+Prefer one Worker deployment with static assets and same-origin `/api/v1/*` routes. Keep the domain module independent of Cloudflare bindings. Make cloud bindings explicit. Local development uses Wrangler/Miniflare and local D1/R2 emulation; remote bindings disabled by default. Do not assume full server portability until a second adapter exists.
 
 ## Proposed monorepo
 
 ```text
 frontend/                  Angular PWA, employee and admin views
 backend/
-  crates/domain/           Pure Rust entities and rules
-  crates/application/      Use cases and repository ports
-  crates/worker/           HTTP routes, Cloudflare adapters
-  crates/integrations/     Country-specific integration adapters
+  src/domain/           TypeScript entities and rules
+  src/application/      Use cases and repository ports
+  src/worker/           HTTP routes, Cloudflare adapters
+  src/integrations/     Country-specific integration adapters
 database/migrations/       Ordered SQLite migrations
 infrastructure/            Wrangler templates and deployment docs
 contracts/                 OpenAPI and shared API examples
@@ -60,7 +60,7 @@ Free tier is a target, not an SLA. Monitor Worker CPU, bundle size, requests, D1
 Keep domain rules independent, SQL migrations SQLite-compatible where possible, and storage behind an object-store interface. Document exports in CSV/JSON and object manifest. Cloudflare is first deployment target, not a promise of zero vendor dependencies.
 
 ## Official platform references
-- https://developers.cloudflare.com/workers/languages/rust/
+- https://developers.cloudflare.com/workers/languages/typescript/
 - https://developers.cloudflare.com/workers/platform/limits/
 - https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/
 - https://developers.cloudflare.com/workers/local-development/
