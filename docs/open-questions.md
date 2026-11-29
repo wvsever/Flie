@@ -11,6 +11,6 @@
 | [Q-168d1eee-c3fe-4fb7-b61e-937ed725be24](open-questions-details.md#q-168d1eee-c3fe-4fb7-b61e-937ed725be24) | Worker sign-in without company email |
 | [Q-c620047a-9565-4598-bd30-3c62db8b7715](open-questions-details.md#q-c620047a-9565-4598-bd30-3c62db8b7715) | Default tenancy model (closed) |
 | [Q-6fe46e79-9c9f-4dcb-86a3-ba13e4512df6](open-questions-details.md#q-6fe46e79-9c9f-4dcb-86a3-ba13e4512df6) | Logo provenance and size |
-| [Q-aa539a33-b63a-44f1-b236-c10c0d8795dd](open-questions-details.md#q-aa539a33-b63a-44f1-b236-c10c0d8795dd) | Belgian position at the 2027 transition |
+| [Q-aa539a33-b63a-44f1-b236-c10c0d8795dd](open-questions-details.md#q-aa539a33-b63a-44f1-b236-c10c0d8795dd) | Belgian position at the 2027 transition (closed) |
 | [Q-0401460b-cd36-4afa-9269-8e8ea33674de](open-questions-details.md#q-0401460b-cd36-4afa-9269-8e8ea33674de) | Charge exposure of the €0 profile |
 | [Q-58284772-1c24-441d-8336-c26728adadce](open-questions-details.md#q-58284772-1c24-441d-8336-c26728adadce) | Provisional limits chosen during implementation |

@@ -40,3 +40,4 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-f2774238-04bb-44c8-8f8f-312f148b2739](feature-details.md#feat-f2774238-04bb-44c8-8f8f-312f148b2739) | Measuring-instrument imports |
 | [FEAT-f92c8b57-b6bc-44b5-b745-a81a22b831cd](feature-details.md#feat-f92c8b57-b6bc-44b5-b745-a81a22b831cd) | Portable hosting and data migration |
 | [FEAT-e4f278af-30ff-4f8f-9036-0e28967ee76e](feature-details.md#feat-e4f278af-30ff-4f8f-9036-0e28967ee76e) | Managed hosting and support (declined) |
+| [FEAT-8891c659-00b6-4f0c-bb8a-22f974575b93](feature-details.md#feat-8891c659-00b6-4f0c-bb8a-22f974575b93) | Official CIaO link per worksite |

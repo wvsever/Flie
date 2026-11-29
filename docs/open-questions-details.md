@@ -120,6 +120,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Progress** — 29 November 2026: proposed answer in [belgium.md](belgium.md#position). Until an adapter passes BE3, Flie records internal hours only. A site can carry the official CIaO link, shown as **Register official attendance** on Today. The owner still needs to agree the link feature and the wording for the README and the app.
 
+**Answer** — Closed 29 November 2026 by [D-bc8847cb-6945-48fe-90cf-5231e77fe3f3](decisions-details.md#d-bc8847cb-6945-48fe-90cf-5231e77fe3f3). Until an adapter passes BE3, Flie records internal hours only and offers the official CIaO link per worksite. The README states this. BE2 delivers the link and the wording in the app.
+
 ## Q-0401460b-cd36-4afa-9269-8e8ea33674de
 
 **Charge exposure of the €0 profile**
