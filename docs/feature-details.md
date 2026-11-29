@@ -24,7 +24,7 @@ Always show **Start work**. Prefill the single planned site and allow changing i
 
 **Acceptance scenario** — Start offline with no assigned site or phone permissions, then link the site without changing the recorded start.
 
-**Status** — Partly implemented. Today always shows **Start work**: one planned site is prefilled, and with none or several the worker chooses or starts with the site pending. A pending site can be linked later without changing the recorded start (I2, T1). Starting offline needs T2. **Use my location** and QR are not implemented yet.
+**Status** — Partly implemented. Today always shows **Start work**: one planned site is prefilled, and with none or several the worker chooses or starts with the site pending. A pending site can be linked later without changing the recorded start (I2, T1). Starting offline works through the T2 outbox. **Use my location** ranks open sites on the device from one foreground position request and preselects the nearest; the position is neither stored nor sent. An administrator can print a site code that opens Today with that site preselected for confirmation; an unknown code leaves **Start work** available (T1). Manual search in long site lists is not implemented yet.
 
 ## FEAT-e549d2ed-2df7-48ba-b2d0-d454eff03398
 

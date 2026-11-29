@@ -169,12 +169,16 @@ describe('a worker sees their own day and company site labels only', () => {
     expect(day.assignments[0]?.worksite.address).toBe('12 Harbour Lane, 9999 Exampletown');
   });
 
-  it('lists labels of open sites without addresses, excluding archived ones', async () => {
+  it('lists labels and coordinates of open sites without addresses, excluding archived ones', async () => {
     const labels = await json<{ sites: Record<string, unknown>[] }>(
       await call('/api/v1/site-labels', { cookie: await signIn(DEMO.employee) }),
     );
     expect(labels.sites.map((site) => site['id']).sort()).toEqual([SITE.harbour, SITE.yard].sort());
-    expect(labels.sites.every((site) => Object.keys(site).sort().join() === 'id,label')).toBe(true);
+    expect(
+      labels.sites.every(
+        (site) => Object.keys(site).sort().join() === 'id,label,latitude,longitude',
+      ),
+    ).toBe(true);
   });
 
   it('cannot read site records or other crews', async () => {

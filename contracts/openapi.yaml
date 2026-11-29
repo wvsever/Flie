@@ -620,31 +620,26 @@ paths:
   /site-labels:
     get:
       operationId: listSiteLabels
-      summary: Labels of all sites open for work, for manual selection. No addresses or crews.
+      summary: Labels and coordinates of all sites open for work, for manual selection and on-device distance ranking. No addresses or crews.
       responses:
         '200':
           description: OK
           content:
             application/json:
               schema:
-                {
-                  type: object,
-                  required: [sites],
-                  properties:
-                    {
-                      sites:
-                        {
-                          type: array,
-                          items:
-                            {
-                              type: object,
-                              required: [id, label],
-                              properties:
-                                { id: { type: string, format: uuid }, label: { type: string } },
-                            },
-                        },
-                    },
-                }
+                type: object
+                required: [sites]
+                properties:
+                  sites:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, label, latitude, longitude]
+                      properties:
+                        id: { type: string, format: uuid }
+                        label: { type: string }
+                        latitude: { type: [number, 'null'] }
+                        longitude: { type: [number, 'null'] }
   /me/time:
     get:
       operationId: getMyTime

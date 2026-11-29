@@ -20,11 +20,12 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { EndDate } from '../shared/end-date';
+import { SiteQr } from '../shared/site-qr';
 import { localToday } from '../shared/today';
 
 @Component({
   selector: 'flie-site-detail',
-  imports: [RouterLink, EndDate],
+  imports: [RouterLink, EndDate, SiteQr],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -129,6 +130,10 @@ import { localToday } from '../shared/today';
               </button>
             </form>
           </section>
+        }
+
+        @if (admin() && site.state === 'active') {
+          <flie-site-qr [siteId]="site.id" [siteLabel]="site.label" />
         }
       }
     </div>

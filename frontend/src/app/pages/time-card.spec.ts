@@ -59,7 +59,11 @@ describe('TimeCard', () => {
   let root: HTMLElement;
   let device: MemoryDeviceStore;
 
-  async function render(myDay: MyDay, time: MyTime | 'no-worker' = OFF): Promise<void> {
+  async function render(
+    myDay: MyDay,
+    time: MyTime | 'no-worker' = OFF,
+    scannedSiteId: string | null = null,
+  ): Promise<void> {
     device = new MemoryDeviceStore(true);
     TestBed.configureTestingModule({
       imports: [TimeCard],
@@ -73,6 +77,7 @@ describe('TimeCard', () => {
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(TimeCard);
     fixture.componentRef.setInput('day', myDay);
+    fixture.componentRef.setInput('scannedSiteId', scannedSiteId);
     fixture.detectChanges();
     await settle(fixture);
     const request = http.expectOne('/api/v1/me/time');
@@ -102,6 +107,127 @@ describe('TimeCard', () => {
 
   afterEach(() => {
     fixture.destroy();
+    Reflect.deleteProperty(navigator, 'geolocation');
+  });
+
+  type Outcome = { coords: { latitude: number; longitude: number } } | { code: 1 | 2 | 3 };
+  /** A one-shot geolocation stub; records each request so tests can see it was asked once. */
+  function stubLocation(outcome: Outcome): { calls: PositionOptions[] } {
+    const calls: PositionOptions[] = [];
+    Object.defineProperty(navigator, 'geolocation', {
+      configurable: true,
+      value: {
+        getCurrentPosition(
+          success: (position: { coords: { latitude: number; longitude: number } }) => void,
+          failure: (error: { code: number; PERMISSION_DENIED: 1 }) => void,
+          options: PositionOptions,
+        ) {
+          calls.push(options);
+          if ('coords' in outcome) success(outcome);
+          else failure({ code: outcome.code, PERMISSION_DENIED: 1 });
+        },
+      },
+    });
+    return { calls };
+  }
+
+  const LABELS = {
+    sites: [
+      { id: 'far', label: 'Canal depot', latitude: 51.3, longitude: 4.4 },
+      { id: 'none', label: 'No pin yet', latitude: null, longitude: null },
+      { id: 'near-b', label: 'Bridge works', latitude: 50.851, longitude: 4.351 },
+      { id: 'near-a', label: 'Abbey road', latitude: 50.851, longitude: 4.351 },
+    ],
+  };
+
+  async function openChooserWithLabels(): Promise<void> {
+    button('Change site').click();
+    await settle(fixture);
+    http.expectOne('/api/v1/site-labels').flush(LABELS);
+    await settle(fixture);
+  }
+
+  function otherSiteOrder(): string[] {
+    return [...root.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
+      .map((input) => input.value)
+      .filter((value) => value !== '');
+  }
+
+  it('ranks sites by distance after one location request, keeping ties in list order and unpinned sites last', async () => {
+    const { calls } = stubLocation({ coords: { latitude: 50.85, longitude: 4.35 } });
+    await render(day());
+    await openChooserWithLabels();
+    expect(otherSiteOrder()).toEqual(['far', 'none', 'near-b', 'near-a']);
+    button('Use my location').click();
+    await settle(fixture);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.timeout).toBeGreaterThan(0);
+    expect(otherSiteOrder()).toEqual(['near-b', 'near-a', 'far', 'none']);
+    expect(root.textContent).toContain('Nearest site: Bridge works');
+    expect(root.textContent).toMatch(/\d+ m/);
+    const checked = root.querySelector<HTMLInputElement>('input[type="radio"]:checked');
+    expect(checked?.value).toBe('near-b');
+    // Nothing is sent: the position stays on the device and no event is recorded.
+    http.expectNone(() => true);
+  });
+
+  it.each([
+    [1, 'Location is off for Flie'],
+    [3, 'could not be found'],
+    [2, 'could not be found'],
+  ] as const)('explains error code %s and keeps the list usable', async (code, text) => {
+    stubLocation({ code });
+    await render(day());
+    await openChooserWithLabels();
+    button('Use my location').click();
+    await settle(fixture);
+    expect(root.textContent).toContain(text);
+    expect(otherSiteOrder()).toEqual(['far', 'none', 'near-b', 'near-a']);
+    expect(button('Use my location').disabled).toBe(false);
+  });
+
+  it('suggests a far site from inaccurate coordinates without choosing for the worker beyond a preselection', async () => {
+    stubLocation({ coords: { latitude: 0, longitude: 0 } });
+    await render(day());
+    await openChooserWithLabels();
+    button('Use my location').click();
+    await settle(fixture);
+    expect(root.textContent).toMatch(/\d+(\.\d)? km/);
+    // The preselection is only a default; nothing starts until the worker confirms and taps Start work.
+    http.expectNone('/api/v1/me/time-events');
+  });
+
+  it('hides the location button when the browser has no geolocation', async () => {
+    await render(day());
+    await openChooserWithLabels();
+    expect(() => button('Use my location')).toThrow();
+  });
+
+  it('preselects a scanned site but records nothing until Start work', async () => {
+    await render(day(), OFF, 'near-a');
+    http.expectOne('/api/v1/site-labels').flush(LABELS);
+    await settle(fixture);
+    expect(root.querySelector('.time-site')?.textContent).toContain('at Abbey road');
+    expect(root.textContent).toContain('Tap Start work to confirm');
+    http.expectNone('/api/v1/me/time-events');
+    button('Start work').click();
+    await settle(fixture);
+    const body = http.expectOne('/api/v1/me/time-events').request.body as { worksiteId: string };
+    expect(body.worksiteId).toBe('near-a');
+  });
+
+  it('reports an unknown code and leaves Start work available with the site pending', async () => {
+    await render(day(), OFF, '00000000-0000-4000-8000-000000000000');
+    http.expectOne('/api/v1/site-labels').flush(LABELS);
+    await settle(fixture);
+    expect(root.querySelector('[role="alert"]')?.textContent ?? root.textContent).toContain(
+      'does not match an open site',
+    );
+    expect(root.querySelector('.time-site')?.textContent).toContain('Site not chosen yet');
+    button('Start work').click();
+    await settle(fixture);
+    const body = http.expectOne('/api/v1/me/time-events').request.body as { worksiteId: unknown };
+    expect(body.worksiteId).toBeNull();
   });
 
   it('prefills the single planned site and starts work with one tap', async () => {

@@ -14,6 +14,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Outbox } from '../offline/outbox';
+import { formatDistance, rankByDistance } from '../shared/geo';
 import { mondayOf } from '../shared/today';
 
 const EVENTS_PATH = '/me/time-events';
@@ -39,6 +40,14 @@ interface Overlay {
 @Component({
   selector: 'flie-time-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .locate {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+  `,
   template: `
     <section class="card card-accent time-card" aria-labelledby="time-heading">
       <h2 id="time-heading">{{ i18n.t('time.title') }}</h2>
@@ -110,6 +119,21 @@ interface Overlay {
       @if (chooser(); as purpose) {
         <fieldset class="chooser">
           <legend>{{ i18n.t('time.chooserTitle') }}</legend>
+          @if (canLocate) {
+            <p class="locate">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                [disabled]="locating()"
+                (click)="useLocation()"
+              >
+                {{ locating() ? i18n.t('time.locating') : i18n.t('time.useLocation') }}
+              </button>
+              @if (locationNote(); as note) {
+                <span class="small" role="status">{{ note }}</span>
+              }
+            </p>
+          }
           @if (plannedSites().length > 0) {
             <p class="chooser-group">{{ i18n.t('time.plannedSites') }}</p>
             @for (site of plannedSites(); track site.id) {
@@ -122,6 +146,9 @@ interface Overlay {
                   (change)="pick.set(site.id)"
                 />
                 {{ site.label }}
+                @if (distanceText(site.id); as distance) {
+                  <span class="muted small">{{ distance }}</span>
+                }
               </label>
             }
           }
@@ -137,6 +164,9 @@ interface Overlay {
                   (change)="pick.set(site.id)"
                 />
                 {{ site.label }}
+                @if (distanceText(site.id); as distance) {
+                  <span class="muted small">{{ distance }}</span>
+                }
               </label>
             }
           }
@@ -238,6 +268,13 @@ export class TimeCard implements OnInit, OnDestroy {
 
   /** Today's planned assignments, from GET /me/day (or its cached copy). */
   readonly day = input<MyDay | null>(null);
+  /** A site id from a scanned site QR code (/?site=…); preselects it for explicit confirmation. */
+  readonly scannedSiteId = input<string | null>(null);
+  protected readonly canLocate = typeof navigator !== 'undefined' && 'geolocation' in navigator;
+  protected readonly locating = signal(false);
+  protected readonly locationNote = signal<string | null>(null);
+  /** Distances from the last position request; the position itself is never kept. */
+  private readonly distances = signal<ReadonlyMap<string, number>>(new Map());
 
   protected readonly time = signal<MyTime | null>(null);
   protected readonly syncing = signal(false);
@@ -304,11 +341,22 @@ export class TimeCard implements OnInit, OnDestroy {
   protected readonly state = computed(() => this.overlay().state);
   protected readonly plannedSites = computed<SiteLabel[]>(
     () =>
-      this.day()?.assignments.map((a) => ({ id: a.worksite.id, label: a.worksite.label })) ?? [],
+      this.day()?.assignments.map((a) => ({
+        id: a.worksite.id,
+        label: a.worksite.label,
+        latitude: a.worksite.latitude ?? null,
+        longitude: a.worksite.longitude ?? null,
+      })) ?? [],
   );
   protected readonly otherSites = computed(() => {
     const planned = new Set(this.plannedSites().map((site) => site.id));
-    return this.labels().filter((site) => !planned.has(site.id));
+    const others = this.labels().filter((site) => !planned.has(site.id));
+    const distances = this.distances();
+    if (distances.size === 0) return others;
+    // Nearest first after a location request; sites without coordinates keep their order at the end.
+    return [...others].sort(
+      (a, b) => (distances.get(a.id) ?? Infinity) - (distances.get(b.id) ?? Infinity),
+    );
   });
   /** One planned site is the default; with none or several the worker chooses, or starts with the site pending. */
   protected readonly chosenSite = computed<SiteLabel | null>(() => {
@@ -345,6 +393,71 @@ export class TimeCard implements OnInit, OnDestroy {
     const cached = await this.cache.get<MyTime>('time');
     if (cached !== undefined && this.time() === null) this.time.set(cached);
     await this.syncNow();
+    await this.applyScannedSite();
+  }
+
+  /** A scanned code only preselects a site; nothing is recorded until the worker taps Start work. */
+  private async applyScannedSite(): Promise<void> {
+    const scanned = this.scannedSiteId();
+    if (scanned === null) return;
+    await this.loadLabels();
+    const site = [...this.plannedSites(), ...this.labels()].find(
+      (candidate) => candidate.id === scanned,
+    );
+    if (site === undefined) {
+      this.notice.set({ text: this.i18n.t('time.scanUnknown'), error: true });
+      return;
+    }
+    this.chosenId.set(site.id);
+    this.notice.set({ text: this.i18n.t('time.scanned', { site: site.label }), error: false });
+  }
+
+  private async loadLabels(): Promise<void> {
+    if (this.labels().length > 0) return;
+    try {
+      const sites = (await this.api.get<{ sites: SiteLabel[] }>('/site-labels')).sites;
+      this.labels.set(sites);
+      await this.cache.put('site-labels', sites);
+    } catch {
+      // Offline: use the last list this device saw, plus planned sites and "choose later".
+      this.labels.set((await this.cache.get<SiteLabel[]>('site-labels')) ?? []);
+    }
+  }
+
+  /**
+   * One foreground position request, only when the worker asks. Sites are
+   * ranked on the device; the position is neither stored nor sent anywhere.
+   */
+  protected useLocation(): void {
+    this.locating.set(true);
+    this.locationNote.set(null);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const here = { latitude: position.coords.latitude, longitude: position.coords.longitude };
+        const ranked = rankByDistance([...this.plannedSites(), ...this.labels()], here);
+        this.distances.set(new Map(ranked.map((entry) => [entry.site.id, entry.meters])));
+        const nearest = ranked[0];
+        if (nearest === undefined) {
+          this.locationNote.set(this.i18n.t('time.locationNoSites'));
+        } else {
+          this.pick.set(nearest.site.id);
+          this.locationNote.set(this.i18n.t('time.locationNearest', { site: nearest.site.label }));
+        }
+        this.locating.set(false);
+      },
+      (error) => {
+        const key =
+          error.code === error.PERMISSION_DENIED ? 'time.locationDenied' : 'time.locationFailed';
+        this.locationNote.set(this.i18n.t(key));
+        this.locating.set(false);
+      },
+      { enableHighAccuracy: false, timeout: 15_000, maximumAge: 300_000 },
+    );
+  }
+
+  protected distanceText(siteId: string): string | null {
+    const meters = this.distances().get(siteId);
+    return meters === undefined ? null : formatDistance(meters, this.i18n.locale());
   }
 
   /** Sends waiting actions (start-up, reconnect, a new tap or the button), then refreshes. */
@@ -381,16 +494,7 @@ export class TimeCard implements OnInit, OnDestroy {
   protected async openChooser(purpose: 'start' | 'link'): Promise<void> {
     this.pick.set(purpose === 'start' ? (this.chosenSite()?.id ?? '') : '');
     this.chooser.set(purpose);
-    if (this.labels().length === 0) {
-      try {
-        const sites = (await this.api.get<{ sites: SiteLabel[] }>('/site-labels')).sites;
-        this.labels.set(sites);
-        await this.cache.put('site-labels', sites);
-      } catch {
-        // Offline: use the last list this device saw, plus planned sites and "choose later".
-        this.labels.set((await this.cache.get<SiteLabel[]>('site-labels')) ?? []);
-      }
-    }
+    await this.loadLabels();
   }
 
   protected async confirmChooser(purpose: 'start' | 'link'): Promise<void> {

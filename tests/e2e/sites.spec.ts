@@ -89,3 +89,24 @@ test('an administrator adds a subcontractor worker without a login', async ({ pa
   await expect(row).toContainText('No login');
   await expectNoAxeViolations(page);
 });
+
+test('an administrator gets a printable site code that opens Today with the site preselected', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/sites/${YARD}`);
+  const code = page.getByRole('region', { name: 'Site code' });
+  await expect(
+    code.getByRole('img', { name: /Harbour Lane yard \(demo\) selected/ }),
+  ).toBeVisible();
+  await expect(code).toContainText(`/?site=${YARD}`);
+  await expect(code.getByRole('button', { name: 'Print code' })).toBeVisible();
+  await expectNoAxeViolations(page);
+});
+
+test('a supervisor does not see site codes', async ({ page }) => {
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto('/sites/8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01');
+  await expect(page.getByRole('region', { name: 'Crew' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Site code' })).toHaveCount(0);
+});

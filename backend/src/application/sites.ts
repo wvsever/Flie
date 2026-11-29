@@ -667,7 +667,9 @@ export async function myDay(deps: SiteDeps, actor: Actor | null): Promise<Result
 export async function siteLabels(
   deps: SiteDeps,
   actor: Actor | null,
-): Promise<Result<{ id: string; label: string }[]>> {
+): Promise<
+  Result<{ id: string; label: string; latitude: number | null; longitude: number | null }[]>
+> {
   const allowed = authorize(actor, 'assignments:read-own');
   if (!allowed.ok) return allowed;
   const [sites, projects] = await Promise.all([
@@ -680,6 +682,12 @@ export async function siteLabels(
       .filter((site) =>
         isSelectable(site, site.projectId === null ? null : (byId.get(site.projectId) ?? null)),
       )
-      .map((site) => ({ id: site.id, label: site.label })),
+      // Coordinates let the phone rank sites by distance itself; the worker's position never leaves the device.
+      .map((site) => ({
+        id: site.id,
+        label: site.label,
+        latitude: site.latitude,
+        longitude: site.longitude,
+      })),
   );
 }

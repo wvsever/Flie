@@ -6,7 +6,7 @@ import {
   signal,
   type OnInit,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { MyDay } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
@@ -52,7 +52,7 @@ import { Session } from '../session/session.service';
         </section>
       }
 
-      <flie-time-card [day]="day()" />
+      <flie-time-card [day]="day()" [scannedSiteId]="scannedSiteId" />
 
       @if (session.isAdmin()) {
         <section class="card" aria-labelledby="admin-heading">
@@ -75,7 +75,14 @@ export class Today implements OnInit {
   private readonly cache = inject(AccountCache);
   protected readonly day = signal<MyDay | null>(null);
 
+  /** Site id from a scanned QR code; read once, then removed from the address bar. */
+  protected readonly scannedSiteId: string | null =
+    inject(ActivatedRoute).snapshot.queryParamMap.get('site');
+  private readonly router = inject(Router);
+
   ngOnInit(): void {
+    if (this.scannedSiteId !== null)
+      void this.router.navigate([], { queryParams: {}, replaceUrl: true });
     void this.loadDay();
   }
 

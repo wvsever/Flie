@@ -64,3 +64,40 @@ test('an administrator without a worker record is told so instead of seeing Star
   await expect(card(page)).toContainText('not linked to a worker record');
   await expect(card(page).getByRole('button', { name: 'Start work' })).toHaveCount(0);
 });
+
+test('Use my location ranks open sites on the device and only preselects the nearest', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 51.051, longitude: 3.721 });
+  const sent: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/api/')) sent.push(`${request.url()} ${request.postData() ?? ''}`);
+  });
+  await signInAs(page, /Robin Worker/);
+  await card(page).getByRole('button', { name: 'Change site' }).click();
+  await card(page).getByRole('button', { name: 'Use my location' }).click();
+  await expect(card(page)).toContainText('Nearest site: Harbour Lane 12 (demo)');
+  await expect(card(page).getByLabel(/Harbour Lane 12 \(demo\)/)).toBeChecked();
+  await expect(card(page)).toContainText(/\d+ m/);
+  await expectNoAxeViolations(page);
+  // The position never leaves the device, and nothing is recorded until Start work.
+  expect(sent.filter((line) => line.includes('51.05') || line.includes('time-events'))).toEqual([]);
+});
+
+test('a scanned site code preselects the site, and an unknown code leaves Start work available', async ({
+  page,
+}) => {
+  await signInAs(page, /Robin Worker/);
+  await page.goto('/?site=8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02');
+  await expect(card(page)).toContainText('at Harbour Lane yard (demo)');
+  await expect(card(page)).toContainText('Tap Start work to confirm');
+  await expect(page).toHaveURL(/\/$/);
+  await expect(card(page).getByRole('status').first()).toContainText('You are not working.');
+
+  // The archived depot is not an open site.
+  await page.goto('/?site=8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b03');
+  await expect(card(page)).toContainText('does not match an open site');
+  await expect(card(page).getByRole('button', { name: 'Start work' })).toBeEnabled();
+});

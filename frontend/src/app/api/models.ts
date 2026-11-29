@@ -111,7 +111,8 @@ export interface MyDay {
   readonly assignments: readonly {
     readonly assignmentId: string;
     readonly siteRole: SiteRole;
-    readonly worksite: Pick<Worksite, 'id' | 'label' | 'address' | 'timezone'>;
+    readonly worksite: Pick<Worksite, 'id' | 'label' | 'address' | 'timezone'> &
+      Partial<Pick<Worksite, 'latitude' | 'longitude'>>;
   }[];
 }
 
@@ -144,6 +145,8 @@ export interface MyTime {
 export interface SiteLabel {
   readonly id: string;
   readonly label: string;
+  readonly latitude?: number | null;
+  readonly longitude?: number | null;
 }
 
 export type TimesheetState = 'draft' | 'submitted' | 'approved';

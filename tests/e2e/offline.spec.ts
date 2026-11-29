@@ -64,7 +64,8 @@ test.describe('without the service worker', () => {
     // The request reaches the server, but the answer never reaches the phone.
     await page.route('**/api/v1/me/time-events', async (route) => {
       await route.fetch();
-      await route.abort('connectionreset');
+      // If the page already gave up on the request, Playwright reports it as handled; either way no answer arrives.
+      await route.abort('connectionreset').catch(() => undefined);
     });
     await card(page).getByRole('button', { name: 'Start work' }).click();
     await expect(card(page)).toContainText('1 action(s) recorded on this device');

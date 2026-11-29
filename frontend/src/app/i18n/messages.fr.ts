@@ -108,6 +108,22 @@ export const fr: Messages = {
   'time.changeSite': 'Changer de chantier',
   'time.chooseSite': 'Choisir le chantier',
   'time.chooserTitle': 'Où travaillez-vous ?',
+  'time.useLocation': 'Utiliser ma position',
+  'time.locating': 'Recherche de votre position…',
+  'time.locationNearest': 'Chantier le plus proche : {site}. Vérifiez avant de commencer.',
+  'time.locationNoSites': 'Aucun de ces chantiers n’a encore de position.',
+  'time.locationDenied':
+    'La localisation est désactivée pour Flie. Choisissez votre chantier dans la liste.',
+  'time.locationFailed': 'Votre position est introuvable. Choisissez votre chantier dans la liste.',
+  'time.scanned':
+    'Chantier {site} sélectionné par le code. Touchez « Commencer le travail » pour confirmer.',
+  'time.scanUnknown':
+    'Ce code ne correspond à aucun chantier ouvert. Choisissez votre chantier en commençant.',
+  'sites.qrTitle': 'Code du chantier',
+  'sites.qrHint':
+    'Imprimez ce code et affichez-le sur le chantier. Le scanner ne fait que choisir le chantier ; il faut toujours toucher « Commencer le travail ».',
+  'sites.qrPrint': 'Imprimer le code',
+  'sites.qrAlt': 'Code QR qui ouvre Flie avec {site} sélectionné',
   'time.plannedSites': "Prévus pour vous aujourd'hui",
   'time.otherSites': 'Autres chantiers',
   'time.pendingOption': 'Pas encore connu, choisir plus tard',
