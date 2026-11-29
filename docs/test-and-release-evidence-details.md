@@ -110,7 +110,18 @@ GitHub Actions CI run 6 on `main` at merge commit `36a7303cfcd1b0ad4a355a68341dc
 | Outbox unit tests | Stored before sending; stops on network failure and resends the identical body; a refused action becomes rejected while later ones continue; an expired session keeps actions; actions survive a restart and other accounts' actions stay hidden |
 | Regressions found while testing | Same-millisecond actions re-ordered after a failure; a success hiding an earlier rejection; a brief fallback to the stale state after confirmation. All fixed, with tests |
 
-**Not yet evidenced** — A browser test of refused storage. Physical iOS and Android devices. Location suggestions and QR (T1 remainder). Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**Results: T3 first slice, 29 November 2026** — Commit `daec634c60885a95fc4c8b03457892572f77e363`. `npm run check`: pass, with 280 backend tests (35 of them for T3), 57 Angular tests, 44 Playwright tests and 14 of 14 smoke checks.
+
+| Check | Actual result |
+|---|---|
+| Supervisor week view | Shows the supervised site's crew. An overnight shift counts on its start day (8:30 Monday, 8:00 Tuesday, 16:30 total); time at an unsupervised site is hidden and marks the week incomplete |
+| Approval rules | Approved at the reviewed revision; refused when already approved, at a stale revision after new events, with an open session, with a pending site, or for one's own time; a supervisor gets 403 for an incomplete week and 404 for a worker they cannot see |
+| Export | Administrators only (supervisor 403). Exact CSV line verified. Identical after new events and after archiving the site and project and ending the engagement. A name starting with `=` is exported with a leading apostrophe |
+| Reopen | Needs a reason (422 without); removes the week from the export; the reason is in the audit trail |
+| Mutation check | Removing the incomplete-scope rule makes tests fail |
+| Browser (Chromium, mobile and desktop) | A worker hands in the week; an administrator approves it, downloads a CSV containing it, reopens it with a reason and the CSV no longer contains it; a supervisor sees their crew without the download. axe finds no violations |
+
+**Not yet evidenced** — Corrections by supervisors (T3 remainder). A browser test of refused storage. Physical iOS and Android devices. Location suggestions and QR (T1 remainder). Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
 
