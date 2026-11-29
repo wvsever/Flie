@@ -51,8 +51,8 @@ Each row is a reviewable outcome. Split implementation by PR when one row spans 
 | ID / priority | Depends on | Agent deliverable and acceptance |
 |---|---|---|
 | A0 / P0 | — | Import reviewed baseline and reconcile README and roadmap. Preserve LICENSE. Add source/provenance inventory, synthetic-fixture convention and CI prohibition on real credentials. Check links and asset metadata. |
-| A1 / P0 | A0 | Pin Angular, Node, Rust, wasm target, workers-rs and Wrangler. Add frontend, pure domain crate, application crate, Worker, migrations, contracts and local scripts. Clean checkout builds PWA and Wasm; local health, D1 migration and private R2 put/get pass; unknown API route returns JSON 404. |
-| A2 / P0 | A1 | Implement GitHub Actions PR checks, immutable action references, minimum permissions, lockfile builds, licence and secret checks. Fork workflow consumes zero secrets. Staging and production deployments are separate protected jobs. Document migration compatibility and rollback. |
+| A1 / P0 | A0 | Pin Angular, Node, Rust, wasm target, workers-rs and Wrangler. Add frontend, pure domain crate, application crate, Worker, migrations, contracts and local scripts. Clean checkout builds PWA and Wasm; local health, D1 migration and private R2 put/get pass; unknown API route returns JSON 404. Ship executable Rust and Angular unit suites with documented non-interactive commands. Cover known and unknown route classification in Rust and healthy and unavailable API states in the Angular component using a test double. Both suites must pass from a clean checkout without cloud credentials. |
+| A2 / P0 | A1 | Implement GitHub Actions PR checks, immutable action references, minimum permissions, lockfile builds, licence and secret checks. Run both unit suites on every pull request and fail the check if either suite fails or discovers zero tests. Fork workflow consumes zero secrets. Staging and production deployments are separate protected jobs. Document migration compatibility and rollback. |
 | BE1 / P0 | A0 | Complete Belgian evidence matrix above. Use synthetic keys for local transport/signing probe. Report feasibility for each adapter separately, open questions, access prerequisites and recheck date. |
 | A3 / P0 | A1 | Run local cost workload and capture bundle, call counts and storage growth. Price identity choices with admin MFA, invite, recovery and tenant removal. Generate staged benchmark procedure, keep edge CPU unverified until measured. |
 | I1 / P1 | A1, A2 | Implement sessions, organisation selection, invites, revocation, manager/employee authorisation and logout. Add matrix for employee, site supervisor, admin and dual-tenant identity. Pass negative tests at API and storage layers. |
@@ -89,7 +89,7 @@ Give each agent the ticket ID, dependency commits, allowed paths, synthetic scen
 
 **Next engineering task**
 
-> Implement A1 after A0 merges. Read CLAUDE.md and the approved architecture. Scaffold the Angular PWA and Rust workspace with local Wrangler D1/R2 bindings, pin versions and document exact commands. Demonstrate a synthetic health request, migration and private object round trip in a clean checkout. Verify an unknown API path cannot return the SPA shell. Include bundle measurements and actual test output. Leave provider traffic disabled.
+> Implement A1 after A0 merges. Read CLAUDE.md and the approved architecture. Scaffold the Angular PWA and Rust workspace with local Wrangler D1/R2 bindings, pin versions and document exact commands. Demonstrate a synthetic health request, migration and private object round trip in a clean checkout. Verify an unknown API path cannot return the SPA shell. Implement and run both A1 unit suites. Report commands, test counts, actual results and bundle measurements. Leave provider traffic disabled.
 
 ## Source register
 
