@@ -7,12 +7,29 @@ export const ROLES = ['employee', 'supervisor', 'admin'] as const;
 export type Role = (typeof ROLES)[number];
 
 export type Permission =
-  'session:read' | 'company:update' | 'members:list' | 'members:manage' | 'invitations:manage';
+  | 'session:read'
+  | 'company:update'
+  | 'members:list'
+  | 'members:manage'
+  | 'invitations:manage'
+  | 'sites:manage'
+  | 'sites:read-supervised'
+  | 'workers:manage'
+  | 'assignments:read-own';
 
 const GRANTS: Readonly<Record<Role, readonly Permission[]>> = {
-  employee: ['session:read'],
-  supervisor: ['session:read'],
-  admin: ['session:read', 'company:update', 'members:list', 'members:manage', 'invitations:manage'],
+  employee: ['session:read', 'assignments:read-own'],
+  supervisor: ['session:read', 'assignments:read-own', 'sites:read-supervised'],
+  admin: [
+    'session:read',
+    'assignments:read-own',
+    'company:update',
+    'members:list',
+    'members:manage',
+    'invitations:manage',
+    'sites:manage',
+    'workers:manage',
+  ],
 };
 
 export function isRole(value: unknown): value is Role {

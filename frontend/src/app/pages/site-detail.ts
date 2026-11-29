@@ -1,0 +1,229 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api, ApiError } from '../api/api';
+import {
+  SITE_ROLES,
+  type Assignment,
+  type SiteRole,
+  type Worker,
+  type Worksite,
+} from '../api/models';
+import { CompanyProfile } from '../company/company.service';
+import { I18n } from '../i18n/i18n.service';
+import { Session } from '../session/session.service';
+import { EndDate } from '../shared/end-date';
+import { localToday } from '../shared/today';
+
+@Component({
+  selector: 'flie-site-detail',
+  imports: [RouterLink, EndDate],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="page">
+      <a class="back-link" routerLink="/sites">← {{ i18n.t('sites.back') }}</a>
+      @if (error(); as error) {
+        <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+      @if (site(); as site) {
+        <header class="page-header">
+          <h1>{{ site.label }}</h1>
+          <p class="muted">{{ site.address || '—' }}</p>
+          @if (site.state === 'archived') {
+            <p>
+              <span class="badge" data-status="archived">{{ i18n.recordState('archived') }}</span>
+            </p>
+          }
+        </header>
+
+        <section class="card" aria-labelledby="crew-heading">
+          <h2 id="crew-heading">{{ i18n.t('sites.crew') }}</h2>
+          @if (assignments().length === 0) {
+            <p class="muted">{{ i18n.t('sites.noCrew') }}</p>
+          }
+          <ul class="rows">
+            @for (assignment of assignments(); track assignment.id) {
+              <li class="row" [class.row-inactive]="isEnded(assignment)">
+                <div class="row-main">
+                  <span class="row-title">{{ assignment.workerName }}</span>
+                  <span class="row-meta">
+                    <span class="badge">{{ i18n.siteRole(assignment.siteRole) }}</span>
+                    · {{ period(assignment) }}
+                  </span>
+                </div>
+                @if (admin() && !isEnded(assignment)) {
+                  <div class="row-actions">
+                    <flie-end-date
+                      [label]="i18n.t('sites.endAssignment', { name: assignment.workerName })"
+                      [buttonText]="i18n.t('sites.endShort')"
+                      [min]="assignment.startsOn"
+                      [defaultDate]="today()"
+                      [disabled]="busy()"
+                      (endConfirmed)="endAssignment(assignment, $event)"
+                    />
+                  </div>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+
+        @if (admin() && site.state === 'active') {
+          <section class="card" aria-labelledby="assign-heading">
+            <h2 id="assign-heading">{{ i18n.t('sites.assign') }}</h2>
+            <form class="form" (submit)="assign($event)">
+              <div class="field">
+                <label class="field-label" for="assign-worker">{{ i18n.t('sites.worker') }}</label>
+                <select
+                  id="assign-worker"
+                  required
+                  (change)="workerId.set($any($event.target).value)"
+                >
+                  <option value="" [selected]="workerId() === ''" disabled>—</option>
+                  @for (worker of activeWorkers(); track worker.id) {
+                    <option [value]="worker.id" [selected]="worker.id === workerId()">
+                      {{ worker.displayName }}
+                    </option>
+                  }
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label class="field-label" for="assign-role">{{
+                    i18n.t('sites.siteRole')
+                  }}</label>
+                  <select id="assign-role" (change)="siteRole.set($any($event.target).value)">
+                    @for (role of siteRoles; track role) {
+                      <option [value]="role" [selected]="role === siteRole()">
+                        {{ i18n.siteRole(role) }}
+                      </option>
+                    }
+                  </select>
+                </div>
+                <div class="field grow">
+                  <label class="field-label" for="assign-start">{{
+                    i18n.t('sites.startsOn')
+                  }}</label>
+                  <input
+                    id="assign-start"
+                    type="date"
+                    required
+                    [value]="startsOn()"
+                    (input)="startsOn.set($any($event.target).value)"
+                  />
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="busy() || workerId() === '' || startsOn() === ''"
+              >
+                {{ i18n.t('common.add') }}
+              </button>
+            </form>
+          </section>
+        }
+      }
+    </div>
+  `,
+})
+export class SiteDetail implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly session = inject(Session);
+  private readonly company = inject(CompanyProfile);
+
+  /** Bound from the route parameter. */
+  readonly id = input.required<string>();
+
+  protected readonly admin = computed(() => this.session.isAdmin());
+  protected readonly site = signal<Worksite | null>(null);
+  protected readonly assignments = signal<Assignment[]>([]);
+  protected readonly workers = signal<Worker[]>([]);
+  protected readonly activeWorkers = computed(() =>
+    this.workers().filter((worker) => worker.active),
+  );
+  protected readonly busy = signal(false);
+  protected readonly error = signal<string | null>(null);
+  protected readonly siteRoles = SITE_ROLES;
+  protected readonly workerId = signal('');
+  protected readonly siteRole = signal<SiteRole>('crew');
+  protected readonly startsOn = signal('');
+  protected readonly today = computed(() => localToday(this.company.timeZone()));
+
+  ngOnInit(): void {
+    this.startsOn.set(this.today());
+    void this.run(() => this.load());
+  }
+
+  private async load(): Promise<void> {
+    const [site, crew, workers] = await Promise.all([
+      this.api.get<Worksite>(`/worksites/${this.id()}`),
+      this.api.get<{ assignments: Assignment[] }>(`/worksites/${this.id()}/assignments`),
+      this.admin()
+        ? this.api.get<{ workers: Worker[] }>('/workers')
+        : Promise.resolve({ workers: [] }),
+    ]);
+    this.site.set(site);
+    this.assignments.set(crew.assignments);
+    this.workers.set(workers.workers);
+  }
+
+  protected isEnded(assignment: Assignment): boolean {
+    return assignment.endsOn !== null && assignment.endsOn < this.today();
+  }
+
+  protected period(assignment: Assignment): string {
+    const from = this.i18n.formatLocalDate(assignment.startsOn);
+    return assignment.endsOn === null
+      ? this.i18n.t('common.from', { date: from })
+      : this.i18n.t('common.fromTo', { from, to: this.i18n.formatLocalDate(assignment.endsOn) });
+  }
+
+  protected async assign(event: Event): Promise<void> {
+    event.preventDefault();
+    await this.run(async () => {
+      await this.api.send('POST', `/worksites/${this.id()}/assignments`, {
+        workerId: this.workerId(),
+        siteRole: this.siteRole(),
+        startsOn: this.startsOn(),
+      });
+      this.workerId.set('');
+      await this.load();
+    });
+  }
+
+  protected async endAssignment(assignment: Assignment, endsOn: string): Promise<void> {
+    await this.run(async () => {
+      await this.api.send('POST', `/assignments/${assignment.id}/end`, {
+        endsOn,
+        version: assignment.version,
+      });
+      await this.load();
+    });
+  }
+
+  private async run(action: () => Promise<void>): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await action();
+    } catch (error: unknown) {
+      const notFound = error instanceof ApiError && error.status === 404;
+      this.error.set(
+        notFound
+          ? this.i18n.t('notFound.title')
+          : this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+      );
+    } finally {
+      this.busy.set(false);
+    }
+  }
+}

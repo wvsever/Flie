@@ -1,6 +1,6 @@
 # Architecture
 
-Status: proposed baseline (2026-11-29). Implementation decisions must be validated through Phase 0. The repository implements the layout below. Toolchain choices are in [ADR 0003](docs/adr/0003-scaffold-toolchain.md); sign-in and sessions are in [ADR 0004](docs/adr/0004-provider-neutral-sign-in.md). Edge CPU and quota behaviour remain unmeasured (A3).
+Status: proposed baseline (2026-11-29). Implementation decisions must be validated through Phase 0. The repository implements the layout below. Toolchain choices are in [ADR 0003](docs/adr/0003-scaffold-toolchain.md); sign-in and sessions are in [ADR 0004](docs/adr/0004-provider-neutral-sign-in.md); worksite access and effective dates are in [ADR 0005](docs/adr/0005-worksite-access-and-effective-dates.md). Edge CPU and quota behaviour remain unmeasured (A3).
 
 ## Topology
 

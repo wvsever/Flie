@@ -21,7 +21,7 @@ npm run check                   # format, lint, type checks, both unit suites, b
 | `npm run lint` / `npm run format:check` | ESLint (strict type-checked and Angular template accessibility rules) and Prettier. |
 | `npm run build` | Production Angular PWA to `frontend/dist/frontend/browser`, then a Worker dry-run bundle to `backend/dist`. Nothing is uploaded. |
 | `npm run smoke` | Starts `wrangler dev --local` in a throwaway directory and checks health before and after migration, JSON 404s for unknown API paths, SPA fallback, security headers, manifest and icons, and a private R2 put/get/delete. Needs `npm run build` first. |
-| `npm run dev` | Builds the frontend, applies local D1 migrations and serves the app and API on http://localhost:8787. Run `npm run db:seed:local` once for the demo company and members, then use a demo account on the sign-in page. |
+| `npm run dev` | Builds the frontend, applies local D1 migrations and serves the app and API on http://localhost:8787. Run `npm run db:seed:local` once for the synthetic demo company, members, workers (one without a login, from a subcontractor), projects, sites and assignments, then use a demo account on the sign-in page. |
 | `npm run e2e` | Playwright browser tests (mobile and desktop Chromium) against a fresh local database. Needs `npm run build -w frontend`. |
 | `npm run dev:web` | Angular dev server on http://localhost:4200 with `/api` proxied to `npm run dev -w backend`. |
 | `npm run db:migrate:local` / `npm run db:seed:local` | Apply migrations from `database/migrations` and the synthetic seed to the local D1 database in `backend/.wrangler/`. |

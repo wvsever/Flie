@@ -103,3 +103,13 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 **Decision and reason** — Sign in through standards OIDC (code flow with PKCE) using an audited library, so the provider can be chosen after the A3 cost comparison. Flie keeps membership, roles and invitations; sessions are HttpOnly cookies whose hashes are stored in D1. A local development sign-in, limited to a configuration flag and loopback hosts, makes the app usable without a provider. Alternatives considered were committing to one hosted provider now, which would pre-empt the open question, and a self-built password login, which the project rules exclude.
 
 **Owning detail** — [ADR 0004](adr/0004-provider-neutral-sign-in.md)
+
+## D-42a8fef2-14e6-4182-bbe6-178d8460bc87
+
+**Worksite access by dated assignment**
+
+**Status** — Accepted for I2, 29 November 2026
+
+**Decision and reason** — Supervisors see a worksite only while they have an effective supervisor assignment there, and that requires an engagement covering the same day. Workers see their own assignments and site labels only. Out-of-scope site identifiers answer 404. Records end or are archived rather than deleted, so history keeps resolving. Alternatives considered were a static supervisor-to-site table, which would not follow dated changes, and project-wide supervisor access, which would show more crews than needed.
+
+**Owning detail** — [ADR 0005](adr/0005-worksite-access-and-effective-dates.md)

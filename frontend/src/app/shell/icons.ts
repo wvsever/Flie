@@ -1,6 +1,9 @@
 /** Inline SVG paths (24×24, stroke) so icons work offline and need no font. */
 export const ICONS = {
   today: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  sites:
+    'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  workers: 'M4 14h16M6 14a6 6 0 0 1 12 0M12 8V5M9 21h6M8 14v3a4 4 0 0 0 8 0v-3',
   people:
     'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8',
   settings:

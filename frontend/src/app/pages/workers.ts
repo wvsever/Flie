@@ -1,0 +1,289 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { Api, ApiError } from '../api/api';
+import type { Employer, Engagement, Member, Worker } from '../api/models';
+import { CompanyProfile } from '../company/company.service';
+import { I18n } from '../i18n/i18n.service';
+import { EndDate } from '../shared/end-date';
+import { localToday } from '../shared/today';
+
+@Component({
+  selector: 'flie-workers',
+  imports: [EndDate],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="page">
+      <header class="page-header">
+        <h1>{{ i18n.t('workers.title') }}</h1>
+        <p class="muted">{{ i18n.t('workers.hint') }}</p>
+      </header>
+
+      @if (error(); as error) {
+        <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+
+      <section class="card" aria-labelledby="new-worker-heading">
+        <h2 id="new-worker-heading">{{ i18n.t('workers.newWorker') }}</h2>
+        <form class="form" (submit)="createWorker($event)">
+          <div class="field">
+            <label class="field-label" for="worker-name">{{ i18n.t('workers.name') }}</label>
+            <input
+              id="worker-name"
+              required
+              maxlength="120"
+              autocomplete="off"
+              [value]="name()"
+              (input)="name.set($any($event.target).value)"
+            />
+          </div>
+          <div class="form-row">
+            <div class="field grow">
+              <label class="field-label" for="worker-employer">{{
+                i18n.t('workers.employer')
+              }}</label>
+              <select id="worker-employer" (change)="employerId.set($any($event.target).value)">
+                @for (employer of activeEmployers(); track employer.id) {
+                  <option [value]="employer.id" [selected]="employer.id === employerId()">
+                    {{ employer.displayName }}
+                  </option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="worker-start">{{ i18n.t('workers.startsOn') }}</label>
+              <input
+                id="worker-start"
+                type="date"
+                required
+                [value]="startsOn()"
+                (input)="startsOn.set($any($event.target).value)"
+              />
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="worker-login">{{ i18n.t('workers.login') }}</label>
+            <select id="worker-login" (change)="userId.set($any($event.target).value)">
+              <option value="" [selected]="userId() === ''">{{ i18n.t('workers.noLogin') }}</option>
+              @for (member of unlinkedMembers(); track member.id) {
+                <option [value]="member.id" [selected]="member.id === userId()">
+                  {{ member.displayName }}
+                </option>
+              }
+            </select>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="busy() || name().trim() === '' || employerId() === ''"
+          >
+            {{ i18n.t('common.add') }}
+          </button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="workers-heading">
+        <h2 id="workers-heading">{{ i18n.t('workers.list') }}</h2>
+        <ul class="rows">
+          @for (worker of workers(); track worker.id) {
+            <li class="row" [class.row-inactive]="!worker.active">
+              <div class="row-main">
+                <span class="row-title">{{ worker.displayName }}</span>
+                <span class="row-meta">
+                  {{ engagementText(worker) }} ·
+                  <span class="badge">{{
+                    worker.userId === null ? i18n.t('workers.noLogin') : i18n.t('workers.hasLogin')
+                  }}</span>
+                  @if (!worker.active) {
+                    ·
+                    <span class="badge" data-status="deactivated">{{
+                      i18n.t('workers.inactive')
+                    }}</span>
+                  }
+                </span>
+              </div>
+              <div class="row-actions">
+                @if (openEngagement(worker); as engagement) {
+                  <flie-end-date
+                    [label]="i18n.t('workers.endEngagement') + ': ' + worker.displayName"
+                    [buttonText]="i18n.t('workers.endEngagement')"
+                    [min]="engagement.startsOn"
+                    [defaultDate]="today()"
+                    [disabled]="busy()"
+                    (endConfirmed)="endEngagement(engagement, $event)"
+                  />
+                }
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [disabled]="busy()"
+                  (click)="setActive(worker, !worker.active)"
+                >
+                  {{ worker.active ? i18n.t('workers.deactivate') : i18n.t('workers.reactivate') }}
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="employers-heading">
+        <h2 id="employers-heading">{{ i18n.t('workers.employers') }}</h2>
+        <form class="form-row" (submit)="createEmployer($event)">
+          <div class="field grow">
+            <label class="field-label" for="employer-name">{{
+              i18n.t('workers.employerName')
+            }}</label>
+            <input
+              id="employer-name"
+              required
+              maxlength="120"
+              [value]="employerName()"
+              (input)="employerName.set($any($event.target).value)"
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="busy() || employerName().trim() === ''"
+          >
+            {{ i18n.t('workers.newEmployer') }}
+          </button>
+        </form>
+        <ul class="rows">
+          @for (employer of employers(); track employer.id) {
+            <li class="row">
+              <div class="row-main">
+                <span class="row-title">{{ employer.displayName }}</span>
+                @if (employer.ownCompany) {
+                  <span class="row-meta">{{ i18n.t('workers.ownCompany') }}</span>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  `,
+})
+export class Workers implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly company = inject(CompanyProfile);
+
+  protected readonly workers = signal<Worker[]>([]);
+  protected readonly employers = signal<Employer[]>([]);
+  protected readonly members = signal<Member[]>([]);
+  protected readonly activeEmployers = computed(() =>
+    this.employers().filter((employer) => employer.state === 'active'),
+  );
+  protected readonly unlinkedMembers = computed(() => {
+    const linked = new Set(this.workers().map((worker) => worker.userId));
+    return this.members().filter((member) => member.status === 'active' && !linked.has(member.id));
+  });
+  protected readonly busy = signal(false);
+  protected readonly error = signal<string | null>(null);
+  protected readonly name = signal('');
+  protected readonly employerId = signal('');
+  protected readonly startsOn = signal('');
+  protected readonly userId = signal('');
+  protected readonly employerName = signal('');
+  protected readonly today = computed(() => localToday(this.company.timeZone()));
+
+  ngOnInit(): void {
+    this.startsOn.set(this.today());
+    void this.run(() => this.load());
+  }
+
+  private async load(): Promise<void> {
+    const [workers, employers, members] = await Promise.all([
+      this.api.get<{ workers: Worker[] }>('/workers'),
+      this.api.get<{ employers: Employer[] }>('/employers'),
+      this.api.get<{ members: Member[] }>('/members'),
+    ]);
+    this.workers.set(workers.workers);
+    this.employers.set(employers.employers);
+    this.members.set(members.members);
+    if (this.employerId() === '')
+      this.employerId.set(employers.employers.find((e) => e.ownCompany)?.id ?? '');
+  }
+
+  protected openEngagement(worker: Worker): Engagement | null {
+    return worker.engagements.find((engagement) => engagement.endsOn === null) ?? null;
+  }
+
+  protected engagementText(worker: Worker): string {
+    const latest = worker.engagements.at(-1);
+    if (latest === undefined) return this.i18n.t('common.none');
+    const employer =
+      this.employers().find((candidate) => candidate.id === latest.employerId)?.displayName ?? '—';
+    const from = this.i18n.formatLocalDate(latest.startsOn);
+    return latest.endsOn === null
+      ? this.i18n.t('workers.engagement', { employer, from })
+      : this.i18n.t('workers.engagementEnded', {
+          employer,
+          from,
+          to: this.i18n.formatLocalDate(latest.endsOn),
+        });
+  }
+
+  protected async createWorker(event: Event): Promise<void> {
+    event.preventDefault();
+    await this.run(async () => {
+      await this.api.send('POST', '/workers', {
+        displayName: this.name().trim(),
+        employerId: this.employerId(),
+        startsOn: this.startsOn(),
+        userId: this.userId() === '' ? null : this.userId(),
+      });
+      this.name.set('');
+      this.userId.set('');
+      await this.load();
+    });
+  }
+
+  protected async createEmployer(event: Event): Promise<void> {
+    event.preventDefault();
+    await this.run(async () => {
+      await this.api.send('POST', '/employers', { displayName: this.employerName().trim() });
+      this.employerName.set('');
+      await this.load();
+    });
+  }
+
+  protected async setActive(worker: Worker, active: boolean): Promise<void> {
+    await this.run(async () => {
+      await this.api.send('PATCH', `/workers/${worker.id}`, { active, version: worker.version });
+      await this.load();
+    });
+  }
+
+  protected async endEngagement(engagement: Engagement, endsOn: string): Promise<void> {
+    await this.run(async () => {
+      await this.api.send('POST', `/engagements/${engagement.id}/end`, {
+        endsOn,
+        version: engagement.version,
+      });
+      await this.load();
+    });
+  }
+
+  private async run(action: () => Promise<void>): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await action();
+    } catch (error: unknown) {
+      this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
+      if (error instanceof ApiError && error.status === 409)
+        await this.load().catch(() => undefined);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+}

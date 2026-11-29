@@ -1,20 +1,21 @@
 import { TestBed } from '@angular/core/testing';
 import { I18n } from './i18n.service';
-import { CATALOGUES, LANGUAGES } from './messages';
+import { ENGLISH, LANGUAGES, loadCatalogue } from './messages';
 
 describe('I18n', () => {
   beforeEach(() => {
     localStorage.clear();
   });
 
-  it('defines every message in every language, with the same placeholders', () => {
-    const keys = Object.keys(CATALOGUES.en).sort();
+  it('defines every message in every language, with the same placeholders', async () => {
+    const keys = Object.keys(ENGLISH).sort();
     for (const language of LANGUAGES) {
-      expect(Object.keys(CATALOGUES[language]).sort()).toEqual(keys);
+      const catalogue = await loadCatalogue(language);
+      expect(Object.keys(catalogue).sort()).toEqual(keys);
       for (const key of keys) {
         const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
-        const english = CATALOGUES.en[key as keyof typeof CATALOGUES.en];
-        const translated = CATALOGUES[language][key as keyof typeof CATALOGUES.en];
+        const english = ENGLISH[key as keyof typeof ENGLISH];
+        const translated = catalogue[key as keyof typeof ENGLISH];
         expect(placeholders(translated), `${language}:${key}`).toEqual(placeholders(english));
         expect(translated.trim(), `${language}:${key}`).not.toBe('');
       }
@@ -27,11 +28,15 @@ describe('I18n', () => {
     expect(i18n.t('today.greeting')).toBe('Hello, {name}');
   });
 
-  it('follows the company default until the member chooses, then remembers the choice', () => {
+  it('follows the company default until the member chooses, then remembers the choice', async () => {
     const i18n = TestBed.inject(I18n);
     i18n.setCompanyDefault('nl');
+    TestBed.tick();
+    await i18n.ready();
     expect(i18n.t('nav.today')).toBe('Vandaag');
     i18n.choose('fr');
+    TestBed.tick();
+    await i18n.ready();
     expect(i18n.t('nav.today')).toBe("Aujourd'hui");
     i18n.setCompanyDefault('en');
     expect(i18n.language()).toBe('fr');
@@ -42,6 +47,12 @@ describe('I18n', () => {
     const i18n = TestBed.inject(I18n);
     i18n.setCompanyDefault('de');
     expect(i18n.language()).toBe('en');
+  });
+
+  it('shows English until a chosen catalogue has loaded', () => {
+    const i18n = TestBed.inject(I18n);
+    i18n.choose('nl');
+    expect(i18n.t('nav.today')).toBe('Today');
   });
 
   it('formats dates in the company time zone with Belgian conventions', () => {

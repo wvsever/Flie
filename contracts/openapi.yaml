@@ -320,6 +320,331 @@ paths:
       responses:
         '204': { description: Revoked. }
         '409': { $ref: '#/components/responses/Problem' }
+  /employers:
+    get:
+      operationId: listEmployers
+      summary: Employing organisations, including subcontractors (administrators).
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                {
+                  type: object,
+                  required: [employers],
+                  properties:
+                    {
+                      employers: { type: array, items: { $ref: '#/components/schemas/Employer' } },
+                    },
+                }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createEmployer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmployerCreate' }
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Employer' }
+  /employers/{id}:
+    patch:
+      operationId: updateEmployer
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmployerPatch' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Employer' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /workers:
+    get:
+      operationId: listWorkers
+      summary: Workers with their engagements (administrators). A worker may have no login.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                {
+                  type: object,
+                  required: [workers],
+                  properties:
+                    {
+                      workers:
+                        {
+                          type: array,
+                          items: { $ref: '#/components/schemas/WorkerWithEngagements' },
+                        },
+                    },
+                }
+    post:
+      operationId: createWorker
+      summary: Create a worker and their first engagement.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorkerCreate' }
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkerWithEngagements' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /workers/{id}:
+    patch:
+      operationId: updateWorker
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorkerPatch' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Worker' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /workers/{id}/engagements:
+    post:
+      operationId: addEngagement
+      summary: Add a dated engagement. A worker has at most one engagement on any day.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EngagementCreate' }
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Engagement' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /engagements/{id}/end:
+    post:
+      operationId: endEngagement
+      summary: Set the last day. Site access ends after it; history is kept.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { $ref: '#/components/requestBodies/End' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Engagement' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /projects:
+    get:
+      operationId: listProjects
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                {
+                  type: object,
+                  required: [projects],
+                  properties:
+                    { projects: { type: array, items: { $ref: '#/components/schemas/Project' } } },
+                }
+    post:
+      operationId: createProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProjectCreate' }
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Project' }
+  /projects/{id}:
+    patch:
+      operationId: updateProject
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProjectPatch' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Project' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /worksites:
+    get:
+      operationId: listWorksites
+      summary: All sites for administrators; for supervisors, the sites they supervise today. 403 for workers.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                {
+                  type: object,
+                  required: [worksites],
+                  properties:
+                    {
+                      worksites: { type: array, items: { $ref: '#/components/schemas/Worksite' } },
+                    },
+                }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createWorksite
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorksiteWrite' }
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Worksite' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}:
+    get:
+      operationId: getWorksite
+      summary: 404 for a site outside the supervisor's scope, as for an unknown site.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Worksite' }
+        '404': { $ref: '#/components/responses/Problem' }
+    patch:
+      operationId: updateWorksite
+      summary: Change or archive a site (state archived). Sites are never deleted.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorksiteWrite' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Worksite' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/assignments:
+    get:
+      operationId: listSiteAssignments
+      summary: The site's assignments with worker names, for administrators and the site's supervisors.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                {
+                  type: object,
+                  required: [assignments],
+                  properties:
+                    {
+                      assignments:
+                        { type: array, items: { $ref: '#/components/schemas/AssignmentView' } },
+                    },
+                }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createAssignment
+      summary: Needs an active worker, an active site and project, a covering engagement and no overlap.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AssignmentCreate' }
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Assignment' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /assignments/{id}/end:
+    post:
+      operationId: endAssignment
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { $ref: '#/components/requestBodies/End' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Assignment' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /me/day:
+    get:
+      operationId: getMyDay
+      summary: The member's own effective assignments today (company time zone) at sites open for work.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyDay' }
+  /site-labels:
+    get:
+      operationId: listSiteLabels
+      summary: Labels of all sites open for work, for manual selection. No addresses or crews.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                {
+                  type: object,
+                  required: [sites],
+                  properties:
+                    {
+                      sites:
+                        {
+                          type: array,
+                          items:
+                            {
+                              type: object,
+                              required: [id, label],
+                              properties:
+                                { id: { type: string, format: uuid }, label: { type: string } },
+                            },
+                        },
+                    },
+                }
 components:
   securitySchemes:
     session:
@@ -334,6 +659,16 @@ components:
       required: true
       schema: { type: string, format: uuid }
   requestBodies:
+    End:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [endsOn, version]
+            properties:
+              endsOn: { $ref: '#/components/schemas/LocalDate' }
+              version: { type: integer }
     Version:
       required: true
       content:
@@ -418,6 +753,195 @@ components:
         locale: { type: string, enum: [en, nl, fr] }
         timezone: { type: string }
         version: { type: integer }
+    LocalDate:
+      type: string
+      format: date
+      description: Calendar date in the company time zone (YYYY-MM-DD). Ranges are inclusive.
+    RecordState:
+      type: string
+      enum: [active, archived]
+    Employer:
+      type: object
+      required: [id, displayName, ownCompany, state, version]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string }
+        ownCompany: { type: boolean }
+        state: { $ref: '#/components/schemas/RecordState' }
+        version: { type: integer }
+    EmployerCreate:
+      type: object
+      required: [displayName]
+      properties:
+        displayName: { type: string, minLength: 1, maxLength: 120 }
+    EmployerPatch:
+      type: object
+      required: [version]
+      properties:
+        displayName: { type: string, minLength: 1, maxLength: 120 }
+        state: { $ref: '#/components/schemas/RecordState' }
+        version: { type: integer }
+    Worker:
+      type: object
+      required: [id, displayName, userId, active, version]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string }
+        userId:
+          {
+            type: [string, 'null'],
+            format: uuid,
+            description: 'Linked member account, or null for a worker without a login.',
+          }
+        active: { type: boolean }
+        version: { type: integer }
+    WorkerWithEngagements:
+      allOf:
+        - { $ref: '#/components/schemas/Worker' }
+        - type: object
+          required: [engagements]
+          properties:
+            engagements:
+              type: array
+              items: { $ref: '#/components/schemas/Engagement' }
+    WorkerCreate:
+      type: object
+      required: [displayName, employerId, startsOn]
+      properties:
+        displayName: { type: string, minLength: 1, maxLength: 120 }
+        employerId: { type: string, format: uuid }
+        startsOn: { $ref: '#/components/schemas/LocalDate' }
+        userId: { type: [string, 'null'], format: uuid }
+    WorkerPatch:
+      type: object
+      required: [version]
+      properties:
+        displayName: { type: string, minLength: 1, maxLength: 120 }
+        userId: { type: [string, 'null'], format: uuid }
+        active: { type: boolean }
+        version: { type: integer }
+    Engagement:
+      type: object
+      required: [id, workerId, employerId, startsOn, endsOn, version]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        employerId: { type: string, format: uuid }
+        startsOn: { $ref: '#/components/schemas/LocalDate' }
+        endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        version: { type: integer }
+    EngagementCreate:
+      type: object
+      required: [employerId, startsOn]
+      properties:
+        employerId: { type: string, format: uuid }
+        startsOn: { $ref: '#/components/schemas/LocalDate' }
+        endsOn: { $ref: '#/components/schemas/LocalDate' }
+    Project:
+      type: object
+      required: [id, label, state, version]
+      properties:
+        id: { type: string, format: uuid }
+        label: { type: string }
+        state: { $ref: '#/components/schemas/RecordState' }
+        version: { type: integer }
+    ProjectCreate:
+      type: object
+      required: [label]
+      properties:
+        label: { type: string, minLength: 1, maxLength: 120 }
+    ProjectPatch:
+      type: object
+      required: [version]
+      properties:
+        label: { type: string, minLength: 1, maxLength: 120 }
+        state: { $ref: '#/components/schemas/RecordState' }
+        version: { type: integer }
+    Worksite:
+      type: object
+      required: [id, projectId, label, address, timezone, latitude, longitude, state, version]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: [string, 'null'], format: uuid }
+        label: { type: string }
+        address: { type: string }
+        timezone: { type: string, description: IANA time zone. }
+        latitude: { type: [number, 'null'], description: For on-device suggestions only. }
+        longitude: { type: [number, 'null'] }
+        state: { $ref: '#/components/schemas/RecordState' }
+        version: { type: integer }
+    WorksiteWrite:
+      type: object
+      description: label is required on create; version is required on update.
+      properties:
+        label: { type: string, minLength: 1, maxLength: 120 }
+        address: { type: string, maxLength: 300 }
+        timezone: { type: string }
+        projectId: { type: [string, 'null'], format: uuid }
+        latitude: { type: [number, 'null'], minimum: -90, maximum: 90 }
+        longitude: { type: [number, 'null'], minimum: -180, maximum: 180 }
+        state: { $ref: '#/components/schemas/RecordState' }
+        version: { type: integer }
+    SiteRole:
+      type: string
+      enum: [crew, supervisor]
+    Assignment:
+      type: object
+      required: [id, workerId, worksiteId, siteRole, startsOn, endsOn, version]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        siteRole: { $ref: '#/components/schemas/SiteRole' }
+        startsOn: { $ref: '#/components/schemas/LocalDate' }
+        endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        version: { type: integer }
+    AssignmentView:
+      allOf:
+        - { $ref: '#/components/schemas/Assignment' }
+        - type: object
+          required: [workerName]
+          properties:
+            workerName: { type: string }
+    AssignmentCreate:
+      type: object
+      required: [workerId, siteRole, startsOn]
+      properties:
+        workerId: { type: string, format: uuid }
+        siteRole: { $ref: '#/components/schemas/SiteRole' }
+        startsOn: { $ref: '#/components/schemas/LocalDate' }
+        endsOn: { $ref: '#/components/schemas/LocalDate' }
+    MyDay:
+      type: object
+      required: [date, worker, assignments]
+      properties:
+        date: { $ref: '#/components/schemas/LocalDate' }
+        worker:
+          oneOf:
+            - type: object
+              required: [id, displayName]
+              properties:
+                id: { type: string, format: uuid }
+                displayName: { type: string }
+            - { type: 'null' }
+        assignments:
+          type: array
+          items:
+            type: object
+            required: [assignmentId, siteRole, worksite]
+            properties:
+              assignmentId: { type: string, format: uuid }
+              siteRole: { $ref: '#/components/schemas/SiteRole' }
+              worksite:
+                type: object
+                required: [id, label, address, timezone, latitude, longitude]
+                properties:
+                  id: { type: string, format: uuid }
+                  label: { type: string }
+                  address: { type: string }
+                  timezone: { type: string }
+                  latitude: { type: [number, 'null'] }
+                  longitude: { type: [number, 'null'] }
     Problem:
       type: object
       required: [type, title, status, requestId]

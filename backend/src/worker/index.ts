@@ -19,9 +19,12 @@ import {
   type IssuedSession,
 } from '../application/identity';
 import type { Failure, Result } from '../application/result';
+import * as sites from '../application/sites';
+import type { SiteDeps } from '../application/sites';
 import type { Member } from '../domain/members';
 import { D1DatabaseProbe } from './adapters/d1-database-probe';
 import { D1IdentityStore } from './adapters/d1-identity-store';
+import { D1SiteStore } from './adapters/d1-site-store';
 import { OauthOidcProvider } from './adapters/oidc-provider';
 import {
   SESSION_COOKIE,
@@ -42,6 +45,7 @@ interface Context {
   readonly requestId: string;
   readonly params: Readonly<Record<string, string>>;
   readonly deps: IdentityDeps;
+  readonly sites: SiteDeps;
   readonly actor: Actor | null;
   readonly oidc: OidcProvider | null;
 }
@@ -153,6 +157,79 @@ function redirect(location: string, requestId: string, cookie?: string): Respons
 function callbackUrl(context: Context): string {
   return `${context.url.origin}/api/${API_VERSION}/auth/callback`;
 }
+
+const id = (context: Context): string => context.params['id'] ?? '';
+
+/** Body-taking site handlers: parse JSON, run the use case, map the result. */
+function siteMutation<T>(
+  run: (context: Context, body: unknown) => Promise<Result<T>>,
+  status = 200,
+): Handler {
+  return (context) =>
+    withJson(context, async (body) =>
+      respond(context, await run(context, body), (value) => value, status),
+    );
+}
+
+function siteRead<T>(
+  run: (context: Context) => Promise<Result<T>>,
+  wrap: (value: T) => unknown,
+): Handler {
+  return async (context) => respond(context, await run(context), wrap);
+}
+
+const SITE_HANDLERS = {
+  'employers.list': siteRead(
+    (c) => sites.listEmployers(c.sites, c.actor),
+    (employers) => ({ employers }),
+  ),
+  'employers.create': siteMutation((c, b) => sites.createEmployer(c.sites, c.actor, b), 201),
+  'employer.update': siteMutation((c, b) => sites.updateEmployer(c.sites, c.actor, id(c), b)),
+  'workers.list': siteRead(
+    (c) => sites.listWorkers(c.sites, c.actor),
+    (workers) => ({ workers }),
+  ),
+  'workers.create': siteMutation((c, b) => sites.createWorker(c.sites, c.actor, b), 201),
+  'worker.update': siteMutation((c, b) => sites.updateWorker(c.sites, c.actor, id(c), b)),
+  'worker.engagements.create': siteMutation(
+    (c, b) => sites.addEngagement(c.sites, c.actor, id(c), b),
+    201,
+  ),
+  'engagement.end': siteMutation((c, b) => sites.endEngagement(c.sites, c.actor, id(c), b)),
+  'projects.list': siteRead(
+    (c) => sites.listProjects(c.sites, c.actor),
+    (projects) => ({ projects }),
+  ),
+  'projects.create': siteMutation((c, b) => sites.createProject(c.sites, c.actor, b), 201),
+  'project.update': siteMutation((c, b) => sites.updateProject(c.sites, c.actor, id(c), b)),
+  'worksites.list': siteRead(
+    (c) => sites.listWorksites(c.sites, c.actor),
+    (worksites) => ({ worksites }),
+  ),
+  'worksites.create': siteMutation((c, b) => sites.createWorksite(c.sites, c.actor, b), 201),
+  'worksite.get': siteRead(
+    (c) => sites.getWorksite(c.sites, c.actor, id(c)),
+    (worksite) => worksite,
+  ),
+  'worksite.update': siteMutation((c, b) => sites.updateWorksite(c.sites, c.actor, id(c), b)),
+  'worksite.assignments.list': siteRead(
+    (c) => sites.listSiteAssignments(c.sites, c.actor, id(c)),
+    (assignments) => ({ assignments }),
+  ),
+  'worksite.assignments.create': siteMutation(
+    (c, b) => sites.createAssignment(c.sites, c.actor, id(c), b),
+    201,
+  ),
+  'assignment.end': siteMutation((c, b) => sites.endAssignment(c.sites, c.actor, id(c), b)),
+  'me.day': siteRead(
+    (c) => sites.myDay(c.sites, c.actor),
+    (day) => day,
+  ),
+  'siteLabels.list': siteRead(
+    (c) => sites.siteLabels(c.sites, c.actor),
+    (labels) => ({ sites: labels }),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
 
 const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   health: async (context) => {
@@ -367,6 +444,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         })
       : failureResponse(result.failure, context.requestId);
   },
+
+  ...SITE_HANDLERS,
 };
 
 function logError(requestId: string, message: string, error: unknown): void {
@@ -423,6 +502,13 @@ export default {
             requestId,
             params: match.params,
             deps,
+            sites: {
+              store: new D1SiteStore(env.DB),
+              clock: deps.clock,
+              random: webRandom,
+              companyTimeZone: async () =>
+                (await deps.store.getCompany())?.timezone ?? 'Europe/Brussels',
+            },
             actor,
             oidc: oidcProvider(env),
           };

@@ -1,7 +1,14 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
-import type { InvitationStatus, MemberStatus, Role } from '../api/models';
-import { CATALOGUES, LANGUAGES, type Language, type MessageKey } from './messages';
+import type { InvitationStatus, MemberStatus, RecordState, Role, SiteRole } from '../api/models';
+import {
+  ENGLISH,
+  LANGUAGES,
+  loadCatalogue,
+  type Language,
+  type MessageKey,
+  type Messages,
+} from './messages';
 
 const STORAGE_KEY = 'flie.language';
 
@@ -19,12 +26,31 @@ export class I18n {
   private readonly companyDefault = signal<Language>('en');
 
   readonly language = computed<Language>(() => this.chosen() ?? this.companyDefault());
-  private readonly messages = computed(() => CATALOGUES[this.language()]);
+  /** Catalogues loaded so far. Until a language arrives, English is shown. */
+  private readonly loaded = signal<Partial<Record<Language, Messages>>>({ en: ENGLISH });
+  private readonly messages = computed(() => this.loaded()[this.language()] ?? ENGLISH);
+  private pending: Promise<void> = Promise.resolve();
 
   constructor() {
     effect(() => {
-      this.document.documentElement.lang = this.language();
+      const language = this.language();
+      this.document.documentElement.lang = language;
+      if (this.loaded()[language] === undefined) this.pending = this.load(language);
     });
+  }
+
+  /** Resolves when the active language's messages are available. */
+  ready(): Promise<void> {
+    return this.pending;
+  }
+
+  private async load(language: Language): Promise<void> {
+    try {
+      const messages = await loadCatalogue(language);
+      this.loaded.update((current) => ({ ...current, [language]: messages }));
+    } catch {
+      // Offline before the catalogue was cached: English stays in use.
+    }
   }
 
   setCompanyDefault(language: string): void {
@@ -49,6 +75,25 @@ export class I18n {
 
   role(role: Role): string {
     return this.t(`role.${role}`);
+  }
+
+  siteRole(role: SiteRole): string {
+    return this.t(`siteRole.${role}`);
+  }
+
+  recordState(state: RecordState): string {
+    return this.t(`state.${state}`);
+  }
+
+  /** A short local date, e.g. 5 Jan 2026, for a YYYY-MM-DD value. */
+  formatLocalDate(date: string): string {
+    const [year, month, day] = date.split('-').map(Number);
+    return new Intl.DateTimeFormat(this.locale(), {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(Date.UTC(year ?? 1970, (month ?? 1) - 1, day ?? 1)));
   }
 
   memberStatus(status: MemberStatus): string {

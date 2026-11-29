@@ -23,3 +23,11 @@ export const signedOut: CanActivateFn = async () => {
   await session.ensureLoaded();
   return session.user() ? router.parseUrl('/') : true;
 };
+
+export const supervisorOrAdmin: CanActivateFn = async () => {
+  const session = inject(Session);
+  const router = inject(Router);
+  await session.ensureLoaded();
+  const role = session.user()?.role;
+  return role === 'admin' || role === 'supervisor' ? true : router.parseUrl('/');
+};

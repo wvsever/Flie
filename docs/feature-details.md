@@ -24,6 +24,8 @@ Always show **Start work**. Prefill the single planned site and allow changing i
 
 **Acceptance scenario** — Start offline with no assigned site or phone permissions, then link the site without changing the recorded start.
 
+**Status** — Groundwork from I2: Today shows the assigned site or sites with their addresses, and the API lists open site labels for manual choice. **Start work**, the pending site, location suggestions and QR belong to T1.
+
 ## FEAT-e549d2ed-2df7-48ba-b2d0-d454eff03398
 
 **Internal time events**
@@ -118,7 +120,7 @@ Dutch/French/English translation keys, large touch targets, keyboard support, la
 
 **Acceptance scenario** — Complete Today in Dutch, French and English with long labels and a screen reader.
 
-**Status** — Partly implemented with I1. Every message exists in NL/FR/EN, checked at compile time and in tests, with runtime switching. There are 48 px touch targets, a skip link, explicit field labels and text alongside every status colour. Automated axe WCAG 2.2 AA scans pass on sign-in, Today, People and Settings. Still open: native-speaker review of Dutch and French, a manual screen-reader pass, and Today's site and **Start work** (I2, T1).
+**Status** — Partly implemented with I1. Every message exists in NL/FR/EN, checked at compile time and in tests, with runtime switching. There are 48 px touch targets, a skip link, explicit field labels and text alongside every status colour. Automated axe WCAG 2.2 AA scans pass on sign-in, Today, People, Settings, Sites, a site's crew and Workers. Dutch and French messages load on demand to keep the first download small. Still open: native-speaker review of Dutch and French, a manual screen-reader pass, and Today's site and **Start work** (I2, T1).
 
 ## FEAT-c699fe16-c239-4698-a42b-1ff2d38a6305
 
@@ -140,6 +142,8 @@ Track workers and dated engagements, including subcontractors without a login.
 
 **Acceptance scenario** — End an engagement and confirm historical approved time still resolves to the worker.
 
+**Status** — Implemented in I2 ([ADR 0005](adr/0005-worksite-access-and-effective-dates.md)). Workers can have no login. Engagements are dated, one per day, and end without being deleted; the end removes site access, and tests confirm assignment history is unchanged. Approved time does not exist yet, so the time half of the scenario waits for T3.
+
 ## FEAT-f5d5a8fd-443b-47f9-bda8-937b95c474b4
 
 **Projects and worksite administration**
@@ -149,6 +153,8 @@ Maintain projects, physical sites, assignments and archive status.
 **Delivery tickets** [I2](implementation-plan.md#ticket-i2). [Specification](implementation-plan.md).
 
 **Acceptance scenario** — Archive a worksite; retain it in approved exports and remove it from new active selections.
+
+**Status** — Implemented in I2. Archiving a site or its project removes it from site labels, today's sites and new assignments, while administrators can still read it. The export half waits for T3.
 
 ## FEAT-39361737-c577-40ce-9f67-42472f59534a
 
