@@ -10,7 +10,7 @@ Flie is a free, open-source workforce management platform for construction compa
 
 ## Documentation index
 
-Start here. Choose a detail page for the task at hand. All capabilities below are planned. Application code will use strict TypeScript throughout.
+Start here. Choose a topic for the task at hand. Each governance register opens on a compact ID index. Select an ID to read its matching entry on the details page. All capabilities below are planned. Application code will use strict TypeScript throughout.
 
 | Topic | Detail page |
 |---|---|
