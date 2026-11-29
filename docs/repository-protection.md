@@ -4,7 +4,7 @@
 
 Collaborators cannot push to or merge into `main`. They open a pull request from their own branch. It merges only after the repository owner approves it and CI passes. The owner can still push to `main` directly. This is control [SEC-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23](security-details.md#sec-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23).
 
-The rules live in the repository as files. GitHub only enforces them after the owner imports them in the repository settings. Committing the files does not turn them on.
+The rules live in the repository as files. GitHub only enforces them after the owner imports them in the repository settings. Committing the files does not turn them on. On this repository they were imported and confirmed Active on 2026-11-29; a fork must import them itself.
 
 | File | What it enforces |
 |---|---|
