@@ -28,6 +28,8 @@ Angular PWA, TypeScript Worker API, Cloudflare Workers Static Assets, D1 (SQLite
 
 ## Getting started
 
+Construction companies can use the [AI-assisted deployment plan](docs/company-deployment.md) to prepare their own Cloudflare or portable cloud installation.
+
 The implementation has not yet been scaffolded. Read [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), [CLAUDE.md](CLAUDE.md) and [SECURITY.md](SECURITY.md) before development. See [docs/](docs/) for functional and technical specifications.
 
 ## Contributing
