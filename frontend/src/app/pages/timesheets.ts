@@ -1,0 +1,247 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { Api, ApiError } from '../api/api';
+import type { TimesheetRow } from '../api/models';
+import { CompanyProfile } from '../company/company.service';
+import { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
+import { Session } from '../session/session.service';
+import { localToday, mondayOf, shiftDays } from '../shared/today';
+
+/** Weekly review for supervisors (their sites) and administrators (everyone). */
+@Component({
+  selector: 'flie-timesheets',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="page page-wide">
+      <header class="page-header">
+        <h1>{{ i18n.t('timesheets.title') }}</h1>
+        <p class="muted">
+          {{ admin() ? i18n.t('timesheets.hintAdmin') : i18n.t('timesheets.hintSupervisor') }}
+        </p>
+      </header>
+
+      <nav class="week-nav" [attr.aria-label]="i18n.t('timesheets.week')">
+        <button type="button" class="btn btn-secondary" (click)="move(-7)">
+          ← {{ i18n.t('timesheets.previous') }}
+        </button>
+        <p class="week-label">{{ weekLabel() }}</p>
+        <button type="button" class="btn btn-secondary" (click)="move(7)">
+          {{ i18n.t('timesheets.next') }} →
+        </button>
+      </nav>
+
+      @if (error(); as error) {
+        <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+
+      @if (admin()) {
+        <p>
+          <a
+            class="btn btn-secondary"
+            [href]="'/api/v1/timesheets/export?week=' + week()"
+            download
+            >{{ i18n.t('timesheets.export') }}</a
+          >
+          <span class="muted small">{{ i18n.t('timesheets.exportHint') }}</span>
+        </p>
+      }
+
+      @if (loaded() && rows().length === 0) {
+        <p class="card muted">{{ i18n.t('timesheets.empty') }}</p>
+      }
+
+      <ul class="sheet-list">
+        @for (row of rows(); track row.workerId) {
+          <li class="card sheet">
+            <div class="sheet-head">
+              <div>
+                <h2 class="sheet-name">{{ row.workerName }}</h2>
+                <p class="muted small">{{ row.employerName ?? '' }}</p>
+              </div>
+              <span class="badge" [attr.data-status]="row.state">{{ stateLabel(row.state) }}</span>
+            </div>
+            <table class="sheet-days">
+              <caption class="visually-hidden">
+                {{
+                  i18n.t('timesheets.hoursFor', { name: row.workerName })
+                }}
+              </caption>
+              <thead>
+                <tr>
+                  @for (day of days(); track day.date) {
+                    <th scope="col">
+                      <abbr [attr.title]="day.long">{{ day.short }}</abbr>
+                    </th>
+                  }
+                  <th scope="col">{{ i18n.t('timesheets.total') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  @for (ms of row.dailyMs; track $index) {
+                    <td>{{ hours(ms) }}</td>
+                  }
+                  <td class="sheet-total">{{ hours(row.totalMs) }}</td>
+                </tr>
+              </tbody>
+            </table>
+            @if (blocker(row); as reason) {
+              <p class="small muted">{{ reason }}</p>
+            }
+            <div class="row-actions">
+              @if (row.state === 'approved') {
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [disabled]="busy()"
+                  (click)="reopen(row)"
+                >
+                  {{ i18n.t('timesheets.reopen') }}
+                </button>
+              } @else if (canApprove(row)) {
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  [disabled]="busy()"
+                  (click)="approve(row)"
+                >
+                  {{ i18n.t('timesheets.approve') }}
+                </button>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class Timesheets implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly session = inject(Session);
+  private readonly company = inject(CompanyProfile);
+
+  protected readonly admin = computed(() => this.session.isAdmin());
+  protected readonly week = signal(mondayOf(localToday(this.company.timeZone())));
+  protected readonly rows = signal<TimesheetRow[]>([]);
+  protected readonly loaded = signal(false);
+  protected readonly busy = signal(false);
+  protected readonly error = signal<string | null>(null);
+
+  protected readonly days = computed(() =>
+    [0, 1, 2, 3, 4, 5, 6].map((offset) => {
+      const date = shiftDays(this.week(), offset);
+      const instant = new Date(`${date}T12:00:00Z`);
+      return {
+        date,
+        short: new Intl.DateTimeFormat(this.i18n.locale(), {
+          weekday: 'short',
+          timeZone: 'UTC',
+        }).format(instant),
+        long: new Intl.DateTimeFormat(this.i18n.locale(), {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          timeZone: 'UTC',
+        }).format(instant),
+      };
+    }),
+  );
+  protected readonly weekLabel = computed(() =>
+    this.i18n.t('timesheets.weekOf', {
+      from: this.i18n.formatLocalDate(this.week()),
+      to: this.i18n.formatLocalDate(shiftDays(this.week(), 6)),
+    }),
+  );
+
+  ngOnInit(): void {
+    void this.load();
+  }
+
+  protected async move(days: number): Promise<void> {
+    this.week.set(shiftDays(this.week(), days));
+    await this.load();
+  }
+
+  private async load(): Promise<void> {
+    this.error.set(null);
+    try {
+      this.rows.set(
+        (await this.api.get<{ timesheets: TimesheetRow[] }>(`/timesheets?week=${this.week()}`))
+          .timesheets,
+      );
+    } catch (error: unknown) {
+      this.rows.set([]);
+      this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
+    } finally {
+      this.loaded.set(true);
+    }
+  }
+
+  protected hours(ms: number): string {
+    if (ms === 0) return '–';
+    const minutes = Math.round(ms / 60_000);
+    return `${String(Math.floor(minutes / 60))}:${String(minutes % 60).padStart(2, '0')}`;
+  }
+
+  protected stateLabel(state: TimesheetRow['state']): string {
+    return this.i18n.t(`timesheets.state.${state}`);
+  }
+
+  protected canApprove(row: TimesheetRow): boolean {
+    return this.blocker(row) === null && row.workerId !== '' && row.sessionCount > 0;
+  }
+
+  /** Why a week cannot be approved yet, in plain words, or null. */
+  protected blocker(row: TimesheetRow): string | null {
+    if (row.state === 'approved') return null;
+    let key: MessageKey | null = null;
+    if (row.sessionCount === 0) key = 'timesheets.noTime';
+    else if (!row.complete) key = 'timesheets.outsideScope';
+    else if (row.openSessions > 0) key = 'error.open-session';
+    else if (row.pendingSiteSessions > 0) key = 'error.site-pending';
+    return key === null ? null : this.i18n.t(key);
+  }
+
+  protected async approve(row: TimesheetRow): Promise<void> {
+    await this.run(() =>
+      this.api.send('POST', '/timesheets/approve', {
+        workerId: row.workerId,
+        week: this.week(),
+        revision: row.revision,
+      }),
+    );
+  }
+
+  protected async reopen(row: TimesheetRow): Promise<void> {
+    const reason = window.prompt(this.i18n.t('timesheets.reopenReason', { name: row.workerName }));
+    if (reason === null || reason.trim().length < 3) return;
+    await this.run(() =>
+      this.api.send('POST', '/timesheets/reopen', {
+        workerId: row.workerId,
+        week: this.week(),
+        reason: reason.trim(),
+      }),
+    );
+  }
+
+  private async run(action: () => Promise<unknown>): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await action();
+    } catch (error: unknown) {
+      this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
+    } finally {
+      this.busy.set(false);
+      await this.load();
+    }
+  }
+}

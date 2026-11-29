@@ -724,3 +724,95 @@ a.row-title {
 .notice-pending {
   background: var(--surface-2);
 }
+
+.page-wide {
+  max-width: 60rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.week-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.week-label {
+  margin: 0;
+  font-weight: 700;
+}
+
+.sheet-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.sheet-name {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.sheet-head .muted {
+  margin: 0;
+}
+
+.sheet-days {
+  width: 100%;
+  margin: 0.75rem 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.sheet-days th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sheet-days abbr {
+  text-decoration: none;
+}
+
+.sheet-days td,
+.sheet-days th {
+  padding: 0.25rem 0.125rem;
+}
+
+.sheet-total {
+  font-weight: 700;
+}
+
+.badge[data-status='submitted'] {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.badge[data-status='approved'] {
+  background: var(--accent-soft);
+  color: var(--ok);
+}
+
+.badge[data-status='draft'] {
+  background: var(--surface-2);
+  color: var(--muted);
+}

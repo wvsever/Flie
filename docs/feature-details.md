@@ -48,6 +48,8 @@ Daily and weekly totals derived from events; draft/submitted/approved/reopened; 
 
 **Acceptance scenario** — Reopen an approved sheet, correct and reapprove it; retain the earlier revision.
 
+**Status** — Partly implemented in T3 ([ADR 0008](adr/0008-timesheet-approval.md)). Weekly totals come from events. Worker hand-in, approval bound to a revision, and reopening with a reason recorded in the audit trail all work. Not yet done: corrections, and keeping the earlier approved snapshot as its own revision.
+
 ## FEAT-cc8d4e06-8876-45cd-903c-eca420fa949e
 
 **Offline**
@@ -100,6 +102,8 @@ Authorised role-scoped CSV with timezone, units, approvals and spreadsheet formu
 
 **Acceptance scenario** — Export the same approved revision twice and reconcile durations and identifiers.
 
+**Status** — Implemented in T3 for administrators. The CSV is built from approval snapshots with worker ID, time zone, minutes per day and week, revision and approval time; formula-like text is escaped. API tests confirm that two exports are identical, including after new events or archiving.
+
 ## FEAT-2064e5c0-848e-4bf1-a204-5fd1e4dcb3cf
 
 **Statutory registration**
@@ -144,7 +148,7 @@ Track workers and dated engagements, including subcontractors without a login.
 
 **Acceptance scenario** — End an engagement and confirm historical approved time still resolves to the worker.
 
-**Status** — Implemented in I2 ([ADR 0005](adr/0005-worksite-access-and-effective-dates.md)). Workers can have no login. Engagements are dated, one per day, and end without being deleted; the end removes site access, and tests confirm assignment history is unchanged. Approved time does not exist yet, so the time half of the scenario waits for T3.
+**Status** — Implemented in I2 ([ADR 0005](adr/0005-worksite-access-and-effective-dates.md)). Workers can have no login. Engagements are dated, one per day, and end without being deleted; the end removes site access, and tests confirm assignment history is unchanged. Since T3, an approved week still exports with the worker's name after their engagement ends and the site is archived.
 
 ## FEAT-f5d5a8fd-443b-47f9-bda8-937b95c474b4
 
@@ -156,7 +160,7 @@ Maintain projects, physical sites, assignments and archive status.
 
 **Acceptance scenario** — Archive a worksite; retain it in approved exports and remove it from new active selections.
 
-**Status** — Implemented in I2. Archiving a site or its project removes it from site labels, today's sites and new assignments, while administrators can still read it. The export half waits for T3.
+**Status** — Implemented in I2. Archiving a site or its project removes it from site labels, today's sites and new assignments, while administrators can still read it. Since T3, an approved week's export is unchanged after its site and project are archived.
 
 ## FEAT-39361737-c577-40ce-9f67-42472f59534a
 

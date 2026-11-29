@@ -21,12 +21,14 @@ import {
 import type { Failure, Result } from '../application/result';
 import * as sites from '../application/sites';
 import * as time from '../application/time';
-import type { TimeDeps } from '../application/time';
+import * as timesheets from '../application/timesheets';
+import type { TimesheetDeps } from '../application/timesheets';
 import type { Member } from '../domain/members';
 import { D1DatabaseProbe } from './adapters/d1-database-probe';
 import { D1IdentityStore } from './adapters/d1-identity-store';
 import { D1SiteStore } from './adapters/d1-site-store';
 import { D1TimeStore } from './adapters/d1-time-store';
+import { D1TimesheetStore } from './adapters/d1-timesheet-store';
 import { OauthOidcProvider } from './adapters/oidc-provider';
 import {
   SESSION_COOKIE,
@@ -47,7 +49,7 @@ interface Context {
   readonly requestId: string;
   readonly params: Readonly<Record<string, string>>;
   readonly deps: IdentityDeps;
-  readonly sites: TimeDeps;
+  readonly sites: TimesheetDeps;
   readonly actor: Actor | null;
   readonly oidc: OidcProvider | null;
 }
@@ -256,6 +258,28 @@ const SITE_HANDLERS = {
       );
     }),
   'me.timeEvent.linkSite': siteMutation((c, b) => time.linkSite(c.sites, c.actor, id(c), b), 201),
+  'timesheets.list': siteRead(
+    (c) => timesheets.listTimesheets(c.sites, c.actor, c.url.searchParams.get('week')),
+    (rows) => ({ timesheets: rows }),
+  ),
+  'timesheets.approve': siteMutation((c, b) => timesheets.approveTimesheet(c.sites, c.actor, b)),
+  'timesheets.reopen': siteMutation((c, b) => timesheets.reopenTimesheet(c.sites, c.actor, b)),
+  'me.timesheets.submit': siteMutation((c, b) => timesheets.submitOwnWeek(c.sites, c.actor, b)),
+  'timesheets.export': async (context) => {
+    const week = context.url.searchParams.get('week');
+    const result = await timesheets.exportWeek(context.sites, context.actor, week);
+    if (!result.ok) return failureResponse(result.failure, context.requestId);
+    return new Response(result.value, {
+      status: 200,
+      headers: {
+        'content-type': 'text/csv; charset=utf-8',
+        'content-disposition': `attachment; filename="flie-timesheets-${week ?? 'week'}.csv"`,
+        'cache-control': 'no-store',
+        'x-content-type-options': 'nosniff',
+        'x-request-id': context.requestId,
+      },
+    });
+  },
 } satisfies Partial<Record<RouteId, Handler>>;
 
 const HANDLERS: Readonly<Record<RouteId, Handler>> = {
@@ -534,6 +558,7 @@ export default {
               clock: deps.clock,
               random: webRandom,
               time: new D1TimeStore(env.DB),
+              timesheets: new D1TimesheetStore(env.DB),
               companyTimeZone: async () =>
                 (await deps.store.getCompany())?.timezone ?? 'Europe/Brussels',
             },

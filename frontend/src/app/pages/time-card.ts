@@ -14,6 +14,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Outbox } from '../offline/outbox';
+import { mondayOf } from '../shared/today';
 
 const EVENTS_PATH = '/me/time-events';
 
@@ -205,6 +206,13 @@ interface Overlay {
         <p class="notice notice-error">{{ i18n.t('time.noStorage') }}</p>
       }
 
+      @if (
+        state() === 'off' && (time()?.sessions?.length ?? 0) > 0 && outbox.pending().length === 0
+      ) {
+        <button type="button" class="btn btn-secondary" (click)="handIn()">
+          {{ i18n.t('time.handIn') }}
+        </button>
+      }
       @if (time(); as time) {
         @if (time.sessions.length > 0) {
           <p class="time-total">
@@ -425,6 +433,21 @@ export class TimeCard implements OnInit, OnDestroy {
       error: false,
     });
     await this.syncNow();
+  }
+
+  /** Hands in this week for review; time recorded later in the week still counts until approval. */
+  protected async handIn(): Promise<void> {
+    const date = this.time()?.date;
+    if (date === undefined) return;
+    try {
+      await this.api.send('POST', '/me/timesheets/submit', { week: mondayOf(date) });
+      this.notice.set({ text: this.i18n.t('time.handedIn'), error: false });
+    } catch (error: unknown) {
+      this.notice.set({
+        text: this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+        error: true,
+      });
+    }
   }
 
   protected async discard(id: string): Promise<void> {

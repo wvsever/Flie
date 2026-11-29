@@ -46,7 +46,12 @@ export type RouteId =
   | 'siteLabels.list'
   | 'me.time'
   | 'me.timeEvents.create'
-  | 'me.timeEvent.linkSite';
+  | 'me.timeEvent.linkSite'
+  | 'timesheets.list'
+  | 'timesheets.approve'
+  | 'timesheets.reopen'
+  | 'timesheets.export'
+  | 'me.timesheets.submit';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -102,6 +107,11 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/me/time', methods: { GET: 'me.time' } },
   { path: '/me/time-events', methods: { POST: 'me.timeEvents.create' } },
   { path: '/me/time-events/:id/site', methods: { POST: 'me.timeEvent.linkSite' } },
+  { path: '/timesheets', methods: { GET: 'timesheets.list' } },
+  { path: '/timesheets/approve', methods: { POST: 'timesheets.approve' } },
+  { path: '/timesheets/reopen', methods: { POST: 'timesheets.reopen' } },
+  { path: '/timesheets/export', methods: { GET: 'timesheets.export' } },
+  { path: '/me/timesheets/submit', methods: { POST: 'me.timesheets.submit' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

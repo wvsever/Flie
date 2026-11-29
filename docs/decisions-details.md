@@ -133,3 +133,13 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 **Decision and reason** — Store each time action in an account-scoped IndexedDB outbox before sending. Send it in order with its client mutation ID, so retries are replays. Keep refused actions visible for the person to discard. Remember the last confirmed member for 14 days so the app opens offline. Keep unsent actions after sign-out for the same account. Alternatives considered were Background Sync, which is unavailable on iOS; discarding drafts at sign-out, which loses work; and no offline grace, which blocks the field workflow.
 
 **Owning detail** — [ADR 0007](adr/0007-offline-outbox.md)
+
+## D-8aaecfe9-0211-46fb-902e-e5dc4a6a95ce
+
+**Weekly approval bound to a revision, exported from snapshots**
+
+**Status** — Accepted for T3, 29 November 2026
+
+**Decision and reason** — Approve a worker's week only at the revision the reviewer saw, never one's own, and only when the reviewer can see all of that week's time. Export from snapshots taken at approval, so exports are reproducible and later changes need a visible reopening. Alternatives considered were exporting live totals, which drift after approval, and per-day approval, which is more work for small crews.
+
+**Owning detail** — [ADR 0008](adr/0008-timesheet-approval.md)

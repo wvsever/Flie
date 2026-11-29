@@ -145,3 +145,21 @@ export interface SiteLabel {
   readonly id: string;
   readonly label: string;
 }
+
+export type TimesheetState = 'draft' | 'submitted' | 'approved';
+
+export interface TimesheetRow {
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly employerName: string | null;
+  readonly state: TimesheetState;
+  readonly revision: string;
+  readonly approvedRevision: string | null;
+  readonly approvedAt: string | null;
+  readonly complete: boolean;
+  readonly dailyMs: readonly number[];
+  readonly totalMs: number;
+  readonly sessionCount: number;
+  readonly openSessions: number;
+  readonly pendingSiteSessions: number;
+}

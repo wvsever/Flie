@@ -708,6 +708,116 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /timesheets:
+    get:
+      operationId: listTimesheets
+      summary: Weekly totals for review. Administrators see everyone; supervisors see time at sites they supervise that week.
+      parameters:
+        - {
+            name: week,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+            description: The Monday that starts the week.,
+          }
+      responses:
+        '200':
+          description: One row per worker in scope.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [timesheets]
+                properties:
+                  timesheets: { type: array, items: { $ref: '#/components/schemas/TimesheetRow' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /timesheets/approve:
+    post:
+      operationId: approveTimesheet
+      summary: Approve one worker's week at the revision the reviewer saw. Never one's own time.
+      description: 409 reasons are already-approved, stale-revision, nothing-to-approve, open-session, site-pending and self-approval. A supervisor gets 403 when part of the week is at sites outside their scope.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [workerId, week, revision]
+              properties:
+                workerId: { type: string, format: uuid }
+                week: { $ref: '#/components/schemas/LocalDate' }
+                revision: { type: string }
+      responses:
+        '200':
+          description: Approved; a snapshot of the totals is kept for export.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TimesheetRecord' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /timesheets/reopen:
+    post:
+      operationId: reopenTimesheet
+      summary: Reopen an approved week for correction, with a reason that is kept in the audit trail.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [workerId, week, reason]
+              properties:
+                workerId: { type: string, format: uuid }
+                week: { $ref: '#/components/schemas/LocalDate' }
+                reason: { type: string, minLength: 3, maxLength: 500 }
+      responses:
+        '200':
+          description: Reopened.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TimesheetRecord' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /timesheets/export:
+    get:
+      operationId: exportTimesheets
+      summary: CSV of approved weeks from their approval snapshots (administrators). Formula-like text is prefixed with an apostrophe.
+      parameters:
+        - {
+            name: week,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: 'Columns are worker_id, worker_name, week_start, time_zone, mon_minutes to sun_minutes, total_minutes, revision and approved_at.'
+          content:
+            text/csv:
+              schema: { type: string }
+        '403': { $ref: '#/components/responses/Problem' }
+  /me/timesheets/submit:
+    post:
+      operationId: submitOwnWeek
+      summary: The worker hands in their own week for review.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [week]
+              properties:
+                week: { $ref: '#/components/schemas/LocalDate' }
+      responses:
+        '200':
+          description: Submitted.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TimesheetRecord' }
+        '409': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:
@@ -1070,6 +1180,61 @@ components:
               id: { type: string, format: uuid }
               type: { $ref: '#/components/schemas/EventType' }
               occurredAt: { type: string, format: date-time }
+    TimesheetRow:
+      type: object
+      required:
+        [
+          workerId,
+          workerName,
+          employerName,
+          state,
+          revision,
+          approvedRevision,
+          approvedAt,
+          complete,
+          dailyMs,
+          totalMs,
+          sessionCount,
+          openSessions,
+          pendingSiteSessions,
+        ]
+      properties:
+        workerId: { type: string, format: uuid }
+        workerName: { type: string }
+        employerName: { type: [string, 'null'] }
+        state: { type: string, enum: [draft, submitted, approved] }
+        revision: { type: string, description: Revision of the records the totals come from now. }
+        approvedRevision: { type: [string, 'null'] }
+        approvedAt: { type: [string, 'null'], format: date-time }
+        complete:
+          {
+            type: boolean,
+            description: False when part of the week is at sites outside the reviewer's scope.,
+          }
+        dailyMs:
+          {
+            type: array,
+            items: { type: integer },
+            minItems: 7,
+            maxItems: 7,
+            description: Monday first; sessions count on the day they started.,
+          }
+        totalMs: { type: integer }
+        sessionCount: { type: integer }
+        openSessions: { type: integer }
+        pendingSiteSessions: { type: integer }
+    TimesheetRecord:
+      type: object
+      required: [workerId, weekStart, state, revision, approvedBy, approvedAt, version]
+      properties:
+        workerId: { type: string, format: uuid }
+        weekStart: { $ref: '#/components/schemas/LocalDate' }
+        state: { type: string, enum: [draft, submitted, approved] }
+        revision: { type: string }
+        approvedBy: { type: [string, 'null'], format: uuid }
+        approvedAt: { type: [string, 'null'], format: date-time }
+        snapshot: { type: [string, 'null'] }
+        version: { type: integer }
     Problem:
       type: object
       required: [type, title, status, requestId]

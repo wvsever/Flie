@@ -90,6 +90,16 @@ export class D1TimeStore implements TimeStore {
     return rows.results.map(toEvent);
   }
 
+  async eventsBetween(workerId: string, fromIso: string, toIso: string): Promise<TimeEvent[]> {
+    const rows = await this.db
+      .prepare(
+        'SELECT * FROM time_events WHERE worker_id = ? AND occurred_at >= ? AND occurred_at < ? ORDER BY sequence LIMIT ?',
+      )
+      .bind(workerId, fromIso, toIso, MAX_EVENTS)
+      .all<EventRow>();
+    return rows.results.map(toEvent);
+  }
+
   async appendEvent(e: TimeEvent): Promise<AppendResult> {
     try {
       await this.db.batch([
