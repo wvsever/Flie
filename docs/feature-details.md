@@ -385,3 +385,15 @@ Support company-operated installations, export and migration. For the portable h
 **Delivery tickets** None. [H2](commercial-and-hosting-options.md#ticket-h2) is declined.
 
 **Acceptance scenario** — None.
+
+## FEAT-8891c659-00b6-4f0c-bb8a-22f974575b93
+
+**Official CIaO link per worksite**
+
+**Status** — Planned.
+
+An administrator stores the official Check In and Out at Work link of a worksite. Accept only an HTTPS address on the government service's host. Today shows **Register official attendance** next to **Start work** when the selected site has a link. The action opens the government service in the browser. Flie sends nothing, stores no result and never shows an official registration as done. The action needs a connection and says so when offline. See [D-bc8847cb-6945-48fe-90cf-5231e77fe3f3](decisions-details.md#d-bc8847cb-6945-48fe-90cf-5231e77fe3f3).
+
+**Delivery tickets** [BE2](implementation-plan.md#ticket-be2). [Specification](belgium.md#what-flie-does).
+
+**Acceptance scenario** — Store a synthetic link on one site. A worker assigned there sees the action and it opens that address in a new context. A site without a link shows no action. A link on another host is refused. Starting work in Flie makes no request to the government host. Offline, the action explains that official registration needs a connection.

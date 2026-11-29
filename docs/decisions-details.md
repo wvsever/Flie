@@ -157,3 +157,17 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 **Affected tickets** — BE1, BE2 and BE3 cover both adapters. The CIAW adapter stops offering construction registrations on the configured CIaO start date.
 
 **Owning detail** — [Belgian statutory attendance](belgium.md)
+
+## D-bc8847cb-6945-48fe-90cf-5231e77fe3f3
+
+**Official CIaO link per worksite**
+
+**Status** — Accepted by the project owner, 29 November 2026
+
+**Decision and reason** — An administrator can store the official Check In and Out at Work link of a worksite. Today then shows **Register official attendance** next to **Start work**. The action opens the government service, where the worker signs in and registers. Flie sends nothing and stores no result. Workers reach the official registration from the place where they start their day, without a mandate, certificate or national number in Flie. Until an adapter passes BE3, Flie records internal hours only.
+
+**Alternatives considered** — Naming the official service in text only, which leaves the worker to find the right declaration; waiting for the CIaO adapter, which needs authority access and each worker's national register number.
+
+**Affected tickets** — BE2 delivers the link first. I2 worksites gain the link field.
+
+**Owning detail** — [Belgian statutory attendance](belgium.md#what-flie-does)

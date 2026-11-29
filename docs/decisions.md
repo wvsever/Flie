@@ -16,3 +16,4 @@
 | [D-f9fa68e0-04ff-4c1b-a475-729dc04eff40](decisions-details.md#d-f9fa68e0-04ff-4c1b-a475-729dc04eff40) | Offline outbox and offline grace (proposed) |
 | [D-8aaecfe9-0211-46fb-902e-e5dc4a6a95ce](decisions-details.md#d-8aaecfe9-0211-46fb-902e-e5dc4a6a95ce) | Weekly approval bound to a revision, exported from snapshots |
 | [D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec](decisions-details.md#d-c6725738-dbf8-4fc3-b344-2e4d1ae609ec) | Checkinatwork and CIaO adapters |
+| [D-bc8847cb-6945-48fe-90cf-5231e77fe3f3](decisions-details.md#d-bc8847cb-6945-48fe-90cf-5231e77fe3f3) | Official CIaO link per worksite |
