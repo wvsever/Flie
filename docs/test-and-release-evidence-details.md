@@ -123,7 +123,23 @@ GitHub Actions CI run 6 on `main` at merge commit `36a7303cfcd1b0ad4a355a68341dc
 | Mutation check | Removing the incomplete-scope rule makes tests fail |
 | Browser (Chromium, mobile and desktop) | A worker hands in the week; an administrator approves it, downloads a CSV containing it, reopens it with a reason and the CSV no longer contains it; a supervisor sees their crew without the download. axe finds no violations |
 
-**Not yet evidenced** — Corrections by supervisors (T3 remainder). A browser test of refused storage. Physical iOS and Android devices. Location suggestions and QR (T1 remainder). Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+GitHub Actions CI run 12 for the first T3 slice was cancelled when run 13 replaced it. Run 13 at `90a1849495af4cdfa0385c2bfc0cfd2267da6cc6`, which includes that slice, passed (https://github.com/wvsever/Flie/actions/runs/46309450135).
+
+**Results: T3 corrections, 29 November 2026** — Commit `09ce9d83dea07e9dc380b1d5d86a7f291f430919`. `npm run check`: pass, with 292 backend tests (12 of them for corrections), 57 Angular tests, 46 Playwright tests and 14 of 14 smoke checks.
+
+| Check | Actual result |
+|---|---|
+| Forgotten stop added by the supervisor | The week has no open session; totals 8:30; the earlier revision is stale and the new one approves; the recorded start is unchanged; the audit row holds actor and reason |
+| Worker blocked by a forgotten session | After a reviewer adds the stop, `/me/time` reports off and a new live start is accepted |
+| Replay and reuse | The same correction ID replays (one row); the same ID with another payload is refused (`mutation-reused`) |
+| Consistency | A second stop, a break while off, voiding a start whose stop remains, and a stop placed before a later start are each refused (`inconsistent-timeline`) |
+| Void | Removes time from the totals; voiding the same event again is refused (`already-voided`); another worker's event answers 404 |
+| Scope and rules | A supervisor gets 404 for an unsupervised site, before any timeline detail; a worker gets 403; one's own time is refused (`self-correction`); an approved week is refused (`week-approved`) until reopened; a future time, a start without a site, a short reason or an unknown kind answer 422 |
+| Week entries | Recorded and added entries are listed with their origin; a supervisor sees a week entirely at supervised sites and gets 404 otherwise; a worker gets 403 |
+| Regressions found while testing | An orphan stop after voiding a start; an out-of-scope request answered 409 instead of 404; a stop before an open session's start accepted. All fixed, with tests |
+| Browser (Chromium, mobile and desktop) | An administrator adds a forgotten stop with a reason; the entry shows "added by a reviewer"; **Approve week** appears; the worker's Today shows not working. axe finds no violations |
+
+**Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices. Location suggestions and QR (T1 remainder). Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
 
