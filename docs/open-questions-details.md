@@ -125,3 +125,23 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 **Responsible role / milestone** — Deployment maintainer · A3
 
 **Evidence that closes it** — Verify current Cloudflare billing terms and limit controls. State the residual exposure in the company deployment guide and enforce an application-side upload budget.
+
+## Q-58284772-1c24-441d-8336-c26728adadce
+
+**Provisional limits chosen during implementation**
+
+**Question** — Are these working values right for field crews, and who may change them per installation?
+
+| Value | Current setting | Where it is set | Introduced by |
+|---|---|---|---|
+| Late recording window: how long after the fact a worker may record an action themselves | 7 days | `MAX_LATE_MS` in `backend/src/domain/time.ts` | T1, [ADR 0006](adr/0006-internal-time-events.md) |
+| Device clock tolerance: how far a phone's clock may run ahead of the server | 5 minutes | `MAX_FUTURE_MS` in `backend/src/domain/time.ts` | T1 |
+| Server session lifetime, also the offline grace period | 14 days | `SESSION_LIFETIME_MS` in `backend/src/domain/lifetimes.ts`, `OFFLINE_GRACE_MS` in `frontend/src/app/session/session.service.ts` | I1, T2 ([ADR 0007](adr/0007-offline-outbox.md)) |
+| Invitation link lifetime | 7 days | `INVITATION_LIFETIME_MS` in `backend/src/domain/lifetimes.ts` | I1 |
+| Sign-in attempt lifetime (OIDC state) | 10 minutes | `AUTH_FLOW_LIFETIME_MS` in `backend/src/domain/lifetimes.ts` | I1 |
+| List sizes without pagination | 500 members or invitations; 1,000 sites, workers or assignments; 90 IDs per lookup | `backend/src/worker/adapters/` | I1, I2 |
+| Unsent actions after sign-out | Kept on the device for the same account | `frontend/src/app/offline/outbox.ts` | T2 (proposed) |
+
+**Responsible role / milestone** — Project owner with field pilot feedback · before REL1
+
+**Evidence that closes it** — Agree each value from the field usability pilot and the privacy review. Decide which values an installation may configure. Record the result in the decision register, and move configurable values into company settings with tests.
