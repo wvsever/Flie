@@ -14,7 +14,7 @@ import {
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { TimesheetRecord, TimesheetStore } from './time-ports';
-import type { TimeDeps } from './time';
+import { effectiveTimeline, type TimeDeps } from './time';
 
 export interface TimesheetDeps extends TimeDeps {
   readonly timesheets: TimesheetStore;
@@ -73,11 +73,13 @@ async function workerWeek(
   const from = startOfLocalDay(monday, timeZone);
   const to = startOfLocalDay(addDays(monday, 7), timeZone);
   // A day of margin either side so sessions crossing the week boundary are complete.
-  const events = await deps.time.eventsBetween(
+  const timeline = await effectiveTimeline(
+    deps,
     workerId,
     new Date(Date.parse(from) - 86_400_000).toISOString(),
     new Date(Date.parse(to) + 86_400_000).toISOString(),
   );
+  const events = timeline.events;
   const links = await deps.time.siteLinksFor(
     events.filter((event) => event.type === 'start').map((event) => event.id),
   );
@@ -93,7 +95,7 @@ async function workerWeek(
     : all.filter((session) => session.worksiteId !== null && scope.siteIds.has(session.worksiteId));
   return {
     summary: summarizeWeek(visible, monday, timeZone),
-    revision: revisionOf(events.at(-1)?.sequence ?? 0, links.length),
+    revision: revisionOf(timeline.lastSequence, links.length, timeline.adjustmentCount),
     complete: visible.length === all.length,
   };
 }

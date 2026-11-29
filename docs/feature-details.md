@@ -36,7 +36,7 @@ Start/stop/break; prevent inconsistent overlapping sessions or require audited c
 
 **Acceptance scenario** — Record a shift across midnight and a daylight-saving transition; review an overlapping start.
 
-**Status** — Core implemented in T1 ([ADR 0006](adr/0006-internal-time-events.md)). Start, break, resume and stop are immutable events. Overlapping or out-of-order starts are refused with a reason. Overnight shifts and both Brussels DST days total correctly in domain tests. Supervisor review of a refused or wrong entry belongs to T3.
+**Status** — Core implemented in T1 ([ADR 0006](adr/0006-internal-time-events.md)). Start, break, resume and stop are immutable events. Overlapping or out-of-order starts are refused with a reason. Overnight shifts and both Brussels DST days total correctly in domain tests. Since T3, reviewers correct wrong or missing entries with an audited reason, without editing recorded events.
 
 ## FEAT-3d590b74-61cb-4583-8f0b-c5b5e7c2cce6
 
@@ -48,7 +48,7 @@ Daily and weekly totals derived from events; draft/submitted/approved/reopened; 
 
 **Acceptance scenario** — Reopen an approved sheet, correct and reapprove it; retain the earlier revision.
 
-**Status** — Partly implemented in T3 ([ADR 0008](adr/0008-timesheet-approval.md)). Weekly totals come from events. Worker hand-in, approval bound to a revision, and reopening with a reason recorded in the audit trail all work. Not yet done: corrections, and keeping the earlier approved snapshot as its own revision.
+**Status** — Partly implemented in T3 ([ADR 0008](adr/0008-timesheet-approval.md)). Weekly totals come from events. Worker hand-in, approval bound to a revision, and reopening with a reason recorded in the audit trail all work. Corrections are done: a reviewer adds a missing event or voids a mistaken one, with a reason, and the browser test reapproves after a correction. Not yet done: keeping the earlier approved snapshot as its own record.
 
 ## FEAT-cc8d4e06-8876-45cd-903c-eca420fa949e
 

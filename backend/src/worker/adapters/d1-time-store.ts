@@ -1,5 +1,5 @@
 import type { AppendResult, SiteLink, TimeStore } from '../../application/time-ports';
-import type { EventType, TimeEvent } from '../../domain/time';
+import type { Adjustment, EventType, TimeEvent } from '../../domain/time';
 
 interface EventRow {
   id: string;
@@ -38,6 +38,32 @@ const toLink = (r: LinkRow): SiteLink => ({
   worksiteId: r.worksite_id,
   actorUserId: r.actor_user_id,
   reason: r.reason,
+  createdAt: r.created_at,
+});
+
+interface AdjustmentRow {
+  id: string;
+  worker_id: string;
+  kind: 'add' | 'void';
+  event_type: EventType | null;
+  occurred_at: string;
+  worksite_id: string | null;
+  target_event_id: string | null;
+  reason: string;
+  actor_user_id: string;
+  created_at: string;
+}
+
+const toAdjustment = (r: AdjustmentRow): Adjustment => ({
+  id: r.id,
+  workerId: r.worker_id,
+  kind: r.kind,
+  eventType: r.event_type,
+  occurredAt: r.occurred_at,
+  worksiteId: r.worksite_id,
+  targetEventId: r.target_event_id,
+  reason: r.reason,
+  actorUserId: r.actor_user_id,
   createdAt: r.created_at,
 });
 
@@ -91,13 +117,14 @@ export class D1TimeStore implements TimeStore {
   }
 
   async eventsBetween(workerId: string, fromIso: string, toIso: string): Promise<TimeEvent[]> {
+    // Keep the newest events if the cap is reached, so the current state is never computed from a truncated tail.
     const rows = await this.db
       .prepare(
-        'SELECT * FROM time_events WHERE worker_id = ? AND occurred_at >= ? AND occurred_at < ? ORDER BY sequence LIMIT ?',
+        'SELECT * FROM time_events WHERE worker_id = ? AND occurred_at >= ? AND occurred_at < ? ORDER BY sequence DESC LIMIT ?',
       )
       .bind(workerId, fromIso, toIso, MAX_EVENTS)
       .all<EventRow>();
-    return rows.results.map(toEvent);
+    return rows.results.map(toEvent).reverse();
   }
 
   async appendEvent(e: TimeEvent): Promise<AppendResult> {
@@ -130,6 +157,71 @@ export class D1TimeStore implements TimeStore {
       const message = uniqueViolation(error);
       if (message === null) throw error;
       return message.includes('time_events.id') ? 'duplicate-id' : 'sequence-taken';
+    }
+  }
+
+  async adjustmentsBetween(
+    workerId: string,
+    fromIso: string,
+    toIso: string,
+  ): Promise<Adjustment[]> {
+    const rows = await this.db
+      .prepare(
+        'SELECT * FROM time_adjustments WHERE worker_id = ? AND occurred_at >= ? AND occurred_at < ? ORDER BY occurred_at LIMIT ?',
+      )
+      .bind(workerId, fromIso, toIso, MAX_EVENTS)
+      .all<AdjustmentRow>();
+    return rows.results.map(toAdjustment);
+  }
+
+  async getAdjustment(id: string): Promise<Adjustment | null> {
+    const row = await this.db
+      .prepare('SELECT * FROM time_adjustments WHERE id = ?')
+      .bind(id)
+      .first<AdjustmentRow>();
+    return row === null ? null : toAdjustment(row);
+  }
+
+  async addAdjustment(a: Adjustment): Promise<'added' | 'duplicate-id' | 'already-voided'> {
+    try {
+      await this.db.batch([
+        this.db
+          .prepare(
+            `INSERT INTO time_adjustments (id, worker_id, kind, event_type, occurred_at, worksite_id, target_event_id, reason, actor_user_id, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          )
+          .bind(
+            a.id,
+            a.workerId,
+            a.kind,
+            a.eventType,
+            a.occurredAt,
+            a.worksiteId,
+            a.targetEventId,
+            a.reason,
+            a.actorUserId,
+            a.createdAt,
+          ),
+        this.db
+          .prepare(
+            `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+             VALUES (?, ?, ?, 'worker-time', ?, ?, json_object('reason', ?, 'occurredAt', ?))`,
+          )
+          .bind(
+            this.newId(),
+            a.actorUserId,
+            `time.${a.kind === 'add' ? 'added' : 'voided'}`,
+            a.workerId,
+            a.createdAt,
+            a.reason,
+            a.occurredAt,
+          ),
+      ]);
+      return 'added';
+    } catch (error: unknown) {
+      const message = uniqueViolation(error);
+      if (message === null) throw error;
+      return message.includes('time_adjustments.id') ? 'duplicate-id' : 'already-voided';
     }
   }
 

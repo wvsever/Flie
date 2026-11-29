@@ -21,6 +21,7 @@ import {
 import type { Failure, Result } from '../application/result';
 import * as sites from '../application/sites';
 import * as time from '../application/time';
+import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import type { Member } from '../domain/members';
@@ -264,6 +265,20 @@ const SITE_HANDLERS = {
   ),
   'timesheets.approve': siteMutation((c, b) => timesheets.approveTimesheet(c.sites, c.actor, b)),
   'timesheets.reopen': siteMutation((c, b) => timesheets.reopenTimesheet(c.sites, c.actor, b)),
+  'timesheets.entries': siteRead(
+    (c) =>
+      corrections.weekEntries(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('workerId'),
+        c.url.searchParams.get('week'),
+      ),
+    (value) => value,
+  ),
+  'timesheets.corrections': siteMutation(
+    (c, b) => corrections.correctTime(c.sites, c.actor, b),
+    201,
+  ),
   'me.timesheets.submit': siteMutation((c, b) => timesheets.submitOwnWeek(c.sites, c.actor, b)),
   'timesheets.export': async (context) => {
     const week = context.url.searchParams.get('week');

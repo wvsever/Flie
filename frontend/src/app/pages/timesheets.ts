@@ -13,10 +13,12 @@ import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { Session } from '../session/session.service';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
+import { WeekCorrections } from './week-corrections';
 
 /** Weekly review for supervisors (their sites) and administrators (everyone). */
 @Component({
   selector: 'flie-timesheets',
+  imports: [WeekCorrections],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-wide">
@@ -96,6 +98,16 @@ import { localToday, mondayOf, shiftDays } from '../shared/today';
               <p class="small muted">{{ reason }}</p>
             }
             <div class="row-actions">
+              @if (row.state !== 'approved') {
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [attr.aria-expanded]="open() === row.workerId"
+                  (click)="toggle(row.workerId)"
+                >
+                  {{ i18n.t('corrections.open') }}
+                </button>
+              }
               @if (row.state === 'approved') {
                 <button
                   type="button"
@@ -116,6 +128,13 @@ import { localToday, mondayOf, shiftDays } from '../shared/today';
                 </button>
               }
             </div>
+            @if (open() === row.workerId) {
+              <flie-week-corrections
+                [workerId]="row.workerId"
+                [week]="week()"
+                (changed)="reload()"
+              />
+            }
           </li>
         }
       </ul>
@@ -134,6 +153,8 @@ export class Timesheets implements OnInit {
   protected readonly loaded = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
+  /** The worker whose corrections panel is open. */
+  protected readonly open = signal<string | null>(null);
 
   protected readonly days = computed(() =>
     [0, 1, 2, 3, 4, 5, 6].map((offset) => {
@@ -165,7 +186,16 @@ export class Timesheets implements OnInit {
     void this.load();
   }
 
+  protected toggle(workerId: string): void {
+    this.open.set(this.open() === workerId ? null : workerId);
+  }
+
+  protected async reload(): Promise<void> {
+    await this.load();
+  }
+
   protected async move(days: number): Promise<void> {
+    this.open.set(null);
     this.week.set(shiftDays(this.week(), days));
     await this.load();
   }

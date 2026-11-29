@@ -61,10 +61,10 @@ export function summarizeWeek(
 
 /**
  * A revision identifies exactly which records a week's totals came from.
- * Events and site links are append-only, so any change produces a new value.
+ * Events, site links and adjustments are append-only, so any change produces a new value.
  */
-export function revisionOf(lastSequence: number, linkCount: number): string {
-  return `${String(lastSequence)}.${String(linkCount)}`;
+export function revisionOf(lastSequence: number, linkCount: number, adjustmentCount = 0): string {
+  return `${String(lastSequence)}.${String(linkCount)}.${String(adjustmentCount)}`;
 }
 
 export type ApprovalViolation =

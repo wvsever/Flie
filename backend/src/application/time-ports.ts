@@ -1,4 +1,4 @@
-import type { TimeEvent } from '../domain/time';
+import type { Adjustment, TimeEvent } from '../domain/time';
 
 export interface SiteLink {
   readonly id: string;
@@ -22,6 +22,10 @@ export interface TimeStore {
   eventsBetween(workerId: string, fromIso: string, toIso: string): Promise<TimeEvent[]>;
   /** Inserts the event and its audit row atomically. */
   appendEvent(event: TimeEvent): Promise<AppendResult>;
+  adjustmentsBetween(workerId: string, fromIso: string, toIso: string): Promise<Adjustment[]>;
+  getAdjustment(id: string): Promise<Adjustment | null>;
+  /** Inserts the adjustment and its audit row; reports a reused id or an event voided before. */
+  addAdjustment(adjustment: Adjustment): Promise<'added' | 'duplicate-id' | 'already-voided'>;
   getSiteLink(id: string): Promise<SiteLink | null>;
   siteLinksFor(eventIds: readonly string[]): Promise<SiteLink[]>;
   /** Returns false when the event already has a linked site. */

@@ -51,7 +51,9 @@ export type RouteId =
   | 'timesheets.approve'
   | 'timesheets.reopen'
   | 'timesheets.export'
-  | 'me.timesheets.submit';
+  | 'me.timesheets.submit'
+  | 'timesheets.entries'
+  | 'timesheets.corrections';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -112,6 +114,8 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/timesheets/reopen', methods: { POST: 'timesheets.reopen' } },
   { path: '/timesheets/export', methods: { GET: 'timesheets.export' } },
   { path: '/me/timesheets/submit', methods: { POST: 'me.timesheets.submit' } },
+  { path: '/timesheets/entries', methods: { GET: 'timesheets.entries' } },
+  { path: '/timesheets/corrections', methods: { POST: 'timesheets.corrections' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

@@ -818,6 +818,51 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/TimesheetRecord' }
         '409': { $ref: '#/components/responses/Problem' }
+  /timesheets/entries:
+    get:
+      operationId: listWeekEntries
+      summary: One worker's effective entries for a week, for review. Supervisors only for weeks entirely at sites they supervise (otherwise 404).
+      parameters:
+        - { name: workerId, in: query, required: true, schema: { type: string, format: uuid } }
+        - {
+            name: week,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: Effective entries in time order, and recorded entries that were voided.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [entries, voided]
+                properties:
+                  entries: { type: array, items: { $ref: '#/components/schemas/WeekEntry' } }
+                  voided: { type: array, items: { $ref: '#/components/schemas/WeekEntry' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /timesheets/corrections:
+    post:
+      operationId: correctTime
+      summary: Add a missing event or void a mistaken one for another worker, with a reason. Recorded events are never changed.
+      description: >-
+        Administrators for anyone; supervisors for time at sites they supervised that day (otherwise 404). 409 reasons are
+        self-correction, week-approved (reopen first), inconsistent-timeline, already-voided and mutation-reused. The client
+        id makes retries safe.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CorrectionCreate' }
+      responses:
+        '201':
+          description: Recorded, or a replay of the same correction.
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:
@@ -1235,6 +1280,27 @@ components:
         approvedAt: { type: [string, 'null'], format: date-time }
         snapshot: { type: [string, 'null'] }
         version: { type: integer }
+    WeekEntry:
+      type: object
+      required: [id, type, occurredAt, worksiteId, origin]
+      properties:
+        id: { type: string, format: uuid }
+        type: { $ref: '#/components/schemas/EventType' }
+        occurredAt: { type: string, format: date-time }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        origin: { type: string, enum: [recorded, added] }
+    CorrectionCreate:
+      type: object
+      required: [id, workerId, kind, reason]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        kind: { type: string, enum: [add, void] }
+        type: { $ref: '#/components/schemas/EventType' }
+        occurredAt: { type: string, format: date-time, description: 'For add; not in the future.' }
+        worksiteId: { type: string, format: uuid, description: Required when adding a start. }
+        targetEventId: { type: string, format: uuid, description: For void. }
+        reason: { type: string, minLength: 3, maxLength: 500 }
     Problem:
       type: object
       required: [type, title, status, requestId]

@@ -140,3 +140,81 @@ export function samePayload(
     stored.worksiteId === incoming.worksiteId
   );
 }
+
+/**
+ * A reviewer's correction: add a missing event or void a mistaken one.
+ * Raw events are never edited; the effective timeline applies adjustments.
+ */
+export interface Adjustment {
+  readonly id: string;
+  readonly workerId: string;
+  readonly kind: 'add' | 'void';
+  /** For 'add': the event added. */
+  readonly eventType: EventType | null;
+  /** For 'add': when it happened; for 'void': the voided event's time. */
+  readonly occurredAt: string;
+  readonly worksiteId: string | null;
+  /** For 'void': the event that no longer counts. */
+  readonly targetEventId: string | null;
+  readonly reason: string;
+  readonly actorUserId: string;
+  readonly createdAt: string;
+}
+
+/** Raw events minus voided ones plus added ones, in time order (recorded events first on a tie). */
+export function effectiveEvents(
+  events: readonly TimeEvent[],
+  adjustments: readonly Adjustment[],
+): TimeEvent[] {
+  const voided = new Set(adjustments.filter((a) => a.kind === 'void').map((a) => a.targetEventId));
+  const added: TimeEvent[] = adjustments
+    .filter((a) => a.kind === 'add' && a.eventType !== null)
+    .map((a) => ({
+      id: a.id,
+      workerId: a.workerId,
+      sequence: Number.MAX_SAFE_INTEGER,
+      type: a.eventType as EventType,
+      occurredAt: a.occurredAt,
+      receivedAt: a.createdAt,
+      worksiteId: a.eventType === 'start' ? a.worksiteId : null,
+      recordedBy: a.actorUserId,
+    }));
+  return [...events.filter((event) => !voided.has(event.id)), ...added].sort(
+    (a, b) => Date.parse(a.occurredAt) - Date.parse(b.occurredAt) || a.sequence - b.sequence,
+  );
+}
+
+/**
+ * Every transition is valid. Events before the first start in the window are
+ * the tail of an earlier session and are skipped, so a window can begin mid-shift.
+ */
+export function isConsistent(events: readonly Pick<TimeEvent, 'type'>[]): boolean {
+  const first = events.findIndex((event) => event.type === 'start');
+  if (first === -1) return true;
+  let state: WorkState = 'off';
+  for (const event of events.slice(first)) {
+    const next: WorkState | undefined = TRANSITIONS[state][event.type];
+    if (next === undefined) return false;
+    state = next;
+  }
+  return true;
+}
+
+/**
+ * Strict check from a point where the worker is known to be off (the first
+ * start already in the window), plus the lenient check for the whole window.
+ */
+export function isConsistentAfter(
+  events: readonly Pick<TimeEvent, 'type' | 'occurredAt'>[],
+  knownOffBefore: string | null,
+): boolean {
+  if (!isConsistent(events)) return false;
+  if (knownOffBefore === null) return true;
+  let state: WorkState = 'off';
+  for (const event of events.filter((candidate) => candidate.occurredAt >= knownOffBefore)) {
+    const next: WorkState | undefined = TRANSITIONS[state][event.type];
+    if (next === undefined) return false;
+    state = next;
+  }
+  return true;
+}

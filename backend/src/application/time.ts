@@ -3,6 +3,7 @@ import { hasPermission } from '../domain/roles';
 import { isSelectable, type Worker } from '../domain/sites';
 import {
   checkNextEvent,
+  effectiveEvents,
   isEventType,
   samePayload,
   sessions,
@@ -27,6 +28,33 @@ const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\
 type Body = Readonly<Record<string, unknown>>;
 const asBody = (body: unknown): Body =>
   typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Body) : {};
+
+/** How far back the effective timeline is read for live recording: the late window plus a margin. */
+const TIMELINE_WINDOW_MS = 40 * 24 * 60 * 60 * 1000;
+
+/** Recorded events with reviewers' adjustments applied, for an interval. */
+export async function effectiveTimeline(
+  deps: TimeDeps,
+  workerId: string,
+  fromIso: string,
+  toIso: string,
+): Promise<{ events: TimeEvent[]; lastSequence: number; adjustmentCount: number }> {
+  const [events, adjustments] = await Promise.all([
+    deps.time.eventsBetween(workerId, fromIso, toIso),
+    deps.time.adjustmentsBetween(workerId, fromIso, toIso),
+  ]);
+  return {
+    events: effectiveEvents(events, adjustments),
+    lastSequence: events.reduce((max, event) => Math.max(max, event.sequence), 0),
+    adjustmentCount: adjustments.length,
+  };
+}
+
+async function recentTimeline(deps: TimeDeps, workerId: string, now: string): Promise<TimeEvent[]> {
+  const from = new Date(Date.parse(now) - TIMELINE_WINDOW_MS).toISOString();
+  const to = new Date(Date.parse(now) + 86_400_000).toISOString();
+  return (await effectiveTimeline(deps, workerId, from, to)).events;
+}
 
 export interface Recorded {
   readonly event: TimeEvent;
@@ -98,15 +126,20 @@ export async function recordEvent(
     return fail({ kind: 'invalid', field: 'worksiteId', reason: 'not-selectable' });
   }
 
-  const last = await deps.time.lastEvent(worker.id);
   const now = deps.clock.now();
+  // Order and transitions follow the effective timeline, so a reviewer's added stop lets the worker start again.
+  const [lastRecorded, timeline] = await Promise.all([
+    deps.time.lastEvent(worker.id),
+    recentTimeline(deps, worker.id, now),
+  ]);
+  const last = timeline.at(-1) ?? null;
   const violation = checkNextEvent(last, { type, occurredAt: occurred }, now);
   if (violation !== null) return fail({ kind: 'conflict', reason: violation });
 
   const event: TimeEvent = {
     id,
     workerId: worker.id,
-    sequence: (last?.sequence ?? 0) + 1,
+    sequence: (lastRecorded?.sequence ?? 0) + 1,
     type,
     occurredAt: occurred,
     receivedAt: now,
@@ -158,17 +191,15 @@ export async function myTime(deps: TimeDeps, actor: Actor | null): Promise<Resul
   const date = localDateIn(new Date(now), timeZone);
   const midnight = startOfLocalDay(date, timeZone);
 
-  const [last, lastStart] = await Promise.all([
-    deps.time.lastEvent(worker.id),
-    deps.time.lastStart(worker.id),
-  ]);
-  const state = stateAfterLast(last?.type ?? null);
+  const timeline = await recentTimeline(deps, worker.id, now);
+  const lastStart = timeline.filter((event) => event.type === 'start').at(-1) ?? null;
+  const state = stateAfterLast(timeline.at(-1)?.type ?? null);
   // Include an open session that began before midnight (an overnight shift).
   const since =
     state !== 'off' && lastStart !== null && lastStart.occurredAt < midnight
       ? lastStart.occurredAt
       : midnight;
-  const events = await deps.time.eventsSince(worker.id, since);
+  const events = timeline.filter((event) => event.occurredAt >= since);
 
   const links = await deps.time.siteLinksFor(
     events.filter((event) => event.type === 'start').map((event) => event.id),

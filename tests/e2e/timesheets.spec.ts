@@ -49,3 +49,42 @@ test('a supervisor reviews the hours of their crew', async ({ page }) => {
   await expect(page.getByRole('listitem').filter({ hasText: 'Kim Roofer' })).toBeVisible();
   await expectNoAxeViolations(page);
 });
+
+test('an administrator adds a forgotten stop with a reason, and the week becomes approvable', async ({
+  page,
+  browser,
+}) => {
+  const worker = await browser.newPage();
+  await signInAs(worker, /Robin Worker/);
+  const card = worker.getByRole('region', { name: 'Working time' });
+  await card.getByRole('button', { name: 'Change site' }).click();
+  await card.getByLabel('Harbour Lane 12 (demo)').check();
+  await card.getByRole('button', { name: 'Use this site' }).click();
+  await card.getByRole('button', { name: 'Start work' }).click();
+  await expect(card.getByRole('status').first()).toContainText('Working since');
+
+  await signInAs(page, /Alex Admin/);
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Hours' }).click();
+  const robin = page.getByRole('listitem').filter({ hasText: 'Robin Worker (demo)' }).first();
+  await expect(robin).toContainText('Work is still running');
+  await robin.getByRole('button', { name: 'Correct' }).click();
+  await robin.getByLabel('Entry', { exact: true }).selectOption('stop');
+  // The current local time to the second: after the start, and not in the future.
+  const now = await page.evaluate(() => {
+    const date = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+  });
+  await robin.getByLabel('Date and time').fill(now);
+  await robin.getByLabel('Reason').fill('Forgot to tap stop');
+  await robin.getByRole('button', { name: 'Add entry' }).click();
+  await expect(robin.getByText('added by a reviewer')).toBeVisible();
+  await expect(robin.getByRole('button', { name: 'Approve week' })).toBeVisible();
+  await expectNoAxeViolations(page);
+
+  await worker.reload();
+  await expect(
+    worker.getByRole('region', { name: 'Working time' }).getByRole('status').first(),
+  ).toContainText('You are not working.');
+  await worker.close();
+});
