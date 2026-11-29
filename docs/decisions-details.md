@@ -144,6 +144,16 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 **Owning detail** — [ADR 0008](adr/0008-timesheet-approval.md)
 
+## D-c2d3ab65-d4a1-4776-9298-0711e3c034eb
+
+**Work orders bound to the version seen**
+
+**Status** — Accepted for the first slice of F1, 29 November 2026
+
+**Decision and reason** — Give each work order a version and refuse a change made from an older one, so two people working from different screens cannot overwrite each other. Key each change by a client mutation ID in an append-only history, so a repeated request is harmless. Only the assigned worker starts and completes the work, and only an administrator or the site's supervisor accepts it, never their own. Alternatives considered were last-write-wins, which loses changes silently, and locking an order while someone views it, which fails on phones that go offline.
+
+**Owning detail** — [ADR 0009](adr/0009-work-orders.md)
+
 ## D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec
 
 **Checkinatwork and CIaO adapters**

@@ -53,7 +53,13 @@ export type RouteId =
   | 'timesheets.export'
   | 'me.timesheets.submit'
   | 'timesheets.entries'
-  | 'timesheets.corrections';
+  | 'timesheets.corrections'
+  | 'worksite.workOrders.list'
+  | 'worksite.workOrders.create'
+  | 'workOrder.get'
+  | 'workOrder.update'
+  | 'workOrder.act'
+  | 'me.workOrders';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -116,6 +122,13 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/me/timesheets/submit', methods: { POST: 'me.timesheets.submit' } },
   { path: '/timesheets/entries', methods: { GET: 'timesheets.entries' } },
   { path: '/timesheets/corrections', methods: { POST: 'timesheets.corrections' } },
+  {
+    path: '/worksites/:id/work-orders',
+    methods: { GET: 'worksite.workOrders.list', POST: 'worksite.workOrders.create' },
+  },
+  { path: '/work-orders/:id', methods: { GET: 'workOrder.get', PATCH: 'workOrder.update' } },
+  { path: '/work-orders/:id/actions', methods: { POST: 'workOrder.act' } },
+  { path: '/me/work-orders', methods: { GET: 'me.workOrders' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

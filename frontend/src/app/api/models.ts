@@ -166,3 +166,27 @@ export interface TimesheetRow {
   readonly openSessions: number;
   readonly pendingSiteSessions: number;
 }
+
+export type WorkOrderState = 'draft' | 'assigned' | 'in-progress' | 'completed' | 'accepted';
+export type WorkOrderAction = 'assign' | 'start' | 'complete' | 'accept' | 'return';
+
+export interface WorkOrder {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly title: string;
+  readonly description: string;
+  readonly plannedOn: string;
+  readonly assigneeWorkerId: string | null;
+  readonly assigneeName: string | null;
+  readonly state: WorkOrderState;
+  readonly completionNote: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+export interface WorkOrderOutcome {
+  readonly workOrder: WorkOrder;
+  readonly replayed: boolean;
+}

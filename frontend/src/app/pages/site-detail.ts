@@ -21,11 +21,12 @@ import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { EndDate } from '../shared/end-date';
 import { SiteQr } from '../shared/site-qr';
+import { SiteWorkOrders } from './work-orders';
 import { localToday } from '../shared/today';
 
 @Component({
   selector: 'flie-site-detail',
-  imports: [RouterLink, EndDate, SiteQr],
+  imports: [RouterLink, EndDate, SiteQr, SiteWorkOrders],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -75,6 +76,13 @@ import { localToday } from '../shared/today';
             }
           </ul>
         </section>
+
+        <flie-site-work-orders
+          [siteId]="site.id"
+          [assignments]="assignments()"
+          [canManage]="admin()"
+          [siteActive]="site.state === 'active'"
+        />
 
         @if (admin() && site.state === 'active') {
           <section class="card" aria-labelledby="assign-heading">

@@ -100,7 +100,7 @@ describe('SiteDetail', () => {
     select.value = 'w2';
     select.dispatchEvent(new Event('change'));
     await settle(fixture);
-    root.querySelector<HTMLFormElement>('form')?.dispatchEvent(new Event('submit'));
+    root.querySelector('#assign-worker')?.closest('form')?.dispatchEvent(new Event('submit'));
     const request = http.expectOne({ method: 'POST', url: '/api/v1/worksites/s1/assignments' });
     expect(request.request.body).toMatchObject({ workerId: 'w2', siteRole: 'crew' });
     expect((request.request.body as { startsOn: string }).startsOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);

@@ -858,6 +858,126 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/work-orders:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteWorkOrders
+      summary: Work orders at a site, newest planned first (at most 500).
+      description: Administrators for every site; supervisors for sites they supervise today (otherwise 404). Workers get 403.
+      responses:
+        '200':
+          description: The site's work orders.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [workOrders]
+                properties:
+                  workOrders:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkOrder' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createWorkOrder
+      summary: Create a draft work order at a site (administrators).
+      description: >-
+        The client id makes retries safe: the same id with the same fields returns the stored order with replayed true;
+        with other fields it is refused as mutation-reused. An archived site gives 409 site-archived.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorkOrderCreate' }
+      responses:
+        '201':
+          description: Created, or a replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkOrderOutcome' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getWorkOrder
+      summary: One work order.
+      description: Visible to administrators, the site's supervisor today and the assigned worker; anyone else gets 404.
+      responses:
+        '200':
+          description: The work order.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkOrder' }
+        '404': { $ref: '#/components/responses/Problem' }
+    patch:
+      operationId: editWorkOrder
+      summary: Change the title, description or planned date before work starts (administrators).
+      description: >-
+        Refused with 409 stale-version when the order changed since the given version, and not-editable once work has
+        started. Moving the date of an assigned order requires the worker to be assigned to the site on the new date.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorkOrderEdit' }
+      responses:
+        '200':
+          description: Changed, or a replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkOrderOutcome' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/actions:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: actOnWorkOrder
+      summary: Assign, start, complete, accept or return a work order.
+      description: >-
+        assign is for administrators; start and complete for the assigned worker; accept and return for an administrator
+        or the site's supervisor today, never on their own work (409 self-acceptance). Every action carries the version the
+        person saw: 409 stale-version when it changed, invalid-transition when the state does not allow the action. A
+        repeated mutationId returns the current order with replayed true; the same id for another action is mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorkOrderAction' }
+      responses:
+        '200':
+          description: Applied, or a replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkOrderOutcome' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/work-orders:
+    get:
+      operationId: myWorkOrders
+      summary: The signed-in worker's work orders for Today.
+      description: Open orders planned up to today and every order planned today. Empty for a member without a worker record.
+      responses:
+        '200':
+          description: The worker's work orders.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [workOrders]
+                properties:
+                  workOrders:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkOrder' }
 components:
   securitySchemes:
     session:
@@ -1284,6 +1404,80 @@ components:
         occurredAt: { type: string, format: date-time }
         worksiteId: { type: [string, 'null'], format: uuid }
         origin: { type: string, enum: [recorded, added] }
+    WorkOrder:
+      type: object
+      required:
+        [
+          id,
+          worksiteId,
+          worksiteLabel,
+          title,
+          description,
+          plannedOn,
+          assigneeWorkerId,
+          assigneeName,
+          state,
+          completionNote,
+          version,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        worksiteLabel: { type: string }
+        title: { type: string, maxLength: 120 }
+        description: { type: string, maxLength: 2000 }
+        plannedOn: { type: string, format: date }
+        assigneeWorkerId: { type: [string, 'null'], format: uuid }
+        assigneeName: { type: [string, 'null'] }
+        state: { type: string, enum: [draft, assigned, in-progress, completed, accepted] }
+        completionNote: { type: [string, 'null'] }
+        version: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    WorkOrderOutcome:
+      type: object
+      required: [workOrder, replayed]
+      properties:
+        workOrder: { $ref: '#/components/schemas/WorkOrder' }
+        replayed: { type: boolean }
+    WorkOrderCreate:
+      type: object
+      required: [id, title, plannedOn]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string, minLength: 1, maxLength: 120 }
+        description: { type: string, maxLength: 2000 }
+        plannedOn: { type: string, format: date }
+    WorkOrderEdit:
+      type: object
+      required: [mutationId, version]
+      properties:
+        mutationId: { type: string, format: uuid }
+        version: { type: integer, minimum: 1 }
+        title: { type: string, minLength: 1, maxLength: 120 }
+        description: { type: string, maxLength: 2000 }
+        plannedOn: { type: string, format: date }
+    WorkOrderAction:
+      type: object
+      required: [mutationId, action, version]
+      properties:
+        mutationId: { type: string, format: uuid }
+        action: { type: string, enum: [assign, start, complete, accept, return] }
+        version: { type: integer, minimum: 1 }
+        workerId:
+          {
+            type: string,
+            format: uuid,
+            description: For assign; the worker must be assigned to the site on the planned date.,
+          }
+        note:
+          {
+            type: string,
+            maxLength: 2000,
+            description: Optional for complete; required for return.,
+          }
     CorrectionCreate:
       type: object
       required: [id, workerId, kind, reason]

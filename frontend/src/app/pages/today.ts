@@ -13,12 +13,13 @@ import { CompanyProfile } from '../company/company.service';
 import { AccountCache } from '../offline/account-cache';
 import { HealthStatus } from '../health/health-status';
 import { TimeCard } from './time-card';
+import { MyWorkOrders } from './work-orders';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 
 @Component({
   selector: 'flie-today',
-  imports: [HealthStatus, RouterLink, TimeCard],
+  imports: [HealthStatus, MyWorkOrders, RouterLink, TimeCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -53,6 +54,10 @@ import { Session } from '../session/session.service';
       }
 
       <flie-time-card [day]="day()" [scannedSiteId]="scannedSiteId" />
+
+      @if (day()?.worker) {
+        <flie-my-work-orders />
+      }
 
       @if (session.isAdmin()) {
         <section class="card" aria-labelledby="admin-heading">

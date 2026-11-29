@@ -24,12 +24,15 @@ import * as time from '../application/time';
 import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
+import * as workOrders from '../application/work-orders';
+import type { WorkOrderDeps } from '../application/work-orders';
 import type { Member } from '../domain/members';
 import { D1DatabaseProbe } from './adapters/d1-database-probe';
 import { D1IdentityStore } from './adapters/d1-identity-store';
 import { D1SiteStore } from './adapters/d1-site-store';
 import { D1TimeStore } from './adapters/d1-time-store';
 import { D1TimesheetStore } from './adapters/d1-timesheet-store';
+import { D1WorkOrderStore } from './adapters/d1-work-order-store';
 import { OauthOidcProvider } from './adapters/oidc-provider';
 import {
   SESSION_COOKIE,
@@ -50,7 +53,7 @@ interface Context {
   readonly requestId: string;
   readonly params: Readonly<Record<string, string>>;
   readonly deps: IdentityDeps;
-  readonly sites: TimesheetDeps;
+  readonly sites: TimesheetDeps & WorkOrderDeps;
   readonly actor: Actor | null;
   readonly oidc: OidcProvider | null;
 }
@@ -280,6 +283,24 @@ const SITE_HANDLERS = {
     201,
   ),
   'me.timesheets.submit': siteMutation((c, b) => timesheets.submitOwnWeek(c.sites, c.actor, b)),
+  'worksite.workOrders.list': siteRead(
+    (c) => workOrders.listSiteWorkOrders(c.sites, c.actor, id(c)),
+    (orders) => ({ workOrders: orders }),
+  ),
+  'worksite.workOrders.create': siteMutation(
+    (c, b) => workOrders.createWorkOrder(c.sites, c.actor, id(c), b),
+    201,
+  ),
+  'workOrder.get': siteRead(
+    (c) => workOrders.getWorkOrder(c.sites, c.actor, id(c)),
+    (order) => order,
+  ),
+  'workOrder.update': siteMutation((c, b) => workOrders.editWorkOrder(c.sites, c.actor, id(c), b)),
+  'workOrder.act': siteMutation((c, b) => workOrders.actOnWorkOrder(c.sites, c.actor, id(c), b)),
+  'me.workOrders': siteRead(
+    (c) => workOrders.myWorkOrders(c.sites, c.actor),
+    (orders) => ({ workOrders: orders }),
+  ),
   'timesheets.export': async (context) => {
     const week = context.url.searchParams.get('week');
     const result = await timesheets.exportWeek(context.sites, context.actor, week);
@@ -574,6 +595,7 @@ export default {
               random: webRandom,
               time: new D1TimeStore(env.DB),
               timesheets: new D1TimesheetStore(env.DB),
+              workOrders: new D1WorkOrderStore(env.DB),
               companyTimeZone: async () =>
                 (await deps.store.getCompany())?.timezone ?? 'Europe/Brussels',
             },

@@ -1,0 +1,52 @@
+import type { WorkOrderAction, WorkOrderState } from '../domain/work-orders';
+
+export interface WorkOrder {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly title: string;
+  readonly description: string;
+  readonly plannedOn: string;
+  readonly assigneeWorkerId: string | null;
+  readonly assigneeName: string | null;
+  readonly state: WorkOrderState;
+  readonly completionNote: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+export interface WorkOrderChange {
+  /** The client's mutation id. */
+  readonly id: string;
+  readonly workOrderId: string;
+  readonly action: WorkOrderAction | 'create' | 'edit';
+  readonly actorUserId: string;
+  readonly versionAfter: number;
+  readonly note: string | null;
+  readonly occurredAt: string;
+}
+
+/** The stored fields a change writes; names are filled in on read. */
+export type WorkOrderFields = Omit<WorkOrder, 'worksiteLabel' | 'assigneeName'>;
+
+/** Persistence for work orders and their append-only history. */
+export interface WorkOrderStore {
+  get(id: string): Promise<WorkOrder | null>;
+  /** Newest planned first, at most 500. */
+  listForWorksite(worksiteId: string): Promise<WorkOrder[]>;
+  /** Orders assigned to the worker planned on or before the date, newest first, at most 200. */
+  listForAssignee(workerId: string, plannedOnOrBefore: string): Promise<WorkOrder[]>;
+  getChange(id: string): Promise<WorkOrderChange | null>;
+  /** Inserts the order with its 'create' change; 'duplicate-id' when either id exists. */
+  create(order: WorkOrderFields, change: WorkOrderChange): Promise<'created' | 'duplicate-id'>;
+  /**
+   * Writes the new fields when the stored version still equals `expectedVersion`,
+   * and records the change in the same batch. 'stale' when the order moved on.
+   */
+  update(
+    order: WorkOrderFields,
+    expectedVersion: number,
+    change: WorkOrderChange,
+  ): Promise<'updated' | 'stale' | 'duplicate-id'>;
+}

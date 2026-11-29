@@ -92,6 +92,8 @@ Assigned task, status, notes and completion evidence; signatures deferred pendin
 
 **Acceptance scenario** — Complete an assigned order and verify a stale edit raises a conflict.
 
+**Status** — Partly implemented (F1 first slice, [ADR 0009](adr/0009-work-orders.md)). Assigned task, status and a completion note work: an administrator creates and assigns orders on the site page, the worker starts and completes them on Today, and the site's supervisor accepts them or sends them back with a reason. A change from an outdated screen is refused and the latest version is shown, as the browser test checks. Completion evidence such as photos (F2) and signatures are not implemented.
+
 ## FEAT-fc47d50a-4bbc-4a39-9753-2585efcdd424
 
 **Export**

@@ -54,6 +54,9 @@ export class ApiError extends Error {
       'user-already-linked',
       'already-ended',
       'end-before-start',
+      'self-acceptance',
+      'not-editable',
+      'not-assigned-to-site',
     ];
     if (this.reason !== null && known.includes(this.reason))
       return `error.${this.reason}` as MessageKey;
