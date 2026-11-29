@@ -645,6 +645,69 @@ paths:
                         },
                     },
                 }
+  /me/time:
+    get:
+      operationId: getMyTime
+      summary: The member's own work state and sessions today (company time zone), including a shift still open from before midnight.
+      responses:
+        '200':
+          description: State and sessions.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyTime' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /me/time-events:
+    post:
+      operationId: recordTimeEvent
+      summary: Record start, break, resume or stop for the member's own worker. Internal timekeeping only; never a statutory registration.
+      description: >-
+        The client generates the event id (UUID v4); it is the durable idempotency key. Repeating the same
+        id and payload returns 200 with the original event and replayed true. Reusing an id with a different
+        payload returns 409 mutation-reused. Events must follow the last one in time and be a valid transition;
+        otherwise 409 with reason invalid-transition, out-of-order, in-the-future (more than 5 minutes ahead),
+        too-old (more than 7 days late), timeline-changed (a concurrent device appended first), no-worker,
+        worker-inactive or not-engaged.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TimeEventCreate' }
+      responses:
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TimeEvent' }
+        '200':
+          description: A replay of an event already recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TimeEvent' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/time-events/{id}/site:
+    post:
+      operationId: linkSiteToStart
+      summary: Link a site to the member's own start that was recorded with the site pending. The start event is not changed.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, worksiteId]
+              properties:
+                id:
+                  { type: string, format: uuid, description: Client mutation id for safe retries. }
+                worksiteId: { type: string, format: uuid }
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '201':
+          description: Linked, or a replay of the same link.
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:
@@ -942,6 +1005,71 @@ components:
                   timezone: { type: string }
                   latitude: { type: [number, 'null'] }
                   longitude: { type: [number, 'null'] }
+    EventType:
+      type: string
+      enum: [start, break, resume, stop]
+    TimeEventCreate:
+      type: object
+      required: [id, type, occurredAt]
+      properties:
+        id: { type: string, format: uuid }
+        type: { $ref: '#/components/schemas/EventType' }
+        occurredAt: { type: string, format: date-time, description: Device time of the action. }
+        worksiteId:
+          type: [string, 'null']
+          format: uuid
+          description: Only for start. Null or absent means the site is pending.
+    TimeEvent:
+      type: object
+      required: [id, sequence, type, occurredAt, receivedAt, worksiteId, replayed]
+      properties:
+        id: { type: string, format: uuid }
+        sequence: { type: integer, minimum: 1 }
+        type: { $ref: '#/components/schemas/EventType' }
+        occurredAt: { type: string, format: date-time }
+        receivedAt: { type: string, format: date-time, description: Server time of acceptance. }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        replayed: { type: boolean }
+    MyTime:
+      type: object
+      required: [date, state, sessions, workedTodayMs, events]
+      properties:
+        date: { $ref: '#/components/schemas/LocalDate' }
+        state: { type: string, enum: ['off', working, on-break] }
+        workedTodayMs: { type: integer }
+        sessions:
+          type: array
+          items:
+            type: object
+            required:
+              [
+                startEventId,
+                startedAt,
+                endedAt,
+                worksiteId,
+                worksiteLabel,
+                siteLinked,
+                workedMs,
+                breakMs,
+              ]
+            properties:
+              startEventId: { type: string, format: uuid }
+              startedAt: { type: string, format: date-time }
+              endedAt: { type: [string, 'null'], format: date-time }
+              worksiteId: { type: [string, 'null'], format: uuid }
+              worksiteLabel: { type: [string, 'null'] }
+              siteLinked: { type: boolean }
+              workedMs: { type: integer }
+              breakMs: { type: integer }
+        events:
+          type: array
+          items:
+            type: object
+            required: [id, type, occurredAt]
+            properties:
+              id: { type: string, format: uuid }
+              type: { $ref: '#/components/schemas/EventType' }
+              occurredAt: { type: string, format: date-time }
     Problem:
       type: object
       required: [type, title, status, requestId]

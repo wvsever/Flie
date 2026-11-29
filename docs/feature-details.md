@@ -24,7 +24,7 @@ Always show **Start work**. Prefill the single planned site and allow changing i
 
 **Acceptance scenario** — Start offline with no assigned site or phone permissions, then link the site without changing the recorded start.
 
-**Status** — Groundwork from I2: Today shows the assigned site or sites with their addresses, and the API lists open site labels for manual choice. **Start work**, the pending site, location suggestions and QR belong to T1.
+**Status** — Partly implemented. Today always shows **Start work**: one planned site is prefilled, and with none or several the worker chooses or starts with the site pending. A pending site can be linked later without changing the recorded start (I2, T1). Starting offline needs T2. **Use my location** and QR are not implemented yet.
 
 ## FEAT-e549d2ed-2df7-48ba-b2d0-d454eff03398
 
@@ -35,6 +35,8 @@ Start/stop/break; prevent inconsistent overlapping sessions or require audited c
 **Delivery tickets** [T1](implementation-plan.md#ticket-t1). [Specification](functional-specification.md).
 
 **Acceptance scenario** — Record a shift across midnight and a daylight-saving transition; review an overlapping start.
+
+**Status** — Core implemented in T1 ([ADR 0006](adr/0006-internal-time-events.md)). Start, break, resume and stop are immutable events. Overlapping or out-of-order starts are refused with a reason. Overnight shifts and both Brussels DST days total correctly in domain tests. Supervisor review of a refused or wrong entry belongs to T3.
 
 ## FEAT-3d590b74-61cb-4583-8f0b-c5b5e7c2cce6
 

@@ -113,3 +113,13 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 **Decision and reason** — Supervisors see a worksite only while they have an effective supervisor assignment there, and that requires an engagement covering the same day. Workers see their own assignments and site labels only. Out-of-scope site identifiers answer 404. Records end or are archived rather than deleted, so history keeps resolving. Alternatives considered were a static supervisor-to-site table, which would not follow dated changes, and project-wide supervisor access, which would show more crews than needed.
 
 **Owning detail** — [ADR 0005](adr/0005-worksite-access-and-effective-dates.md)
+
+## D-d54f7b14-51ab-4772-b3f7-de81a2ca337a
+
+**Immutable time events keyed by client mutation ID**
+
+**Status** — Accepted for T1, 29 November 2026
+
+**Decision and reason** — Record internal time as immutable events whose client-generated UUID is the durable idempotency key. A per-worker sequence enforces one timeline, and a pending site is linked by a separate audited correction. Retries and multiple devices then cannot duplicate or reorder time, and nothing is backdated silently. Alternatives considered were server-generated IDs with short-lived idempotency records, which fail for replays weeks later, and editable shift rows, which lose the original record.
+
+**Owning detail** — [ADR 0006](adr/0006-internal-time-events.md)

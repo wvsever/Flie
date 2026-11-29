@@ -6,7 +6,7 @@
 
 Flie is a free, open-source workforce management platform for small construction and field-service companies, simplifying attendance registration, timesheets, planning and site documentation.
 
-> Project status: Phase 0. The Angular PWA and TypeScript Worker scaffold ([A1](docs/implementation-plan.md#ticket-a1)) runs locally with emulated D1 and R2, a health endpoint and unit suites. Pull-request CI ([A2](docs/implementation-plan.md#ticket-a2)) runs lint, type checks, unit, smoke and browser tests. Members, roles, invitations and company settings ([I1](docs/implementation-plan.md#ticket-i1)), and projects, worksites, workers, subcontractors and dated assignments ([I2](docs/implementation-plan.md#ticket-i2)), work locally in English, Dutch and French. Workers see today's site on the Today screen. Production sign-in needs an identity provider of the company's choice. Timekeeping is not implemented yet. To build and test locally, see [local development](docs/deployment.md#local-development). The next engineering ticket is [T1](docs/implementation-plan.md#ticket-t1) (internal start, break and stop).
+> Project status: Phase 0. The Angular PWA and TypeScript Worker scaffold ([A1](docs/implementation-plan.md#ticket-a1)) runs locally with emulated D1 and R2, a health endpoint and unit suites. Pull-request CI ([A2](docs/implementation-plan.md#ticket-a2)) runs lint, type checks, unit, smoke and browser tests. Members, roles, invitations and company settings ([I1](docs/implementation-plan.md#ticket-i1)), and projects, worksites, workers, subcontractors and dated assignments ([I2](docs/implementation-plan.md#ticket-i2)), work locally in English, Dutch and French. Workers see today's site on the Today screen and record internal working time with one tap ([T1](docs/implementation-plan.md#ticket-t1)): start, break, resume and stop, with the site chosen or left pending. Recording needs a connection until the offline outbox ([T2](docs/implementation-plan.md#ticket-t2)) exists. Production sign-in needs an identity provider of the company's choice. To build and test locally, see [local development](docs/deployment.md#local-development). The next engineering ticket is [T2](docs/implementation-plan.md#ticket-t2) (offline outbox).
 
 ## Documentation index
 
@@ -33,6 +33,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Scaffold toolchain decision | [docs/adr/0003-scaffold-toolchain.md](docs/adr/0003-scaffold-toolchain.md) |
 | Sign-in and sessions decision | [docs/adr/0004-provider-neutral-sign-in.md](docs/adr/0004-provider-neutral-sign-in.md) |
 | Worksite access and effective dates decision | [docs/adr/0005-worksite-access-and-effective-dates.md](docs/adr/0005-worksite-access-and-effective-dates.md) |
+| Internal time events decision | [docs/adr/0006-internal-time-events.md](docs/adr/0006-internal-time-events.md) |
 | API contract | [contracts/openapi.yaml](contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](docs/data-model.md) |
 | Security and privacy | [SECURITY.md](SECURITY.md) |

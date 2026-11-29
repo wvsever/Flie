@@ -20,11 +20,13 @@ import {
 } from '../application/identity';
 import type { Failure, Result } from '../application/result';
 import * as sites from '../application/sites';
-import type { SiteDeps } from '../application/sites';
+import * as time from '../application/time';
+import type { TimeDeps } from '../application/time';
 import type { Member } from '../domain/members';
 import { D1DatabaseProbe } from './adapters/d1-database-probe';
 import { D1IdentityStore } from './adapters/d1-identity-store';
 import { D1SiteStore } from './adapters/d1-site-store';
+import { D1TimeStore } from './adapters/d1-time-store';
 import { OauthOidcProvider } from './adapters/oidc-provider';
 import {
   SESSION_COOKIE,
@@ -45,7 +47,7 @@ interface Context {
   readonly requestId: string;
   readonly params: Readonly<Record<string, string>>;
   readonly deps: IdentityDeps;
-  readonly sites: SiteDeps;
+  readonly sites: TimeDeps;
   readonly actor: Actor | null;
   readonly oidc: OidcProvider | null;
 }
@@ -229,6 +231,31 @@ const SITE_HANDLERS = {
     (c) => sites.siteLabels(c.sites, c.actor),
     (labels) => ({ sites: labels }),
   ),
+  'me.time': siteRead(
+    (c) => time.myTime(c.sites, c.actor),
+    (value) => value,
+  ),
+  'me.timeEvents.create': (context) =>
+    withJson(context, async (body) => {
+      const result = await time.recordEvent(context.sites, context.actor, body);
+      if (!result.ok) return failureResponse(result.failure, context.requestId);
+      const { event, replayed } = result.value;
+      // A replay answers 200 with the original event, so a retried request is safe.
+      return jsonResponse(
+        {
+          id: event.id,
+          sequence: event.sequence,
+          type: event.type,
+          occurredAt: event.occurredAt,
+          receivedAt: event.receivedAt,
+          worksiteId: event.worksiteId,
+          replayed,
+        },
+        replayed ? 200 : 201,
+        context.requestId,
+      );
+    }),
+  'me.timeEvent.linkSite': siteMutation((c, b) => time.linkSite(c.sites, c.actor, id(c), b), 201),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 const HANDLERS: Readonly<Record<RouteId, Handler>> = {
@@ -506,6 +533,7 @@ export default {
               store: new D1SiteStore(env.DB),
               clock: deps.clock,
               random: webRandom,
+              time: new D1TimeStore(env.DB),
               companyTimeZone: async () =>
                 (await deps.store.getCompany())?.timezone ?? 'Europe/Brussels',
             },

@@ -63,9 +63,6 @@ export const fr: Messages = {
     'Cette invitation est {status}. Demandez-en une nouvelle à votre administrateur.',
   'today.greeting': 'Bonjour, {name}',
   'today.date': 'Nous sommes le {date}.',
-  'today.timeTitle': 'Temps de travail',
-  'today.timeComing':
-    "L'enregistrement de votre début, de vos pauses et de votre fin arrive dans la prochaine mise à jour.",
   'today.adminTitle': 'Votre entreprise',
   'today.adminBody': "Invitez votre équipe et définissez le nom et la langue de l'entreprise.",
   'today.managePeople': 'Gérer les personnes',
@@ -101,6 +98,52 @@ export const fr: Messages = {
   'settings.saved': 'Paramètres enregistrés.',
   'account.signOut': 'Se déconnecter',
   'account.signedInAs': 'Connecté en tant que {name}',
+  'time.title': 'Temps de travail',
+  'time.start': 'Commencer le travail',
+  'time.break': 'Prendre une pause',
+  'time.resume': 'Reprendre le travail',
+  'time.stop': 'Terminer le travail',
+  'time.at': 'à {site}',
+  'time.sitePending': 'Chantier pas encore choisi',
+  'time.changeSite': 'Changer de chantier',
+  'time.chooseSite': 'Choisir le chantier',
+  'time.chooserTitle': 'Où travaillez-vous ?',
+  'time.plannedSites': "Prévus pour vous aujourd'hui",
+  'time.otherSites': 'Autres chantiers',
+  'time.pendingOption': 'Pas encore connu, choisir plus tard',
+  'time.useSite': 'Utiliser ce chantier',
+  'time.off': 'Vous ne travaillez pas.',
+  'time.working': 'Au travail depuis {time}',
+  'time.onBreak': 'En pause depuis {time}',
+  'time.workedToday': "Travaillé aujourd'hui : {duration}",
+  'time.duration': '{h} h {m} min',
+  'time.sessionLine': '{from}–{to} · {site} · {duration}',
+  'time.now': 'maintenant',
+  'time.linkedAfter': 'chantier choisi après coup',
+  'time.internalNote':
+    "Ceci enregistre votre temps de travail pour l'entreprise. Ce n'est pas un enregistrement officiel des présences.",
+  'time.retry': 'Réessayer',
+  'time.offline':
+    "Vous êtes hors ligne. Rien n'a été enregistré. Réessayez dès que vous avez une connexion.",
+  'time.recorded': 'Enregistré à {time}.',
+  'error.invalid-transition':
+    'Votre statut a changé, par exemple sur un autre appareil. Le dernier statut est affiché.',
+  'error.timeline-changed':
+    'Votre statut a changé, par exemple sur un autre appareil. Le dernier statut est affiché.',
+  'error.out-of-order':
+    "C'est antérieur à votre dernière action enregistrée. Demandez une correction à votre chef d'équipe.",
+  'error.in-the-future':
+    "L'horloge de cet appareil avance. Réglez la date et l'heure de votre téléphone, puis réessayez.",
+  'error.too-old':
+    "C'est trop ancien pour l'enregistrer vous-même. Demandez une correction à votre chef d'équipe.",
+  'error.not-engaged':
+    "Vous n'avez pas d'engagement actif aujourd'hui. Demandez à votre administrateur.",
+  'error.no-worker':
+    "Votre compte n'est pas lié à une fiche d'ouvrier. Demandez à votre administrateur.",
+  'error.mutation-reused':
+    'Cette action a déjà été enregistrée avec d’autres détails. Actualisez et réessayez.',
+  'error.already-linked': 'Un chantier est déjà choisi pour ce travail.',
+  'error.not-a-start': 'Un chantier ne peut être choisi que sur un début.',
   'notFound.title': 'Page introuvable',
   'notFound.back': "Aller à Aujourd'hui",
   'nav.sites': 'Chantiers',

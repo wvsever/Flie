@@ -626,3 +626,97 @@ input[type='date'] {
 a.row-title {
   color: var(--text);
 }
+
+.btn-huge {
+  min-height: 64px;
+  font-size: 1.25rem;
+}
+
+.time-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot-working {
+  background: var(--ok);
+}
+
+.dot-break {
+  background: var(--warn);
+}
+
+.time-site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.time-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.time-total {
+  margin: 1rem 0 0.25rem;
+  font-weight: 600;
+}
+
+.link-button {
+  min-height: 44px;
+  padding: 0 0.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.chooser {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.chooser legend {
+  padding: 0 0.25rem;
+  font-weight: 700;
+}
+
+.chooser-group {
+  margin: 0.75rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+}
+
+.choice input {
+  width: 22px;
+  min-height: 22px;
+}
+
+.badge[data-status='pending'] {
+  background: var(--danger-soft);
+  color: var(--warn);
+}

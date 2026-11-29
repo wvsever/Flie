@@ -1,0 +1,142 @@
+/**
+ * Internal timekeeping (not statutory attendance). Events are immutable; the
+ * state of a worker's day is derived from them. Instants are UTC ISO 8601, so
+ * durations are correct across midnight and daylight-saving changes.
+ */
+export const EVENT_TYPES = ['start', 'break', 'resume', 'stop'] as const;
+export type EventType = (typeof EVENT_TYPES)[number];
+export type WorkState = 'off' | 'working' | 'on-break';
+
+export interface TimeEvent {
+  /** Client-generated mutation UUID: the durable idempotency key. */
+  readonly id: string;
+  readonly workerId: string;
+  /** Per-worker position in the timeline; unique, so concurrent writers cannot both append. */
+  readonly sequence: number;
+  readonly type: EventType;
+  /** When it happened, as reported by the device. */
+  readonly occurredAt: string;
+  /** When the server accepted it. */
+  readonly receivedAt: string;
+  /** Site chosen at start; null means "site pending". Later events inherit the session's site. */
+  readonly worksiteId: string | null;
+  readonly recordedBy: string;
+}
+
+const TRANSITIONS: Readonly<Record<WorkState, Partial<Record<EventType, WorkState>>>> = {
+  off: { start: 'working' },
+  working: { break: 'on-break', stop: 'off' },
+  'on-break': { resume: 'working', stop: 'off' },
+};
+
+/** Only valid transitions are stored, so the state follows from the last event alone. */
+export function stateAfterLast(last: EventType | null): WorkState {
+  if (last === null || last === 'stop') return 'off';
+  return last === 'break' ? 'on-break' : 'working';
+}
+
+export function stateAfter(events: readonly Pick<TimeEvent, 'type'>[]): WorkState {
+  let state: WorkState = 'off';
+  for (const event of events) state = TRANSITIONS[state][event.type] ?? state;
+  return state;
+}
+
+export function isEventType(value: unknown): value is EventType {
+  return typeof value === 'string' && (EVENT_TYPES as readonly string[]).includes(value);
+}
+
+/** Provisional window for recording an event late; older entries need a supervisor correction (T3). */
+export const MAX_LATE_MS = 7 * 24 * 60 * 60 * 1000;
+/** Tolerance for device clocks running ahead of the server. */
+export const MAX_FUTURE_MS = 5 * 60 * 1000;
+
+export type EventViolation = 'invalid-transition' | 'out-of-order' | 'in-the-future' | 'too-old';
+
+/**
+ * A new event must follow the last one in time and be a valid transition from
+ * the current state. Nothing is reordered or backdated silently: an event the
+ * timeline cannot accept is refused with a reason the app can show.
+ */
+export function checkNextEvent(
+  last: Pick<TimeEvent, 'type' | 'occurredAt'> | null,
+  next: { readonly type: EventType; readonly occurredAt: string },
+  serverNow: string,
+): EventViolation | null {
+  const at = Date.parse(next.occurredAt);
+  const now = Date.parse(serverNow);
+  if (at > now + MAX_FUTURE_MS) return 'in-the-future';
+  if (at < now - MAX_LATE_MS) return 'too-old';
+  if (last !== null && at < Date.parse(last.occurredAt)) return 'out-of-order';
+  return TRANSITIONS[stateAfterLast(last?.type ?? null)][next.type] === undefined
+    ? 'invalid-transition'
+    : null;
+}
+
+export interface Session {
+  readonly startEventId: string;
+  readonly startedAt: string;
+  readonly endedAt: string | null;
+  readonly worksiteId: string | null;
+  readonly workedMs: number;
+  readonly breakMs: number;
+}
+
+/** Groups events into start-to-stop sessions and sums working and break time. */
+export function sessions(events: readonly TimeEvent[], now: string): Session[] {
+  interface Open {
+    readonly start: TimeEvent;
+    worked: number;
+    breaks: number;
+    segmentStart: number;
+    onBreak: boolean;
+  }
+  const result: Session[] = [];
+  let open: Open | null = null;
+
+  const finish = (session: Open, endMs: number, endedAt: string | null): Session => {
+    // A device clock slightly ahead of the server must not produce negative time.
+    const segment = Math.max(0, endMs - session.segmentStart);
+    return {
+      startEventId: session.start.id,
+      startedAt: session.start.occurredAt,
+      endedAt,
+      worksiteId: session.start.worksiteId,
+      workedMs: session.worked + (session.onBreak ? 0 : segment),
+      breakMs: session.breaks + (session.onBreak ? segment : 0),
+    };
+  };
+
+  for (const event of events) {
+    const at = Date.parse(event.occurredAt);
+    if (open === null) {
+      if (event.type === 'start')
+        open = { start: event, worked: 0, breaks: 0, segmentStart: at, onBreak: false };
+      continue;
+    }
+    if (event.type === 'break' || event.type === 'resume') {
+      const segment = at - open.segmentStart;
+      if (open.onBreak) open.breaks += segment;
+      else open.worked += segment;
+      open.segmentStart = at;
+      open.onBreak = event.type === 'break';
+    } else if (event.type === 'stop') {
+      result.push(finish(open, at, event.occurredAt));
+      open = null;
+    }
+  }
+  if (open !== null) result.push(finish(open, Date.parse(now), null));
+  return result;
+}
+
+/** Same payload, same mutation id: a replay. Different payload: a reused id. */
+export function samePayload(
+  stored: Pick<TimeEvent, 'type' | 'occurredAt' | 'worksiteId' | 'workerId'>,
+  incoming: Pick<TimeEvent, 'type' | 'occurredAt' | 'worksiteId' | 'workerId'>,
+): boolean {
+  return (
+    stored.workerId === incoming.workerId &&
+    stored.type === incoming.type &&
+    Date.parse(stored.occurredAt) === Date.parse(incoming.occurredAt) &&
+    stored.worksiteId === incoming.worksiteId
+  );
+}

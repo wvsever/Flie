@@ -53,3 +53,38 @@ export function covers(outer: DateRange, inner: DateRange): boolean {
   const innerEnd = inner.endsOn ?? '9999-12-31';
   return outer.startsOn <= inner.startsOn && innerEnd <= outerEnd;
 }
+
+/** Offset of a time zone from UTC at an instant, in milliseconds (positive east of UTC). */
+function offsetMs(instantMs: number, timeZone: string): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).formatToParts(new Date(instantMs));
+  const value = (type: string): number =>
+    Number(parts.find((part) => part.type === type)?.value ?? 0);
+  const asUtc = Date.UTC(
+    value('year'),
+    value('month') - 1,
+    value('day'),
+    value('hour'),
+    value('minute'),
+    value('second'),
+  );
+  return asUtc - Math.floor(instantMs / 1000) * 1000;
+}
+
+/** The UTC instant at which a local calendar date begins in a time zone (handles DST days). */
+export function startOfLocalDay(date: LocalDate, timeZone: string): string {
+  const [year, month, day] = date.split('-').map(Number);
+  const wallClock = Date.UTC(year ?? 1970, (month ?? 1) - 1, day ?? 1);
+  let instant = wallClock - offsetMs(wallClock, timeZone);
+  // A second pass corrects days where the offset changes between the guess and the answer.
+  instant = wallClock - offsetMs(instant, timeZone);
+  return new Date(instant).toISOString();
+}

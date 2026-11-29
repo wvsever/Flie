@@ -114,3 +114,34 @@ export interface MyDay {
     readonly worksite: Pick<Worksite, 'id' | 'label' | 'address' | 'timezone'>;
   }[];
 }
+
+export type EventType = 'start' | 'break' | 'resume' | 'stop';
+export type WorkState = 'off' | 'working' | 'on-break';
+
+export interface DaySession {
+  readonly startEventId: string;
+  readonly startedAt: string;
+  readonly endedAt: string | null;
+  readonly worksiteId: string | null;
+  readonly worksiteLabel: string | null;
+  readonly siteLinked: boolean;
+  readonly workedMs: number;
+  readonly breakMs: number;
+}
+
+export interface MyTime {
+  readonly date: string;
+  readonly state: WorkState;
+  readonly workedTodayMs: number;
+  readonly sessions: readonly DaySession[];
+  readonly events: readonly {
+    readonly id: string;
+    readonly type: EventType;
+    readonly occurredAt: string;
+  }[];
+}
+
+export interface SiteLabel {
+  readonly id: string;
+  readonly label: string;
+}

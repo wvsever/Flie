@@ -43,7 +43,10 @@ export type RouteId =
   | 'worksite.assignments.create'
   | 'assignment.end'
   | 'me.day'
-  | 'siteLabels.list';
+  | 'siteLabels.list'
+  | 'me.time'
+  | 'me.timeEvents.create'
+  | 'me.timeEvent.linkSite';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -96,6 +99,9 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/assignments/:id/end', methods: { POST: 'assignment.end' } },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
+  { path: '/me/time', methods: { GET: 'me.time' } },
+  { path: '/me/time-events', methods: { POST: 'me.timeEvents.create' } },
+  { path: '/me/time-events/:id/site', methods: { POST: 'me.timeEvent.linkSite' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

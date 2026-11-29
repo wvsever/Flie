@@ -11,12 +11,13 @@ import { Api } from '../api/api';
 import type { MyDay } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { HealthStatus } from '../health/health-status';
+import { TimeCard } from './time-card';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 
 @Component({
   selector: 'flie-today',
-  imports: [HealthStatus, RouterLink],
+  imports: [HealthStatus, RouterLink, TimeCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -50,10 +51,7 @@ import { Session } from '../session/session.service';
         </section>
       }
 
-      <section class="card" aria-labelledby="time-heading">
-        <h2 id="time-heading">{{ i18n.t('today.timeTitle') }}</h2>
-        <p>{{ i18n.t('today.timeComing') }}</p>
-      </section>
+      <flie-time-card [day]="day()" />
 
       @if (session.isAdmin()) {
         <section class="card" aria-labelledby="admin-heading">

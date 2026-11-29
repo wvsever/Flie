@@ -44,7 +44,9 @@ test('offline after install: the app still opens and says it is offline', async 
   await signInAs(page, /Robin Worker/);
   await page.evaluate(async () => navigator.serviceWorker.ready);
   await page.reload(); // now controlled by the service worker
-  await expect(page.getByRole('status')).toContainText('available');
+  await expect(page.getByRole('region', { name: 'Connection' }).getByRole('status')).toContainText(
+    'available',
+  );
 
   await context.setOffline(true);
   await page.reload();

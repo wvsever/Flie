@@ -25,7 +25,7 @@ Build a genuinely usable, free/open-source workforce management application for 
 Unit tests for domain rules and state transitions; API integration tests for user status, RBAC, assigned-site and own-record boundaries, idempotency and errors; browser tests for mobile layout, offline reconnection, upload permissions and accessibility. Test other workers' and unassigned sites' resource identifiers and replayed mutations explicitly. Government adapters require mock tests plus separate simulation acceptance evidence.
 
 ## Next task
-A0, A1, A2, I1 and I2 are done; the plan's **Current state** paragraph and the roadmap's status column show where work stands. Take the next ticket from the copy-ready task in docs/implementation-plan.md, not the full product. Run `npm run check` before committing ([local development](docs/deployment.md#local-development)). Record actual measurements and blockers. Do not deploy or use production credentials.
+A0, A1, A2, I1 and I2 are done, and the core of T1 is done; the plan's **Current state** paragraph and the roadmap's status column show where work stands. Take the next ticket from the copy-ready task in docs/implementation-plan.md, not the full product. Run `npm run check` before committing ([local development](docs/deployment.md#local-development)). Record actual measurements and blockers. Do not deploy or use production credentials.
 
 ## Keeping documentation current
 In the same change as the code, update every page whose statements the change affects: the README status, the roadmap status column, the implementation-plan ticket row and **Current state**, feature **Status** lines, register progress notes, local development commands and the evidence page with actual results. Never describe planned work as done.

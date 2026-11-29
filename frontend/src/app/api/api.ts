@@ -24,6 +24,16 @@ export class ApiError extends Error {
       return `error.${this.reason}`;
     }
     const known: readonly string[] = [
+      'invalid-transition',
+      'timeline-changed',
+      'out-of-order',
+      'in-the-future',
+      'too-old',
+      'not-engaged',
+      'no-worker',
+      'mutation-reused',
+      'already-linked',
+      'not-a-start',
       'no-engagement',
       'overlapping-assignment',
       'overlapping-engagement',
