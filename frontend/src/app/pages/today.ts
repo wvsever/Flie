@@ -10,6 +10,7 @@ import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { MyDay } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
+import { AccountCache } from '../offline/account-cache';
 import { HealthStatus } from '../health/health-status';
 import { TimeCard } from './time-card';
 import { I18n } from '../i18n/i18n.service';
@@ -71,16 +72,23 @@ export class Today implements OnInit {
   protected readonly session = inject(Session);
   private readonly company = inject(CompanyProfile);
   private readonly api = inject(Api);
+  private readonly cache = inject(AccountCache);
   protected readonly day = signal<MyDay | null>(null);
 
   ngOnInit(): void {
-    // Offline or failed: the card is simply not shown; the connection card explains why.
-    this.api.get<MyDay>('/me/day').then(
-      (day) => {
-        this.day.set(day);
-      },
-      () => undefined,
-    );
+    void this.loadDay();
+  }
+
+  /** Today's sites from the server, or the copy this device saw last when offline. */
+  private async loadDay(): Promise<void> {
+    try {
+      const day = await this.api.get<MyDay>('/me/day');
+      this.day.set(day);
+      await this.cache.put('day', day);
+    } catch {
+      const cached = await this.cache.get<MyDay>('day');
+      if (cached !== undefined) this.day.set(cached);
+    }
   }
 
   protected readonly firstName = computed(

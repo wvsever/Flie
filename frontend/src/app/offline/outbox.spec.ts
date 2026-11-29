@@ -1,0 +1,134 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { Session } from '../session/session.service';
+import { MemoryDeviceStore } from './device-store';
+import { DEVICE_STORE } from './device-store.token';
+import { Outbox } from './outbox';
+
+const ROBIN = { id: 'robin', displayName: 'Robin', role: 'employee' as const };
+const SAM = { id: 'sam', displayName: 'Sam', role: 'supervisor' as const };
+
+describe('Outbox', () => {
+  let device: MemoryDeviceStore;
+  let http: HttpTestingController;
+  let session: Session;
+
+  function setup(): Outbox {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(device) },
+      ],
+    });
+    http = TestBed.inject(HttpTestingController);
+    session = TestBed.inject(Session);
+    session.user.set(ROBIN);
+    return TestBed.inject(Outbox);
+  }
+
+  const flushMicrotasks = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+  beforeEach(() => {
+    device = new MemoryDeviceStore(true);
+  });
+
+  it('stores an action on the device before sending, and removes it once confirmed', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
+    expect(await device.keys('outbox:')).toEqual(['outbox:a1']);
+    const run = outbox.sync();
+    await flushMicrotasks();
+    http
+      .expectOne({ method: 'POST', url: '/api/v1/me/time-events' })
+      .flush({ replayed: false }, { status: 201, statusText: 'Created' });
+    expect(await run).toBe('synced');
+    expect(await device.keys('outbox:')).toEqual([]);
+    expect(outbox.pending()).toEqual([]);
+  });
+
+  it('keeps everything and stops when the network fails, then resends the identical body', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', {
+      id: 'a1',
+      type: 'start',
+      occurredAt: '2026-11-30T07:00:00.000Z',
+    });
+    await outbox.add('/me/time-events', {
+      id: 'a2',
+      type: 'stop',
+      occurredAt: '2026-11-30T15:00:00.000Z',
+    });
+    const first = outbox.sync();
+    await flushMicrotasks();
+    http.expectOne('/api/v1/me/time-events').error(new ProgressEvent('error'));
+    expect(await first).toBe('offline');
+    http.expectNone('/api/v1/me/time-events');
+    expect(outbox.pending().map((action) => action.id)).toEqual(['a1', 'a2']);
+
+    const second = outbox.sync();
+    await flushMicrotasks();
+    const resend = http.expectOne('/api/v1/me/time-events');
+    expect(resend.request.body).toEqual({
+      id: 'a1',
+      type: 'start',
+      occurredAt: '2026-11-30T07:00:00.000Z',
+    });
+    resend.flush({ replayed: true });
+    await flushMicrotasks();
+    http
+      .expectOne('/api/v1/me/time-events')
+      .flush({ replayed: false }, { status: 201, statusText: 'Created' });
+    expect(await second).toBe('synced');
+    expect(outbox.pending()).toEqual([]);
+  });
+
+  it('marks a refused action as rejected with its reason and keeps sending the rest', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'break' });
+    await outbox.add('/me/time-events', { id: 'a2', type: 'start' });
+    const run = outbox.sync();
+    await flushMicrotasks();
+    http
+      .expectOne('/api/v1/me/time-events')
+      .flush(
+        { status: 409, reason: 'invalid-transition' },
+        { status: 409, statusText: 'Conflict' },
+      );
+    await flushMicrotasks();
+    http.expectOne('/api/v1/me/time-events').flush({}, { status: 201, statusText: 'Created' });
+    expect(await run).toBe('rejected');
+    expect(outbox.rejected().map((action) => [action.id, action.reason])).toEqual([
+      ['a1', 'invalid-transition'],
+    ]);
+    await outbox.discard('a1');
+    expect(await device.keys('outbox:')).toEqual([]);
+  });
+
+  it('keeps actions when the session has expired', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
+    const run = outbox.sync();
+    await flushMicrotasks();
+    http
+      .expectOne('/api/v1/me/time-events')
+      .flush({ status: 401 }, { status: 401, statusText: 'Unauthorized' });
+    expect(await run).toBe('signed-out');
+    expect(outbox.pending().map((action) => action.id)).toEqual(['a1']);
+  });
+
+  it('survives a restart and hides another account’s actions', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
+    TestBed.resetTestingModule();
+
+    const restarted = setup();
+    await restarted.load();
+    expect(restarted.pending().map((action) => action.id)).toEqual(['a1']);
+    session.user.set(SAM);
+    expect(restarted.pending()).toEqual([]);
+    expect(await restarted.sync()).toBe('idle');
+    http.expectNone('/api/v1/me/time-events');
+  });
+});

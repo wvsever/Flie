@@ -122,9 +122,6 @@ export const fr: Messages = {
   'time.linkedAfter': 'chantier choisi après coup',
   'time.internalNote':
     "Ceci enregistre votre temps de travail pour l'entreprise. Ce n'est pas un enregistrement officiel des présences.",
-  'time.retry': 'Réessayer',
-  'time.offline':
-    "Vous êtes hors ligne. Rien n'a été enregistré. Réessayez dès que vous avez une connexion.",
   'time.recorded': 'Enregistré à {time}.',
   'error.invalid-transition':
     'Votre statut a changé, par exemple sur un autre appareil. Le dernier statut est affiché.',
@@ -144,6 +141,16 @@ export const fr: Messages = {
     'Cette action a déjà été enregistrée avec d’autres détails. Actualisez et réessayez.',
   'error.already-linked': 'Un chantier est déjà choisi pour ce travail.',
   'error.not-a-start': 'Un chantier ne peut être choisi que sur un début.',
+  'time.waiting': '{count} action(s) enregistrée(s) sur cet appareil, en attente d’envoi.',
+  'time.syncNow': 'Envoyer maintenant',
+  'time.rejected': 'Non acceptée : {action} à {time}.',
+  'time.discard': 'Supprimer',
+  'time.noStorage':
+    "Ce navigateur ne permet pas à Flie d'enregistrer des données sur l'appareil. Vos actions sont perdues si vous fermez l'application avant leur envoi.",
+  'time.signInAgain':
+    'Votre connexion a expiré. Vos actions restent sur cet appareil ; reconnectez-vous pour les envoyer.',
+  'account.unsentWarning':
+    "{count} action(s) n'ont pas encore été envoyées. Elles restent sur cet appareil et seront envoyées après une nouvelle connexion avec ce compte. Se déconnecter quand même ?",
   'notFound.title': 'Page introuvable',
   'notFound.back': "Aller à Aujourd'hui",
   'nav.sites': 'Chantiers',

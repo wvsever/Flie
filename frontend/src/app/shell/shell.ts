@@ -6,6 +6,7 @@ import { filter } from 'rxjs';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
+import { Outbox } from '../offline/outbox';
 import { Session } from '../session/session.service';
 import { ICONS, type IconName } from './icons';
 import { LanguagePicker } from './language-picker';
@@ -72,6 +73,7 @@ interface NavItem {
 export class Shell {
   protected readonly i18n = inject(I18n);
   protected readonly session = inject(Session);
+  private readonly outbox = inject(Outbox);
   protected readonly company = inject(CompanyProfile);
   private readonly router = inject(Router);
   protected readonly icons = ICONS;
@@ -122,6 +124,10 @@ export class Shell {
   }
 
   protected async signOut(): Promise<void> {
+    const waiting = this.outbox.pending().length;
+    // Unsent actions stay on this device for this account; say so before signing out.
+    if (waiting > 0 && !window.confirm(this.i18n.t('account.unsentWarning', { count: waiting })))
+      return;
     await this.session.signOut();
     await this.router.navigate(['/sign-in'], { queryParams: { signedOut: 1 } });
   }

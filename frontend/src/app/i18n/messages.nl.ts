@@ -120,9 +120,6 @@ export const nl: Messages = {
   'time.linkedAfter': 'werf achteraf gekozen',
   'time.internalNote':
     'Dit registreert je werktijd voor het bedrijf. Het is geen officiële aanwezigheidsregistratie.',
-  'time.retry': 'Opnieuw proberen',
-  'time.offline':
-    'Je bent offline. Er is niets geregistreerd. Probeer opnieuw zodra je verbinding hebt.',
   'time.recorded': 'Geregistreerd om {time}.',
   'error.invalid-transition':
     'Je status is gewijzigd, bijvoorbeeld op een ander toestel. De nieuwste status wordt getoond.',
@@ -140,6 +137,16 @@ export const nl: Messages = {
     'Deze actie is al met andere gegevens geregistreerd. Vernieuw en probeer opnieuw.',
   'error.already-linked': 'Voor dit werk is al een werf gekozen.',
   'error.not-a-start': 'Een werf kan alleen bij een start worden gekozen.',
+  'time.waiting': '{count} actie(s) op dit toestel geregistreerd, wachten om verzonden te worden.',
+  'time.syncNow': 'Nu verzenden',
+  'time.rejected': 'Niet aanvaard: {action} om {time}.',
+  'time.discard': 'Verwijderen',
+  'time.noStorage':
+    'Deze browser laat Flie geen gegevens op het toestel bewaren. Je acties gaan verloren als je de app sluit voor ze verzonden zijn.',
+  'time.signInAgain':
+    'Je aanmelding is verlopen. Je acties blijven op dit toestel bewaard; meld je opnieuw aan om ze te verzenden.',
+  'account.unsentWarning':
+    '{count} actie(s) zijn nog niet verzonden. Ze blijven op dit toestel en worden verzonden zodra je opnieuw aanmeldt met dit account. Toch afmelden?',
   'notFound.title': 'Pagina niet gevonden',
   'notFound.back': 'Naar Vandaag',
   'nav.sites': 'Werven',

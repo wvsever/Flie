@@ -13,3 +13,4 @@
 | [D-d59070d4-e4ab-4d06-ba3e-d5613d23b146](decisions-details.md#d-d59070d4-e4ab-4d06-ba3e-d5613d23b146) | Provider-neutral OIDC sign-in with server sessions |
 | [D-42a8fef2-14e6-4182-bbe6-178d8460bc87](decisions-details.md#d-42a8fef2-14e6-4182-bbe6-178d8460bc87) | Worksite access by dated assignment |
 | [D-d54f7b14-51ab-4772-b3f7-de81a2ca337a](decisions-details.md#d-d54f7b14-51ab-4772-b3f7-de81a2ca337a) | Immutable time events keyed by client mutation ID |
+| [D-f9fa68e0-04ff-4c1b-a475-729dc04eff40](decisions-details.md#d-f9fa68e0-04ff-4c1b-a475-729dc04eff40) | Offline outbox and offline grace (proposed) |

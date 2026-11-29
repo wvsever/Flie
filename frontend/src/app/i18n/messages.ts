@@ -120,8 +120,6 @@ const en = {
   'time.linkedAfter': 'site set afterwards',
   'time.internalNote':
     'This records your working time for the company. It is not an official attendance registration.',
-  'time.retry': 'Try again',
-  'time.offline': 'You are offline. Nothing was recorded. Try again when you have a connection.',
   'time.recorded': 'Recorded at {time}.',
   'error.invalid-transition':
     'Your status changed, for example on another device. The latest status is shown.',
@@ -138,6 +136,16 @@ const en = {
     'This action was already recorded with different details. Refresh and try again.',
   'error.already-linked': 'A site is already set for this work.',
   'error.not-a-start': 'A site can only be set on a start.',
+  'time.waiting': '{count} action(s) recorded on this device, waiting to be sent.',
+  'time.syncNow': 'Send now',
+  'time.rejected': 'Not accepted: {action} at {time}.',
+  'time.discard': 'Discard',
+  'time.noStorage':
+    'This browser does not let Flie store data on the device. Your actions are lost if you close the app before they are sent.',
+  'time.signInAgain':
+    'Your sign-in has expired. Your actions are kept on this device; sign in again to send them.',
+  'account.unsentWarning':
+    '{count} action(s) have not been sent yet. They stay on this device and are sent after you sign in again with this account. Sign out anyway?',
   'notFound.title': 'Page not found',
   'notFound.back': 'Go to Today',
   'nav.sites': 'Sites',

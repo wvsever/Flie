@@ -123,3 +123,13 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 **Decision and reason** — Record internal time as immutable events whose client-generated UUID is the durable idempotency key. A per-worker sequence enforces one timeline, and a pending site is linked by a separate audited correction. Retries and multiple devices then cannot duplicate or reorder time, and nothing is backdated silently. Alternatives considered were server-generated IDs with short-lived idempotency records, which fail for replays weeks later, and editable shift rows, which lose the original record.
 
 **Owning detail** — [ADR 0006](adr/0006-internal-time-events.md)
+
+## D-f9fa68e0-04ff-4c1b-a475-729dc04eff40
+
+**Offline outbox and offline grace**
+
+**Status** — Proposed and implemented for T2, 29 November 2026; the grace period and sign-out handling await the project owner's agreement under [Q-7fad07ed-5906-41c7-b36f-084d1cbc1649](open-questions-details.md#q-7fad07ed-5906-41c7-b36f-084d1cbc1649)
+
+**Decision and reason** — Store each time action in an account-scoped IndexedDB outbox before sending. Send it in order with its client mutation ID, so retries are replays. Keep refused actions visible for the person to discard. Remember the last confirmed member for 14 days so the app opens offline. Keep unsent actions after sign-out for the same account. Alternatives considered were Background Sync, which is unavailable on iOS; discarding drafts at sign-out, which loses work; and no offline grace, which blocks the field workflow.
+
+**Owning detail** — [ADR 0007](adr/0007-offline-outbox.md)

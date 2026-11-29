@@ -1,0 +1,163 @@
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { Api, ApiError } from '../api/api';
+import { Session } from '../session/session.service';
+import { DEVICE_STORE } from './device-store.token';
+
+export type OutboxState = 'pending' | 'rejected';
+
+/** A change made on this device that the server has not confirmed yet. */
+export interface OutboxAction {
+  /** The client mutation id; the server treats a resend as a replay. */
+  readonly id: string;
+  readonly userId: string;
+  readonly path: string;
+  readonly body: Readonly<Record<string, unknown>>;
+  /** When the person tapped, on this device. */
+  readonly capturedAt: string;
+  /** Position in this device's queue; capture times can tie within a millisecond. */
+  readonly order: number;
+  readonly state: OutboxState;
+  /** For rejected actions: the server's reason, to show and act on. */
+  readonly reason: string | null;
+  readonly attempts: number;
+  /** Display-only details for the local view (never sent), e.g. the chosen site's label. */
+  readonly meta: Readonly<Record<string, string>>;
+}
+
+export type SyncOutcome = 'idle' | 'synced' | 'offline' | 'signed-out' | 'rejected';
+
+const PREFIX = 'outbox:';
+
+/**
+ * Durable, account-scoped queue of time actions. Actions are sent one by one
+ * in the order they were captured. A network failure stops the run and keeps
+ * everything; a confirmed or replayed action is removed; a refused action is
+ * kept as rejected so the person can see it and discard it.
+ */
+@Injectable({ providedIn: 'root' })
+export class Outbox {
+  private readonly api = inject(Api);
+  private readonly session = inject(Session);
+  private readonly device = inject(DEVICE_STORE);
+
+  private readonly items = signal<OutboxAction[]>([]);
+  private running: Promise<SyncOutcome> | null = null;
+
+  /** Only the signed-in member's actions; other accounts' drafts stay hidden. */
+  readonly actions = computed(() => {
+    const userId = this.session.user()?.id;
+    return userId === undefined ? [] : this.items().filter((action) => action.userId === userId);
+  });
+  readonly pending = computed(() => this.actions().filter((action) => action.state === 'pending'));
+  readonly rejected = computed(() =>
+    this.actions().filter((action) => action.state === 'rejected'),
+  );
+  /**
+   * Confirmed actions the local view should still show until it has fetched
+   * fresh server state; without this the screen briefly falls back to stale data.
+   */
+  readonly confirmed = signal<OutboxAction[]>([]);
+
+  /** Call after loading server state that includes everything confirmed so far. */
+  clearConfirmed(): void {
+    this.confirmed.set([]);
+  }
+  readonly lastOutcome = signal<SyncOutcome>('idle');
+
+  async persistent(): Promise<boolean> {
+    return (await this.device).persistent;
+  }
+
+  async load(): Promise<void> {
+    const device = await this.device;
+    const keys = await device.keys(PREFIX);
+    const loaded: OutboxAction[] = [];
+    for (const key of keys) {
+      const action = await device.get<OutboxAction>(key);
+      if (action !== undefined) loaded.push(action);
+    }
+    this.items.set(loaded.sort((a, b) => a.order - b.order));
+  }
+
+  /** Stores the action before any network attempt, so a crash or closed tab loses nothing. */
+  async add(
+    path: string,
+    body: Record<string, unknown> & { id: string },
+    meta: Record<string, string> = {},
+  ): Promise<OutboxAction> {
+    const userId = this.session.user()?.id;
+    if (userId === undefined) throw new Error('No signed-in member');
+    const action: OutboxAction = {
+      id: body.id,
+      userId,
+      path,
+      body,
+      capturedAt: new Date().toISOString(),
+      order: Math.max(0, ...this.items().map((item) => item.order)) + 1,
+      state: 'pending',
+      reason: null,
+      attempts: 0,
+      meta,
+    };
+    await this.save(action);
+    return action;
+  }
+
+  async discard(id: string): Promise<void> {
+    await (await this.device).delete(PREFIX + id);
+    this.items.update((items) => items.filter((item) => item.id !== id));
+  }
+
+  /** Sends pending actions; concurrent calls share one run. */
+  sync(): Promise<SyncOutcome> {
+    this.running ??= this.run().finally(() => {
+      this.running = null;
+    });
+    return this.running;
+  }
+
+  private async run(): Promise<SyncOutcome> {
+    let outcome: SyncOutcome = 'idle';
+    for (const action of this.pending()) {
+      try {
+        await this.api.send('POST', action.path, action.body);
+        await this.remove(action.id);
+        this.confirmed.update((done) => [...done, action]);
+        if (outcome === 'idle') outcome = 'synced';
+      } catch (error: unknown) {
+        if (!(error instanceof ApiError) || error.status === 0 || error.status >= 500) {
+          await this.save({ ...action, attempts: action.attempts + 1 });
+          outcome = 'offline';
+          break;
+        }
+        if (error.status === 401) {
+          // The session ended; keep the action for the same member to send after signing in again.
+          outcome = 'signed-out';
+          break;
+        }
+        await this.save({
+          ...action,
+          state: 'rejected',
+          reason: error.reason ?? `http-${String(error.status)}`,
+          attempts: action.attempts + 1,
+        });
+        outcome = 'rejected';
+      }
+    }
+    this.lastOutcome.set(outcome);
+    return outcome;
+  }
+
+  private async save(action: OutboxAction): Promise<void> {
+    await (await this.device).set(PREFIX + action.id, action);
+    this.items.update((items) => {
+      const others = items.filter((item) => item.id !== action.id);
+      return [...others, action].sort((a, b) => a.order - b.order);
+    });
+  }
+
+  private async remove(id: string): Promise<void> {
+    await (await this.device).delete(PREFIX + id);
+    this.items.update((items) => items.filter((item) => item.id !== id));
+  }
+}

@@ -37,19 +37,33 @@ test('unknown API paths return JSON problems, never the app shell', async ({ req
   expect(await response.text()).not.toContain('<flie-root>');
 });
 
-test('offline after install: the app still opens and says it is offline', async ({
+test('offline after install: the app opens for the remembered member and says it is offline', async ({
   page,
   context,
 }) => {
   await signInAs(page, /Robin Worker/);
   await page.evaluate(async () => navigator.serviceWorker.ready);
   await page.reload(); // now controlled by the service worker
-  await expect(page.getByRole('region', { name: 'Connection' }).getByRole('status')).toContainText(
-    'available',
-  );
+  const connection = page.getByRole('region', { name: 'Connection' }).getByRole('status');
+  await expect(connection).toContainText('available');
 
   await context.setOffline(true);
   await page.reload();
+  await expect(page.getByRole('heading', { name: /Hello, Robin/ })).toBeVisible();
+  await expect(connection).toContainText('unavailable');
+  await context.setOffline(false);
+});
+
+test('offline without a remembered member: the sign-in page says it is offline', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/sign-in');
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  await page.evaluate(async () => navigator.serviceWorker.ready);
+  await page.reload();
+  await context.setOffline(true);
+  await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
   await expect(page.getByRole('alert')).toContainText('You are offline');
   await context.setOffline(false);

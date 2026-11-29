@@ -12,18 +12,28 @@ import { Api, ApiError } from '../api/api';
 import type { DaySession, EventType, MyDay, MyTime, SiteLabel } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { AccountCache } from '../offline/account-cache';
+import { Outbox } from '../offline/outbox';
 
-interface PendingAction {
-  readonly id: string;
-  readonly type: EventType;
-  readonly occurredAt: string;
-  readonly worksiteId: string | null;
+const EVENTS_PATH = '/me/time-events';
+
+/** The local view of the day: server state with this device's unconfirmed actions applied. */
+interface Overlay {
+  readonly state: 'off' | 'working' | 'on-break';
+  readonly since: string | undefined;
+  readonly openStart: {
+    readonly eventId: string;
+    readonly startedAt: string;
+    readonly label: string | null;
+    readonly linked: boolean;
+  } | null;
 }
 
 /**
- * One-tap internal timekeeping. Each action gets a client-generated id once,
- * and a retry resends exactly the same request, so it can never be recorded
- * twice. This is internal working time, never an official registration.
+ * One-tap internal timekeeping that works offline. Each tap is stored in the
+ * device outbox with a client-generated id before it is sent, and a resend is
+ * a replay on the server, so nothing is lost or recorded twice. This is
+ * internal working time, never an official registration.
  */
 @Component({
   selector: 'flie-time-card',
@@ -35,12 +45,12 @@ interface PendingAction {
       <p class="time-status" role="status" aria-live="polite">
         @switch (state()) {
           @case ('working') {
-            <span class="dot dot-working" aria-hidden="true"></span
-            >{{ i18n.t('time.working', { time: clock(open()?.startedAt) }) }}
+            <span class="dot dot-working" aria-hidden="true"></span>
+            {{ i18n.t('time.working', { time: clock(overlay().openStart?.startedAt) }) }}
           }
           @case ('on-break') {
-            <span class="dot dot-break" aria-hidden="true"></span
-            >{{ i18n.t('time.onBreak', { time: clock(lastEventAt()) }) }}
+            <span class="dot dot-break" aria-hidden="true"></span>
+            {{ i18n.t('time.onBreak', { time: clock(overlay().since) }) }}
           }
           @default {
             {{ i18n.t('time.off') }}
@@ -61,20 +71,15 @@ interface PendingAction {
             {{ i18n.t('time.changeSite') }}
           </button>
         </p>
-        <button
-          type="button"
-          class="btn btn-primary btn-block btn-huge"
-          [disabled]="busy()"
-          (click)="act('start')"
-        >
+        <button type="button" class="btn btn-primary btn-block btn-huge" (click)="act('start')">
           {{ i18n.t('time.start') }}
         </button>
       } @else {
-        @if (open(); as session) {
+        @if (overlay().openStart; as session) {
           <p class="time-site">
-            @if (session.worksiteLabel) {
-              {{ i18n.t('time.at', { site: session.worksiteLabel }) }}
-              @if (session.siteLinked) {
+            @if (session.label) {
+              {{ i18n.t('time.at', { site: session.label }) }}
+              @if (session.linked) {
                 <span class="muted small">({{ i18n.t('time.linkedAfter') }})</span>
               }
             } @else {
@@ -87,30 +92,15 @@ interface PendingAction {
         }
         <div class="time-actions">
           @if (state() === 'working') {
-            <button
-              type="button"
-              class="btn btn-secondary btn-large"
-              [disabled]="busy()"
-              (click)="act('break')"
-            >
+            <button type="button" class="btn btn-secondary btn-large" (click)="act('break')">
               {{ i18n.t('time.break') }}
             </button>
           } @else {
-            <button
-              type="button"
-              class="btn btn-secondary btn-large"
-              [disabled]="busy()"
-              (click)="act('resume')"
-            >
+            <button type="button" class="btn btn-secondary btn-large" (click)="act('resume')">
               {{ i18n.t('time.resume') }}
             </button>
           }
-          <button
-            type="button"
-            class="btn btn-primary btn-large"
-            [disabled]="busy()"
-            (click)="act('stop')"
-          >
+          <button type="button" class="btn btn-primary btn-large" (click)="act('stop')">
             {{ i18n.t('time.stop') }}
           </button>
         </div>
@@ -122,50 +112,50 @@ interface PendingAction {
           @if (plannedSites().length > 0) {
             <p class="chooser-group">{{ i18n.t('time.plannedSites') }}</p>
             @for (site of plannedSites(); track site.id) {
-              <label class="choice"
-                ><input
+              <label class="choice">
+                <input
                   type="radio"
                   name="site"
                   [value]="site.id"
                   [checked]="pick() === site.id"
                   (change)="pick.set(site.id)"
                 />
-                {{ site.label }}</label
-              >
+                {{ site.label }}
+              </label>
             }
           }
           @if (otherSites().length > 0) {
             <p class="chooser-group">{{ i18n.t('time.otherSites') }}</p>
             @for (site of otherSites(); track site.id) {
-              <label class="choice"
-                ><input
+              <label class="choice">
+                <input
                   type="radio"
                   name="site"
                   [value]="site.id"
                   [checked]="pick() === site.id"
                   (change)="pick.set(site.id)"
                 />
-                {{ site.label }}</label
-              >
+                {{ site.label }}
+              </label>
             }
           }
           @if (purpose === 'start') {
-            <label class="choice"
-              ><input
+            <label class="choice">
+              <input
                 type="radio"
                 name="site"
                 value=""
                 [checked]="pick() === ''"
                 (change)="pick.set('')"
               />
-              {{ i18n.t('time.pendingOption') }}</label
-            >
+              {{ i18n.t('time.pendingOption') }}
+            </label>
           }
           <div class="form-row">
             <button
               type="button"
               class="btn btn-primary"
-              [disabled]="busy() || (purpose === 'link' && pick() === '')"
+              [disabled]="purpose === 'link' && pick() === ''"
               (click)="confirmChooser(purpose)"
             >
               {{ i18n.t('time.useSite') }}
@@ -180,12 +170,39 @@ interface PendingAction {
       @if (notice(); as notice) {
         <div class="notice" [class.notice-error]="notice.error" role="alert">
           <p>{{ notice.text }}</p>
-          @if (retry()) {
-            <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="send()">
-              {{ i18n.t('time.retry') }}
-            </button>
-          }
         </div>
+      }
+      @if (outbox.pending().length > 0) {
+        <div class="notice notice-pending">
+          <p>{{ i18n.t('time.waiting', { count: outbox.pending().length }) }}</p>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            [disabled]="syncing()"
+            (click)="syncNow()"
+          >
+            {{ i18n.t('time.syncNow') }}
+          </button>
+        </div>
+      }
+      @for (action of outbox.rejected(); track action.id) {
+        <div class="notice notice-error" role="alert">
+          <p>
+            {{
+              i18n.t('time.rejected', {
+                action: actionLabel(action.body['type']),
+                time: clock(action.body['occurredAt'] ?? action.capturedAt),
+              })
+            }}
+            {{ reasonText(action.reason) }}
+          </p>
+          <button type="button" class="btn btn-secondary" (click)="discard(action.id)">
+            {{ i18n.t('time.discard') }}
+          </button>
+        </div>
+      }
+      @if (!storageOk()) {
+        <p class="notice notice-error">{{ i18n.t('time.noStorage') }}</p>
       }
 
       @if (time(); as time) {
@@ -208,30 +225,75 @@ export class TimeCard implements OnInit, OnDestroy {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
+  protected readonly outbox = inject(Outbox);
+  private readonly cache = inject(AccountCache);
 
-  /** Today's planned assignments, from GET /me/day. */
+  /** Today's planned assignments, from GET /me/day (or its cached copy). */
   readonly day = input<MyDay | null>(null);
 
   protected readonly time = signal<MyTime | null>(null);
-  protected readonly busy = signal(false);
+  protected readonly syncing = signal(false);
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
-  protected readonly retry = signal(false);
   protected readonly chooser = signal<'start' | 'link' | null>(null);
   protected readonly pick = signal('');
   /** The member has no worker record, so there is nothing to start. */
   protected readonly noWorker = signal(false);
+  protected readonly storageOk = signal(true);
   private readonly labels = signal<SiteLabel[]>([]);
   /** '' means "site pending"; undefined means "use the default". */
   private readonly chosenId = signal<string | undefined>(undefined);
   private readonly now = signal(Date.now());
-  private pending: PendingAction | null = null;
+  private loadedAt = Date.now();
   private timer: ReturnType<typeof setInterval> | undefined;
+  private readonly onOnline = (): void => {
+    void this.syncNow();
+  };
 
-  protected readonly state = computed(() => this.time()?.state ?? 'off');
   protected readonly open = computed(
     () => this.time()?.sessions.find((session) => session.endedAt === null) ?? null,
   );
-  protected readonly lastEventAt = computed(() => this.time()?.events.at(-1)?.occurredAt);
+  protected readonly overlay = computed<Overlay>(() => {
+    const time = this.time();
+    const open = this.open();
+    let state: Overlay['state'] = time?.state ?? 'off';
+    let since = time?.events.at(-1)?.occurredAt;
+    let openStart: Overlay['openStart'] =
+      open === null
+        ? null
+        : {
+            eventId: open.startEventId,
+            startedAt: open.startedAt,
+            label: open.worksiteLabel,
+            linked: open.siteLinked,
+          };
+    for (const action of [...this.outbox.confirmed(), ...this.outbox.pending()]) {
+      if (action.path === EVENTS_PATH) {
+        const type = action.body['type'] as EventType;
+        const at = action.body['occurredAt'] as string;
+        since = at;
+        if (type === 'start') {
+          state = 'working';
+          openStart = {
+            eventId: action.id,
+            startedAt: at,
+            label: action.meta['label'] ?? null,
+            linked: false,
+          };
+        } else if (type === 'break') {
+          state = 'on-break';
+        } else if (type === 'resume') {
+          state = 'working';
+        } else {
+          state = 'off';
+          openStart = null;
+        }
+      } else if (openStart !== null && action.path.includes(openStart.eventId)) {
+        openStart = { ...openStart, label: action.meta['label'] ?? openStart.label, linked: true };
+      }
+    }
+    return { state, since, openStart };
+  });
+  protected readonly state = computed(() => this.overlay().state);
   protected readonly plannedSites = computed<SiteLabel[]>(
     () =>
       this.day()?.assignments.map((a) => ({ id: a.worksite.id, label: a.worksite.label })) ?? [],
@@ -252,34 +314,59 @@ export class TimeCard implements OnInit, OnDestroy {
   protected readonly workedToday = computed(() => {
     const time = this.time();
     if (time === null) return 0;
-    const open = this.open();
-    const running =
-      open !== null && time.state === 'working' ? Math.max(0, this.now() - this.loadedAt) : 0;
+    const running = time.state === 'working' ? Math.max(0, this.now() - this.loadedAt) : 0;
     return time.workedTodayMs + running;
   });
-  private loadedAt = Date.now();
 
   ngOnInit(): void {
-    void this.refresh();
+    void this.startUp();
     this.timer = setInterval(() => {
       this.now.set(Date.now());
     }, 30_000);
+    window.addEventListener('online', this.onOnline);
   }
 
   ngOnDestroy(): void {
     clearInterval(this.timer);
+    window.removeEventListener('online', this.onOnline);
+  }
+
+  private async startUp(): Promise<void> {
+    this.storageOk.set(await this.outbox.persistent());
+    await this.outbox.load();
+    const cached = await this.cache.get<MyTime>('time');
+    if (cached !== undefined && this.time() === null) this.time.set(cached);
+    await this.syncNow();
+  }
+
+  /** Sends waiting actions (start-up, reconnect, a new tap or the button), then refreshes. */
+  protected async syncNow(): Promise<void> {
+    this.syncing.set(true);
+    try {
+      const outcome = await this.outbox.sync();
+      if (outcome === 'signed-out')
+        this.notice.set({ text: this.i18n.t('time.signInAgain'), error: true });
+    } finally {
+      this.syncing.set(false);
+    }
+    await this.refresh();
   }
 
   private async refresh(): Promise<void> {
     try {
-      this.time.set(await this.api.get<MyTime>('/me/time'));
+      const time = await this.api.get<MyTime>('/me/time');
+      this.time.set(time);
+      this.outbox.clearConfirmed();
+      this.noWorker.set(false);
       this.loadedAt = Date.now();
       this.now.set(this.loadedAt);
+      await this.cache.put('time', time);
     } catch (error: unknown) {
       if (error instanceof ApiError && error.reason === 'no-worker') {
         this.time.set(null);
         this.noWorker.set(true);
       }
+      // Offline: keep the cached view with this device's actions applied.
     }
   }
 
@@ -288,9 +375,12 @@ export class TimeCard implements OnInit, OnDestroy {
     this.chooser.set(purpose);
     if (this.labels().length === 0) {
       try {
-        this.labels.set((await this.api.get<{ sites: SiteLabel[] }>('/site-labels')).sites);
+        const sites = (await this.api.get<{ sites: SiteLabel[] }>('/site-labels')).sites;
+        this.labels.set(sites);
+        await this.cache.put('site-labels', sites);
       } catch {
-        // Offline: planned sites and "choose later" remain available.
+        // Offline: use the last list this device saw, plus planned sites and "choose later".
+        this.labels.set((await this.cache.get<SiteLabel[]>('site-labels')) ?? []);
       }
     }
   }
@@ -301,68 +391,64 @@ export class TimeCard implements OnInit, OnDestroy {
       this.chooser.set(null);
       return;
     }
-    const open = this.open();
+    const open = this.overlay().openStart;
     if (open === null || this.pick() === '') return;
-    this.busy.set(true);
-    try {
-      await this.api.send('POST', `/me/time-events/${open.startEventId}/site`, {
-        id: crypto.randomUUID(),
-        worksiteId: this.pick(),
-      });
-      this.chooser.set(null);
-      await this.refresh();
-    } catch (error: unknown) {
-      this.notice.set({ text: this.message(error), error: true });
-    } finally {
-      this.busy.set(false);
-    }
+    const label =
+      [...this.plannedSites(), ...this.labels()].find((site) => site.id === this.pick())?.label ??
+      '';
+    // The start may itself still be in the outbox; its id is known, so the link can queue behind it.
+    await this.outbox.add(
+      `${EVENTS_PATH}/${open.eventId}/site`,
+      { id: crypto.randomUUID(), worksiteId: this.pick() },
+      { label },
+    );
+    this.chooser.set(null);
+    await this.syncNow();
   }
 
+  /** Stores the tap first, shows it at once, then tries to send it. */
   protected async act(type: EventType): Promise<void> {
-    this.pending = {
-      id: crypto.randomUUID(),
-      type,
-      occurredAt: new Date().toISOString(),
-      worksiteId: type === 'start' ? (this.chosenSite()?.id ?? null) : null,
-    };
-    await this.send();
-  }
-
-  /** Sends the pending action; a retry reuses its id and time, so the server sees a replay. */
-  protected async send(): Promise<void> {
-    const action = this.pending;
-    if (action === null) return;
-    this.busy.set(true);
-    this.notice.set(null);
-    this.retry.set(false);
+    const site = type === 'start' ? this.chosenSite() : null;
+    const occurredAt = new Date().toISOString();
     try {
-      await this.api.send('POST', '/me/time-events', action);
-      this.pending = null;
-      this.notice.set({
-        text: this.i18n.t('time.recorded', { time: this.clock(action.occurredAt) }),
-        error: false,
-      });
-    } catch (error: unknown) {
-      const offline = error instanceof ApiError && error.status === 0;
-      // Network failures may or may not have reached the server: keep the action for an identical retry.
-      this.retry.set(offline || (error instanceof ApiError && error.status >= 500));
-      if (!this.retry()) this.pending = null;
-      this.notice.set({
-        text: offline ? this.i18n.t('time.offline') : this.message(error),
-        error: true,
-      });
-    } finally {
-      this.busy.set(false);
-      await this.refresh();
+      await this.outbox.add(
+        EVENTS_PATH,
+        { id: crypto.randomUUID(), type, occurredAt, worksiteId: site?.id ?? null },
+        site === null ? {} : { label: site.label },
+      );
+    } catch {
+      this.notice.set({ text: this.i18n.t('error.generic'), error: true });
+      return;
     }
+    this.notice.set({
+      text: this.i18n.t('time.recorded', { time: this.clock(occurredAt) }),
+      error: false,
+    });
+    await this.syncNow();
   }
 
-  private message(error: unknown): string {
-    return this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic');
+  protected async discard(id: string): Promise<void> {
+    await this.outbox.discard(id);
   }
 
-  protected clock(iso: string | undefined): string {
-    if (iso === undefined) return '';
+  protected actionLabel(type: unknown): string {
+    const labels: Record<string, string> = {
+      start: this.i18n.t('time.start'),
+      break: this.i18n.t('time.break'),
+      resume: this.i18n.t('time.resume'),
+      stop: this.i18n.t('time.stop'),
+    };
+    return typeof type === 'string'
+      ? (labels[type] ?? this.i18n.t('time.chooseSite'))
+      : this.i18n.t('time.chooseSite');
+  }
+
+  protected reasonText(reason: string | null): string {
+    return this.i18n.t(new ApiError(409, reason, null).messageKey());
+  }
+
+  protected clock(iso: unknown): string {
+    if (typeof iso !== 'string') return '';
     return new Intl.DateTimeFormat(this.i18n.locale(), {
       hour: '2-digit',
       minute: '2-digit',

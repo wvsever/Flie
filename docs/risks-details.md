@@ -36,6 +36,8 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Owner / gate** — Identity · I1/C2
 
+**Progress** — 29 November 2026: T2 scopes the outbox, cached views and the remembered member by account, and clears the views at sign-out. A browser test confirms another member on the same device sees no waiting actions. Remaining exposure: within the 14-day offline grace, anyone holding the unlocked phone can record time as the remembered member ([ADR 0007](adr/0007-offline-outbox.md)).
+
 ## K-f8157867-69ee-447d-b46a-0194ff51d3db
 
 **Inconsistent restore**

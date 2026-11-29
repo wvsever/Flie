@@ -58,7 +58,7 @@ Local queue with visible pending state; reconnect and foreground retry; idempote
 
 **Acceptance scenario** — Interrupt sync after server commit and retry twice; exactly one event appears.
 
-**Status** — Planned (T2). Today the installed app shell opens offline and says the service is unavailable. API responses are never cached.
+**Status** — Implemented in T2 ([ADR 0007](adr/0007-offline-outbox.md)). Taps are stored on the device first, shown at once with a waiting count, and sent in order on start-up, reconnect or **Send now**. A response lost after the server committed is resent as a replay, and browser tests confirm exactly one event. Refused actions are shown with **Discard**. The offline grace period is a proposal awaiting agreement.
 
 ## FEAT-3f1d232f-5b93-412a-9be4-78b3f4f3bf52
 

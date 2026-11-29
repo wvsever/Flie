@@ -40,6 +40,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Progress** — 29 November 2026: sessions last 14 days as a provisional value in `backend/src/domain/lifetimes.ts`. Revocation on replay is tested: a deactivated member's existing cookie is refused on the next request. Offline, the app opens but cannot confirm the session, so it shows the sign-in page with an offline notice. An offline grace period is still undecided.
 
+**Progress** — 29 November 2026: T2 implements a proposal ([ADR 0007](adr/0007-offline-outbox.md)). The last confirmed member is remembered for 14 days, so the app opens offline. Unsent actions are kept per account, with a warning at sign-out, and sent when the same member signs in again. Another member on the device never sees them. Browser tests cover airplane mode, a restart, a lost response and switching account. The owner still needs to agree the grace period and the sign-out behaviour.
+
 ## Q-a3193671-d875-40d7-b64e-74d1e3040143
 
 **Belgian adapter onboarding**
