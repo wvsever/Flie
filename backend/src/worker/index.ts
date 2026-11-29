@@ -17,6 +17,7 @@ import {
   updateCompany,
   type IdentityDeps,
   type IssuedSession,
+  type OidcProviders,
 } from '../application/identity';
 import type { Failure, Result } from '../application/result';
 import * as sites from '../application/sites';
@@ -30,6 +31,7 @@ import { D1IdentityStore } from './adapters/d1-identity-store';
 import { D1SiteStore } from './adapters/d1-site-store';
 import { D1TimeStore } from './adapters/d1-time-store';
 import { D1TimesheetStore } from './adapters/d1-timesheet-store';
+import { parseSignInProviders } from '../domain/sign-in-providers';
 import { OauthOidcProvider } from './adapters/oidc-provider';
 import {
   SESSION_COOKIE,
@@ -52,7 +54,7 @@ interface Context {
   readonly deps: IdentityDeps;
   readonly sites: TimesheetDeps;
   readonly actor: Actor | null;
-  readonly oidc: OidcProvider | null;
+  readonly signIn: SignInProviders;
 }
 
 type Handler = (context: Context) => Promise<Response>;
@@ -63,28 +65,41 @@ function developmentSignInEnabled(context: Context): boolean {
   return context.env.DEV_SIGN_IN === 'enabled' && LOOPBACK_HOSTS.has(context.url.hostname);
 }
 
-let cachedOidc: { key: string; provider: OidcProvider } | null = null;
-function oidcProvider(env: Env): OidcProvider | null {
-  if (
-    env.OIDC_ISSUER === undefined ||
-    env.OIDC_ISSUER === '' ||
-    env.OIDC_CLIENT_ID === undefined ||
-    env.OIDC_CLIENT_ID === ''
-  ) {
-    return null;
-  }
-  const key = `${env.OIDC_ISSUER}|${env.OIDC_CLIENT_ID}`;
-  if (cachedOidc?.key !== key) {
-    cachedOidc = {
+interface SignInProviders {
+  /** What the sign-in page may show: never issuers, client ids or secrets. */
+  readonly offered: readonly { readonly id: string; readonly name: string | null }[];
+  readonly find: OidcProviders;
+}
+
+let cachedProviders: { key: string; providers: SignInProviders } | null = null;
+function signInProviders(env: Env): SignInProviders {
+  const key = JSON.stringify([
+    env.OIDC_PROVIDERS,
+    env.OIDC_CLIENT_SECRETS,
+    env.OIDC_ISSUER,
+    env.OIDC_CLIENT_ID,
+    env.OIDC_CLIENT_SECRET,
+  ]);
+  if (cachedProviders?.key !== key) {
+    const configs = parseSignInProviders({
+      providersJson: env.OIDC_PROVIDERS,
+      secretsJson: env.OIDC_CLIENT_SECRETS,
+      issuer: env.OIDC_ISSUER,
+      clientId: env.OIDC_CLIENT_ID,
+      clientSecret: env.OIDC_CLIENT_SECRET,
+    });
+    const adapters = new Map<string, OidcProvider>(
+      configs.map((config) => [config.id, new OauthOidcProvider(config)]),
+    );
+    cachedProviders = {
       key,
-      provider: new OauthOidcProvider({
-        issuer: env.OIDC_ISSUER,
-        clientId: env.OIDC_CLIENT_ID,
-        clientSecret: env.OIDC_CLIENT_SECRET,
-      }),
+      providers: {
+        offered: configs.map(({ id, name }) => ({ id, name })),
+        find: (providerId) => adapters.get(providerId) ?? null,
+      },
     };
   }
-  return cachedOidc.provider;
+  return cachedProviders.providers;
 }
 
 const FAILURE_STATUS: Readonly<Record<Failure['kind'], readonly [number, string]>> = {
@@ -359,7 +374,11 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   'auth.methods': (context) =>
     Promise.resolve(
       jsonResponse(
-        { oidc: context.oidc !== null, development: developmentSignInEnabled(context) },
+        {
+          oidc: context.signIn.offered.length > 0,
+          providers: context.signIn.offered,
+          development: developmentSignInEnabled(context),
+        },
         200,
         context.requestId,
       ),
@@ -367,16 +386,26 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
 
   'auth.login': (context) =>
     withJson(context, async (body) => {
-      if (context.oidc === null)
+      const { offered, find } = context.signIn;
+      if (offered.length === 0)
         return failureResponse(
           { kind: 'unavailable', reason: 'sign-in-not-configured' },
           context.requestId,
         );
-      const token = (body as { invitationToken?: unknown } | null)?.invitationToken;
-      const invitationToken = typeof token === 'string' ? token : null;
+      const input = body as { invitationToken?: unknown; provider?: unknown } | null;
+      const invitationToken =
+        typeof input?.invitationToken === 'string' ? input.invitationToken : null;
+      // With one provider the choice is implied; with several the person must choose.
+      const providerId =
+        typeof input?.provider === 'string'
+          ? input.provider
+          : offered.length === 1
+            ? (offered[0]?.id ?? '')
+            : '';
       const result = await beginOidcSignIn(
         context.deps,
-        context.oidc,
+        find,
+        providerId,
         callbackUrl(context),
         invitationToken,
       );
@@ -384,10 +413,11 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     }),
 
   'auth.callback': async (context) => {
-    if (context.oidc === null) return redirect('/sign-in?error=not-configured', context.requestId);
+    if (context.signIn.offered.length === 0)
+      return redirect('/sign-in?error=not-configured', context.requestId);
     const result = await completeOidcSignIn(
       context.deps,
-      context.oidc,
+      context.signIn.find,
       context.url,
       callbackUrl(context),
     );
@@ -578,7 +608,7 @@ export default {
                 (await deps.store.getCompany())?.timezone ?? 'Europe/Brussels',
             },
             actor,
-            oidc: oidcProvider(env),
+            signIn: signInProviders(env),
           };
           return await HANDLERS[match.route](context);
         }

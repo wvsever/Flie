@@ -38,6 +38,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Internal time events decision | [docs/adr/0006-internal-time-events.md](docs/adr/0006-internal-time-events.md) |
 | Offline outbox decision (proposed) | [docs/adr/0007-offline-outbox.md](docs/adr/0007-offline-outbox.md) |
 | Timesheet approval and export decision | [docs/adr/0008-timesheet-approval.md](docs/adr/0008-timesheet-approval.md) |
+| Several sign-in providers decision | [docs/adr/0009-several-sign-in-providers.md](docs/adr/0009-several-sign-in-providers.md) |
 | API contract | [contracts/openapi.yaml](contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](docs/data-model.md) |
 | Security and privacy | [SECURITY.md](SECURITY.md) |

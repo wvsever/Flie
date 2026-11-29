@@ -39,6 +39,7 @@ export const fr: Messages = {
   'signIn.title': 'Se connecter',
   'signIn.intro': 'Connectez-vous pour enregistrer votre travail et voir votre journée.',
   'signIn.button': 'Se connecter',
+  'signIn.with': 'Se connecter avec {name}',
   'signIn.notConfigured':
     "La connexion n'est pas encore configurée pour cette installation. Demandez à votre administrateur.",
   'signIn.devTitle': 'Comptes de démonstration locaux',
@@ -57,6 +58,7 @@ export const fr: Messages = {
   'invite.title': 'Vous êtes invité',
   'invite.body': '{company} invite {name} à rejoindre l’équipe en tant que {role}.',
   'invite.accept': 'Accepter et se connecter',
+  'invite.acceptWith': 'Accepter et se connecter avec {name}',
   'invite.invalid':
     "Ce lien d'invitation n'est pas valide. Vérifiez que vous avez ouvert le lien complet.",
   'invite.unusable':

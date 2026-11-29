@@ -225,3 +225,17 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — A3 measures and publishes resource use per action instead of qualifying a €0 profile. F2 and REL1 deliver the upload budget, storage view and retention setting. The company deployment guide carries the estimate and the billing check.
 
 **Owning detail** — [Company deployment](company-deployment.md)
+
+## D-81b41073-d7a5-4f2f-9f28-5515df6c9e0c
+
+**Several sign-in providers per installation**
+
+**Status** — Accepted by the project owner and implemented, 29 November 2026
+
+**Decision and reason** — An installation can offer up to eight standard OIDC providers, and each person chooses one on the sign-in or invitation page. A small company without an identity provider can then let people sign in with the personal accounts they already have. A sign-in attempt is completed only with the provider it started with, and unreadable configuration offers no provider.
+
+**Alternatives considered** — One provider per installation, which forces one kind of account on everyone; requiring a broker service, which adds an account and a dependency; a built-in sign-in without a provider, left for a later decision.
+
+**Affected tickets** — I1 (sign-in) and REL1 (a staging run with each real provider).
+
+**Owning detail** — [ADR 0009](adr/0009-several-sign-in-providers.md)

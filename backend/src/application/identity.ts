@@ -90,12 +90,18 @@ export async function developmentSignIn(
   return ok(await issueSession(deps, member.id));
 }
 
+/** Finds the adapter for a configured provider id; null when that provider is not offered. */
+export type OidcProviders = (providerId: string) => OidcProvider | null;
+
 export async function beginOidcSignIn(
   deps: IdentityDeps,
-  oidc: OidcProvider,
+  providers: OidcProviders,
+  providerId: string,
   redirectUri: string,
   invitationToken: string | null,
 ): Promise<Result<URL>> {
+  const oidc = providers(providerId);
+  if (oidc === null) return fail({ kind: 'invalid', field: 'provider', reason: 'unknown' });
   let invitationId: string | null = null;
   if (invitationToken !== null) {
     const invitation = await deps.store.findInvitationByTokenHash(await deps.hash(invitationToken));
@@ -109,6 +115,7 @@ export async function beginOidcSignIn(
   const codeVerifier = deps.random.token();
   await deps.store.saveAuthFlow({
     stateHash: await deps.hash(state),
+    providerId,
     codeVerifier,
     nonce,
     invitationId,
@@ -119,7 +126,7 @@ export async function beginOidcSignIn(
 
 export async function completeOidcSignIn(
   deps: IdentityDeps,
-  oidc: OidcProvider,
+  providers: OidcProviders,
   callbackUrl: URL,
   redirectUri: string,
 ): Promise<Result<IssuedSession>> {
@@ -130,6 +137,9 @@ export async function completeOidcSignIn(
   if (flow === null || isExpired(flow.expiresAt, deps.clock.now())) {
     return fail({ kind: 'conflict', reason: 'sign-in-expired' });
   }
+  // Complete only with the provider the attempt started with, never one named by the callback.
+  const oidc = providers(flow.providerId);
+  if (oidc === null) return fail({ kind: 'conflict', reason: 'sign-in-expired' });
 
   let identity: { issuer: string; subject: string };
   try {

@@ -18,4 +18,4 @@ I1 needs members, roles, invitations, deactivation and sessions. Choosing an ide
 
 ## Consequences
 
-Any OIDC provider that supports the code flow with PKCE can be used, and each company picks its own. How workers without an email address sign in depends on what that provider offers. Administrator MFA is the provider's responsibility and must be checked there. The full OIDC flow is tested against a synthetic provider, not a real one; a staging run with the company's provider remains a production gate. Rate limiting of sign-in endpoints is not yet implemented.
+Any OIDC provider that supports the code flow with PKCE can be used, and each company picks its own. An installation can offer several ([ADR 0009](0009-several-sign-in-providers.md)). How workers without an email address sign in depends on what that provider offers. Administrator MFA is the provider's responsibility and must be checked there. The full OIDC flow is tested against a synthetic provider, not a real one; a staging run with the company's provider remains a production gate. Rate limiting of sign-in endpoints is not yet implemented.

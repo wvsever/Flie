@@ -52,7 +52,20 @@ Each company chooses its own identity provider; the project selects and recommen
 
 Flie invitations are links that an administrator hands over by any means, so Flie needs no email address for a worker. Deactivating a member in Flie ends their access even if the provider account remains.
 
-A deployment signs in through any OIDC provider that supports the authorization code flow with PKCE. Register a client with the redirect URI `https://<your-host>/api/v1/auth/callback` and the `openid` scope. Set `OIDC_ISSUER` and `OIDC_CLIENT_ID` in the environment's `vars`, and set the secret with `npx wrangler secret put OIDC_CLIENT_SECRET --env <target>` (leave it out for a public client). The first administrator must exist before anyone can invite: insert one row into `users` with role `admin`, then sign in once with an invitation created for that person. A guided bootstrap command is still to do.
+A deployment signs in through any OIDC provider that supports the authorization code flow with PKCE. Register a client with the redirect URI `https://<your-host>/api/v1/auth/callback` and the `openid` scope. Set `OIDC_ISSUER` and `OIDC_CLIENT_ID` in the environment's `vars`, and set the secret with `npx wrangler secret put OIDC_CLIENT_SECRET --env <target>` (leave it out for a public client).
+
+To offer several providers ([ADR 0009](adr/0009-several-sign-in-providers.md)), register Flie as a client with each one, using the same redirect URI. Set `OIDC_PROVIDERS` instead of the two variables above, to a JSON array with up to eight entries:
+
+```json
+[
+  { "id": "first", "name": "First ID", "issuer": "https://first.example.invalid", "clientId": "<client-id>" },
+  { "id": "second", "name": "Second ID", "issuer": "https://second.example.invalid", "clientId": "<client-id>" }
+]
+```
+
+The `id` uses lowercase letters, digits and hyphens. The `name` appears on the button, as in **Sign in with First ID**. Put the client secrets in one secret with `npx wrangler secret put OIDC_CLIENT_SECRETS --env <target>`, as a JSON object keyed by provider id, for example `{ "first": "<secret>" }`. If the list or the secrets cannot be read, the installation offers no provider and the sign-in page says sign-in is not set up. A member signs in with the provider they accepted their invitation with; to change provider, deactivate the member and invite them again.
+
+Account providers that follow the standard, such as Google and Microsoft personal accounts, can be listed directly. Sign in with Apple and Facebook's web login are not supported directly; a company that wants them uses a broker service that presents one standard issuer. No real provider has been tested yet. The first administrator must exist before anyone can invite: insert one row into `users` with role `admin`, then sign in once with an invitation created for that person. A guided bootstrap command is still to do.
 
 ## Cloudflare target
 Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings and staging and production environments. Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.

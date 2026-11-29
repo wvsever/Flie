@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest';
+import {
+  DEFAULT_PROVIDER_ID,
+  MAX_SIGN_IN_PROVIDERS,
+  parseSignInProviders,
+} from '../../src/domain/sign-in-providers';
+
+const first = {
+  id: 'first',
+  name: 'First ID',
+  issuer: 'https://first.example.invalid',
+  clientId: 'a',
+};
+const second = {
+  id: 'second',
+  name: 'Second ID',
+  issuer: 'https://second.example.invalid',
+  clientId: 'b',
+};
+
+describe('sign-in provider configuration', () => {
+  it('offers nothing when nothing is configured', () => {
+    expect(parseSignInProviders({})).toEqual([]);
+    expect(parseSignInProviders({ issuer: 'https://id.example.invalid', clientId: ' ' })).toEqual(
+      [],
+    );
+  });
+
+  it('reads one unnamed provider from the single variables', () => {
+    expect(
+      parseSignInProviders({
+        issuer: 'https://id.example.invalid',
+        clientId: 'flie',
+        clientSecret: 'synthetic',
+      }),
+    ).toEqual([
+      {
+        id: DEFAULT_PROVIDER_ID,
+        name: null,
+        issuer: 'https://id.example.invalid',
+        clientId: 'flie',
+        clientSecret: 'synthetic',
+      },
+    ]);
+  });
+
+  it('reads a list in order and attaches each secret by id', () => {
+    const providers = parseSignInProviders({
+      providersJson: JSON.stringify([first, second]),
+      secretsJson: JSON.stringify({ second: 'synthetic' }),
+    });
+    expect(providers).toEqual([
+      { ...first, clientSecret: undefined },
+      { ...second, clientSecret: 'synthetic' },
+    ]);
+  });
+
+  it('lets the list replace the single variables', () => {
+    const providers = parseSignInProviders({
+      providersJson: JSON.stringify([first]),
+      issuer: 'https://id.example.invalid',
+      clientId: 'flie',
+    });
+    expect(providers.map((provider) => provider.id)).toEqual(['first']);
+  });
+
+  it.each([
+    ['text that is not JSON', 'not json'],
+    ['an object instead of a list', JSON.stringify(first)],
+    ['an empty list', '[]'],
+    ['a missing name', JSON.stringify([{ ...first, name: '' }])],
+    ['an id with capitals or spaces', JSON.stringify([{ ...first, id: 'First ID' }])],
+    [
+      'an issuer without https',
+      JSON.stringify([{ ...first, issuer: 'http://first.example.invalid' }]),
+    ],
+    ['a missing client id', JSON.stringify([{ ...first, clientId: '' }])],
+    ['a repeated id', JSON.stringify([first, { ...second, id: 'first' }])],
+    ['a repeated issuer', JSON.stringify([first, { ...second, issuer: first.issuer }])],
+    [
+      'too many providers',
+      JSON.stringify(
+        Array.from({ length: MAX_SIGN_IN_PROVIDERS + 1 }, (_, index) => ({
+          ...first,
+          id: `p${index}`,
+          issuer: `https://p${index}.example.invalid`,
+        })),
+      ),
+    ],
+  ])('offers no provider at all for %s', (_name, providersJson) => {
+    expect(parseSignInProviders({ providersJson })).toEqual([]);
+  });
+
+  it('offers no provider when the secrets cannot be read', () => {
+    for (const secretsJson of ['not json', '[]', '{"first":1}']) {
+      expect(parseSignInProviders({ providersJson: JSON.stringify([first]), secretsJson })).toEqual(
+        [],
+      );
+    }
+  });
+});

@@ -62,8 +62,9 @@ test('the invitation link opens a preview and explains that sign-in is not confi
     visitor.getByText(`invited ${dana} to join as Worker`, { exact: false }),
   ).toBeVisible();
   await expect(visitor).toHaveURL(/\/invite$/); // token removed from the address bar
-  await visitor.getByRole('button', { name: 'Accept and sign in' }).click();
-  await expect(visitor.getByRole('alert')).toContainText('not set up');
+  // No provider is configured locally, so the page says so instead of offering a button.
+  await expect(visitor.getByText('not set up', { exact: false })).toBeVisible();
+  await expect(visitor.getByRole('button', { name: /Accept and sign in/ })).toHaveCount(0);
   await visitor.close();
 });
 

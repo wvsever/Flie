@@ -20,3 +20,4 @@
 | [D-480db0dd-8f0e-442e-baf6-0cf47d09e391](decisions-details.md#d-480db0dd-8f0e-442e-baf6-0cf47d09e391) | Pilot limits and lifetimes |
 | [D-9fb522ab-7439-4297-8243-1b23577ea5ed](decisions-details.md#d-9fb522ab-7439-4297-8243-1b23577ea5ed) | Each company chooses its identity provider and sign-in method |
 | [D-617450fd-c57e-4347-8a6c-b8f609c3e3a5](decisions-details.md#d-617450fd-c57e-4347-8a6c-b8f609c3e3a5) | Each company decides its workload, retention and charge exposure |
+| [D-81b41073-d7a5-4f2f-9f28-5515df6c9e0c](decisions-details.md#d-81b41073-d7a5-4f2f-9f28-5515df6c9e0c) | Several sign-in providers per installation |
