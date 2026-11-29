@@ -2,15 +2,15 @@
 
 | ID | Short description |
 |---|---|
-| [Q-874d7556-ac29-41df-8a50-91cd9e28359c](open-questions-details.md#q-874d7556-ac29-41df-8a50-91cd9e28359c) | Identity provider selection |
+| [Q-874d7556-ac29-41df-8a50-91cd9e28359c](open-questions-details.md#q-874d7556-ac29-41df-8a50-91cd9e28359c) | Identity provider selection (closed) |
 | [Q-c8e50c16-cc9c-4cab-9d8a-d001f12231c0](open-questions-details.md#q-c8e50c16-cc9c-4cab-9d8a-d001f12231c0) | Free-tier workload and retention |
 | [Q-7fad07ed-5906-41c7-b36f-084d1cbc1649](open-questions-details.md#q-7fad07ed-5906-41c7-b36f-084d1cbc1649) | Offline access and draft recovery (closed) |
 | [Q-a3193671-d875-40d7-b64e-74d1e3040143](open-questions-details.md#q-a3193671-d875-40d7-b64e-74d1e3040143) | Belgian adapter onboarding |
 | [Q-03a6f092-d9fd-4839-86f5-ff32343595e3](open-questions-details.md#q-03a6f092-d9fd-4839-86f5-ff32343595e3) | Recovery time and recovery point |
 | [Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8](open-questions-details.md#q-601ecc56-8305-4b13-9de9-fe1332ca4bd8) | Shared-device pilot |
-| [Q-168d1eee-c3fe-4fb7-b61e-937ed725be24](open-questions-details.md#q-168d1eee-c3fe-4fb7-b61e-937ed725be24) | Worker sign-in without company email |
+| [Q-168d1eee-c3fe-4fb7-b61e-937ed725be24](open-questions-details.md#q-168d1eee-c3fe-4fb7-b61e-937ed725be24) | Worker sign-in without company email (closed) |
 | [Q-c620047a-9565-4598-bd30-3c62db8b7715](open-questions-details.md#q-c620047a-9565-4598-bd30-3c62db8b7715) | Default tenancy model (closed) |
-| [Q-6fe46e79-9c9f-4dcb-86a3-ba13e4512df6](open-questions-details.md#q-6fe46e79-9c9f-4dcb-86a3-ba13e4512df6) | Logo provenance and size |
+| [Q-6fe46e79-9c9f-4dcb-86a3-ba13e4512df6](open-questions-details.md#q-6fe46e79-9c9f-4dcb-86a3-ba13e4512df6) | Logo provenance and size (closed) |
 | [Q-aa539a33-b63a-44f1-b236-c10c0d8795dd](open-questions-details.md#q-aa539a33-b63a-44f1-b236-c10c0d8795dd) | Belgian position at the 2027 transition (closed) |
 | [Q-0401460b-cd36-4afa-9269-8e8ea33674de](open-questions-details.md#q-0401460b-cd36-4afa-9269-8e8ea33674de) | Charge exposure of the €0 profile |
 | [Q-58284772-1c24-441d-8336-c26728adadce](open-questions-details.md#q-58284772-1c24-441d-8336-c26728adadce) | Provisional limits chosen during implementation (closed) |

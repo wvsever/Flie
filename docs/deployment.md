@@ -42,6 +42,16 @@ The Worker serves static assets and the API from one origin. `run_worker_first` 
 
 Locally, `backend/wrangler.jsonc` sets `DEV_SIGN_IN=enabled`, and the sign-in page lists the synthetic demo members. That route only answers on `localhost`, `127.0.0.1` or `[::1]`. Never set the flag in a deployment ([ADR 0004](adr/0004-provider-neutral-sign-in.md)).
 
+Each company chooses its own identity provider; the project selects and recommends none. Before choosing, check that the provider:
+
+- supports OpenID Connect with the authorization code flow and PKCE, and gives each person a stable subject identifier;
+- offers a sign-in method every worker can use, for example a phone number, a passkey or a username where workers have no company email address;
+- can require multi-factor authentication for administrators;
+- has an account recovery procedure the company can operate, and lets the company remove a person;
+- fits the company's budget, data-location and contract requirements at its number of users.
+
+Flie invitations are links that an administrator hands over by any means, so Flie needs no email address for a worker. Deactivating a member in Flie ends their access even if the provider account remains.
+
 A deployment signs in through any OIDC provider that supports the authorization code flow with PKCE. Register a client with the redirect URI `https://<your-host>/api/v1/auth/callback` and the `openid` scope. Set `OIDC_ISSUER` and `OIDC_CLIENT_ID` in the environment's `vars`, and set the secret with `npx wrangler secret put OIDC_CLIENT_SECRET --env <target>` (leave it out for a public client). The first administrator must exist before anyone can invite: insert one row into `users` with role `admin`, then sign in once with an invitation created for that person. A guided bootstrap command is still to do.
 
 ## Cloudflare target

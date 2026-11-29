@@ -59,7 +59,7 @@ The private handover includes the app URL, release tag and commit, owner account
 | Milestone | Deliverable required to advertise installation |
 |---|---|
 | A1 and A2 (done) | Pinned build, executable unit suites, local smoke tests, Wrangler template, migration commands and protected release workflow. See [local development](deployment.md#local-development) and [CI/CD](deployment.md#cicd). |
-| I1 plus an identity provider | Sign-in through the company's own OIDC provider ([sign-in configuration](deployment.md#sign-in-configuration)). Provider selection is open in [Q-874d7556-ac29-41df-8a50-91cd9e28359c](open-questions-details.md#q-874d7556-ac29-41df-8a50-91cd9e28359c). |
+| I1 plus an identity provider | Sign-in through the company's own OIDC provider ([sign-in configuration](deployment.md#sign-in-configuration)). The company chooses the provider and how its workers sign in. |
 | REL1 Cloudflare release | Publish exact copyable install, verify, upgrade and recovery commands with expected output. Test clean-account installation and a second run after partial failure. Ship a sample non-secret settings file, cost worksheet and release manifest. Have an independent operator complete the guide with a synthetic company. |
 | REL2 portable release | Publish a versioned container, Compose example, disk and bucket setup, health checks, TLS instructions and equivalent backup/restore scripts. Verify clean VM deployment, persistence, upgrade and the same field workflow. |
 

@@ -18,6 +18,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Progress** — 29 November 2026: I1 implemented provider-neutral OIDC ([ADR 0004](adr/0004-provider-neutral-sign-in.md)), so any provider with the code flow and PKCE can be configured. Invitations, revocation and deactivation are Flie's own and tested with synthetic users and a synthetic provider. The provider choice, its cost and administrator MFA remain open.
 
+**Answer** — Closed 29 November 2026 by [D-9fb522ab-7439-4297-8243-1b23577ea5ed](decisions-details.md#d-9fb522ab-7439-4297-8243-1b23577ea5ed). The project selects no provider. Each company chooses and pays for its own, using the requirements in the [sign-in configuration](deployment.md#sign-in-configuration).
+
 ## Q-c8e50c16-cc9c-4cab-9d8a-d001f12231c0
 
 **Free-tier workload and retention**
@@ -86,6 +88,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Compare email link, passkey, SMS and administrator-issued code against the candidate identity providers with synthetic users. Record the method and its recurring cost with the identity provider decision.
 
+**Answer** — Closed 29 November 2026 by [D-9fb522ab-7439-4297-8243-1b23577ea5ed](decisions-details.md#d-9fb522ab-7439-4297-8243-1b23577ea5ed). The company decides through its identity provider how workers without a company email sign in. Flie invitations are links and need no email address.
+
 ## Q-c620047a-9565-4598-bd30-3c62db8b7715
 
 **Default tenancy model**
@@ -109,6 +113,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 **Evidence that closes it** — Owner confirms the right to publish and the licence statement. Replace the file with an optimised asset sized for the README and the app manifest.
 
 **Progress** — 29 November 2026: the file is replaced by a cropped 720 × 289 px, 10 KB palette PNG. Re-encoding removed the embedded C2PA manifest, so this entry is now the record that the logo was generated with an AI image service. Square icons cut from the badge are `flie-icon-512.png` and `flie-icon-192.png` with transparent corners, and `flie-icon-maskable-512.png` with the mark inside the maskable safe zone. A1 moved them to `frontend/public/icons/` and wired them into the app manifest. The right to publish remains open.
+
+**Answer** — Closed 29 November 2026. The project owner publishes the logo and icons as they are and sets no further requirement.
 
 ## Q-aa539a33-b63a-44f1-b236-c10c0d8795dd
 

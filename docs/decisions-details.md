@@ -98,7 +98,7 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 **Provider-neutral OIDC sign-in with server sessions**
 
-**Status** — Accepted for I1, 29 November 2026. Identity provider selection stays open.
+**Status** — Accepted for I1, 29 November 2026. Each company chooses its provider ([D-9fb522ab-7439-4297-8243-1b23577ea5ed](decisions-details.md#d-9fb522ab-7439-4297-8243-1b23577ea5ed)).
 
 **Decision and reason** — Sign in through standards OIDC (code flow with PKCE) using an audited library, so the provider can be chosen after the A3 cost comparison. Flie keeps membership, roles and invitations; sessions are HttpOnly cookies whose hashes are stored in D1. A local development sign-in, limited to a configuration flag and loopback hosts, makes the app usable without a provider. Alternatives considered were committing to one hosted provider now, which would pre-empt the open question, and a self-built password login, which the project rules exclude.
 
@@ -197,3 +197,17 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — I1, T1 and T2 keep their values. REL1 reviews them against the field pilot and the privacy review.
 
 **Owning detail** — [ADR 0006](adr/0006-internal-time-events.md) and [ADR 0007](adr/0007-offline-outbox.md)
+
+## D-9fb522ab-7439-4297-8243-1b23577ea5ed
+
+**Each company chooses its identity provider and sign-in method**
+
+**Status** — Accepted by the project owner, 29 November 2026
+
+**Decision and reason** — The project selects and recommends no identity provider. Each company configures the OIDC provider it wants for its own installation and decides there how its workers sign in, including workers without a company email address. Flie stays provider-neutral ([ADR 0004](adr/0004-provider-neutral-sign-in.md)) and documents what a provider must support. The cost, administrator MFA, account recovery and the sign-in methods offered are the company's choice and responsibility. A Flie invitation is a link the administrator hands over by any means, so Flie itself needs no email address for a worker.
+
+**Alternatives considered** — Selecting one provider for all installations after a cost comparison; building a Flie-owned sign-in such as a code or password, which the project rules exclude.
+
+**Affected tickets** — A3 no longer prices identity providers. I1 is unchanged. REL1 checks the installation guide against at least one provider in staging.
+
+**Owning detail** — [Sign-in configuration](deployment.md#sign-in-configuration)
