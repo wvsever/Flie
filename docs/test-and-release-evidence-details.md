@@ -2,7 +2,7 @@
 
 [Back to the release evidence index](test-and-release-evidence.md)
 
-Status: planning. This page defines what a reviewer should be able to reproduce for a given commit.
+Status: A1, A2 and I1 results are recorded below; other gates have no evidence yet. This page defines what a reviewer should be able to reproduce for a given commit.
 
 For each run record date, commit or tag, environment type, scenario, command, expected outcome, actual result, pass/fail/blocked and reviewer. A blocked check retains its reason and affected release scope. Keep deployment identifiers, access tokens and sensitive incident evidence private.
 
@@ -29,7 +29,9 @@ For each run record date, commit or tag, environment type, scenario, command, ex
 | Local smoke | `npm run smoke` | 14 of 14 checks passed: health 503 before migration and 200 after, D1 migration and seed, JSON 404 for three unknown API paths, SPA deep link, CSP header, manifest, icon, private R2 put/get/delete. Local health round trip 8.6 ms. |
 | Mobile browser | Playwright, Chromium with Pixel 7 emulation, against `wrangler dev` | Service worker active; no horizontal overflow; no CSP violations; offline reload serves the shell and reports the service unavailable; the API is not answered from cache; keyboard focus reaches **Check again**. Not yet automated (A2). |
 
-**Not yet evidenced** — CI on pull requests (A2). Edge CPU, remote D1 behaviour and quota consumption (A3): local timings are not edge measurements. WebKit and physical devices.
+**Results: A2, 29 November 2026** — GitHub Actions CI run 1 on `main` at commit `91b9ac8c4026df42a10484d7aee0895564222a0a`, triggered by a push: **success** in about 2 minutes (https://github.com/wvsever/Flie/actions/runs/46299117501). It ran npm ci, audit, format, lint, type checks, the documentation, secret and licence checks, both unit suites, the build, the smoke test and the Playwright browser tests. A local check showed the documentation checker catching a broken link, a missing anchor and a missing register heading, and the secret checker catching a planted key. The deployment workflow has not been run.
+
+**Not yet evidenced** — A CI run triggered by a pull request, including one from a fork. Edge CPU, remote D1 behaviour and quota consumption (A3): local timings are not edge measurements. WebKit and physical devices.
 
 ## EV-449ea9d1-658a-4d35-9621-c6fdee141de0
 

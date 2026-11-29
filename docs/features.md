@@ -1,6 +1,6 @@
 # Feature index
 
-Planned capabilities unless marked declined. Select an ID for the workflow, delivery tickets and acceptance scenario.
+Planned capabilities unless marked declined. Where work has started, the details page has a **Status** line. Select an ID for the workflow, delivery tickets, acceptance scenario and status.
 
 | Feature ID | Short description |
 |---|---|

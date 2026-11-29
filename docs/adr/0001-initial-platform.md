@@ -1,6 +1,6 @@
 # ADR 0001 — Initial platform
 
-Status: proposed, pending Phase 0 validation.
+Status: proposed, pending Phase 0 validation. Progress 29 November 2026: the Angular PWA and Worker build and pass tests against local D1 and R2 (A1), and the Worker bundle is 19.4 KiB gzip with OIDC (I1). Edge CPU, quotas and remote D1 behaviour are not yet measured (A3).
 
 Choose Angular PWA and a TypeScript Worker API with D1 and R2 for the initial deployment. A static frontend reduces backend load, and browser-side photo compression avoids server CPU and bandwidth. Keep a portable TypeScript domain module and provider interfaces to enable later alternatives.
 

@@ -6,11 +6,11 @@
 
 Flie is a free, open-source workforce management platform for small construction and field-service companies, simplifying attendance registration, timesheets, planning and site documentation.
 
-> Project status: Phase 0. The Angular PWA and TypeScript Worker scaffold ([A1](docs/implementation-plan.md#ticket-a1)) runs locally with emulated D1 and R2, a health endpoint and unit suites. Pull-request CI ([A2](docs/implementation-plan.md#ticket-a2)) runs lint, type checks, unit, smoke and browser tests. Members, roles, invitations and company settings work locally in English, Dutch and French ([I1](docs/implementation-plan.md#ticket-i1)); production sign-in needs an identity provider of the company's choice. Timekeeping is not implemented yet. To build and test locally, see [local development](docs/deployment.md#local-development).
+> Project status: Phase 0. The Angular PWA and TypeScript Worker scaffold ([A1](docs/implementation-plan.md#ticket-a1)) runs locally with emulated D1 and R2, a health endpoint and unit suites. Pull-request CI ([A2](docs/implementation-plan.md#ticket-a2)) runs lint, type checks, unit, smoke and browser tests. Members, roles, invitations and company settings work locally in English, Dutch and French ([I1](docs/implementation-plan.md#ticket-i1)); production sign-in needs an identity provider of the company's choice. Timekeeping is not implemented yet. To build and test locally, see [local development](docs/deployment.md#local-development). The next engineering tickets are [I2](docs/implementation-plan.md#ticket-i2) (projects, worksites and assignments) and [T1](docs/implementation-plan.md#ticket-t1) (internal start, break and stop).
 
 ## Documentation index
 
-Start here. Choose a topic for the task at hand. Each governance register opens on a compact ID index. Select an ID to read its matching entry on the details page. All capabilities below are planned. Application code uses strict TypeScript throughout.
+Start here. Choose a topic for the task at hand. Each governance register opens on a compact ID index. Select an ID to read its matching entry on the details page. Most capabilities are still planned; each feature's details page states what is implemented. Application code uses strict TypeScript throughout.
 
 | Topic | Detail page |
 |---|---|

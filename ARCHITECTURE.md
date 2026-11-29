@@ -1,6 +1,6 @@
 # Architecture
 
-Status: proposed baseline (2026-11-29). Implementation decisions must be validated through Phase 0. The A1 scaffold implements the layout below; toolchain choices are in [ADR 0003](docs/adr/0003-scaffold-toolchain.md).
+Status: proposed baseline (2026-11-29). Implementation decisions must be validated through Phase 0. The repository implements the layout below. Toolchain choices are in [ADR 0003](docs/adr/0003-scaffold-toolchain.md); sign-in and sessions are in [ADR 0004](docs/adr/0004-provider-neutral-sign-in.md). Edge CPU and quota behaviour remain unmeasured (A3).
 
 ## Topology
 
@@ -33,7 +33,7 @@ database/seed/             Synthetic demonstration data
 infrastructure/            Wrangler templates and deployment docs
 contracts/                 OpenAPI and shared API examples
 scripts/                   TypeScript tooling (local smoke test)
-tests/e2e/                 Playwright (planned)
+tests/e2e/                 Playwright browser tests
 assets/                    Brand assets
 docs/                      Specs and ADRs
 .github/workflows/         CI; explicit deployment approvals

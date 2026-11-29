@@ -54,6 +54,8 @@ Local queue with visible pending state; reconnect and foreground retry; idempote
 
 **Acceptance scenario** — Interrupt sync after server commit and retry twice; exactly one event appears.
 
+**Status** — Planned (T2). Today the installed app shell opens offline and says the service is unavailable. API responses are never cached.
+
 ## FEAT-3f1d232f-5b93-412a-9be4-78b3f4f3bf52
 
 **Planning**
@@ -116,6 +118,8 @@ Dutch/French/English translation keys, large touch targets, keyboard support, la
 
 **Acceptance scenario** — Complete Today in Dutch, French and English with long labels and a screen reader.
 
+**Status** — Partly implemented with I1. Every message exists in NL/FR/EN, checked at compile time and in tests, with runtime switching. There are 48 px touch targets, a skip link, explicit field labels and text alongside every status colour. Automated axe WCAG 2.2 AA scans pass on sign-in, Today, People and Settings. Still open: native-speaker review of Dutch and French, a manual screen-reader pass, and Today's site and **Start work** (I2, T1).
+
 ## FEAT-c699fe16-c239-4698-a42b-1ff2d38a6305
 
 **Privacy**
@@ -155,6 +159,8 @@ Apply company-specific name, logo, safe colours and language preference.
 **Delivery tickets** [U1](implementation-plan.md#ticket-u1). [Specification](implementation-plan.md).
 
 **Acceptance scenario** — Change the company name and logo in settings and verify the app shows them after sync with no neutral-shell regressions.
+
+**Status** — Partly implemented with I1. Administrators set the company name, default language and time zone, and the app shows the name before and after sign-in. Logo and colours are not implemented.
 
 ## FEAT-7fd6f096-9772-4000-8e45-706615afd9be
 
@@ -225,6 +231,8 @@ Guide an operator through release selection, cost review, staging verification a
 **Delivery tickets** [A2](implementation-plan.md#ticket-a2), [REL1](implementation-plan.md#ticket-rel1), [REL2](implementation-plan.md#ticket-rel2). [Specification](company-deployment.md).
 
 **Acceptance scenario** — Have an independent operator install a synthetic company and exercise restore using the release guide.
+
+**Status** — A2 delivered the building blocks: the Wrangler template, a rendered private configuration, and a manual deployment workflow with separate protected staging and production jobs and a health check. It has never been run against a real account. The guided installation and restore belong to REL1.
 
 ## FEAT-ca87db18-3d81-446c-95cc-9cc8293099dd
 

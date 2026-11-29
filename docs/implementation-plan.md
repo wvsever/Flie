@@ -85,9 +85,11 @@ Each row is a reviewable outcome. Split implementation by PR when one row spans 
 
 Give each agent the ticket ID, dependency commits, allowed paths, synthetic scenarios and acceptance row. Keep one owner for migrations and one for OpenAPI changes per merge window. Integrate contract changes before consuming them. A reviewer independently exercises unauthorised-access denial, offline recovery or receipt semantics as appropriate. Each PR records executed commands, results, assumptions, unresolved gates and rollback instructions. Mark work complete only after its acceptance evidence exists.
 
-**Copy-ready first task**
+**Copy-ready next task**
 
-> Implement A1 against the current main branch. Read AGENTS.md, ARCHITECTURE.md and the A1 row of docs/implementation-plan.md. Scaffold the Angular PWA and TypeScript Worker with local Wrangler D1/R2 bindings, pin versions and document exact commands. Demonstrate a synthetic health request, migration and private object round trip in a clean checkout. Verify an unknown API path cannot return the SPA shell. Implement and run both A1 unit suites. Report commands, test counts, actual results and bundle measurements. Leave provider traffic disabled.
+> Implement I2 against the current main branch. Read AGENTS.md, ARCHITECTURE.md, ADR 0004 and the I2 row of docs/implementation-plan.md. Add projects, worksites, employers, workers, engagements and assignments as a new D1 migration, with administrator management screens. Give supervisors read access to their assigned sites only. Test another worker's and an unassigned site's identifiers explicitly, historical effective dates and inactive sites. Run `npm run check`; report commands, test counts and actual results; update the plan, features and evidence pages.
+
+The A1 task text this replaced is in the git history.
 
 ## Source register
 
