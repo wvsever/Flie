@@ -22,6 +22,11 @@ Start here. Choose a detail page for the task at hand. All capabilities below ar
 | Release scope and sequencing | [ROADMAP.md](ROADMAP.md) |
 | Implementation tickets, dependencies and release gates | [docs/implementation-plan.md](docs/implementation-plan.md) |
 | Architecture and runtime boundaries | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Project decisions and their status | [docs/decisions.md](docs/decisions.md) |
+| Open questions, owners and resolution criteria | [docs/open-questions.md](docs/open-questions.md) |
+| Declined proposals and rationale | [docs/refusals.md](docs/refusals.md) |
+| Delivery and operational risks | [docs/risks.md](docs/risks.md) |
+| Test and release evidence | [docs/test-and-release-evidence.md](docs/test-and-release-evidence.md) |
 | Initial platform decision | [docs/adr/0001-initial-platform.md](docs/adr/0001-initial-platform.md) |
 | Data model | [docs/data-model.md](docs/data-model.md) |
 | Security and privacy | [SECURITY.md](SECURITY.md) |

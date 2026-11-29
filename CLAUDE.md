@@ -30,3 +30,5 @@ Start with A1 in docs/implementation-plan.md and Phase 0 in ROADMAP.md, not the 
 ## Reading the documentation
 
 Start at the tier-one [documentation index](README.md). Open the implementation plan and only the tier-two topic pages relevant to the ticket. When adding a detail page, link it directly from the README and keep detailed requirements in one owning page.
+
+Use the registers linked from the README when a ticket changes an agreed decision, resolves an open question, declines a proposal or changes a material risk. Record the reason and evidence once in the owning register. Routine implementation PRs can simply link an existing entry when applicable.

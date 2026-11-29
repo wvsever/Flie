@@ -19,3 +19,7 @@ Protect employee identities, location/work patterns, timesheets, photos, tenant 
 
 ## Production gate
 Human approval of authentication, threat model, tenant-isolation testing, backup restoration, privacy documents, data processing agreements, residency requirements, monitoring and operational fallback. Enable statutory integrations only after official simulation and credentials verification. Security or legal blockers must remain explicit, not hidden behind a feature-complete status.
+
+## Responding to a suspected incident
+
+Report through the private channel above. The maintainer and affected operator identify the affected versions and deployments, restrict the affected capability and preserve access-controlled evidence. Rotate exposed credentials where relevant. Verify containment with synthetic tests, assess notification obligations with the responsible operator, and publish a sanitised advisory and fixed version when appropriate. Record public release evidence in the [test and release guide](docs/test-and-release-evidence.md).
