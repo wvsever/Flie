@@ -1,0 +1,97 @@
+import { expect, test } from '@playwright/test';
+import { signInAs } from './support';
+
+test.describe.configure({ mode: 'serial' });
+
+/** Both browser projects share one local database, so names carry the project. */
+function unique(name: string): string {
+  return `${name} ${test.info().project.name} (demo)`;
+}
+
+test('a worker sees Today only and cannot reach administration', async ({ page }) => {
+  await signInAs(page, /Robin Worker/);
+  // Workers have one destination, so no navigation bar is shown.
+  await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
+  await page.goto('/people');
+  await expect(page).toHaveURL(/\/$/);
+  // Ask from inside the page so the browser sends its session cookie.
+  const status = await page.evaluate(async () => (await fetch('/api/v1/members')).status);
+  expect(status).toBe(403);
+});
+
+test('an administrator invites someone, changes a role and the change persists', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'People' })
+    .click();
+
+  const casey = unique('Casey');
+  await page.getByLabel('Name', { exact: true }).fill(casey);
+  await page.getByLabel('Role', { exact: true }).selectOption('supervisor');
+  await page.getByRole('button', { name: 'Create invitation' }).click();
+  const link = page.locator('.link-box input');
+  await expect(link).toHaveValue(/\/invite#token=[A-Za-z0-9_-]{43}$/);
+  await expect(page.getByRole('listitem').filter({ hasText: casey })).toContainText('Waiting');
+
+  const sam = page.getByLabel('Role for Sam Supervisor (demo)');
+  await expect(sam).toHaveValue('supervisor');
+  await sam.selectOption('employee');
+  await page.reload();
+  await expect(page.getByLabel('Role for Sam Supervisor (demo)')).toHaveValue('employee');
+  await page.getByLabel('Role for Sam Supervisor (demo)').selectOption('supervisor');
+  await expect(page.getByLabel('Role for Sam Supervisor (demo)')).toHaveValue('supervisor');
+});
+
+test('the invitation link opens a preview and explains that sign-in is not configured locally', async ({
+  page,
+  browser,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/people');
+  const dana = unique('Dana');
+  await page.getByLabel('Name', { exact: true }).fill(dana);
+  await page.getByRole('button', { name: 'Create invitation' }).click();
+  const url = await page.locator('.link-box input').inputValue();
+
+  const visitor = await browser.newPage();
+  await visitor.goto(url);
+  await expect(
+    visitor.getByText(`invited ${dana} to join as Worker`, { exact: false }),
+  ).toBeVisible();
+  await expect(visitor).toHaveURL(/\/invite$/); // token removed from the address bar
+  await visitor.getByRole('button', { name: 'Accept and sign in' }).click();
+  await expect(visitor.getByRole('alert')).toContainText('not set up');
+  await visitor.close();
+});
+
+test('deactivating a member signs them out everywhere', async ({ page, browser }) => {
+  const workerPage = await browser.newPage();
+  await signInAs(workerPage, /Robin Worker/);
+
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/people');
+  page.once('dialog', (dialog) => void dialog.accept());
+  const robin = page.getByRole('listitem').filter({ hasText: 'Robin Worker (demo)' });
+  await robin.getByRole('button', { name: 'Deactivate' }).click();
+  await expect(robin).toContainText('Deactivated');
+
+  await workerPage.reload();
+  await expect(workerPage.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+
+  await robin.getByRole('button', { name: 'Reactivate' }).click();
+  await expect(robin).toContainText('Active');
+  await workerPage.close();
+});
+
+test('the language follows the member choice', async ({ page }) => {
+  await signInAs(page, /Robin Worker/);
+  await page.locator('summary').click();
+  await page.getByLabel('Language', { exact: true }).selectOption('fr');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bonjour, Robin');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await page.getByRole('button', { name: 'Se déconnecter' }).click();
+  await expect(page.getByRole('heading', { name: 'Se connecter' })).toBeVisible();
+});

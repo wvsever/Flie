@@ -5,41 +5,108 @@
  */
 export const API_VERSION = 'v1';
 
-export type RouteId = 'health';
+export type RouteId =
+  | 'health'
+  | 'company.get'
+  | 'company.update'
+  | 'session.get'
+  | 'session.delete'
+  | 'auth.methods'
+  | 'auth.login'
+  | 'auth.callback'
+  | 'dev.members'
+  | 'dev.signIn'
+  | 'members.list'
+  | 'member.role'
+  | 'member.deactivate'
+  | 'member.reactivate'
+  | 'invitations.list'
+  | 'invitations.create'
+  | 'invitations.preview'
+  | 'invitation.revoke';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 export type RouteMatch =
-  | { readonly kind: 'api'; readonly route: RouteId }
+  | {
+      readonly kind: 'api';
+      readonly route: RouteId;
+      readonly params: Readonly<Record<string, string>>;
+    }
   | { readonly kind: 'method-not-allowed'; readonly allow: readonly HttpMethod[] }
   | { readonly kind: 'api-not-found' }
   | { readonly kind: 'not-api' };
 
 interface RouteDefinition {
+  /** Path under /api/v1; `:name` segments match an opaque UUID identifier. */
   readonly path: string;
   readonly methods: Readonly<Partial<Record<HttpMethod, RouteId>>>;
 }
 
-const ROUTES: readonly RouteDefinition[] = [{ path: '/api/v1/health', methods: { GET: 'health' } }];
+const ROUTES: readonly RouteDefinition[] = [
+  { path: '/health', methods: { GET: 'health' } },
+  { path: '/company', methods: { GET: 'company.get', PATCH: 'company.update' } },
+  { path: '/session', methods: { GET: 'session.get', DELETE: 'session.delete' } },
+  { path: '/auth/methods', methods: { GET: 'auth.methods' } },
+  { path: '/auth/login', methods: { POST: 'auth.login' } },
+  { path: '/auth/callback', methods: { GET: 'auth.callback' } },
+  { path: '/dev/members', methods: { GET: 'dev.members' } },
+  { path: '/dev/sign-in', methods: { POST: 'dev.signIn' } },
+  { path: '/members', methods: { GET: 'members.list' } },
+  { path: '/members/:id/role', methods: { PUT: 'member.role' } },
+  { path: '/members/:id/deactivate', methods: { POST: 'member.deactivate' } },
+  { path: '/members/:id/reactivate', methods: { POST: 'member.reactivate' } },
+  { path: '/invitations', methods: { GET: 'invitations.list', POST: 'invitations.create' } },
+  { path: '/invitations/preview', methods: { POST: 'invitations.preview' } },
+  { path: '/invitations/:id', methods: { DELETE: 'invitation.revoke' } },
+];
 
-/** Paths with at least one method, for contract drift checks. */
-export const ROUTE_PATHS: readonly string[] = ROUTES.map((route) => route.path);
+const PREFIX = `/api/${API_VERSION}`;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/** Paths with at least one method, for contract drift checks (OpenAPI style). */
+export const ROUTE_PATHS: readonly string[] = ROUTES.map(
+  (route) => `${PREFIX}${route.path.replace(/:(\w+)/g, '{$1}')}`,
+);
 
 export function isApiPath(pathname: string): boolean {
   return pathname === '/api' || pathname.startsWith('/api/');
 }
 
+function matchPath(pattern: string, path: string): Record<string, string> | null {
+  const patternParts = pattern.split('/');
+  const pathParts = path.split('/');
+  if (patternParts.length !== pathParts.length) return null;
+  const params: Record<string, string> = {};
+  for (let index = 0; index < patternParts.length; index += 1) {
+    const expected = patternParts[index] ?? '';
+    const actual = pathParts[index] ?? '';
+    if (expected.startsWith(':')) {
+      if (!UUID.test(actual)) return null;
+      params[expected.slice(1)] = actual;
+    } else if (expected !== actual) {
+      return null;
+    }
+  }
+  return params;
+}
+
 export function classifyRoute(method: string, pathname: string): RouteMatch {
-  if (!isApiPath(pathname)) {
-    return { kind: 'not-api' };
+  if (!isApiPath(pathname)) return { kind: 'not-api' };
+  if (!pathname.startsWith(`${PREFIX}/`)) return { kind: 'api-not-found' };
+  const path = pathname.slice(PREFIX.length);
+  // Literal paths win over parameterised ones, e.g. /invitations/preview over /invitations/:id.
+  const ordered = [...ROUTES].sort(
+    (a, b) => Number(a.path.includes(':')) - Number(b.path.includes(':')),
+  );
+  for (const definition of ordered) {
+    const params = matchPath(definition.path, path);
+    if (params === null) continue;
+    const route = definition.methods[method as HttpMethod];
+    if (route === undefined) {
+      return { kind: 'method-not-allowed', allow: Object.keys(definition.methods) as HttpMethod[] };
+    }
+    return { kind: 'api', route, params };
   }
-  const definition = ROUTES.find((route) => route.path === pathname);
-  if (definition === undefined) {
-    return { kind: 'api-not-found' };
-  }
-  const route = definition.methods[method as HttpMethod];
-  if (route === undefined) {
-    return { kind: 'method-not-allowed', allow: Object.keys(definition.methods) as HttpMethod[] };
-  }
-  return { kind: 'api', route };
+  return { kind: 'api-not-found' };
 }

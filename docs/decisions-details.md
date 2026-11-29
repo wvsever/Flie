@@ -93,3 +93,13 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 **Affected tickets** — I1, I2, C6 and every ticket that named tenant scoping or cross-tenant tests.
 
 **Owning detail** — [ADR 0002](adr/0002-single-company-installation.md)
+
+## D-d59070d4-e4ab-4d06-ba3e-d5613d23b146
+
+**Provider-neutral OIDC sign-in with server sessions**
+
+**Status** — Accepted for I1, 29 November 2026. Identity provider selection stays open.
+
+**Decision and reason** — Sign in through standards OIDC (code flow with PKCE) using an audited library, so the provider can be chosen after the A3 cost comparison. Flie keeps membership, roles and invitations; sessions are HttpOnly cookies whose hashes are stored in D1. A local development sign-in, limited to a configuration flag and loopback hosts, makes the app usable without a provider. Alternatives considered were committing to one hosted provider now, which would pre-empt the open question, and a self-built password login, which the project rules exclude.
+
+**Owning detail** — [ADR 0004](adr/0004-provider-neutral-sign-in.md)

@@ -16,6 +16,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Compare total cost and exercise invite, revoke and recovery with synthetic users. Record selection in D-series register.
 
+**Progress** — 29 November 2026: I1 implemented provider-neutral OIDC ([ADR 0004](adr/0004-provider-neutral-sign-in.md)), so any provider with the code flow and PKCE can be configured. Invitations, revocation and deactivation are Flie's own and tested with synthetic users and a synthetic provider. The provider choice, its cost and administrator MFA remain open.
+
 ## Q-c8e50c16-cc9c-4cab-9d8a-d001f12231c0
 
 **Free-tier workload and retention**
@@ -35,6 +37,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 **Responsible role / milestone** — Identity and offline maintainers · I1/T2
 
 **Evidence that closes it** — Agree device retention and grace period; demonstrate same-user recovery, revocation on replay and shared-device isolation.
+
+**Progress** — 29 November 2026: sessions last 14 days as a provisional value in `backend/src/domain/lifetimes.ts`. Revocation on replay is tested: a deactivated member's existing cookie is refused on the next request. Offline, the app opens but cannot confirm the session, so it shows the sign-in page with an offline notice. An offline grace period is still undecided.
 
 ## Q-a3193671-d875-40d7-b64e-74d1e3040143
 

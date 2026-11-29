@@ -115,3 +115,13 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Mitigation and verification** — Name the person for each gate before the pilot. Where no second person exists, record the gate as self-reviewed in the release evidence and keep the affected capability disabled or pilot-only.
 
 **Owner / gate** — Project owner · REL1
+
+## K-b1c22608-f836-4e0f-8101-81487734ec27
+
+**Development sign-in enabled in a deployment**
+
+**Failure and consequence** — An operator copies the local configuration and sets `DEV_SIGN_IN=enabled` on a deployed Worker. Anyone could then become any member, but only if requests also reached the Worker with a loopback host name.
+
+**Mitigation and verification** — The route requires both the flag and a `localhost`, `127.0.0.1` or `[::1]` host, and answers 404 otherwise. Tests cover a missing flag and a non-loopback host. The deployment template does not define the flag. Before REL1, add a deployment check that fails when the flag is present outside local development.
+
+**Owner / gate** — Identity maintainer · REL1

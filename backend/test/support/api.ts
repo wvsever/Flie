@@ -1,0 +1,92 @@
+import { env } from 'cloudflare:workers';
+import seedSql from '../../../database/seed/demo.sql?raw';
+import worker from '../../src/worker/index';
+import type { Env } from '../../src/worker/env';
+
+export const ORIGIN = 'http://127.0.0.1:8787';
+export const DEMO = {
+  admin: '8a7f2c1e-5b3d-4e6f-9a1b-2c3d4e5f6a01',
+  supervisor: '8a7f2c1e-5b3d-4e6f-9a1b-2c3d4e5f6a02',
+  employee: '8a7f2c1e-5b3d-4e6f-9a1b-2c3d4e5f6a03',
+  deactivated: '8a7f2c1e-5b3d-4e6f-9a1b-2c3d4e5f6a04',
+} as const;
+
+/** D1 exec() runs one statement per line, so drop comments and join each statement onto one line. */
+export function execStatements(sql: string): string {
+  return sql
+    .split('\n')
+    .filter((line) => !line.trimStart().startsWith('--'))
+    .join(' ')
+    .split(';')
+    .map((statement) => statement.trim())
+    .filter((statement) => statement !== '')
+    .join(';\n');
+}
+
+/** Restore the synthetic demo state between tests. */
+export async function resetDatabase(): Promise<void> {
+  await env.DB.batch(
+    ['audit_events', 'sessions', 'auth_flows', 'invitations', 'users', 'company_settings'].map(
+      (table) => env.DB.prepare(`DELETE FROM ${table}`),
+    ),
+  );
+  await env.DB.exec(execStatements(seedSql));
+}
+
+/** Overrides may set a variable to undefined to simulate it being absent. */
+export type EnvOverrides = { [K in keyof Env]?: Env[K] | undefined };
+
+export function workerEnv(overrides: EnvOverrides = {}): Env {
+  const assets = {
+    fetch: () => Promise.resolve(new Response('<flie-root></flie-root>')),
+  } as unknown as Fetcher;
+  return {
+    DB: env.DB,
+    FILES: env.FILES,
+    ASSETS: assets,
+    DEV_SIGN_IN: 'enabled',
+    ...overrides,
+  } as Env;
+}
+
+export interface CallOptions {
+  readonly method?: string;
+  readonly body?: unknown;
+  readonly cookie?: string | null;
+  readonly headers?: Record<string, string>;
+  readonly env?: EnvOverrides;
+  readonly origin?: string;
+}
+
+/** Calls the Worker the way a same-origin browser fetch would. */
+export async function call(path: string, options: CallOptions = {}): Promise<Response> {
+  const method = options.method ?? 'GET';
+  const headers: Record<string, string> = { ...options.headers };
+  if (method !== 'GET' && headers['sec-fetch-site'] === undefined)
+    headers['sec-fetch-site'] = 'same-origin';
+  if (options.body !== undefined) headers['content-type'] ??= 'application/json';
+  if (options.cookie !== undefined && options.cookie !== null) headers['cookie'] = options.cookie;
+  const request = new Request(`${options.origin ?? ORIGIN}${path}`, {
+    method,
+    headers,
+    ...(options.body === undefined
+      ? {}
+      : { body: typeof options.body === 'string' ? options.body : JSON.stringify(options.body) }),
+  });
+  return worker.fetch(
+    request as Request<unknown, IncomingRequestCfProperties>,
+    workerEnv(options.env),
+  );
+}
+
+/** Signs in through the development route and returns the cookie pair to send back. */
+export async function signIn(userId: string): Promise<string> {
+  const response = await call('/api/v1/dev/sign-in', { method: 'POST', body: { userId } });
+  if (response.status !== 204) throw new Error(`sign-in failed with ${response.status}`);
+  const setCookie = response.headers.get('set-cookie') ?? '';
+  return setCookie.split(';')[0] ?? '';
+}
+
+export async function json<T = Record<string, unknown>>(response: Response): Promise<T> {
+  return await response.json();
+}

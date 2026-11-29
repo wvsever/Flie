@@ -1,23 +1,25 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { HealthService } from './api/health.service';
 import { App } from './app';
+import { settle } from './testing/settle';
 
 describe('App', () => {
-  it('renders the shell with a single main landmark and heading', async () => {
+  it('loads the public company profile and applies its default language', async () => {
     TestBed.configureTestingModule({
       imports: [App],
-      providers: [
-        {
-          provide: HealthService,
-          useValue: { check: () => Promise.resolve({ state: 'available' }) },
-        },
-      ],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     });
+    const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelectorAll('main')).toHaveLength(1);
-    expect(root.querySelector('h1')?.textContent).toContain('Your crew. Your work. Your day.');
-    expect(root.querySelector('flie-health-status')).not.toBeNull();
+    fixture.detectChanges();
+    http.expectOne('/api/v1/company').flush({
+      displayName: 'Example Construction (demo)',
+      locale: 'fr',
+      timezone: 'Europe/Brussels',
+      version: 1,
+    });
+    await settle(fixture);
+    expect(document.documentElement.lang).toBe('fr');
   });
 });

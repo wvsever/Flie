@@ -10,3 +10,4 @@
 | [D-07271d50-94f0-4377-969c-7fe7a8473a07](decisions-details.md#d-07271d50-94f0-4377-969c-7fe7a8473a07) | Unit tests from the first scaffold |
 | [D-d0555bad-2a45-42ee-bc59-d490abe2aae3](decisions-details.md#d-d0555bad-2a45-42ee-bc59-d490abe2aae3) | Each company deploys and operates its own installation |
 | [D-881450cd-dafb-48d8-93c5-4e113c36df12](decisions-details.md#d-881450cd-dafb-48d8-93c5-4e113c36df12) | One company per installation, no multi-tenancy |
+| [D-d59070d4-e4ab-4d06-ba3e-d5613d23b146](decisions-details.md#d-d59070d4-e4ab-4d06-ba3e-d5613d23b146) | Provider-neutral OIDC sign-in with server sessions |

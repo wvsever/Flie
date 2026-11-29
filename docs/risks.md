@@ -13,3 +13,4 @@
 | [K-62b9ef19-8e49-43cf-b49d-29420c7004ae](risks-details.md#k-62b9ef19-8e49-43cf-b49d-29420c7004ae) | Backup shares the failure of its source |
 | [K-05ea33a0-8bae-4b8c-bb83-25eb85449b31](risks-details.md#k-05ea33a0-8bae-4b8c-bb83-25eb85449b31) | Statutory adapters later than the legal change |
 | [K-c10c76e9-c253-47b7-9d2f-68aba232a887](risks-details.md#k-c10c76e9-c253-47b7-9d2f-68aba232a887) | Unfilled review roles |
+| [K-b1c22608-f836-4e0f-8101-81487734ec27](risks-details.md#k-b1c22608-f836-4e0f-8101-81487734ec27) | Development sign-in enabled in a deployment |

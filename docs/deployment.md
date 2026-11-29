@@ -21,7 +21,8 @@ npm run check                   # format, lint, type checks, both unit suites, b
 | `npm run lint` / `npm run format:check` | ESLint (strict type-checked and Angular template accessibility rules) and Prettier. |
 | `npm run build` | Production Angular PWA to `frontend/dist/frontend/browser`, then a Worker dry-run bundle to `backend/dist`. Nothing is uploaded. |
 | `npm run smoke` | Starts `wrangler dev --local` in a throwaway directory and checks health before and after migration, JSON 404s for unknown API paths, SPA fallback, security headers, manifest and icons, and a private R2 put/get/delete. Needs `npm run build` first. |
-| `npm run dev` | Builds the frontend, applies local D1 migrations and serves the app and API on http://localhost:8787. |
+| `npm run dev` | Builds the frontend, applies local D1 migrations and serves the app and API on http://localhost:8787. Run `npm run db:seed:local` once for the demo company and members, then use a demo account on the sign-in page. |
+| `npm run e2e` | Playwright browser tests (mobile and desktop Chromium) against a fresh local database. Needs `npm run build -w frontend`. |
 | `npm run dev:web` | Angular dev server on http://localhost:4200 with `/api` proxied to `npm run dev -w backend`. |
 | `npm run db:migrate:local` / `npm run db:seed:local` | Apply migrations from `database/migrations` and the synthetic seed to the local D1 database in `backend/.wrangler/`. |
 
@@ -37,6 +38,12 @@ The Worker serves static assets and the API from one origin. `run_worker_first` 
 
 `frontend/public/_headers` sets a Content-Security-Policy for static assets. Scripts are restricted to `'self'`; styles allow `'unsafe-inline'` because Angular injects component styles at runtime and a static host cannot issue nonces. Critical-CSS inlining is disabled because it emits an inline event handler. The policy denies camera, microphone and geolocation until a ticket that needs them (U1, T1) enables them for the app's own origin.
 
+## Sign-in configuration
+
+Locally, `backend/wrangler.jsonc` sets `DEV_SIGN_IN=enabled`, and the sign-in page lists the synthetic demo members. That route only answers on `localhost`, `127.0.0.1` or `[::1]`. Never set the flag in a deployment ([ADR 0004](adr/0004-provider-neutral-sign-in.md)).
+
+A deployment signs in through any OIDC provider that supports the authorization code flow with PKCE. Register a client with the redirect URI `https://<your-host>/api/v1/auth/callback` and the `openid` scope. Set `OIDC_ISSUER` and `OIDC_CLIENT_ID` in the environment's `vars`, and set the secret with `npx wrangler secret put OIDC_CLIENT_SECRET --env <target>` (leave it out for a public client). The first administrator must exist before anyone can invite: insert one row into `users` with role `admin`, then sign in once with an invitation created for that person. A guided bootstrap command is still to do.
+
 ## Cloudflare target
 Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings and staging and production environments. Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.
 
@@ -50,7 +57,7 @@ The repository checks (`npm run check:repo`) are:
 - `check:secrets`: no private keys, common token formats, credentials in URLs, hard-coded secret assignments or forbidden file types (`.env`, `.dev.vars`, certificates, databases, filled-in Wrangler configs). Enable GitHub secret scanning and push protection as well; this check does not replace them.
 - `check:licenses`: runtime dependencies use permissive licences. Development tools may use only the reviewed exceptions in [ADR 0003](adr/0003-scaffold-toolchain.md).
 
-`.github/workflows/deploy.yml` deploys only when a maintainer starts it manually from `main`. Staging and production are separate jobs, each bound to a GitHub environment of the same name. Before first use, give each environment required reviewers, the variables `D1_DATABASE_ID`, `R2_BUCKET_NAME` and `PUBLIC_URL`, and the secrets `CLOUDFLARE_API_TOKEN` (scoped to Workers, D1 and R2 for that account) and `CLOUDFLARE_ACCOUNT_ID`. The job renders `private-deployments/wrangler.jsonc` from the template, applies D1 migrations, deploys, and checks `/api/v1/health` and a JSON 404. Pull requests never reach these secrets.
+`.github/workflows/deploy.yml` deploys only when a maintainer starts it manually from `main`. Staging and production are separate jobs, each bound to a GitHub environment of the same name. Before first use, give each environment required reviewers, the variables `D1_DATABASE_ID`, `R2_BUCKET_NAME`, `PUBLIC_URL`, `OIDC_ISSUER` and `OIDC_CLIENT_ID`, and the secrets `CLOUDFLARE_API_TOKEN` (scoped to Workers, D1 and R2 for that account) and `CLOUDFLARE_ACCOUNT_ID`. The job renders `private-deployments/wrangler.jsonc` from the template, applies D1 migrations, deploys, and checks `/api/v1/health` and a JSON 404. Pull requests never reach these secrets.
 
 ## Migrations and rollback
 

@@ -1,39 +1,33 @@
-import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type ConsoleMessage, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { collectProblems, expectNoAxeViolations, signInAs } from './support';
 
-function collectProblems(page: Page): string[] {
-  const problems: string[] = [];
-  page.on('console', (message: ConsoleMessage) => {
-    if (message.type() === 'error') problems.push(message.text());
-  });
-  page.on('pageerror', (error) => problems.push(error.message));
-  return problems;
-}
-
-test('the shell loads at a deep link without console or CSP errors', async ({ page }) => {
+test('a signed-out visitor is sent to sign-in without console errors', async ({ page }) => {
   const problems = collectProblems(page);
-  await page.goto('/today');
-  await expect(page.getByRole('main')).toBeVisible();
-  await expect(page.getByRole('status')).toContainText('available');
+  await page.goto('/today-or-any-deep-link');
+  await expect(page).toHaveURL(/\/sign-in$/);
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  await expect(page.getByText('Example Construction (demo)')).toBeVisible();
   expect(problems).toEqual([]);
 });
 
-test('the layout fits the viewport without horizontal scrolling', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('main')).toBeVisible();
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - window.innerWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
-});
+test('every screen fits the viewport and passes an automated accessibility scan', async ({
+  page,
+}) => {
+  await page.goto('/sign-in');
+  await expect(page.getByRole('button', { name: /Alex Admin/ })).toBeVisible();
+  await expectNoAxeViolations(page);
 
-test('the page has no detectable accessibility violations', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('status')).toContainText('available');
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  expect(results.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+  await signInAs(page, /Alex Admin/);
+  for (const path of ['/', '/people', '/settings']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow, path).toBeLessThanOrEqual(0);
+    await expectNoAxeViolations(page);
+  }
 });
 
 test('unknown API paths return JSON problems, never the app shell', async ({ request }) => {
@@ -43,18 +37,18 @@ test('unknown API paths return JSON problems, never the app shell', async ({ req
   expect(await response.text()).not.toContain('<flie-root>');
 });
 
-test('offline after install: the shell still opens and reports the service unavailable', async ({
+test('offline after install: the app still opens and says it is offline', async ({
   page,
   context,
 }) => {
-  await page.goto('/');
+  await signInAs(page, /Robin Worker/);
   await page.evaluate(async () => navigator.serviceWorker.ready);
   await page.reload(); // now controlled by the service worker
   await expect(page.getByRole('status')).toContainText('available');
 
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByRole('main')).toBeVisible();
-  await expect(page.getByRole('status')).toContainText('unavailable');
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('You are offline');
   await context.setOffline(false);
 });

@@ -1,6 +1,6 @@
 # Conceptual data model
 
-This is a design, not an executable migration. One installation holds one company, so no table carries a tenant identifier ([ADR 0002](adr/0002-single-company-installation.md)). Add keys and indexes and validate D1 SQLite constraints during implementation.
+This is the conceptual design. Migrations in `database/migrations` implement `company_settings`, `users`, `invitations` (only a token hash), `sessions` (only a token hash), `auth_flows` (short-lived OIDC state) and `audit_events`; the rest are planned. One installation holds one company, so no table carries a tenant identifier ([ADR 0002](adr/0002-single-company-installation.md)). Add keys and indexes and validate D1 SQLite constraints during implementation.
 
 | Entity | Key fields / intent |
 |---|---|

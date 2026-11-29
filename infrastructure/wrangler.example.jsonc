@@ -20,6 +20,11 @@
   "env": {
     "staging": {
       "name": "flie-staging",
+      // OIDC client settings; the client secret is set with `wrangler secret put OIDC_CLIENT_SECRET`.
+      "vars": {
+        "OIDC_ISSUER": "<staging-oidc-issuer-url>",
+        "OIDC_CLIENT_ID": "<staging-oidc-client-id>",
+      },
       "d1_databases": [
         {
           "binding": "DB",
@@ -32,6 +37,10 @@
     },
     "production": {
       "name": "flie-production",
+      "vars": {
+        "OIDC_ISSUER": "<production-oidc-issuer-url>",
+        "OIDC_CLIENT_ID": "<production-oidc-client-id>",
+      },
       "d1_databases": [
         {
           "binding": "DB",

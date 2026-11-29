@@ -10,6 +10,7 @@ function documentedPaths(yaml: string): string[] {
 
 describe('OpenAPI contract', () => {
   it('documents exactly the routes the Worker serves', () => {
+    // The OpenAPI server URL is /api/v1, and path parameters use {name}.
     expect(documentedPaths(openApi).sort()).toEqual([...ROUTE_PATHS].sort());
   });
 });

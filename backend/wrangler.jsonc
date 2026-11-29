@@ -27,6 +27,9 @@
       "bucket_name": "flie-files-local",
     },
   ],
+  // Local only: enables the demo sign-in, which also requires a loopback host.
+  // Never set this in a deployment configuration.
+  "vars": { "DEV_SIGN_IN": "enabled" },
   "send_metrics": false,
   "workers_dev": false,
   "preview_urls": false,

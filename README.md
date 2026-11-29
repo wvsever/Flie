@@ -6,7 +6,7 @@
 
 Flie is a free, open-source workforce management platform for small construction and field-service companies, simplifying attendance registration, timesheets, planning and site documentation.
 
-> Project status: Phase 0. The Angular PWA and TypeScript Worker scaffold ([A1](docs/implementation-plan.md#ticket-a1)) runs locally with emulated D1 and R2, a health endpoint and unit suites. Pull-request CI ([A2](docs/implementation-plan.md#ticket-a2)) runs lint, type checks, unit, smoke and browser tests. No product feature is implemented yet. To build and test locally, see [local development](docs/deployment.md#local-development).
+> Project status: Phase 0. The Angular PWA and TypeScript Worker scaffold ([A1](docs/implementation-plan.md#ticket-a1)) runs locally with emulated D1 and R2, a health endpoint and unit suites. Pull-request CI ([A2](docs/implementation-plan.md#ticket-a2)) runs lint, type checks, unit, smoke and browser tests. Members, roles, invitations and company settings work locally in English, Dutch and French ([I1](docs/implementation-plan.md#ticket-i1)); production sign-in needs an identity provider of the company's choice. Timekeeping is not implemented yet. To build and test locally, see [local development](docs/deployment.md#local-development).
 
 ## Documentation index
 
@@ -31,6 +31,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Initial platform decision | [docs/adr/0001-initial-platform.md](docs/adr/0001-initial-platform.md) |
 | Single-company installation decision | [docs/adr/0002-single-company-installation.md](docs/adr/0002-single-company-installation.md) |
 | Scaffold toolchain decision | [docs/adr/0003-scaffold-toolchain.md](docs/adr/0003-scaffold-toolchain.md) |
+| Sign-in and sessions decision | [docs/adr/0004-provider-neutral-sign-in.md](docs/adr/0004-provider-neutral-sign-in.md) |
 | API contract | [contracts/openapi.yaml](contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](docs/data-model.md) |
 | Security and privacy | [SECURITY.md](SECURITY.md) |

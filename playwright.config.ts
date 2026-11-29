@@ -8,7 +8,9 @@ const port = Number(process.env['E2E_PORT'] ?? 8790);
  */
 export default defineConfig({
   testDir: 'tests/e2e',
-  fullyParallel: true,
+  // Tests share one local database; files run in parallel, tests within a file in order.
+  fullyParallel: false,
+  workers: 1,
   forbidOnly: process.env['CI'] !== undefined,
   retries: 0,
   reporter: process.env['CI'] === undefined ? 'list' : [['list'], ['html', { open: 'never' }]],

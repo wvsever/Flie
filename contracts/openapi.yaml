@@ -13,6 +13,8 @@ info:
     identifier: Apache-2.0
 servers:
   - url: /api/v1
+security:
+  - session: []
 paths:
   /health:
     get:
@@ -51,7 +53,296 @@ paths:
                 apiVersion: v1
         '405':
           $ref: '#/components/responses/Problem'
+  /company:
+    get:
+      operationId: getCompany
+      summary: Public company profile shown before sign-in.
+      security: []
+      responses:
+        '200':
+          description: Company settings.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Company' }
+        '503': { $ref: '#/components/responses/Problem' }
+    patch:
+      operationId: updateCompany
+      summary: Change company settings (administrators).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CompanyPatch' }
+      responses:
+        '200':
+          description: Updated settings.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Company' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /session:
+    get:
+      operationId: getSession
+      summary: The signed-in member, or null when signed out.
+      responses:
+        '200':
+          description: Current member.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user]
+                properties:
+                  user:
+                    oneOf:
+                      - { $ref: '#/components/schemas/SessionUser' }
+                      - { type: 'null' }
+    delete:
+      operationId: signOut
+      summary: End the current session and clear the cookie.
+      responses:
+        '204': { description: Signed out. }
+  /auth/methods:
+    get:
+      operationId: getSignInMethods
+      security: []
+      responses:
+        '200':
+          description: Which sign-in methods this installation offers.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [oidc, development]
+                properties:
+                  oidc: { type: boolean }
+                  development: { type: boolean, description: Local development only. }
+  /auth/login:
+    post:
+      operationId: beginSignIn
+      summary: Start OIDC authorization code sign-in with PKCE.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                invitationToken:
+                  { type: string, description: Token from an invitation link fragment. }
+      responses:
+        '200':
+          description: Navigate the browser to the provider.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [authorizationUrl]
+                properties:
+                  authorizationUrl: { type: string, format: uri }
+        '409': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /auth/callback:
+    get:
+      operationId: completeSignIn
+      summary: OIDC redirect target. Sets the session cookie and redirects to the app.
+      security: []
+      responses:
+        '302': { description: 'Redirect to / on success or /sign-in?error=<reason>.' }
+  /dev/members:
+    get:
+      operationId: listDevelopmentMembers
+      summary: Local development only (flag and loopback host). 404 everywhere else.
+      security: []
+      responses:
+        '200': { description: Active demo members. }
+        '404': { $ref: '#/components/responses/Problem' }
+  /dev/sign-in:
+    post:
+      operationId: developmentSignIn
+      summary: Local development only (flag and loopback host). 404 everywhere else.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [userId]
+              properties:
+                userId: { type: string, format: uuid }
+      responses:
+        '204': { description: Session cookie set. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /members:
+    get:
+      operationId: listMembers
+      summary: All members (administrators). At most 500.
+      responses:
+        '200':
+          description: Members.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [members]
+                properties:
+                  members:
+                    type: array
+                    items: { $ref: '#/components/schemas/Member' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /members/{id}/role:
+    put:
+      operationId: changeMemberRole
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role, version]
+              properties:
+                role: { $ref: '#/components/schemas/Role' }
+                version: { type: integer }
+      responses:
+        '200':
+          description: Updated member.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Member' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /members/{id}/deactivate:
+    post:
+      operationId: deactivateMember
+      summary: Deactivate a member and end all of their sessions.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200':
+          description: Updated member.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Member' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /members/{id}/reactivate:
+    post:
+      operationId: reactivateMember
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200':
+          description: Updated member.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Member' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /invitations:
+    get:
+      operationId: listInvitations
+      responses:
+        '200':
+          description: Most recent invitations first, at most 500.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invitations]
+                properties:
+                  invitations:
+                    type: array
+                    items: { $ref: '#/components/schemas/Invitation' }
+    post:
+      operationId: createInvitation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [displayName, role]
+              properties:
+                displayName: { type: string, minLength: 1, maxLength: 120 }
+                role: { $ref: '#/components/schemas/Role' }
+      responses:
+        '201':
+          description: The link is returned once; only a hash of its token is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invitation, invitationUrl]
+                properties:
+                  invitation: { $ref: '#/components/schemas/Invitation' }
+                  invitationUrl:
+                    {
+                      type: string,
+                      format: uri,
+                      example: 'https://flie.example.invalid/invite#token=...',
+                    }
+  /invitations/preview:
+    post:
+      operationId: previewInvitation
+      summary: What an invitee sees before signing in. The token travels in the body, never the URL.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: Invitation summary.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [displayName, role, status]
+                properties:
+                  displayName: { type: string }
+                  role: { $ref: '#/components/schemas/Role' }
+                  status: { $ref: '#/components/schemas/InvitationStatus' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /invitations/{id}:
+    delete:
+      operationId: revokeInvitation
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '204': { description: Revoked. }
+        '409': { $ref: '#/components/responses/Problem' }
 components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: __Host-flie_session
+      description: HttpOnly session cookie. Mutations must also be same-origin (Sec-Fetch-Site or Origin), or they get 403.
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  requestBodies:
+    Version:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [version]
+            properties:
+              version: { type: integer }
   headers:
     RequestId:
       description: Server-generated identifier for correlating logs. Contains no personal data.
@@ -79,6 +370,54 @@ components:
         apiVersion:
           type: string
           const: v1
+    Role:
+      type: string
+      enum: [employee, supervisor, admin]
+    Member:
+      type: object
+      required: [id, displayName, role, status, version]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string }
+        role: { $ref: '#/components/schemas/Role' }
+        status: { type: string, enum: [active, deactivated] }
+        version: { type: integer }
+    SessionUser:
+      type: object
+      required: [id, displayName, role]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string }
+        role: { $ref: '#/components/schemas/Role' }
+    InvitationStatus:
+      type: string
+      enum: [pending, accepted, revoked, expired]
+    Invitation:
+      type: object
+      required: [id, displayName, role, status, expiresAt, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string }
+        role: { $ref: '#/components/schemas/Role' }
+        status: { $ref: '#/components/schemas/InvitationStatus' }
+        expiresAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+    Company:
+      type: object
+      required: [displayName, locale, timezone, version]
+      properties:
+        displayName: { type: string }
+        locale: { type: string, enum: [en, nl, fr] }
+        timezone: { type: string, description: IANA time zone. }
+        version: { type: integer }
+    CompanyPatch:
+      type: object
+      required: [version]
+      properties:
+        displayName: { type: string, minLength: 1, maxLength: 120 }
+        locale: { type: string, enum: [en, nl, fr] }
+        timezone: { type: string }
+        version: { type: integer }
     Problem:
       type: object
       required: [type, title, status, requestId]
@@ -92,6 +431,12 @@ components:
           type: integer
         detail:
           type: string
+        reason:
+          type: string
+          description: Machine-readable reason for 409, 403 and 503 responses, e.g. version-mismatch or last-admin.
+        field:
+          type: string
+          description: The invalid field for 422 responses.
         requestId:
           type: string
           format: uuid

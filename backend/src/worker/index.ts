@@ -1,35 +1,386 @@
 import { checkHealth } from '../application/check-health';
+import type { Actor, OidcProvider } from '../application/identity-ports';
+import {
+  authenticate,
+  beginOidcSignIn,
+  changeMemberRole,
+  completeOidcSignIn,
+  createInvitation,
+  developmentSignIn,
+  getCompany,
+  listInvitations,
+  listMembers,
+  previewInvitation,
+  revokeInvitation,
+  setMemberActive,
+  signOut,
+  updateCompany,
+  type IdentityDeps,
+  type IssuedSession,
+} from '../application/identity';
+import type { Failure, Result } from '../application/result';
+import type { Member } from '../domain/members';
 import { D1DatabaseProbe } from './adapters/d1-database-probe';
+import { D1IdentityStore } from './adapters/d1-identity-store';
+import { OauthOidcProvider } from './adapters/oidc-provider';
+import {
+  SESSION_COOKIE,
+  clearedSessionCookie,
+  isCrossSiteMutation,
+  readCookie,
+  sessionCookie,
+} from './cookies';
 import type { Env } from './env';
-import { jsonResponse, problemResponse } from './http';
+import { jsonResponse, problemResponse, readJson, type ProblemDetails } from './http';
 import { API_VERSION, classifyRoute, type RouteId } from './routes';
+import { sha256Hex, webRandom } from './tokens';
 
-type RouteHandler = (env: Env, requestId: string) => Promise<Response>;
-
-async function handleHealth(env: Env, requestId: string): Promise<Response> {
-  const report = await checkHealth({
-    database: new D1DatabaseProbe(env.DB),
-    onProbeFailure: (component, error) => {
-      logError(requestId, `health probe failed: ${component}`, error);
-    },
-  });
-  return jsonResponse(
-    { status: report.status, checks: report.checks, apiVersion: API_VERSION },
-    report.status === 'ok' ? 200 : 503,
-    requestId,
-  );
+interface Context {
+  readonly request: Request;
+  readonly url: URL;
+  readonly env: Env;
+  readonly requestId: string;
+  readonly params: Readonly<Record<string, string>>;
+  readonly deps: IdentityDeps;
+  readonly actor: Actor | null;
+  readonly oidc: OidcProvider | null;
 }
 
-/** Every RouteId must have a handler; the compiler enforces completeness. */
-const HANDLERS: Readonly<Record<RouteId, RouteHandler>> = {
-  health: handleHealth,
+type Handler = (context: Context) => Promise<Response>;
+
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+function developmentSignInEnabled(context: Context): boolean {
+  return context.env.DEV_SIGN_IN === 'enabled' && LOOPBACK_HOSTS.has(context.url.hostname);
+}
+
+let cachedOidc: { key: string; provider: OidcProvider } | null = null;
+function oidcProvider(env: Env): OidcProvider | null {
+  if (
+    env.OIDC_ISSUER === undefined ||
+    env.OIDC_ISSUER === '' ||
+    env.OIDC_CLIENT_ID === undefined ||
+    env.OIDC_CLIENT_ID === ''
+  ) {
+    return null;
+  }
+  const key = `${env.OIDC_ISSUER}|${env.OIDC_CLIENT_ID}`;
+  if (cachedOidc?.key !== key) {
+    cachedOidc = {
+      key,
+      provider: new OauthOidcProvider({
+        issuer: env.OIDC_ISSUER,
+        clientId: env.OIDC_CLIENT_ID,
+        clientSecret: env.OIDC_CLIENT_SECRET,
+      }),
+    };
+  }
+  return cachedOidc.provider;
+}
+
+const FAILURE_STATUS: Readonly<Record<Failure['kind'], readonly [number, string]>> = {
+  unauthenticated: [401, 'Unauthorized'],
+  forbidden: [403, 'Forbidden'],
+  'not-found': [404, 'Not Found'],
+  conflict: [409, 'Conflict'],
+  invalid: [422, 'Unprocessable Content'],
+  unavailable: [503, 'Service Unavailable'],
+};
+
+function failureResponse(failure: Failure, requestId: string): Response {
+  const [status, title] = FAILURE_STATUS[failure.kind];
+  const extensions: Record<string, string> = {};
+  if (failure.kind === 'conflict' || failure.kind === 'unavailable')
+    extensions['reason'] = failure.reason;
+  if (failure.kind === 'invalid') {
+    extensions['field'] = failure.field;
+    extensions['reason'] = failure.reason;
+  }
+  return problemResponse({ status, title, extensions }, requestId);
+}
+
+function respond<T>(
+  context: Context,
+  result: Result<T>,
+  map: (value: T) => unknown,
+  status = 200,
+): Response {
+  return result.ok
+    ? jsonResponse(map(result.value), status, context.requestId)
+    : failureResponse(result.failure, context.requestId);
+}
+
+function memberJson(member: Member): unknown {
+  return {
+    id: member.id,
+    displayName: member.displayName,
+    role: member.role,
+    status: member.status,
+    version: member.version,
+  };
+}
+
+async function withJson(
+  context: Context,
+  use: (body: unknown) => Promise<Response>,
+): Promise<Response> {
+  const body = await readJson(context.request);
+  if (!body.ok) return problemResponse(body.response, context.requestId);
+  return use(body.value);
+}
+
+function sessionResponse(context: Context, session: IssuedSession): Response {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      'set-cookie': sessionCookie(session.token, session.expiresAt),
+      'cache-control': 'no-store',
+      'x-request-id': context.requestId,
+    },
+  });
+}
+
+function redirect(location: string, requestId: string, cookie?: string): Response {
+  const headers: Record<string, string> = {
+    location,
+    'cache-control': 'no-store',
+    'x-request-id': requestId,
+  };
+  if (cookie !== undefined) headers['set-cookie'] = cookie;
+  return new Response(null, { status: 302, headers });
+}
+
+function callbackUrl(context: Context): string {
+  return `${context.url.origin}/api/${API_VERSION}/auth/callback`;
+}
+
+const HANDLERS: Readonly<Record<RouteId, Handler>> = {
+  health: async (context) => {
+    const report = await checkHealth({
+      database: new D1DatabaseProbe(context.env.DB),
+      onProbeFailure: (component, error) => {
+        logError(context.requestId, `health probe failed: ${component}`, error);
+      },
+    });
+    return jsonResponse(
+      { status: report.status, checks: report.checks, apiVersion: API_VERSION },
+      report.status === 'ok' ? 200 : 503,
+      context.requestId,
+    );
+  },
+
+  // Public: the sign-in screen shows the company name and language before sign-in.
+  'company.get': async (context) =>
+    respond(context, await getCompany(context.deps), (company) => ({
+      displayName: company.displayName,
+      locale: company.locale,
+      timezone: company.timezone,
+      version: company.version,
+    })),
+
+  'company.update': (context) =>
+    withJson(context, async (body) =>
+      respond(
+        context,
+        await updateCompany(context.deps, context.actor, body),
+        (company) => company,
+      ),
+    ),
+
+  // "Who am I" answers 200 with user null when signed out, so a signed-out page load is not an error.
+  'session.get': (context) => {
+    const actor = context.actor;
+    if (actor === null)
+      return Promise.resolve(jsonResponse({ user: null }, 200, context.requestId));
+    return Promise.resolve(
+      jsonResponse(
+        { user: { id: actor.userId, displayName: actor.displayName, role: actor.role } },
+        200,
+        context.requestId,
+      ),
+    );
+  },
+
+  'session.delete': async (context) => {
+    await signOut(context.deps, context.actor);
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'set-cookie': clearedSessionCookie(),
+        'cache-control': 'no-store',
+        'x-request-id': context.requestId,
+      },
+    });
+  },
+
+  'auth.methods': (context) =>
+    Promise.resolve(
+      jsonResponse(
+        { oidc: context.oidc !== null, development: developmentSignInEnabled(context) },
+        200,
+        context.requestId,
+      ),
+    ),
+
+  'auth.login': (context) =>
+    withJson(context, async (body) => {
+      if (context.oidc === null)
+        return failureResponse(
+          { kind: 'unavailable', reason: 'sign-in-not-configured' },
+          context.requestId,
+        );
+      const token = (body as { invitationToken?: unknown } | null)?.invitationToken;
+      const invitationToken = typeof token === 'string' ? token : null;
+      const result = await beginOidcSignIn(
+        context.deps,
+        context.oidc,
+        callbackUrl(context),
+        invitationToken,
+      );
+      return respond(context, result, (url) => ({ authorizationUrl: url.toString() }));
+    }),
+
+  'auth.callback': async (context) => {
+    if (context.oidc === null) return redirect('/sign-in?error=not-configured', context.requestId);
+    const result = await completeOidcSignIn(
+      context.deps,
+      context.oidc,
+      context.url,
+      callbackUrl(context),
+    );
+    if (!result.ok) {
+      const reason =
+        result.failure.kind === 'conflict' ? result.failure.reason : result.failure.kind;
+      return redirect(`/sign-in?error=${encodeURIComponent(reason)}`, context.requestId);
+    }
+    return redirect(
+      '/',
+      context.requestId,
+      sessionCookie(result.value.token, result.value.expiresAt),
+    );
+  },
+
+  'dev.members': async (context) => {
+    if (!developmentSignInEnabled(context))
+      return failureResponse({ kind: 'not-found' }, context.requestId);
+    const members = (await context.deps.store.listMembers()).filter(
+      (member) => member.status === 'active',
+    );
+    return jsonResponse(
+      {
+        members: members.map((member) => ({
+          id: member.id,
+          displayName: member.displayName,
+          role: member.role,
+        })),
+      },
+      200,
+      context.requestId,
+    );
+  },
+
+  'dev.signIn': (context) => {
+    if (!developmentSignInEnabled(context))
+      return Promise.resolve(failureResponse({ kind: 'not-found' }, context.requestId));
+    return withJson(context, async (body) => {
+      const userId = (body as { userId?: unknown } | null)?.userId;
+      if (typeof userId !== 'string')
+        return failureResponse(
+          { kind: 'invalid', field: 'userId', reason: 'required' },
+          context.requestId,
+        );
+      const result = await developmentSignIn(context.deps, userId);
+      return result.ok
+        ? sessionResponse(context, result.value)
+        : failureResponse(result.failure, context.requestId);
+    });
+  },
+
+  'members.list': async (context) =>
+    respond(context, await listMembers(context.deps, context.actor), (members) => ({
+      members: members.map(memberJson),
+    })),
+
+  'member.role': (context) =>
+    withJson(context, async (body) =>
+      respond(
+        context,
+        await changeMemberRole(context.deps, context.actor, context.params['id'] ?? '', body),
+        memberJson,
+      ),
+    ),
+
+  'member.deactivate': (context) =>
+    withJson(context, async (body) =>
+      respond(
+        context,
+        await setMemberActive(context.deps, context.actor, context.params['id'] ?? '', false, body),
+        memberJson,
+      ),
+    ),
+
+  'member.reactivate': (context) =>
+    withJson(context, async (body) =>
+      respond(
+        context,
+        await setMemberActive(context.deps, context.actor, context.params['id'] ?? '', true, body),
+        memberJson,
+      ),
+    ),
+
+  'invitations.list': async (context) =>
+    respond(context, await listInvitations(context.deps, context.actor), (invitations) => ({
+      invitations,
+    })),
+
+  'invitations.create': (context) =>
+    withJson(context, async (body) =>
+      respond(
+        context,
+        await createInvitation(context.deps, context.actor, body),
+        // The token is returned once, inside a fragment the server never receives again.
+        ({ invitation, token }) => ({
+          invitation,
+          invitationUrl: `${context.url.origin}/invite#token=${token}`,
+        }),
+        201,
+      ),
+    ),
+
+  'invitations.preview': (context) =>
+    withJson(context, async (body) => {
+      const token = (body as { token?: unknown } | null)?.token;
+      if (typeof token !== 'string')
+        return failureResponse(
+          { kind: 'invalid', field: 'token', reason: 'required' },
+          context.requestId,
+        );
+      return respond(context, await previewInvitation(context.deps, token), (preview) => preview);
+    }),
+
+  'invitation.revoke': async (context) => {
+    const result = await revokeInvitation(context.deps, context.actor, context.params['id'] ?? '');
+    return result.ok
+      ? new Response(null, {
+          status: 204,
+          headers: { 'cache-control': 'no-store', 'x-request-id': context.requestId },
+        })
+      : failureResponse(result.failure, context.requestId);
+  },
 };
 
 function logError(requestId: string, message: string, error: unknown): void {
-  // Log the error class and message only: never request bodies, headers or personal data.
+  // Log the error class and message only: never request bodies, headers, tokens or personal data.
   const detail = error instanceof Error ? `${error.name}: ${error.message}` : 'non-error thrown';
   console.error(JSON.stringify({ level: 'error', requestId, message, detail }));
 }
+
+const CROSS_SITE: ProblemDetails = {
+  status: 403,
+  title: 'Forbidden',
+  detail: 'State-changing requests must come from this application.',
+  extensions: { reason: 'cross-site-request' },
+};
 
 // The entry module may export only handlers: workerd rejects any other named export.
 export default {
@@ -44,8 +395,6 @@ export default {
     const requestId = crypto.randomUUID();
     try {
       switch (match.kind) {
-        case 'api':
-          return await HANDLERS[match.route](env, requestId);
         case 'method-not-allowed':
           return problemResponse({ status: 405, title: 'Method Not Allowed' }, requestId, {
             allow: match.allow.join(', '),
@@ -55,6 +404,30 @@ export default {
             { status: 404, title: 'Not Found', detail: 'No API resource exists at this path.' },
             requestId,
           );
+        case 'api': {
+          if (isCrossSiteMutation(request)) return problemResponse(CROSS_SITE, requestId);
+          const deps: IdentityDeps = {
+            store: new D1IdentityStore(env.DB),
+            clock: { now: () => new Date().toISOString() },
+            random: webRandom,
+            hash: sha256Hex,
+          };
+          const actor =
+            match.route === 'health'
+              ? null
+              : await authenticate(deps, readCookie(request, SESSION_COOKIE));
+          const context: Context = {
+            request,
+            url,
+            env,
+            requestId,
+            params: match.params,
+            deps,
+            actor,
+            oidc: oidcProvider(env),
+          };
+          return await HANDLERS[match.route](context);
+        }
       }
     } catch (error: unknown) {
       logError(requestId, 'unhandled API error', error);

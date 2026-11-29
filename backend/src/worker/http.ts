@@ -22,15 +22,17 @@ export function jsonResponse(
   });
 }
 
-export interface Problem {
+export interface ProblemDetails {
   readonly status: number;
   readonly title: string;
   readonly type?: string;
   readonly detail?: string;
+  /** Extension members, e.g. a machine-readable reason or the invalid field. */
+  readonly extensions?: Readonly<Record<string, string>>;
 }
 
 export function problemResponse(
-  problem: Problem,
+  problem: ProblemDetails,
   requestId: string,
   extraHeaders: Readonly<Record<string, string>> = {},
 ): Response {
@@ -39,9 +41,66 @@ export function problemResponse(
     title: problem.title,
     status: problem.status,
     ...(problem.detail === undefined ? {} : { detail: problem.detail }),
+    ...problem.extensions,
     requestId,
   };
   const response = jsonResponse(body, problem.status, requestId, extraHeaders);
   response.headers.set('content-type', 'application/problem+json; charset=utf-8');
   return response;
+}
+
+export interface Problem {
+  readonly status: number;
+  readonly title: string;
+}
+
+const MAX_JSON_BYTES = 16 * 1024;
+
+export type JsonBody =
+  | { readonly ok: true; readonly value: unknown }
+  | { readonly ok: false; readonly response: Problem & { detail: string } };
+
+/** Reads a small JSON request body. Rejects other media types and oversized bodies. */
+export async function readJson(request: Request): Promise<JsonBody> {
+  const type = request.headers.get('content-type') ?? '';
+  if (!type.toLowerCase().startsWith('application/json')) {
+    return {
+      ok: false,
+      response: { status: 415, title: 'Unsupported Media Type', detail: 'Send application/json.' },
+    };
+  }
+  const declared = Number(request.headers.get('content-length') ?? '0');
+  if (declared > MAX_JSON_BYTES) {
+    return {
+      ok: false,
+      response: {
+        status: 413,
+        title: 'Content Too Large',
+        detail: 'The request body is too large.',
+      },
+    };
+  }
+  const text = await request.text();
+  if (text.length > MAX_JSON_BYTES) {
+    return {
+      ok: false,
+      response: {
+        status: 413,
+        title: 'Content Too Large',
+        detail: 'The request body is too large.',
+      },
+    };
+  }
+  try {
+    return { ok: true, value: JSON.parse(text) as unknown };
+  } catch {
+    return {
+      ok: false,
+      response: {
+        status: 400,
+        title: 'Bad Request',
+        detail: 'The request body is not valid JSON.',
+      },
+    };
+  }
 }

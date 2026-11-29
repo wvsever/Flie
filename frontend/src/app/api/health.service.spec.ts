@@ -48,6 +48,12 @@ describe('HealthService', () => {
     expect(await result).toEqual({ state: 'unavailable' });
   });
 
+  it('reports unavailable when the service worker answers 504 offline', async () => {
+    const result = service.check();
+    http.expectOne('/api/v1/health').flush('', { status: 504, statusText: 'Gateway Timeout' });
+    expect(await result).toEqual({ state: 'unavailable' });
+  });
+
   it('reports unavailable when the network fails', async () => {
     const result = service.check();
     http.expectOne('/api/v1/health').error(new ProgressEvent('error'));
