@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { I18n } from './i18n.service';
-import { ENGLISH, LANGUAGES, loadCatalogue } from './messages';
+import { ENGLISH, LANGUAGES, loadCatalogue, loadPages } from './messages';
+import { pagesEn } from './messages.pages.en';
 
 describe('I18n', () => {
   beforeEach(() => {
@@ -8,18 +9,38 @@ describe('I18n', () => {
   });
 
   it('defines every message in every language, with the same placeholders', async () => {
-    const keys = Object.keys(ENGLISH).sort();
+    const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
     for (const language of LANGUAGES) {
-      const catalogue = await loadCatalogue(language);
-      expect(Object.keys(catalogue).sort()).toEqual(keys);
-      for (const key of keys) {
-        const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
-        const english = ENGLISH[key as keyof typeof ENGLISH];
-        const translated = catalogue[key as keyof typeof ENGLISH];
-        expect(placeholders(translated), `${language}:${key}`).toEqual(placeholders(english));
-        expect(translated.trim(), `${language}:${key}`).not.toBe('');
+      const pairs: [Readonly<Record<string, string>>, Readonly<Record<string, string>>][] = [
+        [ENGLISH, await loadCatalogue(language)],
+        [pagesEn, await loadPages(language)],
+      ];
+      for (const [english, catalogue] of pairs) {
+        expect(Object.keys(catalogue).sort()).toEqual(Object.keys(english).sort());
+        for (const key of Object.keys(english)) {
+          const translated = catalogue[key] ?? '';
+          expect(placeholders(translated), `${language}:${key}`).toEqual(
+            placeholders(english[key] ?? ''),
+          );
+          expect(translated.trim(), `${language}:${key}`).not.toBe('');
+        }
       }
     }
+  });
+
+  it('keeps core and page messages apart, so no key is defined twice', () => {
+    const core = new Set(Object.keys(ENGLISH));
+    expect(Object.keys(pagesEn).filter((key) => core.has(key))).toEqual([]);
+  });
+
+  it('shows page messages in the chosen language once they are loaded', async () => {
+    const i18n = TestBed.inject(I18n);
+    i18n.choose('fr');
+    TestBed.tick();
+    await i18n.loadPages();
+    await i18n.ready();
+    expect(i18n.t('workOrders.title')).toBe('Bons de travail');
+    expect(i18n.t('nav.today')).toBe("Aujourd'hui");
   });
 
   it('interpolates parameters and leaves unknown placeholders visible', () => {

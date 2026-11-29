@@ -1,4 +1,5 @@
 import type { Routes } from '@angular/router';
+import { pageMessages } from './i18n/page-messages.guard';
 import { adminOnly, signedIn, signedOut, supervisorOrAdmin } from './session/guards';
 
 export const routes: Routes = [
@@ -10,7 +11,7 @@ export const routes: Routes = [
   { path: 'invite', loadComponent: () => import('./pages/invite').then((m) => m.Invite) },
   {
     path: '',
-    canActivate: [signedIn],
+    canActivate: [signedIn, pageMessages],
     loadComponent: () => import('./shell/shell').then((m) => m.Shell),
     children: [
       {

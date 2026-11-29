@@ -1,6 +1,9 @@
+import type { pagesEn } from './messages.pages.en';
+
 /**
  * User-interface text in English, Dutch and French. Every language must
- * define every key: a missing translation is a compile error. Dutch and
+ * define every key: a missing translation is a compile error. This file holds
+ * the core messages; the signed-in pages' messages are in messages.pages.*.ts. Dutch and
  * French were drafted by the project and need review by native speakers
  * before a release (see docs/features.md, U1).
  */
@@ -59,80 +62,13 @@ const en = {
   'invite.accept': 'Accept and sign in',
   'invite.invalid': 'This invitation link is not valid. Check that you opened the complete link.',
   'invite.unusable': 'This invitation is {status}. Ask your administrator for a new one.',
-  'today.greeting': 'Hello, {name}',
-  'today.date': 'Today is {date}.',
-  'today.adminTitle': 'Your company',
-  'today.adminBody': 'Invite your crew and set the company name and language.',
-  'today.managePeople': 'Manage people',
   'health.title': 'Connection',
   'health.checking': 'Checking the Flie service',
   'health.available': 'Flie service available',
   'health.unavailable': 'Flie service unavailable. Check your connection and try again.',
   'health.recheck': 'Check again',
-  'people.title': 'People',
-  'people.members': 'Members',
-  'people.memberCount': '{count} members',
-  'people.you': 'you',
-  'people.roleFor': 'Role for {name}',
-  'people.deactivate': 'Deactivate',
-  'people.reactivate': 'Reactivate',
-  'people.confirmDeactivate':
-    'Deactivate {name}? They are signed out everywhere immediately. Their history is kept.',
-  'people.invite': 'Invite someone',
-  'people.inviteName': 'Name',
-  'people.inviteRole': 'Role',
-  'people.inviteCreate': 'Create invitation',
-  'people.inviteReady':
-    'Send this link to {name}. It works once and expires in 7 days. It is shown only now.',
-  'people.invitations': 'Invitations',
-  'people.noInvitations': 'No invitations yet.',
-  'people.revoke': 'Revoke',
-  'people.expires': 'Expires {date}',
-  'settings.title': 'Company settings',
-  'settings.name': 'Company name',
-  'settings.language': 'Default language',
-  'settings.timezone': 'Time zone',
-  'settings.timezoneHint': 'Used to show times and dates for your sites.',
-  'settings.saved': 'Settings saved.',
   'account.signOut': 'Sign out',
   'account.signedInAs': 'Signed in as {name}',
-  'time.title': 'Working time',
-  'time.start': 'Start work',
-  'time.break': 'Take a break',
-  'time.resume': 'Resume work',
-  'time.stop': 'Stop work',
-  'time.at': 'at {site}',
-  'time.sitePending': 'Site not chosen yet',
-  'time.changeSite': 'Change site',
-  'time.chooseSite': 'Choose the site',
-  'time.chooserTitle': 'Where are you working?',
-  'time.useLocation': 'Use my location',
-  'time.locating': 'Finding your location…',
-  'time.locationNearest': 'Nearest site: {site}. Check before you start.',
-  'time.locationNoSites': 'None of these sites has a location yet.',
-  'time.locationDenied': 'Location is off for Flie. Choose from the list.',
-  'time.locationFailed': 'Your location could not be found. Choose from the list.',
-  'time.scanned': 'Site {site} selected from the code. Tap Start work to confirm.',
-  'time.scanUnknown': 'This code does not match an open site.',
-  'sites.qrTitle': 'Site code',
-  'sites.qrHint': 'Print and post this at the site. Scanning only selects the site.',
-  'sites.qrPrint': 'Print code',
-  'sites.qrAlt': 'QR code that opens Flie with {site} selected',
-  'time.plannedSites': 'Planned for you today',
-  'time.otherSites': 'Other sites',
-  'time.pendingOption': 'Not known yet, choose later',
-  'time.useSite': 'Use this site',
-  'time.off': 'You are not working.',
-  'time.working': 'Working since {time}',
-  'time.onBreak': 'On a break since {time}',
-  'time.workedToday': 'Worked today: {duration}',
-  'time.duration': '{h} h {m} min',
-  'time.sessionLine': '{from}–{to} · {site} · {duration}',
-  'time.now': 'now',
-  'time.linkedAfter': 'site set afterwards',
-  'time.internalNote':
-    'This records your working time for the company. It is not an official attendance registration.',
-  'time.recorded': 'Recorded at {time}.',
   'error.invalid-transition':
     'Your status changed, for example on another device. The latest status is shown.',
   'error.timeline-changed':
@@ -148,39 +84,9 @@ const en = {
     'This action was already recorded with different details. Refresh and try again.',
   'error.already-linked': 'A site is already set for this work.',
   'error.not-a-start': 'A site can only be set on a start.',
-  'time.waiting': '{count} action(s) recorded on this device, waiting to be sent.',
-  'time.syncNow': 'Send now',
-  'time.rejected': 'Not accepted: {action} at {time}.',
-  'time.discard': 'Discard',
-  'time.noStorage':
-    'This browser does not let Flie store data on the device. Your actions are lost if you close the app before they are sent.',
-  'time.signInAgain':
-    'Your sign-in has expired. Your actions are kept on this device; sign in again to send them.',
   'account.unsentWarning':
     '{count} action(s) have not been sent yet. They stay on this device and are sent after you sign in again with this account. Sign out anyway?',
   'nav.timesheets': 'Hours',
-  'timesheets.title': 'Hours to review',
-  'timesheets.hintAdmin':
-    'Everyone’s internal working time for the week. Approve weeks to include them in the export.',
-  'timesheets.hintSupervisor': 'Working time at the sites you supervise this week.',
-  'timesheets.week': 'Week',
-  'timesheets.previous': 'Previous week',
-  'timesheets.next': 'Next week',
-  'timesheets.weekOf': '{from} to {to}',
-  'timesheets.export': 'Download CSV',
-  'timesheets.exportHint': 'Approved weeks only.',
-  'timesheets.empty': 'Nobody to review for this week.',
-  'timesheets.hoursFor': 'Hours worked by {name} per day',
-  'timesheets.total': 'Total',
-  'timesheets.approve': 'Approve week',
-  'timesheets.reopen': 'Reopen',
-  'timesheets.reopenReason': 'Why reopen the week of {name}? (at least 3 characters)',
-  'timesheets.state.draft': 'Not handed in',
-  'timesheets.state.submitted': 'Handed in',
-  'timesheets.state.approved': 'Approved',
-  'timesheets.noTime': 'No time recorded this week.',
-  'timesheets.outsideScope':
-    'Part of this week is at sites you do not supervise; an administrator approves it.',
   'error.open-session': 'Work is still running. Stop it before approving.',
   'error.site-pending': 'Some work has no site yet. Set the site before approving.',
   'error.stale-revision':
@@ -189,23 +95,6 @@ const en = {
   'error.already-approved': 'This week is already approved.',
   'error.nothing-to-approve': 'There is no time to approve or hand in.',
   'error.not-approved': 'This week is not approved.',
-  'time.handIn': 'Hand in this week',
-  'time.handedIn': 'Week handed in for review.',
-  'corrections.open': 'Correct',
-  'corrections.entries': 'Entries this week',
-  'corrections.added': 'added by a reviewer',
-  'corrections.void': 'Void',
-  'corrections.voidReason': 'Why should "{entry}" no longer count? (at least 3 characters)',
-  'corrections.addTitle': 'Add a missing entry',
-  'corrections.type': 'Entry',
-  'corrections.when': 'Date and time',
-  'corrections.site': 'Site',
-  'corrections.reason': 'Reason',
-  'corrections.addButton': 'Add entry',
-  'corrections.kind.start': 'Start',
-  'corrections.kind.break': 'Break',
-  'corrections.kind.resume': 'Resume',
-  'corrections.kind.stop': 'Stop',
   'error.self-correction': 'You cannot correct your own hours.',
   'error.week-approved': 'This week is approved. Reopen it before correcting.',
   'error.inconsistent-timeline':
@@ -227,59 +116,6 @@ const en = {
   'common.from': 'From {date}',
   'common.fromTo': '{from} to {to}',
   'common.date': 'Date',
-  'today.siteTitle': 'Your site today',
-  'today.sitesTitle': 'Your sites today',
-  'today.noSite':
-    'No site is planned for you today. You will be able to start work and choose the site yourself.',
-  'today.noWorker':
-    'Your account is not linked to a worker record yet, so no sites are planned for you.',
-  'today.supervising': 'You supervise this site',
-  'sites.title': 'Sites',
-  'sites.projects': 'Projects',
-  'sites.newProject': 'New project',
-  'sites.projectName': 'Project name',
-  'sites.sites': 'Sites',
-  'sites.newSite': 'New site',
-  'sites.siteName': 'Site name',
-  'sites.address': 'Address',
-  'sites.project': 'Project',
-  'sites.noProject': 'No project',
-  'sites.crew': 'Crew',
-  'sites.noCrew': 'Nobody is assigned to this site.',
-  'sites.assign': 'Assign to this site',
-  'sites.worker': 'Worker',
-  'sites.siteRole': 'Role on site',
-  'sites.startsOn': 'First day',
-  'sites.endAssignment': 'End assignment for {name}',
-  'sites.endShort': 'End assignment',
-  'sites.endPrompt': 'Last working day for {name} at this site (YYYY-MM-DD):',
-  'sites.supervisedOnly': 'Sites you supervise today.',
-  'sites.noneSupervised': 'You do not supervise a site today.',
-  'sites.archived':
-    'Archived sites are kept for history and exports but are not offered for new work.',
-  'sites.back': 'All sites',
-  'sites.ended': 'Ended',
-  'workers.title': 'Workers',
-  'workers.employers': 'Employers',
-  'workers.newEmployer': 'Add subcontractor',
-  'workers.employerName': 'Company name',
-  'workers.ownCompany': 'Your company',
-  'workers.list': 'Workers',
-  'workers.newWorker': 'Add worker',
-  'workers.name': 'Name',
-  'workers.employer': 'Employer',
-  'workers.startsOn': 'Start date',
-  'workers.login': 'Member account',
-  'workers.noLogin': 'No login',
-  'workers.hasLogin': 'Has login',
-  'workers.deactivate': 'Deactivate',
-  'workers.reactivate': 'Reactivate',
-  'workers.inactive': 'Inactive',
-  'workers.engagement': '{employer} from {from}',
-  'workers.engagementEnded': '{employer}, {from} to {to}',
-  'workers.endEngagement': 'End engagement',
-  'workers.endPrompt': 'Last working day for {name} with {employer} (YYYY-MM-DD):',
-  'workers.hint': 'Workers are the people on site. Subcontractors can be added without an account.',
   'error.no-engagement': 'This worker has no engagement covering those dates.',
   'error.overlapping-assignment':
     'This worker is already assigned to this site for part of that period.',
@@ -291,46 +127,17 @@ const en = {
   'error.already-ended': 'This already ends on or before that date.',
   'error.end-before-start': 'The end date is before the start date.',
   'error.invalid': 'Please check the highlighted value.',
-  'workOrders.title': 'Work orders',
-  'workOrders.none': 'No work orders for today.',
-  'workOrders.noneSite': 'No work orders at this site yet.',
-  'workOrders.planned': 'Planned {date}',
-  'workOrders.for': 'For {name}',
-  'workOrders.unassigned': 'Not assigned yet',
-  'workOrders.start': 'Start',
-  'workOrders.complete': 'Mark complete',
-  'workOrders.completeNote': 'Note for the supervisor (optional)',
-  'workOrders.accept': 'Accept',
-  'workOrders.return': 'Send back',
-  'workOrders.returnReason': 'What still needs doing?',
-  'workOrders.assign': 'Assign',
-  'workOrders.reassign': 'Reassign',
-  'workOrders.assignTo': 'Assign to',
-  'workOrders.chooseWorker': 'Choose a worker',
-  'workOrders.noCrew': 'Assign workers to this site first.',
-  'workOrders.new': 'New work order',
-  'workOrders.titleField': 'Title',
-  'workOrders.description': 'Description',
-  'workOrders.plannedOn': 'Planned date',
-  'workOrders.create': 'Create',
-  'workOrders.created': 'Work order created.',
-  'workOrders.note': 'Note: {note}',
-  'workOrders.changed':
-    'Someone changed this work order in the meantime. The latest version is shown; check it and try again.',
-  'workOrders.cancel': 'Cancel',
-  'workOrders.send': 'Send',
-  'workOrderState.draft': 'Draft',
-  'workOrderState.assigned': 'Assigned',
-  'workOrderState.in-progress': 'In progress',
-  'workOrderState.completed': 'Completed',
-  'workOrderState.accepted': 'Accepted',
   'error.self-acceptance': 'You cannot accept or send back your own work.',
   'error.not-editable': 'Work has started, so this can no longer be changed.',
   'error.not-assigned-to-site': 'This worker is not assigned to the site on the planned date.',
 } as const;
 
-export type MessageKey = keyof typeof en;
-export type Messages = Readonly<Record<MessageKey, string>>;
+export type CoreKey = keyof typeof en;
+export type PageKey = keyof typeof pagesEn;
+export type MessageKey = CoreKey | PageKey;
+export type CoreMessages = Readonly<Record<CoreKey, string>>;
+export type PageMessages = Readonly<Record<PageKey, string>>;
+export type Messages = CoreMessages & PageMessages;
 
 export const LANGUAGES = ['en', 'nl', 'fr'] as const;
 export type Language = (typeof LANGUAGES)[number];
@@ -339,10 +146,14 @@ export const LANGUAGE_NAMES: Readonly<Record<Language, string>> = {
   nl: 'Nederlands',
   fr: 'Français',
 };
-export const ENGLISH: Messages = en;
+/** The English messages of the shell, sign-in, errors and shared labels. */
+export const ENGLISH: CoreMessages = en;
 
-/** English ships with the app; other languages load when chosen, keeping the first download small. */
-export function loadCatalogue(language: Language): Promise<Messages> {
+/**
+ * Core messages: English ships with the app; other languages load when chosen,
+ * keeping the first download small.
+ */
+export function loadCatalogue(language: Language): Promise<CoreMessages> {
   switch (language) {
     case 'en':
       return Promise.resolve(en);
@@ -351,4 +162,30 @@ export function loadCatalogue(language: Language): Promise<Messages> {
     case 'fr':
       return import('./messages.fr').then((module) => module.fr);
   }
+}
+
+/** Messages of the signed-in pages, loaded before the first page opens. */
+export function loadPages(language: Language): Promise<PageMessages> {
+  switch (language) {
+    case 'en':
+      return import('./messages.pages.en').then((module) => module.pagesEn);
+    case 'nl':
+      return import('./messages.pages.nl').then((module) => module.pagesNl);
+    case 'fr':
+      return import('./messages.pages.fr').then((module) => module.pagesFr);
+  }
+}
+
+let preloadedEnglishPages: PageMessages | undefined;
+
+/**
+ * Makes the English page messages available synchronously. Unit tests call
+ * this once, because they render pages without the route that loads them.
+ */
+export function preloadEnglishPages(messages: PageMessages): void {
+  preloadedEnglishPages = messages;
+}
+
+export function preloadedPages(): Partial<Record<Language, PageMessages>> {
+  return preloadedEnglishPages === undefined ? {} : { en: preloadedEnglishPages };
 }

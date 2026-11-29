@@ -5,9 +5,12 @@ import {
   ENGLISH,
   LANGUAGES,
   loadCatalogue,
+  loadPages,
+  preloadedPages,
+  type CoreMessages,
   type Language,
   type MessageKey,
-  type Messages,
+  type PageMessages,
 } from './messages';
 
 const STORAGE_KEY = 'flie.language';
@@ -26,16 +29,32 @@ export class I18n {
   private readonly companyDefault = signal<Language>('en');
 
   readonly language = computed<Language>(() => this.chosen() ?? this.companyDefault());
-  /** Catalogues loaded so far. Until a language arrives, English is shown. */
-  private readonly loaded = signal<Partial<Record<Language, Messages>>>({ en: ENGLISH });
-  private readonly messages = computed(() => this.loaded()[this.language()] ?? ENGLISH);
+  /** Core catalogues loaded so far. Until a language arrives, English is shown. */
+  private readonly cores = signal<Partial<Record<Language, CoreMessages>>>({ en: ENGLISH });
+  /** Page catalogues loaded so far; they load once a signed-in page is about to open. */
+  private readonly pages = signal<Partial<Record<Language, PageMessages>>>(preloadedPages());
+  private readonly pagesWanted = signal(false);
+  /** Every key the active language can show, falling back to English per key. */
+  private readonly table = computed<Partial<Record<MessageKey, string>>>(() => {
+    const language = this.language();
+    return {
+      ...ENGLISH,
+      ...this.pages().en,
+      ...this.cores()[language],
+      ...this.pages()[language],
+    };
+  });
+  private readonly inFlight = new Map<string, Promise<void>>();
   private pending: Promise<void> = Promise.resolve();
 
   constructor() {
     effect(() => {
       const language = this.language();
       this.document.documentElement.lang = language;
-      if (this.loaded()[language] === undefined) this.pending = this.load(language);
+      const jobs = [this.loadCore(language)];
+      if (this.pagesWanted())
+        jobs.push(this.loadPageMessages('en'), this.loadPageMessages(language));
+      this.pending = Promise.all(jobs).then(() => undefined);
     });
   }
 
@@ -44,13 +63,37 @@ export class I18n {
     return this.pending;
   }
 
-  private async load(language: Language): Promise<void> {
-    try {
+  /** Loads the signed-in pages' messages (English as fallback and the active language). */
+  async loadPages(): Promise<void> {
+    this.pagesWanted.set(true);
+    await Promise.all([this.loadPageMessages('en'), this.loadPageMessages(this.language())]);
+  }
+
+  private loadCore(language: Language): Promise<void> {
+    if (this.cores()[language] !== undefined) return Promise.resolve();
+    return this.once(`core:${language}`, async () => {
       const messages = await loadCatalogue(language);
-      this.loaded.update((current) => ({ ...current, [language]: messages }));
-    } catch {
-      // Offline before the catalogue was cached: English stays in use.
-    }
+      this.cores.update((current) => ({ ...current, [language]: messages }));
+    });
+  }
+
+  private loadPageMessages(language: Language): Promise<void> {
+    if (this.pages()[language] !== undefined) return Promise.resolve();
+    return this.once(`pages:${language}`, async () => {
+      const messages = await loadPages(language);
+      this.pages.update((current) => ({ ...current, [language]: messages }));
+    });
+  }
+
+  /** Runs a load at most once at a time; a failure (offline, not cached) leaves the fallback in use. */
+  private once(key: string, load: () => Promise<void>): Promise<void> {
+    const running = this.inFlight.get(key);
+    if (running !== undefined) return running;
+    const job = load()
+      .catch(() => undefined)
+      .finally(() => this.inFlight.delete(key));
+    this.inFlight.set(key, job);
+    return job;
   }
 
   setCompanyDefault(language: string): void {
@@ -67,7 +110,9 @@ export class I18n {
   }
 
   t(key: MessageKey, params: Readonly<Record<string, string | number>> = {}): string {
-    return this.messages()[key].replace(/\{(\w+)\}/g, (match, name: string) => {
+    // A key whose page messages have not loaded yet shows as the key, never as an error.
+    const text = this.table()[key] ?? key;
+    return text.replace(/\{(\w+)\}/g, (match, name: string) => {
       const value = params[name];
       return value === undefined ? match : String(value);
     });
