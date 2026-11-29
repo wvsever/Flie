@@ -7,3 +7,4 @@
 | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Security and privacy |
 | [EV-2fba9480-d07a-42c3-a559-c39434a5c246](test-and-release-evidence-details.md#ev-2fba9480-d07a-42c3-a559-c39434a5c246) | Company installation |
 | [EV-14c0067c-539c-4d20-a93d-d4c3b4ee61ce](test-and-release-evidence-details.md#ev-14c0067c-539c-4d20-a93d-d4c3b4ee61ce) | Belgian activation |
+| [EV-e4020727-48dc-4cb4-938e-42cc3b842c82](test-and-release-evidence-details.md#ev-e4020727-48dc-4cb4-938e-42cc3b842c82) | Cost and capacity |

@@ -143,6 +143,8 @@ GitHub Actions CI run 12 for the first T3 slice was cancelled when run 13 replac
 
 **CI after the fix** — Run 18 on `main` at `f6222e8ebeb0a474920dd2169813b2ca5e43a605` (https://github.com/wvsever/Flie/actions/runs/46312342937): **success**.
 
+**CI after the T1 remainder** — Run 20 on `main` at `08703061070845166b33825290f017387404ce93` (https://github.com/wvsever/Flie/actions/runs/46314123046): **success**. Run 19 at `6f8a3423a350aa7de32a50a90bd10146832424d6` (https://github.com/wvsever/Flie/actions/runs/46313166625), which merged documentation-only changes, **failed** in four browser tests. After the first time test passed, Robin's Today card no longer offered **Change site** or **Start work** within 30 seconds, and the later time and timesheet tests failed the same way. The cause is not known. Run 20 ran the same tests and passed, and three later local full runs passed. If it recurs, download the Playwright report from the run to diagnose it.
+
 **Results: T1 remainder, 29 November 2026** — Commit `2e1890ce63a476dadba462cd176616157340fa7a`. `npm run check`: pass, with 292 backend tests, 68 Angular tests (11 of them for location ranking and site codes), 54 Playwright tests (8 of them for this slice, on mobile and desktop Chromium) and 14 of 14 smoke checks.
 
 - **Use my location** made exactly one request with a timeout. Ties kept list order and sites without coordinates came last. Denied permission, timeout and unavailable position each left the list unchanged with an explanation. Coordinates far from every site still only preselected one. In the browser test with a granted position, no request carried the coordinates and no time event was sent.
@@ -171,3 +173,47 @@ GitHub Actions CI run 12 for the first T3 slice was cancelled when run 13 replac
 **Required evidence** — Versioned contract, authorised simulation result per enabled operation, handling of rejection and unknown outcome, fallback rehearsal and deployment owner approval.
 
 **Owner** — Integration maintainer and operator
+
+## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
+
+**Cost and capacity**
+
+**Gate** — A3 and REL1 capacity
+
+**Required evidence** — Local and staging measurements of Worker requests, D1 rows read and written, database growth, bundle sizes and edge CPU against the published free allowances, for a stated workload. See the [cost acceptance model](implementation-plan.md#cost-acceptance-model) and the [cost workload](deployment.md#cost-workload).
+
+**Owner** — Engineering, then the operator for staging
+
+**Results: A3 local workload, 29 November 2026** — Run with `npm run workload` on Linux, Node 22.23.5, local D1 in workerd, with no Cloudflare account. The workload has 25 workers and 52 weeks of seeded history (26,000 time events).
+
+| Day | Worker requests | D1 queries | Rows read | Rows written | Share of free requests / reads / writes |
+|---|---:|---:|---:|---:|---|
+| Mon 30 Nov (sign-in) | 657 | 3,709 | 72,571 | 850 | 0.66 % / 1.45 % / 0.85 % |
+| Tue 1 Dec | 632 | 3,634 | 72,812 | 700 | 0.63 % / 1.46 % / 0.70 % |
+| Wed 2 Dec | 632 | 3,634 | 73,053 | 700 | 0.63 % / 1.46 % / 0.70 % |
+| Thu 3 Dec | 632 | 3,634 | 74,194 | 700 | 0.63 % / 1.48 % / 0.70 % |
+| Fri 4 Dec (hand-in) | 657 | 3,859 | 78,134 | 850 | 0.66 % / 1.56 % / 0.85 % |
+| Mon 7 Dec (approval, export) | 55 | 3,086 | 35,237 | 125 | 0.06 % / 0.70 % / 0.13 % |
+
+| Route | Requests in the week | Rows read per request (mean / max) | Rows written per request (mean / max) |
+|---|---:|---:|---:|
+| GET /me/time | 1,006 | 233 / 247 | 0 / 0 |
+| POST /me/time-events | 500 | 237 / 248 | 7 / 7 |
+| GET /timesheets | 30 | 1,294 / 1,449 | 0 / 0 |
+| GET /me/day | 506 | 13 / 13 | 0 / 0 |
+| GET /company | 506 | 3 / 3 | 0 / 0 |
+| GET /site-labels | 125 | 12 / 12 | 0 / 0 |
+| POST /timesheets/approve | 25 | 54 / 54 | 5 / 5 |
+| POST /me/timesheets/submit | 25 | 52 / 52 | 6 / 6 |
+| GET /session | 506 | 2 / 2 | 0 / 0 |
+| GET /timesheets/entries | 10 | 64 / 80 | 0 / 0 |
+| GET /timesheets/export | 1 | 28 / 28 | 0 / 0 |
+| POST sign-in (development route) | 25 | 1 / 1 | 6 / 6 |
+
+- **History does not drive cost.** With 4 weeks of history instead of 52, `GET /me/time` read 186 rows on average instead of 233, and the weekly list was unchanged. Reads are bounded by the 40-day lookback, not by the size of the history.
+- **Storage.** The database grew from 221,184 bytes (demo seed) to 10,031,104 bytes with the year of history, about 9.8 MB per year for 25 workers, or about 377 bytes per time event including indexes. The measured week added 401,408 bytes, including sessions, audit events and timesheets. At this rate, the 500 MB per-database limit is decades away for this crew size. These are local SQLite page sizes; remote D1 may report differently.
+- **Bundles.** The initial Angular bundle is 300.11 kB raw, 80.69 kB estimated transfer: `main` 290.34 kB, of which about 17 kB is the eager English message catalogue, and styles 9.78 kB. The largest lazy chunks are the site page (29.83 kB, including the QR encoder), Today (21.54 kB) and the French and Dutch catalogues (14.85 and 13.69 kB). The Worker bundle is 166.98 KiB, 34.69 KiB gzip.
+- **Request rate.** Each worker makes about 25 Worker requests per workday in this model, so a crew uses well under 1 % of the 100,000 daily requests. The planning figure of ten requests per action in the cost acceptance model was conservative. Static assets are not Worker requests.
+
+**Not yet evidenced** — Edge CPU time and its distribution per route, latency and cold starts, remote D1 row counting, a shift-start burst and an outage backlog in staging, photo storage and R2 operations (F2), and a full-year export. The staged procedure is in [cost workload](deployment.md#cost-workload).
+

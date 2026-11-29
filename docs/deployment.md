@@ -10,7 +10,7 @@ Everything below runs locally against emulated D1 and R2. It needs no Cloudflare
 
 ```sh
 npm ci                          # install exactly the locked dependency tree
-npm run check                   # format, lint, type checks, both unit suites, both builds, smoke test
+npm run check                   # format, lint, type checks, both unit suites, cost workload, both builds, smoke and browser tests
 ```
 
 | Command | What it does |
@@ -22,6 +22,7 @@ npm run check                   # format, lint, type checks, both unit suites, b
 | `npm run build` | Production Angular PWA to `frontend/dist/frontend/browser`, then a Worker dry-run bundle to `backend/dist`. Nothing is uploaded. |
 | `npm run smoke` | Starts `wrangler dev --local` in a throwaway directory and checks health before and after migration, JSON 404s for unknown API paths, SPA fallback, security headers, manifest and icons, and a private R2 put/get/delete. Needs `npm run build` first. |
 | `npm run dev` | Builds the frontend, applies local D1 migrations and serves the app and API on http://localhost:8787. Run `npm run db:seed:local` once for the synthetic demo company, members, workers (one without a login, from a subcontractor), projects, sites and assignments, then use a demo account on the sign-in page. |
+| `npm run workload` | The A3 cost workload: a 25-worker crew works one week through the Worker against local D1 after a year of seeded history. Prints rows read and written per day and per route, and fails if a day exceeds the D1 or Workers free allowance or a request reads 5,000 rows or more. Takes about 15 seconds. See [cost workload](#cost-workload). |
 | `npm run e2e` | Playwright browser tests (mobile and desktop Chromium) against a fresh local database. Needs `npm run build -w frontend`. |
 | `npm run dev:web` | Angular dev server on http://localhost:4200 with `/api` proxied to `npm run dev -w backend`. |
 | `npm run db:migrate:local` / `npm run db:seed:local` | Apply migrations from `database/migrations` and the synthetic seed to the local D1 database in `backend/.wrangler/`. |
@@ -83,3 +84,28 @@ Test each migration on a disposable local database (`npm run smoke` starts from 
 
 ## Operational limits
 Check current official limits and set conservative monitoring thresholds. Free quotas may hard-fail and R2 can incur billable overages. Evaluate CPU for auth/signing, D1 query efficiency, photo size, storage, upload operations and account-wide limits. Establish retention, backup and restoration costs; no assumption of free production availability. For statutory registration, provide direct official fallback in the app and operating procedure.
+
+## Cost workload
+
+`npm run workload` (ticket [A3](implementation-plan.md#ticket-a3)) estimates what one company's normal use costs in D1 and Worker requests, without any Cloudflare account. It runs in the same workerd test runtime as the backend suite, against local D1.
+
+**Method.** The workload seeds 25 synthetic workers assigned to one site, and 52 weeks of finished shifts before the measured week (26,000 time events), inserted directly. Then it fakes the clock through Monday 30 November to Friday 4 December 2026 and drives the real Worker as the app would:
+
+- Each worker signs in once, on Monday.
+- Each workday, each worker opens Today four times. One opening loads the session, company, day and time. Each opening is followed by one time action and the refresh of `/me/time`. The site list loads once a day.
+- The supervisor checks the week and two workers' entries daily.
+- Each worker hands in the week on Friday.
+- On the following Monday, the administrator approves the 25 weeks, reloading the list before each approval, and exports the CSV once.
+
+Each request gets a D1 binding wrapper that adds up `rows_read` and `rows_written` from D1's result metadata, so production code carries no metering. The test fails if a day exceeds 100,000 requests, 5 million rows read or 100,000 rows written, or if any request reads 5,000 rows or more. The last check catches a query that scans a year of history.
+
+**What it does not measure.** Edge CPU time, latency, cold starts, remote D1 behaviour and contention between installations in one account. Sign-in uses the development route; a production OIDC callback adds the provider's calls. Photos and R2 are not in the workload yet (F2). The results are in [EV-e4020727-48dc-4cb4-938e-42cc3b842c82](test-and-release-evidence-details.md#ev-e4020727-48dc-4cb4-938e-42cc3b842c82).
+
+**Staged benchmark procedure.** Use this once an operator authorises a staging installation. It must have its own D1 database and synthetic data only.
+
+1. Deploy the release to staging with the operator's account. Seed the same crew and history through the same SQL as the workload, never real records.
+2. Replay the workload's request sequence against the staging URL at the crew's real pace. Also replay a shift-start burst, with every worker starting within the same minute, and an outage backlog of four queued actions per worker.
+3. Read the D1 rows read and written, and the Worker requests and CPU time, from the Cloudflare dashboard's analytics for that window. Compare them with the local figures.
+4. Record the region, the date, the CPU time distribution per route and the maximum, errors and the quotas consumed. Store them as new results under the same evidence entry.
+5. Delete the staging data, or keep it as synthetic staging data only.
+

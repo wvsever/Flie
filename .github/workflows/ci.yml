@@ -58,6 +58,10 @@ jobs:
       - name: Angular unit tests
         run: npm run test -w frontend
 
+      # A3: a crew week against local D1 with a year of history; fails if a request reads too many rows.
+      - name: Local cost workload
+        run: npm run workload
+
       - name: Build PWA and Worker bundle
         run: npm run build
 

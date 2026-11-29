@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:seed:local": "wrangler d1 execute DB --local --file ../database/seed/demo.sql"
+    "db:seed:local": "wrangler d1 execute DB --local --file ../database/seed/demo.sql",
+    "workload": "vitest run --config vitest.workload.config.ts"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "1.10.1",
