@@ -1,5 +1,7 @@
 # Deployment and local development
 
+Construction companies can use the [AI-assisted deployment plan](company-deployment.md) to prepare their own Cloudflare or portable cloud installation.
+
 ## Phase 0 tasks (not yet implemented)
 Install supported Node LTS, package manager and Wrangler; pin toolchain/package versions and commit lockfiles. Scaffold Angular strict app with PWA shell and TypeScript Worker. Document exact reproducible commands after they pass. Provide local development scripts that use emulated D1/R2; never target remote bindings by default. Add synthetic seed data, schema migrations, API health endpoint and storage smoke tests.
 
