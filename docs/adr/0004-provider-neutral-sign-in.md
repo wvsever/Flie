@@ -1,6 +1,6 @@
 # ADR 0004 — Provider-neutral sign-in and server sessions
 
-Status: accepted for ticket I1, 29 November 2026. The identity provider itself remains open in [Q-874d7556-ac29-41df-8a50-91cd9e28359c](../open-questions-details.md#q-874d7556-ac29-41df-8a50-91cd9e28359c). Register entry: [D-d59070d4-e4ab-4d06-ba3e-d5613d23b146](../decisions-details.md#d-d59070d4-e4ab-4d06-ba3e-d5613d23b146).
+Status: accepted for ticket I1, 29 November 2026. Each company chooses its own identity provider ([D-9fb522ab-7439-4297-8243-1b23577ea5ed](../decisions-details.md#d-9fb522ab-7439-4297-8243-1b23577ea5ed)). Register entry: [D-d59070d4-e4ab-4d06-ba3e-d5613d23b146](../decisions-details.md#d-d59070d4-e4ab-4d06-ba3e-d5613d23b146).
 
 ## Context
 
@@ -18,4 +18,4 @@ I1 needs members, roles, invitations, deactivation and sessions. Choosing an ide
 
 ## Consequences
 
-Any OIDC provider that supports the code flow with PKCE can be used, so the cost comparison in A3 can pick freely. Workers without an email address depend on what the chosen provider supports ([Q-168d1eee-c3fe-4fb7-b61e-937ed725be24](../open-questions-details.md#q-168d1eee-c3fe-4fb7-b61e-937ed725be24)). Administrator MFA is the provider's responsibility and must be checked there. The full OIDC flow is tested against a synthetic provider, not a real one; a staging run with the chosen provider remains a production gate. Rate limiting of sign-in endpoints is not yet implemented.
+Any OIDC provider that supports the code flow with PKCE can be used, and each company picks its own. How workers without an email address sign in depends on what that provider offers. Administrator MFA is the provider's responsibility and must be checked there. The full OIDC flow is tested against a synthetic provider, not a real one; a staging run with the company's provider remains a production gate. Rate limiting of sign-in endpoints is not yet implemented.

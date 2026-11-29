@@ -18,3 +18,5 @@
 | [D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec](decisions-details.md#d-c6725738-dbf8-4fc3-b344-2e4d1ae609ec) | Checkinatwork and CIaO adapters |
 | [D-bc8847cb-6945-48fe-90cf-5231e77fe3f3](decisions-details.md#d-bc8847cb-6945-48fe-90cf-5231e77fe3f3) | Official CIaO link per worksite |
 | [D-480db0dd-8f0e-442e-baf6-0cf47d09e391](decisions-details.md#d-480db0dd-8f0e-442e-baf6-0cf47d09e391) | Pilot limits and lifetimes |
+| [D-9fb522ab-7439-4297-8243-1b23577ea5ed](decisions-details.md#d-9fb522ab-7439-4297-8243-1b23577ea5ed) | Each company chooses its identity provider and sign-in method |
+| [D-617450fd-c57e-4347-8a6c-b8f609c3e3a5](decisions-details.md#d-617450fd-c57e-4347-8a6c-b8f609c3e3a5) | Each company decides its workload, retention and charge exposure |

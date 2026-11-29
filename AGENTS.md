@@ -9,7 +9,7 @@ Build a genuinely usable, free/open-source workforce management application for 
 - Write all application code in strict TypeScript, including the Angular frontend, domain logic and Worker API. Use Cloudflare D1/R2 adapters and prefer native browser APIs.
 - Use camelCase for TypeScript and JSON contracts, idiomatic snake_case for SQL; use explicit serialization mapping.
 - One company per installation. Do not build multi-tenancy: no tenant identifiers, organisation switching or shared multi-company data. Derive access from the authenticated user's role and assignments, never from an untrusted request body. Server-side authorization for every resource and mutation.
-- Do not implement authentication cryptography yourself. Prefer standards-based OIDC and audited libraries. Decide the identity provider and validate quota/cost/security before production.
+- Do not implement authentication cryptography yourself. Prefer standards-based OIDC and audited libraries. Keep sign-in provider-neutral: each company chooses its own identity provider and sign-in method, and validates its quota, cost and security before production.
 - Never claim government registration success unless positively confirmed by the authoritative service. No guessed statutory payloads, no fake attendance, no silent backdating.
 - Never deploy to production, create paid services, access real data, or send real government requests without explicit human authorization. Default to local and mock environments.
 - No continuous employee location tracking; request only proportionate data for a defined purpose.
