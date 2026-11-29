@@ -31,3 +31,7 @@ Continuous geolocation, facial recognition, employee surveillance, fully automat
 For an employee already signed into their company, capture the internal start time immediately even if the site is unknown, the schedule is stale or the phone is offline. A pending site is an explicit state. Linking it later preserves the original timestamp. Selecting a site grants no access to its private records. A site-pending entry never initiates an official attendance submission.
 
 When the employee taps **Use my location**, request one foreground position and rank company-visible sites on the device using cached worksite coordinates where available. The employee can override the suggestion. Handle denied permission, timeout and ambiguous matches with the same manual choices. Keep device coordinates out of storage, analytics and sync payloads.
+
+## Extended workflows
+
+Foreman-assisted entry and shared devices are described in [crew and site operations](crew-and-site-operations.md). Post-pilot quoting, costing and billing are specified in [commercial workflows](commercial-and-hosting-options.md).

@@ -26,3 +26,7 @@ Unit tests for domain rules and state transitions; API integration tests for mem
 
 ## First task
 Start with A1 in docs/implementation-plan.md and Phase 0 in ROADMAP.md, not the full product. Scaffold the monorepo and local development, establish CI and build a synthetic demo. Prototype Worker bundle size and CPU, static assets, D1 and R2. Record actual measurements and blockers. Do not deploy or use production credentials.
+
+## Reading the documentation
+
+Start at the tier-one [documentation index](README.md). Open the implementation plan and only the tier-two topic pages relevant to the ticket. When adding a detail page, link it directly from the README and keep detailed requirements in one owning page.

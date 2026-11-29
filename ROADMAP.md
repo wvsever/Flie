@@ -19,3 +19,7 @@ Before committing to a free-tier-only design, investigate legacy SOAP authentica
 An installable mobile application with secure organisation membership, worksites, internal attendance, timesheets, one-tap start at the assigned site, planning, photos and exports. Official attendance functionality is separately feature-gated until simulation and production authorisation are complete. Do not market an internal attendance-only release as statutory compliance.
 
 Track individual work packages and release gates in the [implementation plan](docs/implementation-plan.md).
+
+## Optional extensions and crew pilot
+
+Pilot foreman-assisted entry after individual timekeeping. Sequence shared time clocks, badges, fleet adapters, stock and multi-entity operations by operator need (C1–C6). Follow with quotation and job-costing workflows before billing and optional external integrations (B1–B6). Qualify portable and managed hosting independently (H1–H2). See the [documentation index](README.md) for each work package’s detail page.
