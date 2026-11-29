@@ -37,6 +37,8 @@ export interface WorkOrderStore {
   listForWorksite(worksiteId: string): Promise<WorkOrder[]>;
   /** Orders assigned to the worker planned on or before the date, newest first, at most 200. */
   listForAssignee(workerId: string, plannedOnOrBefore: string): Promise<WorkOrder[]>;
+  /** Orders in one state across all sites, oldest change first, at most 200. */
+  listByState(state: WorkOrder['state']): Promise<WorkOrder[]>;
   getChange(id: string): Promise<WorkOrderChange | null>;
   /** Inserts the order with its 'create' change; 'duplicate-id' when either id exists. */
   create(order: WorkOrderFields, change: WorkOrderChange): Promise<'created' | 'duplicate-id'>;

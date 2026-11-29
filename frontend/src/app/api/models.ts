@@ -190,3 +190,32 @@ export interface WorkOrderOutcome {
   readonly workOrder: WorkOrder;
   readonly replayed: boolean;
 }
+
+export interface Dashboard {
+  readonly asOf: string;
+  readonly workingNow: readonly {
+    readonly workerId: string;
+    readonly workerName: string;
+    readonly state: 'working' | 'on-break';
+    readonly since: string;
+    readonly worksiteId: string | null;
+    readonly worksiteLabel: string | null;
+  }[];
+  readonly pendingSites: readonly {
+    readonly workerId: string;
+    readonly workerName: string;
+    readonly startedAt: string;
+  }[];
+  readonly awaitingApproval: readonly {
+    readonly workerId: string;
+    readonly workerName: string;
+    readonly week: string;
+  }[];
+  readonly awaitingAcceptance: readonly {
+    readonly id: string;
+    readonly title: string;
+    readonly worksiteId: string;
+    readonly worksiteLabel: string;
+    readonly assigneeName: string | null;
+  }[];
+}

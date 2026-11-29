@@ -62,9 +62,14 @@ describe('recording events', () => {
 
   it('runs a full day: start, break, resume, stop', async () => {
     const cookie = await signIn(DEMO.employee);
-    // One base instant, so the expected durations are exact.
+    // One base instant, so the expected durations are exact. A finished session counts on the
+    // day it started, so shortly after local midnight the same day is played in seconds.
     const base = Date.now();
-    for (const [type, minutes] of [
+    const midnight = Date.parse(
+      startOfLocalDay(localDateIn(new Date(base), 'Europe/Brussels'), 'Europe/Brussels'),
+    );
+    const unit = base - midnight > 250 * 60_000 ? 60_000 : 1000;
+    for (const [type, units] of [
       ['start', 240],
       ['break', 120],
       ['resume', 90],
@@ -75,7 +80,7 @@ describe('recording events', () => {
           await record(cookie, {
             id: uuid(),
             type,
-            occurredAt: minutesAgo(minutes, base),
+            occurredAt: new Date(base - units * unit).toISOString(),
             worksiteId: SITE.harbour,
           })
         ).status,
@@ -85,8 +90,8 @@ describe('recording events', () => {
       await call('/api/v1/me/time', { cookie }),
     );
     expect(time.state).toBe('off');
-    expect(time.sessions[0]?.workedMs).toBe(200 * 60_000);
-    expect(time.sessions[0]?.breakMs).toBe(30 * 60_000);
+    expect(time.sessions[0]?.workedMs).toBe(200 * unit);
+    expect(time.sessions[0]?.breakMs).toBe(30 * unit);
   });
 
   it('returns the original outcome for a replay and stores one event', async () => {

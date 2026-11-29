@@ -25,6 +25,7 @@ import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
+import { dashboard } from '../application/dashboard';
 import type { WorkOrderDeps } from '../application/work-orders';
 import type { Member } from '../domain/members';
 import { D1DatabaseProbe } from './adapters/d1-database-probe';
@@ -297,6 +298,10 @@ const SITE_HANDLERS = {
   ),
   'workOrder.update': siteMutation((c, b) => workOrders.editWorkOrder(c.sites, c.actor, id(c), b)),
   'workOrder.act': siteMutation((c, b) => workOrders.actOnWorkOrder(c.sites, c.actor, id(c), b)),
+  'dashboard.get': siteRead(
+    (c) => dashboard(c.sites, c.actor),
+    (figures) => figures,
+  ),
   'me.workOrders': siteRead(
     (c) => workOrders.myWorkOrders(c.sites, c.actor),
     (orders) => ({ workOrders: orders }),

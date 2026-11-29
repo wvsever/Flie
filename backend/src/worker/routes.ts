@@ -59,7 +59,8 @@ export type RouteId =
   | 'workOrder.get'
   | 'workOrder.update'
   | 'workOrder.act'
-  | 'me.workOrders';
+  | 'me.workOrders'
+  | 'dashboard.get';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -129,6 +130,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/work-orders/:id', methods: { GET: 'workOrder.get', PATCH: 'workOrder.update' } },
   { path: '/work-orders/:id/actions', methods: { POST: 'workOrder.act' } },
   { path: '/me/work-orders', methods: { GET: 'me.workOrders' } },
+  { path: '/dashboard', methods: { GET: 'dashboard.get' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

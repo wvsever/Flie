@@ -1,0 +1,54 @@
+import { expect, test } from '@playwright/test';
+import { expectNoAxeViolations, signInAs } from './support';
+
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+
+test('a supervisor sees what needs attention at their site and opens it from the overview', async ({
+  browser,
+}) => {
+  const title = `Overview check ${String(Date.now())} (demo)`;
+  // An administrator plans the order; Robin completes it.
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto(`/sites/${HARBOUR}`);
+  const orders = admin.getByRole('region', { name: 'Work orders' });
+  await orders.getByLabel('Title').fill(title);
+  await orders.getByRole('button', { name: 'Create' }).click();
+  const row = orders.getByRole('listitem').filter({ hasText: title });
+  await row.getByLabel('Assign to').selectOption({ label: 'Robin Worker (demo)' });
+  await row.getByRole('button', { name: 'Assign' }).click();
+  await expect(row).toContainText('For Robin Worker (demo)');
+  await adminContext.close();
+
+  const workerContext = await browser.newContext();
+  const worker = await workerContext.newPage();
+  await signInAs(worker, /Robin Worker/);
+  await expect(worker.getByRole('region', { name: 'Overview' })).toHaveCount(0);
+  const mine = worker
+    .getByRole('region', { name: 'Work orders' })
+    .getByRole('listitem')
+    .filter({ hasText: title });
+  await mine.getByRole('button', { name: 'Start' }).click();
+  await mine.getByRole('button', { name: 'Mark complete' }).click();
+  await mine.getByRole('button', { name: 'Send' }).click();
+  await expect(mine).toContainText('Completed');
+  await workerContext.close();
+
+  const supervisorContext = await browser.newContext();
+  const supervisor = await supervisorContext.newPage();
+  await signInAs(supervisor, /Sam Supervisor/);
+  const overview = supervisor.getByRole('region', { name: 'Overview' });
+  await expect(overview).toContainText(/As of \d{2}:\d{2}/);
+  await expect(overview).toContainText('Working now');
+  await expectNoAxeViolations(supervisor);
+  await overview.getByRole('link', { name: title }).click();
+  await expect(supervisor).toHaveURL(new RegExp(`/sites/${HARBOUR}$`));
+  await expect(
+    supervisor
+      .getByRole('region', { name: 'Work orders' })
+      .getByRole('listitem')
+      .filter({ hasText: title }),
+  ).toContainText('Completed');
+  await supervisorContext.close();
+});

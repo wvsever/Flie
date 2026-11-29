@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import type { TimesheetRow } from '../api/models';
 import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
@@ -22,10 +23,11 @@ const ROW: TimesheetRow = {
   pendingSiteSessions: 0,
 };
 
-async function render(role: 'admin' | 'supervisor', rows: TimesheetRow[]) {
+async function render(role: 'admin' | 'supervisor', rows: TimesheetRow[], link = '/') {
+  history.replaceState(null, '', link);
   TestBed.configureTestingModule({
     imports: [Timesheets],
-    providers: [provideHttpClient(), provideHttpClientTesting()],
+    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
   });
   TestBed.inject(Session).user.set({ id: 'u', displayName: 'Reviewer', role });
   const http = TestBed.inject(HttpTestingController);
@@ -74,5 +76,21 @@ describe('Timesheets', () => {
     TestBed.resetTestingModule();
     const supervisor = await render('supervisor', [ROW]);
     expect(supervisor.root.querySelector('a[download]')).toBeNull();
+  });
+  it('opens the week named in a link from the overview', async () => {
+    TestBed.configureTestingModule({
+      imports: [Timesheets],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([{ path: 'timesheets', component: Timesheets }]),
+      ],
+    });
+    TestBed.inject(Session).user.set({ id: 'u', displayName: 'Reviewer', role: 'admin' });
+    const http = TestBed.inject(HttpTestingController);
+    const { RouterTestingHarness } = await import('@angular/router/testing');
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/timesheets?week=2026-06-03');
+    http.expectOne('/api/v1/timesheets?week=2026-06-01').flush({ timesheets: [] });
   });
 });

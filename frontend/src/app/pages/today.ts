@@ -14,12 +14,13 @@ import { AccountCache } from '../offline/account-cache';
 import { HealthStatus } from '../health/health-status';
 import { TimeCard } from './time-card';
 import { MyWorkOrders } from './work-orders';
+import { Overview } from './overview';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 
 @Component({
   selector: 'flie-today',
-  imports: [HealthStatus, MyWorkOrders, RouterLink, TimeCard],
+  imports: [HealthStatus, MyWorkOrders, Overview, RouterLink, TimeCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -59,6 +60,10 @@ import { Session } from '../session/session.service';
         <flie-my-work-orders />
       }
 
+      @if (reviewer()) {
+        <flie-overview />
+      }
+
       @if (session.isAdmin()) {
         <section class="card" aria-labelledby="admin-heading">
           <h2 id="admin-heading">{{ i18n.t('today.adminTitle') }}</h2>
@@ -75,6 +80,11 @@ import { Session } from '../session/session.service';
 export class Today implements OnInit {
   protected readonly i18n = inject(I18n);
   protected readonly session = inject(Session);
+  /** Supervisors and administrators get the overview of what needs attention. */
+  protected readonly reviewer = computed(() => {
+    const role = this.session.user()?.role;
+    return role === 'admin' || role === 'supervisor';
+  });
   private readonly company = inject(CompanyProfile);
   private readonly api = inject(Api);
   private readonly cache = inject(AccountCache);

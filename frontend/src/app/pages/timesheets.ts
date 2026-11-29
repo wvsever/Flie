@@ -1,3 +1,4 @@
+import { ActivatedRoute } from '@angular/router';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -148,7 +149,15 @@ export class Timesheets implements OnInit {
   private readonly company = inject(CompanyProfile);
 
   protected readonly admin = computed(() => this.session.isAdmin());
-  protected readonly week = signal(mondayOf(localToday(this.company.timeZone())));
+  /** A link may name the week (?week=YYYY-MM-DD); any day is moved to its Monday. */
+  private readonly linkedWeek = inject(ActivatedRoute).snapshot.queryParamMap.get('week');
+  protected readonly week = signal(
+    mondayOf(
+      this.linkedWeek !== null && /^\d{4}-\d{2}-\d{2}$/.test(this.linkedWeek)
+        ? this.linkedWeek
+        : localToday(this.company.timeZone()),
+    ),
+  );
   protected readonly rows = signal<TimesheetRow[]>([]);
   protected readonly loaded = signal(false);
   protected readonly busy = signal(false);

@@ -978,6 +978,20 @@ paths:
                   workOrders:
                     type: array
                     items: { $ref: '#/components/schemas/WorkOrder' }
+  /dashboard:
+    get:
+      operationId: getDashboard
+      summary: Who is working now, starts with the site pending, weeks awaiting approval and work awaiting acceptance.
+      description: >-
+        Administrators see everyone; supervisors see the crews and work orders of sites they supervise today, and a worker
+        on their crew whose current site is pending. Workers get 403. Every figure is as of asOf.
+      responses:
+        '200':
+          description: The dashboard.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Dashboard' }
+        '403': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:
@@ -1436,6 +1450,52 @@ components:
         version: { type: integer, minimum: 1 }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
+    Dashboard:
+      type: object
+      required: [asOf, workingNow, pendingSites, awaitingApproval, awaitingAcceptance]
+      properties:
+        asOf: { type: string, format: date-time }
+        workingNow:
+          type: array
+          items:
+            type: object
+            required: [workerId, workerName, state, since, worksiteId, worksiteLabel]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              state: { type: string, enum: [working, on-break] }
+              since: { type: string, format: date-time }
+              worksiteId: { type: [string, 'null'], format: uuid }
+              worksiteLabel: { type: [string, 'null'] }
+        pendingSites:
+          type: array
+          items:
+            type: object
+            required: [workerId, workerName, startedAt]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              startedAt: { type: string, format: date-time }
+        awaitingApproval:
+          type: array
+          items:
+            type: object
+            required: [workerId, workerName, week]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              week: { type: string, format: date }
+        awaitingAcceptance:
+          type: array
+          items:
+            type: object
+            required: [id, title, worksiteId, worksiteLabel, assigneeName]
+            properties:
+              id: { type: string, format: uuid }
+              title: { type: string }
+              worksiteId: { type: string, format: uuid }
+              worksiteLabel: { type: string }
+              assigneeName: { type: [string, 'null'] }
     WorkOrderOutcome:
       type: object
       required: [workOrder, replayed]

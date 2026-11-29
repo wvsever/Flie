@@ -241,6 +241,7 @@ describe('A3 crew week', () => {
       // The supervisor checks the crew's week once a day and looks at two workers' entries.
       setClock(at(day, '16:00:00'));
       await openToday(day, supervisor);
+      await metered(day, 'GET /dashboard', '/api/v1/dashboard', { cookie: supervisor });
       await metered(day, 'GET /timesheets', `/api/v1/timesheets?week=${WEEK}`, {
         cookie: supervisor,
       });
@@ -268,6 +269,7 @@ describe('A3 crew week', () => {
     const approvalDay = '2026-12-07';
     setClock(at(approvalDay, '09:00:00'));
     await openToday(approvalDay, admin);
+    await metered(approvalDay, 'GET /dashboard', '/api/v1/dashboard', { cookie: admin });
     for (const member of crew) {
       const response = await metered(
         approvalDay,

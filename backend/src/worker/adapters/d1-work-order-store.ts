@@ -85,6 +85,14 @@ export class D1WorkOrderStore implements WorkOrderStore {
     return rows.results.map(toOrder);
   }
 
+  async listByState(state: WorkOrderState): Promise<WorkOrder[]> {
+    const rows = await this.db
+      .prepare(`${SELECT} WHERE o.state = ? ORDER BY o.updated_at LIMIT 200`)
+      .bind(state)
+      .all<Row>();
+    return rows.results.map(toOrder);
+  }
+
   async getChange(id: string): Promise<WorkOrderChange | null> {
     const rows = await this.db
       .prepare('SELECT * FROM work_order_changes WHERE id = ?')
