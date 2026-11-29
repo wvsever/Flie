@@ -152,7 +152,28 @@ GitHub Actions CI run 12 for the first T3 slice was cancelled when run 13 replac
 - **Bundle:** the initial bundle is 300.11 kB raw, 80.69 kB estimated transfer, above the earlier 300 kB warning budget because of the eager English messages. The warning budget is now 305 kB; splitting the messages belongs to A3.
 - **Flaky test:** one full run failed in the offline test for a response lost after commit. Playwright reported `Route is already handled` when the page had already given up on the request, leaving the request hanging. The same file passed 24 of 24 times on its own. The handler now ignores that error; the test still checks the server recorded the action once.
 
-**Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code and location accuracy outdoors. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**CI for A3** — Run 21 on `main` at `a712f4f50bd247ea01d45b593f65c5a37b044181` (https://github.com/wvsever/Flie/actions/runs/46315265343), the first with the cost workload step: **success**.
+
+**Results: F1 work orders, 29 November 2026** — Commit `9b14b49e288b9dc70f0ba089fce5352598142c76`. `npm run check`: pass, with 342 backend tests (50 of them for work orders), 75 Angular tests (7 of them for work orders), the cost workload, 58 Playwright tests (4 of them for work orders) and 14 of 14 smoke checks.
+
+- **Transitions:** every state and action pair has a test, and accepted is final.
+- **Access:**
+  - A second worker on another site gets 404 for Robin's order and for starting it.
+  - The supervisor of Harbour Lane gets 404 for a yard order and the yard's list, and cannot accept yard work.
+  - A worker gets 403 for a site list.
+  - Only the assigned worker may start, and only administrators may create or assign.
+  - A supervisor assigned to their own order cannot accept it (`self-acceptance`); an administrator can.
+  - A worker whose record was deactivated is refused (`worker-inactive`).
+  - Only workers assigned to the site on the planned date can be assigned.
+- **Conflicts and replays:**
+  - A change from an older version is refused with `stale-version` and leaves the newer state.
+  - A repeated mutation ID returns `replayed: true` without a second change.
+  - The same ID for another action, or a create ID with other fields, is `mutation-reused`.
+  - Each change writes one history row and one audit event.
+- **Browser:** an administrator creates and assigns, Robin starts and completes with a note on Today, and the supervisor sees the note and accepts. Axe found no violations. Two administrator screens show the stale case: the second gets "changed this work order" and the latest assignee.
+- **Bundle:** the initial bundle is 303.72 kB raw, 81.60 kB estimated transfer, under the 305 kB warning budget. Splitting the messages is the next task.
+
+**Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code and location accuracy outdoors. Offline work-order actions. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
 
