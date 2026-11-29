@@ -98,6 +98,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Owner confirms the right to publish and the licence statement. Replace the file with an optimised asset sized for the README and the app manifest.
 
+**Progress** — 29 November 2026: the file is replaced by a cropped 720 × 289 px, 10 KB palette PNG. Re-encoding removed the embedded C2PA manifest, so this entry is now the record that the logo was generated with an AI image service. The right to publish and a square icon for the app manifest remain open.
+
 ## Q-aa539a33-b63a-44f1-b236-c10c0d8795dd
 
 **Belgian position at the 2027 transition**
