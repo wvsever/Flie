@@ -82,6 +82,8 @@ For each run record date, commit or tag, environment type, scenario, command, ex
 | Mutation checks | Removing the per-site scope check, the engagement requirement in supervisor scope, or the archived-site filter makes tests fail |
 | Browser (Chromium, mobile and desktop) | A supervisor sees one site and its crew; an unassigned site URL shows "not found"; an administrator creates a site and assigns a worker, who then sees it on Today; a subcontractor worker is added without a login. axe finds no violations on these screens |
 
+GitHub Actions CI run 6 on `main` at merge commit `36a7303cfcd1b0ad4a355a68341dc87f8d6bd6c8`, which includes I2, was triggered by a push: **success** in about 2 minutes 20 seconds (https://github.com/wvsever/Flie/actions/runs/46305022713).
+
 **Not yet evidenced** — Another worker's time records, files, dashboards and exports (T1 onwards), including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
