@@ -68,8 +68,13 @@ test('an administrator adds a forgotten stop with a reason, and the week becomes
   const robin = page.getByRole('listitem').filter({ hasText: 'Robin Worker (demo)' }).first();
   await expect(robin).toContainText('Work is still running');
   await robin.getByRole('button', { name: 'Correct' }).click();
+  const entries = robin.locator('.corrections .rows > li');
+  // Wait for the real list (Robin's running start is in it), not the loading placeholder.
+  await expect(entries.filter({ hasText: 'Start' }).first()).toBeVisible();
+  const before = await entries.count();
   await robin.getByLabel('Entry', { exact: true }).selectOption('stop');
-  // The current local time to the second: after the start, and not in the future.
+  // The current local time to the second: strictly after the start (hence the pause), and not in the future.
+  await page.waitForTimeout(1_100);
   const now = await page.evaluate(() => {
     const date = new Date();
     const pad = (n: number) => String(n).padStart(2, '0');
@@ -78,7 +83,10 @@ test('an administrator adds a forgotten stop with a reason, and the week becomes
   await robin.getByLabel('Date and time').fill(now);
   await robin.getByLabel('Reason').fill('Forgot to tap stop');
   await robin.getByRole('button', { name: 'Add entry' }).click();
-  await expect(robin.getByText('added by a reviewer')).toBeVisible();
+  // Wait for this correction itself, not one left by an earlier run in the same week.
+  await expect(entries).toHaveCount(before + 1);
+  await expect(robin.getByRole('alert')).toHaveCount(0);
+  await expect(robin.getByText('added by a reviewer').last()).toBeVisible();
   await expect(robin.getByRole('button', { name: 'Approve week' })).toBeVisible();
   await expectNoAxeViolations(page);
 

@@ -139,6 +139,8 @@ GitHub Actions CI run 12 for the first T3 slice was cancelled when run 13 replac
 | Regressions found while testing | An orphan stop after voiding a start; an out-of-scope request answered 409 instead of 404; a stop before an open session's start accepted. All fixed, with tests |
 | Browser (Chromium, mobile and desktop) | An administrator adds a forgotten stop with a reason; the entry shows "added by a reviewer"; **Approve week** appears; the worker's Today shows not working. axe finds no violations |
 
+**CI on GitHub after the T3 corrections** — Run 15 at `33378f0` and run 16 were cancelled when newer pushes replaced them. Run 17 at `a3b5084ba4f42a2943a51a6139d33df3667c509e` (https://github.com/wvsever/Flie/actions/runs/46311451128) **failed**: the new forgotten-stop browser test failed on desktop Chromium. The test counted the correction from the earlier mobile run in the same week, and could take a stop time in the same second as the start. The application behaved correctly. The test now waits for its own entry and for one second to pass; it passed three times in a row locally under `TZ=UTC`, as on the CI runner.
+
 **Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices. Location suggestions and QR (T1 remainder). Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
