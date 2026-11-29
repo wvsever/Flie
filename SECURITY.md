@@ -9,3 +9,4 @@ Report suspected vulnerabilities privately. See [reporting instructions](docs/se
 | [SEC-c221d54e-74e3-420c-9803-f6f2eb6e9b2d](docs/security-details.md#sec-c221d54e-74e3-420c-9803-f6f2eb6e9b2d) | Required controls |
 | [SEC-1a43a5c8-b56d-4ab5-a63d-5e71326b186e](docs/security-details.md#sec-1a43a5c8-b56d-4ab5-a63d-5e71326b186e) | Production gate |
 | [SEC-de44c5bf-ded1-4b80-8a38-71b25138c851](docs/security-details.md#sec-de44c5bf-ded1-4b80-8a38-71b25138c851) | Responding to a suspected incident |
+| [SEC-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23](docs/security-details.md#sec-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23) | Reviewed changes only on main |

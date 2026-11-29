@@ -41,3 +41,9 @@ Human approval of authentication, threat model, access-control testing, backup r
 **Responding to a suspected incident**
 
 Report through the private channel above. The maintainers identify the affected versions, verify the fix with synthetic tests and publish a sanitised advisory and fixed version when appropriate. The maintainers have no access to any company installation. Each company, as operator of its own deployment, restricts the affected capability, preserves access-controlled evidence, rotates exposed credentials, upgrades and assesses its own notification obligations. Record public release evidence in the [test and release guide](test-and-release-evidence.md).
+
+## SEC-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23
+
+**Reviewed changes only on main**
+
+A collaborator account can be compromised or misused to slip malicious code into `main`, and from there into every company's installation. Collaborators cannot push directly to `main`. Their changes arrive as pull requests that a code owner approves after the last push and that pass CI. Administrators bypass the rules and can push directly, so the Admin role is limited to the owner. Release tags are reserved for administrators, and deployment environments accept only `main`. The rules are committed under `.github/rulesets` and take effect only once the owner imports them; setup and verification are in [repository protection](repository-protection.md). Status: rules written, not yet confirmed active on GitHub.
