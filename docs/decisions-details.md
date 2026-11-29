@@ -6,8 +6,6 @@ Accepted means agreed product direction. Implementation and release evidence are
 
 For a new entry, record the trigger, alternatives considered, rationale, status, affected tickets and the accepting maintainer or merged PR. For an unresolved choice use the [open questions](open-questions.md).
 
-<a id="d01"></a>
-
 ## D-bd36ac5b-3295-43ee-b59c-72b378946289
 
 **One language across the application**
@@ -17,8 +15,6 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 **Decision and reason** — Use strict TypeScript for the Angular frontend and backend so contributors can build and test both with one language.
 
 **Owning detail** — [Architecture](../ARCHITECTURE.md)
-
-<a id="d02"></a>
 
 ## D-2d335c6a-4168-4c3b-ab88-8c08d2ccd2d1
 
@@ -30,8 +26,6 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 **Owning detail** — [ADR 0001](adr/0001-initial-platform.md)
 
-<a id="d03"></a>
-
 ## D-6b34c947-6d77-4aea-a314-2b82c337eb49
 
 **One-tap internal timekeeping**
@@ -41,8 +35,6 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 **Decision and reason** — An employee can start internal timekeeping with one tap, offline or with the site pending. Optional location and QR help select a site. Preserve the original time when the site is linked later.
 
 **Owning detail** — [Field specification](functional-specification.md)
-
-<a id="d04"></a>
 
 ## D-1f9fa928-0736-40d7-9424-54eb53c06cb6
 
@@ -54,8 +46,6 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 **Owning detail** — [Belgian adapters](belgium.md)
 
-<a id="d05"></a>
-
 ## D-40fb9dcb-2aaf-4f4d-b58d-b2f0eda5f022
 
 **Company-independent public repository**
@@ -65,8 +55,6 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 **Decision and reason** — Use company-independent source, documentation and synthetic fixtures. Company accounts, credentials and deployments stay private.
 
 **Owning detail** — [Contribution guide](../CONTRIBUTING.md)
-
-<a id="d06"></a>
 
 ## D-07271d50-94f0-4377-969c-7fe7a8473a07
 

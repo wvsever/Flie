@@ -7,3 +7,9 @@
 | [K-498defbb-8d00-437f-a994-b2f989101601](risks-details.md#k-498defbb-8d00-437f-a994-b2f989101601) | Shared-device data exposure |
 | [K-f8157867-69ee-447d-b46a-0194ff51d3db](risks-details.md#k-f8157867-69ee-447d-b46a-0194ff51d3db) | Inconsistent restore |
 | [K-694ab0c6-6ade-4b8b-9578-4d30ce98ccfb](risks-details.md#k-694ab0c6-6ade-4b8b-9578-4d30ce98ccfb) | Statutory contract changes |
+| [K-91c281f1-b7c1-4c39-88b4-cdf0065bca2e](risks-details.md#k-91c281f1-b7c1-4c39-88b4-cdf0065bca2e) | Browser eviction of the offline outbox |
+| [K-1d641a24-238d-432d-840f-5679e9fb9638](risks-details.md#k-1d641a24-238d-432d-840f-5679e9fb9638) | Untrusted device clock |
+| [K-1195194b-7f22-41ff-af94-7fad4647e118](risks-details.md#k-1195194b-7f22-41ff-af94-7fad4647e118) | Copied worker badge |
+| [K-62b9ef19-8e49-43cf-b49d-29420c7004ae](risks-details.md#k-62b9ef19-8e49-43cf-b49d-29420c7004ae) | Backup shares the failure of its source |
+| [K-05ea33a0-8bae-4b8c-bb83-25eb85449b31](risks-details.md#k-05ea33a0-8bae-4b8c-bb83-25eb85449b31) | Statutory adapters later than the legal change |
+| [K-c10c76e9-c253-47b7-9d2f-68aba232a887](risks-details.md#k-c10c76e9-c253-47b7-9d2f-68aba232a887) | Unfilled review roles |

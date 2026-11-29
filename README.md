@@ -4,9 +4,9 @@
 
 **Your crew. Your work. Your day.**
 
-Flie is a free, open-source workforce management platform for construction companies, simplifying attendance registration, timesheets, planning and site documentation.
+Flie is a free, open-source workforce management platform for small construction and field-service companies, simplifying attendance registration, timesheets, planning and site documentation.
 
-> Project status: planning and initial development. The features below are planned, not production-ready.
+> Project status: planning. The repository contains specifications only. There is no application code yet and every feature is planned. The next engineering ticket is [A1](docs/implementation-plan.md#ticket-a1), the Angular and Worker scaffold.
 
 ## Documentation index
 

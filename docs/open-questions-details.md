@@ -6,8 +6,6 @@ These are unresolved implementation choices. The role in each row gathers eviden
 
 To close a question, add the answer, date and decision or PR reference. Keep customer-specific choices in the operator’s private handover.
 
-<a id="q01"></a>
-
 ## Q-874d7556-ac29-41df-8a50-91cd9e28359c
 
 **Identity provider selection**
@@ -18,19 +16,15 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Compare total cost and exercise invite, revoke and recovery with synthetic users. Record selection in D-series register.
 
-<a id="q02"></a>
-
 ## Q-c8e50c16-cc9c-4cab-9d8a-d001f12231c0
 
 **Free-tier workload and retention**
 
 **Question** — Which crew size, photo retention and backup policy fit the €0 profile?
 
-**Responsible role / milestone** — Deployment maintainer · A3 and R1
+**Responsible role / milestone** — Deployment maintainer · A3 and REL1
 
 **Evidence that closes it** — Publish a workload model and staging measurements for storage, operations and Worker CPU, including other account usage.
-
-<a id="q03"></a>
 
 ## Q-7fad07ed-5906-41c7-b36f-084d1cbc1649
 
@@ -42,8 +36,6 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Agree device retention and grace period; demonstrate same-user recovery, revocation on replay and shared-device isolation.
 
-<a id="q04"></a>
-
 ## Q-a3193671-d875-40d7-b64e-74d1e3040143
 
 **Belgian adapter onboarding**
@@ -54,19 +46,15 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Versioned authority references, permitted simulation identities and redacted operation results. Track unresolved operations separately.
 
-<a id="q05"></a>
-
 ## Q-03a6f092-d9fd-4839-86f5-ff32343595e3
 
 **Recovery time and recovery point**
 
 **Question** — What recovery point and restore time can the operator meet for both records and attachments?
 
-**Responsible role / milestone** — Release owner · R1
+**Responsible role / milestone** — Release owner · REL1
 
 **Evidence that closes it** — Operator accepts targets and a timed restore drill verifies consistency.
-
-<a id="q06"></a>
 
 ## Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8
 
@@ -77,3 +65,53 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 **Responsible role / milestone** — Field pilot lead · C1/C2
 
 **Evidence that closes it** — Observe a synthetic crew using foreman entry and shared-device identification, including offline corrections.
+
+## Q-168d1eee-c3fe-4fb7-b61e-937ed725be24
+
+**Worker sign-in without company email**
+
+**Question** — How does a field worker with no company email address sign in, and what does that cost per user?
+
+**Responsible role / milestone** — Identity maintainer · A3 before I1
+
+**Evidence that closes it** — Compare email link, passkey, SMS and administrator-issued code against the candidate identity providers with synthetic users. Record the method and its recurring cost with the identity provider decision.
+
+## Q-c620047a-9565-4598-bd30-3c62db8b7715
+
+**Default tenancy model**
+
+**Question** — Is the default installation one company per database and bucket, or several companies sharing one? The architecture describes shared tenancy and the company deployment guide recommends one deployment per company.
+
+**Responsible role / milestone** — Architecture maintainer · before I1
+
+**Evidence that closes it** — Record the default in an ADR. Keep tenant-scoped keys and the cross-tenant tests either way, and state which isolation tests gate a shared installation.
+
+## Q-6fe46e79-9c9f-4dcb-86a3-ba13e4512df6
+
+**Logo provenance and size**
+
+**Question** — Can the project publish the current logo under its licence, and should the embedded generator metadata stay? The 1.1 MB PNG carries a C2PA manifest naming an AI image service.
+
+**Responsible role / milestone** — Project owner · A1
+
+**Evidence that closes it** — Owner confirms the right to publish and the licence statement. Replace the file with an optimised asset sized for the README and the app manifest.
+
+## Q-aa539a33-b63a-44f1-b236-c10c0d8795dd
+
+**Belgian position at the 2027 transition**
+
+**Question** — What does Flie offer a Belgian construction company on 1 April 2027 if the statutory adapters are not yet qualified?
+
+**Responsible role / milestone** — Project owner and Belgian integration maintainer · BE1
+
+**Evidence that closes it** — Start authority onboarding under BE1, or state in the README and release notes that Flie records internal hours only and name the official registration channel.
+
+## Q-0401460b-cd36-4afa-9269-8e8ea33674de
+
+**Charge exposure of the €0 profile**
+
+**Question** — Can an installation use R2 with no payment method and a hard spending limit? If not, what residual charge can a €0 installation incur?
+
+**Responsible role / milestone** — Deployment maintainer · A3
+
+**Evidence that closes it** — Verify current Cloudflare billing terms and limit controls. State the residual exposure in the company deployment guide and enforce an application-side upload budget.

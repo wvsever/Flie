@@ -118,7 +118,7 @@ Dutch/French/English translation keys, large touch targets, keyboard support, la
 
 Admin-configured retention with legal constraints; authorised export/deletion and audit controls
 
-**Delivery tickets** [I1](implementation-plan.md#ticket-i1), [R1](implementation-plan.md#ticket-r1). [Specification](functional-specification.md).
+**Delivery tickets** [I1](implementation-plan.md#ticket-i1), [REL1](implementation-plan.md#ticket-rel1). [Specification](functional-specification.md).
 
 **Acceptance scenario** — Exercise authorised export and deletion with synthetic data and check logs for personal fields.
 
@@ -158,7 +158,7 @@ Apply company-specific name, logo, safe colours and language preference.
 
 Show role-scoped attendance, exceptions and pending approvals with an as-of time.
 
-**Delivery tickets** [I1](implementation-plan.md#ticket-i1), [D1](implementation-plan.md#ticket-d1). [Specification](implementation-plan.md).
+**Delivery tickets** [I1](implementation-plan.md#ticket-i1), [DASH1](implementation-plan.md#ticket-dash1). [Specification](implementation-plan.md).
 
 **Acceptance scenario** — Compare dashboard counts to authorised fixture records and verify a supervisor cannot count another crew.
 
@@ -218,7 +218,7 @@ Record shared vehicles, trips, units and odometer corrections.
 
 Guide an operator through release selection, cost review, staging verification and private handover.
 
-**Delivery tickets** [A2](implementation-plan.md#ticket-a2), [R1](implementation-plan.md#ticket-r1), [R2](implementation-plan.md#ticket-r2). [Specification](company-deployment.md).
+**Delivery tickets** [A2](implementation-plan.md#ticket-a2), [REL1](implementation-plan.md#ticket-rel1), [REL2](implementation-plan.md#ticket-rel2). [Specification](company-deployment.md).
 
 **Acceptance scenario** — Have an independent operator install a synthetic company and exercise restore using the release guide.
 

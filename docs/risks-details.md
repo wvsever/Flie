@@ -6,8 +6,6 @@ These are anticipated failure modes. Status is open pending evidence from the in
 
 Close a risk only with a dated test or operating result and the residual exposure. Link supporting public evidence only when synthetic and scrubbed.
 
-<a id="k01"></a>
-
 ## K-8b609a1e-79d0-45db-bcd0-2aa3898fa3e0
 
 **Shared quota exhaustion**
@@ -16,9 +14,7 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Mitigation and verification** — Measure realistic retention, alert before limits and exercise upload rejection while keeping local pending state visible.
 
-**Owner / gate** — Deployment · A3/R1
-
-<a id="k02"></a>
+**Owner / gate** — Deployment · A3/REL1
 
 ## K-422b2798-bd80-48d0-8e53-3bd7052473ae
 
@@ -30,8 +26,6 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Owner / gate** — Backend · T2/BE3
 
-<a id="k03"></a>
-
 ## K-498defbb-8d00-437f-a994-b2f989101601
 
 **Shared-device data exposure**
@@ -42,8 +36,6 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Owner / gate** — Identity · I1/C2
 
-<a id="k04"></a>
-
 ## K-f8157867-69ee-447d-b46a-0194ff51d3db
 
 **Inconsistent restore**
@@ -52,9 +44,7 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Mitigation and verification** — Restore an object manifest and database checkpoint in isolation; verify hashes and disable dispatch during recovery.
 
-**Owner / gate** — Operations · R1
-
-<a id="k05"></a>
+**Owner / gate** — Operations · REL1
 
 ## K-694ab0c6-6ade-4b8b-9578-4d30ce98ccfb
 
@@ -65,3 +55,63 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Mitigation and verification** — Refresh official specifications, record effective dates and rerun the affected simulation scenarios.
 
 **Owner / gate** — Integration · BE3
+
+## K-91c281f1-b7c1-4c39-88b4-cdf0065bca2e
+
+**Browser eviction of the offline outbox**
+
+**Failure and consequence** — A mobile browser evicts IndexedDB after a period without use or under storage pressure, and unsynced time events are lost. Verify the current Safari rules for sites not installed to the home screen.
+
+**Mitigation and verification** — Prompt installation, request persistent storage where supported, show the age of the oldest pending event and sync on every app start. Test on physical iOS and Android devices after a week without use.
+
+**Owner / gate** — Offline · T2/REL1
+
+## K-1d641a24-238d-432d-840f-5679e9fb9638
+
+**Untrusted device clock**
+
+**Failure and consequence** — A wrong or altered phone clock produces false offline start and stop times that reach an approved timesheet
+
+**Mitigation and verification** — Record device and server times with the sync delay. Define the accepted skew and maximum offline age, and send events outside it to supervisor review. Test a clock set backwards and a replay weeks later.
+
+**Owner / gate** — Backend · T1/T2
+
+## K-1195194b-7f22-41ff-af94-7fad4647e118
+
+**Copied worker badge**
+
+**Failure and consequence** — A static QR or NFC badge is copied or lent and one worker clocks in another
+
+**Mitigation and verification** — Treat a badge as identification only. Show the name for confirmation on the shared clock, record the device and the authenticated foreman, flag simultaneous use at two sites and revoke on report. State that a copy of a static badge cannot be detected by itself.
+
+**Owner / gate** — Field pilot · C2
+
+## K-62b9ef19-8e49-43cf-b49d-29420c7004ae
+
+**Backup shares the failure of its source**
+
+**Failure and consequence** — A backup kept in the same cloud account is lost or locked together with the primary data
+
+**Mitigation and verification** — Keep at least one verified export of database and objects outside the primary account, or record the accepted exposure in the operator handover. Include it in the restore drill.
+
+**Owner / gate** — Operations · REL1
+
+## K-05ea33a0-8bae-4b8c-bb83-25eb85449b31
+
+**Statutory adapters later than the legal change**
+
+**Failure and consequence** — The Belgian construction rules change on 1 April 2027 before an adapter is qualified, and a company assumes Flie covers the obligation
+
+**Mitigation and verification** — Start authority onboarding early under BE1. Until BE3 evidence exists, label the product as internal timekeeping only in the app, README and release notes and point to the official channel.
+
+**Owner / gate** — Integration · BE1/BE3
+
+## K-c10c76e9-c253-47b7-9d2f-68aba232a887
+
+**Unfilled review roles**
+
+**Failure and consequence** — The registers assign independent reviewers, operators and owners, while one maintainer currently holds every role, so a gate passes without independent review
+
+**Mitigation and verification** — Name the person for each gate before the pilot. Where no second person exists, record the gate as self-reviewed in the release evidence and keep the affected capability disabled or pilot-only.
+
+**Owner / gate** — Project owner · REL1

@@ -6,8 +6,6 @@ This register records product or architecture proposals already ruled out by the
 
 A maintainer can reopen a proposal when its underlying requirement or evidence changes. Link the proposed decision and preserve the previous rationale.
 
-<a id="f-r01"></a>
-
 ## F-R-43e6a2a6-2e3a-4e9e-aaef-55ff9eb574f3
 
 **Mandatory check-in prerequisites**
@@ -17,8 +15,6 @@ A maintainer can reopen a proposal when its underlying requirement or evidence c
 **Reason and supported behaviour** — A dead camera, denied permission or last-minute site change must allow an employee to start. Offer manual or site-pending entry.
 
 **Basis** — [Field specification](functional-specification.md)
-
-<a id="f-r02"></a>
 
 ## F-R-5b2da658-7dda-4f4a-afd8-fef1a951e39b
 
@@ -30,8 +26,6 @@ A maintainer can reopen a proposal when its underlying requirement or evidence c
 
 **Basis** — [Security policy](../SECURITY.md)
 
-<a id="f-r03"></a>
-
 ## F-R-f274108b-80fb-4e9f-9cc9-f7cbd98dcdae
 
 **Unconfirmed statutory filings**
@@ -41,8 +35,6 @@ A maintainer can reopen a proposal when its underlying requirement or evidence c
 **Reason and supported behaviour** — Only an authoritative acknowledgement can confirm registration. Keep internal hours and government outcomes separate.
 
 **Basis** — [Belgian adapters](belgium.md)
-
-<a id="f-r04"></a>
 
 ## F-R-734acbab-7771-47df-9be0-76a1164aaaa8
 

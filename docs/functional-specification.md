@@ -5,20 +5,7 @@ Employee: opens app, sees today's assigned site, starts or stops internal work, 
 
 ## Requirements and acceptance criteria
 
-| ID | Requirement | Acceptance criteria |
-|---|---|---|
-| F01 | Organisation and members | Invitations and membership revocation; role changes enforced server-side; no data leaks across tenants |
-| F02 | Worksite selection | Always show **Start work**. Prefill the single planned site and allow changing it. With several sites, offer planned sites, manual search and **Use my location**. With no match or no assignment, allow immediate start with site pending. The worker or supervisor can link the site later with an audit trail. QR is optional. |
-| F03 | Internal time events | Start/stop/break; prevent inconsistent overlapping sessions or require audited correction; handle overnight and DST |
-| F04 | Timesheets | Daily and weekly totals derived from events; draft/submitted/approved/reopened; explicit corrections and approval trail |
-| F05 | Offline | Local queue with visible pending state; reconnect and foreground retry; idempotent replay and conflicts shown to user |
-| F06 | Planning | Assigned worksite/date/task; employees see changes on sync; no sensitive details in notifications |
-| F07 | Photos | Client-side compression, optional original, private storage, retryable uploads and accessible previews |
-| F08 | Work orders | Assigned task, status, notes and completion evidence; signatures deferred pending consent/legal design |
-| F09 | Export | Authorised tenant-scoped CSV with timezone, units, approvals and spreadsheet formula injection mitigation |
-| F10 | Statutory registration | Feature-gated per jurisdiction and site; actual user action; accepted response required for confirmed status; fallback and reconciliation |
-| F11 | Accessibility | Dutch/French/English translation keys, large touch targets, keyboard support, labels, contrast and no colour-only state |
-| F12 | Privacy | Admin-configured retention with legal constraints; authorised export/deletion and audit controls |
+The [feature index](features.md) owns each requirement, its delivery tickets and its acceptance scenario. The first twelve entries, from organisation and members to privacy, are the MVP requirements. This page describes the actors and the experience around them.
 
 ## Employee interface
 Home: today's site, prominent start/stop action, break action, registration state, pending sync indicator. Secondary cards: planning, hours, photos, work orders. Admin interface: attendance overview, exceptions, approvals, projects and settings. Use clear separation of internal timekeeping from statutory registration; avoid implying a single button always submits both.
