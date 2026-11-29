@@ -6,7 +6,9 @@ Status: planning. This page defines what a reviewer should be able to reproduce 
 
 For each run record date, commit or tag, environment type, scenario, command, expected outcome, actual result, pass/fail/blocked and reviewer. A blocked check retains its reason and affected release scope. Keep deployment identifiers, access tokens and sensitive incident evidence private.
 
-## EV01
+<a id="ev01"></a>
+
+## EV-41b8f7cb-dff3-413e-a2d6-f4b6822d9aa8
 
 **Scaffold and CI**
 
@@ -16,7 +18,9 @@ For each run record date, commit or tag, environment type, scenario, command, ex
 
 **Owner** — Engineering
 
-## EV02
+<a id="ev02"></a>
+
+## EV-449ea9d1-658a-4d35-9621-c6fdee141de0
 
 **Internal field pilot**
 
@@ -26,7 +30,9 @@ For each run record date, commit or tag, environment type, scenario, command, ex
 
 **Owner** — Field QA
 
-## EV03
+<a id="ev03"></a>
+
+## EV-a5154902-6664-4408-8248-f07f9e2c24bd
 
 **Security and privacy**
 
@@ -36,7 +42,9 @@ For each run record date, commit or tag, environment type, scenario, command, ex
 
 **Owner** — Security reviewer
 
-## EV04
+<a id="ev04"></a>
+
+## EV-2fba9480-d07a-42c3-a559-c39434a5c246
 
 **Company installation**
 
@@ -46,7 +54,9 @@ For each run record date, commit or tag, environment type, scenario, command, ex
 
 **Owner** — Operator
 
-## EV05
+<a id="ev05"></a>
+
+## EV-14c0067c-539c-4d20-a93d-d4c3b4ee61ce
 
 **Belgian activation**
 

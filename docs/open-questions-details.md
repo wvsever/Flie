@@ -6,7 +6,9 @@ These are unresolved implementation choices. The role in each row gathers eviden
 
 To close a question, add the answer, date and decision or PR reference. Keep customer-specific choices in the operator’s private handover.
 
-## Q01
+<a id="q01"></a>
+
+## Q-874d7556-ac29-41df-8a50-91cd9e28359c
 
 **Identity provider selection**
 
@@ -16,7 +18,9 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Compare total cost and exercise invite, revoke and recovery with synthetic users. Record selection in D-series register.
 
-## Q02
+<a id="q02"></a>
+
+## Q-c8e50c16-cc9c-4cab-9d8a-d001f12231c0
 
 **Free-tier workload and retention**
 
@@ -26,7 +30,9 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Publish a workload model and staging measurements for storage, operations and Worker CPU, including other account usage.
 
-## Q03
+<a id="q03"></a>
+
+## Q-7fad07ed-5906-41c7-b36f-084d1cbc1649
 
 **Offline access and draft recovery**
 
@@ -36,7 +42,9 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Agree device retention and grace period; demonstrate same-user recovery, revocation on replay and shared-device isolation.
 
-## Q04
+<a id="q04"></a>
+
+## Q-a3193671-d875-40d7-b64e-74d1e3040143
 
 **Belgian adapter onboarding**
 
@@ -46,7 +54,9 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Versioned authority references, permitted simulation identities and redacted operation results. Track unresolved operations separately.
 
-## Q05
+<a id="q05"></a>
+
+## Q-03a6f092-d9fd-4839-86f5-ff32343595e3
 
 **Recovery time and recovery point**
 
@@ -56,7 +66,9 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Operator accepts targets and a timed restore drill verifies consistency.
 
-## Q06
+<a id="q06"></a>
+
+## Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8
 
 **Shared-device pilot**
 

@@ -34,3 +34,5 @@ Start at the tier-one [documentation index](README.md). Open the implementation 
 Use the registers linked from the README when a ticket changes an agreed decision, resolves an open question, declines a proposal or changes a material risk. Record the reason and evidence once in the owning register. Routine implementation PRs can simply link an existing entry when applicable.
 
 For decisions, open questions, refusals, risks, security and release evidence, maintain the index/details pair. Keep the index row to a stable linked ID and short description. Put the explanation under a matching ID heading in the details file. Never renumber entries. Link the topic index from the README.
+
+Generate each new governance register ID independently as the existing category prefix, a hyphen and a full lowercase UUID v4 (use `crypto.randomUUID()` in TypeScript). Generate it once and reuse it in the index and detail heading. GitHub heading fragments use the lowercase ID. Before merging, verify uniqueness, one matching heading per index row and valid links. When concurrent changes touch the same file, retain both entries during the merge.

@@ -6,7 +6,9 @@ These are anticipated failure modes. Status is open pending evidence from the in
 
 Close a risk only with a dated test or operating result and the residual exposure. Link supporting public evidence only when synthetic and scrubbed.
 
-## K01
+<a id="k01"></a>
+
+## K-8b609a1e-79d0-45db-bcd0-2aa3898fa3e0
 
 **Shared quota exhaustion**
 
@@ -16,7 +18,9 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Owner / gate** — Deployment · A3/R1
 
-## K02
+<a id="k02"></a>
+
+## K-422b2798-bd80-48d0-8e53-3bd7052473ae
 
 **Duplicate events after retry**
 
@@ -26,7 +30,9 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Owner / gate** — Backend · T2/BE3
 
-## K03
+<a id="k03"></a>
+
+## K-498defbb-8d00-437f-a994-b2f989101601
 
 **Shared-device data exposure**
 
@@ -36,7 +42,9 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Owner / gate** — Identity · I1/C2
 
-## K04
+<a id="k04"></a>
+
+## K-f8157867-69ee-447d-b46a-0194ff51d3db
 
 **Inconsistent restore**
 
@@ -46,7 +54,9 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Owner / gate** — Operations · R1
 
-## K05
+<a id="k05"></a>
+
+## K-694ab0c6-6ade-4b8b-9578-4d30ce98ccfb
 
 **Statutory contract changes**
 

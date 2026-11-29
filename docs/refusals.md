@@ -2,7 +2,7 @@
 
 | ID | Short description |
 |---|---|
-| [F-R01](refusals-details.md#f-r01) | Mandatory check-in prerequisites |
-| [F-R02](refusals-details.md#f-r02) | Continuous phone tracking |
-| [F-R03](refusals-details.md#f-r03) | Unconfirmed statutory filings |
-| [F-R04](refusals-details.md#f-r04) | Real data in public examples |
+| [F-R-43e6a2a6-2e3a-4e9e-aaef-55ff9eb574f3](refusals-details.md#f-r-43e6a2a6-2e3a-4e9e-aaef-55ff9eb574f3) | Mandatory check-in prerequisites |
+| [F-R-5b2da658-7dda-4f4a-afd8-fef1a951e39b](refusals-details.md#f-r-5b2da658-7dda-4f4a-afd8-fef1a951e39b) | Continuous phone tracking |
+| [F-R-f274108b-80fb-4e9f-9cc9-f7cbd98dcdae](refusals-details.md#f-r-f274108b-80fb-4e9f-9cc9-f7cbd98dcdae) | Unconfirmed statutory filings |
+| [F-R-734acbab-7771-47df-9be0-76a1164aaaa8](refusals-details.md#f-r-734acbab-7771-47df-9be0-76a1164aaaa8) | Real data in public examples |

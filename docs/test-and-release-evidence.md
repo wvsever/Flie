@@ -2,8 +2,8 @@
 
 | ID | Short description |
 |---|---|
-| [EV01](test-and-release-evidence-details.md#ev01) | Scaffold and CI |
-| [EV02](test-and-release-evidence-details.md#ev02) | Internal field pilot |
-| [EV03](test-and-release-evidence-details.md#ev03) | Security and privacy |
-| [EV04](test-and-release-evidence-details.md#ev04) | Company installation |
-| [EV05](test-and-release-evidence-details.md#ev05) | Belgian activation |
+| [EV-41b8f7cb-dff3-413e-a2d6-f4b6822d9aa8](test-and-release-evidence-details.md#ev-41b8f7cb-dff3-413e-a2d6-f4b6822d9aa8) | Scaffold and CI |
+| [EV-449ea9d1-658a-4d35-9621-c6fdee141de0](test-and-release-evidence-details.md#ev-449ea9d1-658a-4d35-9621-c6fdee141de0) | Internal field pilot |
+| [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Security and privacy |
+| [EV-2fba9480-d07a-42c3-a559-c39434a5c246](test-and-release-evidence-details.md#ev-2fba9480-d07a-42c3-a559-c39434a5c246) | Company installation |
+| [EV-14c0067c-539c-4d20-a93d-d4c3b4ee61ce](test-and-release-evidence-details.md#ev-14c0067c-539c-4d20-a93d-d4c3b4ee61ce) | Belgian activation |

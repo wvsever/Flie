@@ -2,9 +2,9 @@
 
 | ID | Short description |
 |---|---|
-| [D01](decisions-details.md#d01) | One language across the application |
-| [D02](decisions-details.md#d02) | Cloudflare and portable hosting |
-| [D03](decisions-details.md#d03) | One-tap internal timekeeping |
-| [D04](decisions-details.md#d04) | Separate statutory attendance |
-| [D05](decisions-details.md#d05) | Company-independent public repository |
-| [D06](decisions-details.md#d06) | Unit tests from the first scaffold |
+| [D-bd36ac5b-3295-43ee-b59c-72b378946289](decisions-details.md#d-bd36ac5b-3295-43ee-b59c-72b378946289) | One language across the application |
+| [D-2d335c6a-4168-4c3b-ab88-8c08d2ccd2d1](decisions-details.md#d-2d335c6a-4168-4c3b-ab88-8c08d2ccd2d1) | Cloudflare and portable hosting |
+| [D-6b34c947-6d77-4aea-a314-2b82c337eb49](decisions-details.md#d-6b34c947-6d77-4aea-a314-2b82c337eb49) | One-tap internal timekeeping |
+| [D-1f9fa928-0736-40d7-9424-54eb53c06cb6](decisions-details.md#d-1f9fa928-0736-40d7-9424-54eb53c06cb6) | Separate statutory attendance |
+| [D-40fb9dcb-2aaf-4f4d-b58d-b2f0eda5f022](decisions-details.md#d-40fb9dcb-2aaf-4f4d-b58d-b2f0eda5f022) | Company-independent public repository |
+| [D-07271d50-94f0-4377-969c-7fe7a8473a07](decisions-details.md#d-07271d50-94f0-4377-969c-7fe7a8473a07) | Unit tests from the first scaffold |

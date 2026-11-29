@@ -4,19 +4,25 @@
 
 These controls and response procedures apply to Flie deployments.
 
-## SEC01
+<a id="sec01"></a>
+
+## SEC-bc263137-b6dd-4bda-b5d3-67bd8bfbd6e3
 
 **Reporting vulnerabilities**
 
 Use GitHub's private vulnerability reporting for this repository if enabled. Otherwise request a private reporting channel without disclosing exploit details publicly. Do not include real employee records or credentials in reports. Maintainers should enable private reporting before release. Supported-version policy will be published at first release.
 
-## SEC02
+<a id="sec02"></a>
+
+## SEC-fdcf459b-fb82-47ec-97c1-07fe650b11fa
 
 **Threat model**
 
 Protect employee identities, location/work patterns, timesheets, photos, tenant boundaries, government credentials and audit evidence. Consider lost devices, compromised accounts, malicious uploads, cross-tenant IDOR, replay/duplicate events, insider access and compromised deployment pipelines.
 
-## SEC03
+<a id="sec03"></a>
+
+## SEC-c221d54e-74e3-420c-9803-f6f2eb6e9b2d
 
 **Required controls**
 
@@ -30,13 +36,17 @@ Protect employee identities, location/work patterns, timesheets, photos, tenant 
 - Local device drafts need bounded retention, account isolation and secure logout; browser storage is not a secure vault. Do not cache government identifiers or secrets offline.
 - Backups require access controls, independent restore testing, RPO/RTO targets, documented deletion lifecycle and incident recovery. Free quotas and service outages are operational risks.
 
-## SEC04
+<a id="sec04"></a>
+
+## SEC-1a43a5c8-b56d-4ab5-a63d-5e71326b186e
 
 **Production gate**
 
 Human approval of authentication, threat model, tenant-isolation testing, backup restoration, privacy documents, data processing agreements, residency requirements, monitoring and operational fallback. Enable statutory integrations only after official simulation and credentials verification. Security or legal blockers must remain explicit, not hidden behind a feature-complete status.
 
-## SEC05
+<a id="sec05"></a>
+
+## SEC-de44c5bf-ded1-4b80-8a38-71b25138c851
 
 **Responding to a suspected incident**
 
