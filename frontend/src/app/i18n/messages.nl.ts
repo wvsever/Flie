@@ -131,4 +131,6 @@ export const nl: CoreMessages = {
   'error.not-editable': 'Het werk is gestart, dus dit kan niet meer gewijzigd worden.',
   'error.not-assigned-to-site':
     'Deze werknemer is op de geplande datum niet aan de werf toegewezen.',
+  'error.not-in-progress': 'Foto’s kunnen alleen toegevoegd worden terwijl het werk bezig is.',
+  'error.too-many-photos': 'Deze werkbon heeft al het maximale aantal foto’s.',
 };

@@ -154,6 +154,16 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 **Owning detail** — [ADR 0009](adr/0009-work-orders.md)
 
+## D-542809c6-0ffa-4394-971c-e66edbb6fb5b
+
+**Private work-order photos with reserved uploads**
+
+**Status** — Accepted for the first slice of F2, 29 November 2026
+
+**Decision and reason** — Resize photos on the device and keep them in a bounded IndexedDB queue until uploaded. Store them privately in R2 under random keys, reserving the record before writing the object so an interrupted upload can be finished or swept. Serve them only through the Worker with the work order's access check. Alternatives considered were signed R2 URLs, which outlive a revoked assignment, and uploading originals, which costs storage and signal on site.
+
+**Owning detail** — [ADR 0010](adr/0010-work-order-photos.md)
+
 ## D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec
 
 **Checkinatwork and CIaO adapters**

@@ -992,6 +992,76 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Dashboard' }
         '403': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/photos:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listWorkOrderPhotos
+      summary: Stored photos of a work order, oldest first.
+      description: Same access as the work order; anyone else gets 404.
+      responses:
+        '200':
+          description: The photos.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [photos]
+                properties:
+                  photos:
+                    type: array
+                    items: { $ref: '#/components/schemas/Photo' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getWorkOrderPhoto
+      summary: The photo's bytes, with the access of its work order.
+      description: Served with Cache-Control private, no-store and nosniff. Anyone without access to the order gets 404.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putWorkOrderPhoto
+      summary: Upload a photo to a work order in progress (the assigned worker).
+      description: >-
+        The body is the image, at most 2 MiB; its bytes must be WebP, JPEG or PNG and match the Content-Type header (422
+        otherwise; 413 when the declared length is too large). Repeating the same upload returns 200 with replayed true;
+        the same id with other bytes is 409 mutation-reused. Other 409 reasons are not-in-progress, too-many-photos and
+        worker-inactive.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PhotoOutcome' }
+        '200':
+          description: A replay of the same upload.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PhotoOutcome' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:
@@ -1496,6 +1566,21 @@ components:
               worksiteId: { type: string, format: uuid }
               worksiteLabel: { type: string }
               assigneeName: { type: [string, 'null'] }
+    Photo:
+      type: object
+      required: [id, workOrderId, contentType, sizeBytes, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        workOrderId: { type: string, format: uuid }
+        contentType: { type: string, enum: [image/webp, image/jpeg, image/png] }
+        sizeBytes: { type: integer, minimum: 1, maximum: 2097152 }
+        createdAt: { type: string, format: date-time }
+    PhotoOutcome:
+      type: object
+      required: [photo, replayed]
+      properties:
+        photo: { $ref: '#/components/schemas/Photo' }
+        replayed: { type: boolean }
     WorkOrderOutcome:
       type: object
       required: [workOrder, replayed]

@@ -1,0 +1,159 @@
+import { Injectable, InjectionToken, computed, inject, signal } from '@angular/core';
+import { Session } from '../session/session.service';
+import { DEVICE_STORE } from './device-store.token';
+
+const PREFIX = 'photo:';
+
+/** Status and parsed body of an upload; status 0 when the request never got an answer. */
+export interface UploadResult {
+  readonly status: number;
+  readonly body: unknown;
+}
+export type PhotoUploader = (
+  url: string,
+  blob: Blob,
+  onProgress: (percent: number) => void,
+) => Promise<UploadResult>;
+
+/**
+ * Sends one photo with XMLHttpRequest, the browser API that reports upload
+ * progress (fetch does not). Same-origin, so the session cookie goes along.
+ */
+export const xhrUploader: PhotoUploader = (url, blob, onProgress) =>
+  new Promise((resolve) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('PUT', url);
+    xhr.setRequestHeader('content-type', blob.type);
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && event.total > 0)
+        onProgress(Math.round((event.loaded / event.total) * 100));
+    };
+    xhr.onload = () => {
+      let body: unknown = null;
+      try {
+        body = JSON.parse(xhr.responseText) as unknown;
+      } catch {
+        // Not JSON, for example the service worker's bare 504 when offline.
+      }
+      resolve({ status: xhr.status, body });
+    };
+    xhr.onerror = () => {
+      resolve({ status: 0, body: null });
+    };
+    xhr.send(blob);
+  });
+
+export const PHOTO_UPLOADER = new InjectionToken<PhotoUploader>('PhotoUploader', {
+  providedIn: 'root',
+  factory: () => xhrUploader,
+});
+/** At most this many photos wait on one device, so a phone without signal cannot fill its storage. */
+export const PHOTO_QUEUE_MAX = 10;
+export const PHOTO_QUEUE_MAX_BYTES = 20 * 1024 * 1024;
+
+export interface QueuedPhoto {
+  readonly id: string;
+  readonly userId: string;
+  readonly workOrderId: string;
+  readonly blob: Blob;
+  readonly addedAt: string;
+  readonly state: 'waiting' | 'failed';
+  /** Problem reason from the server, or null for a network failure. */
+  readonly reason: string | null;
+}
+
+/**
+ * Photos waiting to upload, kept on the device until the server has them.
+ * Each keeps its id, so a retry after a lost answer is a replay, not a copy.
+ */
+@Injectable({ providedIn: 'root' })
+export class PhotoQueue {
+  private readonly uploader = inject(PHOTO_UPLOADER);
+  private readonly session = inject(Session);
+  private readonly device = inject(DEVICE_STORE);
+  private readonly items = signal<QueuedPhoto[]>([]);
+  /** Upload progress per photo id, 0–100, while sending. */
+  readonly progress = signal<ReadonlyMap<string, number>>(new Map());
+  /** Only the signed-in member's photos. */
+  readonly mine = computed(() => {
+    const userId = this.session.user()?.id;
+    return this.items().filter((item) => item.userId === userId);
+  });
+
+  async load(): Promise<void> {
+    const device = await this.device;
+    const loaded: QueuedPhoto[] = [];
+    for (const key of await device.keys(PREFIX)) {
+      const item = await device.get<QueuedPhoto>(key);
+      if (item !== undefined) loaded.push(item);
+    }
+    this.items.set(loaded.sort((a, b) => a.addedAt.localeCompare(b.addedAt)));
+  }
+
+  /** Keeps the photo on the device first; 'full' when the queue is at its limit. */
+  async add(workOrderId: string, blob: Blob): Promise<QueuedPhoto | 'full'> {
+    const userId = this.session.user()?.id;
+    if (userId === undefined) throw new Error('No signed-in member');
+    const queued = this.items();
+    const bytes = queued.reduce((sum, item) => sum + item.blob.size, 0);
+    if (queued.length >= PHOTO_QUEUE_MAX || bytes + blob.size > PHOTO_QUEUE_MAX_BYTES)
+      return 'full';
+    const item: QueuedPhoto = {
+      id: crypto.randomUUID(),
+      userId,
+      workOrderId,
+      blob,
+      addedAt: new Date().toISOString(),
+      state: 'waiting',
+      reason: null,
+    };
+    await this.save(item);
+    return item;
+  }
+
+  /** Sends one photo, reporting progress. Resolves true when the server has it. */
+  async upload(id: string): Promise<boolean> {
+    const item = this.items().find((candidate) => candidate.id === id);
+    if (item === undefined) return false;
+    this.setProgress(id, 0);
+    try {
+      const result = await this.uploader(
+        `/api/v1/work-orders/${item.workOrderId}/photos/${item.id}`,
+        item.blob,
+        (percent) => {
+          this.setProgress(id, percent);
+        },
+      );
+      if (result.status === 200 || result.status === 201) {
+        await this.remove(id);
+        return true;
+      }
+      const body = (result.body ?? {}) as { reason?: unknown };
+      const reason = typeof body.reason === 'string' ? body.reason : null;
+      // A refusal (4xx) needs the worker's attention; no answer or a server error just waits for a retry.
+      const refused = result.status >= 400 && result.status < 500;
+      await this.save({ ...item, state: refused ? 'failed' : 'waiting', reason });
+      return false;
+    } finally {
+      this.progress.update((map) => {
+        const next = new Map(map);
+        next.delete(id);
+        return next;
+      });
+    }
+  }
+
+  async remove(id: string): Promise<void> {
+    await (await this.device).delete(PREFIX + id);
+    this.items.update((items) => items.filter((item) => item.id !== id));
+  }
+
+  private setProgress(id: string, value: number): void {
+    this.progress.update((map) => new Map(map).set(id, value));
+  }
+
+  private async save(item: QueuedPhoto): Promise<void> {
+    await (await this.device).set(PREFIX + item.id, item);
+    this.items.update((items) => [...items.filter((other) => other.id !== item.id), item]);
+  }
+}

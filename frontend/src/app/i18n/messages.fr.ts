@@ -133,4 +133,6 @@ export const fr: CoreMessages = {
   'error.self-acceptance': 'Vous ne pouvez pas accepter ni renvoyer votre propre travail.',
   'error.not-editable': 'Le travail a commencé ; ceci ne peut plus être modifié.',
   'error.not-assigned-to-site': 'Ce travailleur n’est pas affecté au chantier à la date prévue.',
+  'error.not-in-progress': 'Les photos ne peuvent être ajoutées que pendant le travail.',
+  'error.too-many-photos': 'Ce bon de travail a déjà le nombre maximal de photos.',
 };

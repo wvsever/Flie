@@ -82,6 +82,8 @@ Client-side compression, optional original, private storage, retryable uploads a
 
 **Acceptance scenario** — Compress a synthetic photo, interrupt upload and retry; check orientation and reject a download by a worker not assigned to the site.
 
+**Status** — Partly implemented (F2 first slice, [ADR 0010](adr/0010-work-order-photos.md)). The assigned worker adds photos to a work order in progress on Today. They are resized on the device to WebP or JPEG, wait on the phone when offline, and upload with progress and retry. Administrators and the site's supervisor see them on the site page. Storage is private, and an interrupted upload is finished on retry or swept. A worker not on the order gets 404 for its photos. Not yet done: the optional original, AVIF, retention, thumbnails, a storage budget and a physical-device orientation check.
+
 ## FEAT-ba2caee6-682a-4eb8-bdcf-44d002fc1080
 
 **Work orders**

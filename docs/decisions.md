@@ -21,3 +21,4 @@
 | [D-9fb522ab-7439-4297-8243-1b23577ea5ed](decisions-details.md#d-9fb522ab-7439-4297-8243-1b23577ea5ed) | Each company chooses its identity provider and sign-in method |
 | [D-617450fd-c57e-4347-8a6c-b8f609c3e3a5](decisions-details.md#d-617450fd-c57e-4347-8a6c-b8f609c3e3a5) | Each company decides its workload, retention and charge exposure |
 | [D-c2d3ab65-d4a1-4776-9298-0711e3c034eb](decisions-details.md#d-c2d3ab65-d4a1-4776-9298-0711e3c034eb) | Work orders bound to the version seen |
+| [D-542809c6-0ffa-4394-971c-e66edbb6fb5b](decisions-details.md#d-542809c6-0ffa-4394-971c-e66edbb6fb5b) | Private work-order photos with reserved uploads |

@@ -1,0 +1,86 @@
+import { TestBed } from '@angular/core/testing';
+import { Session } from '../session/session.service';
+import { MemoryDeviceStore } from './device-store';
+import { DEVICE_STORE } from './device-store.token';
+import { PHOTO_QUEUE_MAX, PHOTO_UPLOADER, PhotoQueue, type UploadResult } from './photo-queue';
+
+describe('PhotoQueue', () => {
+  let device: MemoryDeviceStore;
+
+  /** Uploads answered by the test, in order; each records what was sent. */
+  let answers: UploadResult[] = [];
+  let sent: { url: string; type: string }[] = [];
+
+  function setUp(userId = 'robin'): { queue: PhotoQueue } {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: DEVICE_STORE, useValue: Promise.resolve(device) },
+        {
+          provide: PHOTO_UPLOADER,
+          useValue: (url: string, blob: Blob, onProgress: (percent: number) => void) => {
+            sent.push({ url, type: blob.type });
+            onProgress(50);
+            return Promise.resolve(answers.shift() ?? { status: 0, body: null });
+          },
+        },
+      ],
+    });
+    TestBed.inject(Session).user.set({ id: userId, displayName: userId, role: 'employee' });
+    return { queue: TestBed.inject(PhotoQueue) };
+  }
+
+  const photo = (size = 100): Blob => new Blob([new Uint8Array(size)], { type: 'image/webp' });
+
+  beforeEach(() => {
+    device = new MemoryDeviceStore(true);
+    answers = [];
+    sent = [];
+  });
+
+  it('keeps the photo on the device, uploads it under its own id and then forgets it', async () => {
+    const { queue } = setUp();
+    const item = await queue.add('o1', photo());
+    if (item === 'full') throw new Error('full');
+    expect(await device.keys('photo:')).toHaveLength(1);
+    answers = [{ status: 201, body: { replayed: false } }];
+    expect(await queue.upload(item.id)).toBe(true);
+    expect(sent).toEqual([{ url: `/api/v1/work-orders/o1/photos/${item.id}`, type: 'image/webp' }]);
+    expect(await device.keys('photo:')).toEqual([]);
+  });
+
+  it('waits after a network failure and marks a refusal for the worker', async () => {
+    const { queue } = setUp();
+    const first = await queue.add('o1', photo());
+    const second = await queue.add('o1', photo());
+    if (first === 'full' || second === 'full') throw new Error('full');
+    answers = [
+      { status: 0, body: null },
+      { status: 409, body: { status: 409, reason: 'not-in-progress' } },
+    ];
+    expect(await queue.upload(first.id)).toBe(false);
+    expect(await queue.upload(second.id)).toBe(false);
+    const states = Object.fromEntries(
+      queue.mine().map((item) => [item.id, [item.state, item.reason]]),
+    );
+    expect(states[first.id]).toEqual(['waiting', null]);
+    expect(states[second.id]).toEqual(['failed', 'not-in-progress']);
+  });
+
+  it('refuses more photos than the device should hold', async () => {
+    const { queue } = setUp();
+    for (let index = 0; index < PHOTO_QUEUE_MAX; index += 1) await queue.add('o1', photo());
+    expect(await queue.add('o1', photo())).toBe('full');
+    await queue.remove(queue.mine()[0]?.id ?? '');
+    expect(await queue.add('o1', photo(21 * 1024 * 1024))).toBe('full');
+  });
+
+  it("never shows one member's waiting photos to another member on the same device", async () => {
+    const first = setUp('robin');
+    await first.queue.add('o1', photo());
+    TestBed.resetTestingModule();
+    const second = setUp('kim');
+    await second.queue.load();
+    expect(second.queue.mine()).toEqual([]);
+    expect(await device.keys('photo:')).toHaveLength(1);
+  });
+});

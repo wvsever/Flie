@@ -10,7 +10,8 @@
  */
 import { env } from 'cloudflare:workers';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { call, DEMO, resetDatabase, signIn } from '../support/api';
+import worker from '../../src/worker/index';
+import { call, DEMO, ORIGIN, resetDatabase, signIn, workerEnv } from '../support/api';
 import { meteredD1, newMeter, type Meter } from './metered-d1';
 
 const CREW = 25;
@@ -28,6 +29,7 @@ interface CrewMember {
   readonly userId: string;
   readonly workerId: string;
   cookie: string;
+  orderId: string;
 }
 
 interface Tally {
@@ -79,6 +81,43 @@ async function metered(
   return response;
 }
 
+/** R2 writes and bytes stored by photo uploads (Class A operations in R2 terms). */
+const r2 = { puts: 0, bytes: 0 };
+const countingFiles = {
+  ...env.FILES,
+  put: (key: string, value: ArrayBuffer | Uint8Array, options?: R2PutOptions) => {
+    r2.puts += 1;
+    r2.bytes += value.byteLength;
+    return env.FILES.put(key, value, options);
+  },
+  head: (key: string) => env.FILES.head(key),
+  get: (key: string) => env.FILES.get(key),
+  delete: (keys: string | string[]) => env.FILES.delete(keys),
+};
+
+/** A 150 KB photo as the device would send it after resizing (JPEG signature, filler bytes). */
+const PHOTO = new Uint8Array(150 * 1024);
+PHOTO.set([0xff, 0xd8, 0xff, 0xe0]);
+
+async function uploadPhoto(day: string, cookie: string, orderId: string): Promise<void> {
+  const meter = newMeter();
+  const request = new Request(
+    `${ORIGIN}/api/v1/work-orders/${orderId}/photos/${crypto.randomUUID()}`,
+    {
+      method: 'PUT',
+      headers: { cookie, 'content-type': 'image/jpeg', 'sec-fetch-site': 'same-origin' },
+      body: PHOTO,
+    },
+  );
+  const response = await worker.fetch(
+    request as Request<unknown, IncomingRequestCfProperties>,
+    workerEnv({ DB: meteredD1(env.DB, meter), FILES: countingFiles }),
+  );
+  if (response.status !== 201) throw new Error(`photo upload answered ${String(response.status)}`);
+  add(byRoute, 'PUT /work-orders/:id/photos/:photoId', meter);
+  add(byDay, day, meter);
+}
+
 function at(day: string, time: string): string {
   // Brussels is UTC+1 in winter; the measured week has no daylight-saving change.
   return new Date(`${day}T${time}+01:00`).toISOString();
@@ -96,7 +135,7 @@ async function seedCrew(): Promise<CrewMember[]> {
     const userId = crypto.randomUUID();
     const workerId = crypto.randomUUID();
     const name = `Crew member ${String(index + 1)} (synthetic)`;
-    crew.push({ userId, workerId, cookie: '' });
+    crew.push({ userId, workerId, cookie: '', orderId: '' });
     statements.push(
       env.DB.prepare(
         "INSERT INTO users (id, display_name, role, status, created_at, updated_at) VALUES (?, ?, 'employee', 'active', ?, ?)",
@@ -210,6 +249,53 @@ describe('A3 crew week', () => {
           add(byDay, day, meter);
           member.cookie = (response.headers.get('set-cookie') ?? '').split(';')[0] ?? '';
         }
+        // One work order per worker for the week, which they start and add photos to.
+        for (const member of crew) {
+          const created = await (
+            await metered(
+              day,
+              'POST /worksites/:id/work-orders',
+              `/api/v1/worksites/${SITE}/work-orders`,
+              {
+                method: 'POST',
+                cookie: admin,
+                body: { id: crypto.randomUUID(), title: 'Weekly task (synthetic)', plannedOn: day },
+              },
+            )
+          ).json<{ workOrder: { id: string; version: number } }>();
+          const assigned = await (
+            await metered(
+              day,
+              'POST /work-orders/:id/actions',
+              `/api/v1/work-orders/${created.workOrder.id}/actions`,
+              {
+                method: 'POST',
+                cookie: admin,
+                body: {
+                  mutationId: crypto.randomUUID(),
+                  action: 'assign',
+                  version: 1,
+                  workerId: member.workerId,
+                },
+              },
+            )
+          ).json<{ workOrder: { id: string; version: number } }>();
+          await metered(
+            day,
+            'POST /work-orders/:id/actions',
+            `/api/v1/work-orders/${assigned.workOrder.id}/actions`,
+            {
+              method: 'POST',
+              cookie: member.cookie,
+              body: {
+                mutationId: crypto.randomUUID(),
+                action: 'start',
+                version: assigned.workOrder.version,
+              },
+            },
+          );
+          member.orderId = assigned.workOrder.id;
+        }
       }
       for (const [type, time] of [
         ['start', '07:00:00'],
@@ -237,6 +323,12 @@ describe('A3 crew week', () => {
           });
           await metered(day, 'GET /me/time', '/api/v1/me/time', { cookie: member.cookie });
         }
+      }
+      // Two photos per worker per day on their work order.
+      setClock(at(day, '14:00:00'));
+      for (const member of crew) {
+        for (let photo = 0; photo < 2; photo += 1)
+          await uploadPhoto(day, member.cookie, member.orderId);
       }
       // The supervisor checks the crew's week once a day and looks at two workers' entries.
       setClock(at(day, '16:00:00'));
@@ -305,6 +397,8 @@ describe('A3 crew week', () => {
     const pct = (value: number, limit: number): string => `${((value / limit) * 100).toFixed(2)} %`;
     report.push(
       `## A3 local workload: ${String(CREW)} workers, ${String(HISTORY_WEEKS)} weeks of history`,
+      '',
+      `Photos: ${fmt(r2.puts)} R2 writes (Class A) and ${fmt(r2.bytes)} bytes stored in the week; at this rate about ${fmt(Math.round((r2.bytes * 44) / 1e6))} MB a year (44 working weeks), before backups.`,
       '',
       `Seeded history: ${fmt(seeded)} time events. Database size: ${fmt(emptySize ?? 0)} bytes empty with the demo seed, ${fmt(historySize ?? 0)} bytes after the history, ${fmt(weekSize ?? lastSize ?? 0)} bytes after the measured week.`,
       '',

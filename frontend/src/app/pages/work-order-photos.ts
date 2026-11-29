@@ -1,0 +1,233 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  type OnDestroy,
+  type OnInit,
+} from '@angular/core';
+import { Api, ApiError } from '../api/api';
+import type { WorkOrder } from '../api/models';
+import { I18n } from '../i18n/i18n.service';
+import { PhotoQueue } from '../offline/photo-queue';
+import { resizeForUpload } from '../shared/photo-resize';
+
+interface PhotoView {
+  readonly id: string;
+  readonly createdAt: string;
+}
+
+/**
+ * Photos of one work order. The assigned worker adds them while the work is in
+ * progress; they wait on the device until uploaded. Everyone who may see the
+ * order can open them; the server checks that on every image request.
+ */
+@Component({
+  selector: 'flie-work-order-photos',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    :host {
+      display: block;
+      flex-basis: 100%;
+    }
+    .photo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .file-button input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    .file-button:focus-within {
+      outline: 3px solid var(--focus, #1d4ed8);
+      outline-offset: 2px;
+    }
+    .thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+    }
+    .thumbs img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .queued {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+    }
+  `,
+  template: `
+    <div class="photo-actions">
+      @if (canAdd()) {
+        <label class="btn btn-secondary file-button">
+          {{ i18n.t('photos.add') }}
+          <input type="file" accept="image/*" capture="environment" (change)="picked($event)" />
+        </label>
+      }
+      <button type="button" class="link-button" (click)="toggle()">
+        {{ shown() ? i18n.t('photos.hide') : i18n.t('photos.show') }}
+      </button>
+    </div>
+    @if (message(); as message) {
+      <p class="small" [class.notice-error]="message.error" role="status">{{ message.text }}</p>
+    }
+    @if (queued().length > 0) {
+      <ul class="queued">
+        @for (item of queued(); track item.id) {
+          <li class="small">
+            @if (queue.progress().get(item.id); as percent) {
+              {{ i18n.t('photos.uploading', { percent }) }}
+            } @else if (item.state === 'failed') {
+              {{ i18n.t('photos.refused') }}
+            } @else {
+              {{ i18n.t('photos.waiting') }}
+              <button type="button" class="link-button" (click)="send(item.id)">
+                {{ i18n.t('photos.retry') }}
+              </button>
+            }
+            <button type="button" class="link-button" (click)="queue.remove(item.id)">
+              {{ i18n.t('photos.remove') }}
+            </button>
+          </li>
+        }
+      </ul>
+    }
+    @if (shown()) {
+      <ul class="thumbs">
+        @for (photo of photos(); track photo.id; let index = $index) {
+          <li>
+            <a [href]="url(photo.id)" target="_blank" rel="noopener">
+              <img
+                [src]="url(photo.id)"
+                [alt]="i18n.t('photos.alt', { n: index + 1, title: order().title })"
+                loading="lazy"
+                width="96"
+                height="96"
+              />
+            </a>
+          </li>
+        } @empty {
+          <li class="muted small">{{ i18n.t('photos.none') }}</li>
+        }
+      </ul>
+    }
+  `,
+})
+export class WorkOrderPhotos implements OnInit, OnDestroy {
+  protected readonly i18n = inject(I18n);
+  protected readonly queue = inject(PhotoQueue);
+  private readonly api = inject(Api);
+  readonly order = input.required<WorkOrder>();
+  /** True for the assigned worker on Today; the server enforces it regardless. */
+  readonly canAdd = input(false);
+  protected readonly shown = signal(false);
+  protected readonly photos = signal<PhotoView[]>([]);
+  protected readonly message = signal<{ text: string; error: boolean } | null>(null);
+  protected readonly queued = computed(() =>
+    this.queue.mine().filter((item) => item.workOrderId === this.order().id),
+  );
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  /** The connection often returns in steps, so a failed attempt after reconnecting is tried again a few times. */
+  private readonly onOnline = (): void => {
+    void this.retryWaiting(3);
+  };
+
+  ngOnInit(): void {
+    window.addEventListener('online', this.onOnline);
+    void this.queue.load().then(() => this.sendWaiting());
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('online', this.onOnline);
+    clearTimeout(this.retryTimer);
+  }
+
+  private async retryWaiting(attemptsLeft: number): Promise<void> {
+    await this.sendWaiting();
+    const stillWaiting = this.queued().some((item) => item.state === 'waiting');
+    if (stillWaiting && attemptsLeft > 0) {
+      clearTimeout(this.retryTimer);
+      this.retryTimer = setTimeout(
+        () => void this.retryWaiting(attemptsLeft - 1),
+        (4 - attemptsLeft) * 3000,
+      );
+    }
+  }
+
+  protected url(photoId: string): string {
+    return `/api/v1/work-orders/${this.order().id}/photos/${photoId}`;
+  }
+
+  protected async toggle(): Promise<void> {
+    const show = !this.shown();
+    this.shown.set(show);
+    if (show) await this.loadPhotos();
+  }
+
+  protected async picked(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file === undefined) return;
+    let resized: Blob;
+    try {
+      resized = await resizeForUpload(file);
+    } catch {
+      this.message.set({ text: this.i18n.t('photos.unreadable'), error: true });
+      return;
+    }
+    const item = await this.queue.add(this.order().id, resized);
+    if (item === 'full') {
+      this.message.set({ text: this.i18n.t('photos.full'), error: true });
+      return;
+    }
+    await this.send(item.id);
+  }
+
+  protected async send(id: string): Promise<void> {
+    this.message.set(null);
+    if (await this.queue.upload(id)) {
+      this.message.set({ text: this.i18n.t('photos.added'), error: false });
+      if (this.shown()) await this.loadPhotos();
+      return;
+    }
+    const failed = this.queue.mine().find((item) => item.id === id);
+    if (failed?.state === 'failed' && failed.reason !== null) {
+      const key = new ApiError(409, failed.reason, null).messageKey();
+      this.message.set({ text: this.i18n.t(key), error: true });
+    }
+  }
+
+  private async sendWaiting(): Promise<void> {
+    for (const item of this.queued()) {
+      if (item.state === 'waiting') await this.send(item.id);
+    }
+  }
+
+  private async loadPhotos(): Promise<void> {
+    try {
+      const { photos } = await this.api.get<{ photos: PhotoView[] }>(
+        `/work-orders/${this.order().id}/photos`,
+      );
+      this.photos.set(photos);
+    } catch (error: unknown) {
+      this.message.set({
+        text: this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+        error: true,
+      });
+    }
+  }
+}

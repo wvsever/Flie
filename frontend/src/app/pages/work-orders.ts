@@ -14,6 +14,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { localToday } from '../shared/today';
+import { WorkOrderPhotos } from './work-order-photos';
 
 interface Notice {
   readonly text: string;
@@ -211,7 +212,7 @@ export class WorkOrderNote {
 /** The signed-in worker's work orders on Today: start and complete them. */
 @Component({
   selector: 'flie-my-work-orders',
-  imports: [WorkOrderNote, WorkOrderSummary],
+  imports: [WorkOrderNote, WorkOrderPhotos, WorkOrderSummary],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: STYLES,
   template: `
@@ -224,6 +225,9 @@ export class WorkOrderNote {
         @for (order of orders(); track order.id) {
           <li class="row wo-row">
             <flie-work-order-summary [order]="order" [today]="today()" />
+            @if (order.state !== 'draft') {
+              <flie-work-order-photos [order]="order" [canAdd]="order.state === 'in-progress'" />
+            }
             @if (isPending(order, 'complete')) {
               <flie-work-order-note
                 [orderId]="order.id"
@@ -287,7 +291,7 @@ export class MyWorkOrders extends WorkOrderList implements OnInit {
 /** Work orders on the site page: administrators create and assign; reviewers accept or send back. */
 @Component({
   selector: 'flie-site-work-orders',
-  imports: [WorkOrderNote, WorkOrderSummary],
+  imports: [WorkOrderNote, WorkOrderPhotos, WorkOrderSummary],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: STYLES,
   template: `
@@ -306,6 +310,13 @@ export class MyWorkOrders extends WorkOrderList implements OnInit {
         @for (order of orders(); track order.id) {
           <li class="row wo-row">
             <flie-work-order-summary [order]="order" [today]="today()" />
+            @if (
+              order.state === 'in-progress' ||
+              order.state === 'completed' ||
+              order.state === 'accepted'
+            ) {
+              <flie-work-order-photos [order]="order" />
+            }
             <p class="small">
               {{
                 order.assigneeName

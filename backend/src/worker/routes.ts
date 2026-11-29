@@ -60,7 +60,10 @@ export type RouteId =
   | 'workOrder.update'
   | 'workOrder.act'
   | 'me.workOrders'
-  | 'dashboard.get';
+  | 'dashboard.get'
+  | 'workOrder.photos.list'
+  | 'workOrder.photo.get'
+  | 'workOrder.photo.put';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -131,6 +134,11 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/work-orders/:id/actions', methods: { POST: 'workOrder.act' } },
   { path: '/me/work-orders', methods: { GET: 'me.workOrders' } },
   { path: '/dashboard', methods: { GET: 'dashboard.get' } },
+  { path: '/work-orders/:id/photos', methods: { GET: 'workOrder.photos.list' } },
+  {
+    path: '/work-orders/:id/photos/:photoId',
+    methods: { GET: 'workOrder.photo.get', PUT: 'workOrder.photo.put' },
+  },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

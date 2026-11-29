@@ -130,6 +130,8 @@ const en = {
   'error.self-acceptance': 'You cannot accept or send back your own work.',
   'error.not-editable': 'Work has started, so this can no longer be changed.',
   'error.not-assigned-to-site': 'This worker is not assigned to the site on the planned date.',
+  'error.not-in-progress': 'Photos can be added only while the work is in progress.',
+  'error.too-many-photos': 'This work order already has the maximum number of photos.',
 } as const;
 
 export type CoreKey = keyof typeof en;

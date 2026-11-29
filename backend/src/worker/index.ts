@@ -26,6 +26,11 @@ import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
 import { dashboard } from '../application/dashboard';
+import * as photos from '../application/photos';
+import type { PhotoDeps } from '../application/photos';
+import { PHOTO_MAX_BYTES } from '../domain/photos';
+import { D1PhotoStore } from './adapters/d1-photo-store';
+import { R2ObjectStore } from './adapters/r2-object-store';
 import type { WorkOrderDeps } from '../application/work-orders';
 import type { Member } from '../domain/members';
 import { D1DatabaseProbe } from './adapters/d1-database-probe';
@@ -45,7 +50,7 @@ import {
 import type { Env } from './env';
 import { jsonResponse, problemResponse, readJson, type ProblemDetails } from './http';
 import { API_VERSION, classifyRoute, type RouteId } from './routes';
-import { sha256Hex, webRandom } from './tokens';
+import { sha256Hex, sha256OfBytes, webRandom } from './tokens';
 
 interface Context {
   readonly request: Request;
@@ -54,7 +59,7 @@ interface Context {
   readonly requestId: string;
   readonly params: Readonly<Record<string, string>>;
   readonly deps: IdentityDeps;
-  readonly sites: TimesheetDeps & WorkOrderDeps;
+  readonly sites: TimesheetDeps & WorkOrderDeps & PhotoDeps;
   readonly actor: Actor | null;
   readonly oidc: OidcProvider | null;
 }
@@ -298,6 +303,48 @@ const SITE_HANDLERS = {
   ),
   'workOrder.update': siteMutation((c, b) => workOrders.editWorkOrder(c.sites, c.actor, id(c), b)),
   'workOrder.act': siteMutation((c, b) => workOrders.actOnWorkOrder(c.sites, c.actor, id(c), b)),
+  'workOrder.photos.list': siteRead(
+    (c) => photos.listPhotos(c.sites, c.actor, id(c)),
+    (list) => ({ photos: list }),
+  ),
+  'workOrder.photo.put': async (c) => {
+    // Refuse an oversized body before reading it; the declared length is checked again on the bytes.
+    const tooLarge = (): Response =>
+      problemResponse(
+        { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
+        c.requestId,
+      );
+    if (Number(c.request.headers.get('content-length') ?? '0') > PHOTO_MAX_BYTES) return tooLarge();
+    const bytes = new Uint8Array(await c.request.arrayBuffer());
+    if (bytes.byteLength > PHOTO_MAX_BYTES) return tooLarge();
+    const contentType = (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null;
+    const result = await photos.uploadPhoto(
+      c.sites,
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+      contentType,
+      bytes,
+    );
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'workOrder.photo.get': async (c) => {
+    const result = await photos.readPhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? '');
+    if (!result.ok) return respond(c, result, () => null);
+    return new Response(result.value.object.body, {
+      headers: {
+        'content-type': result.value.photo.contentType,
+        'content-length': String(result.value.photo.sizeBytes),
+        // Private: never kept by shared caches or the browser cache, and never sniffed as another type.
+        'cache-control': 'private, no-store',
+        'x-content-type-options': 'nosniff',
+        'content-disposition': 'inline',
+        'cross-origin-resource-policy': 'same-origin',
+        'referrer-policy': 'no-referrer',
+        'x-request-id': c.requestId,
+      },
+    });
+  },
   'dashboard.get': siteRead(
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
@@ -601,6 +648,9 @@ export default {
               time: new D1TimeStore(env.DB),
               timesheets: new D1TimesheetStore(env.DB),
               workOrders: new D1WorkOrderStore(env.DB),
+              photos: new D1PhotoStore(env.DB),
+              objects: new R2ObjectStore(env.FILES),
+              sha256Hex: sha256OfBytes,
               companyTimeZone: async () =>
                 (await deps.store.getCompany())?.timezone ?? 'Europe/Brussels',
             },

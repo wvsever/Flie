@@ -57,6 +57,8 @@ export class ApiError extends Error {
       'self-acceptance',
       'not-editable',
       'not-assigned-to-site',
+      'not-in-progress',
+      'too-many-photos',
     ];
     if (this.reason !== null && known.includes(this.reason))
       return `error.${this.reason}` as MessageKey;

@@ -31,7 +31,7 @@ const asBody = (body: unknown): Body =>
   typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Body) : {};
 
 /** How the actor relates to one order. Visibility is derived from role and assignments only. */
-interface Relation {
+export interface Relation {
   readonly admin: boolean;
   readonly supervises: boolean;
   readonly assignee: boolean;
@@ -54,7 +54,7 @@ async function relationTo(deps: WorkOrderDeps, actor: Actor, order: WorkOrder): 
 const visible = (r: Relation): boolean => r.admin || r.supervises || r.assignee;
 
 /** The order if the actor may see it; otherwise not-found, so other people's ids reveal nothing. */
-async function visibleOrder(
+export async function visibleOrder(
   deps: WorkOrderDeps,
   actor: Actor | null,
   id: string,
