@@ -96,7 +96,11 @@ export class Shell {
 
   protected readonly items = computed<NavItem[]>(() => {
     const items: NavItem[] = [{ path: '/', label: 'nav.today', icon: 'today' }];
-    if (this.session.isAdmin()) {
+    const role = this.session.user()?.role;
+    if (role === 'admin' || role === 'supervisor')
+      items.push({ path: '/sites', label: 'nav.sites', icon: 'sites' });
+    if (role === 'admin') {
+      items.push({ path: '/workers', label: 'nav.workers', icon: 'workers' });
       items.push({ path: '/people', label: 'nav.people', icon: 'people' });
       items.push({ path: '/settings', label: 'nav.settings', icon: 'settings' });
     }

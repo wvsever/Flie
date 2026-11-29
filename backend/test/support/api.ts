@@ -26,9 +26,20 @@ export function execStatements(sql: string): string {
 /** Restore the synthetic demo state between tests. */
 export async function resetDatabase(): Promise<void> {
   await env.DB.batch(
-    ['audit_events', 'sessions', 'auth_flows', 'invitations', 'users', 'company_settings'].map(
-      (table) => env.DB.prepare(`DELETE FROM ${table}`),
-    ),
+    [
+      'assignments',
+      'engagements',
+      'worksites',
+      'projects',
+      'workers',
+      'employers',
+      'audit_events',
+      'sessions',
+      'auth_flows',
+      'invitations',
+      'users',
+      'company_settings',
+    ].map((table) => env.DB.prepare(`DELETE FROM ${table}`)),
   );
   await env.DB.exec(execStatements(seedSql));
 }

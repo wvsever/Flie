@@ -23,7 +23,27 @@ export type RouteId =
   | 'invitations.list'
   | 'invitations.create'
   | 'invitations.preview'
-  | 'invitation.revoke';
+  | 'invitation.revoke'
+  | 'employers.list'
+  | 'employers.create'
+  | 'employer.update'
+  | 'workers.list'
+  | 'workers.create'
+  | 'worker.update'
+  | 'worker.engagements.create'
+  | 'engagement.end'
+  | 'projects.list'
+  | 'projects.create'
+  | 'project.update'
+  | 'worksites.list'
+  | 'worksites.create'
+  | 'worksite.get'
+  | 'worksite.update'
+  | 'worksite.assignments.list'
+  | 'worksite.assignments.create'
+  | 'assignment.end'
+  | 'me.day'
+  | 'siteLabels.list';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -59,6 +79,23 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/invitations', methods: { GET: 'invitations.list', POST: 'invitations.create' } },
   { path: '/invitations/preview', methods: { POST: 'invitations.preview' } },
   { path: '/invitations/:id', methods: { DELETE: 'invitation.revoke' } },
+  { path: '/employers', methods: { GET: 'employers.list', POST: 'employers.create' } },
+  { path: '/employers/:id', methods: { PATCH: 'employer.update' } },
+  { path: '/workers', methods: { GET: 'workers.list', POST: 'workers.create' } },
+  { path: '/workers/:id', methods: { PATCH: 'worker.update' } },
+  { path: '/workers/:id/engagements', methods: { POST: 'worker.engagements.create' } },
+  { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
+  { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
+  { path: '/projects/:id', methods: { PATCH: 'project.update' } },
+  { path: '/worksites', methods: { GET: 'worksites.list', POST: 'worksites.create' } },
+  { path: '/worksites/:id', methods: { GET: 'worksite.get', PATCH: 'worksite.update' } },
+  {
+    path: '/worksites/:id/assignments',
+    methods: { GET: 'worksite.assignments.list', POST: 'worksite.assignments.create' },
+  },
+  { path: '/assignments/:id/end', methods: { POST: 'assignment.end' } },
+  { path: '/me/day', methods: { GET: 'me.day' } },
+  { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

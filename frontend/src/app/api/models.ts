@@ -44,3 +44,73 @@ export interface DevMember {
   readonly displayName: string;
   readonly role: Role;
 }
+
+export type RecordState = 'active' | 'archived';
+export type SiteRole = 'crew' | 'supervisor';
+export const SITE_ROLES: readonly SiteRole[] = ['crew', 'supervisor'];
+
+export interface Employer {
+  readonly id: string;
+  readonly displayName: string;
+  readonly ownCompany: boolean;
+  readonly state: RecordState;
+  readonly version: number;
+}
+
+export interface Engagement {
+  readonly id: string;
+  readonly workerId: string;
+  readonly employerId: string;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+  readonly version: number;
+}
+
+export interface Worker {
+  readonly id: string;
+  readonly displayName: string;
+  readonly userId: string | null;
+  readonly active: boolean;
+  readonly version: number;
+  readonly engagements: readonly Engagement[];
+}
+
+export interface Project {
+  readonly id: string;
+  readonly label: string;
+  readonly state: RecordState;
+  readonly version: number;
+}
+
+export interface Worksite {
+  readonly id: string;
+  readonly projectId: string | null;
+  readonly label: string;
+  readonly address: string;
+  readonly timezone: string;
+  readonly latitude: number | null;
+  readonly longitude: number | null;
+  readonly state: RecordState;
+  readonly version: number;
+}
+
+export interface Assignment {
+  readonly id: string;
+  readonly workerId: string;
+  readonly worksiteId: string;
+  readonly siteRole: SiteRole;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+  readonly version: number;
+  readonly workerName: string;
+}
+
+export interface MyDay {
+  readonly date: string;
+  readonly worker: { readonly id: string; readonly displayName: string } | null;
+  readonly assignments: readonly {
+    readonly assignmentId: string;
+    readonly siteRole: SiteRole;
+    readonly worksite: Pick<Worksite, 'id' | 'label' | 'address' | 'timezone'>;
+  }[];
+}

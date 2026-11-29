@@ -23,6 +23,20 @@ export class ApiError extends Error {
     ) {
       return `error.${this.reason}`;
     }
+    const known: readonly string[] = [
+      'no-engagement',
+      'overlapping-assignment',
+      'overlapping-engagement',
+      'site-archived',
+      'project-archived',
+      'worker-inactive',
+      'user-already-linked',
+      'already-ended',
+      'end-before-start',
+    ];
+    if (this.reason !== null && known.includes(this.reason))
+      return `error.${this.reason}` as MessageKey;
+    if (this.status === 422) return 'error.invalid';
     if (this.status === 409) return 'error.conflict';
     if (this.status === 403) return 'error.forbidden';
     return 'error.generic';

@@ -590,3 +590,39 @@ select {
 .status[data-state='unavailable'] {
   color: var(--warn);
 }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.site-today + .site-today {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.site-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.site-today .muted {
+  margin: 0.125rem 0 0;
+}
+
+.end-date {
+  display: grid;
+  gap: 0.25rem;
+}
+
+input[type='date'] {
+  min-width: 10rem;
+}
+
+a.row-title {
+  color: var(--text);
+}

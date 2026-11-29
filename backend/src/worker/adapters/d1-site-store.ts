@@ -1,0 +1,489 @@
+import type {
+  AssignmentView,
+  EmployerPatch,
+  ProjectPatch,
+  SiteStore,
+  WorkerPatch,
+  WorksitePatch,
+} from '../../application/site-ports';
+import type { LocalDate } from '../../domain/dates';
+import type {
+  Assignment,
+  Employer,
+  Engagement,
+  Project,
+  RecordState,
+  SiteRole,
+  Worker,
+  Worksite,
+} from '../../domain/sites';
+
+const MAX_LIST = 1000;
+
+interface EmployerRow {
+  id: string;
+  display_name: string;
+  own_company: number;
+  state: RecordState;
+  version: number;
+}
+interface WorkerRow {
+  id: string;
+  display_name: string;
+  user_id: string | null;
+  active: number;
+  version: number;
+}
+interface EngagementRow {
+  id: string;
+  worker_id: string;
+  employer_id: string;
+  starts_on: string;
+  ends_on: string | null;
+  version: number;
+}
+interface ProjectRow {
+  id: string;
+  label: string;
+  state: RecordState;
+  version: number;
+}
+interface WorksiteRow {
+  id: string;
+  project_id: string | null;
+  label: string;
+  address: string;
+  timezone: string;
+  latitude: number | null;
+  longitude: number | null;
+  state: RecordState;
+  version: number;
+}
+interface AssignmentRow {
+  id: string;
+  worker_id: string;
+  worksite_id: string;
+  site_role: SiteRole;
+  starts_on: string;
+  ends_on: string | null;
+  version: number;
+  worker_name?: string;
+}
+
+const toEmployer = (r: EmployerRow): Employer => ({
+  id: r.id,
+  displayName: r.display_name,
+  ownCompany: r.own_company === 1,
+  state: r.state,
+  version: r.version,
+});
+const toWorker = (r: WorkerRow): Worker => ({
+  id: r.id,
+  displayName: r.display_name,
+  userId: r.user_id,
+  active: r.active === 1,
+  version: r.version,
+});
+const toEngagement = (r: EngagementRow): Engagement => ({
+  id: r.id,
+  workerId: r.worker_id,
+  employerId: r.employer_id,
+  startsOn: r.starts_on,
+  endsOn: r.ends_on,
+  version: r.version,
+});
+const toProject = (r: ProjectRow): Project => ({
+  id: r.id,
+  label: r.label,
+  state: r.state,
+  version: r.version,
+});
+const toWorksite = (r: WorksiteRow): Worksite => ({
+  id: r.id,
+  projectId: r.project_id,
+  label: r.label,
+  address: r.address,
+  timezone: r.timezone,
+  latitude: r.latitude,
+  longitude: r.longitude,
+  state: r.state,
+  version: r.version,
+});
+const toAssignment = (r: AssignmentRow): Assignment => ({
+  id: r.id,
+  workerId: r.worker_id,
+  worksiteId: r.worksite_id,
+  siteRole: r.site_role,
+  startsOn: r.starts_on,
+  endsOn: r.ends_on,
+  version: r.version,
+});
+
+type Table = 'employers' | 'workers' | 'engagements' | 'projects' | 'worksites' | 'assignments';
+
+/** camelCase patch field -> snake_case column, per table. Only these columns can ever be updated. */
+const COLUMNS: Readonly<Record<Table, Readonly<Record<string, string>>>> = {
+  employers: { displayName: 'display_name', state: 'state' },
+  workers: { displayName: 'display_name', userId: 'user_id', active: 'active' },
+  engagements: { endsOn: 'ends_on' },
+  projects: { label: 'label', state: 'state' },
+  worksites: {
+    label: 'label',
+    address: 'address',
+    timezone: 'timezone',
+    projectId: 'project_id',
+    latitude: 'latitude',
+    longitude: 'longitude',
+    state: 'state',
+  },
+  assignments: { endsOn: 'ends_on' },
+};
+
+const RESOURCE: Readonly<Record<Table, string>> = {
+  employers: 'employer',
+  workers: 'worker',
+  engagements: 'engagement',
+  projects: 'project',
+  worksites: 'worksite',
+  assignments: 'assignment',
+};
+
+export class D1SiteStore implements SiteStore {
+  constructor(
+    private readonly db: D1Database,
+    private readonly newId: () => string = () => crypto.randomUUID(),
+  ) {}
+
+  private audit(
+    actorId: string,
+    action: string,
+    table: Table,
+    id: string,
+    now: string,
+    onlyIfChanged: boolean,
+  ): D1PreparedStatement {
+    const sql = `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+       SELECT ?, ?, ?, ?, ?, ?, '{}'${onlyIfChanged ? ' WHERE changes() = 1' : ''}`;
+    return this.db.prepare(sql).bind(this.newId(), actorId, action, RESOURCE[table], id, now);
+  }
+
+  private async update(
+    actorId: string,
+    table: Table,
+    id: string,
+    patch: Readonly<Record<string, unknown>>,
+    version: number,
+    now: string,
+  ): Promise<boolean> {
+    const assignments: string[] = [];
+    const values: unknown[] = [];
+    for (const [field, value] of Object.entries(patch)) {
+      const column = COLUMNS[table][field];
+      if (column === undefined || value === undefined) continue;
+      assignments.push(`${column} = ?`);
+      values.push(typeof value === 'boolean' ? (value ? 1 : 0) : value);
+    }
+    assignments.push('version = version + 1', 'updated_at = ?');
+    const [result] = await this.db.batch([
+      this.db
+        .prepare(`UPDATE ${table} SET ${assignments.join(', ')} WHERE id = ? AND version = ?`)
+        .bind(...values, now, id, version),
+      this.audit(actorId, `${RESOURCE[table]}.updated`, table, id, now, true),
+    ]);
+    return (result?.meta.changes ?? 0) === 1;
+  }
+
+  private async insert(
+    actorId: string,
+    table: Table,
+    row: Readonly<Record<string, unknown>>,
+    now: string,
+  ): Promise<void> {
+    const columns = [...Object.keys(row), 'created_at', 'updated_at'];
+    const values = [...Object.values(row), now, now];
+    await this.db.batch([
+      this.db
+        .prepare(
+          `INSERT INTO ${table} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`,
+        )
+        .bind(...values),
+      this.audit(actorId, `${RESOURCE[table]}.created`, table, String(row['id']), now, false),
+    ]);
+  }
+
+  private async one<T>(sql: string, ...values: unknown[]): Promise<T | null> {
+    return this.db
+      .prepare(sql)
+      .bind(...values)
+      .first<T>();
+  }
+
+  private async many<T>(sql: string, ...values: unknown[]): Promise<T[]> {
+    return (
+      await this.db
+        .prepare(sql)
+        .bind(...values)
+        .all<T>()
+    ).results;
+  }
+
+  // Employers
+  async listEmployers(): Promise<Employer[]> {
+    return (
+      await this.many<EmployerRow>(
+        'SELECT * FROM employers ORDER BY own_company DESC, display_name COLLATE NOCASE LIMIT ?',
+        MAX_LIST,
+      )
+    ).map(toEmployer);
+  }
+  async getEmployer(id: string): Promise<Employer | null> {
+    const row = await this.one<EmployerRow>('SELECT * FROM employers WHERE id = ?', id);
+    return row === null ? null : toEmployer(row);
+  }
+  createEmployer(actorId: string, e: Employer, now: string): Promise<void> {
+    return this.insert(
+      actorId,
+      'employers',
+      { id: e.id, display_name: e.displayName, own_company: e.ownCompany ? 1 : 0, state: e.state },
+      now,
+    );
+  }
+  updateEmployer(
+    actorId: string,
+    id: string,
+    patch: EmployerPatch,
+    version: number,
+    now: string,
+  ): Promise<boolean> {
+    return this.update(actorId, 'employers', id, patch, version, now);
+  }
+
+  // Workers
+  async listWorkers(): Promise<Worker[]> {
+    return (
+      await this.many<WorkerRow>(
+        'SELECT * FROM workers ORDER BY active DESC, display_name COLLATE NOCASE LIMIT ?',
+        MAX_LIST,
+      )
+    ).map(toWorker);
+  }
+  async getWorker(id: string): Promise<Worker | null> {
+    const row = await this.one<WorkerRow>('SELECT * FROM workers WHERE id = ?', id);
+    return row === null ? null : toWorker(row);
+  }
+  async findWorkerByUser(userId: string): Promise<Worker | null> {
+    const row = await this.one<WorkerRow>('SELECT * FROM workers WHERE user_id = ?', userId);
+    return row === null ? null : toWorker(row);
+  }
+  async createWorker(actorId: string, w: Worker, e: Engagement, now: string): Promise<void> {
+    await this.db.batch([
+      this.db
+        .prepare(
+          'INSERT INTO workers (id, display_name, user_id, active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
+        )
+        .bind(w.id, w.displayName, w.userId, w.active ? 1 : 0, now, now),
+      this.db
+        .prepare(
+          'INSERT INTO engagements (id, worker_id, employer_id, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        )
+        .bind(e.id, e.workerId, e.employerId, e.startsOn, e.endsOn, now, now),
+      this.audit(actorId, 'worker.created', 'workers', w.id, now, false),
+    ]);
+  }
+  async updateWorker(
+    actorId: string,
+    id: string,
+    patch: WorkerPatch,
+    version: number,
+    now: string,
+  ): Promise<boolean | 'conflict'> {
+    try {
+      return await this.update(actorId, 'workers', id, patch, version, now);
+    } catch (error: unknown) {
+      if (error instanceof Error && /UNIQUE|FOREIGN KEY/.test(error.message)) return 'conflict';
+      throw error;
+    }
+  }
+
+  // Engagements
+  async listEngagements(workerId?: string): Promise<Engagement[]> {
+    const rows =
+      workerId === undefined
+        ? await this.many<EngagementRow>(
+            'SELECT * FROM engagements ORDER BY starts_on LIMIT ?',
+            MAX_LIST * 4,
+          )
+        : await this.many<EngagementRow>(
+            'SELECT * FROM engagements WHERE worker_id = ? ORDER BY starts_on',
+            workerId,
+          );
+    return rows.map(toEngagement);
+  }
+  async getEngagement(id: string): Promise<Engagement | null> {
+    const row = await this.one<EngagementRow>('SELECT * FROM engagements WHERE id = ?', id);
+    return row === null ? null : toEngagement(row);
+  }
+  createEngagement(actorId: string, e: Engagement, now: string): Promise<void> {
+    return this.insert(
+      actorId,
+      'engagements',
+      {
+        id: e.id,
+        worker_id: e.workerId,
+        employer_id: e.employerId,
+        starts_on: e.startsOn,
+        ends_on: e.endsOn,
+      },
+      now,
+    );
+  }
+  endEngagement(
+    actorId: string,
+    id: string,
+    endsOn: LocalDate,
+    version: number,
+    now: string,
+  ): Promise<boolean> {
+    return this.update(actorId, 'engagements', id, { endsOn }, version, now);
+  }
+
+  // Projects
+  async listProjects(): Promise<Project[]> {
+    return (
+      await this.many<ProjectRow>(
+        "SELECT * FROM projects ORDER BY state = 'archived', label COLLATE NOCASE LIMIT ?",
+        MAX_LIST,
+      )
+    ).map(toProject);
+  }
+  async getProject(id: string): Promise<Project | null> {
+    const row = await this.one<ProjectRow>('SELECT * FROM projects WHERE id = ?', id);
+    return row === null ? null : toProject(row);
+  }
+  createProject(actorId: string, p: Project, now: string): Promise<void> {
+    return this.insert(actorId, 'projects', { id: p.id, label: p.label, state: p.state }, now);
+  }
+  updateProject(
+    actorId: string,
+    id: string,
+    patch: ProjectPatch,
+    version: number,
+    now: string,
+  ): Promise<boolean> {
+    return this.update(actorId, 'projects', id, patch, version, now);
+  }
+
+  // Worksites
+  async listWorksites(ids?: readonly string[]): Promise<Worksite[]> {
+    if (ids === undefined) {
+      return (
+        await this.many<WorksiteRow>(
+          "SELECT * FROM worksites ORDER BY state = 'archived', label COLLATE NOCASE LIMIT ?",
+          MAX_LIST,
+        )
+      ).map(toWorksite);
+    }
+    if (ids.length === 0) return [];
+    // Bound parameters only; the id list is capped well below D1's parameter limit.
+    const capped = ids.slice(0, 90);
+    const rows = await this.many<WorksiteRow>(
+      `SELECT * FROM worksites WHERE id IN (${capped.map(() => '?').join(', ')}) ORDER BY label COLLATE NOCASE`,
+      ...capped,
+    );
+    return rows.map(toWorksite);
+  }
+  async getWorksite(id: string): Promise<Worksite | null> {
+    const row = await this.one<WorksiteRow>('SELECT * FROM worksites WHERE id = ?', id);
+    return row === null ? null : toWorksite(row);
+  }
+  createWorksite(actorId: string, w: Worksite, now: string): Promise<void> {
+    return this.insert(
+      actorId,
+      'worksites',
+      {
+        id: w.id,
+        project_id: w.projectId,
+        label: w.label,
+        address: w.address,
+        timezone: w.timezone,
+        latitude: w.latitude,
+        longitude: w.longitude,
+        state: w.state,
+      },
+      now,
+    );
+  }
+  updateWorksite(
+    actorId: string,
+    id: string,
+    patch: WorksitePatch,
+    version: number,
+    now: string,
+  ): Promise<boolean> {
+    return this.update(actorId, 'worksites', id, patch, version, now);
+  }
+
+  // Assignments
+  async listAssignmentsForWorksite(worksiteId: string): Promise<AssignmentView[]> {
+    const rows = await this.many<AssignmentRow & { worker_name: string }>(
+      `SELECT a.*, w.display_name AS worker_name FROM assignments a JOIN workers w ON w.id = a.worker_id
+       WHERE a.worksite_id = ? ORDER BY a.ends_on IS NOT NULL, a.site_role DESC, w.display_name COLLATE NOCASE LIMIT ?`,
+      worksiteId,
+      MAX_LIST,
+    );
+    return rows.map((row) => ({ ...toAssignment(row), workerName: row.worker_name }));
+  }
+  async listAssignmentsForWorker(workerId: string): Promise<Assignment[]> {
+    return (
+      await this.many<AssignmentRow>(
+        'SELECT * FROM assignments WHERE worker_id = ? ORDER BY starts_on LIMIT ?',
+        workerId,
+        MAX_LIST,
+      )
+    ).map(toAssignment);
+  }
+  async getAssignment(id: string): Promise<Assignment | null> {
+    const row = await this.one<AssignmentRow>('SELECT * FROM assignments WHERE id = ?', id);
+    return row === null ? null : toAssignment(row);
+  }
+  createAssignment(actorId: string, a: Assignment, now: string): Promise<void> {
+    return this.insert(
+      actorId,
+      'assignments',
+      {
+        id: a.id,
+        worker_id: a.workerId,
+        worksite_id: a.worksiteId,
+        site_role: a.siteRole,
+        starts_on: a.startsOn,
+        ends_on: a.endsOn,
+      },
+      now,
+    );
+  }
+  endAssignment(
+    actorId: string,
+    id: string,
+    endsOn: LocalDate,
+    version: number,
+    now: string,
+  ): Promise<boolean> {
+    return this.update(actorId, 'assignments', id, { endsOn }, version, now);
+  }
+
+  async worksiteIdsForUser(userId: string, date: LocalDate, role?: SiteRole): Promise<string[]> {
+    const rows = await this.many<{ worksite_id: string }>(
+      `SELECT DISTINCT a.worksite_id FROM assignments a
+       JOIN workers w ON w.id = a.worker_id
+       JOIN engagements e ON e.worker_id = w.id AND e.starts_on <= ?1 AND (e.ends_on IS NULL OR e.ends_on >= ?1)
+       WHERE w.user_id = ?2 AND w.active = 1
+         AND a.starts_on <= ?1 AND (a.ends_on IS NULL OR a.ends_on >= ?1)
+         AND (?3 IS NULL OR a.site_role = ?3)
+       LIMIT 90`,
+      date,
+      userId,
+      role ?? null,
+    );
+    return rows.map((row) => row.worksite_id);
+  }
+}

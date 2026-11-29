@@ -1,5 +1,5 @@
 import type { Routes } from '@angular/router';
-import { adminOnly, signedIn, signedOut } from './session/guards';
+import { adminOnly, signedIn, signedOut, supervisorOrAdmin } from './session/guards';
 
 export const routes: Routes = [
   {
@@ -17,6 +17,21 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         loadComponent: () => import('./pages/today').then((m) => m.Today),
+      },
+      {
+        path: 'sites',
+        canActivate: [supervisorOrAdmin],
+        loadComponent: () => import('./pages/sites').then((m) => m.Sites),
+      },
+      {
+        path: 'sites/:id',
+        canActivate: [supervisorOrAdmin],
+        loadComponent: () => import('./pages/site-detail').then((m) => m.SiteDetail),
+      },
+      {
+        path: 'workers',
+        canActivate: [adminOnly],
+        loadComponent: () => import('./pages/workers').then((m) => m.Workers),
       },
       {
         path: 'people',
