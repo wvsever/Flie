@@ -70,8 +70,9 @@ test.describe('without the service worker', () => {
       '**/api/v1/me/time-events',
       async (route) => {
         await route.fetch();
-        // If the page already gave up on the request, Playwright reports it as handled; either way no answer arrives.
-        await route.abort('connectionreset').catch(() => undefined);
+        // The phone gets no usable answer: a bare 504, as the service worker gives without a network.
+        // (Aborting after fetching left the browser's request hanging on slower CI runners.)
+        await route.fulfill({ status: 504, body: '' });
       },
       { times: 1 },
     );

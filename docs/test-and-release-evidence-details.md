@@ -182,6 +182,8 @@ GitHub Actions CI run 12 for the first T3 slice was cancelled when run 13 replac
 
 The application behaviour checked by both tests is unchanged.
 
+Run 24 at `bda3aa332fe1d640b012a3f3a234c28d21eba6fb` (https://github.com/wvsever/Flie/actions/runs/46319590158) **failed** the same way. **Send now** stayed disabled because the intercepted request itself never finished: aborting it after `route.fetch()` left the browser's request hanging on the runner. The desktop airplane-mode failure followed from it, because the shared database still had Sam working. The test now answers the intercepted request with a bare 504, as the service worker does without a network. The server still records the action, the phone gets no usable answer, and the resend is still recorded only once (24 of 24 local runs with `CI=1`).
+
 **Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code and location accuracy outdoors. Offline work-order actions. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
