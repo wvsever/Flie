@@ -6,11 +6,11 @@
 
 Flie is a free, open-source workforce management platform for small construction and field-service companies, simplifying attendance registration, timesheets, planning and site documentation.
 
-> Project status: planning. The repository contains specifications only. There is no application code yet and every feature is planned. The next engineering ticket is [A1](docs/implementation-plan.md#ticket-a1), the Angular and Worker scaffold.
+> Project status: Phase 0. The Angular PWA and TypeScript Worker scaffold ([A1](docs/implementation-plan.md#ticket-a1)) runs locally with emulated D1 and R2, a health endpoint and unit suites. No product feature is implemented yet. The next engineering tickets are [A2](docs/implementation-plan.md#ticket-a2) (CI) and [A3](docs/implementation-plan.md#ticket-a3) (cost workload). To build and test locally, see [local development](docs/deployment.md#local-development).
 
 ## Documentation index
 
-Start here. Choose a topic for the task at hand. Each governance register opens on a compact ID index. Select an ID to read its matching entry on the details page. All capabilities below are planned. Application code will use strict TypeScript throughout.
+Start here. Choose a topic for the task at hand. Each governance register opens on a compact ID index. Select an ID to read its matching entry on the details page. All capabilities below are planned. Application code uses strict TypeScript throughout.
 
 | Topic | Detail page |
 |---|---|
@@ -30,6 +30,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Test and release evidence | [docs/test-and-release-evidence.md](docs/test-and-release-evidence.md) |
 | Initial platform decision | [docs/adr/0001-initial-platform.md](docs/adr/0001-initial-platform.md) |
 | Single-company installation decision | [docs/adr/0002-single-company-installation.md](docs/adr/0002-single-company-installation.md) |
+| Scaffold toolchain decision | [docs/adr/0003-scaffold-toolchain.md](docs/adr/0003-scaffold-toolchain.md) |
+| API contract | [contracts/openapi.yaml](contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](docs/data-model.md) |
 | Security and privacy | [SECURITY.md](SECURITY.md) |
 | Company deployment with an AI agent | [docs/company-deployment.md](docs/company-deployment.md) |

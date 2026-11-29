@@ -98,7 +98,7 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Owner confirms the right to publish and the licence statement. Replace the file with an optimised asset sized for the README and the app manifest.
 
-**Progress** — 29 November 2026: the file is replaced by a cropped 720 × 289 px, 10 KB palette PNG. Re-encoding removed the embedded C2PA manifest, so this entry is now the record that the logo was generated with an AI image service. Square icons cut from the badge are in `assets/`: `flie-icon-512.png` and `flie-icon-192.png` with transparent corners, and `flie-icon-maskable-512.png` with the mark inside the maskable safe zone. A1 wires them into the app manifest. The right to publish remains open.
+**Progress** — 29 November 2026: the file is replaced by a cropped 720 × 289 px, 10 KB palette PNG. Re-encoding removed the embedded C2PA manifest, so this entry is now the record that the logo was generated with an AI image service. Square icons cut from the badge are `flie-icon-512.png` and `flie-icon-192.png` with transparent corners, and `flie-icon-maskable-512.png` with the mark inside the maskable safe zone. A1 moved them to `frontend/public/icons/` and wired them into the app manifest. The right to publish remains open.
 
 ## Q-aa539a33-b63a-44f1-b236-c10c0d8795dd
 

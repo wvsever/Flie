@@ -1,0 +1,107 @@
+openapi: 3.1.0
+info:
+  title: Flie API
+  version: 0.0.0
+  summary: Same-origin JSON API served by the Flie Worker.
+  description: >-
+    All paths live under /api/v1. Bodies use camelCase JSON and UTC ISO 8601
+    timestamps. Errors use RFC 9457 problem details. Every response carries an
+    x-request-id header and Cache-Control: no-store. Any path under /api that
+    is not listed here returns a 404 problem, never the web application shell.
+  license:
+    name: Apache-2.0
+    identifier: Apache-2.0
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Report whether the API and its database are usable.
+      description: Anonymous. Reveals no configuration, version detail or error text.
+      security: []
+      responses:
+        '200':
+          description: The API and database are available.
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: ok
+                checks:
+                  database: ok
+                apiVersion: v1
+        '503':
+          description: A dependency is unavailable, for example an unmigrated database.
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: unavailable
+                checks:
+                  database: unavailable
+                apiVersion: v1
+        '405':
+          $ref: '#/components/responses/Problem'
+components:
+  headers:
+    RequestId:
+      description: Server-generated identifier for correlating logs. Contains no personal data.
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    ComponentStatus:
+      type: string
+      enum: [ok, unavailable]
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status, checks, apiVersion]
+      properties:
+        status:
+          $ref: '#/components/schemas/ComponentStatus'
+        checks:
+          type: object
+          additionalProperties: false
+          required: [database]
+          properties:
+            database:
+              $ref: '#/components/schemas/ComponentStatus'
+        apiVersion:
+          type: string
+          const: v1
+    Problem:
+      type: object
+      required: [type, title, status, requestId]
+      properties:
+        type:
+          type: string
+          example: about:blank
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        requestId:
+          type: string
+          format: uuid
+  responses:
+    Problem:
+      description: RFC 9457 problem details. 404 for unknown API paths, 405 for a wrong method.
+      headers:
+        x-request-id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'

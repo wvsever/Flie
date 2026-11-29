@@ -1,0 +1,39 @@
+{
+  "name": "flie",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Open-source workforce management for small field-service and construction companies.",
+  "license": "Apache-2.0",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": ">=22.22.3 <23 || >=24.15.0"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build -w frontend && npm run build -w backend",
+    "test": "npm run test -w backend && npm run test -w frontend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend && tsc -p scripts/tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run smoke",
+    "db:migrate:local": "npm run db:migrate:local -w backend",
+    "db:seed:local": "npm run db:seed:local -w backend",
+    "dev": "npm run build -w frontend && npm run db:migrate:local && npm run dev -w backend",
+    "dev:web": "npm start -w frontend",
+    "smoke": "node scripts/smoke-local.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.7",
+    "angular-eslint": "22.8.0",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

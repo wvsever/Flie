@@ -1,6 +1,6 @@
 # Architecture
 
-Status: proposed baseline (2026-11-29). Implementation decisions must be validated through Phase 0.
+Status: proposed baseline (2026-11-29). Implementation decisions must be validated through Phase 0. The A1 scaffold implements the layout below; toolchain choices are in [ADR 0003](docs/adr/0003-scaffold-toolchain.md).
 
 ## Topology
 
@@ -18,7 +18,7 @@ flowchart TD
 
 Prefer one Worker deployment with static assets and same-origin `/api/v1/*` routes. Keep the domain module independent of Cloudflare bindings. Make cloud bindings explicit. Local development uses Wrangler/Miniflare and local D1/R2 emulation; remote bindings disabled by default. Do not assume full server portability until a second adapter exists.
 
-## Proposed monorepo
+## Monorepo
 
 ```text
 frontend/                  Angular PWA, employee and admin views
@@ -27,10 +27,13 @@ backend/
   src/application/      Use cases and repository ports
   src/worker/           HTTP routes, Cloudflare adapters
   src/integrations/     Country-specific integration adapters
+  test/                 Backend unit and local D1/R2 integration tests
 database/migrations/       Ordered SQLite migrations
+database/seed/             Synthetic demonstration data
 infrastructure/            Wrangler templates and deployment docs
 contracts/                 OpenAPI and shared API examples
-tests/e2e/                 Playwright
+scripts/                   TypeScript tooling (local smoke test)
+tests/e2e/                 Playwright (planned)
 assets/                    Brand assets
 docs/                      Specs and ADRs
 .github/workflows/         CI; explicit deployment approvals
