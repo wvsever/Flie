@@ -8,7 +8,7 @@ Employee: opens app, sees today's assigned site, starts or stops internal work, 
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
 | F01 | Organisation and members | Invitations and membership revocation; role changes enforced server-side; no data leaks across tenants |
-| F02 | Worksites and QR | Active site, address, assignments; QR contains opaque non-secret site reference; authenticated scan checks access; QR is not proof of presence |
+| F02 | Worksite selection | One assigned site today: show name, address and **Start work**. Multiple: choose an assigned site before starting. None: show an empty state and how to request an assignment. Optional QR contains an opaque site reference, requires an authorised assignment and explicit start, and provides no proof of presence |
 | F03 | Internal time events | Start/stop/break; prevent inconsistent overlapping sessions or require audited correction; handle overnight and DST |
 | F04 | Timesheets | Daily and weekly totals derived from events; draft/submitted/approved/reopened; explicit corrections and approval trail |
 | F05 | Offline | Local queue with visible pending state; reconnect and foreground retry; idempotent replay and conflicts shown to user |

@@ -16,7 +16,7 @@ Make everyday work administration effortless for field workers and small busines
 
 - Employee and subcontractor management, projects and worksites
 - Internal clock-in/out, timesheets and manager approval
-- Worksite QR codes and daily planning
+- Daily planning and one-tap start at the assigned site, with optional site QR scanning
 - Work orders, materials and customer sign-off
 - Compressed site photos and private document storage
 - Optional Belgian Checkinatwork (CIAW) and Check In and Out at Work (CIaO) adapters
