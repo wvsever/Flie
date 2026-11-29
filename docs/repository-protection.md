@@ -2,7 +2,7 @@
 
 [Back to the documentation index](../README.md)
 
-Collaborators cannot push to or merge into `main`. They open a pull request from their own branch. It merges only after the repository owner approves it and CI passes. This is control [SEC-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23](security-details.md#sec-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23).
+Collaborators cannot push to or merge into `main`. They open a pull request from their own branch. It merges only after the repository owner approves it and CI passes. The owner can still push to `main` directly. This is control [SEC-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23](security-details.md#sec-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23).
 
 The rules live in the repository as files. GitHub only enforces them after the owner imports them in the repository settings. Committing the files does not turn them on.
 
@@ -14,14 +14,14 @@ The rules live in the repository as files. GitHub only enforces them after the o
 
 ## Rules on main
 
-- No direct pushes. Every change goes through a pull request, the owner's included.
+- No direct pushes for collaborators. Their changes go through a pull request.
 - One approving review, and it must come from a code owner. Another collaborator's approval does not count.
 - Pushing new commits dismisses earlier approvals. The last push must be approved by someone other than the person who pushed it.
 - All review conversations are resolved.
 - The CI job `Lint, test, build, smoke and browser tests` passes on a branch that is up to date with `main`.
 - No force pushes and no deletion of `main`.
 
-Repository administrators may bypass the rules only when merging a pull request, never with a direct push. This lets the owner merge their own pull requests, which GitHub does not let them approve. Collaborators on a personal repository have write access and cannot bypass.
+Repository administrators bypass the rules: they can push to `main` directly and merge their own pull requests, which GitHub does not let them approve. Their pushes still run CI, but a failure does not block them, so the owner should run `npm run check` before pushing. Collaborators on a personal repository have write access and cannot bypass. Give the Admin role to nobody you would not trust to push unreviewed code.
 
 ## Turning the rules on
 
