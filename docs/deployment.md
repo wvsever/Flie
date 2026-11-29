@@ -6,10 +6,10 @@ Construction companies can use the [AI-assisted deployment plan](company-deploym
 
 Everything below runs locally against emulated D1 and R2. It needs no Cloudflare account, credentials or network access after installation. Toolchain choices are recorded in [ADR 0003](adr/0003-scaffold-toolchain.md).
 
-**Prerequisites:** Node.js 22.23.5 (see `.nvmrc`; 22.22.3+ or 24.15+ work) and npm 11. npm 10 fails to resolve the dependency tree, so use `npx npm@11.21.3` where your system npm is older.
+**Prerequisites:** Node.js 22.23.5 (see `.nvmrc`; 22.22.3+ or 24.15+ work). `npm ci` works with npm 10.9 or 11. Adding or upgrading dependencies needs npm 11 (`npx npm@11.21.3 install <package>`), because npm 10 crashes while resolving this tree.
 
 ```sh
-npx npm@11.21.3 ci              # install exactly the locked dependency tree
+npm ci                          # install exactly the locked dependency tree
 npm run check                   # format, lint, type checks, both unit suites, both builds, smoke test
 ```
 
