@@ -110,6 +110,8 @@ GitHub Actions CI run 6 on `main` at merge commit `36a7303cfcd1b0ad4a355a68341dc
 | Outbox unit tests | Stored before sending; stops on network failure and resends the identical body; a refused action becomes rejected while later ones continue; an expired session keeps actions; actions survive a restart and other accounts' actions stay hidden |
 | Regressions found while testing | Same-millisecond actions re-ordered after a failure; a success hiding an earlier rejection; a brief fallback to the stale state after confirmation. All fixed, with tests |
 
+**CI on GitHub for T1 and T2** — Push runs on `main`, all **success**: run 9 at `2d29ba35bced3fde00684e81b3fe6ad9afe1adff` (T1 core, https://github.com/wvsever/Flie/actions/runs/46306822347), run 10 at `ae5df36f7552730dd95d025cf25f3d6397045c2c` (T2, https://github.com/wvsever/Flie/actions/runs/46308062799) and run 11 at `6ece90b46cd1a45a967d521fadc3423669f9aaa2` (open questions, https://github.com/wvsever/Flie/actions/runs/46308339042).
+
 **Results: T3 first slice, 29 November 2026** — Commit `daec634c60885a95fc4c8b03457892572f77e363`. `npm run check`: pass, with 280 backend tests (35 of them for T3), 57 Angular tests, 44 Playwright tests and 14 of 14 smoke checks.
 
 | Check | Actual result |
