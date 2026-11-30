@@ -340,13 +340,15 @@ export const EVIDENCE_STATUSES: readonly EvidenceStatus[] = [
 /** A receipt or case number as a person copies it: 1 to 64 printable characters, one line. */
 const REFERENCE = /^[\p{L}\p{N}][\p{L}\p{N} ./:#_-]{0,63}$/u;
 
-/** The trimmed reference, null when none was given, or 'invalid'. */
-export function readReference(raw: unknown): string | null | 'invalid' {
-  if (raw === undefined || raw === null) return null;
-  if (typeof raw !== 'string') return 'invalid';
+/** The trimmed reference, null when none was given; not valid when it breaks the pattern. */
+export function readReference(
+  raw: unknown,
+): { readonly valid: true; readonly reference: string | null } | { readonly valid: false } {
+  if (raw === undefined || raw === null) return { valid: true, reference: null };
+  if (typeof raw !== 'string') return { valid: false };
   const trimmed = raw.trim();
-  if (trimmed === '') return null;
-  return REFERENCE.test(trimmed) ? trimmed : 'invalid';
+  if (trimmed === '') return { valid: true, reference: null };
+  return REFERENCE.test(trimmed) ? { valid: true, reference: trimmed } : { valid: false };
 }
 
 /** The facts a kept evaluation read; compared with today's to tell whether it is stale. */

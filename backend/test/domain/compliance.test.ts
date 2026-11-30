@@ -298,14 +298,14 @@ describe('kept evaluations', () => {
   });
 
   it('accept a one-line reference only', () => {
-    expect(readReference(undefined)).toBeNull();
-    expect(readReference('  ')).toBeNull();
-    expect(readReference(' CIAW-2026/0042 ')).toBe('CIAW-2026/0042');
-    expect(readReference('a'.repeat(64))).toBe('a'.repeat(64));
-    expect(readReference('a'.repeat(65))).toBe('invalid');
-    expect(readReference('line\nbreak')).toBe('invalid');
-    expect(readReference('<script>')).toBe('invalid');
-    expect(readReference(42)).toBe('invalid');
+    expect(readReference(undefined)).toEqual({ valid: true, reference: null });
+    expect(readReference('  ')).toEqual({ valid: true, reference: null });
+    expect(readReference(' CIAW-2026/0042 ')).toEqual({ valid: true, reference: 'CIAW-2026/0042' });
+    expect(readReference('a'.repeat(64))).toEqual({ valid: true, reference: 'a'.repeat(64) });
+    expect(readReference('a'.repeat(65))).toEqual({ valid: false });
+    expect(readReference('line\nbreak')).toEqual({ valid: false });
+    expect(readReference('<script>')).toEqual({ valid: false });
+    expect(readReference(42)).toEqual({ valid: false });
   });
 
   it('are stale when the facts, the rule version or the result for that day changed', () => {

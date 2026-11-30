@@ -234,7 +234,8 @@ describe('kept evaluations', () => {
     expect(await json(reused)).toMatchObject({ reason: 'mutation-reused' });
     const listed = await keptOn();
     expect(listed).toHaveLength(1);
-    expect(listed[0]).toMatchObject({ recordedByName: expect.any(String), stale: false });
+    expect(listed[0]).toMatchObject({ stale: false });
+    expect(typeof listed[0]?.recordedByName).toBe('string');
   });
 
   it('stay as kept when the facts change, and are then shown as stale', async () => {
@@ -297,10 +298,9 @@ describe('kept evaluations', () => {
     expect(
       (await setStatus(kept.id, { version: 3, status: 'refused', reference: 'x\ny' })).status,
     ).toBe(422);
-    expect((await keptOn())[0]).toMatchObject({
-      status: 'confirmed',
-      statusByName: expect.any(String),
-    });
+    const confirmed = (await keptOn())[0];
+    expect(confirmed?.status).toBe('confirmed');
+    expect(typeof confirmed?.statusByName).toBe('string');
 
     // An unknown obligation cannot be confirmed.
     const unknown = await json<KeptResult>(

@@ -330,9 +330,9 @@ export async function recordEvidenceStatus(
     return fail({ kind: 'invalid', field: 'version', reason: 'required' });
   if (status !== 'confirmed' && status !== 'remarks' && status !== 'refused')
     return fail({ kind: 'invalid', field: 'status', reason: 'unknown-status' });
-  const reference = readReference(body['reference']);
-  if (reference === 'invalid')
-    return fail({ kind: 'invalid', field: 'reference', reason: 'format' });
+  const read = readReference(body['reference']);
+  if (!read.valid) return fail({ kind: 'invalid', field: 'reference', reason: 'format' });
+  const reference = read.reference;
 
   const kept = await deps.evidence.get(id);
   if (kept === null) return fail({ kind: 'not-found' });
