@@ -18,6 +18,7 @@ export class ApiError extends Error {
   /** The message to show for this failure. */
   messageKey(): MessageKey {
     if (this.status === 0) return 'error.offline';
+    if (this.status === 429) return 'error.rate-limited';
     if (
       this.reason === 'last-admin' ||
       this.reason === 'self-deactivation' ||

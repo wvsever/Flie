@@ -40,7 +40,9 @@ Human approval of authentication, threat model, access-control testing, backup r
 
 - the privacy export and the [personal data inventory](privacy-inventory.md);
 - retention of sessions, invitations and time records ([ADR 0012](adr/0012-record-retention.md));
-- erasure of one person by a neutral label, refused while obligations remain ([ADR 0013](adr/0013-erasure.md)).
+- erasure of one person by a neutral label, refused while obligations remain ([ADR 0013](adr/0013-erasure.md));
+- retention of plans, accepted work orders and audit events, each unset by default;
+- rate limits: sign-in steps per client address and changes per member, refused with 429 before anything changes ([ADR 0015](adr/0015-rate-limits.md)).
 
 Human review of the privacy documents is still needed.
 

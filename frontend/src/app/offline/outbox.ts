@@ -142,7 +142,13 @@ export class Outbox {
         this.confirmed.update((done) => [...done, action]);
         if (outcome === 'idle') outcome = 'synced';
       } catch (error: unknown) {
-        if (!(error instanceof ApiError) || error.status === 0 || error.status >= 500) {
+        // Unreachable, a server error or too many requests at once: keep it and try again later.
+        if (
+          !(error instanceof ApiError) ||
+          error.status === 0 ||
+          error.status === 429 ||
+          error.status >= 500
+        ) {
           await this.save({ ...action, attempts: action.attempts + 1 });
           outcome = 'offline';
           break;

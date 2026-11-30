@@ -66,6 +66,15 @@ describe('PhotoQueue', () => {
     expect(states[second.id]).toEqual(['failed', 'not-in-progress']);
   });
 
+  it('keeps a photo waiting when the server says there were too many requests', async () => {
+    const { queue } = setUp();
+    const item = await queue.add('o1', photo());
+    if (item === 'full') throw new Error('full');
+    answers = [{ status: 429, body: { status: 429, reason: 'rate-limited' } }];
+    expect(await queue.upload(item.id)).toBe(false);
+    expect(queue.mine().map((entry) => entry.state)).toEqual(['waiting']);
+  });
+
   it('refuses more photos than the device should hold', async () => {
     const { queue } = setUp();
     for (let index = 0; index < PHOTO_QUEUE_MAX; index += 1) await queue.add('o1', photo());

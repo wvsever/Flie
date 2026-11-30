@@ -39,6 +39,20 @@
         },
       ],
       "r2_buckets": [{ "binding": "FILES", "bucket_name": "<staging-private-bucket>" }],
+      // Rate limits (ADR 0015), counted per Cloudflare location. Keep them in line with LIMITS in
+      // backend/src/worker/rate-limit.ts. A namespace ID is any number unique in the account.
+      "ratelimits": [
+        {
+          "name": "AUTH_RATE_LIMIT",
+          "namespace_id": "1101",
+          "simple": { "limit": 600, "period": 60 },
+        },
+        {
+          "name": "MUTATION_RATE_LIMIT",
+          "namespace_id": "1102",
+          "simple": { "limit": 300, "period": 60 },
+        },
+      ],
     },
     "production": {
       "name": "flie-production",
@@ -56,6 +70,20 @@
         },
       ],
       "r2_buckets": [{ "binding": "FILES", "bucket_name": "<production-private-bucket>" }],
+      // Rate limits (ADR 0015), counted per Cloudflare location. Keep them in line with LIMITS in
+      // backend/src/worker/rate-limit.ts. A namespace ID is any number unique in the account.
+      "ratelimits": [
+        {
+          "name": "AUTH_RATE_LIMIT",
+          "namespace_id": "1201",
+          "simple": { "limit": 600, "period": 60 },
+        },
+        {
+          "name": "MUTATION_RATE_LIMIT",
+          "namespace_id": "1202",
+          "simple": { "limit": 300, "period": 60 },
+        },
+      ],
     },
   },
 }

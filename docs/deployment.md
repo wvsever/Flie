@@ -84,7 +84,7 @@ npm run bootstrap:admin -- --name "<their name>" --url https://<your-host> --rem
 - **Locally:** use `--local` with a `localhost` URL.
 
 ## Cloudflare target
-Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings and staging and production environments. Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.
+Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings, the two rate-limit bindings `AUTH_RATE_LIMIT` and `MUTATION_RATE_LIMIT`, and staging and production environments. Without the rate-limit bindings, each Worker instance counts in its own memory, which is only a backstop ([ADR 0015](adr/0015-rate-limits.md)). Check the current Cloudflare terms for the rate-limiting binding on your plan before production. Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.
 
 ## CI/CD
 

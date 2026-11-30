@@ -12,7 +12,18 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, resetDatabase, signIn, workerEnv } from '../support/api';
+import { MemoryRateLimiter, type LimitKind } from '../../src/worker/rate-limit';
 import { meteredD1, newMeter, type Meter } from './metered-d1';
+
+/**
+ * The production limits, counted as one Worker instance would, all requests falling in the same
+ * few minutes: the burst and the backlog must pass them with no refusal.
+ */
+const limiter = new MemoryRateLimiter();
+const binding = (kind: LimitKind): RateLimit => ({
+  limit: async ({ key }) => ({ success: await limiter.allow(kind, key) }),
+});
+const LIMITED = { AUTH_RATE_LIMIT: binding('auth'), MUTATION_RATE_LIMIT: binding('mutation') };
 
 const CREW = 100;
 const HISTORY_WEEKS = 13;
@@ -47,7 +58,10 @@ async function metered(
   options: { method?: string; body?: unknown; cookie: string },
 ): Promise<Response> {
   const meter: Meter = newMeter();
-  const response = await call(path, { ...options, env: { DB: meteredD1(env.DB, meter) } });
+  const response = await call(path, {
+    ...options,
+    env: { DB: meteredD1(env.DB, meter), ...LIMITED },
+  });
   const tally = scenarios.get(scenario) ?? {
     requests: 0,
     rowsRead: 0,

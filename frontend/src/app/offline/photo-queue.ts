@@ -130,8 +130,9 @@ export class PhotoQueue {
       }
       const body = (result.body ?? {}) as { reason?: unknown };
       const reason = typeof body.reason === 'string' ? body.reason : null;
-      // A refusal (4xx) needs the worker's attention; no answer or a server error just waits for a retry.
-      const refused = result.status >= 400 && result.status < 500;
+      // A refusal (4xx) needs the worker's attention; no answer, a server error or too many
+      // requests at once (429) just waits for a retry.
+      const refused = result.status >= 400 && result.status < 500 && result.status !== 429;
       await this.save({ ...item, state: refused ? 'failed' : 'waiting', reason });
       return false;
     } finally {

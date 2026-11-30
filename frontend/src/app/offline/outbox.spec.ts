@@ -68,6 +68,22 @@ describe('Outbox', () => {
     expect(outbox.confirmed().map((action) => action.id)).toEqual(['a1', 'a2']);
   });
 
+  it('keeps an action waiting, not refused, when the server says there were too many requests', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'stop' });
+    const run = outbox.sync();
+    await flushMicrotasks();
+    http
+      .expectOne('/api/v1/me/time-events')
+      .flush(
+        { status: 429, reason: 'rate-limited' },
+        { status: 429, statusText: 'Too Many Requests', headers: { 'retry-after': '60' } },
+      );
+    expect(await run).toBe('offline');
+    expect(outbox.pending().map((action) => action.id)).toEqual(['a1']);
+    expect(outbox.rejected()).toEqual([]);
+  });
+
   it('keeps everything and stops when the network fails, then resends the identical body', async () => {
     const outbox = setup();
     await outbox.add('/me/time-events', {
