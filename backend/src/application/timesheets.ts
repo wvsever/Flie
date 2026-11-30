@@ -1,6 +1,11 @@
 import { isActiveOn, overlaps, startOfLocalDay, type LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
-import { sessions as toSessions } from '../domain/time';
+import {
+  effectiveEvents,
+  sessions as toSessions,
+  type Adjustment,
+  type TimeEvent,
+} from '../domain/time';
 import {
   addDays,
   checkApproval,
@@ -13,8 +18,8 @@ import {
 } from '../domain/timesheets';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
-import type { TimesheetRecord, TimesheetStore } from './time-ports';
-import { effectiveTimeline, type TimeDeps } from './time';
+import type { SiteLink, TimesheetRecord, TimesheetStore } from './time-ports';
+import type { TimeDeps } from './time';
 
 export interface TimesheetDeps extends TimeDeps {
   readonly timesheets: TimesheetStore;
@@ -63,29 +68,43 @@ interface WorkerWeek {
   readonly complete: boolean;
 }
 
-async function workerWeek(
-  deps: TimesheetDeps,
-  workerId: string,
-  monday: LocalDate,
-  scope: Scope,
-): Promise<WorkerWeek> {
+interface WeekWindow {
+  readonly monday: LocalDate;
+  readonly timeZone: string;
+  readonly from: string;
+  readonly to: string;
+  /** A day of margin either side so sessions crossing the week boundary are complete. */
+  readonly readFrom: string;
+  readonly readTo: string;
+}
+
+async function weekWindow(deps: TimesheetDeps, monday: LocalDate): Promise<WeekWindow> {
   const timeZone = await deps.companyTimeZone();
   const from = startOfLocalDay(monday, timeZone);
   const to = startOfLocalDay(addDays(monday, 7), timeZone);
-  // A day of margin either side so sessions crossing the week boundary are complete.
-  const timeline = await effectiveTimeline(
-    deps,
-    workerId,
-    new Date(Date.parse(from) - 86_400_000).toISOString(),
-    new Date(Date.parse(to) + 86_400_000).toISOString(),
-  );
-  const events = timeline.events;
-  const links = await deps.time.siteLinksFor(
-    events.filter((event) => event.type === 'start').map((event) => event.id),
-  );
+  return {
+    monday,
+    timeZone,
+    from,
+    to,
+    readFrom: new Date(Date.parse(from) - 86_400_000).toISOString(),
+    readTo: new Date(Date.parse(to) + 86_400_000).toISOString(),
+  };
+}
+
+/** One worker's week from their recorded events, adjustments and site links. */
+function weekOf(
+  deps: TimesheetDeps,
+  recorded: readonly TimeEvent[],
+  adjustments: readonly Adjustment[],
+  links: readonly SiteLink[],
+  window: WeekWindow,
+  scope: Scope,
+): WorkerWeek {
+  const events = effectiveEvents(recorded, adjustments);
   const linkFor = new Map(links.map((link) => [link.eventId, link.worksiteId]));
   const all = toSessions(events, deps.clock.now())
-    .filter((session) => session.startedAt >= from && session.startedAt < to)
+    .filter((session) => session.startedAt >= window.from && session.startedAt < window.to)
     .map((session) => ({
       ...session,
       worksiteId: session.worksiteId ?? linkFor.get(session.startEventId) ?? null,
@@ -93,11 +112,77 @@ async function workerWeek(
   const visible = scope.all
     ? all
     : all.filter((session) => session.worksiteId !== null && scope.siteIds.has(session.worksiteId));
+  const lastSequence = recorded.reduce((max, event) => Math.max(max, event.sequence), 0);
   return {
-    summary: summarizeWeek(visible, monday, timeZone),
-    revision: revisionOf(timeline.lastSequence, links.length, timeline.adjustmentCount),
+    summary: summarizeWeek(visible, window.monday, window.timeZone),
+    revision: revisionOf(lastSequence, links.length, adjustments.length),
     complete: visible.length === all.length,
   };
+}
+
+const startIds = (recorded: readonly TimeEvent[], adjustments: readonly Adjustment[]): string[] =>
+  effectiveEvents(recorded, adjustments)
+    .filter((event) => event.type === 'start')
+    .map((event) => event.id);
+
+async function workerWeek(
+  deps: TimesheetDeps,
+  workerId: string,
+  monday: LocalDate,
+  scope: Scope,
+): Promise<WorkerWeek> {
+  const window = await weekWindow(deps, monday);
+  const [recorded, adjustments] = await Promise.all([
+    deps.time.eventsBetween(workerId, window.readFrom, window.readTo),
+    deps.time.adjustmentsBetween(workerId, window.readFrom, window.readTo),
+  ]);
+  const links = await deps.time.siteLinksFor(startIds(recorded, adjustments));
+  return weekOf(deps, recorded, adjustments, links, window, scope);
+}
+
+/** Every listed worker's week from three D1 calls, however large the crew. */
+async function crewWeeks(
+  deps: TimesheetDeps,
+  workerIds: readonly string[],
+  monday: LocalDate,
+  scope: Scope,
+): Promise<Map<string, WorkerWeek>> {
+  const window = await weekWindow(deps, monday);
+  const [allEvents, allAdjustments] = await Promise.all([
+    deps.time.eventsBetweenForAll(window.readFrom, window.readTo),
+    deps.time.adjustmentsBetweenForAll(window.readFrom, window.readTo),
+  ]);
+  const group = <T extends { readonly workerId: string }>(
+    items: readonly T[],
+  ): Map<string, T[]> => {
+    const byWorker = new Map<string, T[]>();
+    for (const item of items) {
+      const list = byWorker.get(item.workerId);
+      if (list === undefined) byWorker.set(item.workerId, [item]);
+      else list.push(item);
+    }
+    return byWorker;
+  };
+  const events = group(allEvents);
+  const adjustments = group(allAdjustments);
+  const starts = new Map(
+    workerIds.map((id) => [id, startIds(events.get(id) ?? [], adjustments.get(id) ?? [])]),
+  );
+  const links = new Map(
+    (await deps.time.siteLinksFor([...starts.values()].flat())).map((link) => [link.eventId, link]),
+  );
+  const weeks = new Map<string, WorkerWeek>();
+  for (const id of workerIds) {
+    const own = (starts.get(id) ?? []).flatMap((eventId) => {
+      const link = links.get(eventId);
+      return link === undefined ? [] : [link];
+    });
+    weeks.set(
+      id,
+      weekOf(deps, events.get(id) ?? [], adjustments.get(id) ?? [], own, window, scope),
+    );
+  }
+  return weeks;
 }
 
 /** Everyone whose time the actor may review for the week. */
@@ -130,9 +215,16 @@ export async function listTimesheets(
     candidates = candidates.filter((worker) => crew.has(worker.id));
   }
 
+  const weeks = await crewWeeks(
+    deps,
+    candidates.map((worker) => worker.id),
+    week,
+    scope.value,
+  );
   const rows: TimesheetRow[] = [];
   for (const worker of candidates) {
-    const week_ = await workerWeek(deps, worker.id, week, scope.value);
+    const week_ = weeks.get(worker.id);
+    if (week_ === undefined) continue;
     const record = records.find((candidate) => candidate.workerId === worker.id);
     const engagement =
       engagements.find((e) => e.workerId === worker.id && isActiveOn(e, week)) ??

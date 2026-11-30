@@ -127,6 +127,39 @@ export class D1TimeStore implements TimeStore {
     return rows.results.map(toEvent).reverse();
   }
 
+  async eventsBetweenForAll(fromIso: string, toIso: string): Promise<TimeEvent[]> {
+    const rows = await this.db
+      .prepare(
+        'SELECT * FROM time_events WHERE occurred_at >= ? AND occurred_at < ? ORDER BY worker_id, sequence',
+      )
+      .bind(fromIso, toIso)
+      .all<EventRow>();
+    return rows.results.map(toEvent);
+  }
+
+  async startsWithoutSiteBetweenForAll(fromIso: string, toIso: string): Promise<TimeEvent[]> {
+    const rows = await this.db
+      .prepare(
+        "SELECT * FROM time_events WHERE event_type = 'start' AND worksite_id IS NULL AND occurred_at >= ? AND occurred_at < ? ORDER BY worker_id, sequence",
+      )
+      .bind(fromIso, toIso)
+      .all<EventRow>();
+    return rows.results.map(toEvent);
+  }
+
+  async latestEventsForAll(): Promise<TimeEvent[]> {
+    // Two indexed lookups per worker inside one statement, instead of two D1 calls per worker.
+    const rows = await this.db
+      .prepare(
+        `SELECT e.* FROM workers w JOIN time_events e ON e.id IN (
+           (SELECT id FROM time_events WHERE worker_id = w.id ORDER BY sequence DESC LIMIT 1),
+           (SELECT id FROM time_events WHERE worker_id = w.id AND event_type = 'start' ORDER BY sequence DESC LIMIT 1)
+         ) ORDER BY e.worker_id, e.sequence`,
+      )
+      .all<EventRow>();
+    return rows.results.map(toEvent);
+  }
+
   async appendEvent(e: TimeEvent): Promise<AppendResult> {
     try {
       await this.db.batch([
@@ -170,6 +203,16 @@ export class D1TimeStore implements TimeStore {
         'SELECT * FROM time_adjustments WHERE worker_id = ? AND occurred_at >= ? AND occurred_at < ? ORDER BY occurred_at LIMIT ?',
       )
       .bind(workerId, fromIso, toIso, MAX_EVENTS)
+      .all<AdjustmentRow>();
+    return rows.results.map(toAdjustment);
+  }
+
+  async adjustmentsBetweenForAll(fromIso: string, toIso: string): Promise<Adjustment[]> {
+    const rows = await this.db
+      .prepare(
+        'SELECT * FROM time_adjustments WHERE occurred_at >= ? AND occurred_at < ? ORDER BY worker_id, occurred_at',
+      )
+      .bind(fromIso, toIso)
       .all<AdjustmentRow>();
     return rows.results.map(toAdjustment);
   }
@@ -235,14 +278,23 @@ export class D1TimeStore implements TimeStore {
 
   async siteLinksFor(eventIds: readonly string[]): Promise<SiteLink[]> {
     if (eventIds.length === 0) return [];
-    const ids = eventIds.slice(0, 90);
-    const rows = await this.db
-      .prepare(
-        `SELECT * FROM time_corrections WHERE kind = 'link-site' AND event_id IN (${ids.map(() => '?').join(', ')})`,
-      )
-      .bind(...ids)
-      .all<LinkRow>();
-    return rows.results.map(toLink);
+    // D1 binds at most 100 parameters per statement: chunk the ids, and send the chunks as one batch.
+    const statements: D1PreparedStatement[] = [];
+    for (let offset = 0; offset < eventIds.length; offset += 90) {
+      const ids = eventIds.slice(offset, offset + 90);
+      statements.push(
+        this.db
+          .prepare(
+            `SELECT * FROM time_corrections WHERE kind = 'link-site' AND event_id IN (${ids.map(() => '?').join(', ')})`,
+          )
+          .bind(...ids),
+      );
+    }
+    const results =
+      statements.length === 1
+        ? [await (statements[0] as D1PreparedStatement).all<LinkRow>()]
+        : await this.db.batch<LinkRow>(statements);
+    return results.flatMap((result) => result.results.map(toLink));
   }
 
   async addSiteLink(link: SiteLink): Promise<'added' | 'duplicate-id' | 'already-linked'> {

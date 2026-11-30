@@ -20,13 +20,25 @@ export interface TimeStore {
   eventsSince(workerId: string, sinceIso: string): Promise<TimeEvent[]>;
   /** Events in [fromIso, toIso), in timeline order. */
   eventsBetween(workerId: string, fromIso: string, toIso: string): Promise<TimeEvent[]>;
+  /**
+   * Every worker's events in [fromIso, toIso), ordered by worker and sequence, in one query.
+   * For the weekly review and the dashboard, so their D1 calls do not grow with the crew.
+   */
+  eventsBetweenForAll(fromIso: string, toIso: string): Promise<TimeEvent[]>;
+  /** Every worker's starts in [fromIso, toIso) recorded without a site (some may be linked since). */
+  startsWithoutSiteBetweenForAll(fromIso: string, toIso: string): Promise<TimeEvent[]>;
+  /** Each worker's last event and last start (one event when they are the same), in one query. */
+  latestEventsForAll(): Promise<TimeEvent[]>;
   /** Inserts the event and its audit row atomically. */
   appendEvent(event: TimeEvent): Promise<AppendResult>;
   adjustmentsBetween(workerId: string, fromIso: string, toIso: string): Promise<Adjustment[]>;
+  /** Every worker's adjustments in [fromIso, toIso), in one query. */
+  adjustmentsBetweenForAll(fromIso: string, toIso: string): Promise<Adjustment[]>;
   getAdjustment(id: string): Promise<Adjustment | null>;
   /** Inserts the adjustment and its audit row; reports a reused id or an event voided before. */
   addAdjustment(adjustment: Adjustment): Promise<'added' | 'duplicate-id' | 'already-voided'>;
   getSiteLink(id: string): Promise<SiteLink | null>;
+  /** Links for any number of events, in a single D1 call. */
   siteLinksFor(eventIds: readonly string[]): Promise<SiteLink[]>;
   /** Returns false when the event already has a linked site. */
   addSiteLink(link: SiteLink): Promise<'added' | 'duplicate-id' | 'already-linked'>;

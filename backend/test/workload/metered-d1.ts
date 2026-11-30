@@ -4,7 +4,10 @@
  * production code carries no metering.
  */
 export interface Meter {
+  /** Statements run, each statement of a batch counted. */
   queries: number;
+  /** Calls to D1: one per statement run on its own, one per batch. */
+  calls: number;
   rowsRead: number;
   rowsWritten: number;
   /** Database size in bytes after the last query, when D1 reports it. */
@@ -12,7 +15,7 @@ export interface Meter {
 }
 
 export function newMeter(): Meter {
-  return { queries: 0, rowsRead: 0, rowsWritten: 0, sizeAfter: null };
+  return { queries: 0, calls: 0, rowsRead: 0, rowsWritten: 0, sizeAfter: null };
 }
 
 function tally(meter: Meter, meta: D1Meta | undefined): void {
@@ -34,12 +37,14 @@ class MeteredStatement {
 
   async all<T>(): Promise<D1Result<T>> {
     const result = await this.inner.all<T>();
+    this.meter.calls += 1;
     tally(this.meter, result.meta);
     return result;
   }
 
   async run<T>(): Promise<D1Result<T>> {
     const result = await this.inner.run<T>();
+    this.meter.calls += 1;
     tally(this.meter, result.meta);
     return result;
   }
@@ -61,6 +66,7 @@ export function meteredD1(db: D1Database, meter: Meter): D1Database {
     prepare: (query: string) => new MeteredStatement(db.prepare(query), meter),
     batch: async (statements: MeteredStatement[]) => {
       const results = await db.batch(statements.map((statement) => statement.inner));
+      meter.calls += 1;
       for (const result of results) tally(meter, result.meta);
       return results;
     },

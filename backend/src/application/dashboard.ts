@@ -1,6 +1,6 @@
 import { isActiveOn } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
-import { stateAfterLast } from '../domain/time';
+import { stateAfterLast, type TimeEvent } from '../domain/time';
 import { addDays, weekStart } from '../domain/timesheets';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
@@ -94,47 +94,64 @@ export async function dashboard(
   const pendingFrom = new Date(Date.parse(now) - 7 * 86_400_000).toISOString();
   const workingNow: WorkingNow[] = [];
   const pendingSites: PendingStart[] = [];
+  // Whole-crew reads, so the number of D1 calls stays the same as the crew grows.
+  const scoped = new Set(inScope.map((worker) => worker.id));
+  const [latest, recent] = await Promise.all([
+    deps.time.latestEventsForAll(),
+    deps.time.startsWithoutSiteBetweenForAll(pendingFrom, now),
+  ]);
+  const lastEvent = new Map<string, TimeEvent>();
+  const lastStart = new Map<string, TimeEvent>();
+  for (const event of latest) {
+    // Ordered by sequence within each worker, so later rows replace earlier ones.
+    lastEvent.set(event.workerId, event);
+    if (event.type === 'start') lastStart.set(event.workerId, event);
+  }
+  const unlinkedStarts = recent.filter((event) => scoped.has(event.workerId));
+  const openStarts = inScope.flatMap((worker) => {
+    const start = lastStart.get(worker.id);
+    return stateAfterLast(lastEvent.get(worker.id)?.type ?? null) !== 'off' &&
+      start !== undefined &&
+      start.worksiteId === null
+      ? [start.id]
+      : [];
+  });
+  const linkedSite = new Map(
+    (
+      await deps.time.siteLinksFor([
+        ...new Set([...openStarts, ...unlinkedStarts.map((event) => event.id)]),
+      ])
+    ).map((link) => [link.eventId, link.worksiteId]),
+  );
+
   for (const worker of inScope) {
-    const last = await deps.time.lastEvent(worker.id);
-    const state = stateAfterLast(last?.type ?? null);
-    if (state !== 'off') {
-      const start = await deps.time.lastStart(worker.id);
-      if (start !== null) {
-        const link =
-          start.worksiteId === null ? (await deps.time.siteLinksFor([start.id]))[0] : undefined;
-        const worksiteId = start.worksiteId ?? link?.worksiteId ?? null;
-        // A supervisor sees a pending site for their crew, but not time at another supervisor's site.
-        if (worksiteId === null || siteVisible(worksiteId)) {
-          workingNow.push({
-            workerId: worker.id,
-            workerName: worker.displayName,
-            state,
-            since: start.occurredAt,
-            worksiteId,
-            worksiteLabel: worksiteId === null ? null : (siteLabel.get(worksiteId) ?? null),
-          });
-        }
-      }
-    }
-    const starts = (await deps.time.eventsBetween(worker.id, pendingFrom, now)).filter(
-      (event) => event.type === 'start' && event.worksiteId === null,
-    );
-    if (starts.length > 0) {
-      const linked = new Set(
-        (await deps.time.siteLinksFor(starts.map((event) => event.id))).map((link) => link.eventId),
-      );
-      for (const event of starts) {
-        if (!linked.has(event.id))
-          pendingSites.push({
-            workerId: worker.id,
-            workerName: worker.displayName,
-            startedAt: event.occurredAt,
-          });
+    const state = stateAfterLast(lastEvent.get(worker.id)?.type ?? null);
+    const start = lastStart.get(worker.id);
+    if (state !== 'off' && start !== undefined) {
+      const worksiteId = start.worksiteId ?? linkedSite.get(start.id) ?? null;
+      // A supervisor sees a pending site for their crew, but not time at another supervisor's site.
+      if (worksiteId === null || siteVisible(worksiteId)) {
+        workingNow.push({
+          workerId: worker.id,
+          workerName: worker.displayName,
+          state,
+          since: start.occurredAt,
+          worksiteId,
+          worksiteLabel: worksiteId === null ? null : (siteLabel.get(worksiteId) ?? null),
+        });
       }
     }
   }
-
   const names = new Map(inScope.map((worker) => [worker.id, worker.displayName]));
+  for (const event of unlinkedStarts) {
+    if (!linkedSite.has(event.id))
+      pendingSites.push({
+        workerId: event.workerId,
+        workerName: names.get(event.workerId) ?? '',
+        startedAt: event.occurredAt,
+      });
+  }
+
   const awaitingApproval: AwaitingApproval[] = [];
   for (const week of [addDays(monday, -7), monday]) {
     for (const record of await deps.timesheets.listWeek(week)) {

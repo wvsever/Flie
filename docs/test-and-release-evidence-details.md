@@ -321,6 +321,8 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
   - physical-device zoom and text-size settings;
   - keyboard use of the site chooser, approvals, work orders and planning, which are covered only by Axe and pointer tests.
 
+**CI for the accessibility gate** — Run 36 at `2fb15cb` (https://github.com/wvsever/Flie/actions/runs/46343749328): **success**, after the focusable table boxes.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
@@ -385,5 +387,28 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Message split (U1), 29 November 2026.** Splitting the messages into a core catalogue and a page catalogue per language moved the initial bundle from 303.72 kB to 296.33 kB raw, and from 81.60 kB to 79.57 kB estimated transfer. The page catalogues load before the signed-in shell opens: 8.26 kB for English, 8.87 kB for Dutch and 9.65 kB for French. The warning budget is back at 300 kB. `npm run check` passed with 342 backend tests, 77 Angular tests (including the completeness of every core and page catalogue in all three languages), the cost workload, 58 Playwright tests and 14 of 14 smoke checks. The existing browser test that opens the app offline still passed, so the service worker serves the page catalogue from its cache.
 - **Request rate.** Each worker makes about 25 Worker requests per workday in this model, so a crew uses well under 1 % of the 100,000 daily requests. The planning figure of ten requests per action in the cost acceptance model was conservative. Static assets are not Worker requests.
 
-**Not yet evidenced** — Edge CPU time and its distribution per route, latency and cold starts, remote D1 row counting, a shift-start burst and an outage backlog in staging, photo storage and R2 operations (F2), and a full-year export. The staged procedure is in [cost workload](deployment.md#cost-workload).
+**Results: REL1 capacity gate, local, 30 November 2026** — Run with `npm run workload` (`backend/test/workload/capacity.workload.ts`) on Linux, Node 22.23.5, local D1 in workerd, with no Cloudflare account. The crew is 100 synthetic workers on one site, with 13 weeks of finished shifts and 52 approved weeks each. The burst has every worker open Today and start within the same minute. In the outage backlog, each phone sends four queued actions on reconnect (break, resume and stop from the day before, then a start), and half the phones repeat their first two because the answers were lost. The supervisor and the administrator then each open the dashboard and the weekly review. Finally, the administrator exports each of the last 52 weeks.
+
+| Scenario | Requests | Refused | Rows read (total / max per request) | Rows written | D1 calls (max per request) |
+|---|---:|---:|---:|---:|---:|
+| Burst: open Today | 100 | 0 | 11,599 / 116 | 0 | 5 |
+| Burst: start | 100 | 0 | 12,198 / 122 | 800 | 11 |
+| Backlog: send (400 actions, 100 replays) | 500 | 0 | 48,992 / 126 | 3,200 | 11 |
+| Dashboard (100 workers) | 2 | 0 | 2,161 / 1,238 | 0 | 11 |
+| Weekly review (100 workers) | 2 | 0 | 3,587 / 1,966 | 0 | 17 |
+| Export: one week, 52 times | 52 | 0 | 5,407 / 104 | 0 | 3 |
+
+All scenarios together, counted as one day, are 756 requests (0.76 % of the free daily requests), 83,944 rows read (1.68 %) and 4,000 rows written (4.00 %). No request was refused, every replay returned the original outcome, and no request came near the 5,000-row guard.
+
+- **Found and fixed: D1 calls grew with the crew.** The first run passed the row guard, but the dashboard made 315 D1 calls and the weekly review 422, because both read each worker's time separately. Cloudflare limits the D1 queries one Worker invocation may make, with a much lower limit on the free plan, so a large crew's dashboard would have been refused in production even though the local test passed.
+  - Both now read the whole crew's events, adjustments and site links for the interval in one query each: 11 and 17 calls, whatever the crew size.
+  - Migration 0013 adds an index on event time, one on adjustment time, and a partial index on starts without a site, so the dashboard reads only those starts and not the whole week. The dashboard's largest read fell from 3,335 to 1,238 rows, and the weekly review's from 2,274 to 1,966.
+  - The two extra indexes cost one more row written per time event: a start now writes 8 rows instead of 7.
+  - The site-link lookup used to stop silently after 90 events. It now splits the IDs into one batch, tested with 130 events.
+  - The workload now fails if any request makes 50 or more D1 calls.
+- **Where the limits are.** The weekly review reads about 20 rows per worker for the week and the margin days, so it reaches the 5,000-row guard at about 250 workers on one review, and the dashboard at about 400. A crew that size should review by site. Today and time actions read about 120 rows each, set by the 40-day lookback, not by the crew size.
+- **Checks.** `npm run check`: pass, with 378 backend tests (3 new for the whole-crew reads), 90 Angular tests, both workloads, 14 of 14 smoke checks, 17 of 17 rehearsal checks and 80 Playwright tests.
+- **Slowest requests.** Measured by rows and calls, the slowest are the weekly review and the dashboard above. Local wall-clock time in workerd says nothing about the edge, so latency and CPU stay unmeasured until staging.
+
+**Not yet evidenced** — Edge CPU time and its distribution per route, latency and cold starts, remote D1 row counting and the per-invocation query limit on a real account, the burst and backlog against staging, and photo storage and R2 operations in staging. The staged procedure is in [cost workload](deployment.md#cost-workload).
 
