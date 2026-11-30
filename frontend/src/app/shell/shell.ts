@@ -111,6 +111,9 @@ const MAX_TABS = 5;
           <button type="button" class="btn btn-secondary btn-block" (click)="signOut()">
             {{ i18n.t('account.signOut') }}
           </button>
+          @if (signOutOffline()) {
+            <p class="notice notice-error" role="alert">{{ i18n.t('account.signOutOffline') }}</p>
+          }
         </div>
       </details>
     </header>
@@ -130,6 +133,7 @@ export class Shell {
   private readonly account = viewChild<ElementRef<HTMLDetailsElement>>('account');
   private readonly moreMenu = viewChild<ElementRef<HTMLElement>>('moreMenu');
   private readonly url = signal(this.router.url);
+  protected readonly signOutOffline = signal(false);
 
   constructor() {
     // Close the account menu after navigating.
@@ -205,7 +209,14 @@ export class Shell {
     // Unsent actions stay on this device for this account; say so before signing out.
     if (waiting > 0 && !window.confirm(this.i18n.t('account.unsentWarning', { count: waiting })))
       return;
-    await this.session.signOut();
-    await this.router.navigate(['/sign-in'], { queryParams: { signedOut: 1 } });
+    this.signOutOffline.set(false);
+    const result = await this.session.signOut();
+    if (result === 'offline') {
+      this.signOutOffline.set(true);
+      return;
+    }
+    await this.router.navigate(['/sign-in'], {
+      queryParams: { signedOut: result === 'ended' ? 1 : 'not-ended' },
+    });
   }
 }

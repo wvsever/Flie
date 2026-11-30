@@ -54,6 +54,42 @@ test('an administrator reaches every destination from the tab bar and its More m
   await expect(nav.getByRole('link', { name: 'Settings', exact: true })).toBeHidden();
 });
 
+test('signing out lands on sign-in even when the server cannot end the session', async ({
+  page,
+}) => {
+  await signInAs(page, /Robin Worker/);
+  // The service worker sends this request, so route it for the whole context.
+  await page.context().route('**/api/v1/session', (route) =>
+    route.request().method() === 'DELETE'
+      ? route.fulfill({
+          status: 503,
+          contentType: 'application/problem+json',
+          body: JSON.stringify({ status: 503, title: 'Service Unavailable' }),
+        })
+      : route.continue(),
+  );
+  await page.locator('summary').click();
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('could not confirm it with the server');
+});
+
+test('signing out without a connection says it needs one and stays signed in', async ({ page }) => {
+  await signInAs(page, /Robin Worker/);
+  // The service worker sends this request, so route it for the whole context.
+  await page
+    .context()
+    .route('**/api/v1/session', (route) =>
+      route.request().method() === 'DELETE'
+        ? route.abort('internetdisconnected')
+        : route.continue(),
+    );
+  await page.locator('summary').click();
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByRole('alert')).toContainText('Signing out needs a connection');
+  await expect(page.getByRole('heading', { name: /Hello, Robin/ })).toBeVisible();
+});
+
 test('unknown API paths return JSON problems, never the app shell', async ({ request }) => {
   const response = await request.get('/api/v1/does-not-exist');
   expect(response.status()).toBe(404);

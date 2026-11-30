@@ -67,6 +67,8 @@ const en = {
   'signIn.error.invitation-unusable': 'This invitation can no longer be used. Ask for a new one.',
   'signIn.error.not-configured': 'Sign-in is not set up for this installation yet.',
   'signIn.signedOut': 'You have signed out.',
+  'signIn.signedOutNotEnded':
+    'You are signed out on this device, but Flie could not confirm it with the server. On a shared device, sign in and out again later.',
   'invite.title': 'You are invited',
   'invite.body': '{company} invited {name} to join as {role}.',
   'invite.accept': 'Accept and sign in',
@@ -79,6 +81,7 @@ const en = {
   'health.unavailable': 'Flie service unavailable. Check your connection and try again.',
   'health.recheck': 'Check again',
   'account.signOut': 'Sign out',
+  'account.signOutOffline': 'Signing out needs a connection. Try again when you are online.',
   'account.signedInAs': 'Signed in as {name}',
   'account.unsentWarning':
     '{count} action(s) have not been sent yet. They stay on this device and are sent after you sign in again with this account. Sign out anyway?',

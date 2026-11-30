@@ -7,6 +7,8 @@ import { DEVICE_STORE } from '../offline/device-store.token';
 export const OFFLINE_GRACE_MS = 14 * 24 * 60 * 60 * 1000;
 const LAST_USER_KEY = 'session:last';
 
+export type SignOutResult = 'ended' | 'not-ended' | 'offline';
+
 interface LastUser {
   readonly user: SessionUser;
   readonly confirmedAt: string;
@@ -49,14 +51,23 @@ export class Session {
     }
   }
 
-  async signOut(): Promise<void> {
+  /**
+   * Ends the session. Without a connection nothing changes and the result is 'offline': the
+   * cookie would sign the member straight back in. When the server answers, the member is
+   * signed out on this device even if the server could not end the session ('not-ended').
+   */
+  async signOut(): Promise<SignOutResult> {
+    let result: SignOutResult = 'ended';
     try {
       await this.api.send('DELETE', '/session');
-    } finally {
-      this.user.set(null);
-      await this.remember(null);
-      this.loading = Promise.resolve();
+    } catch (error: unknown) {
+      if (error instanceof ApiError && error.status === 0) return 'offline';
+      result = 'not-ended';
     }
+    this.user.set(null);
+    await this.remember(null);
+    this.loading = Promise.resolve();
+    return result;
   }
 
   /** After a successful sign-in, re-read the session from the server. */
