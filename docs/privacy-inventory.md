@@ -49,3 +49,7 @@ An administrator can erase a former worker or member from **Workers → Erase**,
 
 - A person's own self-service download.
 - Erasing a member who has no worker record from the People page (the API supports it).
+
+## Planned hosted demo reviewer information
+
+[DEMO-AUTH](implementation-plan.md#ticket-demo-auth) adds real reviewer authentication to the shared synthetic installation. Store only a pseudonymous reviewer key derived from validated issuer/subject, session token hash/expiry, selected synthetic persona and restricted reviewer/persona correlation events. Do not retain provider tokens, email, name or avatar; keep reviewer metadata out of shared UI, business exports and snapshots. Define operator-only access, privacy notice and retention before activation; default to daily reset/refresh deletion and short expiry, with any longer security-log retention explicitly justified. Disclose shared synthetic changes and provider processing. Company privacy inventory unchanged; implementation pending.

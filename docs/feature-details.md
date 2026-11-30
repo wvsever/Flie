@@ -673,3 +673,15 @@ Record each vehicle's emission class and each site's low-emission zone, if any. 
 **Delivery tickets** [BC21](belgian-construction-plan.md#ticket-bc21).
 
 **Acceptance scenario** — Plan an older van for a site marked as inside a zone. The planner sees a warning and can choose another vehicle or keep the plan with a reason. A site with no zone or a zone without a validated rule gives no warning and says the rule is unknown.
+
+## FEAT-ef99d59c-91d3-4194-8db8-c0dd48dcf426
+
+**Authenticated demo reviewer and persona switching**
+
+**Status** — Planned; owner accepted 30 November 2026. Extends FEAT-238190e2-bd20-405a-9620-92b9d6d8e970; one-click hosted mode remains current until cutover.
+
+Authenticate once with Google or Microsoft, select Employee, Supervisor or Administrator and an active synthetic person. No invitation. Persistent demo banner, effective persona/role, switch-persona and reviewer logout in NL/FR/EN on mobile and desktop. Shared fictional edits are visible to all reviewers until reset; no isolated workspaces. Reviewer identities are not exposed.
+
+**Delivery tickets** [DEMO-AUTH](implementation-plan.md#ticket-demo-auth). [ADR](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).
+
+**Acceptance scenario** — Sign in with Google, Microsoft personal and Microsoft work/school accounts; select employee and record time, switch to supervisor and approve as permitted, then administrator sees the same data. Two reviewers share business data but not session personas. Reject unauthenticated, inactive, forged-role and stale requests. Never replay offline writes as a different person. Logout/reset revoke sessions. Retain production/local behavior and demo safety limits.

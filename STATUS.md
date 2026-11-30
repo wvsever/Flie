@@ -1,4 +1,6 @@
 # Project status
+> **Accepted, not implemented:** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) replaces hosted anonymous sign-in with Google and Microsoft authentication followed by selecting and switching existing fictional personas across all three roles. One shared company and nightly reset remain. Existing hosted sign-in remains until tested cutover.
+
 
 [Back to the README](README.md) · [Documentation index](docs/README.md)
 
