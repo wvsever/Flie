@@ -37,19 +37,19 @@ Delete `backend/.wrangler/` to reset local data.
 
 ### Demo company
 
-For people evaluating Flie, `npm run demo` builds a Belgian construction company in the local database and starts the app. Sign in on the sign-in page as any listed member; the command prints who has which role. It needs no account or network once installed.
+For people evaluating Flie, `npm run demo` builds a Belgian construction company in the local database and starts the app. Sign in on the sign-in page as any listed member; the command prints each member's role and sites, and the [demo guide](demo-guide.md) suggests what to try with each role. It needs no account or network once installed.
 
 What is in it, with dates relative to today in Brussels time:
 
 - 14 people: an administrator, two site supervisors, employees, an electrician from a subcontractor and two roofers without a phone, whose hours the supervisor enters from a paper week sheet. One former employee is deactivated.
 - Five projects and seven sites, one archived; one worker splits the week between two sites.
 - Six weeks of clock history without public holidays, approved week by week through the app. Two weeks ago, a forgotten lunch break was added after the week was reopened, so the approval history shows a reopening.
-- Last week handed in and waiting for approval, except one worker who has not handed in and one start without a site that blocks approval.
-- Twelve work orders: draft, assigned, in progress, completed and waiting for acceptance, returned with a reason, and accepted.
+- Last week handed in and waiting for approval, except one worker who has not handed in.
+- Twelve work orders: draft, assigned, in progress, completed and waiting for acceptance, returned with a reason, and accepted. Ten photos were uploaded by the assigned workers while the work was in progress. They are procedural textures (brick, tiles, concrete, insulation, formwork) drawn by `scripts/demo-photos.ts`, not pictures of a real site.
 - A published plan for this week and next with an absence, and a second revision that changes one shift.
-- A pending invitation, and on a working day between 06:30 and 21:00, crews clocked in at their sites.
+- A pending invitation, and on a working day between 06:30 and 21:00, crews clocked in at their sites, one of them without choosing a site yet.
 
-`--language fr` writes the company, sites and notes in French. Names and addresses are synthetic: real first names, surnames and streets, never a real combination ([D-2f33b6d2-09bb-4cec-aae9-b4063cc223c2](decisions-details.md#d-2f33b6d2-09bb-4cec-aae9-b4063cc223c2)). Past clock events are written directly, as the [cost workload](#cost-workload) does; approvals, corrections, work orders, the plan and today's clock-ins go through the running Worker and its rules. Work-order photos are not included. The local sign-in works only on `localhost`, so this demo runs on the evaluator's own computer or is shown by screen sharing; it is not a hosted service.
+`--language fr` writes the company, sites and notes in French. Names and addresses are synthetic: real first names, surnames and streets, never a real combination ([D-2f33b6d2-09bb-4cec-aae9-b4063cc223c2](decisions-details.md#d-2f33b6d2-09bb-4cec-aae9-b4063cc223c2)). Past clock events are written directly, as the [cost workload](#cost-workload) does; approvals, corrections, work orders, the plan and today's clock-ins go through the running Worker and its rules. The local sign-in works only on `localhost`, so this demo runs on the evaluator's own computer or is shown by screen sharing; it is not a hosted service.
 
 ## Repository layout
 

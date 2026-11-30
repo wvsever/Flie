@@ -32,6 +32,7 @@ import {
   type DemoText,
   type SiteKey,
 } from './demo-fixtures.ts';
+import { sitePhoto, type PhotoScene } from './demo-photos.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
@@ -552,9 +553,8 @@ function historyStatements(): string[] {
       const stop = (friday ? 14 * 60 : 15 * 60 + 30) + between(-5, 20);
       // Two weeks ago on Friday, one worker forgot to clock their lunch break.
       const noBreak = p.key === 'e1' && friday && mondayOf(date) === twoWeeksAgo;
-      const noSite = p.key === 'e3' && isoWeekday(date) === 2 && mondayOf(date) === lastWeek;
       const day: HistoryEvent[] = [
-        { id: randomUUID(), type: 'start', at: instant(date, start), site: noSite ? null : site },
+        { id: randomUUID(), type: 'start', at: instant(date, start), site },
         ...(noBreak
           ? []
           : ([
@@ -803,6 +803,34 @@ interface WorkOrder {
   readonly state: string;
 }
 
+/** Photos the assigned worker took while the work was in progress. */
+const PHOTOS: Partial<Record<keyof DemoText['workOrders'], readonly PhotoScene[]>> = {
+  tiles: ['tiles', 'concrete'],
+  gutter: ['brick'],
+  pipes: ['brick'],
+  slab: ['formwork', 'concrete'],
+  conduits: ['concrete'],
+  insulation: ['insulation', 'brick'],
+  screed: ['concrete'],
+};
+let photoSeed = 1;
+let photos = 0;
+
+async function uploadPhoto(as: PersonKey, orderId: string, bytes: Uint8Array): Promise<void> {
+  const response = await fetch(`${base}/api/v1/work-orders/${orderId}/photos/${randomUUID()}`, {
+    method: 'PUT',
+    headers: {
+      cookie: await signIn(userOf(as)),
+      'sec-fetch-site': 'same-origin',
+      'content-type': 'image/png',
+    },
+    body: bytes,
+  });
+  if (response.status !== 201) {
+    throw new Error(`photo upload answered ${String(response.status)}: ${await response.text()}`);
+  }
+}
+
 async function workOrders(): Promise<number> {
   const plannedOn = (days: number): string => {
     let date = today;
@@ -892,6 +920,10 @@ async function workOrders(): Promise<number> {
     await act('admin', 'assign', { workerId: workerOf(step.assignee) });
     if (step.until === 'assigned') continue;
     await act(step.assignee, 'start');
+    for (const scene of PHOTOS[step.key] ?? []) {
+      await uploadPhoto(step.assignee, order.id, sitePhoto(scene, photoSeed++));
+      photos += 1;
+    }
     if (step.until === 'in-progress') continue;
     await act(
       step.assignee,
@@ -1000,7 +1032,8 @@ async function today_(): Promise<number> {
         ...(worksiteId === undefined ? {} : { worksiteId }),
       });
     };
-    await event('start', start, siteIds[site]);
+    // One worker starts without choosing a site; they can set it on Today afterwards.
+    await event('start', start, key === 'e3' ? undefined : siteIds[site]);
     clockedIn += 1;
     if (nowMinutes >= 12 * 60 + 5) await event('break', 12 * 60);
     if (nowMinutes >= 12 * 60 + 35 && key !== 'e2') await event('resume', 12 * 60 + 30);
@@ -1049,7 +1082,7 @@ async function main(): Promise<void> {
 
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
-      ['a start without a site', dashboard.pendingSites.length > 0],
+      ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       [
         'people working now (on a working day during working hours)',
@@ -1061,7 +1094,7 @@ async function main(): Promise<void> {
       `\nDemo company "${text.company}" ready in ${seconds} s (${language}, today ${today}).`,
     );
     console.log(
-      `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
+      `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;
@@ -1070,10 +1103,16 @@ async function main(): Promise<void> {
       console.log('\nSign in on the demo sign-in page as:');
       for (const p of people.values()) {
         if (p.userId === null) continue;
-        const role = p.deactivated ? 'deactivated' : (p.role ?? '');
-        console.log(`  ${p.name.padEnd(24)} ${role}`);
+        const role = p.deactivated ? 'former employee' : (p.role ?? '');
+        const supervised = (Object.entries(supervisorOf) as [SiteKey, PersonKey][])
+          .filter(([, key]) => key === p.key)
+          .map(([site]) => text.siteLabels[site]);
+        const crew = (crewSites[p.key] ?? []).map((site) => text.siteLabels[site]);
+        const sites = p.role === 'supervisor' ? supervised : crew;
+        console.log(`  ${p.name.padEnd(20)} ${role.padEnd(16)} ${sites.join(', ')}`);
       }
-      console.log('\nStart the app with "npm run dev -w backend" and open http://localhost:8787.');
+      console.log('\nWhat to try with each role: docs/demo-guide.md');
+      console.log('Start the app with "npm run dev -w backend" and open http://localhost:8787.');
     }
     process.exitCode = 0;
   } finally {
