@@ -223,7 +223,26 @@ Run 25 at `cc62c3bef3c881a794c973760aec8f25331a8e8d` (https://github.com/wvsever
 - **Bug found by the browser test:** Angular 22's default fetch backend throws when asked for upload progress, so every upload failed until the queue switched to XMLHttpRequest. The unit tests had replaced the HTTP layer, so only the browser test caught it.
 - **Cost:** with one work order per worker and two 150 KB photos each per day, the week made 250 R2 writes (Class A) and stored 38.4 MB, about 1.7 GB a year before backups. An upload wrote 10 D1 rows and read at most 20. Daily writes peaked at 2.13 % of the free allowance, on Monday with work-order setup.
 
-**Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Photo retention and an R2 byte budget. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**CI for F2** — Run 27 at `5769322252373c129259b4c00f055b21820f6713` (https://github.com/wvsever/Flie/actions/runs/46324649651): **success**.
+
+**Results: F1 planning, 30 November 2026** — Commit `f374516308183c7555dab8d60a38b8283f0bb715`. `npm run check`: pass, with 367 backend tests (14 of them for planning), 89 Angular tests (4 of them for the schedule card and the plan page), the cost workload, 66 Playwright tests (4 of them for planning) and 14 of 14 smoke checks.
+
+- **Rules:**
+  - Back-to-back shifts are accepted and an overlapping one is refused.
+  - An absence over a planned shift is refused, and so is a shift over an absence.
+  - A shift at a site the worker is not assigned to gets 422; one before the worker's engagement is `no-engagement`; an end before the start gets 422.
+  - Supervisors and workers get 403 for planning, and removing an unknown shift is 404.
+  - A repeated shift request replays, and the same ID with other times is `mutation-reused`.
+- **Publishing:**
+  - Robin sees nothing before the first publish, then only his own shift (never Kim's).
+  - A draft move stays invisible until the next publish, which the plan reports as unpublished.
+  - Revision 2 lists the removed and the added shift.
+  - A repeated publish replays, and a publish based on an older revision is `stale-revision`.
+  - Each change and publish writes an audit event.
+- **Browser:** an administrator plans and publishes from the **Plan** tab. Robin sees the shift on Today. While Robin's phone is offline, the shift is moved and republished; after reconnecting, Robin's card says the plan changed and lists "Cancelled" and "New". Axe found no violations, and Settings opens from the account menu.
+- **Layout fixes from screenshots:** the add form's feedback is shown under the form instead of at the top of a long page, and Plan has its own clipboard icon, distinct from Hours.
+
+**Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Photo retention and an R2 byte budget. Planning cost at scale (snapshot size with many future shifts). Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
 
