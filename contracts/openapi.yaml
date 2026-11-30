@@ -116,9 +116,20 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [oidc, development]
+                required: [oidc, providers, development]
                 properties:
-                  oidc: { type: boolean }
+                  oidc: { type: boolean, description: True when at least one provider is offered. }
+                  providers:
+                    type: array
+                    description: The configured OIDC providers, in display order.
+                    items:
+                      type: object
+                      required: [id, name]
+                      properties:
+                        id: { type: string }
+                        name:
+                          type: [string, 'null']
+                          description: Shown on the sign-in button. Null for a single unnamed provider.
                   development: { type: boolean, description: Local development only. }
   /auth/login:
     post:
@@ -134,6 +145,9 @@ paths:
               properties:
                 invitationToken:
                   { type: string, description: Token from an invitation link fragment. }
+                provider:
+                  type: string
+                  description: Id of the provider to sign in with. Required when several are offered.
       responses:
         '200':
           description: Navigate the browser to the provider.
@@ -145,6 +159,7 @@ paths:
                 properties:
                   authorizationUrl: { type: string, format: uri }
         '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
   /auth/callback:
     get:

@@ -6,7 +6,9 @@ import {
   completeOidcSignIn,
   createInvitation,
   type IdentityDeps,
+  type OidcProviders,
 } from '../../src/application/identity';
+import { DEFAULT_PROVIDER_ID } from '../../src/domain/sign-in-providers';
 import { D1IdentityStore } from '../../src/worker/adapters/d1-identity-store';
 import { OauthOidcProvider, type OidcFetch } from '../../src/worker/adapters/oidc-provider';
 import { sha256Hex, webRandom } from '../../src/worker/tokens';
@@ -24,8 +26,9 @@ interface PendingCode {
 
 /** A synthetic OpenID provider served through the adapter's fetch seam. No network is used. */
 async function syntheticProvider(
-  options: { audience?: string; issuer?: string; nonceOverride?: string } = {},
+  options: { audience?: string; issuer?: string; nonceOverride?: string; base?: string } = {},
 ) {
+  const base = options.base ?? ISSUER;
   const { privateKey, publicKey } = await generateKeyPair('RS256');
   const jwk = { ...(await exportJWK(publicKey)), kid: 'test-key', alg: 'RS256', use: 'sig' };
   const codes = new Map<string, PendingCode>();
@@ -35,10 +38,10 @@ async function syntheticProvider(
     const target = new URL(url);
     if (target.pathname === '/.well-known/openid-configuration') {
       return Response.json({
-        issuer: ISSUER,
-        authorization_endpoint: `${ISSUER}/authorize`,
-        token_endpoint: `${ISSUER}/token`,
-        jwks_uri: `${ISSUER}/jwks`,
+        issuer: base,
+        authorization_endpoint: `${base}/authorize`,
+        token_endpoint: `${base}/token`,
+        jwks_uri: `${base}/jwks`,
         response_types_supported: ['code'],
         subject_types_supported: ['public'],
         id_token_signing_alg_values_supported: ['RS256'],
@@ -65,7 +68,7 @@ async function syntheticProvider(
       }
       const idToken = await new SignJWT({ nonce: options.nonceOverride ?? pending.nonce })
         .setProtectedHeader({ alg: 'RS256', kid: 'test-key' })
-        .setIssuer(options.issuer ?? ISSUER)
+        .setIssuer(options.issuer ?? base)
         .setAudience(options.audience ?? CLIENT_ID)
         .setSubject(pending.subject)
         .setIssuedAt()
@@ -81,8 +84,11 @@ async function syntheticProvider(
     return new Response('not found', { status: 404 });
   };
 
+  const provider = new OauthOidcProvider({ issuer: base, clientId: CLIENT_ID, fetch: fetcher });
   return {
-    provider: new OauthOidcProvider({ issuer: ISSUER, clientId: CLIENT_ID, fetch: fetcher }),
+    provider,
+    /** The installation offers this provider alone, under the default id. */
+    providers: ((id) => (id === DEFAULT_PROVIDER_ID ? provider : null)) satisfies OidcProviders,
     setSubject(subject: string) {
       nextSubject = subject;
     },
@@ -97,7 +103,7 @@ async function syntheticProvider(
       const callback = new URL(REDIRECT);
       callback.searchParams.set('code', code);
       callback.searchParams.set('state', authorizationUrl.searchParams.get('state') ?? '');
-      callback.searchParams.set('iss', ISSUER);
+      callback.searchParams.set('iss', base);
       return callback;
     },
   };
@@ -135,7 +141,7 @@ beforeEach(resetDatabase);
 describe('OIDC sign-in', () => {
   it('builds an authorization request with PKCE S256, state and nonce', async () => {
     const idp = await syntheticProvider();
-    const begin = await beginOidcSignIn(deps(), idp.provider, REDIRECT, null);
+    const begin = await beginOidcSignIn(deps(), idp.providers, DEFAULT_PROVIDER_ID, REDIRECT, null);
     expect(begin.ok).toBe(true);
     if (!begin.ok) return;
     const params = begin.value.searchParams;
@@ -152,11 +158,17 @@ describe('OIDC sign-in', () => {
   it('accepts an invitation, binds the identity and issues a session', async () => {
     const idp = await syntheticProvider();
     const token = await invite('supervisor');
-    const begin = await beginOidcSignIn(deps(), idp.provider, REDIRECT, token);
+    const begin = await beginOidcSignIn(
+      deps(),
+      idp.providers,
+      DEFAULT_PROVIDER_ID,
+      REDIRECT,
+      token,
+    );
     if (!begin.ok) throw new Error('begin failed');
     const result = await completeOidcSignIn(
       deps(),
-      idp.provider,
+      idp.providers,
       idp.approve(begin.value),
       REDIRECT,
     );
@@ -179,16 +191,22 @@ describe('OIDC sign-in', () => {
 
   it('signs a returning member in without an invitation', async () => {
     const idp = await syntheticProvider();
-    const first = await beginOidcSignIn(deps(), idp.provider, REDIRECT, await invite());
+    const first = await beginOidcSignIn(
+      deps(),
+      idp.providers,
+      DEFAULT_PROVIDER_ID,
+      REDIRECT,
+      await invite(),
+    );
     if (!first.ok) throw new Error('begin failed');
     expect(
-      (await completeOidcSignIn(deps(), idp.provider, idp.approve(first.value), REDIRECT)).ok,
+      (await completeOidcSignIn(deps(), idp.providers, idp.approve(first.value), REDIRECT)).ok,
     ).toBe(true);
 
-    const again = await beginOidcSignIn(deps(), idp.provider, REDIRECT, null);
+    const again = await beginOidcSignIn(deps(), idp.providers, DEFAULT_PROVIDER_ID, REDIRECT, null);
     if (!again.ok) throw new Error('begin failed');
     expect(
-      (await completeOidcSignIn(deps(), idp.provider, idp.approve(again.value), REDIRECT)).ok,
+      (await completeOidcSignIn(deps(), idp.providers, idp.approve(again.value), REDIRECT)).ok,
     ).toBe(true);
     const count = await env.DB.prepare(
       "SELECT COUNT(*) AS n FROM users WHERE oidc_subject = 'synthetic-subject-1'",
@@ -198,11 +216,11 @@ describe('OIDC sign-in', () => {
 
   it('refuses an unknown identity without an invitation', async () => {
     const idp = await syntheticProvider();
-    const begin = await beginOidcSignIn(deps(), idp.provider, REDIRECT, null);
+    const begin = await beginOidcSignIn(deps(), idp.providers, DEFAULT_PROVIDER_ID, REDIRECT, null);
     if (!begin.ok) throw new Error('begin failed');
     const result = await completeOidcSignIn(
       deps(),
-      idp.provider,
+      idp.providers,
       idp.approve(begin.value),
       REDIRECT,
     );
@@ -215,11 +233,11 @@ describe('OIDC sign-in', () => {
       .bind(ISSUER, DEMO.deactivated)
       .run();
     idp.setSubject('former');
-    const begin = await beginOidcSignIn(deps(), idp.provider, REDIRECT, null);
+    const begin = await beginOidcSignIn(deps(), idp.providers, DEFAULT_PROVIDER_ID, REDIRECT, null);
     if (!begin.ok) throw new Error('begin failed');
     const result = await completeOidcSignIn(
       deps(),
-      idp.provider,
+      idp.providers,
       idp.approve(begin.value),
       REDIRECT,
     );
@@ -228,11 +246,17 @@ describe('OIDC sign-in', () => {
 
   it('uses each state value only once', async () => {
     const idp = await syntheticProvider();
-    const begin = await beginOidcSignIn(deps(), idp.provider, REDIRECT, await invite());
+    const begin = await beginOidcSignIn(
+      deps(),
+      idp.providers,
+      DEFAULT_PROVIDER_ID,
+      REDIRECT,
+      await invite(),
+    );
     if (!begin.ok) throw new Error('begin failed');
     const callback = idp.approve(begin.value);
-    expect((await completeOidcSignIn(deps(), idp.provider, callback, REDIRECT)).ok).toBe(true);
-    expect(await completeOidcSignIn(deps(), idp.provider, callback, REDIRECT)).toEqual({
+    expect((await completeOidcSignIn(deps(), idp.providers, callback, REDIRECT)).ok).toBe(true);
+    expect(await completeOidcSignIn(deps(), idp.providers, callback, REDIRECT)).toEqual({
       ok: false,
       failure: { kind: 'conflict', reason: 'sign-in-expired' },
     });
@@ -242,14 +266,15 @@ describe('OIDC sign-in', () => {
     const idp = await syntheticProvider();
     const begin = await beginOidcSignIn(
       deps('2026-01-01T10:00:00.000Z'),
-      idp.provider,
+      idp.providers,
+      DEFAULT_PROVIDER_ID,
       REDIRECT,
       null,
     );
     if (!begin.ok) throw new Error('begin failed');
     const late = await completeOidcSignIn(
       deps('2026-01-01T10:11:00.000Z'),
-      idp.provider,
+      idp.providers,
       idp.approve(begin.value),
       REDIRECT,
     );
@@ -262,11 +287,17 @@ describe('OIDC sign-in', () => {
     ['a replayed nonce', { nonceOverride: 'not-the-nonce-we-sent' }],
   ])('rejects an ID token with %s', async (_name, options) => {
     const idp = await syntheticProvider(options);
-    const begin = await beginOidcSignIn(deps(), idp.provider, REDIRECT, await invite());
+    const begin = await beginOidcSignIn(
+      deps(),
+      idp.providers,
+      DEFAULT_PROVIDER_ID,
+      REDIRECT,
+      await invite(),
+    );
     if (!begin.ok) throw new Error('begin failed');
     const result = await completeOidcSignIn(
       deps(),
-      idp.provider,
+      idp.providers,
       idp.approve(begin.value),
       REDIRECT,
     );
@@ -281,7 +312,9 @@ describe('OIDC sign-in', () => {
     const idp = await syntheticProvider();
     const token = await invite();
     await env.DB.prepare("UPDATE invitations SET state = 'revoked'").run();
-    expect(await beginOidcSignIn(deps(), idp.provider, REDIRECT, token)).toEqual({
+    expect(
+      await beginOidcSignIn(deps(), idp.providers, DEFAULT_PROVIDER_ID, REDIRECT, token),
+    ).toEqual({
       ok: false,
       failure: { kind: 'conflict', reason: 'invitation-unusable' },
     });
@@ -290,18 +323,106 @@ describe('OIDC sign-in', () => {
   it('lets an invitation be accepted only once', async () => {
     const idp = await syntheticProvider();
     const token = await invite();
-    const first = await beginOidcSignIn(deps(), idp.provider, REDIRECT, token);
-    const second = await beginOidcSignIn(deps(), idp.provider, REDIRECT, token);
+    const first = await beginOidcSignIn(
+      deps(),
+      idp.providers,
+      DEFAULT_PROVIDER_ID,
+      REDIRECT,
+      token,
+    );
+    const second = await beginOidcSignIn(
+      deps(),
+      idp.providers,
+      DEFAULT_PROVIDER_ID,
+      REDIRECT,
+      token,
+    );
     if (!first.ok || !second.ok) throw new Error('begin failed');
     expect(
-      (await completeOidcSignIn(deps(), idp.provider, idp.approve(first.value), REDIRECT)).ok,
+      (await completeOidcSignIn(deps(), idp.providers, idp.approve(first.value), REDIRECT)).ok,
     ).toBe(true);
     idp.setSubject('someone-else');
     expect(
-      await completeOidcSignIn(deps(), idp.provider, idp.approve(second.value), REDIRECT),
+      await completeOidcSignIn(deps(), idp.providers, idp.approve(second.value), REDIRECT),
     ).toEqual({
       ok: false,
       failure: { kind: 'conflict', reason: 'invitation-unusable' },
+    });
+  });
+
+  describe('with several providers', () => {
+    const SECOND = 'https://second.example.invalid';
+
+    async function twoProviders() {
+      const first = await syntheticProvider();
+      const second = await syntheticProvider({ base: SECOND });
+      const providers: OidcProviders = (id) =>
+        id === 'first' ? first.provider : id === 'second' ? second.provider : null;
+      return { first, second, providers };
+    }
+
+    it('sends the person to the chosen provider and binds that issuer', async () => {
+      const { second, providers } = await twoProviders();
+      const begin = await beginOidcSignIn(deps(), providers, 'second', REDIRECT, await invite());
+      if (!begin.ok) throw new Error('begin failed');
+      expect(begin.value.origin).toBe(SECOND);
+      const result = await completeOidcSignIn(
+        deps(),
+        providers,
+        second.approve(begin.value),
+        REDIRECT,
+      );
+      expect(result.ok).toBe(true);
+      const member = await env.DB.prepare(
+        "SELECT oidc_issuer FROM users WHERE display_name = 'Casey New (demo)'",
+      ).first<{ oidc_issuer: string }>();
+      expect(member?.oidc_issuer).toBe(SECOND);
+    });
+
+    it('completes only with the provider the attempt started with', async () => {
+      const { second, providers } = await twoProviders();
+      const begin = await beginOidcSignIn(deps(), providers, 'first', REDIRECT, await invite());
+      if (!begin.ok) throw new Error('begin failed');
+      // A code issued by the other provider is redeemed at the first one and refused.
+      const result = await completeOidcSignIn(
+        deps(),
+        providers,
+        second.approve(begin.value),
+        REDIRECT,
+      );
+      expect(result).toEqual({ ok: false, failure: { kind: 'unauthenticated' } });
+    });
+
+    it('treats the same subject at two providers as two different people', async () => {
+      const { first, second, providers } = await twoProviders();
+      const joined = await beginOidcSignIn(deps(), providers, 'first', REDIRECT, await invite());
+      if (!joined.ok) throw new Error('begin failed');
+      expect(
+        (await completeOidcSignIn(deps(), providers, first.approve(joined.value), REDIRECT)).ok,
+      ).toBe(true);
+      const other = await beginOidcSignIn(deps(), providers, 'second', REDIRECT, null);
+      if (!other.ok) throw new Error('begin failed');
+      expect(
+        await completeOidcSignIn(deps(), providers, second.approve(other.value), REDIRECT),
+      ).toEqual({ ok: false, failure: { kind: 'forbidden' } });
+    });
+
+    it('refuses a provider the installation does not offer', async () => {
+      const { providers } = await twoProviders();
+      expect(await beginOidcSignIn(deps(), providers, 'third', REDIRECT, null)).toEqual({
+        ok: false,
+        failure: { kind: 'invalid', field: 'provider', reason: 'unknown' },
+      });
+    });
+
+    it('expires an attempt whose provider was removed from the configuration', async () => {
+      const { first, providers } = await twoProviders();
+      const begin = await beginOidcSignIn(deps(), providers, 'first', REDIRECT, null);
+      if (!begin.ok) throw new Error('begin failed');
+      const withoutFirst: OidcProviders = (id) => (id === 'first' ? null : providers(id));
+      expect(
+        await completeOidcSignIn(deps(), withoutFirst, first.approve(begin.value), REDIRECT),
+      ).toEqual({ ok: false, failure: { kind: 'conflict', reason: 'sign-in-expired' } });
     });
   });
 });

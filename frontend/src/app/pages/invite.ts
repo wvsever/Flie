@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
 import { Api, ApiError } from '../api/api';
-import type { InvitationStatus, Role } from '../api/models';
+import type { InvitationStatus, Role, SignInMethods, SignInProvider } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { LanguagePicker } from '../shell/language-picker';
@@ -36,14 +36,24 @@ interface Preview {
             }}
           </p>
           @if (preview.status === 'pending') {
-            <button
-              type="button"
-              class="btn btn-primary btn-block btn-large"
-              (click)="accept()"
-              [disabled]="busy()"
-            >
-              {{ i18n.t('invite.accept') }}
-            </button>
+            <div class="stack">
+              @for (provider of providers(); track provider.id) {
+                <button
+                  type="button"
+                  class="btn btn-primary btn-block btn-large"
+                  (click)="accept(provider)"
+                  [disabled]="busy()"
+                >
+                  {{
+                    provider.name === null
+                      ? i18n.t('invite.accept')
+                      : i18n.t('invite.acceptWith', { name: provider.name })
+                  }}
+                </button>
+              } @empty {
+                <p class="notice">{{ i18n.t('signIn.notConfigured') }}</p>
+              }
+            </div>
           } @else {
             <p class="notice notice-error" role="alert">
               {{ i18n.t('invite.unusable', { status: i18n.invitationStatus(preview.status) }) }}
@@ -69,6 +79,7 @@ export class Invite implements OnInit {
 
   private token = '';
   protected readonly preview = signal<Preview | null>(null);
+  protected readonly providers = signal<readonly SignInProvider[]>([]);
   protected readonly invalid = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -86,9 +97,13 @@ export class Invite implements OnInit {
       return;
     }
     try {
-      this.preview.set(
-        await this.api.send<Preview>('POST', '/invitations/preview', { token: this.token }),
-      );
+      const preview = await this.api.send<Preview>('POST', '/invitations/preview', {
+        token: this.token,
+      });
+      if (preview.status === 'pending') {
+        this.providers.set((await this.api.get<SignInMethods>('/auth/methods')).providers);
+      }
+      this.preview.set(preview);
     } catch (error: unknown) {
       if (error instanceof ApiError && error.status === 404) this.invalid.set(true);
       else
@@ -98,16 +113,14 @@ export class Invite implements OnInit {
     }
   }
 
-  protected async accept(): Promise<void> {
+  protected async accept(provider: SignInProvider): Promise<void> {
     this.busy.set(true);
     this.error.set(null);
     try {
       const { authorizationUrl } = await this.api.send<{ authorizationUrl: string }>(
         'POST',
         '/auth/login',
-        {
-          invitationToken: this.token,
-        },
+        { invitationToken: this.token, provider: provider.id },
       );
       window.location.assign(authorizationUrl);
     } catch (error: unknown) {

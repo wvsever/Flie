@@ -45,6 +45,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Erasure decision | [docs/adr/0013-erasure.md](docs/adr/0013-erasure.md) |
 | Personal data inventory and export | [docs/privacy-inventory.md](docs/privacy-inventory.md) |
 | Release notes (0.1.0 draft) | [docs/release-notes.md](docs/release-notes.md) |
+| Several sign-in providers decision | [docs/adr/0014-several-sign-in-providers.md](docs/adr/0014-several-sign-in-providers.md) |
 | API contract | [contracts/openapi.yaml](contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](docs/data-model.md) |
 | Security and privacy | [SECURITY.md](SECURITY.md) |

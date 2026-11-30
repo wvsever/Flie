@@ -34,8 +34,15 @@ export interface Invitation {
   readonly createdAt: string;
 }
 
+export interface SignInProvider {
+  readonly id: string;
+  /** Null for a single provider configured without a name. */
+  readonly name: string | null;
+}
+
 export interface SignInMethods {
   readonly oidc: boolean;
+  readonly providers: readonly SignInProvider[];
   readonly development: boolean;
 }
 

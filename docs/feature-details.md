@@ -12,7 +12,7 @@ Invitations and user deactivation; role changes enforced server-side; no access 
 
 **Acceptance scenario** — Revoke a synthetic member and replay a write; verify denial. Verify a worker cannot read a colleague's records.
 
-**Status** — Implemented in I1 and T1. Deactivating a member and then replaying their write is denied, as the API and browser tests show; a deactivated member replaying a start is refused too. A worker asking for another worker's time event, work-order photos or erasure gets 404 or 403, as the API tests show. Since REL1, a former member can be erased ([ADR 0013](adr/0013-erasure.md)), and `npm run bootstrap:admin` invites the first administrator of a new installation.
+**Status** — Implemented in I1 and T1. Deactivating a member and then replaying their write is denied, as the API and browser tests show; a deactivated member replaying a start is refused too. A worker asking for another worker's time event, work-order photos or erasure gets 404 or 403, as the API tests show. Since REL1, a former member can be erased ([ADR 0013](adr/0013-erasure.md)), and `npm run bootstrap:admin` invites the first administrator of a new installation. Sign-in offers one or several OIDC providers ([ADR 0014](adr/0014-several-sign-in-providers.md)).
 
 ## FEAT-835c7ba8-6360-4796-8d6a-fa1c8e703fe1
 

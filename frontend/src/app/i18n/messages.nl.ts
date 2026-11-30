@@ -35,6 +35,7 @@ export const nl: CoreMessages = {
   'signIn.title': 'Aanmelden',
   'signIn.intro': 'Meld je aan om je werk te registreren en je dag te bekijken.',
   'signIn.button': 'Aanmelden',
+  'signIn.with': 'Aanmelden met {name}',
   'signIn.notConfigured':
     'Aanmelden is nog niet ingesteld voor deze installatie. Vraag het aan je beheerder.',
   'signIn.devTitle': 'Lokale demo-accounts',
@@ -51,6 +52,7 @@ export const nl: CoreMessages = {
   'invite.title': 'Je bent uitgenodigd',
   'invite.body': '{company} nodigt {name} uit als {role}.',
   'invite.accept': 'Aanvaarden en aanmelden',
+  'invite.acceptWith': 'Aanvaarden en aanmelden met {name}',
   'invite.invalid':
     'Deze uitnodigingslink is niet geldig. Controleer of je de volledige link hebt geopend.',
   'invite.unusable': 'Deze uitnodiging is {status}. Vraag je beheerder om een nieuwe.',

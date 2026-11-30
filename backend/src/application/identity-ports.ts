@@ -20,6 +20,8 @@ export interface AuditEntry {
 
 export interface AuthFlow {
   readonly stateHash: string;
+  /** The configured provider this attempt started with. */
+  readonly providerId: string;
   readonly codeVerifier: string;
   readonly nonce: string;
   readonly invitationId: string | null;
