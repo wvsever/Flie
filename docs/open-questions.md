@@ -6,7 +6,7 @@
 | [Q-c8e50c16-cc9c-4cab-9d8a-d001f12231c0](open-questions-details.md#q-c8e50c16-cc9c-4cab-9d8a-d001f12231c0) | Free-tier workload and retention (closed) |
 | [Q-7fad07ed-5906-41c7-b36f-084d1cbc1649](open-questions-details.md#q-7fad07ed-5906-41c7-b36f-084d1cbc1649) | Offline access and draft recovery (closed) |
 | [Q-a3193671-d875-40d7-b64e-74d1e3040143](open-questions-details.md#q-a3193671-d875-40d7-b64e-74d1e3040143) | Belgian adapter onboarding |
-| [Q-03a6f092-d9fd-4839-86f5-ff32343595e3](open-questions-details.md#q-03a6f092-d9fd-4839-86f5-ff32343595e3) | Recovery time and recovery point |
+| [Q-03a6f092-d9fd-4839-86f5-ff32343595e3](open-questions-details.md#q-03a6f092-d9fd-4839-86f5-ff32343595e3) | Recovery time and recovery point (closed) |
 | [Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8](open-questions-details.md#q-601ecc56-8305-4b13-9de9-fe1332ca4bd8) | Shared-device pilot |
 | [Q-168d1eee-c3fe-4fb7-b61e-937ed725be24](open-questions-details.md#q-168d1eee-c3fe-4fb7-b61e-937ed725be24) | Worker sign-in without company email (closed) |
 | [Q-c620047a-9565-4598-bd30-3c62db8b7715](open-questions-details.md#q-c620047a-9565-4598-bd30-3c62db8b7715) | Default tenancy model (closed) |

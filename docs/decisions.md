@@ -26,3 +26,4 @@
 | [D-27d842b8-b18c-4090-aac9-0ab7a061316e](decisions-details.md#d-27d842b8-b18c-4090-aac9-0ab7a061316e) | Time records deleted only after a company-set period, as approved weeks |
 | [D-981e14ab-5353-417a-b72c-7235cea074b2](decisions-details.md#d-981e14ab-5353-417a-b72c-7235cea074b2) | A person is erased by a neutral label, once nothing depends on them |
 | [D-81b41073-d7a5-4f2f-9f28-5515df6c9e0c](decisions-details.md#d-81b41073-d7a5-4f2f-9f28-5515df6c9e0c) | Several sign-in providers per installation |
+| [D-1c4cdf61-6e39-49cd-8a88-5c7fd334fa9e](decisions-details.md#d-1c4cdf61-6e39-49cd-8a88-5c7fd334fa9e) | Each company decides its recovery targets |

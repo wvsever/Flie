@@ -70,6 +70,8 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Evidence that closes it** — Operator accepts targets and a timed restore drill verifies consistency.
 
+**Answer** — Closed 30 November 2026 by [D-1c4cdf61-6e39-49cd-8a88-5c7fd334fa9e](decisions-details.md#d-1c4cdf61-6e39-49cd-8a88-5c7fd334fa9e). Each company decides its own recovery point and restore time and times a restore of its own installation with the runbook. The project sets no targets.
+
 ## Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8
 
 **Shared-device pilot**
