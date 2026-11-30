@@ -299,7 +299,21 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Audit and access:** each export wrote one `privacy.export` audit event. Supervisors and workers get 403, anonymous callers 401, an unknown worker 404, and a request without an ID 422.
 - **Browser:** the administrator's link on Workers downloads the JSON, and Axe found no violations.
 
-**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**CI for the privacy export** — Run 33 at `ec0ed49587d2ec037040aeeb75fb3bc15d9455e7` (https://github.com/wvsever/Flie/actions/runs/46335609930): **success**.
+
+**Results: REL1 accessibility gate, 30 November 2026** — Commit `6346c2d4268f921ad43088d24892de8a6fe74502`. `npm run check`: pass, with 375 backend tests, 90 Angular tests, the cost workload, 14 of 14 smoke checks, 17 of 17 rehearsal checks and 80 Playwright tests (10 of them for this gate).
+
+- **Coverage:** 8 administrator, 4 supervisor and 1 worker screens, each in English, Dutch and French on mobile and desktop Chromium. Every one passed Axe (WCAG 2.0 A and AA, 2.1 AA and 2.2 AA rules), set the page language and did not scroll sideways.
+- **Reflow:** the administrator screens also passed at 320 CSS pixels in French. That check found the Hours page 2 pixels too wide once a timesheet row exists; fixed with tighter cells below 360 pixels and a table box that scrolls on its own.
+- **Keyboard:** a supervisor started and stopped work using only Tab and Enter, and every element that took focus showed an outline or ring.
+- **Not proven by automation:**
+  - screen-reader use (VoiceOver, TalkBack, NVDA);
+  - native-speaker review of Dutch and French;
+  - colour contrast in sunlight on site;
+  - physical-device zoom and text-size settings;
+  - keyboard use of the site chooser, approvals, work orders and planning, which are covered only by Axe and pointer tests.
+
+**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
 
