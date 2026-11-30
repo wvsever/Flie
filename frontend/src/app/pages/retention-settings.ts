@@ -4,7 +4,12 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 
 type Period =
-  'timeRecordYears' | 'planYears' | 'workOrderYears' | 'auditYears' | 'endedRecordYears';
+  | 'timeRecordYears'
+  | 'planYears'
+  | 'workOrderYears'
+  | 'auditYears'
+  | 'endedRecordYears'
+  | 'officialSubmissionYears';
 
 type RetentionPolicy = Readonly<Record<Period, number | null>> & { readonly version: number };
 
@@ -36,6 +41,12 @@ const FIELDS: readonly PeriodField[] = [
     id: 'ended-record-years',
     label: 'settings.endedRecordYears',
     hint: 'settings.endedRecordHint',
+  },
+  {
+    period: 'officialSubmissionYears',
+    id: 'official-submission-years',
+    label: 'settings.officialSubmissionYears',
+    hint: 'settings.officialSubmissionHint',
   },
   {
     period: 'auditYears',
@@ -105,6 +116,7 @@ export class RetentionSettings implements OnInit {
     workOrderYears: null,
     auditYears: null,
     endedRecordYears: null,
+    officialSubmissionYears: null,
   });
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -125,6 +137,7 @@ export class RetentionSettings implements OnInit {
       workOrderYears: policy.workOrderYears,
       auditYears: policy.auditYears,
       endedRecordYears: policy.endedRecordYears,
+      officialSubmissionYears: policy.officialSubmissionYears,
     });
   }
 

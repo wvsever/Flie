@@ -40,6 +40,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/site-detail').then((m) => m.SiteDetail),
       },
       {
+        path: 'official-attendance',
+        canActivate: [adminOnly],
+        loadComponent: () =>
+          import('./pages/official-attendance').then((m) => m.OfficialAttendance),
+      },
+      {
         path: 'workers',
         canActivate: [adminOnly],
         loadComponent: () => import('./pages/workers').then((m) => m.Workers),

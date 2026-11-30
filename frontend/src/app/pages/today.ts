@@ -86,7 +86,14 @@ import { Session } from '../session/session.service';
             <section class="card" aria-labelledby="admin-heading">
               <h2 id="admin-heading">{{ i18n.t('today.adminTitle') }}</h2>
               <p>{{ i18n.t('today.adminBody') }}</p>
-              <a class="btn btn-primary" routerLink="/people">{{ i18n.t('today.managePeople') }}</a>
+              <div class="row-actions">
+                <a class="btn btn-primary" routerLink="/people">{{
+                  i18n.t('today.managePeople')
+                }}</a>
+                <a class="btn btn-secondary" routerLink="/official-attendance">{{
+                  i18n.t('officialDay.title')
+                }}</a>
+              </div>
             </section>
           }
         </div>

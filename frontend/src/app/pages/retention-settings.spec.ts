@@ -10,6 +10,7 @@ const UNSET = {
   workOrderYears: null,
   auditYears: null,
   endedRecordYears: null,
+  officialSubmissionYears: null,
   version: 0,
 };
 
@@ -84,6 +85,7 @@ describe('RetentionSettings', () => {
       workOrderYears: null,
       auditYears: 5,
       endedRecordYears: 10,
+      officialSubmissionYears: null,
       version: 3,
     });
     request.flush({
@@ -92,6 +94,7 @@ describe('RetentionSettings', () => {
       workOrderYears: null,
       auditYears: 5,
       endedRecordYears: 10,
+      officialSubmissionYears: null,
       version: 4,
     });
     await settle(fixture);

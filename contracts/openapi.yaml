@@ -738,6 +738,30 @@ paths:
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /official-attendance:
+    get:
+      operationId: getOfficialDay
+      summary: One day's official attendance for administrators - declared sites, planned workers, submissions and unsettled outcomes.
+      description: >-
+        date (YYYY-MM-DD, company time zone) defaults to today. sites lists each site with a declaration of works in force
+        that day, what the resolver decides there, whether that provider is enabled (only the local mock) and the workers
+        planned there. submissions are every submission registered for that day; unsettled are those of any day still
+        prepared, being sent or of unknown outcome. Names and order are the page's work. Supervisors and workers get 403.
+      parameters:
+        - {
+            name: date,
+            in: query,
+            required: false,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OfficialDay' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /official-submissions/{id}/reconcile:
     post:
       operationId: reconcileOfficialSubmission
@@ -1528,7 +1552,8 @@ paths:
         more than workOrderYears ago, with their photos and history; and audit events older than auditYears that record a
         sign-in or a sweep, or describe a record that no longer exists. With endedRecordYears it deletes engagements and
         assignments that ended more than that many years ago, archived worksites and projects, and deactivated workers
-        without a login, each only once no kept record refers to it. null stops deletion of that kind. A field left out
+        without a login, each only once no kept record refers to it. With officialSubmissionYears it deletes received and rejected official
+        submissions last changed more than that many years ago, with their audit events; an unsettled one is never deleted. null stops deletion of that kind. A field left out
         keeps its saved value. version is the one read (0 before the first save); otherwise 409 version-mismatch.
       requestBody:
         required: true
@@ -1543,6 +1568,7 @@ paths:
                 workOrderYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 auditYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+                officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -2237,6 +2263,24 @@ components:
               provider: { type: string, enum: [ciao] }
               actions: { type: array, items: { type: string, enum: [in, out] } }
         submissions: { type: array, items: { $ref: '#/components/schemas/OfficialSubmission' } }
+    OfficialDay:
+      type: object
+      required: [date, today, sites, submissions, unsettled]
+      properties:
+        date: { $ref: '#/components/schemas/LocalDate' }
+        today: { $ref: '#/components/schemas/LocalDate' }
+        sites:
+          type: array
+          items:
+            type: object
+            required: [worksiteId, decision, providerEnabled, workerIds]
+            properties:
+              worksiteId: { type: string, format: uuid }
+              decision: { $ref: '#/components/schemas/Applicability' }
+              providerEnabled: { type: boolean }
+              workerIds: { type: array, items: { type: string, format: uuid } }
+        submissions: { type: array, items: { $ref: '#/components/schemas/OfficialSubmission' } }
+        unsettled: { type: array, items: { $ref: '#/components/schemas/OfficialSubmission' } }
     OfficialSubmissionCreate:
       type: object
       required: [id, workerId, worksiteId, action, occurredAt]
@@ -2296,13 +2340,23 @@ components:
               lastAt: { type: string, format: date-time }
     RetentionPolicy:
       type: object
-      required: [timeRecordYears, planYears, workOrderYears, auditYears, endedRecordYears, version]
+      required:
+        [
+          timeRecordYears,
+          planYears,
+          workOrderYears,
+          auditYears,
+          endedRecordYears,
+          officialSubmissionYears,
+          version,
+        ]
       properties:
         timeRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         planYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         workOrderYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         auditYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+        officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         version: { type: integer, minimum: 0 }
     WorkOrderOutcome:
       type: object

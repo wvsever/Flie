@@ -16,6 +16,7 @@ const SCREENS: Readonly<
       '/workers',
       '/people',
       '/settings',
+      '/official-attendance',
     ],
   },
   supervisor: { who: /Sam Supervisor/, paths: ['/', '/timesheets', '/sites', `/sites/${HARBOUR}`] },

@@ -84,7 +84,8 @@ export type RouteId =
   | 'declaration.remove'
   | 'me.official'
   | 'officialSubmissions.create'
-  | 'officialSubmission.reconcile';
+  | 'officialSubmission.reconcile'
+  | 'officialDay.get';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -140,6 +141,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/declarations/:id', methods: { DELETE: 'declaration.remove' } },
   { path: '/me/official', methods: { GET: 'me.official' } },
   { path: '/official-submissions', methods: { POST: 'officialSubmissions.create' } },
+  { path: '/official-attendance', methods: { GET: 'officialDay.get' } },
   {
     path: '/official-submissions/:id/reconcile',
     methods: { POST: 'officialSubmission.reconcile' },

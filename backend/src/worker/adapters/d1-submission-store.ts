@@ -144,4 +144,24 @@ export class D1SubmissionStore implements SubmissionStore {
       .all<Row>();
     return rows.results.map(toSubmission);
   }
+
+  async listForDay(date: string, limit: number): Promise<Submission[]> {
+    const rows = await this.db
+      .prepare(
+        'SELECT * FROM official_submissions WHERE registration_date = ? ORDER BY created_at DESC LIMIT ?',
+      )
+      .bind(date, limit)
+      .all<Row>();
+    return rows.results.map(toSubmission);
+  }
+
+  async listUnsettled(limit: number): Promise<Submission[]> {
+    const rows = await this.db
+      .prepare(
+        "SELECT * FROM official_submissions WHERE state NOT IN ('received', 'rejected') ORDER BY created_at DESC LIMIT ?",
+      )
+      .bind(limit)
+      .all<Row>();
+    return rows.results.map(toSubmission);
+  }
 }

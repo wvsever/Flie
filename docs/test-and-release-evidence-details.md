@@ -774,6 +774,42 @@ The checks:
   - The test removes the declaration afterwards.
 - **Not shown:** any real provider, the administrator's screen for submissions and CIAW presence, and retention of submissions.
 
+**Results: the administrator's official attendance page, CIAW presence through the mock and retention of settled submissions (BE2), 30 November 2026** — [ADR 0017 amendment](adr/0017-official-attendance-ports.md#amendment-the-administrators-day-ciaw-presence-through-the-mock-and-retention-30-november-2026), migration `0024`. Local only, with synthetic data and the mock provider; nothing was sent to RSZ. `npm run check` passed with exit code 0:
+
+- backend: 551 tests in 44 files;
+- Angular: 149 tests;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 30 tables;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 110.
+
+The checks:
+
+- **Day view** (API tests):
+  - For declared construction with a future CIaO start, Harbour Lane resolves to CIAW with the mock enabled, and lists Sam, Robin and Kim as planned.
+  - Supervisors and workers get 403, and a malformed date gets 422.
+  - An unknown outcome from June is listed as unsettled. Checking it with the mock's lookup leaves it unknown, with one attempt, and nothing is sent again.
+- **CIAW presence** (API tests):
+  - The administrator's registration for today and for tomorrow is received; yesterday gets 422 `date-not-allowed`.
+  - An unplanned site gets 409 `official-not-planned`.
+  - The supervisor and the worker get 403.
+  - The day lists only the presence registered for it.
+- **Retention:**
+  - With a one-year period, the nightly run deletes an old received and an old rejected submission with their audit events. It keeps an old unknown one and one on the cutoff day, and the sweep record counts 2 and 2.
+  - The policy reads and saves the new period with the others.
+- **Angular:**
+  - The page offers a presence only to the planned worker without one, sends midday UTC of the chosen day, and shows the receipt.
+  - It offers none for a day after tomorrow.
+  - Unknown outcomes are listed before prepared ones, and checking one calls the reconcile route without a new submission.
+- **Browser** (mobile and desktop):
+  - The administrator declares construction, opens the day from the site card and registers one worker's presence, which is shown as received with a `MOCK-` reference.
+  - Axe passes.
+  - The accessibility gate now includes `/official-attendance` in English, Dutch and French and at 320 CSS pixels.
+  - The browser-test server uses a synthetic far-future `CIAO_START_DATE`.
+- **Not shown:** any real provider, mapping of national register numbers, and CIAW cancellation.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**

@@ -307,3 +307,16 @@ export interface MyOfficialStatus {
   }[];
   readonly submissions: readonly OfficialSubmission[];
 }
+
+export interface OfficialDay {
+  readonly date: string;
+  readonly today: string;
+  readonly sites: readonly {
+    readonly worksiteId: string;
+    readonly decision: Applicability;
+    readonly providerEnabled: boolean;
+    readonly workerIds: readonly string[];
+  }[];
+  readonly submissions: readonly OfficialSubmission[];
+  readonly unsettled: readonly OfficialSubmission[];
+}
