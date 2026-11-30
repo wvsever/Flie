@@ -1,4 +1,9 @@
 import {
+  BUDGET_MIB_RANGE,
+  DEFAULT_PHOTO_POLICY,
+  exceedsBudget,
+  RETENTION_DAYS_RANGE,
+  type PhotoPolicy,
   isPhotoType,
   PHOTO_MAX_BYTES,
   PHOTOS_PER_ORDER,
@@ -9,6 +14,7 @@ import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
 import type { Photo, PhotoStore } from './photo-ports';
 import type { ObjectStore, StoredObject } from './ports';
+import { hasPermission } from '../domain/roles';
 import { fail, ok, type Result } from './result';
 import { visibleOrder, type WorkOrderDeps } from './work-orders';
 
@@ -78,6 +84,10 @@ export async function uploadPhoto(
   if (order.state !== 'in-progress') return fail({ kind: 'conflict', reason: 'not-in-progress' });
   if ((await deps.photos.count(order.id)) >= PHOTOS_PER_ORDER)
     return fail({ kind: 'conflict', reason: 'too-many-photos' });
+  // Refuse before the company's storage budget is reached, never after.
+  const [usage, policy] = await Promise.all([deps.photos.usage(), currentPolicy(deps)]);
+  if (exceedsBudget(usage.bytes, bytes.byteLength, policy))
+    return fail({ kind: 'conflict', reason: 'storage-budget' });
 
   const now = new Date(deps.clock.now()).toISOString();
   await sweepReservations(deps, now, 5);
@@ -149,4 +159,98 @@ export async function readPhoto(
     return fail({ kind: 'not-found' });
   const object = await deps.objects.get(photo.objectKey);
   return object === null ? fail({ kind: 'not-found' }) : ok({ photo: view(photo), object });
+}
+
+async function currentPolicy(deps: PhotoDeps): Promise<PhotoPolicy> {
+  return (await deps.photos.getPolicy()) ?? DEFAULT_PHOTO_POLICY;
+}
+
+export interface PhotoPolicyView extends PhotoPolicy {
+  readonly storedBytes: number;
+  readonly photoCount: number;
+}
+
+/** The policy with current usage, for administrators. */
+export async function getPhotoPolicy(
+  deps: PhotoDeps,
+  actor: Actor | null,
+): Promise<Result<PhotoPolicyView>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'company:update')) return fail({ kind: 'forbidden' });
+  const [policy, usage] = await Promise.all([currentPolicy(deps), deps.photos.usage()]);
+  return ok({ ...policy, storedBytes: usage.bytes, photoCount: usage.count });
+}
+
+export async function updatePhotoPolicy(
+  deps: PhotoDeps,
+  actor: Actor | null,
+  input: unknown,
+): Promise<Result<PhotoPolicyView>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'company:update')) return fail({ kind: 'forbidden' });
+  const body = (typeof input === 'object' && input !== null ? input : {}) as Record<
+    string,
+    unknown
+  >;
+  const days = body['retentionDays'];
+  if (
+    typeof days !== 'number' ||
+    !Number.isInteger(days) ||
+    days < RETENTION_DAYS_RANGE[0] ||
+    days > RETENTION_DAYS_RANGE[1]
+  )
+    return fail({ kind: 'invalid', field: 'retentionDays', reason: 'range' });
+  const mib = body['budgetMb'];
+  if (
+    typeof mib !== 'number' ||
+    !Number.isInteger(mib) ||
+    mib < BUDGET_MIB_RANGE[0] ||
+    mib > BUDGET_MIB_RANGE[1]
+  )
+    return fail({ kind: 'invalid', field: 'budgetMb', reason: 'range' });
+  const version = body['version'];
+  if (typeof version !== 'number' || !Number.isInteger(version) || version < 0)
+    return fail({ kind: 'invalid', field: 'version', reason: 'integer' });
+  const saved = await deps.photos.savePolicy(
+    { retentionDays: days, budgetBytes: mib * 1024 * 1024, version },
+    version,
+    actor.userId,
+    new Date(deps.clock.now()).toISOString(),
+  );
+  if (!saved) return fail({ kind: 'conflict', reason: 'version-mismatch' });
+  return getPhotoPolicy(deps, actor);
+}
+
+/**
+ * Deletes photos older than the retention period, but only on accepted work
+ * orders; open work keeps its evidence. Safe to repeat: each photo goes once.
+ */
+export async function sweepExpiredPhotos(
+  deps: PhotoDeps,
+  now: string,
+  maxPerRun = 500,
+): Promise<number> {
+  const policy = await currentPolicy(deps);
+  const before = new Date(Date.parse(now) - policy.retentionDays * 86_400_000).toISOString();
+  let removed = 0;
+  while (removed < maxPerRun) {
+    const batch = await deps.photos.expired(before, Math.min(100, maxPerRun - removed));
+    if (batch.length === 0) break;
+    for (const photo of batch) {
+      await deps.objects.delete(photo.objectKey);
+      await deps.photos.deleteExpired(photo.id, now);
+      removed += 1;
+    }
+  }
+  return removed;
+}
+
+/** The daily maintenance run: expired photos and abandoned uploads. */
+export async function photoMaintenance(
+  deps: PhotoDeps,
+  now: string,
+): Promise<{ expired: number; reservations: number }> {
+  const expired = await sweepExpiredPhotos(deps, now);
+  const reservations = await sweepReservations(deps, now, 100);
+  return { expired, reservations };
 }

@@ -1038,8 +1038,8 @@ paths:
       description: >-
         The body is the image, at most 2 MiB; its bytes must be WebP, JPEG or PNG and match the Content-Type header (422
         otherwise; 413 when the declared length is too large). Repeating the same upload returns 200 with replayed true;
-        the same id with other bytes is 409 mutation-reused. Other 409 reasons are not-in-progress, too-many-photos and
-        worker-inactive.
+        the same id with other bytes is 409 mutation-reused. Other 409 reasons are not-in-progress, too-many-photos,
+        storage-budget and worker-inactive.
       requestBody:
         required: true
         content:
@@ -1210,6 +1210,41 @@ paths:
                         shift: { $ref: '#/components/schemas/Shift' }
                         before: { $ref: '#/components/schemas/Shift' }
                         worksiteLabel: { type: string }
+  /photo-policy:
+    get:
+      operationId: getPhotoPolicy
+      summary: Photo retention and storage budget, with current usage (administrators).
+      responses:
+        '200':
+          description: The policy; defaults (730 days, 8 GiB) until an administrator saves one.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PhotoPolicy' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: updatePhotoPolicy
+      summary: Change photo retention and the storage budget (administrators).
+      description: version is the one read (0 before the first save); otherwise 409 version-mismatch.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [retentionDays, budgetMb, version]
+              properties:
+                retentionDays: { type: integer, minimum: 30, maximum: 3650 }
+                budgetMb: { type: integer, minimum: 100, maximum: 1048576 }
+                version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PhotoPolicy' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:
@@ -1759,6 +1794,15 @@ components:
       properties:
         number: { type: integer, minimum: 1 }
         publishedAt: { type: string, format: date-time }
+    PhotoPolicy:
+      type: object
+      required: [retentionDays, budgetBytes, version, storedBytes, photoCount]
+      properties:
+        retentionDays: { type: integer }
+        budgetBytes: { type: integer }
+        version: { type: integer, minimum: 0 }
+        storedBytes: { type: integer, description: Photos stored or being uploaded. }
+        photoCount: { type: integer }
     WorkOrderOutcome:
       type: object
       required: [workOrder, replayed]

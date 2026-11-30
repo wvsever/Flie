@@ -270,4 +270,67 @@ export const pagesNl: PageMessages = {
   'schedule.change.changed': 'Gewijzigd',
   'schedule.none': 'Er is nog geen planning gepubliceerd.',
   'schedule.empty': 'Geen shifts voor jou in de komende twee weken.',
+  'settings.photos': 'Fotoruimte',
+  'settings.photoUsage': '{used} MB van {budget} MB gebruikt ({percent} %), {count} foto(’s).',
+  'settings.photoUsageLabel': 'Gebruikte fotoruimte',
+  'settings.photoRetention': 'Foto’s bewaren (dagen)',
+  'settings.photoBudget': 'Opslagbudget (MB)',
+  'settings.photoHint':
+    'Uploads worden geweigerd voor het budget bereikt is. Foto’s van aanvaarde werkbonnen ouder dan de termijn worden ’s nachts verwijderd; foto’s van open werk nooit.',
+  'settings.photoSaved': 'Foto-instellingen opgeslagen.',
+  'error.last-admin': 'Het bedrijf heeft minstens één actieve beheerder nodig.',
+  'error.self-deactivation': 'Je kunt je eigen account niet deactiveren.',
+  'error.self-demotion':
+    'Je kunt je eigen beheerdersrol niet verwijderen. Vraag het aan een andere beheerder.',
+  'error.invalid-transition':
+    'Je status is gewijzigd, bijvoorbeeld op een ander toestel. De nieuwste status wordt getoond.',
+  'error.timeline-changed':
+    'Je status is gewijzigd, bijvoorbeeld op een ander toestel. De nieuwste status wordt getoond.',
+  'error.out-of-order':
+    'Dit ligt vóór je laatst geregistreerde actie. Vraag je ploegleider om het te corrigeren.',
+  'error.in-the-future':
+    'De klok van dit toestel loopt voor. Stel datum en tijd van je telefoon in en probeer opnieuw.',
+  'error.too-old':
+    'Dit is te lang geleden om zelf te registreren. Vraag je ploegleider om het te corrigeren.',
+  'error.not-engaged': 'Je hebt vandaag geen actieve tewerkstelling. Vraag het aan je beheerder.',
+  'error.no-worker': 'Je account is niet gekoppeld aan een medewerker. Vraag het aan je beheerder.',
+  'error.mutation-reused':
+    'Deze actie is al met andere gegevens geregistreerd. Vernieuw en probeer opnieuw.',
+  'error.already-linked': 'Voor dit werk is al een werf gekozen.',
+  'error.not-a-start': 'Een werf kan alleen bij een start worden gekozen.',
+  'error.open-session': 'Er loopt nog werk. Stop het voor je goedkeurt.',
+  'error.site-pending':
+    'Voor sommig werk is nog geen werf gekozen. Kies de werf voor je goedkeurt.',
+  'error.stale-revision':
+    'De uren zijn gewijzigd terwijl je keek. De nieuwste cijfers worden getoond; controleer ze en keur opnieuw goed.',
+  'error.self-approval': 'Je kunt je eigen uren niet goedkeuren.',
+  'error.already-approved': 'Deze week is al goedgekeurd.',
+  'error.nothing-to-approve': 'Er is geen tijd om goed te keuren of in te dienen.',
+  'error.not-approved': 'Deze week is niet goedgekeurd.',
+  'error.self-correction': 'Je kunt je eigen uren niet corrigeren.',
+  'error.week-approved': 'Deze week is goedgekeurd. Heropen ze voor je corrigeert.',
+  'error.inconsistent-timeline':
+    'Dan klopt de dag niet meer, bijvoorbeeld een stop zonder start. Controleer de volgorde.',
+  'error.already-voided': 'Deze registratie telt al niet meer mee.',
+  'error.no-engagement': 'Deze medewerker heeft geen tewerkstelling voor die data.',
+  'error.overlapping-assignment':
+    'Deze medewerker is al voor een deel van die periode aan deze werf toegewezen.',
+  'error.overlapping-engagement':
+    'Deze medewerker heeft al een tewerkstelling op een deel van die data.',
+  'error.site-archived': 'Deze werf is gearchiveerd.',
+  'error.project-archived': 'Dit project is gearchiveerd.',
+  'error.worker-inactive': 'Deze medewerker is inactief.',
+  'error.user-already-linked': 'Dat gebruikersaccount is al aan een andere medewerker gekoppeld.',
+  'error.already-ended': 'Dit eindigt al op of vóór die datum.',
+  'error.end-before-start': 'De einddatum ligt vóór de startdatum.',
+  'error.self-acceptance': 'Je kunt je eigen werk niet aanvaarden of terugsturen.',
+  'error.not-editable': 'Het werk is gestart, dus dit kan niet meer gewijzigd worden.',
+  'error.not-assigned-to-site':
+    'Deze werknemer is op de geplande datum niet aan de werf toegewezen.',
+  'error.not-in-progress': 'Foto’s kunnen alleen toegevoegd worden terwijl het werk bezig is.',
+  'error.too-many-photos': 'Deze werkbon heeft al het maximale aantal foto’s.',
+  'error.overlapping-shift': 'Dit overlapt met een andere shift of afwezigheid van deze werknemer.',
+  'error.worker-absent': 'De werknemer is op dat moment afwezig.',
+  'error.storage-budget':
+    'De fotoruimte van het bedrijf is vol. Vraag een beheerder het budget te verhogen of foto’s korter te bewaren.',
 };

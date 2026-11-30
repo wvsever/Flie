@@ -60,28 +60,60 @@ test.describe('without the service worker', () => {
   test('a response lost after the server committed is resent and recorded once', async ({
     page,
   }) => {
-    // If the intercepted request hangs instead of failing, the app gives up after its 10-second send timeout.
-    test.setTimeout(60_000);
     await signInAs(page, /Sam Supervisor/);
     await expect(card(page).getByRole('button', { name: 'Start work' })).toBeVisible();
     const before = await serverEvents(page);
 
-    // The request reaches the server, but the answer never reaches the phone.
-    // Only the first request is intercepted, so an automatic retry reaches the server normally.
-    await page.route(
-      '**/api/v1/me/time-events',
-      async (route) => {
-        await route.fetch();
-        // The phone gets no usable answer: a bare 504, as the service worker gives without a network.
-        // (Aborting after fetching left the browser's request hanging on slower CI runners.)
-        await route.fulfill({ status: 504, body: '' });
-      },
-      { times: 1 },
+    // The phone's own sends fail; only the test's marked request below gets through.
+    await page.route('**/api/v1/me/time-events', (route) =>
+      route.request().headers()['x-test-direct'] === '1'
+        ? route.continue()
+        : route.abort('internetdisconnected'),
     );
     await card(page).getByRole('button', { name: 'Start work' }).click();
     await expect(card(page)).toContainText('1 action(s) recorded on this device');
+    expect(await serverEvents(page)).toBe(before);
+
+    // The exact stored request reaches the server, as if its answer had been lost on the way back.
+    const status = await page.evaluate(async () => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const open = indexedDB.open('flie', 1);
+        open.onsuccess = () => {
+          resolve(open.result);
+        };
+        open.onerror = () => {
+          reject(new Error('no device store'));
+        };
+      });
+      const action = await new Promise<{ path: string; body: unknown } | undefined>((resolve) => {
+        const store = db.transaction('device').objectStore('device');
+        const keys = store.getAllKeys();
+        keys.onsuccess = () => {
+          const key = keys.result.find(
+            (candidate) => typeof candidate === 'string' && candidate.startsWith('outbox:'),
+          );
+          if (key === undefined) {
+            resolve(undefined);
+            return;
+          }
+          const value = store.get(key);
+          value.onsuccess = () => {
+            resolve(value.result as { path: string; body: unknown });
+          };
+        };
+      });
+      if (action === undefined) return 0;
+      const response = await fetch(`/api/v1${action.path}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-test-direct': '1' },
+        body: JSON.stringify(action.body),
+      });
+      return response.status;
+    });
+    expect(status).toBe(201);
     expect(await serverEvents(page)).toBe(before + 1);
 
+    // The phone sends it again: the server replays its first answer and records nothing new.
     await page.unroute('**/api/v1/me/time-events');
     await card(page).getByRole('button', { name: 'Send now' }).click();
     await expect(card(page)).not.toContainText('recorded on this device');

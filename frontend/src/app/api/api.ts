@@ -61,6 +61,7 @@ export class ApiError extends Error {
       'too-many-photos',
       'overlapping-shift',
       'worker-absent',
+      'storage-budget',
     ];
     if (this.reason !== null && known.includes(this.reason))
       return `error.${this.reason}` as MessageKey;

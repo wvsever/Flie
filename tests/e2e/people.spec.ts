@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { signInAs } from './support';
+import { expectNoAxeViolations, signInAs } from './support';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -94,4 +94,21 @@ test('the language follows the member choice', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await page.getByRole('button', { name: 'Se déconnecter' }).click();
   await expect(page.getByRole('heading', { name: 'Se connecter' })).toBeVisible();
+});
+
+test('an administrator sees photo storage use and changes how long photos are kept', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/settings');
+  const photos = page.getByRole('form', { name: 'Photo storage' });
+  await expect(photos).toContainText(/MB of \d[\d,.]* MB used/);
+  await photos.getByLabel('Keep photos for (days)').fill('365');
+  await photos.getByRole('button', { name: 'Save' }).click();
+  await expect(photos.getByRole('status')).toContainText('Photo settings saved.');
+  await page.reload();
+  await expect(
+    page.getByRole('form', { name: 'Photo storage' }).getByLabel('Keep photos for (days)'),
+  ).toHaveValue('365');
+  await expectNoAxeViolations(page);
 });

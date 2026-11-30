@@ -85,6 +85,10 @@ Test each migration on a disposable local database (`npm run smoke` starts from 
 ## Operational limits
 Check current official limits and set conservative monitoring thresholds. Free quotas may hard-fail and R2 can incur billable overages. Evaluate CPU for auth/signing, D1 query efficiency, photo size, storage, upload operations and account-wide limits. Establish retention, backup and restoration costs; no assumption of free production availability. For statutory registration, provide direct official fallback in the app and operating procedure.
 
+## Scheduled maintenance
+
+The Worker has a daily cron trigger (`17 3 * * *`, UTC) in `backend/wrangler.jsonc` and `infrastructure/wrangler.example.jsonc`. It deletes photos past the retention period on accepted work orders, and uploads abandoned for more than a day ([ADR 0010](adr/0010-work-order-photos.md)). It logs only counts. Check the staging and production environments in the rendered configuration still carry the trigger. Retention and the photo storage budget are set by an administrator under **Settings → Photo storage**; the defaults are 730 days and 8 GiB.
+
 ## Cost workload
 
 `npm run workload` (ticket [A3](implementation-plan.md#ticket-a3)) estimates what one company's normal use costs in D1 and Worker requests, without any Cloudflare account. It runs in the same workerd test runtime as the backend suite, against local D1.

@@ -391,6 +391,21 @@ describe('A3 crew week', () => {
       )
     ).text();
     expect(csv.split('\n').filter((line) => line.includes('(synthetic)'))).toHaveLength(CREW);
+    // The nightly maintenance run (photo retention and abandoned uploads), measured like a request.
+    {
+      const meter = newMeter();
+      const controller: ScheduledController = {
+        cron: '17 3 * * *',
+        scheduledTime: Date.now(),
+        noRetry: () => undefined,
+      };
+      await worker.scheduled(
+        controller,
+        workerEnv({ DB: meteredD1(env.DB, meter), FILES: countingFiles }),
+      );
+      add(byRoute, 'scheduled photo maintenance', meter);
+      add(byDay, approvalDay, meter);
+    }
     const weekSize = await databaseSize();
 
     const fmt = (value: number): string => value.toLocaleString('en');

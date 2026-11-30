@@ -1,6 +1,6 @@
 # ADR 0010 — Private photos on work orders
 
-Status: accepted for the first slice of ticket F2, 29 November 2026. Register entry: [D-542809c6-0ffa-4394-971c-e66edbb6fb5b](../decisions-details.md#d-542809c6-0ffa-4394-971c-e66edbb6fb5b).
+Status: accepted for the first slice of ticket F2, 29 November 2026; retention and the storage budget added on 30 November 2026. Register entry: [D-542809c6-0ffa-4394-971c-e66edbb6fb5b](../decisions-details.md#d-542809c6-0ffa-4394-971c-e66edbb6fb5b).
 
 ## Context
 
@@ -14,6 +14,8 @@ Crews need to show what they did, and supervisors need to see it before acceptin
 - **Storage.** Objects are private in R2 under random keys (`photos/<uuid>`) that say nothing about the worker, site or order. A row is reserved before the object is written and marked stored afterwards. A retry of an interrupted upload finishes it. Reservations older than 24 hours are swept on later uploads, with any object they wrote, so no object is left without a record.
 - **Serving.** The Worker streams the bytes after the same check as the order, with `Cache-Control: private, no-store`, `nosniff`, `Content-Disposition: inline` and `Cross-Origin-Resource-Policy: same-origin`. The service worker does not cache API responses.
 
+- **Retention and budget.** A single-row `photo_policy` holds how long photos are kept and the storage budget. Defaults apply until an administrator saves one: 730 days and 8 GiB, below the 10 GB-month R2 free storage. An upload that would pass the budget is refused (`storage-budget`), reserved uploads included. A daily scheduled Worker run (cron `17 3 * * *`) deletes photos older than the retention period, object first and then record with an audit event. It only touches photos of accepted work orders, so open work keeps its evidence. The run also sweeps abandoned reservations, deletes each photo once and is safe to repeat.
+
 ## Consequences
 
-The cost workload measured 10 D1 rows written and 1 R2 write per photo. For 25 workers taking two 150 KB photos a day, that is about 1.7 GB a year before backups, inside the R2 free storage for several years, if the company keeps that pace and no backup copies. Not in this slice: retention and deletion, thumbnails and derivatives, AVIF, an optional original, an R2 byte budget that refuses uploads before the operator's limit, EXIF location stripping beyond what re-encoding removes, and photos outside work orders.
+The cost workload measured 10 D1 rows written and 1 R2 write per photo. For 25 workers taking two 150 KB photos a day, that is about 1.7 GB a year before backups, inside the R2 free storage for several years, if the company keeps that pace and no backup copies. Not yet built: thumbnails and derivatives, AVIF, an optional original, EXIF location stripping beyond what re-encoding removes, and photos outside work orders.

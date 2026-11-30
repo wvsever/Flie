@@ -27,3 +27,28 @@ export function sniffPhotoType(bytes: Uint8Array): PhotoType | null {
   if (bytes.length >= 12 && ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') return 'image/webp';
   return null;
 }
+
+/** How long photos are kept and how much storage they may use. */
+export interface PhotoPolicy {
+  readonly retentionDays: number;
+  readonly budgetBytes: number;
+  readonly version: number;
+}
+
+const MIB = 1024 * 1024;
+/**
+ * Two years, and 8 GiB: below the 10 GB-month R2 free storage, leaving room for
+ * the operator's own backups. Each company changes these in Settings.
+ */
+export const DEFAULT_PHOTO_POLICY: PhotoPolicy = {
+  retentionDays: 730,
+  budgetBytes: 8 * 1024 * MIB,
+  version: 0,
+};
+export const RETENTION_DAYS_RANGE = [30, 3650] as const;
+export const BUDGET_MIB_RANGE = [100, 1024 * 1024] as const;
+
+/** True when storing `bytes` more would pass the budget. */
+export function exceedsBudget(storedBytes: number, bytes: number, policy: PhotoPolicy): boolean {
+  return storedBytes + bytes > policy.budgetBytes;
+}

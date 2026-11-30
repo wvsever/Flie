@@ -70,7 +70,9 @@ export type RouteId =
   | 'plan.absences.create'
   | 'plan.absence.delete'
   | 'plan.publish'
-  | 'me.schedule';
+  | 'me.schedule'
+  | 'photoPolicy.get'
+  | 'photoPolicy.update';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -149,6 +151,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/plan/absences/:id', methods: { DELETE: 'plan.absence.delete' } },
   { path: '/plan/publish', methods: { POST: 'plan.publish' } },
   { path: '/me/schedule', methods: { GET: 'me.schedule' } },
+  { path: '/photo-policy', methods: { GET: 'photoPolicy.get', PUT: 'photoPolicy.update' } },
   {
     path: '/work-orders/:id/photos/:photoId',
     methods: { GET: 'workOrder.photo.get', PUT: 'workOrder.photo.put' },

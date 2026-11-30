@@ -275,4 +275,67 @@ export const pagesFr: PageMessages = {
   'schedule.change.changed': 'Modifié',
   'schedule.none': 'Aucun planning n’a encore été publié.',
   'schedule.empty': 'Aucun poste prévu pour vous dans les deux prochaines semaines.',
+  'settings.photos': 'Stockage des photos',
+  'settings.photoUsage': '{used} Mo sur {budget} Mo utilisés ({percent} %), {count} photo(s).',
+  'settings.photoUsageLabel': 'Stockage photo utilisé',
+  'settings.photoRetention': 'Conserver les photos (jours)',
+  'settings.photoBudget': 'Budget de stockage (Mo)',
+  'settings.photoHint':
+    'Les envois sont refusés avant d’atteindre le budget. Les photos des bons acceptés plus anciennes que la période sont supprimées chaque nuit ; celles du travail en cours jamais.',
+  'settings.photoSaved': 'Paramètres photo enregistrés.',
+  'error.last-admin': "L'entreprise a besoin d'au moins un administrateur actif.",
+  'error.self-deactivation': 'Vous ne pouvez pas désactiver votre propre compte.',
+  'error.self-demotion':
+    "Vous ne pouvez pas retirer votre propre rôle d'administrateur. Demandez à un autre administrateur.",
+  'error.invalid-transition':
+    'Votre statut a changé, par exemple sur un autre appareil. Le dernier statut est affiché.',
+  'error.timeline-changed':
+    'Votre statut a changé, par exemple sur un autre appareil. Le dernier statut est affiché.',
+  'error.out-of-order':
+    "C'est antérieur à votre dernière action enregistrée. Demandez une correction à votre chef d'équipe.",
+  'error.in-the-future':
+    "L'horloge de cet appareil avance. Réglez la date et l'heure de votre téléphone, puis réessayez.",
+  'error.too-old':
+    "C'est trop ancien pour l'enregistrer vous-même. Demandez une correction à votre chef d'équipe.",
+  'error.not-engaged':
+    "Vous n'avez pas d'engagement actif aujourd'hui. Demandez à votre administrateur.",
+  'error.no-worker':
+    "Votre compte n'est pas lié à une fiche d'ouvrier. Demandez à votre administrateur.",
+  'error.mutation-reused':
+    'Cette action a déjà été enregistrée avec d’autres détails. Actualisez et réessayez.',
+  'error.already-linked': 'Un chantier est déjà choisi pour ce travail.',
+  'error.not-a-start': 'Un chantier ne peut être choisi que sur un début.',
+  'error.open-session': "Un travail est encore en cours. Arrêtez-le avant d'approuver.",
+  'error.site-pending':
+    "Certains travaux n'ont pas encore de chantier. Choisissez-le avant d'approuver.",
+  'error.stale-revision':
+    'Les heures ont changé pendant votre consultation. Les derniers chiffres sont affichés ; vérifiez-les et approuvez à nouveau.',
+  'error.self-approval': 'Vous ne pouvez pas approuver vos propres heures.',
+  'error.already-approved': 'Cette semaine est déjà approuvée.',
+  'error.nothing-to-approve': "Il n'y a pas de temps à approuver ou à remettre.",
+  'error.not-approved': "Cette semaine n'est pas approuvée.",
+  'error.self-correction': 'Vous ne pouvez pas corriger vos propres heures.',
+  'error.week-approved': 'Cette semaine est approuvée. Rouvrez-la avant de corriger.',
+  'error.inconsistent-timeline':
+    "La journée deviendrait incohérente, par exemple une fin sans début. Vérifiez l'ordre des enregistrements.",
+  'error.already-voided': 'Cet enregistrement ne compte déjà plus.',
+  'error.no-engagement': "Cet ouvrier n'a pas d'engagement couvrant ces dates.",
+  'error.overlapping-assignment':
+    'Cet ouvrier est déjà affecté à ce chantier pour une partie de cette période.',
+  'error.overlapping-engagement': 'Cet ouvrier a déjà un engagement sur une partie de ces dates.',
+  'error.site-archived': 'Ce chantier est archivé.',
+  'error.project-archived': 'Ce projet est archivé.',
+  'error.worker-inactive': 'Cet ouvrier est inactif.',
+  'error.user-already-linked': 'Ce compte utilisateur est déjà lié à un autre ouvrier.',
+  'error.already-ended': 'Ceci se termine déjà à cette date ou avant.',
+  'error.end-before-start': 'La date de fin précède la date de début.',
+  'error.self-acceptance': 'Vous ne pouvez pas accepter ni renvoyer votre propre travail.',
+  'error.not-editable': 'Le travail a commencé ; ceci ne peut plus être modifié.',
+  'error.not-assigned-to-site': 'Ce travailleur n’est pas affecté au chantier à la date prévue.',
+  'error.not-in-progress': 'Les photos ne peuvent être ajoutées que pendant le travail.',
+  'error.too-many-photos': 'Ce bon de travail a déjà le nombre maximal de photos.',
+  'error.overlapping-shift': 'Cela chevauche un autre poste ou une absence de ce travailleur.',
+  'error.worker-absent': 'Le travailleur est absent à ce moment-là.',
+  'error.storage-budget':
+    'Le stockage photo de l’entreprise est plein. Demandez à un administrateur d’augmenter le budget ou de raccourcir la conservation.',
 };

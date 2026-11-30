@@ -306,6 +306,11 @@ const SITE_HANDLERS = {
   ),
   'workOrder.update': siteMutation((c, b) => workOrders.editWorkOrder(c.sites, c.actor, id(c), b)),
   'workOrder.act': siteMutation((c, b) => workOrders.actOnWorkOrder(c.sites, c.actor, id(c), b)),
+  'photoPolicy.get': siteRead(
+    (c) => photos.getPhotoPolicy(c.sites, c.actor),
+    (policy) => policy,
+  ),
+  'photoPolicy.update': siteMutation((c, b) => photos.updatePhotoPolicy(c.sites, c.actor, b)),
   'workOrder.photos.list': siteRead(
     (c) => photos.listPhotos(c.sites, c.actor, id(c)),
     (list) => ({ photos: list }),
@@ -628,6 +633,23 @@ const CROSS_SITE: ProblemDetails = {
   extensions: { reason: 'cross-site-request' },
 };
 
+/** Everything the site, time, work-order, photo and planning use cases need, for one request or run. */
+function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
+  return {
+    store: new D1SiteStore(env.DB),
+    clock: deps.clock,
+    random: webRandom,
+    time: new D1TimeStore(env.DB),
+    timesheets: new D1TimesheetStore(env.DB),
+    workOrders: new D1WorkOrderStore(env.DB),
+    photos: new D1PhotoStore(env.DB),
+    planning: new D1PlanningStore(env.DB),
+    objects: new R2ObjectStore(env.FILES),
+    sha256Hex: sha256OfBytes,
+    companyTimeZone: async () => (await deps.store.getCompany())?.timezone ?? 'Europe/Brussels',
+  };
+}
+
 // The entry module may export only handlers: workerd rejects any other named export.
 export default {
   async fetch(request, env): Promise<Response> {
@@ -669,20 +691,7 @@ export default {
             requestId,
             params: match.params,
             deps,
-            sites: {
-              store: new D1SiteStore(env.DB),
-              clock: deps.clock,
-              random: webRandom,
-              time: new D1TimeStore(env.DB),
-              timesheets: new D1TimesheetStore(env.DB),
-              workOrders: new D1WorkOrderStore(env.DB),
-              photos: new D1PhotoStore(env.DB),
-              planning: new D1PlanningStore(env.DB),
-              objects: new R2ObjectStore(env.FILES),
-              sha256Hex: sha256OfBytes,
-              companyTimeZone: async () =>
-                (await deps.store.getCompany())?.timezone ?? 'Europe/Brussels',
-            },
+            sites: siteDeps(env, deps),
             actor,
             oidc: oidcProvider(env),
           };
@@ -693,5 +702,18 @@ export default {
       logError(requestId, 'unhandled API error', error);
       return problemResponse({ status: 500, title: 'Internal Server Error' }, requestId);
     }
+  },
+
+  /** Daily maintenance (see the cron trigger in wrangler.jsonc): photo retention and abandoned uploads. */
+  async scheduled(_controller, env): Promise<void> {
+    const deps: IdentityDeps = {
+      store: new D1IdentityStore(env.DB),
+      clock: { now: () => new Date().toISOString() },
+      random: webRandom,
+      hash: sha256Hex,
+    };
+    const result = await photos.photoMaintenance(siteDeps(env, deps), deps.clock.now());
+    // Counts only: never photo ids, keys or personal data.
+    console.log(JSON.stringify({ level: 'info', message: 'photo maintenance', ...result }));
   },
 } satisfies ExportedHandler<Env>;
