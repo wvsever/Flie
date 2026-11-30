@@ -87,6 +87,7 @@ describe('SignIn', () => {
     await settle(fixture);
     const page = fixture.nativeElement as HTMLElement;
     expect(page.querySelector('h1')?.textContent.trim()).toBe('Try Flie');
+    expect(page.querySelector('h1')?.classList.contains('visually-hidden')).toBe(true);
     expect(page.textContent).not.toContain('not set up');
     expect(page.textContent).not.toContain('Only on this computer');
     // The role cards explain the demo; no separate description.

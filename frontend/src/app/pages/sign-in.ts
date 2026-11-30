@@ -69,6 +69,10 @@ const KNOWN_ERRORS = new Set([
       overflow-wrap: anywhere;
     }
 
+    .auth-header:has(h1.visually-hidden) .auth-brand {
+      margin-bottom: 0;
+    }
+
     .auth-brand img {
       flex: none;
       border-radius: 10px;
@@ -208,7 +212,8 @@ const KNOWN_ERRORS = new Set([
             <img src="icons/flie-icon-192.png" alt="" width="44" height="44" />
             <span>{{ company.name() }}</span>
           </p>
-          <h1 id="sign-in-heading">
+          <!-- In a demo the logo, company name and role cards say enough; the heading stays for screen readers. -->
+          <h1 id="sign-in-heading" [class.visually-hidden]="demoOnly()">
             {{ i18n.t(demoOnly() ? 'signIn.demoTitle' : 'signIn.title') }}
           </h1>
           <!-- In a demo the role cards explain themselves; a real sign-in says what it is for. -->
