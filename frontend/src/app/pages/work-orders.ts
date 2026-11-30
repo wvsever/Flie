@@ -378,11 +378,13 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
 
   constructor() {
     super();
-    // Once the server has answered an action, fetch the orders as it now has them.
+    // Once the server has answered an action, keep what it confirmed, then fetch the orders as
+    // it now has them. Folding first means a reload that fails offline cannot bring back an
+    // older state.
     let seen: number | null = null;
     effect(() => {
       const settled = this.outbox.workOrdersSettled();
-      if (seen !== null && settled !== seen) void untracked(() => this.reload());
+      if (seen !== null && settled !== seen) void untracked(() => this.keepConfirmedAndReload());
       seen = settled;
     });
   }
@@ -424,9 +426,20 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
       this.orders.set(workOrders);
       await this.cache.put('work-orders', workOrders);
     } catch {
-      // Offline: show the last list this device saw; actions wait in the outbox.
-      this.orders.set((await this.cache.get<WorkOrder[]>('work-orders')) ?? []);
+      // Offline: keep the list on screen, or on first load show the last list this device saw.
+      if (this.orders().length === 0)
+        this.orders.set((await this.cache.get<WorkOrder[]>('work-orders')) ?? []);
     }
+  }
+
+  private async keepConfirmedAndReload(): Promise<void> {
+    const confirmed = this.outbox.confirmed().filter((action) => workOrderIdOf(action) !== null);
+    if (confirmed.length > 0) {
+      const kept = withQueuedActions(this.orders(), confirmed);
+      this.orders.set(kept);
+      await this.cache.put('work-orders', kept);
+    }
+    await this.reload();
   }
 
   protected refusedFor(orderId: string): OutboxAction[] {

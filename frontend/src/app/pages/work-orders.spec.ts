@@ -243,6 +243,25 @@ describe('MyWorkOrders', () => {
     expect(root.querySelector('[role="alert"]')).toBeNull();
   });
 
+  it('keeps a confirmed start when the reload after it fails offline', async () => {
+    await render([order()]);
+    button(root, 'Start').click();
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/work-orders/o1/actions')
+      .flush({ workOrder: order({ state: 'in-progress', version: 3 }), replayed: false });
+    await settle(fixture);
+    // The connection drops before the reload answers, and the time card clears confirmed actions.
+    http
+      .expectOne('/api/v1/me/work-orders')
+      .error(new ProgressEvent('error'), { status: 0, statusText: 'Unknown Error' });
+    await settle(fixture);
+    TestBed.inject(Outbox).clearConfirmed();
+    await settle(fixture);
+    expect(root.textContent).toContain('In progress');
+    expect(() => button(root, 'Mark complete')).not.toThrow();
+  });
+
   it('says when there is nothing for today', async () => {
     await render([]);
     expect(root.textContent).toContain('No work orders for today.');
