@@ -60,7 +60,8 @@ Sign in as **Kevin Vermeulen**. The tab bar shows Today, Plan, Hours and Sites; 
 6. Under **More**, **Workers / Medewerkers / Ouvriers**: the subcontractors' workers, and **Export data** for everything held about one person.
 7. Under **More**, **Vehicles / Voertuigen / Véhicules**: two vans with their drivers and a pick-up not assigned to anyone; assign it from a later day. **Trips / Ritten / Trajets** lists last week's trips with one correction, and downloads them as CSV.
 8. Under **More**, **Payroll export / Loonexport / Export de paie**, two weeks back: the approved hours as lines with the example payroll codes, checked to the minute against the approved figures before you can download. The mapping has two versions; the second, from two weeks ago, adds codes for family events and training.
-9. **Settings / Instellingen / Paramètres**, under **More** or in the menu under your initials: company name and language, photo retention and storage budget, and how long records are kept.
+9. **Today**, **Obligations today / Verplichtingen vandaag / Obligations du jour**: for each open site, what the recorded rules say about official attendance registration and the declaration of works. Appartementen Gent has construction works above €500,000, so attendance stays **Unknown** until a CIaO start date is configured: Flie does not guess it. The Leuven works are below the threshold, so attendance is **Not applicable**. The declaration of works is **Unknown** everywhere, because its legal instrument and date are not recorded in Flie yet. **Rules and sources** lists each rule's instrument. Under **More**, **Official attendance** and a site's **Declaration of works** card show the same decisions per site.
+10. **Settings / Instellingen / Paramètres**, under **More** or in the menu under your initials: company name and language, photo retention and storage budget, and how long records are kept.
 
 ## Known limits of the demo
 

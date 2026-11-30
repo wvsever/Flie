@@ -546,6 +546,41 @@ function baseStatements(): string[] {
       },
     ).join(',\n')};`,
   );
+  // Declarations of works (BE2, BC1), so the official attendance and obligations cards show real
+  // cases: large construction works, which stay unknown until a CIaO start date is configured,
+  // and small works below the threshold. Invented references with the letters CIaO accepts.
+  statements.push(
+    `INSERT INTO site_declarations (id, worksite_id, starts_on, ends_on, activity, declaration_reference, amount_excl_vat_cents, subcontracting_levels, version, created_by, created_at, updated_at) VALUES ${[
+      row(
+        randomUUID(),
+        siteIds.ghent,
+        setupDate,
+        null,
+        'construction',
+        '1Y1DEMXGHENT1',
+        82_000_000,
+        null,
+        1,
+        userOf('admin'),
+        setupAt,
+        setupAt,
+      ),
+      row(
+        randomUUID(),
+        siteIds.leuven,
+        setupDate,
+        null,
+        'construction',
+        '1Y1DEMXLEUVN2',
+        18_500_000,
+        null,
+        1,
+        userOf('admin'),
+        setupAt,
+        setupAt,
+      ),
+    ].join(',\n')};`,
+  );
   const assignments: string[] = [];
   for (const [site, supervisor] of Object.entries(supervisorOf) as [SiteKey, PersonKey][]) {
     assignments.push(

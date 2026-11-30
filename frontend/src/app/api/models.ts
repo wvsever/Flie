@@ -454,3 +454,37 @@ export interface OfficialIdentifiers {
   }[];
   readonly canStoreNationalNumbers: boolean;
 }
+
+/** One obligation for one site on one day, under a recorded rule version (BC1, ADR 0025). */
+export interface ComplianceEvaluation {
+  readonly obligation: 'official-attendance' | 'declaration-of-works';
+  readonly ruleVersion: string | null;
+  readonly state: 'required' | 'not-applicable' | 'unknown';
+  readonly reason: string;
+  readonly provider: 'ciaw' | 'ciao' | null;
+  readonly nextAction:
+    | 'register-through-provider'
+    | 'register-in-checkinatwork'
+    | 'workers-register-in-ciao'
+    | 'record-declaration'
+    | 'configure-ciao-start'
+    | 'review'
+    | 'none';
+}
+
+export interface ComplianceOverview {
+  readonly date: string;
+  readonly sites: readonly {
+    readonly worksiteId: string;
+    readonly evaluations: readonly ComplianceEvaluation[];
+  }[];
+  readonly rules: readonly {
+    readonly obligation: string;
+    readonly version: string;
+    readonly instrument: string | null;
+    readonly source: string;
+    readonly effectiveFrom: string | null;
+    readonly effectiveUntil: string | null;
+    readonly validated: boolean;
+  }[];
+}

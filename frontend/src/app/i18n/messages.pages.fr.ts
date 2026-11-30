@@ -183,6 +183,33 @@ export const pagesFr: PageMessages = {
   'ciaw.note':
     'Ouvre le service officiel dans un nouvel onglet, où vous vous connectez avec l’accès sécurisé de l’entreprise. Flie n’y envoie rien, ne garde aucun résultat et n’enregistre personne.',
   'ciaw.offline': 'Checkinatwork demande une connexion. Flie ne garde rien à envoyer plus tard.',
+  'compliance.title': 'Obligations du jour',
+  'compliance.hint':
+    'Ce que disent les règles enregistrées pour chaque chantier ouvert aujourd’hui. Inconnu signifie qu’une personne doit vérifier : Flie ne devine jamais et ne donne aucun verdict général de conformité.',
+  'compliance.obligation.official-attendance': 'Enregistrement officiel des présences',
+  'compliance.obligation.declaration-of-works': 'Déclaration de travaux',
+  'compliance.state.required': 'Obligatoire',
+  'compliance.state.not-applicable': 'Non applicable',
+  'compliance.state.unknown': 'Inconnu',
+  'compliance.service': 'Via {service}.',
+  'compliance.action.register-through-provider':
+    'Les enregistrements passent par le service connecté.',
+  'compliance.action.register-in-checkinatwork':
+    'Enregistrez la présence journalière de chaque travailleur planifié dans Checkinatwork avant le début du travail.',
+  'compliance.action.workers-register-in-ciao':
+    'Chaque travailleur enregistre lui-même son arrivée et son départ, sur le chantier, par une voie officielle.',
+  'compliance.action.record-declaration': 'Enregistrez la déclaration de travaux du chantier.',
+  'compliance.action.configure-ciao-start':
+    'Configurez la date de début de CIaO pour la construction dès qu’elle est confirmée.',
+  'compliance.action.review': 'Une personne doit vérifier.',
+  'compliance.action.none': 'Rien à faire.',
+  'compliance.reason.rule-not-validated':
+    'Son instrument juridique et sa date d’entrée en vigueur ne sont pas encore enregistrés dans Flie',
+  'compliance.reason.no-rule-recorded': 'Aucune règle n’est enregistrée pour ce jour',
+  'compliance.reason.not-modelled': 'Flie ne modélise pas encore cette obligation',
+  'compliance.noSites': 'Aucun chantier ouvert.',
+  'compliance.sources': 'Règles et sources',
+  'compliance.notRecorded': 'instrument juridique et date non enregistrés',
   'officialLink.title': 'Présence officielle (Check in and out at work)',
   'officialLink.hint':
     'Collez le lien ou la cible du QR du chantier, issu de la déclaration de travaux. Les travailleurs planifiés ici voient alors Enregistrer la présence officielle sur Aujourd’hui, qui ouvre le service public. Flie n’y envoie rien.',

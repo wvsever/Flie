@@ -113,7 +113,8 @@ export type RouteId =
   | 'employer.officialNumber.set'
   | 'employer.officialNumber.remove'
   | 'worksite.officialPlace.set'
-  | 'worksite.officialPlace.remove';
+  | 'worksite.officialPlace.remove'
+  | 'compliance.get';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -174,6 +175,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/official-submissions', methods: { POST: 'officialSubmissions.create' } },
   { path: '/official-attendance', methods: { GET: 'officialDay.get' } },
   { path: '/official-identifiers', methods: { GET: 'officialIdentifiers.get' } },
+  { path: '/compliance', methods: { GET: 'compliance.get' } },
   {
     path: '/workers/:id/national-number',
     methods: { PUT: 'worker.nationalNumber.set', DELETE: 'worker.nationalNumber.remove' },

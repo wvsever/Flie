@@ -181,6 +181,32 @@ export const pagesEn = {
   'ciaw.note':
     'Opens the official service in a new tab, where you sign in with the company’s secured access. Flie sends nothing there, keeps no result and does not register anyone.',
   'ciaw.offline': 'Checkinatwork needs a connection. Flie keeps nothing to send later.',
+  'compliance.title': 'Obligations today',
+  'compliance.hint':
+    'What the recorded rules say for each open site today. Unknown means a person must check: Flie never guesses and gives no general compliance verdict.',
+  'compliance.obligation.official-attendance': 'Official attendance registration',
+  'compliance.obligation.declaration-of-works': 'Declaration of works',
+  'compliance.state.required': 'Required',
+  'compliance.state.not-applicable': 'Not applicable',
+  'compliance.state.unknown': 'Unknown',
+  'compliance.service': 'Through {service}.',
+  'compliance.action.register-through-provider': 'Registrations go through the connected service.',
+  'compliance.action.register-in-checkinatwork':
+    'Register each planned worker’s daily presence in Checkinatwork before work begins.',
+  'compliance.action.workers-register-in-ciao':
+    'Each worker registers arrival and departure personally, on site, through an official route.',
+  'compliance.action.record-declaration': 'Record the site’s declaration of works.',
+  'compliance.action.configure-ciao-start':
+    'Set the CIaO start date for construction once it is confirmed.',
+  'compliance.action.review': 'A person must check this.',
+  'compliance.action.none': 'Nothing to do.',
+  'compliance.reason.rule-not-validated':
+    'Its legal instrument and effective date are not recorded in Flie yet',
+  'compliance.reason.no-rule-recorded': 'No rule is recorded for this day',
+  'compliance.reason.not-modelled': 'Flie does not model this obligation yet',
+  'compliance.noSites': 'No open sites.',
+  'compliance.sources': 'Rules and sources',
+  'compliance.notRecorded': 'instrument and effective date not recorded',
   'officialLink.title': 'Official attendance (Check In and Out at Work)',
   'officialLink.hint':
     'Paste the site’s link or QR target from the declaration of works. Workers planned here then see Register official attendance on Today, which opens the government service. Flie sends nothing there.',

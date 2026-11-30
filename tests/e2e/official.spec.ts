@@ -126,3 +126,28 @@ test('an administrator stores a national number, sees only its last four digits,
     .click();
   await expect(kim).toContainText('Not set');
 });
+
+test("the owner sees each open site's obligations today, unknown where Flie cannot decide", async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  const card = page.getByRole('region', { name: 'Obligations today' });
+  const harbour = card.locator('.compliance-site').filter({ hasText: 'Harbour Lane 12 (demo)' });
+  // No declaration of works: attendance cannot be decided, and the declaration rule is not recorded.
+  await expect(harbour.locator('[data-state="unknown"]')).toHaveCount(2);
+  await expect(harbour).toContainText('Record the site’s declaration of works.');
+  await expect(harbour).toContainText('not recorded in Flie yet');
+  await card.getByText('Rules and sources').click();
+  await expect(card).toContainText('Welfare Act of 4 August 1996');
+  await expectNoAxeViolations(page);
+
+  // A supervisor sees only the sites they supervise; a worker sees no such card.
+  await page.context().clearCookies();
+  await signInAs(page, /Sam Supervisor/);
+  await expect(
+    page.getByRole('region', { name: 'Obligations today' }).locator('.compliance-site'),
+  ).toHaveCount(1);
+  await page.context().clearCookies();
+  await signInAs(page, /Robin Worker/);
+  await expect(page.getByRole('region', { name: 'Obligations today' })).toHaveCount(0);
+});

@@ -37,6 +37,7 @@ import {
 import type { Failure, Result } from '../application/result';
 import * as sites from '../application/sites';
 import * as declarations from '../application/declarations';
+import { complianceOverview } from '../application/compliance';
 import {
   reconcileSubmission,
   submitOfficialAttendance,
@@ -625,6 +626,10 @@ const SITE_HANDLERS = {
   ),
   'declaration.remove': siteMutation((c, b) =>
     declarations.removeDeclaration(officialDeps(c), c.actor, id(c), b),
+  ),
+  'compliance.get': siteRead(
+    (c) => complianceOverview({ ...officialDeps(c), store: c.sites.store }, c.actor),
+    (overview) => overview,
   ),
   'officialIdentifiers.get': siteRead(
     async (c) => officialIds.officialIdentifiers(await idDeps(c), c.actor),

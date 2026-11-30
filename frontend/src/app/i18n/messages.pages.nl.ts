@@ -182,6 +182,32 @@ export const pagesNl: PageMessages = {
   'ciaw.note':
     'Opent de officiële dienst in een nieuw tabblad, waar je aanmeldt met de beveiligde toegang van het bedrijf. Flie stuurt er niets naartoe, bewaart geen resultaat en registreert niemand.',
   'ciaw.offline': 'Checkinatwork heeft verbinding nodig. Flie bewaart niets om later te versturen.',
+  'compliance.title': 'Verplichtingen vandaag',
+  'compliance.hint':
+    'Wat de vastgelegde regels voor elke open werf vandaag zeggen. Onbekend betekent dat iemand het moet nakijken: Flie gokt nooit en geeft geen algemeen oordeel over naleving.',
+  'compliance.obligation.official-attendance': 'Officiële aanwezigheidsregistratie',
+  'compliance.obligation.declaration-of-works': 'Aangifte van werken',
+  'compliance.state.required': 'Verplicht',
+  'compliance.state.not-applicable': 'Niet van toepassing',
+  'compliance.state.unknown': 'Onbekend',
+  'compliance.service': 'Via {service}.',
+  'compliance.action.register-through-provider': 'Registraties gaan via de gekoppelde dienst.',
+  'compliance.action.register-in-checkinatwork':
+    'Registreer de dagelijkse aanwezigheid van elke ingeplande werknemer in Checkinatwork vóór het werk begint.',
+  'compliance.action.workers-register-in-ciao':
+    'Elke werknemer registreert aankomst en vertrek zelf, op de werf, via een officiële weg.',
+  'compliance.action.record-declaration': 'Leg de aangifte van werken van de werf vast.',
+  'compliance.action.configure-ciao-start':
+    'Stel de startdatum van CIaO voor de bouw in zodra die bevestigd is.',
+  'compliance.action.review': 'Iemand moet dit nakijken.',
+  'compliance.action.none': 'Niets te doen.',
+  'compliance.reason.rule-not-validated':
+    'Het rechtsinstrument en de datum van inwerkingtreding zijn nog niet vastgelegd in Flie',
+  'compliance.reason.no-rule-recorded': 'Er is geen regel vastgelegd voor deze dag',
+  'compliance.reason.not-modelled': 'Flie modelleert deze verplichting nog niet',
+  'compliance.noSites': 'Geen open werven.',
+  'compliance.sources': 'Regels en bronnen',
+  'compliance.notRecorded': 'rechtsinstrument en datum niet vastgelegd',
   'officialLink.title': 'Officiële aanwezigheid (Check in and out at work)',
   'officialLink.hint':
     'Plak de link of het QR-doel van de werf uit de aangifte van werken. Werkers die hier gepland zijn, zien dan Officiële aanwezigheid registreren op Vandaag, dat de overheidsdienst opent. Flie verstuurt daar niets.',
