@@ -137,3 +137,21 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Mitigation and verification** — The route requires both the flag and a `localhost`, `127.0.0.1` or `[::1]` host, and answers 404 otherwise. Tests cover a missing flag and a non-loopback host. The deployment template does not define the flag. Before REL1, add a deployment check that fails when the flag is present outside local development.
 
 **Owner / gate** — Identity maintainer · REL1
+
+## K-9458a747-5787-4424-88d4-b4ca402e9534
+
+**Misclassified regulatory obligation or stale rule**
+
+**Risk** — False compliance, penalties or payroll errors. **Mitigation** — Version, provenance, effective dates, unknown state, review, boundary tests and release gates; recheck sources before activation. **Residual** — Legal interpretation and authority changes. **Owner** — Compliance lead.
+
+## K-e4388a39-6011-44fc-a3f5-0c915df7d8ae
+
+**Sensitive subcontractor and inspection evidence exposure**
+
+**Risk** — National identifiers, permits and incident records leak through export, offline cache or backup. **Mitigation** — Minimisation, scope, redaction, audit, private storage, expiry/hold, secure recovery and explicit export recipient. **Owner** — Security lead.
+
+## K-6c27952c-8ef3-4318-947e-53e8f28f392d
+
+**Integration fees, availability and scope creep**
+
+**Risk** — Government credentials, Peppol providers or new ERP features undermine simple low-cost deployment. **Mitigation** — Pilot first, feature gates, publish total costs, manual fallback, provider-independent export, no assumed API. **Owner** — Product lead.

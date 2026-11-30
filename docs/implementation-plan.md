@@ -270,3 +270,7 @@ Ask five first-time users to open Today with one previously synced assignment, s
 ## Additional work packages
 
 Pilot candidate C1 covers foreman entry for workers without a phone. Prioritise it after T3 and exercise it with the field pilot. C2–C6 are post-pilot options for shared devices, site suggestions, hardware, equipment and the operations overview. Dependencies and acceptance scenarios are in [crew and site operations](crew-and-site-operations.md). B1–B6 and H1 are optional post-pilot office, integration and hosting packages. H2 is declined. Use the dependency and test rows in [commercial workflows and hosting](commercial-and-hosting-options.md) as individual agent tickets. For all packages, add unit tests for rules and integration tests for relevant authorisation, replay and provider failures. Do not mark a module shipped until its acceptance evidence exists.
+
+## Belgian construction expansion (proposed queue)
+
+See [BC1–BC10 delivery plan](belgian-construction-plan.md) for priority, dependencies, acceptance scenarios and qualification gates. Research BC1–BC3 alongside BE1–BE3, but retain the existing next engineering task and internal pilot exit criteria. Owner prioritisation and specialist review required before implementation/activation. Market evidence is in [market research](market-research.md). No ticket is marked completed.

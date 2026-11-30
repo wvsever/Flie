@@ -14,3 +14,6 @@
 | [K-05ea33a0-8bae-4b8c-bb83-25eb85449b31](risks-details.md#k-05ea33a0-8bae-4b8c-bb83-25eb85449b31) | Statutory adapters later than the legal change |
 | [K-c10c76e9-c253-47b7-9d2f-68aba232a887](risks-details.md#k-c10c76e9-c253-47b7-9d2f-68aba232a887) | Unfilled review roles |
 | [K-b1c22608-f836-4e0f-8101-81487734ec27](risks-details.md#k-b1c22608-f836-4e0f-8101-81487734ec27) | Development sign-in enabled in a deployment |
+| [K-9458a747-5787-4424-88d4-b4ca402e9534](risks-details.md#k-9458a747-5787-4424-88d4-b4ca402e9534) | Misclassified regulatory obligation or stale rule |
+| [K-e4388a39-6011-44fc-a3f5-0c915df7d8ae](risks-details.md#k-e4388a39-6011-44fc-a3f5-0c915df7d8ae) | Sensitive subcontractor and inspection evidence exposure |
+| [K-6c27952c-8ef3-4318-947e-53e8f28f392d](risks-details.md#k-6c27952c-8ef3-4318-947e-53e8f28f392d) | Integration fees, availability and scope creep |
