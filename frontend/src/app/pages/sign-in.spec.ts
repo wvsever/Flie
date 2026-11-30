@@ -93,13 +93,49 @@ describe('SignIn', () => {
     // One line says the names stand in for the company's own sign-in.
     expect(page.textContent).toContain('identity provider');
     expect(page.textContent).not.toContain('Sign in to record your work');
-    // The worker comes first, and each choice says what that role does.
+    // Workers come first, and each role says once what it does.
     const choices = [...page.querySelectorAll('.dev-accounts button')];
     expect(choices.map((b) => b.getAttribute('aria-label'))).toEqual([
       'Continue as Robin Worker (demo), Worker',
       'Continue as Alex Admin (demo), Administrator',
     ]);
-    expect(choices[0]?.textContent).toContain('Clock in');
+    const titles = [...page.querySelectorAll('[role="heading"]')].map((t) => t.textContent);
+    expect(titles[0]).toContain('Clock in');
+    expect(titles).toHaveLength(2);
     expect(choices[0]?.querySelector('.role-avatar')?.textContent.trim()).toBe('RW');
+  });
+
+  it('shows three workers, one supervisor and one administrator in a demo, and everyone on request', async () => {
+    const { http, fixture } = await render({
+      oidc: false,
+      providers: [],
+      development: false,
+      demo: true,
+    });
+    const person = (id: string, role: string) => ({ id, displayName: `Person ${id}`, role });
+    http.expectOne('/api/v1/dev/members').flush({
+      members: [
+        person('a1', 'admin'),
+        person('s1', 'supervisor'),
+        person('s2', 'supervisor'),
+        person('w1', 'employee'),
+        person('w2', 'employee'),
+        person('w3', 'employee'),
+        person('w4', 'employee'),
+      ],
+    });
+    await settle(fixture);
+    const page = fixture.nativeElement as HTMLElement;
+    const people = (): string[] =>
+      [...page.querySelectorAll('.role-name')].map((name) => name.textContent.trim());
+    // In the order they were added, workers first.
+    expect(people()).toEqual(['Person w1', 'Person w2', 'Person w3', 'Person s1', 'Person a1']);
+    const more = [...page.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Show all 7 people'),
+    );
+    more?.click();
+    await settle(fixture);
+    expect(people()).toHaveLength(7);
+    expect(page.textContent).not.toContain('Show all');
   });
 });

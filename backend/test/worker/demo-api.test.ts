@@ -54,9 +54,12 @@ describe('public demo sign-in', () => {
     const { members } = await json<{ members: { id: string; role: string }[] }>(
       await demoCall('/api/v1/dev/members'),
     );
-    expect(members.map((member) => member.id).sort()).toEqual(
-      [DEMO.admin, DEMO.supervisor, DEMO.employee].sort(),
-    );
+    // In the order people were added (the seed's order), so a demo can put its guide's people first.
+    expect(members.map((member) => member.id)).toEqual([
+      DEMO.admin,
+      DEMO.supervisor,
+      DEMO.employee,
+    ]);
   });
 
   it('signs in as a worker who then sees only their own records', async () => {

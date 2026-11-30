@@ -46,12 +46,12 @@ export const nl: CoreMessages = {
   'signIn.devTitle': 'Lokale demo-accounts',
   'signIn.devHint': 'Alleen op deze computer. Kies een fictief account om Flie te verkennen.',
   'signIn.continueAs': 'Verdergaan als {name}',
+  'signIn.showEveryone': 'Alle {n} personen tonen',
   'signIn.demoTitle': 'Probeer Flie',
   'signIn.roleHint.employee': 'Inklokken, werk registreren en foto’s toevoegen.',
   'signIn.roleHint.supervisor': 'De ploeg plannen en hun uren goedkeuren.',
   'signIn.roleHint.admin': 'Mensen, werven en instellingen beheren.',
-  'signIn.demoHint':
-    'Kies een demopersoon. Een echte installatie meldt aan via de eigen identiteitsprovider van het bedrijf.',
+  'signIn.demoHint': 'Demopersonen. Een echt bedrijf meldt aan via zijn eigen identiteitsprovider.',
   'signIn.error.forbidden':
     'Dit account heeft geen toegang tot {company}. Vraag je beheerder om een uitnodiging.',
   'signIn.error.sign-in-expired': 'Het aanmelden duurde te lang. Begin opnieuw.',

@@ -133,11 +133,10 @@ export class D1IdentityStore implements IdentityStore {
     return row === null ? null : toMember(row);
   }
 
-  async listMembers(): Promise<Member[]> {
+  async listMembers(order: 'name' | 'joined' = 'name'): Promise<Member[]> {
+    const sort = order === 'name' ? 'display_name COLLATE NOCASE' : 'created_at, rowid';
     const rows = await this.db
-      .prepare(
-        `SELECT ${USER_COLUMNS} FROM users ORDER BY status, display_name COLLATE NOCASE LIMIT ?`,
-      )
+      .prepare(`SELECT ${USER_COLUMNS} FROM users ORDER BY status, ${sort} LIMIT ?`)
       .bind(MAX_LIST)
       .all<UserRow>();
     return rows.results.map(toMember);

@@ -12,7 +12,7 @@ npm run demo                          # Dutch; replaces any local demo data
 npm run build -w frontend && npm run demo:data -- --reset --language fr && npm run dev -w backend   # French
 ```
 
-Open http://localhost:8787. The sign-in page lists every demo member; the command prints each one's role and sites. The demo sign-in works only on the computer that runs it, so show it to others by screen sharing. To see the phone layout in a desktop browser, use the browser's device toolbar (F12, then the phone icon).
+Open http://localhost:8787. The sign-in page lists every demo member by role; the command prints each one's role and sites. A public demo first shows three employees, one supervisor and the administrator, in the order the command prints them, and **Show all / Alle personen tonen / Afficher les personnes** lists everyone. The demo sign-in works only on the computer that runs it, so show it to others by screen sharing. To see the phone layout in a desktop browser, use the browser's device toolbar (F12, then the phone icon).
 
 Dates are relative to the day you run the command. Run it on a weekday between 06:30 and 21:00 to see crews clocked in. Run it again to start over.
 
@@ -40,7 +40,7 @@ Sign in as the **supervisor of Brugge, Mechelen and Gent**.
 4. **Correct / Corrigeren / Corriger** a week: add today's stop for a roofer, with a reason.
 5. **Sites / Werven / Chantiers**, Rijwoning Brugge: the gutter work order is complete with a photo. **Accept / Aanvaarden / Accepter** it, or **Send back / Terugsturen / Renvoyer** it with a reason. At Mechelen, one order was already sent back.
 
-A supervisor sees only the sites they supervise. Sign in as the **supervisor of Leuven and Namen** to compare.
+A supervisor sees only the sites they supervise. Sign in as the **supervisor of Leuven and Namen** to compare (on a public demo, after **Show all**).
 
 ## As the administrator
 

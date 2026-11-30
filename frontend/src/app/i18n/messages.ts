@@ -52,12 +52,12 @@ const en = {
   'signIn.devTitle': 'Local demo accounts',
   'signIn.devHint': 'Only on this computer. Choose a synthetic account to explore Flie.',
   'signIn.continueAs': 'Continue as {name}',
+  'signIn.showEveryone': 'Show all {n} people',
   'signIn.demoTitle': 'Try Flie',
   'signIn.roleHint.employee': 'Clock in, log work and add photos.',
   'signIn.roleHint.supervisor': 'Plan crews and approve hours.',
   'signIn.roleHint.admin': 'Manage people, sites and settings.',
-  'signIn.demoHint':
-    'Choose a demo person. A real installation signs in through the company’s own identity provider.',
+  'signIn.demoHint': 'Demo people. A real company signs in through its own identity provider.',
   'signIn.error.forbidden':
     'This account has no access to {company}. Ask your administrator for an invitation.',
   'signIn.error.sign-in-expired': 'The sign-in took too long. Please start again.',

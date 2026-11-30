@@ -686,7 +686,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   'dev.members': async (context) => {
     if (!memberSignInEnabled(context))
       return failureResponse({ kind: 'not-found' }, context.requestId);
-    const members = (await context.deps.store.listMembers()).filter(
+    // In the order people were added: a demo company lists the people its guide follows first.
+    const members = (await context.deps.store.listMembers('joined')).filter(
       (member) => member.status === 'active',
     );
     return jsonResponse(

@@ -47,12 +47,13 @@ export const fr: CoreMessages = {
   'signIn.devHint':
     'Uniquement sur cet ordinateur. Choisissez un compte fictif pour découvrir Flie.',
   'signIn.continueAs': 'Continuer en tant que {name}',
+  'signIn.showEveryone': 'Afficher les {n} personnes',
   'signIn.demoTitle': 'Essayer Flie',
   'signIn.roleHint.employee': 'Pointer, noter le travail et ajouter des photos.',
   'signIn.roleHint.supervisor': "Planifier l'équipe et approuver ses heures.",
   'signIn.roleHint.admin': 'Gérer le personnel, les chantiers et les paramètres.',
   'signIn.demoHint':
-    'Choisissez une personne de démonstration. Une vraie installation se connecte via le fournisseur d’identité de l’entreprise.',
+    'Personnes de démo. Une vraie entreprise se connecte via son propre fournisseur d’identité.',
   'signIn.error.forbidden':
     "Ce compte n'a pas accès à {company}. Demandez une invitation à votre administrateur.",
   'signIn.error.sign-in-expired': 'La connexion a pris trop de temps. Veuillez recommencer.',
