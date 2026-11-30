@@ -333,3 +333,15 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Alternatives considered** — A counter in D1, which is exact but spends one written row on every counted request, the same allowance the limits protect; limiting reads, which costs a call on every page without stopping anything that matters; no limits.
 
 **Owning detail** — [ADR 0015](adr/0015-rate-limits.md)
+
+## D-4b541b21-7cac-4b86-93c8-41f119841016
+
+**Effective-dated deterministic Belgian compliance (proposed)**
+
+**Status** — Proposed, not owner-approved. **Decision and reason** — Put country/regional applicability in versioned deterministic rules; frontend previews and server verifies authoritative record mutations, credentials and receipts. Keep historical rule and evidence versions. AI research/drafting only. **Alternatives** — Static checklist (insufficient for changes), LLM legal decisions (not auditable). **Affected tickets** — BC1–BC10. **Owning detail** — [Expansion plan](belgian-construction-plan.md).
+
+## D-1b6afc88-11fe-4da5-87e9-9cbb5e391da0
+
+**Government links first, qualified adapters second (proposed)**
+
+**Status** — Proposed. **Decision and reason** — Reuse existing BE2/BE3 pattern for new services; official links/manual evidence are useful without assuming API access, fees or mandates. No autonomous payment movement. **Affected tickets** — BC2–BC6, BC9–BC10. **Owning detail** — [Integrations](government-integrations.md).

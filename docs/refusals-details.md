@@ -55,3 +55,15 @@ A maintainer can reopen a proposal when its underlying requirement or evidence c
 **Reason and supported behaviour** — The maintainers take no responsibility for another company's data, availability or recovery. Each company installs Flie in its own cloud account with an AI agent and the [company deployment guide](company-deployment.md). The licence lets a third party host or support Flie under its own name and responsibility.
 
 **Basis** — [D-d0555bad-2a45-42ee-bc59-d490abe2aae3](decisions-details.md#d-d0555bad-2a45-42ee-bc59-d490abe2aae3)
+
+## F-R-679dc0d4-4ad2-43fd-9490-4c551c17fbbb
+
+**Autonomous statutory decisions and payments (proposed guardrail)**
+
+**Status** — Proposed extension of existing statutory refusal. Refuse LLM-generated official filings, guessed legal outcomes, bank transfers, worker-control-card submission on another's behalf and treating silence, timeout or stale status as approval. Use deterministic reviewed rules, explicit authorised action, official acknowledgement and payment instructions for review.
+
+## F-R-71b11e53-853a-41ad-a2d4-ddab510b5263
+
+**Unnecessary sensitive dossier and mandatory internal clock restrictions (proposed guardrail)**
+
+**Status** — Proposed extension. No medical diagnoses, wholesale identity-document collection, continuous tracking or blocking internal hours because a regulatory document is missing. Store only necessary evidence, show exceptions, and enforce actor/eligibility requirements on official actions separately.

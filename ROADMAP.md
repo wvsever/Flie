@@ -23,3 +23,17 @@ Track individual work packages and release gates in the [implementation plan](do
 ## Optional extensions and crew pilot
 
 Pilot foreman-assisted entry after individual timekeeping. Sequence shared time clocks, badges, fleet adapters, stock and the operations overview by operator need (C1–C6). Follow with quotation and job-costing workflows before billing and optional external integrations (B1–B6). Qualify portable company-operated hosting separately (H1). The project offers no managed hosting or support. See the [documentation index](docs/README.md) for each work package’s detail page.
+
+## Belgian construction expansion (proposed)
+
+The [BC1–BC10 queue](docs/belgian-construction-plan.md) extends the existing phases; all entries are planned. The current engineering next task and pilot gates are unchanged.
+
+| Sequence | Scope | Status |
+|---|---|---|
+| Parallel discovery / Phase 4 | BC1–BC3: effective-dated obligations, Catena, BillRetainment; coordinate BE1–BE3 | Planned; verify announced 1 April 2027 transition and legal instruments |
+| After internal pilot | BC4–BC6: subcontractor evidence, PC 124 payroll and mobility, weather and temporary unemployment | Planned |
+| After core evidence is available | BC7–BC8: site diary, inspection and safety | Planned |
+| Commercial extension | BC10: Belgian billing, extra works, cash-flow and Peppol extensions; B1–B4 dependencies | Planned |
+| Regional expansion | BC9: handover, permits, environmental and utility workflows | Planned |
+
+Scope is driven by [market evidence](docs/market-research.md) and [regulatory applicability](docs/regulations.md), not by a claim of legal compliance. Retain the simple worker experience and company-operated deployment.
