@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   inject,
   signal,
   type OnInit,
@@ -25,6 +26,7 @@ interface PlanShift {
 }
 interface PlanAbsence {
   readonly id: string;
+  readonly workerId: string;
   readonly workerName: string;
   readonly date: string;
   readonly startsAt: string;
@@ -43,25 +45,215 @@ interface Plan {
   selector: 'flie-plan',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    .week-nav {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
+    .page.plan-page {
+      max-width: 80rem;
     }
-    .day h3 {
-      margin: 1rem 0 0.25rem;
-      font-size: 1rem;
+    /* Let the week grid scroll inside its card instead of widening the page. */
+    .plan-page > * {
+      min-width: 0;
     }
     .publish {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.5rem 0.75rem;
       align-items: center;
+      justify-content: space-between;
+    }
+    .publish p {
+      margin: 0;
+    }
+    .week-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    .week-head h2 {
+      margin: 0;
+    }
+    .week-head .row-actions {
+      flex-wrap: nowrap;
+    }
+    .week-head .btn {
+      min-height: 40px;
+      padding: 0 0.75rem;
+    }
+    .grid-scroll {
+      overflow-x: auto;
+    }
+    .grid-scroll:focus-visible {
+      outline: 3px solid var(--focus);
+    }
+    .week-grid {
+      width: 100%;
+      min-width: 52rem;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 0.875rem;
+    }
+    .week-grid th,
+    .week-grid td {
+      padding: 0.375rem;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left;
+    }
+    .week-grid thead th {
+      border-top: 0;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8125rem;
+    }
+    .week-grid .col-name {
+      width: 11rem;
+    }
+    .week-grid .col-total {
+      width: 4rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .week-grid tbody th {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .week-grid .today {
+      background: var(--accent-soft);
+    }
+    .week-grid abbr {
+      text-decoration: none;
+    }
+    .week-grid thead .today {
+      color: var(--accent);
+    }
+    .cell {
+      display: grid;
+      gap: 0.25rem;
+      min-height: 2.5rem;
+    }
+    .entry {
+      position: relative;
+      display: grid;
+      padding: 0.25rem 1.75rem 0.25rem 0.375rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      line-height: 1.3;
+    }
+    .entry-time {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .entry-site {
+      color: var(--muted);
+      font-size: 0.75rem;
+      overflow-wrap: anywhere;
+    }
+    .entry-absence {
+      background: var(--surface-2);
+      border-style: dashed;
+    }
+    .entry-remove {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: grid;
+      place-items: center;
+      width: 1.625rem;
+      height: 1.625rem;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 1.125rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .entry-remove:hover:not(:disabled) {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .cell-add {
+      min-height: 2.5rem;
+      padding: 0;
+      border: 1px dashed transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+    }
+    td:hover .cell-add {
+      border-color: var(--border);
+    }
+    .cell-add:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .day-picker {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .day-picker button {
+      display: grid;
+      min-height: 48px;
+      padding: 0.25rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .day-picker button[aria-pressed='true'] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .day-picker strong {
+      font-size: 1rem;
+    }
+    .day-count {
+      color: var(--muted);
+      font-size: 0.6875rem;
+    }
+    .day-list .row {
+      padding: 0.5rem 0;
+      flex-wrap: nowrap;
+    }
+    .day-list .entry-remove {
+      position: static;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+    }
+    /* Wide screens: the add form is one row of fields under the week. */
+    @media (min-width: 768px) {
+      .plan-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+        gap: 0.75rem;
+        align-items: end;
+      }
+      .plan-form .form-row {
+        display: contents;
+      }
+      .plan-form .field {
+        margin: 0;
+      }
     }
   `,
   template: `
-    <div class="page page-split">
+    <div class="page plan-page">
       <header class="page-header">
         <h1>{{ i18n.t('plan.title') }}</h1>
         <p class="muted">{{ i18n.t('plan.intro') }}</p>
@@ -81,10 +273,10 @@ interface Plan {
         }
       }
 
-      <div class="col col-main">
-        <section class="card" aria-labelledby="publish-heading">
-          <h2 id="publish-heading">{{ i18n.t('plan.publishTitle') }}</h2>
-          <div class="publish">
+      <section class="card" aria-labelledby="publish-heading">
+        <div class="publish">
+          <div>
+            <h2 id="publish-heading">{{ i18n.t('plan.publishTitle') }}</h2>
             <p>
               @if (plan()?.latestRevision; as revision) {
                 {{
@@ -100,99 +292,227 @@ interface Plan {
                 <span class="badge" data-status="pending">{{ i18n.t('plan.unpublished') }}</span>
               }
             </p>
-            <button
-              type="button"
-              class="btn btn-primary"
-              [disabled]="busy() || !plan()?.unpublished"
-              (click)="publish()"
-            >
-              {{ i18n.t('plan.publish') }}
-            </button>
           </div>
-        </section>
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="busy() || !plan()?.unpublished"
+            (click)="publish()"
+          >
+            {{ i18n.t('plan.publish') }}
+          </button>
+        </div>
+      </section>
 
-        <section class="card" aria-labelledby="week-heading">
+      <section class="card" aria-labelledby="week-heading">
+        <div class="week-head">
           <h2 id="week-heading">
             {{ i18n.t('plan.week', { date: i18n.formatLocalDate(week()) }) }}
           </h2>
-          <div class="week-nav">
+          <div class="row-actions">
             <button type="button" class="btn btn-secondary" (click)="move(-7)">
-              {{ i18n.t('plan.previous') }}
+              ← {{ i18n.t('plan.previous') }}
             </button>
             <button type="button" class="btn btn-secondary" (click)="move(7)">
-              {{ i18n.t('plan.next') }}
+              {{ i18n.t('plan.next') }} →
             </button>
           </div>
-          @for (day of days(); track day) {
-            <div class="day">
-              <h3>{{ i18n.formatDate(day + 'T12:00:00Z', 'UTC') }}</h3>
-              <ul class="rows">
-                @for (shift of shiftsOn(day); track shift.id) {
-                  <li class="row">
-                    <div class="row-main">
-                      <span class="row-title">{{ shift.workerName }}</span>
-                      <span class="row-meta"
-                        >{{ shift.startsAt }}–{{ shift.endsAt }} · {{ shift.worksiteLabel }}</span
-                      >
-                    </div>
-                    <div class="row-actions">
-                      <button
-                        type="button"
-                        class="btn btn-secondary"
-                        [disabled]="busy()"
-                        (click)="removeShift(shift.id)"
-                        [attr.aria-label]="
-                          i18n.t('plan.removeShift', {
-                            name: shift.workerName,
-                            time: shift.startsAt,
-                          })
-                        "
-                      >
-                        {{ i18n.t('plan.remove') }}
-                      </button>
-                    </div>
-                  </li>
-                }
-                @for (absence of absencesOn(day); track absence.id) {
-                  <li class="row">
-                    <div class="row-main">
-                      <span class="row-title">{{ absence.workerName }}</span>
-                      <span class="row-meta">
-                        <span class="badge" data-status="draft">{{ i18n.t('plan.absent') }}</span>
-                        {{ absence.startsAt }}–{{ absence.endsAt }} {{ absence.reason }}
-                      </span>
-                    </div>
-                    <div class="row-actions">
-                      <button
-                        type="button"
-                        class="btn btn-secondary"
-                        [disabled]="busy()"
-                        (click)="removeAbsence(absence.id)"
-                        [attr.aria-label]="
-                          i18n.t('plan.removeAbsence', {
-                            name: absence.workerName,
-                            time: absence.startsAt,
-                          })
-                        "
-                      >
-                        {{ i18n.t('plan.remove') }}
-                      </button>
-                    </div>
-                  </li>
-                }
-                @if (shiftsOn(day).length === 0 && absencesOn(day).length === 0) {
-                  <li class="muted small">{{ i18n.t('plan.nothing') }}</li>
-                }
-              </ul>
-            </div>
-          }
-        </section>
-      </div>
+        </div>
 
-      <div class="col col-side col-sticky">
+        @if (wide()) {
+          <!-- People down the side, days across: the whole week of a crew on one screen. -->
+          <div
+            class="grid-scroll"
+            tabindex="0"
+            role="region"
+            [attr.aria-label]="i18n.t('plan.week', { date: i18n.formatLocalDate(week()) })"
+          >
+            <table class="week-grid">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-name">{{ i18n.t('plan.worker') }}</th>
+                  @for (day of dayLabels(); track day.date) {
+                    <th scope="col" [class.today]="day.date === today">
+                      <abbr [attr.title]="day.long">{{ day.short }}</abbr>
+                    </th>
+                  }
+                  <th scope="col" class="col-total">{{ i18n.t('timesheets.total') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (person of people(); track person.id) {
+                  <tr>
+                    <th scope="row">{{ person.name }}</th>
+                    @for (day of days(); track day) {
+                      <td [class.today]="day === today">
+                        <div class="cell">
+                          @for (shift of shiftsFor(person.id, day); track shift.id) {
+                            <div class="entry">
+                              <span class="entry-time"
+                                >{{ shift.startsAt }}–{{ shift.endsAt }}</span
+                              >
+                              <span class="entry-site">{{ shift.worksiteLabel }}</span>
+                              <button
+                                type="button"
+                                class="entry-remove"
+                                [disabled]="busy()"
+                                (click)="removeShift(shift.id)"
+                                [attr.aria-label]="
+                                  i18n.t('plan.removeShift', {
+                                    name: shift.workerName,
+                                    date: i18n.formatLocalDate(shift.date),
+                                    time: shift.startsAt,
+                                  })
+                                "
+                                [attr.title]="i18n.t('plan.remove')"
+                              >
+                                ×
+                              </button>
+                            </div>
+                          }
+                          @for (absence of absencesFor(person.id, day); track absence.id) {
+                            <div class="entry entry-absence">
+                              <span class="entry-time"
+                                >{{ absence.startsAt }}–{{ absence.endsAt }}</span
+                              >
+                              <span class="entry-site"
+                                >{{ i18n.t('plan.absent') }} {{ absence.reason }}</span
+                              >
+                              <button
+                                type="button"
+                                class="entry-remove"
+                                [disabled]="busy()"
+                                (click)="removeAbsence(absence.id)"
+                                [attr.aria-label]="
+                                  i18n.t('plan.removeAbsence', {
+                                    name: absence.workerName,
+                                    date: i18n.formatLocalDate(absence.date),
+                                    time: absence.startsAt,
+                                  })
+                                "
+                                [attr.title]="i18n.t('plan.remove')"
+                              >
+                                ×
+                              </button>
+                            </div>
+                          }
+                          @if (
+                            shiftsFor(person.id, day).length === 0 &&
+                            absencesFor(person.id, day).length === 0
+                          ) {
+                            <!-- A pointer shortcut that fills in the form below; the form itself is the keyboard path. -->
+                            <button
+                              type="button"
+                              class="cell-add"
+                              tabindex="-1"
+                              [attr.aria-label]="
+                                i18n.t('plan.addFor', {
+                                  name: person.name,
+                                  date: i18n.formatLocalDate(day),
+                                })
+                              "
+                              (click)="prefill(person.id, day)"
+                            >
+                              +
+                            </button>
+                          }
+                        </div>
+                      </td>
+                    }
+                    <td class="col-total">{{ weekHours(person.id) }}</td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td [attr.colspan]="9" class="muted">{{ i18n.t('plan.nothing') }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <!-- Phones: one day at a time, with the number of entries on each day. -->
+          <div class="day-picker" role="group" [attr.aria-label]="i18n.t('plan.chooseDay')">
+            @for (day of dayLabels(); track day.date) {
+              <button
+                type="button"
+                [attr.aria-pressed]="day.date === selectedDay()"
+                [attr.aria-label]="day.long"
+                (click)="selectedDay.set(day.date)"
+              >
+                <span>{{ day.weekday }}</span>
+                <strong>{{ day.dayOfMonth }}</strong>
+                <span class="day-count">{{ countOn(day.date) }}</span>
+              </button>
+            }
+          </div>
+          <h3 class="visually-hidden">
+            {{ i18n.formatDate(selectedDay() + 'T12:00:00Z', 'UTC') }}
+          </h3>
+          <ul class="rows day-list">
+            @for (shift of shiftsOn(selectedDay()); track shift.id) {
+              <li class="row">
+                <div class="row-main">
+                  <span class="row-title">{{ shift.workerName }}</span>
+                  <span class="row-meta"
+                    >{{ shift.startsAt }}–{{ shift.endsAt }} · {{ shift.worksiteLabel }}</span
+                  >
+                </div>
+                <button
+                  type="button"
+                  class="entry-remove"
+                  [disabled]="busy()"
+                  (click)="removeShift(shift.id)"
+                  [attr.aria-label]="
+                    i18n.t('plan.removeShift', {
+                      name: shift.workerName,
+                      date: i18n.formatLocalDate(shift.date),
+                      time: shift.startsAt,
+                    })
+                  "
+                  [attr.title]="i18n.t('plan.remove')"
+                >
+                  ×
+                </button>
+              </li>
+            }
+            @for (absence of absencesOn(selectedDay()); track absence.id) {
+              <li class="row">
+                <div class="row-main">
+                  <span class="row-title">{{ absence.workerName }}</span>
+                  <span class="row-meta">
+                    <span class="badge" data-status="draft">{{ i18n.t('plan.absent') }}</span>
+                    {{ absence.startsAt }}–{{ absence.endsAt }} {{ absence.reason }}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  class="entry-remove"
+                  [disabled]="busy()"
+                  (click)="removeAbsence(absence.id)"
+                  [attr.aria-label]="
+                    i18n.t('plan.removeAbsence', {
+                      name: absence.workerName,
+                      date: i18n.formatLocalDate(absence.date),
+                      time: absence.startsAt,
+                    })
+                  "
+                  [attr.title]="i18n.t('plan.remove')"
+                >
+                  ×
+                </button>
+              </li>
+            }
+            @if (countOn(selectedDay()) === 0) {
+              <li class="muted small">{{ i18n.t('plan.nothing') }}</li>
+            }
+          </ul>
+        }
+      </section>
+
+      <div>
         <section class="card" aria-labelledby="add-heading">
           <h2 id="add-heading">{{ i18n.t('plan.add') }}</h2>
-          <form class="form" (submit)="$event.preventDefault(); add()">
+          <form class="form plan-form" (submit)="$event.preventDefault(); add()">
             <div class="field">
               <label class="field-label" for="plan-kind">{{ i18n.t('plan.kind') }}</label>
               <select id="plan-kind" (change)="kind.set($any($event.target).value)">
@@ -302,6 +622,26 @@ export class PlanPage implements OnInit {
   protected readonly days = computed(() =>
     [0, 1, 2, 3, 4, 5, 6].map((n) => shiftDays(this.week(), n)),
   );
+  protected readonly today = localToday(this.company.timeZone());
+  /** Phones show one day at a time; wider screens show the week as a grid. */
+  protected readonly wide = signal(true);
+  protected readonly selectedDay = signal(this.today);
+  protected readonly dayLabels = computed(() =>
+    this.days().map((date) => {
+      const instant = new Date(`${date}T12:00:00Z`);
+      const format = (options: Intl.DateTimeFormatOptions): string =>
+        new Intl.DateTimeFormat(this.i18n.locale(), { ...options, timeZone: 'UTC' }).format(
+          instant,
+        );
+      return {
+        date,
+        short: format({ weekday: 'short', day: 'numeric' }),
+        weekday: format({ weekday: 'short' }),
+        dayOfMonth: format({ day: 'numeric' }),
+        long: format({ weekday: 'long', day: 'numeric', month: 'long' }),
+      };
+    }),
+  );
   protected readonly plan = signal<Plan | null>(null);
   protected readonly workers = signal<Worker[]>([]);
   protected readonly sites = signal<Worksite[]>([]);
@@ -326,6 +666,20 @@ export class PlanPage implements OnInit {
       (this.kind() === 'absence' || this.siteId() !== ''),
   );
 
+  /** Everyone who can be planned, plus anyone already planned this week, by name. */
+  protected readonly people = computed(() => {
+    const names = new Map<string, string>();
+    for (const worker of this.workers()) names.set(worker.id, worker.displayName);
+    const plan = this.plan();
+    for (const entry of [...(plan?.shifts ?? []), ...(plan?.absences ?? [])])
+      if (!names.has(entry.workerId)) names.set(entry.workerId, entry.workerName);
+    return [...names]
+      .map(([id, name]) => ({ id, name }))
+      .sort((a, b) => a.name.localeCompare(b.name, this.i18n.locale()));
+  });
+
+  private readonly destroyRef = inject(DestroyRef);
+
   ngOnInit(): void {
     void this.load();
     void this.api.get<{ workers: Worker[] }>('/workers').then(({ workers }) => {
@@ -333,6 +687,16 @@ export class PlanPage implements OnInit {
     });
     void this.api.get<{ worksites: Worksite[] }>('/worksites').then(({ worksites }) => {
       this.sites.set(worksites.filter((site) => site.state === 'active'));
+    });
+    if (typeof window.matchMedia !== 'function') return;
+    const query = window.matchMedia('(min-width: 768px)');
+    this.wide.set(query.matches);
+    const update = (event: MediaQueryListEvent): void => {
+      this.wide.set(event.matches);
+    };
+    query.addEventListener('change', update);
+    this.destroyRef.onDestroy(() => {
+      query.removeEventListener('change', update);
     });
   }
 
@@ -344,8 +708,42 @@ export class PlanPage implements OnInit {
     return (this.plan()?.absences ?? []).filter((absence) => absence.date === day);
   }
 
+  protected shiftsFor(workerId: string, day: string): PlanShift[] {
+    return this.shiftsOn(day).filter((shift) => shift.workerId === workerId);
+  }
+
+  protected absencesFor(workerId: string, day: string): PlanAbsence[] {
+    return this.absencesOn(day).filter((absence) => absence.workerId === workerId);
+  }
+
+  protected countOn(day: string): number {
+    return this.shiftsOn(day).length + this.absencesOn(day).length;
+  }
+
+  /** Planned shift hours in the week, as h:mm; a display sum, not a payroll figure. */
+  protected weekHours(workerId: string): string {
+    const minutes = (this.plan()?.shifts ?? [])
+      .filter((shift) => shift.workerId === workerId)
+      .reduce((sum, shift) => sum + toMinutes(shift.endsAt) - toMinutes(shift.startsAt), 0);
+    if (minutes === 0) return '–';
+    return `${String(Math.floor(minutes / 60))}:${String(minutes % 60).padStart(2, '0')}`;
+  }
+
+  /** Fills in the form for a person and day picked in the grid, then moves there. */
+  protected prefill(workerId: string, day: string): void {
+    this.kind.set('shift');
+    this.workerId.set(workerId);
+    this.date.set(day);
+    // Focusing the field also scrolls it into view.
+    document.getElementById('plan-site')?.focus();
+  }
+
   protected move(days: number): void {
     this.week.set(shiftDays(this.week(), days));
+    const today = this.today;
+    this.selectedDay.set(
+      today >= this.week() && today <= shiftDays(this.week(), 6) ? today : this.week(),
+    );
     void this.load();
   }
 
@@ -361,6 +759,8 @@ export class PlanPage implements OnInit {
 
   protected async add(): Promise<void> {
     const shift = this.kind() === 'shift';
+    // On a phone, show the day of the new entry when it is in the week on screen.
+    if (this.days().includes(this.date())) this.selectedDay.set(this.date());
     await this.run(
       () =>
         this.api.send('POST', shift ? '/plan/shifts' : '/plan/absences', {
@@ -417,4 +817,9 @@ export class PlanPage implements OnInit {
       at,
     });
   }
+}
+
+function toMinutes(time: string): number {
+  const [hours = '0', minutes = '0'] = time.split(':');
+  return Number(hours) * 60 + Number(minutes);
 }

@@ -28,6 +28,29 @@ interface Schedule {
 @Component({
   selector: 'flie-my-schedule',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .shift {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.75rem;
+      padding: 0.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .shift:first-child {
+      border-top: 0;
+    }
+    .shift-day {
+      min-width: 5.5rem;
+      font-weight: 600;
+    }
+    .shift-what {
+      color: var(--muted);
+    }
+    .more {
+      min-height: 40px;
+      margin-top: 0.5rem;
+    }
+  `,
   template: `
     <section class="card" aria-labelledby="schedule-heading">
       <h2 id="schedule-heading">{{ i18n.t('schedule.title') }}</h2>
@@ -62,14 +85,12 @@ interface Schedule {
           </div>
         }
         <ul class="rows">
-          @for (shift of s.shifts; track shift.id) {
-            <li class="row">
-              <div class="row-main">
-                <span class="row-title">{{ day(shift.date) }}</span>
-                <span class="row-meta"
-                  >{{ shift.startsAt }}–{{ shift.endsAt }} · {{ shift.worksiteLabel }}</span
-                >
-              </div>
+          @for (shift of all() ? s.shifts : s.shifts.slice(0, FIRST); track shift.id) {
+            <li class="shift">
+              <span class="shift-day">{{ day(shift.date) }}</span>
+              <span class="shift-what"
+                >{{ shift.startsAt }}–{{ shift.endsAt }} · {{ shift.worksiteLabel }}</span
+              >
             </li>
           } @empty {
             <li class="muted">
@@ -77,6 +98,16 @@ interface Schedule {
             </li>
           }
         </ul>
+        @if (s.shifts.length > FIRST) {
+          <button
+            type="button"
+            class="btn btn-secondary more"
+            [attr.aria-expanded]="all()"
+            (click)="all.set(!all())"
+          >
+            {{ all() ? i18n.t('schedule.fewer') : i18n.t('schedule.all', { n: s.shifts.length }) }}
+          </button>
+        }
       }
     </section>
   `,
@@ -87,6 +118,9 @@ export class MySchedule implements OnInit {
   private readonly api = inject(Api);
   private readonly cache = inject(AccountCache);
   protected readonly schedule = signal<Schedule | null>(null);
+  /** The next few shifts answer "where am I going"; the rest is one tap away. */
+  protected readonly FIRST = 5;
+  protected readonly all = signal(false);
   protected readonly offline = signal(false);
   /** The revision this phone last showed, when the server now has a newer one. */
   protected readonly newer = signal<number | null>(null);
