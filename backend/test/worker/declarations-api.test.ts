@@ -247,3 +247,97 @@ describe('official registration from Today', () => {
     ).toBe(404);
   });
 });
+
+describe("the administrator's official attendance day", () => {
+  const KIM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03';
+  const CIAW = { ...MOCK, CIAO_START_DATE: '2099-01-01' } as const;
+  const today = (): string =>
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(new Date());
+  const noon = (date: string): string => `${date}T11:00:00.000Z`;
+  const shift = (date: string, days: number): string =>
+    new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+  const presence = (overrides: Record<string, unknown> = {}) => ({
+    id: crypto.randomUUID(),
+    workerId: ROBIN,
+    worksiteId: HARBOUR,
+    action: 'presence',
+    occurredAt: noon(today()),
+    ...overrides,
+  });
+
+  beforeEach(async () => {
+    await declare(HARBOUR, {
+      ...cleaning,
+      activity: 'construction',
+      amountExclVatEur: 750_000,
+      subcontractingLevels: null,
+    });
+  });
+
+  it('lists declared sites with the planned crew, for administrators only', async () => {
+    const day = await call('/api/v1/official-attendance', { cookie: admin, env: CIAW });
+    expect(day.status).toBe(200);
+    const body = await json<{
+      date: string;
+      sites: { worksiteId: string; workerIds: string[] }[];
+      submissions: unknown[];
+    }>(day);
+    expect(body.date).toBe(today());
+    expect(body.sites).toEqual([
+      {
+        worksiteId: HARBOUR,
+        decision: { kind: 'provider', provider: 'ciaw', model: 'daily-presence' },
+        providerEnabled: true,
+        workerIds: expect.arrayContaining([SAM, ROBIN, KIM]) as unknown,
+      },
+    ]);
+    for (const cookie of [supervisor, worker])
+      expect((await call('/api/v1/official-attendance', { cookie, env: CIAW })).status).toBe(403);
+    expect(
+      (await call('/api/v1/official-attendance?date=tomorrow', { cookie: admin })).status,
+    ).toBe(422);
+  });
+
+  it('takes a CIAW presence from an administrator for today or tomorrow, never yesterday', async () => {
+    const sent = await submit(presence(), admin, CIAW);
+    expect(await json(sent)).toMatchObject({ provider: 'ciaw', state: 'received' });
+    const tomorrow = await submit(presence({ occurredAt: noon(shift(today(), 1)) }), admin, CIAW);
+    expect(await json(tomorrow)).toMatchObject({ state: 'received' });
+    const yesterday = await submit(presence({ occurredAt: noon(shift(today(), -1)) }), admin, CIAW);
+    expect(yesterday.status).toBe(422);
+    expect(await json(yesterday)).toMatchObject({ reason: 'date-not-allowed' });
+    const unplanned = await submit(presence({ worksiteId: YARD }), admin, CIAW);
+    expect(await json(unplanned)).toMatchObject({ reason: 'official-not-planned' });
+    expect((await submit(presence(), supervisor, CIAW)).status).toBe(403);
+    expect((await submit(presence(), worker, CIAW)).status).toBe(403);
+
+    const day = await json<{ submissions: { state: string }[] }>(
+      await call('/api/v1/official-attendance', { cookie: admin, env: CIAW }),
+    );
+    expect(day.submissions.map((s) => s.state)).toEqual(['received']);
+  });
+
+  it('lists an unknown outcome of any day until a lookup settles it', async () => {
+    const id = crypto.randomUUID();
+    const at = '2026-06-01T07:00:00.000Z';
+    await env.DB.prepare(
+      `INSERT INTO official_submissions (id, provider, worker_id, worksite_id, declaration_reference, action,
+         occurred_at, registration_date, state, attempts, problems, created_by, created_at, updated_at)
+       VALUES (?, 'ciao', ?, ?, '1Y1SYNTHETXC0', 'in', ?, '2026-06-01', 'outcome-unknown', 1, '["time-out"]', ?, ?, ?)`,
+    )
+      .bind(id, ROBIN, HARBOUR, at, DEMO.employee, at, at)
+      .run();
+    const day = await json<{ unsettled: { id: string }[] }>(
+      await call('/api/v1/official-attendance', { cookie: admin, env: CIAW }),
+    );
+    expect(day.unsettled.map((s) => s.id)).toEqual([id]);
+    // The mock's lookup finds nothing: it stays unknown, and nothing is sent again.
+    const checked = await call(`/api/v1/official-submissions/${id}/reconcile`, {
+      method: 'POST',
+      cookie: admin,
+      body: {},
+      env: CIAW,
+    });
+    expect(await json(checked)).toMatchObject({ state: 'outcome-unknown', attempts: 1 });
+  });
+});

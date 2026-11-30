@@ -122,7 +122,7 @@ Feature-gated per jurisdiction and site; actual user action; accepted response r
 
 **Acceptance scenario** — Simulate a timeout after dispatch; preserve the unknown outcome and reconcile before retrying. Verify each enabled provider independently.
 
-**Status** — Planned: no real provider exists. Locally, through a mock provider that sends nothing and runs only on a loopback host, the whole path works (BE2, 30 November 2026). An administrator records each site's declaration of works and sees what applies today. A worker planned on a site where CIaO applies registers an arrival or departure as a separate action on Today, refused offline and when more than 10 minutes old. A timeout is kept as an unknown outcome and settled only by lookup ([ADR 0017](adr/0017-official-attendance-ports.md)).
+**Status** — Planned: no real provider exists. Locally, through a mock provider that sends nothing and runs only on a loopback host, the whole path works (BE2, 30 November 2026). An administrator records each site's declaration of works and sees what applies today. A worker planned on a site where CIaO applies registers an arrival or departure as a separate action on Today, refused offline and when more than 10 minutes old. An administrator registers a CIAW daily presence for the planned crew, for today or tomorrow, and checks unknown outcomes with the service on the **Official attendance** page. A timeout is kept as an unknown outcome and settled only by lookup ([ADR 0017](adr/0017-official-attendance-ports.md)).
 
 ## FEAT-556c3a63-d7b7-4cb6-acec-ba7a24880a98
 

@@ -102,7 +102,7 @@ export function planTimeRetention(input: RetentionInput): RetentionPlan {
  * nothing of that kind is deleted. A record goes only once its whole period
  * has passed: a shift on the cutoff day itself is still kept.
  */
-export type RecordKind = 'plans' | 'workOrders' | 'audit' | 'ended';
+export type RecordKind = 'plans' | 'workOrders' | 'audit' | 'ended' | 'officialSubmissions';
 
 export interface RecordYears {
   readonly planYears: number | null;
@@ -113,6 +113,8 @@ export interface RecordYears {
    * without a login: how long they are kept after they ended or were archived.
    */
   readonly endedRecordYears: number | null;
+  /** Settled official attendance submissions (received or rejected), after their last change. */
+  readonly officialSubmissionYears: number | null;
 }
 
 /** Records dated before this day are past their period; null keeps everything. */
@@ -129,6 +131,7 @@ export function recordCutoffs(
     workOrders: recordCutoff(today, years.workOrderYears),
     audit: recordCutoff(today, years.auditYears),
     ended: recordCutoff(today, years.endedRecordYears),
+    officialSubmissions: recordCutoff(today, years.officialSubmissionYears),
   };
 }
 
@@ -162,6 +165,8 @@ export const AUDIT_RECORD_TYPES = [
   'schedule',
   'work-order',
   'time-event',
+  'declaration',
+  'official-submission',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

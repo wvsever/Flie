@@ -534,6 +534,10 @@ const SITE_HANDLERS = {
   'declaration.remove': siteMutation((c, b) =>
     declarations.removeDeclaration(officialDeps(c), c.actor, id(c), b),
   ),
+  'officialDay.get': siteRead(
+    (c) => declarations.officialDay(officialDeps(c), c.actor, c.url.searchParams.get('date')),
+    (day) => day,
+  ),
   'me.official': siteRead(
     (c) => declarations.myOfficialStatus(officialDeps(c), c.actor),
     (status) => status,

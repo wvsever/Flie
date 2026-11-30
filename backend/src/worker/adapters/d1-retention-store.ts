@@ -8,6 +8,7 @@ import type { EventType } from '../../domain/time';
 import type {
   AuditSweep,
   DeletedEndedRecords,
+  DeletedSubmissions,
   DeletedPlans,
   DeletedTime,
   DeletedWorkOrders,
@@ -35,6 +36,8 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   schedule: 'SELECT 1 FROM schedule_revisions r WHERE r.number = CAST(a.resource_id AS INTEGER)',
   'work-order': 'SELECT 1 FROM work_orders r WHERE r.id = a.resource_id',
   'time-event': 'SELECT 1 FROM time_events r WHERE r.id = a.resource_id',
+  declaration: 'SELECT 1 FROM site_declarations r WHERE r.id = a.resource_id',
+  'official-submission': 'SELECT 1 FROM official_submissions r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -49,6 +52,7 @@ interface PolicyRow {
   work_order_years: number | null;
   audit_years: number | null;
   ended_record_years: number | null;
+  official_submission_years: number | null;
   version: number;
 }
 
@@ -147,7 +151,7 @@ export class D1RetentionStore implements RetentionStore {
     const row = (
       await this.db
         .prepare(
-          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, version FROM retention_policy WHERE id = 1',
+          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, version FROM retention_policy WHERE id = 1',
         )
         .all<PolicyRow>()
     ).results[0];
@@ -158,6 +162,7 @@ export class D1RetentionStore implements RetentionStore {
           workOrderYears: null,
           auditYears: null,
           endedRecordYears: null,
+          officialSubmissionYears: null,
           version: 0,
         }
       : {
@@ -166,6 +171,7 @@ export class D1RetentionStore implements RetentionStore {
           workOrderYears: row.work_order_years,
           auditYears: row.audit_years,
           endedRecordYears: row.ended_record_years,
+          officialSubmissionYears: row.official_submission_years,
           version: row.version,
         };
   }
@@ -182,19 +188,21 @@ export class D1RetentionStore implements RetentionStore {
       years.workOrderYears,
       years.auditYears,
       years.endedRecordYears,
+      years.officialSubmissionYears,
     ];
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
-              `INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, ended_record_years, version, updated_by, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+              `INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, ended_record_years,
+                 official_submission_years, version, updated_by, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...values, actorId, at)
         : this.db
             .prepare(
               `UPDATE retention_policy SET time_record_years = ?, plan_years = ?, work_order_years = ?, audit_years = ?,
-                 ended_record_years = ?, version = version + 1, updated_by = ?, updated_at = ?
+                 ended_record_years = ?, official_submission_years = ?, version = version + 1, updated_by = ?, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
             .bind(...values, actorId, at, expectedVersion);
@@ -205,7 +213,7 @@ export class D1RetentionStore implements RetentionStore {
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'retention-policy.update', 'retention-policy', '1', ?,
              json_object('timeRecordYears', ?, 'planYears', ?, 'workOrderYears', ?, 'auditYears', ?,
-               'endedRecordYears', ?)
+               'endedRecordYears', ?, 'officialSubmissionYears', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, at, ...values),
@@ -507,6 +515,23 @@ export class D1RetentionStore implements RetentionStore {
       scanned: rows.results.length,
       passComplete,
     };
+  }
+
+  async deleteSettledSubmissions(beforeIso: string, limit: number): Promise<DeletedSubmissions> {
+    const old = `SELECT id FROM official_submissions
+      WHERE state IN ('received', 'rejected') AND updated_at < ?1 ORDER BY updated_at LIMIT ?2`;
+    // Audit events first, chosen by the same query, then the submissions themselves.
+    const [auditEvents, submissions] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'official-submission' AND resource_id IN (${old})`,
+        )
+        .bind(beforeIso, limit),
+      this.db
+        .prepare(`DELETE FROM official_submissions WHERE id IN (${old})`)
+        .bind(beforeIso, limit),
+    ]);
+    return { submissions: changes(submissions), auditEvents: changes(auditEvents) };
   }
 
   async deleteEndedRecords(
