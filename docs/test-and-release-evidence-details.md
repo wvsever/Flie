@@ -272,7 +272,21 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Scope:** the supervisor of Robin's site sees the history; a worker with no time at their site is 404, a worker gets 403 and anonymous callers 401.
 - **Browser:** after reopening, the administrator sees the approval history with the reason and downloads the earlier approval's CSV. Axe found no violations.
 
-**Not yet evidenced** — A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**CI for T3** — Run 31 at `e013f9a5161284a3ec1c5d96ec5ff5be5916e28b` (https://github.com/wvsever/Flie/actions/runs/46332294465): **success**.
+
+**Results: REL1 backup and restore rehearsal, 30 November 2026** — Commit `87e645acc6ddac2f545f7a1e42ed7f0fe3a46fc9`. `npm run rehearse:backup`: 17 of 17 checks passed, in 29.8 seconds locally (seed 10.1 s, backup 5.2 s, restore 4.5 s, verify 10.0 s).
+
+- **What it covered:** 25 tables and 39 rows, including the migration log, a work order and 3 synthetic photos; the export was 23,237 bytes.
+- **Checks:**
+  - Every non-empty table was identical after the restore.
+  - The restored database had no pending migrations.
+  - Every restored photo matched its recorded SHA-256.
+  - After one restored row was changed, the comparison reported the difference.
+- **Runs:** in `npm run check` (pass, with 372 backend, 90 Angular, 68 Playwright tests and 14 of 14 smoke checks) and as a CI step.
+- **Tooling finding:** `wrangler d1 export` has no `--persist-to` option. The rehearsal gives each side its own project directory instead, which matches how an operator works with separate environments.
+- **Not proven locally:** remote export limits and duration, D1 Time Travel, R2 throughput for large photo sets, and a restore into a real staging account.
+
+**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
 
