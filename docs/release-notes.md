@@ -70,4 +70,4 @@ The company that installs Flie closes these itself, with its own accounts and pe
 
 ### Upgrading
 
-This is the first release, so there is nothing to upgrade from. Migrations `0001` to `0015` apply in order to an empty D1 database (`wrangler d1 migrations apply`). Later releases follow the expand, migrate and contract rules in [migrations and rollback](deployment.md#migrations-and-rollback).
+This is the first release, so there is nothing to upgrade from. Migrations `0001` to `0016` apply in order to an empty D1 database (`wrangler d1 migrations apply`). Later releases follow the expand, migrate and contract rules in [migrations and rollback](deployment.md#migrations-and-rollback).
