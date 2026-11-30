@@ -532,7 +532,7 @@ Extend existing quotations/costs/progress invoices/Peppol with signed additional
 
 **Public demo installation**
 
-**Status** — Implemented and tested locally on 30 November 2026; see [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b).
+**Status** — Implemented, tested locally and deployed once to a free Cloudflare account on 30 November 2026; see [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b).
 
 An operator deploys a separate installation with `DEMO_MODE=public-demo`, synthetic data and no identity provider. Anyone who opens it chooses **Try Flie** as the demo administrator, supervisor or worker and uses the app with that role's normal permissions. A banner on every screen says the data is invented, shared and reset every night. Photo uploads and invitations are off, and a demo needs no R2 bucket, so it runs on free-plan products only and the account needs no payment method. See [ADR 0016](adr/0016-public-demo-mode.md) and [D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3](decisions-details.md#d-5194dbd6-40ba-46de-9c65-3f7f357e9aa3).
 
