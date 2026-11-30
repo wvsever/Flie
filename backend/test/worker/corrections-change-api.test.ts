@@ -144,11 +144,13 @@ describe('changing the time of a recorded entry', () => {
         .bind(stopId)
         .first('occurred_at'),
     ).toBe('2026-06-05T19:47:00.000Z');
-    expect(await count("SELECT count(*) AS n FROM audit_events WHERE action = 'time.changed'")).toBe(
-      1,
-    );
     expect(
-      await count("SELECT count(*) AS n FROM audit_events WHERE action IN ('time.added', 'time.voided')"),
+      await count("SELECT count(*) AS n FROM audit_events WHERE action = 'time.changed'"),
+    ).toBe(1);
+    expect(
+      await count(
+        "SELECT count(*) AS n FROM audit_events WHERE action IN ('time.added', 'time.voided')",
+      ),
     ).toBe(0);
 
     // A replay returns the same outcome and stores nothing more.
@@ -156,9 +158,9 @@ describe('changing the time of a recorded entry', () => {
     expect(replay.status).toBe(201);
     expect(await json(replay)).toMatchObject({ id, occurredAt: '2026-06-05T12:04:00.000Z' });
     expect(await count('SELECT count(*) AS n FROM time_adjustments')).toBe(2);
-    expect(await count("SELECT count(*) AS n FROM audit_events WHERE action = 'time.changed'")).toBe(
-      1,
-    );
+    expect(
+      await count("SELECT count(*) AS n FROM audit_events WHERE action = 'time.changed'"),
+    ).toBe(1);
     // The same id for another entry is refused.
     const reused = await correct(sam, { ...body, targetEventId: uuid() });
     expect(reused.status).toBe(409);

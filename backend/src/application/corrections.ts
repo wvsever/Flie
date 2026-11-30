@@ -308,7 +308,8 @@ async function replaceEvent(
     // A supervisor may change only time at sites they supervised: where the entry was, if it
     // had a site, and where it ends up. A start without a site may be given only a site the
     // worker was assigned to that day.
-    const oldSite = event.type === 'start' ? currentSite : siteAt(before.events, event.occurredAt, now);
+    const oldSite =
+      event.type === 'start' ? currentSite : siteAt(before.events, event.occurredAt, now);
     const landing = siteAt(after, newAt, now);
     const supervisedThen = newDate === oldDate ? sites : await reviewerSites(deps, actor, newDate);
     if (oldSite !== null && !sites.has(oldSite)) return fail({ kind: 'not-found' });
@@ -329,7 +330,8 @@ async function replaceEvent(
   }
 
   // Checked after scope, so an out-of-scope request learns nothing about the timeline.
-  const knownOff = before.events.find((candidate) => candidate.type === 'start')?.occurredAt ?? null;
+  const knownOff =
+    before.events.find((candidate) => candidate.type === 'start')?.occurredAt ?? null;
   if (!isConsistentAfter(after, knownOff))
     return fail({ kind: 'conflict', reason: 'inconsistent-timeline' });
 
