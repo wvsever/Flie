@@ -32,11 +32,11 @@ Always show **Start work**. Prefill the single planned site and allow changing i
 
 Start/stop/break; prevent inconsistent overlapping sessions or require audited correction; handle overnight and DST
 
-**Delivery tickets** [T1](implementation-plan.md#ticket-t1). [Specification](functional-specification.md).
+**Delivery tickets** [T1](implementation-plan.md#ticket-t1), [T4](implementation-plan.md#ticket-t4). [Specification](functional-specification.md).
 
 **Acceptance scenario** — Record a shift across midnight and a daylight-saving transition; review an overlapping start.
 
-**Status** — Implemented in T1 ([ADR 0006](adr/0006-internal-time-events.md)). Start, break, resume and stop are immutable events. Overlapping or out-of-order starts are refused with a reason. Overnight shifts and both Brussels DST days total correctly in domain tests. Since T3, reviewers correct wrong or missing entries with an audited reason, without editing recorded events.
+**Status** — Implemented in T1 ([ADR 0006](adr/0006-internal-time-events.md)). Start, break, resume and stop are immutable events. Overlapping or out-of-order starts are refused with a reason. Overnight shifts and both Brussels DST days total correctly in domain tests. Since T3, reviewers correct wrong or missing entries with an audited reason, without editing recorded events. A stop clocked late cannot yet be replaced once a later day follows ([T4](implementation-plan.md#ticket-t4)).
 
 ## FEAT-3d590b74-61cb-4583-8f0b-c5b5e7c2cce6
 
