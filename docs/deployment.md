@@ -124,7 +124,7 @@ The notes are deleted after 30 days.
 
 ## CI/CD
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. In one job it installs with `npm ci`, then runs `npm audit --audit-level=high`, format, lint, type checks, the repository checks, both unit suites, the build, the smoke test and the Playwright browser tests. If browser tests fail, it uploads their report. Each unit suite fails when a test fails or when it finds no tests. The workflow uses no secrets, its token can only read contents, and every action is pinned to a full commit SHA with the release tag in a comment. Update a pin only after reviewing the new release.
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. In one job it installs with `npm ci`, then runs `npm audit --audit-level=high`, format, lint, type checks, the repository checks, both unit suites, the build, the first-download check, the smoke test and the Playwright browser tests. The first-download check (`npm run check:bundle`, also part of `npm run check`) reads the built `index.html` and fails when the scripts and stylesheets it loads before the first screen pass 300 kB uncompressed, which a phone must parse however it was sent, or 90 kB with Brotli, roughly what is sent over the network; Angular's own budget only warns. If browser tests fail, it uploads their report. Each unit suite fails when a test fails or when it finds no tests. The workflow uses no secrets, its token can only read contents, and every action is pinned to a full commit SHA with the release tag in a comment. Update a pin only after reviewing the new release.
 
 The repository checks (`npm run check:repo`) are:
 
