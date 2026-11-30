@@ -236,4 +236,31 @@ describe('retention of ended and archived records', () => {
     await setEndedYears(admin, 30);
     await setEndedYears(admin, null);
   });
+
+  it('never gives an erased label number out again after the erased worker is deleted', async () => {
+    const old = addDays(cutoff(), -30);
+    const first = await former(old);
+    const second = await former(addDays(today(), -1));
+    const erase = async (workerId: string): Promise<string> => {
+      const response = await call('/api/v1/privacy/erase', {
+        method: 'POST',
+        cookie: admin,
+        body: { workerId, confirmName: 'Former Roofer (demo)' },
+      });
+      expect(response.status).toBe(200);
+      return (await json<{ workerLabel: string }>(response)).workerLabel;
+    };
+    expect(await erase(first.worker)).toBe('Former worker 1');
+    expect(await erase(second.worker)).toBe('Former worker 2');
+    // Erasure is a change; make the first look as it did before, past the period, and sweep it.
+    await env.DB.prepare('UPDATE workers SET updated_at = ? WHERE id = ?')
+      .bind(on(old), first.worker)
+      .run();
+    await setEndedYears(admin, 1);
+    await runMaintenance();
+    expect(await exists('workers', first.worker)).toBe(false);
+    expect(await exists('workers', second.worker)).toBe(true);
+    // Counting erased rows would now give "Former worker 2" a second time.
+    expect(await erase((await former(old)).worker)).toBe('Former worker 3');
+  });
 });
