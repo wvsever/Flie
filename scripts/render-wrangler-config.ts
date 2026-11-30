@@ -4,6 +4,9 @@
  * variables. The output directory is git-ignored; nothing is committed.
  *
  * Usage: D1_DATABASE_ID=... R2_BUCKET_NAME=... OIDC_ISSUER=... OIDC_CLIENT_ID=... node scripts/render-wrangler-config.ts staging|production
+ *
+ * For several sign-in providers, set OIDC_PROVIDERS to a JSON array of
+ * { id, name, issuer, clientId } instead of OIDC_ISSUER and OIDC_CLIENT_ID.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -26,17 +29,35 @@ if (!/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket)) {
   process.exit(2);
 }
 
-const issuer = process.env['OIDC_ISSUER'] ?? '';
-const clientId = process.env['OIDC_CLIENT_ID'] ?? '';
-if (!/^https:\/\/[^\s"]+$/.test(issuer)) {
-  console.error('OIDC_ISSUER must be the https URL of the identity provider.');
-  process.exit(2);
-}
-if (!/^[^\s"<>]{1,200}$/.test(clientId)) {
-  console.error(
-    'OIDC_CLIENT_ID must be the client identifier registered with the identity provider.',
-  );
-  process.exit(2);
+const providers = (process.env['OIDC_PROVIDERS'] ?? '').trim();
+let issuer = process.env['OIDC_ISSUER'] ?? '';
+let clientId = process.env['OIDC_CLIENT_ID'] ?? '';
+if (providers !== '') {
+  // The Worker validates each entry; here only make sure the list is readable JSON.
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(providers);
+  } catch {
+    parsed = null;
+  }
+  if (!Array.isArray(parsed) || parsed.length === 0) {
+    console.error('OIDC_PROVIDERS must be a JSON array of { id, name, issuer, clientId }.');
+    process.exit(2);
+  }
+  // The list replaces the single-provider variables.
+  issuer = '';
+  clientId = '';
+} else {
+  if (!/^https:\/\/[^\s"]+$/.test(issuer)) {
+    console.error('OIDC_ISSUER must be the https URL of the identity provider.');
+    process.exit(2);
+  }
+  if (!/^[^\s"<>]{1,200}$/.test(clientId)) {
+    console.error(
+      'OIDC_CLIENT_ID must be the client identifier registered with the identity provider.',
+    );
+    process.exit(2);
+  }
 }
 
 const template = readFileSync(join(repoRoot, 'infrastructure', 'wrangler.example.jsonc'), 'utf8');
@@ -44,7 +65,9 @@ const rendered = template
   .replaceAll(`<${target}-d1-database-id>`, databaseId)
   .replaceAll(`<${target}-private-bucket>`, bucket)
   .replaceAll(`<${target}-oidc-issuer-url>`, issuer)
-  .replaceAll(`<${target}-oidc-client-id>`, clientId);
+  .replaceAll(`<${target}-oidc-client-id>`, clientId)
+  // The value sits inside a JSON string, so escape it as one.
+  .replaceAll(`<${target}-oidc-providers>`, JSON.stringify(providers).slice(1, -1));
 if (rendered.includes(`<${target}-`)) {
   console.error(`A placeholder for ${target} was left unfilled.`);
   process.exit(2);

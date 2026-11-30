@@ -41,6 +41,7 @@ const en = {
   'signIn.title': 'Sign in',
   'signIn.intro': 'Sign in to record your work and see your day.',
   'signIn.button': 'Sign in',
+  'signIn.with': 'Sign in with {name}',
   'signIn.notConfigured':
     'Sign-in is not set up for this installation yet. Ask your administrator.',
   'signIn.devTitle': 'Local demo accounts',
@@ -56,6 +57,7 @@ const en = {
   'invite.title': 'You are invited',
   'invite.body': '{company} invited {name} to join as {role}.',
   'invite.accept': 'Accept and sign in',
+  'invite.acceptWith': 'Accept and sign in with {name}',
   'invite.invalid': 'This invitation link is not valid. Check that you opened the complete link.',
   'invite.unusable': 'This invitation is {status}. Ask your administrator for a new one.',
   'health.title': 'Connection',

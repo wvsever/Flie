@@ -457,11 +457,61 @@ describe('development sign-in gate', () => {
   it('reports the available sign-in methods', async () => {
     expect(await json(await call('/api/v1/auth/methods'))).toEqual({
       oidc: false,
+      providers: [],
       development: true,
     });
     expect(
       await json(await call('/api/v1/auth/methods', { env: { DEV_SIGN_IN: undefined } })),
-    ).toEqual({ oidc: false, development: false });
+    ).toEqual({ oidc: false, providers: [], development: false });
+  });
+
+  const TWO_PROVIDERS = JSON.stringify([
+    { id: 'first', name: 'First ID', issuer: 'https://first.example.invalid', clientId: 'a' },
+    { id: 'second', name: 'Second ID', issuer: 'https://second.example.invalid', clientId: 'b' },
+  ]);
+
+  it('lists several configured providers by id and name only', async () => {
+    const methods = await json(
+      await call('/api/v1/auth/methods', {
+        env: { OIDC_PROVIDERS: TWO_PROVIDERS, OIDC_CLIENT_SECRETS: '{"first":"synthetic"}' },
+      }),
+    );
+    expect(methods).toEqual({
+      oidc: true,
+      providers: [
+        { id: 'first', name: 'First ID' },
+        { id: 'second', name: 'Second ID' },
+      ],
+      development: true,
+    });
+  });
+
+  it('offers a single unnamed provider from the three single variables', async () => {
+    const methods = await json(
+      await call('/api/v1/auth/methods', {
+        env: { OIDC_ISSUER: 'https://id.example.invalid', OIDC_CLIENT_ID: 'flie' },
+      }),
+    );
+    expect(methods).toMatchObject({ oidc: true, providers: [{ id: 'default', name: null }] });
+  });
+
+  it('asks for a choice when several providers are offered, and refuses an unknown one', async () => {
+    for (const body of [{}, { provider: 'third' }]) {
+      const response = await call('/api/v1/auth/login', {
+        method: 'POST',
+        body,
+        env: { OIDC_PROVIDERS: TWO_PROVIDERS },
+      });
+      expect(response.status).toBe(422);
+      expect(await json(response)).toMatchObject({ field: 'provider' });
+    }
+  });
+
+  it('offers no provider when the provider list cannot be read', async () => {
+    for (const OIDC_PROVIDERS of ['not json', '[{"id":"first"}]']) {
+      const response = await call('/api/v1/auth/methods', { env: { OIDC_PROVIDERS } });
+      expect(await json(response)).toMatchObject({ oidc: false, providers: [] });
+    }
   });
 
   it('reports OIDC sign-in as not configured instead of guessing a provider', async () => {

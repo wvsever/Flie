@@ -48,7 +48,7 @@ Planned features, such as statutory registration, holidays, vehicles, materials,
 ### Known limitations
 
 - **Never deployed.** The deployment workflow and Wrangler template exist but have not run against a real Cloudflare account. Edge CPU time, latency, remote D1 behaviour and the nightly scheduled run on a deployed Worker are unmeasured.
-- **Sign-in needs your identity provider.** Flie signs in only through an OpenID Connect provider the company chooses; it is not yet tested against a real provider. The first administrator is invited with `npm run bootstrap:admin`, rehearsed locally only ([sign-in configuration](deployment.md#sign-in-configuration)).
+- **Sign-in needs your identity provider.** Flie signs in only through OpenID Connect providers the company chooses, one or several ([ADR 0014](adr/0014-several-sign-in-providers.md)); it is not yet tested against a real provider. The first administrator is invited with `npm run bootstrap:admin`, rehearsed locally only ([sign-in configuration](deployment.md#sign-in-configuration)).
 - **No rate limiting**, and no human review yet of logs for personal data, of the threat model or of the privacy documents.
 - **Not checked on physical phones:** scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos.
 - **Accessibility needs people:** a screen-reader pass (VoiceOver, TalkBack, NVDA) and native-speaker review of Dutch and French are still to be done.

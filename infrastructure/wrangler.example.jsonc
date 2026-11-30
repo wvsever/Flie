@@ -23,9 +23,12 @@
     "staging": {
       "name": "flie-staging",
       // OIDC client settings; the client secret is set with `wrangler secret put OIDC_CLIENT_SECRET`.
+      // For several providers, OIDC_PROVIDERS holds a JSON array of { id, name, issuer, clientId } and
+      // replaces the two variables above it; their secrets go in the OIDC_CLIENT_SECRETS secret.
       "vars": {
         "OIDC_ISSUER": "<staging-oidc-issuer-url>",
         "OIDC_CLIENT_ID": "<staging-oidc-client-id>",
+        "OIDC_PROVIDERS": "<staging-oidc-providers>",
       },
       "d1_databases": [
         {
@@ -42,6 +45,7 @@
       "vars": {
         "OIDC_ISSUER": "<production-oidc-issuer-url>",
         "OIDC_CLIENT_ID": "<production-oidc-client-id>",
+        "OIDC_PROVIDERS": "<production-oidc-providers>",
       },
       "d1_databases": [
         {

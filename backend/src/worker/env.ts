@@ -8,6 +8,13 @@ export interface Env {
   readonly OIDC_CLIENT_ID?: string;
   /** Secret; set with `wrangler secret put`, never in a committed file. */
   readonly OIDC_CLIENT_SECRET?: string;
+  /**
+   * Several providers: a JSON array of `{ id, name, issuer, clientId }`. When set,
+   * it replaces the three single-provider variables above.
+   */
+  readonly OIDC_PROVIDERS?: string;
+  /** Secret; a JSON object mapping a provider id to its client secret. */
+  readonly OIDC_CLIENT_SECRETS?: string;
   /** "enabled" only in local development configuration; also requires a loopback host. */
   readonly DEV_SIGN_IN?: string;
 }

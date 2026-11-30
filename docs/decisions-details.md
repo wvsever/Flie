@@ -277,3 +277,17 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Progress** — 30 November 2026: F2 delivered the photo retention period and budget. REL1 delivered the time-record retention setting, unset by default ([D-27d842b8-b18c-4090-aac9-0ab7a061316e](#d-27d842b8-b18c-4090-aac9-0ab7a061316e)).
 
 **Owning detail** — [Company deployment](company-deployment.md)
+
+## D-81b41073-d7a5-4f2f-9f28-5515df6c9e0c
+
+**Several sign-in providers per installation**
+
+**Status** — Accepted by the project owner and implemented, 29 November 2026
+
+**Decision and reason** — An installation can offer up to eight standard OIDC providers, and each person chooses one on the sign-in or invitation page. A small company without an identity provider can then let people sign in with the personal accounts they already have. A sign-in attempt is completed only with the provider it started with, and unreadable configuration offers no provider.
+
+**Alternatives considered** — One provider per installation, which forces one kind of account on everyone; requiring a broker service, which adds an account and a dependency; a built-in sign-in without a provider, left for a later decision.
+
+**Affected tickets** — I1 (sign-in) and REL1 (a staging run with each real provider).
+
+**Owning detail** — [ADR 0014](adr/0014-several-sign-in-providers.md)

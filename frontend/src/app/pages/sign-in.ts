@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { DevMember, SignInMethods } from '../api/models';
+import type { DevMember, SignInMethods, SignInProvider } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
@@ -33,14 +33,22 @@ const KNOWN_ERRORS = new Set([
         }
 
         @if (methods()?.oidc) {
-          <button
-            type="button"
-            class="btn btn-primary btn-block btn-large"
-            (click)="signInWithProvider()"
-            [disabled]="busy()"
-          >
-            {{ i18n.t('signIn.button') }}
-          </button>
+          <div class="stack">
+            @for (provider of methods()?.providers; track provider.id) {
+              <button
+                type="button"
+                class="btn btn-primary btn-block btn-large"
+                (click)="signInWithProvider(provider)"
+                [disabled]="busy()"
+              >
+                {{
+                  provider.name === null
+                    ? i18n.t('signIn.button')
+                    : i18n.t('signIn.with', { name: provider.name })
+                }}
+              </button>
+            }
+          </div>
         } @else if (methods() && !methods()?.development) {
           <p class="notice">{{ i18n.t('signIn.notConfigured') }}</p>
         }
@@ -118,12 +126,12 @@ export class SignIn implements OnInit {
     }
   }
 
-  protected async signInWithProvider(): Promise<void> {
+  protected async signInWithProvider(provider: SignInProvider): Promise<void> {
     await this.run(async () => {
       const { authorizationUrl } = await this.api.send<{ authorizationUrl: string }>(
         'POST',
         '/auth/login',
-        {},
+        { provider: provider.id },
       );
       window.location.assign(authorizationUrl);
     });
