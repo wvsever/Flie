@@ -20,6 +20,7 @@ const SCREENS: Readonly<
       '/vehicles',
       '/trips',
       '/payroll',
+      '/official-identifiers',
     ],
   },
   supervisor: {

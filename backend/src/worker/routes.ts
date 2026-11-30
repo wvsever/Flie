@@ -103,7 +103,14 @@ export type RouteId =
   | 'trip.corrections.create'
   | 'payrollMappings.list'
   | 'payrollMappings.create'
-  | 'payrollWeek.get';
+  | 'payrollWeek.get'
+  | 'officialIdentifiers.get'
+  | 'worker.nationalNumber.set'
+  | 'worker.nationalNumber.remove'
+  | 'employer.officialNumber.set'
+  | 'employer.officialNumber.remove'
+  | 'worksite.officialPlace.set'
+  | 'worksite.officialPlace.remove';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -160,6 +167,19 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/me/official', methods: { GET: 'me.official' } },
   { path: '/official-submissions', methods: { POST: 'officialSubmissions.create' } },
   { path: '/official-attendance', methods: { GET: 'officialDay.get' } },
+  { path: '/official-identifiers', methods: { GET: 'officialIdentifiers.get' } },
+  {
+    path: '/workers/:id/national-number',
+    methods: { PUT: 'worker.nationalNumber.set', DELETE: 'worker.nationalNumber.remove' },
+  },
+  {
+    path: '/employers/:id/official-number',
+    methods: { PUT: 'employer.officialNumber.set', DELETE: 'employer.officialNumber.remove' },
+  },
+  {
+    path: '/worksites/:id/official-place',
+    methods: { PUT: 'worksite.officialPlace.set', DELETE: 'worksite.officialPlace.remove' },
+  },
   {
     path: '/official-submissions/:id/reconcile',
     methods: { POST: 'officialSubmission.reconcile' },

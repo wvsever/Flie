@@ -172,6 +172,13 @@ const SECTIONS: readonly {
           WHERE t.worker_id = ?1 ORDER BY c.corrected_at`,
   },
   {
+    // Restricted identifiers (ADR 0019): whether a national number is held, never the number.
+    name: 'officialIdentifiers',
+    by: 'worker',
+    sql: `SELECT '•••••••' || national_number_last4 AS nationalNumber, updated_at AS updatedAt
+          FROM worker_official_ids WHERE worker_id = ?1`,
+  },
+  {
     name: 'auditEvents',
     by: 'both',
     sql: `SELECT id, CASE WHEN actor_user_id = ?1 THEN 'by this person' ELSE 'about this person' END AS relation,
@@ -408,6 +415,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         'DELETE FROM absence_request_days WHERE request_id IN (SELECT id FROM absence_requests WHERE worker_id = ?1)',
         'DELETE FROM absence_requests WHERE worker_id = ?1',
       ].map((sql) => this.db.prepare(sql).bind(w)),
+      this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;

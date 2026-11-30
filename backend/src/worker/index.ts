@@ -36,6 +36,10 @@ import * as vehicles from '../application/vehicles';
 import { D1VehicleStore } from './adapters/d1-vehicle-store';
 import { D1SubmissionStore } from './adapters/d1-submission-store';
 import { ciaoStartDate, officialProviders } from './official-providers';
+import * as officialIds from '../application/official-identifiers';
+import type { OfficialContextSource } from '../application/official-attendance-ports';
+import { D1OfficialContexts, D1OfficialIdStore } from './adapters/d1-official-id-store';
+import { OfficialIdCipher } from './adapters/official-id-cipher';
 import * as time from '../application/time';
 import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
@@ -591,6 +595,31 @@ const SITE_HANDLERS = {
   'declaration.remove': siteMutation((c, b) =>
     declarations.removeDeclaration(officialDeps(c), c.actor, id(c), b),
   ),
+  'officialIdentifiers.get': siteRead(
+    async (c) => officialIds.officialIdentifiers(await idDeps(c), c.actor),
+    (summary) => summary,
+  ),
+  'worker.nationalNumber.set': siteMutation(async (c, b) =>
+    officialIds.setNationalNumber(await idDeps(c), c.actor, id(c), b),
+  ),
+  'worker.nationalNumber.remove': siteRead(
+    async (c) => officialIds.removeNationalNumber(await idDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'employer.officialNumber.set': siteMutation(async (c, b) =>
+    officialIds.setEmployerNumber(await idDeps(c), c.actor, id(c), b),
+  ),
+  'employer.officialNumber.remove': siteRead(
+    async (c) => officialIds.removeEmployerNumber(await idDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.officialPlace.set': siteMutation(async (c, b) =>
+    officialIds.setSitePlace(await idDeps(c), c.actor, id(c), b),
+  ),
+  'worksite.officialPlace.remove': siteRead(
+    async (c) => officialIds.removeSitePlace(await idDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'officialDay.get': siteRead(
     (c) => declarations.officialDay(officialDeps(c), c.actor, c.url.searchParams.get('date')),
     (day) => day,
@@ -665,13 +694,41 @@ function vehicleDeps(c: Context): vehicles.VehicleDeps {
   };
 }
 
+/** Restricted identifiers (ADR 0019): national numbers are sealed only when OFFICIAL_ID_KEY is set. */
+async function idDeps(c: Context): Promise<officialIds.OfficialIdentifierDeps> {
+  return {
+    ids: new D1OfficialIdStore(c.env.DB),
+    sealer: await OfficialIdCipher.fromSecret(c.env.OFFICIAL_ID_KEY),
+    store: c.sites.store,
+    clock: c.sites.clock,
+  };
+}
+
+/** The adapter's read of the restricted identifiers, or null without OFFICIAL_ID_KEY. */
+function officialContexts(env: Env): OfficialContextSource | null {
+  if (env.OFFICIAL_ID_KEY === undefined) return null;
+  const cipher = OfficialIdCipher.fromSecret(env.OFFICIAL_ID_KEY);
+  return {
+    forSubmission: async (submission) => {
+      const ready = await cipher;
+      return ready === null
+        ? null
+        : new D1OfficialContexts(env.DB, ready).forSubmission(submission);
+    },
+  };
+}
+
 /** Declarations and official attendance (BE2): no provider unless the mock is enabled locally. */
 function officialDeps(c: Context): declarations.DeclarationDeps & OfficialAttendanceDeps {
   const declarationStore = new D1DeclarationStore(c.env.DB);
   return {
     declarations: declarationStore,
     submissions: new D1SubmissionStore(c.env.DB),
-    providers: officialProviders(c.env, c.url.hostname),
+    // The adapter's own settings (ADR 0018) keep it off; the mapping alone does not enable it.
+    providers: officialProviders(c.env, c.url.hostname, {
+      contexts: officialContexts(c.env),
+      fetch: (input, init) => fetch(input, init),
+    }),
     store: c.sites.store,
     clock: c.sites.clock,
     random: c.sites.random,
@@ -728,14 +785,27 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   },
 
   'session.delete': async (context) => {
-    await signOut(context.deps, context.actor);
+    const headers = { 'set-cookie': clearedSessionCookie(), 'cache-control': 'no-store' };
+    try {
+      await signOut(context.deps, context.actor);
+    } catch (error: unknown) {
+      // The session could not be ended (for example, D1 refuses writes over its daily limit).
+      // This browser still forgets the cookie, and the answer says the session was not ended.
+      logError(context.requestId, 'could not end a session', error);
+      return problemResponse(
+        {
+          status: 503,
+          title: 'Service Unavailable',
+          detail: 'Signed out on this device, but the session could not be ended on the server.',
+          extensions: { reason: 'session-not-ended' },
+        },
+        context.requestId,
+        headers,
+      );
+    }
     return new Response(null, {
       status: 204,
-      headers: {
-        'set-cookie': clearedSessionCookie(),
-        'cache-control': 'no-store',
-        'x-request-id': context.requestId,
-      },
+      headers: { ...headers, 'x-request-id': context.requestId },
     });
   },
 
@@ -805,7 +875,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   'dev.members': async (context) => {
     if (!memberSignInEnabled(context))
       return failureResponse({ kind: 'not-found' }, context.requestId);
-    const members = (await context.deps.store.listMembers()).filter(
+    // In the order people were added: a demo company lists the people its guide follows first.
+    const members = (await context.deps.store.listMembers('joined')).filter(
       (member) => member.status === 'active',
     );
     return jsonResponse(

@@ -39,6 +39,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Release notes (0.1.0 draft) | [docs/release-notes.md](release-notes.md) |
 | Several sign-in providers decision | [docs/adr/0014-several-sign-in-providers.md](adr/0014-several-sign-in-providers.md) |
 | Public demo mode decision | [docs/adr/0016-public-demo-mode.md](adr/0016-public-demo-mode.md) |
+| Official attendance ports decision | [docs/adr/0017-official-attendance-ports.md](adr/0017-official-attendance-ports.md) |
+| CIaO adapter decision | [docs/adr/0018-ciao-adapter.md](adr/0018-ciao-adapter.md) |
+| Restricted official identifiers decision | [docs/adr/0019-official-identifiers.md](adr/0019-official-identifiers.md) |
 | Vehicles and mileage decision | [docs/adr/0021-vehicles-and-mileage.md](adr/0021-vehicles-and-mileage.md) |
 | Node.js host decision | [docs/adr/0022-node-host.md](adr/0022-node-host.md) |
 | Payroll mappings decision (proposed) | [docs/adr/0023-payroll-mappings.md](adr/0023-payroll-mappings.md) |

@@ -247,7 +247,7 @@ Run 25 at `cc62c3bef3c881a794c973760aec8f25331a8e8d` (https://github.com/wvsever
   - Revision 2 lists the removed and the added shift.
   - A repeated publish replays, and a publish based on an older revision is `stale-revision`.
   - Each change and publish writes an audit event.
-- **Browser:** an administrator plans and publishes from the **Plan** tab. Robin sees the shift on Today. While Robin's phone is offline, the shift is moved and republished; after reconnecting, Robin's card says the plan changed and lists "Cancelled" and "New". Axe found no violations, and Settings opens from the account menu.
+- **Browser:** an administrator plans and publishes from the **Plan** tab. Robin sees the shift on Today. While Robin's phone is offline, the shift is moved and republished; after reconnecting, Robin's card says the plan changed and lists "Cancelled" and "New". Axe found no violations, and Settings opens from the account menu. Signing out still reaches the sign-in page when the server cannot end the session: the server answers 503 `session-not-ended` and clears the cookie (API test with a trigger that refuses the write), the page says the server could not confirm it, and without a connection the member stays signed in and is told that signing out needs one (browser tests). This was found on the live demo, where D1 refused writes after the account passed the free daily row-write limit and sign-out answered 500. An administrator's tab bar holds Today, Plan, Hours and Sites, and a **More** menu lists Workers, People, Official attendance and Settings; the browser test opens each, checks that the menu closes after navigating and on Escape, and Axe finds no violations with the menu open.
 - **Layout fixes from screenshots:** the add form's feedback is shown under the form instead of at the top of a long page, and Plan has its own clipboard icon, distinct from Hours.
 
 **CI for F1 planning** — Run 28 at `75f0d49559b7dfd9bee8f26444a6143e6b0ed169` (https://github.com/wvsever/Flie/actions/runs/46326406291) **failed** in the lost-answer test, which runs 25 to 27 had passed. **Send now** stayed disabled, so the intercepted request never settled. That showed a real gap: time actions had no send timeout, so a request that hangs on a site network would block the outbox indefinitely. Outbox sends now give up after 10 seconds and count as offline. The action stays on the device, and resending it is a replay. A unit test covers a request that never answers, and the browser test allows for the timeout. The desktop airplane-mode failure followed from the first, through the shared database.
@@ -894,6 +894,98 @@ The checks:
   - The browser-test server uses a synthetic far-future `CIAO_START_DATE`.
 - **Not shown:** any real provider, mapping of national register numbers, and CIAW cancellation.
 
+**Results: the CIaO adapter against synthetic fixtures (BE2), 30 November 2026** — [ADR 0018](adr/0018-ciao-adapter.md). Tested only through an injected `fetch` with invented fixtures (`backend/test/fixtures/ciao/`); no request was made to RSZ's simulation or production services, and the adapter cannot be enabled in a running Worker. The OpenAPI archive was downloaded again from the public page and matched the manifest's SHA-256 values for the zip and the YAML. `npm run check` passed with exit code 0:
+
+- backend: 574 tests in 46 files;
+- Angular: 154 tests;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 30 tables;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 110.
+
+The first full run failed the secret scan on the PEM label text in the key parser; that text was replaced by a generic armour pattern, and the scan passed.
+
+The adapter tests (13 tests):
+
+- **Token request:**
+  - It goes to the production token endpoint with `client_credentials`, the JWT-bearer assertion type and the enterprise scope.
+  - `jose` verifies the RS256 assertion independently against the public key, with audience the token endpoint, issuer and subject the client id, and a lifetime of at most 60 seconds.
+  - A token is reused at 8 minutes and renewed once less than a minute is left.
+  - A failed token request registers nothing and sends no registration.
+- **Registration:**
+  - It is sent once to the simulation base URL with the bearer token, as exactly the contract's fields, with the submission id as `customReference`. It is received with the provider's id.
+  - A configured address with a foreign VAT number is sent without coordinates.
+  - The two documented `errorCode`s and the problems `badRequest`, `invalidAccessToken` and `tooManyRequests` are each rejected with their code.
+  - A timeout, a network error, a 500, a 503, an empty object, a non-JSON body and a created item without an id each stay unknown.
+  - A missing restricted context, a national number in the wrong form and a CIAW presence make no request at all.
+  - A problem's echoed values are not kept.
+- **Lookup:** it finds only the item carrying this submission's custom reference. It reports not found for an empty page, and unavailable for a 500 or a network error.
+- **Enabling:**
+  - The adapter exists only with the flag, the environment, the client id, the key, the algorithm and a mapping.
+  - The Worker passes no mapping, so a fully configured installation still gets none, and the local mock replaces it. No request is made.
+- **Through the application:** a timed-out arrival stays unknown, and a replay does not send it again. The administrator's reconciliation then finds it by search and marks it received, with one `registerInBulk` call in total.
+- **Not shown:** anything against RSZ, including whether the token endpoint accepts the assertion as built and the real error codes; that is BE3. The restricted mapping does not exist yet.
+
+**Results: reaching the CIaO simulation service without credentials (BE3 preparation), 30 November 2026** — At the project owner's request to try the simulation, with no company credentials available. Two unauthenticated calls were made to `GET https://services-sim.socialsecurity.be/REST/presenceRegistration/v1/refData/channels`, which reads reference data only, from this development container. One was made with curl and two from the local Workers runtime (workerd, through the test pool): without a token, and with the bearer token `not-a-token`. No credential, certificate, company, person or registration was sent, and the production services, including the token endpoint, were not called.
+
+- **Reachable, with a trusted chain:** curl verified the TLS certificate (`ssl_verify_result=0`), and workerd's `fetch` accepted it. This is the local runtime on this machine, not Cloudflare's edge, so the edge's outbound TLS is still unshown.
+- **Refusals as documented:** without a token the answer was 401 `application/problem+json` with type `urn:problem-type:belgif:noAccessToken`. With an invalid token it was 401 `urn:problem-type:belgif:invalidAccessToken`. Both have the Belgif fields `type`, `href`, `instance` (a trace id), `status`, `title` and `detail`, as the OpenAPI's `Problem` describes.
+- **The adapter reads them correctly:** both answers are kept, with the trace id redacted, as `backend/test/fixtures/ciao/sim-*.json`. A test shows the adapter turns each into a refusal with its code (`noAccessToken`, `invalidAccessToken`) for a registration, and into *unavailable* for a lookup.
+- **Not shown:**
+  - a token from the production token endpoint;
+  - any registration, search or remark;
+  - the real error codes;
+  - the activity codes.
+
+  These need a registered company's Chaman REST account with the Check In And Out @ Work authorisation, its certificate and key, a declaration of works and simulation test persons. None of these exists in the project, and BE3 stays open.
+
+**Results: restricted official identifiers (BE2), 30 November 2026** — [ADR 0019](adr/0019-official-identifiers.md), migration `0025`. Local only, with synthetic values. The national number used has birth month 13, which no Belgian numbering scheme uses. `npm run check` passed with exit code 0:
+
+- backend: 584 tests in 47 files;
+- Angular: 160 tests;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 33 tables;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 118.
+
+The checks:
+
+- **Sealing** (API tests):
+  - A national number typed with dots and a dash is stored as `v1.` ciphertext with its last four digits.
+  - The full number appears nowhere in `worker_official_ids` or `audit_events`, nor in the administrator's summary, which also omits the ciphertext.
+  - It is audited as `official-id.set` with empty metadata.
+- **Refusals:**
+  - A wrong check digit gets 422 `check-digits`, and no key gets 503 `official-id-key-missing`. An unknown worker gets 404.
+  - Supervisors and workers get 403 to read, set and remove, and nothing is stored.
+  - Removal works for administrators.
+- **Employer numbers and places:**
+  - An enterprise number with dots is stored as digits, and one with a wrong check is refused. A foreign VAT number is stored in capitals.
+  - A Belgian address is stored. Post code 0999 and latitude 91 are refused. Supervisors and workers get 403.
+- **The adapter's read:**
+  - It gives the full context only once the number, the employer number of the engagement in force and the place are all set.
+  - A sealed value copied to another worker, and a value read with another key, do not decrypt.
+  - A malformed key is refused.
+  - The mapping alone enables no provider.
+- **Privacy:**
+  - The person's export has an `officialIdentifiers` section showing `•••••••8901`, without the ciphertext.
+  - Erasure deletes the row.
+  - Ended-record retention deletes a former worker's number and an archived site's place with them, in one run.
+- **Angular:**
+  - The page shows only "Set, ending in 0172".
+  - A wrong number is refused before any request. A stored one is cleared from the field.
+  - Without a key it says so.
+  - The page's checks match the server's.
+- **Browser** (mobile and desktop):
+  - The administrator opens **Official identifiers** from **Official attendance**. A wrong number is refused, and a right one is saved and cleared from the field.
+  - The row shows the last four digits, and the full number is nowhere on the page. Axe passes.
+  - The test removes it afterwards.
+  - The accessibility gate includes the page in three languages and at 320 CSS pixels.
+- **Not shown:** key rotation, entry from the worker's own phone, and any check against the national register.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**
@@ -935,6 +1027,7 @@ The checks:
 - **Bundles.** The initial Angular bundle is 300.11 kB raw, 80.69 kB estimated transfer: `main` 290.34 kB, of which about 17 kB is the eager English message catalogue, and styles 9.78 kB. The largest lazy chunks are the site page (29.83 kB, including the QR encoder), Today (21.54 kB) and the French and Dutch catalogues (14.85 and 13.69 kB). The Worker bundle is 166.98 KiB, 34.69 KiB gzip.
 - **Message split (U1), 29 November 2026.** Splitting the messages into a core catalogue and a page catalogue per language moved the initial bundle from 303.72 kB to 296.33 kB raw, and from 81.60 kB to 79.57 kB estimated transfer. The page catalogues load before the signed-in shell opens: 8.26 kB for English, 8.87 kB for Dutch and 9.65 kB for French. The warning budget is back at 300 kB. `npm run check` passed with 342 backend tests, 77 Angular tests (including the completeness of every core and page catalogue in all three languages), the cost workload, 58 Playwright tests and 14 of 14 smoke checks. The existing browser test that opens the app offline still passed, so the service worker serves the page catalogue from its cache.
 - **Service worker without its Angular module, 30 November 2026.** The initial total had reached 300.00 kB (`main` 289.07 kB). Nothing used `SwUpdate`, so the app now registers `ngsw-worker.js` with `navigator.serviceWorker.register` once the page has loaded, and `@angular/service-worker` is no longer in the first download: 294.12 kB raw and 79.49 kB with Brotli (80.89 kB estimated transfer before). The build still emits `ngsw-worker.js` and `ngsw.json`. What is left is almost all framework: in `main`, Angular core about 154 kB, the router 101 kB, common (mostly the HTTP client) 33 kB, rxjs 24 kB and Flie's own code about 18 kB. `npm run check:bundle` reads the built `index.html`, measures the files it loads before the first screen, and fails above 300 kB raw or 90 kB with Brotli; it was checked to fail with a lower limit. The browser tests that wait for `navigator.serviceWorker.ready` and reload offline exercise the new registration, and passed: `npm run check` exited 0 with 547 backend tests, 151 Angular tests (3 new for the registration), both workloads, the first-download check, 14/14 smoke checks, 18/18 backup rehearsal checks, 10/10 bootstrap checks, the demo rehearsal and 108 Playwright tests.
+- **A new version is offered, 30 November 2026.** After a demo deploy, a phone kept showing the previous version: the worker serves the version it holds and downloads the new one in the background, and nothing told the person. The app now listens for the worker's `VERSION_READY` message and shows **A new version of Flie is ready** with **Reload**; actions waiting to be sent are stored on the device, so a reload loses none. Checked locally in Chromium: page on `main-BBYMIJXB.js`, a rebuilt version served, the bar appeared after the next reload, and **Reload** switched the page to `main-STPQJDW2.js`. `npm run check` exited 0 with 575 backend tests, 156 Angular tests (1 new for the message), the first-download check at 295.03 kB, 14/14 smoke checks, 18/18 backup rehearsal checks, 10/10 bootstrap checks, the demo rehearsal and 110 Playwright tests. Not proven: Safari on a physical iPhone.
 - **Request rate.** Each worker makes about 25 Worker requests per workday in this model, so a crew uses well under 1 % of the 100,000 daily requests. The planning figure of ten requests per action in the cost acceptance model was conservative. Static assets are not Worker requests.
 
 **Results: REL1 capacity gate, local, 30 November 2026** — Run with `npm run workload` (`backend/test/workload/capacity.workload.ts`) on Linux, Node 22.23.5, local D1 in workerd, with no Cloudflare account. The crew is 100 synthetic workers on one site, with 13 weeks of finished shifts and 52 approved weeks each. The burst has every worker open Today and start within the same minute. In the outage backlog, each phone sends four queued actions on reconnect (break, resume and stop from the day before, then a start), and half the phones repeat their first two because the answers were lost. The supervisor and the administrator then each open the dashboard and the weekly review. Finally, the administrator exports each of the last 52 weeks.
@@ -992,7 +1085,7 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Required evidence** — API tests for the flag values, the provider override, the refused features and the nightly reset; screen tests for the banner and the demo sign-in; the full check; a deployed demo answering health and a JSON 404.
 
-**Results, 30 November 2026** — `backend/test/worker/demo-api.test.ts` covers demo sign-in on a non-loopback host, a worker kept to their own records, a refused deactivated member, four wrong flag values, a configured provider turning the mode off, a cross-site sign-in, refused invitations and photo uploads, invitations still working outside demo mode, and the reset restoring the seed, deleting every object and ending sessions while a non-demo installation is never reset. It also runs a demo without a photo bucket (sign-in, nightly reset) and checks that an installation without a bucket refuses uploads with 503 `no-photo-storage` and stores nothing. The app's specs cover the banner and the **Try Flie** section. `npm run check` passed locally: backend 476 tests, frontend 110, workloads 2, smoke 14/14, backup rehearsal 17/17, bootstrap rehearsal 10/10 and 100 browser tests. After merging main with its rate limits it passed again: backend 484, frontend 124, browser 102. In one run the smoke test failed to load the seed with a local `SQLITE_BUSY` lock and passed when run again with the steps after it. First deployment attempt, from a hosted agent session into a free Cloudflare account with no payment method: D1 database `flie-demo` created in Western Europe, all 17 migrations applied remotely, and the seed loaded (63 rows written, 26 tables). `wrangler deploy` then failed with 401 on the static asset upload because the session's proxy replaced Wrangler's upload token with the stored API token, so the Worker was not published. The deploy workflow gained a `demo` target for a run from GitHub Actions instead. The **Deploy** workflow then deployed the demo from `main` with the target `demo` (run 46416247418: migrations, seed, deploy and health all passed), still with no payment method on the account. A browser check against the live `workers.dev` address on an emulated phone found: health `ok`, `/api/v1/auth/methods` reporting `demo: true` and no provider, `X-Robots-Tag: noindex, nofollow` and the Content-Security-Policy on the page, a JSON 404 for an unknown API path, the banner and **Try Flie** with the three active synthetic members, the worker starting work at their assigned site and refused the member list (403), and the administrator refused an invitation (403 `demo-disabled`). Not yet observed live: a nightly reset. The realistic demo company was then built locally (`npm run demo:data -- --reset`, 25 seconds), exported with `npm run demo:export` (3,566 rows in 19 tables; photos, sessions and the invitation left out) and loaded first into a fresh local database over the seed, with no foreign-key violations, then into the live demo, which reported 17,497 rows written. On the live address the administrator's overview showed nine people working, one start without a site, seven weeks to approve and two work orders to accept, and a worker saw her site and today's break. The **Refresh demo data** workflow, started by hand from `main` (run 46429147529), applied the pending migrations to the live database, rebuilt the company and loaded it; afterwards the demo reported health `ok` and 11 members to sign in as. Its first scheduled run is due the next morning. Demo photos in Workers KV, tested locally: API tests serve a stored demo photo from KV alone to the worker, supervisor and administrator, keep refusing uploads with only the demo image in the namespace, and answer 404 when a record's image is missing (backend suite 550 tests). `npm run demo:export -- --photos` wrote the ten generated images (about 4.8 MB) with their records renamed to SHA-256 keys, and a second build produced the same ten keys. Deployed the same day: after the token gained Workers KV Storage edit, a free KV namespace was created, the ten images (about 4.8 MB) were uploaded to it, and the **Deploy** workflow with `KV_NAMESPACE_ID` set (run 46449317879) loaded the company with its photo records. On the live address, a work order listed its two photos, one downloaded as a 425 KB PNG served from KV, both thumbnails rendered on the site page after **Foto’s tonen**, and an upload was refused with 403. After the nightly reset, whose snapshot has no photos, they return with the morning refresh.
+**Results, 30 November 2026** — `backend/test/worker/demo-api.test.ts` covers demo sign-in on a non-loopback host, a worker kept to their own records, a refused deactivated member, four wrong flag values, a configured provider turning the mode off, a cross-site sign-in, refused invitations and photo uploads, invitations still working outside demo mode, and the reset restoring the seed, deleting every object and ending sessions while a non-demo installation is never reset. It also runs a demo without a photo bucket (sign-in, nightly reset) and checks that an installation without a bucket refuses uploads with 503 `no-photo-storage` and stores nothing. The app's specs cover the banner and the **Try Flie** section. `npm run check` passed locally: backend 476 tests, frontend 110, workloads 2, smoke 14/14, backup rehearsal 17/17, bootstrap rehearsal 10/10 and 100 browser tests. After merging main with its rate limits it passed again: backend 484, frontend 124, browser 102. In one run the smoke test failed to load the seed with a local `SQLITE_BUSY` lock and passed when run again with the steps after it. First deployment attempt, from a hosted agent session into a free Cloudflare account with no payment method: D1 database `flie-demo` created in Western Europe, all 17 migrations applied remotely, and the seed loaded (63 rows written, 26 tables). `wrangler deploy` then failed with 401 on the static asset upload because the session's proxy replaced Wrangler's upload token with the stored API token, so the Worker was not published. The deploy workflow gained a `demo` target for a run from GitHub Actions instead. The **Deploy** workflow then deployed the demo from `main` with the target `demo` (run 46416247418: migrations, seed, deploy and health all passed), still with no payment method on the account. A browser check against the live `workers.dev` address on an emulated phone found: health `ok`, `/api/v1/auth/methods` reporting `demo: true` and no provider, `X-Robots-Tag: noindex, nofollow` and the Content-Security-Policy on the page, a JSON 404 for an unknown API path, the banner and **Try Flie** with the three active synthetic members, the worker starting work at their assigned site and refused the member list (403), and the administrator refused an invitation (403 `demo-disabled`). Not yet observed live: a nightly reset. The realistic demo company was then built locally (`npm run demo:data -- --reset`, 25 seconds), exported with `npm run demo:export` (3,566 rows in 19 tables; photos, sessions and the invitation left out) and loaded first into a fresh local database over the seed, with no foreign-key violations, then into the live demo, which reported 17,497 rows written. On the live address the administrator's overview showed nine people working, one start without a site, seven weeks to approve and two work orders to accept, and a worker saw her site and today's break. The **Refresh demo data** workflow, started by hand from `main` (run 46429147529), applied the pending migrations to the live database, rebuilt the company and loaded it; afterwards the demo reported health `ok` and 11 members to sign in as. Its first scheduled run is due the next morning. Demo photos in Workers KV, tested locally: API tests serve a stored demo photo from KV alone to the worker, supervisor and administrator, keep refusing uploads with only the demo image in the namespace, and answer 404 when a record's image is missing (backend suite 550 tests). `npm run demo:export -- --photos` wrote the ten generated images (about 4.8 MB) with their records renamed to SHA-256 keys, and a second build produced the same ten keys. Deployed the same day: after the token gained Workers KV Storage edit, a free KV namespace was created, the ten images (about 4.8 MB) were uploaded to it, and the **Deploy** workflow with `KV_NAMESPACE_ID` set (run 46449317879) loaded the company with its photo records. On the live address, a work order listed its two photos, one downloaded as a 425 KB PNG served from KV, both thumbnails rendered on the site page after **Foto’s tonen**, and an upload was refused with 403. After the nightly reset, whose snapshot has no photos, they return with the morning refresh. The morning run's automatic deploy, started by hand: with CI still unreported on `main`'s newest commit it skipped the deploy and refreshed the data (run 46461343644); after the change to take the newest commit whose CI passed, it found CI cancelled or missing on the five newest commits, chose `e73d161`, deployed it, passed the health check and reloaded photos and data (run 46463624928).
 
 **Owner** — Operator
 

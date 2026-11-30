@@ -46,7 +46,8 @@ export interface IdentityStore {
 
   getMember(id: string): Promise<Member | null>;
   findMemberByIdentity(issuer: string, subject: string): Promise<Member | null>;
-  listMembers(): Promise<Member[]>;
+  /** By name, or in the order people were added ('joined', for the demo and development sign-in list). */
+  listMembers(order?: 'name' | 'joined'): Promise<Member[]>;
   countActiveAdmins(): Promise<number>;
   changeRole(
     actorId: string,

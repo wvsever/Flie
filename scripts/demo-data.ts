@@ -467,15 +467,18 @@ function baseStatements(): string[] {
   );
   const users = [...people.values()].filter((p) => p.userId !== null && p.role !== null);
   statements.push(
+    // One minute apart, in this order: the demo sign-in lists people in the order they were added.
     `INSERT INTO users (id, display_name, role, status, created_at, updated_at, deactivated_at) VALUES ${users
-      .map((p) =>
+      .map((p, index) =>
         row(
           p.userId,
           p.name,
           p.role,
           p.deactivated ? 'deactivated' : 'active',
-          setupAt,
-          p.deactivated ? instant(addDays(formerLastDay, 3), 9 * 60) : setupAt,
+          instant(setupDate, 8 * 60 + index),
+          p.deactivated
+            ? instant(addDays(formerLastDay, 3), 9 * 60)
+            : instant(setupDate, 8 * 60 + index),
           p.deactivated ? instant(addDays(formerLastDay, 3), 9 * 60) : null,
         ),
       )

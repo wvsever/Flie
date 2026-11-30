@@ -231,7 +231,7 @@ export interface DemoText {
 
 export const TEXT: Record<DemoLanguage, DemoText> = {
   nl: {
-    company: 'Bouwbedrijf Voorbeeld (demo)',
+    company: 'Flie Demo',
     roofer: 'Dakwerken Voorbeeld (demo, onderaannemer)',
     electrician: 'Elektro Voorbeeld (demo, onderaannemer)',
     projects: {
@@ -322,7 +322,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     helpNote: 'Later starten: levering isolatieplaten om 9 uur.',
   },
   fr: {
-    company: 'Construction Exemple (démo)',
+    company: 'Flie Demo',
     roofer: 'Toitures Exemple (démo, sous-traitant)',
     electrician: 'Électricité Exemple (démo, sous-traitant)',
     projects: {

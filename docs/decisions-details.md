@@ -394,6 +394,34 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Owning detail** — [ADR 0017](adr/0017-official-attendance-ports.md)
 
+## D-032031c5-a4cf-482f-a475-f20ff84d2984
+
+**CIaO adapter built against synthetic fixtures, off until fully configured (proposed)**
+
+**Status** — Proposed, implemented locally on 30 November 2026 and tested only against invented fixtures; needs the owner's acceptance and BE3 in simulation
+
+**Decision and reason** — The CIaO adapter follows the published OpenAPI 1.4.1. Each submission is sent as one item with its id as the custom reference, so a lost answer can be found by search instead of being sent again. Tokens come from the client credentials grant with a signed JWT assertion through `oauth4webapi`, so Flie writes no signing code. National and employer numbers and the place of work come from a separate restricted mapping, never from `official_submissions`. The adapter is off unless its flag, environment, client id, key and that mapping are all present; the mapping does not exist yet, so no installation can enable it.
+
+**Alternatives considered** — Signing the assertion with Flie's own Web Crypto code, as the BE1 probe did, which the project's rule against own authentication cryptography excludes; storing national numbers with each submission, which would spread them; enabling the adapter from a flag alone, which could send without the identifiers it needs.
+
+**Affected tickets** — BE2 (this slice), BE3.
+
+**Owning detail** — [ADR 0018](adr/0018-ciao-adapter.md)
+
+## D-8733233b-d639-40c4-bf70-1748586c6856
+
+**Restricted official identifiers, national numbers sealed at rest (proposed)**
+
+**Status** — Proposed, implemented locally on 30 November 2026; needs the owner's acceptance
+
+**Decision and reason** — Workers' national numbers, employers' official numbers and sites' places of work live in their own tables, entered by administrators only. The national number is sealed with AES-256-GCM under a Worker secret and shown back only by its last four digits. The official attendance adapter alone decrypts it, when it sends. A national number is a national identification number under Article 87 of the GDPR, and only an official registration the law requires needs it.
+
+**Alternatives considered** — Storing the number in clear on the worker record, where every list, plan and export query could reach it; asking the worker to type it on each registration, which a shared reader and a worker without a phone cannot do; keeping it outside Flie, which would leave the adapter nothing to send.
+
+**Affected tickets** — BE2 (this slice), BE3.
+
+**Owning detail** — [ADR 0019](adr/0019-official-identifiers.md)
+
 ## D-2d3bbb36-63b3-407e-b5c1-d575f04266e8
 
 **Flie serves Belgian construction companies as fully as it can**

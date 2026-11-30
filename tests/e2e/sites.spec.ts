@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectNoAxeViolations, signInAs } from './support';
+import { openFromMore, expectNoAxeViolations, signInAs } from './support';
 
 const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
 
@@ -75,10 +75,7 @@ test('an administrator creates a site, assigns a worker and the worker sees it t
 test('an administrator adds a subcontractor worker without a login', async ({ page }) => {
   const name = `Lee Scaffolder ${test.info().project.name} (demo)`;
   await signInAs(page, /Alex Admin/);
-  await page
-    .getByRole('navigation', { name: 'Main' })
-    .getByRole('link', { name: 'Workers' })
-    .click();
+  await openFromMore(page, 'Workers');
   await page.getByLabel('Name', { exact: true }).fill(name);
   await page
     .getByLabel('Employer', { exact: true })

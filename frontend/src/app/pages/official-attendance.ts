@@ -66,6 +66,9 @@ interface PresenceRequest {
       <header class="page-header">
         <h1>{{ i18n.t('officialDay.title') }}</h1>
         <p class="muted">{{ i18n.t('officialDay.intro') }}</p>
+        <p>
+          <a routerLink="/official-identifiers">{{ i18n.t('officialIds.title') }}</a>
+        </p>
       </header>
 
       <section class="card" aria-labelledby="official-day-heading">

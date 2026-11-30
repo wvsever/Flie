@@ -139,6 +139,29 @@ describe('retention of ended and archived records', () => {
     ).toBeGreaterThan(0);
   });
 
+  it("deletes a former worker's national number and an archived site's place with them", async () => {
+    await setEndedYears(admin, 1);
+    const old = await former(addDays(cutoff(), -1));
+    const at = on(cutoff());
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO worker_official_ids (worker_id, national_number_ciphertext, national_number_last4, updated_by, updated_at) VALUES (?, 'v1.c3ludGhldGlj.c2VhbGVk', '0172', ?, ?)",
+      ).bind(old.worker, DEMO.admin, at),
+      env.DB.prepare(
+        "INSERT INTO site_official_places (worksite_id, kind, latitude, longitude, updated_by, updated_at) VALUES (?, 'coordinates', 51.05, 3.72, ?, ?)",
+      ).bind(old.site, DEMO.admin, at),
+    ]);
+    await runMaintenance();
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM worker_official_ids WHERE worker_id = ?')
+        .bind(old.worker)
+        .first('n'),
+    ).toBe(0);
+    expect(await exists('workers', old.worker)).toBe(false);
+    expect(await exists('worksites', old.site)).toBe(false);
+    expect(await lastSweep()).toMatchObject({ ended: { workers: 1, worksites: 1 } });
+  });
+
   it("deletes an archived site's declarations of works with the site", async () => {
     await setEndedYears(admin, 1);
     const old = await former(addDays(cutoff(), -1));

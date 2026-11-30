@@ -1,6 +1,6 @@
 -- Synthetic demonstration data. Invented company; never use real records here.
 INSERT INTO company_settings (id, display_name, locale, timezone, created_at, updated_at)
-VALUES (1, 'Example Construction (demo)', 'en', 'Europe/Brussels', '2026-01-05T08:00:00Z', '2026-01-05T08:00:00Z')
+VALUES (1, 'Flie Demo', 'en', 'Europe/Brussels', '2026-01-05T08:00:00Z', '2026-01-05T08:00:00Z')
 ON CONFLICT (id) DO UPDATE SET
   display_name = excluded.display_name,
   updated_at = excluded.updated_at;
@@ -18,7 +18,7 @@ ON CONFLICT (id) DO NOTHING;
 -- Synthetic employers, workers, projects, sites and assignments (ticket I2).
 -- One site has workers from two employers; one worker has no login.
 INSERT INTO employers (id, display_name, own_company, created_at, updated_at) VALUES
-  ('4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01', 'Example Construction (demo)', 1, '2026-01-05T08:00:00Z', '2026-01-05T08:00:00Z'),
+  ('4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01', 'Flie Demo', 1, '2026-01-05T08:00:00Z', '2026-01-05T08:00:00Z'),
   ('4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02', 'Example Roofing Subcontractor (demo)', 0, '2026-01-05T08:00:00Z', '2026-01-05T08:00:00Z')
 ON CONFLICT (id) DO NOTHING;
 

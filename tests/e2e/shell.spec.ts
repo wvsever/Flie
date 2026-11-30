@@ -6,7 +6,7 @@ test('a signed-out visitor is sent to sign-in without console errors', async ({ 
   await page.goto('/today-or-any-deep-link');
   await expect(page).toHaveURL(/\/sign-in$/);
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
-  await expect(page.getByText('Example Construction (demo)')).toBeVisible();
+  await expect(page.getByText('Flie Demo')).toBeVisible();
   expect(problems).toEqual([]);
 });
 
@@ -28,6 +28,66 @@ test('every screen fits the viewport and passes an automated accessibility scan'
     expect(overflow, path).toBeLessThanOrEqual(0);
     await expectNoAxeViolations(page);
   }
+});
+
+test('an administrator reaches every destination from the tab bar and its More menu', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  for (const name of ['Today', 'Plan', 'Hours', 'Sites']) {
+    await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  }
+  const more = nav.getByRole('button', { name: 'More' });
+  await more.click();
+  for (const name of ['Workers', 'People', 'Official attendance', 'Settings']) {
+    await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  }
+  await expectNoAxeViolations(page);
+  await nav.getByRole('link', { name: 'Official attendance' }).click();
+  await expect(page).toHaveURL(/\/official-attendance$/);
+  // The menu closes after navigating, and "More" shows where the user is.
+  await expect(nav.getByRole('link', { name: 'Settings', exact: true })).toBeHidden();
+  await expect(more).toHaveClass(/active/);
+  await more.click();
+  await page.keyboard.press('Escape');
+  await expect(nav.getByRole('link', { name: 'Settings', exact: true })).toBeHidden();
+});
+
+test('signing out lands on sign-in even when the server cannot end the session', async ({
+  page,
+}) => {
+  await signInAs(page, /Robin Worker/);
+  // The service worker sends this request, so route it for the whole context.
+  await page.context().route('**/api/v1/session', (route) =>
+    route.request().method() === 'DELETE'
+      ? route.fulfill({
+          status: 503,
+          contentType: 'application/problem+json',
+          body: JSON.stringify({ status: 503, title: 'Service Unavailable' }),
+        })
+      : route.continue(),
+  );
+  await page.locator('summary').click();
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('could not confirm it with the server');
+});
+
+test('signing out without a connection says it needs one and stays signed in', async ({ page }) => {
+  await signInAs(page, /Robin Worker/);
+  // The service worker sends this request, so route it for the whole context.
+  await page
+    .context()
+    .route('**/api/v1/session', (route) =>
+      route.request().method() === 'DELETE'
+        ? route.abort('internetdisconnected')
+        : route.continue(),
+    );
+  await page.locator('summary').click();
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByRole('alert')).toContainText('Signing out needs a connection');
+  await expect(page.getByRole('heading', { name: /Hello, Robin/ })).toBeVisible();
 });
 
 test('unknown API paths return JSON problems, never the app shell', async ({ request }) => {

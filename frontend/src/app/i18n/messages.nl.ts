@@ -5,9 +5,13 @@ export const nl: CoreMessages = {
   'app.name': 'Flie',
   'app.skip': 'Naar de inhoud',
   'app.devBuild': 'Ontwikkelversie met uitsluitend fictieve gegevens.',
+  'app.updateReady': 'Er is een nieuwe versie van Flie.',
+  'app.reload': 'Vernieuwen',
   'nav.today': 'Vandaag',
   'nav.people': 'Mensen',
   'nav.settings': 'Instellingen',
+  'nav.more': 'Meer',
+  'nav.official': 'Officiële aanwezigheid',
   'nav.main': 'Hoofdmenu',
   'nav.account': 'Accountmenu',
   'language.label': 'Taal',
@@ -46,12 +50,12 @@ export const nl: CoreMessages = {
   'signIn.devTitle': 'Lokale demo-accounts',
   'signIn.devHint': 'Alleen op deze computer. Kies een fictief account om Flie te verkennen.',
   'signIn.continueAs': 'Verdergaan als {name}',
+  'signIn.showEveryone': 'Alle {n} personen tonen',
   'signIn.demoTitle': 'Probeer Flie',
   'signIn.roleHint.employee': 'Inklokken, werk registreren en foto’s toevoegen.',
   'signIn.roleHint.supervisor': 'De ploeg plannen en hun uren goedkeuren.',
   'signIn.roleHint.admin': 'Mensen, werven en instellingen beheren.',
-  'signIn.demoHint':
-    'Kies een rol om het verzonnen demobedrijf te verkennen. Je hebt geen account nodig.',
+  'signIn.demoHint': 'Demopersonen. Een echt bedrijf meldt aan via zijn eigen identiteitsprovider.',
   'signIn.error.forbidden':
     'Dit account heeft geen toegang tot {company}. Vraag je beheerder om een uitnodiging.',
   'signIn.error.sign-in-expired': 'Het aanmelden duurde te lang. Begin opnieuw.',
@@ -60,6 +64,8 @@ export const nl: CoreMessages = {
     'Deze uitnodiging kan niet meer worden gebruikt. Vraag een nieuwe.',
   'signIn.error.not-configured': 'Aanmelden is nog niet ingesteld voor deze installatie.',
   'signIn.signedOut': 'Je bent afgemeld.',
+  'signIn.signedOutNotEnded':
+    'Je bent afgemeld op dit toestel, maar Flie kon dit niet bevestigen bij de server. Op een gedeeld toestel meld je je later opnieuw aan en af.',
   'invite.title': 'Je bent uitgenodigd',
   'invite.body': '{company} nodigt {name} uit als {role}.',
   'invite.accept': 'Aanvaarden en aanmelden',
@@ -74,6 +80,8 @@ export const nl: CoreMessages = {
     'Flie-dienst niet beschikbaar. Controleer je verbinding en probeer opnieuw.',
   'health.recheck': 'Opnieuw controleren',
   'account.signOut': 'Afmelden',
+  'account.signOutOffline':
+    'Afmelden kan alleen met verbinding. Probeer opnieuw als je online bent.',
   'account.signedInAs': 'Aangemeld als {name}',
   'account.unsentWarning':
     '{count} actie(s) zijn nog niet verzonden. Ze blijven op dit toestel en worden verzonden zodra je opnieuw aanmeldt met dit account. Toch afmelden?',

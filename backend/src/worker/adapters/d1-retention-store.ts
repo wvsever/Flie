@@ -122,12 +122,22 @@ const ENDED_DELETES = [
      LIMIT ?3)`,
   // A former worker: no login, deactivated before the cutoff, and nothing left that refers to
   // them. Their name goes with the row; no snapshot or audit detail holds it (ADR 0013).
-  `DELETE FROM workers WHERE id IN (
+  // A former worker's restricted national number goes with them; the worker follows once it is gone.
+  `DELETE FROM worker_official_ids WHERE worker_id IN (
      SELECT w.id FROM workers w
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
+  `DELETE FROM workers WHERE id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+       AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
+     LIMIT ?3)`,
   // A site's declarations of works go with it; the site follows once none is left.
   `DELETE FROM site_declarations WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  `DELETE FROM site_official_places WHERE worksite_id IN (
      SELECT s.id FROM worksites s
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
@@ -135,6 +145,7 @@ const ENDED_DELETES = [
      SELECT s.id FROM worksites s
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
        AND NOT EXISTS (SELECT 1 FROM site_declarations t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM site_official_places t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   `DELETE FROM projects WHERE id IN (
      SELECT p.id FROM projects p
@@ -599,8 +610,18 @@ export class D1RetentionStore implements RetentionStore {
     const results = await this.db.batch(
       ENDED_DELETES.map((sql) => this.db.prepare(sql).bind(cutoff, cutoffIso, limit)),
     );
-    const [assignments, engagements, workers, , worksites, projects, vehicleAssignments, vehicles] =
-      results.map(changes);
+    const [
+      assignments,
+      engagements,
+      ,
+      workers,
+      ,
+      ,
+      worksites,
+      projects,
+      vehicleAssignments,
+      vehicles,
+    ] = results.map(changes);
     return {
       assignments: assignments ?? 0,
       engagements: engagements ?? 0,

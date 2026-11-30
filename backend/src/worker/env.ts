@@ -44,6 +44,23 @@ export interface Env {
    */
   readonly CIAO_START_DATE?: string;
   /**
+   * The CIaO adapter (ADR 0018): off unless "enabled", with CIAO_ENVIRONMENT ("simulation" or
+   * "production"), CIAO_CLIENT_ID (the Chaman client id), CIAO_KEY_ALGORITHM ("RS256" or
+   * "ES384") and the secret CIAO_PRIVATE_KEY (PKCS #8 PEM), and OFFICIAL_ID_KEY for the
+   * restricted mapping (ADR 0019). No configuration in the repository sets any of them.
+   */
+  readonly CIAO_ADAPTER?: string;
+  readonly CIAO_ENVIRONMENT?: string;
+  readonly CIAO_CLIENT_ID?: string;
+  readonly CIAO_KEY_ALGORITHM?: string;
+  /** Secret. */
+  readonly CIAO_PRIVATE_KEY?: string;
+  /**
+   * Secret: 32 random bytes in base64, the AES-GCM key that seals national numbers at rest
+   * (ADR 0019). Without it, national numbers can be neither stored nor read.
+   */
+  readonly OFFICIAL_ID_KEY?: string;
+  /**
    * "public-demo" only on a demonstration installation with synthetic data (ADR 0016).
    * Ignored while a sign-in provider is configured.
    */

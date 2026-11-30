@@ -90,7 +90,7 @@ describe('the public demo snapshot', () => {
     const now = `${header.reference}T09:00:00Z`;
     await resetAt(now);
     expect(await column<string>('SELECT display_name FROM company_settings')).toEqual([
-      'Bouwbedrijf Voorbeeld (demo)',
+      'Flie Demo',
     ]);
     const [latest] = await column<string>('SELECT max(occurred_at) FROM time_events');
     expect(latest !== undefined && latest < now).toBe(true);
@@ -187,7 +187,7 @@ describe('the public demo snapshot', () => {
       workerEnv({ DEMO_MODE: 'public-demo', DEV_SIGN_IN: undefined, FILES: undefined }),
     );
     expect(await column<string>('SELECT display_name FROM company_settings')).toEqual([
-      'Bouwbedrijf Voorbeeld (demo)',
+      'Flie Demo',
     ]);
   });
 });

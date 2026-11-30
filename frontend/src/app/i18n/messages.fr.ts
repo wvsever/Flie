@@ -5,9 +5,13 @@ export const fr: CoreMessages = {
   'app.name': 'Flie',
   'app.skip': 'Aller au contenu',
   'app.devBuild': 'Version de développement avec des données fictives uniquement.',
+  'app.updateReady': 'Une nouvelle version de Flie est prête.',
+  'app.reload': 'Recharger',
   'nav.today': "Aujourd'hui",
   'nav.people': 'Personnes',
   'nav.settings': 'Paramètres',
+  'nav.more': 'Plus',
+  'nav.official': 'Présence officielle',
   'nav.main': 'Menu principal',
   'nav.account': 'Menu du compte',
   'language.label': 'Langue',
@@ -47,12 +51,13 @@ export const fr: CoreMessages = {
   'signIn.devHint':
     'Uniquement sur cet ordinateur. Choisissez un compte fictif pour découvrir Flie.',
   'signIn.continueAs': 'Continuer en tant que {name}',
+  'signIn.showEveryone': 'Afficher les {n} personnes',
   'signIn.demoTitle': 'Essayer Flie',
   'signIn.roleHint.employee': 'Pointer, noter le travail et ajouter des photos.',
   'signIn.roleHint.supervisor': "Planifier l'équipe et approuver ses heures.",
   'signIn.roleHint.admin': 'Gérer le personnel, les chantiers et les paramètres.',
   'signIn.demoHint':
-    "Choisissez un rôle pour découvrir l'entreprise de démonstration inventée. Aucun compte n'est nécessaire.",
+    'Personnes de démo. Une vraie entreprise se connecte via son propre fournisseur d’identité.',
   'signIn.error.forbidden':
     "Ce compte n'a pas accès à {company}. Demandez une invitation à votre administrateur.",
   'signIn.error.sign-in-expired': 'La connexion a pris trop de temps. Veuillez recommencer.',
@@ -62,6 +67,8 @@ export const fr: CoreMessages = {
   'signIn.error.not-configured':
     "La connexion n'est pas encore configurée pour cette installation.",
   'signIn.signedOut': 'Vous êtes déconnecté.',
+  'signIn.signedOutNotEnded':
+    'Vous êtes déconnecté sur cet appareil, mais Flie n’a pas pu le confirmer auprès du serveur. Sur un appareil partagé, reconnectez-vous puis déconnectez-vous plus tard.',
   'invite.title': 'Vous êtes invité',
   'invite.body': '{company} invite {name} à rejoindre l’équipe en tant que {role}.',
   'invite.accept': 'Accepter et se connecter',
@@ -76,6 +83,7 @@ export const fr: CoreMessages = {
   'health.unavailable': 'Service Flie indisponible. Vérifiez votre connexion et réessayez.',
   'health.recheck': 'Vérifier à nouveau',
   'account.signOut': 'Se déconnecter',
+  'account.signOutOffline': 'La déconnexion nécessite une connexion. Réessayez une fois en ligne.',
   'account.signedInAs': 'Connecté en tant que {name}',
   'account.unsentWarning':
     "{count} action(s) n'ont pas encore été envoyées. Elles restent sur cet appareil et seront envoyées après une nouvelle connexion avec ce compte. Se déconnecter quand même ?",
