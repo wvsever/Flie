@@ -85,6 +85,8 @@ export const pagesFr: PageMessages = {
     "Ce navigateur ne permet pas à Flie d'enregistrer des données sur l'appareil. Vos actions sont perdues si vous fermez l'application avant leur envoi.",
   'time.signInAgain':
     'Votre connexion a expiré. Vos actions restent sur cet appareil ; reconnectez-vous pour les envoyer.',
+  'time.throttled':
+    'Flie a demandé à ce téléphone de ralentir. Vos actions restent sur cet appareil et seront renvoyées dans une minute.',
   'timesheets.title': 'Heures à vérifier',
   'timesheets.hintAdmin':
     'Le temps de travail interne de chacun pour la semaine. Approuvez les semaines pour les inclure dans l’export.',

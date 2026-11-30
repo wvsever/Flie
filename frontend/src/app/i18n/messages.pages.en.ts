@@ -82,6 +82,8 @@ export const pagesEn = {
     'This browser does not let Flie store data on the device. Your actions are lost if you close the app before they are sent.',
   'time.signInAgain':
     'Your sign-in has expired. Your actions are kept on this device; sign in again to send them.',
+  'time.throttled':
+    'Flie asked this phone to slow down. Your actions are kept on this device and sent again in a minute.',
   'timesheets.title': 'Hours to review',
   'timesheets.hintAdmin':
     'Everyone’s internal working time for the week. Approve weeks to include them in the export.',

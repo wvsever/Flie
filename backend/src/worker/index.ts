@@ -20,6 +20,8 @@ import {
   type OidcProviders,
 } from '../application/identity';
 import type { Failure, Result } from '../application/result';
+import { RATE_LIMITS, type RateLimiter, type RateLimitRule } from '../application/rate-limits';
+import { CloudflareRateLimiter } from './adapters/cloudflare-rate-limiter';
 import * as sites from '../application/sites';
 import * as time from '../application/time';
 import * as corrections from '../application/corrections';
@@ -710,6 +712,62 @@ function logError(requestId: string, message: string, error: unknown): void {
   console.error(JSON.stringify({ level: 'error', requestId, message, detail }));
 }
 
+/** Routes limited per client address, before anyone is signed in. */
+const CLIENT_RULES: Partial<Record<RouteId, RateLimitRule>> = {
+  'auth.login': 'signInStart',
+  'auth.callback': 'signInCallback',
+  'invitations.preview': 'invitationPreview',
+  'dev.signIn': 'developmentSignIn',
+};
+
+const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+
+const reportedFaults = new Set<string>();
+
+function rateLimiter(env: Env): RateLimiter {
+  return new CloudflareRateLimiter(
+    {
+      signInStart: env.RATE_LIMIT_SIGN_IN_START,
+      signInCallback: env.RATE_LIMIT_SIGN_IN_CALLBACK,
+      invitationPreview: env.RATE_LIMIT_INVITATION_PREVIEW,
+      developmentSignIn: env.RATE_LIMIT_DEV_SIGN_IN,
+      memberMutation: env.RATE_LIMIT_MUTATIONS,
+    },
+    (rule, fault) => {
+      // Once per isolate and kind; the rule name only, never the key.
+      if (reportedFaults.has(`${rule}:${fault}`)) return;
+      reportedFaults.add(`${rule}:${fault}`);
+      console.warn(
+        JSON.stringify({ level: 'warn', message: 'rate limit not enforced', rule, fault }),
+      );
+    },
+  );
+}
+
+/**
+ * The client's address as Cloudflare reports it. It is used only as a
+ * counter key and is never stored or logged by Flie.
+ */
+function clientKey(request: Request): string {
+  return request.headers.get('cf-connecting-ip') ?? 'unknown';
+}
+
+function tooManyRequests(rule: RateLimitRule, requestId: string): Response {
+  const retryAfter = RATE_LIMITS[rule].periodSeconds;
+  // The rule name only: never the address or member the counter belongs to.
+  console.warn(JSON.stringify({ level: 'warn', requestId, message: 'rate limited', rule }));
+  return problemResponse(
+    {
+      status: 429,
+      title: 'Too Many Requests',
+      detail: 'Too many requests in a short time. Wait a moment and try again.',
+      extensions: { reason: 'rate-limited' },
+    },
+    requestId,
+    { 'retry-after': String(retryAfter), 'cache-control': 'no-store' },
+  );
+}
+
 const CROSS_SITE: ProblemDetails = {
   status: 403,
   title: 'Forbidden',
@@ -759,6 +817,11 @@ export default {
           );
         case 'api': {
           if (isCrossSiteMutation(request)) return problemResponse(CROSS_SITE, requestId);
+          const limiter = rateLimiter(env);
+          // Checked before any database work, so a refused request costs and changes nothing.
+          const clientRule = CLIENT_RULES[match.route];
+          if (clientRule !== undefined && !(await limiter.allow(clientRule, clientKey(request))))
+            return tooManyRequests(clientRule, requestId);
           const deps: IdentityDeps = {
             store: new D1IdentityStore(env.DB),
             clock: { now: () => new Date().toISOString() },
@@ -769,6 +832,13 @@ export default {
             match.route === 'health'
               ? null
               : await authenticate(deps, readCookie(request, SESSION_COOKIE));
+          if (
+            actor !== null &&
+            clientRule === undefined &&
+            MUTATING_METHODS.has(request.method) &&
+            !(await limiter.allow('memberMutation', actor.userId))
+          )
+            return tooManyRequests('memberMutation', requestId);
           const context: Context = {
             request,
             url,

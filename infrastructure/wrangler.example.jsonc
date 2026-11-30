@@ -39,6 +39,36 @@
         },
       ],
       "r2_buckets": [{ "binding": "FILES", "bucket_name": "<staging-private-bucket>" }],
+      // Rate limits (ADR 0015). Bindings are not inherited by environments, so each lists
+      // them. A namespace_id is any positive integer unique in the account; staging and
+      // production use different ones so their counters stay apart.
+      "ratelimits": [
+        {
+          "name": "RATE_LIMIT_SIGN_IN_START",
+          "namespace_id": "2001",
+          "simple": { "limit": 30, "period": 60 },
+        },
+        {
+          "name": "RATE_LIMIT_SIGN_IN_CALLBACK",
+          "namespace_id": "2002",
+          "simple": { "limit": 30, "period": 60 },
+        },
+        {
+          "name": "RATE_LIMIT_INVITATION_PREVIEW",
+          "namespace_id": "2003",
+          "simple": { "limit": 10, "period": 60 },
+        },
+        {
+          "name": "RATE_LIMIT_DEV_SIGN_IN",
+          "namespace_id": "2004",
+          "simple": { "limit": 300, "period": 60 },
+        },
+        {
+          "name": "RATE_LIMIT_MUTATIONS",
+          "namespace_id": "2005",
+          "simple": { "limit": 120, "period": 60 },
+        },
+      ],
     },
     "production": {
       "name": "flie-production",
@@ -56,6 +86,33 @@
         },
       ],
       "r2_buckets": [{ "binding": "FILES", "bucket_name": "<production-private-bucket>" }],
+      "ratelimits": [
+        {
+          "name": "RATE_LIMIT_SIGN_IN_START",
+          "namespace_id": "3001",
+          "simple": { "limit": 30, "period": 60 },
+        },
+        {
+          "name": "RATE_LIMIT_SIGN_IN_CALLBACK",
+          "namespace_id": "3002",
+          "simple": { "limit": 30, "period": 60 },
+        },
+        {
+          "name": "RATE_LIMIT_INVITATION_PREVIEW",
+          "namespace_id": "3003",
+          "simple": { "limit": 10, "period": 60 },
+        },
+        {
+          "name": "RATE_LIMIT_DEV_SIGN_IN",
+          "namespace_id": "3004",
+          "simple": { "limit": 300, "period": 60 },
+        },
+        {
+          "name": "RATE_LIMIT_MUTATIONS",
+          "namespace_id": "3005",
+          "simple": { "limit": 120, "period": 60 },
+        },
+      ],
     },
   },
 }

@@ -17,4 +17,13 @@ export interface Env {
   readonly OIDC_CLIENT_SECRETS?: string;
   /** "enabled" only in local development configuration; also requires a loopback host. */
   readonly DEV_SIGN_IN?: string;
+  /**
+   * Rate-limiting bindings, one per rule in RATE_LIMITS (ADR 0015). Without
+   * one, its rule lets every request through and the Worker logs the gap.
+   */
+  readonly RATE_LIMIT_SIGN_IN_START?: RateLimit;
+  readonly RATE_LIMIT_SIGN_IN_CALLBACK?: RateLimit;
+  readonly RATE_LIMIT_INVITATION_PREVIEW?: RateLimit;
+  readonly RATE_LIMIT_DEV_SIGN_IN?: RateLimit;
+  readonly RATE_LIMIT_MUTATIONS?: RateLimit;
 }

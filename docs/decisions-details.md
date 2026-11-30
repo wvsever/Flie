@@ -321,3 +321,17 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — All new work. The Belgian adapters keep only signing, sending and the receipt on the server. Existing endpoints stay as they are until changed for another reason.
 
 **Owning detail** — [Architecture](../ARCHITECTURE.md#where-code-runs)
+
+## D-54e06a5b-b829-4367-873b-a8af26a11876
+
+**Rate limits with Cloudflare's binding behind a port**
+
+**Status** — Proposed, implemented locally on 30 November 2026; needs the owner's acceptance and a staging check of free-plan availability
+
+**Decision and reason** — Limit sign-in starts, sign-in callbacks, invitation previews and the development sign-in per client address, and mutations per member, with Cloudflare's rate-limiting binding behind a `RateLimiter` port. The binding writes no D1 rows and stores no address in the company's database. A D1 counter would be exact and global but would add a write to every counted request and keep addresses as keys. Limits are generous, refusals answer 429 with `Retry-After`, and a phone keeps and resends throttled taps.
+
+**Alternatives considered** — A counter in D1 (exact, but costs rows and stores keys); a Durable Object counter (exact and global, but another paid-plan-dependent component); no limits (leaves the daily allowance and sign-in open to scripts).
+
+**Affected tickets** — REL1. REL2 brings its own adapter for the port.
+
+**Owning detail** — [ADR 0015](adr/0015-rate-limits.md)

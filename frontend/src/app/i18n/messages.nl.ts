@@ -28,6 +28,7 @@ export const nl: CoreMessages = {
   'common.copy': 'Link kopiëren',
   'common.copied': 'Gekopieerd',
   'error.offline': 'Je bent offline. Controleer je verbinding en probeer opnieuw.',
+  'error.rate-limited': 'Te veel pogingen op korte tijd. Wacht een minuut en probeer opnieuw.',
   'error.conflict':
     'Iemand anders heeft dit intussen gewijzigd. De nieuwste versie wordt getoond; probeer opnieuw.',
   'error.forbidden': 'Je hebt geen toestemming om dit te doen.',

@@ -34,6 +34,7 @@ const en = {
   'common.copy': 'Copy link',
   'common.copied': 'Copied',
   'error.offline': 'You are offline. Check your connection and try again.',
+  'error.rate-limited': 'Too many attempts in a short time. Wait a minute and try again.',
   'error.conflict':
     'Someone else changed this in the meantime. The latest version is shown; please try again.',
   'error.forbidden': 'You do not have permission to do this.',

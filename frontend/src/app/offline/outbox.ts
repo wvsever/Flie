@@ -30,7 +30,12 @@ export interface OutboxAction {
  */
 export const SEND_TIMEOUT_MS = 10_000;
 
-export type SyncOutcome = 'idle' | 'synced' | 'offline' | 'signed-out' | 'rejected';
+export type SyncOutcome = 'idle' | 'synced' | 'offline' | 'signed-out' | 'rejected' | 'throttled';
+
+/** When the server asks the phone to slow down without saying for how long. */
+export const DEFAULT_RETRY_AFTER_SECONDS = 60;
+/** Never wait longer than this before trying a throttled queue again. */
+const MAX_RETRY_AFTER_SECONDS = 300;
 
 const PREFIX = 'outbox:';
 
@@ -48,6 +53,7 @@ export class Outbox {
 
   private readonly items = signal<OutboxAction[]>([]);
   private running: Promise<SyncOutcome> | null = null;
+  private retryTimer: ReturnType<typeof setTimeout> | null = null;
 
   /** Only the signed-in member's actions; other accounts' drafts stay hidden. */
   readonly actions = computed(() => {
@@ -147,6 +153,13 @@ export class Outbox {
           outcome = 'offline';
           break;
         }
+        if (error.status === 429) {
+          // Too many requests: nothing was recorded, so keep the action and try again later.
+          await this.save({ ...action, attempts: action.attempts + 1 });
+          this.retryLater(error.retryAfterSeconds ?? DEFAULT_RETRY_AFTER_SECONDS);
+          outcome = 'throttled';
+          break;
+        }
         if (error.status === 401) {
           // The session ended; keep the action for the same member to send after signing in again.
           outcome = 'signed-out';
@@ -163,6 +176,16 @@ export class Outbox {
     }
     this.lastOutcome.set(outcome);
     return outcome;
+  }
+
+  /** Schedules one more run once the server's wait has passed. */
+  private retryLater(seconds: number): void {
+    if (this.retryTimer !== null) return;
+    const wait = Math.min(Math.max(seconds, 1), MAX_RETRY_AFTER_SECONDS) * 1000;
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = null;
+      void this.sync();
+    }, wait);
   }
 
   private async save(action: OutboxAction): Promise<void> {

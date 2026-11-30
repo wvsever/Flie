@@ -73,6 +73,20 @@ export function workerEnv(overrides: EnvOverrides = {}): Env {
   } as Env;
 }
 
+/**
+ * The emulated rate-limiting bindings from wrangler.jsonc, with the real limits. Suites
+ * leave them out unless they test limits, so a long suite is never refused (ADR 0015).
+ */
+export function rateLimitBindings(): EnvOverrides {
+  return {
+    RATE_LIMIT_SIGN_IN_START: env.RATE_LIMIT_SIGN_IN_START,
+    RATE_LIMIT_SIGN_IN_CALLBACK: env.RATE_LIMIT_SIGN_IN_CALLBACK,
+    RATE_LIMIT_INVITATION_PREVIEW: env.RATE_LIMIT_INVITATION_PREVIEW,
+    RATE_LIMIT_DEV_SIGN_IN: env.RATE_LIMIT_DEV_SIGN_IN,
+    RATE_LIMIT_MUTATIONS: env.RATE_LIMIT_MUTATIONS,
+  };
+}
+
 export interface CallOptions {
   readonly method?: string;
   readonly body?: unknown;

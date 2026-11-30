@@ -11,7 +11,7 @@ import { env } from 'cloudflare:workers';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
-import { call, DEMO, resetDatabase, signIn, workerEnv } from '../support/api';
+import { call, DEMO, rateLimitBindings, resetDatabase, workerEnv } from '../support/api';
 import { meteredD1, newMeter, type Meter } from './metered-d1';
 
 const CREW = 100;
@@ -47,7 +47,11 @@ async function metered(
   options: { method?: string; body?: unknown; cookie: string },
 ): Promise<Response> {
   const meter: Meter = newMeter();
-  const response = await call(path, { ...options, env: { DB: meteredD1(env.DB, meter) } });
+  // With the real rate limits: the backlog must pass without a single 429 (ADR 0015).
+  const response = await call(path, {
+    ...options,
+    env: { ...rateLimitBindings(), DB: meteredD1(env.DB, meter) },
+  });
   const tally = scenarios.get(scenario) ?? {
     requests: 0,
     rowsRead: 0,
@@ -64,6 +68,18 @@ async function metered(
   if (response.status >= 400) tally.refused += 1;
   scenarios.set(scenario, tally);
   return response;
+}
+
+/** Each phone signs in from its own synthetic address, through the real rate limits. */
+async function limitedSignIn(userId: string, client: string): Promise<string> {
+  const response = await call('/api/v1/dev/sign-in', {
+    method: 'POST',
+    body: { userId },
+    headers: { 'cf-connecting-ip': client },
+    env: rateLimitBindings(),
+  });
+  expect(response.status).toBe(204);
+  return (response.headers.get('set-cookie') ?? '').split(';')[0] ?? '';
 }
 
 /** Two years of old plans, work orders and audit events, for the other retention sweeps. */
@@ -243,9 +259,10 @@ describe('REL1 capacity', () => {
     vi.setSystemTime(new Date(brussels(MONDAY, '06:30:00')));
     await resetDatabase();
     const crew = await seed();
-    for (const member of crew) member.cookie = await signIn(member.userId);
-    const admin = await signIn(DEMO.admin);
-    const supervisor = await signIn(DEMO.supervisor);
+    for (const [index, member] of crew.entries())
+      member.cookie = await limitedSignIn(member.userId, `2001:db8::c:${String(index + 1)}`);
+    const admin = await limitedSignIn(DEMO.admin, '2001:db8::a:1');
+    const supervisor = await limitedSignIn(DEMO.supervisor, '2001:db8::a:2');
 
     // 1. Shift-start burst: everyone opens Today and starts within the same minute.
     vi.setSystemTime(new Date(brussels(MONDAY, '07:00:30')));

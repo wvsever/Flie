@@ -38,7 +38,7 @@ Delete `backend/.wrangler/` to reset local data.
 
 ## Request routing and headers
 
-The Worker serves static assets and the API from one origin. `run_worker_first` sends every `/api` and `/api/*` request to the Worker, which answers unknown API paths with a JSON problem (404 or 405), never the application shell. Other paths are static assets with single-page-application fallback. API responses carry `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and an `x-request-id`.
+The Worker serves static assets and the API from one origin. `run_worker_first` sends every `/api` and `/api/*` request to the Worker, which answers unknown API paths with a JSON problem (404 or 405), never the application shell. Other paths are static assets with single-page-application fallback. API responses carry `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and an `x-request-id`. Sign-in, invitation previews and each member's changes are rate limited; a refusal is `429` with `Retry-After` ([ADR 0015](adr/0015-rate-limits.md)).
 
 `frontend/public/_headers` sets a Content-Security-Policy for static assets. Scripts are restricted to `'self'`; styles allow `'unsafe-inline'` because Angular injects component styles at runtime and a static host cannot issue nonces. Critical-CSS inlining is disabled because it emits an inline event handler. The policy denies camera and microphone until a ticket that needs them (U1) enables them for the app's own origin. Geolocation is allowed for the app's own origin only, for the one-shot **Use my location** site suggestion (T1); no third-party frame can ask for it.
 
@@ -84,7 +84,7 @@ npm run bootstrap:admin -- --name "<their name>" --url https://<your-host> --rem
 - **Locally:** use `--local` with a `localhost` URL.
 
 ## Cloudflare target
-Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings and staging and production environments. Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.
+Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings, the five rate-limiting bindings ([ADR 0015](adr/0015-rate-limits.md)) and staging and production environments. Keep the rate-limiting bindings in each environment: environments do not inherit them, and without them requests are not limited (the Worker logs `rate limit not enforced` once per rule). Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.
 
 ## CI/CD
 
