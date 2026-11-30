@@ -5,10 +5,11 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "build": "wrangler deploy --dry-run --outdir dist",
+    "build": "wrangler deploy --dry-run --outdir dist && npm run build:node",
+    "build:node": "esbuild src/node/main.ts --bundle --platform=node --format=esm --target=node22 --loader:.sql=text --outfile=dist/node-host/flie-node.mjs --log-level=warning",
     "dev": "wrangler dev --local",
-    "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "test": "vitest run && vitest run --config vitest.node-host.config.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p tsconfig.node-host.json",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:seed:local": "wrangler d1 execute DB --local --file ../database/seed/demo.sql",
     "workload": "vitest run --config vitest.workload.config.ts"
@@ -17,12 +18,14 @@
     "@cloudflare/vitest-plugin": "1.10.1",
     "@cloudflare/workers-types": "5.20261129.1",
     "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
     "jose": "6.2.18",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
     "wrangler": "4.169.1"
   },
   "dependencies": {
+    "aws4fetch": "1.0.20",
     "oauth4webapi": "3.8.9"
   }
 }

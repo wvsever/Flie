@@ -54,7 +54,7 @@ For later updates, use the release's GitHub Actions workflow in a company-contro
 
 ## Portable installation sequence
 
-1. Confirm the release supports the portable profile. Gate this option on the tested Node.js, SQLite and object-storage adapters. A Cloudflare Worker bundle alone cannot be deployed as a standalone Node service.
+1. Confirm the release supports the portable profile. Gate this option on the tested Node.js, SQLite and object-storage adapters. The [Node.js host](node-host.md) runs the Worker's code on Node.js with those adapters and passes the same conformance checks locally, but no release supports this profile yet: it has no container and has not been tested on a server, behind TLS or with a hosted bucket.
 2. For the AWS reference profile, select a Lightsail Linux instance and a private S3 bucket in approved regions. Provision persistent storage for SQLite, reserve a stable endpoint for DNS, restrict administrative access and allow public HTTPS via a reverse proxy. For another provider, identify equivalent compute, persistent disk, private object storage, TLS and backup facilities.
 3. Run the release-pinned container by digest, mount the database directory and configure object-storage endpoint, region, bucket, scoped credentials and identity settings privately. Serve app and API on one HTTPS origin. Start with one writing application instance per SQLite database. Confirm the database survives container replacement.
 4. Apply the release migrations, configure administrator access, run the same acceptance checks and restore a backup on a fresh host. Document patching, certificate renewal, disk alarms, backup ownership and estimated monthly charges. Promote the tested artifact into a separate production environment.

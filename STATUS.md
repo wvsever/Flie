@@ -39,6 +39,7 @@
 ### Operations, privacy and accessibility
 
 - Operators have a [backup and restore runbook](docs/deployment.md#backup-and-restore), rehearsed locally on every check ([REL1](docs/implementation-plan.md#ticket-rel1)).
+- An experimental [Node.js host](docs/node-host.md) runs the same app and API with a SQLite file and a private S3-compatible bucket, passes the same API conformance checks as Cloudflare and imports a Cloudflare backup with photo checksums verified ([REL2](docs/implementation-plan.md#ticket-rel2), first slice). It is proven locally only, against a test S3 server; it has no container, TLS setup, tested sign-in or backups yet.
 - Administrators can export everything held about one person, described in the [personal data inventory](docs/privacy-inventory.md).
 - Expired sessions and spent invitations are deleted nightly, and time records once an administrator chooses how many years to keep them. Past plans, accepted work orders and audit history each get a retention period the company chooses, and so do vehicle trips. Until a period is set, nothing of that kind is deleted.
 - Administrators can erase a former worker once nothing depends on them; their name becomes a neutral label.

@@ -25,6 +25,8 @@ export default defineConfig(async () => {
     ],
     test: {
       setupFiles: ['./test/apply-migrations.ts'],
+      // The Node.js host's tests need Node itself: vitest.node-host.config.ts runs them.
+      exclude: ['test/node/**', '**/node_modules/**'],
       passWithNoTests: false,
     },
   };
