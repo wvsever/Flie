@@ -1236,6 +1236,9 @@ const NOT_IN_SNAPSHOT = new Set([
   'sqlite_sequence',
   'sessions',
   'auth_flows',
+  // Demo reviewers and their sessions (ADR 0016 amendment): never part of the company.
+  'demo_reviewers',
+  'demo_sessions',
   // Operational records of refused requests: the build's own throttling is not demo data.
   'rate_limit_refusals',
 ]);

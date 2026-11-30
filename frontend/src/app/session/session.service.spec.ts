@@ -2,7 +2,9 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { adminOnly, signedIn } from './guards';
+import { adminOnly, demoReviewer, signedIn, signedOut } from './guards';
+import type { ApiError } from '../api/api';
+import { Api } from '../api/api';
 import { Session } from './session.service';
 
 describe('Session and guards', () => {
@@ -73,5 +75,87 @@ describe('Session and guards', () => {
     http.expectOne({ method: 'DELETE', url: '/api/v1/session' }).error(new ProgressEvent('error'));
     await expect(out).resolves.toBe('offline');
     expect(session.user()?.id).toBe('u1');
+  });
+
+  describe('on the authenticated demo', () => {
+    const REVIEWER = { reviewer: true, personaVersion: 0 };
+
+    it('sends a reviewer without a persona to the persona picker, from anywhere', async () => {
+      const result = guard(signedIn);
+      http.expectOne('/api/v1/session').flush({ user: null, demo: REVIEWER });
+      const router = TestBed.inject(Router);
+      expect(router.serializeUrl((await result) as never)).toBe('/persona');
+      expect(router.serializeUrl((await guard(signedOut)) as never)).toBe('/persona');
+      expect(await guard(demoReviewer)).toBe(true);
+    });
+
+    it('keeps the persona picker for reviewers', async () => {
+      const result = guard(demoReviewer);
+      http.expectOne('/api/v1/session').flush({ user: null });
+      expect(TestBed.inject(Router).serializeUrl((await result) as never)).toBe('/sign-in');
+    });
+
+    it('names the persona version on every request after choosing, and adopts the new one', async () => {
+      const session = TestBed.inject(Session);
+      const loaded = session.ensureLoaded();
+      http.expectOne('/api/v1/session').flush({ user: null, demo: REVIEWER });
+      await loaded;
+
+      const chosen = session.selectPersona('w1');
+      const select = http.expectOne({ method: 'POST', url: '/api/v1/demo/persona' });
+      expect(select.request.body).toEqual({ userId: 'w1', expectedVersion: 0 });
+      expect(select.request.headers.get('x-flie-persona-version')).toBe('0');
+      select.flush({
+        user: { id: 'w1', displayName: 'Robin Worker', role: 'employee' },
+        personaVersion: 1,
+      });
+      await chosen;
+      expect(session.user()?.id).toBe('w1');
+      expect(session.demo()?.personaVersion).toBe(1);
+
+      void session.refresh();
+      const next = http.expectOne('/api/v1/session');
+      expect(next.request.headers.get('x-flie-persona-version')).toBe('1');
+      next.flush({
+        user: { id: 'w1', displayName: 'Robin Worker', role: 'employee' },
+        demo: { reviewer: true, personaVersion: 1 },
+      });
+    });
+
+    it('re-reads the session when the server says another tab chose someone else', async () => {
+      const session = TestBed.inject(Session);
+      const loaded = session.ensureLoaded();
+      http.expectOne('/api/v1/session').flush({
+        user: { id: 'w1', displayName: 'Robin Worker', role: 'employee' },
+        demo: { reviewer: true, personaVersion: 1 },
+      });
+      await loaded;
+
+      const api = TestBed.inject(Api);
+      const failed = api.send('POST', '/me/time-events', {}).catch((error: unknown) => error);
+      http
+        .expectOne({ method: 'POST', url: '/api/v1/me/time-events' })
+        .flush({ status: 409, reason: 'persona-changed' }, { status: 409, statusText: 'Conflict' });
+      expect(((await failed) as ApiError).messageKey()).toBe('error.persona-changed');
+      expect(session.personaChanged()).toBe(true);
+      http.expectOne('/api/v1/session').flush({
+        user: { id: 'a1', displayName: 'Alex Admin', role: 'admin' },
+        demo: { reviewer: true, personaVersion: 2 },
+      });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(session.user()?.role).toBe('admin');
+    });
+
+    it('forgets the persona at sign-out and stops naming a version', async () => {
+      const session = TestBed.inject(Session);
+      const loaded = session.ensureLoaded();
+      http.expectOne('/api/v1/session').flush({ user: null, demo: REVIEWER });
+      await loaded;
+      const out = session.signOut();
+      http.expectOne({ method: 'DELETE', url: '/api/v1/session' }).flush(null);
+      await out;
+      expect(session.demo()).toBeNull();
+      expect(TestBed.inject(Api).personaVersion).toBeNull();
+    });
   });
 });

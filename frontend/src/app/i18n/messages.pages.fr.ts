@@ -579,4 +579,22 @@ export const pagesFr: PageMessages = {
   'erase.blocker.open-work-order':
     'Un bon de travail qui lui est attribué, ou avec ses photos, n’est pas encore accepté.',
   'erase.blocker.unapproved-week': 'Une semaine avec son temps n’est pas approuvée.',
+  'persona.title': 'Choisissez qui vous êtes',
+  'persona.intro':
+    'Tout le monde chez {company} est inventé. Vous pouvez changer de personne à tout moment depuis la bannière, sans vous reconnecter.',
+  'persona.filter': 'Afficher',
+  'persona.filterAll': 'Tout le monde',
+  'persona.search': 'Rechercher par nom',
+  'persona.none': 'Personne ne correspond.',
+  'persona.back': 'Continuer en tant que {name}',
+  'persona.signOut': 'Se déconnecter de la démo',
+  'persona.changed':
+    'Un autre onglet a choisi quelqu’un d’autre entre-temps. Vérifiez la personne actuelle et choisissez à nouveau.',
+  'persona.pending':
+    '{count} modification(s) faite(s) en tant que {name} n’ont pas encore été envoyée(s). Envoyez-les avant de changer, ou supprimez-les : elles ne sont jamais envoyées au nom de quelqu’un d’autre.',
+  'persona.sendNow': 'Envoyer maintenant',
+  'persona.discard': 'Les supprimer',
+  'persona.discardConfirm':
+    'Supprimer {count} modification(s) non envoyée(s) ? Elles ne pourront pas être récupérées.',
+  'account.actingAs': 'Vous agissez en tant que {name}',
 };

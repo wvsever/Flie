@@ -8,7 +8,13 @@ import {
   type IdentityDeps,
   type OidcProviders,
 } from '../../src/application/identity';
+import {
+  authenticateReviewer,
+  completeReviewerSignIn,
+  type ReviewerDeps,
+} from '../../src/application/demo-reviewers';
 import { DEFAULT_PROVIDER_ID } from '../../src/domain/sign-in-providers';
+import { D1ReviewerStore } from '../../src/worker/adapters/d1-reviewer-store';
 import { D1IdentityStore } from '../../src/worker/adapters/d1-identity-store';
 import { OauthOidcProvider, type OidcFetch } from '../../src/worker/adapters/oidc-provider';
 import { sha256Hex, webRandom } from '../../src/worker/tokens';
@@ -424,5 +430,108 @@ describe('OIDC sign-in', () => {
         await completeOidcSignIn(deps(), withoutFirst, first.approve(begin.value), REDIRECT),
       ).toEqual({ ok: false, failure: { kind: 'conflict', reason: 'sign-in-expired' } });
     });
+  });
+});
+
+describe('demo reviewer sign-in (DEMO-AUTH)', () => {
+  const SECOND = 'https://second-id.example.invalid';
+
+  function reviewerDeps(): ReviewerDeps {
+    return { ...deps(), reviewers: new D1ReviewerStore(env.DB) };
+  }
+
+  async function signInReviewer(
+    idp: Awaited<ReturnType<typeof syntheticProvider>>,
+    providers: OidcProviders = idp.providers,
+    providerId = DEFAULT_PROVIDER_ID,
+  ) {
+    const begin = await beginOidcSignIn(deps(), providers, providerId, REDIRECT, null);
+    if (!begin.ok) throw new Error('begin failed');
+    return completeReviewerSignIn(reviewerDeps(), providers, idp.approve(begin.value), REDIRECT);
+  }
+
+  it('accepts any valid identity without an invitation, as a reviewer and never a member', async () => {
+    const idp = await syntheticProvider();
+    const members = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first('n');
+    const result = await signInReviewer(idp);
+    if (!result.ok) throw new Error('sign-in failed');
+    expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first('n')).toBe(members);
+    const session = await authenticateReviewer(reviewerDeps(), result.value.token);
+    expect(session).toMatchObject({ persona: null, personaVersion: 0 });
+    // Neither the subject nor the issuer is stored, only a hash of both.
+    const stored = await env.DB.prepare('SELECT identity_hash FROM demo_reviewers').first<{
+      identity_hash: string;
+    }>();
+    expect(stored?.identity_hash).toMatch(/^[0-9a-f]{64}$/);
+    expect(JSON.stringify(stored)).not.toContain('synthetic-subject-1');
+  });
+
+  it('recognises a returning reviewer and keeps different identities apart', async () => {
+    const idp = await syntheticProvider();
+    await signInReviewer(idp);
+    await signInReviewer(idp);
+    idp.setSubject('synthetic-subject-2');
+    await signInReviewer(idp);
+    expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM demo_reviewers').first('n')).toBe(2);
+    expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM demo_sessions').first('n')).toBe(3);
+  });
+
+  it('keeps the same subject at two providers apart', async () => {
+    const first = await syntheticProvider();
+    const second = await syntheticProvider({ base: SECOND });
+    const providers: OidcProviders = (id) =>
+      id === 'first' ? first.provider : id === 'second' ? second.provider : null;
+    await signInReviewer(first, providers, 'first');
+    await signInReviewer(second, providers, 'second');
+    expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM demo_reviewers').first('n')).toBe(2);
+  });
+
+  it('refuses a callback completed at another provider than the one it started with', async () => {
+    const first = await syntheticProvider();
+    const second = await syntheticProvider({ base: SECOND });
+    const providers: OidcProviders = (id) =>
+      id === 'first' ? first.provider : id === 'second' ? second.provider : null;
+    const begin = await beginOidcSignIn(deps(), providers, 'first', REDIRECT, null);
+    if (!begin.ok) throw new Error('begin failed');
+    // The second provider answers a request that was started for the first.
+    const result = await completeReviewerSignIn(
+      reviewerDeps(),
+      providers,
+      second.approve(begin.value),
+      REDIRECT,
+    );
+    expect(result).toEqual({ ok: false, failure: { kind: 'unauthenticated' } });
+    expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM demo_sessions').first('n')).toBe(0);
+  });
+
+  it('refuses an ID token for another client or from another issuer', async () => {
+    for (const options of [{ audience: 'another-client' }, { issuer: SECOND }]) {
+      const idp = await syntheticProvider(options);
+      expect(await signInReviewer(idp)).toEqual({
+        ok: false,
+        failure: { kind: 'unauthenticated' },
+      });
+    }
+    expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM demo_reviewers').first('n')).toBe(0);
+  });
+
+  it('refuses an attempt that carried an invitation', async () => {
+    const idp = await syntheticProvider();
+    const begin = await beginOidcSignIn(
+      deps(),
+      idp.providers,
+      DEFAULT_PROVIDER_ID,
+      REDIRECT,
+      await invite(),
+    );
+    if (!begin.ok) throw new Error('begin failed');
+    expect(
+      await completeReviewerSignIn(
+        reviewerDeps(),
+        idp.providers,
+        idp.approve(begin.value),
+        REDIRECT,
+      ),
+    ).toEqual({ ok: false, failure: { kind: 'forbidden' } });
   });
 });

@@ -82,6 +82,20 @@ export const nl: CoreMessages = {
   'account.signOut': 'Afmelden',
   'account.signOutOffline':
     'Afmelden kan alleen met verbinding. Probeer opnieuw als je online bent.',
+  'error.persona-changed':
+    'Een ander tabblad handelt nu als iemand anders. Deze pagina is bijgewerkt; controleer als wie je handelt en probeer opnieuw.',
+  'demo.sharedBanner':
+    'Gedeelde demo met verzonnen gegevens. Elke bezoeker ziet hetzelfde bedrijf en kan het wijzigen; alles wordt elke nacht teruggezet. Voer geen echte gegevens in.',
+  'demo.actingAs': 'Je handelt als {name}, {role}',
+  'demo.switch': 'Andere persoon',
+  'signIn.reviewerTitle': 'Probeer de demo van Flie',
+  'signIn.reviewerHint':
+    'Meld je aan met je Google- of Microsoft-account en kies daarna een verzonnen persoon. Je account opent alleen de demo: andere bezoekers zien nooit wie je bent.',
+  'signIn.devReviewer': 'Doorgaan als lokale bezoeker',
+  'signIn.devReviewerHint': 'Alleen op deze computer: probeer de demo zonder identiteitsprovider.',
+  'signIn.error.session-ended':
+    'Je demosessie is afgelopen, bijvoorbeeld na het nachtelijke terugzetten. Meld je opnieuw aan.',
+  'persona.current': 'Huidig',
   'account.signedInAs': 'Aangemeld als {name}',
   'account.unsentWarning':
     '{count} actie(s) zijn nog niet verzonden. Ze blijven op dit toestel en worden verzonden zodra je opnieuw aanmeldt met dit account. Toch afmelden?',

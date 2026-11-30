@@ -1,12 +1,17 @@
 import type { Routes } from '@angular/router';
 import { pageMessages } from './i18n/page-messages.guard';
-import { adminOnly, signedIn, signedOut, supervisorOrAdmin } from './session/guards';
+import { adminOnly, demoReviewer, signedIn, signedOut, supervisorOrAdmin } from './session/guards';
 
 export const routes: Routes = [
   {
     path: 'sign-in',
     canActivate: [signedOut],
     loadComponent: () => import('./pages/sign-in').then((m) => m.SignIn),
+  },
+  {
+    path: 'persona',
+    canActivate: [demoReviewer, pageMessages],
+    loadComponent: () => import('./pages/persona').then((m) => m.PersonaPicker),
   },
   { path: 'invite', loadComponent: () => import('./pages/invite').then((m) => m.Invite) },
   {

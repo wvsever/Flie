@@ -125,12 +125,23 @@ export async function beginOidcSignIn(
   return ok(await oidc.authorizationUrl({ redirectUri, state, nonce, codeVerifier }));
 }
 
-export async function completeOidcSignIn(
+/** The provider identity behind a valid callback, and the invitation its attempt carried. */
+export interface VerifiedCallback {
+  readonly issuer: string;
+  readonly subject: string;
+  readonly invitationId: string | null;
+}
+
+/**
+ * Validates a provider callback: the single-use state, the provider the attempt started with,
+ * and the ID token (through the adapter). Shared by member sign-in and demo reviewer sign-in.
+ */
+export async function verifyOidcCallback(
   deps: IdentityDeps,
   providers: OidcProviders,
   callbackUrl: URL,
   redirectUri: string,
-): Promise<Result<IssuedSession>> {
+): Promise<Result<VerifiedCallback>> {
   const state = callbackUrl.searchParams.get('state');
   if (state === null || state.length > 128)
     return fail({ kind: 'invalid', field: 'state', reason: 'missing' });
@@ -142,28 +153,39 @@ export async function completeOidcSignIn(
   const oidc = providers(flow.providerId);
   if (oidc === null) return fail({ kind: 'conflict', reason: 'sign-in-expired' });
 
-  let identity: { issuer: string; subject: string };
   try {
-    identity = await oidc.completeSignIn({
+    const identity = await oidc.completeSignIn({
       callbackUrl,
       redirectUri,
       state,
       nonce: flow.nonce,
       codeVerifier: flow.codeVerifier,
     });
+    return ok({ ...identity, invitationId: flow.invitationId });
   } catch {
     return fail({ kind: 'unauthenticated' });
   }
+}
+
+export async function completeOidcSignIn(
+  deps: IdentityDeps,
+  providers: OidcProviders,
+  callbackUrl: URL,
+  redirectUri: string,
+): Promise<Result<IssuedSession>> {
+  const verified = await verifyOidcCallback(deps, providers, callbackUrl, redirectUri);
+  if (!verified.ok) return verified;
+  const identity = verified.value;
 
   const existing = await deps.store.findMemberByIdentity(identity.issuer, identity.subject);
   if (existing !== null) {
     if (existing.status !== 'active') return fail({ kind: 'forbidden' });
     return ok(await issueSession(deps, existing.id));
   }
-  if (flow.invitationId === null) return fail({ kind: 'forbidden' });
+  if (identity.invitationId === null) return fail({ kind: 'forbidden' });
 
   const member = await deps.store.acceptInvitation(
-    flow.invitationId,
+    identity.invitationId,
     identity.issuer,
     identity.subject,
     deps.random.uuid(),

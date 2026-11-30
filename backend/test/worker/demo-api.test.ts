@@ -50,6 +50,8 @@ describe('public demo sign-in', () => {
       providers: [],
       development: false,
       demo: true,
+      demoSignIn: 'one-click',
+      developmentReviewer: false,
     });
     const { members } = await json<{ members: { id: string; role: string }[] }>(
       await demoCall('/api/v1/dev/members'),
@@ -112,6 +114,42 @@ describe('public demo sign-in', () => {
       headers: { 'sec-fetch-site': 'cross-site' },
     });
     expect(response.status).toBe(403);
+  });
+});
+
+describe('the authenticated demo flag outside the demo entry', () => {
+  // This file never loads demo-entry.ts, so the flag is a configuration error here.
+  const MISCONFIGURED: EnvOverrides = { ...ONE_PROVIDER, DEMO_MODE: 'authenticated-demo' };
+
+  it('offers no sign-in at all and honours no session, failing closed', async () => {
+    const member = await signIn(DEMO.admin);
+    expect(await json(await demoCall('/api/v1/auth/methods', {}, MISCONFIGURED))).toEqual({
+      oidc: false,
+      providers: [],
+      development: false,
+      demo: true,
+      demoSignIn: null,
+      developmentReviewer: false,
+    });
+    expect(
+      await json(await demoCall('/api/v1/session', { cookie: member }, MISCONFIGURED)),
+    ).toEqual({ user: null });
+    const login = await demoCall(
+      '/api/v1/auth/login',
+      { method: 'POST', body: { provider: 'default' } },
+      MISCONFIGURED,
+    );
+    expect(login.status).toBe(503);
+    expect((await demoCall('/api/v1/dev/members', {}, MISCONFIGURED)).status).toBe(404);
+    expect((await demoCall('/api/v1/demo/personas', {}, MISCONFIGURED)).status).toBe(404);
+  });
+
+  it('never resets the data, so a company that copied the flag keeps its records', async () => {
+    await env.DB.prepare(`UPDATE company_settings SET display_name = 'Copied flag'`).run();
+    await runNightly(MISCONFIGURED);
+    expect(
+      await env.DB.prepare('SELECT display_name FROM company_settings').first('display_name'),
+    ).toBe('Copied flag');
   });
 });
 

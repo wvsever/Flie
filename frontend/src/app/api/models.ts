@@ -44,8 +44,24 @@ export interface SignInMethods {
   readonly oidc: boolean;
   readonly providers: readonly SignInProvider[];
   readonly development: boolean;
-  /** A public demonstration installation with synthetic data (ADR 0016). */
+  /** A demonstration installation with synthetic data (ADR 0016): show the demo banner. */
   readonly demo: boolean;
+  /**
+   * How people sign in to a demo: 'one-click' synthetic members (public demo), or 'reviewer'
+   * (authenticated shared demo: provider sign-in, then a persona). Null outside a demo.
+   */
+  readonly demoSignIn: 'one-click' | 'reviewer' | null;
+  /** Loopback development of the authenticated demo: a reviewer without a provider. */
+  readonly developmentReviewer: boolean;
+}
+
+/**
+ * A reviewer's session on the authenticated shared demo. The reviewer's identity is never
+ * sent to the app; only the version of the persona choice, which every request names.
+ */
+export interface DemoSession {
+  readonly reviewer: true;
+  readonly personaVersion: number;
 }
 
 export interface DevMember {

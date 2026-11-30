@@ -84,6 +84,21 @@ export const fr: CoreMessages = {
   'health.recheck': 'Vérifier à nouveau',
   'account.signOut': 'Se déconnecter',
   'account.signOutOffline': 'La déconnexion nécessite une connexion. Réessayez une fois en ligne.',
+  'error.persona-changed':
+    'Un autre onglet agit maintenant en tant que quelqu’un d’autre. Cette page a été mise à jour ; vérifiez en tant que qui vous agissez et réessayez.',
+  'demo.sharedBanner':
+    'Démo partagée avec des données inventées. Chaque visiteur voit la même entreprise et peut la modifier ; tout est réinitialisé chaque nuit. N’entrez pas de vraies informations.',
+  'demo.actingAs': 'Vous agissez en tant que {name}, {role}',
+  'demo.switch': 'Changer de personne',
+  'signIn.reviewerTitle': 'Essayer la démo de Flie',
+  'signIn.reviewerHint':
+    'Connectez-vous avec votre compte Google ou Microsoft, puis choisissez une personne inventée. Votre compte ouvre seulement la démo : les autres visiteurs ne voient jamais qui vous êtes.',
+  'signIn.devReviewer': 'Continuer comme visiteur local',
+  'signIn.devReviewerHint':
+    'Uniquement sur cet ordinateur : essayez la démo sans fournisseur d’identité.',
+  'signIn.error.session-ended':
+    'Votre session de démo est terminée, par exemple après la réinitialisation nocturne. Veuillez vous reconnecter.',
+  'persona.current': 'Actuel',
   'account.signedInAs': 'Connecté en tant que {name}',
   'account.unsentWarning':
     "{count} action(s) n'ont pas encore été envoyées. Elles restent sur cet appareil et seront envoyées après une nouvelle connexion avec ce compte. Se déconnecter quand même ?",

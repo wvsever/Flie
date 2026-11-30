@@ -3,8 +3,9 @@
  * that replaces every record of a hosted public demo (ADR 0016). The file first deletes the
  * rows of every application table, then inserts the demo company's records.
  *
- * Left out, because a hosted demo must not carry them: sessions and sign-in attempts (they
- * belong to the local run) and invitations (a demo refuses them). Migration history stays as
+ * Left out, because a hosted demo must not carry them: sessions, demo reviewers and sign-in
+ * attempts (they belong to the local run) and invitations (a demo refuses them). Every table is
+ * still emptied, so loading the file also ends every reviewer's session. Migration history stays as
  * it is. Photo records are left out too, unless --photos names a file for their images: then
  * the images are written there as a Workers KV bulk upload, under keys derived from their
  * SHA-256, so a daily rebuild overwrites the same keys instead of adding new ones.
@@ -36,6 +37,8 @@ const SKIPPED_TABLES: ReadonlySet<string> = new Set([
   'sqlite_sequence',
   'sessions',
   'auth_flows',
+  'demo_sessions',
+  'demo_reviewers',
   'invitations',
   ...(options.photos === undefined ? ['work_order_photos'] : []),
 ]);

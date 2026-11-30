@@ -79,6 +79,20 @@ describe('which requests are limited', () => {
     expect(limitFor('me.timeEvents.create', 'POST', null, '192.0.2.1')).toBeNull();
   });
 
+  it("counts an authenticated demo reviewer's changes per reviewer, persona choice included", () => {
+    // Two reviewers acting as the same synthetic member do not share a limit.
+    expect(limitFor('me.timeEvents.create', 'POST', 'u1', '192.0.2.1', 'r1')).toEqual({
+      kind: 'mutation',
+      key: 'reviewer:r1',
+    });
+    expect(limitFor('demo.persona', 'POST', null, '192.0.2.1', 'r1')).toEqual({
+      kind: 'mutation',
+      key: 'reviewer:r1',
+    });
+    expect(limitFor('demo.personas', 'GET', null, '192.0.2.1', 'r1')).toBeNull();
+    expect(limitFor('dev.reviewer', 'POST', null, '192.0.2.1')?.kind).toBe('auth');
+  });
+
   it('match the bindings in the deployment template, in every environment', () => {
     const entries = [
       ...template.matchAll(

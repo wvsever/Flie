@@ -9,19 +9,14 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import {
-  ROLES,
-  type DevMember,
-  type Role,
-  type SignInMethods,
-  type SignInProvider,
-} from '../api/models';
+import { type DevMember, type Role, type SignInMethods, type SignInProvider } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { Session } from '../session/session.service';
 import { SignInMethodsService } from '../session/sign-in-methods.service';
 import { LanguagePicker } from '../shell/language-picker';
+import { PersonaList, hiddenCount } from '../shared/persona-list';
 
 /** Enough of each role to try every screen while the list fits on a phone. */
 const DEMO_SHOWN: Record<Role, number> = { employee: 3, supervisor: 1, admin: 1 };
@@ -32,11 +27,12 @@ const KNOWN_ERRORS = new Set([
   'unauthenticated',
   'invitation-unusable',
   'not-configured',
+  'session-ended',
 ]);
 
 @Component({
   selector: 'flie-sign-in',
-  imports: [LanguagePicker],
+  imports: [LanguagePicker, PersonaList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Unscoped so the footer can lay out the shared language picker; every selector is sign-in only.
   encapsulation: ViewEncapsulation.None,
@@ -125,106 +121,9 @@ const KNOWN_ERRORS = new Set([
       margin-bottom: 0.25rem;
     }
 
-    .role-choice {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      width: 100%;
-      min-height: 48px;
-      padding: 0.25rem 0.625rem 0.25rem 0.375rem;
-      font: inherit;
-      text-align: left;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      cursor: pointer;
-    }
-
-    .role-choice:hover:not(:disabled) {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .role-choice:disabled {
-      cursor: not-allowed;
-    }
-
-    .role-choice:disabled:not([aria-busy='true']) {
-      opacity: 0.55;
-    }
-
-    .role-avatar {
-      display: grid;
-      flex: none;
-      place-items: center;
-      width: 2.25rem;
-      height: 2.25rem;
-      border-radius: 50%;
-      font-weight: 700;
-      font-size: 0.8125rem;
-      background: var(--surface-2);
-      color: var(--text);
-    }
-
-    .role-avatar[data-role='employee'] {
-      background: var(--accent);
-      color: var(--on-accent);
-    }
-
-    .role-avatar[data-role='supervisor'] {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .role-name {
-      flex: 1 1 auto;
-      min-width: 0;
-      font-weight: 600;
-      overflow-wrap: anywhere;
-    }
-
-    .role-group + .role-group {
-      margin-top: 0.75rem;
-    }
-
-    .role-group-title {
-      margin: 0 0 0.25rem;
-      color: var(--muted);
-      font-size: 0.8125rem;
-      line-height: 1.35;
-    }
-
-    .role-group-title strong {
-      color: var(--text);
-    }
-
     .show-all {
       margin-top: 0.875rem;
       min-height: 44px;
-    }
-
-    .role-go {
-      display: grid;
-      flex: none;
-      place-items: center;
-      width: 1.5rem;
-      color: var(--muted);
-    }
-
-    .spinner {
-      width: 1.125rem;
-      height: 1.125rem;
-      border: 2px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
     }
   `,
   template: `
@@ -237,10 +136,10 @@ const KNOWN_ERRORS = new Set([
           </p>
           <!-- In a demo the logo, company name and role cards say enough; the heading stays for screen readers. -->
           <h1 id="sign-in-heading" [class.visually-hidden]="demoOnly()">
-            {{ i18n.t(demoOnly() ? 'signIn.demoTitle' : 'signIn.title') }}
+            {{ i18n.t(heading()) }}
           </h1>
           <!-- In a demo the role cards explain themselves; a real sign-in says what it is for. -->
-          <p class="muted">{{ i18n.t(demoOnly() ? 'signIn.demoHint' : 'signIn.intro') }}</p>
+          <p class="muted">{{ i18n.t(intro()) }}</p>
         </header>
 
         @if (notice(); as notice) {
@@ -264,11 +163,27 @@ const KNOWN_ERRORS = new Set([
               </button>
             }
           </div>
-        } @else if (methods() && !methods()?.development && !methods()?.demo) {
+        } @else if (methods() && !methods()?.development && !oneClick() && !devReviewer()) {
           <p class="notice">{{ i18n.t('signIn.notConfigured') }}</p>
         }
 
-        @if (methods()?.development || methods()?.demo) {
+        @if (devReviewer()) {
+          <!-- Loopback development of the authenticated demo: the persona flow without a provider. -->
+          <section class="dev-accounts" aria-labelledby="dev-reviewer-heading">
+            <h2 id="dev-reviewer-heading">{{ i18n.t('signIn.devTitle') }}</h2>
+            <p class="muted small">{{ i18n.t('signIn.devReviewerHint') }}</p>
+            <button
+              type="button"
+              class="btn btn-secondary btn-block"
+              (click)="devReviewerSignIn()"
+              [disabled]="busy()"
+            >
+              {{ i18n.t('signIn.devReviewer') }}
+            </button>
+          </section>
+        }
+
+        @if (methods()?.development || oneClick()) {
           <section
             class="dev-accounts"
             [class.dev-accounts-only]="demoOnly()"
@@ -276,68 +191,21 @@ const KNOWN_ERRORS = new Set([
           >
             @if (!demoOnly()) {
               <h2 id="dev-heading">
-                {{ i18n.t(methods()?.demo ? 'signIn.demoTitle' : 'signIn.devTitle') }}
+                {{ i18n.t(oneClick() ? 'signIn.demoTitle' : 'signIn.devTitle') }}
               </h2>
               <p class="muted small">
-                {{ i18n.t(methods()?.demo ? 'signIn.demoHint' : 'signIn.devHint') }}
+                {{ i18n.t(oneClick() ? 'signIn.demoHint' : 'signIn.devHint') }}
               </p>
             }
             <!-- People grouped by role: each role says once what it does. -->
-            @for (group of groups(); track group.role) {
-              <div class="role-group">
-                <p
-                  class="role-group-title"
-                  role="heading"
-                  [attr.aria-level]="demoOnly() ? 2 : 3"
-                  [id]="'role-hint-' + group.role"
-                >
-                  <strong>{{ i18n.role(group.role) }}</strong> ·
-                  {{ i18n.t(roleHint(group.role)) }}
-                </p>
-                <ul class="stack">
-                  @for (member of group.members; track member.id) {
-                    <li>
-                      <button
-                        type="button"
-                        class="role-choice"
-                        (click)="devSignIn(member)"
-                        [disabled]="busy()"
-                        [attr.aria-busy]="pendingId() === member.id"
-                        [attr.aria-label]="
-                          i18n.t('signIn.continueAs', { name: member.displayName }) +
-                          ', ' +
-                          i18n.role(member.role)
-                        "
-                      >
-                        <span
-                          class="role-avatar"
-                          [attr.data-role]="member.role"
-                          aria-hidden="true"
-                          >{{ initials(member.displayName) }}</span
-                        >
-                        <span class="role-name">{{ member.displayName }}</span>
-                        <span class="role-go" aria-hidden="true">
-                          @if (pendingId() === member.id) {
-                            <span class="spinner"></span>
-                          } @else {
-                            <svg viewBox="0 0 24 24" width="20" height="20">
-                              <path
-                                d="M9 6l6 6-6 6"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2.25"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                              />
-                            </svg>
-                          }
-                        </span>
-                      </button>
-                    </li>
-                  }
-                </ul>
-              </div>
-            }
+            <flie-persona-list
+              [members]="devMembers()"
+              [limit]="limit()"
+              [busy]="busy()"
+              [pendingId]="pendingId()"
+              [headingLevel]="demoOnly() ? 2 : 3"
+              (choose)="devSignIn($event)"
+            />
             @if (hidden() > 0) {
               <button
                 type="button"
@@ -372,24 +240,35 @@ export class SignIn implements OnInit {
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
   protected readonly pendingId = signal<string | null>(null);
   protected readonly showAll = signal(false);
-  /** People per role, in the order they were added; a public demo first shows a few of each. */
-  protected readonly groups = computed(() => {
-    const limit = this.methods()?.demo === true && !this.showAll();
-    return ROLES.map((role) => {
-      const members = this.devMembers().filter((member) => member.role === role);
-      return { role, members: limit ? members.slice(0, DEMO_SHOWN[role]) : members };
-    }).filter((group) => group.members.length > 0);
-  });
-  protected readonly hidden = computed(
-    () =>
-      this.devMembers().length -
-      this.groups().reduce((sum, group) => sum + group.members.length, 0),
+  /** The one-click public demo: synthetic members without an identity provider. */
+  protected readonly oneClick = computed(() => this.methods()?.demoSignIn === 'one-click');
+  /** The authenticated shared demo: provider sign-in first, then a persona. */
+  protected readonly reviewerDemo = computed(() => this.methods()?.demoSignIn === 'reviewer');
+  protected readonly devReviewer = computed(() => this.methods()?.developmentReviewer === true);
+  /** A public demo first shows a few people of each role. */
+  protected readonly limit = computed(() =>
+    this.oneClick() && !this.showAll() ? DEMO_SHOWN : null,
   );
+  protected readonly hidden = computed(() => hiddenCount(this.devMembers(), this.limit()));
   /** A public demo without a real identity provider: the role choice is the whole page. */
   protected readonly demoOnly = computed(() => {
     const methods = this.methods();
-    return methods !== null && methods.demo && !methods.oidc;
+    return methods !== null && this.oneClick() && !methods.oidc;
   });
+  protected readonly heading = computed<MessageKey>(() =>
+    this.demoOnly()
+      ? 'signIn.demoTitle'
+      : this.reviewerDemo()
+        ? 'signIn.reviewerTitle'
+        : 'signIn.title',
+  );
+  protected readonly intro = computed<MessageKey>(() =>
+    this.demoOnly()
+      ? 'signIn.demoHint'
+      : this.reviewerDemo()
+        ? 'signIn.reviewerHint'
+        : 'signIn.intro',
+  );
 
   ngOnInit(): void {
     void this.initialise();
@@ -414,7 +293,7 @@ export class SignIn implements OnInit {
     try {
       const methods = await this.signInMethods.load();
       this.methods.set(methods);
-      if (methods.development || methods.demo) {
+      if (methods.development || methods.demoSignIn === 'one-click') {
         const { members } = await this.api.get<{ members: DevMember[] }>('/dev/members');
         this.devMembers.set(members);
       }
@@ -434,28 +313,21 @@ export class SignIn implements OnInit {
     });
   }
 
-  protected initials(name: string): string {
-    const words = name
-      .replace(/\(.*?\)/gu, '')
-      .trim()
-      .split(/\s+/u)
-      .filter((word) => word !== '');
-    return words
-      .slice(0, 2)
-      .map((word) => word.charAt(0).toLocaleUpperCase())
-      .join('');
-  }
-
-  protected roleHint(role: Role): MessageKey {
-    return `signIn.roleHint.${role}`;
-  }
-
   protected async devSignIn(member: DevMember): Promise<void> {
     this.pendingId.set(member.id);
     await this.run(async () => {
       await this.api.send('POST', '/dev/sign-in', { userId: member.id });
       await this.session.reload();
       await this.router.navigateByUrl('/');
+    });
+  }
+
+  /** Local development of the authenticated demo: a reviewer without a provider. */
+  protected async devReviewerSignIn(): Promise<void> {
+    await this.run(async () => {
+      await this.api.send('POST', '/dev/reviewer');
+      await this.session.reload();
+      await this.router.navigateByUrl('/persona');
     });
   }
 

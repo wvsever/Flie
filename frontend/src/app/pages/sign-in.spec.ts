@@ -31,6 +31,8 @@ describe('SignIn', () => {
       providers: [{ id: 'default', name: null }],
       development: false,
       demo: false,
+      demoSignIn: null,
+      developmentReviewer: false,
     });
     expect(buttons().map((button) => button.textContent.trim())).toEqual(['Sign in']);
   });
@@ -44,6 +46,8 @@ describe('SignIn', () => {
       ],
       development: false,
       demo: false,
+      demoSignIn: null,
+      developmentReviewer: false,
     });
     expect(buttons().map((button) => button.textContent.trim())).toEqual([
       'Sign in with First ID',
@@ -66,6 +70,8 @@ describe('SignIn', () => {
       providers: [],
       development: false,
       demo: false,
+      demoSignIn: null,
+      developmentReviewer: false,
     });
     expect(buttons()).toEqual([]);
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('not set up');
@@ -77,6 +83,8 @@ describe('SignIn', () => {
       providers: [],
       development: false,
       demo: true,
+      demoSignIn: 'one-click',
+      developmentReviewer: false,
     });
     http.expectOne('/api/v1/dev/members').flush({
       members: [
@@ -111,6 +119,8 @@ describe('SignIn', () => {
       providers: [],
       development: false,
       demo: true,
+      demoSignIn: 'one-click',
+      developmentReviewer: false,
     });
     const person = (id: string, role: string) => ({ id, displayName: `Person ${id}`, role });
     http.expectOne('/api/v1/dev/members').flush({
@@ -137,5 +147,49 @@ describe('SignIn', () => {
     await settle(fixture);
     expect(people()).toHaveLength(7);
     expect(page.textContent).not.toContain('Show all');
+  });
+
+  it('on the authenticated demo, offers only the providers and says what the account is for', async () => {
+    const { http, fixture, buttons } = await render({
+      oidc: true,
+      providers: [
+        { id: 'google', name: 'Google' },
+        { id: 'microsoft', name: 'Microsoft' },
+      ],
+      development: false,
+      demo: true,
+      demoSignIn: 'reviewer',
+      developmentReviewer: false,
+    });
+    // No one-click people: reviewers sign in first and choose a person afterwards.
+    http.expectNone('/api/v1/dev/members');
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('h1')?.textContent.trim()).toBe('Try the Flie demo');
+    expect(page.textContent).toContain('other reviewers never see who you are');
+    expect(page.querySelector('flie-persona-list')).toBeNull();
+    expect(buttons().map((button) => button.textContent.trim())).toEqual([
+      'Sign in with Google',
+      'Sign in with Microsoft',
+    ]);
+  });
+
+  it('offers a local reviewer on loopback development of the authenticated demo', async () => {
+    const { http, fixture } = await render({
+      oidc: false,
+      providers: [],
+      development: false,
+      demo: true,
+      demoSignIn: 'reviewer',
+      developmentReviewer: true,
+    });
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.textContent).not.toContain('not set up');
+    const local = [...page.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Continue as a local reviewer'),
+    );
+    local?.click();
+    const request = http.expectOne({ method: 'POST', url: '/api/v1/dev/reviewer' });
+    request.flush(null, { status: 503, statusText: 'Service Unavailable' });
+    await settle(fixture);
   });
 });

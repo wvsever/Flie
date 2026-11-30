@@ -54,6 +54,8 @@ export async function resetDatabase(): Promise<void> {
       'workers',
       'employers',
       'audit_events',
+      'demo_sessions',
+      'demo_reviewers',
       'sessions',
       'auth_flows',
       'invitations',

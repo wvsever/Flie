@@ -28,17 +28,25 @@ const AUTH_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
   'auth.callback',
   'invitations.preview',
   'dev.signIn',
+  'dev.reviewer',
 ]);
 
-/** Which limit applies to a request, and the key it counts under; null when none applies. */
+/**
+ * Which limit applies to a request, and the key it counts under; null when none applies. On an
+ * authenticated demo, changes count per reviewer, so reviewers acting as the same synthetic
+ * member do not share a limit, and choosing a persona counts too.
+ */
 export function limitFor(
   route: RouteId,
   method: string,
   actorUserId: string | null,
   clientAddress: string | null,
+  reviewerId: string | null = null,
 ): { kind: LimitKind; key: string } | null {
   if (AUTH_ROUTES.has(route)) return { kind: 'auth', key: `auth:${clientAddress ?? 'unknown'}` };
-  if (method === 'GET' || method === 'HEAD' || actorUserId === null) return null;
+  if (method === 'GET' || method === 'HEAD') return null;
+  if (reviewerId !== null) return { kind: 'mutation', key: `reviewer:${reviewerId}` };
+  if (actorUserId === null) return null;
   return { kind: 'mutation', key: `member:${actorUserId}` };
 }
 

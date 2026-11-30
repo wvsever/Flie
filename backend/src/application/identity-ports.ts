@@ -122,3 +122,40 @@ export interface Random {
 
 /** One-way hash for bearer tokens (session cookies, invitation links, OIDC state). */
 export type TokenHasher = (token: string) => Promise<string>;
+
+/**
+ * A reviewer's session on an authenticated shared demo (ADR 0016 amendment). The reviewer is
+ * never a company member; `persona` is the synthetic member they act as, resolved from D1 on
+ * every request, and null before they choose one or once that member is no longer active.
+ */
+export interface ReviewerSession {
+  readonly reviewerId: string;
+  readonly sessionHash: string;
+  /** Raised on every persona selection; a request made for an earlier one is refused. */
+  readonly personaVersion: number;
+  readonly persona: Actor | null;
+}
+
+/** Persistence for demo reviewers. Stores a hash of the provider identity, never claims. */
+export interface ReviewerStore {
+  findReviewerSession(sessionHash: string, now: string): Promise<ReviewerSession | null>;
+  /** The reviewer with this identity hash, created with `newId` on first sign-in. */
+  reviewerFor(identityHash: string, newId: string, now: string): Promise<string>;
+  createReviewerSession(
+    sessionHash: string,
+    reviewerId: string,
+    now: string,
+    expiresAt: string,
+  ): Promise<void>;
+  /**
+   * Sets the persona when the session is live and still at `expectedVersion`; returns the new
+   * version, or null when another tab changed it first or the session ended.
+   */
+  selectPersona(
+    sessionHash: string,
+    userId: string,
+    expectedVersion: number,
+    now: string,
+  ): Promise<number | null>;
+  revokeReviewerSession(sessionHash: string, now: string): Promise<void>;
+}

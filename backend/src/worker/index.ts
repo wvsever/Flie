@@ -2,7 +2,18 @@ import { LIMITS, limitFor, rateLimiter, refusalNotes } from './rate-limit';
 import { deleteOldRefusals, minuteOf, rateLimitAlerts } from '../application/rate-limit-alerts';
 import { D1RefusalStore } from './adapters/d1-refusal-store';
 import { checkHealth } from '../application/check-health';
-import type { Actor, OidcProvider } from '../application/identity-ports';
+import type { Actor, OidcProvider, ReviewerSession } from '../application/identity-ports';
+import {
+  PERSONA_CHANGED,
+  authenticateReviewer,
+  completeReviewerSignIn,
+  developmentReviewerSignIn,
+  listPersonas,
+  selectPersona,
+  signOutReviewer,
+  type ReviewerDeps,
+} from '../application/demo-reviewers';
+import { D1ReviewerStore } from './adapters/d1-reviewer-store';
 import type { ObjectStore } from '../application/ports';
 import {
   authenticate,
@@ -69,7 +80,15 @@ import { D1TimesheetStore } from './adapters/d1-timesheet-store';
 import { D1WorkOrderStore } from './adapters/d1-work-order-store';
 import { parseSignInProviders } from '../domain/sign-in-providers';
 import demoSeedSql from '../../../database/seed/demo.sql';
-import { DEMO_DISABLED, demoResetStatements, publicDemoActive, resetDemoData } from './demo';
+import {
+  DEMO_DISABLED,
+  demoMode,
+  demoResetStatements,
+  demoRestricted,
+  demoResets,
+  resetDemoData,
+  type DemoMode,
+} from './demo';
 import { OauthOidcProvider } from './adapters/oidc-provider';
 import {
   SESSION_COOKIE,
@@ -93,6 +112,10 @@ interface Context {
   readonly sites: TimesheetDeps & WorkOrderDeps & PhotoDeps & PlanningDeps & RetentionDeps;
   readonly actor: Actor | null;
   readonly signIn: SignInProviders;
+  readonly demo: DemoMode;
+  /** The reviewer behind an authenticated demo request; always null elsewhere. */
+  readonly reviewer: ReviewerSession | null;
+  readonly reviewerDeps: ReviewerDeps;
 }
 
 type Handler = (context: Context) => Promise<Response>;
@@ -105,12 +128,20 @@ function developmentSignInEnabled(context: Context): boolean {
 
 /** Public demo mode (ADR 0016): only with the flag set and no sign-in provider configured. */
 function publicDemo(context: Context): boolean {
-  return publicDemoActive(context.env, context.signIn.offered.length > 0);
+  return context.demo === 'public';
 }
 
-/** One-click sign-in as a synthetic member: local development, or a public demo installation. */
+/**
+ * One-click sign-in as a synthetic member: local development, or a public demo installation.
+ * Never on an authenticated demo, not even on loopback: reviewers sign in first.
+ */
 function memberSignInEnabled(context: Context): boolean {
-  return developmentSignInEnabled(context) || publicDemo(context);
+  return (developmentSignInEnabled(context) && context.demo === 'none') || publicDemo(context);
+}
+
+/** A sign-in provider is offered only where provider sign-in may be used at all. */
+function providersOffered(context: Context): SignInProviders['offered'] {
+  return context.demo === 'misconfigured' ? [] : context.signIn.offered;
 }
 
 function demoDisabled(context: Context): Response {
@@ -118,7 +149,7 @@ function demoDisabled(context: Context): Response {
     {
       status: 403,
       title: 'Forbidden',
-      detail: 'This feature is turned off in the public demo.',
+      detail: 'This feature is turned off in the demo.',
       extensions: { reason: DEMO_DISABLED },
     },
     context.requestId,
@@ -428,7 +459,7 @@ const SITE_HANDLERS = {
     (list) => ({ photos: list }),
   ),
   'workOrder.photo.put': async (c) => {
-    if (publicDemo(c)) return demoDisabled(c);
+    if (demoRestricted(c.demo)) return demoDisabled(c);
     if (c.env.FILES === undefined)
       return problemResponse(
         {
@@ -660,11 +691,18 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   // "Who am I" answers 200 with user null when signed out, so a signed-out page load is not an error.
   'session.get': (context) => {
     const actor = context.actor;
-    if (actor === null)
-      return Promise.resolve(jsonResponse({ user: null }, 200, context.requestId));
+    const user =
+      actor === null
+        ? null
+        : { id: actor.userId, displayName: actor.displayName, role: actor.role };
+    // On an authenticated demo, the reviewer's session can exist before a persona is chosen.
+    // Nothing about the reviewer is returned: only that there is one, and the persona version.
+    const reviewer = context.reviewer;
     return Promise.resolve(
       jsonResponse(
-        { user: { id: actor.userId, displayName: actor.displayName, role: actor.role } },
+        reviewer === null
+          ? { user }
+          : { user, demo: { reviewer: true, personaVersion: reviewer.personaVersion } },
         200,
         context.requestId,
       ),
@@ -674,7 +712,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   'session.delete': async (context) => {
     const headers = { 'set-cookie': clearedSessionCookie(), 'cache-control': 'no-store' };
     try {
-      await signOut(context.deps, context.actor);
+      if (context.reviewer !== null) await signOutReviewer(context.reviewerDeps, context.reviewer);
+      else await signOut(context.deps, context.actor);
     } catch (error: unknown) {
       // The session could not be ended (for example, D1 refuses writes over its daily limit).
       // This browser still forgets the cookie, and the answer says the session was not ended.
@@ -700,10 +739,20 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     Promise.resolve(
       jsonResponse(
         {
-          oidc: context.signIn.offered.length > 0,
-          providers: context.signIn.offered,
-          development: developmentSignInEnabled(context),
-          demo: publicDemo(context),
+          oidc: providersOffered(context).length > 0,
+          providers: providersOffered(context),
+          development: developmentSignInEnabled(context) && context.demo === 'none',
+          demo: demoRestricted(context.demo),
+          // 'one-click' (public demo), 'reviewer' (authenticated demo) or null.
+          demoSignIn:
+            context.demo === 'public'
+              ? 'one-click'
+              : context.demo === 'authenticated'
+                ? 'reviewer'
+                : null,
+          // Loopback development of the authenticated demo: a reviewer without a provider.
+          developmentReviewer:
+            developmentSignInEnabled(context) && context.demo === 'authenticated',
         },
         200,
         context.requestId,
@@ -712,7 +761,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
 
   'auth.login': (context) =>
     withJson(context, async (body) => {
-      const { offered, find } = context.signIn;
+      const { find } = context.signIn;
+      const offered = providersOffered(context);
       if (offered.length === 0)
         return failureResponse(
           { kind: 'unavailable', reason: 'sign-in-not-configured' },
@@ -721,6 +771,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       const input = body as { invitationToken?: unknown; provider?: unknown } | null;
       const invitationToken =
         typeof input?.invitationToken === 'string' ? input.invitationToken : null;
+      // A demo has no invitations; reviewers sign in without one.
+      if (invitationToken !== null && demoRestricted(context.demo)) return demoDisabled(context);
       // With one provider the choice is implied; with several the person must choose.
       const providerId =
         typeof input?.provider === 'string'
@@ -739,8 +791,27 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     }),
 
   'auth.callback': async (context) => {
-    if (context.signIn.offered.length === 0)
+    if (providersOffered(context).length === 0)
       return redirect('/sign-in?error=not-configured', context.requestId);
+    if (context.demo === 'authenticated') {
+      // A reviewer, never a company member: they choose a synthetic person next.
+      const reviewer = await completeReviewerSignIn(
+        context.reviewerDeps,
+        context.signIn.find,
+        context.url,
+        callbackUrl(context),
+      );
+      if (!reviewer.ok) {
+        const reason =
+          reviewer.failure.kind === 'conflict' ? reviewer.failure.reason : reviewer.failure.kind;
+        return redirect(`/sign-in?error=${encodeURIComponent(reason)}`, context.requestId);
+      }
+      return redirect(
+        '/persona',
+        context.requestId,
+        sessionCookie(reviewer.value.token, reviewer.value.expiresAt),
+      );
+    }
     const result = await completeOidcSignIn(
       context.deps,
       context.signIn.find,
@@ -796,6 +867,52 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     });
   },
 
+  'dev.reviewer': async (context) => {
+    if (!(developmentSignInEnabled(context) && context.demo === 'authenticated'))
+      return failureResponse({ kind: 'not-found' }, context.requestId);
+    return sessionResponse(context, await developmentReviewerSignIn(context.reviewerDeps));
+  },
+
+  'demo.personas': async (context) => {
+    if (context.demo !== 'authenticated')
+      return failureResponse({ kind: 'not-found' }, context.requestId);
+    return respond(
+      context,
+      await listPersonas(context.reviewerDeps, context.reviewer),
+      (personas) => ({
+        personas,
+        current: context.reviewer?.persona?.userId ?? null,
+        personaVersion: context.reviewer?.personaVersion ?? 0,
+      }),
+    );
+  },
+
+  'demo.persona': (context) => {
+    if (context.demo !== 'authenticated')
+      return Promise.resolve(failureResponse({ kind: 'not-found' }, context.requestId));
+    return withJson(context, async (body) => {
+      const result = await selectPersona(context.reviewerDeps, context.reviewer, body);
+      if (result.ok && context.reviewer !== null) {
+        // Operator log only, never the company's audit log: a pseudonymous reviewer id and the
+        // synthetic member, no provider claims.
+        console.log(
+          JSON.stringify({
+            level: 'info',
+            requestId: context.requestId,
+            message: 'demo persona selected',
+            reviewer: context.reviewer.reviewerId,
+            persona: result.value.persona.id,
+            role: result.value.persona.role,
+          }),
+        );
+      }
+      return respond(context, result, ({ persona, personaVersion }) => ({
+        user: persona,
+        personaVersion,
+      }));
+    });
+  },
+
   'members.list': async (context) =>
     respond(context, await listMembers(context.deps, context.actor), (members) => ({
       members: members.map(memberJson),
@@ -834,7 +951,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     })),
 
   'invitations.create': (context) =>
-    publicDemo(context)
+    demoRestricted(context.demo)
       ? Promise.resolve(demoDisabled(context))
       : withJson(context, async (body) =>
           respond(
@@ -878,6 +995,44 @@ function logError(requestId: string, message: string, error: unknown): void {
   const detail = error instanceof Error ? `${error.name}: ${error.message}` : 'non-error thrown';
   console.error(JSON.stringify({ level: 'error', requestId, message, detail }));
 }
+
+/** Routes a reviewer uses whatever persona a tab last saw: sign-in, session and persona choice. */
+const PERSONA_FREE_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
+  'health',
+  'company.get',
+  'session.get',
+  'session.delete',
+  'auth.methods',
+  'auth.login',
+  'auth.callback',
+  'demo.personas',
+  'demo.persona',
+]);
+
+/** Header in which the app names the persona version a request was made for. */
+const PERSONA_VERSION_HEADER = 'x-flie-persona-version';
+
+/**
+ * On an authenticated demo, a request made for an earlier persona is refused, so a tab still
+ * showing the previous person, or an offline queue captured as them, never acts as the new one.
+ * A change must name the current version; a read may omit it (an image cannot send headers),
+ * but one that names an earlier version is refused too.
+ */
+function staleForPersona(route: RouteId, request: Request, reviewer: ReviewerSession): boolean {
+  if (PERSONA_FREE_ROUTES.has(route)) return false;
+  const named = request.headers.get(PERSONA_VERSION_HEADER);
+  const current = String(reviewer.personaVersion);
+  if (request.method === 'GET' || request.method === 'HEAD')
+    return named !== null && named !== current;
+  return named !== current;
+}
+
+const PERSONA_STALE: ProblemDetails = {
+  status: 409,
+  title: 'Conflict',
+  detail: 'This tab acts as a person the demo session no longer uses. Reload to continue.',
+  extensions: { reason: PERSONA_CHANGED },
+};
 
 const CROSS_SITE: ProblemDetails = {
   status: 403,
@@ -962,15 +1117,26 @@ export default {
             random: webRandom,
             hash: sha256Hex,
           };
+          const signIn = signInProviders(env);
+          const demo = demoMode(env, signIn.offered.length > 0);
+          const reviewerDeps: ReviewerDeps = { ...deps, reviewers: new D1ReviewerStore(env.DB) };
+          const token = match.route === 'health' ? null : readCookie(request, SESSION_COOKIE);
+          // An authenticated demo honours only reviewer sessions; its business actor is the
+          // persona the reviewer chose. A misconfigured demo honours no session at all.
+          const reviewer =
+            demo === 'authenticated' ? await authenticateReviewer(reviewerDeps, token) : null;
           const actor =
-            match.route === 'health'
-              ? null
-              : await authenticate(deps, readCookie(request, SESSION_COOKIE));
+            demo === 'authenticated'
+              ? (reviewer?.persona ?? null)
+              : demo === 'misconfigured'
+                ? null
+                : await authenticate(deps, token);
           const limit = limitFor(
             match.route,
             request.method,
             actor?.userId ?? null,
             request.headers.get('cf-connecting-ip'),
+            reviewer?.reviewerId ?? null,
           );
           // Counted before the handler runs, so a refused request changes nothing.
           if (limit !== null && !(await rateLimiter(env).allow(limit.kind, limit.key))) {
@@ -986,6 +1152,8 @@ export default {
               { 'retry-after': String(LIMITS[limit.kind].periodSeconds) },
             );
           }
+          if (reviewer !== null && staleForPersona(match.route, request, reviewer))
+            return problemResponse(PERSONA_STALE, requestId);
           const context: Context = {
             request,
             url,
@@ -995,7 +1163,10 @@ export default {
             deps,
             sites: siteDeps(env, deps),
             actor,
-            signIn: signInProviders(env),
+            signIn,
+            demo,
+            reviewer,
+            reviewerDeps,
           };
           return await HANDLERS[match.route](context);
         }
@@ -1008,9 +1179,18 @@ export default {
 
   /** Daily maintenance (see the cron trigger in wrangler.jsonc): photo retention and abandoned uploads. */
   async scheduled(_controller, env): Promise<void> {
-    if (publicDemoActive(env, signInProviders(env).offered.length > 0)) {
-      // A public demo starts every day from the demo company, moved to this week, when its
-      // entry registered one (demo-entry.ts); otherwise from the small seed (ADR 0016).
+    const demo = demoMode(env, signInProviders(env).offered.length > 0);
+    if (demo === 'misconfigured')
+      console.warn(
+        JSON.stringify({
+          level: 'warn',
+          message: 'DEMO_MODE authenticated-demo outside the demo entry: sign-in is off',
+        }),
+      );
+    if (demoResets(demo)) {
+      // A demo starts every day from the demo company, moved to this week, when its entry
+      // registered one (demo-entry.ts); otherwise from the small seed (ADR 0016). The reset
+      // empties every table, so it also ends every session, reviewers' included.
       const statements = demoResetStatements(Date.now(), demoSeedSql);
       const reset = await resetDemoData(env.DB, env.FILES, statements);
       console.log(JSON.stringify({ level: 'info', message: 'demo reset', ...reset }));

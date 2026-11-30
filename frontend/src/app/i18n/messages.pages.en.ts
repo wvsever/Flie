@@ -563,4 +563,21 @@ export const pagesEn = {
   'erase.blocker.open-work-order':
     'A work order assigned to them, or with their photos, is not accepted yet.',
   'erase.blocker.unapproved-week': 'A week with their time is not approved.',
+  'persona.title': 'Choose who to be',
+  'persona.intro':
+    'Everyone at {company} is invented. You can switch person at any time from the banner without signing in again.',
+  'persona.filter': 'Show',
+  'persona.filterAll': 'Everyone',
+  'persona.search': 'Search by name',
+  'persona.none': 'No one matches.',
+  'persona.back': 'Continue as {name}',
+  'persona.signOut': 'Sign out of the demo',
+  'persona.changed':
+    'Another tab chose someone else meanwhile. Check the current person and choose again.',
+  'persona.pending':
+    '{count} change(s) made as {name} have not been sent yet. Send them before switching, or discard them: they are never sent as someone else.',
+  'persona.sendNow': 'Send now',
+  'persona.discard': 'Discard them',
+  'persona.discardConfirm': 'Discard {count} unsent change(s)? They cannot be recovered.',
+  'account.actingAs': 'Acting as {name}',
 } as const;

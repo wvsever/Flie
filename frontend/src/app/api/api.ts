@@ -68,6 +68,7 @@ export class ApiError extends Error {
       'worker-absent',
       'storage-budget',
       'demo-disabled',
+      'persona-changed',
     ];
     if (this.reason !== null && known.includes(this.reason))
       return `error.${this.reason}` as MessageKey;
@@ -107,16 +108,38 @@ function toApiError(error: unknown): ApiError {
   return new ApiError(0, null, null);
 }
 
+/** Header naming the demo persona a request was made for (authenticated shared demo). */
+export const PERSONA_VERSION_HEADER = 'x-flie-persona-version';
+
 /** Same-origin JSON API. The session cookie travels automatically; nothing is stored in scripts. */
 @Injectable({ providedIn: 'root' })
 export class Api {
   private readonly http = inject(HttpClient);
+  /**
+   * On the authenticated demo, the persona version this tab acts for, set by the session. Sent
+   * with every request, so the server refuses one made for a person this tab no longer shows.
+   */
+  personaVersion: number | null = null;
+  /** Called when the server says another tab chose a different persona. */
+  onPersonaChanged: (() => void) | null = null;
+
+  private headers(): Record<string, string> {
+    return this.personaVersion === null
+      ? {}
+      : { [PERSONA_VERSION_HEADER]: String(this.personaVersion) };
+  }
+
+  private failure(error: unknown): ApiError {
+    const failure = toApiError(error);
+    if (failure.reason === 'persona-changed') this.onPersonaChanged?.();
+    return failure;
+  }
 
   async get<T>(path: string): Promise<T> {
     try {
-      return await firstValueFrom(this.http.get<T>(`/api/v1${path}`));
+      return await firstValueFrom(this.http.get<T>(`/api/v1${path}`, { headers: this.headers() }));
     } catch (error: unknown) {
-      throw toApiError(error);
+      throw this.failure(error);
     }
   }
 
@@ -128,16 +151,17 @@ export class Api {
     options: { readonly timeoutMs?: number } = {},
   ): Promise<T> {
     try {
+      const headers = this.headers();
       const request = this.http.request<T>(
         method,
         `/api/v1${path}`,
-        body === undefined ? {} : { body },
+        body === undefined ? { headers } : { body, headers },
       );
       return await firstValueFrom(
         options.timeoutMs === undefined ? request : request.pipe(timeout(options.timeoutMs)),
       );
     } catch (error: unknown) {
-      throw toApiError(error);
+      throw this.failure(error);
     }
   }
 }

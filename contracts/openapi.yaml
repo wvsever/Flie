@@ -101,9 +101,26 @@ paths:
                 required: [user]
                 properties:
                   user:
+                    description: >-
+                      The member the session acts as. On an authenticated demo, the selected
+                      synthetic persona, or null before the reviewer chooses one.
                     oneOf:
                       - { $ref: '#/components/schemas/SessionUser' }
                       - { type: 'null' }
+                  demo:
+                    type: object
+                    description: >-
+                      Only on an authenticated demo (ADR 0016 amendment) with a reviewer session.
+                      Nothing about the reviewer's identity is returned.
+                    required: [reviewer, personaVersion]
+                    properties:
+                      reviewer: { type: boolean, const: true }
+                      personaVersion:
+                        type: integer
+                        minimum: 0
+                        description: >-
+                          Send it as X-Flie-Persona-Version with every request. A change that
+                          names another version, or none, is refused with 409 persona-changed.
     delete:
       operationId: signOut
       summary: End the current session and clear the cookie.
@@ -138,8 +155,21 @@ paths:
                   demo:
                     type: boolean
                     description: >-
-                      Public demo installation (ADR 0016): DEMO_MODE is public-demo and no provider
-                      is configured. The synthetic members can then sign in with /dev/sign-in.
+                      A demo installation with synthetic data (ADR 0016): show the demo banner.
+                      Invitations and photo uploads are refused and the data is reset nightly.
+                  demoSignIn:
+                    type: [string, 'null']
+                    enum: [one-click, reviewer, null]
+                    description: >-
+                      one-click: the public demo (DEMO_MODE public-demo, no provider), whose
+                      synthetic members sign in with /dev/sign-in. reviewer: the authenticated
+                      demo (DEMO_MODE authenticated-demo): sign in with a provider, then choose a
+                      persona with /demo/persona.
+                  developmentReviewer:
+                    type: boolean
+                    description: >-
+                      Local development of the authenticated demo (flag and loopback host): a
+                      reviewer session without a provider, from /dev/reviewer.
   /auth/login:
     post:
       operationId: beginSignIn
@@ -176,7 +206,10 @@ paths:
       summary: OIDC redirect target. Sets the session cookie and redirects to the app.
       security: []
       responses:
-        '302': { description: 'Redirect to / on success or /sign-in?error=<reason>.' }
+        '302':
+          description: >-
+            Redirect to / on success (to /persona for an authenticated demo reviewer) or
+            /sign-in?error=<reason>.
   /dev/members:
     get:
       operationId: listDevelopmentMembers
@@ -207,6 +240,73 @@ paths:
         '204': { description: Session cookie set. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /dev/reviewer:
+    post:
+      operationId: developmentReviewerSignIn
+      summary: >-
+        Local development of the authenticated demo (development flag, loopback host and
+        DEMO_MODE authenticated-demo): a new reviewer session without a provider. 404 elsewhere.
+      security: []
+      responses:
+        '204': { description: Reviewer session cookie set; no persona yet. }
+        '404': { $ref: '#/components/responses/Problem' }
+  /demo/personas:
+    get:
+      operationId: listDemoPersonas
+      summary: >-
+        Authenticated demo only (404 elsewhere): the active synthetic members a signed-in reviewer
+        may act as, in the order they were added.
+      responses:
+        '200':
+          description: Personas, the current one and the session's persona version.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [personas, current, personaVersion]
+                properties:
+                  personas:
+                    type: array
+                    items: { $ref: '#/components/schemas/SessionUser' }
+                  current: { type: [string, 'null'], format: uuid }
+                  personaVersion: { type: integer, minimum: 0 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /demo/persona:
+    post:
+      operationId: selectDemoPersona
+      summary: >-
+        Authenticated demo only (404 elsewhere): act as an active synthetic member. The role and
+        assignments are read from the database, never from the request.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [userId, expectedVersion]
+              properties:
+                userId: { type: string, format: uuid }
+                expectedVersion:
+                  type: integer
+                  minimum: 0
+                  description: The persona version the tab last saw.
+      responses:
+        '200':
+          description: The persona selected and the session's new persona version.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user, personaVersion]
+                properties:
+                  user: { $ref: '#/components/schemas/SessionUser' }
+                  personaVersion: { type: integer, minimum: 1 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /members:
     get:
       operationId: listMembers

@@ -7,18 +7,71 @@ import type { Env } from './env';
  */
 export const PUBLIC_DEMO = 'public-demo';
 
+/**
+ * Authenticated shared demo (ADR 0016 amendment, DEMO-AUTH). Reviewers sign in with a
+ * configured identity provider, then choose which synthetic member to act as. Honoured only by
+ * the demo's own Worker entry; anywhere else the value is a configuration error and nobody can
+ * sign in.
+ */
+export const AUTHENTICATED_DEMO = 'authenticated-demo';
+
 /** Problem reason for a feature the public demo turns off. */
 export const DEMO_DISABLED = 'demo-disabled';
 
 /**
- * Demo mode is on only when the flag is set and no sign-in provider is configured, so a real
- * installation that copies the flag by mistake keeps provider sign-in and never opens up.
+ * How an installation runs:
+ * - `none`: a company's own installation (or local development);
+ * - `public`: the one-click public demo;
+ * - `authenticated`: the shared demo behind provider sign-in and persona selection;
+ * - `misconfigured`: the authenticated demo flag outside the demo entry. Demo restrictions
+ *   apply and nobody can sign in, so a copied flag never opens anything.
  */
+export type DemoMode = 'none' | 'public' | 'authenticated' | 'misconfigured';
+
+let demoEntry = false;
+
+/**
+ * Called by the demo Worker's own entry (`demo-entry.ts`), the deployment guard for the
+ * authenticated demo: a company's Worker never runs it, so it can never act as one.
+ */
+export function markDemoEntry(): void {
+  demoEntry = true;
+}
+
+/**
+ * The installation's demo mode. The public demo stays off while a sign-in provider is
+ * configured, so a real installation that copies its flag keeps provider sign-in. The
+ * authenticated demo does not depend on providers: without a valid one it offers no sign-in at
+ * all instead of falling back to anonymous access.
+ */
+export function demoMode(env: Pick<Env, 'DEMO_MODE'>, providersConfigured: boolean): DemoMode {
+  if (env.DEMO_MODE === AUTHENTICATED_DEMO) return demoEntry ? 'authenticated' : 'misconfigured';
+  if (env.DEMO_MODE === PUBLIC_DEMO && !providersConfigured) return 'public';
+  return 'none';
+}
+
+/** One-click public demo: only with the flag set and no sign-in provider configured. */
 export function publicDemoActive(
   env: Pick<Env, 'DEMO_MODE'>,
   providersConfigured: boolean,
 ): boolean {
-  return env.DEMO_MODE === PUBLIC_DEMO && !providersConfigured;
+  return demoMode(env, providersConfigured) === 'public';
+}
+
+/**
+ * Whether demo restrictions apply (no invitations, no photo uploads): any demo flag, decided
+ * by the flag and never by whether providers are configured.
+ */
+export function demoRestricted(mode: DemoMode): boolean {
+  return mode !== 'none';
+}
+
+/**
+ * Whether the nightly reset replaces every record with the demo company. Never for a
+ * misconfigured flag: a company's installation that copied it must not lose its records.
+ */
+export function demoResets(mode: DemoMode): boolean {
+  return mode === 'public' || mode === 'authenticated';
 }
 
 /**

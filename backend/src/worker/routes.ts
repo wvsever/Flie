@@ -16,6 +16,9 @@ export type RouteId =
   | 'auth.callback'
   | 'dev.members'
   | 'dev.signIn'
+  | 'dev.reviewer'
+  | 'demo.personas'
+  | 'demo.persona'
   | 'members.list'
   | 'member.role'
   | 'member.deactivate'
@@ -121,6 +124,9 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/auth/callback', methods: { GET: 'auth.callback' } },
   { path: '/dev/members', methods: { GET: 'dev.members' } },
   { path: '/dev/sign-in', methods: { POST: 'dev.signIn' } },
+  { path: '/dev/reviewer', methods: { POST: 'dev.reviewer' } },
+  { path: '/demo/personas', methods: { GET: 'demo.personas' } },
+  { path: '/demo/persona', methods: { POST: 'demo.persona' } },
   { path: '/members', methods: { GET: 'members.list' } },
   { path: '/members/:id/role', methods: { PUT: 'member.role' } },
   { path: '/members/:id/deactivate', methods: { POST: 'member.deactivate' } },

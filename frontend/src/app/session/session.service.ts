@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Api, ApiError } from '../api/api';
-import type { SessionUser } from '../api/models';
+import type { DemoSession, SessionUser } from '../api/models';
 import { DEVICE_STORE } from '../offline/device-store.token';
 
 /** Matches the server session lifetime; see open question Q-7fad07ed-5906-41c7-b36f-084d1cbc1649. */
@@ -12,6 +12,19 @@ export type SignOutResult = 'ended' | 'not-ended' | 'offline';
 interface LastUser {
   readonly user: SessionUser;
   readonly confirmedAt: string;
+  /** On the authenticated demo, the persona choice the user was confirmed with. */
+  readonly demo?: DemoSession | null;
+}
+
+interface SessionResponse {
+  readonly user: SessionUser | null;
+  readonly demo?: DemoSession;
+}
+
+/** A persona chosen on the authenticated demo. */
+export interface PersonaChoice {
+  readonly user: SessionUser;
+  readonly personaVersion: number;
 }
 
 /**
@@ -32,6 +45,20 @@ export class Session {
   /** True when the last check failed because the device is offline. */
   readonly offline = signal(false);
   readonly isAdmin = computed(() => this.user()?.role === 'admin');
+  /**
+   * On the authenticated shared demo: the reviewer's session, whose `user` is the chosen
+   * synthetic persona (null before a choice). Null everywhere else.
+   */
+  readonly demo = signal<DemoSession | null>(null);
+  /** True after the server refused a request made for a persona another tab replaced. */
+  readonly personaChanged = signal(false);
+
+  constructor() {
+    this.api.onPersonaChanged = () => {
+      this.personaChanged.set(true);
+      void this.reload();
+    };
+  }
 
   ensureLoaded(): Promise<void> {
     this.loading ??= this.refresh();
@@ -40,14 +67,17 @@ export class Session {
 
   async refresh(): Promise<void> {
     try {
-      const response = await this.api.get<{ user: SessionUser | null }>('/session');
+      const response = await this.api.get<SessionResponse>('/session');
+      this.setDemo(response.demo ?? null);
       this.user.set(response.user);
       this.offline.set(false);
       await this.remember(response.user);
     } catch (error: unknown) {
       const offline = error instanceof ApiError && error.status === 0;
       this.offline.set(offline);
-      this.user.set(offline ? await this.recall() : null);
+      const last = offline ? await this.recall() : null;
+      this.setDemo(last?.demo ?? null);
+      this.user.set(last?.user ?? null);
     }
   }
 
@@ -65,9 +95,33 @@ export class Session {
       result = 'not-ended';
     }
     this.user.set(null);
+    this.setDemo(null);
     await this.remember(null);
     this.loading = Promise.resolve();
     return result;
+  }
+
+  /**
+   * Authenticated demo: acts as another synthetic member without signing in again. The server
+   * reads the member's role; `expectedVersion` makes a choice from a stale tab fail visibly.
+   */
+  async selectPersona(userId: string): Promise<PersonaChoice> {
+    const expectedVersion = this.demo()?.personaVersion ?? 0;
+    const choice = await this.api.send<PersonaChoice>('POST', '/demo/persona', {
+      userId,
+      expectedVersion,
+    });
+    this.setDemo({ reviewer: true, personaVersion: choice.personaVersion });
+    this.personaChanged.set(false);
+    this.user.set(choice.user);
+    await this.remember(choice.user);
+    this.loading = Promise.resolve();
+    return choice;
+  }
+
+  private setDemo(demo: DemoSession | null): void {
+    this.demo.set(demo);
+    this.api.personaVersion = demo?.personaVersion ?? null;
   }
 
   /** After a successful sign-in, re-read the session from the server. */
@@ -84,17 +138,18 @@ export class Session {
         await device.set(LAST_USER_KEY, {
           user,
           confirmedAt: new Date().toISOString(),
+          demo: this.demo(),
         } satisfies LastUser);
     } catch {
       // Storage refused: the app then simply needs a connection to open.
     }
   }
 
-  private async recall(): Promise<SessionUser | null> {
+  private async recall(): Promise<LastUser | null> {
     try {
       const last = await (await this.device).get<LastUser>(LAST_USER_KEY);
       if (last === undefined) return null;
-      return Date.now() - Date.parse(last.confirmedAt) <= OFFLINE_GRACE_MS ? last.user : null;
+      return Date.now() - Date.parse(last.confirmedAt) <= OFFLINE_GRACE_MS ? last : null;
     } catch {
       return null;
     }

@@ -1,5 +1,5 @@
 # Project status
-> **Accepted, not implemented:** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) replaces hosted anonymous sign-in with Google and Microsoft authentication followed by selecting and switching existing fictional personas across all three roles. One shared company and nightly reset remain. Existing hosted sign-in remains until tested cutover.
+> **Implemented locally, not deployed:** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) replaces hosted anonymous sign-in with Google and Microsoft authentication followed by selecting and switching existing fictional personas across all three roles; `npm run demo:reviewer` runs it on this computer. One shared company and nightly reset remain. Real-provider qualification and the staging gate are still open, so the hosted demo keeps one-click sign-in until a tested cutover.
 
 
 [Back to the README](README.md) · [Documentation index](docs/README.md)

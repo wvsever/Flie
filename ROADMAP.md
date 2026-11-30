@@ -1,5 +1,5 @@
 # Roadmap
-> **Parallel demo track (planned):** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) — Google/Microsoft authentication, selectable synthetic employee/supervisor/administrator personas, one shared company. No isolated workspaces or change to regulatory pilot sequence.
+> **Parallel demo track (implemented locally; provider qualification and staging gate open):** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) — Google/Microsoft authentication, selectable synthetic employee/supervisor/administrator personas, one shared company. No isolated workspaces or change to regulatory pilot sequence.
 
 
 Status is as of 29 November 2026. Ticket IDs refer to rows in the [implementation plan](docs/implementation-plan.md). Do not mark a feature done without test evidence. Deliver vertical slices; defer advanced features until daily usage proves their value.

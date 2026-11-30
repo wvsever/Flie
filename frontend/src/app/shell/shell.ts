@@ -95,9 +95,19 @@ const MAX_TABS = 5;
         </summary>
         <div class="account-panel">
           <p class="account-name">
-            {{ i18n.t('account.signedInAs', { name: session.user()?.displayName ?? '' }) }}
+            {{
+              i18n.t(session.demo() === null ? 'account.signedInAs' : 'account.actingAs', {
+                name: session.user()?.displayName ?? '',
+              })
+            }}
           </p>
           <p class="muted">{{ roleLabel() }}</p>
+          @if (session.demo() !== null) {
+            <!-- Authenticated demo: switch person without signing in again. -->
+            <a class="btn btn-primary btn-block" routerLink="/persona" (click)="closeAccountMenu()">
+              {{ i18n.t('demo.switch') }}
+            </a>
+          }
           <flie-language-picker />
           @if (session.isAdmin()) {
             <a
@@ -109,7 +119,7 @@ const MAX_TABS = 5;
             </a>
           }
           <button type="button" class="btn btn-secondary btn-block" (click)="signOut()">
-            {{ i18n.t('account.signOut') }}
+            {{ i18n.t(session.demo() === null ? 'account.signOut' : 'persona.signOut') }}
           </button>
           @if (signOutOffline()) {
             <p class="notice notice-error" role="alert">{{ i18n.t('account.signOutOffline') }}</p>

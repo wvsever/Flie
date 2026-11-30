@@ -571,4 +571,22 @@ export const pagesNl: PageMessages = {
   'erase.blocker.open-work-order':
     'Een werkbon voor deze persoon, of met haar foto’s, is nog niet aanvaard.',
   'erase.blocker.unapproved-week': 'Een week met tijd van deze persoon is niet goedgekeurd.',
+  'persona.title': 'Kies wie je bent',
+  'persona.intro':
+    'Iedereen bij {company} is verzonnen. Je kunt op elk moment via de banner van persoon wisselen zonder opnieuw aan te melden.',
+  'persona.filter': 'Toon',
+  'persona.filterAll': 'Iedereen',
+  'persona.search': 'Zoek op naam',
+  'persona.none': 'Niemand gevonden.',
+  'persona.back': 'Doorgaan als {name}',
+  'persona.signOut': 'Afmelden bij de demo',
+  'persona.changed':
+    'Een ander tabblad koos intussen iemand anders. Controleer de huidige persoon en kies opnieuw.',
+  'persona.pending':
+    '{count} wijziging(en) als {name} zijn nog niet verzonden. Verstuur ze voor je wisselt, of verwijder ze: ze worden nooit als iemand anders verzonden.',
+  'persona.sendNow': 'Nu versturen',
+  'persona.discard': 'Verwijderen',
+  'persona.discardConfirm':
+    '{count} niet-verzonden wijziging(en) verwijderen? Dit kan niet ongedaan worden.',
+  'account.actingAs': 'Je handelt als {name}',
 };

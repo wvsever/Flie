@@ -7,7 +7,17 @@ export const signedIn: CanActivateFn = async () => {
   const session = inject(Session);
   const router = inject(Router);
   await session.ensureLoaded();
-  return session.user() ? true : router.parseUrl('/sign-in');
+  if (session.user()) return true;
+  // A demo reviewer without a persona chooses one first.
+  return router.parseUrl(session.demo() === null ? '/sign-in' : '/persona');
+};
+
+/** The authenticated demo's persona picker: only for a signed-in reviewer. */
+export const demoReviewer: CanActivateFn = async () => {
+  const session = inject(Session);
+  const router = inject(Router);
+  await session.ensureLoaded();
+  return session.demo() === null ? router.parseUrl(session.user() ? '/' : '/sign-in') : true;
 };
 
 export const adminOnly: CanActivateFn = async () => {
@@ -21,7 +31,8 @@ export const signedOut: CanActivateFn = async () => {
   const session = inject(Session);
   const router = inject(Router);
   await session.ensureLoaded();
-  return session.user() ? router.parseUrl('/') : true;
+  if (session.user()) return router.parseUrl('/');
+  return session.demo() === null ? true : router.parseUrl('/persona');
 };
 
 export const supervisorOrAdmin: CanActivateFn = async () => {

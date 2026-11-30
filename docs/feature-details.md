@@ -678,7 +678,7 @@ Record each vehicle's emission class and each site's low-emission zone, if any. 
 
 **Authenticated demo reviewer and persona switching**
 
-**Status** — Planned; owner accepted 30 November 2026. Extends FEAT-238190e2-bd20-405a-9620-92b9d6d8e970; one-click hosted mode remains current until cutover.
+**Status** — Partly implemented: built and tested locally on 30 November 2026 with a loopback development reviewer and a synthetic identity provider; not deployed. Real Google and Microsoft qualification and the staging gate are open. Extends FEAT-238190e2-bd20-405a-9620-92b9d6d8e970; one-click hosted mode remains current until cutover.
 
 Authenticate once with Google or Microsoft, select Employee, Supervisor or Administrator and an active synthetic person. No invitation. Persistent demo banner, effective persona/role, switch-persona and reviewer logout in NL/FR/EN on mobile and desktop. Shared fictional edits are visible to all reviewers until reset; no isolated workspaces. Reviewer identities are not exposed.
 

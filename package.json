@@ -38,6 +38,7 @@
     "rehearse:bootstrap": "node scripts/bootstrap-rehearsal.ts",
     "bootstrap:admin": "node scripts/bootstrap-admin.ts",
     "demo": "npm run build -w frontend && node scripts/demo-data.ts --reset && npm run dev -w backend",
+    "demo:reviewer": "npm run build -w frontend && node scripts/demo-data.ts --reset && npm run dev -w backend -- src/worker/demo-entry.ts --var DEMO_MODE:authenticated-demo",
     "demo:data": "node scripts/demo-data.ts",
     "rehearse:demo": "node scripts/demo-data.ts --rehearse",
     "demo:export": "node scripts/demo-export.ts",
