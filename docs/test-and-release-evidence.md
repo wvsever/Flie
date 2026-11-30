@@ -9,3 +9,4 @@
 | [EV-14c0067c-539c-4d20-a93d-d4c3b4ee61ce](test-and-release-evidence-details.md#ev-14c0067c-539c-4d20-a93d-d4c3b4ee61ce) | Belgian activation |
 | [EV-e4020727-48dc-4cb4-938e-42cc3b842c82](test-and-release-evidence-details.md#ev-e4020727-48dc-4cb4-938e-42cc3b842c82) | Cost and capacity |
 | [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b) | Public demo installation |
+| [EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4](test-and-release-evidence-details.md#ev-375f15d6-baf4-49d1-8a2b-e7484855f9b4) | Portable Node.js host |

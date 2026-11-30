@@ -36,6 +36,7 @@ The status of each feature comes from its **Status** line in the [feature detail
 | [Company branding](feature-details.md#feat-39361737-c577-40ce-9f67-42472f59534a) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Logo and colours |
 | [Admin and supervisor dashboard](feature-details.md#feat-7fd6f096-9772-4000-8e45-706615afd9be) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Actions still waiting on a worker's phone |
 | [AI-assisted company deployment](feature-details.md#feat-ee0660c1-6f8a-4622-a834-05f8a7276dad) | Partly done | [EV-2fba9480-d07a-42c3-a559-c39434a5c246](test-and-release-evidence-details.md#ev-2fba9480-d07a-42c3-a559-c39434a5c246) | Any run against a real account |
+| [Portable hosting and data migration](feature-details.md#feat-f92c8b57-b6bc-44b5-b745-a81a22b831cd) | Partly done | [EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4](test-and-release-evidence-details.md#ev-375f15d6-baf4-49d1-8a2b-e7484855f9b4) | Experimental and local only: a container, a server install with TLS, a hosted S3 provider, sign-in and backups on Node.js |
 | [Public demo installation](feature-details.md#feat-238190e2-bd20-405a-9620-92b9d6d8e970) | Done | [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b) | A verified deployment |
 
 Planned features, such as statutory registration, holidays, vehicles, materials, quotations and invoicing, are not in this release; see the [feature index](features.md). Belgian government adapters are not implemented, and nothing in Flie registers attendance with an authority; the official link per site only opens the government service, where the worker registers personally.
@@ -45,6 +46,7 @@ Planned features, such as statutory registration, holidays, vehicles, materials,
 - **Cost:** a 25-worker crew uses under 2 % of the free daily D1 and Workers allowances. A 100-worker crew starting in the same minute, an outage backlog with replays and a year of exports stay under 5,000 rows and 50 D1 calls per request ([EV-e4020727-48dc-4cb4-938e-42cc3b842c82](test-and-release-evidence-details.md#ev-e4020727-48dc-4cb4-938e-42cc3b842c82)).
 - **First administrator:** `npm run bootstrap:admin` is rehearsed against a throwaway local database on every check.
 - **Recovery:** the [backup and restore runbook](deployment.md#backup-and-restore) restores a synthetic installation into empty storage on every check, comparing every table and photo checksum.
+- **Leaving Cloudflare:** `npm run rehearse:node-host` imports a Cloudflare backup into the Node.js host on every check, compares every table and photo checksum, and measures one machine: 67 ms to start, about 100 MiB resident after 1,100 requests, a weekly review in 4 ms at the median ([EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4](test-and-release-evidence-details.md#ev-375f15d6-baf4-49d1-8a2b-e7484855f9b4)).
 - **Accessibility:** every screen of every role passes automated WCAG 2.2 AA checks in three languages, on mobile and desktop, at 320 CSS pixels with WCAG text spacing. Five main flows work by keyboard alone, with focus kept on the result of each action.
 
 ### Known limitations
@@ -58,7 +60,7 @@ Planned features, such as statutory registration, holidays, vehicles, materials,
 - **Retention is your decision.** Photos are kept 730 days by default. Time records, past plans, accepted work orders and audit history are each kept until an administrator sets a period, because the period comes from the company's legal duties ([ADR 0012](adr/0012-record-retention.md)). Ended engagements and assignments, archived sites and projects, and former workers without a login have a period of their own, also unset by default, and go only once no kept hours, plan or work order refers to them. A large backlog is deleted over weeks of nightly runs, not at once.
 - **Erasure** renames a former worker to a neutral label but does not rewrite free text others wrote about them. Backups taken before an erasure keep the name ([ADR 0013](adr/0013-erasure.md)).
 - **Offline grace:** a phone keeps the signed-in member's view for 14 days without a connection ([ADR 0007](adr/0007-offline-outbox.md)).
-- **Portable hosting** (Node.js, SQLite and S3-compatible storage) is not available yet (REL2).
+- **Portable hosting is experimental.** The [Node.js host](node-host.md) (SQLite and S3-compatible storage) passes the same API conformance checks as Cloudflare and imports a Cloudflare backup with checksums, but only locally, against a test S3 server. It has no container, TLS setup, tested sign-in or backup procedure yet (REL2, [ADR 0020](adr/0020-node-host.md)).
 
 ### Before a pilot
 

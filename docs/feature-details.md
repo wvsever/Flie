@@ -384,9 +384,11 @@ Optional measuring-instrument import for service contractors. Map equipment read
 
 Support company-operated installations, export and migration. For the portable host, supply a tested container installation and a documented manual Node.js installation. Export company data, attachments and hashes in documented formats.
 
-**Delivery tickets** [H1](commercial-and-hosting-options.md#ticket-h1). [Specification](commercial-and-hosting-options.md).
+**Delivery tickets** [H1](commercial-and-hosting-options.md#ticket-h1), [REL2](implementation-plan.md#ticket-rel2). [Specification](commercial-and-hosting-options.md).
 
 **Acceptance scenario** — Restore onto a clean host, compare hashes and totals, run access-control tests and prove an interrupted import can resume safely.
+
+**Status** — Partly implemented, locally only. REL2's first slice runs the unchanged Worker on Node.js with a SQLite file and a private S3-compatible bucket, passes the same API conformance checks as the Cloudflare host, and imports a Cloudflare backup with every photo checked against its recorded SHA-256 ([Node.js host](node-host.md), [ADR 0020](adr/0020-node-host.md)). Not there yet: a container, a server install with TLS, a hosted S3 provider, sign-in through a real provider on Node.js, backups on Node.js, resuming an interrupted import and moving back to Cloudflare.
 
 ## FEAT-e4f278af-30ff-4f8f-9036-0e28967ee76e
 
