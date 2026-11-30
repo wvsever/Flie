@@ -572,10 +572,8 @@ export const pagesNl: PageMessages = {
     'Een werkbon voor deze persoon, of met haar foto’s, is nog niet aanvaard.',
   'erase.blocker.unapproved-week': 'Een week met tijd van deze persoon is niet goedgekeurd.',
   'persona.title': 'Kies wie je bent',
-  'persona.intro':
-    'Iedereen bij {company} is verzonnen. Je kunt op elk moment via de banner van persoon wisselen zonder opnieuw aan te melden.',
-  'persona.filter': 'Toon',
-  'persona.filterAll': 'Iedereen',
+  'persona.intro': 'Iedereen bij {company} is verzonnen. Wissel op elk moment via de banner.',
+  'persona.filter': 'Rol',
   'persona.search': 'Zoek op naam',
   'persona.none': 'Niemand gevonden.',
   'persona.back': 'Doorgaan als {name}',

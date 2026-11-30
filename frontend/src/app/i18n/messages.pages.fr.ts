@@ -581,9 +581,8 @@ export const pagesFr: PageMessages = {
   'erase.blocker.unapproved-week': 'Une semaine avec son temps n’est pas approuvée.',
   'persona.title': 'Choisissez qui vous êtes',
   'persona.intro':
-    'Tout le monde chez {company} est inventé. Vous pouvez changer de personne à tout moment depuis la bannière, sans vous reconnecter.',
-  'persona.filter': 'Afficher',
-  'persona.filterAll': 'Tout le monde',
+    'Tout le monde chez {company} est inventé. Changez à tout moment depuis la bannière.',
+  'persona.filter': 'Rôle',
   'persona.search': 'Rechercher par nom',
   'persona.none': 'Personne ne correspond.',
   'persona.back': 'Continuer en tant que {name}',

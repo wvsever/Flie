@@ -16,7 +16,13 @@ const PEOPLE = [
   { id: 'w2', displayName: 'Jo Worker (demo)', role: 'employee' },
 ];
 
-async function render(options: { current?: (typeof PEOPLE)[number]; version?: number } = {}) {
+async function render(
+  options: {
+    current?: (typeof PEOPLE)[number];
+    version?: number;
+    people?: readonly (typeof PEOPLE)[number][];
+  } = {},
+) {
   const device = new MemoryDeviceStore(true);
   TestBed.configureTestingModule({
     imports: [PersonaPicker],
@@ -40,7 +46,7 @@ async function render(options: { current?: (typeof PEOPLE)[number]; version?: nu
   const fixture = TestBed.createComponent(PersonaPicker);
   fixture.detectChanges();
   http.expectOne('/api/v1/demo/personas').flush({
-    personas: PEOPLE,
+    personas: options.people ?? PEOPLE,
     current: options.current?.id ?? null,
     personaVersion: version,
   });
@@ -52,25 +58,60 @@ async function render(options: { current?: (typeof PEOPLE)[number]; version?: nu
 }
 
 describe('PersonaPicker', () => {
-  it('lists every active person by role, workers first, and filters by role and name', async () => {
+  it('shows one role at a time, workers first, and switches role with the tabs', async () => {
     const { fixture, page, names } = await render();
     expect(page.querySelector('h1')?.textContent.trim()).toBe('Choose who to be');
-    expect(names()).toEqual([
-      'Robin Worker (demo)',
-      'Jo Worker (demo)',
-      'Sam Supervisor (demo)',
-      'Alex Admin (demo)',
-    ]);
+    expect(names()).toEqual(['Robin Worker (demo)', 'Jo Worker (demo)']);
+    expect(page.textContent).toContain('Clock in, log work and add photos.');
     const supervisor = [...page.querySelectorAll<HTMLInputElement>('input[type="radio"]')].find(
       (input) => input.value === 'supervisor',
     );
     supervisor?.click();
     await settle(fixture);
     expect(names()).toEqual(['Sam Supervisor (demo)']);
+    // Short lists need no search.
+    expect(page.querySelector('input[type="search"]')).toBeNull();
+  });
+
+  it("opens on the current person's role", async () => {
+    const { names } = await render({ current: PEOPLE[0] });
+    expect(names()).toEqual(['Alex Admin (demo)']);
+  });
+
+  it('shows five of a long role, the current person included, with search and show all', async () => {
+    const workers = Array.from({ length: 10 }, (_, n) => ({
+      id: `w${String(n)}`,
+      displayName: `Worker ${String(n)}`,
+      role: 'employee',
+    }));
+    const { fixture, page, names } = await render({ current: workers[7], people: workers });
+    expect(names()).toEqual(['Worker 0', 'Worker 1', 'Worker 2', 'Worker 3', 'Worker 7']);
+    const search = page.querySelector<HTMLInputElement>('input[type="search"]');
+    expect(search).not.toBeNull();
+    if (search !== null) {
+      search.value = 'worker 8';
+      search.dispatchEvent(new Event('input'));
+    }
+    await settle(fixture);
+    expect(names()).toEqual(['Worker 8']);
+    if (search !== null) {
+      search.value = '';
+      search.dispatchEvent(new Event('input'));
+    }
+    await settle(fixture);
+    [...page.querySelectorAll('button')]
+      .find((b) => b.textContent.includes('Show all 10'))
+      ?.click();
+    await settle(fixture);
+    expect(names()).toHaveLength(10);
   });
 
   it('acts as the chosen person and opens their Today', async () => {
     const { http, fixture, page, session, navigate } = await render();
+    [...page.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
+      .find((input) => input.value === 'supervisor')
+      ?.click();
+    await settle(fixture);
     page.querySelector<HTMLButtonElement>('button[aria-label^="Continue as Sam"]')?.click();
     const select = http.expectOne({ method: 'POST', url: '/api/v1/demo/persona' });
     expect(select.request.body).toEqual({ userId: 's1', expectedVersion: 0 });
@@ -92,7 +133,7 @@ describe('PersonaPicker', () => {
 
   it('says so and shows the newer choice when another tab chose first', async () => {
     const { http, fixture, page, session } = await render({ current: PEOPLE[2] });
-    page.querySelector<HTMLButtonElement>('button[aria-label^="Continue as Alex"]')?.click();
+    page.querySelector<HTMLButtonElement>('button[aria-label^="Continue as Jo"]')?.click();
     http
       .expectOne({ method: 'POST', url: '/api/v1/demo/persona' })
       .flush({ status: 409, reason: 'persona-changed' }, { status: 409, statusText: 'Conflict' });

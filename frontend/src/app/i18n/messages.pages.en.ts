@@ -564,10 +564,8 @@ export const pagesEn = {
     'A work order assigned to them, or with their photos, is not accepted yet.',
   'erase.blocker.unapproved-week': 'A week with their time is not approved.',
   'persona.title': 'Choose who to be',
-  'persona.intro':
-    'Everyone at {company} is invented. You can switch person at any time from the banner without signing in again.',
-  'persona.filter': 'Show',
-  'persona.filterAll': 'Everyone',
+  'persona.intro': 'Everyone at {company} is invented. Switch at any time from the banner.',
+  'persona.filter': 'Role',
   'persona.search': 'Search by name',
   'persona.none': 'No one matches.',
   'persona.back': 'Continue as {name}',

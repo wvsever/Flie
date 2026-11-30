@@ -11,6 +11,7 @@ import { Api, ApiError } from '../api/api';
 import { ROLES, type DevMember, type Role } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
 import { Outbox } from '../offline/outbox';
 import { Session } from '../session/session.service';
 import { PersonaList } from '../shared/persona-list';
@@ -22,10 +23,10 @@ interface PersonasResponse {
   readonly personaVersion: number;
 }
 
-type RoleFilter = Role | 'all';
-
-/** Above this many people, a name search helps more than scrolling. */
-const SEARCH_FROM = 8;
+/** People shown per role before "Show all". */
+const SHORT_LIST = 5;
+/** Like Today's site chooser: a name search only for more than eight people. */
+const SEARCH_ABOVE = 8;
 
 /**
  * The authenticated shared demo's persona picker (DEMO-AUTH). A signed-in reviewer chooses
@@ -39,68 +40,95 @@ const SEARCH_FROM = 8;
   imports: [PersonaList, LanguagePicker],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    .persona-filter {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.375rem;
-      margin: 0 0 1rem;
-      padding: 0;
-      border: 0;
-    }
-
-    .persona-filter legend {
-      width: 100%;
-      margin-bottom: 0.25rem;
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    .persona-filter label {
-      display: inline-flex;
-      align-items: center;
-      min-height: 40px;
-      padding: 0 0.875rem;
+    /* Role tabs: one role at a time keeps the list short on a phone. */
+    .persona-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0.25rem;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .persona-tabs label {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      padding: 0 0.125rem;
+      border-radius: 9px;
       cursor: pointer;
-      font-size: 0.9375rem;
+      font-size: 0.8125rem;
+      text-align: center;
+      line-height: 1.15;
+      hyphens: auto;
     }
 
-    .persona-filter label:has(input:checked) {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      font-weight: 600;
+    .persona-tabs label:has(input:checked) {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
     }
 
-    .persona-filter label:has(input:focus-visible) {
+    .persona-tabs label:has(input:focus-visible) {
       outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline-offset: 1px;
     }
 
-    .persona-filter input {
+    .persona-tabs input {
       position: absolute;
       opacity: 0;
       width: 1px;
       height: 1px;
     }
 
+    .persona-role-hint {
+      margin: 0.5rem 0 0.75rem;
+      font-size: 0.875rem;
+    }
+
     .persona-search {
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .persona-search input {
+      min-height: 40px;
+    }
+
+    .show-all {
+      margin-top: 0.625rem;
+      min-height: 44px;
     }
 
     .persona-actions {
-      display: grid;
-      gap: 0.5rem;
-      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-top: 1rem;
+    }
+
+    .persona-actions .btn-link {
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     .persona-header .muted {
-      margin: 0.5rem 0 0;
+      margin: 0.25rem 0 0;
+      font-size: 0.9375rem;
     }
 
     .persona-header {
-      margin-bottom: 1rem;
+      margin-bottom: 0.875rem;
     }
 
     .persona-pending .btn {
@@ -115,7 +143,7 @@ const SEARCH_FROM = 8;
     }
 
     .persona-footer {
-      margin-top: 1.5rem;
+      margin-top: 1rem;
       padding-top: 0.25rem;
       border-top: 1px solid var(--border);
     }
@@ -158,67 +186,73 @@ const SEARCH_FROM = 8;
           </div>
         }
 
-        <fieldset class="persona-filter">
-          <legend>{{ i18n.t('persona.filter') }}</legend>
-          @for (option of filters; track option) {
+        <fieldset class="persona-tabs">
+          <legend class="visually-hidden">{{ i18n.t('persona.filter') }}</legend>
+          @for (option of roles; track option) {
             <label>
               <input
                 type="radio"
                 name="persona-role"
                 [value]="option"
-                [checked]="filter() === option"
-                (change)="filter.set(option)"
+                [checked]="role() === option"
+                (change)="pickRole(option)"
               />
-              {{ option === 'all' ? i18n.t('persona.filterAll') : i18n.role(option) }}
+              {{ i18n.role(option) }}
             </label>
           }
         </fieldset>
+        <p class="muted persona-role-hint">{{ i18n.t(roleHint()) }}</p>
 
-        @if (personas().length >= searchFrom) {
+        @if (inRole().length > searchAbove) {
           <label class="field persona-search">
-            <span class="field-label">{{ i18n.t('persona.search') }}</span>
+            <span class="visually-hidden">{{ i18n.t('persona.search') }}</span>
             <input
               type="search"
               autocomplete="off"
+              [attr.placeholder]="i18n.t('persona.search')"
+              [attr.aria-label]="i18n.t('persona.search')"
               [value]="query()"
               (input)="query.set($any($event.target).value)"
             />
           </label>
         }
 
-        @if (loaded() && shown().length === 0) {
+        @if (loaded() && matching().length === 0) {
           <p class="muted">{{ i18n.t('persona.none') }}</p>
         }
 
         <section aria-labelledby="persona-heading">
           <flie-persona-list
             [members]="shown()"
+            [roleTitles]="false"
             [busy]="busy() || waiting() > 0"
             [pendingId]="pendingId()"
             [currentId]="currentId()"
-            [headingLevel]="2"
-            idPrefix="persona-role"
             (choose)="choose($event)"
           />
+          @if (hidden() > 0) {
+            <button
+              type="button"
+              class="btn btn-secondary btn-block show-all"
+              (click)="showAll.set(true)"
+            >
+              {{ i18n.t('signIn.showEveryone', { n: matching().length }) }}
+            </button>
+          }
         </section>
 
         <div class="persona-actions">
           @if (session.user(); as user) {
             <button
               type="button"
-              class="btn btn-secondary btn-block"
+              class="btn-link"
               (click)="continueAsCurrent()"
               [disabled]="busy()"
             >
               {{ i18n.t('persona.back', { name: user.displayName }) }}
             </button>
           }
-          <button
-            type="button"
-            class="btn btn-secondary btn-block"
-            (click)="signOut()"
-            [disabled]="busy()"
-          >
+          <button type="button" class="btn-link" (click)="signOut()" [disabled]="busy()">
             {{ i18n.t('persona.signOut') }}
           </button>
         </div>
@@ -238,12 +272,17 @@ export class PersonaPicker implements OnInit {
   private readonly outbox = inject(Outbox);
   private readonly router = inject(Router);
 
-  protected readonly filters: readonly RoleFilter[] = ['all', ...ROLES];
-  protected readonly searchFrom = SEARCH_FROM;
+  protected readonly roles = ROLES;
+  protected readonly searchAbove = SEARCH_ABOVE;
   protected readonly personas = signal<readonly DevMember[]>([]);
   protected readonly loaded = signal(false);
-  protected readonly filter = signal<RoleFilter>('all');
+  /** The role tab shown; until the reviewer picks one, the current person's role, else workers. */
+  private readonly pickedRole = signal<Role | null>(null);
+  protected readonly role = computed<Role>(
+    () => this.pickedRole() ?? this.session.user()?.role ?? 'employee',
+  );
   protected readonly query = signal('');
+  protected readonly showAll = signal(false);
   protected readonly busy = signal(false);
   protected readonly pendingId = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
@@ -253,15 +292,34 @@ export class PersonaPicker implements OnInit {
   /** Changes made as the current person that this device has not sent yet. */
   protected readonly waiting = computed(() => this.outbox.actions().length);
 
-  protected readonly shown = computed(() => {
-    const filter = this.filter();
+  protected readonly roleHint = computed<MessageKey>(() => `signIn.roleHint.${this.role()}`);
+  protected readonly inRole = computed(() =>
+    this.personas().filter((persona) => persona.role === this.role()),
+  );
+  protected readonly matching = computed(() => {
     const query = this.query().trim().toLocaleLowerCase();
-    return this.personas().filter(
-      (persona) =>
-        (filter === 'all' || persona.role === filter) &&
-        (query === '' || persona.displayName.toLocaleLowerCase().includes(query)),
-    );
+    return query === ''
+      ? this.inRole()
+      : this.inRole().filter((persona) => persona.displayName.toLocaleLowerCase().includes(query));
   });
+  /** A short list first; the current person is always in it. */
+  protected readonly shown = computed(() => {
+    const matching = this.matching();
+    if (this.showAll() || this.query().trim() !== '' || matching.length <= SHORT_LIST)
+      return matching;
+    const first = matching.slice(0, SHORT_LIST);
+    const current = matching.find((persona) => persona.id === this.currentId());
+    return current === undefined || first.includes(current)
+      ? first
+      : [...first.slice(0, SHORT_LIST - 1), current];
+  });
+  protected readonly hidden = computed(() => this.matching().length - this.shown().length);
+
+  protected pickRole(role: Role): void {
+    this.pickedRole.set(role);
+    this.query.set('');
+    this.showAll.set(false);
+  }
 
   ngOnInit(): void {
     if (this.session.personaChanged()) this.notice.set(this.i18n.t('persona.changed'));

@@ -152,15 +152,17 @@ export function hiddenCount(
   template: `
     @for (group of groups(); track group.role) {
       <div class="role-group">
-        <p
-          class="role-group-title"
-          role="heading"
-          [attr.aria-level]="headingLevel()"
-          [id]="idPrefix() + '-' + group.role"
-        >
-          <strong>{{ i18n.role(group.role) }}</strong> ·
-          {{ i18n.t(roleHint(group.role)) }}
-        </p>
+        @if (roleTitles()) {
+          <p
+            class="role-group-title"
+            role="heading"
+            [attr.aria-level]="headingLevel()"
+            [id]="idPrefix() + '-' + group.role"
+          >
+            <strong>{{ i18n.role(group.role) }}</strong> ·
+            {{ i18n.t(roleHint(group.role)) }}
+          </p>
+        }
         <ul class="stack">
           @for (member of group.members; track member.id) {
             <li>
@@ -222,6 +224,8 @@ export class PersonaList {
   readonly currentId = input<string | null>(null);
   readonly headingLevel = input(3);
   readonly idPrefix = input('role-hint');
+  /** Off where the page already names the role, such as the persona picker's role tabs. */
+  readonly roleTitles = input(true);
   readonly choose = output<DevMember>();
 
   /** People per role, in the order they were added. */
@@ -237,7 +241,7 @@ export class PersonaList {
     return initials(name);
   }
 
-  protected roleHint(role: Role): MessageKey {
+  roleHint(role: Role): MessageKey {
     return `signIn.roleHint.${role}`;
   }
 }
