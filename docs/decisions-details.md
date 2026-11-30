@@ -321,3 +321,19 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — All new work. The Belgian adapters keep only signing, sending and the receipt on the server. Existing endpoints stay as they are until changed for another reason.
 
 **Owning detail** — [Architecture](../ARCHITECTURE.md#where-code-runs)
+
+## D-2f33b6d2-09bb-4cec-aae9-b4063cc223c2
+
+**Demo data: real Belgian names and streets, never a real combination**
+
+**Status** — Accepted by the project owner, 30 November 2026
+
+**Decision and reason** — The demo company that `npm run demo` builds looks Belgian so construction companies can judge Flie on familiar data. People get a common Belgian first name paired at random with a common Belgian surname; no name is chosen to refer to anyone. Every site address is a real street placed in a real city where no street of that name exists. Company names stay invented and marked as a demo. The test seed (`database/seed/demo.sql`) keeps its invented names.
+
+**Evidence** — Each pair was checked with OpenStreetMap's Nominatim search on 30 November 2026, one request a second: the street was found in its home city and not in the target city. Kept: Kapucijnenvoer (Leuven) in Brugge, Graslei (Gent) in Mechelen, Leopold De Waelplaats (Antwerpen) in Gent, Meir (Antwerpen) in Leuven, Boulevard d'Avroy (Liège) in Namur, Rue des Croisiers (Liège) in Mons, Steenhouwersdijk (Brugge) in Kortrijk. Refused: Bondgenotenlaan (exists in Hasselt), Bruul and Rue de Fer (near matches in the target city). Streets found in many towns, such as Kerkstraat or Rue Neuve, are never used.
+
+**Alternatives considered** — Invented names and `Exampletown` addresses, which reviewers found unconvincing; real addresses, which could point at someone's home; a separate repository for the generator, which would drift from the schema.
+
+**Affected tickets** — None; demo tooling. A new site needs the same check, recorded here.
+
+**Owning detail** — [Demo company](deployment.md#demo-company)

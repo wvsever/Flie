@@ -1,0 +1,404 @@
+/**
+ * Fixtures for the demonstration company built by scripts/demo-data.ts.
+ *
+ * Realistic but not real (decision D-2f33b6d2-09bb-4cec-aae9-b4063cc223c2):
+ * - People get a common Belgian first name paired at random with a common
+ *   Belgian surname. No name is chosen to refer to anyone.
+ * - Every site address is a real street placed in a real Belgian city where
+ *   no street of that name exists. Each pair was checked against
+ *   OpenStreetMap (Nominatim) on 30 November 2026: the street was found in
+ *   its home city and not in the target city. Streets whose names exist in
+ *   many towns (Kerkstraat, Stationsstraat, Rue Neuve) are never used.
+ * - Company names are invented and marked as a demo.
+ * To add a site, repeat the check and record it in the decision details.
+ */
+
+export type DemoLanguage = 'nl' | 'fr';
+
+export const FIRST_NAMES: Record<DemoLanguage, readonly string[]> = {
+  nl: [
+    'Jan',
+    'Pieter',
+    'Tom',
+    'Bart',
+    'Wim',
+    'Kristof',
+    'Jens',
+    'Ruben',
+    'Stijn',
+    'Dries',
+    'Sofie',
+    'Lien',
+    'Annelies',
+    'Wout',
+    'Joris',
+    'Elke',
+  ],
+  fr: [
+    'Julien',
+    'Maxime',
+    'Nicolas',
+    'Mathieu',
+    'Olivier',
+    'Céline',
+    'Thomas',
+    'Romain',
+    'Sébastien',
+    'Laurence',
+    'Kevin',
+    'Benoît',
+    'Aurélie',
+    'Quentin',
+    'Damien',
+    'Nathalie',
+  ],
+};
+
+export const SURNAMES: Record<DemoLanguage, readonly string[]> = {
+  nl: [
+    'Peeters',
+    'Janssens',
+    'Maes',
+    'Jacobs',
+    'Mertens',
+    'Willems',
+    'Claes',
+    'Goossens',
+    'Wouters',
+    'De Smet',
+    'Hermans',
+    'Michiels',
+    'Vermeulen',
+    'Aerts',
+    'Pauwels',
+    'Van Damme',
+  ],
+  fr: [
+    'Dubois',
+    'Lambert',
+    'Dupont',
+    'Martin',
+    'Simon',
+    'Laurent',
+    'Leclercq',
+    'Lejeune',
+    'Renard',
+    'Collignon',
+    'Denis',
+    'Lemaire',
+    'Gérard',
+    'François',
+    'Mathieu',
+    'Bodart',
+  ],
+};
+
+export type SiteKey = 'bruges' | 'mechelen' | 'ghent' | 'leuven' | 'namur' | 'mons' | 'yard';
+
+export interface SiteFixture {
+  readonly key: SiteKey;
+  /** A real street from `homeCity`, which does not exist in `city`. */
+  readonly street: string;
+  readonly houseNumber: string;
+  readonly postcode: string;
+  readonly city: string;
+  readonly homeCity: string;
+  /** Roughly the centre of `city`, for on-device site suggestions only. */
+  readonly latitude: number;
+  readonly longitude: number;
+}
+
+export const SITES: readonly SiteFixture[] = [
+  {
+    key: 'bruges',
+    street: 'Kapucijnenvoer',
+    houseNumber: '41',
+    postcode: '8000',
+    city: 'Brugge',
+    homeCity: 'Leuven',
+    latitude: 51.2089,
+    longitude: 3.2242,
+  },
+  {
+    key: 'mechelen',
+    street: 'Graslei',
+    houseNumber: '9',
+    postcode: '2800',
+    city: 'Mechelen',
+    homeCity: 'Gent',
+    latitude: 51.0281,
+    longitude: 4.4803,
+  },
+  {
+    key: 'ghent',
+    street: 'Leopold De Waelplaats',
+    houseNumber: '22',
+    postcode: '9000',
+    city: 'Gent',
+    homeCity: 'Antwerpen',
+    latitude: 51.0536,
+    longitude: 3.7253,
+  },
+  {
+    key: 'leuven',
+    street: 'Meir',
+    houseNumber: '118',
+    postcode: '3000',
+    city: 'Leuven',
+    homeCity: 'Antwerpen',
+    latitude: 50.8794,
+    longitude: 4.7009,
+  },
+  {
+    key: 'namur',
+    street: "Boulevard d'Avroy",
+    houseNumber: '57',
+    postcode: '5000',
+    city: 'Namur',
+    homeCity: 'Liège',
+    latitude: 50.4669,
+    longitude: 4.8675,
+  },
+  {
+    key: 'mons',
+    street: 'Rue des Croisiers',
+    houseNumber: '14',
+    postcode: '7000',
+    city: 'Mons',
+    homeCity: 'Liège',
+    latitude: 50.4542,
+    longitude: 3.9523,
+  },
+  {
+    key: 'yard',
+    street: 'Steenhouwersdijk',
+    houseNumber: '3',
+    postcode: '8500',
+    city: 'Kortrijk',
+    homeCity: 'Brugge',
+    latitude: 50.828,
+    longitude: 3.2649,
+  },
+];
+
+export interface DemoText {
+  readonly company: string;
+  readonly roofer: string;
+  readonly electrician: string;
+  readonly projects: {
+    readonly house: string;
+    readonly flats: string;
+    readonly school: string;
+    readonly offices: string;
+    readonly finished: string;
+  };
+  readonly siteLabels: Record<SiteKey, string>;
+  readonly workOrders: Record<
+    | 'tiles'
+    | 'gutter'
+    | 'pipes'
+    | 'windows'
+    | 'slab'
+    | 'conduits'
+    | 'formwork'
+    | 'scaffold'
+    | 'insulation'
+    | 'masonry'
+    | 'screed'
+    | 'ceilings',
+    { readonly title: string; readonly description: string }
+  >;
+  readonly completionNotes: {
+    readonly tiles: string;
+    readonly gutter: string;
+    readonly conduits: string;
+    readonly insulation: string;
+    readonly slab: string;
+    readonly screed: string;
+  };
+  readonly returnNote: string;
+  readonly paperSheet: string;
+  readonly noPhone: string;
+  readonly reopenReason: string;
+  readonly addBreak: string;
+  readonly absence: string;
+  readonly concreteNote: string;
+  readonly helpNote: string;
+}
+
+export const TEXT: Record<DemoLanguage, DemoText> = {
+  nl: {
+    company: 'Bouwbedrijf Voorbeeld (demo)',
+    roofer: 'Dakwerken Voorbeeld (demo, onderaannemer)',
+    electrician: 'Elektro Voorbeeld (demo, onderaannemer)',
+    projects: {
+      house: 'Renovatie rijwoning',
+      flats: 'Nieuwbouw appartementen',
+      school: 'Uitbreiding basisschool',
+      offices: 'Inrichting kantoren',
+      finished: 'Herstelling dak sporthal (afgewerkt)',
+    },
+    siteLabels: {
+      bruges: 'Rijwoning Brugge',
+      mechelen: 'Appartementen Mechelen',
+      ghent: 'Appartementen Gent',
+      leuven: 'Basisschool Leuven',
+      namur: 'Kantoren Namen',
+      mons: 'Sporthal Bergen',
+      yard: 'Stapelplaats Kortrijk',
+    },
+    workOrders: {
+      tiles: {
+        title: 'Oude vloertegels uitbreken',
+        description: 'Keuken en living, ondergrond vrijmaken voor nieuwe chape.',
+      },
+      gutter: {
+        title: 'Dakgoot achtergevel vervangen',
+        description: 'Zinken goot, 9 m. Oude goot afvoeren naar de container.',
+      },
+      pipes: {
+        title: 'Badkamer: leidingen plaatsen',
+        description: 'Aan- en afvoer voor douche en lavabo volgens plan van de klant.',
+      },
+      windows: {
+        title: 'Ramen achtergevel afkitten',
+        description: 'Drie ramen, kleur RAL 7016.',
+      },
+      slab: {
+        title: 'Funderingsplaat storten',
+        description: 'Betonlevering bevestigd door de werfleider.',
+      },
+      conduits: {
+        title: 'Elektrische wachtbuizen leggen',
+        description: 'Gelijkvloers, volgens elektriciteitsplan versie 2.',
+      },
+      formwork: {
+        title: 'Bekisting verdieping 1',
+        description: 'Wanden en kolommen, kraan voorzien vanaf 8 uur.',
+      },
+      scaffold: {
+        title: 'Steigers afbreken',
+        description: 'Na oplevering van de gevel. Nog niet toegewezen.',
+      },
+      insulation: {
+        title: 'Gevelisolatie plaatsen',
+        description: 'PIR-platen 12 cm, voorgevel.',
+      },
+      masonry: {
+        title: 'Metselwerk klaslokaal 3',
+        description: 'Binnenmuren in snelbouw.',
+      },
+      screed: {
+        title: 'Chape gieten refter',
+        description: 'Vloerverwarming eerst laten nakijken.',
+      },
+      ceilings: {
+        title: 'Verlaagde plafonds kantoorzone',
+        description: 'Tweede verdieping, zone B.',
+      },
+    },
+    completionNotes: {
+      tiles: 'Alles uitgebroken, puin afgevoerd.',
+      gutter: 'Nieuwe goot geplaatst en getest met water.',
+      conduits: 'Wachtbuizen gelegd op het gelijkvloers.',
+      insulation: 'Voorgevel volledig geïsoleerd.',
+      slab: 'Plaat gestort, nabehandeling gestart.',
+      screed: 'Chape gegoten, niet betreden tot maandag.',
+    },
+    returnNote: 'Wachtbuis voor de kookplaat ontbreekt. Graag nog aanvullen.',
+    paperSheet: 'Ingevoerd van het papieren weekblad van de onderaannemer.',
+    noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
+    reopenReason: 'Middagpauze op vrijdag ontbreekt.',
+    addBreak: 'Middagpauze vergeten te registreren; bevestigd door de werknemer.',
+    absence: 'Doktersbezoek',
+    concreteNote: 'Betonlevering om 10 uur.',
+    helpNote: 'Later starten: levering isolatieplaten om 9 uur.',
+  },
+  fr: {
+    company: 'Construction Exemple (démo)',
+    roofer: 'Toitures Exemple (démo, sous-traitant)',
+    electrician: 'Électricité Exemple (démo, sous-traitant)',
+    projects: {
+      house: 'Rénovation maison mitoyenne',
+      flats: 'Construction appartements',
+      school: 'Extension école primaire',
+      offices: 'Aménagement bureaux',
+      finished: 'Réparation toiture salle de sport (terminé)',
+    },
+    siteLabels: {
+      bruges: 'Maison Bruges',
+      mechelen: 'Appartements Malines',
+      ghent: 'Appartements Gand',
+      leuven: 'École Louvain',
+      namur: 'Bureaux Namur',
+      mons: 'Salle de sport Mons',
+      yard: 'Dépôt Courtrai',
+    },
+    workOrders: {
+      tiles: {
+        title: 'Démolir l’ancien carrelage',
+        description: 'Cuisine et séjour, dégager le support pour la nouvelle chape.',
+      },
+      gutter: {
+        title: 'Remplacer la gouttière arrière',
+        description: 'Gouttière en zinc, 9 m. Évacuer l’ancienne au conteneur.',
+      },
+      pipes: {
+        title: 'Salle de bain : poser les conduites',
+        description: 'Alimentation et évacuation douche et lavabo selon le plan du client.',
+      },
+      windows: {
+        title: 'Joints des fenêtres façade arrière',
+        description: 'Trois fenêtres, couleur RAL 7016.',
+      },
+      slab: {
+        title: 'Couler le radier',
+        description: 'Livraison de béton confirmée par le chef de chantier.',
+      },
+      conduits: {
+        title: 'Poser les gaines électriques',
+        description: 'Rez-de-chaussée, selon le plan électrique version 2.',
+      },
+      formwork: {
+        title: 'Coffrage étage 1',
+        description: 'Murs et colonnes, grue prévue dès 8 h.',
+      },
+      scaffold: {
+        title: 'Démonter l’échafaudage',
+        description: 'Après réception de la façade. Pas encore attribué.',
+      },
+      insulation: {
+        title: 'Isolation de façade',
+        description: 'Panneaux PIR 12 cm, façade avant.',
+      },
+      masonry: {
+        title: 'Maçonnerie classe 3',
+        description: 'Murs intérieurs en blocs.',
+      },
+      screed: {
+        title: 'Couler la chape du réfectoire',
+        description: 'Faire contrôler le chauffage par le sol avant.',
+      },
+      ceilings: {
+        title: 'Faux plafonds zone bureaux',
+        description: 'Deuxième étage, zone B.',
+      },
+    },
+    completionNotes: {
+      tiles: 'Tout est démoli, gravats évacués.',
+      gutter: 'Nouvelle gouttière posée et testée à l’eau.',
+      conduits: 'Gaines posées au rez-de-chaussée.',
+      insulation: 'Façade avant entièrement isolée.',
+      slab: 'Radier coulé, cure commencée.',
+      screed: 'Chape coulée, ne pas marcher dessus avant lundi.',
+    },
+    returnNote: 'Il manque la gaine pour la plaque de cuisson. Merci de compléter.',
+    paperSheet: 'Encodé depuis la feuille de semaine papier du sous-traitant.',
+    noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',
+    reopenReason: 'La pause de midi du vendredi manque.',
+    addBreak: 'Pause de midi oubliée ; confirmée par l’ouvrier.',
+    absence: 'Rendez-vous médical',
+    concreteNote: 'Livraison de béton à 10 h.',
+    helpNote: 'Début plus tard : livraison des panneaux isolants à 9 h.',
+  },
+};
