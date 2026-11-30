@@ -1,6 +1,6 @@
 # ADR 0024 — Holiday and absence requests
 
-Status: proposed, implemented locally for the first slice of ticket E2, 30 November 2026. Register entry: [D-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9](../decisions-details.md#d-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9).
+Status: accepted by the project owner on 30 November 2026, implemented locally for the first slice of ticket E2. Sickness stays outside the request flow, as decided below. Register entry: [D-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9](../decisions-details.md#d-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9).
 
 ## Context
 

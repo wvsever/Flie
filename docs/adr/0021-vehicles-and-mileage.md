@@ -1,6 +1,6 @@
 # ADR 0021 — Vehicles and mileage from odometer readings
 
-Status: accepted for ticket E3, 30 November 2026. Register entry: [D-127da0a2-919a-4f84-937e-93c003683040](../decisions-details.md#d-127da0a2-919a-4f84-937e-93c003683040).
+Status: accepted by the project owner on 30 November 2026, for ticket E3. Register entry: [D-127da0a2-919a-4f84-937e-93c003683040](../decisions-details.md#d-127da0a2-919a-4f84-937e-93c003683040).
 
 ## Context
 

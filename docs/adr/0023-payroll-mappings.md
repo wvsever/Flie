@@ -1,6 +1,6 @@
 # ADR 0023 — Versioned payroll mappings and a reconciled payroll file
 
-Status: proposed, implemented locally for the second slice of ticket E2, 30 November 2026. Register entry: [D-2d58b076-55fc-42a1-8415-ed35886d6a42](../decisions-details.md#d-2d58b076-55fc-42a1-8415-ed35886d6a42).
+Status: accepted by the project owner on 30 November 2026 as a generic export, implemented locally for the second slice of ticket E2. No payroll provider's own import format has been checked. Register entry: [D-2d58b076-55fc-42a1-8415-ed35886d6a42](../decisions-details.md#d-2d58b076-55fc-42a1-8415-ed35886d6a42).
 
 ## Context
 

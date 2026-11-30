@@ -1,6 +1,6 @@
 # ADR 0022 — Node.js host with SQLite and S3-compatible storage
 
-Status: accepted for REL2's first slice on 30 November 2026, proven locally only. Builds on [ADR 0001](0001-initial-platform.md) (Cloudflare first, a portable domain) and [ADR 0003](0003-scaffold-toolchain.md). Operator page: [Node.js host](../node-host.md).
+Status: accepted by the project owner on 30 November 2026 as experimental, for REL2's first slice; proven locally only. Register entry: [D-4e513975-f36e-4d9e-ac0d-cd4c7fe41750](../decisions-details.md#d-4e513975-f36e-4d9e-ac0d-cd4c7fe41750). Builds on [ADR 0001](0001-initial-platform.md) (Cloudflare first, a portable domain) and [ADR 0003](0003-scaffold-toolchain.md). Operator page: [Node.js host](../node-host.md).
 
 ## Context
 

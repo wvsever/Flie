@@ -474,9 +474,9 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 ## D-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9
 
-**Holiday and absence requests with fixed reasons, approved onto the plan (proposed)**
+**Holiday and absence requests with fixed reasons, approved onto the plan**
 
-**Status** — Proposed, implemented locally for E2's first slice on 30 November 2026; needs the owner's acceptance
+**Status** — Accepted by the project owner, 30 November 2026; implemented locally for E2's first slice
 
 **Decision and reason** — A worker asks for consecutive whole or part days in the company's time zone, for a reason from a fixed list with no free text and no sickness category, so no health or family detail is collected. An administrator approves or refuses; the worker cancels while pending or before the first day. Approval writes the days into the plan's absences, so the existing shift checks apply, and is refused while a draft shift overlaps. Requests are online only, replay-safe and versioned.
 
@@ -489,7 +489,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Mileage from typed odometer readings, never from location**
 
-**Status** — Accepted for E3, 30 November 2026
+**Status** — Accepted by the project owner, 30 November 2026, for E3
 
 **Decision and reason** — Record vehicle mileage as trips with a start and an end odometer reading typed by the driver, on a vehicle assigned to them that day, with no location data. A vehicle has one unit for life and is with one worker a day; readings of one vehicle may not overlap or go back in time, and only an administrator corrects them, with a reason, keeping what was recorded. The list is scoped by role and the CSV is made on the device. This meets the need for kilometres per vehicle and per person without continuous tracking, which Flie does not do.
 
@@ -501,9 +501,9 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 ## D-2d58b076-55fc-42a1-8415-ed35886d6a42
 
-**Versioned payroll mappings and a payroll file reconciled in the browser (proposed)**
+**Versioned payroll mappings and a payroll file reconciled in the browser**
 
-**Status** — Proposed, implemented locally for E2's second slice on 30 November 2026; needs the owner's acceptance
+**Status** — Accepted by the project owner as a generic export, 30 November 2026; implemented locally for E2's second slice
 
 **Decision and reason** — An administrator enters the code the company's payroll provider uses for approved working time and for each absence category; Flie ships no provider's codes. Each save is a new, immutable version effective from a later Monday, audited, so the version in force for a week is unique and an earlier file can be built again. The server keeps the versions, who may change them and the approved figures; the browser builds the payroll file in exact minutes and reconciles its totals per worker and kind with the approved hours (snapshots that include corrections) and approved leave, and refuses the download when a used kind has no code or a total differs.
 
@@ -528,3 +528,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — [DEMO-AUTH](implementation-plan.md#ticket-demo-auth), I1/T2/REL1 regression coverage. Real-provider qualification is a release gate.
 
 **Owning detail** — [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).
+
+## D-4e513975-f36e-4d9e-ac0d-cd4c7fe41750
+
+**An experimental Node.js host with SQLite and S3-compatible storage**
+
+**Status** — Accepted by the project owner as experimental, 30 November 2026
+
+**Decision and reason** — Serve the unchanged Worker module on Node.js, with D1 replaced by Node's built-in SQLite and R2 by a private S3-compatible bucket signed with `aws4fetch`, so a company can leave Cloudflare without a second code base. The same API conformance suite runs on both hosts, and an import moves a Cloudflare backup across with checksums compared. It stays experimental until a hosted S3 provider, sign-in through an identity provider, a reverse proxy and backups on the Node host are proven.
+
+**Alternatives considered** — A separate Node.js application, which would fork the domain and the HTTP layer; injecting S3 through the `ObjectStore` port instead of imitating the R2 binding, which is cleaner but changes the Worker's wiring. The binding imitation was kept for this slice; every R2 feature Flie uses later must also be added to the S3 adapter.
+
+**Affected tickets** — REL2.
+
+**Owning detail** — [ADR 0022](adr/0022-node-host.md)
