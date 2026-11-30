@@ -11,8 +11,8 @@
 - The Angular PWA and TypeScript Worker scaffold ([A1](docs/implementation-plan.md#ticket-a1)) runs locally with emulated D1 and R2, a health endpoint and unit suites.
 - Pull-request CI ([A2](docs/implementation-plan.md#ticket-a2)) runs lint, type checks, unit, smoke and browser tests. To build and test locally, see [local development](docs/deployment.md#local-development).
 - A local cost workload ([A3](docs/implementation-plan.md#ticket-a3)) shows a 25-worker crew using under 2 % of the free daily database and request allowances.
-- The app's messages are split so the first download stays under 300 kB.
-- `npm run demo` builds a realistic [demo company](docs/deployment.md#demo-company) with six weeks of history, work orders with photos and a published plan; the [demo guide](docs/demo-guide.md) walks evaluators through it by role.
+- The app's messages are split and the service worker is registered with the browser's own API, so the first download stays under 300 kB (294 kB, about 79 kB compressed); a check fails the build above 300 kB or 90 kB compressed.
+- `npm run demo` builds a realistic [demo company](docs/deployment.md#demo-company) with six weeks of history, work orders with photos and a published plan, optionally with a larger crew; the [demo guide](docs/demo-guide.md) walks evaluators through it by role, a browser test checks every step it names, and a [feedback form](.github/ISSUE_TEMPLATE/demo-feedback.yml) collects their answers. A [public demo installation](docs/deployment.md#public-demo-installation) resets every night to the same company, moved to the current week.
 
 ### Company, people and sites
 
@@ -48,7 +48,7 @@
 ### Belgian government services
 
 - The official Belgian web service contracts are listed in a [source manifest](docs/belgium-sources.md), and local probes show both government signatures can be made in a Worker ([BE1](docs/implementation-plan.md#ticket-be1)); no adapter exists yet.
-- Administrators record each site's declaration of works and see what official registration, if any, applies today. A separate official arrival and departure on Today works locally through a mock provider that sends nothing ([BE2](docs/implementation-plan.md#ticket-be2)).
+- Administrators record each site's declaration of works and see what official registration, if any, applies today. A separate official arrival and departure on Today, and an administrator's official attendance page with CIAW daily presence, work locally through a mock provider that sends nothing ([BE2](docs/implementation-plan.md#ticket-be2)).
 
 ## Official attendance
 
@@ -56,4 +56,4 @@ Flie records internal hours. It does not yet make any official attendance regist
 
 ## Next
 
-Official attendance now has provider ports, a policy resolver, a submission lifecycle and a mock provider, with no provider enabled and nothing sent to RSZ ([ADR 0017](docs/adr/0017-official-attendance-ports.md)). Administrators record each site's declaration of works and see on the site page what applies today. Where CIaO applies and the local mock provider is enabled, Today offers a separate **Official registration** with arrival and departure; it is refused offline, never queued, and shown as received only with a receipt. No deployment enables a provider. The next engineering work is an administrator screen for official submissions and CIAW presence through the mock. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).
+Official attendance now has provider ports, a policy resolver, a submission lifecycle and a mock provider, with no provider enabled and nothing sent to RSZ ([ADR 0017](docs/adr/0017-official-attendance-ports.md)). Administrators record each site's declaration of works and see on the site page what applies today. Where CIaO applies and the local mock provider is enabled, Today offers a separate **Official registration** with arrival and departure; it is refused offline, never queued, and shown as received only with a receipt. No deployment enables a provider. Administrators have an **Official attendance** page for one day: what applies at each declared site, a CIAW daily presence through the mock, and unknown outcomes checked with the service without sending again. Settled official registrations have their own retention period. A CIaO adapter is built against the published contract and tested only with invented answers; it cannot be enabled until a restricted mapping of national numbers exists, and nothing has been sent to RSZ ([ADR 0018](docs/adr/0018-ciao-adapter.md)). The next engineering work is that restricted mapping. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).

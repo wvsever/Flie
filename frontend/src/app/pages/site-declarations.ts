@@ -7,6 +7,7 @@ import {
   signal,
   type OnInit,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import {
   DECLARED_ACTIVITIES,
@@ -33,6 +34,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-site-declarations',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="card" aria-labelledby="declarations-heading">
@@ -43,6 +45,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
           {{ decision() }}
         </p>
         @if (status.today.kind === 'provider') {
+          <p class="small">
+            <a routerLink="/official-attendance">{{ i18n.t('declarations.openDay') }}</a>
+          </p>
           <p class="muted small">
             {{
               status.providerEnabled

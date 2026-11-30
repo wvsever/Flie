@@ -376,6 +376,8 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Affected tickets** — None in the roadmap; demo installations are outside the pilot gates. The REL1 rate limits apply to demos too.
 
+**Progress** — 30 November 2026: the nightly reset loads the realistic demo company, moved to the current week, instead of the small seed ([ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-the-demo-company-snapshot-30-november-2026)).
+
 **Owning detail** — [ADR 0016](adr/0016-public-demo-mode.md)
 
 ## D-1259376f-2cbf-4a29-86a3-a89d3179f875
@@ -391,6 +393,20 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — BE2 (this slice), BE3.
 
 **Owning detail** — [ADR 0017](adr/0017-official-attendance-ports.md)
+
+## D-032031c5-a4cf-482f-a475-f20ff84d2984
+
+**CIaO adapter built against synthetic fixtures, off until fully configured (proposed)**
+
+**Status** — Proposed, implemented locally on 30 November 2026 and tested only against invented fixtures; needs the owner's acceptance and BE3 in simulation
+
+**Decision and reason** — The CIaO adapter follows the published OpenAPI 1.4.1. Each submission is sent as one item with its id as the custom reference, so a lost answer can be found by search instead of being sent again. Tokens come from the client credentials grant with a signed JWT assertion through `oauth4webapi`, so Flie writes no signing code. National and employer numbers and the place of work come from a separate restricted mapping, never from `official_submissions`. The adapter is off unless its flag, environment, client id, key and that mapping are all present; the mapping does not exist yet, so no installation can enable it.
+
+**Alternatives considered** — Signing the assertion with Flie's own Web Crypto code, as the BE1 probe did, which the project's rule against own authentication cryptography excludes; storing national numbers with each submission, which would spread them; enabling the adapter from a flag alone, which could send without the identifiers it needs.
+
+**Affected tickets** — BE2 (this slice), BE3.
+
+**Owning detail** — [ADR 0018](adr/0018-ciao-adapter.md)
 
 ## D-2d3bbb36-63b3-407e-b5c1-d575f04266e8
 

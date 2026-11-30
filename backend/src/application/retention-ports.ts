@@ -47,9 +47,15 @@ export interface DeletedEndedRecords {
   readonly projects: number;
 }
 
-/** Counts only, recorded once per nightly run with any of the four periods set. */
+export interface DeletedSubmissions {
+  readonly submissions: number;
+  readonly auditEvents: number;
+}
+
+/** Counts only, recorded once per nightly run with any of these periods set. */
 export interface RecordsSweepRecord {
   readonly ended: DeletedEndedRecords | null;
+  readonly officialSubmissions: DeletedSubmissions | null;
   readonly plans: DeletedPlans | null;
   readonly workOrders: (DeletedWorkOrders & { readonly objects: number }) | null;
   readonly audit: AuditSweep | null;
@@ -137,6 +143,8 @@ export interface RetentionStore {
    * without a login, archived worksites and archived projects whose end or archive is before
    * the cutoff, and only when no record that is kept refers to them.
    */
+  /** Deletes received and rejected submissions last changed before `beforeIso`, with their audit events. */
+  deleteSettledSubmissions(beforeIso: string, limit: number): Promise<DeletedSubmissions>;
   deleteEndedRecords(
     cutoff: LocalDate,
     cutoffIso: string,

@@ -64,6 +64,8 @@ jobs:
 
       - name: Build PWA and Worker bundle
         run: npm run build
+      - name: First-download size
+        run: npm run check:bundle
 
       - name: Local smoke test
         run: npm run smoke

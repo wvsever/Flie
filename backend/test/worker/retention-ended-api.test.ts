@@ -156,6 +156,63 @@ describe('retention of ended and archived records', () => {
     expect(await exists('projects', old.project)).toBe(false);
   });
 
+  it('deletes settled official submissions past their period, and never an unknown outcome', async () => {
+    const { version } = await json<{ version: number }>(
+      await call('/api/v1/retention-policy', { cookie: admin }),
+    );
+    expect(
+      (
+        await call('/api/v1/retention-policy', {
+          method: 'PUT',
+          cookie: admin,
+          body: { officialSubmissionYears: 1, version },
+        })
+      ).status,
+    ).toBe(200);
+    const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+    const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+    const old = on(addDays(cutoff(), -1));
+    const kept = on(cutoff());
+    const rows: [string, string, string][] = [
+      [crypto.randomUUID(), 'received', old],
+      [crypto.randomUUID(), 'rejected', old],
+      [crypto.randomUUID(), 'outcome-unknown', old],
+      [crypto.randomUUID(), 'received', kept],
+    ];
+    for (const [id, state, at] of rows)
+      await env.DB.batch([
+        env.DB.prepare(
+          `INSERT INTO official_submissions (id, provider, worker_id, worksite_id, declaration_reference, action,
+             occurred_at, registration_date, state, receipt_reference, created_by, created_at, updated_at)
+           VALUES (?, 'ciao', ?, ?, '1Y1SYNTHETXC0', 'in', ?, ?, ?, ?, ?, ?, ?)`,
+        ).bind(
+          id,
+          ROBIN,
+          HARBOUR,
+          at,
+          at.slice(0, 10),
+          state,
+          state === 'received' ? 'MOCK-1' : null,
+          DEMO.employee,
+          at,
+          at,
+        ),
+        env.DB.prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           VALUES (?, ?, 'official-submission.prepared', 'official-submission', ?, ?, '{}')`,
+        ).bind(crypto.randomUUID(), DEMO.employee, id, at),
+      ]);
+    await runMaintenance();
+    const left = await env.DB.prepare('SELECT id FROM official_submissions ORDER BY id').all<{
+      id: string;
+    }>();
+    expect(left.results.map((r) => r.id).sort()).toEqual([rows[2]?.[0], rows[3]?.[0]].sort());
+    expect(await lastSweep()).toMatchObject({
+      officialSubmissions: { submissions: 2, auditEvents: 2 },
+      years: { officialSubmissionYears: 1 },
+    });
+  });
+
   it('keeps records that ended on the cutoff day, and a worker who is still active', async () => {
     await setEndedYears(admin, 1);
     const boundary = await former(cutoff());

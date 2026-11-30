@@ -59,6 +59,9 @@
     // no payment method; photo uploads are off. Never add OIDC variables or real records here.
     "demo": {
       "name": "flie-demo",
+      // The demo's own entry adds the demo company its nightly reset loads; other
+      // environments keep the plain Worker, without it.
+      "main": "../backend/src/worker/demo-entry.ts",
       "workers_dev": true,
       "vars": { "DEMO_MODE": "public-demo" },
       "d1_databases": [
@@ -69,6 +72,9 @@
           "migrations_dir": "../database/migrations",
         },
       ],
+      // Optional: the demo company's generated photos in Workers KV (free plan, no card).
+      // The renderer removes this line when KV_NAMESPACE_ID is unset; the demo then shows none.
+      "kv_namespaces": [{ "binding": "FILES_KV", "id": "<demo-kv-namespace-id>" }],
       // The same rate limits as the other environments (ADR 0015), in their own namespaces.
       "ratelimits": [
         {

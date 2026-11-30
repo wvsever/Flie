@@ -38,9 +38,13 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Personal data inventory and export | [docs/privacy-inventory.md](privacy-inventory.md) |
 | Release notes (0.1.0 draft) | [docs/release-notes.md](release-notes.md) |
 | Several sign-in providers decision | [docs/adr/0014-several-sign-in-providers.md](adr/0014-several-sign-in-providers.md) |
+| Public demo mode decision | [docs/adr/0016-public-demo-mode.md](adr/0016-public-demo-mode.md) |
+| Official attendance ports decision | [docs/adr/0017-official-attendance-ports.md](adr/0017-official-attendance-ports.md) |
+| CIaO adapter decision | [docs/adr/0018-ciao-adapter.md](adr/0018-ciao-adapter.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |
+| Try Flie with the demo company, by role (for evaluators) | [docs/demo-guide.md](demo-guide.md) |
 | Company deployment with an AI agent | [docs/company-deployment.md](company-deployment.md) |
 | Local development and deployment engineering | [docs/deployment.md](deployment.md) |
 | Shared agent instructions | [AGENTS.md](../AGENTS.md) |

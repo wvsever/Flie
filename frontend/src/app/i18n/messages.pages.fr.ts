@@ -104,6 +104,34 @@ export const pagesFr: PageMessages = {
   'official.state.rejected': 'Refusé par le service ({codes}). Non enregistré.',
   'official.state.outcome-unknown':
     'On ne sait pas si le service l’a reçu. N’enregistrez pas à nouveau ; un administrateur vérifie.',
+  'settings.officialSubmissionYears': 'Conserver les enregistrements de présence officiels',
+  'settings.officialSubmissionHint':
+    'Compté à partir du moment où le service a reçu ou refusé l’enregistrement. Un enregistrement dont l’issue est inconnue n’est jamais supprimé.',
+  'declarations.openDay': 'Ouvrir la présence officielle du jour',
+  'officialDay.title': 'Présence officielle',
+  'officialDay.intro':
+    'Ce qui s’applique sur chaque chantier déclaré, les enregistrements de présence journalière et tout ce dont l’issue n’est pas encore connue.',
+  'officialDay.dayTitle': 'Jour',
+  'officialDay.date': 'Date',
+  'officialDay.mock':
+    'Service de test : rien n’est envoyé à l’administration. Ceci montre seulement comment fonctionnera l’enregistrement officiel.',
+  'officialDay.noDeclarations': 'Aucun chantier n’a de déclaration de travaux pour ce jour.',
+  'officialDay.nobodyPlanned': 'Personne n’est planifié ici ce jour-là.',
+  'officialDay.register': 'Enregistrer la présence',
+  'officialDay.registerFor': 'Enregistrer la présence journalière de {name}',
+  'officialDay.presence': 'Présence journalière',
+  'officialDay.line': '{name} · {action} · {site} · {date}',
+  'officialDay.dateNotAllowed':
+    'Une présence journalière ne peut être enregistrée que pour aujourd’hui ou demain. Rien n’a été enregistré.',
+  'officialDay.unsettledTitle': 'À vérifier',
+  'officialDay.unsettledHint':
+    'On ne sait pas si le service les a reçus. Vérifiez auprès du service : Flie le lui demande et ne les renvoie jamais.',
+  'officialDay.check': 'Vérifier auprès du service',
+  'officialDay.checkOne': 'Vérifier auprès du service : {what}',
+  'officialDay.stillUnknown': 'Le service n’a pas encore pu le confirmer : {state}',
+  'officialDay.settled': 'Vérifié : {state}',
+  'officialDay.submissionsTitle': 'Enregistrements de ce jour',
+  'officialDay.noSubmissions': 'Aucun enregistrement officiel ce jour-là.',
   'officialLink.title': 'Présence officielle (Check in and out at work)',
   'officialLink.hint':
     'Collez le lien ou la cible du QR du chantier, issu de la déclaration de travaux. Les travailleurs planifiés ici voient alors Enregistrer la présence officielle sur Aujourd’hui, qui ouvre le service public. Flie n’y envoie rien.',

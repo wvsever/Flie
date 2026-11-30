@@ -1,0 +1,15 @@
+{
+  "type": "urn:problem-type:belgif:badRequest",
+  "href": "https://www.belgif.be/specification/rest/api-guide/problems/badRequest.html",
+  "title": "Bad Request",
+  "status": 400,
+  "detail": "The input message is incorrect",
+  "issues": [
+    {
+      "in": "body",
+      "detail": "registrationDate cannot be more than 10 minutes in the past",
+      "name": "/items/0/registrationDate",
+      "value": "2027-04-01T05:40:00Z"
+    }
+  ]
+}

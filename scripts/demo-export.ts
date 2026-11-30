@@ -4,33 +4,40 @@
  * rows of every application table, then inserts the demo company's records.
  *
  * Left out, because a hosted demo must not carry them: sessions and sign-in attempts (they
- * belong to the local run), invitations (a demo refuses them), and photo records (a free demo
- * has no bucket, so their images would be missing). Migration history stays as it is.
+ * belong to the local run) and invitations (a demo refuses them). Migration history stays as
+ * it is. Photo records are left out too, unless --photos names a file for their images: then
+ * the images are written there as a Workers KV bulk upload, under keys derived from their
+ * SHA-256, so a daily rebuild overwrites the same keys instead of adding new ones.
  *
- * Usage: node scripts/demo-export.ts --output <file.sql>
- * Then:  npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file <file.sql>
+ * Usage: node scripts/demo-export.ts --output <file.sql> [--photos <kv-bulk.json>]
+ * Then, images first so no record points at a missing image:
+ *   npx wrangler kv bulk put <kv-bulk.json> --binding FILES_KV --remote --env demo --config private-deployments/wrangler.jsonc
+ *   npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file <file.sql>
  */
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { repoRoot } from './lib.ts';
 
-const { values: options } = parseArgs({ options: { output: { type: 'string' } } });
+const { values: options } = parseArgs({
+  options: { output: { type: 'string' }, photos: { type: 'string' } },
+});
 if (options.output === undefined) {
-  console.error('Usage: node scripts/demo-export.ts --output <file.sql>');
+  console.error('Usage: node scripts/demo-export.ts --output <file.sql> [--photos <kv-bulk.json>]');
   process.exit(2);
 }
 
 /** Tables whose rows never leave the local run. */
-export const SKIPPED_TABLES: ReadonlySet<string> = new Set([
+const SKIPPED_TABLES: ReadonlySet<string> = new Set([
   'd1_migrations',
   'sqlite_sequence',
   'sessions',
   'auth_flows',
   'invitations',
-  'work_order_photos',
+  ...(options.photos === undefined ? ['work_order_photos'] : []),
 ]);
 
 const backend = join(repoRoot, 'backend');
@@ -84,13 +91,58 @@ for (const line of dump.split('\n')) {
   else statements.push(`${statements.pop() ?? ''}\n${line}`);
 }
 
+// Photo images, read from the local bucket and renamed to content-derived keys.
+const renamed = new Map<string, string>();
+const bulk: { key: string; value: string; base64: true; metadata: { contentType: string } }[] = [];
+if (options.photos !== undefined) {
+  const rows = (
+    JSON.parse(
+      wrangler([
+        'd1',
+        'execute',
+        'DB',
+        '--json',
+        '--command',
+        "SELECT object_key, content_type, sha256 FROM work_order_photos WHERE state = 'stored' ORDER BY object_key",
+      ]),
+    ) as { results: { object_key: string; content_type: string; sha256: string }[] }[]
+  )[0]?.results;
+  const photoDir = mkdtempSync(join(tmpdir(), 'flie-demo-photos-'));
+  try {
+    for (const row of rows ?? []) {
+      const file = join(photoDir, 'photo');
+      wrangler(['r2', 'object', 'get', `flie-files-local/${row.object_key}`, '--file', file]);
+      const bytes = readFileSync(file);
+      if (createHash('sha256').update(bytes).digest('hex') !== row.sha256)
+        throw new Error(`The image of ${row.object_key} does not match its recorded SHA-256.`);
+      const key = `photos/demo-${row.sha256}`;
+      renamed.set(row.object_key, key);
+      bulk.push({
+        key,
+        value: bytes.toString('base64'),
+        base64: true,
+        metadata: { contentType: row.content_type },
+      });
+    }
+  } finally {
+    rmSync(photoDir, { recursive: true, force: true });
+  }
+}
+
 const kept: string[] = [];
 const counts = new Map<string, number>();
 for (const statement of statements) {
   const table = /^INSERT INTO "([^"]+)"/.exec(statement)?.[1];
   if (table === undefined || SKIPPED_TABLES.has(table)) continue;
   if (!tables.includes(table)) throw new Error(`The export names an unknown table: ${table}`);
-  kept.push(statement.trimEnd());
+  let text = statement.trimEnd();
+  if (table === 'work_order_photos') {
+    const key = /'(photos\/[^']+)'/.exec(text)?.[1];
+    const target = key === undefined ? undefined : renamed.get(key);
+    if (key === undefined || target === undefined) continue; // a reservation without an image
+    text = text.replace(`'${key}'`, `'${target}'`);
+  }
+  kept.push(text);
   counts.set(table, (counts.get(table) ?? 0) + 1);
 }
 
@@ -104,6 +156,10 @@ const output = [
   '',
 ].join('\n');
 writeFileSync(options.output, output);
+if (options.photos !== undefined) {
+  writeFileSync(options.photos, JSON.stringify(bulk));
+  console.log(`Wrote ${options.photos}: ${String(bulk.length)} photo images for Workers KV.`);
+}
 
 const total = [...counts.values()].reduce((sum, n) => sum + n, 0);
 console.log(

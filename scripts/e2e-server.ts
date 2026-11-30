@@ -46,6 +46,9 @@ const dev = spawn(
     // The mock official attendance provider (BE2): sends nothing anywhere, loopback only.
     '--var',
     'OFFICIAL_ATTENDANCE_MOCK:enabled',
+    // A synthetic, far-future CIaO start, so declared construction resolves to CIAW in tests.
+    '--var',
+    'CIAO_START_DATE:2099-01-01',
   ],
   { cwd: backend, env, stdio: 'inherit' },
 );

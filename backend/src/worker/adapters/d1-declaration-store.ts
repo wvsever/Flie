@@ -43,6 +43,17 @@ export class D1DeclarationStore implements DeclarationStore, DeclarationSource {
     return rows.results.map(toDeclaration);
   }
 
+  /** Every declaration in force on a day, at any site. */
+  async listOn(date: LocalDate): Promise<SiteDeclaration[]> {
+    const rows = await this.db
+      .prepare(
+        'SELECT * FROM site_declarations WHERE starts_on <= ?1 AND (ends_on IS NULL OR ends_on >= ?1) LIMIT 500',
+      )
+      .bind(date)
+      .all<Row>();
+    return rows.results.map(toDeclaration);
+  }
+
   async get(id: string): Promise<SiteDeclaration | null> {
     const row = await this.db
       .prepare('SELECT * FROM site_declarations WHERE id = ?')

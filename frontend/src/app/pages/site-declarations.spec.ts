@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import type { SiteOfficialStatus } from '../api/models';
 import { settle } from '../testing/settle';
 import { SiteDeclarations } from './site-declarations';
@@ -37,7 +38,7 @@ describe('SiteDeclarations', () => {
 
   async function render(status: SiteOfficialStatus): Promise<void> {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(SiteDeclarations);

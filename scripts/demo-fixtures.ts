@@ -223,6 +223,8 @@ export interface DemoText {
   readonly addBreak: string;
   readonly lateStop: string;
   readonly absence: string;
+  readonly leave: string;
+  readonly training: string;
   readonly concreteNote: string;
   readonly helpNote: string;
 }
@@ -314,6 +316,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     lateStop:
       'Stop pas ’s avonds getikt; de werf sloot om de gewone tijd, bevestigd door de werknemer.',
     absence: 'Doktersbezoek',
+    leave: 'Verlof',
+    training: 'Opleiding veiligheid (VCA)',
     concreteNote: 'Betonlevering om 10 uur.',
     helpNote: 'Later starten: levering isolatieplaten om 9 uur.',
   },
@@ -403,6 +407,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     lateStop:
       'Fin pointée seulement le soir ; le chantier a fermé à l’heure habituelle, confirmé par l’ouvrier.',
     absence: 'Rendez-vous médical',
+    leave: 'Congé',
+    training: 'Formation sécurité (VCA)',
     concreteNote: 'Livraison de béton à 10 h.',
     helpNote: 'Début plus tard : livraison des panneaux isolants à 9 h.',
   },
