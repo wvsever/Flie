@@ -22,3 +22,7 @@ Google and Microsoft personal accounts can be offered side by side, each registe
 A member who loses access to their account is deactivated and invited again; the new sign-in gets a new member record, so their history stays with the old one. Linking two identities to one member is not built.
 
 The sign-in page reveals provider ids and names to anyone, and nothing else. Only synthetic providers have been tested; a staging run with each real provider remains a production gate.
+
+## Planned demo-specific use (30 November 2026)
+
+Google and Microsoft are selected for the hosted demonstration only. See [ADR 0016 amendment](0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026). Reuse the multi-provider flow, qualifying Microsoft's multitenant issuer and personal/work account behavior without weakening validation. Company provider selection, invitation and issuer/subject membership binding remain unchanged. Real-provider testing pending.
