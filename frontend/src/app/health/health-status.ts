@@ -7,8 +7,32 @@ type ViewState = 'checking' | 'available' | 'unavailable';
 @Component({
   selector: 'flie-health-status',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    :host .health-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 1rem;
+      padding-block: 0.625rem;
+    }
+
+    .health-card h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .health-card .status {
+      flex: 1 1 auto;
+      margin: 0;
+    }
+
+    .health-card .btn {
+      min-height: 40px;
+      padding-inline: 1rem;
+    }
+  `,
   template: `
-    <section class="card" aria-labelledby="health-heading">
+    <section class="card health-card" aria-labelledby="health-heading">
       <h2 id="health-heading">{{ i18n.t('health.title') }}</h2>
       <p class="status" [attr.data-state]="state()" role="status" aria-live="polite">
         @switch (state()) {

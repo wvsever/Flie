@@ -450,6 +450,14 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Full check:** `npm run check` passed with 439 backend tests, 103 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests.
 - **Not proven:** screen-reader output for the announced count, and typing on physical phones.
 
+**Results: sign-in and laptop layout (U1), 30 November 2026** — Local only, synthetic data. The demo sign-in lists each role with what it does, worker first. On laptops the navigation shares the header row and Today, Plan, Sites, Workers and People use two columns; phones and tablets keep one column in the same order.
+
+- **Screens checked** in Chromium at 1440 × 900, 820 × 1180 and 390 × 844 as the administrator and a worker: the administrator's Today fits in 900 pixels (it scrolled before), and the worker's Today is 981 pixels tall (1,056 before).
+- **Unit test:** `sign-in.spec.ts` checks the worker first, each choice's accessible name ("Continue as …, Worker"), the role hint and the initials.
+- **Bundle size:** 300.00 kB initial, at the 300 kB budget (299.59 kB before); the sign-in and connection styles load with their own pages.
+- **Full check:** `npm run check` passed (exit 0) with 503 backend tests, 135 Angular tests, 2 workloads, 14 smoke checks, 18 backup rehearsal checks, 10 bootstrap checks and 106 Playwright tests, including the Axe checks on every screen.
+- **Not proven:** layout on physical phones and laptops, and a screen-reader test by a person.
+
 **CI for site search** — Run 46 at `1f8781f` (https://github.com/wvsever/Flie/actions/runs/46374962077): **success**.
 
 **Results: retention of plans, work orders and audit events (REL1), 30 November 2026** — Three more retention periods, each unset by default ([ADR 0012](adr/0012-record-retention.md#amendment-plans-accepted-work-orders-and-audit-events-30-november-2026)). Local D1 and R2 in workerd, synthetic data only.

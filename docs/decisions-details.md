@@ -407,3 +407,23 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — BC1 to BC10, alongside the existing BE, B, C and E tickets they extend.
 
 **Owning detail** — [Belgian construction plan](belgian-construction-plan.md)
+
+## D-3a9722da-0993-46f9-ab21-ba75ac04c46b
+
+**Peppol through the company's own provider, in three steps**
+
+**Status** — Accepted by the project owner, 30 November 2026
+
+**Decision and reason** — Flie exchanges invoices over Peppol through an access-point provider that each company chooses and pays for. Flie operates no access point. Structured electronic invoices have been mandatory between Belgian VAT-liable businesses since 1 January 2026, in-scope businesses must also be able to receive them, and a PDF alone no longer suffices ([federal e-invoicing page](https://efactuur.belgium.be/nl/article/voor-wie-wordt-e-facturatie-verplicht), read 30 November 2026). The work is ordered by value to a contractor:
+
+1. Hand approved hours and completed work orders to the invoicing tool the company already uses.
+2. Receive supplier invoices and credit notes and allocate them to project costs.
+3. Send invoices and credit notes from Flie once it issues them (B3).
+
+Peppol is required for invoices to Belgian businesses and to government, and optional for private customers.
+
+**Alternatives considered** — Keeping Peppol optional, which no longer matches Belgian law for business customers; Flie running its own access point, which needs certification and a hosted service the project does not offer; sending first, which duplicates what a company's accounting package already does.
+
+**Affected tickets** — B3, B4 and BC10. The provider's key is a secret and stays on the server; previews, allocation screens and file formatting stay in the frontend.
+
+**Owning detail** — [Commercial workflows](commercial-and-hosting-options.md#ticket-b4)

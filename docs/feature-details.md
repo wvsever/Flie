@@ -350,11 +350,11 @@ Draft fixed-price, time-and-materials and progress invoices. Link a signed work-
 
 **Peppol delivery and payments**
 
-Add optional Peppol delivery through a company-selected access-point provider and optional payment link or QR on a signed order or invoice. Separate invoice issuance, delivery, payment and reconciliation. Show integration fees before activation.
+Exchange invoices over Peppol through an access-point provider the company chooses ([D-3a9722da-0993-46f9-ab21-ba75ac04c46b](decisions-details.md#d-3a9722da-0993-46f9-ab21-ba75ac04c46b)). Peppol is required for invoices to Belgian VAT-liable businesses and to government, and optional for private customers. Build it in three steps: hand approved hours and completed work orders to the company's own invoicing tool; receive supplier invoices and credit notes and allocate them to project costs; send invoices and credit notes once Flie issues them under B3. Add an optional payment link or QR on a signed order or invoice. Separate invoice issuance, delivery, payment and reconciliation. Show provider fees before activation. The provider's key stays on the server.
 
 **Delivery tickets** [B4](commercial-and-hosting-options.md#ticket-b4). [Specification](commercial-and-hosting-options.md).
 
-**Acceptance scenario** — Use provider sandboxes, synthetic parties and duplicate callbacks. A scanned payment QR never marks an invoice paid by itself. Test failed delivery, rejected document, partial payment and refund. No payment card data in Flie.
+**Acceptance scenario** — Use provider sandboxes, synthetic parties and duplicate callbacks. A supplier invoice received twice is booked once and stays unallocated until a person confirms its project. An invoice to a Belgian business cannot be sent as a PDF alone; one to a private customer can. A scanned payment QR never marks an invoice paid by itself. Test failed delivery, rejected document, partial payment and refund. No payment card data in Flie.
 
 ## FEAT-73bd20e2-cce4-4cda-91ce-d9d00b224afc
 

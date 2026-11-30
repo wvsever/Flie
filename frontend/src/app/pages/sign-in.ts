@@ -1,7 +1,21 @@
-import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnInit,
+  ViewEncapsulation,
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { DevMember, SignInMethods, SignInProvider } from '../api/models';
+import {
+  ROLES,
+  type DevMember,
+  type Role,
+  type SignInMethods,
+  type SignInProvider,
+} from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
@@ -21,13 +35,176 @@ const KNOWN_ERRORS = new Set([
   selector: 'flie-sign-in',
   imports: [LanguagePicker],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Unscoped so the footer can lay out the shared language picker; every selector is sign-in only.
+  encapsulation: ViewEncapsulation.None,
+  styles: `
+    .auth-footer {
+      margin-top: 1.5rem;
+      padding-top: 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .auth-footer .field {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .auth-footer .field-label {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .auth-footer select {
+      min-height: 40px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .auth-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .auth-header .muted {
+      margin: 0.5rem 0 0;
+    }
+
+    .auth-header h1 {
+      margin-top: 0.25rem;
+    }
+
+    .dev-accounts {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .dev-accounts.dev-accounts-only {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .dev-accounts h2 {
+      margin-bottom: 0.25rem;
+    }
+
+    .role-choice {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      width: 100%;
+      min-height: 64px;
+      padding: 0.75rem 0.75rem 0.75rem 0.875rem;
+      font: inherit;
+      text-align: left;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .role-choice:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .role-choice:disabled {
+      cursor: not-allowed;
+    }
+
+    .role-choice:disabled:not([aria-busy='true']) {
+      opacity: 0.55;
+    }
+
+    .role-avatar {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .role-avatar[data-role='employee'] {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .role-avatar[data-role='supervisor'] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .role-text {
+      display: grid;
+      flex: 1 1 auto;
+      gap: 0.125rem;
+      min-width: 0;
+    }
+
+    .role-name {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .role-meta {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.35;
+    }
+
+    .role-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .role-go {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 1.5rem;
+      color: var(--muted);
+    }
+
+    .spinner {
+      width: 1.125rem;
+      height: 1.125rem;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  `,
   template: `
     <main id="main" class="center-page">
       <div class="auth-card">
-        <img class="auth-logo" src="icons/flie-icon-192.png" alt="" width="72" height="72" />
-        <p class="eyebrow">{{ company.name() }}</p>
-        <h1>{{ i18n.t('signIn.title') }}</h1>
-        <p class="muted">{{ i18n.t('signIn.intro') }}</p>
+        <header class="auth-header">
+          <img class="auth-logo" src="icons/flie-icon-192.png" alt="" width="56" height="56" />
+          <p class="eyebrow">{{ company.name() }}</p>
+          <h1 id="sign-in-heading">
+            {{ i18n.t(demoOnly() ? 'signIn.demoTitle' : 'signIn.title') }}
+          </h1>
+          <p class="muted">{{ i18n.t(demoOnly() ? 'signIn.demoHint' : 'signIn.intro') }}</p>
+        </header>
 
         @if (notice(); as notice) {
           <p class="notice" [class.notice-error]="notice.error" role="alert">{{ notice.text }}</p>
@@ -55,28 +232,61 @@ const KNOWN_ERRORS = new Set([
         }
 
         @if (methods()?.development || methods()?.demo) {
-          <section class="dev-accounts" aria-labelledby="dev-heading">
-            <h2 id="dev-heading">
-              {{ i18n.t(methods()?.demo ? 'signIn.demoTitle' : 'signIn.devTitle') }}
-            </h2>
-            <p class="muted small">
-              {{ i18n.t(methods()?.demo ? 'signIn.demoHint' : 'signIn.devHint') }}
-            </p>
+          <section
+            class="dev-accounts"
+            [class.dev-accounts-only]="demoOnly()"
+            [attr.aria-labelledby]="demoOnly() ? 'sign-in-heading' : 'dev-heading'"
+          >
+            @if (!demoOnly()) {
+              <h2 id="dev-heading">
+                {{ i18n.t(methods()?.demo ? 'signIn.demoTitle' : 'signIn.devTitle') }}
+              </h2>
+              <p class="muted small">
+                {{ i18n.t(methods()?.demo ? 'signIn.demoHint' : 'signIn.devHint') }}
+              </p>
+            }
             <ul class="stack">
               @for (member of devMembers(); track member.id) {
                 <li>
                   <button
                     type="button"
-                    class="btn btn-choice btn-block"
+                    class="role-choice"
                     (click)="devSignIn(member)"
                     [disabled]="busy()"
-                  >
-                    <span class="choice-main">{{
-                      i18n.t('signIn.continueAs', { name: member.displayName })
-                    }}</span>
-                    <span class="badge" [attr.data-role]="member.role">{{
+                    [attr.aria-busy]="pendingId() === member.id"
+                    [attr.aria-label]="
+                      i18n.t('signIn.continueAs', { name: member.displayName }) +
+                      ', ' +
                       i18n.role(member.role)
+                    "
+                    [attr.aria-describedby]="'role-hint-' + member.id"
+                  >
+                    <span class="role-avatar" [attr.data-role]="member.role" aria-hidden="true">{{
+                      initials(member.displayName)
                     }}</span>
+                    <span class="role-text">
+                      <span class="role-name">{{ member.displayName }}</span>
+                      <span class="role-meta" [id]="'role-hint-' + member.id"
+                        ><strong>{{ i18n.role(member.role) }}</strong> ·
+                        {{ i18n.t(roleHint(member.role)) }}</span
+                      >
+                    </span>
+                    <span class="role-go" aria-hidden="true">
+                      @if (pendingId() === member.id) {
+                        <span class="spinner"></span>
+                      } @else {
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                          <path
+                            d="M9 6l6 6-6 6"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.25"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      }
+                    </span>
                   </button>
                 </li>
               }
@@ -84,7 +294,9 @@ const KNOWN_ERRORS = new Set([
           </section>
         }
 
-        <flie-language-picker />
+        <footer class="auth-footer">
+          <flie-language-picker />
+        </footer>
       </div>
     </main>
   `,
@@ -102,6 +314,12 @@ export class SignIn implements OnInit {
   protected readonly devMembers = signal<DevMember[]>([]);
   protected readonly busy = signal(false);
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
+  protected readonly pendingId = signal<string | null>(null);
+  /** A public demo without a real identity provider: the role choice is the whole page. */
+  protected readonly demoOnly = computed(() => {
+    const methods = this.methods();
+    return methods !== null && methods.demo && !methods.oidc;
+  });
 
   ngOnInit(): void {
     void this.initialise();
@@ -125,7 +343,11 @@ export class SignIn implements OnInit {
       const methods = await this.signInMethods.load();
       this.methods.set(methods);
       if (methods.development || methods.demo) {
-        this.devMembers.set((await this.api.get<{ members: DevMember[] }>('/dev/members')).members);
+        const { members } = await this.api.get<{ members: DevMember[] }>('/dev/members');
+        // Field roles first: most people trying Flie want to see the worker's day.
+        this.devMembers.set(
+          [...members].sort((a, b) => ROLES.indexOf(a.role) - ROLES.indexOf(b.role)),
+        );
       }
     } catch (error: unknown) {
       if (!this.session.offline()) this.showError(error);
@@ -143,7 +365,24 @@ export class SignIn implements OnInit {
     });
   }
 
+  protected initials(name: string): string {
+    const words = name
+      .replace(/\(.*?\)/gu, '')
+      .trim()
+      .split(/\s+/u)
+      .filter((word) => word !== '');
+    return words
+      .slice(0, 2)
+      .map((word) => word.charAt(0).toLocaleUpperCase())
+      .join('');
+  }
+
+  protected roleHint(role: Role): MessageKey {
+    return `signIn.roleHint.${role}`;
+  }
+
   protected async devSignIn(member: DevMember): Promise<void> {
+    this.pendingId.set(member.id);
     await this.run(async () => {
       await this.api.send('POST', '/dev/sign-in', { userId: member.id });
       await this.session.reload();
@@ -159,6 +398,7 @@ export class SignIn implements OnInit {
       this.showError(error);
     } finally {
       this.busy.set(false);
+      this.pendingId.set(null);
     }
   }
 
