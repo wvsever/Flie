@@ -861,6 +861,51 @@ The adapter tests (13 tests):
 
   These need a registered company's Chaman REST account with the Check In And Out @ Work authorisation, its certificate and key, a declaration of works and simulation test persons. None of these exists in the project, and BE3 stays open.
 
+**Results: restricted official identifiers (BE2), 30 November 2026** — [ADR 0019](adr/0019-official-identifiers.md), migration `0025`. Local only, with synthetic values. The national number used has birth month 13, which no Belgian numbering scheme uses. `npm run check` passed with exit code 0:
+
+- backend: 584 tests in 47 files;
+- Angular: 160 tests;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 33 tables;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 118.
+
+The checks:
+
+- **Sealing** (API tests):
+  - A national number typed with dots and a dash is stored as `v1.` ciphertext with its last four digits.
+  - The full number appears nowhere in `worker_official_ids` or `audit_events`, nor in the administrator's summary, which also omits the ciphertext.
+  - It is audited as `official-id.set` with empty metadata.
+- **Refusals:**
+  - A wrong check digit gets 422 `check-digits`, and no key gets 503 `official-id-key-missing`. An unknown worker gets 404.
+  - Supervisors and workers get 403 to read, set and remove, and nothing is stored.
+  - Removal works for administrators.
+- **Employer numbers and places:**
+  - An enterprise number with dots is stored as digits, and one with a wrong check is refused. A foreign VAT number is stored in capitals.
+  - A Belgian address is stored. Post code 0999 and latitude 91 are refused. Supervisors and workers get 403.
+- **The adapter's read:**
+  - It gives the full context only once the number, the employer number of the engagement in force and the place are all set.
+  - A sealed value copied to another worker, and a value read with another key, do not decrypt.
+  - A malformed key is refused.
+  - The mapping alone enables no provider.
+- **Privacy:**
+  - The person's export has an `officialIdentifiers` section showing `•••••••8901`, without the ciphertext.
+  - Erasure deletes the row.
+  - Ended-record retention deletes a former worker's number and an archived site's place with them, in one run.
+- **Angular:**
+  - The page shows only "Set, ending in 0172".
+  - A wrong number is refused before any request. A stored one is cleared from the field.
+  - Without a key it says so.
+  - The page's checks match the server's.
+- **Browser** (mobile and desktop):
+  - The administrator opens **Official identifiers** from **Official attendance**. A wrong number is refused, and a right one is saved and cleared from the field.
+  - The row shows the last four digits, and the full number is nowhere on the page. Axe passes.
+  - The test removes it afterwards.
+  - The accessibility gate includes the page in three languages and at 320 CSS pixels.
+- **Not shown:** key rotation, entry from the worker's own phone, and any check against the national register.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**
