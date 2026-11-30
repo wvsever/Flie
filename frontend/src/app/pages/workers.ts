@@ -20,7 +20,7 @@ import { localToday } from '../shared/today';
   imports: [EndDate, EraseWorker],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page">
+    <div class="page page-split page-split-form">
       <header class="page-header">
         <h1>{{ i18n.t('workers.title') }}</h1>
         <p class="muted">{{ i18n.t('workers.hint') }}</p>
@@ -33,172 +33,182 @@ import { localToday } from '../shared/today';
         <p class="notice" role="status">{{ notice }}</p>
       }
 
-      <section class="card" aria-labelledby="new-worker-heading">
-        <h2 id="new-worker-heading">{{ i18n.t('workers.newWorker') }}</h2>
-        <form class="form" (submit)="createWorker($event)">
-          <div class="field">
-            <label class="field-label" for="worker-name">{{ i18n.t('workers.name') }}</label>
-            <input
-              id="worker-name"
-              required
-              maxlength="120"
-              autocomplete="off"
-              [value]="name()"
-              (input)="name.set($any($event.target).value)"
-            />
-          </div>
-          <div class="form-row">
-            <div class="field grow">
-              <label class="field-label" for="worker-employer">{{
-                i18n.t('workers.employer')
-              }}</label>
-              <select id="worker-employer" (change)="employerId.set($any($event.target).value)">
-                @for (employer of activeEmployers(); track employer.id) {
-                  <option [value]="employer.id" [selected]="employer.id === employerId()">
-                    {{ employer.displayName }}
+      <div class="col col-side col-sticky">
+        <section class="card" aria-labelledby="new-worker-heading">
+          <h2 id="new-worker-heading">{{ i18n.t('workers.newWorker') }}</h2>
+          <form class="form" (submit)="createWorker($event)">
+            <div class="field">
+              <label class="field-label" for="worker-name">{{ i18n.t('workers.name') }}</label>
+              <input
+                id="worker-name"
+                required
+                maxlength="120"
+                autocomplete="off"
+                [value]="name()"
+                (input)="name.set($any($event.target).value)"
+              />
+            </div>
+            <div class="form-row">
+              <div class="field grow">
+                <label class="field-label" for="worker-employer">{{
+                  i18n.t('workers.employer')
+                }}</label>
+                <select id="worker-employer" (change)="employerId.set($any($event.target).value)">
+                  @for (employer of activeEmployers(); track employer.id) {
+                    <option [value]="employer.id" [selected]="employer.id === employerId()">
+                      {{ employer.displayName }}
+                    </option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="worker-start">{{
+                  i18n.t('workers.startsOn')
+                }}</label>
+                <input
+                  id="worker-start"
+                  type="date"
+                  required
+                  [value]="startsOn()"
+                  (input)="startsOn.set($any($event.target).value)"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="worker-login">{{ i18n.t('workers.login') }}</label>
+              <select id="worker-login" (change)="userId.set($any($event.target).value)">
+                <option value="" [selected]="userId() === ''">
+                  {{ i18n.t('workers.noLogin') }}
+                </option>
+                @for (member of unlinkedMembers(); track member.id) {
+                  <option [value]="member.id" [selected]="member.id === userId()">
+                    {{ member.displayName }}
                   </option>
                 }
               </select>
             </div>
-            <div class="field">
-              <label class="field-label" for="worker-start">{{ i18n.t('workers.startsOn') }}</label>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="busy() || name().trim() === '' || employerId() === ''"
+            >
+              {{ i18n.t('common.add') }}
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <div class="col col-main">
+        <section class="card" aria-labelledby="workers-heading">
+          <h2 id="workers-heading">{{ i18n.t('workers.list') }}</h2>
+          <ul class="rows">
+            @for (worker of workers(); track worker.id) {
+              <li class="row" [class.row-inactive]="!worker.active">
+                <div class="row-main">
+                  <span class="row-title">{{ worker.displayName }}</span>
+                  <span class="row-meta">
+                    {{ engagementText(worker) }} ·
+                    <span class="badge">{{
+                      worker.userId === null
+                        ? i18n.t('workers.noLogin')
+                        : i18n.t('workers.hasLogin')
+                    }}</span>
+                    @if (worker.erased) {
+                      ·
+                      <span class="badge" data-status="deactivated">{{
+                        i18n.t('workers.erased')
+                      }}</span>
+                    } @else if (!worker.active) {
+                      ·
+                      <span class="badge" data-status="deactivated">{{
+                        i18n.t('workers.inactive')
+                      }}</span>
+                    }
+                  </span>
+                </div>
+                @if (!worker.erased) {
+                  <div class="row-actions">
+                    <a
+                      class="btn btn-secondary"
+                      [href]="'/api/v1/privacy/export?workerId=' + worker.id"
+                      download
+                      [attr.aria-label]="
+                        i18n.t('workers.exportDataFor', { name: worker.displayName })
+                      "
+                    >
+                      {{ i18n.t('workers.exportData') }}
+                    </a>
+                    @if (openEngagement(worker); as engagement) {
+                      <flie-end-date
+                        [label]="i18n.t('workers.endEngagement') + ': ' + worker.displayName"
+                        [buttonText]="i18n.t('workers.endEngagement')"
+                        [min]="engagement.startsOn"
+                        [defaultDate]="today()"
+                        [disabled]="busy()"
+                        (endConfirmed)="endEngagement(engagement, $event)"
+                      />
+                    }
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      (click)="setActive(worker, !worker.active)"
+                    >
+                      {{
+                        worker.active ? i18n.t('workers.deactivate') : i18n.t('workers.reactivate')
+                      }}
+                    </button>
+                    @if (!worker.active) {
+                      <flie-erase-worker
+                        [workerId]="worker.id"
+                        [name]="worker.displayName"
+                        (erased)="afterErase($event)"
+                      />
+                    }
+                  </div>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="employers-heading">
+          <h2 id="employers-heading">{{ i18n.t('workers.employers') }}</h2>
+          <form class="form-row" (submit)="createEmployer($event)">
+            <div class="field grow">
+              <label class="field-label" for="employer-name">{{
+                i18n.t('workers.employerName')
+              }}</label>
               <input
-                id="worker-start"
-                type="date"
+                id="employer-name"
                 required
-                [value]="startsOn()"
-                (input)="startsOn.set($any($event.target).value)"
+                maxlength="120"
+                [value]="employerName()"
+                (input)="employerName.set($any($event.target).value)"
               />
             </div>
-          </div>
-          <div class="field">
-            <label class="field-label" for="worker-login">{{ i18n.t('workers.login') }}</label>
-            <select id="worker-login" (change)="userId.set($any($event.target).value)">
-              <option value="" [selected]="userId() === ''">{{ i18n.t('workers.noLogin') }}</option>
-              @for (member of unlinkedMembers(); track member.id) {
-                <option [value]="member.id" [selected]="member.id === userId()">
-                  {{ member.displayName }}
-                </option>
-              }
-            </select>
-          </div>
-          <button
-            type="submit"
-            class="btn btn-primary"
-            [disabled]="busy() || name().trim() === '' || employerId() === ''"
-          >
-            {{ i18n.t('common.add') }}
-          </button>
-        </form>
-      </section>
-
-      <section class="card" aria-labelledby="workers-heading">
-        <h2 id="workers-heading">{{ i18n.t('workers.list') }}</h2>
-        <ul class="rows">
-          @for (worker of workers(); track worker.id) {
-            <li class="row" [class.row-inactive]="!worker.active">
-              <div class="row-main">
-                <span class="row-title">{{ worker.displayName }}</span>
-                <span class="row-meta">
-                  {{ engagementText(worker) }} ·
-                  <span class="badge">{{
-                    worker.userId === null ? i18n.t('workers.noLogin') : i18n.t('workers.hasLogin')
-                  }}</span>
-                  @if (worker.erased) {
-                    ·
-                    <span class="badge" data-status="deactivated">{{
-                      i18n.t('workers.erased')
-                    }}</span>
-                  } @else if (!worker.active) {
-                    ·
-                    <span class="badge" data-status="deactivated">{{
-                      i18n.t('workers.inactive')
-                    }}</span>
-                  }
-                </span>
-              </div>
-              @if (!worker.erased) {
-                <div class="row-actions">
-                  <a
-                    class="btn btn-secondary"
-                    [href]="'/api/v1/privacy/export?workerId=' + worker.id"
-                    download
-                    [attr.aria-label]="
-                      i18n.t('workers.exportDataFor', { name: worker.displayName })
-                    "
-                  >
-                    {{ i18n.t('workers.exportData') }}
-                  </a>
-                  @if (openEngagement(worker); as engagement) {
-                    <flie-end-date
-                      [label]="i18n.t('workers.endEngagement') + ': ' + worker.displayName"
-                      [buttonText]="i18n.t('workers.endEngagement')"
-                      [min]="engagement.startsOn"
-                      [defaultDate]="today()"
-                      [disabled]="busy()"
-                      (endConfirmed)="endEngagement(engagement, $event)"
-                    />
-                  }
-                  <button
-                    type="button"
-                    class="btn btn-secondary"
-                    [disabled]="busy()"
-                    (click)="setActive(worker, !worker.active)"
-                  >
-                    {{
-                      worker.active ? i18n.t('workers.deactivate') : i18n.t('workers.reactivate')
-                    }}
-                  </button>
-                  @if (!worker.active) {
-                    <flie-erase-worker
-                      [workerId]="worker.id"
-                      [name]="worker.displayName"
-                      (erased)="afterErase($event)"
-                    />
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="busy() || employerName().trim() === ''"
+            >
+              {{ i18n.t('workers.newEmployer') }}
+            </button>
+          </form>
+          <ul class="rows">
+            @for (employer of employers(); track employer.id) {
+              <li class="row">
+                <div class="row-main">
+                  <span class="row-title">{{ employer.displayName }}</span>
+                  @if (employer.ownCompany) {
+                    <span class="row-meta">{{ i18n.t('workers.ownCompany') }}</span>
                   }
                 </div>
-              }
-            </li>
-          }
-        </ul>
-      </section>
-
-      <section class="card" aria-labelledby="employers-heading">
-        <h2 id="employers-heading">{{ i18n.t('workers.employers') }}</h2>
-        <form class="form-row" (submit)="createEmployer($event)">
-          <div class="field grow">
-            <label class="field-label" for="employer-name">{{
-              i18n.t('workers.employerName')
-            }}</label>
-            <input
-              id="employer-name"
-              required
-              maxlength="120"
-              [value]="employerName()"
-              (input)="employerName.set($any($event.target).value)"
-            />
-          </div>
-          <button
-            type="submit"
-            class="btn btn-primary"
-            [disabled]="busy() || employerName().trim() === ''"
-          >
-            {{ i18n.t('workers.newEmployer') }}
-          </button>
-        </form>
-        <ul class="rows">
-          @for (employer of employers(); track employer.id) {
-            <li class="row">
-              <div class="row-main">
-                <span class="row-title">{{ employer.displayName }}</span>
-                @if (employer.ownCompany) {
-                  <span class="row-meta">{{ i18n.t('workers.ownCompany') }}</span>
-                }
-              </div>
-            </li>
-          }
-        </ul>
-      </section>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
     </div>
   `,
 })

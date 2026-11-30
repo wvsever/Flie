@@ -18,7 +18,7 @@ import { Session } from '../session/session.service';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page">
+    <div class="page page-split page-split-form">
       <header class="page-header">
         <h1>{{ i18n.t('sites.title') }}</h1>
         @if (!admin()) {
@@ -31,154 +31,160 @@ import { Session } from '../session/session.service';
       }
 
       @if (admin()) {
-        <section class="card" aria-labelledby="new-site-heading">
-          <h2 id="new-site-heading">{{ i18n.t('sites.newSite') }}</h2>
-          <form class="form" (submit)="createSite($event)">
-            <div class="field">
-              <label class="field-label" for="site-label">{{ i18n.t('sites.siteName') }}</label>
-              <input
-                id="site-label"
-                required
-                maxlength="120"
-                [value]="siteLabel()"
-                (input)="siteLabel.set($any($event.target).value)"
-              />
-            </div>
-            <div class="field">
-              <label class="field-label" for="site-address">{{ i18n.t('sites.address') }}</label>
-              <input
-                id="site-address"
-                maxlength="300"
-                autocomplete="off"
-                [value]="siteAddress()"
-                (input)="siteAddress.set($any($event.target).value)"
-              />
-            </div>
-            <div class="field">
-              <label class="field-label" for="site-project">{{ i18n.t('sites.project') }}</label>
-              <select id="site-project" (change)="siteProject.set($any($event.target).value)">
-                <option value="" [selected]="siteProject() === ''">
-                  {{ i18n.t('sites.noProject') }}
-                </option>
-                @for (project of activeProjects(); track project.id) {
-                  <option [value]="project.id" [selected]="project.id === siteProject()">
-                    {{ project.label }}
+        <div class="col col-side col-sticky">
+          <section class="card" aria-labelledby="new-site-heading">
+            <h2 id="new-site-heading">{{ i18n.t('sites.newSite') }}</h2>
+            <form class="form" (submit)="createSite($event)">
+              <div class="field">
+                <label class="field-label" for="site-label">{{ i18n.t('sites.siteName') }}</label>
+                <input
+                  id="site-label"
+                  required
+                  maxlength="120"
+                  [value]="siteLabel()"
+                  (input)="siteLabel.set($any($event.target).value)"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label" for="site-address">{{ i18n.t('sites.address') }}</label>
+                <input
+                  id="site-address"
+                  maxlength="300"
+                  autocomplete="off"
+                  [value]="siteAddress()"
+                  (input)="siteAddress.set($any($event.target).value)"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label" for="site-project">{{ i18n.t('sites.project') }}</label>
+                <select id="site-project" (change)="siteProject.set($any($event.target).value)">
+                  <option value="" [selected]="siteProject() === ''">
+                    {{ i18n.t('sites.noProject') }}
                   </option>
-                }
-              </select>
-            </div>
-            <button
-              type="submit"
-              class="btn btn-primary"
-              [disabled]="busy() || siteLabel().trim() === ''"
-            >
-              {{ i18n.t('common.add') }}
-            </button>
-          </form>
-        </section>
+                  @for (project of activeProjects(); track project.id) {
+                    <option [value]="project.id" [selected]="project.id === siteProject()">
+                      {{ project.label }}
+                    </option>
+                  }
+                </select>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="busy() || siteLabel().trim() === ''"
+              >
+                {{ i18n.t('common.add') }}
+              </button>
+            </form>
+          </section>
+        </div>
       }
 
-      <section class="card" aria-labelledby="sites-heading">
-        <h2 id="sites-heading">{{ i18n.t('sites.sites') }}</h2>
-        @if (loaded() && worksites().length === 0 && !admin()) {
-          <p class="muted">{{ i18n.t('sites.noneSupervised') }}</p>
-        }
-        <ul class="rows">
-          @for (site of worksites(); track site.id) {
-            <li class="row" [class.row-inactive]="site.state === 'archived'">
-              <div class="row-main">
-                <a class="row-title" [routerLink]="['/sites', site.id]">{{ site.label }}</a>
-                <span class="row-meta">
-                  {{ site.address || '—' }}
-                  @if (projectLabel(site); as label) {
-                    · {{ label }}
-                  }
-                  @if (site.state === 'archived') {
-                    ·
-                    <span class="badge" data-status="archived">{{
-                      i18n.recordState('archived')
-                    }}</span>
-                  }
-                </span>
-              </div>
-              @if (admin()) {
-                <div class="row-actions">
-                  <button
-                    type="button"
-                    class="btn btn-secondary"
-                    [disabled]="busy()"
-                    (click)="setSiteState(site, site.state === 'active' ? 'archived' : 'active')"
-                  >
-                    {{
-                      site.state === 'active' ? i18n.t('common.archive') : i18n.t('common.restore')
-                    }}
-                  </button>
-                </div>
-              }
-            </li>
+      <div class="col col-main">
+        <section class="card" aria-labelledby="sites-heading">
+          <h2 id="sites-heading">{{ i18n.t('sites.sites') }}</h2>
+          @if (loaded() && worksites().length === 0 && !admin()) {
+            <p class="muted">{{ i18n.t('sites.noneSupervised') }}</p>
           }
-        </ul>
-        @if (admin()) {
-          <p class="muted small">{{ i18n.t('sites.archived') }}</p>
-        }
-      </section>
-
-      @if (admin()) {
-        <section class="card" aria-labelledby="projects-heading">
-          <h2 id="projects-heading">{{ i18n.t('sites.projects') }}</h2>
-          <form class="form-row" (submit)="createProject($event)">
-            <div class="field grow">
-              <label class="field-label" for="project-label">{{
-                i18n.t('sites.projectName')
-              }}</label>
-              <input
-                id="project-label"
-                required
-                maxlength="120"
-                [value]="projectLabelInput()"
-                (input)="projectLabelInput.set($any($event.target).value)"
-              />
-            </div>
-            <button
-              type="submit"
-              class="btn btn-primary"
-              [disabled]="busy() || projectLabelInput().trim() === ''"
-            >
-              {{ i18n.t('sites.newProject') }}
-            </button>
-          </form>
           <ul class="rows">
-            @for (project of projects(); track project.id) {
-              <li class="row" [class.row-inactive]="project.state === 'archived'">
+            @for (site of worksites(); track site.id) {
+              <li class="row" [class.row-inactive]="site.state === 'archived'">
                 <div class="row-main">
-                  <span class="row-title">{{ project.label }}</span>
-                  <span class="row-meta"
-                    ><span class="badge" [attr.data-status]="project.state">{{
-                      i18n.recordState(project.state)
-                    }}</span></span
-                  >
+                  <a class="row-title" [routerLink]="['/sites', site.id]">{{ site.label }}</a>
+                  <span class="row-meta">
+                    {{ site.address || '—' }}
+                    @if (projectLabel(site); as label) {
+                      · {{ label }}
+                    }
+                    @if (site.state === 'archived') {
+                      ·
+                      <span class="badge" data-status="archived">{{
+                        i18n.recordState('archived')
+                      }}</span>
+                    }
+                  </span>
                 </div>
-                <div class="row-actions">
-                  <button
-                    type="button"
-                    class="btn btn-secondary"
-                    [disabled]="busy()"
-                    (click)="
-                      setProjectState(project, project.state === 'active' ? 'archived' : 'active')
-                    "
-                  >
-                    {{
-                      project.state === 'active'
-                        ? i18n.t('common.archive')
-                        : i18n.t('common.restore')
-                    }}
-                  </button>
-                </div>
+                @if (admin()) {
+                  <div class="row-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      (click)="setSiteState(site, site.state === 'active' ? 'archived' : 'active')"
+                    >
+                      {{
+                        site.state === 'active'
+                          ? i18n.t('common.archive')
+                          : i18n.t('common.restore')
+                      }}
+                    </button>
+                  </div>
+                }
               </li>
             }
           </ul>
+          @if (admin()) {
+            <p class="muted small">{{ i18n.t('sites.archived') }}</p>
+          }
         </section>
-      }
+
+        @if (admin()) {
+          <section class="card" aria-labelledby="projects-heading">
+            <h2 id="projects-heading">{{ i18n.t('sites.projects') }}</h2>
+            <form class="form-row" (submit)="createProject($event)">
+              <div class="field grow">
+                <label class="field-label" for="project-label">{{
+                  i18n.t('sites.projectName')
+                }}</label>
+                <input
+                  id="project-label"
+                  required
+                  maxlength="120"
+                  [value]="projectLabelInput()"
+                  (input)="projectLabelInput.set($any($event.target).value)"
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="busy() || projectLabelInput().trim() === ''"
+              >
+                {{ i18n.t('sites.newProject') }}
+              </button>
+            </form>
+            <ul class="rows">
+              @for (project of projects(); track project.id) {
+                <li class="row" [class.row-inactive]="project.state === 'archived'">
+                  <div class="row-main">
+                    <span class="row-title">{{ project.label }}</span>
+                    <span class="row-meta"
+                      ><span class="badge" [attr.data-status]="project.state">{{
+                        i18n.recordState(project.state)
+                      }}</span></span
+                    >
+                  </div>
+                  <div class="row-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      (click)="
+                        setProjectState(project, project.state === 'active' ? 'archived' : 'active')
+                      "
+                    >
+                      {{
+                        project.state === 'active'
+                          ? i18n.t('common.archive')
+                          : i18n.t('common.restore')
+                      }}
+                    </button>
+                  </div>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
     </div>
   `,
 })

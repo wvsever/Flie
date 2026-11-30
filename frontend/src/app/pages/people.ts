@@ -16,7 +16,7 @@ import { Session } from '../session/session.service';
   selector: 'flie-people',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page">
+    <div class="page page-split page-split-form">
       <header class="page-header">
         <h1>{{ i18n.t('people.title') }}</h1>
       </header>
@@ -25,168 +25,176 @@ import { Session } from '../session/session.service';
         <p class="notice notice-error" role="alert">{{ error }}</p>
       }
 
-      <section class="card" aria-labelledby="invite-heading">
-        <h2 id="invite-heading">{{ i18n.t('people.invite') }}</h2>
-        <form class="form-row" (submit)="invite($event)">
-          <div class="field grow">
-            <label class="field-label" for="invite-name">{{ i18n.t('people.inviteName') }}</label>
-            <input
-              id="invite-name"
-              name="displayName"
-              autocomplete="off"
-              maxlength="120"
-              required
-              [value]="inviteName()"
-              (input)="inviteName.set($any($event.target).value)"
-            />
-          </div>
-          <div class="field">
-            <label class="field-label" for="invite-role">{{ i18n.t('people.inviteRole') }}</label>
-            <select
-              id="invite-role"
-              name="role"
-              (change)="inviteRole.set($any($event.target).value)"
-            >
-              @for (role of roles; track role) {
-                <option [value]="role" [selected]="role === inviteRole()">
-                  {{ i18n.role(role) }}
-                </option>
-              }
-            </select>
-          </div>
-          <button
-            type="submit"
-            class="btn btn-primary"
-            [disabled]="busy() || inviteName().trim() === ''"
-          >
-            {{ i18n.t('people.inviteCreate') }}
-          </button>
-        </form>
-        @if (createdLink(); as created) {
-          <div class="link-box" role="status">
-            <p>{{ i18n.t('people.inviteReady', { name: created.name }) }}</p>
-            <div class="form-row">
+      <div class="col col-side col-sticky">
+        <section class="card" aria-labelledby="invite-heading">
+          <h2 id="invite-heading">{{ i18n.t('people.invite') }}</h2>
+          <form class="form-row" (submit)="invite($event)">
+            <div class="field grow">
+              <label class="field-label" for="invite-name">{{ i18n.t('people.inviteName') }}</label>
               <input
-                class="grow mono"
-                readonly
-                [value]="created.url"
-                aria-label="Invitation link"
-                (focus)="$any($event.target).select()"
+                id="invite-name"
+                name="displayName"
+                autocomplete="off"
+                maxlength="120"
+                required
+                [value]="inviteName()"
+                (input)="inviteName.set($any($event.target).value)"
               />
-              <button type="button" class="btn btn-secondary" (click)="copy(created.url)">
-                {{ copied() ? i18n.t('common.copied') : i18n.t('common.copy') }}
-              </button>
             </div>
-          </div>
-        }
-      </section>
-
-      <section class="card" aria-labelledby="members-heading">
-        <h2 id="members-heading">
-          {{ i18n.t('people.members') }}
-          <span class="muted count">{{
-            i18n.t('people.memberCount', { count: members().length })
-          }}</span>
-        </h2>
-        <ul class="rows">
-          @for (member of members(); track member.id) {
-            <li class="row" [class.row-inactive]="member.status === 'deactivated'">
-              <div class="row-main">
-                <span class="row-title">
-                  {{ member.displayName }}
-                  @if (member.id === me()) {
-                    <span class="muted">({{ i18n.t('people.you') }})</span>
-                  }
-                </span>
-                <span class="row-meta">
-                  <span class="badge" [attr.data-status]="member.status">{{
-                    i18n.memberStatus(member.status)
-                  }}</span>
-                </span>
-              </div>
-              <div class="row-actions">
-                @if (member.id === me()) {
-                  <span class="badge">{{ i18n.role(member.role) }}</span>
-                } @else {
-                  <select
-                    [attr.aria-label]="i18n.t('people.roleFor', { name: member.displayName })"
-                    [disabled]="busy() || member.status === 'deactivated'"
-                    (change)="changeRole(member, $any($event.target).value)"
-                  >
-                    @for (role of roles; track role) {
-                      <option [value]="role" [selected]="role === member.role">
-                        {{ i18n.role(role) }}
-                      </option>
-                    }
-                  </select>
-                  @if (member.status === 'active') {
-                    <button
-                      type="button"
-                      class="btn btn-danger"
-                      [disabled]="busy()"
-                      (click)="deactivate(member)"
-                    >
-                      {{ i18n.t('people.deactivate') }}
-                    </button>
-                  } @else {
-                    <button
-                      type="button"
-                      class="btn btn-secondary"
-                      [disabled]="busy()"
-                      (click)="reactivate(member)"
-                    >
-                      {{ i18n.t('people.reactivate') }}
-                    </button>
-                  }
+            <div class="field">
+              <label class="field-label" for="invite-role">{{ i18n.t('people.inviteRole') }}</label>
+              <select
+                id="invite-role"
+                name="role"
+                (change)="inviteRole.set($any($event.target).value)"
+              >
+                @for (role of roles; track role) {
+                  <option [value]="role" [selected]="role === inviteRole()">
+                    {{ i18n.role(role) }}
+                  </option>
                 }
+              </select>
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="busy() || inviteName().trim() === ''"
+            >
+              {{ i18n.t('people.inviteCreate') }}
+            </button>
+          </form>
+          @if (createdLink(); as created) {
+            <div class="link-box" role="status">
+              <p>{{ i18n.t('people.inviteReady', { name: created.name }) }}</p>
+              <div class="form-row">
+                <input
+                  class="grow mono"
+                  readonly
+                  [value]="created.url"
+                  aria-label="Invitation link"
+                  (focus)="$any($event.target).select()"
+                />
+                <button type="button" class="btn btn-secondary" (click)="copy(created.url)">
+                  {{ copied() ? i18n.t('common.copied') : i18n.t('common.copy') }}
+                </button>
               </div>
-            </li>
+            </div>
           }
-        </ul>
-      </section>
+        </section>
+      </div>
 
-      <section class="card" aria-labelledby="invitations-heading">
-        <h2 id="invitations-heading">{{ i18n.t('people.invitations') }}</h2>
-        @if (invitations().length === 0) {
-          <p class="muted">{{ i18n.t('people.noInvitations') }}</p>
-        } @else {
+      <div class="col col-main">
+        <section class="card" aria-labelledby="members-heading">
+          <h2 id="members-heading">
+            {{ i18n.t('people.members') }}
+            <span class="muted count">{{
+              i18n.t('people.memberCount', { count: members().length })
+            }}</span>
+          </h2>
           <ul class="rows">
-            @for (invitation of invitations(); track invitation.id) {
-              <li class="row">
+            @for (member of members(); track member.id) {
+              <li class="row" [class.row-inactive]="member.status === 'deactivated'">
                 <div class="row-main">
-                  <span class="row-title">{{ invitation.displayName }}</span>
-                  <span class="row-meta">
-                    {{ i18n.role(invitation.role) }} ·
-                    <span class="badge" [attr.data-status]="invitation.status">{{
-                      i18n.invitationStatus(invitation.status)
-                    }}</span>
-                    @if (invitation.status === 'pending') {
-                      ·
-                      {{
-                        i18n.t('people.expires', {
-                          date: i18n.formatDate(invitation.expiresAt, company.timeZone(), 'short'),
-                        })
-                      }}
+                  <span class="row-title">
+                    {{ member.displayName }}
+                    @if (member.id === me()) {
+                      <span class="muted">({{ i18n.t('people.you') }})</span>
                     }
                   </span>
+                  <span class="row-meta">
+                    <span class="badge" [attr.data-status]="member.status">{{
+                      i18n.memberStatus(member.status)
+                    }}</span>
+                  </span>
                 </div>
-                @if (invitation.status === 'pending') {
-                  <div class="row-actions">
-                    <button
-                      type="button"
-                      class="btn btn-secondary"
-                      [disabled]="busy()"
-                      (click)="revoke(invitation)"
+                <div class="row-actions">
+                  @if (member.id === me()) {
+                    <span class="badge">{{ i18n.role(member.role) }}</span>
+                  } @else {
+                    <select
+                      [attr.aria-label]="i18n.t('people.roleFor', { name: member.displayName })"
+                      [disabled]="busy() || member.status === 'deactivated'"
+                      (change)="changeRole(member, $any($event.target).value)"
                     >
-                      {{ i18n.t('people.revoke') }}
-                    </button>
-                  </div>
-                }
+                      @for (role of roles; track role) {
+                        <option [value]="role" [selected]="role === member.role">
+                          {{ i18n.role(role) }}
+                        </option>
+                      }
+                    </select>
+                    @if (member.status === 'active') {
+                      <button
+                        type="button"
+                        class="btn btn-danger"
+                        [disabled]="busy()"
+                        (click)="deactivate(member)"
+                      >
+                        {{ i18n.t('people.deactivate') }}
+                      </button>
+                    } @else {
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        [disabled]="busy()"
+                        (click)="reactivate(member)"
+                      >
+                        {{ i18n.t('people.reactivate') }}
+                      </button>
+                    }
+                  }
+                </div>
               </li>
             }
           </ul>
-        }
-      </section>
+        </section>
+
+        <section class="card" aria-labelledby="invitations-heading">
+          <h2 id="invitations-heading">{{ i18n.t('people.invitations') }}</h2>
+          @if (invitations().length === 0) {
+            <p class="muted">{{ i18n.t('people.noInvitations') }}</p>
+          } @else {
+            <ul class="rows">
+              @for (invitation of invitations(); track invitation.id) {
+                <li class="row">
+                  <div class="row-main">
+                    <span class="row-title">{{ invitation.displayName }}</span>
+                    <span class="row-meta">
+                      {{ i18n.role(invitation.role) }} ·
+                      <span class="badge" [attr.data-status]="invitation.status">{{
+                        i18n.invitationStatus(invitation.status)
+                      }}</span>
+                      @if (invitation.status === 'pending') {
+                        ·
+                        {{
+                          i18n.t('people.expires', {
+                            date: i18n.formatDate(
+                              invitation.expiresAt,
+                              company.timeZone(),
+                              'short'
+                            ),
+                          })
+                        }}
+                      }
+                    </span>
+                  </div>
+                  @if (invitation.status === 'pending') {
+                    <div class="row-actions">
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        [disabled]="busy()"
+                        (click)="revoke(invitation)"
+                      >
+                        {{ i18n.t('people.revoke') }}
+                      </button>
+                    </div>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      </div>
     </div>
   `,
 })
