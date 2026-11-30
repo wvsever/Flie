@@ -261,7 +261,18 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
   - The test now blocks the phone's own sends, posts the phone's exact stored request itself, and checks that the resend is a replay that records nothing new.
   - It passed 30 of 30 runs (5 repetitions of the offline file on both projects).
 
-**Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**CI for F2 retention** — Run 30 at `394b83bb25c9c0edb6ac17d3b8c8517b25d8b854` (https://github.com/wvsever/Flie/actions/runs/46330599731): **success**, the first run with the rewritten lost-answer test.
+
+**Results: T3 approval history, 30 November 2026** — Commit `61f33431870215483ab537efc0f46c60bd601d48`. `npm run check`: pass, with 372 backend tests (2 of them for the history), 90 Angular tests, the cost workload, 68 Playwright tests and 14 of 14 smoke checks.
+
+- **Approvals:** Robin's week was approved, reopened, changed, approved, reopened and approved again. The history lists three approvals of 16.5, 20.5 and 20.5 hours, each with its reopen reason and the names of who approved and reopened it.
+- **Immutability:** the first approval's stored snapshot was byte-for-byte unchanged at the end.
+- **Replays:** a repeated approval was refused with 409 and added no row.
+- **Export:** the default export gave the latest figures (1230 minutes). Naming the first approval gave its figures (990 minutes), and an approval named for another week gave 404.
+- **Scope:** the supervisor of Robin's site sees the history; a worker with no time at their site is 404, a worker gets 403 and anonymous callers 401.
+- **Browser:** after reopening, the administrator sees the approval history with the reason and downloads the earlier approval's CSV. Axe found no violations.
+
+**Not yet evidenced** — A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
 
