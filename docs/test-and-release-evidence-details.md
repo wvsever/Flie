@@ -598,6 +598,32 @@ The initial bundle is 298.50 kB.
   - `openssl x509` parsed the certificate as v3, SHA256withRSA, 2048-bit, key usage critical, not a CA.
 - **Not shown:** acceptance by RSZ, the STS response parsing, outbound TLS to the HARICA-certified hosts from a Worker, and edge CPU. These belong to BE3.
 
+**Results: official CIaO link per worksite (BE2, first slice), 30 November 2026** — Decision [D-bc8847cb-6945-48fe-90cf-5231e77fe3f3](decisions-details.md#d-bc8847cb-6945-48fe-90cf-5231e77fe3f3), migration `0019`. Local only, with synthetic links; no link was opened and nothing was sent to RSZ. At commit `ecfdf51`, `npm run check` passed (exit 0):
+
+- backend: 482 tests in 37 files;
+- Angular: 129 tests in 26 files;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 17/17;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 104.
+
+The checks:
+
+- **API** (4 tests):
+  - The link is unset by default, and an administrator stores and clears it.
+  - These links are refused with 422 and the reason: `http://`, `javascript:`, text that is not a link, a user name, a port, a look-alike host, another host, the socialsecurity.be portal host, more than 500 characters, and a number. Nothing is stored.
+  - Supervisors and workers get 403.
+  - The worker's day carries the link only for their own planned site. Company site labels never carry it, and an unassigned site stays out of reach.
+- **Angular** (7 new tests):
+  - Today shows **Register official attendance** for a planned site with a link, with `target="_blank"` and `rel="noopener noreferrer"`. Opening it sends nothing.
+  - It shows nothing for a site without a link, or before a site is chosen.
+  - It stays while working at the site, and the offline wording replaces the note when the browser goes offline.
+  - The administrator's card saves with the version it read, explains a host refusal in words and removes a link.
+- **Browser:** an administrator gets the refusal, then saves a link. The worker chooses Harbour Lane and sees the action with the link next to **Start work**. Axe passes on both pages, on mobile and desktop. The test removes the link afterwards.
+- **Not shown:** a real link from a declaration of works, whose format RSZ does not publish; only its host is checked.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**
