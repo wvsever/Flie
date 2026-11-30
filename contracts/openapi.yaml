@@ -116,7 +116,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [oidc, providers, development]
+                required: [oidc, providers, development, demo]
                 properties:
                   oidc: { type: boolean, description: True when at least one provider is offered. }
                   providers:
@@ -131,6 +131,11 @@ paths:
                           type: [string, 'null']
                           description: Shown on the sign-in button. Null for a single unnamed provider.
                   development: { type: boolean, description: Local development only. }
+                  demo:
+                    type: boolean
+                    description: >-
+                      Public demo installation (ADR 0015): DEMO_MODE is public-demo and no provider
+                      is configured. The synthetic members can then sign in with /dev/sign-in.
   /auth/login:
     post:
       operationId: beginSignIn
@@ -171,7 +176,9 @@ paths:
   /dev/members:
     get:
       operationId: listDevelopmentMembers
-      summary: Local development only (flag and loopback host). 404 everywhere else.
+      summary: >-
+        Local development (flag and loopback host) or a public demo installation (ADR 0015).
+        404 everywhere else.
       security: []
       responses:
         '200': { description: Active demo members. }
@@ -179,7 +186,9 @@ paths:
   /dev/sign-in:
     post:
       operationId: developmentSignIn
-      summary: Local development only (flag and loopback host). 404 everywhere else.
+      summary: >-
+        Local development (flag and loopback host) or a public demo installation (ADR 0015).
+        404 everywhere else.
       security: []
       requestBody:
         required: true
@@ -275,6 +284,7 @@ paths:
                     items: { $ref: '#/components/schemas/Invitation' }
     post:
       operationId: createInvitation
+      description: A public demo installation (ADR 0015) answers 403 demo-disabled.
       requestBody:
         required: true
         content:
@@ -1111,7 +1121,8 @@ paths:
         The body is the image, at most 2 MiB; its bytes must be WebP, JPEG or PNG and match the Content-Type header (422
         otherwise; 413 when the declared length is too large). Repeating the same upload returns 200 with replayed true;
         the same id with other bytes is 409 mutation-reused. Other 409 reasons are not-in-progress, too-many-photos,
-        storage-budget and worker-inactive.
+        storage-budget and worker-inactive. A public demo installation (ADR 0015) answers 403 demo-disabled before reading
+        the body.
       requestBody:
         required: true
         content:

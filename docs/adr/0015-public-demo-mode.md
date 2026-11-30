@@ -1,0 +1,25 @@
+# ADR 0015 — Public demo mode
+
+Status: accepted by the project owner and implemented on 30 November 2026. Register entry: [D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3](../decisions-details.md#d-5194dbd6-40ba-46de-9c65-3f7f357e9aa3). Amends the local-development sign-in in [ADR 0004](0004-provider-neutral-sign-in.md); its residual risk is [K-b9cef924-482f-4c0c-9726-51a1c4f445c2](../risks-details.md#k-b9cef924-482f-4c0c-9726-51a1c4f445c2).
+
+## Context
+
+Reviewers and companies deciding whether to adopt Flie want to try each role, as administrator, supervisor and worker, without registering a client with an identity provider or receiving an invitation. The local development sign-in does this, but only on a loopback host, and ADR 0004 forbids enabling it in a deployment. Relaxing that flag would also open every real installation that copied it by mistake.
+
+## Decision
+
+- **A separate flag with one exact value.** A demonstration installation sets `DEMO_MODE` to `public-demo`. Any other value, including `enabled` or `true`, leaves it off. `DEV_SIGN_IN` keeps its loopback-only rule and is never set on a demo.
+- **Never alongside a provider.** Demo mode is on only while no sign-in provider is configured. An installation that sets `OIDC_ISSUER` or `OIDC_PROVIDERS` keeps provider sign-in and offers no one-click sign-in, even with the flag set, so a real installation that copied the flag stays closed.
+- **One-click sign-in as the synthetic members.** The sign-in page offers **Try Flie** with each active member of the synthetic seed. It reuses the development routes (`/dev/members`, `/dev/sign-in`) and the normal server session, so every authorisation rule applies as it does for a real member. A deactivated member is still refused, and mutations still require a same-origin request.
+- **A permanent banner.** Every screen, including the sign-in page, says that this is a public demo with invented data that anyone can see and change, that it is reset every night, and that no real information belongs there.
+- **Features that would expose the operator are off.** Photo uploads are refused before the body is read, so nobody can store pictures in the operator's account, and invitations are refused because a demo needs no new members. Both answer 403 with the reason `demo-disabled`, which the app explains.
+- **A nightly reset.** In demo mode, the daily cron run replaces photo and retention maintenance with a reset: one D1 batch empties every application table, discovered from the schema so a later migration's tables are included, and reloads `database/seed/demo.sql`. It then deletes every stored object. The migration history is kept. Signed-in sessions end with the reset.
+- **Synthetic data only.** The seed is the existing invented demo company. An operator never loads real records into a demo.
+
+## Consequences
+
+Anyone who finds a demo's address can act as its administrator until the next reset: rename the company, change roles, edit records or export the synthetic data. That is the purpose of the demo, and the reset limits how long any change lasts. Visible text such as the company name can be defaced until then. Rate limiting is not yet implemented, so a demo shares the Workers and D1 free allowances with anyone who uses it heavily; the operator should run it in an account with nothing else on its free plan and can delete the Worker at any time.
+
+Search engines are asked not to index any Flie installation (`X-Robots-Tag: noindex, nofollow` on static assets), because a sign-in page of a private business application has no reason to be indexed either.
+
+The demo is a separate installation with its own D1 database and R2 bucket. It is never a step towards a company's production installation, and its data is never promoted.

@@ -17,4 +17,9 @@ export interface Env {
   readonly OIDC_CLIENT_SECRETS?: string;
   /** "enabled" only in local development configuration; also requires a loopback host. */
   readonly DEV_SIGN_IN?: string;
+  /**
+   * "public-demo" only on a demonstration installation with synthetic data (ADR 0015).
+   * Ignored while a sign-in provider is configured.
+   */
+  readonly DEMO_MODE?: string;
 }

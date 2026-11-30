@@ -25,9 +25,12 @@ describe('Invite', () => {
     });
     preview.flush({ displayName: 'Casey New', role: 'employee', status: 'pending' });
     await settle(fixture);
-    http
-      .expectOne('/api/v1/auth/methods')
-      .flush({ oidc: true, providers: [{ id: 'default', name: null }], development: false });
+    http.expectOne('/api/v1/auth/methods').flush({
+      oidc: true,
+      providers: [{ id: 'default', name: null }],
+      development: false,
+      demo: false,
+    });
     await settle(fixture);
     const page = fixture.nativeElement as HTMLElement;
     expect(page.textContent).toContain('Casey New');
@@ -54,6 +57,7 @@ describe('Invite', () => {
         { id: 'second', name: 'Second ID' },
       ],
       development: false,
+      demo: false,
     });
     await settle(fixture);
     const buttons = [

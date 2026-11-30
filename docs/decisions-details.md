@@ -321,3 +321,17 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — All new work. The Belgian adapters keep only signing, sending and the receipt on the server. Existing endpoints stay as they are until changed for another reason.
 
 **Owning detail** — [Architecture](../ARCHITECTURE.md#where-code-runs)
+
+## D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3
+
+**Public demo mode with one-click roles**
+
+**Status** — Accepted by the project owner, 30 November 2026
+
+**Decision and reason** — A demonstration installation can set `DEMO_MODE=public-demo` so reviewers sign in with one click as the synthetic administrator, supervisor or worker, without an identity provider. Reviewers need to try every role, and registering a provider client or sending invitations for a demo is a barrier. The mode is off whenever a sign-in provider is configured, shows a banner on every screen, turns off photo uploads and invitations, and resets the data to the synthetic seed every night.
+
+**Alternatives considered** — Enabling `DEV_SIGN_IN` on a public host, declined because a real installation that copied the flag would open to anyone; a shared demo provider account, declined because the project runs no service and a shared password leaks; screenshots only, declined because reviewers could not try offline time recording or approvals.
+
+**Affected tickets** — None in the roadmap; demo installations are outside the pilot gates. REL1 rate limiting will also apply to demos.
+
+**Owning detail** — [ADR 0015](adr/0015-public-demo-mode.md)

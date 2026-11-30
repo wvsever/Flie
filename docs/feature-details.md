@@ -407,3 +407,15 @@ An administrator stores the official Check In and Out at Work link of a worksite
 **Delivery tickets** [BE2](implementation-plan.md#ticket-be2). [Specification](belgium.md#what-flie-does).
 
 **Acceptance scenario** — Store a synthetic link on one site. A worker assigned there sees the action and it opens that address in a new context. A site without a link shows no action. A link on another host is refused. Starting work in Flie makes no request to the government host. Offline, the action explains that official registration needs a connection.
+
+## FEAT-238190e2-bd20-405a-9620-92b9d6d8e970
+
+**Public demo installation**
+
+**Status** — Implemented and tested locally on 30 November 2026; see [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b).
+
+An operator deploys a separate installation with `DEMO_MODE=public-demo`, synthetic data and no identity provider. Anyone who opens it chooses **Try Flie** as the demo administrator, supervisor or worker and uses the app with that role's normal permissions. A banner on every screen says the data is invented, shared and reset every night. Photo uploads and invitations are off. See [ADR 0015](adr/0015-public-demo-mode.md) and [D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3](decisions-details.md#d-5194dbd6-40ba-46de-9c65-3f7f357e9aa3).
+
+**Delivery tickets** None in the roadmap. [Deployment](deployment.md#public-demo-installation).
+
+**Acceptance scenario** — On a demo host, sign in as the worker with one click and start work; sign out and sign in as the administrator and see the worker's time. Inviting someone or uploading a photo is refused with an explanation. A configured sign-in provider turns the one-click roles off. After the nightly run the company name and records are back to the seed and every session has ended.

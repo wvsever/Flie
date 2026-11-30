@@ -621,3 +621,14 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Not yet evidenced** — Edge CPU time and its distribution per route, latency and cold starts, remote D1 row counting and the per-invocation query limit on a real account, the burst and backlog against staging, and photo storage and R2 operations in staging. The staged procedure is in [cost workload](deployment.md#cost-workload).
 
+## EV-74de2b71-e0ab-4230-8881-bd8419bac84b
+
+**Public demo installation**
+
+**Gate** — None; a demo is outside the pilot gates ([ADR 0015](adr/0015-public-demo-mode.md)).
+
+**Required evidence** — API tests for the flag values, the provider override, the refused features and the nightly reset; screen tests for the banner and the demo sign-in; the full check; a deployed demo answering health and a JSON 404.
+
+**Results, 30 November 2026** — `backend/test/worker/demo-api.test.ts` covers demo sign-in on a non-loopback host, a worker kept to their own records, a refused deactivated member, four wrong flag values, a configured provider turning the mode off, a cross-site sign-in, refused invitations and photo uploads, invitations still working outside demo mode, and the reset restoring the seed, deleting every object and ending sessions while a non-demo installation is never reset. The app's specs cover the banner and the **Try Flie** section. `npm run check` passed locally: backend 474 tests, frontend 110, workloads 2, smoke 14/14, backup rehearsal 17/17, bootstrap rehearsal 10/10 and 100 browser tests. No deployment has been verified yet.
+
+**Owner** — Operator

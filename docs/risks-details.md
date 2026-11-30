@@ -137,3 +137,13 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Mitigation and verification** — The route requires both the flag and a `localhost`, `127.0.0.1` or `[::1]` host, and answers 404 otherwise. Tests cover a missing flag and a non-loopback host. The deployment template does not define the flag. Before REL1, add a deployment check that fails when the flag is present outside local development.
 
 **Owner / gate** — Identity maintainer · REL1
+
+## K-b9cef924-482f-4c0c-9726-51a1c4f445c2
+
+**Abuse of a public demo installation**
+
+**Failure and consequence** — Anyone who reaches a demo signs in as its administrator. They can deface visible text until the nightly reset, use up the account's free Workers and D1 allowances with heavy traffic, or try to store content in the operator's account. A real installation that sets the flag by mistake would open to anyone.
+
+**Mitigation and verification** — Demo mode needs the exact value `public-demo` and is ignored while a sign-in provider is configured; photo uploads and invitations are refused before any data is stored; every screen carries a banner; the nightly cron reset reloads the synthetic seed and deletes every object. API tests cover the flag values, the provider override, both refusals, a deactivated member and the reset. Remaining gap: no rate limiting until REL1. Operators run a demo in an account with nothing else on its free plan and delete the Worker when it is no longer needed.
+
+**Owner / gate** — Identity maintainer · REL1 rate limiting

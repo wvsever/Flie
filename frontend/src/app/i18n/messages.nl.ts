@@ -31,6 +31,10 @@ export const nl: CoreMessages = {
   'error.conflict':
     'Iemand anders heeft dit intussen gewijzigd. De nieuwste versie wordt getoond; probeer opnieuw.',
   'error.forbidden': 'Je hebt geen toestemming om dit te doen.',
+  'error.demo-disabled': 'Dit is uitgeschakeld in de publieke demo.',
+  'demo.label': 'Publieke demo',
+  'demo.banner':
+    'Publieke demo met verzonnen gegevens. Iedereen kan ze zien en wijzigen, en ze worden elke nacht teruggezet. Voer geen echte gegevens in.',
   'error.generic': 'Er ging iets mis. Probeer opnieuw.',
   'signIn.title': 'Aanmelden',
   'signIn.intro': 'Meld je aan om je werk te registreren en je dag te bekijken.',
@@ -41,6 +45,9 @@ export const nl: CoreMessages = {
   'signIn.devTitle': 'Lokale demo-accounts',
   'signIn.devHint': 'Alleen op deze computer. Kies een fictief account om Flie te verkennen.',
   'signIn.continueAs': 'Verdergaan als {name}',
+  'signIn.demoTitle': 'Probeer Flie',
+  'signIn.demoHint':
+    'Kies een rol om het verzonnen demobedrijf te verkennen. Je hebt geen account nodig.',
   'signIn.error.forbidden':
     'Dit account heeft geen toegang tot {company}. Vraag je beheerder om een uitnodiging.',
   'signIn.error.sign-in-expired': 'Het aanmelden duurde te lang. Begin opnieuw.',

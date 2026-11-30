@@ -64,6 +64,7 @@ export class ApiError extends Error {
       'overlapping-shift',
       'worker-absent',
       'storage-budget',
+      'demo-disabled',
     ];
     if (this.reason !== null && known.includes(this.reason))
       return `error.${this.reason}` as MessageKey;

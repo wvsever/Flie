@@ -40,6 +40,22 @@
       ],
       "r2_buckets": [{ "binding": "FILES", "bucket_name": "<staging-private-bucket>" }],
     },
+    // A public demonstration with synthetic data only (ADR 0015): one-click roles, no identity
+    // provider, nightly reset. Never add OIDC variables or real records here.
+    "demo": {
+      "name": "flie-demo",
+      "workers_dev": true,
+      "vars": { "DEMO_MODE": "public-demo" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "flie-demo",
+          "database_id": "<demo-d1-database-id>",
+          "migrations_dir": "../database/migrations",
+        },
+      ],
+      "r2_buckets": [{ "binding": "FILES", "bucket_name": "<demo-private-bucket>" }],
+    },
     "production": {
       "name": "flie-production",
       "vars": {

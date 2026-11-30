@@ -8,6 +8,13 @@ export default defineConfig(async () => {
   const migrations = await readD1Migrations(migrationsDir);
   return {
     plugins: [
+      // Wrangler imports .sql files as text; do the same here so the Worker's demo seed loads.
+      {
+        name: 'sql-as-text',
+        transform(code: string, id: string) {
+          return id.endsWith('.sql') ? { code: `export default ${JSON.stringify(code)};` } : null;
+        },
+      },
       cloudflareTest({
         wrangler: { configPath: './wrangler.jsonc' },
         remoteBindings: false,

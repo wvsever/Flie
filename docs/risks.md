@@ -14,3 +14,4 @@
 | [K-05ea33a0-8bae-4b8c-bb83-25eb85449b31](risks-details.md#k-05ea33a0-8bae-4b8c-bb83-25eb85449b31) | Statutory adapters later than the legal change |
 | [K-c10c76e9-c253-47b7-9d2f-68aba232a887](risks-details.md#k-c10c76e9-c253-47b7-9d2f-68aba232a887) | Unfilled review roles |
 | [K-b1c22608-f836-4e0f-8101-81487734ec27](risks-details.md#k-b1c22608-f836-4e0f-8101-81487734ec27) | Development sign-in enabled in a deployment |
+| [K-b9cef924-482f-4c0c-9726-51a1c4f445c2](risks-details.md#k-b9cef924-482f-4c0c-9726-51a1c4f445c2) | Abuse of a public demo installation |

@@ -146,6 +146,27 @@ Check each copied object's SHA-256 against `photos.json` before relying on the b
 4. Deploy the same release, sign in as an administrator, and check the health endpoint, a week's timesheet export and a photo. Then compare row counts and photo checksums with the backup, as the rehearsal does.
 5. Only then point the domain at the restored environment.
 
+## Public demo installation
+
+A public demo lets reviewers try Flie as the synthetic administrator, supervisor or worker with one click, without an identity provider ([ADR 0015](adr/0015-public-demo-mode.md)). It is a separate installation with its own database and bucket, synthetic data only, and is never promoted to production.
+
+- **What it does:** `DEMO_MODE=public-demo` offers **Try Flie** on the sign-in page, shows a banner on every screen, refuses photo uploads and invitations, and replaces the nightly maintenance with a reset to `database/seed/demo.sql` that also deletes every stored object and ends every session.
+- **What keeps it off elsewhere:** any other value leaves it off, and a configured sign-in provider turns it off. Never set `DEV_SIGN_IN` on a demo.
+- **Cost:** it fits the Workers, D1 and R2 free allowances for reviewer traffic, but nothing is rate limited yet. Run it in an account with nothing else on its free plan, and delete the Worker when it is no longer needed.
+
+The template's `demo` environment publishes on the account's `workers.dev` address. From a checkout with a scoped API token in `CLOUDFLARE_API_TOKEN` and the account in `CLOUDFLARE_ACCOUNT_ID`:
+
+```sh
+npm ci && npm run check
+npx wrangler d1 create flie-demo                 # note the database_id it prints
+npx wrangler r2 bucket create flie-demo-files
+D1_DATABASE_ID=<id> R2_BUCKET_NAME=flie-demo-files node scripts/render-wrangler-config.ts demo
+npx wrangler d1 migrations apply DB --remote --env demo --config private-deployments/wrangler.jsonc
+npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file database/seed/demo.sql
+npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc
+node scripts/verify-health.ts https://flie-demo.<your-subdomain>.workers.dev
+```
+
 ## Scheduled maintenance
 
 The Worker has a daily cron trigger (`17 3 * * *`, UTC) in `backend/wrangler.jsonc` and `infrastructure/wrangler.example.jsonc`. It deletes photos past the retention period on accepted work orders, and uploads abandoned for more than a day ([ADR 0010](adr/0010-work-order-photos.md)). It logs only counts. Check the staging and production environments in the rendered configuration still carry the trigger. Retention and the photo storage budget are set by an administrator under **Settings → Photo storage**; the defaults are 730 days and 8 GiB. The same run deletes expired or revoked sessions and expired sign-in flows, and invitations 30 days after they were accepted, revoked or expired. It deletes old time records only once an administrator has set a period under **Settings → Record retention**. There is no default, because the period comes from the company's legal duty. It then deletes whole approved weeks that ended more than that many years ago, with their corrections, approvals and audit events. A week that is not approved stops deletion for that worker. Each run looks at no more than 4 workers and 200 old events, so a large backlog drains over several nights. Each run with a period set writes one `retention.sweep` audit event with counts, including how many workers had an unapproved old week ([ADR 0012](adr/0012-record-retention.md)). Approve or correct those weeks, or export what you need, before setting a period. On a night that deleted no time records, the run also applies the periods for past plans, accepted work orders and audit history, each unset by default: shifts and absences dated before the cutoff and older schedules except the newest two; accepted work orders last changed before it, with their photos and objects; and old sign-ins and older audit events about records that no longer exist. It deletes at most 100 shifts, absences and schedules each, 8 work orders and 150 sign-ins, and looks at 200 other old audit events, so a backlog drains over weeks. Each such run writes one `retention.records-sweep` audit event with counts.

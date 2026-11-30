@@ -6,6 +6,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { Session } from '../session/session.service';
+import { SignInMethodsService } from '../session/sign-in-methods.service';
 import { LanguagePicker } from '../shell/language-picker';
 
 const KNOWN_ERRORS = new Set([
@@ -49,14 +50,18 @@ const KNOWN_ERRORS = new Set([
               </button>
             }
           </div>
-        } @else if (methods() && !methods()?.development) {
+        } @else if (methods() && !methods()?.development && !methods()?.demo) {
           <p class="notice">{{ i18n.t('signIn.notConfigured') }}</p>
         }
 
-        @if (methods()?.development) {
+        @if (methods()?.development || methods()?.demo) {
           <section class="dev-accounts" aria-labelledby="dev-heading">
-            <h2 id="dev-heading">{{ i18n.t('signIn.devTitle') }}</h2>
-            <p class="muted small">{{ i18n.t('signIn.devHint') }}</p>
+            <h2 id="dev-heading">
+              {{ i18n.t(methods()?.demo ? 'signIn.demoTitle' : 'signIn.devTitle') }}
+            </h2>
+            <p class="muted small">
+              {{ i18n.t(methods()?.demo ? 'signIn.demoHint' : 'signIn.devHint') }}
+            </p>
             <ul class="stack">
               @for (member of devMembers(); track member.id) {
                 <li>
@@ -88,6 +93,7 @@ export class SignIn implements OnInit {
   protected readonly i18n = inject(I18n);
   protected readonly company = inject(CompanyProfile);
   private readonly api = inject(Api);
+  private readonly signInMethods = inject(SignInMethodsService);
   private readonly session = inject(Session);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -116,9 +122,9 @@ export class SignIn implements OnInit {
       this.notice.set({ text: this.i18n.t('signIn.signedOut'), error: false });
     }
     try {
-      const methods = await this.api.get<SignInMethods>('/auth/methods');
+      const methods = await this.signInMethods.load();
       this.methods.set(methods);
-      if (methods.development) {
+      if (methods.development || methods.demo) {
         this.devMembers.set((await this.api.get<{ members: DevMember[] }>('/dev/members')).members);
       }
     } catch (error: unknown) {

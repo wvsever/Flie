@@ -31,6 +31,10 @@ export const fr: CoreMessages = {
   'error.conflict':
     "Quelqu'un d'autre a modifié ceci entre-temps. La dernière version est affichée ; veuillez réessayer.",
   'error.forbidden': "Vous n'avez pas l'autorisation de faire ceci.",
+  'error.demo-disabled': 'Cette fonction est désactivée dans la démo publique.',
+  'demo.label': 'Démo publique',
+  'demo.banner':
+    'Démo publique avec des données inventées. Tout le monde peut les voir et les modifier, et elles sont réinitialisées chaque nuit. N’entrez pas de vraies informations.',
   'error.generic': "Un problème s'est produit. Veuillez réessayer.",
   'signIn.title': 'Se connecter',
   'signIn.intro': 'Connectez-vous pour enregistrer votre travail et voir votre journée.',
@@ -42,6 +46,9 @@ export const fr: CoreMessages = {
   'signIn.devHint':
     'Uniquement sur cet ordinateur. Choisissez un compte fictif pour découvrir Flie.',
   'signIn.continueAs': 'Continuer en tant que {name}',
+  'signIn.demoTitle': 'Essayer Flie',
+  'signIn.demoHint':
+    "Choisissez un rôle pour découvrir l'entreprise de démonstration inventée. Aucun compte n'est nécessaire.",
   'signIn.error.forbidden':
     "Ce compte n'a pas accès à {company}. Demandez une invitation à votre administrateur.",
   'signIn.error.sign-in-expired': 'La connexion a pris trop de temps. Veuillez recommencer.',
