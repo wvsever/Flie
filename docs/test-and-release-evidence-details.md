@@ -305,6 +305,11 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 
 - **Coverage:** 8 administrator, 4 supervisor and 1 worker screens, each in English, Dutch and French on mobile and desktop Chromium. Every one passed Axe (WCAG 2.0 A and AA, 2.1 AA and 2.2 AA rules), set the page language and did not scroll sideways.
 - **Reflow:** the administrator screens also passed at 320 CSS pixels in French. That check found the Hours page 2 pixels too wide once a timesheet row exists; fixed with tighter cells below 360 pixels and a table box that scrolls on its own.
+- **CI run 34 and text spacing:**
+  - CI run 34 at `386e323129cc5aab832b0e258b4fe551998dc8d8` (https://github.com/wvsever/Flie/actions/runs/46339242091) **failed** the 320-pixel check on desktop: the Hours page was 25 pixels too wide.
+  - The runner's fonts are wider than the local ones. Widening the letters locally found two causes: the six-tab bar's longest label, and timesheet cards growing to their table's width.
+  - Fixed: tab items now shrink and clip a long label with an ellipsis, keeping the full accessible name, and cards shrink so their table scrolls inside its own box.
+  - The test now also applies WCAG 1.4.12 text spacing (letter spacing 0.12 em, word spacing 0.16 em, line height 1.5) to every administrator screen at 320 pixels, so it no longer depends on the runner's fonts.
 - **Keyboard:** a supervisor started and stopped work using only Tab and Enter, and every element that took focus showed an outline or ring.
 - **Not proven by automation:**
   - screen-reader use (VoiceOver, TalkBack, NVDA);

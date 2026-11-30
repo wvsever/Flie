@@ -49,7 +49,7 @@ for (const [role, { who, paths }] of Object.entries(SCREENS)) {
   });
 }
 
-test('screens reflow at 320 CSS pixels (200 % zoom) with the longest labels', async ({
+test('screens reflow at 320 CSS pixels (200 % zoom) with the longest labels and WCAG text spacing', async ({
   browser,
 }) => {
   test.setTimeout(120_000);
@@ -60,8 +60,21 @@ test('screens reflow at 320 CSS pixels (200 % zoom) with the longest labels', as
   await page.evaluate(() => {
     localStorage.setItem('flie.language', 'fr');
   });
-  for (const path of SCREENS['administrator']?.paths ?? [])
+  for (const path of SCREENS['administrator']?.paths ?? []) {
     await checkScreen(page, path, `320px ${path}`);
+    // WCAG 1.4.12 text spacing: content must still fit with wider letters, words and lines.
+    // This also covers runners whose fallback fonts are wider than the ones used locally.
+    await page.addStyleTag({
+      content:
+        '* { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important; } p { margin-bottom: 2em !important; }',
+    });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow, `320px ${path} with WCAG text spacing scrolls sideways`).toBeLessThanOrEqual(
+      0,
+    );
+  }
   await context.close();
 });
 

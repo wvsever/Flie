@@ -841,3 +841,29 @@ a.row-title {
     font-size: 0.8125rem;
   }
 }
+
+/* Six tabs at 320 CSS pixels (200 % zoom): items may shrink, and a long label is clipped
+   visually with an ellipsis while its full text stays the link's accessible name. */
+.tabbar a {
+  min-width: 0;
+}
+
+.tabbar a span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .tabbar a {
+    font-size: 0.6875rem;
+  }
+}
+
+/* Let a timesheet card shrink to the screen; its table then scrolls inside .sheet-scroll. */
+.sheet-list > *,
+.sheet,
+.sheet-scroll {
+  min-width: 0;
+}
