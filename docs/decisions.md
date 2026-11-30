@@ -28,6 +28,7 @@
 | [D-81b41073-d7a5-4f2f-9f28-5515df6c9e0c](decisions-details.md#d-81b41073-d7a5-4f2f-9f28-5515df6c9e0c) | Several sign-in providers per installation |
 | [D-1c4cdf61-6e39-49cd-8a88-5c7fd334fa9e](decisions-details.md#d-1c4cdf61-6e39-49cd-8a88-5c7fd334fa9e) | Each company decides its recovery targets |
 | [D-4af09161-0295-485a-bbdc-c8442983d726](decisions-details.md#d-4af09161-0295-485a-bbdc-c8442983d726) | Frontend first: the server keeps only what a phone cannot be trusted with |
+| [D-2f33b6d2-09bb-4cec-aae9-b4063cc223c2](decisions-details.md#d-2f33b6d2-09bb-4cec-aae9-b4063cc223c2) | Demo data: real Belgian names and streets, never a real combination |
 | [D-6d167fc0-ac93-458d-a59f-2bd8b13147d6](decisions-details.md#d-6d167fc0-ac93-458d-a59f-2bd8b13147d6) | Rate limits per client for sign-in and per member for changes |
 | [D-4b541b21-7cac-4b86-93c8-41f119841016](decisions-details.md#d-4b541b21-7cac-4b86-93c8-41f119841016) | Effective-dated deterministic Belgian compliance (proposed) |
 | [D-1b6afc88-11fe-4da5-87e9-9cbb5e391da0](decisions-details.md#d-1b6afc88-11fe-4da5-87e9-9cbb5e391da0) | Government links first, qualified adapters second (proposed) |
