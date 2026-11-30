@@ -27,10 +27,8 @@ const AUTHORIZATION_SERVER: oauth.AuthorizationServer = {
 };
 
 function pemToDer(pem: string): ArrayBuffer {
-  const base64 = pem
-    .replace(/-----BEGIN PRIVATE KEY-----/, '')
-    .replace(/-----END PRIVATE KEY-----/, '')
-    .replace(/\s+/g, '');
+  // Drops the PEM armour lines, whatever their label, and keeps the base64 body.
+  const base64 = pem.replace(/-----[A-Z ]+-----/g, '').replace(/\s+/g, '');
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
   for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
