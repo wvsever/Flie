@@ -45,6 +45,15 @@ export interface DeletedEndedRecords {
   readonly workers: number;
   readonly worksites: number;
   readonly projects: number;
+  readonly vehicleAssignments: number;
+  readonly vehicles: number;
+}
+
+/** Trips past the mileage period, with their corrections and audit events. */
+export interface DeletedTrips {
+  readonly trips: number;
+  readonly corrections: number;
+  readonly auditEvents: number;
 }
 
 export interface DeletedSubmissions {
@@ -56,6 +65,7 @@ export interface DeletedSubmissions {
 export interface RecordsSweepRecord {
   readonly ended: DeletedEndedRecords | null;
   readonly officialSubmissions: DeletedSubmissions | null;
+  readonly mileage: DeletedTrips | null;
   readonly plans: DeletedPlans | null;
   readonly workOrders: (DeletedWorkOrders & { readonly objects: number }) | null;
   readonly audit: AuditSweep | null;
@@ -143,6 +153,8 @@ export interface RetentionStore {
    * without a login, archived worksites and archived projects whose end or archive is before
    * the cutoff, and only when no record that is kept refers to them.
    */
+  /** Deletes trips dated before `beforeDate`, oldest first, with corrections and audit events. */
+  deleteOldTrips(beforeDate: LocalDate, limit: number): Promise<DeletedTrips>;
   /** Deletes received and rejected submissions last changed before `beforeIso`, with their audit events. */
   deleteSettledSubmissions(beforeIso: string, limit: number): Promise<DeletedSubmissions>;
   deleteEndedRecords(

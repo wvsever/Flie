@@ -776,6 +776,253 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /vehicles:
+    get:
+      operationId: listVehicles
+      summary: Every company vehicle with its dated assignments and last odometer reading (administrators).
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [vehicles]
+                properties:
+                  vehicles: { type: array, items: { $ref: '#/components/schemas/VehicleView' } }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createVehicle
+      summary: Register a company vehicle (administrators). Its odometer unit is fixed for life.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [label, unit]
+              properties:
+                label: { type: string, minLength: 1, maxLength: 80 }
+                plate: { type: [string, 'null'], maxLength: 20 }
+                unit: { $ref: '#/components/schemas/OdometerUnit' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Vehicle' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicles/{id}:
+    patch:
+      operationId: updateVehicle
+      summary: Rename a vehicle, change its plate, archive or restore it (administrators).
+      description: >-
+        The unit cannot change (422 unit fixed). Archiving is refused with 409 vehicle-assigned while an assignment runs
+        today or later; a stale version is 409 version-mismatch.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                label: { type: string, minLength: 1, maxLength: 80 }
+                plate: { type: [string, 'null'], maxLength: 20 }
+                state: { type: string, enum: [active, archived] }
+                version: { type: integer }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Vehicle' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicles/{id}/assignments:
+    post:
+      operationId: assignVehicle
+      summary: Give a vehicle to one worker over an inclusive date range (administrators).
+      description: >-
+        A vehicle is with one worker on any day: an assignment overlapping another of the same vehicle is 409
+        overlapping-vehicle-assignment. To reassign a shared vehicle, end the current assignment and start the next on a
+        later day. 409 vehicle-archived or worker-inactive otherwise.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [workerId, startsOn]
+              properties:
+                workerId: { type: string, format: uuid }
+                startsOn: { $ref: '#/components/schemas/LocalDate' }
+                endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehicleAssignment' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicle-assignments/{id}/end:
+    post:
+      operationId: endVehicleAssignment
+      summary: Set a vehicle assignment's last day (administrators); it is never deleted.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { $ref: '#/components/requestBodies/End' }
+      responses:
+        '200':
+          description: Ended
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehicleAssignment' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/vehicles:
+    get:
+      operationId: getMyVehicles
+      summary: The vehicles the member holds today, with each one's last reading, for recording a trip.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyVehicles' }
+  /me/trips:
+    post:
+      operationId: recordTrip
+      summary: Record one of the member's own trips from two odometer readings; there is no location data.
+      description: >-
+        id is the client's mutation id: a replay returns the stored trip with 200, and the same id with other values is
+        409 mutation-reused. The vehicle must be the member's on tripDate (409 vehicle-not-assigned, also for any other
+        vehicle id), and tripDate today or up to 7 days back (409 in-the-future or too-old). Readings are whole numbers
+        in the vehicle's unit, end not below start, at most 2000 apart. A range overlapping another trip of the vehicle
+        is 409 overlapping-trip; readings that go back in time against another day's trip are 409 reading-out-of-order.
+        worksiteId must be a site the member is assigned to that day (422 not-assigned-to-site).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, vehicleId, tripDate, startReading, endReading]
+              properties:
+                id: { type: string, format: uuid }
+                vehicleId: { type: string, format: uuid }
+                tripDate: { $ref: '#/components/schemas/LocalDate' }
+                startReading: { type: integer, minimum: 0, maximum: 9999999 }
+                endReading: { type: integer, minimum: 0, maximum: 9999999 }
+                purpose: { oneOf: [{ $ref: '#/components/schemas/TripPurpose' }, { type: 'null' }] }
+                worksiteId: { type: [string, 'null'], format: uuid }
+      responses:
+        '200':
+          description: A replay; the stored trip.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TripOutcome' }
+        '201':
+          description: Recorded
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TripOutcome' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /trips:
+    get:
+      operationId: listTrips
+      summary: Trips dated in a period the reader may see, for the list and the CSV export built on the device.
+      description: >-
+        Administrators see every trip; supervisors their own and those linked to a site they supervise on the trip's day;
+        workers only their own. complete is true only for administrators. The period is at most 366 days; more than 5000
+        trips is 409 too-many-trips rather than a partial answer.
+      parameters:
+        - {
+            name: from,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+        - {
+            name: to,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [from, to, complete, trips]
+                properties:
+                  from: { $ref: '#/components/schemas/LocalDate' }
+                  to: { $ref: '#/components/schemas/LocalDate' }
+                  complete: { type: boolean }
+                  trips: { type: array, items: { $ref: '#/components/schemas/Trip' } }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /trips/{id}:
+    get:
+      operationId: getTrip
+      summary: One trip with its corrections, under the same scope as the list; 404 otherwise.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Trip' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /trips/{id}/corrections:
+    post:
+      operationId: correctTrip
+      summary: Correct a trip's odometer readings with a reason (administrators); what was recorded is kept.
+      description: >-
+        id is the correction's mutation id: a replay returns the trip with 200; the same id with other values is 409
+        mutation-reused. version is the trip's version read (409 version-mismatch). The new readings are checked like a
+        new trip's against the vehicle's other trips; unchanged readings are 409 nothing-to-correct.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, version, startReading, endReading, reason]
+              properties:
+                id: { type: string, format: uuid }
+                version: { type: integer }
+                startReading: { type: integer, minimum: 0, maximum: 9999999 }
+                endReading: { type: integer, minimum: 0, maximum: 9999999 }
+                reason: { type: string, minLength: 3, maxLength: 500 }
+      responses:
+        '200':
+          description: A replay; the trip as it is.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TripOutcome' }
+        '201':
+          description: Corrected
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TripOutcome' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /me/day:
     get:
       operationId: getMyDay
@@ -1553,7 +1800,8 @@ paths:
         sign-in or a sweep, or describe a record that no longer exists. With endedRecordYears it deletes engagements and
         assignments that ended more than that many years ago, archived worksites and projects, and deactivated workers
         without a login, each only once no kept record refers to it. With officialSubmissionYears it deletes received and rejected official
-        submissions last changed more than that many years ago, with their audit events; an unsettled one is never deleted. null stops deletion of that kind. A field left out
+        submissions last changed more than that many years ago, with their audit events; an unsettled one is never deleted. With mileageYears it deletes
+        vehicle trips dated more than that many years ago, with their corrections and audit events. null stops deletion of that kind. A field left out
         keeps its saved value. version is the one read (0 before the first save); otherwise 409 version-mismatch.
       requestBody:
         required: true
@@ -1569,6 +1817,7 @@ paths:
                 auditYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+                mileageYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -2348,6 +2597,7 @@ components:
           auditYears,
           endedRecordYears,
           officialSubmissionYears,
+          mileageYears,
           version,
         ]
       properties:
@@ -2357,7 +2607,145 @@ components:
         auditYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+        mileageYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         version: { type: integer, minimum: 0 }
+    OdometerUnit:
+      type: string
+      enum: [km, mi]
+    TripPurpose:
+      type: string
+      description: An internal category only; Flie does not classify trips for tax or benefit-in-kind purposes.
+      enum: [site, supplies, client, other]
+    Vehicle:
+      type: object
+      required: [id, label, plate, unit, state, version]
+      properties:
+        id: { type: string, format: uuid }
+        label: { type: string }
+        plate: { type: [string, 'null'] }
+        unit: { $ref: '#/components/schemas/OdometerUnit' }
+        state: { type: string, enum: [active, archived] }
+        version: { type: integer }
+    VehicleAssignment:
+      type: object
+      required: [id, vehicleId, workerId, startsOn, endsOn, version]
+      properties:
+        id: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        startsOn: { $ref: '#/components/schemas/LocalDate' }
+        endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        version: { type: integer }
+    VehicleView:
+      allOf:
+        - { $ref: '#/components/schemas/Vehicle' }
+        - type: object
+          required: [assignments, lastReading]
+          properties:
+            assignments:
+              type: array
+              items:
+                allOf:
+                  - { $ref: '#/components/schemas/VehicleAssignment' }
+                  - type: object
+                    required: [workerName]
+                    properties:
+                      workerName: { type: string }
+            lastReading: { type: [integer, 'null'] }
+    MyVehicles:
+      type: object
+      required: [date, earliestDate, workerId, vehicles]
+      properties:
+        date: { $ref: '#/components/schemas/LocalDate' }
+        earliestDate: { $ref: '#/components/schemas/LocalDate' }
+        workerId: { type: [string, 'null'], format: uuid }
+        vehicles:
+          type: array
+          items:
+            type: object
+            required: [id, label, plate, unit, lastReading]
+            properties:
+              id: { type: string, format: uuid }
+              label: { type: string }
+              plate: { type: [string, 'null'] }
+              unit: { $ref: '#/components/schemas/OdometerUnit' }
+              lastReading: { type: [integer, 'null'] }
+    TripCorrection:
+      type: object
+      required:
+        [
+          id,
+          tripId,
+          previousStartReading,
+          previousEndReading,
+          startReading,
+          endReading,
+          reason,
+          correctedBy,
+          correctedByName,
+          correctedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        tripId: { type: string, format: uuid }
+        previousStartReading: { type: integer }
+        previousEndReading: { type: integer }
+        startReading: { type: integer }
+        endReading: { type: integer }
+        reason: { type: string }
+        correctedBy: { type: string, format: uuid }
+        correctedByName: { type: [string, 'null'] }
+        correctedAt: { type: string, format: date-time }
+    Trip:
+      type: object
+      required:
+        [
+          id,
+          vehicleId,
+          vehicleLabel,
+          plate,
+          unit,
+          workerId,
+          workerName,
+          tripDate,
+          startReading,
+          endReading,
+          recordedStartReading,
+          recordedEndReading,
+          purpose,
+          worksiteId,
+          worksiteLabel,
+          recordedBy,
+          recordedAt,
+          version,
+          corrections,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        vehicleLabel: { type: string }
+        plate: { type: [string, 'null'] }
+        unit: { $ref: '#/components/schemas/OdometerUnit' }
+        workerId: { type: string, format: uuid }
+        workerName: { type: string }
+        tripDate: { $ref: '#/components/schemas/LocalDate' }
+        startReading: { type: integer, description: The reading in force, after any correction. }
+        endReading: { type: integer }
+        recordedStartReading: { type: integer, description: As first recorded; never changed. }
+        recordedEndReading: { type: integer }
+        purpose: { oneOf: [{ $ref: '#/components/schemas/TripPurpose' }, { type: 'null' }] }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        worksiteLabel: { type: [string, 'null'] }
+        recordedBy: { type: string, format: uuid }
+        recordedAt: { type: string, format: date-time }
+        version: { type: integer }
+        corrections: { type: array, items: { $ref: '#/components/schemas/TripCorrection' } }
+    TripOutcome:
+      type: object
+      required: [trip, replayed]
+      properties:
+        trip: { $ref: '#/components/schemas/Trip' }
+        replayed: { type: boolean }
     WorkOrderOutcome:
       type: object
       required: [workOrder, replayed]

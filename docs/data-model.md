@@ -23,9 +23,13 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | work_order_photos | id (client), work_order_id, uploader_user_id, object_key (random), content_type, size_bytes, sha256, state (reserved or stored). Implemented in F2; see ADR 0010. Other attachments are planned. |
 | attendance_submissions | id, provider, rule_version, worker_id, site_declaration_id, action, state, external_ref, captured_at, submitted_at, acknowledged_at |
 | idempotency_records | actor_id, operation, key, request_hash, response_ref, expiry |
+| vehicles | id, label, plate (optional), odometer_unit (km or mi, fixed), state, version. Implemented in E3; see ADR 0019. |
+| vehicle_assignments | id, vehicle_id, worker_id, starts_on, ends_on, version. One worker per vehicle per day. |
+| vehicle_trips | id (client mutation ID), vehicle_id, worker_id, trip_date, recorded and current start/end readings, purpose (category), worksite_id (optional), recorded_by, version. No location. |
+| vehicle_trip_corrections | id (client mutation ID), trip_id, readings before and after, reason, corrected_by |
 | audit_events | actor_id, action, resource_type/id, timestamp, minimal metadata |
 
-The implementation plan's architecture decisions own the rules behind employers, engagements, declarations and versioned statutory policy. Entities for extension tickets, such as badges, materials, absences and vehicles, are added with their tickets.
+The implementation plan's architecture decisions own the rules behind employers, engagements, declarations and versioned statutory policy. Entities for extension tickets, such as badges and materials, are added with their tickets; vehicles and trips arrived with E3 (migration `0026`).
 
 Government identifiers, if required, belong in a separately access-controlled integration mapping with explicit retention and encryption decisions. Do not add national identifiers to general employee records by default. Secret references are not actual secret values.
 

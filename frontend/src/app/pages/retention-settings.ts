@@ -9,7 +9,8 @@ type Period =
   | 'workOrderYears'
   | 'auditYears'
   | 'endedRecordYears'
-  | 'officialSubmissionYears';
+  | 'officialSubmissionYears'
+  | 'mileageYears';
 
 type RetentionPolicy = Readonly<Record<Period, number | null>> & { readonly version: number };
 
@@ -47,6 +48,12 @@ const FIELDS: readonly PeriodField[] = [
     id: 'official-submission-years',
     label: 'settings.officialSubmissionYears',
     hint: 'settings.officialSubmissionHint',
+  },
+  {
+    period: 'mileageYears',
+    id: 'mileage-years',
+    label: 'settings.mileageYears',
+    hint: 'settings.mileageHint',
   },
   {
     period: 'auditYears',
@@ -117,6 +124,7 @@ export class RetentionSettings implements OnInit {
     auditYears: null,
     endedRecordYears: null,
     officialSubmissionYears: null,
+    mileageYears: null,
   });
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -138,6 +146,7 @@ export class RetentionSettings implements OnInit {
       auditYears: policy.auditYears,
       endedRecordYears: policy.endedRecordYears,
       officialSubmissionYears: policy.officialSubmissionYears,
+      mileageYears: policy.mileageYears,
     });
   }
 

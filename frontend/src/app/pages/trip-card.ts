@@ -1,0 +1,275 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api, ApiError } from '../api/api';
+import { TRIP_PURPOSES, type MyDay, type MyVehicles, type TripPurpose } from '../api/models';
+import type { MessageKey } from '../i18n/messages';
+import { I18n } from '../i18n/i18n.service';
+import { holdFocus } from '../shared/focus';
+import { tripErrorKey } from '../shared/trip-errors';
+
+/**
+ * Today's mileage card (E3, ADR 0019): shown only to a worker who holds a vehicle today. They
+ * type the odometer at the start and at the end; nothing reads their position. The start
+ * reading is offered from the vehicle's last recorded reading, which they can change. It needs
+ * a connection: offline, nothing is kept and the card says so.
+ */
+@Component({
+  selector: 'flie-trip-card',
+  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @if (mine(); as mine) {
+      @if (mine.vehicles.length > 0) {
+        <section class="card" aria-labelledby="trip-heading">
+          <h2 id="trip-heading">{{ i18n.t('trips.cardTitle') }}</h2>
+          <form class="form" (submit)="record($event)">
+            @if (mine.vehicles.length > 1) {
+              <div class="field">
+                <label class="field-label" for="trip-vehicle">{{ i18n.t('trips.vehicle') }}</label>
+                <select id="trip-vehicle" (change)="chooseVehicle($any($event.target).value)">
+                  @for (vehicle of mine.vehicles; track vehicle.id) {
+                    <option [value]="vehicle.id" [selected]="vehicle.id === vehicleId()">
+                      {{ vehicle.label }}
+                    </option>
+                  }
+                </select>
+              </div>
+            } @else {
+              <p class="site-name">
+                {{ vehicle()?.label }}
+                @if (vehicle()?.plate; as plate) {
+                  ({{ plate }})
+                }
+              </p>
+            }
+            <div class="form-row">
+              <div class="field grow">
+                <label class="field-label" for="trip-start">{{
+                  i18n.t('trips.startReadingUnit', { unit: vehicle()?.unit ?? '' })
+                }}</label>
+                <input
+                  id="trip-start"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  required
+                  [value]="start()"
+                  (input)="start.set($any($event.target).value)"
+                />
+              </div>
+              <div class="field grow">
+                <label class="field-label" for="trip-end">{{
+                  i18n.t('trips.endReadingUnit', { unit: vehicle()?.unit ?? '' })
+                }}</label>
+                <input
+                  id="trip-end"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  required
+                  [value]="end()"
+                  (input)="end.set($any($event.target).value)"
+                />
+              </div>
+            </div>
+            @if (distanceText(); as text) {
+              <p class="muted small" aria-live="polite">{{ text }}</p>
+            }
+            <div class="form-row">
+              <div class="field grow">
+                <label class="field-label" for="trip-date">{{ i18n.t('trips.date') }}</label>
+                <input
+                  id="trip-date"
+                  type="date"
+                  required
+                  [min]="mine.earliestDate"
+                  [max]="mine.date"
+                  [value]="date()"
+                  (input)="date.set($any($event.target).value)"
+                />
+              </div>
+              <div class="field grow">
+                <label class="field-label" for="trip-purpose">{{ i18n.t('trips.purpose') }}</label>
+                <select id="trip-purpose" (change)="purpose.set($any($event.target).value)">
+                  <option value="" [selected]="purpose() === ''">
+                    {{ i18n.t('common.none') }}
+                  </option>
+                  @for (option of purposes; track option) {
+                    <option [value]="option" [selected]="option === purpose()">
+                      {{ i18n.t(purposeKey(option)) }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+            @if (sites().length > 0 && date() === mine.date) {
+              <div class="field">
+                <label class="field-label" for="trip-site">{{ i18n.t('trips.site') }}</label>
+                <select id="trip-site" (change)="siteId.set($any($event.target).value)">
+                  <option value="" [selected]="siteId() === ''">{{ i18n.t('common.none') }}</option>
+                  @for (site of sites(); track site.id) {
+                    <option [value]="site.id" [selected]="site.id === siteId()">
+                      {{ site.label }}
+                    </option>
+                  }
+                </select>
+              </div>
+            }
+            <div class="row-actions">
+              <button type="submit" class="btn btn-primary" [disabled]="busy() || !complete()">
+                {{ i18n.t('trips.record') }}
+              </button>
+              <a class="btn btn-secondary" routerLink="/trips">{{ i18n.t('trips.myTrips') }}</a>
+            </div>
+          </form>
+          @if (message(); as message) {
+            <p class="notice" [class.notice-error]="message.error" role="status">
+              {{ message.text }}
+            </p>
+          }
+        </section>
+      }
+    }
+  `,
+})
+export class TripCard implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  /** Today's sites, to link a trip to one of them. */
+  readonly day = input<MyDay | null>(null);
+
+  protected readonly purposes = TRIP_PURPOSES;
+  protected readonly mine = signal<MyVehicles | null>(null);
+  protected readonly vehicleId = signal('');
+  protected readonly start = signal('');
+  protected readonly end = signal('');
+  protected readonly date = signal('');
+  protected readonly purpose = signal<TripPurpose | ''>('');
+  protected readonly siteId = signal('');
+  protected readonly busy = signal(false);
+  protected readonly message = signal<{ text: string; error: boolean } | null>(null);
+  /** One id per trip being recorded, so a retried send is recognised as the same trip. */
+  private mutationId = crypto.randomUUID();
+
+  protected readonly vehicle = computed(
+    () => this.mine()?.vehicles.find((vehicle) => vehicle.id === this.vehicleId()) ?? null,
+  );
+  protected readonly sites = computed(
+    () =>
+      this.day()?.assignments.map((assignment) => ({
+        id: assignment.worksite.id,
+        label: assignment.worksite.label,
+      })) ?? [],
+  );
+  private readonly readings = computed(() => {
+    const start = Number(this.start());
+    const end = Number(this.end());
+    return this.start() === '' || this.end() === '' ? null : { start, end };
+  });
+  protected readonly complete = computed(() => {
+    const readings = this.readings();
+    return (
+      this.vehicle() !== null &&
+      this.date() !== '' &&
+      readings !== null &&
+      Number.isInteger(readings.start) &&
+      Number.isInteger(readings.end) &&
+      readings.end >= readings.start
+    );
+  });
+  /** The distance as the worker types, and a warning before the server refuses. */
+  protected readonly distanceText = computed(() => {
+    const readings = this.readings();
+    const unit = this.vehicle()?.unit ?? '';
+    if (readings === null || !Number.isFinite(readings.start) || !Number.isFinite(readings.end))
+      return null;
+    if (readings.end < readings.start) return this.i18n.t('trips.error.before-start');
+    return this.i18n.t('trips.distance', {
+      distance: new Intl.NumberFormat(this.i18n.locale()).format(readings.end - readings.start),
+      unit,
+    });
+  });
+
+  ngOnInit(): void {
+    void this.load();
+  }
+
+  private async load(): Promise<void> {
+    try {
+      const mine = await this.api.get<MyVehicles>('/me/vehicles');
+      this.mine.set(mine);
+      this.date.set(mine.date);
+      const first = mine.vehicles[0];
+      if (first !== undefined && this.vehicle() === null) this.chooseVehicle(first.id);
+    } catch {
+      // Offline or refused: the card stays hidden; trips need a connection.
+    }
+  }
+
+  protected chooseVehicle(id: string): void {
+    this.vehicleId.set(id);
+    const last = this.mine()?.vehicles.find((vehicle) => vehicle.id === id)?.lastReading ?? null;
+    this.start.set(last === null ? '' : String(last));
+    this.end.set('');
+  }
+
+  protected purposeKey(purpose: TripPurpose): MessageKey {
+    return `trips.purpose.${purpose}`;
+  }
+
+  protected async record(event: Event): Promise<void> {
+    event.preventDefault();
+    const readings = this.readings();
+    const vehicle = this.vehicle();
+    if (readings === null || vehicle === null) return;
+    const restore = holdFocus();
+    this.busy.set(true);
+    this.message.set(null);
+    try {
+      await this.api.send('POST', '/me/trips', {
+        id: this.mutationId,
+        vehicleId: vehicle.id,
+        tripDate: this.date(),
+        startReading: readings.start,
+        endReading: readings.end,
+        purpose: this.purpose() === '' ? null : this.purpose(),
+        worksiteId:
+          this.siteId() === '' || this.date() !== this.mine()?.date ? null : this.siteId(),
+      });
+      this.mutationId = crypto.randomUUID();
+      this.message.set({
+        text: this.i18n.t('trips.recordedDone', {
+          distance: new Intl.NumberFormat(this.i18n.locale()).format(readings.end - readings.start),
+          unit: vehicle.unit,
+        }),
+        error: false,
+      });
+      this.purpose.set('');
+      this.siteId.set('');
+      await this.load();
+      this.chooseVehicle(vehicle.id);
+    } catch (error: unknown) {
+      // A refused trip gets a new id once the worker changes it; a lost answer keeps the id.
+      if (error instanceof ApiError && error.status !== 0) this.mutationId = crypto.randomUUID();
+      this.message.set({
+        text: this.i18n.t(
+          error instanceof ApiError && error.status === 0 ? 'trips.offline' : tripErrorKey(error),
+        ),
+        error: true,
+      });
+    } finally {
+      this.busy.set(false);
+      restore();
+    }
+  }
+}

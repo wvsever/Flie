@@ -1,0 +1,381 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api, ApiError } from '../api/api';
+import type { OdometerUnit, VehicleView, Worker } from '../api/models';
+import { CompanyProfile } from '../company/company.service';
+import type { MessageKey } from '../i18n/messages';
+import { I18n } from '../i18n/i18n.service';
+import { EndDate } from '../shared/end-date';
+import { holdFocus } from '../shared/focus';
+import { localToday } from '../shared/today';
+
+const REFUSALS: Readonly<Record<string, MessageKey>> = {
+  'overlapping-vehicle-assignment': 'vehicles.error.overlapping',
+  'vehicle-assigned': 'vehicles.error.assigned',
+  'vehicle-archived': 'vehicles.error.archived',
+  'worker-inactive': 'error.worker-inactive',
+  'already-ended': 'error.already-ended',
+  'end-before-start': 'error.end-before-start',
+  'endsOn:before-start': 'error.end-before-start',
+  'label:length': 'vehicles.error.label',
+  'plate:length': 'vehicles.error.plate',
+};
+
+/**
+ * Company vehicles for administrators (E3, ADR 0019): register one with its odometer unit,
+ * assign it to one worker over dates, end that to hand a shared vehicle to someone else, and
+ * archive it once nobody holds it.
+ */
+@Component({
+  selector: 'flie-vehicles',
+  imports: [EndDate, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="page page-split page-split-form">
+      <header class="page-header">
+        <h1>{{ i18n.t('vehicles.title') }}</h1>
+        <p class="muted">{{ i18n.t('vehicles.hint') }}</p>
+        <p>
+          <a routerLink="/trips">{{ i18n.t('trips.title') }}</a>
+        </p>
+      </header>
+
+      @if (message(); as message) {
+        <p class="notice" [class.notice-error]="message.error" role="status">{{ message.text }}</p>
+      }
+
+      <div class="col col-side col-sticky">
+        <section class="card" aria-labelledby="new-vehicle-heading">
+          <h2 id="new-vehicle-heading">{{ i18n.t('vehicles.add') }}</h2>
+          <form class="form" (submit)="create($event)">
+            <div class="field">
+              <label class="field-label" for="vehicle-label">{{ i18n.t('vehicles.label') }}</label>
+              <input
+                id="vehicle-label"
+                required
+                maxlength="80"
+                autocomplete="off"
+                [value]="label()"
+                (input)="label.set($any($event.target).value)"
+              />
+            </div>
+            <div class="form-row">
+              <div class="field grow">
+                <label class="field-label" for="vehicle-plate">{{
+                  i18n.t('vehicles.plate')
+                }}</label>
+                <input
+                  id="vehicle-plate"
+                  maxlength="20"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  [value]="plate()"
+                  (input)="plate.set($any($event.target).value)"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label" for="vehicle-unit">{{ i18n.t('vehicles.unit') }}</label>
+                <select
+                  id="vehicle-unit"
+                  aria-describedby="vehicle-unit-hint"
+                  (change)="unit.set($any($event.target).value)"
+                >
+                  <option value="km" [selected]="unit() === 'km'">
+                    {{ i18n.t('vehicles.km') }}
+                  </option>
+                  <option value="mi" [selected]="unit() === 'mi'">
+                    {{ i18n.t('vehicles.mi') }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <span id="vehicle-unit-hint" class="muted small">{{
+              i18n.t('vehicles.unitHint')
+            }}</span>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="busy() || label().trim() === ''"
+            >
+              {{ i18n.t('common.add') }}
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <div class="col col-main">
+        <section class="card" aria-labelledby="vehicles-heading">
+          <h2 id="vehicles-heading">{{ i18n.t('vehicles.list') }}</h2>
+          <ul class="rows">
+            @for (vehicle of vehicles(); track vehicle.id) {
+              <li class="row vehicle-row" [class.row-inactive]="vehicle.state === 'archived'">
+                <div class="row-main">
+                  <span class="row-title">
+                    {{ vehicle.label }}
+                    @if (vehicle.plate) {
+                      ({{ vehicle.plate }})
+                    }
+                  </span>
+                  <span class="row-meta">
+                    {{ i18n.t(vehicle.unit === 'km' ? 'vehicles.km' : 'vehicles.mi') }} ·
+                    {{
+                      vehicle.lastReading === null
+                        ? i18n.t('vehicles.noReading')
+                        : i18n.t('vehicles.lastReading', {
+                            reading: number(vehicle.lastReading),
+                            unit: vehicle.unit,
+                          })
+                    }}
+                    @if (vehicle.state === 'archived') {
+                      ·
+                      <span class="badge" data-status="deactivated">{{
+                        i18n.t('vehicles.archived')
+                      }}</span>
+                    }
+                  </span>
+                  <ul class="vehicle-assignments">
+                    @for (assignment of vehicle.assignments; track assignment.id) {
+                      <li>
+                        <span>{{ assignment.workerName }} · {{ period(assignment) }}</span>
+                        @if (assignment.endsOn === null || assignment.endsOn >= today) {
+                          <flie-end-date
+                            [label]="
+                              i18n.t('vehicles.endFor', {
+                                vehicle: vehicle.label,
+                                name: assignment.workerName,
+                              })
+                            "
+                            [min]="assignment.startsOn"
+                            [defaultDate]="today"
+                            [disabled]="busy()"
+                            (endConfirmed)="endAssignment(assignment, $event)"
+                          />
+                        }
+                      </li>
+                    } @empty {
+                      <li class="muted small">{{ i18n.t('vehicles.unassigned') }}</li>
+                    }
+                  </ul>
+                  @if (vehicle.state === 'active') {
+                    <form class="form-row" (submit)="assign($event, vehicle)">
+                      <div class="field grow">
+                        <label class="field-label" [for]="'assign-worker-' + vehicle.id">{{
+                          i18n.t('vehicles.assignTo', { vehicle: vehicle.label })
+                        }}</label>
+                        <select
+                          [id]="'assign-worker-' + vehicle.id"
+                          (change)="pick(vehicle.id, 'workerId', $any($event.target).value)"
+                        >
+                          <option value="" [selected]="draft(vehicle.id).workerId === ''">
+                            {{ i18n.t('vehicles.chooseWorker') }}
+                          </option>
+                          @for (worker of activeWorkers(); track worker.id) {
+                            <option
+                              [value]="worker.id"
+                              [selected]="worker.id === draft(vehicle.id).workerId"
+                            >
+                              {{ worker.displayName }}
+                            </option>
+                          }
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label class="field-label" [for]="'assign-from-' + vehicle.id">{{
+                          i18n.t('vehicles.startsOn')
+                        }}</label>
+                        <input
+                          [id]="'assign-from-' + vehicle.id"
+                          type="date"
+                          required
+                          [value]="draft(vehicle.id).startsOn"
+                          (input)="pick(vehicle.id, 'startsOn', $any($event.target).value)"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        class="btn btn-primary"
+                        [disabled]="busy() || draft(vehicle.id).workerId === ''"
+                      >
+                        {{ i18n.t('vehicles.assign') }}
+                      </button>
+                    </form>
+                  }
+                </div>
+                <div class="row-actions">
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [disabled]="busy()"
+                    [attr.aria-label]="
+                      (vehicle.state === 'active'
+                        ? i18n.t('common.archive')
+                        : i18n.t('common.restore')) +
+                      ': ' +
+                      vehicle.label
+                    "
+                    (click)="setState(vehicle)"
+                  >
+                    {{
+                      vehicle.state === 'active'
+                        ? i18n.t('common.archive')
+                        : i18n.t('common.restore')
+                    }}
+                  </button>
+                </div>
+              </li>
+            } @empty {
+              <li class="muted">{{ i18n.t('vehicles.none') }}</li>
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  `,
+})
+export class Vehicles implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly company = inject(CompanyProfile);
+
+  protected readonly today = localToday(this.company.timeZone());
+  protected readonly vehicles = signal<readonly VehicleView[]>([]);
+  private readonly workers = signal<readonly Worker[]>([]);
+  protected readonly activeWorkers = computed(() =>
+    this.workers().filter((worker) => worker.active && !worker.erased),
+  );
+  protected readonly busy = signal(false);
+  protected readonly message = signal<{ text: string; error: boolean } | null>(null);
+  protected readonly label = signal('');
+  protected readonly plate = signal('');
+  protected readonly unit = signal<OdometerUnit>('km');
+  private readonly drafts = signal<
+    Readonly<Record<string, { workerId: string; startsOn: string }>>
+  >({});
+
+  ngOnInit(): void {
+    void this.load();
+  }
+
+  private async load(): Promise<void> {
+    try {
+      const [{ vehicles }, { workers }] = await Promise.all([
+        this.api.get<{ vehicles: VehicleView[] }>('/vehicles'),
+        this.api.get<{ workers: Worker[] }>('/workers'),
+      ]);
+      this.vehicles.set(vehicles);
+      this.workers.set(workers);
+    } catch (error: unknown) {
+      this.fail(error);
+    }
+  }
+
+  protected draft(vehicleId: string): { workerId: string; startsOn: string } {
+    return this.drafts()[vehicleId] ?? { workerId: '', startsOn: this.today };
+  }
+
+  protected pick(vehicleId: string, field: 'workerId' | 'startsOn', value: string): void {
+    this.drafts.update((all) => ({
+      ...all,
+      [vehicleId]: { ...this.draft(vehicleId), [field]: value },
+    }));
+  }
+
+  protected period(assignment: { startsOn: string; endsOn: string | null }): string {
+    const from = this.i18n.formatLocalDate(assignment.startsOn);
+    return assignment.endsOn === null
+      ? this.i18n.t('common.from', { date: from })
+      : this.i18n.t('common.fromTo', { from, to: this.i18n.formatLocalDate(assignment.endsOn) });
+  }
+
+  protected number(value: number): string {
+    return new Intl.NumberFormat(this.i18n.locale()).format(value);
+  }
+
+  protected async create(event: Event): Promise<void> {
+    event.preventDefault();
+    await this.run('vehicles.added', async () => {
+      await this.api.send('POST', '/vehicles', {
+        label: this.label().trim(),
+        plate: this.plate().trim() === '' ? null : this.plate().trim(),
+        unit: this.unit(),
+      });
+      this.label.set('');
+      this.plate.set('');
+    });
+  }
+
+  protected async assign(event: Event, vehicle: VehicleView): Promise<void> {
+    event.preventDefault();
+    const draft = this.draft(vehicle.id);
+    await this.run('vehicles.assigned', async () => {
+      await this.api.send('POST', `/vehicles/${vehicle.id}/assignments`, {
+        workerId: draft.workerId,
+        startsOn: draft.startsOn,
+        endsOn: null,
+      });
+      this.drafts.update((all) => ({
+        ...all,
+        [vehicle.id]: { workerId: '', startsOn: this.today },
+      }));
+    });
+  }
+
+  protected async endAssignment(
+    assignment: { id: string; version: number },
+    endsOn: string,
+  ): Promise<void> {
+    await this.run('vehicles.ended', () =>
+      this.api.send('POST', `/vehicle-assignments/${assignment.id}/end`, {
+        endsOn,
+        version: assignment.version,
+      }),
+    );
+  }
+
+  protected async setState(vehicle: VehicleView): Promise<void> {
+    await this.run(vehicle.state === 'active' ? 'vehicles.archivedDone' : 'vehicles.restored', () =>
+      this.api.send('PATCH', `/vehicles/${vehicle.id}`, {
+        state: vehicle.state === 'active' ? 'archived' : 'active',
+        version: vehicle.version,
+      }),
+    );
+  }
+
+  private async run(done: MessageKey, action: () => Promise<unknown>): Promise<void> {
+    const restore = holdFocus();
+    this.busy.set(true);
+    this.message.set(null);
+    try {
+      await action();
+      await this.load();
+      this.message.set({ text: this.i18n.t(done), error: false });
+    } catch (error: unknown) {
+      this.fail(error);
+      await this.load();
+    } finally {
+      this.busy.set(false);
+      restore();
+    }
+  }
+
+  private fail(error: unknown): void {
+    const refusal =
+      error instanceof ApiError
+        ? (REFUSALS[`${error.field ?? ''}:${error.reason ?? ''}`] ?? REFUSALS[error.reason ?? ''])
+        : undefined;
+    this.message.set({
+      text: this.i18n.t(
+        refusal ?? (error instanceof ApiError ? error.messageKey() : 'error.generic'),
+      ),
+      error: true,
+    });
+  }
+}

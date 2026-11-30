@@ -106,6 +106,7 @@ const UNSET = {
   auditYears: null,
   endedRecordYears: null,
   officialSubmissionYears: null,
+  mileageYears: null,
 };
 
 let admin = '';

@@ -36,3 +36,4 @@
 | [D-1259376f-2cbf-4a29-86a3-a89d3179f875](decisions-details.md#d-1259376f-2cbf-4a29-86a3-a89d3179f875) | Official attendance ports, policy and submission lifecycle (proposed) |
 | [D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8) | Flie serves Belgian construction companies as fully as it can |
 | [D-3a9722da-0993-46f9-ab21-ba75ac04c46b](decisions-details.md#d-3a9722da-0993-46f9-ab21-ba75ac04c46b) | Peppol through the company's own provider, in three steps |
+| [D-127da0a2-919a-4f84-937e-93c003683040](decisions-details.md#d-127da0a2-919a-4f84-937e-93c003683040) | Mileage from typed odometer readings, never from location |

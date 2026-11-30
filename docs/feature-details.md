@@ -246,6 +246,8 @@ Record shared vehicles, trips, units and odometer corrections.
 
 **Acceptance scenario** — Reassign a vehicle, flag overlapping trips and reconcile the mileage export.
 
+**Status** — Implemented in E3 ([ADR 0019](adr/0019-vehicles-and-mileage.md)), locally, 30 November 2026. Administrators register vehicles on **Vehicles** with a fixed unit (km or mi) and assign each to one worker per day; ending one assignment and starting the next reassigns a shared van, as the API test shows. A worker who holds a vehicle records a trip on Today from the odometer at the start and at the end, with no location. Overlapping readings and readings that go back in time are refused with a reason, also when two trips arrive at once, and a replayed trip is stored once. Administrators correct readings with a reason; the recorded readings stay beside the correction. **Trips** lists what each role may see (all, supervised sites, own) and makes the CSV on the device; the browser test records a trip, downloads it and corrects it. Mileage has its own retention period, unset by default, and an active vehicle assignment blocks erasure. Not yet: recording a trip offline, a handover within one day, a worker's own correction, fuel and maintenance.
+
 ## FEAT-ee0660c1-6f8a-4622-a834-05f8a7276dad
 
 **AI-assisted company deployment**

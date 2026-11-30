@@ -46,6 +46,15 @@ export const routes: Routes = [
           import('./pages/official-attendance').then((m) => m.OfficialAttendance),
       },
       {
+        path: 'vehicles',
+        canActivate: [adminOnly],
+        loadComponent: () => import('./pages/vehicles').then((m) => m.Vehicles),
+      },
+      {
+        path: 'trips',
+        loadComponent: () => import('./pages/trips').then((m) => m.Trips),
+      },
+      {
         path: 'workers',
         canActivate: [adminOnly],
         loadComponent: () => import('./pages/workers').then((m) => m.Workers),

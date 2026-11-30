@@ -5,6 +5,8 @@ import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
 const KIM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03';
+const VAN = 'c0a80101-0000-4000-8000-00000000a001';
+const TRIP = 'c0a80101-0000-4000-8000-00000000b001';
 
 interface Export {
   subject: { userId: string | null; workerId: string | null };
@@ -58,6 +60,22 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at) VALUES (?, ?, 'timesheet.approved', 'timesheet', ?, ?)",
     ).bind(crypto.randomUUID(), DEMO.admin, `${ROBIN}/2026-06-01`, at),
+    // A shared van: Robin's assignment, trip and its correction; Kim's later assignment stays out.
+    env.DB.prepare(
+      "INSERT INTO vehicles (id, label, plate, odometer_unit, created_at, updated_at) VALUES (?, 'Van 1 (demo)', '1-ABC-123', 'km', ?, ?)",
+    ).bind(VAN, at, at),
+    env.DB.prepare(
+      "INSERT INTO vehicle_assignments (id, vehicle_id, worker_id, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, ?, '2026-05-01', '2026-06-30', ?, ?)",
+    ).bind(crypto.randomUUID(), VAN, ROBIN, at, at),
+    env.DB.prepare(
+      "INSERT INTO vehicle_assignments (id, vehicle_id, worker_id, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, ?, '2026-07-01', NULL, ?, ?)",
+    ).bind(crypto.randomUUID(), VAN, KIM, at, at),
+    env.DB.prepare(
+      "INSERT INTO vehicle_trips (id, vehicle_id, worker_id, trip_date, recorded_start_reading, recorded_end_reading, start_reading, end_reading, purpose, worksite_id, recorded_by, recorded_at, updated_at) VALUES (?, ?, ?, '2026-06-01', 1000, 1042, 1000, 1024, 'site', ?, ?, ?, ?)",
+    ).bind(TRIP, VAN, ROBIN, HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO vehicle_trip_corrections (id, trip_id, previous_start_reading, previous_end_reading, start_reading, end_reading, reason, corrected_by, corrected_at) VALUES (?, ?, 1000, 1042, 1000, 1024, 'Typing error (demo)', ?, ?)",
+    ).bind(crypto.randomUUID(), TRIP, DEMO.admin, at),
     // A minute in which Robin's changes hit the rate limit, and one for the sign-in limit.
     env.DB.prepare(
       "INSERT INTO rate_limit_refusals (minute, kind, subject) VALUES ('2026-06-02T07:01:00.000Z', 'mutation', ?), ('2026-06-02T07:01:00.000Z', 'auth', '')",
@@ -109,8 +127,17 @@ describe('personal data export', () => {
         'timesheets',
         'worker',
         'workOrders',
+        'vehicleAssignments',
+        'trips',
+        'tripCorrections',
       ].sort(),
     );
+    expect(data.sections['vehicleAssignments']).toHaveLength(1);
+    expect(data.sections['trips']?.[0]).toMatchObject({
+      recordedEndReading: 1042,
+      endReading: 1024,
+      unit: 'km',
+    });
     const text = JSON.stringify(data);
     expect(text).not.toContain(KIM);
     expect(text).not.toContain('Kim only');
