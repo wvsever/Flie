@@ -45,6 +45,9 @@ import * as planning from '../application/planning';
 import * as absenceRequests from '../application/absence-requests';
 import type { AbsenceRequestDeps } from '../application/absence-requests';
 import { D1AbsenceRequestStore } from './adapters/d1-absence-request-store';
+import * as payroll from '../application/payroll';
+import type { PayrollDeps } from '../application/payroll';
+import { D1PayrollStore } from './adapters/d1-payroll-store';
 import { erasePerson, exportPersonalData } from '../application/privacy';
 import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
@@ -94,7 +97,8 @@ interface Context {
     PhotoDeps &
     PlanningDeps &
     RetentionDeps &
-    AbsenceRequestDeps;
+    AbsenceRequestDeps &
+    PayrollDeps;
   readonly actor: Actor | null;
   readonly signIn: SignInProviders;
 }
@@ -526,6 +530,26 @@ const SITE_HANDLERS = {
   'absenceRequest.act': siteMutation((c, b) =>
     absenceRequests.actOnAbsenceRequest(c.sites, c.actor, id(c), b),
   ),
+  'payrollMappings.list': siteRead(
+    (c) => payroll.listPayrollMappings(c.sites, c.actor),
+    (mappings) => ({ mappings }),
+  ),
+  'payrollMappings.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await payroll.createPayrollMapping(c.sites, c.actor, body);
+      // A replay answers 200 with the stored version, so a retried save is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'payrollWeek.get': siteRead(
+    (c) =>
+      payroll.payrollWeek(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('week'),
+        c.url.searchParams.get('version'),
+      ),
+    (week) => week,
+  ),
   'dashboard.get': siteRead(
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
@@ -884,6 +908,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     photos: new D1PhotoStore(env.DB),
     planning: new D1PlanningStore(env.DB),
     absenceRequests: new D1AbsenceRequestStore(env.DB),
+    payroll: new D1PayrollStore(env.DB),
     retention: new D1RetentionStore(env.DB),
     objects: objectStore(env),
     sha256Hex: sha256OfBytes,

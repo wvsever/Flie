@@ -90,7 +90,10 @@ export type RouteId =
   | 'me.absenceRequests.create'
   | 'absenceRequests.list'
   | 'absenceRequest.get'
-  | 'absenceRequest.act';
+  | 'absenceRequest.act'
+  | 'payrollMappings.list'
+  | 'payrollMappings.create'
+  | 'payrollWeek.get';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -189,6 +192,11 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/absence-requests', methods: { GET: 'absenceRequests.list' } },
   { path: '/absence-requests/:id', methods: { GET: 'absenceRequest.get' } },
   { path: '/absence-requests/:id/actions', methods: { POST: 'absenceRequest.act' } },
+  {
+    path: '/payroll/mappings',
+    methods: { GET: 'payrollMappings.list', POST: 'payrollMappings.create' },
+  },
+  { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
   { path: '/photo-policy', methods: { GET: 'photoPolicy.get', PUT: 'photoPolicy.update' } },
   { path: '/rate-limit-alerts', methods: { GET: 'rateLimitAlerts.get' } },
   {

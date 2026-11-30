@@ -606,4 +606,58 @@ export const pagesFr: PageMessages = {
     'Cette absence provient d’une demande approuvée. Annulez plutôt la demande.',
   'error.already-started': 'Ce congé a commencé. Demandez à un administrateur de le modifier.',
   'error.absence-over': 'Ce congé est terminé et ne peut plus être annulé.',
+  'payroll.title': 'Export de paie',
+  'payroll.open': 'Export de paie',
+  'payroll.intro':
+    'Les heures approuvées et les congés approuvés d’une semaine, en lignes avec les codes de votre prestataire de paie. Le fichier est construit sur cet appareil et comparé aux chiffres approuvés avant que vous puissiez le télécharger.',
+  'payroll.exportTitle': 'Exporter cette semaine',
+  'payroll.versionChoice': 'Version de la correspondance',
+  'payroll.versionInForce': 'La version en vigueur cette semaine',
+  'payroll.versionOption': 'Version {version}, à partir du {date}',
+  'payroll.inForce': 'Correspondance version {version} ({format}), en vigueur à partir du {date}.',
+  'payroll.noMapping':
+    'Aucune correspondance de paie n’est en vigueur cette semaine. Enregistrez-en une ci-dessous avant d’exporter.',
+  'payroll.heldBack':
+    'Absents du fichier car leurs heures ne sont pas encore approuvées : {names}.',
+  'payroll.missing':
+    'Ces types d’heures n’ont pas de code dans la correspondance version {version} : {kinds}. Enregistrez une nouvelle version avec un code avant d’exporter.',
+  'payroll.nothing': 'Rien d’approuvé à exporter cette semaine.',
+  'payroll.reconciliation': 'Rapprochement',
+  'payroll.person': 'Personne',
+  'payroll.kind': 'Type',
+  'payroll.approved': 'Approuvé',
+  'payroll.inFile': 'Dans le fichier',
+  'payroll.difference': 'Écart',
+  'payroll.rowMatches': 'concorde',
+  'payroll.matches': 'Le fichier concorde à la minute près avec les heures et congés approuvés.',
+  'payroll.differs':
+    'Totaux qui s’écartent des chiffres approuvés : {count}. Le fichier ne peut pas être téléchargé.',
+  'payroll.download': 'Télécharger le fichier de paie',
+  'payroll.downloadHint':
+    'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne.',
+  'payroll.kind.worked': 'Heures travaillées',
+  'payroll.mappingTitle': 'Correspondance de paie',
+  'payroll.mappingIntro':
+    'Saisissez le code que votre prestataire de paie utilise pour chaque type d’heures ; Flie ne connaît les codes d’aucun prestataire. Une version enregistrée ne change jamais : pour modifier un code, enregistrez une nouvelle version à partir d’un lundi ultérieur.',
+  'payroll.versions': 'Versions',
+  'payroll.noVersions': 'Aucune correspondance enregistrée.',
+  'payroll.versionLine': 'Version {version} · à partir du {date} · {format}',
+  'payroll.notMapped': 'sans code',
+  'payroll.newVersion': 'Nouvelle version',
+  'payroll.effectiveFrom': 'En vigueur à partir du',
+  'payroll.effectiveHint': 'Un lundi après le début de la dernière version.',
+  'payroll.formatName': 'Nom du format de paie',
+  'payroll.codes': 'Codes',
+  'payroll.codeHint':
+    'Jusqu’à 20 lettres, chiffres, points, tirets bas, traits d’union ou barres obliques, commençant par une lettre ou un chiffre. Laissez vide un type que vous n’utilisez pas.',
+  'payroll.save': 'Enregistrer comme nouvelle version',
+  'payroll.saved': 'Version {version} enregistrée.',
+  'payroll.notMonday': 'Choisissez un lundi.',
+  'payroll.notAfterLatest': 'Choisissez un lundi après le début de la dernière version.',
+  'payroll.noCodes': 'Saisissez au moins un code.',
+  'payroll.badCode':
+    'Un code compte au plus 20 lettres, chiffres, points, tirets bas, traits d’union ou barres obliques et commence par une lettre ou un chiffre.',
+  'payroll.badName': 'Saisissez un nom de 60 caractères au plus.',
+  'payroll.staleVersion':
+    'Quelqu’un a enregistré une autre version entre-temps. La liste est à jour ; vérifiez-la et enregistrez à nouveau.',
 };

@@ -39,6 +39,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Release notes (0.1.0 draft) | [docs/release-notes.md](release-notes.md) |
 | Several sign-in providers decision | [docs/adr/0014-several-sign-in-providers.md](adr/0014-several-sign-in-providers.md) |
 | Public demo mode decision | [docs/adr/0016-public-demo-mode.md](adr/0016-public-demo-mode.md) |
+| Payroll mappings decision (proposed) | [docs/adr/0021-payroll-mappings.md](adr/0021-payroll-mappings.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

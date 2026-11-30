@@ -596,4 +596,57 @@ export const pagesNl: PageMessages = {
     'Deze afwezigheid komt uit een goedgekeurde aanvraag. Annuleer de aanvraag.',
   'error.already-started': 'Dit verlof is begonnen. Vraag een beheerder om het te wijzigen.',
   'error.absence-over': 'Dit verlof is voorbij en kan niet meer geannuleerd worden.',
+  'payroll.title': 'Loonexport',
+  'payroll.open': 'Loonexport',
+  'payroll.intro':
+    'Goedgekeurde uren en goedgekeurd verlof van een week, als regels met de codes van je loonverwerker. Het bestand wordt op dit toestel gemaakt en met de goedgekeurde cijfers vergeleken voor je het kunt downloaden.',
+  'payroll.exportTitle': 'Deze week exporteren',
+  'payroll.versionChoice': 'Versie van de koppeling',
+  'payroll.versionInForce': 'De versie die deze week geldt',
+  'payroll.versionOption': 'Versie {version}, vanaf {date}',
+  'payroll.inForce': 'Koppeling versie {version} ({format}), geldig vanaf {date}.',
+  'payroll.noMapping':
+    'Voor deze week geldt geen loonkoppeling. Bewaar er hieronder een voor je exporteert.',
+  'payroll.heldBack': 'Niet in het bestand omdat hun uren nog niet goedgekeurd zijn: {names}.',
+  'payroll.missing':
+    'Deze soorten uren hebben geen code in koppeling versie {version}: {kinds}. Bewaar een nieuwe versie met een code voor je exporteert.',
+  'payroll.nothing': 'Niets goedgekeurd om deze week te exporteren.',
+  'payroll.reconciliation': 'Controle',
+  'payroll.person': 'Persoon',
+  'payroll.kind': 'Soort',
+  'payroll.approved': 'Goedgekeurd',
+  'payroll.inFile': 'In het bestand',
+  'payroll.difference': 'Verschil',
+  'payroll.rowMatches': 'klopt',
+  'payroll.matches': 'Het bestand klopt tot op de minuut met de goedgekeurde uren en het verlof.',
+  'payroll.differs':
+    'Totalen die afwijken van de goedgekeurde cijfers: {count}. Het bestand kan niet gedownload worden.',
+  'payroll.download': 'Loonbestand downloaden',
+  'payroll.downloadHint':
+    'Eén regel per persoon, dag en soort uren, in exacte uren en minuten, met de versie van de koppeling op elke regel.',
+  'payroll.kind.worked': 'Gewerkte uren',
+  'payroll.mappingTitle': 'Loonkoppeling',
+  'payroll.mappingIntro':
+    'Vul per soort uren de code in die je loonverwerker gebruikt; Flie kent de codes van geen enkele verwerker. Een bewaarde versie verandert nooit: om een code te wijzigen bewaar je een nieuwe versie vanaf een latere maandag.',
+  'payroll.versions': 'Versies',
+  'payroll.noVersions': 'Nog geen koppeling bewaard.',
+  'payroll.versionLine': 'Versie {version} · vanaf {date} · {format}',
+  'payroll.notMapped': 'niet gekoppeld',
+  'payroll.newVersion': 'Nieuwe versie',
+  'payroll.effectiveFrom': 'Geldig vanaf',
+  'payroll.effectiveHint': 'Een maandag na het begin van de laatste versie.',
+  'payroll.formatName': 'Naam van het loonformaat',
+  'payroll.codes': 'Codes',
+  'payroll.codeHint':
+    'Tot 20 letters, cijfers, punten, liggende streepjes, koppeltekens of schuine strepen, beginnend met een letter of cijfer. Laat een soort leeg als je ze niet gebruikt.',
+  'payroll.save': 'Als nieuwe versie bewaren',
+  'payroll.saved': 'Versie {version} bewaard.',
+  'payroll.notMonday': 'Kies een maandag.',
+  'payroll.notAfterLatest': 'Kies een maandag na het begin van de laatste versie.',
+  'payroll.noCodes': 'Vul minstens één code in.',
+  'payroll.badCode':
+    'Een code heeft hoogstens 20 letters, cijfers, punten, liggende streepjes, koppeltekens of schuine strepen en begint met een letter of cijfer.',
+  'payroll.badName': 'Vul een naam in van hoogstens 60 tekens.',
+  'payroll.staleVersion':
+    'Iemand anders heeft intussen een versie bewaard. De lijst is nu bijgewerkt; controleer ze en bewaar opnieuw.',
 };

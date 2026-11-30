@@ -1,0 +1,103 @@
+/**
+ * Versioned payroll mappings (ticket E2, second slice; ADR 0021). A mapping names the code a
+ * company's payroll provider uses for each kind of hours Flie exports: approved working time and
+ * each absence category of ADR 0018. Codes are entered by an administrator; Flie ships none, so
+ * nothing here claims to know a real provider's format.
+ */
+import { ABSENCE_CATEGORIES } from './absence-requests';
+import { isWeekStart } from './timesheets';
+
+export const PAYROLL_KINDS = ['worked', ...ABSENCE_CATEGORIES] as const;
+export type PayrollKind = (typeof PAYROLL_KINDS)[number];
+
+/** Each kind's code, or null when the company has not mapped it. */
+export type PayrollCodes = Readonly<Record<PayrollKind, string | null>>;
+
+export interface PayrollMappingInput {
+  readonly effectiveFrom: string;
+  readonly formatName: string;
+  readonly codes: PayrollCodes;
+}
+
+export const MAX_CODE_LENGTH = 20;
+export const MAX_FORMAT_NAME_LENGTH = 60;
+
+/**
+ * A code starts with a letter or digit, so a spreadsheet never reads it as a formula, and holds
+ * only letters, digits, dot, underscore, hyphen and slash.
+ */
+const CODE = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/;
+// Control characters are refused in the name; it is written into every exported line.
+// eslint-disable-next-line no-control-regex
+const CONTROL = /[\u0000-\u001f\u007f]/;
+
+export type MappingViolation =
+  | { readonly field: 'effectiveFrom'; readonly reason: 'monday' }
+  | { readonly field: 'formatName'; readonly reason: 'required' | 'too-long' | 'characters' }
+  | { readonly field: 'codes'; readonly reason: 'required' | 'unknown-kind' | 'empty' }
+  | { readonly field: `codes.${PayrollKind}`; readonly reason: 'too-long' | 'characters' };
+
+const isKind = (value: string): value is PayrollKind =>
+  (PAYROLL_KINDS as readonly string[]).includes(value);
+
+/** Reads and normalises a new mapping version's fields; a blank code means "not mapped". */
+export function readMapping(
+  input: Readonly<Record<string, unknown>>,
+): { ok: true; mapping: PayrollMappingInput } | { ok: false; violation: MappingViolation } {
+  const effectiveFrom = input['effectiveFrom'];
+  if (!isWeekStart(effectiveFrom))
+    return { ok: false, violation: { field: 'effectiveFrom', reason: 'monday' } };
+  const rawName = input['formatName'];
+  const formatName = typeof rawName === 'string' ? rawName.trim() : '';
+  if (formatName === '')
+    return { ok: false, violation: { field: 'formatName', reason: 'required' } };
+  if (formatName.length > MAX_FORMAT_NAME_LENGTH)
+    return { ok: false, violation: { field: 'formatName', reason: 'too-long' } };
+  if (CONTROL.test(formatName))
+    return { ok: false, violation: { field: 'formatName', reason: 'characters' } };
+  const rawCodes = input['codes'];
+  if (typeof rawCodes !== 'object' || rawCodes === null || Array.isArray(rawCodes))
+    return { ok: false, violation: { field: 'codes', reason: 'required' } };
+  const given = rawCodes as Readonly<Record<string, unknown>>;
+  if (Object.keys(given).some((key) => !isKind(key)))
+    return { ok: false, violation: { field: 'codes', reason: 'unknown-kind' } };
+  const codes = {} as Record<PayrollKind, string | null>;
+  for (const kind of PAYROLL_KINDS) {
+    const raw = given[kind];
+    const code = typeof raw === 'string' ? raw.trim() : '';
+    if (raw !== undefined && raw !== null && typeof raw !== 'string')
+      return { ok: false, violation: { field: `codes.${kind}`, reason: 'characters' } };
+    if (code.length > MAX_CODE_LENGTH)
+      return { ok: false, violation: { field: `codes.${kind}`, reason: 'too-long' } };
+    if (code !== '' && !CODE.test(code))
+      return { ok: false, violation: { field: `codes.${kind}`, reason: 'characters' } };
+    codes[kind] = code === '' ? null : code;
+  }
+  if (PAYROLL_KINDS.every((kind) => codes[kind] === null))
+    return { ok: false, violation: { field: 'codes', reason: 'empty' } };
+  return { ok: true, mapping: { effectiveFrom, formatName, codes } };
+}
+
+export const sameMapping = (a: PayrollMappingInput, b: PayrollMappingInput): boolean =>
+  a.effectiveFrom === b.effectiveFrom &&
+  a.formatName === b.formatName &&
+  PAYROLL_KINDS.every((kind) => a.codes[kind] === b.codes[kind]);
+
+/**
+ * The version in force for a week: the one with the latest effective Monday on or before it.
+ * Versions are numbered in the order of their effective dates, so this is also the highest number.
+ */
+export function mappingInForce<T extends { readonly effectiveFrom: string }>(
+  versions: readonly T[],
+  week: string,
+): T | null {
+  let found: T | null = null;
+  for (const version of versions) {
+    if (
+      version.effectiveFrom <= week &&
+      (found === null || version.effectiveFrom > found.effectiveFrom)
+    )
+      found = version;
+  }
+  return found;
+}

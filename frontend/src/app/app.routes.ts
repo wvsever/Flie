@@ -30,6 +30,11 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/timesheets').then((m) => m.Timesheets),
       },
       {
+        path: 'payroll',
+        canActivate: [adminOnly],
+        loadComponent: () => import('./pages/payroll').then((m) => m.Payroll),
+      },
+      {
         path: 'sites',
         canActivate: [supervisorOrAdmin],
         loadComponent: () => import('./pages/sites').then((m) => m.Sites),
