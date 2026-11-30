@@ -7,6 +7,7 @@ import {
 import type { EventType } from '../../domain/time';
 import type {
   AuditSweep,
+  DeletedEndedRecords,
   DeletedPlans,
   DeletedTime,
   DeletedWorkOrders,
@@ -47,8 +48,77 @@ interface PolicyRow {
   plan_years: number | null;
   work_order_years: number | null;
   audit_years: number | null;
+  ended_record_years: number | null;
   version: number;
 }
+
+/*
+ * Ended-record retention (ADR 0012, amendment of 30 November 2026). ?1 is the cutoff day,
+ * ?2 its start as an instant and ?3 the limit per kind. A worker or site still "has kept
+ * records" while a time record, plan or work order dated before the cutoff refers to it:
+ * those are the records an ended engagement or assignment could still be needed to explain.
+ */
+const WORKER_HAS_OLD = (worker: string): string => `(
+  EXISTS (SELECT 1 FROM time_events t WHERE t.worker_id = ${worker} AND t.occurred_at < ?2)
+  OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worker_id = ${worker} AND t.occurred_at < ?2)
+  OR EXISTS (SELECT 1 FROM timesheets t WHERE t.worker_id = ${worker} AND t.week_start < ?1)
+  OR EXISTS (SELECT 1 FROM timesheet_approvals t WHERE t.worker_id = ${worker} AND t.week_start < ?1)
+  OR EXISTS (SELECT 1 FROM shifts t WHERE t.worker_id = ${worker} AND t.shift_date < ?1)
+  OR EXISTS (SELECT 1 FROM absences t WHERE t.worker_id = ${worker} AND t.absence_date < ?1)
+  OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = ${worker} AND t.planned_on < ?1))`;
+const SITE_HAS_OLD = (site: string): string => `(
+  EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = ${site} AND t.occurred_at < ?2)
+  OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worksite_id = ${site} AND t.occurred_at < ?2)
+  OR EXISTS (SELECT 1 FROM shifts t WHERE t.worksite_id = ${site} AND t.shift_date < ?1)
+  OR EXISTS (SELECT 1 FROM work_orders t WHERE t.worksite_id = ${site} AND t.planned_on < ?1))`;
+/** A worker or site row goes only when nothing at all refers to it any more. */
+const WORKER_REFERENCED = `(
+  EXISTS (SELECT 1 FROM engagements t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM assignments t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM time_events t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM timesheets t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM timesheet_approvals t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM shifts t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM absences t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = w.id))`;
+const SITE_REFERENCED = `(
+  EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM time_corrections t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM shifts t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM work_orders t WHERE t.worksite_id = s.id)
+  -- Workers' plans and "what changed" are read from the newest two published schedules,
+  -- which hold shifts as JSON; a site named in one of them stays.
+  OR EXISTS (SELECT 1 FROM schedule_revisions r
+    WHERE r.number >= (SELECT max(number) - 1 FROM schedule_revisions) AND instr(r.shifts, s.id) > 0))`;
+const ENDED_DELETES = [
+  `DELETE FROM assignments WHERE id IN (
+     SELECT a.id FROM assignments a
+     WHERE a.ends_on IS NOT NULL AND a.ends_on < ?1
+       AND NOT ${WORKER_HAS_OLD('a.worker_id')} AND NOT ${SITE_HAS_OLD('a.worksite_id')}
+     LIMIT ?3)`,
+  `DELETE FROM engagements WHERE id IN (
+     SELECT e.id FROM engagements e
+     WHERE e.ends_on IS NOT NULL AND e.ends_on < ?1 AND NOT ${WORKER_HAS_OLD('e.worker_id')}
+     LIMIT ?3)`,
+  // A former worker: no login, deactivated before the cutoff, and nothing left that refers to
+  // them. Their name goes with the row; no snapshot or audit detail holds it (ADR 0013).
+  `DELETE FROM workers WHERE id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  `DELETE FROM worksites WHERE id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  `DELETE FROM projects WHERE id IN (
+     SELECT p.id FROM projects p
+     WHERE p.state = 'archived' AND p.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+     LIMIT ?3)`,
+] as const;
 
 const changes = (result: D1Result | undefined): number => result?.meta.changes ?? 0;
 
@@ -62,7 +132,7 @@ export class D1RetentionStore implements RetentionStore {
     const row = (
       await this.db
         .prepare(
-          'SELECT time_record_years, plan_years, work_order_years, audit_years, version FROM retention_policy WHERE id = 1',
+          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, version FROM retention_policy WHERE id = 1',
         )
         .all<PolicyRow>()
     ).results[0];
@@ -72,6 +142,7 @@ export class D1RetentionStore implements RetentionStore {
           planYears: null,
           workOrderYears: null,
           auditYears: null,
+          endedRecordYears: null,
           version: 0,
         }
       : {
@@ -79,6 +150,7 @@ export class D1RetentionStore implements RetentionStore {
           planYears: row.plan_years,
           workOrderYears: row.work_order_years,
           auditYears: row.audit_years,
+          endedRecordYears: row.ended_record_years,
           version: row.version,
         };
   }
@@ -89,19 +161,25 @@ export class D1RetentionStore implements RetentionStore {
     actorId: string,
     at: string,
   ): Promise<boolean> {
-    const values = [years.timeRecordYears, years.planYears, years.workOrderYears, years.auditYears];
+    const values = [
+      years.timeRecordYears,
+      years.planYears,
+      years.workOrderYears,
+      years.auditYears,
+      years.endedRecordYears,
+    ];
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
-              `INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, version, updated_by, updated_at)
-               VALUES (1, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+              `INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, ended_record_years, version, updated_by, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...values, actorId, at)
         : this.db
             .prepare(
               `UPDATE retention_policy SET time_record_years = ?, plan_years = ?, work_order_years = ?, audit_years = ?,
-                 version = version + 1, updated_by = ?, updated_at = ?
+                 ended_record_years = ?, version = version + 1, updated_by = ?, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
             .bind(...values, actorId, at, expectedVersion);
@@ -111,7 +189,8 @@ export class D1RetentionStore implements RetentionStore {
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'retention-policy.update', 'retention-policy', '1', ?,
-             json_object('timeRecordYears', ?, 'planYears', ?, 'workOrderYears', ?, 'auditYears', ?)
+             json_object('timeRecordYears', ?, 'planYears', ?, 'workOrderYears', ?, 'auditYears', ?,
+               'endedRecordYears', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, at, ...values),
@@ -409,6 +488,26 @@ export class D1RetentionStore implements RetentionStore {
       deleted: changes(occurrences) + changes(deleted),
       scanned: rows.results.length,
       passComplete,
+    };
+  }
+
+  async deleteEndedRecords(
+    cutoff: LocalDate,
+    cutoffIso: string,
+    limit: number,
+  ): Promise<DeletedEndedRecords> {
+    // One batch, in this order: an assignment or engagement deleted first can free its worker
+    // or site in the same run, and a site deleted first can free its project.
+    const results = await this.db.batch(
+      ENDED_DELETES.map((sql) => this.db.prepare(sql).bind(cutoff, cutoffIso, limit)),
+    );
+    const [assignments, engagements, workers, worksites, projects] = results.map(changes);
+    return {
+      assignments: assignments ?? 0,
+      engagements: engagements ?? 0,
+      workers: workers ?? 0,
+      worksites: worksites ?? 0,
+      projects: projects ?? 0,
     };
   }
 

@@ -312,6 +312,10 @@ export const pagesFr: PageMessages = {
   'settings.workOrderYears': 'Conserver les bons de travail acceptés',
   'settings.workOrderHint':
     "Bons de travail acceptés modifiés pour la dernière fois depuis plus longtemps, avec leurs photos et leur historique. Le travail en cours n'est jamais supprimé.",
+  'settings.endedRecordYears':
+    'Conserver les affectations terminées, chantiers archivés et anciens travailleurs',
+  'settings.endedRecordHint':
+    'Compté depuis la fin d’un engagement ou d’une affectation, l’archivage d’un chantier ou d’un projet, ou la désactivation d’un travailleur sans connexion. Chacun n’est supprimé que lorsque plus aucune heure, planification ou ordre de travail conservé n’y fait référence.',
   'settings.auditYears': "Conserver l'historique d'audit",
   'settings.auditHint':
     "Connexions plus anciennes et historique de données qui n'existent plus. L'historique des données encore conservées reste.",

@@ -80,6 +80,45 @@ async function metered(
   return response;
 }
 
+/** Former workers without a login, ended two years ago, at closed sites of closed projects. */
+const ENDED_WORKERS = 60;
+const CLOSED_SITES = 20;
+const CLOSED_PROJECTS = 5;
+
+async function seedEndedRecords(): Promise<void> {
+  const at = '2024-10-31T12:00:00.000Z';
+  const projects = Array.from({ length: CLOSED_PROJECTS }, () => crypto.randomUUID());
+  const sites = Array.from({ length: CLOSED_SITES }, () => crypto.randomUUID());
+  const statements: D1PreparedStatement[] = [];
+  for (const id of projects)
+    statements.push(
+      env.DB.prepare(
+        "INSERT INTO projects (id, label, state, created_at, updated_at) VALUES (?, 'Closed project (synthetic)', 'archived', ?, ?)",
+      ).bind(id, at, at),
+    );
+  for (const [index, id] of sites.entries())
+    statements.push(
+      env.DB.prepare(
+        "INSERT INTO worksites (id, project_id, label, timezone, state, created_at, updated_at) VALUES (?, ?, 'Closed site (synthetic)', 'Europe/Brussels', 'archived', ?, ?)",
+      ).bind(id, projects[index % CLOSED_PROJECTS], at, at),
+    );
+  for (let index = 0; index < ENDED_WORKERS; index += 1) {
+    const workerId = crypto.randomUUID();
+    statements.push(
+      env.DB.prepare(
+        "INSERT INTO workers (id, display_name, user_id, active, created_at, updated_at) VALUES (?, 'Former worker (synthetic)', NULL, 0, ?, ?)",
+      ).bind(workerId, at, at),
+      env.DB.prepare(
+        "INSERT INTO engagements (id, worker_id, employer_id, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, ?, '2024-06-01', '2024-10-31', ?, ?)",
+      ).bind(crypto.randomUUID(), workerId, EMPLOYER, at, at),
+      env.DB.prepare(
+        "INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, ?, 'crew', '2024-06-01', '2024-10-31', ?, ?)",
+      ).bind(crypto.randomUUID(), workerId, sites[index % CLOSED_SITES], at, at),
+    );
+  }
+  await env.DB.batch(statements);
+}
+
 /** Two years of old plans, work orders and audit events, for the other retention sweeps. */
 const OLD_DAYS = 60;
 const OLD_WORK_ORDERS = 300;
@@ -338,8 +377,9 @@ describe('REL1 capacity', () => {
 
     // 5. The nightly run with every period set to one year, repeated until each backlog is gone.
     const old = await seedOldRecords(crew);
+    await seedEndedRecords();
     await env.DB.prepare(
-      'INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, version, updated_by, updated_at) VALUES (1, 1, 1, 1, 1, 1, ?, ?)',
+      'INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, ended_record_years, version, updated_by, updated_at) VALUES (1, 1, 1, 1, 1, 1, 1, ?, ?)',
     )
       .bind(DEMO.admin, new Date().toISOString())
       .run();
@@ -380,8 +420,10 @@ describe('REL1 capacity', () => {
         plans?: { shifts: number };
         workOrders?: { workOrders: number };
         audit?: { deleted: number; passComplete: boolean };
+        ended?: Record<string, number>;
       };
       const recordsLeft =
+        Object.values(swept.ended ?? {}).some((deleted) => deleted > 0) ||
         (swept.plans?.shifts ?? 0) > 0 ||
         (swept.workOrders?.workOrders ?? 0) > 0 ||
         (swept.audit?.deleted ?? 0) > 0 ||
@@ -403,6 +445,18 @@ describe('REL1 capacity', () => {
         "SELECT count(*) AS n FROM audit_events WHERE action = 'session.created' AND occurred_at < '2025-01-01'",
       ).first('n'),
     ).toBe(0);
+    // Former workers, their ended engagements and assignments, and archived sites and projects.
+    for (const [table, where] of [
+      ['workers', "display_name = 'Former worker (synthetic)'"],
+      ['engagements', "ends_on < '2025-01-01'"],
+      ['assignments', "ends_on < '2025-01-01'"],
+      ['worksites', "label = 'Closed site (synthetic)'"],
+      ['projects', "label = 'Closed project (synthetic)'"],
+    ] as const)
+      expect(
+        await env.DB.prepare(`SELECT count(*) AS n FROM ${table} WHERE ${where}`).first('n'),
+        table,
+      ).toBe(0);
     // Events about the crew's worker records stay, because the records are kept.
     expect(
       await env.DB.prepare(

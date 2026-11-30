@@ -3,7 +3,8 @@ import { Api, ApiError } from '../api/api';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 
-type Period = 'timeRecordYears' | 'planYears' | 'workOrderYears' | 'auditYears';
+type Period =
+  'timeRecordYears' | 'planYears' | 'workOrderYears' | 'auditYears' | 'endedRecordYears';
 
 type RetentionPolicy = Readonly<Record<Period, number | null>> & { readonly version: number };
 
@@ -29,6 +30,12 @@ const FIELDS: readonly PeriodField[] = [
     id: 'work-order-years',
     label: 'settings.workOrderYears',
     hint: 'settings.workOrderHint',
+  },
+  {
+    period: 'endedRecordYears',
+    id: 'ended-record-years',
+    label: 'settings.endedRecordYears',
+    hint: 'settings.endedRecordHint',
   },
   {
     period: 'auditYears',
@@ -97,6 +104,7 @@ export class RetentionSettings implements OnInit {
     planYears: null,
     workOrderYears: null,
     auditYears: null,
+    endedRecordYears: null,
   });
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -116,6 +124,7 @@ export class RetentionSettings implements OnInit {
       planYears: policy.planYears,
       workOrderYears: policy.workOrderYears,
       auditYears: policy.auditYears,
+      endedRecordYears: policy.endedRecordYears,
     });
   }
 

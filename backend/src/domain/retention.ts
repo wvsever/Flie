@@ -102,12 +102,17 @@ export function planTimeRetention(input: RetentionInput): RetentionPlan {
  * nothing of that kind is deleted. A record goes only once its whole period
  * has passed: a shift on the cutoff day itself is still kept.
  */
-export type RecordKind = 'plans' | 'workOrders' | 'audit';
+export type RecordKind = 'plans' | 'workOrders' | 'audit' | 'ended';
 
 export interface RecordYears {
   readonly planYears: number | null;
   readonly workOrderYears: number | null;
   readonly auditYears: number | null;
+  /**
+   * Ended engagements and assignments, archived worksites and projects, and former workers
+   * without a login: how long they are kept after they ended or were archived.
+   */
+  readonly endedRecordYears: number | null;
 }
 
 /** Records dated before this day are past their period; null keeps everything. */
@@ -123,6 +128,7 @@ export function recordCutoffs(
     plans: recordCutoff(today, years.planYears),
     workOrders: recordCutoff(today, years.workOrderYears),
     audit: recordCutoff(today, years.auditYears),
+    ended: recordCutoff(today, years.endedRecordYears),
   };
 }
 

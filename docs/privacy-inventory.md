@@ -10,7 +10,7 @@ What personal data a Flie installation holds, why, and for how long. Each compan
 | `sessions` | Session token **hash**, created, expiry and revocation times | Keeping a member signed in | Until expiry (14 days) or revocation; the nightly run then deletes the row ([ADR 0012](adr/0012-record-retention.md)) |
 | `invitations` | Invitee display name, invitation token **hash** | Inviting a member | Deleted by the nightly run 30 days after it was accepted, revoked or expired |
 | `auth_flows` | Short-lived sign-in state, no profile data | Completing a sign-in | Minutes; expired rows are deleted nightly |
-| `workers`, `engagements`, `assignments` | Name, employer, dated site assignments | Who works where and for whom | Ended records are kept; nothing is deleted. |
+| `workers`, `engagements`, `assignments` | Name, employer, dated site assignments | Who works where and for whom | Until an administrator sets a period for ended records under **Settings → Record retention**, nothing is deleted. Once set, the nightly run deletes engagements and assignments that ended longer ago, and deactivated workers without a login, each only once no kept time record, plan or work order refers to it ([ADR 0012](adr/0012-record-retention.md#amendment-ended-and-archived-records-30-november-2026)). Workers with a login are kept with their member account. |
 | `time_events`, `time_corrections`, `time_adjustments` | Working-time events, device and server times, chosen site, correction reasons | Internal working time | Until an administrator sets a period under **Settings → Record retention**, nothing is deleted. The company must choose it from its legal duty to keep working-time records. Once set, the nightly run deletes whole approved weeks that ended more than that many years ago. A week that is not approved is never deleted ([ADR 0012](adr/0012-record-retention.md)). |
 | `timesheets`, `timesheet_approvals` | Weekly totals and every approved snapshot, approver and reopen reasons | Review, approval and payroll export | As for time events: deleted with their week |
 | `work_orders`, `work_order_changes` | Assigned worker, completion notes, who changed what | Work instructions and evidence | Until an administrator sets a period for accepted work orders, nothing is deleted. Once set, accepted orders last changed longer ago are deleted nightly with their photos, objects, history and audit events. An order that is not accepted is never deleted. |
@@ -41,6 +41,5 @@ An administrator can erase a former worker or member from **Workers → Erase**,
 
 ## Not yet done
 
-- A retention period for workers, engagements, assignments and site records, which other records refer to.
 - A person's own self-service download.
 - Erasing a member who has no worker record from the People page (the API supports it).

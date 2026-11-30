@@ -55,4 +55,4 @@ Flie records internal hours. It does not yet make any official attendance regist
 
 ## Next
 
-The next engineering work is retention for worker, engagement, assignment and site records (REL1). The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution). Also open: [T4](docs/implementation-plan.md#ticket-t4), so a reviewer can change the time of a recorded entry or the site of a start from an earlier day; today neither can be corrected once a later day follows.
+The next engineering work is the official CIaO link per worksite (BE2, first slice). The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution). Also open: [T4](docs/implementation-plan.md#ticket-t4), so a reviewer can change the time of a recorded entry or the site of a start from an earlier day; today neither can be corrected once a later day follows.

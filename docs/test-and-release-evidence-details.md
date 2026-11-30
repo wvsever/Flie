@@ -526,6 +526,29 @@ The initial bundle is 298.50 kB.
 | Found and fixed on the way | Two bugs, each fixed and tested:<ul><li>An online start was confirmed before the card noticed it waiting, so the card did not reload. A reload that failed offline then showed the order as assigned again. The card now reacts to a count of answered actions and keeps confirmed ones; a unit test fails without the fix.</li><li>One sync on reconnecting could fail while the connection settled, so the card now retries up to three times.</li></ul> |
 | Throttled outbox | A 429 with `Retry-After: 30` keeps both taps, sends nothing for 29 s and sends both at 30 s. |
 
+**Results: retention of ended records (REL1), 30 November 2026** — [ADR 0012 amendment](adr/0012-record-retention.md#amendment-ended-and-archived-records-30-november-2026), migration `0018`. Local only, synthetic data, at commit `2af4490`. `npm run check` passed (exit 0):
+
+- backend: 478 tests in 36 files;
+- Angular: 122 tests in 25 files;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 17/17;
+- bootstrap checks: 10/10;
+- Playwright: 102.
+
+| Check | Actual result |
+|---|---|
+| Unset default | With the period unset, a former worker's engagement, assignment, site and project all stay, and no sweep is recorded. |
+| One run | With one year set, a deactivated worker without a login, their engagement and assignment that ended the day before the cutoff, and the site and project archived that day are all deleted in one run. The sweep records 1 of each. |
+| Boundary day | Records that ended on the cutoff day itself stay. An active worker's ended engagement goes, but the worker stays. |
+| Referenced by kept time | A start before the cutoff, kept because time records have no period, keeps the engagement, assignment, worker, site and project. Once that time is gone, the next run deletes them. |
+| Not ended | An engagement and assignment without an end date stay, however old, and so do their worker and site. |
+| Kept schedule | An archived site named in a kept published schedule stays, and its project with it. |
+| Repeated sweep | A second run deletes nothing and records zeros. |
+| Access | Supervisors and workers get 403. Values 0, 31, 1.5 and "2" get 422, and 30 and null are accepted. The settings page saves the new period with the others. |
+| Capacity | With every period at one year and 60 former workers at 20 closed sites of 5 closed projects added, all of them are gone by the end of the nightly loop. The busiest night read 4,924 rows with 19 D1 calls, against 4,684 before. Every night of the loop counts toward that figure. |
+| Finding | The 240 extra rows come from the existing time sweep's worker check: about four rows per worker record every night, so the nightly cost grows with the number of worker records. Deleting former workers lowers it again. Plan nights are the busiest, so the new sweep runs only on nights without plan or work-order deletions. A first version also checked every published schedule for a site; it now checks only the newest two, which are the ones the app reads. |
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
