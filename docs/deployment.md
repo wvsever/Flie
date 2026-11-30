@@ -25,12 +25,31 @@ npm run check                   # format, lint, type checks, repository checks, 
 | `npm run workload` | The A3 cost workload: a 25-worker crew works one week through the Worker against local D1 after a year of seeded history. Prints rows read and written per day and per route, and fails if a day exceeds the D1 or Workers free allowance or a request reads 5,000 rows or more. Takes about 15 seconds. See [cost workload](#cost-workload). |
 | `npm run rehearse:backup` | Backup and restore rehearsal (REL1): builds a synthetic installation in a throwaway directory, exports D1 and copies every photo object, restores both into empty local storage and compares every table and photo checksum. It also checks that the comparison catches a changed row. Needs `npm run build -w frontend` first. Takes about 30 seconds. See [backup and restore](#backup-and-restore). |
 | `npm run rehearse:bootstrap` | Rehearses `npm run bootstrap:admin` against a throwaway local database: an empty database, a repeated run before the link is used, a run once an administrator exists, and bad input. Takes about 25 seconds. See [sign-in configuration](#sign-in-configuration). |
+| `npm run demo` | Builds the frontend, **replaces** the local database with a realistic demo company and serves it on http://localhost:8787. See [demo company](#demo-company). |
+| `npm run demo:data -- [--reset] [--language nl\|fr]` | Builds only the demo company. Refuses to replace existing local data without `--reset`. |
+| `npm run rehearse:demo` | Builds the demo company in a throwaway database and checks the dashboard has work waiting, so a schema change cannot quietly break the demo. Takes about 20 seconds. |
 | `npm run bootstrap:admin` | Creates the first administrator invitation and prints its one-time link. See [sign-in configuration](#sign-in-configuration). |
 | `npm run e2e` | Playwright browser tests (mobile and desktop Chromium) against a fresh local database. Needs `npm run build -w frontend`. |
 | `npm run dev:web` | Angular dev server on http://localhost:4200 with `/api` proxied to `npm run dev -w backend`. |
 | `npm run db:migrate:local` / `npm run db:seed:local` | Apply migrations from `database/migrations` and the synthetic seed to the local D1 database in `backend/.wrangler/`. |
 
 Delete `backend/.wrangler/` to reset local data.
+
+### Demo company
+
+For people evaluating Flie, `npm run demo` builds a Belgian construction company in the local database and starts the app. Sign in on the sign-in page as any listed member; the command prints each member's role and sites, and the [demo guide](demo-guide.md) suggests what to try with each role. It needs no account or network once installed.
+
+What is in it, with dates relative to today in Brussels time:
+
+- 14 people: an administrator, two site supervisors, employees, an electrician from a subcontractor and two roofers without a phone, whose hours the supervisor enters from a paper week sheet. One former employee is deactivated.
+- Five projects and seven sites, one archived; one worker splits the week between two sites.
+- Six weeks of clock history without public holidays, approved week by week through the app. Two weeks ago, a forgotten lunch break was added after the week was reopened, so the approval history shows a reopening.
+- Last week handed in and waiting for approval, except one worker who has not handed in.
+- Twelve work orders: draft, assigned, in progress, completed and waiting for acceptance, returned with a reason, and accepted. Ten photos were uploaded by the assigned workers while the work was in progress. They are procedural textures (brick, tiles, concrete, insulation, formwork) drawn by `scripts/demo-photos.ts`, not pictures of a real site.
+- A published plan for this week and next with an absence, and a second revision that changes one shift.
+- A pending invitation, and on a working day between 06:30 and 21:00, crews clocked in at their sites, one of them without choosing a site yet.
+
+`--language fr` writes the company, sites and notes in French. Names and addresses are synthetic: real first names, surnames and streets, never a real combination ([D-2f33b6d2-09bb-4cec-aae9-b4063cc223c2](decisions-details.md#d-2f33b6d2-09bb-4cec-aae9-b4063cc223c2)). Past clock events are written directly, as the [cost workload](#cost-workload) does; approvals, corrections, work orders, the plan and today's clock-ins go through the running Worker and its rules. The local sign-in works only on `localhost`, so this demo runs on the evaluator's own computer or is shown by screen sharing. A hosted [public demo installation](#public-demo-installation) uses the smaller synthetic seed instead, because it rebuilds itself every night without this script.
 
 ## Repository layout
 

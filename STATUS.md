@@ -12,6 +12,7 @@
 - Pull-request CI ([A2](docs/implementation-plan.md#ticket-a2)) runs lint, type checks, unit, smoke and browser tests. To build and test locally, see [local development](docs/deployment.md#local-development).
 - A local cost workload ([A3](docs/implementation-plan.md#ticket-a3)) shows a 25-worker crew using under 2 % of the free daily database and request allowances.
 - The app's messages are split so the first download stays under 300 kB.
+- `npm run demo` builds a realistic [demo company](docs/deployment.md#demo-company) with six weeks of history, work orders with photos and a published plan; the [demo guide](docs/demo-guide.md) walks evaluators through it by role.
 
 ### Company, people and sites
 
@@ -54,4 +55,4 @@ Flie records internal hours. It does not yet make any official attendance regist
 
 ## Next
 
-The next engineering work is retention for worker, engagement, assignment and site records (REL1). The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).
+The next engineering work is retention for worker, engagement, assignment and site records (REL1). The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution). Also open: [T4](docs/implementation-plan.md#ticket-t4), so a reviewer can change the time of a recorded entry or the site of a start from an earlier day; today neither can be corrected once a later day follows.
