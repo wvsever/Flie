@@ -3,6 +3,7 @@ import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
+import { localToday, shiftDays } from '../shared/today';
 
 interface ScheduleShift {
   readonly id: string;
@@ -151,7 +152,16 @@ export class MySchedule implements OnInit {
     return this.i18n.t(`schedule.change.${kind}`);
   }
 
+  /** "Today", "Tomorrow", or the weekday with the date: a plan is read by day of the week. */
   protected day(date: string): string {
-    return this.i18n.formatDate(`${date}T12:00:00Z`, 'UTC', 'short');
+    const today = localToday(this.company.timeZone());
+    if (date === today) return this.i18n.t('schedule.today');
+    if (date === shiftDays(today, 1)) return this.i18n.t('schedule.tomorrow');
+    return new Intl.DateTimeFormat(this.i18n.locale(), {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      timeZone: 'UTC',
+    }).format(new Date(`${date}T12:00:00Z`));
   }
 }

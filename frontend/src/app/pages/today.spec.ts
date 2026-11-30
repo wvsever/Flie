@@ -25,7 +25,7 @@ async function render(day: MyDay): Promise<HTMLElement> {
 }
 
 describe('Today', () => {
-  it('shows the single assigned site with its address', async () => {
+  it('shows the single assigned site with its address in the working-time card', async () => {
     const root = await render({
       date: '2026-11-30',
       worker: { id: 'w', displayName: 'Robin Worker' },
@@ -42,9 +42,11 @@ describe('Today', () => {
         },
       ],
     });
-    expect(root.querySelector('#site-heading')?.textContent).toContain('Your site today');
-    expect(root.querySelector('.site-name')?.textContent).toContain('Harbour Lane 12');
-    expect(root.textContent).toContain('12 Harbour Lane');
+    // One crew site: the working-time card names it with its address; no separate site card.
+    expect(root.querySelector('#site-heading')).toBeNull();
+    const card = root.querySelector('.time-card');
+    expect(card?.textContent).toContain('Harbour Lane 12');
+    expect(card?.textContent).toContain('12 Harbour Lane');
   });
 
   it('explains when nothing is planned, without blocking the day', async () => {

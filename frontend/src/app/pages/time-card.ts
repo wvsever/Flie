@@ -46,6 +46,17 @@ interface Overlay {
   selector: 'flie-time-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    .time-address {
+      margin: -0.5rem 0 0.75rem;
+    }
+    /* Two buttons side by side on a phone: one line each, even in longer languages. */
+    .time-actions .btn {
+      padding-inline: 0.5rem;
+      white-space: nowrap;
+    }
+    .hand-in {
+      margin-bottom: 0.75rem;
+    }
     .official {
       margin-top: 0.75rem;
     }
@@ -95,6 +106,12 @@ interface Overlay {
             {{ i18n.t('time.changeSite') }}
           </button>
         </p>
+        @if (siteAddress(); as address) {
+          <p class="time-address muted">{{ address }}</p>
+        }
+        @if (plannedElsewhere(); as planned) {
+          <p class="time-address muted">{{ i18n.t('time.plannedToday', { site: planned }) }}</p>
+        }
         <button type="button" class="btn btn-primary btn-block btn-huge" (click)="act('start')">
           {{ i18n.t('time.start') }}
         </button>
@@ -128,6 +145,12 @@ interface Overlay {
               </button>
             }
           </p>
+          @if (siteAddress(); as address) {
+            <p class="time-address muted">{{ address }}</p>
+          }
+          @if (plannedElsewhere(); as planned) {
+            <p class="time-address muted">{{ i18n.t('time.plannedToday', { site: planned }) }}</p>
+          }
         }
         <div class="time-actions">
           @if (state() === 'working') {
@@ -307,13 +330,6 @@ interface Overlay {
         <p class="notice notice-error">{{ i18n.t('time.noStorage') }}</p>
       }
 
-      @if (
-        state() === 'off' && (time()?.sessions?.length ?? 0) > 0 && outbox.pending().length === 0
-      ) {
-        <button type="button" class="btn btn-secondary" (click)="handIn()">
-          {{ i18n.t('time.handIn') }}
-        </button>
-      }
       @if (time(); as time) {
         @if (time.sessions.length > 0) {
           <p class="time-total">
@@ -325,6 +341,14 @@ interface Overlay {
             }
           </ul>
         }
+      }
+      <!-- Once a week, after the day's hours: kept away from the start and stop buttons. -->
+      @if (
+        state() === 'off' && (time()?.sessions?.length ?? 0) > 0 && outbox.pending().length === 0
+      ) {
+        <button type="button" class="btn btn-secondary hand-in" (click)="handIn()">
+          {{ i18n.t('time.handIn') }}
+        </button>
       }
       <p class="muted small">{{ i18n.t('time.internalNote') }}</p>
     </section>
@@ -469,6 +493,27 @@ export class TimeCard implements OnInit, OnDestroy {
     if (chosen !== undefined) return all.find((site) => site.id === chosen) ?? null;
     const planned = this.plannedSites();
     return planned.length === 1 ? (planned[0] ?? null) : null;
+  });
+  /** The site shown on the card: the one the worker is at, or about to start at. */
+  private readonly shownSiteId = computed<string | null>(() =>
+    this.state() === 'off' ? (this.chosenSite()?.id ?? null) : (this.open()?.worksiteId ?? null),
+  );
+  /** The address of the site shown on the card, when it is planned today. */
+  protected readonly siteAddress = computed<string | null>(() => {
+    const siteId = this.shownSiteId();
+    if (siteId === null) return null;
+    const site = this.day()?.assignments.find((a) => a.worksite.id === siteId)?.worksite;
+    return site?.address ?? null;
+  });
+  /**
+   * The one site planned today, when the card shows another one or none: Today has no separate
+   * site card for a worker with one site, so the plan must stay visible here.
+   */
+  protected readonly plannedElsewhere = computed<string | null>(() => {
+    const assignments = this.day()?.assignments ?? [];
+    const planned = assignments.length === 1 ? assignments[0]?.worksite : undefined;
+    if (planned === undefined || planned.id === this.shownSiteId()) return null;
+    return planned.address ? `${planned.label}, ${planned.address}` : planned.label;
   });
   /** Whether the browser reports a connection; the official service cannot open without one. */
   protected readonly online = signal(navigator.onLine);

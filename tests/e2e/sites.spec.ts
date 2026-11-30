@@ -9,7 +9,8 @@ test('a worker sees their assigned site and address on Today, and no site admini
   page,
 }) => {
   await signInAs(page, /Robin Worker/);
-  const card = page.getByRole('region', { name: /Your site/ });
+  // With one site it is named in the working-time card; with several, in a card of its own.
+  const card = page.getByRole('main');
   await expect(card).toContainText('Harbour Lane 12 (demo)');
   await expect(card).toContainText('12 Harbour Lane, 9999 Exampletown');
   await expectNoAxeViolations(page);
