@@ -827,3 +827,17 @@ a.row-title {
   margin: 0.5rem 0;
   font-size: 1rem;
 }
+
+.sheet-scroll {
+  overflow-x: auto;
+}
+
+/* At 320 CSS pixels (a phone at 200 % zoom) the eight columns still fit. */
+@media (max-width: 360px) {
+  .sheet-days td,
+  .sheet-days th {
+    padding-left: 0.125rem;
+    padding-right: 0.125rem;
+    font-size: 0.8125rem;
+  }
+}

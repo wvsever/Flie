@@ -24,6 +24,8 @@ test('a worker hands in the week, an administrator approves and exports it, then
 
   await signInAs(page, /Alex Admin/);
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Hours' }).click();
+  // Wait for the Hours page: Today's overview also lists Robin while it is still on screen.
+  await expect(page).toHaveURL(/\/timesheets$/);
   const robin = page.getByRole('listitem').filter({ hasText: 'Robin Worker (demo)' });
   await expect(robin).toContainText('Handed in');
   await expectNoAxeViolations(page);

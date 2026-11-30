@@ -1,0 +1,109 @@
+import { expect, test, type Page } from '@playwright/test';
+import { expectNoAxeViolations, signInAs } from './support';
+
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const SCREENS: Readonly<
+  Record<string, { readonly who: RegExp; readonly paths: readonly string[] }>
+> = {
+  administrator: {
+    who: /Alex Admin/,
+    paths: [
+      '/',
+      '/plan',
+      '/timesheets',
+      '/sites',
+      `/sites/${HARBOUR}`,
+      '/workers',
+      '/people',
+      '/settings',
+    ],
+  },
+  supervisor: { who: /Sam Supervisor/, paths: ['/', '/timesheets', '/sites', `/sites/${HARBOUR}`] },
+  worker: { who: /Robin Worker/, paths: ['/'] },
+};
+
+async function checkScreen(page: Page, path: string, label: string): Promise<void> {
+  await page.goto(path);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow, `${label} scrolls sideways`).toBeLessThanOrEqual(0);
+  await expectNoAxeViolations(page);
+}
+
+for (const [role, { who, paths }] of Object.entries(SCREENS)) {
+  test(`every ${role} screen passes Axe and fits, in English, Dutch and French`, async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await signInAs(page, who);
+    for (const language of ['en', 'nl', 'fr']) {
+      await page.evaluate((lang) => {
+        localStorage.setItem('flie.language', lang);
+      }, language);
+      for (const path of paths) await checkScreen(page, path, `${language} ${path}`);
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+    }
+  });
+}
+
+test('screens reflow at 320 CSS pixels (200 % zoom) with the longest labels', async ({
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
+  const page = await context.newPage();
+  await signInAs(page, /Alex Admin/);
+  // French labels are the longest of the three languages.
+  await page.evaluate(() => {
+    localStorage.setItem('flie.language', 'fr');
+  });
+  for (const path of SCREENS['administrator']?.paths ?? [])
+    await checkScreen(page, path, `320px ${path}`);
+  await context.close();
+});
+
+test('a worker starts and stops work with the keyboard alone, and focus is always visible', async ({
+  page,
+}) => {
+  // Sam keeps one planned site; other tests give Robin a second, which would leave his week's site pending.
+  await signInAs(page, /Sam Supervisor/);
+  const card = page.getByRole('region', { name: 'Working time' });
+  await expect(card.getByRole('button', { name: 'Start work' })).toBeVisible();
+  // Let every card finish loading, so a late re-render does not move focus while tabbing.
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => {
+    (document.activeElement as HTMLElement | null)?.blur();
+  });
+
+  /** Tabs until the named button has focus, checking each focused element shows a focus indicator. */
+  async function tabTo(name: string): Promise<void> {
+    for (let step = 0; step < 120; step += 1) {
+      await page.keyboard.press('Tab');
+      const focused = await page.evaluate(() => {
+        const element = document.activeElement as HTMLElement | null;
+        if (element === null || element === document.body) return null;
+        const style = getComputedStyle(element);
+        const visible = style.outlineStyle !== 'none' && style.outlineWidth !== '0px';
+        return { text: element.textContent.trim(), visible: visible || style.boxShadow !== 'none' };
+      });
+      if (focused === null) continue;
+      expect(focused.visible, `focus indicator on "${focused.text}"`).toBe(true);
+      if (focused.text === name) return;
+    }
+    throw new Error(`could not reach ${name} with Tab`);
+  }
+
+  await tabTo('Start work');
+  await page.keyboard.press('Enter');
+  await expect(card.getByRole('status').first()).toContainText('Working since');
+  await expect(card).not.toContainText('recorded on this device');
+  await tabTo('Stop work');
+  await page.keyboard.press('Enter');
+  await expect(card.getByRole('status').first()).toContainText('You are not working.');
+  // The screen updates at once from the phone's own record; wait until the server has the stop too.
+  await expect(card).not.toContainText('recorded on this device');
+  await page.waitForLoadState('networkidle');
+});

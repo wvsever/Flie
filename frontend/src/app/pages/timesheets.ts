@@ -71,31 +71,34 @@ import { WeekCorrections } from './week-corrections';
               </div>
               <span class="badge" [attr.data-status]="row.state">{{ stateLabel(row.state) }}</span>
             </div>
-            <table class="sheet-days">
-              <caption class="visually-hidden">
-                {{
-                  i18n.t('timesheets.hoursFor', { name: row.workerName })
-                }}
-              </caption>
-              <thead>
-                <tr>
-                  @for (day of days(); track day.date) {
-                    <th scope="col">
-                      <abbr [attr.title]="day.long">{{ day.short }}</abbr>
-                    </th>
-                  }
-                  <th scope="col">{{ i18n.t('timesheets.total') }}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  @for (ms of row.dailyMs; track $index) {
-                    <td>{{ hours(ms) }}</td>
-                  }
-                  <td class="sheet-total">{{ hours(row.totalMs) }}</td>
-                </tr>
-              </tbody>
-            </table>
+            <!-- A wide table scrolls inside its box, never the page (WCAG 1.4.10 allows this for data tables). -->
+            <div class="sheet-scroll">
+              <table class="sheet-days">
+                <caption class="visually-hidden">
+                  {{
+                    i18n.t('timesheets.hoursFor', { name: row.workerName })
+                  }}
+                </caption>
+                <thead>
+                  <tr>
+                    @for (day of days(); track day.date) {
+                      <th scope="col">
+                        <abbr [attr.title]="day.long">{{ day.short }}</abbr>
+                      </th>
+                    }
+                    <th scope="col">{{ i18n.t('timesheets.total') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    @for (ms of row.dailyMs; track $index) {
+                      <td>{{ hours(ms) }}</td>
+                    }
+                    <td class="sheet-total">{{ hours(row.totalMs) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             @if (blocker(row); as reason) {
               <p class="small muted">{{ reason }}</p>
             }
