@@ -28,6 +28,8 @@ import * as workOrders from '../application/work-orders';
 import { dashboard } from '../application/dashboard';
 import * as photos from '../application/photos';
 import * as planning from '../application/planning';
+import { exportPersonalData } from '../application/privacy';
+import { D1PrivacyStore } from './adapters/d1-privacy-store';
 import type { PlanningDeps } from '../application/planning';
 import { D1PlanningStore } from './adapters/d1-planning-store';
 import type { PhotoDeps } from '../application/photos';
@@ -271,6 +273,19 @@ const SITE_HANDLERS = {
       );
     }),
   'me.timeEvent.linkSite': siteMutation((c, b) => time.linkSite(c.sites, c.actor, id(c), b), 201),
+  'privacy.export': async (c) => {
+    const result = await exportPersonalData(
+      { privacy: new D1PrivacyStore(c.env.DB), clock: c.deps.clock },
+      c.actor,
+      c.url.searchParams.get('userId'),
+      c.url.searchParams.get('workerId'),
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    const name = result.value.subject.workerId ?? result.value.subject.userId ?? 'person';
+    return jsonResponse(result.value, 200, c.requestId, {
+      'content-disposition': `attachment; filename="flie-personal-data-${name}.json"`,
+    });
+  },
   'timesheets.approvals': siteRead(
     (c) =>
       timesheets.approvalHistory(

@@ -108,6 +108,14 @@ import { localToday } from '../shared/today';
                 </span>
               </div>
               <div class="row-actions">
+                <a
+                  class="btn btn-secondary"
+                  [href]="'/api/v1/privacy/export?workerId=' + worker.id"
+                  download
+                  [attr.aria-label]="i18n.t('workers.exportDataFor', { name: worker.displayName })"
+                >
+                  {{ i18n.t('workers.exportData') }}
+                </a>
                 @if (openEngagement(worker); as engagement) {
                   <flie-end-date
                     [label]="i18n.t('workers.endEngagement') + ': ' + worker.displayName"

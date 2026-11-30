@@ -334,4 +334,6 @@ export const pagesEn = {
   'history.download': 'Download',
   'history.downloadLabel': 'Download approval {n} as CSV',
   'history.none': 'Not approved yet.',
+  'workers.exportData': 'Export data',
+  'workers.exportDataFor': 'Export all personal data of {name}',
 } as const;

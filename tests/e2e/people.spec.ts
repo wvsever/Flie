@@ -112,3 +112,18 @@ test('an administrator sees photo storage use and changes how long photos are ke
   ).toHaveValue('365');
   await expectNoAxeViolations(page);
 });
+
+test('an administrator downloads everything Flie holds about a worker', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/workers');
+  const link = page.getByRole('link', { name: 'Export all personal data of Robin Worker (demo)' });
+  const href = await link.getAttribute('href');
+  const data = await page.evaluate(
+    async (url) =>
+      (await fetch(url ?? '')).json() as Promise<{ sections: Record<string, unknown[]> }>,
+    href,
+  );
+  expect(data.sections['worker']).toHaveLength(1);
+  expect(Object.keys(data.sections)).toContain('timeEvents');
+  await expectNoAxeViolations(page);
+});

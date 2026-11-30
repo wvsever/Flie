@@ -1302,6 +1302,37 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /privacy/export:
+    get:
+      operationId: exportPersonalData
+      summary: Everything Flie holds about one person, as JSON, for an access request (administrators).
+      description: >-
+        Pass workerId or userId; the linked member or worker record is included too. The download lists each table's records
+        for that person with explicit columns (never token hashes), and is recorded in the audit trail. Photos are listed with
+        a download path that keeps the usual access checks.
+      parameters:
+        - { name: workerId, in: query, required: false, schema: { type: string, format: uuid } }
+        - { name: userId, in: query, required: false, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: The export.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [generatedAt, subject, sections]
+                properties:
+                  generatedAt: { type: string, format: date-time }
+                  subject:
+                    type: object
+                    properties:
+                      userId: { type: [string, 'null'] }
+                      workerId: { type: [string, 'null'] }
+                  sections:
+                    { type: object, additionalProperties: { type: array, items: { type: object } } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:

@@ -340,4 +340,6 @@ export const pagesNl: PageMessages = {
   'history.download': 'Downloaden',
   'history.downloadLabel': 'Goedkeuring {n} downloaden als CSV',
   'history.none': 'Nog niet goedgekeurd.',
+  'workers.exportData': 'Gegevens exporteren',
+  'workers.exportDataFor': 'Alle persoonsgegevens van {name} exporteren',
 };

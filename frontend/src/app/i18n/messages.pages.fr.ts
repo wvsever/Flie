@@ -345,4 +345,6 @@ export const pagesFr: PageMessages = {
   'history.download': 'Télécharger',
   'history.downloadLabel': 'Télécharger l’approbation {n} en CSV',
   'history.none': 'Pas encore approuvée.',
+  'workers.exportData': 'Exporter les données',
+  'workers.exportDataFor': 'Exporter toutes les données personnelles de {name}',
 };
