@@ -74,6 +74,8 @@ test('screens reflow at 320 CSS pixels (200 % zoom) with the longest labels and 
     expect(overflow, `320px ${path} with WCAG text spacing scrolls sideways`).toBeLessThanOrEqual(
       0,
     );
+    // With wider text, tables may scroll inside their boxes; those boxes must stay keyboard-reachable.
+    await expectNoAxeViolations(page);
   }
   await context.close();
 });

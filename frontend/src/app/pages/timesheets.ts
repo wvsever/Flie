@@ -72,7 +72,12 @@ import { WeekCorrections } from './week-corrections';
               <span class="badge" [attr.data-status]="row.state">{{ stateLabel(row.state) }}</span>
             </div>
             <!-- A wide table scrolls inside its box, never the page (WCAG 1.4.10 allows this for data tables). -->
-            <div class="sheet-scroll">
+            <div
+              class="sheet-scroll"
+              tabindex="0"
+              role="region"
+              [attr.aria-label]="i18n.t('timesheets.hoursFor', { name: row.workerName })"
+            >
               <table class="sheet-days">
                 <caption class="visually-hidden">
                   {{

@@ -310,6 +310,9 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
   - The runner's fonts are wider than the local ones. Widening the letters locally found two causes: the six-tab bar's longest label, and timesheet cards growing to their table's width.
   - Fixed: tab items now shrink and clip a long label with an ellipsis, keeping the full accessible name, and cards shrink so their table scrolls inside its own box.
   - The test now also applies WCAG 1.4.12 text spacing (letter spacing 0.12 em, word spacing 0.16 em, line height 1.5) to every administrator screen at 320 pixels, so it no longer depends on the runner's fonts.
+  - CI run 35 at `7cc9815731f2e1956c1ee4788ad7bfc8bf9d66e5` (https://github.com/wvsever/Flie/actions/runs/46341641561) then **failed** on Axe's `scrollable-region-focusable` rule: with the runner's fonts the tables really scroll inside their boxes, and a scrollable box must be keyboard-reachable.
+  - Each box is now focusable, with a region role and the same "hours of …" name as its table caption.
+  - Axe now also runs after the text spacing is applied. Locally that check failed without the fix and passed with it.
 - **Keyboard:** a supervisor started and stopped work using only Tab and Enter, and every element that took focus showed an outline or ring.
 - **Not proven by automation:**
   - screen-reader use (VoiceOver, TalkBack, NVDA);
