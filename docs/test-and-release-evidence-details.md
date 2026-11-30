@@ -513,6 +513,17 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 
 **Owner** — Integration maintainer and operator
 
+**Results: BE1 contracts and Worker probes, 30 November 2026** — On Linux, Node 22.23.5, workerd through `@cloudflare/vitest-plugin` 1.10.1, with no Cloudflare account and no request to any RSZ service.
+
+- **Contracts:** downloaded from public pages and recorded by SHA-256 in the [source manifest](belgium-sources.md). No copy is committed, because the reuse terms for downloadable documents are unclear.
+- **CIaO probe:** `backend/test/belgium/ciao-client-assertion.test.ts` passes (4 tests). It signs the documented client assertion with Web Crypto using RS256 (RSA 2048) and ES384 (P-384) keys generated in the test. `jose` verifies issuer, subject, audience and expiry independently, and a changed claim fails. Time per sign and verify on the workerd clock was 0.76 ms (RS256) and 0.88 ms (ES384) in one run, and 0.98 ms and 1.50 ms in another. Node CPU time was 0.68 ms per RS256 assertion. The probe adds no library; its code is 1,223 bytes minified (757 gzip).
+- **CIAW probe:** `backend/test/belgium/ciaw-ws-security.test.ts` passes (7 tests). It builds a synthetic self-signed X.509 certificate, an STS `RequestSecurityToken` signed to the X.509 token profile (BinarySecurityToken, Timestamp and Body references, exclusive C14N, SHA-256, RSA-SHA256) and a 200-item `registerPresences` signed holder-of-key around a synthetic SAML assertion carried verbatim. Time on the workerd clock was 1.18 ms per STS envelope and 3.86 ms per 200-item envelope. Node CPU time was 1.31 ms and 6.93 ms. The probe adds no library; its code is 7,166 bytes minified (2,959 gzip).
+- **Independent check:** the same module, run under Node, wrote the envelopes and the public key.
+  - A Python script using lxml exclusive C14N and the `cryptography` package recomputed every reference digest and verified both signatures.
+  - lxml found the `registerPresences` body valid against `PresenceRegistration_protocol_v1.xsd` from the contract archive.
+  - `openssl x509` parsed the certificate as v3, SHA256withRSA, 2048-bit, key usage critical, not a CA.
+- **Not shown:** acceptance by RSZ, the STS response parsing, outbound TLS to the HARICA-certified hosts from a Worker, and edge CPU. These belong to BE3.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**

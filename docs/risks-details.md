@@ -60,6 +60,8 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Progress** — 29 November 2026: the Programme Act of 30 May 2026 as published sets the start "at the latest on 1 January 2027", while RSZ announces 1 April 2027. The instrument that moved the date was not found. The date already moved once, so treat it as able to move again and keep the start date a configured value.
 
+**Progress** — 30 November 2026 (BE1): the contract versions now in use are pinned by SHA-256 in the [source manifest](belgium-sources.md): CIaO OpenAPI 1.4.1 with release note 1.7 and manual 1.4, and CIAW PresenceRegistration 1.11 with STS v2. The CIaO manual of 3 September 2026 already refers to a release 2.0.0 whose OpenAPI and release note are not published, so a contract change before 1 April 2027 is likely. The 1 April 2027 instrument is still not found; the RSZ notice of 30 July 2026 cites only the Programme Act. Compare the manifest hashes on every BE2 and BE3 run and before activation.
+
 **Owner / gate** — Integration · BE3
 
 ## K-91c281f1-b7c1-4c39-88b4-cdf0065bca2e
@@ -111,6 +113,8 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Mitigation and verification** — Start authority onboarding early under BE1. Until BE3 evidence exists, label the product as internal timekeeping only in the app, README and release notes and point to the official channel.
 
 **Progress** — 29 November 2026: the review in [belgium.md](belgium.md) proposes internal hours only until an adapter passes BE3, with the official CIaO link on each site. The CIAW adapter is useful only until the CIaO start date, so its BE3 evidence must arrive well before then. A forgotten official registration cannot be corrected, so the app must not let a Flie start look like one.
+
+**Progress** — 30 November 2026 (BE1): no runtime blocker. Both signing profiles run in a Worker locally, with no library and well under the free CPU limit, so BE2 needs no separate backend unless the CIAW key is bound to a hardware token. The remaining lead time is authority onboarding. Each company needs a registration on the portal, Chaman accounts and certificates; CIAW also needs a GlobalSign certificate that takes several days to issue. Simulation identities are still unknown. CIAW serves construction only until the CIaO start date, four months from now, so its BE3 evidence may not arrive in time to be useful.
 
 **Owner / gate** — Integration · BE1/BE3
 
