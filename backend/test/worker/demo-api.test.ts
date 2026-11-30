@@ -170,7 +170,7 @@ describe('nightly demo reset', () => {
 
     expect(
       await env.DB.prepare('SELECT display_name FROM company_settings').first('display_name'),
-    ).toBe('Example Construction (demo)');
+    ).toBe('Flie Demo');
     expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM assignments').first('n')).toBe(4);
     expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM sessions').first('n')).toBe(0);
     expect((await env.FILES.list()).objects).toHaveLength(0);
@@ -218,7 +218,7 @@ describe('a free demo without a photo bucket', () => {
     await runNightly(NO_BUCKET);
     expect(
       await env.DB.prepare('SELECT display_name FROM company_settings').first('display_name'),
-    ).toBe('Example Construction (demo)');
+    ).toBe('Flie Demo');
   });
 
   it('refuses a photo upload with no-photo-storage outside demo mode, storing nothing', async () => {

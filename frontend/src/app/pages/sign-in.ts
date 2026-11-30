@@ -59,13 +59,19 @@ const KNOWN_ERRORS = new Set([
       min-height: 40px;
     }
 
-    .eyebrow {
-      margin: 0;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0 0 1.25rem;
+      font-weight: 700;
+      font-size: 1.0625rem;
+      overflow-wrap: anywhere;
+    }
+
+    .auth-brand img {
+      flex: none;
+      border-radius: 10px;
     }
 
     .auth-header {
@@ -77,7 +83,7 @@ const KNOWN_ERRORS = new Set([
     }
 
     .auth-header h1 {
-      margin-top: 0.25rem;
+      margin: 0;
     }
 
     .dev-accounts {
@@ -198,12 +204,17 @@ const KNOWN_ERRORS = new Set([
     <main id="main" class="center-page">
       <div class="auth-card">
         <header class="auth-header">
-          <img class="auth-logo" src="icons/flie-icon-192.png" alt="" width="56" height="56" />
-          <p class="eyebrow">{{ company.name() }}</p>
+          <p class="auth-brand">
+            <img src="icons/flie-icon-192.png" alt="" width="44" height="44" />
+            <span>{{ company.name() }}</span>
+          </p>
           <h1 id="sign-in-heading">
             {{ i18n.t(demoOnly() ? 'signIn.demoTitle' : 'signIn.title') }}
           </h1>
-          <p class="muted">{{ i18n.t(demoOnly() ? 'signIn.demoHint' : 'signIn.intro') }}</p>
+          <!-- In a demo the role cards explain themselves; a real sign-in says what it is for. -->
+          @if (!demoOnly()) {
+            <p class="muted">{{ i18n.t('signIn.intro') }}</p>
+          }
         </header>
 
         @if (notice(); as notice) {

@@ -6,7 +6,7 @@ test('a signed-out visitor is sent to sign-in without console errors', async ({ 
   await page.goto('/today-or-any-deep-link');
   await expect(page).toHaveURL(/\/sign-in$/);
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
-  await expect(page.getByText('Example Construction (demo)')).toBeVisible();
+  await expect(page.getByText('Flie Demo')).toBeVisible();
   expect(problems).toEqual([]);
 });
 

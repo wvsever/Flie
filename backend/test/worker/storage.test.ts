@@ -24,7 +24,7 @@ describe('local D1 migration', () => {
     const rows = await env.DB.prepare(
       'SELECT id, display_name AS displayName FROM company_settings',
     ).all();
-    expect(rows.results).toEqual([{ id: 1, displayName: 'Example Construction (demo)' }]);
+    expect(rows.results).toEqual([{ id: 1, displayName: 'Flie Demo' }]);
   });
 
   it('allows only one company row per installation', async () => {

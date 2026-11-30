@@ -133,7 +133,7 @@ describe('role matrix', () => {
     const response = await call('/api/v1/company');
     expect(response.status).toBe(200);
     expect(await json(response)).toEqual({
-      displayName: 'Example Construction (demo)',
+      displayName: 'Flie Demo',
       locale: 'en',
       timezone: 'Europe/Brussels',
       version: 1,
@@ -182,7 +182,7 @@ describe('deactivation and replay', () => {
     const replay = await call('/api/v1/company', write);
     expect(replay.status).toBe(401);
     const company = await json(await call('/api/v1/company'));
-    expect(company['displayName']).toBe('Example Construction (demo)');
+    expect(company['displayName']).toBe('Flie Demo');
   });
 
   it('denies a role change made with a session issued before demotion', async () => {

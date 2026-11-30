@@ -89,6 +89,9 @@ describe('SignIn', () => {
     expect(page.querySelector('h1')?.textContent.trim()).toBe('Try Flie');
     expect(page.textContent).not.toContain('not set up');
     expect(page.textContent).not.toContain('Only on this computer');
+    // The role cards explain the demo; no separate description.
+    expect(page.textContent).not.toContain('No account is needed');
+    expect(page.textContent).not.toContain('Sign in to record your work');
     // The worker comes first, and each choice says what that role does.
     const choices = [...page.querySelectorAll('.dev-accounts button')];
     expect(choices.map((b) => b.getAttribute('aria-label'))).toEqual([
