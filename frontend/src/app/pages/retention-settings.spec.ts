@@ -9,6 +9,7 @@ const UNSET = {
   planYears: null,
   workOrderYears: null,
   auditYears: null,
+  endedRecordYears: null,
   version: 0,
 };
 
@@ -70,6 +71,9 @@ describe('RetentionSettings', () => {
     const audit = select('Keep audit history for');
     audit.value = '5';
     audit.dispatchEvent(new Event('change'));
+    const ended = select('Keep ended assignments, archived sites and former workers for');
+    ended.value = '10';
+    ended.dispatchEvent(new Event('change'));
     await settle(fixture);
     root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
     await settle(fixture);
@@ -79,6 +83,7 @@ describe('RetentionSettings', () => {
       planYears: 2,
       workOrderYears: null,
       auditYears: 5,
+      endedRecordYears: 10,
       version: 3,
     });
     request.flush({
@@ -86,6 +91,7 @@ describe('RetentionSettings', () => {
       planYears: 2,
       workOrderYears: null,
       auditYears: 5,
+      endedRecordYears: 10,
       version: 4,
     });
     await settle(fixture);

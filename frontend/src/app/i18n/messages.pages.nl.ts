@@ -306,6 +306,10 @@ export const pagesNl: PageMessages = {
   'settings.workOrderYears': 'Aanvaarde werkbonnen bewaren',
   'settings.workOrderHint':
     "Aanvaarde werkbonnen die langer geleden voor het laatst wijzigden, met hun foto's en geschiedenis. Openstaand werk wordt nooit verwijderd.",
+  'settings.endedRecordYears':
+    'Beëindigde toewijzingen, gearchiveerde werven en vroegere werkers bewaren',
+  'settings.endedRecordHint':
+    'Gerekend vanaf het einde van een tewerkstelling of toewijzing, het archiveren van een werf of project, of het deactiveren van een werker zonder aanmelding. Elk verdwijnt pas als geen bewaarde uren, planning of werkopdracht er nog naar verwijzen.',
   'settings.auditYears': 'Auditgeschiedenis bewaren',
   'settings.auditHint':
     'Oudere aanmeldingen en geschiedenis over gegevens die niet meer bestaan. Geschiedenis over gegevens die nog bewaard worden, blijft.',

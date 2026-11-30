@@ -304,6 +304,9 @@ export const pagesEn = {
   'settings.workOrderYears': 'Keep accepted work orders for',
   'settings.workOrderHint':
     'Accepted work orders last changed longer ago, with their photos and history. Open work is never deleted.',
+  'settings.endedRecordYears': 'Keep ended assignments, archived sites and former workers for',
+  'settings.endedRecordHint':
+    'Counted from when an engagement or assignment ended, a site or project was archived, or a worker without a login was deactivated. Each goes only once no kept hours, plan or work order refers to it.',
   'settings.auditYears': 'Keep audit history for',
   'settings.auditHint':
     'Older sign-ins, and history about records that no longer exist. History about records that are still kept stays.',

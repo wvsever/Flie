@@ -99,7 +99,13 @@ async function setYears(admin: string, years: number | null): Promise<void> {
   expect(saved.status).toBe(200);
 }
 
-const UNSET = { timeRecordYears: null, planYears: null, workOrderYears: null, auditYears: null };
+const UNSET = {
+  timeRecordYears: null,
+  planYears: null,
+  workOrderYears: null,
+  auditYears: null,
+  endedRecordYears: null,
+};
 
 let admin = '';
 const today = (): string => localDateIn(new Date(), 'Europe/Brussels');

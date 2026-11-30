@@ -55,6 +55,7 @@ export async function updateRetentionPolicy(
     planYears: current.planYears,
     workOrderYears: current.workOrderYears,
     auditYears: current.auditYears,
+    endedRecordYears: current.endedRecordYears,
   };
   // A field left out keeps its saved value, so a client that sets one period leaves the others.
   for (const field of Object.keys(years) as (keyof RetentionYears)[]) {
@@ -166,6 +167,8 @@ export const WORK_ORDERS_PER_SWEEP = 8;
 export const AUDIT_WINDOW = 200;
 /** Old sign-in and sweep records deleted per run, found directly by action. */
 export const AUDIT_OCCURRENCES_PER_SWEEP = 150;
+/** Ended or archived records deleted per run, of each kind; each is checked against several tables. */
+export const ENDED_RECORDS_PER_SWEEP = 10;
 
 /**
  * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
@@ -181,11 +184,13 @@ export async function sweepOldRecords(
     planYears: policy.planYears,
     workOrderYears: policy.workOrderYears,
     auditYears: policy.auditYears,
+    endedRecordYears: policy.endedRecordYears,
   };
-  if (years.planYears === null && years.workOrderYears === null && years.auditYears === null)
-    return null;
+  if (Object.values(years).every((value) => value === null)) return null;
   const timeZone = await deps.companyTimeZone();
   const cutoffs = recordCutoffs(localDateIn(new Date(now), timeZone), years);
+
+  // Plans and work orders first, so records they held on to can go in the same run.
 
   let plans: RecordsSweepRecord['plans'] = null;
   if (cutoffs.plans !== null)
@@ -218,6 +223,20 @@ export async function sweepOldRecords(
     workOrders = { ...deleted, objects };
   }
 
+  // Ended records wait for a night when plans and work orders deleted nothing: those may still
+  // refer to them, and one run never does all of it at full size.
+  const plansDeleted =
+    (plans?.shifts ?? 0) + (plans?.absences ?? 0) + (plans?.revisions ?? 0) > 0 ||
+    (workOrders?.workOrders ?? 0) > 0;
+  const ended =
+    cutoffs.ended === null || plansDeleted
+      ? null
+      : await deps.retention.deleteEndedRecords(
+          cutoffs.ended,
+          startOfLocalDay(cutoffs.ended, timeZone),
+          ENDED_RECORDS_PER_SWEEP,
+        );
+
   const audit =
     cutoffs.audit === null
       ? null
@@ -227,7 +246,7 @@ export async function sweepOldRecords(
           AUDIT_OCCURRENCES_PER_SWEEP,
         );
 
-  const record: RecordsSweepRecord = { plans, workOrders, audit, years };
+  const record: RecordsSweepRecord = { ended, plans, workOrders, audit, years };
   await deps.retention.recordRecordsSweep(record, now);
   return record;
 }

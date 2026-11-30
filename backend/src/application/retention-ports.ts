@@ -38,8 +38,18 @@ export interface AuditSweep {
   readonly passComplete: boolean;
 }
 
-/** Counts only, recorded once per nightly run with any of the three periods set. */
+/** Ended and archived records deleted in one run, once nothing kept refers to them. */
+export interface DeletedEndedRecords {
+  readonly assignments: number;
+  readonly engagements: number;
+  readonly workers: number;
+  readonly worksites: number;
+  readonly projects: number;
+}
+
+/** Counts only, recorded once per nightly run with any of the four periods set. */
 export interface RecordsSweepRecord {
+  readonly ended: DeletedEndedRecords | null;
   readonly plans: DeletedPlans | null;
   readonly workOrders: (DeletedWorkOrders & { readonly objects: number }) | null;
   readonly audit: AuditSweep | null;
@@ -122,4 +132,14 @@ export interface RetentionStore {
    */
   sweepAudit(beforeIso: string, window: number, occurrenceLimit: number): Promise<AuditSweep>;
   recordRecordsSweep(record: RecordsSweepRecord, at: string): Promise<void>;
+  /**
+   * Deletes, up to `limit` of each kind, ended engagements and assignments, former workers
+   * without a login, archived worksites and archived projects whose end or archive is before
+   * the cutoff, and only when no record that is kept refers to them.
+   */
+  deleteEndedRecords(
+    cutoff: LocalDate,
+    cutoffIso: string,
+    limit: number,
+  ): Promise<DeletedEndedRecords>;
 }

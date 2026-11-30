@@ -1378,7 +1378,9 @@ paths:
         corrections, adjustments and approvals; a week that is not approved is never deleted. It deletes shifts and absences
         dated more than planYears ago and older schedule revisions except the newest two; accepted work orders last changed
         more than workOrderYears ago, with their photos and history; and audit events older than auditYears that record a
-        sign-in or a sweep, or describe a record that no longer exists. null stops deletion of that kind. A field left out
+        sign-in or a sweep, or describe a record that no longer exists. With endedRecordYears it deletes engagements and
+        assignments that ended more than that many years ago, archived worksites and projects, and deactivated workers
+        without a login, each only once no kept record refers to it. null stops deletion of that kind. A field left out
         keeps its saved value. version is the one read (0 before the first save); otherwise 409 version-mismatch.
       requestBody:
         required: true
@@ -1392,6 +1394,7 @@ paths:
                 planYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 workOrderYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 auditYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+                endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -1998,12 +2001,13 @@ components:
         photoCount: { type: integer }
     RetentionPolicy:
       type: object
-      required: [timeRecordYears, planYears, workOrderYears, auditYears, version]
+      required: [timeRecordYears, planYears, workOrderYears, auditYears, endedRecordYears, version]
       properties:
         timeRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         planYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         workOrderYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         auditYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+        endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         version: { type: integer, minimum: 0 }
     WorkOrderOutcome:
       type: object
