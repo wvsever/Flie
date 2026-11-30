@@ -84,7 +84,7 @@ npm run bootstrap:admin -- --name "<their name>" --url https://<your-host> --rem
 - **Locally:** use `--local` with a `localhost` URL.
 
 ## Cloudflare target
-Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings and staging and production environments. Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.
+Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings, the two rate-limit bindings `AUTH_RATE_LIMIT` and `MUTATION_RATE_LIMIT`, and staging and production environments. Without the rate-limit bindings, each Worker instance counts in its own memory, which is only a backstop ([ADR 0015](adr/0015-rate-limits.md)). Check the current Cloudflare terms for the rate-limiting binding on your plan before production. Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.
 
 ## CI/CD
 
@@ -148,11 +148,11 @@ Check each copied object's SHA-256 against `photos.json` before relying on the b
 
 ## Public demo installation
 
-A public demo lets reviewers try Flie as the synthetic administrator, supervisor or worker with one click, without an identity provider ([ADR 0015](adr/0015-public-demo-mode.md)). It is a separate installation with its own database, synthetic data only, and is never promoted to production.
+A public demo lets reviewers try Flie as the synthetic administrator, supervisor or worker with one click, without an identity provider ([ADR 0016](adr/0016-public-demo-mode.md)). It is a separate installation with its own database, synthetic data only, and is never promoted to production.
 
 - **What it does:** `DEMO_MODE=public-demo` offers **Try Flie** on the sign-in page, shows a banner on every screen, refuses photo uploads and invitations, and replaces the nightly maintenance with a reset to `database/seed/demo.sql` that ends every session (and deletes stored objects if a bucket is bound).
 - **What keeps it off elsewhere:** any other value leaves it off, and a configured sign-in provider turns it off. Never set `DEV_SIGN_IN` on a demo.
-- **Cost:** it uses only Workers and D1, which never bill on the free plan: past the daily allowance, requests and queries fail until the next day. It has no R2 bucket, so the account needs no payment method, and without one Cloudflare has nothing to charge. Nothing is rate limited yet, so heavy use can make the demo unavailable until the allowance resets. Run it in an account with nothing else on its free plan, and delete the Worker when it is no longer needed.
+- **Cost:** it uses only Workers and D1, which never bill on the free plan: past the daily allowance, requests and queries fail until the next day. It has no R2 bucket, so the account needs no payment method, and without one Cloudflare has nothing to charge. The template gives the demo the same rate limits as other installations ([ADR 0015](adr/0015-rate-limits.md)), but heavy use can still make the demo unavailable until the allowance resets. Run it in an account with nothing else on its free plan, and delete the Worker when it is no longer needed.
 
 The template's `demo` environment publishes on the account's `workers.dev` address. From a checkout with a scoped API token in `CLOUDFLARE_API_TOKEN` and the account in `CLOUDFLARE_ACCOUNT_ID`:
 

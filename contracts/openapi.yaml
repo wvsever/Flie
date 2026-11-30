@@ -8,6 +8,10 @@ info:
     timestamps. Errors use RFC 9457 problem details. Every response carries an
     x-request-id header and Cache-Control: no-store. Any path under /api that
     is not listed here returns a 404 problem, never the web application shell.
+    Sign-in steps are limited per client address and changes (any method but
+    GET) per signed-in member; over a limit the answer is a 429 problem with
+    reason rate-limited and a Retry-After header in seconds, and nothing is
+    changed (ADR 0015).
   license:
     name: Apache-2.0
     identifier: Apache-2.0
@@ -134,7 +138,7 @@ paths:
                   demo:
                     type: boolean
                     description: >-
-                      Public demo installation (ADR 0015): DEMO_MODE is public-demo and no provider
+                      Public demo installation (ADR 0016): DEMO_MODE is public-demo and no provider
                       is configured. The synthetic members can then sign in with /dev/sign-in.
   /auth/login:
     post:
@@ -177,7 +181,7 @@ paths:
     get:
       operationId: listDevelopmentMembers
       summary: >-
-        Local development (flag and loopback host) or a public demo installation (ADR 0015).
+        Local development (flag and loopback host) or a public demo installation (ADR 0016).
         404 everywhere else.
       security: []
       responses:
@@ -187,7 +191,7 @@ paths:
     post:
       operationId: developmentSignIn
       summary: >-
-        Local development (flag and loopback host) or a public demo installation (ADR 0015).
+        Local development (flag and loopback host) or a public demo installation (ADR 0016).
         404 everywhere else.
       security: []
       requestBody:
@@ -284,7 +288,7 @@ paths:
                     items: { $ref: '#/components/schemas/Invitation' }
     post:
       operationId: createInvitation
-      description: A public demo installation (ADR 0015) answers 403 demo-disabled.
+      description: A public demo installation (ADR 0016) answers 403 demo-disabled.
       requestBody:
         required: true
         content:
@@ -1121,7 +1125,7 @@ paths:
         The body is the image, at most 2 MiB; its bytes must be WebP, JPEG or PNG and match the Content-Type header (422
         otherwise; 413 when the declared length is too large). Repeating the same upload returns 200 with replayed true;
         the same id with other bytes is 409 mutation-reused. Other 409 reasons are not-in-progress, too-many-photos,
-        storage-budget and worker-inactive. A public demo installation (ADR 0015) answers 403 demo-disabled before reading
+        storage-budget and worker-inactive. A public demo installation (ADR 0016) answers 403 demo-disabled before reading
         the body.
       requestBody:
         required: true

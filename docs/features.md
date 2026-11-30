@@ -41,4 +41,14 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-f92c8b57-b6bc-44b5-b745-a81a22b831cd](feature-details.md#feat-f92c8b57-b6bc-44b5-b745-a81a22b831cd) | Portable hosting and data migration |
 | [FEAT-e4f278af-30ff-4f8f-9036-0e28967ee76e](feature-details.md#feat-e4f278af-30ff-4f8f-9036-0e28967ee76e) | Managed hosting and support (declined) |
 | [FEAT-8891c659-00b6-4f0c-bb8a-22f974575b93](feature-details.md#feat-8891c659-00b6-4f0c-bb8a-22f974575b93) | Official CIaO link per worksite |
+| [FEAT-2c254564-9edb-4703-b384-27871d81e80f](feature-details.md#feat-2c254564-9edb-4703-b384-27871d81e80f) | Compliance engine and owner dashboard |
+| [FEAT-4bf5dfef-1a4c-4837-8be5-38c8f8e39b38](feature-details.md#feat-4bf5dfef-1a4c-4837-8be5-38c8f8e39b38) | Aangifte van werken and Catena |
+| [FEAT-85a61ffa-e42f-41cf-a961-74bb75eafe5b](feature-details.md#feat-85a61ffa-e42f-41cf-a961-74bb75eafe5b) | BillRetainment withholding checks |
+| [FEAT-ed238874-7b90-418a-aa82-13f687f36ac7](feature-details.md#feat-ed238874-7b90-418a-aa82-13f687f36ac7) | Subcontractor and posted-worker compliance dossier |
+| [FEAT-4d69377d-5397-49ea-ae22-7094120e82ca](feature-details.md#feat-4d69377d-5397-49ea-ae22-7094120e82ca) | PC 124 payroll and mobility |
+| [FEAT-6f28c78a-2d11-4afc-977b-9c93e08a5dfc](feature-details.md#feat-6f28c78a-2d11-4afc-977b-9c93e08a5dfc) | Weather interruption and eC3.2 guidance |
+| [FEAT-101c874c-d2aa-4705-abfe-e21c13085ce3](feature-details.md#feat-101c874c-d2aa-4705-abfe-e21c13085ce3) | Inspection mode and site diary |
+| [FEAT-ae36de8c-234c-44a0-9298-50c111e82224](feature-details.md#feat-ae36de8c-234c-44a0-9298-50c111e82224) | Safety qualifications and site safety |
+| [FEAT-9ad65437-f0b7-4367-9c97-79fb2ed37c86](feature-details.md#feat-9ad65437-f0b7-4367-9c97-79fb2ed37c86) | Digital handover and regional project obligations |
+| [FEAT-8eeb4da2-8243-4fd5-b66a-819bdecd2240](feature-details.md#feat-8eeb4da2-8243-4fd5-b66a-819bdecd2240) | Belgian billing, extras and cash-flow extensions |
 | [FEAT-238190e2-bd20-405a-9620-92b9d6d8e970](feature-details.md#feat-238190e2-bd20-405a-9620-92b9d6d8e970) | Public demo installation |

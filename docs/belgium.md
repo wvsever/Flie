@@ -147,3 +147,7 @@ Record explicit user attendance action with capture time. Submit only authorised
 - https://www.socialsecurity.be/foreign/working_in_belgium/en/checkinatwork.html
 - https://rest-documentation.socialsecurity.be/
 - https://apiportal.socialsecurity.be/
+
+## Related Belgian obligations (planned expansion)
+
+Attendance is only one part of a contractor's obligations. The [Belgian regulatory register](regulations.md), [government integration register](government-integrations.md) and [construction expansion plan](belgian-construction-plan.md) cover Catena, Article 30bis declarations, BillRetainment, posted workers, payroll, safety, inspection and regional obligations. RSZ announces Catena from 1 April 2027; confirm the binding legal transition and official identifier mapping before integrating with CIaO. No additional service is implemented or qualified by this documentation.

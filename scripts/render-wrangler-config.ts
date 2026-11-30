@@ -8,7 +8,7 @@
  * For several sign-in providers, set OIDC_PROVIDERS to a JSON array of
  * { id, name, issuer, clientId } instead of OIDC_ISSUER and OIDC_CLIENT_ID.
  *
- * The demo target (ADR 0015) needs only D1_DATABASE_ID: a public demo has no sign-in
+ * The demo target (ADR 0016) needs only D1_DATABASE_ID: a public demo has no sign-in
  * provider and no R2 bucket.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

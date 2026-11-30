@@ -1,4 +1,4 @@
-# ADR 0015 — Public demo mode
+# ADR 0016 — Public demo mode
 
 Status: accepted by the project owner and implemented on 30 November 2026. Register entry: [D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3](../decisions-details.md#d-5194dbd6-40ba-46de-9c65-3f7f357e9aa3). Amends the local-development sign-in in [ADR 0004](0004-provider-neutral-sign-in.md); its residual risk is [K-b9cef924-482f-4c0c-9726-51a1c4f445c2](../risks-details.md#k-b9cef924-482f-4c0c-9726-51a1c4f445c2).
 
@@ -19,7 +19,7 @@ Reviewers and companies deciding whether to adopt Flie want to try each role, as
 
 ## Consequences
 
-Anyone who finds a demo's address can act as its administrator until the next reset: rename the company, change roles, edit records or export the synthetic data. That is the purpose of the demo, and the reset limits how long any change lasts. Visible text such as the company name can be defaced until then. Rate limiting is not yet implemented, so anyone who uses a demo heavily can exhaust the account's daily Workers and D1 free allowances, which makes the demo, and anything else on that account, unavailable until the next day but costs nothing. The operator should run it in an account with nothing else on its free plan and can delete the Worker at any time.
+Anyone who finds a demo's address can act as its administrator until the next reset: rename the company, change roles, edit records or export the synthetic data. That is the purpose of the demo, and the reset limits how long any change lasts. Visible text such as the company name can be defaced until then. Demo sign-in counts against the per-client sign-in limit and every change against the per-member limit ([ADR 0015](0015-rate-limits.md)), but those limits are generous, and every reviewer who picks the same role is the same member. Anyone who uses a demo heavily can still exhaust the account's daily Workers and D1 free allowances, which makes the demo, and anything else on that account, unavailable until the next day but costs nothing. The operator should run it in an account with nothing else on its free plan and can delete the Worker at any time.
 
 Search engines are asked not to index any Flie installation (`X-Robots-Tag: noindex, nofollow` on static assets), because a sign-in page of a private business application has no reason to be indexed either.
 

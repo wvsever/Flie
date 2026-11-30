@@ -251,7 +251,7 @@ interface Overlay {
           </button>
         </div>
       }
-      @for (action of outbox.rejected(); track action.id) {
+      @for (action of rejectedTimeActions(); track action.id) {
         <div class="notice notice-error" role="alert">
           <p>
             {{
@@ -332,6 +332,10 @@ export class TimeCard implements OnInit, OnDestroy {
     void this.syncNow();
   };
 
+  /** Refused time actions; a refused work-order action is shown on its order instead. */
+  protected readonly rejectedTimeActions = computed(() =>
+    this.outbox.rejected().filter((action) => action.path.startsWith(EVENTS_PATH)),
+  );
   protected readonly open = computed(
     () => this.time()?.sessions.find((session) => session.endedAt === null) ?? null,
   );
@@ -527,6 +531,8 @@ export class TimeCard implements OnInit, OnDestroy {
       const outcome = await this.outbox.sync();
       if (outcome === 'signed-out')
         this.notice.set({ text: this.i18n.t('time.signInAgain'), error: true });
+      if (outcome === 'throttled')
+        this.notice.set({ text: this.i18n.t('time.throttled'), error: false });
     } finally {
       this.syncing.set(false);
     }

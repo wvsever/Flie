@@ -14,3 +14,7 @@
 | [Q-aa539a33-b63a-44f1-b236-c10c0d8795dd](open-questions-details.md#q-aa539a33-b63a-44f1-b236-c10c0d8795dd) | Belgian position at the 2027 transition (closed) |
 | [Q-0401460b-cd36-4afa-9269-8e8ea33674de](open-questions-details.md#q-0401460b-cd36-4afa-9269-8e8ea33674de) | Charge exposure of the €0 profile (closed) |
 | [Q-58284772-1c24-441d-8336-c26728adadce](open-questions-details.md#q-58284772-1c24-441d-8336-c26728adadce) | Provisional limits chosen during implementation (closed) |
+| [Q-4fa17022-846c-4112-9c54-d8dc17ac81d1](open-questions-details.md#q-4fa17022-846c-4112-9c54-d8dc17ac81d1) | Catena legal transition and migration |
+| [Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2](open-questions-details.md#q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2) | Withholding and payroll rule qualification |
+| [Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d](open-questions-details.md#q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d) | Regional scope, permits and inspection evidence |
+| [Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879](open-questions-details.md#q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879) | Pilot demand and integration economics |

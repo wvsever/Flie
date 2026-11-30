@@ -1,0 +1,57 @@
+# Project status
+
+[Back to the README](README.md) · [Documentation index](docs/README.md)
+
+**Phase 0, pre-release.** No release is tagged and Flie has never been installed in a real cloud account. Everything below works locally and in CI with synthetic data. The [draft 0.1.0 release notes](docs/release-notes.md) list what works, its evidence and the known limitations; the [roadmap](ROADMAP.md) status column and the [implementation plan](docs/implementation-plan.md) show where each ticket stands.
+
+## What works locally
+
+### Foundation
+
+- The Angular PWA and TypeScript Worker scaffold ([A1](docs/implementation-plan.md#ticket-a1)) runs locally with emulated D1 and R2, a health endpoint and unit suites.
+- Pull-request CI ([A2](docs/implementation-plan.md#ticket-a2)) runs lint, type checks, unit, smoke and browser tests. To build and test locally, see [local development](docs/deployment.md#local-development).
+- A local cost workload ([A3](docs/implementation-plan.md#ticket-a3)) shows a 25-worker crew using under 2 % of the free daily database and request allowances.
+- The app's messages are split so the first download stays under 300 kB.
+
+### Company, people and sites
+
+- Members, roles, invitations and company settings ([I1](docs/implementation-plan.md#ticket-i1)), and projects, worksites, workers, subcontractors and dated assignments ([I2](docs/implementation-plan.md#ticket-i2)), work locally in English, Dutch and French.
+- Production sign-in needs an identity provider of the company's choice. `npm run bootstrap:admin` invites the first administrator without SQL.
+- Sign-in steps and changes are rate-limited, and phones keep refused work to send later.
+
+### Time
+
+- Workers see today's site on the Today screen and record internal working time with one tap ([T1](docs/implementation-plan.md#ticket-t1)): start, break, resume and stop, with the site chosen or left pending.
+- **Use my location** suggests the nearest open site without storing or sending the position, and a printed site code preselects a site for confirmation. Long site lists on Today can be searched by name, ignoring accents, also offline.
+- Taps work offline: they wait on the device and are sent exactly once when the connection returns ([T2](docs/implementation-plan.md#ticket-t2)).
+- Supervisors and administrators review weekly hours, approve them and download a CSV of approved weeks, and correct missing or mistaken entries with a reason ([T3](docs/implementation-plan.md#ticket-t3)). Every timesheet approval is kept with its reopenings and can be downloaded again.
+
+### Planning, work orders and photos
+
+- Administrators plan work orders per site; the assigned worker starts and completes them on Today, and the site's supervisor accepts them ([F1](docs/implementation-plan.md#ticket-f1), first slice).
+- Administrators plan and publish shifts, and workers see their next two weeks and what changed ([F1](docs/implementation-plan.md#ticket-f1)).
+- Supervisors and administrators see who is working, starts without a site, weeks to approve and work to accept on Today ([DASH1](docs/implementation-plan.md#ticket-dash1)).
+- Workers add private photos to work orders, resized on the phone and uploaded when there is signal ([F2](docs/implementation-plan.md#ticket-f2)). Each company sets how long photos are kept and a storage budget; uploads stop before the budget and old photos of accepted work are deleted nightly.
+
+### Operations, privacy and accessibility
+
+- Operators have a [backup and restore runbook](docs/deployment.md#backup-and-restore), rehearsed locally on every check ([REL1](docs/implementation-plan.md#ticket-rel1)).
+- Administrators can export everything held about one person, described in the [personal data inventory](docs/privacy-inventory.md).
+- Expired sessions and spent invitations are deleted nightly, and time records once an administrator chooses how many years to keep them. Past plans, accepted work orders and audit history each get a retention period the company chooses. Until a period is set, nothing of that kind is deleted.
+- Administrators can erase a former worker once nothing depends on them; their name becomes a neutral label.
+- Every screen passes automated accessibility checks in English, Dutch and French, at 320 CSS pixels and by keyboard. The main flows work by keyboard alone.
+- A local capacity run with 100 workers starting in the same minute, an outage backlog and a year of exports stays within the per-request limits.
+- The [company deployment guide](docs/company-deployment.md#operator-checklist-from-a-fresh-account-to-a-pilot-crew) has an operator checklist.
+- A [public demo installation](docs/deployment.md#public-demo-installation) lets reviewers try each role with one click on invented data that resets every night. It runs on Cloudflare's free products only, with no photo storage and no payment method.
+
+### Belgian government services
+
+- The official Belgian web service contracts are listed in a [source manifest](docs/belgium-sources.md), and local probes show both government signatures can be made in a Worker ([BE1](docs/implementation-plan.md#ticket-be1)); no adapter exists yet.
+
+## Official attendance
+
+Flie records internal hours. It does not yet make any official attendance registration, such as the Belgian Checkinatwork or Check In and Out at Work, and using Flie alone does not fulfil that duty. A link to the official service per worksite and the government adapters are planned. See [Belgian statutory attendance](docs/belgium.md).
+
+## Next
+
+The next engineering work is retention for worker, engagement, assignment and site records (REL1). The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).

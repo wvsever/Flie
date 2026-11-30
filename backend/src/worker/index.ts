@@ -1,3 +1,4 @@
+import { LIMITS, limitFor, rateLimiter } from './rate-limit';
 import { checkHealth } from '../application/check-health';
 import type { Actor, OidcProvider } from '../application/identity-ports';
 import {
@@ -85,7 +86,7 @@ function developmentSignInEnabled(context: Context): boolean {
   return context.env.DEV_SIGN_IN === 'enabled' && LOOPBACK_HOSTS.has(context.url.hostname);
 }
 
-/** Public demo mode (ADR 0015): only with the flag set and no sign-in provider configured. */
+/** Public demo mode (ADR 0016): only with the flag set and no sign-in provider configured. */
 function publicDemo(context: Context): boolean {
   return publicDemoActive(context.env, context.signIn.offered.length > 0);
 }
@@ -808,6 +809,24 @@ export default {
             match.route === 'health'
               ? null
               : await authenticate(deps, readCookie(request, SESSION_COOKIE));
+          const limit = limitFor(
+            match.route,
+            request.method,
+            actor?.userId ?? null,
+            request.headers.get('cf-connecting-ip'),
+          );
+          // Counted before the handler runs, so a refused request changes nothing.
+          if (limit !== null && !(await rateLimiter(env).allow(limit.kind, limit.key)))
+            return problemResponse(
+              {
+                status: 429,
+                title: 'Too Many Requests',
+                detail: 'Too many requests in a short time. Wait a minute and try again.',
+                extensions: { reason: 'rate-limited' },
+              },
+              requestId,
+              { 'retry-after': String(LIMITS[limit.kind].periodSeconds) },
+            );
           const context: Context = {
             request,
             url,
@@ -831,7 +850,7 @@ export default {
   /** Daily maintenance (see the cron trigger in wrangler.jsonc): photo retention and abandoned uploads. */
   async scheduled(_controller, env): Promise<void> {
     if (publicDemoActive(env, signInProviders(env).offered.length > 0)) {
-      // A public demo starts every day from the synthetic seed (ADR 0015).
+      // A public demo starts every day from the synthetic seed (ADR 0016).
       const reset = await resetDemoData(env.DB, env.FILES, demoSeedSql);
       console.log(JSON.stringify({ level: 'info', message: 'demo reset', ...reset }));
       return;

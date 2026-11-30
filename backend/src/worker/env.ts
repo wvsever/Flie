@@ -2,7 +2,7 @@
 export interface Env {
   readonly DB: D1Database;
   /**
-   * Private photo bucket. Only a public demo may leave it out (ADR 0015); without it, photo
+   * Private photo bucket. Only a public demo may leave it out (ADR 0016); without it, photo
    * uploads are refused and nothing is stored.
    */
   readonly FILES?: R2Bucket;
@@ -19,10 +19,16 @@ export interface Env {
   readonly OIDC_PROVIDERS?: string;
   /** Secret; a JSON object mapping a provider id to its client secret. */
   readonly OIDC_CLIENT_SECRETS?: string;
+  /**
+   * Cloudflare rate-limiting bindings (ADR 0015). Without them, each Worker instance counts in
+   * its own memory instead.
+   */
+  readonly AUTH_RATE_LIMIT?: RateLimit;
+  readonly MUTATION_RATE_LIMIT?: RateLimit;
   /** "enabled" only in local development configuration; also requires a loopback host. */
   readonly DEV_SIGN_IN?: string;
   /**
-   * "public-demo" only on a demonstration installation with synthetic data (ADR 0015).
+   * "public-demo" only on a demonstration installation with synthetic data (ADR 0016).
    * Ignored while a sign-in provider is configured.
    */
   readonly DEMO_MODE?: string;

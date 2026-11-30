@@ -1,6 +1,6 @@
 # Repository protection
 
-[Back to the documentation index](../README.md)
+[Back to the documentation index](README.md)
 
 Collaborators cannot push to or merge into `main`. They open a pull request from their own branch. It merges only after the repository owner approves it and CI passes. The owner can still push to `main` directly. This is control [SEC-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23](security-details.md#sec-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23).
 

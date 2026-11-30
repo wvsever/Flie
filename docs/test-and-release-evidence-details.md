@@ -483,7 +483,46 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Tests:** an outbox test taps Stop work while the start is being sent; it fails without the fix. Afterwards `npm run check` passed with 450 backend tests, 108 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests, and a second browser run passed all 100 tests.
 - **Likely link to run 47:** the same stranded tap can leave the shared test worker in the wrong state for the tests after it. That fits run 47's failures too, though it is not proven.
 
-**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**CI for the outbox fix** — Run 52 at `ea3cc77` (https://github.com/wvsever/Flie/actions/runs/46386894945), which includes `e2899fd`: **success**. Runs 50 and 51 were cancelled by newer pushes.
+
+**Results: rate limits (REL1), 30 November 2026** — [ADR 0015](adr/0015-rate-limits.md). Local workerd, synthetic data; no Cloudflare account, so the binding itself was not exercised.
+
+- **Backend tests** (`rate-limit.test.ts`, 8 tests):
+  - **Memory counter:** 3 of a limit of 3 allowed and the 4th refused. It was still refused 1 ms before the window ended and allowed when the new one began. Keys and kinds counted separately. 1,000 keys with room for 100 left at most 100 in memory.
+  - **Which requests count:** sign-in start, callback, invitation preview and the development sign-in by address, with `unknown` when the address is missing. Changes count by member; reads and changes without a session do not.
+  - **Template:** the limits in `infrastructure/wrangler.example.jsonc` match the code in both environments.
+  - **Sign-in:** the 4th sign-in from one address in a window got 429 with `Retry-After: 60` and reason `rate-limited`, and no session cookie. Another address still signed in.
+  - **Changes:** a start and two replays used up a member's limit of 3. The stop that followed got 429 and was not recorded. A read and another member's change were not refused. After the window, the same stop was recorded.
+- **Capacity workload:** the burst (100 workers starting in one minute) and the outage backlog (500 changes with replays) ran against the production limits in one memory counter, with no refusals. Rows read and written were unchanged.
+- **Deployment template:** rendered for staging with synthetic values. `wrangler deploy --dry-run` listed `AUTH_RATE_LIMIT (600 requests/60s)` and `MUTATION_RATE_LIMIT (300 requests/60s)`.
+- **Phones:** an outbox test and a photo-queue test show a 429 leaving the action or photo waiting on the phone, not refused. The message exists in English, Dutch and French.
+- **Resend after the wait** (added later on 30 November 2026): an outbox test answers `429` with `Retry-After: 30`. Both queued taps stay pending, nothing is sent for 29 s, and both are sent at 30 s without a tap or reconnect. An API test reads the wait from the header. Today's notice that the phone was asked to slow down exists in English, Dutch and French. Frontend tests: 112 passed.
+- **Full check:** `npm run check` passed with 458 backend tests, 110 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests. The initial bundle is 298.35 kB.
+- **Not proven:** Cloudflare's binding in a real account, including its terms on each plan, counting per location, and behaviour under real traffic.
+
+**Results: offline work-order actions (F1, T2), 30 November 2026** — [ADR 0009 amendment](adr/0009-work-orders.md#amendment-offline-actions-30-november-2026). Local only, synthetic data, at commit `89c7753`. `npm run check` passed (exit 0):
+
+- backend: 470 tests in 35 files;
+- Angular: 122 tests in 25 files;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 17/17;
+- bootstrap checks: 10/10;
+- Playwright: 102.
+
+The initial bundle is 298.50 kB.
+
+| Check | Actual result |
+|---|---|
+| Start and complete offline | An Angular test answers both sends as unreachable. The order shows **In progress**, then **Completed** with the note, marked as waiting. On reconnect the start is sent with version 2, then the completion with version 3 and the note. |
+| Replay after a lost answer | The resend carries the same mutation ID; a `replayed: true` answer clears the outbox. |
+| Conflict with a supervisor's change | A `stale-version` refusal stays on the order as "Start was not accepted: the order changed meanwhile". **Try again** fetches the order and sends the same action against version 3. |
+| Another worker's order | A 403 for an order that leaves the list is shown at the top of the card by title, with the permission message, until **Discard**. |
+| Photo taken between an offline start and completion | An outbox test holds back the completion while an earlier photo waits; a time tap behind it is sent. A component test holds the photo until the start is answered, then uploads it. The browser test does start, photo and complete offline on mobile and desktop. On reconnect all three arrive, and the supervisor sees **Completed**, the note and the photo. |
+| Found and fixed on the way | Two bugs, each fixed and tested:<ul><li>An online start was confirmed before the card noticed it waiting, so the card did not reload. A reload that failed offline then showed the order as assigned again. The card now reacts to a count of answered actions and keeps confirmed ones; a unit test fails without the fix.</li><li>One sync on reconnecting could fail while the connection settled, so the card now retries up to three times.</li></ul> |
+| Throttled outbox | A 429 with `Retry-After: 30` keeps both taps, sends nothing for 29 s and sends both at 30 s. |
+
+**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
 
@@ -625,10 +664,10 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Public demo installation**
 
-**Gate** — None; a demo is outside the pilot gates ([ADR 0015](adr/0015-public-demo-mode.md)).
+**Gate** — None; a demo is outside the pilot gates ([ADR 0016](adr/0016-public-demo-mode.md)).
 
 **Required evidence** — API tests for the flag values, the provider override, the refused features and the nightly reset; screen tests for the banner and the demo sign-in; the full check; a deployed demo answering health and a JSON 404.
 
-**Results, 30 November 2026** — `backend/test/worker/demo-api.test.ts` covers demo sign-in on a non-loopback host, a worker kept to their own records, a refused deactivated member, four wrong flag values, a configured provider turning the mode off, a cross-site sign-in, refused invitations and photo uploads, invitations still working outside demo mode, and the reset restoring the seed, deleting every object and ending sessions while a non-demo installation is never reset. It also runs a demo without a photo bucket (sign-in, nightly reset) and checks that an installation without a bucket refuses uploads with 503 `no-photo-storage` and stores nothing. The app's specs cover the banner and the **Try Flie** section. `npm run check` passed locally: backend 476 tests, frontend 110, workloads 2, smoke 14/14, backup rehearsal 17/17, bootstrap rehearsal 10/10 and 100 browser tests. In one run the smoke test failed to load the seed with a local `SQLITE_BUSY` lock and passed when run again with the steps after it. First deployment attempt, from a hosted agent session into a free Cloudflare account with no payment method: D1 database `flie-demo` created in Western Europe, all 17 migrations applied remotely, and the seed loaded (63 rows written, 26 tables). `wrangler deploy` then failed with 401 on the static asset upload because the session's proxy replaced Wrangler's upload token with the stored API token, so the Worker was not published. The deploy workflow gained a `demo` target for a run from GitHub Actions instead. No deployment has been verified yet.
+**Results, 30 November 2026** — `backend/test/worker/demo-api.test.ts` covers demo sign-in on a non-loopback host, a worker kept to their own records, a refused deactivated member, four wrong flag values, a configured provider turning the mode off, a cross-site sign-in, refused invitations and photo uploads, invitations still working outside demo mode, and the reset restoring the seed, deleting every object and ending sessions while a non-demo installation is never reset. It also runs a demo without a photo bucket (sign-in, nightly reset) and checks that an installation without a bucket refuses uploads with 503 `no-photo-storage` and stores nothing. The app's specs cover the banner and the **Try Flie** section. `npm run check` passed locally: backend 476 tests, frontend 110, workloads 2, smoke 14/14, backup rehearsal 17/17, bootstrap rehearsal 10/10 and 100 browser tests. After merging main with its rate limits it passed again: backend 484, frontend 124, browser 102. In one run the smoke test failed to load the seed with a local `SQLITE_BUSY` lock and passed when run again with the steps after it. First deployment attempt, from a hosted agent session into a free Cloudflare account with no payment method: D1 database `flie-demo` created in Western Europe, all 17 migrations applied remotely, and the seed loaded (63 rows written, 26 tables). `wrangler deploy` then failed with 401 on the static asset upload because the session's proxy replaced Wrangler's upload token with the stored API token, so the Worker was not published. The deploy workflow gained a `demo` target for a run from GitHub Actions instead. No deployment has been verified yet.
 
 **Owner** — Operator

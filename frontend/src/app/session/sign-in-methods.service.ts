@@ -4,7 +4,7 @@ import type { SignInMethods } from '../api/models';
 
 /**
  * The installation's sign-in methods, read once per page load. It also tells the app whether
- * this is a public demo installation, which shows a banner on every screen (ADR 0015).
+ * this is a public demo installation, which shows a banner on every screen (ADR 0016).
  */
 @Injectable({ providedIn: 'root' })
 export class SignInMethodsService {

@@ -39,8 +39,22 @@
         },
       ],
       "r2_buckets": [{ "binding": "FILES", "bucket_name": "<staging-private-bucket>" }],
+      // Rate limits (ADR 0015), counted per Cloudflare location. Keep them in line with LIMITS in
+      // backend/src/worker/rate-limit.ts. A namespace ID is any number unique in the account.
+      "ratelimits": [
+        {
+          "name": "AUTH_RATE_LIMIT",
+          "namespace_id": "1101",
+          "simple": { "limit": 600, "period": 60 },
+        },
+        {
+          "name": "MUTATION_RATE_LIMIT",
+          "namespace_id": "1102",
+          "simple": { "limit": 300, "period": 60 },
+        },
+      ],
     },
-    // A public demonstration with synthetic data only (ADR 0015): one-click roles, no identity
+    // A public demonstration with synthetic data only (ADR 0016): one-click roles, no identity
     // provider, nightly reset. It has no R2 bucket, so it uses only free-plan products and needs
     // no payment method; photo uploads are off. Never add OIDC variables or real records here.
     "demo": {
@@ -53,6 +67,19 @@
           "database_name": "flie-demo",
           "database_id": "<demo-d1-database-id>",
           "migrations_dir": "../database/migrations",
+        },
+      ],
+      // The same rate limits as the other environments (ADR 0015), in their own namespaces.
+      "ratelimits": [
+        {
+          "name": "AUTH_RATE_LIMIT",
+          "namespace_id": "1103",
+          "simple": { "limit": 600, "period": 60 },
+        },
+        {
+          "name": "MUTATION_RATE_LIMIT",
+          "namespace_id": "1104",
+          "simple": { "limit": 300, "period": 60 },
         },
       ],
     },
@@ -72,6 +99,20 @@
         },
       ],
       "r2_buckets": [{ "binding": "FILES", "bucket_name": "<production-private-bucket>" }],
+      // Rate limits (ADR 0015), counted per Cloudflare location. Keep them in line with LIMITS in
+      // backend/src/worker/rate-limit.ts. A namespace ID is any number unique in the account.
+      "ratelimits": [
+        {
+          "name": "AUTH_RATE_LIMIT",
+          "namespace_id": "1201",
+          "simple": { "limit": 600, "period": 60 },
+        },
+        {
+          "name": "MUTATION_RATE_LIMIT",
+          "namespace_id": "1202",
+          "simple": { "limit": 300, "period": 60 },
+        },
+      ],
     },
   },
 }

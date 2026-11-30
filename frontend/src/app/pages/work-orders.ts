@@ -2,10 +2,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   output,
   signal,
+  untracked,
+  type OnDestroy,
   type OnInit,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
@@ -13,6 +16,14 @@ import type { Assignment, WorkOrder, WorkOrderAction, WorkOrderOutcome } from '.
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
+import { Outbox, type OutboxAction } from '../offline/outbox';
+import {
+  queuedAction,
+  withQueuedActions,
+  workOrderActionPath,
+  workOrderIdOf,
+  type QueuedWorkOrderAction,
+} from '../offline/work-order-queue';
 import { afterPaint } from '../shared/focus';
 import { localToday } from '../shared/today';
 import { WorkOrderPhotos } from './work-order-photos';
@@ -110,6 +121,14 @@ abstract class WorkOrderList {
     if (pending === null) return;
     await this.act(order, pending.action, note === '' ? {} : { note });
   }
+}
+
+/** The outbox keeps a refusal's reason, or `http-<status>` when the server gave none. */
+function refusalError(reason: string | null): ApiError {
+  const status = /^http-(\d{3})$/.exec(reason ?? '')?.[1];
+  return status === undefined
+    ? new ApiError(409, reason, null)
+    : new ApiError(Number(status), null, null);
 }
 
 const STYLES = `
@@ -230,7 +249,11 @@ export class WorkOrderNote {
   protected readonly note = signal('');
 }
 
-/** The signed-in worker's work orders on Today: start and complete them. */
+/**
+ * The signed-in worker's work orders on Today: start and complete them, also
+ * offline. Both actions wait in the same outbox as time taps, with the version
+ * they build on, and show at once; the server checks each when it arrives.
+ */
 @Component({
   selector: 'flie-my-work-orders',
   imports: [WorkOrderNote, WorkOrderPhotos, WorkOrderSummary],
@@ -242,10 +265,42 @@ export class WorkOrderNote {
       @if (notice(); as notice) {
         <p class="notice" [class.notice-error]="notice.error" role="alert">{{ notice.text }}</p>
       }
+      @for (refused of refusedElsewhere(); track refused.id) {
+        <div class="notice notice-error" role="alert">
+          <p>
+            {{ i18n.t('workOrders.notSentGone', { title: refused.meta['title'] ?? '' }) }}
+            {{ refusedText(refused) }}
+          </p>
+          <button type="button" class="btn btn-secondary" (click)="discard(refused)">
+            {{ i18n.t('workOrders.discard') }}
+          </button>
+        </div>
+      }
       <ul class="rows">
-        @for (order of orders(); track order.id) {
+        @for (order of view(); track order.id) {
           <li class="row wo-row">
             <flie-work-order-summary [order]="order" [today]="today()" />
+            @if (waiting().has(order.id)) {
+              <p class="small muted wo-note" role="status">{{ i18n.t('workOrders.waiting') }}</p>
+            }
+            @for (refused of refusedFor(order.id); track refused.id) {
+              <div class="notice notice-error wo-note" role="alert">
+                <p>
+                  {{ refusedText(refused) }}
+                  @if (noteOf(refused); as note) {
+                    {{ i18n.t('workOrders.note', { note }) }}
+                  }
+                </p>
+                <div class="row-actions">
+                  <button type="button" class="btn btn-secondary" (click)="tryAgain(refused)">
+                    {{ i18n.t('workOrders.tryAgain') }}
+                  </button>
+                  <button type="button" class="btn btn-secondary" (click)="discard(refused)">
+                    {{ i18n.t('workOrders.discard') }}
+                  </button>
+                </div>
+              </div>
+            }
             @if (order.state !== 'draft') {
               <flie-work-order-photos [order]="order" [canAdd]="order.state === 'in-progress'" />
             }
@@ -263,7 +318,7 @@ export class WorkOrderNote {
                   type="button"
                   class="btn btn-primary"
                   [disabled]="busy()"
-                  (click)="act(order, 'start')"
+                  (click)="queue(order, 'start')"
                 >
                   {{ i18n.t('workOrders.start') }}
                 </button>
@@ -288,13 +343,81 @@ export class WorkOrderNote {
     </section>
   `,
 })
-export class MyWorkOrders extends WorkOrderList implements OnInit {
+export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
   private readonly cache = inject(AccountCache);
   private readonly company = inject(CompanyProfile);
+  private readonly outbox = inject(Outbox);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
 
+  /** This member's work-order actions in the outbox, in the order they were made. */
+  private readonly queued = computed(() =>
+    this.outbox.actions().filter((action) => workOrderIdOf(action) !== null),
+  );
+  /** The server's last list with waiting and just-sent actions shown on top. */
+  protected readonly view = computed(() =>
+    withQueuedActions(this.orders(), [
+      ...this.outbox.confirmed().filter((action) => workOrderIdOf(action) !== null),
+      ...this.queued().filter((action) => action.state === 'pending'),
+    ]),
+  );
+  /** Refused actions on orders no longer in the worker's list, for example reassigned ones. */
+  protected readonly refusedElsewhere = computed(() => {
+    const shown = new Set(this.orders().map((order) => order.id));
+    return this.queued().filter(
+      (action) => action.state === 'rejected' && !shown.has(workOrderIdOf(action) ?? ''),
+    );
+  });
+  protected readonly waiting = computed(
+    () =>
+      new Set(
+        this.queued()
+          .filter((action) => action.state === 'pending')
+          .map((action) => workOrderIdOf(action)),
+      ),
+  );
+
+  constructor() {
+    super();
+    // Once the server has answered an action, keep what it confirmed, then fetch the orders as
+    // it now has them. Folding first means a reload that fails offline cannot bring back an
+    // older state.
+    let seen: number | null = null;
+    effect(() => {
+      const settled = this.outbox.workOrdersSettled();
+      if (seen !== null && settled !== seen) void untracked(() => this.keepConfirmedAndReload());
+      seen = settled;
+    });
+  }
+
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  /**
+   * The connection often returns in steps, so a send that still fails just after reconnecting
+   * is tried a few more times, as the photo queue does.
+   */
+  private readonly onOnline = (): void => {
+    void this.sendAfterReconnect(3);
+  };
+
   ngOnInit(): void {
+    window.addEventListener('online', this.onOnline);
     void this.reload();
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('online', this.onOnline);
+    clearTimeout(this.retryTimer);
+  }
+
+  private async sendAfterReconnect(attemptsLeft: number): Promise<void> {
+    if (this.waiting().size === 0) return;
+    const outcome = await this.outbox.sync();
+    if (outcome === 'offline' && attemptsLeft > 0) {
+      clearTimeout(this.retryTimer);
+      this.retryTimer = setTimeout(
+        () => void this.sendAfterReconnect(attemptsLeft - 1),
+        (4 - attemptsLeft) * 3000,
+      );
+    }
   }
 
   protected async reload(): Promise<void> {
@@ -303,9 +426,88 @@ export class MyWorkOrders extends WorkOrderList implements OnInit {
       this.orders.set(workOrders);
       await this.cache.put('work-orders', workOrders);
     } catch {
-      // Offline: show the last list this device saw. Actions need a connection.
-      this.orders.set((await this.cache.get<WorkOrder[]>('work-orders')) ?? []);
+      // Offline: keep the list on screen, or on first load show the last list this device saw.
+      if (this.orders().length === 0)
+        this.orders.set((await this.cache.get<WorkOrder[]>('work-orders')) ?? []);
     }
+  }
+
+  private async keepConfirmedAndReload(): Promise<void> {
+    const confirmed = this.outbox.confirmed().filter((action) => workOrderIdOf(action) !== null);
+    if (confirmed.length > 0) {
+      const kept = withQueuedActions(this.orders(), confirmed);
+      this.orders.set(kept);
+      await this.cache.put('work-orders', kept);
+    }
+    await this.reload();
+  }
+
+  protected refusedFor(orderId: string): OutboxAction[] {
+    return this.queued().filter(
+      (action) => action.state === 'rejected' && workOrderIdOf(action) === orderId,
+    );
+  }
+
+  protected noteOf(action: OutboxAction): string | null {
+    const note = action.body['note'];
+    return typeof note === 'string' && note !== '' ? note : null;
+  }
+
+  protected refusedText(action: OutboxAction): string {
+    const what = this.i18n.t(
+      queuedAction(action) === 'start' ? 'workOrders.start' : 'workOrders.complete',
+    );
+    const why =
+      action.reason === 'stale-version' || action.reason === 'invalid-transition'
+        ? this.i18n.t('workOrders.changedMeanwhile')
+        : this.i18n.t(refusalError(action.reason).messageKey());
+    return this.i18n.t('workOrders.notSent', { action: what, reason: why });
+  }
+
+  /** Records the worker's action on this device first, then sends it when there is a connection. */
+  protected async queue(order: WorkOrder, action: QueuedWorkOrderAction, note = ''): Promise<void> {
+    this.notice.set(null);
+    await this.outbox.add(
+      workOrderActionPath(order.id),
+      {
+        mutationId: crypto.randomUUID(),
+        action,
+        version: order.version,
+        ...(note === '' ? {} : { note }),
+      },
+      // Display only, never sent: names the order if it leaves the list before this is sent.
+      { title: order.title },
+    );
+    this.pending.set(null);
+    this.focusOrder(order.id);
+    await this.outbox.sync();
+  }
+
+  protected override async sendNote(order: WorkOrder, note: string): Promise<void> {
+    if (this.pending()?.action !== 'complete') return;
+    await this.queue(order, 'complete', note);
+  }
+
+  /** Sends the refused action again, with the same note, against the order as it is now. */
+  protected async tryAgain(refused: OutboxAction): Promise<void> {
+    const orderId = workOrderIdOf(refused);
+    const action = queuedAction(refused);
+    if (orderId === null || action === null) return;
+    await this.reload();
+    await this.outbox.discard(refused.id);
+    const order = this.view().find((candidate) => candidate.id === orderId);
+    if (order === undefined) {
+      this.notice.set({ text: this.i18n.t('workOrders.gone'), error: true });
+      return;
+    }
+    await this.queue(order, action, this.noteOf(refused) ?? '');
+  }
+
+  protected async discard(refused: OutboxAction): Promise<void> {
+    await this.outbox.discard(refused.id);
+    const orderId = workOrderIdOf(refused);
+    if (orderId !== null) this.focusOrder(orderId);
+    await this.reload();
   }
 }
 

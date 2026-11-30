@@ -8,3 +8,8 @@ declare module '*.yaml?raw' {
   const yaml: string;
   export default yaml;
 }
+
+declare module '*.jsonc?raw' {
+  const jsonc: string;
+  export default jsonc;
+}

@@ -1,7 +1,7 @@
 import type { Env } from './env';
 
 /**
- * Public demo mode (ADR 0015). A demonstration installation sets DEMO_MODE to this exact
+ * Public demo mode (ADR 0016). A demonstration installation sets DEMO_MODE to this exact
  * value. It offers one-click sign-in as the synthetic demo members on any host, turns off
  * invitations and photo uploads, and resets every record to the synthetic seed each night.
  */
