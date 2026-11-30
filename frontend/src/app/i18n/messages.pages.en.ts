@@ -175,6 +175,12 @@ export const pagesEn = {
   'officialIds.badForeignVat': 'Enter the foreign VAT number, at most 30 characters.',
   'officialIds.badPostCode': 'Enter a Belgian post code of 4 digits.',
   'officialIds.badCoordinates': 'Enter a latitude from −90 to 90 and a longitude from −180 to 180.',
+  'ciaw.instruction':
+    'Register each planned worker’s daily presence in Checkinatwork, the government’s online service, every working day before work begins.',
+  'ciaw.open': 'Open Checkinatwork',
+  'ciaw.note':
+    'Opens the official service in a new tab, where you sign in with the company’s secured access. Flie sends nothing there, keeps no result and does not register anyone.',
+  'ciaw.offline': 'Checkinatwork needs a connection. Flie keeps nothing to send later.',
   'officialLink.title': 'Official attendance (Check In and Out at Work)',
   'officialLink.hint':
     'Paste the site’s link or QR target from the declaration of works. Workers planned here then see Register official attendance on Today, which opens the government service. Flie sends nothing there.',

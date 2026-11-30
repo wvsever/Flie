@@ -424,9 +424,9 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 ## D-79544ca0-6f91-4515-acf6-3f96215f2bbf
 
-**No CIAW adapter; official Checkinatwork route until the CIaO start date (proposed)**
+**No CIAW adapter; official Checkinatwork route until the CIaO start date**
 
-**Status** — Proposed on 30 November 2026; needs the owner's decision
+**Status** — Accepted by the project owner on 30 November 2026. A company that wants the adapter may build and contribute it under the rules in ADR 0020
 
 **Decision and reason** — Build no CIAW adapter now. Covered construction leaves CIAW on the CIaO start date, announced for 1 April 2027, so an adapter would serve about four months. Its WS-Security and SAML holder-of-key signing would need either an XML-signature library around which Flie still writes its own security structure, or a separate signing host if the qualified certificate's key is on a hardware token. And it could not be proven before a registered company runs BE3. Until the start date, companies register daily presence through the official Checkinatwork service. Flie shows the CIAW decision with a pointer to that service and never records a submission or a success.
 

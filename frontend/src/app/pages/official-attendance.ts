@@ -7,6 +7,7 @@ import {
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CheckinatworkRoute } from './checkinatwork-route';
 import { Api, ApiError } from '../api/api';
 import type {
   Applicability,
@@ -59,7 +60,7 @@ interface PresenceRequest {
  */
 @Component({
   selector: 'flie-official-attendance',
-  imports: [RouterLink],
+  imports: [CheckinatworkRoute, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -94,6 +95,9 @@ interface PresenceRequest {
                 <a [routerLink]="['/sites', site.worksiteId]">{{ siteLabel(site.worksiteId) }}</a>
               </p>
               <p class="small">{{ decision(site.decision) }}</p>
+              @if (ciawByHand(site)) {
+                <flie-checkinatwork-route />
+              }
               @if (presenceOpen(site)) {
                 <ul class="rows">
                   @for (workerId of site.workerIds; track workerId) {
@@ -289,6 +293,15 @@ export class OfficialAttendance implements OnInit {
       site.decision.provider === 'ciaw' &&
       site.providerEnabled &&
       (day.date === day.today || day.date === tomorrow)
+    );
+  }
+
+  /** CIAW applies and no provider is enabled, as in every deployment: the official service (ADR 0020). */
+  protected ciawByHand(site: OfficialDay['sites'][number]): boolean {
+    return (
+      site.decision.kind === 'provider' &&
+      site.decision.provider === 'ciaw' &&
+      !site.providerEnabled
     );
   }
 

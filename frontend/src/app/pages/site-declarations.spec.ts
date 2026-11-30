@@ -98,6 +98,21 @@ describe('SiteDeclarations', () => {
     expect(root.textContent).toContain('1Y1SYNTHETXC0');
   });
 
+  it('points to Checkinatwork where CIAW applies today and no provider is enabled', async () => {
+    await render({
+      ...CLEANING,
+      today: { kind: 'provider', provider: 'ciaw', model: 'daily-presence' },
+    });
+    expect(root.querySelector('flie-checkinatwork-route a')?.textContent).toContain(
+      'Open Checkinatwork',
+    );
+  });
+
+  it('shows no Checkinatwork pointer for CIaO', async () => {
+    await render(CLEANING);
+    expect(root.querySelector('flie-checkinatwork-route')).toBeNull();
+  });
+
   it('explains an overlap in words', async () => {
     await render(CLEANING);
     type('#declaration-reference', '1Y1SYNTHETXC0');

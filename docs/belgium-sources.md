@@ -64,6 +64,7 @@ The UDDI link on the English CIAW page (`/portal/web7/registrysocsec/uddi/...pre
 
 | Title | Language | Version | URL | SHA-256 of the download |
 |---|---|---|---|---|
+| Checkinatwork employer page, with the online service link "Checkinatwork - registreren" (`https://checkinatwork.socialsecurity.be/checkinatwork/`) and the duty to register daily before work begins | NL | page of 30 November 2026 | https://www.socialsecurity.be/site_nl/employer/applics/checkinatwork/index.htm | page, not hashed |
 | CIaO employer page, notice of 30 July 2026 (1 April 2027 start, Programme Act arts. 124 to 131) | NL | page | https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/index.htm | `d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283` |
 | CIaO citizen page, same notice | NL | page | https://www.socialsecurity.be/citizen/nl/static/applics/check-in-and-out-at-work/index.htm | `67fd5f1cf576bd71f6759005e8c2b16d79b7b5c43696a3369dc145beb6f118ed` |
 | Programme Act of 30 May 2026 (Justel) | NL | as published | https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel | not retrieved: the site answered automated requests with a CAPTCHA page, which was not bypassed |
