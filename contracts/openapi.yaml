@@ -748,7 +748,12 @@ paths:
         planned there. submissions are every submission registered for that day; unsettled are those of any day still
         prepared, being sent or of unknown outcome. Names and order are the page's work. Supervisors and workers get 403.
       parameters:
-        - { name: date, in: query, required: false, schema: { $ref: '#/components/schemas/LocalDate' } }
+        - {
+            name: date,
+            in: query,
+            required: false,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
       responses:
         '200':
           description: OK
@@ -1563,7 +1568,6 @@ paths:
                 workOrderYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 auditYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
-        officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 version: { type: integer, minimum: 0 }
       responses:
@@ -2336,7 +2340,16 @@ components:
               lastAt: { type: string, format: date-time }
     RetentionPolicy:
       type: object
-      required: [timeRecordYears, planYears, workOrderYears, auditYears, endedRecordYears, officialSubmissionYears, version]
+      required:
+        [
+          timeRecordYears,
+          planYears,
+          workOrderYears,
+          auditYears,
+          endedRecordYears,
+          officialSubmissionYears,
+          version,
+        ]
       properties:
         timeRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         planYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
