@@ -5,6 +5,8 @@ export const nl: CoreMessages = {
   'app.name': 'Flie',
   'app.skip': 'Naar de inhoud',
   'app.devBuild': 'Ontwikkelversie met uitsluitend fictieve gegevens.',
+  'app.updateReady': 'Er is een nieuwe versie van Flie.',
+  'app.reload': 'Vernieuwen',
   'nav.today': 'Vandaag',
   'nav.people': 'Mensen',
   'nav.settings': 'Instellingen',
