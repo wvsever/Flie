@@ -46,14 +46,14 @@ A supervisor sees only the sites they supervise. Sign in as **Jan Renard**, who 
 
 ## As the administrator
 
-Sign in as **Kevin Vermeulen**.
+Sign in as **Kevin Vermeulen**. The tab bar shows Today, Plan, Hours and Sites; everything else is under **More / Meer / Plus**.
 
 1. **Plan / Planning**: each site keeps its own hours, supervisors move between their sites and the roofers come from Tuesday to Thursday. Next week has a doctor's appointment, a day of leave, a safety training afternoon, an early start for a concrete pour in Mechelen, and a later start on Thursday in Gent (revision 2). Move a shift and **Publish / Publiceren / Publier**; the worker sees what changed on Today.
 2. **Sites**: create a work order or assign the draft scaffolding order at Mechelen.
 3. **Hours**, a week two or more weeks back: **Download CSV / CSV downloaden / Télécharger le CSV** and open it in a spreadsheet. Only approved weeks are exported.
-4. **People / Mensen / Personnes**: one invitation is pending and one former employee is deactivated. **Invite someone / Iemand uitnodigen / Inviter quelqu’un** creates a one-time link (turned off on a hosted demo).
-5. **Workers / Medewerkers / Ouvriers**: the subcontractors' workers, and **Export data** for everything held about one person.
-6. **Settings / Instellingen / Paramètres**, in the menu under your initials: company name and language, photo retention and storage budget, and how long records are kept.
+4. Under **More**, **People / Mensen / Personnes**: one invitation is pending and one former employee is deactivated. **Invite someone / Iemand uitnodigen / Inviter quelqu’un** creates a one-time link (turned off on a hosted demo).
+5. Under **More**, **Workers / Medewerkers / Ouvriers**: the subcontractors' workers, and **Export data** for everything held about one person.
+6. **Settings / Instellingen / Paramètres**, under **More** or in the menu under your initials: company name and language, photo retention and storage budget, and how long records are kept.
 
 ## Known limits of the demo
 

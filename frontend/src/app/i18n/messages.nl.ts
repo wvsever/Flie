@@ -8,6 +8,8 @@ export const nl: CoreMessages = {
   'nav.today': 'Vandaag',
   'nav.people': 'Mensen',
   'nav.settings': 'Instellingen',
+  'nav.more': 'Meer',
+  'nav.official': 'Officiële aanwezigheid',
   'nav.main': 'Hoofdmenu',
   'nav.account': 'Accountmenu',
   'language.label': 'Taal',

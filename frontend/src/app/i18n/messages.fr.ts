@@ -8,6 +8,8 @@ export const fr: CoreMessages = {
   'nav.today': "Aujourd'hui",
   'nav.people': 'Personnes',
   'nav.settings': 'Paramètres',
+  'nav.more': 'Plus',
+  'nav.official': 'Présence officielle',
   'nav.main': 'Menu principal',
   'nav.account': 'Menu du compte',
   'language.label': 'Langue',

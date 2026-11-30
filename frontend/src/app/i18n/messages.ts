@@ -14,6 +14,8 @@ const en = {
   'nav.today': 'Today',
   'nav.people': 'People',
   'nav.settings': 'Settings',
+  'nav.more': 'More',
+  'nav.official': 'Official attendance',
   'nav.main': 'Main',
   'nav.account': 'Account menu',
   'language.label': 'Language',

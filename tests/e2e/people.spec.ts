@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectNoAxeViolations, signInAs } from './support';
+import { openFromMore, expectNoAxeViolations, signInAs } from './support';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -23,10 +23,7 @@ test('an administrator invites someone, changes a role and the change persists',
   page,
 }) => {
   await signInAs(page, /Alex Admin/);
-  await page
-    .getByRole('navigation', { name: 'Main' })
-    .getByRole('link', { name: 'People' })
-    .click();
+  await openFromMore(page, 'People');
 
   const casey = unique('Casey');
   await page.getByLabel('Name', { exact: true }).fill(casey);

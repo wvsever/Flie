@@ -30,6 +30,30 @@ test('every screen fits the viewport and passes an automated accessibility scan'
   }
 });
 
+test('an administrator reaches every destination from the tab bar and its More menu', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  for (const name of ['Today', 'Plan', 'Hours', 'Sites']) {
+    await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  }
+  const more = nav.getByRole('button', { name: 'More' });
+  await more.click();
+  for (const name of ['Workers', 'People', 'Official attendance', 'Settings']) {
+    await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  }
+  await expectNoAxeViolations(page);
+  await nav.getByRole('link', { name: 'Official attendance' }).click();
+  await expect(page).toHaveURL(/\/official-attendance$/);
+  // The menu closes after navigating, and "More" shows where the user is.
+  await expect(nav.getByRole('link', { name: 'Settings', exact: true })).toBeHidden();
+  await expect(more).toHaveClass(/active/);
+  await more.click();
+  await page.keyboard.press('Escape');
+  await expect(nav.getByRole('link', { name: 'Settings', exact: true })).toBeHidden();
+});
+
 test('unknown API paths return JSON problems, never the app shell', async ({ request }) => {
   const response = await request.get('/api/v1/does-not-exist');
   expect(response.status()).toBe(404);
