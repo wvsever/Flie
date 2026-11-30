@@ -20,7 +20,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run check:repo && npm test && npm run workload && npm run build && npm run smoke && npm run rehearse:backup && npm run e2e",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run check:repo && npm test && npm run workload && npm run build && npm run smoke && npm run rehearse:backup && npm run rehearse:bootstrap && npm run e2e",
     "db:migrate:local": "npm run db:migrate:local -w backend",
     "db:seed:local": "npm run db:seed:local -w backend",
     "dev": "npm run build -w frontend && npm run db:migrate:local && npm run dev -w backend",
@@ -33,7 +33,9 @@
     "check:release-notes": "node scripts/check-release-notes.ts",
     "check:repo": "npm run check:docs && npm run check:secrets && npm run check:licenses && npm run check:release-notes",
     "workload": "npm run workload -w backend",
-    "rehearse:backup": "node scripts/backup-rehearsal.ts"
+    "rehearse:backup": "node scripts/backup-rehearsal.ts",
+    "rehearse:bootstrap": "node scripts/bootstrap-rehearsal.ts",
+    "bootstrap:admin": "node scripts/bootstrap-admin.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -71,6 +71,8 @@ jobs:
       # REL1: back up a synthetic installation (D1 export and photo objects), restore it into empty storage and compare.
       - name: Backup and restore rehearsal
         run: npm run rehearse:backup
+      - name: First-administrator bootstrap rehearsal
+        run: npm run rehearse:bootstrap
 
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium

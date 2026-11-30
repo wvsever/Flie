@@ -12,6 +12,13 @@ export interface Member {
   readonly erased?: true;
 }
 
+/**
+ * The installation-setup record that issues the first administrator invitation
+ * (`npm run bootstrap:admin`). It is not a person, has no sign-in and stays deactivated.
+ * Keep in step with SETUP_USER_ID in scripts/bootstrap-admin.ts.
+ */
+export const SETUP_MEMBER_ID = '00000000-0000-4000-8000-0000000b0075';
+
 export type MemberRuleViolation =
   'last-admin' | 'self-deactivation' | 'already-in-state' | 'self-demotion';
 

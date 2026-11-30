@@ -17,6 +17,7 @@ import {
   checkDeactivation,
   checkReactivation,
   checkRoleChange,
+  SETUP_MEMBER_ID,
   validDisplayName,
   type Member,
 } from '../domain/members';
@@ -189,6 +190,7 @@ export async function changeMemberRole(
   const target = await deps.store.getMember(memberId);
   if (target === null) return fail({ kind: 'not-found' });
   if (target.erased === true) return fail({ kind: 'conflict', reason: 'erased' });
+  if (target.id === SETUP_MEMBER_ID) return fail({ kind: 'conflict', reason: 'setup-record' });
   if (target.version !== input.version)
     return fail({ kind: 'conflict', reason: 'version-mismatch' });
   const violation = checkRoleChange(
@@ -226,6 +228,7 @@ export async function setMemberActive(
   const target = await deps.store.getMember(memberId);
   if (target === null) return fail({ kind: 'not-found' });
   if (target.erased === true) return fail({ kind: 'conflict', reason: 'erased' });
+  if (target.id === SETUP_MEMBER_ID) return fail({ kind: 'conflict', reason: 'setup-record' });
   if (target.version !== version) return fail({ kind: 'conflict', reason: 'version-mismatch' });
   const violation = active
     ? checkReactivation(target)

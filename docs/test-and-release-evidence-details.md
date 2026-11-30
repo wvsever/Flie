@@ -387,6 +387,17 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Fixed in `check-docs`:** it took a table row linking a feature named "AI-assisted …" for a register entry. Register IDs never contain spaces, so it now ignores link text with spaces; the register count stayed at 101.
 - **Not proven:** the checklist has not been followed in a real account, and the first administrator still needs SQL.
 
+**CI for the release notes** — Run 41 at `c91641a` (https://github.com/wvsever/Flie/actions/runs/46356947620): **success**.
+
+**Results: REL1 first-administrator command, 30 November 2026** — `npm run rehearse:bootstrap`: 10 of 10 checks passed in about 23 seconds, against a throwaway local database with no account.
+
+- **Empty database:** the command printed one 43-character link at the given `https` address. The invitation table held an administrator invitation whose hash is the SHA-256 of the printed token, and the token itself appeared nowhere in the database. The setup record was deactivated, had no sign-in and was not an administrator.
+- **Repeated run:** the unused link was revoked and one new pending link issued. Both runs were audited.
+- **Administrator exists:** the command exited 1, printed no link and changed nothing.
+- **Bad input:** a missing name or a plain `http` address exited 2 before reading the database.
+- **API test** (415 backend tests in all): an invitation in the command's format previews as an administrator invitation. Reactivating or promoting the setup record gets 409 `setup-record`.
+- **Not proven:** a run against a remote D1 database and a sign-in through a real identity provider.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246

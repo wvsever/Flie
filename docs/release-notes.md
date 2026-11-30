@@ -19,7 +19,7 @@ The status of each feature comes from its **Status** line in the [feature detail
 
 | Feature | Status | Evidence | What is not there yet |
 |---|---|---|---|
-| [Company and members](feature-details.md#feat-97ca89fd-6789-466c-bc57-b387a142496f) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | A guided command for the first administrator |
+| [Company and members](feature-details.md#feat-97ca89fd-6789-466c-bc57-b387a142496f) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | — |
 | [Worksite selection](feature-details.md#feat-835c7ba8-6360-4796-8d6a-fa1c8e703fe1) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Search in long site lists |
 | [Internal time events](feature-details.md#feat-e549d2ed-2df7-48ba-b2d0-d454eff03398) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Statutory attendance: these are internal records only |
 | [Timesheets](feature-details.md#feat-3d590b74-61cb-4583-8f0b-c5b5e7c2cce6) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Payroll mappings and pay rules |
@@ -41,13 +41,14 @@ Planned features, such as statutory registration, holidays, vehicles, materials,
 ### Measured locally
 
 - **Cost:** a 25-worker crew uses under 2 % of the free daily D1 and Workers allowances. A 100-worker crew starting in the same minute, an outage backlog with replays and a year of exports stay under 5,000 rows and 50 D1 calls per request ([EV-e4020727-48dc-4cb4-938e-42cc3b842c82](test-and-release-evidence-details.md#ev-e4020727-48dc-4cb4-938e-42cc3b842c82)).
+- **First administrator:** `npm run bootstrap:admin` is rehearsed against a throwaway local database on every check.
 - **Recovery:** the [backup and restore runbook](deployment.md#backup-and-restore) restores a synthetic installation into empty storage on every check, comparing every table and photo checksum.
 - **Accessibility:** every screen of every role passes automated WCAG 2.2 AA checks in three languages, on mobile and desktop, at 320 CSS pixels with WCAG text spacing.
 
 ### Known limitations
 
 - **Never deployed.** The deployment workflow and Wrangler template exist but have not run against a real Cloudflare account. Edge CPU time, latency, remote D1 behaviour and the nightly scheduled run on a deployed Worker are unmeasured.
-- **Sign-in needs your identity provider.** Flie signs in only through an OpenID Connect provider the company chooses; it is not yet tested against a real provider. The first administrator is created with one SQL insert ([sign-in configuration](deployment.md#sign-in-configuration)); there is no guided command yet.
+- **Sign-in needs your identity provider.** Flie signs in only through an OpenID Connect provider the company chooses; it is not yet tested against a real provider. The first administrator is invited with `npm run bootstrap:admin`, rehearsed locally only ([sign-in configuration](deployment.md#sign-in-configuration)).
 - **No rate limiting**, and no human review yet of logs for personal data, of the threat model or of the privacy documents.
 - **Not checked on physical phones:** scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos.
 - **Accessibility needs people:** a screen-reader pass (VoiceOver, TalkBack, NVDA) and native-speaker review of Dutch and French are still to be done.

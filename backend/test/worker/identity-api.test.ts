@@ -282,6 +282,53 @@ describe('member rules over HTTP', () => {
   });
 });
 
+describe('first-administrator bootstrap', () => {
+  const SETUP = '00000000-0000-4000-8000-0000000b0075';
+
+  it('accepts an invitation in the format bootstrap:admin writes, and keeps the setup record unchangeable', async () => {
+    // What scripts/bootstrap-admin.ts writes: a deactivated setup record and an admin invitation
+    // stored as the SHA-256 hex of a 32-byte base64url token.
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    const token = btoa(String.fromCharCode(...bytes))
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+    const digest = new Uint8Array(
+      await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)),
+    );
+    const hash = [...digest].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+    const now = new Date().toISOString();
+    const later = new Date(Date.now() + 86_400_000).toISOString();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO users (id, display_name, role, status, created_at, updated_at, deactivated_at) VALUES (?, 'Installation setup (not a person)', 'employee', 'deactivated', ?, ?, ?)",
+      ).bind(SETUP, now, now, now),
+      env.DB.prepare(
+        "INSERT INTO invitations (id, token_hash, display_name, role, state, expires_at, invited_by, created_at, updated_at) VALUES (?, ?, 'Dana Owner (synthetic)', 'admin', 'pending', ?, ?, ?, ?)",
+      ).bind(crypto.randomUUID(), hash, later, SETUP, now, now),
+    ]);
+    const preview = await call('/api/v1/invitations/preview', { method: 'POST', body: { token } });
+    expect(await json(preview)).toMatchObject({
+      displayName: 'Dana Owner (synthetic)',
+      role: 'admin',
+    });
+
+    const admin = await signIn(DEMO.admin);
+    const reactivate = await call(`/api/v1/members/${SETUP}/reactivate`, {
+      method: 'POST',
+      body: { version: 1 },
+      cookie: admin,
+    });
+    expect(await json(reactivate)).toMatchObject({ reason: 'setup-record' });
+    const promote = await call(`/api/v1/members/${SETUP}/role`, {
+      method: 'PUT',
+      body: { role: 'admin', version: 1 },
+      cookie: admin,
+    });
+    expect(promote.status).toBe(409);
+  });
+});
+
 describe('company settings', () => {
   it('updates with the current version and rejects invalid values', async () => {
     const admin = await signIn(DEMO.admin);

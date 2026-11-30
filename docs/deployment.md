@@ -10,7 +10,7 @@ Everything below runs locally against emulated D1 and R2. It needs no Cloudflare
 
 ```sh
 npm ci                          # install exactly the locked dependency tree
-npm run check                   # format, lint, type checks, both unit suites, cost workload, both builds, smoke and browser tests
+npm run check                   # format, lint, type checks, repository checks, both unit suites, workloads, builds, smoke, rehearsals and browser tests
 ```
 
 | Command | What it does |
@@ -24,6 +24,8 @@ npm run check                   # format, lint, type checks, both unit suites, c
 | `npm run dev` | Builds the frontend, applies local D1 migrations and serves the app and API on http://localhost:8787. Run `npm run db:seed:local` once for the synthetic demo company, members, workers (one without a login, from a subcontractor), projects, sites and assignments, then use a demo account on the sign-in page. |
 | `npm run workload` | The A3 cost workload: a 25-worker crew works one week through the Worker against local D1 after a year of seeded history. Prints rows read and written per day and per route, and fails if a day exceeds the D1 or Workers free allowance or a request reads 5,000 rows or more. Takes about 15 seconds. See [cost workload](#cost-workload). |
 | `npm run rehearse:backup` | Backup and restore rehearsal (REL1): builds a synthetic installation in a throwaway directory, exports D1 and copies every photo object, restores both into empty local storage and compares every table and photo checksum. It also checks that the comparison catches a changed row. Needs `npm run build -w frontend` first. Takes about 30 seconds. See [backup and restore](#backup-and-restore). |
+| `npm run rehearse:bootstrap` | Rehearses `npm run bootstrap:admin` against a throwaway local database: an empty database, a repeated run before the link is used, a run once an administrator exists, and bad input. Takes about 25 seconds. See [sign-in configuration](#sign-in-configuration). |
+| `npm run bootstrap:admin` | Creates the first administrator invitation and prints its one-time link. See [sign-in configuration](#sign-in-configuration). |
 | `npm run e2e` | Playwright browser tests (mobile and desktop Chromium) against a fresh local database. Needs `npm run build -w frontend`. |
 | `npm run dev:web` | Angular dev server on http://localhost:4200 with `/api` proxied to `npm run dev -w backend`. |
 | `npm run db:migrate:local` / `npm run db:seed:local` | Apply migrations from `database/migrations` and the synthetic seed to the local D1 database in `backend/.wrangler/`. |
@@ -54,7 +56,17 @@ Each company chooses its own identity provider; the project selects and recommen
 
 Flie invitations are links that an administrator hands over by any means, so Flie needs no email address for a worker. Deactivating a member in Flie ends their access even if the provider account remains.
 
-A deployment signs in through any OIDC provider that supports the authorization code flow with PKCE. Register a client with the redirect URI `https://<your-host>/api/v1/auth/callback` and the `openid` scope. Set `OIDC_ISSUER` and `OIDC_CLIENT_ID` in the environment's `vars`, and set the secret with `npx wrangler secret put OIDC_CLIENT_SECRET --env <target>` (leave it out for a public client). The first administrator must exist before anyone can invite: insert one row into `users` with role `admin`, then sign in once with an invitation created for that person. A guided bootstrap command is still to do.
+A deployment signs in through any OIDC provider that supports the authorization code flow with PKCE. Register a client with the redirect URI `https://<your-host>/api/v1/auth/callback` and the `openid` scope. Set `OIDC_ISSUER` and `OIDC_CLIENT_ID` in the environment's `vars`, and set the secret with `npx wrangler secret put OIDC_CLIENT_SECRET --env <target>` (leave it out for a public client). The first administrator must exist before anyone can invite. Create them with the bootstrap command, which prints a one-time invitation link:
+
+```sh
+npm run bootstrap:admin -- --name "<their name>" --url https://<your-host> --remote --env <target> --config private-deployments/wrangler.jsonc
+```
+
+- **What it writes:** an administrator invitation, valid for 7 days, with only the token's SHA-256 hash stored. The person opens the link and signs in through the identity provider, which binds their own account.
+- **Who issues it:** an invitation must name who invited, so the first one comes from a fixed record called "Installation setup (not a person)". That record is deactivated, has no sign-in and cannot be reactivated or promoted.
+- **Remote writes:** the command asks for confirmation before writing to a remote database (`--yes` skips the question).
+- **Repeats and refusals:** running it again before the link is used replaces the link. It refuses as soon as an active administrator exists; from then on, invite people from **People**.
+- **Locally:** use `--local` with a `localhost` URL.
 
 ## Cloudflare target
 Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings and staging and production environments. Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.
