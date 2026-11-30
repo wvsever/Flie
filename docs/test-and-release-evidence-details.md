@@ -286,7 +286,20 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Tooling finding:** `wrangler d1 export` has no `--persist-to` option. The rehearsal gives each side its own project directory instead, which matches how an operator works with separate environments.
 - **Not proven locally:** remote export limits and duration, D1 Time Travel, R2 throughput for large photo sets, and a restore into a real staging account.
 
-**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**CI for the backup rehearsal** — Run 32 at `99e3b30cc3240223106e172306a8e19890e75675` (https://github.com/wvsever/Flie/actions/runs/46333986032): **success**, including the new rehearsal step.
+
+**Results: REL1 personal data export, 30 November 2026** — Commit `5f188a737c7698a7f457ff4ff076adb109a709b1`. `npm run check`: pass, with 375 backend tests (3 of them for the export), 90 Angular tests, the cost workload, 14 of 14 smoke checks, 17 of 17 rehearsal checks and 70 Playwright tests (2 of them for the export).
+
+- **Completeness:** with Robin given a record in every table that can hold personal data, all 15 sections were non-empty.
+- **Exclusion:**
+  - Kim's worker ID and Kim's shift note did not appear in Robin's export.
+  - The export contained no session token hashes and no identity-provider subject.
+  - Photos were listed with a download path that keeps the usual access checks.
+- **Lookup:** looking Robin up by member ID gave the same subject. Kim, a worker without a login, had an empty member section.
+- **Audit and access:** each export wrote one `privacy.export` audit event. Supervisors and workers get 403, anonymous callers 401, an unknown worker 404, and a request without an ID 422.
+- **Browser:** the administrator's link on Workers downloads the JSON, and Axe found no violations.
+
+**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
 
