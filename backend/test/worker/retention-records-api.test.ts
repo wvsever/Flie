@@ -254,7 +254,7 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     );
     expect(await count('audit_events', "resource_type = 'schedule'")).toBe(2);
     expect(await lastSweep()).toMatchObject({
-      plans: { shifts: 1, absences: 1, revisions: 2, auditEvents: 3 },
+      plans: { shifts: 1, absences: 1, revisions: 2, absenceRequests: 0, auditEvents: 3 },
       workOrders: null,
       audit: null,
       years: { planYears: 1, workOrderYears: null, auditYears: null },
@@ -368,7 +368,7 @@ describe('nightly sweep of plans, work orders and audit events', () => {
       ),
     ).toBe(afterFirst.audit);
     expect(await lastSweep()).toMatchObject({
-      plans: { shifts: 0, absences: 0, revisions: 0, auditEvents: 0 },
+      plans: { shifts: 0, absences: 0, revisions: 0, absenceRequests: 0, auditEvents: 0 },
       workOrders: { workOrders: 0, objects: 0 },
       audit: { deleted: 0 },
     });

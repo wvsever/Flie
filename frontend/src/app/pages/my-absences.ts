@@ -1,0 +1,361 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnDestroy,
+  type OnInit,
+} from '@angular/core';
+import { Api, ApiError } from '../api/api';
+import { CompanyProfile } from '../company/company.service';
+import { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
+import { AccountCache } from '../offline/account-cache';
+import {
+  ABSENCE_CATEGORIES,
+  requestDates,
+  requestDetail,
+  requestedDays,
+  workerMayCancel,
+  type AbsenceCategory,
+  type AbsenceRequest,
+  type DecisionReason,
+} from '../shared/absences';
+import { holdFocus } from '../shared/focus';
+import { localToday, shiftDays } from '../shared/today';
+
+/** Reasons the server gives for days it cannot accept, with their own wording. */
+const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
+  'nonexistent-time': 'absence.nonexistentTime',
+  'in-the-past': 'absence.inThePast',
+  'too-far-ahead': 'absence.tooFarAhead',
+  'too-many': 'absence.tooLong',
+};
+
+/**
+ * The worker asks for time off and follows their requests (E2, ADR 0018). Asking needs a
+ * connection: nothing is queued on the phone, so a request is never sent days later.
+ */
+@Component({
+  selector: 'flie-my-absences',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .ask {
+      margin-top: 1rem;
+    }
+    .ask .form-row .field {
+      flex: 1 1 9rem;
+      min-width: 0;
+    }
+    .ask input,
+    .ask select {
+      width: 100%;
+    }
+    .length {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    .length legend {
+      padding: 0;
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.25rem;
+    }
+  `,
+  template: `
+    <section class="card" aria-labelledby="absence-heading">
+      <h2 id="absence-heading">{{ i18n.t('absence.title') }}</h2>
+      <p class="muted small">{{ i18n.t('absence.intro') }}</p>
+
+      @if (notice(); as notice) {
+        <p
+          id="absence-notice"
+          tabindex="-1"
+          class="notice"
+          [class.notice-error]="notice.error"
+          [attr.role]="notice.error ? 'alert' : 'status'"
+        >
+          {{ notice.text }}
+        </p>
+      }
+
+      <ul class="rows">
+        @for (request of requests(); track request.id) {
+          <li class="row">
+            <div class="row-main">
+              <span class="row-title">
+                {{ category(request.category) }} · {{ dates(request) }}
+              </span>
+              <span class="row-meta">
+                <span class="badge" [attr.data-status]="request.state">{{
+                  state(request.state)
+                }}</span>
+                {{ detail(request) }}
+                @if (request.decisionReason; as reason) {
+                  · {{ reasonLabel(reason) }}
+                }
+              </span>
+            </div>
+            @if (mayCancel(request)) {
+              <button
+                type="button"
+                class="btn btn-secondary"
+                [disabled]="busy() || !online()"
+                [attr.aria-label]="i18n.t('absence.cancelFor', { dates: dates(request) })"
+                (click)="cancel(request)"
+              >
+                {{ i18n.t('absence.cancel') }}
+              </button>
+            }
+          </li>
+        } @empty {
+          <li class="muted small">{{ i18n.t('absence.none') }}</li>
+        }
+      </ul>
+
+      <form class="form ask" (submit)="$event.preventDefault(); send()">
+        <h3 class="small">{{ i18n.t('absence.ask') }}</h3>
+        <div class="field">
+          <label class="field-label" for="absence-category">{{ i18n.t('absence.category') }}</label>
+          <select id="absence-category" (change)="chosen.set($any($event.target).value)">
+            @for (option of categories; track option) {
+              <option [value]="option" [selected]="option === chosen()">
+                {{ category(option) }}
+              </option>
+            }
+          </select>
+          <p class="muted small">{{ i18n.t('absence.noSickness') }}</p>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label class="field-label" for="absence-from">{{ i18n.t('absence.from') }}</label>
+            <input
+              id="absence-from"
+              type="date"
+              required
+              [min]="today"
+              [value]="from()"
+              (input)="setFrom($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label class="field-label" for="absence-to">{{ i18n.t('absence.to') }}</label>
+            <input
+              id="absence-to"
+              type="date"
+              required
+              [min]="from()"
+              [value]="to()"
+              (input)="to.set($any($event.target).value)"
+            />
+          </div>
+        </div>
+        <fieldset class="length">
+          <legend>{{ i18n.t('absence.length') }}</legend>
+          <div class="choices">
+            <label class="choice">
+              <input
+                type="radio"
+                name="absence-length"
+                value="whole"
+                [checked]="!partDay()"
+                (change)="partDay.set(false)"
+              />
+              {{ i18n.t('absence.wholeDays') }}
+            </label>
+            <label class="choice">
+              <input
+                type="radio"
+                name="absence-length"
+                value="part"
+                [checked]="partDay()"
+                (change)="partDay.set(true)"
+              />
+              {{ i18n.t('absence.partDay') }}
+            </label>
+          </div>
+        </fieldset>
+        @if (partDay()) {
+          <div class="form-row">
+            <div class="field">
+              <label class="field-label" for="absence-start">{{
+                i18n.t('absence.startsAt')
+              }}</label>
+              <input
+                id="absence-start"
+                type="time"
+                required
+                [value]="startsAt()"
+                (input)="startsAt.set($any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label class="field-label" for="absence-end">{{ i18n.t('absence.endsAt') }}</label>
+              <input
+                id="absence-end"
+                type="time"
+                required
+                [value]="endsAt()"
+                (input)="endsAt.set($any($event.target).value)"
+              />
+            </div>
+          </div>
+        }
+        @if (days().length === 0) {
+          <p class="small muted">{{ i18n.t('absence.tooLong') }}</p>
+        }
+        @if (!online()) {
+          <p class="notice notice-error" role="status">{{ i18n.t('absence.offline') }}</p>
+        }
+        <div>
+          <button type="submit" class="btn btn-primary" [disabled]="busy() || !canSend()">
+            {{ i18n.t('absence.send') }}
+          </button>
+        </div>
+      </form>
+    </section>
+  `,
+})
+export class MyAbsences implements OnInit, OnDestroy {
+  protected readonly i18n = inject(I18n);
+  private readonly company = inject(CompanyProfile);
+  private readonly api = inject(Api);
+  private readonly cache = inject(AccountCache);
+  protected readonly categories = ABSENCE_CATEGORIES;
+  protected readonly today = localToday(this.company.timeZone());
+
+  protected readonly requests = signal<AbsenceRequest[]>([]);
+  protected readonly busy = signal(false);
+  protected readonly online = signal(navigator.onLine);
+  protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
+  protected readonly chosen = signal<AbsenceCategory>('holiday');
+  protected readonly from = signal(shiftDays(this.today, 1));
+  protected readonly to = signal(shiftDays(this.today, 1));
+  protected readonly partDay = signal(false);
+  protected readonly startsAt = signal('08:00');
+  protected readonly endsAt = signal('12:00');
+  protected readonly days = computed(() =>
+    requestedDays(
+      this.from(),
+      this.to(),
+      this.partDay() ? { startsAt: this.startsAt(), endsAt: this.endsAt() } : null,
+    ),
+  );
+  protected readonly canSend = computed(
+    () =>
+      this.online() &&
+      this.days().length > 0 &&
+      this.from() >= this.today &&
+      (!this.partDay() || this.startsAt() < this.endsAt()),
+  );
+
+  private readonly onOnline = (): void => {
+    this.online.set(true);
+    void this.load();
+  };
+  private readonly onOffline = (): void => {
+    this.online.set(false);
+  };
+
+  ngOnInit(): void {
+    window.addEventListener('online', this.onOnline);
+    window.addEventListener('offline', this.onOffline);
+    void this.load();
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('online', this.onOnline);
+    window.removeEventListener('offline', this.onOffline);
+  }
+
+  /** The server's list, or the one this phone saw last when offline, for reading only. */
+  private async load(): Promise<void> {
+    try {
+      const { requests } = await this.api.get<{ requests: AbsenceRequest[] }>(
+        '/me/absence-requests',
+      );
+      this.requests.set(requests);
+      await this.cache.put('absence-requests', requests);
+    } catch {
+      const cached = await this.cache.get<AbsenceRequest[]>('absence-requests');
+      if (cached !== undefined) this.requests.set(cached);
+    }
+  }
+
+  protected setFrom(value: string): void {
+    this.from.set(value);
+    if (this.to() < value) this.to.set(value);
+  }
+
+  protected category(value: string): string {
+    return this.i18n.t(`absence.category.${value as AbsenceCategory}`);
+  }
+
+  protected reasonLabel(value: DecisionReason): string {
+    return this.i18n.t(`absence.reason.${value}`);
+  }
+
+  protected state(value: AbsenceRequest['state']): string {
+    return this.i18n.t(`absence.state.${value}`);
+  }
+
+  protected dates(request: AbsenceRequest): string {
+    return requestDates(this.i18n, request);
+  }
+
+  protected detail(request: AbsenceRequest): string {
+    return requestDetail(this.i18n, request);
+  }
+
+  protected mayCancel(request: AbsenceRequest): boolean {
+    return workerMayCancel(request, this.today);
+  }
+
+  protected async send(): Promise<void> {
+    if (!this.canSend()) return;
+    await this.run(async () => {
+      await this.api.send('POST', '/me/absence-requests', {
+        id: crypto.randomUUID(),
+        category: this.chosen(),
+        days: this.days(),
+      });
+      return 'absence.sent';
+    });
+  }
+
+  protected async cancel(request: AbsenceRequest): Promise<void> {
+    await this.run(async () => {
+      await this.api.send('POST', `/absence-requests/${request.id}/actions`, {
+        action: 'cancel',
+        mutationId: crypto.randomUUID(),
+        version: request.version,
+      });
+      return 'absence.cancelled';
+    });
+  }
+
+  private async run(action: () => Promise<MessageKey>): Promise<void> {
+    const restore = holdFocus(() => document.getElementById('absence-notice'));
+    this.busy.set(true);
+    try {
+      this.notice.set({ text: this.i18n.t(await action()), error: false });
+    } catch (error: unknown) {
+      const key =
+        error instanceof ApiError
+          ? ((error.field === 'days' ? DAY_PROBLEMS[error.reason ?? ''] : undefined) ??
+            error.messageKey())
+          : 'error.generic';
+      this.notice.set({ text: this.i18n.t(key), error: true });
+    } finally {
+      this.busy.set(false);
+    }
+    await this.load();
+    restore();
+  }
+}

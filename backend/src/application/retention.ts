@@ -160,7 +160,7 @@ export async function sweepOldTime(
  * so these keep the three sweeps together near 3,000 rows read, and the nightly run under the
  * 5,000-row guard. The capacity workload measures it.
  */
-/** Shifts, absences and revisions deleted per run, of each. */
+/** Shifts, absences, absence requests and revisions deleted per run, of each. */
 export const PLANS_PER_SWEEP = 100;
 /** Work orders deleted per run; each can still hold up to 20 photo objects. */
 export const WORK_ORDERS_PER_SWEEP = 8;
@@ -239,7 +239,11 @@ export async function sweepOldRecords(
   // Ended records wait for a night when plans, work orders and submissions deleted nothing:
   // those may still refer to them, and one run never does all of it at full size.
   const plansDeleted =
-    (plans?.shifts ?? 0) + (plans?.absences ?? 0) + (plans?.revisions ?? 0) > 0 ||
+    (plans?.shifts ?? 0) +
+      (plans?.absences ?? 0) +
+      (plans?.revisions ?? 0) +
+      (plans?.absenceRequests ?? 0) >
+      0 ||
     (workOrders?.workOrders ?? 0) > 0 ||
     (officialSubmissions?.submissions ?? 0) > 0;
   const ended =

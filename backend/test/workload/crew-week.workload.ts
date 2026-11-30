@@ -330,6 +330,46 @@ describe('A3 crew week', () => {
         for (let photo = 0; photo < 2; photo += 1)
           await uploadPhoto(day, member.cookie, member.orderId);
       }
+      // Monday: every worker asks for a week of holiday after New Year (E2), and the administrator
+      // answers each one from the list on the plan page, which reloads after every answer.
+      if (dayIndex === 0) {
+        setClock(at(day, '12:30:00'));
+        for (const member of crew) {
+          await metered(day, 'POST /me/absence-requests', '/api/v1/me/absence-requests', {
+            method: 'POST',
+            cookie: member.cookie,
+            body: {
+              id: crypto.randomUUID(),
+              category: 'holiday',
+              days: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08'].map(
+                (date) => ({ date }),
+              ),
+            },
+          });
+          await metered(day, 'GET /me/absence-requests', '/api/v1/me/absence-requests', {
+            cookie: member.cookie,
+          });
+        }
+        for (let answered = 0; answered < crew.length; answered += 1) {
+          const list = await (
+            await metered(day, 'GET /absence-requests', '/api/v1/absence-requests', {
+              cookie: admin,
+            })
+          ).json<{ requests: { id: string; version: number; state: string }[] }>();
+          const next = list.requests.find((request) => request.state === 'pending');
+          expect(next).toBeDefined();
+          await metered(
+            day,
+            'POST /absence-requests/:id/actions',
+            `/api/v1/absence-requests/${next?.id ?? ''}/actions`,
+            {
+              method: 'POST',
+              cookie: admin,
+              body: { action: 'approve', mutationId: crypto.randomUUID(), version: next?.version },
+            },
+          );
+        }
+      }
       // The supervisor checks the crew's week once a day and looks at two workers' entries.
       setClock(at(day, '16:00:00'));
       await openToday(day, supervisor);

@@ -162,6 +162,7 @@ export const AUDIT_RECORD_TYPES = [
   'assignment',
   'shift',
   'absence',
+  'absence-request',
   'schedule',
   'work-order',
   'time-event',

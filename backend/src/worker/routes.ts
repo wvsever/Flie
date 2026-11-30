@@ -85,7 +85,12 @@ export type RouteId =
   | 'me.official'
   | 'officialSubmissions.create'
   | 'officialSubmission.reconcile'
-  | 'officialDay.get';
+  | 'officialDay.get'
+  | 'me.absenceRequests'
+  | 'me.absenceRequests.create'
+  | 'absenceRequests.list'
+  | 'absenceRequest.get'
+  | 'absenceRequest.act';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -177,6 +182,13 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/plan/absences/:id', methods: { DELETE: 'plan.absence.delete' } },
   { path: '/plan/publish', methods: { POST: 'plan.publish' } },
   { path: '/me/schedule', methods: { GET: 'me.schedule' } },
+  {
+    path: '/me/absence-requests',
+    methods: { GET: 'me.absenceRequests', POST: 'me.absenceRequests.create' },
+  },
+  { path: '/absence-requests', methods: { GET: 'absenceRequests.list' } },
+  { path: '/absence-requests/:id', methods: { GET: 'absenceRequest.get' } },
+  { path: '/absence-requests/:id/actions', methods: { POST: 'absenceRequest.act' } },
   { path: '/photo-policy', methods: { GET: 'photoPolicy.get', PUT: 'photoPolicy.update' } },
   { path: '/rate-limit-alerts', methods: { GET: 'rateLimitAlerts.get' } },
   {

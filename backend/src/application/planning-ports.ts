@@ -1,3 +1,4 @@
+import type { AbsenceCategory } from '../domain/absence-requests';
 import type { PlannedShift, TimeRange } from '../domain/planning';
 
 export interface Absence extends TimeRange {
@@ -5,6 +6,9 @@ export interface Absence extends TimeRange {
   readonly workerId: string;
   readonly date: string;
   readonly reason: string;
+  /** The approved absence request this day comes from (ADR 0018); null when entered on the plan. */
+  readonly requestId: string | null;
+  readonly category: AbsenceCategory | null;
 }
 
 export interface ScheduleRevision {

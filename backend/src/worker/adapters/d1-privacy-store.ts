@@ -121,6 +121,19 @@ const SECTIONS: readonly {
           FROM absences WHERE worker_id = ?1 ORDER BY absence_date, starts_at`,
   },
   {
+    // Holiday and absence requests (E2, ADR 0018): reason category, days and decisions.
+    name: 'absenceRequests',
+    by: 'worker',
+    sql: `SELECT r.id, r.category, r.first_date AS firstDate, r.last_date AS lastDate, r.minutes,
+            (SELECT json_group_array(json_object('date', d.day_date, 'startsAt', d.starts_at,
+                'endsAt', d.ends_at, 'minutes', d.minutes))
+               FROM (SELECT * FROM absence_request_days WHERE request_id = r.id ORDER BY day_date) d) AS days,
+            r.state, r.decision_reason AS decisionReason, u.display_name AS decidedBy,
+            r.decided_at AS decidedAt, r.created_at AS createdAt, r.updated_at AS updatedAt
+          FROM absence_requests r LEFT JOIN users u ON u.id = r.decided_by
+          WHERE r.worker_id = ?1 ORDER BY r.first_date`,
+  },
+  {
     // Official attendance submissions (BE2): provider, action, times and the provider's receipt.
     name: 'officialSubmissions',
     by: 'worker',
@@ -353,6 +366,12 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db
         .prepare("DELETE FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1")
         .bind(u),
+      // Their absence requests, with days and history; the planned days went with the absences.
+      ...[
+        'DELETE FROM absence_request_changes WHERE request_id IN (SELECT id FROM absence_requests WHERE worker_id = ?1)',
+        'DELETE FROM absence_request_days WHERE request_id IN (SELECT id FROM absence_requests WHERE worker_id = ?1)',
+        'DELETE FROM absence_requests WHERE worker_id = ?1',
+      ].map((sql) => this.db.prepare(sql).bind(w)),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;

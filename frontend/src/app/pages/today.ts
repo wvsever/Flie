@@ -17,6 +17,7 @@ import { OfficialRegistration } from './official-registration';
 import { MyWorkOrders } from './work-orders';
 import { Overview } from './overview';
 import { MySchedule } from './my-schedule';
+import { MyAbsences } from './my-absences';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 
@@ -24,6 +25,7 @@ import { Session } from '../session/session.service';
   selector: 'flie-today',
   imports: [
     HealthStatus,
+    MyAbsences,
     MySchedule,
     MyWorkOrders,
     OfficialRegistration,
@@ -71,6 +73,7 @@ import { Session } from '../session/session.service';
           <flie-official-registration [day]="day()" />
           <flie-my-schedule />
           <flie-my-work-orders />
+          <flie-my-absences />
         }
 
         <flie-health-status />

@@ -33,6 +33,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   assignment: 'SELECT 1 FROM assignments r WHERE r.id = a.resource_id',
   shift: 'SELECT 1 FROM shifts r WHERE r.id = a.resource_id',
   absence: 'SELECT 1 FROM absences r WHERE r.id = a.resource_id',
+  'absence-request': 'SELECT 1 FROM absence_requests r WHERE r.id = a.resource_id',
   schedule: 'SELECT 1 FROM schedule_revisions r WHERE r.number = CAST(a.resource_id AS INTEGER)',
   'work-order': 'SELECT 1 FROM work_orders r WHERE r.id = a.resource_id',
   'time-event': 'SELECT 1 FROM time_events r WHERE r.id = a.resource_id',
@@ -69,6 +70,7 @@ const WORKER_HAS_OLD = (worker: string): string => `(
   OR EXISTS (SELECT 1 FROM timesheet_approvals t WHERE t.worker_id = ${worker} AND t.week_start < ?1)
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worker_id = ${worker} AND t.shift_date < ?1)
   OR EXISTS (SELECT 1 FROM absences t WHERE t.worker_id = ${worker} AND t.absence_date < ?1)
+  OR EXISTS (SELECT 1 FROM absence_requests t WHERE t.worker_id = ${worker} AND t.first_date < ?1)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = ${worker} AND t.planned_on < ?1))`;
 const SITE_HAS_OLD = (site: string): string => `(
   EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = ${site} AND t.occurred_at < ?2)
@@ -85,6 +87,7 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM timesheet_approvals t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM absences t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM absence_requests t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = w.id)
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
@@ -394,6 +397,12 @@ export class D1RetentionStore implements RetentionStore {
       `SELECT id FROM shifts WHERE shift_date < ${date} ORDER BY shift_date, id LIMIT ${max}`;
     const absences = (date: string, max: string): string =>
       `SELECT id FROM absences WHERE absence_date < ${date} ORDER BY absence_date, id LIMIT ${max}`;
+    // A request goes once its last day is past the cutoff and none of its days is left on the
+    // plan; its days and history go with it.
+    const requests = (date: string, max: string): string =>
+      `SELECT id FROM absence_requests r WHERE last_date < ${date}
+         AND NOT EXISTS (SELECT 1 FROM absences t WHERE t.request_id = r.id)
+       ORDER BY last_date, id LIMIT ${max}`;
     const revisions = (iso: string, max: string, kept: string): string =>
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
@@ -417,13 +426,33 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM schedule_revisions WHERE number IN (${revisions('?1', '?2', '?3')})`)
         .bind(beforeIso, limit, keptRevisions),
+      // After the absences, so a request whose last planned day went just now can go too.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'absence-request'
+             AND resource_id IN (${requests('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(
+          `DELETE FROM absence_request_changes WHERE request_id IN (${requests('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM absence_request_days WHERE request_id IN (${requests('?1', '?2')})`)
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM absence_requests WHERE id IN (${requests('?1', '?2')})`)
+        .bind(beforeDate, limit),
     ]);
-    const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions] = results.map(changes);
+    const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
+      results.map(changes);
     return {
       shifts: deletedShifts ?? 0,
       absences: deletedAbsences ?? 0,
       revisions: deletedRevisions ?? 0,
-      auditEvents: auditEvents ?? 0,
+      absenceRequests: changes(results[7]),
+      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0),
     };
   }
 

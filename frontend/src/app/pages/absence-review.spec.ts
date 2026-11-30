@@ -1,0 +1,150 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import type { AbsenceRequest } from '../shared/absences';
+import { settle } from '../testing/settle';
+import { AbsenceReview } from './absence-review';
+
+const PENDING: AbsenceRequest = {
+  id: 'r1',
+  workerId: 'w1',
+  workerName: 'Robin Worker',
+  category: 'holiday',
+  firstDate: '2027-01-04',
+  lastDate: '2027-01-05',
+  minutes: 2880,
+  days: [
+    { date: '2027-01-04', startsAt: '00:00', endsAt: '24:00', minutes: 1440 },
+    { date: '2027-01-05', startsAt: '00:00', endsAt: '24:00', minutes: 1440 },
+  ],
+  state: 'pending',
+  decisionReason: null,
+  version: 1,
+  conflicts: [],
+};
+const CONFLICT = {
+  shiftId: 's1',
+  date: '2027-01-04',
+  startsAt: '07:00',
+  endsAt: '15:00',
+  worksiteLabel: 'Harbour Lane 12',
+  kind: 'planned' as const,
+};
+const APPROVED: AbsenceRequest = {
+  ...PENDING,
+  id: 'r2',
+  workerName: 'Sam Supervisor',
+  state: 'approved',
+  version: 2,
+};
+
+describe('AbsenceReview', () => {
+  let fixture: ComponentFixture<AbsenceReview>;
+  let http: HttpTestingController;
+  let root: HTMLElement;
+  let changed = 0;
+
+  async function render(requests: AbsenceRequest[]): Promise<void> {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(AbsenceReview);
+    changed = 0;
+    fixture.componentInstance.changed.subscribe(() => (changed += 1));
+    fixture.detectChanges();
+    http.expectOne('/api/v1/absence-requests').flush({ requests });
+    await settle(fixture);
+    root = fixture.nativeElement as HTMLElement;
+  }
+
+  const button = (label: string): HTMLButtonElement | null =>
+    root.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`);
+
+  async function answer(body: object, requests: AbsenceRequest[]): Promise<object> {
+    const request = http.expectOne(
+      (req) => req.method === 'POST' && req.url.startsWith('/api/v1/absence-requests/'),
+    );
+    const sent = request.request.body as object;
+    request.flush(body);
+    await settle(fixture);
+    http.expectOne('/api/v1/absence-requests').flush({ requests });
+    await settle(fixture);
+    return sent;
+  }
+
+  afterEach(() => {
+    fixture.destroy();
+  });
+
+  it('lists the shifts a request overlaps and keeps approval off until they move', async () => {
+    await render([{ ...PENDING, conflicts: [CONFLICT] }]);
+    expect(root.textContent).toContain('Robin Worker');
+    expect(root.textContent).toContain('Holiday');
+    expect(root.textContent).toContain('2 whole day(s)');
+    expect(root.textContent).toContain('Overlaps planned shifts');
+    expect(root.textContent).toContain('07:00–15:00');
+    expect(root.textContent).toContain('Harbour Lane 12');
+    expect(button('Approve the request of Robin Worker')?.disabled).toBe(true);
+    expect(button('Refuse the request of Robin Worker')?.disabled).toBe(false);
+  });
+
+  it('approves a request without conflicts and tells the plan to reload', async () => {
+    await render([PENDING]);
+    button('Approve the request of Robin Worker')?.click();
+    const sent = await answer({ request: { ...PENDING, state: 'approved' }, replayed: false }, []);
+    expect(sent).toMatchObject({ action: 'approve', version: 1 });
+    expect(sent).not.toHaveProperty('reason');
+    expect(root.textContent).toContain('Approved. The days are now on the plan.');
+    expect(root.textContent).toContain('No requests are waiting.');
+    expect(changed).toBe(1);
+  });
+
+  it('refuses with an optional reason from the list', async () => {
+    await render([PENDING]);
+    const select = root.querySelector<HTMLSelectElement>('#review-reason-r1');
+    if (select === null) throw new Error('no reason field');
+    select.value = 'short-notice';
+    select.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    button('Refuse the request of Robin Worker')?.click();
+    const sent = await answer({ request: { ...PENDING, state: 'refused' }, replayed: false }, []);
+    expect(sent).toMatchObject({ action: 'refuse', reason: 'short-notice' });
+    expect(root.textContent).toContain('Refused.');
+    expect(changed).toBe(0);
+  });
+
+  it('cancels an approved request only with a reason', async () => {
+    await render([APPROVED]);
+    expect(root.textContent).toContain('Approved and not yet over');
+    const cancel = button('Cancel the approved request of Sam Supervisor');
+    expect(cancel?.disabled).toBe(true);
+    const select = root.querySelector<HTMLSelectElement>('#review-reason-r2');
+    if (select === null) throw new Error('no reason field');
+    select.value = 'entered-in-error';
+    select.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    expect(cancel?.disabled).toBe(false);
+    cancel?.click();
+    const sent = await answer(
+      { request: { ...APPROVED, state: 'cancelled' }, replayed: false },
+      [],
+    );
+    expect(sent).toMatchObject({ action: 'cancel', version: 2, reason: 'entered-in-error' });
+    expect(changed).toBe(1);
+  });
+
+  it('shows the server’s refusal in words', async () => {
+    await render([PENDING]);
+    button('Approve the request of Robin Worker')?.click();
+    const request = http.expectOne({ method: 'POST', url: '/api/v1/absence-requests/r1/actions' });
+    request.flush(
+      { status: 409, reason: 'overlapping-shift', blockers: ['s1'] },
+      { status: 409, statusText: 'Conflict' },
+    );
+    await settle(fixture);
+    http.expectOne('/api/v1/absence-requests').flush({ requests: [PENDING] });
+    await settle(fixture);
+    expect(root.querySelector('[role="alert"]')).not.toBeNull();
+  });
+});

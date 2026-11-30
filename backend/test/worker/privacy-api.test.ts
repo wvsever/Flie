@@ -53,6 +53,12 @@ async function fixture(): Promise<void> {
       "INSERT INTO absences (id, worker_id, absence_date, starts_at, ends_at, reason, created_by, created_at) VALUES (?, ?, '2026-06-03', '13:00', '15:00', 'Doctor (demo)', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, DEMO.admin, at),
     env.DB.prepare(
+      "INSERT INTO absence_requests (id, worker_id, category, first_date, last_date, minutes, state, version, requested_by, created_at, updated_at) VALUES (?, ?, 'holiday', '2026-06-04', '2026-06-04', 1440, 'pending', 1, ?, ?, ?)",
+    ).bind(ROBIN, ROBIN, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO absence_request_days (request_id, day_date, starts_at, ends_at, minutes) VALUES (?, '2026-06-04', '00:00', '24:00', 1440)",
+    ).bind(ROBIN),
+    env.DB.prepare(
       "INSERT INTO official_submissions (id, provider, worker_id, worksite_id, declaration_reference, action, occurred_at, registration_date, state, receipt_reference, created_by, created_at, updated_at) VALUES (?, 'ciao', ?, ?, '1Y1SYNTHETXC0', 'in', ?, '2026-06-01', 'received', 'MOCK-1', ?, ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, HARBOUR, at, DEMO.employee, at, at),
     env.DB.prepare(
@@ -92,6 +98,7 @@ describe('personal data export', () => {
     }
     expect(Object.keys(data.sections).sort()).toEqual(
       [
+        'absenceRequests',
         'absences',
         'assignments',
         'auditEvents',

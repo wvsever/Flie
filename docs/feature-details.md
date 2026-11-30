@@ -236,6 +236,8 @@ Request, approve or cancel leave, including partial days and scheduling conflict
 
 **Acceptance scenario** — Approve a half-day absence and check the conflict while restricting access to the reason.
 
+**Status** — Partly implemented in E2's first slice ([ADR 0018](adr/0018-absence-requests.md)), locally with synthetic data. A worker asks for time off on Today: one to 31 consecutive days, whole days or the same part of each day, for a reason from a fixed list with no free text and no sickness category. Time is counted in the company's time zone, so the day clocks go forward counts 23 hours and a time in the skipped hour is refused. An administrator sees pending requests on the **Plan** page with the shifts they overlap; approval is refused until those shifts move, and approved days then appear on the plan and keep shifts out. The worker cancels a pending request, or an approved one before it starts; an administrator cancels an approved one with a reason. Only the worker and administrators see a request; asking and cancelling need a connection. Not yet done: leave balances and entitlements, notifications, supervisors deciding for their sites, and the payroll mapping of approved leave ([FEAT-3456b23d-a3c4-4bc9-8711-f2bdb2f19736](#feat-3456b23d-a3c4-4bc9-8711-f2bdb2f19736)).
+
 ## FEAT-72b73530-5561-4d66-97e6-f31f43329b3a
 
 **Vehicle and mileage registration**

@@ -42,6 +42,9 @@ import * as workOrders from '../application/work-orders';
 import { dashboard } from '../application/dashboard';
 import * as photos from '../application/photos';
 import * as planning from '../application/planning';
+import * as absenceRequests from '../application/absence-requests';
+import type { AbsenceRequestDeps } from '../application/absence-requests';
+import { D1AbsenceRequestStore } from './adapters/d1-absence-request-store';
 import { erasePerson, exportPersonalData } from '../application/privacy';
 import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
@@ -86,7 +89,12 @@ interface Context {
   readonly requestId: string;
   readonly params: Readonly<Record<string, string>>;
   readonly deps: IdentityDeps;
-  readonly sites: TimesheetDeps & WorkOrderDeps & PhotoDeps & PlanningDeps & RetentionDeps;
+  readonly sites: TimesheetDeps &
+    WorkOrderDeps &
+    PhotoDeps &
+    PlanningDeps &
+    RetentionDeps &
+    AbsenceRequestDeps;
   readonly actor: Actor | null;
   readonly signIn: SignInProviders;
 }
@@ -497,6 +505,27 @@ const SITE_HANDLERS = {
     (c) => planning.mySchedule(c.sites, c.actor),
     (schedule) => schedule,
   ),
+  'me.absenceRequests': siteRead(
+    (c) => absenceRequests.myAbsenceRequests(c.sites, c.actor),
+    (requests) => ({ requests }),
+  ),
+  'me.absenceRequests.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await absenceRequests.requestAbsence(c.sites, c.actor, body);
+      // A replay answers 200 with the stored request, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'absenceRequests.list': siteRead(
+    (c) => absenceRequests.openAbsenceRequests(c.sites, c.actor),
+    (requests) => ({ requests }),
+  ),
+  'absenceRequest.get': siteRead(
+    (c) => absenceRequests.getAbsenceRequest(c.sites, c.actor, id(c)),
+    (request) => request,
+  ),
+  'absenceRequest.act': siteMutation((c, b) =>
+    absenceRequests.actOnAbsenceRequest(c.sites, c.actor, id(c), b),
+  ),
   'dashboard.get': siteRead(
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
@@ -854,6 +883,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     workOrders: new D1WorkOrderStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     planning: new D1PlanningStore(env.DB),
+    absenceRequests: new D1AbsenceRequestStore(env.DB),
     retention: new D1RetentionStore(env.DB),
     objects: objectStore(env),
     sha256Hex: sha256OfBytes,
@@ -971,6 +1001,7 @@ export default {
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,
         shifts: kept.records?.plans?.shifts ?? null,
+        absenceRequests: kept.records?.plans?.absenceRequests ?? null,
         workOrders: kept.records?.workOrders?.workOrders ?? null,
         auditEvents: kept.records?.audit?.deleted ?? null,
       }),

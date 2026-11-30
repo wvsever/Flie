@@ -429,3 +429,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — B3, B4 and BC10. The provider's key is a secret and stays on the server; previews, allocation screens and file formatting stay in the frontend.
 
 **Owning detail** — [Commercial workflows](commercial-and-hosting-options.md#ticket-b4)
+
+## D-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9
+
+**Holiday and absence requests with fixed reasons, approved onto the plan (proposed)**
+
+**Status** — Proposed, implemented locally for E2's first slice on 30 November 2026; needs the owner's acceptance
+
+**Decision and reason** — A worker asks for consecutive whole or part days in the company's time zone, for a reason from a fixed list with no free text and no sickness category, so no health or family detail is collected. An administrator approves or refuses; the worker cancels while pending or before the first day. Approval writes the days into the plan's absences, so the existing shift checks apply, and is refused while a draft shift overlaps. Requests are online only, replay-safe and versioned.
+
+**Alternatives considered** — A free-text reason, which invites medical detail; a sickness category, which is health data and not something to approve; approving over a conflicting shift with an acknowledgement, which leaves a worker both planned and on leave; planning reading approved requests directly, which would add a second absence source to every shift check; queuing requests offline, which could send one days later over a newer plan.
+
+**Affected tickets** — E2 (this slice; payroll mappings and reconciliation follow), BC5, BC12.
+
+**Owning detail** — [ADR 0018](adr/0018-absence-requests.md)

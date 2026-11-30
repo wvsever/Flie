@@ -88,3 +88,26 @@ export function startOfLocalDay(date: LocalDate, timeZone: string): string {
   instant = wallClock - offsetMs(instant, timeZone);
   return new Date(instant).toISOString();
 }
+
+/**
+ * The instant of a local wall-clock time ("HH:MM", or "24:00" for the end of the day) on a local
+ * date, in milliseconds. Null when that time does not exist, in the hour skipped when clocks go
+ * forward; a time that happens twice, when clocks go back, is its first occurrence.
+ */
+export function localInstant(date: LocalDate, time: string, timeZone: string): number | null {
+  const [year = 1970, month = 1, day = 1] = date.split('-').map(Number);
+  const [hours = 0, minutes = 0] = time.split(':').map(Number);
+  // Date.UTC rolls 24:00 over to midnight of the next day.
+  const wallClock = Date.UTC(year, month - 1, day, hours, minutes);
+  const DAY = 86_400_000;
+  // A day has at most one offset change, so the offsets a day either side cover both.
+  const offsets = new Set([
+    offsetMs(wallClock - DAY, timeZone),
+    offsetMs(wallClock + DAY, timeZone),
+  ]);
+  const instants = [...offsets]
+    .map((offset) => wallClock - offset)
+    .filter((instant) => offsetMs(instant, timeZone) === wallClock - instant)
+    .sort((a, b) => a - b);
+  return instants[0] ?? null;
+}

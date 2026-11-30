@@ -31,6 +31,7 @@
 
 - Administrators plan work orders per site; the assigned worker starts and completes them on Today, and the site's supervisor accepts them ([F1](docs/implementation-plan.md#ticket-f1), first slice).
 - Administrators plan and publish shifts, and workers see their next two weeks and what changed ([F1](docs/implementation-plan.md#ticket-f1)).
+- Workers ask for holiday and other leave on Today, for a reason from a fixed list with no free text, and cancel it while it waits or before it starts; administrators approve or refuse it on the Plan page with the shifts it overlaps in view, and approved days appear on the plan ([E2](docs/implementation-plan.md#ticket-e2), first slice, [ADR 0018](docs/adr/0018-absence-requests.md)). Payroll mappings are not started.
 - Supervisors and administrators see who is working, starts without a site, weeks to approve and work to accept on Today ([DASH1](docs/implementation-plan.md#ticket-dash1)).
 - Workers add private photos to work orders, resized on the phone and uploaded when there is signal ([F2](docs/implementation-plan.md#ticket-f2)). Each company sets how long photos are kept and a storage budget; uploads stop before the budget and old photos of accepted work are deleted nightly.
 
