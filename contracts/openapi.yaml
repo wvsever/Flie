@@ -927,11 +927,16 @@ paths:
   /timesheets/corrections:
     post:
       operationId: correctTime
-      summary: Add a missing event or void a mistaken one for another worker, with a reason. Recorded events are never changed.
+      summary: >-
+        Add a missing event, void a mistaken one, or change one event's time or a start's site, for another worker, with a
+        reason. Recorded events are never changed.
       description: >-
-        Administrators for anyone; supervisors for time at sites they supervised that day (otherwise 404). 409 reasons are
-        self-correction, week-approved (reopen first), inconsistent-timeline, already-voided and mutation-reused. The client
-        id makes retries safe.
+        Administrators for anyone; supervisors for time at sites they supervised that day (otherwise 404). kind replace (T4)
+        changes a recorded event: it is stored as the void of that event and an added event of the same type with the new
+        occurredAt and, for a start, worksiteId, checked together and audited once as time.changed. A supervisor must
+        supervise the site the entry was at and the one it ends up at; a start without a site may be given only a site the
+        worker was assigned to that day. 409 reasons are self-correction, week-approved (reopen first), inconsistent-timeline,
+        already-voided and mutation-reused; 422 no-change when nothing would change. The client id makes retries safe.
       requestBody:
         required: true
         content:
@@ -2092,11 +2097,17 @@ components:
       properties:
         id: { type: string, format: uuid }
         workerId: { type: string, format: uuid }
-        kind: { type: string, enum: [add, void] }
+        kind: { type: string, enum: [add, void, replace] }
         type: { $ref: '#/components/schemas/EventType' }
-        occurredAt: { type: string, format: date-time, description: 'For add; not in the future.' }
-        worksiteId: { type: string, format: uuid, description: Required when adding a start. }
-        targetEventId: { type: string, format: uuid, description: For void. }
+        occurredAt:
+          type: string
+          format: date-time
+          description: For add, and for replace when the time changes; not in the future.
+        worksiteId:
+          type: string
+          format: uuid
+          description: Required when adding a start; for replace, a start's new site.
+        targetEventId: { type: string, format: uuid, description: For void and replace. }
         reason: { type: string, minLength: 3, maxLength: 500 }
     Problem:
       type: object

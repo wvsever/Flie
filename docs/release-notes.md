@@ -9,7 +9,7 @@ Flie is a free, open-source workforce app for one small field-service or constru
 ### What an installation can do
 
 - **Workers** sign in on their phone, see today's site and their plan for the next two weeks, find another site by typing part of its name, and start, break, resume and stop work with one tap. This works offline too: taps wait on the phone and are sent exactly once when the connection returns. They start and complete their work orders and add photos to them, also offline.
-- **Supervisors** see who is working at their sites, starts without a site, weeks to approve and work to accept. They review and correct their crew's hours with a reason, and accept or return work orders.
+- **Supervisors** see who is working at their sites, starts without a site, weeks to approve and work to accept. They review and correct their crew's hours with a reason, including moving a stop tapped late or giving a start its site in one correction, and accept or return work orders.
 - **Administrators** manage members, workers (with or without a login), employers, projects, sites and assignments. They plan and publish shifts and approve weeks, and they download a payroll CSV from approved weeks. They set photo retention and a storage budget, and choose how long time records, past plans, accepted work orders and audit history are kept. They can export everything held about one person, and erase a former worker once nothing depends on them.
 - **Everyone** can use English, Dutch or French, on a phone or a desktop browser.
 

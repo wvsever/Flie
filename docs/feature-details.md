@@ -48,7 +48,7 @@ Daily and weekly totals derived from events; draft/submitted/approved/reopened; 
 
 **Acceptance scenario** — Reopen an approved sheet, correct and reapprove it; retain the earlier revision.
 
-**Status** — Partly implemented in T3 ([ADR 0008](adr/0008-timesheet-approval.md)). Weekly totals come from events. Worker hand-in, approval bound to a revision, and reopening with a reason recorded in the audit trail all work. Corrections are done: a reviewer adds a missing event or voids a mistaken one, with a reason, and the browser test reapproves after a correction. Every approval is kept as its own record: after a reopen, the history shows each approval with who approved it, who reopened it and why, and any earlier approval can still be downloaded as CSV.
+**Status** — Partly implemented in T3 ([ADR 0008](adr/0008-timesheet-approval.md)). Weekly totals come from events. Worker hand-in, approval bound to a revision, and reopening with a reason recorded in the audit trail all work. Corrections are done: a reviewer adds a missing event or voids a mistaken one, with a reason, and the browser test reapproves after a correction. Since T4 a reviewer also changes a recorded entry's time, or a start's site, in one correction with **Change time**, so a stop tapped hours late or a start without a site from an earlier day no longer blocks the week ([ADR 0008](adr/0008-timesheet-approval.md#amendment-changing-an-entry-in-one-correction-t4-30-november-2026)); voided entries stay listed. Every approval is kept as its own record: after a reopen, the history shows each approval with who approved it, who reopened it and why, and any earlier approval can still be downloaded as CSV.
 
 ## FEAT-cc8d4e06-8876-45cd-903c-eca420fa949e
 

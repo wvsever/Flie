@@ -534,6 +534,8 @@ const sequences = new Map<string, number>();
 /** The week each worker clocked time in, per week start. */
 const workedWeeks = new Map<string, Set<PersonKey>>();
 let forgottenBreakDay: string | null = null;
+/** That Friday the same worker also tapped stop hours late; the supervisor moves it (T4). */
+let lateStop: { readonly id: string; readonly actual: string } | null = null;
 
 function historyStatements(): string[] {
   const events: string[] = [];
@@ -561,9 +563,18 @@ function historyStatements(): string[] {
               { id: randomUUID(), type: 'break', at: instant(date, pause), site: null },
               { id: randomUUID(), type: 'resume', at: instant(date, resume), site: null },
             ] as const)),
-        { id: randomUUID(), type: 'stop', at: instant(date, stop), site: null },
+        // The same Friday, the stop was tapped at 21:47 instead of when the work ended.
+        {
+          id: randomUUID(),
+          type: 'stop',
+          at: instant(date, noBreak ? 21 * 60 + 47 : stop),
+          site: null,
+        },
       ];
-      if (noBreak) forgottenBreakDay = date;
+      if (noBreak) {
+        forgottenBreakDay = date;
+        lateStop = { id: day.at(-1)?.id ?? '', actual: instant(date, stop) };
+      }
       const workerId = p.workerId ?? '';
       const week = mondayOf(date);
       workedWeeks.set(week, (workedWeeks.get(week) ?? new Set()).add(p.key));
@@ -792,6 +803,16 @@ async function timesheets(): Promise<number> {
         reason: text.addBreak,
       });
     }
+    // The stop tapped hours late is moved to when the work ended, in one correction (T4).
+    if (lateStop !== null)
+      await api('sup1', 'POST', '/timesheets/corrections', {
+        id: randomUUID(),
+        workerId: workerOf('e1'),
+        kind: 'replace',
+        targetEventId: lateStop.id,
+        occurredAt: lateStop.actual,
+        reason: text.lateStop,
+      });
     await approve('e1', twoWeeksAgo);
   }
   return approved;

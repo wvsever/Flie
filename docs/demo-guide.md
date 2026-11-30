@@ -36,7 +36,7 @@ Sign in as the **supervisor of Brugge, Mechelen and Gent**.
 
 1. **Today** shows the overview: who is working now and where, the start without a site, weeks to approve and work orders to accept.
 2. **Hours / Uren / Heures**, previous week: compare the handed-in weeks and **Approve week / Week goedkeuren / Approuver la semaine**. One worker in Gent has not handed in yet. The two roofers have no phone: their hours were entered from a paper week sheet, each with a reason.
-3. Two weeks back, the first Brugge employee's week shows an **approval history**: approved, reopened because a lunch break was missing, corrected with a reason and approved again. Recorded entries are never edited.
+3. Two weeks back, the first Brugge employee's week shows an **approval history**: approved, reopened because a lunch break was missing and the Friday stop was tapped hours late, corrected with a reason and approved again. The late stop was moved with **Change time** in one correction; it stays listed as no longer counting, under the stop that replaced it. Recorded entries are never edited.
 4. **Correct / Corrigeren / Corriger** a week: add today's stop for a roofer, with a reason.
 5. **Sites / Werven / Chantiers**, Rijwoning Brugge: the gutter work order is complete with a photo. **Accept / Aanvaarden / Accepter** it, or **Send back / Terugsturen / Renvoyer** it with a reason. At Mechelen, one order was already sent back.
 

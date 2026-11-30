@@ -37,6 +37,16 @@ export interface TimeStore {
   getAdjustment(id: string): Promise<Adjustment | null>;
   /** Inserts the adjustment and its audit row; reports a reused id or an event voided before. */
   addAdjustment(adjustment: Adjustment): Promise<'added' | 'duplicate-id' | 'already-voided'>;
+  /**
+   * Stores a change of one event (T4): the void of the recorded event and the added event that
+   * replaces it, together in one batch with one audit event. Reports a reused id or an event
+   * voided before; then nothing is stored.
+   */
+  addReplacement(
+    voided: Adjustment,
+    added: Adjustment,
+    previousWorksiteId: string | null,
+  ): Promise<'added' | 'duplicate-id' | 'already-voided'>;
   getSiteLink(id: string): Promise<SiteLink | null>;
   /** Links for any number of events, in a single D1 call. */
   siteLinksFor(eventIds: readonly string[]): Promise<SiteLink[]>;

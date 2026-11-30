@@ -268,6 +268,60 @@ export class D1TimeStore implements TimeStore {
     }
   }
 
+  async addReplacement(
+    voided: Adjustment,
+    added: Adjustment,
+    previousWorksiteId: string | null,
+  ): Promise<'added' | 'duplicate-id' | 'already-voided'> {
+    const insert = (a: Adjustment): D1PreparedStatement =>
+      this.db
+        .prepare(
+          `INSERT INTO time_adjustments (id, worker_id, kind, event_type, occurred_at, worksite_id, target_event_id, reason, actor_user_id, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        )
+        .bind(
+          a.id,
+          a.workerId,
+          a.kind,
+          a.eventType,
+          a.occurredAt,
+          a.worksiteId,
+          a.targetEventId,
+          a.reason,
+          a.actorUserId,
+          a.createdAt,
+        );
+    try {
+      // One batch is one transaction in D1: both rows and the audit event, or nothing.
+      await this.db.batch([
+        insert(voided),
+        insert(added),
+        this.db
+          .prepare(
+            `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+             VALUES (?, ?, 'time.changed', 'worker-time', ?, ?,
+               json_object('reason', ?, 'occurredAt', ?, 'previousAt', ?, 'eventType', ?, 'worksiteChanged', ?))`,
+          )
+          .bind(
+            this.newId(),
+            added.actorUserId,
+            added.workerId,
+            added.createdAt,
+            added.reason,
+            added.occurredAt,
+            voided.occurredAt,
+            added.eventType,
+            previousWorksiteId !== added.worksiteId ? 1 : 0,
+          ),
+      ]);
+      return 'added';
+    } catch (error: unknown) {
+      const message = uniqueViolation(error);
+      if (message === null) throw error;
+      return message.includes('time_adjustments.id') ? 'duplicate-id' : 'already-voided';
+    }
+  }
+
   async getSiteLink(id: string): Promise<SiteLink | null> {
     const row = await this.db
       .prepare("SELECT * FROM time_corrections WHERE id = ? AND kind = 'link-site'")

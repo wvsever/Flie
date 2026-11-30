@@ -134,6 +134,11 @@ export const pagesFr: PageMessages = {
   'corrections.entries': 'Enregistrements de la semaine',
   'corrections.added': 'ajouté par un vérificateur',
   'corrections.void': 'Annuler',
+  'corrections.voided': 'ne compte plus',
+  'corrections.voidedList': 'Entrées annulées',
+  'corrections.change': 'Modifier l’heure',
+  'corrections.changeButton': 'Enregistrer la modification',
+  'corrections.cancel': 'Annuler',
   'corrections.voidReason':
     'Pourquoi « {entry} » ne doit-il plus compter ? (au moins 3 caractères)',
   'corrections.addTitle': 'Ajouter un enregistrement manquant',

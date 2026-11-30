@@ -25,7 +25,7 @@
 - Workers see today's site on the Today screen and record internal working time with one tap ([T1](docs/implementation-plan.md#ticket-t1)): start, break, resume and stop, with the site chosen or left pending.
 - **Use my location** suggests the nearest open site without storing or sending the position, and a printed site code preselects a site for confirmation. Long site lists on Today can be searched by name, ignoring accents, also offline.
 - Taps work offline: they wait on the device and are sent exactly once when the connection returns ([T2](docs/implementation-plan.md#ticket-t2)).
-- Supervisors and administrators review weekly hours, approve them and download a CSV of approved weeks, and correct missing or mistaken entries with a reason ([T3](docs/implementation-plan.md#ticket-t3)). Every timesheet approval is kept with its reopenings and can be downloaded again.
+- Supervisors and administrators review weekly hours, approve them and download a CSV of approved weeks, and correct missing or mistaken entries with a reason ([T3](docs/implementation-plan.md#ticket-t3)). A late stop, a wrong time or a start without a site is changed in one correction with **Change time** ([T4](docs/implementation-plan.md#ticket-t4)). Every timesheet approval is kept with its reopenings and can be downloaded again.
 
 ### Planning, work orders and photos
 
@@ -55,4 +55,4 @@ Flie records internal hours. It does not yet make any official attendance regist
 
 ## Next
 
-The next engineering work is T4, changing the time of a recorded entry in one correction. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution). Also open: [T4](docs/implementation-plan.md#ticket-t4), so a reviewer can change the time of a recorded entry or the site of a start from an earlier day; today neither can be corrected once a later day follows.
+The next engineering work is BE2's provider ports, policy resolver and mock adapter, with no real government adapter. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).
