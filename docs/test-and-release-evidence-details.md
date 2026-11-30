@@ -848,6 +848,19 @@ The adapter tests (13 tests):
 - **Through the application:** a timed-out arrival stays unknown, and a replay does not send it again. The administrator's reconciliation then finds it by search and marks it received, with one `registerInBulk` call in total.
 - **Not shown:** anything against RSZ, including whether the token endpoint accepts the assertion as built and the real error codes; that is BE3. The restricted mapping does not exist yet.
 
+**Results: reaching the CIaO simulation service without credentials (BE3 preparation), 30 November 2026** — At the project owner's request to try the simulation, with no company credentials available. Two unauthenticated calls were made to `GET https://services-sim.socialsecurity.be/REST/presenceRegistration/v1/refData/channels`, which reads reference data only, from this development container. One was made with curl and two from the local Workers runtime (workerd, through the test pool): without a token, and with the bearer token `not-a-token`. No credential, certificate, company, person or registration was sent, and the production services, including the token endpoint, were not called.
+
+- **Reachable, with a trusted chain:** curl verified the TLS certificate (`ssl_verify_result=0`), and workerd's `fetch` accepted it. This is the local runtime on this machine, not Cloudflare's edge, so the edge's outbound TLS is still unshown.
+- **Refusals as documented:** without a token the answer was 401 `application/problem+json` with type `urn:problem-type:belgif:noAccessToken`. With an invalid token it was 401 `urn:problem-type:belgif:invalidAccessToken`. Both have the Belgif fields `type`, `href`, `instance` (a trace id), `status`, `title` and `detail`, as the OpenAPI's `Problem` describes.
+- **The adapter reads them correctly:** both answers are kept, with the trace id redacted, as `backend/test/fixtures/ciao/sim-*.json`. A test shows the adapter turns each into a refusal with its code (`noAccessToken`, `invalidAccessToken`) for a registration, and into *unavailable* for a lookup.
+- **Not shown:**
+  - a token from the production token endpoint;
+  - any registration, search or remark;
+  - the real error codes;
+  - the activity codes.
+
+  These need a registered company's Chaman REST account with the Check In And Out @ Work authorisation, its certificate and key, a declaration of works and simulation test persons. None of these exists in the project, and BE3 stays open.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**

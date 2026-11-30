@@ -33,6 +33,8 @@ import problemTooMany from '../fixtures/ciao/problem-too-many.json?raw';
 import searchEmpty from '../fixtures/ciao/search-empty.json?raw';
 import searchFound from '../fixtures/ciao/search-found.json?raw';
 import token from '../fixtures/ciao/token.json?raw';
+import simNoAccessToken from '../fixtures/ciao/sim-no-access-token.json?raw';
+import simInvalidAccessToken from '../fixtures/ciao/sim-invalid-access-token.json?raw';
 
 // BE2: the CIaO adapter against synthetic fixtures through an injected fetch. Nothing is sent to
 // RSZ; the fixtures are invented (test/fixtures/ciao/README.md).
@@ -339,6 +341,24 @@ describe('a registration', () => {
   it('keeps no value the provider echoes in a problem, only its type', () => {
     const outcome = readCreation(400, JSON.parse(problemBadRequest));
     expect(JSON.stringify(outcome)).not.toContain('2027-04-01T05:40:00Z');
+  });
+});
+
+describe('answers recorded from the simulation service', () => {
+  it('a missing or invalid token is a refusal with its code, and nothing is registered', async () => {
+    // Recorded on 30 November 2026 from services-sim.socialsecurity.be without credentials.
+    for (const [body, code] of [
+      [simNoAccessToken, 'noAccessToken'],
+      [simInvalidAccessToken, 'invalidAccessToken'],
+    ] as const) {
+      fake.registration = [{ status: 401, body }];
+      expect(await adapter(fake).register(submission()), code).toEqual({
+        kind: 'rejected',
+        problems: [code],
+      });
+      fake.search = { status: 401, body };
+      expect(await adapter(fake).lookup(submission())).toEqual({ kind: 'unavailable' });
+    }
   });
 });
 
