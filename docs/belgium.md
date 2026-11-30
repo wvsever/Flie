@@ -124,6 +124,9 @@ Reviewed 29 November 2026. Resolve the applicable regime for the activity, decla
 - **BE3:** in authorised simulation, demonstrate the approved badge channel with a worker's own action, successful receipt and later processing remarks, ambiguous timeout and reconciliation. Record the environment, activity, specification version and redacted result. Include the official fallback in the pilot language. No production or simulation access was exercised in this documentation review. [CIaO web service and simulation](https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/introduction/webservice.htm)
 
 ## Adapter contract
+
+Status, 30 November 2026: the ports, the policy resolver and the submission lifecycle below are implemented with a mock provider only ([ADR 0017](adr/0017-official-attendance-ports.md)). No real adapter exists, no provider is enabled by default, and nothing has been sent to RSZ.
+
 Domain interface: determine capabilities, register permitted attendance action, look up/reconcile status, correct/cancel only when officially allowed. Use separate adapters for CIAW and CIaO and a mock adapter for development. Do not invent endpoint paths, authentication assertions, certificate schemes or field mappings; generate/validate against official WSDL/OpenAPI and current manuals. Verify worker/site identifiers and required authorisation. Keep regulatory configuration versioned by effective date and jurisdiction.
 
 ## Workflow and failure handling

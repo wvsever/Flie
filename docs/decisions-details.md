@@ -375,3 +375,17 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — None in the roadmap; demo installations are outside the pilot gates. The REL1 rate limits apply to demos too.
 
 **Owning detail** — [ADR 0016](adr/0016-public-demo-mode.md)
+
+## D-1259376f-2cbf-4a29-86a3-a89d3179f875
+
+**Official attendance ports, policy and submission lifecycle (proposed)**
+
+**Status** — Proposed, implemented locally with a mock provider on 30 November 2026; needs the owner's acceptance
+
+**Decision and reason** — One pure resolver decides whether a registration goes to no provider, CIAW, CIaO or a person's review, from the activity, the declaration amount, the Brussels day and a configured CIaO start date. A submission is stored before it is sent, sent once under a dispatch lease, received only with a positive receipt, and never re-sent when its outcome is unknown. No provider is enabled by default, and internal time never creates a submission. This keeps Flie from guessing applicability, sending twice or showing success it cannot prove.
+
+**Alternatives considered** — Deciding the provider inside each adapter, which would duplicate and hide the legal rules; retrying unknown outcomes automatically, which could file twice; queuing offline taps for later sending, which CIaO refuses after 10 minutes and the law treats as a missed registration.
+
+**Affected tickets** — BE2 (this slice), BE3.
+
+**Owning detail** — [ADR 0017](adr/0017-official-attendance-ports.md)
