@@ -1,0 +1,31 @@
+# ADR 0013 — Erasing one person
+
+Status: accepted for ticket REL1, 30 November 2026. Register entry: [D-981e14ab-5353-417a-b72c-7235cea074b2](../decisions-details.md#d-981e14ab-5353-417a-b72c-7235cea074b2).
+
+## Context
+
+A company may need to erase a former worker or member when there is no longer a reason to keep their data. Deleting their rows would break what others depend on: approved weeks in the payroll export, a supervisor's approval history and work orders accepted at a site. Records are archived rather than deleted for that reason ([ADR 0005](0005-worksite-access-and-effective-dates.md)), and time records have their own retention period ([ADR 0012](0012-record-retention.md)).
+
+## Decision
+
+- **Who and how.** Only administrators may erase someone, with `POST /privacy/erase` and the person's current name typed as confirmation; spaces and case are ignored. A person is the worker record, the member account, or both when they are linked.
+- **Only when nothing depends on them.** The server refuses with every reason at once while any of these remains:
+  - an active member account, or a live session;
+  - an engagement or assignment that has not ended (one ending today still counts);
+  - a shift today or later;
+  - a work order assigned to them, or holding their photos, that is not accepted;
+  - a week with their time that is not approved.
+
+  Nothing is changed when it refuses. The rules are a pure domain function with unit tests.
+- **What changes.**
+  - Their name becomes a numbered neutral label, `Former worker 3` or `Former member 3`. That covers the worker and member rows and the name kept in every approval snapshot, so payroll exports show the label too.
+  - The sign-in identity (issuer and subject), sessions, accepted invitations, absences and the photos they uploaded are deleted, objects first.
+  - Engagements, assignments, past shifts, time records, approved weeks and accepted work orders stay under the label until time-record retention removes them.
+- **After.**
+  - The erased worker and member become read-only: renaming, reactivating and role changes get 409 `erased`. A repeated erasure gets 409 `already-erased`.
+  - The audit event records who erased whom by ID and label, never by the old name.
+- **Interface.** On **Workers**, an inactive worker has an **Erase** button. It opens an explanation, asks for the name and lists any reasons it cannot be done yet.
+
+## Consequences
+
+Free text written about a person, such as work-order descriptions, completion notes, shift notes and correction reasons, is not rewritten. An administrator who erased someone should review it. Erasing a member without a worker record is possible through the API but has no button yet. Backups made before the erasure still hold the name until they expire; the backup runbook should say how long they are kept.

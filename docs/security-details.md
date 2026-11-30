@@ -36,6 +36,14 @@ Protect employee identities, location/work patterns, timesheets, photos, access 
 
 Human approval of authentication, threat model, access-control testing, backup restoration, privacy documents, data processing agreements, residency requirements, monitoring and operational fallback. Enable statutory integrations only after official simulation and credentials verification. Security or legal blockers must remain explicit, not hidden behind a feature-complete status.
 
+**Progress** — 30 November 2026, local only:
+
+- the privacy export and the [personal data inventory](privacy-inventory.md);
+- retention of sessions, invitations and time records ([ADR 0012](adr/0012-record-retention.md));
+- erasure of one person by a neutral label, refused while obligations remain ([ADR 0013](adr/0013-erasure.md)).
+
+Human review of the privacy documents is still needed.
+
 ## SEC-de44c5bf-ded1-4b80-8a38-71b25138c851
 
 **Responding to a suspected incident**

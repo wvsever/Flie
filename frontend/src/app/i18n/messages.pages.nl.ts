@@ -351,4 +351,22 @@ export const pagesNl: PageMessages = {
   'history.none': 'Nog niet goedgekeurd.',
   'workers.exportData': 'Gegevens exporteren',
   'workers.exportDataFor': 'Alle persoonsgegevens van {name} exporteren',
+  'workers.erase': 'Wissen',
+  'workers.eraseFor': '{name} wissen',
+  'workers.eraseExplain':
+    'De naam wordt overal een neutraal label, en de aanmelding, sessies, afwezigheden en foto’s worden verwijderd. Goedgekeurde weken blijven onder het label tot de bewaartermijn voor tijdsregistraties ze verwijdert. Dit kan niet ongedaan worden: exporteer eerst de gegevens als je ze nodig hebt.',
+  'workers.eraseConfirmLabel': 'Typ {name} om te bevestigen',
+  'workers.eraseConfirm': 'Definitief wissen',
+  'workers.erased': 'Gewist',
+  'workers.eraseDone': 'Gewist. Het record heet nu {label}.',
+  'workers.eraseBlocked': 'Deze persoon kan nog niet gewist worden:',
+  'workers.eraseMismatch': 'De getypte naam klopt niet.',
+  'erase.blocker.active-member': 'Het account is nog actief. Deactiveer het eerst bij Mensen.',
+  'erase.blocker.live-session': 'Deze persoon is nog aangemeld op een toestel.',
+  'erase.blocker.active-engagement': 'De tewerkstelling is niet beëindigd.',
+  'erase.blocker.active-assignment': 'Een werfopdracht is niet beëindigd.',
+  'erase.blocker.future-shift': 'Er zijn shiften gepland vanaf vandaag.',
+  'erase.blocker.open-work-order':
+    'Een werkbon voor deze persoon, of met haar foto’s, is nog niet aanvaard.',
+  'erase.blocker.unapproved-week': 'Een week met tijd van deze persoon is niet goedgekeurd.',
 };

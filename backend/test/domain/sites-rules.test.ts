@@ -52,7 +52,14 @@ describe('local dates', () => {
   });
 });
 
-const worker: Worker = { id: 'w', displayName: 'Robin', userId: null, active: true, version: 1 };
+const worker: Worker = {
+  id: 'w',
+  displayName: 'Robin',
+  userId: null,
+  active: true,
+  erased: false,
+  version: 1,
+};
 const site: Worksite = {
   id: 's',
   projectId: 'p',

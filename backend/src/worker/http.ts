@@ -28,7 +28,7 @@ export interface ProblemDetails {
   readonly type?: string;
   readonly detail?: string;
   /** Extension members, e.g. a machine-readable reason or the invalid field. */
-  readonly extensions?: Readonly<Record<string, string>>;
+  readonly extensions?: Readonly<Record<string, string | readonly string[]>>;
 }
 
 export function problemResponse(

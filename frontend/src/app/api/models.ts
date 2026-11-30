@@ -71,6 +71,7 @@ export interface Worker {
   readonly displayName: string;
   readonly userId: string | null;
   readonly active: boolean;
+  readonly erased: boolean;
   readonly version: number;
   readonly engagements: readonly Engagement[];
 }

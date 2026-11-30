@@ -3,7 +3,7 @@ export type Failure =
   | { readonly kind: 'unauthenticated' }
   | { readonly kind: 'forbidden' }
   | { readonly kind: 'not-found' }
-  | { readonly kind: 'conflict'; readonly reason: string }
+  | { readonly kind: 'conflict'; readonly reason: string; readonly details?: readonly string[] }
   | { readonly kind: 'invalid'; readonly field: string; readonly reason: string }
   | { readonly kind: 'unavailable'; readonly reason: string };
 

@@ -345,4 +345,23 @@ export const pagesEn = {
   'history.none': 'Not approved yet.',
   'workers.exportData': 'Export data',
   'workers.exportDataFor': 'Export all personal data of {name}',
+  'workers.erase': 'Erase',
+  'workers.eraseFor': 'Erase {name}',
+  'workers.eraseExplain':
+    'Their name becomes a neutral label everywhere, and their sign-in, sessions, absences and photos are deleted. Approved weeks stay under the label until time-record retention removes them. This cannot be undone: export their data first if you need it.',
+  'workers.eraseConfirmLabel': 'Type {name} to confirm',
+  'workers.eraseConfirm': 'Erase permanently',
+  'workers.erased': 'Erased',
+  'workers.eraseDone': 'Erased. The record is now {label}.',
+  'workers.eraseBlocked': 'This person cannot be erased yet:',
+  'workers.eraseMismatch': 'The name you typed does not match.',
+  'erase.blocker.active-member':
+    'Their member account is still active. Deactivate it on People first.',
+  'erase.blocker.live-session': 'They are still signed in on a device.',
+  'erase.blocker.active-engagement': 'Their engagement has not ended.',
+  'erase.blocker.active-assignment': 'A site assignment has not ended.',
+  'erase.blocker.future-shift': 'Shifts are planned for them today or later.',
+  'erase.blocker.open-work-order':
+    'A work order assigned to them, or with their photos, is not accepted yet.',
+  'erase.blocker.unapproved-week': 'A week with their time is not approved.',
 } as const;

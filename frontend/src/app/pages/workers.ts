@@ -11,11 +11,12 @@ import type { Employer, Engagement, Member, Worker } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { EndDate } from '../shared/end-date';
+import { EraseWorker } from './erase-worker';
 import { localToday } from '../shared/today';
 
 @Component({
   selector: 'flie-workers',
-  imports: [EndDate],
+  imports: [EndDate, EraseWorker],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -26,6 +27,9 @@ import { localToday } from '../shared/today';
 
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+      @if (notice(); as notice) {
+        <p class="notice" role="status">{{ notice }}</p>
       }
 
       <section class="card" aria-labelledby="new-worker-heading">
@@ -99,7 +103,12 @@ import { localToday } from '../shared/today';
                   <span class="badge">{{
                     worker.userId === null ? i18n.t('workers.noLogin') : i18n.t('workers.hasLogin')
                   }}</span>
-                  @if (!worker.active) {
+                  @if (worker.erased) {
+                    ·
+                    <span class="badge" data-status="deactivated">{{
+                      i18n.t('workers.erased')
+                    }}</span>
+                  } @else if (!worker.active) {
                     ·
                     <span class="badge" data-status="deactivated">{{
                       i18n.t('workers.inactive')
@@ -107,34 +116,47 @@ import { localToday } from '../shared/today';
                   }
                 </span>
               </div>
-              <div class="row-actions">
-                <a
-                  class="btn btn-secondary"
-                  [href]="'/api/v1/privacy/export?workerId=' + worker.id"
-                  download
-                  [attr.aria-label]="i18n.t('workers.exportDataFor', { name: worker.displayName })"
-                >
-                  {{ i18n.t('workers.exportData') }}
-                </a>
-                @if (openEngagement(worker); as engagement) {
-                  <flie-end-date
-                    [label]="i18n.t('workers.endEngagement') + ': ' + worker.displayName"
-                    [buttonText]="i18n.t('workers.endEngagement')"
-                    [min]="engagement.startsOn"
-                    [defaultDate]="today()"
+              @if (!worker.erased) {
+                <div class="row-actions">
+                  <a
+                    class="btn btn-secondary"
+                    [href]="'/api/v1/privacy/export?workerId=' + worker.id"
+                    download
+                    [attr.aria-label]="
+                      i18n.t('workers.exportDataFor', { name: worker.displayName })
+                    "
+                  >
+                    {{ i18n.t('workers.exportData') }}
+                  </a>
+                  @if (openEngagement(worker); as engagement) {
+                    <flie-end-date
+                      [label]="i18n.t('workers.endEngagement') + ': ' + worker.displayName"
+                      [buttonText]="i18n.t('workers.endEngagement')"
+                      [min]="engagement.startsOn"
+                      [defaultDate]="today()"
+                      [disabled]="busy()"
+                      (endConfirmed)="endEngagement(engagement, $event)"
+                    />
+                  }
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
                     [disabled]="busy()"
-                    (endConfirmed)="endEngagement(engagement, $event)"
-                  />
-                }
-                <button
-                  type="button"
-                  class="btn btn-secondary"
-                  [disabled]="busy()"
-                  (click)="setActive(worker, !worker.active)"
-                >
-                  {{ worker.active ? i18n.t('workers.deactivate') : i18n.t('workers.reactivate') }}
-                </button>
-              </div>
+                    (click)="setActive(worker, !worker.active)"
+                  >
+                    {{
+                      worker.active ? i18n.t('workers.deactivate') : i18n.t('workers.reactivate')
+                    }}
+                  </button>
+                  @if (!worker.active) {
+                    <flie-erase-worker
+                      [workerId]="worker.id"
+                      [name]="worker.displayName"
+                      (erased)="afterErase($event)"
+                    />
+                  }
+                </div>
+              }
             </li>
           }
         </ul>
@@ -196,6 +218,7 @@ export class Workers implements OnInit {
   });
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
+  protected readonly notice = signal<string | null>(null);
   protected readonly name = signal('');
   protected readonly employerId = signal('');
   protected readonly startsOn = signal('');
@@ -281,9 +304,15 @@ export class Workers implements OnInit {
     });
   }
 
+  protected async afterErase(label: string): Promise<void> {
+    await this.run(() => this.load());
+    this.notice.set(this.i18n.t('workers.eraseDone', { label }));
+  }
+
   private async run(action: () => Promise<void>): Promise<void> {
     this.busy.set(true);
     this.error.set(null);
+    this.notice.set(null);
     try {
       await action();
     } catch (error: unknown) {

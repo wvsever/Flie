@@ -29,8 +29,18 @@ Flie stores no location. **Use my location** ranks sites on the phone and never 
 | Photo queue (`photo:`) | Resized photos waiting to upload | Until uploaded or removed; at most 10 photos or 20 MB |
 | Language choice | The member's chosen language | Until changed |
 
+## Erasure
+
+An administrator can erase a former worker or member from **Workers → Erase**, after typing their name ([ADR 0013](adr/0013-erasure.md)). Erasure is refused, with every reason listed, while the person is still active, signed in, engaged, assigned or planned, has open work, or has a week of time that is not approved. Once allowed:
+
+- **Renamed:** the name becomes a numbered label such as `Former worker 3` in `workers`, `users` and every approval snapshot in `timesheets` and `timesheet_approvals`.
+- **Deleted:** the sign-in identity, `sessions`, accepted `invitations`, `absences`, and the `work_order_photos` they uploaded with their R2 objects.
+- **Kept under the label:** engagements, assignments, past shifts, time records, approved weeks and accepted work orders. They stay until time-record retention removes them, because other people's records and the payroll export depend on them.
+- **Not rewritten:** free text others wrote, such as work-order descriptions, completion notes, shift notes and correction reasons. Review it after an erasure.
+- **Backups:** copies made before the erasure keep the name until they are deleted.
+
 ## Not yet done
 
 - A retention period for plans, work orders and audit events other than those about deleted time records.
-- Erasure: removing a person while keeping the records others depend on (for example approved payroll figures).
 - A person's own self-service download.
+- Erasing a member who has no worker record from the People page (the API supports it).

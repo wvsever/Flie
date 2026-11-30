@@ -356,4 +356,23 @@ export const pagesFr: PageMessages = {
   'history.none': 'Pas encore approuvée.',
   'workers.exportData': 'Exporter les données',
   'workers.exportDataFor': 'Exporter toutes les données personnelles de {name}',
+  'workers.erase': 'Effacer',
+  'workers.eraseFor': 'Effacer {name}',
+  'workers.eraseExplain':
+    'Le nom devient partout une étiquette neutre, et la connexion, les sessions, les absences et les photos sont supprimées. Les semaines approuvées restent sous l’étiquette jusqu’à ce que la conservation des relevés de temps les supprime. C’est irréversible : exportez d’abord les données si vous en avez besoin.',
+  'workers.eraseConfirmLabel': 'Tapez {name} pour confirmer',
+  'workers.eraseConfirm': 'Effacer définitivement',
+  'workers.erased': 'Effacé',
+  'workers.eraseDone': 'Effacé. La fiche s’appelle maintenant {label}.',
+  'workers.eraseBlocked': 'Cette personne ne peut pas encore être effacée :',
+  'workers.eraseMismatch': 'Le nom saisi ne correspond pas.',
+  'erase.blocker.active-member':
+    'Son compte est encore actif. Désactivez-le d’abord dans Personnes.',
+  'erase.blocker.live-session': 'Cette personne est encore connectée sur un appareil.',
+  'erase.blocker.active-engagement': 'Son engagement n’est pas terminé.',
+  'erase.blocker.active-assignment': 'Une affectation à un chantier n’est pas terminée.',
+  'erase.blocker.future-shift': 'Des services sont planifiés à partir d’aujourd’hui.',
+  'erase.blocker.open-work-order':
+    'Un bon de travail qui lui est attribué, ou avec ses photos, n’est pas encore accepté.',
+  'erase.blocker.unapproved-week': 'Une semaine avec son temps n’est pas approuvée.',
 };

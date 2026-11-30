@@ -28,7 +28,7 @@ import * as workOrders from '../application/work-orders';
 import { dashboard } from '../application/dashboard';
 import * as photos from '../application/photos';
 import * as planning from '../application/planning';
-import { exportPersonalData } from '../application/privacy';
+import { erasePerson, exportPersonalData } from '../application/privacy';
 import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
 import { D1RetentionStore } from './adapters/d1-retention-store';
@@ -115,9 +115,11 @@ const FAILURE_STATUS: Readonly<Record<Failure['kind'], readonly [number, string]
 
 function failureResponse(failure: Failure, requestId: string): Response {
   const [status, title] = FAILURE_STATUS[failure.kind];
-  const extensions: Record<string, string> = {};
+  const extensions: Record<string, string | readonly string[]> = {};
   if (failure.kind === 'conflict' || failure.kind === 'unavailable')
     extensions['reason'] = failure.reason;
+  if (failure.kind === 'conflict' && failure.details !== undefined)
+    extensions['blockers'] = failure.details;
   if (failure.kind === 'invalid') {
     extensions['field'] = failure.field;
     extensions['reason'] = failure.reason;
@@ -289,6 +291,18 @@ const SITE_HANDLERS = {
       'content-disposition': `attachment; filename="flie-personal-data-${name}.json"`,
     });
   },
+  'privacy.erase': siteMutation((c, b) =>
+    erasePerson(
+      {
+        erasure: new D1PrivacyStore(c.env.DB),
+        objects: c.sites.objects,
+        clock: c.deps.clock,
+        companyTimeZone: c.sites.companyTimeZone,
+      },
+      c.actor,
+      b,
+    ),
+  ),
   'timesheets.approvals': siteRead(
     (c) =>
       timesheets.approvalHistory(

@@ -339,6 +339,34 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Browser:** an administrator sets 30 years under **Settings → Time records**, the choice survives a reload, Axe finds no violations, and clearing it shows again that nothing is deleted.
 - **Not proven:** the cron trigger on a deployed Worker, and remote D1 timing for the deletes.
 
+**CI for retention** — Run 38 at `0842a24` (https://github.com/wvsever/Flie/actions/runs/46349416128): **success**.
+
+**Results: REL1 erasure of one person, 30 November 2026** — `npm run check`: pass, with 414 backend tests (20 new: 5 domain rules, 15 API tests), 90 Angular tests, both workloads, 14 of 14 smoke checks, 17 of 17 rehearsal checks and 84 Playwright tests (2 new).
+
+- **Completeness:** the test person was a synthetic former worker with a login and a record in every table that can hold personal data. After erasure, a search of every column of every table found neither the full name nor the first name.
+  - The worker and member became `Former worker 1` and `Former member 1`, and the sign-in subject was removed.
+  - Their session, accepted invitation, absence and photo were deleted, the photo's R2 object included.
+  - The approved week, its approval, the time events and the accepted work order stayed. The CSV export showed the label.
+- **Others intact:** every other user, worker, time event, timesheet and shift was byte-for-byte the same before and after.
+- **Refusals:** each obligation alone refused with exactly that reason and changed nothing, the photo object included:
+  - an active member;
+  - a live session;
+  - an engagement or assignment without an end;
+  - a future shift;
+  - an unaccepted work order;
+  - a submitted week, and a week with time but no approved timesheet.
+
+  A seeded active worker got all their reasons at once.
+- **Confirmation and repeats:**
+  - A missing, empty, wrong or non-text name got 422, and the typed name matched ignoring spaces and case.
+  - A repeated erasure got 409 `already-erased`; the next person erased became `Former worker 2`.
+  - Renaming the erased worker and reactivating the erased member got 409.
+- **Access and audit:**
+  - Supervisors and workers get 403, anonymous callers 401, an unknown worker 404 and a malformed ID 422.
+  - The audit event names the administrator, the IDs and the labels, and not the old name.
+- **Browser:** for a worker whose engagement had not ended, **Erase** listed "Their engagement has not ended.", Axe found no violations and the worker was unchanged.
+- **Not proven:** erasure through the browser end to end, because the shared browser-test database has no fully settled former worker (the API tests cover it). Erasing a member without a worker record has no button yet. Free text others wrote is not rewritten.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246

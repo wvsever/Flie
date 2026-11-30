@@ -16,6 +16,7 @@ interface UserRow {
   role: Role;
   status: MemberStatus;
   version: number;
+  erased_at: string | null;
 }
 
 interface InvitationRow {
@@ -27,7 +28,7 @@ interface InvitationRow {
   created_at: string;
 }
 
-const USER_COLUMNS = 'id, display_name, role, status, version';
+const USER_COLUMNS = 'id, display_name, role, status, version, erased_at';
 const INVITATION_COLUMNS = 'id, display_name, role, state, expires_at, created_at';
 const MAX_LIST = 500;
 
@@ -38,6 +39,7 @@ function toMember(row: UserRow): Member {
     role: row.role,
     status: row.status,
     version: row.version,
+    ...(row.erased_at === null ? {} : { erased: true }),
   };
 }
 

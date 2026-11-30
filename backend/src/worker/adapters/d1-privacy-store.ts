@@ -1,4 +1,11 @@
-import type { PersonalDataExport, PrivacyStore } from '../../application/privacy-ports';
+import type {
+  ErasureOutcome,
+  ErasureStore,
+  ErasureSubject,
+  PersonalDataExport,
+  PrivacyStore,
+} from '../../application/privacy-ports';
+import type { ErasureFacts } from '../../domain/erasure';
 
 /** NULL ids never match, so a person without a login or worker record simply has empty sections. */
 const NONE = '00000000-0000-0000-0000-000000000000';
@@ -119,7 +126,7 @@ const SECTIONS: readonly {
   },
 ];
 
-export class D1PrivacyStore implements PrivacyStore {
+export class D1PrivacyStore implements PrivacyStore, ErasureStore {
   constructor(
     private readonly db: D1Database,
     private readonly newId: () => string = () => crypto.randomUUID(),
@@ -181,5 +188,147 @@ export class D1PrivacyStore implements PrivacyStore {
       )
       .bind(this.newId(), actorId, workerId ?? userId ?? '', at, userId, workerId)
       .run();
+  }
+
+  async subject(userId: string | null, workerId: string | null): Promise<ErasureSubject | null> {
+    const ids = await this.resolve(userId, workerId);
+    if (ids === null) return null;
+    const [users, workers] = await this.db.batch([
+      this.db
+        .prepare('SELECT display_name, erased_at FROM users WHERE id = ?1')
+        .bind(ids.userId ?? NONE),
+      this.db
+        .prepare('SELECT display_name, erased_at FROM workers WHERE id = ?1')
+        .bind(ids.workerId ?? NONE),
+    ]);
+    type Named = { display_name: string; erased_at: string | null };
+    const user = (users?.results as Named[] | undefined)?.[0];
+    const worker = (workers?.results as Named[] | undefined)?.[0];
+    return {
+      ...ids,
+      userName: user?.display_name ?? null,
+      workerName: worker?.display_name ?? null,
+      erased: (user?.erased_at ?? worker?.erased_at ?? null) !== null,
+    };
+  }
+
+  async facts(
+    userId: string | null,
+    workerId: string | null,
+    today: string,
+    now: string,
+  ): Promise<ErasureFacts> {
+    const u = userId ?? NONE;
+    const w = workerId ?? NONE;
+    const count = (sql: string, ...values: unknown[]): D1PreparedStatement =>
+      this.db.prepare(`SELECT count(*) AS n FROM ${sql}`).bind(...values);
+    const results = await this.db.batch([
+      count("users WHERE id = ?1 AND status = 'active'", u),
+      count('sessions WHERE user_id = ?1 AND revoked_at IS NULL AND expires_at > ?2', u, now),
+      count('engagements WHERE worker_id = ?1 AND (ends_on IS NULL OR ends_on >= ?2)', w, today),
+      count('assignments WHERE worker_id = ?1 AND (ends_on IS NULL OR ends_on >= ?2)', w, today),
+      count('shifts WHERE worker_id = ?1 AND shift_date >= ?2', w, today),
+      count(
+        `work_orders WHERE state <> 'accepted' AND (assignee_worker_id = ?2
+           OR id IN (SELECT work_order_id FROM work_order_photos WHERE uploader_user_id = ?1))`,
+        u,
+        w,
+      ),
+      count("timesheets WHERE worker_id = ?1 AND state <> 'approved'", w),
+      this.db
+        .prepare(
+          `SELECT occurred_at FROM time_events WHERE worker_id = ?1 AND event_type = 'start'
+           UNION ALL SELECT occurred_at FROM time_adjustments WHERE worker_id = ?1 AND kind = 'add' AND event_type = 'start'`,
+        )
+        .bind(w),
+      this.db
+        .prepare("SELECT week_start FROM timesheets WHERE worker_id = ?1 AND state = 'approved'")
+        .bind(w),
+    ]);
+    const n = (index: number): number =>
+      (results[index]?.results[0] as { n: number } | undefined)?.n ?? 0;
+    return {
+      memberActive: n(0) > 0,
+      liveSessions: n(1),
+      activeEngagements: n(2),
+      activeAssignments: n(3),
+      futureShifts: n(4),
+      openWorkOrders: n(5),
+      unapprovedTimesheets: n(6),
+      starts: ((results[7]?.results ?? []) as { occurred_at: string }[]).map((r) => r.occurred_at),
+      approvedWeeks: new Set(
+        ((results[8]?.results ?? []) as { week_start: string }[]).map((r) => r.week_start),
+      ),
+    };
+  }
+
+  async uploadedPhotos(userId: string | null): Promise<{ id: string; objectKey: string }[]> {
+    const rows = await this.db
+      .prepare('SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1')
+      .bind(userId ?? NONE)
+      .all<{ id: string; object_key: string }>();
+    return rows.results.map((row) => ({ id: row.id, objectKey: row.object_key }));
+  }
+
+  async erase(subject: ErasureSubject, actorId: string, at: string): Promise<ErasureOutcome> {
+    const u = subject.userId ?? NONE;
+    const w = subject.workerId ?? NONE;
+    const label = '(SELECT display_name FROM workers WHERE id = ?1)';
+    const results = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE workers SET display_name = 'Former worker ' || (SELECT count(*) + 1 FROM workers WHERE erased_at IS NOT NULL),
+             erased_at = ?2, active = 0, version = version + 1, updated_at = ?2
+           WHERE id = ?1 AND erased_at IS NULL`,
+        )
+        .bind(w, at),
+      this.db
+        .prepare(
+          `UPDATE users SET display_name = 'Former member ' || (SELECT count(*) + 1 FROM users WHERE erased_at IS NOT NULL),
+             oidc_issuer = NULL, oidc_subject = NULL, erased_at = ?2, version = version + 1, updated_at = ?2
+           WHERE id = ?1 AND erased_at IS NULL`,
+        )
+        .bind(u, at),
+      this.db.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(u),
+      this.db
+        .prepare(
+          'DELETE FROM auth_flows WHERE invitation_id IN (SELECT id FROM invitations WHERE accepted_user_id = ?1)',
+        )
+        .bind(u),
+      this.db.prepare('DELETE FROM invitations WHERE accepted_user_id = ?1').bind(u),
+      this.db.prepare('DELETE FROM absences WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM work_order_photos WHERE uploader_user_id = ?1').bind(u),
+      // Approval snapshots carry the name shown in exports: replace it with the label.
+      this.db
+        .prepare(
+          `UPDATE timesheets SET snapshot = json_set(snapshot, '$.workerName', ${label})
+           WHERE worker_id = ?1 AND snapshot IS NOT NULL AND json_extract(snapshot, '$.workerName') IS NOT NULL`,
+        )
+        .bind(w),
+      this.db
+        .prepare(
+          `UPDATE timesheet_approvals SET snapshot = json_set(snapshot, '$.workerName', ${label})
+           WHERE worker_id = ?1 AND json_extract(snapshot, '$.workerName') IS NOT NULL`,
+        )
+        .bind(w),
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           VALUES (?1, ?2, 'privacy.erase', 'person', ?3, ?4,
+             json_object('userId', ?5, 'workerId', ?6,
+               'workerLabel', (SELECT display_name FROM workers WHERE id = ?6),
+               'memberLabel', (SELECT display_name FROM users WHERE id = ?5)))`,
+        )
+        .bind(this.newId(), actorId, subject.workerId ?? subject.userId ?? '', at, u, w),
+      this.db.prepare('SELECT display_name FROM workers WHERE id = ?1').bind(w),
+      this.db.prepare('SELECT display_name FROM users WHERE id = ?1').bind(u),
+    ]);
+    const name = (index: number): string | null =>
+      (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;
+    return {
+      workerLabel: name(10),
+      memberLabel: name(11),
+      photosDeleted: results[6]?.meta.changes ?? 0,
+    };
   }
 }

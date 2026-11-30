@@ -184,6 +184,16 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 **Owning detail** — [ADR 0012](adr/0012-record-retention.md)
 
+## D-981e14ab-5353-417a-b72c-7235cea074b2
+
+**A person is erased by a neutral label, only once nothing depends on them**
+
+**Status** — Accepted for REL1, 30 November 2026
+
+**Decision and reason** — Erase a former worker or member by replacing their name with a numbered neutral label everywhere it is stored, including approval snapshots. Delete their sign-in identity, sessions, invitations, absences and photos, and keep the records others depend on under the label. Refuse, listing every reason, while they are active, planned, assigned or have open work or unapproved weeks. Deleting all their rows was rejected because approved payroll weeks and other people's history would stop resolving. Erasing with obligations open was rejected because it would hide unfinished time and work.
+
+**Owning detail** — [ADR 0013](adr/0013-erasure.md)
+
 ## D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec
 
 **Checkinatwork and CIaO adapters**

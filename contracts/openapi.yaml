@@ -1302,6 +1302,44 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /privacy/erase:
+    post:
+      operationId: erasePerson
+      summary: Erase one former worker or member (administrators).
+      description: >-
+        Pass workerId or userId, and confirmName with the person's current name. The name becomes a neutral label
+        ("Former worker 3", "Former member 3") everywhere it is stored, including approval snapshots; the sign-in
+        identity, sessions, accepted invitations, absences and uploaded photos are deleted. Approved weeks stay under
+        the label until time-record retention removes them. While something still depends on the person, the answer
+        is 409 erasure-blocked with a blockers list: active-member, live-session, active-engagement,
+        active-assignment, future-shift, open-work-order, unapproved-week. 409 already-erased on a repeat.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [confirmName]
+              properties:
+                workerId: { type: string, format: uuid }
+                userId: { type: string, format: uuid }
+                confirmName: { type: string }
+      responses:
+        '200':
+          description: Erased.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [workerLabel, memberLabel, photosDeleted]
+                properties:
+                  workerLabel: { type: [string, 'null'] }
+                  memberLabel: { type: [string, 'null'] }
+                  photosDeleted: { type: integer }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /retention-policy:
     get:
       operationId: getRetentionPolicy
@@ -1508,7 +1546,7 @@ components:
         version: { type: integer }
     Worker:
       type: object
-      required: [id, displayName, userId, active, version]
+      required: [id, displayName, userId, active, erased, version]
       properties:
         id: { type: string, format: uuid }
         displayName: { type: string }
@@ -1519,6 +1557,11 @@ components:
             description: 'Linked member account, or null for a worker without a login.',
           }
         active: { type: boolean }
+        erased:
+          {
+            type: boolean,
+            description: 'Erased under the privacy gate; the name is a neutral label and the record cannot be changed.',
+          }
         version: { type: integer }
     WorkerWithEngagements:
       allOf:

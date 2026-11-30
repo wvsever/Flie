@@ -154,3 +154,26 @@ test('an administrator downloads everything Flie holds about a worker', async ({
   expect(Object.keys(data.sections)).toContain('timeEvents');
   await expectNoAxeViolations(page);
 });
+
+test('erasing a worker who still has obligations lists what is left, and changes nothing', async ({
+  page,
+}) => {
+  const name = unique('Leaver');
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/workers');
+  const form = page.getByRole('region', { name: 'Add worker' });
+  await form.getByLabel('Name').fill(name);
+  await form.getByRole('button', { name: 'Add' }).click();
+  const row = page.getByRole('listitem').filter({ hasText: name });
+  await row.getByRole('button', { name: 'Deactivate' }).click();
+  await row.getByRole('button', { name: `Erase ${name}` }).click();
+  const panel = page.getByRole('form', { name: `Erase ${name}` });
+  await panel.getByLabel(`Type ${name} to confirm`).fill(name);
+  await panel.getByRole('button', { name: 'Erase permanently' }).click();
+  await expect(panel.getByRole('alert')).toContainText('This person cannot be erased yet:');
+  await expect(panel.getByRole('alert')).toContainText('Their engagement has not ended.');
+  await expectNoAxeViolations(page);
+  await panel.getByRole('button', { name: 'Cancel' }).click();
+  await expect(panel).toHaveCount(0);
+  await expect(row.getByText(name, { exact: true })).toBeVisible();
+});

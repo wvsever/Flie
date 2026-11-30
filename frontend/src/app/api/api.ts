@@ -9,6 +9,8 @@ export class ApiError extends Error {
     readonly status: number,
     readonly reason: string | null,
     readonly field: string | null,
+    /** Why an action cannot be done yet, when the server lists several reasons. */
+    readonly blockers: readonly string[] = [],
   ) {
     super(`API error ${status}${reason === null ? '' : ` (${reason})`}`);
   }
@@ -85,7 +87,11 @@ function toApiError(error: unknown): ApiError {
       typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : {};
     const reason = typeof problem['reason'] === 'string' ? problem['reason'] : null;
     const field = typeof problem['field'] === 'string' ? problem['field'] : null;
-    return new ApiError(error.status, reason, field);
+    const listed = problem['blockers'];
+    const blockers = Array.isArray(listed)
+      ? listed.filter((item): item is string => typeof item === 'string')
+      : [];
+    return new ApiError(error.status, reason, field, blockers);
   }
   return new ApiError(0, null, null);
 }

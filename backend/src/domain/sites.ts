@@ -26,6 +26,8 @@ export interface Worker {
   readonly displayName: string;
   readonly userId: string | null;
   readonly active: boolean;
+  /** Erased under the privacy gate: the name is a neutral label and the record is read-only. */
+  readonly erased: boolean;
   readonly version: number;
 }
 

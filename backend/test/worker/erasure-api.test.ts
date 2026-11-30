@@ -1,0 +1,353 @@
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
+
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const EMPLOYER = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
+const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+const NAME = 'Jordan Leaver (synthetic)';
+// A Monday long enough ago to be safely in the past, with a Tuesday shift in it.
+const WEEK = '2026-03-02';
+const DAY = 86_400_000;
+
+interface Person {
+  readonly userId: string;
+  readonly workerId: string;
+  readonly orderId: string;
+  readonly photoKey: string;
+}
+
+/** A former worker with a record in every table that can hold personal data, all of it settled. */
+async function formerWorker(): Promise<Person> {
+  const userId = crypto.randomUUID();
+  const workerId = crypto.randomUUID();
+  const orderId = crypto.randomUUID();
+  const photoKey = `photos/${crypto.randomUUID()}`;
+  const start = crypto.randomUUID();
+  const at = '2026-03-03T07:00:00.000Z';
+  const past = new Date(Date.now() - DAY).toISOString();
+  await env.FILES.put(photoKey, new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]));
+  await env.DB.batch([
+    env.DB.prepare(
+      "INSERT INTO users (id, display_name, role, status, oidc_issuer, oidc_subject, created_at, updated_at, deactivated_at) VALUES (?, ?, 'employee', 'deactivated', 'https://id.example.invalid', ?, ?, ?, ?)",
+    ).bind(userId, NAME, `subject-${userId}`, at, at, at),
+    env.DB.prepare(
+      'INSERT INTO workers (id, display_name, user_id, active, created_at, updated_at) VALUES (?, ?, ?, 0, ?, ?)',
+    ).bind(workerId, NAME, userId, at, at),
+    env.DB.prepare(
+      "INSERT INTO engagements (id, worker_id, employer_id, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, ?, '2026-01-05', '2026-03-31', ?, ?)",
+    ).bind(crypto.randomUUID(), workerId, EMPLOYER, at, at),
+    env.DB.prepare(
+      "INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, ?, 'crew', '2026-01-05', '2026-03-31', ?, ?)",
+    ).bind(crypto.randomUUID(), workerId, HARBOUR, at, at),
+    env.DB.prepare(
+      'INSERT INTO sessions (id_hash, user_id, created_at, expires_at, revoked_at) VALUES (?, ?, ?, ?, NULL)',
+    ).bind(crypto.randomUUID(), userId, at, past),
+    env.DB.prepare(
+      "INSERT INTO invitations (id, token_hash, display_name, role, state, expires_at, invited_by, accepted_user_id, created_at, updated_at) VALUES (?, ?, ?, 'employee', 'accepted', ?, ?, ?, ?, ?)",
+    ).bind(crypto.randomUUID(), crypto.randomUUID(), NAME, at, DEMO.admin, userId, at, at),
+    env.DB.prepare(
+      "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 1, 'start', ?, ?, NULL, ?)",
+    ).bind(start, workerId, at, at, userId),
+    env.DB.prepare(
+      "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 2, 'stop', '2026-03-03T15:00:00.000Z', '2026-03-03T15:00:00.000Z', NULL, ?)",
+    ).bind(crypto.randomUUID(), workerId, userId),
+    env.DB.prepare(
+      "INSERT INTO time_corrections (id, event_id, kind, worksite_id, actor_user_id, reason, created_at) VALUES (?, ?, 'link-site', ?, ?, '', ?)",
+    ).bind(crypto.randomUUID(), start, HARBOUR, DEMO.supervisor, at),
+    env.DB.prepare(
+      "INSERT INTO time_adjustments (id, worker_id, kind, event_type, occurred_at, worksite_id, target_event_id, reason, actor_user_id, created_at) VALUES (?, ?, 'add', 'break', '2026-03-03T11:00:00.000Z', NULL, NULL, 'Forgot (demo)', ?, ?)",
+    ).bind(crypto.randomUUID(), workerId, DEMO.supervisor, at),
+    env.DB.prepare(
+      "INSERT INTO timesheets (worker_id, week_start, state, revision, approved_by, approved_at, snapshot, version, updated_at) VALUES (?, ?, 'approved', 'r1', ?, ?, ?, 1, ?)",
+    ).bind(
+      workerId,
+      WEEK,
+      DEMO.admin,
+      at,
+      JSON.stringify({
+        dailyMs: [0, 28_800_000, 0, 0, 0, 0, 0],
+        totalMs: 28_800_000,
+        workerName: NAME,
+      }),
+      at,
+    ),
+    env.DB.prepare(
+      "INSERT INTO timesheet_approvals (id, worker_id, week_start, sequence, revision, snapshot, approved_by, approved_at) VALUES (?, ?, ?, 1, 'r1', ?, ?, ?)",
+    ).bind(
+      crypto.randomUUID(),
+      workerId,
+      WEEK,
+      JSON.stringify({ totalMs: 28_800_000, workerName: NAME }),
+      DEMO.admin,
+      at,
+    ),
+    env.DB.prepare(
+      "INSERT INTO work_orders (id, worksite_id, title, planned_on, assignee_worker_id, state, created_by, created_at, updated_at) VALUES (?, ?, 'Gutter (demo)', '2026-03-03', ?, 'accepted', ?, ?, ?)",
+    ).bind(orderId, HARBOUR, workerId, DEMO.admin, at, at),
+    env.DB.prepare(
+      "INSERT INTO work_order_photos (id, work_order_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, ?, ?, ?, 'image/jpeg', 7, ?, 'stored', ?, ?)",
+    ).bind(crypto.randomUUID(), orderId, userId, photoKey, 'c'.repeat(64), at, at),
+    env.DB.prepare(
+      "INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, note, created_by, created_at) VALUES (?, ?, ?, '2026-03-03', '07:00', '15:00', '', ?, ?)",
+    ).bind(crypto.randomUUID(), workerId, HARBOUR, DEMO.admin, at),
+    env.DB.prepare(
+      "INSERT INTO absences (id, worker_id, absence_date, starts_at, ends_at, reason, created_by, created_at) VALUES (?, ?, '2026-03-04', '08:00', '12:00', 'Unavailable', ?, ?)",
+    ).bind(crypto.randomUUID(), workerId, DEMO.admin, at),
+  ]);
+  return { userId, workerId, orderId, photoKey };
+}
+
+async function erase(cookie: string, body: Record<string, unknown>): Promise<Response> {
+  return call('/api/v1/privacy/erase', { method: 'POST', cookie, body });
+}
+
+async function count(sql: string, ...values: unknown[]): Promise<number> {
+  return (
+    (
+      await env.DB.prepare(`SELECT count(*) AS n FROM ${sql}`)
+        .bind(...values)
+        .first<{ n: number }>()
+    )?.n ?? 0
+  );
+}
+
+/** Every row that mentions a person's name, anywhere in the database. */
+async function mentions(name: string): Promise<number> {
+  const tables = (
+    await env.DB.prepare(
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name <> 'd1_migrations'",
+    ).all<{ name: string }>()
+  ).results.map((row) => row.name);
+  let total = 0;
+  for (const table of tables) {
+    const columns = (
+      await env.DB.prepare(`SELECT name FROM pragma_table_info('${table}')`).all<{ name: string }>()
+    ).results.map((row) => row.name);
+    const where = columns.map((column) => `CAST("${column}" AS TEXT) LIKE ?1`).join(' OR ');
+    total += await count(`"${table}" WHERE ${where}`, `%${name}%`);
+  }
+  return total;
+}
+
+let admin = '';
+beforeEach(async () => {
+  await resetDatabase();
+  admin = await signIn(DEMO.admin);
+});
+
+describe('erasing a person', () => {
+  it('replaces the name everywhere and removes what is only about them', async () => {
+    const person = await formerWorker();
+    expect(await mentions(NAME)).toBeGreaterThan(0);
+    const response = await erase(admin, {
+      workerId: person.workerId,
+      confirmName: ` ${NAME.toUpperCase()} `,
+    });
+    expect(response.status).toBe(200);
+    expect(await json(response)).toEqual({
+      workerLabel: 'Former worker 1',
+      memberLabel: 'Former member 1',
+      photosDeleted: 1,
+    });
+
+    expect(await mentions(NAME)).toBe(0);
+    expect(await mentions('Jordan')).toBe(0);
+    expect(
+      await count(
+        'users WHERE id = ? AND oidc_subject IS NULL AND erased_at IS NOT NULL',
+        person.userId,
+      ),
+    ).toBe(1);
+    expect(await count('sessions WHERE user_id = ?', person.userId)).toBe(0);
+    expect(await count('invitations WHERE accepted_user_id = ?', person.userId)).toBe(0);
+    expect(await count('absences WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('work_order_photos WHERE uploader_user_id = ?', person.userId)).toBe(0);
+    expect(await env.FILES.get(person.photoKey)).toBeNull();
+    // What others depend on stays, under the label.
+    expect(await count('timesheets WHERE worker_id = ?', person.workerId)).toBe(1);
+    expect(await count('timesheet_approvals WHERE worker_id = ?', person.workerId)).toBe(1);
+    expect(await count('time_events WHERE worker_id = ?', person.workerId)).toBe(2);
+    expect(await count('work_orders WHERE id = ?', person.orderId)).toBe(1);
+    const csv = await (
+      await call(`/api/v1/timesheets/export?week=${WEEK}`, { cookie: admin })
+    ).text();
+    expect(csv).toContain('Former worker 1');
+    // The audit event says who erased whom by id and label, never by the old name.
+    const audit = await env.DB.prepare(
+      "SELECT actor_user_id, metadata FROM audit_events WHERE action = 'privacy.erase'",
+    ).first<{ actor_user_id: string; metadata: string }>();
+    expect(audit?.actor_user_id).toBe(DEMO.admin);
+    expect(JSON.parse(audit?.metadata ?? '{}')).toEqual({
+      userId: person.userId,
+      workerId: person.workerId,
+      workerLabel: 'Former worker 1',
+      memberLabel: 'Former member 1',
+    });
+  });
+
+  it("leaves other people's records exactly as they were", async () => {
+    const person = await formerWorker();
+    const snapshot = async (): Promise<string> =>
+      JSON.stringify(
+        await env.DB.batch(
+          [
+            'SELECT * FROM users WHERE id <> ?1 ORDER BY id',
+            'SELECT * FROM workers WHERE id <> ?1 ORDER BY id',
+            'SELECT * FROM time_events WHERE worker_id <> ?1 ORDER BY id',
+            'SELECT * FROM timesheets WHERE worker_id <> ?1 ORDER BY worker_id, week_start',
+            'SELECT * FROM shifts WHERE worker_id <> ?1 ORDER BY id',
+          ].map((sql) =>
+            env.DB.prepare(sql).bind(sql.includes('users') ? person.userId : person.workerId),
+          ),
+        ).then((results) => results.map((result) => result.results)),
+      );
+    const before = await snapshot();
+    expect((await erase(admin, { workerId: person.workerId, confirmName: NAME })).status).toBe(200);
+    expect(await snapshot()).toBe(before);
+  });
+
+  it('numbers each erased person, and refuses a repeat without changing anything', async () => {
+    const first = await formerWorker();
+    expect((await erase(admin, { userId: first.userId, confirmName: NAME })).status).toBe(200);
+    const again = await erase(admin, { workerId: first.workerId, confirmName: 'Former worker 1' });
+    expect(again.status).toBe(409);
+    expect(await json(again)).toMatchObject({ reason: 'already-erased' });
+    const second = await formerWorker();
+    expect(
+      await json(await erase(admin, { workerId: second.workerId, confirmName: NAME })),
+    ).toMatchObject({
+      workerLabel: 'Former worker 2',
+    });
+  });
+
+  it('keeps an erased worker and member read-only', async () => {
+    const person = await formerWorker();
+    await erase(admin, { workerId: person.workerId, confirmName: NAME });
+    const rename = await call(`/api/v1/workers/${person.workerId}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { displayName: NAME, version: 2 },
+    });
+    expect(rename.status).toBe(409);
+    const reactivate = await call(`/api/v1/members/${person.userId}/reactivate`, {
+      method: 'POST',
+      cookie: admin,
+      body: { version: 2 },
+    });
+    expect(reactivate.status).toBe(409);
+    const workers = await json<{ workers: { id: string; erased: boolean }[] }>(
+      await call('/api/v1/workers', { cookie: admin }),
+    );
+    expect(workers.workers.find((worker) => worker.id === person.workerId)?.erased).toBe(true);
+  });
+
+  it('requires the name to be typed', async () => {
+    const person = await formerWorker();
+    for (const confirmName of [undefined, '', 'Someone else', 42]) {
+      const response = await erase(admin, { workerId: person.workerId, confirmName });
+      expect(response.status).toBe(422);
+    }
+    expect(await mentions(NAME)).toBeGreaterThan(0);
+  });
+
+  it('is for administrators only, and needs a known person', async () => {
+    const person = await formerWorker();
+    for (const userId of [DEMO.supervisor, DEMO.employee])
+      expect(
+        (await erase(await signIn(userId), { workerId: person.workerId, confirmName: NAME }))
+          .status,
+      ).toBe(403);
+    expect(
+      (await call('/api/v1/privacy/erase', { method: 'POST', body: { workerId: person.workerId } }))
+        .status,
+    ).toBe(401);
+    expect((await erase(admin, { workerId: crypto.randomUUID(), confirmName: NAME })).status).toBe(
+      404,
+    );
+    expect((await erase(admin, { workerId: 'not-a-uuid', confirmName: NAME })).status).toBe(422);
+    expect(await mentions(NAME)).toBeGreaterThan(0);
+  });
+});
+
+describe('what stops an erasure', () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const cases: readonly [string, (person: Person) => D1PreparedStatement][] = [
+    [
+      'active-member',
+      (p) => env.DB.prepare("UPDATE users SET status = 'active' WHERE id = ?").bind(p.userId),
+    ],
+    [
+      'live-session',
+      (p) =>
+        env.DB.prepare(
+          'INSERT INTO sessions (id_hash, user_id, created_at, expires_at, revoked_at) VALUES (?, ?, ?, ?, NULL)',
+        ).bind(crypto.randomUUID(), p.userId, today, new Date(Date.now() + DAY).toISOString()),
+    ],
+    [
+      'active-engagement',
+      (p) =>
+        env.DB.prepare('UPDATE engagements SET ends_on = NULL WHERE worker_id = ?').bind(
+          p.workerId,
+        ),
+    ],
+    [
+      'active-assignment',
+      (p) =>
+        env.DB.prepare('UPDATE assignments SET ends_on = NULL WHERE worker_id = ?').bind(
+          p.workerId,
+        ),
+    ],
+    [
+      'future-shift',
+      (p) =>
+        env.DB.prepare(
+          "INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, note, created_by, created_at) VALUES (?, ?, ?, '2099-01-05', '07:00', '15:00', '', ?, ?)",
+        ).bind(crypto.randomUUID(), p.workerId, HARBOUR, DEMO.admin, today),
+    ],
+    [
+      'open-work-order',
+      (p) =>
+        env.DB.prepare("UPDATE work_orders SET state = 'completed' WHERE id = ?").bind(p.orderId),
+    ],
+    [
+      'unapproved-week',
+      (p) =>
+        env.DB.prepare("UPDATE timesheets SET state = 'submitted' WHERE worker_id = ?").bind(
+          p.workerId,
+        ),
+    ],
+    [
+      'unapproved-week',
+      (p) =>
+        env.DB.prepare(
+          "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 3, 'start', '2026-03-10T07:00:00.000Z', '2026-03-10T07:00:00.000Z', NULL, ?)",
+        ).bind(crypto.randomUUID(), p.workerId, p.userId),
+    ],
+  ];
+
+  for (const [blocker, add] of cases)
+    it(`refuses with ${blocker}, and changes nothing`, async () => {
+      const person = await formerWorker();
+      await add(person).run();
+      const response = await erase(admin, { workerId: person.workerId, confirmName: NAME });
+      expect(response.status).toBe(409);
+      expect(await json(response)).toMatchObject({
+        reason: 'erasure-blocked',
+        blockers: [blocker],
+      });
+      expect(await env.FILES.get(person.photoKey)).not.toBeNull();
+      expect(await count('workers WHERE id = ? AND display_name = ?', person.workerId, NAME)).toBe(
+        1,
+      );
+    });
+
+  it('lists every reason at once', async () => {
+    const response = await erase(admin, { workerId: ROBIN, confirmName: 'Robin Worker' });
+    expect(response.status).toBe(409);
+    const body = await json<{ blockers: string[] }>(response);
+    expect(body.blockers).toEqual(
+      expect.arrayContaining(['active-member', 'active-engagement', 'active-assignment']),
+    );
+  });
+});

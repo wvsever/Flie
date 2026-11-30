@@ -189,6 +189,7 @@ export async function createWorker(
     displayName: body['displayName'].trim(),
     userId,
     active: true,
+    erased: false,
     version: 1,
   };
   const engagement: Engagement = {
@@ -232,7 +233,9 @@ export async function updateWorker(
     if (typeof body['active'] !== 'boolean') return invalid('active', 'type');
     patch.active = body['active'];
   }
-  if ((await deps.store.getWorker(id)) === null) return fail({ kind: 'not-found' });
+  const existing = await deps.store.getWorker(id);
+  if (existing === null) return fail({ kind: 'not-found' });
+  if (existing.erased) return fail({ kind: 'conflict', reason: 'erased' });
   const changed = await deps.store.updateWorker(
     allowed.value.userId,
     id,

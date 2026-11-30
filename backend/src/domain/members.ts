@@ -8,6 +8,8 @@ export interface Member {
   readonly role: Role;
   readonly status: MemberStatus;
   readonly version: number;
+  /** Set once erased under the privacy gate; such a member can never be changed again. */
+  readonly erased?: true;
 }
 
 export type MemberRuleViolation =

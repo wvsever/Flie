@@ -32,6 +32,7 @@ interface WorkerRow {
   display_name: string;
   user_id: string | null;
   active: number;
+  erased_at: string | null;
   version: number;
 }
 interface EngagementRow {
@@ -82,6 +83,7 @@ const toWorker = (r: WorkerRow): Worker => ({
   displayName: r.display_name,
   userId: r.user_id,
   active: r.active === 1,
+  erased: r.erased_at !== null,
   version: r.version,
 });
 const toEngagement = (r: EngagementRow): Engagement => ({

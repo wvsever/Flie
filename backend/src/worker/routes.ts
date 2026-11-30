@@ -76,7 +76,8 @@ export type RouteId =
   | 'retentionPolicy.get'
   | 'retentionPolicy.update'
   | 'timesheets.approvals'
-  | 'privacy.export';
+  | 'privacy.export'
+  | 'privacy.erase';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -140,6 +141,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/timesheets/entries', methods: { GET: 'timesheets.entries' } },
   { path: '/timesheets/approvals', methods: { GET: 'timesheets.approvals' } },
   { path: '/privacy/export', methods: { GET: 'privacy.export' } },
+  { path: '/privacy/erase', methods: { POST: 'privacy.erase' } },
   { path: '/timesheets/corrections', methods: { POST: 'timesheets.corrections' } },
   {
     path: '/worksites/:id/work-orders',
