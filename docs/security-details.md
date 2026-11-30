@@ -21,7 +21,7 @@ Protect employee identities, location/work patterns, timesheets, photos, access 
 **Required controls**
 
 - Authenticated server-side RBAC with assigned-site and own-record scoping for all data and files. Deny by default. Test unauthorised reads, writes and presigned URL issuance. One installation holds one company's data.
-- HTTPS, strict origin/CORS and CSP, CSRF protection where needed, secure cookie/session lifecycle, rate limits ([SEC-6b64c020-6c3e-416f-98d3-3c6bf732687c](#sec-6b64c020-6c3e-416f-98d3-3c6bf732687c)) and dependency/secret scanning. No sensitive payloads in logs, traces or client error messages.
+- HTTPS, strict origin/CORS and CSP, CSRF protection where needed, secure cookie/session lifecycle, rate limits and dependency/secret scanning. No sensitive payloads in logs, traces or client error messages.
 - Keep government keys/certificates only in restricted server-side secret storage, scoped per deployment; rotate and revoke. Never store real secrets in git, browser, fixtures or CI output.
 - Private object storage; validate file size and format, avoid active formats such as SVG/HTML for user photos, prevent path traversal, and use safe download headers. Use quarantine or additional scanning for arbitrary documents before supporting them.
 - Immutable business-event history with auditable corrections and access-controlled logs; no claim of tamper-proofness without a validated mechanism.
@@ -40,7 +40,9 @@ Human approval of authentication, threat model, access-control testing, backup r
 
 - the privacy export and the [personal data inventory](privacy-inventory.md);
 - retention of sessions, invitations and time records ([ADR 0012](adr/0012-record-retention.md));
-- erasure of one person by a neutral label, refused while obligations remain ([ADR 0013](adr/0013-erasure.md)).
+- erasure of one person by a neutral label, refused while obligations remain ([ADR 0013](adr/0013-erasure.md));
+- retention of plans, accepted work orders and audit events, each unset by default;
+- rate limits: sign-in steps per client address and changes per member, refused with 429 before anything changes ([ADR 0015](adr/0015-rate-limits.md)).
 
 Human review of the privacy documents is still needed.
 
@@ -55,9 +57,3 @@ Report through the private channel above. The maintainers identify the affected 
 **Reviewed changes only on main**
 
 A collaborator account can be compromised or misused to slip malicious code into `main`, and from there into every company's installation. Collaborators cannot push directly to `main`. Their changes arrive as pull requests that a code owner approves after the last push and that pass CI. Administrators bypass the rules and can push directly, so the Admin role is limited to the owner. Release tags are reserved for administrators, and deployment environments accept only `main`. The rules are committed under `.github/rulesets` and take effect only once the owner imports them; setup and verification are in [repository protection](repository-protection.md). Status: active on the public repository since 2026-11-29. Both rulesets show as Active, both deployment environments require the owner's review and accept only `main`, and secret scanning with push protection is on.
-
-## SEC-6b64c020-6c3e-416f-98d3-3c6bf732687c
-
-**Rate limits**
-
-Sign-in starts and callbacks (30 a minute), invitation previews (10) and the development sign-in (300) are limited per client address; any change a signed-in member sends is limited to 120 a minute per member. Reads are not limited. A refused request gets `429 Too Many Requests` with `Retry-After: 60`, changes nothing, and is logged with its rule name only, never the address or member. The app shows the refusal in the person's language and a phone resends its queued taps after the wait. Counting uses Cloudflare's rate-limiting binding, which is approximate and per location; a missing or failing binding lets requests through and is logged. Details and the comparison with a D1 counter are in [ADR 0015](adr/0015-rate-limits.md). Status: implemented and tested locally on 30 November 2026; free-plan availability and edge behaviour are checked in staging.

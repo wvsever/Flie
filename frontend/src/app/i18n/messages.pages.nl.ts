@@ -82,8 +82,6 @@ export const pagesNl: PageMessages = {
     'Deze browser laat Flie geen gegevens op het toestel bewaren. Je acties gaan verloren als je de app sluit voor ze verzonden zijn.',
   'time.signInAgain':
     'Je aanmelding is verlopen. Je acties blijven op dit toestel bewaard; meld je opnieuw aan om ze te verzenden.',
-  'time.throttled':
-    'Flie vroeg dit toestel om trager te verzenden. Je acties blijven op dit toestel bewaard en worden over een minuut opnieuw verzonden.',
   'timesheets.title': 'Uren nakijken',
   'timesheets.hintAdmin':
     'De interne werktijd van iedereen voor de week. Keur weken goed om ze in de export op te nemen.',

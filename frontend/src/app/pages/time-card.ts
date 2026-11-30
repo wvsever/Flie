@@ -527,8 +527,6 @@ export class TimeCard implements OnInit, OnDestroy {
       const outcome = await this.outbox.sync();
       if (outcome === 'signed-out')
         this.notice.set({ text: this.i18n.t('time.signInAgain'), error: true });
-      if (outcome === 'throttled')
-        this.notice.set({ text: this.i18n.t('time.throttled'), error: false });
     } finally {
       this.syncing.set(false);
     }

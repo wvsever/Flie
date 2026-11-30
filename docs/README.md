@@ -1,0 +1,50 @@
+# Documentation index
+
+[Back to the README](../README.md)
+
+Start here. Choose a topic for the task at hand. Each governance register opens on a compact ID index. Select an ID to read its matching entry on the details page. Most capabilities are still planned; each feature's details page states what is implemented. Application code uses strict TypeScript throughout.
+
+| Topic | Detail page |
+|---|---|
+| Feature index and acceptance scenarios | [docs/features.md](features.md) |
+| Daily worker and supervisor workflows | [docs/functional-specification.md](functional-specification.md) |
+| Crew entry, shared clocks, NFC/QR badges, equipment and site operations | [docs/crew-and-site-operations.md](crew-and-site-operations.md) |
+| Quotations, cost versus budget, invoices, payments and hosting options | [docs/commercial-and-hosting-options.md](commercial-and-hosting-options.md) |
+| Belgian government attendance adapters | [docs/belgium.md](belgium.md) |
+| Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
+| Photo capture and private uploads | [docs/photos.md](photos.md) |
+| What works today and what is next | [STATUS.md](../STATUS.md) |
+| Release scope and sequencing | [ROADMAP.md](../ROADMAP.md) |
+| Implementation tickets, dependencies and release gates | [docs/implementation-plan.md](implementation-plan.md) |
+| Architecture and runtime boundaries | [ARCHITECTURE.md](../ARCHITECTURE.md) |
+| Project decisions and their status | [docs/decisions.md](decisions.md) |
+| Open questions, owners and resolution criteria | [docs/open-questions.md](open-questions.md) |
+| Declined proposals and rationale | [docs/refusals.md](refusals.md) |
+| Delivery and operational risks | [docs/risks.md](risks.md) |
+| Test and release evidence | [docs/test-and-release-evidence.md](test-and-release-evidence.md) |
+| Initial platform decision | [docs/adr/0001-initial-platform.md](adr/0001-initial-platform.md) |
+| Single-company installation decision | [docs/adr/0002-single-company-installation.md](adr/0002-single-company-installation.md) |
+| Scaffold toolchain decision | [docs/adr/0003-scaffold-toolchain.md](adr/0003-scaffold-toolchain.md) |
+| Sign-in and sessions decision | [docs/adr/0004-provider-neutral-sign-in.md](adr/0004-provider-neutral-sign-in.md) |
+| Worksite access and effective dates decision | [docs/adr/0005-worksite-access-and-effective-dates.md](adr/0005-worksite-access-and-effective-dates.md) |
+| Internal time events decision | [docs/adr/0006-internal-time-events.md](adr/0006-internal-time-events.md) |
+| Offline outbox decision (proposed) | [docs/adr/0007-offline-outbox.md](adr/0007-offline-outbox.md) |
+| Timesheet approval and export decision | [docs/adr/0008-timesheet-approval.md](adr/0008-timesheet-approval.md) |
+| Work orders decision | [docs/adr/0009-work-orders.md](adr/0009-work-orders.md) |
+| Work-order photos decision | [docs/adr/0010-work-order-photos.md](adr/0010-work-order-photos.md) |
+| Shift planning decision | [docs/adr/0011-shift-planning.md](adr/0011-shift-planning.md) |
+| Record retention decision | [docs/adr/0012-record-retention.md](adr/0012-record-retention.md) |
+| Erasure decision | [docs/adr/0013-erasure.md](adr/0013-erasure.md) |
+| Personal data inventory and export | [docs/privacy-inventory.md](privacy-inventory.md) |
+| Release notes (0.1.0 draft) | [docs/release-notes.md](release-notes.md) |
+| Several sign-in providers decision | [docs/adr/0014-several-sign-in-providers.md](adr/0014-several-sign-in-providers.md) |
+| API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
+| Data model | [docs/data-model.md](data-model.md) |
+| Security and privacy | [SECURITY.md](../SECURITY.md) |
+| Company deployment with an AI agent | [docs/company-deployment.md](company-deployment.md) |
+| Local development and deployment engineering | [docs/deployment.md](deployment.md) |
+| Shared agent instructions | [AGENTS.md](../AGENTS.md) |
+| Claude Code entry point | [CLAUDE.md](../CLAUDE.md) |
+| Contribution workflow | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+| Branch rules and required reviews | [docs/repository-protection.md](repository-protection.md) |
+| Pull request checklist | [.github/pull_request_template.md](../.github/pull_request_template.md) |

@@ -68,6 +68,22 @@ describe('Outbox', () => {
     expect(outbox.confirmed().map((action) => action.id)).toEqual(['a1', 'a2']);
   });
 
+  it('keeps an action waiting, not refused, when the server says there were too many requests', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'stop' });
+    const run = outbox.sync();
+    await flushMicrotasks();
+    http
+      .expectOne('/api/v1/me/time-events')
+      .flush(
+        { status: 429, reason: 'rate-limited' },
+        { status: 429, statusText: 'Too Many Requests', headers: { 'retry-after': '60' } },
+      );
+    expect(await run).toBe('offline');
+    expect(outbox.pending().map((action) => action.id)).toEqual(['a1']);
+    expect(outbox.rejected()).toEqual([]);
+  });
+
   it('keeps everything and stops when the network fails, then resends the identical body', async () => {
     const outbox = setup();
     await outbox.add('/me/time-events', {
@@ -153,39 +169,6 @@ describe('Outbox', () => {
       .flush({ status: 401 }, { status: 401, statusText: 'Unauthorized' });
     expect(await run).toBe('signed-out');
     expect(outbox.pending().map((action) => action.id)).toEqual(['a1']);
-  });
-
-  it('keeps actions when the server asks to slow down, and sends them again after Retry-After', async () => {
-    const outbox = setup();
-    await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
-    await outbox.add('/me/time-events', { id: 'a2', type: 'stop' });
-    vi.useFakeTimers({ toFake: ['setTimeout'] });
-    try {
-      const run = outbox.sync();
-      await vi.advanceTimersByTimeAsync(0);
-      http
-        .expectOne('/api/v1/me/time-events')
-        .flush(
-          { status: 429, reason: 'rate-limited' },
-          { status: 429, statusText: 'Too Many Requests', headers: { 'retry-after': '30' } },
-        );
-      expect(await run).toBe('throttled');
-      // Nothing is rejected and nothing else is sent until the wait has passed.
-      expect(outbox.pending().map((action) => action.id)).toEqual(['a1', 'a2']);
-      expect(outbox.rejected()).toEqual([]);
-      await vi.advanceTimersByTimeAsync(29_000);
-      http.expectNone('/api/v1/me/time-events');
-
-      await vi.advanceTimersByTimeAsync(1_000);
-      http.expectOne('/api/v1/me/time-events').flush({}, { status: 201, statusText: 'Created' });
-      await vi.advanceTimersByTimeAsync(0);
-      http.expectOne('/api/v1/me/time-events').flush({}, { status: 201, statusText: 'Created' });
-      await vi.advanceTimersByTimeAsync(0);
-      expect(outbox.pending()).toEqual([]);
-      expect(outbox.lastOutcome()).toBe('synced');
-    } finally {
-      vi.useRealTimers();
-    }
   });
 
   it('survives a restart and hides another account’s actions', async () => {

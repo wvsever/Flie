@@ -29,35 +29,6 @@
       "bucket_name": "flie-files-local",
     },
   ],
-  // Rate limits, one binding per rule; the numbers repeat RATE_LIMITS in
-  // backend/src/application/rate-limits.ts (checked by a test). See ADR 0015.
-  "ratelimits": [
-    {
-      "name": "RATE_LIMIT_SIGN_IN_START",
-      "namespace_id": "1001",
-      "simple": { "limit": 30, "period": 60 },
-    },
-    {
-      "name": "RATE_LIMIT_SIGN_IN_CALLBACK",
-      "namespace_id": "1002",
-      "simple": { "limit": 30, "period": 60 },
-    },
-    {
-      "name": "RATE_LIMIT_INVITATION_PREVIEW",
-      "namespace_id": "1003",
-      "simple": { "limit": 10, "period": 60 },
-    },
-    {
-      "name": "RATE_LIMIT_DEV_SIGN_IN",
-      "namespace_id": "1004",
-      "simple": { "limit": 300, "period": 60 },
-    },
-    {
-      "name": "RATE_LIMIT_MUTATIONS",
-      "namespace_id": "1005",
-      "simple": { "limit": 120, "period": 60 },
-    },
-  ],
   // Local only: enables the demo sign-in, which also requires a loopback host.
   // Never set this in a deployment configuration.
   "vars": { "DEV_SIGN_IN": "enabled" },

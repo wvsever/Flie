@@ -11,8 +11,6 @@ export class ApiError extends Error {
     readonly field: string | null,
     /** Why an action cannot be done yet, when the server lists several reasons. */
     readonly blockers: readonly string[] = [],
-    /** For 429: how long the server asked to wait before trying again. */
-    readonly retryAfterSeconds: number | null = null,
   ) {
     super(`API error ${status}${reason === null ? '' : ` (${reason})`}`);
   }
@@ -94,14 +92,7 @@ function toApiError(error: unknown): ApiError {
     const blockers = Array.isArray(listed)
       ? listed.filter((item): item is string => typeof item === 'string')
       : [];
-    const retryAfter = Number.parseInt(error.headers.get('retry-after') ?? '', 10);
-    return new ApiError(
-      error.status,
-      reason,
-      field,
-      blockers,
-      Number.isFinite(retryAfter) && retryAfter >= 0 ? retryAfter : null,
-    );
+    return new ApiError(error.status, reason, field, blockers);
   }
   return new ApiError(0, null, null);
 }

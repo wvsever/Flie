@@ -60,6 +60,9 @@ export async function resetDatabase(): Promise<void> {
 /** Overrides may set a variable to undefined to simulate it being absent. */
 export type EnvOverrides = { [K in keyof Env]?: Env[K] | undefined };
 
+/** A rate-limit binding that never refuses, so suites that sign in and write quickly are not limited. */
+export const UNLIMITED: RateLimit = { limit: () => Promise.resolve({ success: true }) };
+
 export function workerEnv(overrides: EnvOverrides = {}): Env {
   const assets = {
     fetch: () => Promise.resolve(new Response('<flie-root></flie-root>')),
@@ -69,22 +72,10 @@ export function workerEnv(overrides: EnvOverrides = {}): Env {
     FILES: env.FILES,
     ASSETS: assets,
     DEV_SIGN_IN: 'enabled',
+    AUTH_RATE_LIMIT: UNLIMITED,
+    MUTATION_RATE_LIMIT: UNLIMITED,
     ...overrides,
   } as Env;
-}
-
-/**
- * The emulated rate-limiting bindings from wrangler.jsonc, with the real limits. Suites
- * leave them out unless they test limits, so a long suite is never refused (ADR 0015).
- */
-export function rateLimitBindings(): EnvOverrides {
-  return {
-    RATE_LIMIT_SIGN_IN_START: env.RATE_LIMIT_SIGN_IN_START,
-    RATE_LIMIT_SIGN_IN_CALLBACK: env.RATE_LIMIT_SIGN_IN_CALLBACK,
-    RATE_LIMIT_INVITATION_PREVIEW: env.RATE_LIMIT_INVITATION_PREVIEW,
-    RATE_LIMIT_DEV_SIGN_IN: env.RATE_LIMIT_DEV_SIGN_IN,
-    RATE_LIMIT_MUTATIONS: env.RATE_LIMIT_MUTATIONS,
-  };
 }
 
 export interface CallOptions {

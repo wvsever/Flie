@@ -483,27 +483,23 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Tests:** an outbox test taps Stop work while the start is being sent; it fails without the fix. Afterwards `npm run check` passed with 450 backend tests, 108 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests, and a second browser run passed all 100 tests.
 - **Likely link to run 47:** the same stranded tap can leave the shared test worker in the wrong state for the tests after it. That fits run 47's failures too, though it is not proven.
 
-**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting at the edge (local results below). Log redaction review. Backup restore.
+**CI for the outbox fix** — Run 52 at `ea3cc77` (https://github.com/wvsever/Flie/actions/runs/46386894945), which includes `e2899fd`: **success**. Runs 50 and 51 were cancelled by newer pushes.
 
-**Results: rate limits (REL1), 30 November 2026** — [ADR 0015](adr/0015-rate-limits.md), local only. `npm run check` passed (exit 0) on Linux, Node 22.23.5, with:
+**Results: rate limits (REL1), 30 November 2026** — [ADR 0015](adr/0015-rate-limits.md). Local workerd, synthetic data; no Cloudflare account, so the binding itself was not exercised.
 
-- backend: 475 tests in 36 files;
-- frontend: 111 tests in 23 files;
-- workload: 2;
-- smoke checks: 14/14;
-- backup rehearsal: 17/17;
-- bootstrap checks: 10/10;
-- Playwright: 100.
+- **Backend tests** (`rate-limit.test.ts`, 8 tests):
+  - **Memory counter:** 3 of a limit of 3 allowed and the 4th refused. It was still refused 1 ms before the window ended and allowed when the new one began. Keys and kinds counted separately. 1,000 keys with room for 100 left at most 100 in memory.
+  - **Which requests count:** sign-in start, callback, invitation preview and the development sign-in by address, with `unknown` when the address is missing. Changes count by member; reads and changes without a session do not.
+  - **Template:** the limits in `infrastructure/wrangler.example.jsonc` match the code in both environments.
+  - **Sign-in:** the 4th sign-in from one address in a window got 429 with `Retry-After: 60` and reason `rate-limited`, and no session cookie. Another address still signed in.
+  - **Changes:** a start and two replays used up a member's limit of 3. The stop that followed got 429 and was not recorded. A read and another member's change were not refused. After the window, the same stop was recorded.
+- **Capacity workload:** the burst (100 workers starting in one minute) and the outage backlog (500 changes with replays) ran against the production limits in one memory counter, with no refusals. Rows read and written were unchanged.
+- **Deployment template:** rendered for staging with synthetic values. `wrangler deploy --dry-run` listed `AUTH_RATE_LIMIT (600 requests/60s)` and `MUTATION_RATE_LIMIT (300 requests/60s)`.
+- **Phones:** an outbox test and a photo-queue test show a 429 leaving the action or photo waiting on the phone, not refused. The message exists in English, Dutch and French.
+- **Full check:** `npm run check` passed with 458 backend tests, 110 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests. The initial bundle is 298.35 kB.
+- **Not proven:** Cloudflare's binding in a real account, including its terms on each plan, counting per location, and behaviour under real traffic.
 
-| Check | Actual result |
-|---|---|
-| Limit edge, per member | With the emulated Cloudflare binding and the real limits, one new time event and 119 replays pass. The 121st mutation gets `429`, `Retry-After: 60` and `reason: rate-limited`. `time_events` still holds one row. Reads stay allowed, and another member's change passes. |
-| Limit edge, per client | Invitation previews: 10 pass and the 11th is refused, while a second address passes. Sign-in starts and callbacks are counted separately (30 each). Development sign-in: 300 pass, and the 301st is refused with no cookie and no new session. The body never echoes the address. |
-| Reset after the window | Tested on the in-memory fixed-window limiter with a fake clock: refused 1 ms before the next window and allowed again at it. The emulated binding is not waited out for a minute. |
-| Outage backlog | The 100-worker capacity run uses the real limits, with each phone signing in from its own address. It sends 100 starts and 500 backlog sends, including replays, with 0 refusals in every scenario. Rows read and written are unchanged, because the limiter adds no D1 work. |
-| Phone behaviour | An outbox test answers `429` with `Retry-After: 30`. Both taps stay pending, none is rejected, nothing is sent for 29 s, and both are sent at 30 s. An API test maps a 429 to the localised rate-limit message. |
-| Configuration | A test checks that `wrangler.jsonc` and both environments of the deployment template declare the five bindings with the limits in `RATE_LIMITS`. A missing or failing binding lets requests through and reports the fault. |
-| Not shown | Whether the binding is available on the Workers Free plan, its edge latency, and counting across Cloudflare locations. These need an authorised staging account. |
+**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
 

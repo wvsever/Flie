@@ -322,16 +322,14 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Owning detail** — [Architecture](../ARCHITECTURE.md#where-code-runs)
 
-## D-54e06a5b-b829-4367-873b-a8af26a11876
+## D-6d167fc0-ac93-458d-a59f-2bd8b13147d6
 
-**Rate limits with Cloudflare's binding behind a port**
+**Rate limits per client for sign-in and per member for changes**
 
-**Status** — Proposed, implemented locally on 30 November 2026; needs the owner's acceptance and a staging check of free-plan availability
+**Status** — Accepted for REL1, 30 November 2026
 
-**Decision and reason** — Limit sign-in starts, sign-in callbacks, invitation previews and the development sign-in per client address, and mutations per member, with Cloudflare's rate-limiting binding behind a `RateLimiter` port. The binding writes no D1 rows and stores no address in the company's database. A D1 counter would be exact and global but would add a write to every counted request and keep addresses as keys. Limits are generous, refusals answer 429 with `Retry-After`, and a phone keeps and resends throttled taps.
+**Decision and reason** — Limit sign-in steps to 600 a minute per client address and changes to 300 a minute per signed-in member, with Cloudflare's rate-limiting binding behind a port and a counter in memory where the binding is absent. The limits stop runaway volume from filling D1 and the free allowances without ever refusing a crew signing in from one network or a phone's offline backlog. A refused request gets 429 and changes nothing, and phones keep refused work to send later.
 
-**Alternatives considered** — A counter in D1 (exact, but costs rows and stores keys); a Durable Object counter (exact and global, but another paid-plan-dependent component); no limits (leaves the daily allowance and sign-in open to scripts).
-
-**Affected tickets** — REL1. REL2 brings its own adapter for the port.
+**Alternatives considered** — A counter in D1, which is exact but spends one written row on every counted request, the same allowance the limits protect; limiting reads, which costs a call on every page without stopping anything that matters; no limits.
 
 **Owning detail** — [ADR 0015](adr/0015-rate-limits.md)
