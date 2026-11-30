@@ -48,7 +48,7 @@ Daily and weekly totals derived from events; draft/submitted/approved/reopened; 
 
 **Acceptance scenario** — Reopen an approved sheet, correct and reapprove it; retain the earlier revision.
 
-**Status** — Partly implemented in T3 ([ADR 0008](adr/0008-timesheet-approval.md)). Weekly totals come from events. Worker hand-in, approval bound to a revision, and reopening with a reason recorded in the audit trail all work. Corrections are done: a reviewer adds a missing event or voids a mistaken one, with a reason, and the browser test reapproves after a correction. Every approval is kept as its own record: after a reopen, the history shows each approval with who approved it, who reopened it and why, and any earlier approval can still be downloaded as CSV.
+**Status** — Partly implemented in T3 ([ADR 0008](adr/0008-timesheet-approval.md)). Weekly totals come from events. Worker hand-in, approval bound to a revision, and reopening with a reason recorded in the audit trail all work. Corrections are done: a reviewer adds a missing event or voids a mistaken one, with a reason, and the browser test reapproves after a correction. Since T4 a reviewer also changes a recorded entry's time, or a start's site, in one correction with **Change time**, so a stop tapped hours late or a start without a site from an earlier day no longer blocks the week ([ADR 0008](adr/0008-timesheet-approval.md#amendment-changing-an-entry-in-one-correction-t4-30-november-2026)); voided entries stay listed. Every approval is kept as its own record: after a reopen, the history shows each approval with who approved it, who reopened it and why, and any earlier approval can still be downloaded as CSV.
 
 ## FEAT-cc8d4e06-8876-45cd-903c-eca420fa949e
 
@@ -400,7 +400,7 @@ Support company-operated installations, export and migration. For the portable h
 
 **Official CIaO link per worksite**
 
-**Status** — Planned.
+**Status** — Implemented locally (BE2, first slice, 30 November 2026). An administrator stores the link in the **Official attendance** card on the site page. A link that is not HTTPS on `checkinout.socialsecurity.be`, or that carries credentials or a port, is refused with the reason in words. Today shows **Register official attendance** for a planned site with a link, before work starts and while working. It opens the government service in a new tab and records nothing. The link travels with the address, so other workers and unassigned sites never receive it. Offline, the card says registering needs a connection. API, Angular and browser tests cover it, including accessibility checks; results are in [EV-14c0067c-539c-4d20-a93d-d4c3b4ee61ce](test-and-release-evidence-details.md#ev-14c0067c-539c-4d20-a93d-d4c3b4ee61ce). Not checked: a real link from a declaration of works, whose format is not published.
 
 An administrator stores the official Check In and Out at Work link of a worksite. Accept only an HTTPS address on the government service's host. Today shows **Register official attendance** next to **Start work** when the selected site has a link. The action opens the government service in the browser. Flie sends nothing, stores no result and never shows an official registration as done. The action needs a connection and says so when offline. See [D-bc8847cb-6945-48fe-90cf-5231e77fe3f3](decisions-details.md#d-bc8847cb-6945-48fe-90cf-5231e77fe3f3).
 
@@ -532,7 +532,7 @@ Extend existing quotations/costs/progress invoices/Peppol with signed additional
 
 **Public demo installation**
 
-**Status** — Implemented and tested locally on 30 November 2026; see [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b).
+**Status** — Implemented, tested locally and deployed once to a free Cloudflare account on 30 November 2026; see [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b).
 
 An operator deploys a separate installation with `DEMO_MODE=public-demo`, synthetic data and no identity provider. Anyone who opens it chooses **Try Flie** as the demo administrator, supervisor or worker and uses the app with that role's normal permissions. A banner on every screen says the data is invented, shared and reset every night. Photo uploads and invitations are off, and a demo needs no R2 bucket, so it runs on free-plan products only and the account needs no payment method. Since the [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-the-demo-company-snapshot-30-november-2026), the data is the realistic Belgian demo company with six weeks of history, moved to the current week every night. See [ADR 0016](adr/0016-public-demo-mode.md) and [D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3](decisions-details.md#d-5194dbd6-40ba-46de-9c65-3f7f357e9aa3).
 

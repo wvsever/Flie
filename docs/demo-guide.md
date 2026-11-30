@@ -38,7 +38,7 @@ Sign in as **Tom Wouters**, who supervises Rijwoning Brugge, Appartementen Meche
 
 1. **Today** shows the overview: weeks to approve and work orders to accept, and on a local demo during working hours, who is working now and the start without a site.
 2. **Hours / Uren / Heures**, previous week: compare the handed-in weeks and **Approve week / Week goedkeuren / Approuver la semaine**. One worker in Gent has not handed in yet. The two roofers have no phone: their hours were entered from a paper week sheet, each with a reason.
-3. Two weeks back, Dries Aerts's approved week was reopened because a lunch break was missing, corrected with a reason, and handed in again. Open **Correct / Corrigeren / Corriger** to see its **approval history**, then approve it again. Recorded entries are never edited.
+3. Two weeks back, Dries Aerts's approved week was reopened because a lunch break was missing and the Friday stop was tapped hours late, corrected with reasons, and handed in again. The late stop was moved with **Change time** in one correction; it stays listed as no longer counting, under the stop that replaced it. Open **Correct / Corrigeren / Corriger** to see the week's **approval history**, then approve it again. Recorded entries are never edited.
 4. **Correct / Corrigeren / Corriger** a week: add a missing entry for one of the roofers, with a reason.
 5. **Sites / Werven / Chantiers**, Rijwoning Brugge: the gutter work order is complete (with a photo on a local demo). **Accept / Aanvaarden / Accepter** it, or **Send back / Terugsturen / Renvoyer** it with a reason. At Mechelen, one order was already sent back.
 

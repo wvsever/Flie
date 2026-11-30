@@ -9,7 +9,7 @@ Flie is a free, open-source workforce app for one small field-service or constru
 ### What an installation can do
 
 - **Workers** sign in on their phone, see today's site and their plan for the next two weeks, find another site by typing part of its name, and start, break, resume and stop work with one tap. This works offline too: taps wait on the phone and are sent exactly once when the connection returns. They start and complete their work orders and add photos to them, also offline.
-- **Supervisors** see who is working at their sites, starts without a site, weeks to approve and work to accept. They review and correct their crew's hours with a reason, and accept or return work orders.
+- **Supervisors** see who is working at their sites, starts without a site, weeks to approve and work to accept. They review and correct their crew's hours with a reason, including moving a stop tapped late or giving a start its site in one correction, and accept or return work orders.
 - **Administrators** manage members, workers (with or without a login), employers, projects, sites and assignments. They plan and publish shifts and approve weeks, and they download a payroll CSV from approved weeks. They set photo retention and a storage budget, and choose how long time records, past plans, accepted work orders and audit history are kept. They can export everything held about one person, and erase a former worker once nothing depends on them.
 - **Everyone** can use English, Dutch or French, on a phone or a desktop browser.
 
@@ -27,6 +27,7 @@ The status of each feature comes from its **Status** line in the [feature detail
 | [Planning](feature-details.md#feat-3f1d232f-5b93-412a-9be4-78b3f4f3bf52) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Overnight shifts, recurring patterns, notifications |
 | [Photos](feature-details.md#feat-c8d62f85-f522-4a7f-9bee-233af0d11cc4) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Thumbnails, the optional original, a check on physical phones |
 | [Work orders](feature-details.md#feat-ba2caee6-682a-4eb8-bdcf-44d002fc1080) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Customer signatures and materials |
+| [Official CIaO link per worksite](feature-details.md#feat-8891c659-00b6-4f0c-bb8a-22f974575b93) | Done | [EV-14c0067c-539c-4d20-a93d-d4c3b4ee61ce](test-and-release-evidence-details.md#ev-14c0067c-539c-4d20-a93d-d4c3b4ee61ce) | The government adapters: Flie still registers nothing itself |
 | [Export](feature-details.md#feat-fc47d50a-4bbc-4a39-9753-2585efcdd424) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Formats other than CSV |
 | [Accessibility](feature-details.md#feat-556c3a63-d7b7-4cb6-acec-ba7a24880a98) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | A screen-reader test and native-speaker review of Dutch and French; keyboard checks cover five main flows, not every screen |
 | [Privacy](feature-details.md#feat-c699fe16-c239-4698-a42b-1ff2d38a6305) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Retention for worker, engagement, assignment and site records; self-service download |
@@ -37,7 +38,7 @@ The status of each feature comes from its **Status** line in the [feature detail
 | [AI-assisted company deployment](feature-details.md#feat-ee0660c1-6f8a-4622-a834-05f8a7276dad) | Partly done | [EV-2fba9480-d07a-42c3-a559-c39434a5c246](test-and-release-evidence-details.md#ev-2fba9480-d07a-42c3-a559-c39434a5c246) | Any run against a real account |
 | [Public demo installation](feature-details.md#feat-238190e2-bd20-405a-9620-92b9d6d8e970) | Done | [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b) | A verified deployment |
 
-Planned features, such as statutory registration, holidays, vehicles, materials, quotations and invoicing, are not in this release; see the [feature index](features.md). Belgian government integrations are not implemented, and nothing in Flie registers attendance with an authority.
+Planned features, such as statutory registration, holidays, vehicles, materials, quotations and invoicing, are not in this release; see the [feature index](features.md). Belgian government adapters are not implemented, and nothing in Flie registers attendance with an authority; the official link per site only opens the government service, where the worker registers personally.
 
 ### Measured locally
 
@@ -72,4 +73,4 @@ The company that installs Flie closes these itself, with its own accounts and pe
 
 ### Upgrading
 
-This is the first release, so there is nothing to upgrade from. Migrations `0001` to `0016` apply in order to an empty D1 database (`wrangler d1 migrations apply`). Later releases follow the expand, migrate and contract rules in [migrations and rollback](deployment.md#migrations-and-rollback).
+This is the first release, so there is nothing to upgrade from. Migrations `0001` to `0020` apply in order to an empty D1 database (`wrangler d1 migrations apply`). Later releases follow the expand, migrate and contract rules in [migrations and rollback](deployment.md#migrations-and-rollback).

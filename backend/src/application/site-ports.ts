@@ -28,6 +28,7 @@ export type WorksitePatch = {
   readonly projectId?: string | null;
   readonly latitude?: number | null;
   readonly longitude?: number | null;
+  readonly officialAttendanceUrl?: string | null;
   readonly state?: RecordState;
 };
 

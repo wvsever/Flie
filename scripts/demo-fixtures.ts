@@ -221,6 +221,7 @@ export interface DemoText {
   readonly noPhone: string;
   readonly reopenReason: string;
   readonly addBreak: string;
+  readonly lateStop: string;
   readonly absence: string;
   readonly concreteNote: string;
   readonly helpNote: string;
@@ -310,6 +311,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
     reopenReason: 'Middagpauze op vrijdag ontbreekt.',
     addBreak: 'Middagpauze vergeten te registreren; bevestigd door de werknemer.',
+    lateStop:
+      'Stop pas ’s avonds getikt; de werf sloot om de gewone tijd, bevestigd door de werknemer.',
     absence: 'Doktersbezoek',
     concreteNote: 'Betonlevering om 10 uur.',
     helpNote: 'Later starten: levering isolatieplaten om 9 uur.',
@@ -397,6 +400,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',
     reopenReason: 'La pause de midi du vendredi manque.',
     addBreak: 'Pause de midi oubliée ; confirmée par l’ouvrier.',
+    lateStop:
+      'Fin pointée seulement le soir ; le chantier a fermé à l’heure habituelle, confirmé par l’ouvrier.',
     absence: 'Rendez-vous médical',
     concreteNote: 'Livraison de béton à 10 h.',
     helpNote: 'Début plus tard : livraison des panneaux isolants à 9 h.',

@@ -33,7 +33,25 @@ export const pagesFr: PageMessages = {
   'settings.timezoneHint': 'Utilisé pour afficher les heures et les dates de vos chantiers.',
   'settings.saved': 'Paramètres enregistrés.',
   'time.title': 'Temps de travail',
+  'officialLink.title': 'Présence officielle (Check in and out at work)',
+  'officialLink.hint':
+    'Collez le lien ou la cible du QR du chantier, issu de la déclaration de travaux. Les travailleurs planifiés ici voient alors Enregistrer la présence officielle sur Aujourd’hui, qui ouvre le service public. Flie n’y envoie rien.',
+  'officialLink.label': 'Lien officiel',
+  'officialLink.save': 'Enregistrer le lien',
+  'officialLink.clear': 'Supprimer le lien',
+  'officialLink.saved': 'Lien officiel enregistré.',
+  'officialLink.cleared': 'Lien officiel supprimé.',
+  'officialLink.needsHttps':
+    'Le lien doit être une adresse https:// complète, sans nom d’utilisateur ni port.',
+  'officialLink.wrongHost':
+    'Le lien doit pointer vers checkinout.socialsecurity.be, le service public.',
+  'officialLink.tooLong': 'Le lien est trop long (500 caractères au maximum).',
   'time.start': 'Commencer le travail',
+  'time.officialRegister': 'Enregistrer la présence officielle',
+  'time.officialNote':
+    'Ouvre Check in and out at work, le service public où vous vous enregistrez vous-même. Flie n’y envoie rien et ne vous enregistre pas.',
+  'time.officialOffline':
+    'Enregistrer la présence officielle demande une connexion. Vos heures ici restent sur ce téléphone, mais ne sont pas un enregistrement officiel.',
   'time.break': 'Prendre une pause',
   'time.resume': 'Reprendre le travail',
   'time.stop': 'Terminer le travail',
@@ -116,6 +134,11 @@ export const pagesFr: PageMessages = {
   'corrections.entries': 'Enregistrements de la semaine',
   'corrections.added': 'ajouté par un vérificateur',
   'corrections.void': 'Annuler',
+  'corrections.voided': 'ne compte plus',
+  'corrections.voidedList': 'Entrées annulées',
+  'corrections.change': 'Modifier l’heure',
+  'corrections.changeButton': 'Enregistrer la modification',
+  'corrections.cancel': 'Annuler',
   'corrections.voidReason':
     'Pourquoi « {entry} » ne doit-il plus compter ? (au moins 3 caractères)',
   'corrections.addTitle': 'Ajouter un enregistrement manquant',

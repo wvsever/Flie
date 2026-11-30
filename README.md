@@ -33,7 +33,7 @@ Flie is a free, open-source app for small construction and field-service compani
 
 ## Official attendance registration
 
-Flie records internal hours. It does not yet make any official attendance registration, such as the Belgian Checkinatwork or Check In and Out at Work, and using Flie alone does not fulfil that duty. A link to the official service per worksite and the government adapters are planned. See [Belgian statutory attendance](docs/belgium.md).
+Flie records internal hours. It does not yet make any official attendance registration, such as the Belgian Checkinatwork or Check In and Out at Work, and using Flie alone does not fulfil that duty. An administrator can store a site's official Check In and Out at Work link, and Today then offers **Register official attendance**, which opens the government service where the worker registers personally; Flie sends nothing there. The government adapters are planned. See [Belgian statutory attendance](docs/belgium.md).
 
 ## Get started
 

@@ -46,6 +46,12 @@ interface Overlay {
   selector: 'flie-time-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    .official {
+      margin-top: 0.75rem;
+    }
+    .official p {
+      margin: 0.25rem 0 0;
+    }
     .site-search {
       margin: 0.75rem 0 0;
     }
@@ -92,6 +98,21 @@ interface Overlay {
         <button type="button" class="btn btn-primary btn-block btn-huge" (click)="act('start')">
           {{ i18n.t('time.start') }}
         </button>
+        @if (officialLink(); as link) {
+          <div class="official">
+            <a
+              class="btn btn-secondary btn-block"
+              [href]="link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ i18n.t('time.officialRegister') }}
+            </a>
+            <p class="small muted">
+              {{ online() ? i18n.t('time.officialNote') : i18n.t('time.officialOffline') }}
+            </p>
+          </div>
+        }
       } @else {
         @if (overlay().openStart; as session) {
           <p class="time-site">
@@ -122,6 +143,21 @@ interface Overlay {
             {{ i18n.t('time.stop') }}
           </button>
         </div>
+        @if (officialLink(); as link) {
+          <div class="official">
+            <a
+              class="btn btn-secondary btn-block"
+              [href]="link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ i18n.t('time.officialRegister') }}
+            </a>
+            <p class="small muted">
+              {{ online() ? i18n.t('time.officialNote') : i18n.t('time.officialOffline') }}
+            </p>
+          </div>
+        }
       }
 
       @if (chooser(); as purpose) {
@@ -329,7 +365,11 @@ export class TimeCard implements OnInit, OnDestroy {
   private refreshes = 0;
   private timer: ReturnType<typeof setInterval> | undefined;
   private readonly onOnline = (): void => {
+    this.online.set(true);
     void this.syncNow();
+  };
+  private readonly onOffline = (): void => {
+    this.online.set(false);
   };
 
   /** Refused time actions; a refused work-order action is shown on its order instead. */
@@ -430,6 +470,20 @@ export class TimeCard implements OnInit, OnDestroy {
     const planned = this.plannedSites();
     return planned.length === 1 ? (planned[0] ?? null) : null;
   });
+  /** Whether the browser reports a connection; the official service cannot open without one. */
+  protected readonly online = signal(navigator.onLine);
+  /**
+   * The official Check In and Out at Work link of the site the worker is at or about to start
+   * at, when it is one of their planned sites today: links come with the address (ADR 0005).
+   * Opening it registers nothing by itself; the worker registers in the government service.
+   */
+  protected readonly officialLink = computed<string | null>(() => {
+    const siteId =
+      this.state() === 'off' ? (this.chosenSite()?.id ?? null) : (this.open()?.worksiteId ?? null);
+    if (siteId === null) return null;
+    const site = this.day()?.assignments.find((a) => a.worksite.id === siteId)?.worksite;
+    return site?.officialAttendanceUrl ?? null;
+  });
   /** Includes the running part of an open session, refreshed every 30 seconds. */
   protected readonly workedToday = computed(() => {
     const time = this.time();
@@ -444,11 +498,13 @@ export class TimeCard implements OnInit, OnDestroy {
       this.now.set(Date.now());
     }, 30_000);
     window.addEventListener('online', this.onOnline);
+    window.addEventListener('offline', this.onOffline);
   }
 
   ngOnDestroy(): void {
     clearInterval(this.timer);
     window.removeEventListener('online', this.onOnline);
+    window.removeEventListener('offline', this.onOffline);
   }
 
   private async startUp(): Promise<void> {

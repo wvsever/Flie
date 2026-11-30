@@ -21,12 +21,13 @@ import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { EndDate } from '../shared/end-date';
 import { SiteQr } from '../shared/site-qr';
+import { OfficialLink } from './official-link';
 import { SiteWorkOrders } from './work-orders';
 import { localToday } from '../shared/today';
 
 @Component({
   selector: 'flie-site-detail',
-  imports: [RouterLink, EndDate, SiteQr, SiteWorkOrders],
+  imports: [RouterLink, EndDate, OfficialLink, SiteQr, SiteWorkOrders],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -141,6 +142,7 @@ import { localToday } from '../shared/today';
         }
 
         @if (admin() && site.state === 'active') {
+          <flie-official-link [site]="site" (saved)="replaceSite($event)" />
           <flie-site-qr [siteId]="site.id" [siteLabel]="site.label" />
         }
       }
@@ -187,6 +189,10 @@ export class SiteDetail implements OnInit {
     this.site.set(site);
     this.assignments.set(crew.assignments);
     this.workers.set(workers.workers);
+  }
+
+  protected replaceSite(site: Worksite): void {
+    this.site.set(site);
   }
 
   protected isEnded(assignment: Assignment): boolean {

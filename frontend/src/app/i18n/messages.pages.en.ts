@@ -34,7 +34,25 @@ export const pagesEn = {
   'settings.timezoneHint': 'Used to show times and dates for your sites.',
   'settings.saved': 'Settings saved.',
   'time.title': 'Working time',
+  'officialLink.title': 'Official attendance (Check In and Out at Work)',
+  'officialLink.hint':
+    'Paste the site’s link or QR target from the declaration of works. Workers planned here then see Register official attendance on Today, which opens the government service. Flie sends nothing there.',
+  'officialLink.label': 'Official link',
+  'officialLink.save': 'Save link',
+  'officialLink.clear': 'Remove link',
+  'officialLink.saved': 'Official link saved.',
+  'officialLink.cleared': 'Official link removed.',
+  'officialLink.needsHttps':
+    'The link must be a complete https:// address, without a user name or port.',
+  'officialLink.wrongHost':
+    'The link must point to checkinout.socialsecurity.be, the government service.',
+  'officialLink.tooLong': 'The link is too long (at most 500 characters).',
   'time.start': 'Start work',
+  'time.officialRegister': 'Register official attendance',
+  'time.officialNote':
+    'Opens Check In and Out at Work, the government service where you register yourself. Flie sends nothing there and does not register you.',
+  'time.officialOffline':
+    'Registering official attendance needs a connection. Your hours here are kept on this phone, but they are not an official registration.',
   'time.break': 'Take a break',
   'time.resume': 'Resume work',
   'time.stop': 'Stop work',
@@ -112,6 +130,11 @@ export const pagesEn = {
   'corrections.entries': 'Entries this week',
   'corrections.added': 'added by a reviewer',
   'corrections.void': 'Void',
+  'corrections.voided': 'no longer counts',
+  'corrections.voidedList': 'Voided entries',
+  'corrections.change': 'Change time',
+  'corrections.changeButton': 'Save change',
+  'corrections.cancel': 'Cancel',
   'corrections.voidReason': 'Why should "{entry}" no longer count? (at least 3 characters)',
   'corrections.addTitle': 'Add a missing entry',
   'corrections.type': 'Entry',

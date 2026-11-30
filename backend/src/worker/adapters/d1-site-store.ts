@@ -57,6 +57,7 @@ interface WorksiteRow {
   timezone: string;
   latitude: number | null;
   longitude: number | null;
+  official_attendance_url: string | null;
   state: RecordState;
   version: number;
 }
@@ -108,6 +109,7 @@ const toWorksite = (r: WorksiteRow): Worksite => ({
   timezone: r.timezone,
   latitude: r.latitude,
   longitude: r.longitude,
+  officialAttendanceUrl: r.official_attendance_url,
   state: r.state,
   version: r.version,
 });
@@ -136,6 +138,7 @@ const COLUMNS: Readonly<Record<Table, Readonly<Record<string, string>>>> = {
     projectId: 'project_id',
     latitude: 'latitude',
     longitude: 'longitude',
+    officialAttendanceUrl: 'official_attendance_url',
     state: 'state',
   },
   assignments: { endsOn: 'ends_on' },
@@ -410,6 +413,7 @@ export class D1SiteStore implements SiteStore {
         timezone: w.timezone,
         latitude: w.latitude,
         longitude: w.longitude,
+        official_attendance_url: w.officialAttendanceUrl,
         state: w.state,
       },
       now,
