@@ -29,6 +29,9 @@ import { dashboard } from '../application/dashboard';
 import * as photos from '../application/photos';
 import * as planning from '../application/planning';
 import { exportPersonalData } from '../application/privacy';
+import * as retention from '../application/retention';
+import type { RetentionDeps } from '../application/retention';
+import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
 import type { PlanningDeps } from '../application/planning';
 import { D1PlanningStore } from './adapters/d1-planning-store';
@@ -64,7 +67,7 @@ interface Context {
   readonly requestId: string;
   readonly params: Readonly<Record<string, string>>;
   readonly deps: IdentityDeps;
-  readonly sites: TimesheetDeps & WorkOrderDeps & PhotoDeps & PlanningDeps;
+  readonly sites: TimesheetDeps & WorkOrderDeps & PhotoDeps & PlanningDeps & RetentionDeps;
   readonly actor: Actor | null;
   readonly oidc: OidcProvider | null;
 }
@@ -336,6 +339,13 @@ const SITE_HANDLERS = {
     (policy) => policy,
   ),
   'photoPolicy.update': siteMutation((c, b) => photos.updatePhotoPolicy(c.sites, c.actor, b)),
+  'retentionPolicy.get': siteRead(
+    (c) => retention.getRetentionPolicy(c.sites, c.actor),
+    (policy) => policy,
+  ),
+  'retentionPolicy.update': siteMutation((c, b) =>
+    retention.updateRetentionPolicy(c.sites, c.actor, b),
+  ),
   'workOrder.photos.list': siteRead(
     (c) => photos.listPhotos(c.sites, c.actor, id(c)),
     (list) => ({ photos: list }),
@@ -674,6 +684,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     workOrders: new D1WorkOrderStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     planning: new D1PlanningStore(env.DB),
+    retention: new D1RetentionStore(env.DB),
     objects: new R2ObjectStore(env.FILES),
     sha256Hex: sha256OfBytes,
     companyTimeZone: async () => (await deps.store.getCompany())?.timezone ?? 'Europe/Brussels',
@@ -742,8 +753,21 @@ export default {
       random: webRandom,
       hash: sha256Hex,
     };
-    const result = await photos.photoMaintenance(siteDeps(env, deps), deps.clock.now());
+    const now = deps.clock.now();
+    const result = await photos.photoMaintenance(siteDeps(env, deps), now);
     // Counts only: never photo ids, keys or personal data.
     console.log(JSON.stringify({ level: 'info', message: 'photo maintenance', ...result }));
+    const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
+    console.log(
+      JSON.stringify({
+        level: 'info',
+        message: 'retention maintenance',
+        sessions: kept.sessions,
+        invitations: kept.invitations,
+        timeEvents: kept.time?.events ?? null,
+        timesheets: kept.time?.timesheets ?? null,
+        blockedWorkers: kept.time?.blockedWorkers ?? null,
+      }),
+    );
   },
 } satisfies ExportedHandler<Env>;

@@ -1,4 +1,5 @@
 import { PhotoSettings } from './photo-settings';
+import { RetentionSettings } from './retention-settings';
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import type { Company } from '../api/models';
@@ -8,7 +9,7 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
 
 @Component({
   selector: 'flie-settings',
-  imports: [PhotoSettings],
+  imports: [PhotoSettings, RetentionSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -67,6 +68,7 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
         </button>
       </form>
       <flie-photo-settings />
+      <flie-retention-settings />
     </div>
   `,
 })

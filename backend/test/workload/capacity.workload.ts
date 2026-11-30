@@ -2,17 +2,21 @@
  * REL1 capacity gate, local: a 100-worker crew with 13 weeks of history.
  * Measures a shift-start burst, an outage backlog with replays, the
  * dashboard and weekly review for the whole crew, and a year of weekly
- * exports, against the 5,000-row guard and the free daily allowances.
+ * exports, and the nightly retention sweep with a one-year period, against
+ * the 5,000-row guard and the free daily allowances.
  * Edge CPU and latency are not measured here.
  */
 import { env } from 'cloudflare:workers';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { addDays } from '../../src/domain/timesheets';
-import { call, DEMO, resetDatabase, signIn } from '../support/api';
+import worker from '../../src/worker/index';
+import { call, DEMO, resetDatabase, signIn, workerEnv } from '../support/api';
 import { meteredD1, newMeter, type Meter } from './metered-d1';
 
 const CREW = 100;
 const HISTORY_WEEKS = 13;
+/** Five older approved weeks, more than a year back, for the retention sweep to delete. */
+const EXPIRED_WEEKS = [60, 59, 58, 57, 56];
 const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const EMPLOYER = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
 const MONDAY = '2026-11-30';
@@ -95,7 +99,11 @@ async function seed(): Promise<{ userId: string; workerId: string; cookie: strin
   for (const member of crew) {
     const rows: D1PreparedStatement[] = [];
     let sequence = 0;
-    for (let week = HISTORY_WEEKS; week >= 1; week -= 1) {
+    const weeks = [
+      ...EXPIRED_WEEKS,
+      ...Array.from({ length: HISTORY_WEEKS }, (_, i) => HISTORY_WEEKS - i),
+    ];
+    for (const week of weeks) {
       const monday = addDays(MONDAY, -7 * week);
       for (let weekday = 0; weekday < 5; weekday += 1) {
         const day = addDays(monday, weekday);
@@ -122,7 +130,7 @@ async function seed(): Promise<{ userId: string; workerId: string; cookie: strin
         }
       }
     }
-    for (let week = 52; week >= 1; week -= 1) {
+    for (let week = 60; week >= 1; week -= 1) {
       rows.push(
         env.DB.prepare(
           "INSERT INTO timesheets (worker_id, week_start, state, revision, approved_by, approved_at, snapshot, version, updated_at) VALUES (?, ?, 'approved', '1.0.0', ?, ?, ?, 1, ?)",
@@ -237,6 +245,49 @@ describe('REL1 capacity', () => {
       expect(response.status).toBe(200);
     }
 
+    // 5. The nightly run with a one-year period, repeated until the backlog is gone.
+    await env.DB.prepare(
+      'INSERT INTO retention_policy (id, time_record_years, version, updated_by, updated_at) VALUES (1, 1, 1, ?, ?)',
+    )
+      .bind(DEMO.admin, new Date().toISOString())
+      .run();
+    const eventsBefore = await env.DB.prepare('SELECT count(*) AS n FROM time_events').first<{
+      n: number;
+    }>();
+    let nights = 0;
+    for (;;) {
+      const meter = newMeter();
+      await worker.scheduled(
+        { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+        workerEnv({ DB: meteredD1(env.DB, meter) }),
+      );
+      const tally = scenarios.get('nightly run, retention set') ?? {
+        requests: 0,
+        rowsRead: 0,
+        rowsWritten: 0,
+        maxRead: 0,
+        maxCalls: 0,
+        refused: 0,
+      };
+      tally.requests += 1;
+      tally.rowsRead += meter.rowsRead;
+      tally.rowsWritten += meter.rowsWritten;
+      tally.maxRead = Math.max(tally.maxRead, meter.rowsRead);
+      tally.maxCalls = Math.max(tally.maxCalls, meter.calls);
+      scenarios.set('nightly run, retention set', tally);
+      nights += 1;
+      const last = await env.DB.prepare(
+        "SELECT metadata FROM audit_events WHERE action = 'retention.sweep' ORDER BY rowid DESC LIMIT 1",
+      ).first<{ metadata: string }>();
+      if ((JSON.parse(last?.metadata ?? '{}') as { workers?: number }).workers === 0) break;
+      expect(nights).toBeLessThan(60);
+    }
+    const eventsAfter = await env.DB.prepare('SELECT count(*) AS n FROM time_events').first<{
+      n: number;
+    }>();
+    // Each expired week held 10 events per worker; nothing newer was touched.
+    expect((eventsBefore?.n ?? 0) - (eventsAfter?.n ?? 0)).toBe(CREW * EXPIRED_WEEKS.length * 10);
+
     const fmt = (value: number): string => value.toLocaleString('en');
     report.push(
       `## REL1 capacity: ${String(CREW)} workers, ${String(HISTORY_WEEKS)} weeks of history`,
@@ -248,19 +299,24 @@ describe('REL1 capacity', () => {
           `| ${name} | ${fmt(t.requests)} | ${fmt(t.refused)} | ${fmt(t.rowsRead)} / ${fmt(t.maxRead)} | ${fmt(t.rowsWritten)} | ${fmt(t.maxCalls)} |`,
       ),
     );
-    const total = [...scenarios.values()].reduce(
-      (sum, t) => ({
-        requests: sum.requests + t.requests,
-        rowsRead: sum.rowsRead + t.rowsRead,
-        rowsWritten: sum.rowsWritten + t.rowsWritten,
-      }),
-      { requests: 0, rowsRead: 0, rowsWritten: 0 },
-    );
+    // The sweep's runs are on separate nights, so they stay out of the one-day total.
+    const total = [...scenarios.entries()]
+      .filter(([name]) => !name.startsWith('nightly'))
+      .map(([, tally]) => tally)
+      .reduce(
+        (sum, t) => ({
+          requests: sum.requests + t.requests,
+          rowsRead: sum.rowsRead + t.rowsRead,
+          rowsWritten: sum.rowsWritten + t.rowsWritten,
+        }),
+        { requests: 0, rowsRead: 0, rowsWritten: 0 },
+      );
     const pct = (part: number, whole: number): string => `${((100 * part) / whole).toFixed(2)} %`;
     report.push(
       '',
       `All scenarios together, as if on one day: ${fmt(total.requests)} requests (${pct(total.requests, FREE.requestsPerDay)} of the free daily requests), ` +
         `${fmt(total.rowsRead)} rows read (${pct(total.rowsRead, FREE.rowsReadPerDay)}), ${fmt(total.rowsWritten)} rows written (${pct(total.rowsWritten, FREE.rowsWrittenPerDay)}).`,
+      `The retention sweep took ${String(nights)} nightly runs to delete ${fmt(CREW * EXPIRED_WEEKS.length)} expired worker-weeks.`,
     );
     console.log(`\n${report.join('\n')}\n`);
 

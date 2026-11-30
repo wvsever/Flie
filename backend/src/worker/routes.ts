@@ -73,6 +73,8 @@ export type RouteId =
   | 'me.schedule'
   | 'photoPolicy.get'
   | 'photoPolicy.update'
+  | 'retentionPolicy.get'
+  | 'retentionPolicy.update'
   | 'timesheets.approvals'
   | 'privacy.export';
 
@@ -156,6 +158,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/plan/publish', methods: { POST: 'plan.publish' } },
   { path: '/me/schedule', methods: { GET: 'me.schedule' } },
   { path: '/photo-policy', methods: { GET: 'photoPolicy.get', PUT: 'photoPolicy.update' } },
+  {
+    path: '/retention-policy',
+    methods: { GET: 'retentionPolicy.get', PUT: 'retentionPolicy.update' },
+  },
   {
     path: '/work-orders/:id/photos/:photoId',
     methods: { GET: 'workOrder.photo.get', PUT: 'workOrder.photo.put' },

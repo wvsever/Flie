@@ -283,6 +283,15 @@ export const pagesFr: PageMessages = {
   'settings.photoHint':
     'Les envois sont refusés avant d’atteindre le budget. Les photos des bons acceptés plus anciennes que la période sont supprimées chaque nuit ; celles du travail en cours jamais.',
   'settings.photoSaved': 'Paramètres photo enregistrés.',
+  'settings.records': 'Relevés de temps',
+  'settings.recordYears': 'Conserver les relevés de temps',
+  'settings.recordNotSet': 'Non défini : tout conserver',
+  'settings.recordYearsOption': '{years} an(s)',
+  'settings.recordUnsetHint':
+    'Rien n’est supprimé tant que vous n’avez pas choisi. Choisissez la durée selon votre obligation légale de conserver le temps de travail.',
+  'settings.recordHint':
+    'Chaque nuit, les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n’est jamais supprimée.',
+  'settings.recordSaved': 'Paramètre des relevés de temps enregistré.',
   'error.last-admin': "L'entreprise a besoin d'au moins un administrateur actif.",
   'error.self-deactivation': 'Vous ne pouvez pas désactiver votre propre compte.',
   'error.self-demotion':

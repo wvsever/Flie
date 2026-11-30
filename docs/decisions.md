@@ -23,3 +23,4 @@
 | [D-c2d3ab65-d4a1-4776-9298-0711e3c034eb](decisions-details.md#d-c2d3ab65-d4a1-4776-9298-0711e3c034eb) | Work orders bound to the version seen |
 | [D-542809c6-0ffa-4394-971c-e66edbb6fb5b](decisions-details.md#d-542809c6-0ffa-4394-971c-e66edbb6fb5b) | Private work-order photos with reserved uploads |
 | [D-6ef3c350-6b32-4744-b7e8-27868b1ca0b9](decisions-details.md#d-6ef3c350-6b32-4744-b7e8-27868b1ca0b9) | Shift plans published as immutable revisions |
+| [D-27d842b8-b18c-4090-aac9-0ab7a061316e](decisions-details.md#d-27d842b8-b18c-4090-aac9-0ab7a061316e) | Time records deleted only after a company-set period, as approved weeks |

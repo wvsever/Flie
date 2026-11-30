@@ -7,16 +7,16 @@ What personal data a Flie installation holds, why, and for how long. Each compan
 | Table or store | Personal data | Purpose | Kept |
 |---|---|---|---|
 | `users` | Display name, role, status, the identity provider's issuer and subject | Signing in and permissions | While the member exists. Deactivated members are kept so earlier records stay attributable. |
-| `sessions` | Session token **hash**, created, expiry and revocation times | Keeping a member signed in | Until expiry (14 days) or revocation. Expired rows are not yet deleted automatically. |
-| `invitations` | Invitee display name, invitation token **hash** | Inviting a member | Until accepted, revoked or expired. Not yet deleted automatically. |
-| `auth_flows` | Short-lived sign-in state, no profile data | Completing a sign-in | Minutes |
+| `sessions` | Session token **hash**, created, expiry and revocation times | Keeping a member signed in | Until expiry (14 days) or revocation; the nightly run then deletes the row ([ADR 0012](adr/0012-record-retention.md)) |
+| `invitations` | Invitee display name, invitation token **hash** | Inviting a member | Deleted by the nightly run 30 days after it was accepted, revoked or expired |
+| `auth_flows` | Short-lived sign-in state, no profile data | Completing a sign-in | Minutes; expired rows are deleted nightly |
 | `workers`, `engagements`, `assignments` | Name, employer, dated site assignments | Who works where and for whom | Ended records are kept; nothing is deleted. |
-| `time_events`, `time_corrections`, `time_adjustments` | Working-time events, device and server times, chosen site, correction reasons | Internal working time | No automatic deletion yet. The company must set this from its legal retention duty for working-time records. |
-| `timesheets`, `timesheet_approvals` | Weekly totals and every approved snapshot, approver and reopen reasons | Review, approval and payroll export | As for time events |
+| `time_events`, `time_corrections`, `time_adjustments` | Working-time events, device and server times, chosen site, correction reasons | Internal working time | Until an administrator sets a period under **Settings → Time records**, nothing is deleted. The company must choose it from its legal duty to keep working-time records. Once set, the nightly run deletes whole approved weeks that ended more than that many years ago. A week that is not approved is never deleted ([ADR 0012](adr/0012-record-retention.md)). |
+| `timesheets`, `timesheet_approvals` | Weekly totals and every approved snapshot, approver and reopen reasons | Review, approval and payroll export | As for time events: deleted with their week |
 | `work_orders` | Assigned worker, completion notes | Work instructions and evidence | No automatic deletion yet |
 | `work_order_photos` and R2 objects | Photos the assigned worker took, uploader, size, checksum | Evidence of work | Per the photo policy (default 730 days), deleted nightly once the work order is accepted ([ADR 0010](adr/0010-work-order-photos.md)) |
 | `shifts`, `absences`, `schedule_revisions` | Planned shifts, partial-day absences with an optional reason | Planning | No automatic deletion yet. Absence reasons should say "unavailable", never medical details. |
-| `audit_events` | Who did what, when, on which record | Accountability and security | No automatic deletion yet |
+| `audit_events` | Who did what, when, on which record | Accountability and security | Audit events about deleted time records go with them; others are not yet deleted automatically |
 
 Flie stores no location. **Use my location** ranks sites on the phone and never sends the position ([ADR 0006](adr/0006-internal-time-events.md)).
 
@@ -31,6 +31,6 @@ Flie stores no location. **Use my location** ranks sites on the phone and never 
 
 ## Not yet done
 
-- Automatic deletion of expired sessions and invitations, and a configurable retention period for time records, plans, work orders and audit events.
+- A retention period for plans, work orders and audit events other than those about deleted time records.
 - Erasure: removing a person while keeping the records others depend on (for example approved payroll figures).
 - A person's own self-service download.

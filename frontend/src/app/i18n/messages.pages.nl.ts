@@ -278,6 +278,15 @@ export const pagesNl: PageMessages = {
   'settings.photoHint':
     'Uploads worden geweigerd voor het budget bereikt is. Foto’s van aanvaarde werkbonnen ouder dan de termijn worden ’s nachts verwijderd; foto’s van open werk nooit.',
   'settings.photoSaved': 'Foto-instellingen opgeslagen.',
+  'settings.records': 'Tijdsregistraties',
+  'settings.recordYears': 'Tijdsregistraties bewaren',
+  'settings.recordNotSet': 'Niet ingesteld: alles bewaren',
+  'settings.recordYearsOption': '{years} jaar',
+  'settings.recordUnsetHint':
+    'Er wordt niets verwijderd tot je een keuze maakt. Kies de termijn volgens je wettelijke plicht om arbeidstijd te bewaren.',
+  'settings.recordHint':
+    'Elke nacht worden goedgekeurde weken die langer dan deze termijn geleden eindigden verwijderd, met hun correcties en goedkeuringen. Een week die niet goedgekeurd is, wordt nooit verwijderd.',
+  'settings.recordSaved': 'Instelling voor tijdsregistraties opgeslagen.',
   'error.last-admin': 'Het bedrijf heeft minstens één actieve beheerder nodig.',
   'error.self-deactivation': 'Je kunt je eigen account niet deactiveren.',
   'error.self-demotion':

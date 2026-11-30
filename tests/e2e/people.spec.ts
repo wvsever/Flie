@@ -113,6 +113,33 @@ test('an administrator sees photo storage use and changes how long photos are ke
   await expectNoAxeViolations(page);
 });
 
+test('time records are kept until an administrator chooses a period, which can be cleared again', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/settings');
+  const records = page.getByRole('form', { name: 'Time records' });
+  const years = records.getByLabel('Keep time records for');
+  await expect(years).toHaveValue('');
+  await expect(records).toContainText('Nothing is deleted until you choose.');
+  await years.selectOption({ label: '30 year(s)' });
+  await expect(records).toContainText('A week that is not approved is never deleted.');
+  await records.getByRole('button', { name: 'Save' }).click();
+  await expect(records.getByRole('status')).toContainText('Time record setting saved.');
+  await page.reload();
+  await expect(
+    page.getByRole('form', { name: 'Time records' }).getByLabel('Keep time records for'),
+  ).toHaveValue('30');
+  await expectNoAxeViolations(page);
+  // Leave the shared database as it was: unset, so nothing is ever deleted.
+  const again = page.getByRole('form', { name: 'Time records' });
+  await again
+    .getByLabel('Keep time records for')
+    .selectOption({ label: 'Not set: keep everything' });
+  await again.getByRole('button', { name: 'Save' }).click();
+  await expect(again.getByRole('status')).toContainText('Time record setting saved.');
+});
+
 test('an administrator downloads everything Flie holds about a worker', async ({ page }) => {
   await signInAs(page, /Alex Admin/);
   await page.goto('/workers');

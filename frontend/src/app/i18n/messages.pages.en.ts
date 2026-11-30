@@ -276,6 +276,15 @@ export const pagesEn = {
   'settings.photoHint':
     'Uploads are refused before the budget is reached. Photos of accepted work orders older than the period are deleted each night; photos of open work are never deleted.',
   'settings.photoSaved': 'Photo settings saved.',
+  'settings.records': 'Time records',
+  'settings.recordYears': 'Keep time records for',
+  'settings.recordNotSet': 'Not set: keep everything',
+  'settings.recordYearsOption': '{years} year(s)',
+  'settings.recordUnsetHint':
+    'Nothing is deleted until you choose. Choose the period from your legal duty to keep working-time records.',
+  'settings.recordHint':
+    'Each night, approved weeks that ended more than this long ago are deleted with their corrections and approvals. A week that is not approved is never deleted.',
+  'settings.recordSaved': 'Time record setting saved.',
   'error.last-admin': 'The company needs at least one active administrator.',
   'error.self-deactivation': 'You cannot deactivate your own account.',
   'error.self-demotion':

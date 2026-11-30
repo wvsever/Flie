@@ -323,6 +323,22 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 
 **CI for the accessibility gate** — Run 36 at `2fb15cb` (https://github.com/wvsever/Flie/actions/runs/46343749328): **success**, after the focusable table boxes.
 
+**Results: REL1 retention, 30 November 2026** — `npm run check`: pass, with 394 backend tests (16 new: 8 domain rules for retention, 8 API tests), 90 Angular tests, both workloads, 14 of 14 smoke checks, 17 of 17 rehearsal checks and 82 Playwright tests (2 new for the setting).
+
+- **Default:** a new installation has no time-record period. With records ten years old, the nightly run deleted nothing and wrote no sweep event.
+- **Boundary:**
+  - With a one-year period, the approved week just before the first kept week was deleted with its events, site link, added events, timesheet, approval and its event's audit row. The first kept week stayed whole.
+  - A shift that starts before the boundary and ends after it keeps its whole week (domain test).
+  - 29 February counts back to 28 February.
+- **Unapproved weeks:** an old week that was not approved stopped deletion there. The approved week after it was also kept, and the sweep reported one blocked worker.
+- **Repeat:** a second run deleted nothing more and was audited again with zero counts. A worker's current time read the same before and after a sweep.
+- **Sessions and invitations:** expired and revoked sessions were deleted, and the administrator's live session still worked. Invitations accepted, revoked or expired 40 days ago were deleted; those from 5 days ago were kept.
+- **Access:** supervisors and workers get 403 on reading or changing the period, anonymous callers 401. Periods outside 1 to 30 whole years, fractions and strings get 422. A stale version gets 409. Each change is audited.
+- **Privacy of the record:** the sweep's audit event and the nightly log hold counts only. The test checks the audit event does not contain the worker's ID.
+- **Capacity:** with 100 workers each holding five expired approved weeks (5,000 events), a nightly run read at most 2,654 rows and made at most 17 D1 calls. Clearing the backlog took 26 runs, and nothing newer was touched. A first version that looked at 8 workers per run read 4,678 rows, too close to the guard; the run now stops after 4 workers or 200 old events.
+- **Browser:** an administrator sets 30 years under **Settings → Time records**, the choice survives a reload, Axe finds no violations, and clearing it shows again that nothing is deleted.
+- **Not proven:** the cron trigger on a deployed Worker, and remote D1 timing for the deletes.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
@@ -409,6 +425,8 @@ All scenarios together, counted as one day, are 756 requests (0.76 % of the free
 - **Where the limits are.** The weekly review reads about 20 rows per worker for the week and the margin days, so it reaches the 5,000-row guard at about 250 workers on one review, and the dashboard at about 400. A crew that size should review by site. Today and time actions read about 120 rows each, set by the 40-day lookback, not by the crew size.
 - **Checks.** `npm run check`: pass, with 378 backend tests (3 new for the whole-crew reads), 90 Angular tests, both workloads, 14 of 14 smoke checks, 17 of 17 rehearsal checks and 80 Playwright tests.
 - **Slowest requests.** Measured by rows and calls, the slowest are the weekly review and the dashboard above. Local wall-clock time in workerd says nothing about the edge, so latency and CPU stay unmeasured until staging.
+
+**CI for the capacity gate** — Run 37 at `5a6e2e1` (https://github.com/wvsever/Flie/actions/runs/46346110286): **success**.
 
 **Not yet evidenced** — Edge CPU time and its distribution per route, latency and cold starts, remote D1 row counting and the per-invocation query limit on a real account, the burst and backlog against staging, and photo storage and R2 operations in staging. The staged procedure is in [cost workload](deployment.md#cost-workload).
 

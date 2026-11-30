@@ -144,6 +144,8 @@ Admin-configured retention with legal constraints; authorised export/deletion an
 
 **Acceptance scenario** — Exercise authorised export and deletion with synthetic data and check logs for personal fields.
 
+**Status** — Partly done (REL1). An administrator downloads everything held about one person. Expired sessions and spent invitations are deleted nightly. Time records are deleted only after an administrator sets a period, and only as whole approved weeks ([ADR 0012](adr/0012-record-retention.md)); the nightly log and the sweep's audit event hold counts only. Erasure of one person is not built yet.
+
 ## FEAT-1ca39d6d-7f67-49f7-ad6b-7fbc71de36e2
 
 **Employee and subcontractor records**

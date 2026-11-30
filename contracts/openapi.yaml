@@ -1302,6 +1302,43 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /retention-policy:
+    get:
+      operationId: getRetentionPolicy
+      summary: How long time records are kept (administrators).
+      responses:
+        '200':
+          description: The policy. timeRecordYears is null until an administrator chooses; then nothing is deleted.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RetentionPolicy' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: updateRetentionPolicy
+      summary: Set or clear how long time records are kept (administrators).
+      description: >-
+        The nightly run then deletes approved weeks that ended more than this many years ago, with their events,
+        corrections, adjustments and approvals. A week that is not approved is never deleted. null stops deletion.
+        version is the one read (0 before the first save); otherwise 409 version-mismatch.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [timeRecordYears, version]
+              properties:
+                timeRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+                version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RetentionPolicy' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /privacy/export:
     get:
       operationId: exportPersonalData
@@ -1891,6 +1928,12 @@ components:
         version: { type: integer, minimum: 0 }
         storedBytes: { type: integer, description: Photos stored or being uploaded. }
         photoCount: { type: integer }
+    RetentionPolicy:
+      type: object
+      required: [timeRecordYears, version]
+      properties:
+        timeRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+        version: { type: integer, minimum: 0 }
     WorkOrderOutcome:
       type: object
       required: [workOrder, replayed]
