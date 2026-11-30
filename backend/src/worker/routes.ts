@@ -64,6 +64,7 @@ export type RouteId =
   | 'workOrder.act'
   | 'me.workOrders'
   | 'dashboard.get'
+  | 'compliance.get'
   | 'workOrder.photos.list'
   | 'workOrder.photo.get'
   | 'workOrder.photo.put'
@@ -222,6 +223,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/work-orders/:id/actions', methods: { POST: 'workOrder.act' } },
   { path: '/me/work-orders', methods: { GET: 'me.workOrders' } },
   { path: '/dashboard', methods: { GET: 'dashboard.get' } },
+  { path: '/compliance', methods: { GET: 'compliance.get' } },
   { path: '/work-orders/:id/photos', methods: { GET: 'workOrder.photos.list' } },
   { path: '/plan', methods: { GET: 'plan.get' } },
   { path: '/plan/shifts', methods: { POST: 'plan.shifts.create' } },

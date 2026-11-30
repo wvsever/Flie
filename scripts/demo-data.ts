@@ -1319,6 +1319,29 @@ async function payrollMappings(): Promise<number> {
   return 2;
 }
 
+/**
+ * Declarations of works for the obligations card (BC1): covered cleaning at the school, which
+ * CIaO requires; covered construction at one of the two flats sites, which stays unknown until
+ * the installation sets its CIaO start date; and a small house renovation below the threshold.
+ * The other flats site has none, so that project shows an unknown. Synthetic references only.
+ */
+async function declarations(): Promise<number> {
+  const declared: [SiteKey, Record<string, unknown>][] = [
+    ['leuven', { activity: 'cleaning', amountExclVatEur: 42_000, subcontractingLevels: 0 }],
+    ['ghent', { activity: 'construction', amountExclVatEur: 820_000 }],
+    ['bruges', { activity: 'construction', amountExclVatEur: 180_000 }],
+  ];
+  for (const [index, [site, body]] of declared.entries()) {
+    await api('admin', 'POST', `/worksites/${siteIds[site]}/declarations`, {
+      ...body,
+      declarationReference: `SYNTHDEM0000${String(index + 1)}`,
+      startsOn: weeks[0],
+      endsOn: null,
+    });
+  }
+  return declared.length;
+}
+
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
   let clockedIn = 0;
@@ -1557,10 +1580,15 @@ async function main(): Promise<void> {
     const trips = await vehicles();
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
+    const declared = await declarations();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
     const dashboard = await api<Dashboard>('admin', 'GET', '/dashboard');
+    const obligations = await api<{
+      sites: { evaluations: { state: string }[] }[];
+    }>('admin', 'GET', '/compliance');
+    const states = obligations.sites.flatMap((site) => site.evaluations.map((e) => e.state));
 
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
@@ -1569,6 +1597,10 @@ async function main(): Promise<void> {
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,
+      ],
+      [
+        'obligations required, not applicable and unknown',
+        ['required', 'not-applicable', 'unknown'].every((state) => states.includes(state)),
       ],
     ];
     const seconds = ((performance.now() - started) / 1000).toFixed(1);
@@ -1579,7 +1611,7 @@ async function main(): Promise<void> {
       `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     console.log(
-      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions.`,
+      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared)} declarations of works.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;

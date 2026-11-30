@@ -57,6 +57,7 @@ import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
 import { dashboard } from '../application/dashboard';
+import { complianceOverview } from '../application/compliance';
 import * as photos from '../application/photos';
 import * as planning from '../application/planning';
 import * as absenceRequests from '../application/absence-requests';
@@ -590,6 +591,21 @@ const SITE_HANDLERS = {
   'dashboard.get': siteRead(
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
+  ),
+  'compliance.get': siteRead(
+    (c) =>
+      complianceOverview(
+        {
+          declarations: new D1DeclarationStore(c.env.DB),
+          store: c.sites.store,
+          clock: c.sites.clock,
+          companyTimeZone: c.sites.companyTimeZone,
+          ciaoStartDate: ciaoStartDate(c.env),
+        },
+        c.actor,
+        c.url.searchParams.get('date'),
+      ),
+    (overview) => overview,
   ),
   'me.workOrders': siteRead(
     (c) => workOrders.myWorkOrders(c.sites, c.actor),

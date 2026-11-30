@@ -127,3 +127,24 @@ test('Kevin Vermeulen sees next week’s plan, people and an exportable week', a
   const csv = await page.evaluate(async (url) => (await fetch(url ?? '')).text(), href);
   expect(csv).toContain('"Tom Wouters"');
 });
+
+test('Kevin Vermeulen sees the obligations per site on Today', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  const obligations = page.getByRole('region', { name: 'Verplichtingen' });
+  // Covered cleaning at the school: CIaO is required.
+  const school = obligations.locator('.site').filter({ hasText: 'Basisschool Leuven' });
+  await expect(
+    school.getByRole('listitem').filter({ hasText: 'schoonmaak' }).filter({ hasText: 'Verplicht' }),
+  ).toBeVisible();
+  // Gent waits for the installation's CIaO start date; Mechelen has no declaration.
+  await expect(
+    obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }),
+  ).toContainText('De startdatum van CIaO voor de bouw is in deze installatie niet ingesteld.');
+  await expect(
+    obligations.locator('.site').filter({ hasText: 'Appartementen Mechelen' }),
+  ).toContainText('Voor deze werf is op deze dag geen aangifte van werken vastgelegd.');
+  // Brugge is below the threshold: attendance is not applicable.
+  await expect(obligations.locator('.site').filter({ hasText: 'Rijwoning Brugge' })).toContainText(
+    'Niet van toepassing (3)',
+  );
+});

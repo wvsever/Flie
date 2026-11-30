@@ -1,0 +1,275 @@
+import { describe, expect, it } from 'vitest';
+import {
+  evaluate,
+  evaluateAll,
+  OBLIGATIONS,
+  RULES,
+  versionOn,
+  type RuleVersion,
+  type SiteFacts,
+} from '../../src/domain/compliance';
+import { resolveProvider } from '../../src/domain/official-attendance';
+
+// BC1, ADR 0025: versioned rules evaluated as required, not applicable or unknown, never a guess.
+
+const construction: SiteFacts = {
+  date: '2026-12-01',
+  region: null,
+  activity: 'construction',
+  declarationReference: 'SYNTH0000001A',
+  amountExclVatEur: 600_000,
+  subcontractingLevels: null,
+  ciaoStartDate: '2027-04-01',
+};
+
+const state = (facts: SiteFacts, obligation = OBLIGATIONS[0]!, party = 'company' as const) =>
+  evaluate(RULES, obligation, facts, party);
+
+describe('rule catalogue', () => {
+  it('records an instrument and a validated start for every validated rule', () => {
+    for (const rule of RULES) {
+      expect(rule.register).toMatch(/^REG-[0-9a-f-]{36}$/);
+      expect(rule.validFrom).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (rule.validated) {
+        expect(rule.instruments.length).toBeGreaterThan(0);
+        for (const source of rule.instruments) expect(source.url).toMatch(/^https:\/\//);
+      } else {
+        expect(rule.instruments).toEqual([]);
+      }
+    }
+  });
+
+  it('keeps one version per obligation and day', () => {
+    for (const obligation of OBLIGATIONS) {
+      for (const date of ['2024-09-01', '2026-11-29', '2027-04-01', '2030-01-01']) {
+        const covering = RULES.filter(
+          (rule) =>
+            rule.obligation === obligation &&
+            rule.validFrom <= date &&
+            (rule.validUntil === null || date < rule.validUntil),
+        );
+        expect(covering.length).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+});
+
+describe('official attendance obligations', () => {
+  it('require CIAW for covered construction before the CIaO start, and CIaO from it', () => {
+    expect(state(construction, 'attendance-ciaw')).toEqual({
+      obligation: 'attendance-ciaw',
+      ruleVersion: 1,
+      party: 'company',
+      state: 'required',
+      reason: 'threshold-reached',
+      nextAction: 'register-ciaw-before-work',
+    });
+    expect(state(construction, 'attendance-ciao-construction')).toMatchObject({
+      state: 'not-applicable',
+      reason: 'before-ciao-start',
+    });
+    const later = { ...construction, date: '2027-04-01' };
+    expect(state(later, 'attendance-ciaw')).toMatchObject({
+      state: 'not-applicable',
+      reason: 'from-ciao-start',
+    });
+    expect(state(later, 'attendance-ciao-construction')).toMatchObject({
+      state: 'required',
+      nextAction: 'provide-registration-means',
+    });
+    expect(evaluate(RULES, 'attendance-ciao-construction', later, 'person-on-site')).toMatchObject({
+      state: 'required',
+      nextAction: 'register-arrival-departure',
+    });
+  });
+
+  it('gives each party only its own duty', () => {
+    expect(evaluate(RULES, 'attendance-ciaw', construction, 'person-on-site')).toMatchObject({
+      state: 'not-applicable',
+      reason: 'no-duty-for-party',
+      nextAction: null,
+    });
+  });
+
+  it('is not applicable below the €500,000 threshold and at it is required', () => {
+    expect(
+      state({ ...construction, amountExclVatEur: 499_999.99 }, 'attendance-ciaw'),
+    ).toMatchObject({ state: 'not-applicable', reason: 'below-threshold' });
+    expect(state({ ...construction, amountExclVatEur: 500_000 }, 'attendance-ciaw')).toMatchObject({
+      state: 'required',
+    });
+  });
+
+  it('stays unknown when scope is missing, and names what to record', () => {
+    const missing = {
+      ...construction,
+      activity: null,
+      declarationReference: null,
+      amountExclVatEur: null,
+    };
+    for (const obligation of OBLIGATIONS.filter((o) => o.startsWith('attendance')))
+      expect(state(missing, obligation)).toMatchObject({
+        state: 'unknown',
+        reason: 'activity-unknown',
+        nextAction: 'record-declaration',
+      });
+    expect(state({ ...construction, amountExclVatEur: null }, 'attendance-ciaw')).toMatchObject({
+      state: 'unknown',
+      reason: 'declaration-unknown',
+      nextAction: 'record-declaration',
+    });
+    expect(
+      state(
+        { ...construction, activity: 'cleaning', subcontractingLevels: null },
+        'attendance-ciao-cleaning',
+      ),
+    ).toMatchObject({ state: 'unknown', reason: 'declaration-unknown' });
+  });
+
+  it('stays unknown without a configured CIaO start and asks for it', () => {
+    expect(state({ ...construction, ciaoStartDate: null }, 'attendance-ciaw')).toMatchObject({
+      state: 'unknown',
+      reason: 'start-date-unknown',
+      nextAction: 'configure-ciao-start',
+    });
+  });
+
+  it('applies the cleaning thresholds by subcontracting level from 1 September 2024', () => {
+    const cleaning = { ...construction, activity: 'cleaning' as const, amountExclVatEur: 10_000 };
+    expect(
+      state({ ...cleaning, subcontractingLevels: 0 }, 'attendance-ciao-cleaning'),
+    ).toMatchObject({ state: 'not-applicable', reason: 'below-threshold' });
+    expect(
+      state({ ...cleaning, subcontractingLevels: 1 }, 'attendance-ciao-cleaning'),
+    ).toMatchObject({ state: 'required' });
+    expect(state({ ...cleaning, subcontractingLevels: 1 }, 'attendance-ciaw')).toMatchObject({
+      state: 'not-applicable',
+      reason: 'activity-not-covered',
+    });
+    expect(
+      state(
+        { ...cleaning, subcontractingLevels: 1, date: '2024-08-31' },
+        'attendance-ciao-cleaning',
+      ),
+    ).toMatchObject({ state: 'unknown', reason: 'period-not-validated', ruleVersion: null });
+  });
+
+  it('never decides a day before the rule was validated', () => {
+    expect(state({ ...construction, date: '2026-11-28' }, 'attendance-ciaw')).toMatchObject({
+      state: 'unknown',
+      reason: 'period-not-validated',
+      nextAction: 'ask-adviser',
+      ruleVersion: null,
+    });
+  });
+
+  it('agrees with the official attendance resolver wherever that resolver picks a provider', () => {
+    const activities = ['construction', 'ready-mixed-concrete', 'cleaning', 'other', null] as const;
+    for (const activity of activities)
+      for (const amount of [null, 4_000, 40_000, 500_000])
+        for (const levels of [null, 0, 1, 2])
+          for (const date of ['2026-12-01', '2027-04-01'])
+            for (const start of [null, '2027-04-01']) {
+              const facts: SiteFacts = {
+                ...construction,
+                activity,
+                amountExclVatEur: amount,
+                subcontractingLevels: levels,
+                date,
+                ciaoStartDate: start,
+              };
+              const decision = resolveProvider(facts);
+              const required = evaluateAll(RULES, facts, 'company')
+                .filter((evaluation) => evaluation.state === 'required')
+                .map((evaluation) => evaluation.obligation);
+              if (decision.kind === 'provider') {
+                expect(required).toHaveLength(1);
+                expect(required[0]).toBe(
+                  decision.provider === 'ciaw'
+                    ? 'attendance-ciaw'
+                    : activity === 'cleaning'
+                      ? 'attendance-ciao-cleaning'
+                      : 'attendance-ciao-construction',
+                );
+              } else {
+                expect(required).toEqual([]);
+              }
+            }
+  });
+});
+
+describe('unvalidated rules', () => {
+  it('evaluate the declaration of works only as unknown until its instrument is recorded', () => {
+    expect(state(construction, 'declaration-of-works')).toEqual({
+      obligation: 'declaration-of-works',
+      ruleVersion: 1,
+      party: 'company',
+      state: 'unknown',
+      reason: 'rule-not-validated',
+      nextAction: 'ask-adviser',
+    });
+  });
+});
+
+describe('versions', () => {
+  const base = RULES.find((rule) => rule.obligation === 'attendance-ciaw')!;
+  const v1: RuleVersion = { ...base, validUntil: '2027-01-01' };
+  // A synthetic second version that lowers the threshold from 1 January 2027.
+  const v2: RuleVersion = {
+    ...base,
+    version: 2,
+    validFrom: '2027-01-01',
+    decide: () => ({ state: 'required', reason: 'threshold-reached' }),
+  };
+  const rules = [v1, v2];
+  const small = { ...construction, amountExclVatEur: 100_000, ciaoStartDate: '2099-01-01' };
+
+  it('changes only the days from its start, never an earlier day', () => {
+    expect(
+      evaluate(rules, 'attendance-ciaw', { ...small, date: '2026-12-31' }, 'company'),
+    ).toMatchObject({ ruleVersion: 1, state: 'not-applicable', reason: 'below-threshold' });
+    expect(
+      evaluate(rules, 'attendance-ciaw', { ...small, date: '2027-01-01' }, 'company'),
+    ).toMatchObject({ ruleVersion: 2, state: 'required' });
+    expect(versionOn(rules, 'attendance-ciaw', '2026-12-31')?.version).toBe(1);
+  });
+
+  it('is not in force after a version that ended without a successor', () => {
+    expect(
+      evaluate([v1], 'attendance-ciaw', { ...small, date: '2027-02-01' }, 'company'),
+    ).toMatchObject({ ruleVersion: null, state: 'not-applicable', reason: 'not-in-force' });
+  });
+});
+
+describe('regional rules', () => {
+  const regional: RuleVersion = {
+    ...RULES[0]!,
+    obligation: 'declaration-of-works',
+    jurisdiction: 'flanders',
+    decide: () => ({ state: 'required', reason: 'threshold-reached' }),
+  };
+
+  it('stay unknown while the site has no region, and do not apply in another region', () => {
+    expect(evaluate([regional], 'declaration-of-works', construction, 'company')).toMatchObject({
+      state: 'unknown',
+      reason: 'region-unknown',
+      nextAction: 'record-region',
+    });
+    expect(
+      evaluate(
+        [regional],
+        'declaration-of-works',
+        { ...construction, region: 'wallonia' },
+        'company',
+      ),
+    ).toMatchObject({ state: 'not-applicable', reason: 'other-region' });
+    expect(
+      evaluate(
+        [regional],
+        'declaration-of-works',
+        { ...construction, region: 'flanders' },
+        'company',
+      ),
+    ).toMatchObject({ state: 'required' });
+  });
+});

@@ -261,6 +261,68 @@ export interface Dashboard {
   }[];
 }
 
+/** BC1: an obligation of the rule catalogue (ADR 0025). */
+export type ObligationId =
+  | 'attendance-ciaw'
+  | 'attendance-ciao-construction'
+  | 'attendance-ciao-cleaning'
+  | 'declaration-of-works';
+
+export type ComplianceState = 'required' | 'not-applicable' | 'unknown';
+
+export type ComplianceNextAction =
+  | 'register-ciaw-before-work'
+  | 'provide-registration-means'
+  | 'register-arrival-departure'
+  | 'register-start-end-breaks'
+  | 'record-declaration'
+  | 'record-region'
+  | 'configure-ciao-start'
+  | 'ask-adviser';
+
+export interface ComplianceEvaluation {
+  readonly obligation: ObligationId;
+  readonly ruleVersion: number | null;
+  readonly party: 'company' | 'person-on-site';
+  readonly state: ComplianceState;
+  readonly reason: string;
+  readonly nextAction: ComplianceNextAction | null;
+}
+
+export interface ComplianceRule {
+  readonly obligation: ObligationId;
+  readonly version: number;
+  readonly jurisdiction: 'federal' | 'flanders' | 'brussels' | 'wallonia';
+  readonly instruments: readonly { readonly citation: string; readonly url: string }[];
+  readonly register: string;
+  readonly validFrom: string;
+  readonly validUntil: string | null;
+  readonly validated: boolean;
+}
+
+export interface SiteCompliance {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly projectId: string | null;
+  readonly projectLabel: string | null;
+  readonly inputs: {
+    readonly declarationId: string | null;
+    readonly declarationVersion: number | null;
+    readonly activity: string | null;
+    readonly amountExclVatCents: number | null;
+    readonly subcontractingLevels: number | null;
+    readonly ciaoStartDate: string | null;
+  };
+  readonly evaluations: readonly ComplianceEvaluation[];
+}
+
+export interface ComplianceOverview {
+  readonly date: string;
+  readonly evaluatedAt: string;
+  readonly rules: readonly ComplianceRule[];
+  readonly sites: readonly SiteCompliance[];
+}
+
 /** Declared activity of the works, as far as official attendance needs it (BE2). */
 export type DeclaredActivity = 'construction' | 'ready-mixed-concrete' | 'cleaning' | 'other';
 export const DECLARED_ACTIVITIES: readonly DeclaredActivity[] = [

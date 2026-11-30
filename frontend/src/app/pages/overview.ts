@@ -1,15 +1,23 @@
-import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+  viewChild,
+  type OnInit,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { Dashboard, RateLimitAlerts } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
+import { ComplianceCard } from './compliance-card';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
 @Component({
   selector: 'flie-overview',
-  imports: [RouterLink],
+  imports: [RouterLink, ComplianceCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .overview-grid {
@@ -59,7 +67,7 @@ import { Session } from '../session/session.service';
       @if (figures(); as f) {
         <p class="muted small">
           {{ i18n.t('overview.asOf', { time: clock(f.asOf) }) }}
-          <button type="button" class="link-button" (click)="load()">
+          <button type="button" class="link-button" (click)="refresh()">
             {{ i18n.t('overview.refresh') }}
           </button>
         </p>
@@ -137,6 +145,7 @@ import { Session } from '../session/session.service';
           </div>
         </div>
       }
+      <flie-compliance-card />
     </section>
   `,
 })
@@ -149,9 +158,16 @@ export class Overview implements OnInit {
   /** Shown only when a limit was hit in the last day; administrators only. */
   protected readonly refusals = signal<RateLimitAlerts | null>(null);
   protected readonly error = signal<string | null>(null);
+  private readonly compliance = viewChild(ComplianceCard);
 
   ngOnInit(): void {
     void this.load();
+  }
+
+  /** Reloads every figure, the obligations card included, which otherwise loads itself. */
+  protected refresh(): void {
+    void this.load();
+    void this.compliance()?.load();
   }
 
   protected async load(): Promise<void> {

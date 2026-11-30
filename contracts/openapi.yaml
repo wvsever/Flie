@@ -1679,6 +1679,29 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Dashboard' }
         '403': { $ref: '#/components/responses/Problem' }
+  /compliance:
+    get:
+      operationId: getCompliance
+      summary: Obligations of the rule catalogue, evaluated per active site for one day (BC1).
+      description: >-
+        Each obligation is required, not applicable or unknown for the company, with the rule version that decided it,
+        the reason, the next action and the stored facts it read. Unknown is never resolved by a guess. Administrators
+        see every active site; supervisors only the sites they supervise on that day. Workers get 403. Nothing is
+        read from the request except the day.
+      parameters:
+        - name: date
+          in: query
+          required: false
+          description: The day to evaluate, in the company's time zone. Defaults to today.
+          schema: { $ref: '#/components/schemas/LocalDate' }
+      responses:
+        '200':
+          description: The evaluations.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ComplianceOverview' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/photos:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -2796,6 +2819,116 @@ components:
               worksiteId: { type: string, format: uuid }
               worksiteLabel: { type: string }
               assigneeName: { type: [string, 'null'] }
+    ComplianceOverview:
+      type: object
+      required: [date, evaluatedAt, rules, sites]
+      properties:
+        date: { $ref: '#/components/schemas/LocalDate' }
+        evaluatedAt: { type: string, format: date-time }
+        rules:
+          type: array
+          items:
+            type: object
+            required:
+              [
+                obligation,
+                version,
+                jurisdiction,
+                instruments,
+                register,
+                validFrom,
+                validUntil,
+                validated,
+              ]
+            properties:
+              obligation: { $ref: '#/components/schemas/ObligationId' }
+              version: { type: integer, minimum: 1 }
+              jurisdiction: { type: string, enum: [federal, flanders, brussels, wallonia] }
+              instruments:
+                type: array
+                items:
+                  type: object
+                  required: [citation, url]
+                  properties:
+                    citation: { type: string }
+                    url: { type: string, format: uri }
+              register:
+                {
+                  type: string,
+                  description: 'The regulatory register entry that holds the research.',
+                }
+              validFrom: { $ref: '#/components/schemas/LocalDate' }
+              validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+              validated:
+                {
+                  type: boolean,
+                  description: 'False when the instrument or effective date is not recorded.',
+                }
+        sites:
+          type: array
+          items:
+            type: object
+            required: [worksiteId, worksiteLabel, projectId, projectLabel, inputs, evaluations]
+            properties:
+              worksiteId: { type: string, format: uuid }
+              worksiteLabel: { type: string }
+              projectId: { type: [string, 'null'], format: uuid }
+              projectLabel: { type: [string, 'null'] }
+              inputs:
+                type: object
+                required:
+                  [
+                    declarationId,
+                    declarationVersion,
+                    activity,
+                    amountExclVatCents,
+                    subcontractingLevels,
+                    ciaoStartDate,
+                  ]
+                properties:
+                  declarationId: { type: [string, 'null'], format: uuid }
+                  declarationVersion: { type: [integer, 'null'] }
+                  activity:
+                    {
+                      type: [string, 'null'],
+                      enum: [construction, ready-mixed-concrete, cleaning, meat, other, null],
+                    }
+                  amountExclVatCents: { type: [integer, 'null'] }
+                  subcontractingLevels: { type: [integer, 'null'] }
+                  ciaoStartDate:
+                    { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+              evaluations:
+                type: array
+                items:
+                  type: object
+                  required: [obligation, ruleVersion, party, state, reason, nextAction]
+                  properties:
+                    obligation: { $ref: '#/components/schemas/ObligationId' }
+                    ruleVersion: { type: [integer, 'null'] }
+                    party: { type: string, enum: [company, person-on-site] }
+                    state: { type: string, enum: [required, not-applicable, unknown] }
+                    reason: { type: string }
+                    nextAction:
+                      type: [string, 'null']
+                      enum:
+                        - register-ciaw-before-work
+                        - provide-registration-means
+                        - register-arrival-departure
+                        - register-start-end-breaks
+                        - record-declaration
+                        - record-region
+                        - configure-ciao-start
+                        - ask-adviser
+                        - null
+    ObligationId:
+      type: string
+      enum:
+        [
+          attendance-ciaw,
+          attendance-ciao-construction,
+          attendance-ciao-cleaning,
+          declaration-of-works,
+        ]
     Photo:
       type: object
       required: [id, workOrderId, contentType, sizeBytes, createdAt]

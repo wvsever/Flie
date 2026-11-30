@@ -46,6 +46,8 @@ Sign in as **Tom Wouters**, who supervises Rijwoning Brugge, Appartementen Meche
 4. **Correct / Corrigeren / Corriger** a week: add a missing entry for one of the roofers, with a reason.
 5. **Sites / Werven / Chantiers**, Rijwoning Brugge: the gutter work order is complete (with a photo on a local demo). **Accept / Aanvaarden / Accepter** it, or **Send back / Terugsturen / Renvoyer** it with a reason. At Mechelen, one order was already sent back.
 
+6. **Today**, under the overview, **Obligations / Verplichtingen / Obligations**: for each of Tom's sites, which official obligations apply today and why. Appartementen Mechelen has no declaration of works, so its attendance rules show as **Unknown** with the next step. Appartementen Gent waits for the installation's CIaO start date. Rijwoning Brugge is below the threshold, so attendance is under **Not applicable**. **Rules and sources** names the law behind each rule.
+
 A supervisor sees only the sites they supervise. Sign in as **Jan Renard**, who supervises Basisschool Leuven and Kantoren Namen, to compare (on a public demo, after **Show all**).
 
 ## As the administrator
@@ -60,7 +62,8 @@ Sign in as **Kevin Vermeulen**. The tab bar shows Today, Plan, Hours and Sites; 
 6. Under **More**, **Workers / Medewerkers / Ouvriers**: the subcontractors' workers, and **Export data** for everything held about one person.
 7. Under **More**, **Vehicles / Voertuigen / Véhicules**: two vans with their drivers and a pick-up not assigned to anyone; assign it from a later day. **Trips / Ritten / Trajets** lists last week's trips with one correction, and downloads them as CSV.
 8. Under **More**, **Payroll export / Loonexport / Export de paie**, two weeks back: the approved hours as lines with the example payroll codes, checked to the minute against the approved figures before you can download. The mapping has two versions; the second, from two weeks ago, adds codes for family events and training.
-9. **Settings / Instellingen / Paramètres**, under **More** or in the menu under your initials: company name and language, photo retention and storage budget, and how long records are kept.
+9. **Today**, **Obligations / Verplichtingen / Obligations**: across all sites, the cleaning contract at Basisschool Leuven requires CIaO registration of start, end and breaks. The declaration of works shows as unknown everywhere, because its legal instrument is not recorded yet. Record a declaration on a site page under **Sites** and refresh the overview to see its obligations change.
+10. **Settings / Instellingen / Paramètres**, under **More** or in the menu under your initials: company name and language, photo retention and storage budget, and how long records are kept.
 
 ## Known limits of the demo
 

@@ -422,7 +422,7 @@ An administrator stores the official Check In and Out at Work link of a worksite
 
 **Compliance engine and owner dashboard**
 
-**Status** — Planned (P0); no implementation evidence.
+**Status** — Partly implemented in BC1's first slice ([ADR 0025](adr/0025-compliance-engine.md), proposed), locally with synthetic data. Rule versions record their instruments, jurisdiction and the days they decide. The server evaluates each active site from its stored declaration as required, not applicable or unknown, for the company. The Overview lists the result per project and site in three languages with reasons, next actions and sources. Covered: the CIAW daily presence and CIaO for construction and for cleaning. The declaration of works is listed as unvalidated and is always unknown. Not yet: evidence states and kept evaluations, deadlines, site regions, project value and chain, and evaluation per worker.
 
 Evaluate versioned applicability by region, date, role, activity, value and chain. States required/not applicable/unknown, pending/confirmed/remarks/refused and stale; show evidence and next action. Frontend previews; server enforces recorded rule versions and trusted evidence. No AI legal decisions.
 

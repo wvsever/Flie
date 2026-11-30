@@ -401,6 +401,68 @@ export const pagesEn = {
   'overview.toAccept': 'Work orders to accept',
   'overview.week': 'week of {date}',
   'overview.none': 'Nothing to do.',
+  'compliance.title': 'Obligations',
+  'compliance.intro':
+    'What the recorded rules say for each site today. Unknown means Flie cannot tell from what is recorded; it is never treated as not required.',
+  'compliance.date': 'For {date}, for the company.',
+  'compliance.noProject': 'Sites without a project',
+  'compliance.counts': '{required} required, {unknown} unknown',
+  'compliance.noSites': 'No active sites to check.',
+  'compliance.next': 'Next:',
+  'compliance.notApplicable': 'Not applicable ({count})',
+  'compliance.sources': 'Rules and sources',
+  'compliance.version': 'version {version}',
+  'compliance.validFrom': 'decides from {date}',
+  'compliance.noInstrument':
+    'No legal instrument recorded yet, so this rule is shown only as unknown.',
+  'compliance.notAdvice':
+    'This is a reading of the recorded sources, not legal advice. Check with your adviser or social secretariat.',
+  'compliance.obligation.attendance-ciaw': 'Daily presence in Checkinatwork (CIAW)',
+  'compliance.obligation.attendance-ciao-construction':
+    'Arrival and departure in Check In and Out at Work (CIaO), construction',
+  'compliance.obligation.attendance-ciao-cleaning':
+    'Start, end and breaks in Check In and Out at Work (CIaO), cleaning',
+  'compliance.obligation.declaration-of-works': 'Declaration of works',
+  'compliance.state.required': 'Required',
+  'compliance.state.not-applicable': 'Not applicable',
+  'compliance.state.unknown': 'Unknown',
+  'compliance.reason.threshold-reached':
+    'The recorded declaration is in scope and reaches the threshold.',
+  'compliance.reason.activity-not-covered': 'The declared activity is not covered by this rule.',
+  'compliance.reason.below-threshold': 'The declared amount is below the threshold.',
+  'compliance.reason.before-cleaning-start': 'Before the start date for cleaning.',
+  'compliance.reason.before-ciao-start': 'Before the configured CIaO start date.',
+  'compliance.reason.from-ciao-start': 'From the configured CIaO start date, CIaO applies instead.',
+  'compliance.reason.not-in-force': 'This rule is no longer in force on this day.',
+  'compliance.reason.other-region': 'This rule belongs to another region.',
+  'compliance.reason.no-duty-for-party': 'This rule gives the company no duty here.',
+  'compliance.reason.activity-unknown':
+    'No declaration of works is recorded for this site on this day.',
+  'compliance.reason.activity-not-modelled': 'Flie does not model this activity.',
+  'compliance.reason.declaration-unknown':
+    'The declaration is missing its reference, amount or subcontracting level.',
+  'compliance.reason.start-date-unknown':
+    'The CIaO start date for construction is not configured in this installation.',
+  'compliance.reason.concrete-before-ciao-start':
+    'Whether CIAW covers this concrete delivery before the CIaO start is not settled.',
+  'compliance.reason.region-unknown': 'The site has no region recorded.',
+  'compliance.reason.rule-not-validated':
+    'The legal instrument and effective date of this rule are not recorded yet.',
+  'compliance.reason.period-not-validated': 'No rule version has been checked for this day.',
+  'compliance.reason.other': 'No explanation is available for this result.',
+  'compliance.action.register-ciaw-before-work':
+    'register each worker in Checkinatwork every working day before work begins',
+  'compliance.action.provide-registration-means':
+    'make sure each person on the site can register and does so',
+  'compliance.action.register-arrival-departure':
+    'each person registers every arrival and departure personally',
+  'compliance.action.register-start-end-breaks':
+    'each person registers start, end and breaks personally',
+  'compliance.action.record-declaration': 'record the declaration of works for this site',
+  'compliance.action.record-region': 'record the region of this site',
+  'compliance.action.configure-ciao-start':
+    'ask whoever runs the installation to set the CIaO start date',
+  'compliance.action.ask-adviser': 'check with your adviser or social secretariat',
   'overview.rateLimits': 'Requests refused for coming too fast',
   'overview.rateLimitSignIn':
     'Sign-in: refused in {minutes} minute(s) of the last 24 hours, last at {time}.',

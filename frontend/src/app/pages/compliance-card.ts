@@ -1,0 +1,260 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api, ApiError } from '../api/api';
+import type {
+  ComplianceEvaluation,
+  ComplianceNextAction,
+  ComplianceOverview,
+  SiteCompliance,
+} from '../api/models';
+import type { MessageKey } from '../i18n/messages';
+import { I18n } from '../i18n/i18n.service';
+import { Session } from '../session/session.service';
+import { groupByProject, lines, type ComplianceLine } from './compliance-summary';
+
+/** Reasons the server gives that this page has words for (domain/compliance.ts). */
+const REASONS: readonly string[] = [
+  'threshold-reached',
+  'activity-not-covered',
+  'below-threshold',
+  'before-cleaning-start',
+  'before-ciao-start',
+  'from-ciao-start',
+  'not-in-force',
+  'other-region',
+  'no-duty-for-party',
+  'activity-unknown',
+  'activity-not-modelled',
+  'declaration-unknown',
+  'start-date-unknown',
+  'concrete-before-ciao-start',
+  'region-unknown',
+  'rule-not-validated',
+  'period-not-validated',
+];
+
+/**
+ * The owner's obligations per project and site (BC1, ADR 0025). The server decides each one
+ * from stored facts and a recorded rule version; this card only words and arranges it. It
+ * shows obligations and next actions, never a blanket compliance badge.
+ */
+@Component({
+  selector: 'flie-compliance-card',
+  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .project {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .project h4,
+    .site h5 {
+      margin: 0;
+      font-size: 1rem;
+    }
+    .site h5 {
+      font-size: 0.9375rem;
+    }
+    .site ul {
+      margin: 0.25rem 0 0;
+      padding-left: 1.1rem;
+    }
+    .site li {
+      margin-bottom: 0.375rem;
+    }
+    .sources li {
+      margin-bottom: 0.375rem;
+    }
+    .instruments {
+      list-style: none;
+      padding-left: 0;
+    }
+    .instruments a {
+      display: inline-block;
+      min-height: 1.5rem;
+      line-height: 1.5rem;
+    }
+  `,
+  template: `
+    <section aria-labelledby="compliance-heading">
+      <h3 id="compliance-heading">{{ i18n.t('compliance.title') }}</h3>
+      <p class="muted small">{{ i18n.t('compliance.intro') }}</p>
+      @if (error(); as error) {
+        <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+      @if (overview(); as o) {
+        <p class="muted small">
+          {{ i18n.t('compliance.date', { date: i18n.formatLocalDate(o.date) }) }}
+        </p>
+        @for (project of projects(); track project.projectId) {
+          <div class="project">
+            <h4>
+              {{ project.projectLabel ?? i18n.t('compliance.noProject') }}
+            </h4>
+            <p class="small">
+              {{
+                i18n.t('compliance.counts', {
+                  required: project.counts.required,
+                  unknown: project.counts.unknown,
+                })
+              }}
+            </p>
+            @for (site of project.sites; track site.worksiteId) {
+              <div class="site">
+                <h5>{{ site.worksiteLabel }}</h5>
+                <ul>
+                  @for (
+                    line of attention(site);
+                    track line.state + line.reason + (line.nextAction ?? '')
+                  ) {
+                    <li>
+                      <strong>{{ names(line) }}</strong>
+                      <span class="badge" [attr.data-compliance]="line.state">{{
+                        i18n.t(stateKey(line))
+                      }}</span>
+                      <br />
+                      <span class="small">{{ reasonText(line) }}</span>
+                      @if (line.nextAction; as action) {
+                        <br />
+                        <span class="small">
+                          {{ i18n.t('compliance.next') }}
+                          @if (linkFor(action, site); as link) {
+                            <a [routerLink]="link">{{ i18n.t(actionKey(action)) }}</a>
+                          } @else {
+                            {{ i18n.t(actionKey(action)) }}
+                          }
+                        </span>
+                      }
+                    </li>
+                  }
+                </ul>
+                @if (quiet(site).length > 0) {
+                  <details>
+                    <summary class="small">
+                      {{ i18n.t('compliance.notApplicable', { count: quiet(site).length }) }}
+                    </summary>
+                    <ul>
+                      @for (line of quietLines(site); track line.reason) {
+                        <li class="small">{{ names(line) }}: {{ reasonText(line) }}</li>
+                      }
+                    </ul>
+                  </details>
+                }
+              </div>
+            }
+          </div>
+        } @empty {
+          <p class="muted">{{ i18n.t('compliance.noSites') }}</p>
+        }
+        <details class="sources">
+          <summary class="small">{{ i18n.t('compliance.sources') }}</summary>
+          <ul>
+            @for (rule of o.rules; track rule.obligation) {
+              <li class="small">
+                <strong>{{ i18n.t(obligationKey(rule)) }}</strong>
+                · {{ i18n.t('compliance.version', { version: rule.version }) }} ·
+                {{ i18n.t('compliance.validFrom', { date: i18n.formatLocalDate(rule.validFrom) }) }}
+                <br />
+                @if (rule.instruments.length > 0) {
+                  <ul class="instruments">
+                    @for (source of rule.instruments; track source.url) {
+                      <li>
+                        <a [href]="source.url" rel="noopener noreferrer" target="_blank">{{
+                          source.citation
+                        }}</a>
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  {{ i18n.t('compliance.noInstrument') }}
+                }
+              </li>
+            }
+          </ul>
+          <p class="small muted">{{ i18n.t('compliance.notAdvice') }}</p>
+        </details>
+      }
+    </section>
+  `,
+})
+export class ComplianceCard implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly session = inject(Session);
+  protected readonly overview = signal<ComplianceOverview | null>(null);
+  protected readonly error = signal<string | null>(null);
+  protected readonly projects = computed(() => {
+    const overview = this.overview();
+    return overview === null
+      ? []
+      : groupByProject(overview.sites, new Intl.Collator(this.i18n.locale()));
+  });
+
+  ngOnInit(): void {
+    void this.load();
+  }
+
+  async load(): Promise<void> {
+    try {
+      this.overview.set(await this.api.get<ComplianceOverview>('/compliance'));
+      this.error.set(null);
+    } catch (error: unknown) {
+      this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
+    }
+  }
+
+  /** What needs a person: unknown first, then required, one line per shared reason. */
+  protected attention(site: SiteCompliance): ComplianceLine[] {
+    return lines(site.evaluations).filter((line) => line.state !== 'not-applicable');
+  }
+
+  protected quiet(site: SiteCompliance): readonly ComplianceEvaluation[] {
+    return site.evaluations.filter((row) => row.state === 'not-applicable');
+  }
+
+  protected quietLines(site: SiteCompliance): ComplianceLine[] {
+    return lines(this.quiet(site));
+  }
+
+  /** The obligations of one line, in the reader's language. */
+  protected names(line: ComplianceLine): string {
+    return line.obligations
+      .map((obligation) => this.i18n.t(this.obligationKey({ obligation })))
+      .join(' · ');
+  }
+
+  protected obligationKey(row: Pick<ComplianceEvaluation, 'obligation'>): MessageKey {
+    return `compliance.obligation.${row.obligation}` as MessageKey;
+  }
+
+  protected stateKey(row: Pick<ComplianceLine, 'state'>): MessageKey {
+    return `compliance.state.${row.state}` as MessageKey;
+  }
+
+  protected actionKey(action: ComplianceNextAction): MessageKey {
+    return `compliance.action.${action}` as MessageKey;
+  }
+
+  /** A reason the page has no words for is shown as unexplained rather than hidden. */
+  protected reasonText(row: Pick<ComplianceLine, 'reason'>): string {
+    return REASONS.includes(row.reason)
+      ? this.i18n.t(`compliance.reason.${row.reason}` as MessageKey)
+      : this.i18n.t('compliance.reason.other');
+  }
+
+  /** Administrators get a link to where the gap is closed; supervisors only the words. */
+  protected linkFor(action: ComplianceNextAction, site: SiteCompliance): string[] | null {
+    if (!this.session.isAdmin()) return null;
+    if (action === 'record-declaration') return ['/sites', site.worksiteId];
+    if (action === 'register-ciaw-before-work') return ['/official-attendance'];
+    return null;
+  }
+}

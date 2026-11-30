@@ -1,0 +1,312 @@
+/**
+ * Compliance engine, first slice (BC1, ADR 0025): versioned rules that each record their legal
+ * instrument, jurisdiction and the dates they are validated for, and an evaluation of one
+ * obligation for one site, date and party as required, not applicable or unknown.
+ *
+ * Unknown is never resolved by a guess: a missing fact, a rule without a recorded instrument or
+ * a date outside the validated period stays unknown, with the next action a person can take.
+ * The attendance rules reuse the official attendance resolver (ADR 0017), so the two never
+ * disagree. Pure functions, no I/O.
+ */
+import type { LocalDate } from './dates';
+import {
+  resolveProvider,
+  type OfficialActivity,
+  type OfficialProviderId,
+} from './official-attendance';
+
+/** Federal rules apply everywhere; a regional rule only where the site's region is known. */
+export type Jurisdiction = 'federal' | 'flanders' | 'brussels' | 'wallonia';
+export type Region = Exclude<Jurisdiction, 'federal'>;
+
+export type ObligationId =
+  | 'attendance-ciaw'
+  | 'attendance-ciao-construction'
+  | 'attendance-ciao-cleaning'
+  | 'declaration-of-works';
+
+export type ComplianceState = 'required' | 'not-applicable' | 'unknown';
+
+/** Whose duty is asked about: the company (employer or contractor) or each person on the site. */
+export type Party = 'company' | 'person-on-site';
+
+export type NextAction =
+  | 'register-ciaw-before-work'
+  | 'provide-registration-means'
+  | 'register-arrival-departure'
+  | 'register-start-end-breaks'
+  | 'record-declaration'
+  | 'record-region'
+  | 'configure-ciao-start'
+  | 'ask-adviser';
+
+export type ComplianceReason =
+  // required
+  | 'threshold-reached'
+  // not applicable
+  | 'activity-not-covered'
+  | 'below-threshold'
+  | 'before-cleaning-start'
+  | 'before-ciao-start'
+  | 'from-ciao-start'
+  | 'not-in-force'
+  | 'other-region'
+  | 'no-duty-for-party'
+  // unknown
+  | 'activity-unknown'
+  | 'activity-not-modelled'
+  | 'declaration-unknown'
+  | 'start-date-unknown'
+  | 'concrete-before-ciao-start'
+  | 'region-unknown'
+  | 'rule-not-validated'
+  | 'period-not-validated';
+
+export interface LegalSource {
+  readonly citation: string;
+  readonly url: string;
+}
+
+/** The facts a rule reads for one site and day. Every one of them may be missing. */
+export interface SiteFacts {
+  readonly date: LocalDate;
+  /** The site's region; sites do not record one yet, so it is null in this slice. */
+  readonly region: Region | null;
+  readonly activity: OfficialActivity | null;
+  readonly declarationReference: string | null;
+  readonly amountExclVatEur: number | null;
+  /** 0 without subcontractor, 1 with one, 2 or more; null when the chain is not recorded. */
+  readonly subcontractingLevels: number | null;
+  /** The configured CIaO start for construction (ADR 0017); null when not configured. */
+  readonly ciaoStartDate: LocalDate | null;
+}
+
+export type Decision =
+  | { readonly state: 'required'; readonly reason: ComplianceReason }
+  | { readonly state: 'not-applicable'; readonly reason: ComplianceReason }
+  | { readonly state: 'unknown'; readonly reason: ComplianceReason };
+
+/** One version of one rule. A new version never changes the dates an older one decides. */
+export interface RuleVersion {
+  readonly obligation: ObligationId;
+  readonly version: number;
+  readonly jurisdiction: Jurisdiction;
+  /** The binding instruments as recorded in the register; empty when none is recorded. */
+  readonly instruments: readonly LegalSource[];
+  /** The register entry that holds the research and its evidence. */
+  readonly register: string;
+  /**
+   * The first day this version decides, inclusive: the instrument's effective date when it is
+   * recorded, otherwise the day the rule was checked against its sources. Earlier days are
+   * unknown, never assumed.
+   */
+  readonly validFrom: LocalDate;
+  /** The day a later version takes over, exclusive; null while this version is current. */
+  readonly validUntil: LocalDate | null;
+  /** False when the instrument or effective date is not recorded: evaluated only as unknown. */
+  readonly validated: boolean;
+  /** The duty each party has where the obligation is required. A party without one has none. */
+  readonly duties: Readonly<Partial<Record<Party, NextAction>>>;
+  readonly decide: (facts: SiteFacts) => Decision;
+}
+
+/** What a rule decided, with the version and the inputs it read, so it can be checked later. */
+export interface Evaluation {
+  readonly obligation: ObligationId;
+  /** Null when no version covers the date. */
+  readonly ruleVersion: number | null;
+  readonly party: Party;
+  readonly state: ComplianceState;
+  readonly reason: ComplianceReason;
+  readonly nextAction: NextAction | null;
+}
+
+const WELFARE_ACT: LegalSource = {
+  citation: 'Welfare Act of 4 August 1996, arts. 31bis to 31octies',
+  url: 'https://www.ejustice.just.fgov.be/eli/wet/1996/08/04/1996012650/justel',
+};
+const PROGRAMME_ACT_2026: LegalSource = {
+  citation: 'Programme Act of 30 May 2026, arts. 124 to 131',
+  url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel',
+};
+const PROGRAMME_ACT_2022: LegalSource = {
+  citation: 'Programme Act of 26 December 2022 (cleaning)',
+  url: 'https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/index.htm',
+};
+
+const ATTENDANCE_REGISTER = 'REG-2c4bad74-a7af-4510-89b3-81d0c6065a48';
+const DECLARATION_REGISTER = 'REG-8bdcdf61-234c-4ec6-9741-8523cefe7819';
+/** The day the attendance rules were last checked against their sources (docs/belgium.md). */
+const ATTENDANCE_CHECKED_ON: LocalDate = '2026-11-29';
+/** CIaO has applied to covered cleaning since this day (docs/belgium.md). */
+const CIAO_CLEANING_FROM: LocalDate = '2024-09-01';
+
+const unknown = (reason: ComplianceReason): Decision => ({ state: 'unknown', reason });
+const notApplicable = (reason: ComplianceReason): Decision => ({ state: 'not-applicable', reason });
+const required: Decision = { state: 'required', reason: 'threshold-reached' };
+
+/**
+ * Projects the attendance resolver onto one provider's obligation: required where it picks that
+ * provider and registration model, not applicable where it picks another or none, unknown where
+ * it asks for review.
+ */
+function attendance(
+  activities: readonly OfficialActivity[],
+  provider: OfficialProviderId,
+): (facts: SiteFacts) => Decision {
+  return (facts) => {
+    if (facts.activity === null) return unknown('activity-unknown');
+    if (!activities.includes(facts.activity)) return notApplicable('activity-not-covered');
+    const decision = resolveProvider(facts);
+    switch (decision.kind) {
+      case 'review':
+        return unknown(decision.reason);
+      case 'none':
+        return notApplicable(decision.reason);
+      case 'provider':
+        if (decision.provider === provider) return required;
+        return notApplicable(provider === 'ciaw' ? 'from-ciao-start' : 'before-ciao-start');
+    }
+  };
+}
+
+/** The rules of this slice. Each obligation keeps every version, oldest first. */
+export const RULES: readonly RuleVersion[] = [
+  {
+    obligation: 'attendance-ciaw',
+    version: 1,
+    jurisdiction: 'federal',
+    instruments: [WELFARE_ACT],
+    register: ATTENDANCE_REGISTER,
+    validFrom: ATTENDANCE_CHECKED_ON,
+    validUntil: null,
+    validated: true,
+    duties: { company: 'register-ciaw-before-work' },
+    decide: attendance(['construction', 'ready-mixed-concrete'], 'ciaw'),
+  },
+  {
+    obligation: 'attendance-ciao-construction',
+    version: 1,
+    jurisdiction: 'federal',
+    instruments: [WELFARE_ACT, PROGRAMME_ACT_2026],
+    register: ATTENDANCE_REGISTER,
+    validFrom: ATTENDANCE_CHECKED_ON,
+    validUntil: null,
+    validated: true,
+    duties: {
+      company: 'provide-registration-means',
+      'person-on-site': 'register-arrival-departure',
+    },
+    decide: attendance(['construction', 'ready-mixed-concrete'], 'ciao'),
+  },
+  {
+    obligation: 'attendance-ciao-cleaning',
+    version: 1,
+    jurisdiction: 'federal',
+    instruments: [WELFARE_ACT, PROGRAMME_ACT_2022],
+    register: ATTENDANCE_REGISTER,
+    validFrom: CIAO_CLEANING_FROM,
+    validUntil: null,
+    validated: true,
+    duties: {
+      company: 'provide-registration-means',
+      'person-on-site': 'register-start-end-breaks',
+    },
+    decide: attendance(['cleaning'], 'ciao'),
+  },
+  {
+    // The thresholds are recorded, but not the instrument or the date they apply from.
+    obligation: 'declaration-of-works',
+    version: 1,
+    jurisdiction: 'federal',
+    instruments: [],
+    register: DECLARATION_REGISTER,
+    validFrom: ATTENDANCE_CHECKED_ON,
+    validUntil: null,
+    validated: false,
+    duties: { company: 'ask-adviser' },
+    decide: () => unknown('rule-not-validated'),
+  },
+];
+
+export const OBLIGATIONS: readonly ObligationId[] = [
+  ...new Set(RULES.map((rule) => rule.obligation)),
+];
+
+/** The version of an obligation that decides a day, if any. */
+export function versionOn(
+  rules: readonly RuleVersion[],
+  obligation: ObligationId,
+  date: LocalDate,
+): RuleVersion | null {
+  return (
+    rules.find(
+      (rule) =>
+        rule.obligation === obligation &&
+        rule.validFrom <= date &&
+        (rule.validUntil === null || date < rule.validUntil),
+    ) ?? null
+  );
+}
+
+/** What a person does next about an unknown, so it can become known. */
+function nextForUnknown(reason: ComplianceReason): NextAction {
+  if (reason === 'activity-unknown' || reason === 'declaration-unknown')
+    return 'record-declaration';
+  if (reason === 'start-date-unknown') return 'configure-ciao-start';
+  if (reason === 'region-unknown') return 'record-region';
+  // A modelling gap, an unvalidated rule or period: only a person with legal advice settles it.
+  return 'ask-adviser';
+}
+
+/** Evaluates one obligation for one site, day and party. Never returns a guess. */
+export function evaluate(
+  rules: readonly RuleVersion[],
+  obligation: ObligationId,
+  facts: SiteFacts,
+  party: Party,
+): Evaluation {
+  const rule = versionOn(rules, obligation, facts.date);
+  const result = (
+    ruleVersion: number | null,
+    decision: Decision,
+    nextAction: NextAction | null,
+  ): Evaluation => ({ obligation, ruleVersion, party, ...decision, nextAction });
+
+  if (rule === null) {
+    const versions = rules.filter((candidate) => candidate.obligation === obligation);
+    // After a version that ended without a successor the rule is no longer in force; before the
+    // first validated day nothing is known.
+    const ended = versions.some(
+      (candidate) => candidate.validUntil !== null && candidate.validUntil <= facts.date,
+    );
+    return ended && !versions.some((candidate) => candidate.validFrom > facts.date)
+      ? result(null, notApplicable('not-in-force'), null)
+      : result(null, unknown('period-not-validated'), 'ask-adviser');
+  }
+  if (!rule.validated) return result(rule.version, unknown('rule-not-validated'), 'ask-adviser');
+  if (rule.jurisdiction !== 'federal') {
+    if (facts.region === null)
+      return result(rule.version, unknown('region-unknown'), 'record-region');
+    if (facts.region !== rule.jurisdiction)
+      return result(rule.version, notApplicable('other-region'), null);
+  }
+  const decision = rule.decide(facts);
+  if (decision.state === 'unknown')
+    return result(rule.version, decision, nextForUnknown(decision.reason));
+  if (decision.state === 'not-applicable') return result(rule.version, decision, null);
+  const duty = rule.duties[party];
+  return duty === undefined
+    ? result(rule.version, notApplicable('no-duty-for-party'), null)
+    : result(rule.version, decision, duty);
+}
+
+/** Every obligation for one site, day and party, in catalogue order. */
+export function evaluateAll(
+  rules: readonly RuleVersion[],
+  facts: SiteFacts,
+  party: Party,
+): Evaluation[] {
+  const obligations = [...new Set(rules.map((rule) => rule.obligation))];
+  return obligations.map((obligation) => evaluate(rules, obligation, facts, party));
+}

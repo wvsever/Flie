@@ -70,6 +70,17 @@ describe('which provider a registration belongs to', () => {
     });
   });
 
+  it('settles a known amount below the shared threshold without a start date', () => {
+    expect(resolveProvider({ ...base, ciaoStartDate: null, amountExclVatEur: 499_999.99 })).toEqual(
+      { kind: 'none', reason: 'below-threshold' },
+    );
+    // Without a declaration the threshold cannot be read, so the start date does not matter.
+    expect(resolveProvider({ ...base, ciaoStartDate: null, declarationReference: null })).toEqual({
+      kind: 'review',
+      reason: 'declaration-unknown',
+    });
+  });
+
   it('puts ready-mixed concrete in CIaO from the start date and asks a person before it', () => {
     const concrete = { ...base, activity: 'ready-mixed-concrete' as const };
     expect(resolveProvider(concrete)).toEqual({

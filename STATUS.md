@@ -55,6 +55,7 @@
 
 - The official Belgian web service contracts are listed in a [source manifest](docs/belgium-sources.md), and local probes show both government signatures can be made in a Worker ([BE1](docs/implementation-plan.md#ticket-be1)); no adapter exists yet.
 - Administrators record each site's declaration of works and see what official registration, if any, applies today. A separate official arrival and departure on Today, and an administrator's official attendance page with CIAW daily presence, work locally through a mock provider that sends nothing ([BE2](docs/implementation-plan.md#ticket-be2)).
+- Supervisors and administrators see on the Overview which obligations each site has today: required, not applicable or unknown. Each one comes with its reason, the next action and the legal sources of the rule version that decided it. Rules are versioned with their instrument and the days they decide. Unknown is never treated as not required. The first rules cover the three official attendance obligations, and the declaration of works shows as unknown until its instrument is recorded ([BC1](docs/belgian-construction-plan.md#ticket-bc1), first slice, [ADR 0025](docs/adr/0025-compliance-engine.md)).
 
 ## Official attendance
 
