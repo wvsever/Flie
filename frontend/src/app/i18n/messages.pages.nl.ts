@@ -129,6 +129,51 @@ export const pagesNl: PageMessages = {
   'officialDay.settled': 'Nagekeken: {state}',
   'officialDay.submissionsTitle': 'Registraties op deze dag',
   'officialDay.noSubmissions': 'Geen officiële registraties op deze dag.',
+  'officialIds.title': 'Officiële identificatiegegevens',
+  'officialIds.intro':
+    'Wat een officiële registratie nodig heeft en Flie apart bewaart: het rijksregisternummer van elke werknemer, het officiële nummer van elke werkgever en de plaats van het werk van elke werf. Alleen beheerders zien deze pagina.',
+  'officialIds.workersTitle': 'Rijksregisternummers',
+  'officialIds.workersHint':
+    'Versleuteld bewaard en nooit meer getoond, alleen de laatste vier cijfers. Neem het over uit de eigen documenten van de werknemer.',
+  'officialIds.noKey':
+    'Deze installatie heeft geen sleutel voor rijksregisternummers (OFFICIAL_ID_KEY), dus ze kunnen niet worden bewaard.',
+  'officialIds.notSet': 'Niet ingevuld',
+  'officialIds.setEnding': 'Ingevuld, eindigend op {last4}',
+  'officialIds.removeNumberOf': 'Het rijksregisternummer van {name} verwijderen',
+  'officialIds.remove': 'Verwijderen',
+  'officialIds.nationalNumber': 'Rijksregisternummer',
+  'officialIds.nationalHint': '11 cijfers; spaties, punten en streepjes worden genegeerd.',
+  'officialIds.employersTitle': 'Werkgeversnummers',
+  'officialIds.numberKind': 'Soort',
+  'officialIds.enterprise': 'Ondernemingsnummer',
+  'officialIds.foreignVat': 'Buitenlands btw-nummer',
+  'officialIds.number': 'Nummer',
+  'officialIds.sitesTitle': 'Plaatsen van het werk',
+  'officialIds.sitesHint':
+    'Wat een registratie als plaats van het werk vermeldt: het adres of de coördinaten van de werf, nooit de positie van een werknemer.',
+  'officialIds.site': 'Werf',
+  'officialIds.placeKind': 'Opgegeven als',
+  'officialIds.address': 'Adres',
+  'officialIds.coordinates': 'Coördinaten',
+  'officialIds.postCode': 'Postcode',
+  'officialIds.municipality': 'Gemeente',
+  'officialIds.street': 'Straat',
+  'officialIds.houseNumber': 'Nummer',
+  'officialIds.boxNumber': 'Bus',
+  'officialIds.latitude': 'Breedtegraad',
+  'officialIds.longitude': 'Lengtegraad',
+  'officialIds.saved': 'Opgeslagen.',
+  'officialIds.savedEnding':
+    'Opgeslagen. Het nummer eindigend op {last4} wordt versleuteld bewaard.',
+  'officialIds.removed': 'Verwijderd.',
+  'officialIds.badNationalNumber':
+    'Dit is geen geldig rijksregisternummer: controleer de 11 cijfers.',
+  'officialIds.badEnterpriseNumber':
+    'Dit is geen geldig ondernemingsnummer: controleer de 10 cijfers.',
+  'officialIds.badForeignVat': 'Vul het buitenlandse btw-nummer in, hoogstens 30 tekens.',
+  'officialIds.badPostCode': 'Vul een Belgische postcode van 4 cijfers in.',
+  'officialIds.badCoordinates':
+    'Vul een breedtegraad van −90 tot 90 en een lengtegraad van −180 tot 180 in.',
   'officialLink.title': 'Officiële aanwezigheid (Check in and out at work)',
   'officialLink.hint':
     'Plak de link of het QR-doel van de werf uit de aangifte van werken. Werkers die hier gepland zijn, zien dan Officiële aanwezigheid registreren op Vandaag, dat de overheidsdienst opent. Flie verstuurt daar niets.',

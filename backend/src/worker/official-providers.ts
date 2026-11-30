@@ -67,7 +67,7 @@ export function ciaoAdapter(env: ProviderEnv, runtime: ProviderRuntime): CiaoPro
  * The official attendance providers this installation has enabled (BE2, ADR 0017 and 0018).
  * None by default. The mock, behind its own flag and only on a loopback host, sends nothing
  * anywhere and replaces every real adapter. The CIaO adapter needs its own flag, credentials
- * and a restricted mapping, which Flie does not provide yet, so no installation can enable it.
+ * and the restricted mapping (ADR 0019); no configuration in the repository sets them.
  */
 export function officialProviders(
   env: ProviderEnv,

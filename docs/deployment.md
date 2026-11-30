@@ -68,7 +68,8 @@ The Worker serves static assets and the API from one origin. `run_worker_first` 
 No official attendance provider is enabled in any deployment; Flie registers nothing with a government service ([ADR 0017](adr/0017-official-attendance-ports.md)).
 
 - `CIAO_START_DATE` (optional, `YYYY-MM-DD`): the day from which CIaO replaces CIAW for construction and ready-mixed concrete, once the company has confirmed it from the legal instrument. Unset or malformed, the site page says a person must decide for those sites; it is never assumed.
-- `CIAO_ADAPTER`, `CIAO_ENVIRONMENT`, `CIAO_CLIENT_ID`, `CIAO_KEY_ALGORITHM` and the secret `CIAO_PRIVATE_KEY` configure the CIaO adapter ([ADR 0018](adr/0018-ciao-adapter.md)). Leave them unset: the adapter also needs a restricted mapping of national numbers that Flie does not provide yet, has only been tested against invented answers, and must pass BE3 in simulation before any use.
+- `CIAO_ADAPTER`, `CIAO_ENVIRONMENT`, `CIAO_CLIENT_ID`, `CIAO_KEY_ALGORITHM` and the secret `CIAO_PRIVATE_KEY` configure the CIaO adapter ([ADR 0018](adr/0018-ciao-adapter.md)). Leave them unset: the adapter has only been tested against invented answers and must pass BE3 in simulation before any use.
+- `OFFICIAL_ID_KEY` (secret, 32 random bytes in base64, for example from `openssl rand -base64 32`) seals workers' national numbers at rest ([ADR 0019](adr/0019-official-identifiers.md)). Without it, the **Official identifiers** page cannot store national numbers. Keep a copy where the company keeps its other secrets: losing it makes the stored numbers unreadable, and they must then be entered again.
 - `OFFICIAL_ATTENDANCE_MOCK=enabled` turns on the mock provider, which sends nothing anywhere, and only on `localhost`, `127.0.0.1` or `[::1]`. The browser tests set it on the `wrangler dev` command line (`scripts/e2e-server.ts`). Never set it in a deployment. To try the official registration locally, run `wrangler dev --var OFFICIAL_ATTENDANCE_MOCK:enabled` from `backend/`, record a covered cleaning declaration on a site, and open Today as a worker planned there.
 
 ## Sign-in configuration
@@ -262,7 +263,6 @@ Each request gets a D1 binding wrapper that adds up `rows_read` and `rows_writte
 3. Read the D1 rows read and written, and the Worker requests and CPU time, from the Cloudflare dashboard's analytics for that window. Compare them with the local figures.
 4. Record the region, the date, the CPU time distribution per route and the maximum, errors and the quotas consumed. Store them as new results under the same evidence entry.
 5. Delete the staging data, or keep it as synthetic staging data only.
-
 ## Authenticated demo target
 
 **Planned; not deployable yet.** [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026) · [DEMO-AUTH](implementation-plan.md#ticket-demo-auth). Current public-demo instructions above remain valid until cutover.

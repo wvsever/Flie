@@ -320,3 +320,36 @@ export interface OfficialDay {
   readonly submissions: readonly OfficialSubmission[];
   readonly unsettled: readonly OfficialSubmission[];
 }
+
+/** A site's configured place of work for official registrations (ADR 0019). */
+export type OfficialPlace =
+  | { readonly kind: 'coordinates'; readonly latitude: number; readonly longitude: number }
+  | {
+      readonly kind: 'address';
+      readonly postCode: string;
+      readonly municipalityName: string;
+      readonly streetName: string;
+      readonly houseNumber: string | null;
+      readonly boxNumber: string | null;
+    };
+
+/** What an administrator sees of the restricted identifiers: never a national number. */
+export interface OfficialIdentifiers {
+  readonly workers: readonly {
+    readonly workerId: string;
+    readonly last4: string;
+    readonly updatedAt: string;
+  }[];
+  readonly employers: readonly {
+    readonly employerId: string;
+    readonly kind: 'enterprise' | 'foreign-vat';
+    readonly number: string;
+    readonly updatedAt: string;
+  }[];
+  readonly sites: readonly {
+    readonly worksiteId: string;
+    readonly place: OfficialPlace;
+    readonly updatedAt: string;
+  }[];
+  readonly canStoreNationalNumbers: boolean;
+}

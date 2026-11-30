@@ -34,6 +34,10 @@ import {
 import { D1DeclarationStore } from './adapters/d1-declaration-store';
 import { D1SubmissionStore } from './adapters/d1-submission-store';
 import { ciaoStartDate, officialProviders } from './official-providers';
+import * as officialIds from '../application/official-identifiers';
+import type { OfficialContextSource } from '../application/official-attendance-ports';
+import { D1OfficialContexts, D1OfficialIdStore } from './adapters/d1-official-id-store';
+import { OfficialIdCipher } from './adapters/official-id-cipher';
 import * as time from '../application/time';
 import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
@@ -536,6 +540,31 @@ const SITE_HANDLERS = {
   'declaration.remove': siteMutation((c, b) =>
     declarations.removeDeclaration(officialDeps(c), c.actor, id(c), b),
   ),
+  'officialIdentifiers.get': siteRead(
+    async (c) => officialIds.officialIdentifiers(await idDeps(c), c.actor),
+    (summary) => summary,
+  ),
+  'worker.nationalNumber.set': siteMutation(async (c, b) =>
+    officialIds.setNationalNumber(await idDeps(c), c.actor, id(c), b),
+  ),
+  'worker.nationalNumber.remove': siteRead(
+    async (c) => officialIds.removeNationalNumber(await idDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'employer.officialNumber.set': siteMutation(async (c, b) =>
+    officialIds.setEmployerNumber(await idDeps(c), c.actor, id(c), b),
+  ),
+  'employer.officialNumber.remove': siteRead(
+    async (c) => officialIds.removeEmployerNumber(await idDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.officialPlace.set': siteMutation(async (c, b) =>
+    officialIds.setSitePlace(await idDeps(c), c.actor, id(c), b),
+  ),
+  'worksite.officialPlace.remove': siteRead(
+    async (c) => officialIds.removeSitePlace(await idDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'officialDay.get': siteRead(
     (c) => declarations.officialDay(officialDeps(c), c.actor, c.url.searchParams.get('date')),
     (day) => day,
@@ -552,13 +581,41 @@ const SITE_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Restricted identifiers (ADR 0019): national numbers are sealed only when OFFICIAL_ID_KEY is set. */
+async function idDeps(c: Context): Promise<officialIds.OfficialIdentifierDeps> {
+  return {
+    ids: new D1OfficialIdStore(c.env.DB),
+    sealer: await OfficialIdCipher.fromSecret(c.env.OFFICIAL_ID_KEY),
+    store: c.sites.store,
+    clock: c.sites.clock,
+  };
+}
+
+/** The adapter's read of the restricted identifiers, or null without OFFICIAL_ID_KEY. */
+function officialContexts(env: Env): OfficialContextSource | null {
+  if (env.OFFICIAL_ID_KEY === undefined) return null;
+  const cipher = OfficialIdCipher.fromSecret(env.OFFICIAL_ID_KEY);
+  return {
+    forSubmission: async (submission) => {
+      const ready = await cipher;
+      return ready === null
+        ? null
+        : new D1OfficialContexts(env.DB, ready).forSubmission(submission);
+    },
+  };
+}
+
 /** Declarations and official attendance (BE2): no provider unless the mock is enabled locally. */
 function officialDeps(c: Context): declarations.DeclarationDeps & OfficialAttendanceDeps {
   const declarationStore = new D1DeclarationStore(c.env.DB);
   return {
     declarations: declarationStore,
     submissions: new D1SubmissionStore(c.env.DB),
-    providers: officialProviders(c.env, c.url.hostname),
+    // The adapter's own settings (ADR 0018) keep it off; the mapping alone does not enable it.
+    providers: officialProviders(c.env, c.url.hostname, {
+      contexts: officialContexts(c.env),
+      fetch: (input, init) => fetch(input, init),
+    }),
     store: c.sites.store,
     clock: c.sites.clock,
     random: c.sites.random,
