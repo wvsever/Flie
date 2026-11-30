@@ -723,6 +723,44 @@ The checks:
 - **Privacy:** the export has an `officialSubmissions` section, and ended-record retention keeps a worker or site that has submissions.
 - **Not shown:** any real provider, mapping of national register numbers, and the routes and screens; these are next in BE2, then BE3 in simulation.
 
+**Results: declarations of works and an explicit registration through the mock (BE2), 30 November 2026** — [ADR 0017 amendment](adr/0017-official-attendance-ports.md#amendment-declarations-of-works-and-an-explicit-registration-through-the-mock-30-november-2026), migration `0023`. Local only, with synthetic declarations and the mock provider; nothing was sent to RSZ. `npm run check` passed with exit code 0:
+
+- backend: 547 tests in 44 files;
+- Angular: 146 tests;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 30 tables;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 108.
+
+The checks:
+
+- **Declarations** (API tests): an administrator records one, with the reference stored in capitals and the amount stored in cents, and the change is audited. An overlapping range is refused with 409. Supervisors and workers get 403, and an unknown site gets 404. A wrong reference, an unknown activity, cleaning without a level, a level for construction, a negative amount and an end before the start are each refused with their field. Removal needs the current version, and only an administrator can remove a declaration. Domain tests cover overlaps, the declaration in force on a day and exact cents.
+- **Today's decision:** without a declaration it is *review*. Covered cleaning is CIaO, and the provider shows as enabled only with the mock. For construction, an unset or malformed `CIAO_START_DATE` gives *review*; a start date in the future gives CIAW and one in the past gives CIaO.
+- **Registration routes:**
+  - Only Robin's planned site is offered, and only with the mock enabled; the yard is declared but Robin is not planned there.
+  - An arrival is received with a receipt. A replay sends nothing new, and no internal time event is created.
+  - Another worker's id gets 403. An unplanned site gets 409 `official-not-planned`. Supervisor and administrator get 403 for CIaO.
+  - A tap 11 minutes old is refused as `too-old`, and nothing is stored.
+  - Without the mock the request gets 503. A non-loopback host never gets the mock.
+  - Reconciliation is for administrators only, and an unknown id gets 404.
+- **Retention:** an archived site's declaration is deleted with the site and its project in one run.
+- **Angular:**
+  - The card shows nothing without an enabled site.
+  - An arrival is sent explicitly and shown as received only with the reference.
+  - Refused and unknown outcomes are shown in words.
+  - Offline, the buttons are disabled and reconnecting sends nothing.
+  - After a lost answer, **Try again** resends the identical request, and a later `too-old` refusal is explained.
+  - The site card explains *review*, records a cleaning declaration and explains an overlap.
+- **Browser** (mobile and desktop):
+  - The administrator records a covered cleaning declaration and sees CIaO with the test-provider note.
+  - The worker sees **Official registration**. It is disabled offline and enabled again once back online.
+  - The worker registers an arrival, which is shown as received with a `MOCK-` reference, and **Start work** remains, so internal time is untouched.
+  - Axe passes on both pages.
+  - The test removes the declaration afterwards.
+- **Not shown:** any real provider, the administrator's screen for submissions and CIAW presence, and retention of submissions.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**

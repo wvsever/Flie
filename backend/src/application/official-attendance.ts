@@ -16,6 +16,7 @@ import {
   type OfficialProviderId,
 } from '../domain/official-attendance';
 import { hasPermission } from '../domain/roles';
+import { isEffectiveOn } from '../domain/sites';
 import type { Actor, Clock } from './identity-ports';
 import type {
   DeclarationSource,
@@ -25,13 +26,17 @@ import type {
 } from './official-attendance-ports';
 import { fail, ok, type Result } from './result';
 import type { SiteStore } from './site-ports';
+import type { Worker } from '../domain/sites';
 
 export interface OfficialAttendanceDeps {
   readonly submissions: SubmissionStore;
   /** The providers this installation enabled; empty by default. */
   readonly providers: readonly OfficialAttendanceProvider[];
   readonly declarations: DeclarationSource;
-  readonly store: Pick<SiteStore, 'findWorkerByUser' | 'getWorker'>;
+  readonly store: Pick<
+    SiteStore,
+    'findWorkerByUser' | 'getWorker' | 'listEngagements' | 'listAssignmentsForWorker'
+  >;
   readonly clock: Clock;
   readonly companyTimeZone: () => Promise<string>;
   /** The configured CIaO start for construction and concrete; null until confirmed. */
@@ -93,6 +98,23 @@ async function mayRegister(
   return hasPermission(actor.role, 'sites:manage');
 }
 
+/** True when the worker is planned on the site that day: nobody registers at a site they are not on. */
+export async function plannedOn(
+  store: OfficialAttendanceDeps['store'],
+  worker: Worker,
+  worksiteId: string,
+  date: LocalDate,
+): Promise<boolean> {
+  const [engagements, assignments] = await Promise.all([
+    store.listEngagements(worker.id),
+    store.listAssignmentsForWorker(worker.id),
+  ]);
+  return assignments.some(
+    (assignment) =>
+      assignment.worksiteId === worksiteId && isEffectiveOn(assignment, date, worker, engagements),
+  );
+}
+
 /**
  * Submits one official registration. A replay of the same id returns the stored submission
  * and never sends again; a send is attempted only from `prepared`, under the lease.
@@ -119,6 +141,13 @@ export async function submitOfficialAttendance(
     return existing.state === 'prepared' ? dispatch(deps, existing) : ok(existing);
   }
 
+  // Anyone but an administrator registers only for themself; checked before anything about
+  // the worker or the site is read, so identifiers reveal nothing.
+  if (
+    !hasPermission(actor.role, 'sites:manage') &&
+    (await deps.store.findWorkerByUser(actor.userId))?.id !== input.workerId
+  )
+    return fail({ kind: 'forbidden' });
   const worker = await deps.store.getWorker(input.workerId);
   if (worker === null) return fail({ kind: 'not-found' });
 
@@ -126,6 +155,8 @@ export async function submitOfficialAttendance(
   const timeZone = await deps.companyTimeZone();
   const today = localDateIn(new Date(now), timeZone);
   const registrationDate = localDateIn(new Date(input.occurredAt), timeZone);
+  if (!(await plannedOn(deps.store, worker, input.worksiteId, registrationDate)))
+    return fail({ kind: 'conflict', reason: 'official-not-planned' });
   const declaration = await deps.declarations.forSite(input.worksiteId, registrationDate);
   const applicability = resolveProvider({
     activity: declaration?.activity ?? null,

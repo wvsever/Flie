@@ -24,6 +24,15 @@ import {
 } from '../application/identity';
 import type { Failure, Result } from '../application/result';
 import * as sites from '../application/sites';
+import * as declarations from '../application/declarations';
+import {
+  reconcileSubmission,
+  submitOfficialAttendance,
+  type OfficialAttendanceDeps,
+} from '../application/official-attendance';
+import { D1DeclarationStore } from './adapters/d1-declaration-store';
+import { D1SubmissionStore } from './adapters/d1-submission-store';
+import { ciaoStartDate, officialProviders } from './official-providers';
 import * as time from '../application/time';
 import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
@@ -515,7 +524,43 @@ const SITE_HANDLERS = {
       },
     });
   },
+  'worksite.official.get': siteRead(
+    (c) => declarations.siteOfficialStatus(officialDeps(c), c.actor, id(c)),
+    (status) => status,
+  ),
+  'worksite.declarations.create': siteMutation(
+    (c, b) => declarations.createDeclaration(officialDeps(c), c.actor, id(c), b),
+    201,
+  ),
+  'declaration.remove': siteMutation((c, b) =>
+    declarations.removeDeclaration(officialDeps(c), c.actor, id(c), b),
+  ),
+  'me.official': siteRead(
+    (c) => declarations.myOfficialStatus(officialDeps(c), c.actor),
+    (status) => status,
+  ),
+  'officialSubmissions.create': siteMutation((c, b) =>
+    submitOfficialAttendance(officialDeps(c), c.actor, b),
+  ),
+  'officialSubmission.reconcile': siteMutation((c) =>
+    reconcileSubmission(officialDeps(c), c.actor, id(c)),
+  ),
 } satisfies Partial<Record<RouteId, Handler>>;
+
+/** Declarations and official attendance (BE2): no provider unless the mock is enabled locally. */
+function officialDeps(c: Context): declarations.DeclarationDeps & OfficialAttendanceDeps {
+  const declarationStore = new D1DeclarationStore(c.env.DB);
+  return {
+    declarations: declarationStore,
+    submissions: new D1SubmissionStore(c.env.DB),
+    providers: officialProviders(c.env, c.url.hostname),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    random: c.sites.random,
+    companyTimeZone: c.sites.companyTimeZone,
+    ciaoStartDate: ciaoStartDate(c.env),
+  };
+}
 
 const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   health: async (context) => {

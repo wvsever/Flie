@@ -111,9 +111,15 @@ const ENDED_DELETES = [
      SELECT w.id FROM workers w
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
+  // A site's declarations of works go with it; the site follows once none is left.
+  `DELETE FROM site_declarations WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
   `DELETE FROM worksites WHERE id IN (
      SELECT s.id FROM worksites s
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+       AND NOT EXISTS (SELECT 1 FROM site_declarations t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   `DELETE FROM projects WHERE id IN (
      SELECT p.id FROM projects p
@@ -513,7 +519,7 @@ export class D1RetentionStore implements RetentionStore {
     const results = await this.db.batch(
       ENDED_DELETES.map((sql) => this.db.prepare(sql).bind(cutoff, cutoffIso, limit)),
     );
-    const [assignments, engagements, workers, worksites, projects] = results.map(changes);
+    const [assignments, engagements, workers, , worksites, projects] = results.map(changes);
     return {
       assignments: assignments ?? 0,
       engagements: engagements ?? 0,

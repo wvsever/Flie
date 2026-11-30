@@ -636,6 +636,122 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Assignment' }
         '409': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/official:
+    get:
+      operationId: getSiteOfficialStatus
+      summary: A worksite's declarations of works and what the official attendance resolver decides for today (administrators).
+      description: >-
+        today is none (with its reason), review (a person decides; with its reason) or a provider (ciaw or ciao, with its
+        registration model). It is never a guess: without a declaration, or for construction without a configured CIaO
+        start date, it is review. providerEnabled is true only when that provider is enabled in this installation, which
+        is only the local mock (BE2). Supervisors and workers get 403; an unknown site 404.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteOfficialStatus' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/declarations:
+    post:
+      operationId: createDeclaration
+      summary: Record a declaration of works for a worksite over a date range (administrators).
+      description: >-
+        The reference is 13 digits or letters without I and O and is stored in capitals. subcontractingLevels is required
+        for cleaning (0, 1, or 2 for two or more) and refused otherwise. 409 declaration-overlaps when the range shares a
+        day with another declaration of the same site. Recording one sends nothing.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DeclarationCreate' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Declaration' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /declarations/{id}:
+    delete:
+      operationId: removeDeclaration
+      summary: Remove a declaration of works (administrators). Submissions already made keep their reference.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200':
+          description: Removed
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [removed]
+                properties:
+                  removed: { type: boolean, const: true }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /me/official:
+    get:
+      operationId: getMyOfficialStatus
+      summary: The sites where the member may register their arrival and departure officially today, and their own registrations of today.
+      description: >-
+        Lists a planned site only when CIaO applies there and is enabled in this installation, which is only the local
+        mock; otherwise sites is empty. Nothing about other sites or other people.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyOfficialStatus' }
+  /official-submissions:
+    post:
+      operationId: submitOfficialAttendance
+      summary: Make one official attendance registration through the enabled provider; separate from internal time.
+      description: >-
+        id is the client's mutation id: a replay returns the stored submission and never sends again; the same id with
+        other values is 409 mutation-reused. CIaO arrivals and departures come only from the worker, for themself, at a
+        site they are planned on that day (otherwise 403, or 409 official-not-planned), and at most 10 minutes old
+        (422 too-old): an offline tap is refused, never sent later. A CIAW presence comes from an administrator, for today
+        or tomorrow. 409 official-none-<reason> or official-review-<reason> when the resolver decides nothing is to be
+        registered or a person must decide; 503 official-provider-not-enabled without a provider. The answer's state is
+        received only with the provider's receipt; otherwise rejected (with the provider's codes) or outcome-unknown.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OfficialSubmissionCreate' }
+      responses:
+        '200':
+          description: The stored submission and its state.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OfficialSubmission' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /official-submissions/{id}/reconcile:
+    post:
+      operationId: reconcileOfficialSubmission
+      summary: Settle an outcome-unknown submission through the provider's lookup, never by sending again (administrators).
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The submission after the lookup; it stays outcome-unknown when the lookup cannot tell.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OfficialSubmission' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /me/day:
     get:
       operationId: getMyDay
@@ -2055,6 +2171,112 @@ components:
         version: { type: integer, minimum: 0 }
         storedBytes: { type: integer, description: Photos stored or being uploaded. }
         photoCount: { type: integer }
+    Declaration:
+      type: object
+      required:
+        [
+          id,
+          worksiteId,
+          startsOn,
+          endsOn,
+          activity,
+          declarationReference,
+          amountExclVatCents,
+          subcontractingLevels,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        startsOn: { $ref: '#/components/schemas/LocalDate' }
+        endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        activity: { type: string, enum: [construction, ready-mixed-concrete, cleaning, other] }
+        declarationReference: { type: string, pattern: '^[A-HJ-NP-Z0-9]{13}$' }
+        amountExclVatCents: { type: integer, minimum: 0 }
+        subcontractingLevels: { type: [integer, 'null'], minimum: 0, maximum: 2 }
+        version: { type: integer }
+    DeclarationCreate:
+      type: object
+      required: [activity, declarationReference, amountExclVatEur, startsOn]
+      properties:
+        activity: { type: string, enum: [construction, ready-mixed-concrete, cleaning, other] }
+        declarationReference: { type: string }
+        amountExclVatEur: { type: number, minimum: 0 }
+        subcontractingLevels: { type: [integer, 'null'], minimum: 0, maximum: 2 }
+        startsOn: { $ref: '#/components/schemas/LocalDate' }
+        endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    Applicability:
+      type: object
+      required: [kind]
+      properties:
+        kind: { type: string, enum: [none, review, provider] }
+        reason: { type: string, description: 'For none and review.' }
+        provider: { type: string, enum: [ciaw, ciao] }
+        model: { type: string, enum: [daily-presence, arrival-departure, start-end-breaks] }
+    SiteOfficialStatus:
+      type: object
+      required: [date, declarations, today, providerEnabled]
+      properties:
+        date: { $ref: '#/components/schemas/LocalDate' }
+        declarations: { type: array, items: { $ref: '#/components/schemas/Declaration' } }
+        today: { $ref: '#/components/schemas/Applicability' }
+        providerEnabled: { type: boolean }
+    MyOfficialStatus:
+      type: object
+      required: [date, workerId, sites, submissions]
+      properties:
+        date: { $ref: '#/components/schemas/LocalDate' }
+        workerId: { type: [string, 'null'], format: uuid }
+        sites:
+          type: array
+          items:
+            type: object
+            required: [worksiteId, provider, actions]
+            properties:
+              worksiteId: { type: string, format: uuid }
+              provider: { type: string, enum: [ciao] }
+              actions: { type: array, items: { type: string, enum: [in, out] } }
+        submissions: { type: array, items: { $ref: '#/components/schemas/OfficialSubmission' } }
+    OfficialSubmissionCreate:
+      type: object
+      required: [id, workerId, worksiteId, action, occurredAt]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        action: { type: string, enum: [in, out, presence] }
+        occurredAt: { type: string, format: date-time }
+    OfficialSubmission:
+      type: object
+      required:
+        [
+          id,
+          provider,
+          workerId,
+          worksiteId,
+          declarationReference,
+          action,
+          occurredAt,
+          registrationDate,
+          state,
+          attempts,
+          receiptReference,
+          problems,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        provider: { type: string, enum: [ciaw, ciao] }
+        workerId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        declarationReference: { type: string }
+        action: { type: string, enum: [in, out, presence] }
+        occurredAt: { type: string, format: date-time }
+        registrationDate: { $ref: '#/components/schemas/LocalDate' }
+        state: { type: string, enum: [prepared, dispatching, received, rejected, outcome-unknown] }
+        attempts: { type: integer }
+        receiptReference:
+          { type: [string, 'null'], description: 'Present only with a positive receipt.' }
+        problems: { type: array, items: { type: string } }
     RateLimitAlerts:
       type: object
       required: [asOf, since, refusals]

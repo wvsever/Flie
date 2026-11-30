@@ -226,8 +226,13 @@ describe('what decides whether anything is sent', () => {
   });
 
   it('refuses when the provider is not enabled, which is the default', async () => {
-    expect(officialProviders({})).toEqual([]);
-    expect(officialProviders({ OFFICIAL_ATTENDANCE_MOCK: 'yes' })).toEqual([]);
+    expect(officialProviders({}, 'localhost')).toEqual([]);
+    expect(officialProviders({ OFFICIAL_ATTENDANCE_MOCK: 'yes' }, 'localhost')).toEqual([]);
+    // Never on a deployed host, even with the flag set.
+    expect(
+      officialProviders({ OFFICIAL_ATTENDANCE_MOCK: 'enabled' }, 'flie.example.invalid'),
+    ).toEqual([]);
+    expect(officialProviders({ OFFICIAL_ATTENDANCE_MOCK: 'enabled' }, 'localhost')).toHaveLength(2);
     const result = await submitOfficialAttendance(
       deps('construction', 750_000, []),
       worker,

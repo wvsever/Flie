@@ -78,7 +78,13 @@ export type RouteId =
   | 'rateLimitAlerts.get'
   | 'timesheets.approvals'
   | 'privacy.export'
-  | 'privacy.erase';
+  | 'privacy.erase'
+  | 'worksite.official.get'
+  | 'worksite.declarations.create'
+  | 'declaration.remove'
+  | 'me.official'
+  | 'officialSubmissions.create'
+  | 'officialSubmission.reconcile';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -129,6 +135,15 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'worksite.assignments.list', POST: 'worksite.assignments.create' },
   },
   { path: '/assignments/:id/end', methods: { POST: 'assignment.end' } },
+  { path: '/worksites/:id/official', methods: { GET: 'worksite.official.get' } },
+  { path: '/worksites/:id/declarations', methods: { POST: 'worksite.declarations.create' } },
+  { path: '/declarations/:id', methods: { DELETE: 'declaration.remove' } },
+  { path: '/me/official', methods: { GET: 'me.official' } },
+  { path: '/official-submissions', methods: { POST: 'officialSubmissions.create' } },
+  {
+    path: '/official-submissions/:id/reconcile',
+    methods: { POST: 'officialSubmission.reconcile' },
+  },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
