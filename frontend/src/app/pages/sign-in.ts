@@ -69,8 +69,24 @@ const KNOWN_ERRORS = new Set([
       overflow-wrap: anywhere;
     }
 
+    .auth-card:has(.dev-accounts-only) {
+      padding-top: 1.25rem;
+    }
+
+    .center-page:has(.dev-accounts-only) {
+      padding-top: 1rem;
+    }
+
+    .auth-header:has(h1.visually-hidden) {
+      margin-bottom: 1rem;
+    }
+
     .auth-header:has(h1.visually-hidden) .auth-brand {
       margin-bottom: 0;
+    }
+
+    .auth-header:has(h1.visually-hidden) .muted {
+      font-size: 0.875rem;
     }
 
     .auth-brand img {
@@ -209,7 +225,7 @@ const KNOWN_ERRORS = new Set([
       <div class="auth-card">
         <header class="auth-header">
           <p class="auth-brand">
-            <img src="icons/flie-icon-192.png" alt="" width="44" height="44" />
+            <img src="icons/flie-icon-192.png" alt="" width="40" height="40" />
             <span>{{ company.name() }}</span>
           </p>
           <!-- In a demo the logo, company name and role cards say enough; the heading stays for screen readers. -->
@@ -217,9 +233,7 @@ const KNOWN_ERRORS = new Set([
             {{ i18n.t(demoOnly() ? 'signIn.demoTitle' : 'signIn.title') }}
           </h1>
           <!-- In a demo the role cards explain themselves; a real sign-in says what it is for. -->
-          @if (!demoOnly()) {
-            <p class="muted">{{ i18n.t('signIn.intro') }}</p>
-          }
+          <p class="muted">{{ i18n.t(demoOnly() ? 'signIn.demoHint' : 'signIn.intro') }}</p>
         </header>
 
         @if (notice(); as notice) {

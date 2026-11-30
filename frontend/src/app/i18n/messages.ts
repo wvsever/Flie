@@ -56,7 +56,8 @@ const en = {
   'signIn.roleHint.employee': 'Clock in, log work and add photos.',
   'signIn.roleHint.supervisor': 'Plan crews and approve hours.',
   'signIn.roleHint.admin': 'Manage people, sites and settings.',
-  'signIn.demoHint': 'Choose a role to explore the invented demo company. No account is needed.',
+  'signIn.demoHint':
+    'Choose a demo person. A real installation signs in through the company’s own identity provider.',
   'signIn.error.forbidden':
     'This account has no access to {company}. Ask your administrator for an invitation.',
   'signIn.error.sign-in-expired': 'The sign-in took too long. Please start again.',

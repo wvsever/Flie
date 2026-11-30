@@ -51,7 +51,7 @@ export const nl: CoreMessages = {
   'signIn.roleHint.supervisor': 'De ploeg plannen en hun uren goedkeuren.',
   'signIn.roleHint.admin': 'Mensen, werven en instellingen beheren.',
   'signIn.demoHint':
-    'Kies een rol om het verzonnen demobedrijf te verkennen. Je hebt geen account nodig.',
+    'Kies een demopersoon. Een echte installatie meldt aan via de eigen identiteitsprovider van het bedrijf.',
   'signIn.error.forbidden':
     'Dit account heeft geen toegang tot {company}. Vraag je beheerder om een uitnodiging.',
   'signIn.error.sign-in-expired': 'Het aanmelden duurde te lang. Begin opnieuw.',

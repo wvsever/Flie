@@ -52,7 +52,7 @@ export const fr: CoreMessages = {
   'signIn.roleHint.supervisor': "Planifier l'équipe et approuver ses heures.",
   'signIn.roleHint.admin': 'Gérer le personnel, les chantiers et les paramètres.',
   'signIn.demoHint':
-    "Choisissez un rôle pour découvrir l'entreprise de démonstration inventée. Aucun compte n'est nécessaire.",
+    'Choisissez une personne de démonstration. Une vraie installation se connecte via le fournisseur d’identité de l’entreprise.',
   'signIn.error.forbidden':
     "Ce compte n'a pas accès à {company}. Demandez une invitation à votre administrateur.",
   'signIn.error.sign-in-expired': 'La connexion a pris trop de temps. Veuillez recommencer.',
