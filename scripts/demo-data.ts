@@ -14,8 +14,11 @@
  * It needs no Cloudflare account and touches no cloud resource.
  *
  * Usage:
- *   node scripts/demo-data.ts [--reset] [--language nl|fr] [--port 8790]
- *   node scripts/demo-data.ts --rehearse   (throwaway database, then checks; used by npm run check)
+ *   node scripts/demo-data.ts [--reset] [--language nl|fr] [--crew 25] [--port 8790]
+ *   node scripts/demo-data.ts --rehearse   (throwaway database, then checks)
+ *   node scripts/demo-data.ts --serve      (throwaway database, then keeps serving; for the guide's browser test)
+ *   node scripts/demo-data.ts --snapshot database/seed/demo-company.sql
+ *                                          (the public demo's company: no photos, no live clock-ins)
  */
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
@@ -44,8 +47,11 @@ const { values: options } = parseArgs({
   options: {
     reset: { type: 'boolean', default: false },
     rehearse: { type: 'boolean', default: false },
+    serve: { type: 'boolean', default: false },
+    snapshot: { type: 'string' },
     language: { type: 'string', default: 'nl' },
     port: { type: 'string', default: '8790' },
+    crew: { type: 'string', default: '0' },
   },
 });
 if (options.language !== 'nl' && options.language !== 'fr') {
@@ -53,7 +59,9 @@ if (options.language !== 'nl' && options.language !== 'fr') {
 }
 const language: DemoLanguage = options.language;
 const text: DemoText = TEXT[language];
-const workDir = options.rehearse ? mkdtempSync(join(tmpdir(), 'flie-demo-')) : null;
+const snapshotFile = options.snapshot;
+const throwaway = options.rehearse || options.serve || snapshotFile !== undefined;
+const workDir = throwaway ? mkdtempSync(join(tmpdir(), 'flie-demo-')) : null;
 const persistDir = workDir ?? join(backend, '.wrangler', 'state');
 const port = Number(options.port);
 const base = `http://127.0.0.1:${String(port)}`;
@@ -178,7 +186,9 @@ const formerLastDay = addDays(thisMonday, -7 * 3 - 3); // Friday, four weeks ago
 // ---------------------------------------------------------------------------
 // The company.
 
+/** The core cast, which the demo guide names, and `x1`, `x2`… for the extra crew of --crew. */
 type PersonKey =
+  | `x${number}`
   | 'admin'
   | 'sup1'
   | 'sup2'
@@ -257,6 +267,43 @@ function person(key: PersonKey): Person {
   if (found === undefined) throw new Error(`unknown person ${key}`);
   return found;
 }
+
+// --crew adds employees of the company, spread over the active sites. Their names come from a
+// separate sequence, so the core cast keeps the names the demo guide uses.
+const extraCrew = Number(options.crew);
+if (!Number.isInteger(extraCrew) || extraCrew < 0 || extraCrew > 200) {
+  throw new Error('--crew must be a whole number from 0 to 200');
+}
+const CREW_SITES: readonly SiteKey[] = ['bruges', 'mechelen', 'ghent', 'leuven', 'namur'];
+const extraSites = new Map<PersonKey, SiteKey>();
+{
+  const pick = mulberry32(4242);
+  const taken = new Set(personNames);
+  const other: DemoLanguage = language === 'nl' ? 'fr' : 'nl';
+  const candidates = [...FIRST_NAMES[language], ...FIRST_NAMES[other].slice(0, 6)].flatMap(
+    (first) =>
+      [...SURNAMES[language], ...SURNAMES[other].slice(0, 6)].map((last) => `${first} ${last}`),
+  );
+  for (let i = candidates.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(pick() * (i + 1));
+    [candidates[i], candidates[j]] = [candidates[j] ?? '', candidates[i] ?? ''];
+  }
+  const free = candidates.filter((name) => !taken.has(name));
+  for (let i = 0; i < extraCrew; i += 1) {
+    const key: PersonKey = `x${i + 1}`;
+    people.set(key, {
+      key,
+      name: free[i] ?? `Crew member ${String(i + 1)}`,
+      role: 'employee',
+      employer: 'own',
+      userId: randomUUID(),
+      workerId: randomUUID(),
+      deactivated: false,
+    });
+    extraSites.set(key, CREW_SITES[i % CREW_SITES.length] ?? 'bruges');
+  }
+}
+
 const workerOf = (key: PersonKey): string => {
   const id = person(key).workerId;
   if (id === null) throw new Error(`${key} is not a worker`);
@@ -329,6 +376,8 @@ function siteFor(key: PersonKey, date: string): SiteKey | null {
       return day <= 3 ? 'leuven' : 'namur';
     case 'admin':
       return null;
+    default:
+      return extraSites.get(key) ?? null;
   }
 }
 const crewSites: Partial<Record<PersonKey, SiteKey[]>> = {
@@ -345,6 +394,7 @@ const crewSites: Partial<Record<PersonKey, SiteKey[]>> = {
   r1: ['bruges'],
   r2: ['bruges'],
   former: ['bruges'],
+  ...Object.fromEntries([...extraSites].map(([key, site]) => [key, [site]])),
 };
 
 // ---------------------------------------------------------------------------
@@ -668,6 +718,12 @@ async function api<T>(as: PersonKey, method: string, path: string, body?: unknow
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
+  if (response.status === 429) {
+    // The rate limit (ADR 0015) counts changes per member per minute; wait as asked, then retry.
+    const wait = Number(response.headers.get('retry-after') ?? '5');
+    await new Promise((resolve) => setTimeout(resolve, (wait + 1) * 1000));
+    return api<T>(as, method, path, body);
+  }
   const payload = await response.text();
   if (!response.ok) {
     throw new Error(`${as} ${method} ${path} answered ${String(response.status)}: ${payload}`);
@@ -697,7 +753,7 @@ async function startServer(): Promise<ChildProcess> {
   for (let attempt = 0; attempt < 120; attempt += 1) {
     if (dev.exitCode !== null) throw new Error(`wrangler dev exited:\n${log}`);
     try {
-      const health = await fetch(`${base}/api/v1/health`);
+      const health = await fetch(`${base}/api/v1/health`, { signal: AbortSignal.timeout(5000) });
       if (health.status === 200) return dev;
     } catch {
       // Not listening yet.
@@ -771,7 +827,7 @@ async function timesheets(): Promise<number> {
     }
   }
   // Two weeks ago, one Friday lunch break was never clocked. The office reopens the
-  // approved week, the supervisor adds the break with a reason, and approves it again.
+  // approved week and the supervisor adds the break with a reason.
   if (forgottenBreakDay !== null) {
     const day = forgottenBreakDay;
     await api('admin', 'POST', '/timesheets/reopen', {
@@ -792,7 +848,8 @@ async function timesheets(): Promise<number> {
         reason: text.addBreak,
       });
     }
-    await approve('e1', twoWeeksAgo);
+    // He hands the corrected week in again; a reviewer sees the history and approves it.
+    await submit('e1', twoWeeksAgo);
   }
   return approved;
 }
@@ -920,7 +977,8 @@ async function workOrders(): Promise<number> {
     await act('admin', 'assign', { workerId: workerOf(step.assignee) });
     if (step.until === 'assigned') continue;
     await act(step.assignee, 'start');
-    for (const scene of PHOTOS[step.key] ?? []) {
+    // A public demo has no photo storage, so its snapshot has no photos.
+    for (const scene of snapshotFile === undefined ? (PHOTOS[step.key] ?? []) : []) {
       await uploadPhoto(step.assignee, order.id, sitePhoto(scene, photoSeed++));
       photos += 1;
     }
@@ -1047,6 +1105,149 @@ async function today_(): Promise<number> {
 
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// 5. The public demo's snapshot (ADR 0016): every table, with expressions that move dates.
+
+/** Tables a snapshot never carries: migration history, SQLite internals and sign-ins. */
+const NOT_IN_SNAPSHOT = new Set(['d1_migrations', 'sqlite_sequence', 'sessions', 'auth_flows']);
+const DATE_COLUMNS = new Set([
+  'starts_on',
+  'ends_on',
+  'week_start',
+  'planned_on',
+  'shift_date',
+  'absence_date',
+  'from_date',
+]);
+/** Columns that hold dates inside other values, and how to move them. */
+const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
+  'schedule_revisions.shifts': 'plan',
+  'audit_events.metadata': 'audit',
+  // A week's audit events name it as `<workerId>/<week start>`; retention matches on it.
+  'audit_events.resource_id': 'week-suffix',
+};
+/** `_at` columns that hold a local clock time (HH:MM), which never moves. */
+const CLOCK_TIMES = new Set([
+  'shifts.starts_at',
+  'shifts.ends_at',
+  'absences.starts_at',
+  'absences.ends_at',
+]);
+const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+const STATEMENT_BYTES = 90_000; // D1 allows 100 KB per statement.
+const DATE_LIKE = /\d{4}-\d{2}-\d{2}/;
+
+type Cell = string | number | null;
+
+function writeSnapshot(file: string): string {
+  const tableNames = (
+    JSON.parse(
+      wrangler([
+        'd1',
+        'execute',
+        'DB',
+        '--json',
+        '--command',
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE '\\_cf\\_%' ESCAPE '\\' ORDER BY name",
+      ]),
+    ) as { results: { name: string }[] }[]
+  )
+    .flatMap((part) => part.results.map((r) => r.name))
+    .filter((name) => !NOT_IN_SNAPSHOT.has(name));
+  const sql = tableNames
+    .map(
+      (t) =>
+        `SELECT json_group_array(name) AS columns FROM (SELECT name FROM pragma_table_info('${t}') ORDER BY cid); SELECT * FROM "${t}" ORDER BY rowid;`,
+    )
+    .join(' ');
+  const parts = JSON.parse(wrangler(['d1', 'execute', 'DB', '--json', '--command', sql])) as {
+    results: Record<string, Cell>[];
+  }[];
+
+  const dates = new Set<string>();
+  const statements: string[] = [];
+  let rows = 0;
+  tableNames.forEach((table, index) => {
+    const columns = JSON.parse(
+      String(parts[index * 2]?.results[0]?.['columns'] ?? '[]'),
+    ) as string[];
+    const records = parts[index * 2 + 1]?.results ?? [];
+    if (table === 'work_order_photos' && records.length > 0) {
+      throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
+    }
+    const timestamp = (expr: string): string =>
+      `strftime('%Y-%m-%dT%H:%M:%fZ', ${expr}, (SELECT m FROM demo_shift WHERE d = substr(${expr}, 1, 10)))`;
+    const expressions = columns.map((column, i) => {
+      const c = `column${String(i + 1)}`;
+      const json = JSON_DATES[`${table}.${column}`];
+      if (json === 'plan') {
+        return `(SELECT json_group_array(json_set(j.value, '$.date', date(json_extract(j.value, '$.date'), '{{DAYS}} days'))) FROM json_each(${c}) AS j)`;
+      }
+      if (json === 'audit') {
+        const at = `json_extract(${c}, '$.occurredAt')`;
+        return `CASE WHEN ${at} IS NULL THEN ${c} ELSE json_set(${c}, '$.occurredAt', ${timestamp(at)}) END`;
+      }
+      if (json === 'week-suffix') {
+        const slash = `instr(${c}, '/')`;
+        return `CASE WHEN ${slash} = 0 THEN ${c} ELSE substr(${c}, 1, ${slash}) || date(substr(${c}, ${slash} + 1), '{{DAYS}} days') END`;
+      }
+      if (DATE_COLUMNS.has(column)) return `date(${c}, '{{DAYS}} days')`;
+      if (column.endsWith('_at') && !CLOCK_TIMES.has(`${table}.${column}`)) return timestamp(c);
+      return c;
+    });
+    // Every date must be moved: refuse values that look like dates in a column we do not move.
+    for (const record of records) {
+      columns.forEach((column) => {
+        const value = record[column] ?? null;
+        if (typeof value !== 'string') return;
+        const json = JSON_DATES[`${table}.${column}`];
+        if (CLOCK_TIMES.has(`${table}.${column}`)) return;
+        if (column.endsWith('_at')) {
+          if (!ISO_TIMESTAMP.test(value)) {
+            throw new Error(`${table}.${column} holds "${value}", not a timestamp: classify it.`);
+          }
+          dates.add(value.slice(0, 10));
+        } else if (json === 'audit') {
+          const at = (JSON.parse(value) as { occurredAt?: string }).occurredAt;
+          if (at !== undefined) dates.add(at.slice(0, 10));
+        } else if (json === 'week-suffix') {
+          if (DATE_LIKE.test(value) && !/^[^/]+\/\d{4}-\d{2}-\d{2}$/.test(value)) {
+            throw new Error(`Unexpected date in ${table}.${column}: ${value}`);
+          }
+        } else if (json === undefined && !DATE_COLUMNS.has(column) && DATE_LIKE.test(value)) {
+          // Free text may mention a date only in invented notes; none of ours do.
+          throw new Error(`Unclassified date in ${table}.${column}: classify it in writeSnapshot.`);
+        }
+      });
+    }
+    const head = `INSERT INTO "${table}" (${columns.map((c) => `"${c}"`).join(', ')}) SELECT ${expressions.join(', ')} FROM (VALUES `;
+    let chunk: string[] = [];
+    let size = head.length;
+    const flush = (): void => {
+      if (chunk.length > 0) statements.push(`${head}${chunk.join(',\n')})`);
+      chunk = [];
+      size = head.length;
+    };
+    for (const record of records) {
+      const values = row(...columns.map((column) => record[column] ?? null));
+      if (size + values.length + 2 > STATEMENT_BYTES) flush();
+      chunk.push(values);
+      size += values.length + 2;
+      rows += 1;
+    }
+    flush();
+  });
+  const header = [
+    `-- flie-demo-snapshot reference=${today} timezone=${TZ}`,
+    `tables=${tableNames.join(',')}`,
+    `dates=${[...dates].sort().join(',')}`,
+  ].join(' ');
+  const comment =
+    '-- Generated by node scripts/demo-data.ts --snapshot. Synthetic data only; do not edit by hand.';
+  writeFileSync(join(root, file), `${header}\n${comment}\n${statements.join('\n--;;\n')}\n`);
+  return `${String(rows)} rows in ${String(tableNames.length)} tables, ${String(statements.length)} statements`;
+}
+
 interface Dashboard {
   readonly workingNow: unknown[];
   readonly pendingSites: unknown[];
@@ -1060,7 +1261,7 @@ async function main(): Promise<void> {
   if (!existsSync(join(root, 'frontend', 'dist', 'frontend', 'browser', 'index.html'))) {
     throw new Error('Frontend build missing: run "npm run build -w frontend" first.');
   }
-  if (!options.rehearse) {
+  if (!throwaway) {
     if (options.reset) {
       rmSync(persistDir, { recursive: true, force: true });
     } else if (existingUsers() > 0) {
@@ -1077,7 +1278,8 @@ async function main(): Promise<void> {
     const orders = await workOrders();
     const shifts = await plan();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
-    const working = await today_();
+    // A snapshot is replayed on later days, so it records nothing of today.
+    const working = snapshotFile === undefined ? await today_() : 0;
     const dashboard = await api<Dashboard>('admin', 'GET', '/dashboard');
 
     const checks: [string, boolean][] = [
@@ -1099,10 +1301,14 @@ async function main(): Promise<void> {
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;
 
-    if (!options.rehearse) {
+    if (snapshotFile !== undefined) {
+      const written = writeSnapshot(snapshotFile);
+      console.log(`  Snapshot written to ${snapshotFile}: ${written}.`);
+    }
+    if (!throwaway) {
       console.log('\nSign in on the demo sign-in page as:');
       for (const p of people.values()) {
-        if (p.userId === null) continue;
+        if (p.userId === null || extraSites.has(p.key)) continue;
         const role = p.deactivated ? 'former employee' : (p.role ?? '');
         const supervised = (Object.entries(supervisorOf) as [SiteKey, PersonKey][])
           .filter(([, key]) => key === p.key)
@@ -1111,10 +1317,19 @@ async function main(): Promise<void> {
         const sites = p.role === 'supervisor' ? supervised : crew;
         console.log(`  ${p.name.padEnd(20)} ${role.padEnd(16)} ${sites.join(', ')}`);
       }
+      if (extraCrew > 0)
+        console.log(`  … and ${String(extraCrew)} more employees across the sites`);
       console.log('\nWhat to try with each role: docs/demo-guide.md');
       console.log('Start the app with "npm run dev -w backend" and open http://localhost:8787.');
     }
     process.exitCode = 0;
+    if (options.serve) {
+      console.log(`Serving the demo company on ${base} until stopped.`);
+      await new Promise<void>((resolve) => {
+        process.once('SIGTERM', resolve);
+        process.once('SIGINT', resolve);
+      });
+    }
   } finally {
     dev.kill('SIGTERM');
     if (workDir !== null) rmSync(workDir, { recursive: true, force: true });

@@ -1,0 +1,117 @@
+import { devices, expect, test, type Page } from '@playwright/test';
+
+/**
+ * Every person and promise the demo guide (docs/demo-guide.md) names, checked in the Dutch
+ * demo company that `node scripts/demo-data.ts` builds. If this fails after a change to the
+ * app or the generator, update the guide in the same change.
+ */
+
+async function signInAs(page: Page, name: string): Promise<void> {
+  await page.goto('/sign-in');
+  await page.getByRole('button', { name: new RegExp(name) }).click();
+  await expect(
+    page.getByRole('heading', { name: `Hallo, ${name.split(' ')[0] ?? name}` }),
+  ).toBeVisible();
+}
+
+function card(page: Page, text: string): ReturnType<Page['getByRole']> {
+  return page.getByRole('listitem').filter({ hasText: text });
+}
+
+test('the sign-in page offers everyone the guide names', async ({ page }) => {
+  await page.goto('/sign-in');
+  for (const name of [
+    'Dries Aerts',
+    'Wim Hermans',
+    'Tom Wouters',
+    'Jan Renard',
+    'Kevin Vermeulen',
+  ]) {
+    await expect(page.getByRole('button', { name: new RegExp(name) })).toBeVisible();
+  }
+});
+
+test.describe('as a worker, on a phone', () => {
+  const pixel: Record<string, unknown> = { ...devices['Pixel 7'] };
+  delete pixel['defaultBrowserType'];
+  test.use(pixel);
+
+  test('Dries Aerts sees his site, the published plan and his work order', async ({ page }) => {
+    page.on('response', (response) => {
+      if (response.url().includes('/api/') && response.status() >= 400) {
+        console.log(`${String(response.status())} ${response.url()}`);
+      }
+    });
+    await signInAs(page, 'Dries Aerts');
+    await expect(page.getByText('Kapucijnenvoer 41, 8000 Brugge')).toBeVisible();
+    await expect(page.getByText(/Planningsversie 2/)).toBeVisible();
+    await expect(page.getByText('Badkamer: leidingen plaatsen')).toBeVisible();
+    await expect(page.getByText('Bezig').first()).toBeVisible();
+  });
+
+  test('Wim Hermans started without a site when crews are clocked in', async ({ page }) => {
+    await signInAs(page, 'Wim Hermans');
+    await expect(page.getByText('Graslei 9, 2800 Mechelen')).toBeVisible();
+    // Crews are clocked in only on a working day between 06:30 and 21:00.
+    if (await page.getByText(/Aan het werk sinds/).isVisible()) {
+      await expect(page.getByText('Nog geen werf gekozen').first()).toBeVisible();
+    }
+  });
+});
+
+test('Tom Wouters reviews weeks, the approval history and work to accept', async ({ page }) => {
+  await signInAs(page, 'Tom Wouters');
+  await expect(page.getByText('Weken goed te keuren')).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: /Dakgoot achtergevel vervangen · Rijwoning Brugge/ }),
+  ).toBeVisible();
+
+  await page.goto('/timesheets');
+  await page.getByRole('button', { name: 'Vorige week' }).click();
+  await expect(card(page, 'Ruben François').getByText('Niet ingediend')).toBeVisible();
+  await expect(card(page, 'Wim Hermans').getByText('Ingediend', { exact: true })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Vorige week' }).click();
+  const dries = card(page, 'Dries Aerts');
+  // The list re-renders when the week changes; wait for this week's state first.
+  await expect(dries.getByText('Ingediend', { exact: true })).toBeVisible();
+  await dries.getByRole('button', { name: 'Corrigeren' }).click();
+  const history = dries.getByRole('region', { name: 'Goedkeuringsgeschiedenis' });
+  await expect(history).toContainText(/Heropend door .*Middagpauze op vrijdag ontbreekt/);
+  await expect(dries.getByRole('button', { name: 'Week goedkeuren' })).toBeVisible();
+
+  await page.goto('/sites');
+  await page.getByRole('link', { name: /Rijwoning Brugge/ }).click();
+  const gutter = card(page, 'Dakgoot achtergevel vervangen');
+  await expect(gutter.getByRole('button', { name: 'Aanvaarden' })).toBeVisible();
+  await expect(gutter.getByRole('button', { name: 'Terugsturen' })).toBeVisible();
+  await expect(gutter.getByText('Foto’s tonen')).toBeVisible();
+});
+
+test('Jan Renard sees only the sites he supervises', async ({ page }) => {
+  await signInAs(page, 'Jan Renard');
+  await page.goto('/sites');
+  await expect(page.getByRole('link', { name: /Basisschool Leuven/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Kantoren Namen/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Rijwoning Brugge/ })).toHaveCount(0);
+});
+
+test('Kevin Vermeulen sees next week’s plan, people and an exportable week', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/plan');
+  await page.getByRole('button', { name: 'Volgende week' }).click();
+  await expect(page.getByText(/Doktersbezoek/).first()).toBeVisible();
+  // Revision 2 moved one Thursday shift to a later start.
+  await expect(page.getByText(/09:00–15:30/).first()).toBeVisible();
+
+  await page.goto('/people');
+  await expect(page.getByText('Pieter Goossens')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Uitnodigingen' })).toBeVisible();
+
+  await page.goto('/timesheets');
+  for (let i = 0; i < 3; i += 1) await page.getByRole('button', { name: 'Vorige week' }).click();
+  await expect(card(page, 'Tom Wouters').getByText('Goedgekeurd', { exact: true })).toBeVisible();
+  const href = await page.getByRole('link', { name: 'CSV downloaden' }).getAttribute('href');
+  const csv = await page.evaluate(async (url) => (await fetch(url ?? '')).text(), href);
+  expect(csv).toContain('"Tom Wouters"');
+});

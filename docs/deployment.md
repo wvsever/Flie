@@ -26,8 +26,11 @@ npm run check                   # format, lint, type checks, repository checks, 
 | `npm run rehearse:backup` | Backup and restore rehearsal (REL1): builds a synthetic installation in a throwaway directory, exports D1 and copies every photo object, restores both into empty local storage and compares every table and photo checksum. It also checks that the comparison catches a changed row. Needs `npm run build -w frontend` first. Takes about 30 seconds. See [backup and restore](#backup-and-restore). |
 | `npm run rehearse:bootstrap` | Rehearses `npm run bootstrap:admin` against a throwaway local database: an empty database, a repeated run before the link is used, a run once an administrator exists, and bad input. Takes about 25 seconds. See [sign-in configuration](#sign-in-configuration). |
 | `npm run demo` | Builds the frontend, **replaces** the local database with a realistic demo company and serves it on http://localhost:8787. See [demo company](#demo-company). |
-| `npm run demo:data -- [--reset] [--language nl\|fr]` | Builds only the demo company. Refuses to replace existing local data without `--reset`. |
+| `npm run demo:data -- [--reset] [--language nl\|fr] [--crew 25]` | Builds only the demo company. Refuses to replace existing local data without `--reset`. `--crew` adds up to 200 more employees across the active sites; 25 take about two minutes, mostly waiting out the change rate limit. |
+| `npm run demo:snapshot` | Rebuilds `database/seed/demo-company.sql`, the public demo's company, through the app in a throwaway database: no photos and no clock-ins for today. Run it after a migration; a backend test fails until it is rebuilt. Needs `npm run build -w frontend`. See [public demo installation](#public-demo-installation). |
+| `npm run demo:hosted-sql -- <file>` | Writes the public demo's company, moved to the current week, as one SQL file for `wrangler d1 execute`. |
 | `npm run rehearse:demo` | Builds the demo company in a throwaway database and checks the dashboard has work waiting, so a schema change cannot quietly break the demo. Takes about 20 seconds. |
+| `npm run e2e:demo` | Builds the demo company in a throwaway database, serves it, and walks the [demo guide](demo-guide.md) in Chromium: every person it names, the plan revision, the reopened week's history, work to accept, a supervisor's site scope and the CSV. Part of `npm run check`; takes about 30 seconds after the build. |
 | `npm run bootstrap:admin` | Creates the first administrator invitation and prints its one-time link. See [sign-in configuration](#sign-in-configuration). |
 | `npm run e2e` | Playwright browser tests (mobile and desktop Chromium) against a fresh local database. Needs `npm run build -w frontend`. |
 | `npm run dev:web` | Angular dev server on http://localhost:4200 with `/api` proxied to `npm run dev -w backend`. |
@@ -43,13 +46,13 @@ What is in it, with dates relative to today in Brussels time:
 
 - 14 people: an administrator, two site supervisors, employees, an electrician from a subcontractor and two roofers without a phone, whose hours the supervisor enters from a paper week sheet. One former employee is deactivated.
 - Five projects and seven sites, one archived; one worker splits the week between two sites.
-- Six weeks of clock history without public holidays, approved week by week through the app. Two weeks ago, a forgotten lunch break was added after the week was reopened, so the approval history shows a reopening.
+- Six weeks of clock history without public holidays, approved week by week through the app. Two weeks ago, one approved week was reopened because a lunch break was missing, corrected with a reason and handed in again, so its approval history shows the reopening and it waits for approval.
 - Last week handed in and waiting for approval, except one worker who has not handed in.
 - Twelve work orders: draft, assigned, in progress, completed and waiting for acceptance, returned with a reason, and accepted. Ten photos were uploaded by the assigned workers while the work was in progress. They are procedural textures (brick, tiles, concrete, insulation, formwork) drawn by `scripts/demo-photos.ts`, not pictures of a real site.
 - A published plan for this week and next with an absence, and a second revision that changes one shift.
 - A pending invitation, and on a working day between 06:30 and 21:00, crews clocked in at their sites, one of them without choosing a site yet.
 
-`--language fr` writes the company, sites and notes in French. Names and addresses are synthetic: real first names, surnames and streets, never a real combination ([D-2f33b6d2-09bb-4cec-aae9-b4063cc223c2](decisions-details.md#d-2f33b6d2-09bb-4cec-aae9-b4063cc223c2)). Past clock events are written directly, as the [cost workload](#cost-workload) does; approvals, corrections, work orders, the plan and today's clock-ins go through the running Worker and its rules. The local sign-in works only on `localhost`, so this demo runs on the evaluator's own computer or is shown by screen sharing. A hosted [public demo installation](#public-demo-installation) uses the smaller synthetic seed instead, because it rebuilds itself every night without this script.
+`--language fr` writes the company, sites and notes in French. Names and addresses are synthetic: real first names, surnames and streets, never a real combination ([D-2f33b6d2-09bb-4cec-aae9-b4063cc223c2](decisions-details.md#d-2f33b6d2-09bb-4cec-aae9-b4063cc223c2)). Past clock events are written directly, as the [cost workload](#cost-workload) does; approvals, corrections, work orders, the plan and today's clock-ins go through the running Worker and its rules. The local sign-in works only on `localhost`, so this demo runs on the evaluator's own computer or is shown by screen sharing. A hosted [public demo installation](#public-demo-installation) shows the same company from a snapshot, without photos and today's clock-ins, moved to the current week every night.
 
 ## Repository layout
 
@@ -169,7 +172,7 @@ Check each copied object's SHA-256 against `photos.json` before relying on the b
 
 A public demo lets reviewers try Flie as the synthetic administrator, supervisor or worker with one click, without an identity provider ([ADR 0016](adr/0016-public-demo-mode.md)). It is a separate installation with its own database, synthetic data only, and is never promoted to production.
 
-- **What it does:** `DEMO_MODE=public-demo` offers **Try Flie** on the sign-in page, shows a banner on every screen, refuses photo uploads and invitations, and replaces the nightly maintenance with a reset to `database/seed/demo.sql` that ends every session (and deletes stored objects if a bucket is bound).
+- **What it does:** `DEMO_MODE=public-demo` offers **Try Flie** on the sign-in page, shows a banner on every screen, refuses photo uploads and invitations, and replaces the nightly maintenance with a reset to the demo company in `database/seed/demo-company.sql`, moved to the current week, that ends every session (and deletes stored objects if a bucket is bound).
 - **What keeps it off elsewhere:** any other value leaves it off, and a configured sign-in provider turns it off. Never set `DEV_SIGN_IN` on a demo.
 - **Cost:** it uses only Workers and D1, which never bill on the free plan: past the daily allowance, requests and queries fail until the next day. It has no R2 bucket, so the account needs no payment method, and without one Cloudflare has nothing to charge. The template gives the demo the same rate limits as other installations ([ADR 0015](adr/0015-rate-limits.md)), but heavy use can still make the demo unavailable until the allowance resets. Run it in an account with nothing else on its free plan, and delete the Worker when it is no longer needed.
 
@@ -180,12 +183,13 @@ npm ci && npm run check
 npx wrangler d1 create flie-demo                 # note the database_id it prints
 D1_DATABASE_ID=<id> node scripts/render-wrangler-config.ts demo
 npx wrangler d1 migrations apply DB --remote --env demo --config private-deployments/wrangler.jsonc
-npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file database/seed/demo.sql
+node scripts/demo-hosted-sql.ts private-deployments/demo-company.sql   # the demo company, moved to this week
+npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file private-deployments/demo-company.sql
 npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc
 node scripts/verify-health.ts https://flie-demo.<your-subdomain>.workers.dev
 ```
 
-Or run the manual **Deploy** workflow with the target `demo` from `main`. Give its `demo` GitHub environment the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and the variables `D1_DATABASE_ID` and `PUBLIC_URL`. The token needs Workers Scripts, D1 and Workers R2 Storage edit for that account. Each run applies migrations, reloads the synthetic company, deploys and checks health.
+Or run the manual **Deploy** workflow with the target `demo` from `main`. Give its `demo` GitHub environment the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and the variables `D1_DATABASE_ID` and `PUBLIC_URL`. The token needs Workers Scripts, D1 and Workers R2 Storage edit for that account. Each run applies migrations, reloads the demo company moved to the current week, deploys and checks health.
 
 `wrangler deploy` uploads static assets with a short-lived upload token of its own. A sandbox whose proxy replaces the `Authorization` header of every request to `api.cloudflare.com` with a stored token, as some hosted agent environments do, makes that upload fail with 401; deploy from GitHub Actions or a workstation instead.
 

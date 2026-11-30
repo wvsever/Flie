@@ -61,7 +61,7 @@ jobs:
         run: node scripts/verify-health.ts "${{ vars.PUBLIC_URL }}"
 
   # A public demo with synthetic data, no identity provider and no R2 bucket (ADR 0016).
-  # The seed is loaded on every run, so a redeploy also restores the demo company.
+  # The demo company is loaded on every run, so a redeploy also restores it; the Worker reloads it nightly.
   demo:
     if: inputs.target == 'demo' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
@@ -87,8 +87,10 @@ jobs:
           D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
       - name: Apply database migrations
         run: npx wrangler d1 migrations apply DB --remote --env demo --config private-deployments/wrangler.jsonc
-      - name: Load the synthetic demo company
-        run: npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file database/seed/demo.sql
+      - name: Load the synthetic demo company, moved to this week
+        run: |
+          node scripts/demo-hosted-sql.ts private-deployments/demo-company.sql
+          npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file private-deployments/demo-company.sql
       - name: Deploy the Worker and static assets
         run: npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc
       - name: Verify health

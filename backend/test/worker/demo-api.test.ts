@@ -1,8 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
-import seedSql from '../../../database/seed/demo.sql?raw';
 import worker from '../../src/worker/index';
-import { seedStatements } from '../../src/worker/demo';
 import {
   DEMO,
   call,
@@ -152,13 +150,7 @@ describe('features the public demo turns off', () => {
 });
 
 describe('nightly demo reset', () => {
-  it('splits the seed into whole statements', () => {
-    const statements = seedStatements(seedSql);
-    expect(statements).toHaveLength(10);
-    for (const statement of statements) expect(statement).toMatch(/^(INSERT|UPDATE) /);
-  });
-
-  it('restores the synthetic seed and deletes every stored object and session', async () => {
+  it('loads the demo company and deletes every stored object and session', async () => {
     const admin = await demoSignIn(DEMO.admin);
     await env.DB.prepare(
       `UPDATE company_settings SET display_name = 'Changed by a reviewer'`,
@@ -170,8 +162,10 @@ describe('nightly demo reset', () => {
 
     expect(
       await env.DB.prepare('SELECT display_name FROM company_settings').first('display_name'),
-    ).toBe('Example Construction (demo)');
-    expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM assignments').first('n')).toBe(4);
+    ).toBe('Bouwbedrijf Voorbeeld (demo)');
+    expect(
+      await env.DB.prepare('SELECT COUNT(*) AS n FROM assignments').first('n'),
+    ).toBeGreaterThan(4);
     expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM sessions').first('n')).toBe(0);
     expect((await env.FILES.list()).objects).toHaveLength(0);
     expect(await json(await demoCall('/api/v1/session', { cookie: admin }))).toEqual({
@@ -218,7 +212,7 @@ describe('a free demo without a photo bucket', () => {
     await runNightly(NO_BUCKET);
     expect(
       await env.DB.prepare('SELECT display_name FROM company_settings').first('display_name'),
-    ).toBe('Example Construction (demo)');
+    ).toBe('Bouwbedrijf Voorbeeld (demo)');
   });
 
   it('refuses a photo upload with no-photo-storage outside demo mode, storing nothing', async () => {

@@ -374,4 +374,6 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Affected tickets** — None in the roadmap; demo installations are outside the pilot gates. The REL1 rate limits apply to demos too.
 
+**Progress** — 30 November 2026: the nightly reset loads the realistic demo company, moved to the current week, instead of the small seed ([ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-the-demo-company-snapshot-30-november-2026)).
+
 **Owning detail** — [ADR 0016](adr/0016-public-demo-mode.md)

@@ -1,0 +1,66 @@
+name: Demo feedback
+description: Tell us what you thought after trying the Flie demo company.
+title: 'Demo feedback: '
+labels: [demo-feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying Flie. Issues are **public**: do not name your company, workers or customers, and do not paste real hours, addresses or photos. The [demo guide](https://github.com/wvsever/Flie/blob/main/docs/demo-guide.md) lists what to try. The project offers no support or service level.
+  - type: dropdown
+    id: company
+    attributes:
+      label: What kind of company are you?
+      options:
+        - Construction, up to 10 people on site
+        - Construction, 11 to 50 people on site
+        - Construction, more than 50 people on site
+        - Field service or maintenance
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: demo
+    attributes:
+      label: Which demo did you use?
+      options:
+        - A hosted demo (a link someone gave me)
+        - On my own computer (npm run demo)
+        - Someone showed it to me
+    validations:
+      required: true
+  - type: textarea
+    id: crew
+    attributes:
+      label: Could your workers start, pause and stop in a few seconds, with gloves on, without help?
+  - type: textarea
+    id: approval
+    attributes:
+      label: Does the weekly hand-in and approval match how you check hours today? Who approves at your company?
+  - type: textarea
+    id: export
+    attributes:
+      label: Is the CSV enough for your payroll or accountant? Which columns or format are missing?
+  - type: textarea
+    id: work-orders
+    attributes:
+      label: Are work orders with photos and acceptance useful on your sites? What is missing?
+  - type: textarea
+    id: plan
+    attributes:
+      label: Is the plan detailed enough? Do you plan per day, per week or per job?
+  - type: input
+    id: languages
+    attributes:
+      label: Which languages do your crews need?
+  - type: textarea
+    id: blockers
+    attributes:
+      label: What would stop you from using Flie on a real site?
+  - type: checkboxes
+    id: no-real-data
+    attributes:
+      label: Privacy
+      options:
+        - label: My answers contain no real names, hours, customer data or photos.
+          required: true

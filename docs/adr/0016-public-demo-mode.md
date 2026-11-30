@@ -13,9 +13,9 @@ Reviewers and companies deciding whether to adopt Flie want to try each role, as
 - **One-click sign-in as the synthetic members.** The sign-in page offers **Try Flie** with each active member of the synthetic seed. It reuses the development routes (`/dev/members`, `/dev/sign-in`) and the normal server session, so every authorisation rule applies as it does for a real member. A deactivated member is still refused, and mutations still require a same-origin request.
 - **A permanent banner.** Every screen, including the sign-in page, says that this is a public demo with invented data that anyone can see and change, that it is reset every night, and that no real information belongs there.
 - **Features that would expose the operator are off.** Photo uploads are refused before the body is read, so nobody can store pictures in the operator's account, and invitations are refused because a demo needs no new members. Both answer 403 with the reason `demo-disabled`, which the app explains.
-- **A nightly reset.** In demo mode, the daily cron run replaces photo and retention maintenance with a reset: one D1 batch empties every application table, discovered from the schema so a later migration's tables are included, and reloads `database/seed/demo.sql`. It then deletes every stored object, if the installation has a bucket. The migration history is kept. Signed-in sessions end with the reset.
+- **A nightly reset.** In demo mode, the daily cron run replaces photo and retention maintenance with a reset: one D1 batch empties every application table, discovered from the schema so a later migration's tables are included, and loads the demo company ([amended below](#amendment-the-demo-company-snapshot-30-november-2026)). It then deletes every stored object, if the installation has a bucket. The migration history is kept. Signed-in sessions end with the reset.
 - **Free-plan products only, no bucket.** A demo has no R2 bucket. Without one, the Worker uses an object store that holds nothing, refuses photo uploads with 503 `no-photo-storage` outside demo mode, and the reset skips object deletion. Workers and D1 never bill on the free plan, so the account needs no payment method and cannot be charged; heavy use only makes the demo unavailable until the daily allowance resets.
-- **Synthetic data only.** The seed is the existing invented demo company. An operator never loads real records into a demo.
+- **Synthetic data only.** The data is the invented demo company ([amended below](#amendment-the-demo-company-snapshot-30-november-2026)). An operator never loads real records into a demo.
 
 ## Consequences
 
@@ -24,3 +24,15 @@ Anyone who finds a demo's address can act as its administrator until the next re
 Search engines are asked not to index any Flie installation (`X-Robots-Tag: noindex, nofollow` on static assets), because a sign-in page of a private business application has no reason to be indexed either.
 
 The demo is a separate installation with its own D1 database. It is never a step towards a company's production installation, and its data is never promoted.
+
+## Amendment: the demo company snapshot (30 November 2026)
+
+The nightly reset now loads the realistic demo company that `npm run demo` builds locally, so reviewers see six weeks of hours, approvals waiting, work orders in every state and a published plan, not a nearly empty company. Accepted by the project owner, who asked for the hosted demo to show the same company.
+
+- **A snapshot, built through the app.** `node scripts/demo-data.ts --snapshot database/seed/demo-company.sql` builds the company in a throwaway local database, as the local demo does, but without photos (a demo has no storage) and without today's clock-ins. It then writes every table, except sign-ins and migration history, to the snapshot with the day it was built. Rebuild it after a migration; a backend test fails until then.
+- **Moved to the current week at each reset.** Dates move forward by whole weeks, so weekdays stay weekdays and nothing recorded before the reference day lands after today. Timestamps keep their local clock time across a summer-time change: the reset creates a small table of per-day offsets, the snapshot's own SQL expressions apply them, and the table is dropped in the same batch. Dates inside the published plan, audit metadata and week identifiers move too. The snapshot builder refuses a column it cannot classify, so a new date column cannot be left behind.
+- **Approvals stay valid.** A timesheet revision counts records rather than recording times, so moved weeks keep their approvals, and waiting weeks can be approved with their stored revisions.
+- **Within the free plan.** The reset is still one D1 batch, which counts as one query. In local D1 it writes about 21,000 rows a day, indexes included, of the free 100,000. The Worker only splits the snapshot text and computes the per-day offsets; for the company's time zone it applies the EU summer-time rule directly instead of loading time-zone data, measured at about 1.5 ms on a cold start and 0.6 ms warm in Node. Edge CPU is not measured.
+- **First load.** `node scripts/demo-hosted-sql.ts <file>` writes the same company, moved to the current week, as one SQL file for `wrangler d1 execute`; the manual **Deploy** workflow uses it for the `demo` target.
+- **Between resets** the data ages: on a Thursday, this week's Monday to Wednesday have no clock events. Public demo visitors cannot add photos, so work orders show none. The local demo keeps both.
+

@@ -12,7 +12,7 @@
 - Pull-request CI ([A2](docs/implementation-plan.md#ticket-a2)) runs lint, type checks, unit, smoke and browser tests. To build and test locally, see [local development](docs/deployment.md#local-development).
 - A local cost workload ([A3](docs/implementation-plan.md#ticket-a3)) shows a 25-worker crew using under 2 % of the free daily database and request allowances.
 - The app's messages are split so the first download stays under 300 kB.
-- `npm run demo` builds a realistic [demo company](docs/deployment.md#demo-company) with six weeks of history, work orders with photos and a published plan; the [demo guide](docs/demo-guide.md) walks evaluators through it by role.
+- `npm run demo` builds a realistic [demo company](docs/deployment.md#demo-company) with six weeks of history, work orders with photos and a published plan, optionally with a larger crew; the [demo guide](docs/demo-guide.md) walks evaluators through it by role, a browser test checks every step it names, and a [feedback form](.github/ISSUE_TEMPLATE/demo-feedback.yml) collects their answers. A [public demo installation](docs/deployment.md#public-demo-installation) resets every night to the same company, moved to the current week.
 
 ### Company, people and sites
 
