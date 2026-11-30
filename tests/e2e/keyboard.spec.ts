@@ -5,6 +5,12 @@ const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 
 test.describe.configure({ mode: 'serial' });
 
+/** Pages a test opened in their own contexts; closed after each test so no signed-in page lingers. */
+const opened: Page[] = [];
+test.afterEach(async () => {
+  for (const page of opened.splice(0)) await page.context().close();
+});
+
 /** The focused element, described for messages, or null when focus is lost to the page body. */
 async function focused(page: Page): Promise<{ text: string; visible: boolean } | null> {
   return page.evaluate(() => {
@@ -106,6 +112,7 @@ test('a work order is created, assigned, done and accepted by keyboard, keeping 
 }) => {
   const title = `Keyboard order ${String(Date.now())} (demo)`;
   const admin = await (await browser.newContext()).newPage();
+  opened.push(admin);
   await signInAs(admin, /Alex Admin/);
   await admin.goto(`/sites/${HARBOUR}`);
   await admin.waitForLoadState('networkidle');
@@ -124,6 +131,7 @@ test('a work order is created, assigned, done and accepted by keyboard, keeping 
   await expectFocusOn(admin, row.getByText(title, { exact: true }), 'Assign');
 
   const worker = await (await browser.newContext()).newPage();
+  opened.push(worker);
   await signInAs(worker, /Robin Worker/);
   await worker.waitForLoadState('networkidle');
   const mine = worker
@@ -148,6 +156,7 @@ test('a work order is created, assigned, done and accepted by keyboard, keeping 
   await expectFocusOn(worker, mine.getByText(title, { exact: true }), 'Send');
 
   const supervisor = await (await browser.newContext()).newPage();
+  opened.push(supervisor);
   await signInAs(supervisor, /Sam Supervisor/);
   await supervisor.goto(`/sites/${HARBOUR}`);
   await supervisor.waitForLoadState('networkidle');
@@ -240,6 +249,7 @@ test('a reviewer adds a forgotten stop with a reason and approves the week by ke
 }) => {
   // Robin starts work on a planned site (by pointer; only the reviewer's steps are under test).
   const worker = await (await browser.newContext()).newPage();
+  opened.push(worker);
   await signInAs(worker, /Robin Worker/);
   const card = worker.getByRole('region', { name: 'Working time' });
   await card.getByRole('button', { name: 'Change site' }).click();
