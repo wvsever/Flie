@@ -1244,6 +1244,7 @@ const DATE_COLUMNS = new Set([
   'shift_date',
   'absence_date',
   'from_date',
+  'trip_date',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {

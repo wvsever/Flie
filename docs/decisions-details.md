@@ -443,3 +443,16 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — E2 (this slice; payroll mappings and reconciliation follow), BC5, BC12.
 
 **Owning detail** — [ADR 0018](adr/0018-absence-requests.md)
+## D-127da0a2-919a-4f84-937e-93c003683040
+
+**Mileage from typed odometer readings, never from location**
+
+**Status** — Accepted for E3, 30 November 2026
+
+**Decision and reason** — Record vehicle mileage as trips with a start and an end odometer reading typed by the driver, on a vehicle assigned to them that day, with no location data. A vehicle has one unit for life and is with one worker a day; readings of one vehicle may not overlap or go back in time, and only an administrator corrects them, with a reason, keeping what was recorded. The list is scoped by role and the CSV is made on the device. This meets the need for kilometres per vehicle and per person without continuous tracking, which Flie does not do.
+
+**Alternatives considered** — GPS trip logging on the phone or a vehicle tracker, declined because it is continuous location tracking; letting workers correct their own trips, deferred until trips have a review step; a server-built CSV, not needed because no approval snapshot has to be locked.
+
+**Affected tickets** — E3; later C4 (vehicle terminals) maps to these vehicles.
+
+**Owning detail** — [ADR 0019](adr/0019-vehicles-and-mileage.md)

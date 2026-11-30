@@ -32,6 +32,8 @@ import {
   type OfficialAttendanceDeps,
 } from '../application/official-attendance';
 import { D1DeclarationStore } from './adapters/d1-declaration-store';
+import * as vehicles from '../application/vehicles';
+import { D1VehicleStore } from './adapters/d1-vehicle-store';
 import { D1SubmissionStore } from './adapters/d1-submission-store';
 import { ciaoStartDate, officialProviders } from './official-providers';
 import * as time from '../application/time';
@@ -579,7 +581,65 @@ const SITE_HANDLERS = {
   'officialSubmission.reconcile': siteMutation((c) =>
     reconcileSubmission(officialDeps(c), c.actor, id(c)),
   ),
+  'vehicles.list': siteRead(
+    (c) => vehicles.listVehicles(vehicleDeps(c), c.actor),
+    (list) => ({ vehicles: list }),
+  ),
+  'vehicles.create': siteMutation(
+    (c, b) => vehicles.createVehicle(vehicleDeps(c), c.actor, b),
+    201,
+  ),
+  'vehicle.update': siteMutation((c, b) =>
+    vehicles.updateVehicle(vehicleDeps(c), c.actor, id(c), b),
+  ),
+  'vehicle.assignments.create': siteMutation(
+    (c, b) => vehicles.assignVehicle(vehicleDeps(c), c.actor, id(c), b),
+    201,
+  ),
+  'vehicleAssignment.end': siteMutation((c, b) =>
+    vehicles.endVehicleAssignment(vehicleDeps(c), c.actor, id(c), b),
+  ),
+  'me.vehicles': siteRead(
+    (c) => vehicles.myVehicles(vehicleDeps(c), c.actor),
+    (value) => value,
+  ),
+  'me.trips.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await vehicles.recordTrip(vehicleDeps(c), c.actor, body);
+      // A replay answers 200 with the stored trip, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'trips.list': siteRead(
+    (c) =>
+      vehicles.listTrips(
+        vehicleDeps(c),
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (list) => list,
+  ),
+  'trip.get': siteRead(
+    (c) => vehicles.getTrip(vehicleDeps(c), c.actor, id(c)),
+    (trip) => trip,
+  ),
+  'trip.corrections.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await vehicles.correctTrip(vehicleDeps(c), c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
 } satisfies Partial<Record<RouteId, Handler>>;
+
+/** Vehicles and trips (E3, ADR 0019). */
+function vehicleDeps(c: Context): vehicles.VehicleDeps {
+  return {
+    vehicles: new D1VehicleStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    random: c.sites.random,
+    companyTimeZone: c.sites.companyTimeZone,
+  };
+}
 
 /** Declarations and official attendance (BE2): no provider unless the mock is enabled locally. */
 function officialDeps(c: Context): declarations.DeclarationDeps & OfficialAttendanceDeps {

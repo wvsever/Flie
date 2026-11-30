@@ -9,6 +9,7 @@ import type {
   AuditSweep,
   DeletedEndedRecords,
   DeletedSubmissions,
+  DeletedTrips,
   DeletedPlans,
   DeletedTime,
   DeletedWorkOrders,
@@ -39,6 +40,9 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'time-event': 'SELECT 1 FROM time_events r WHERE r.id = a.resource_id',
   declaration: 'SELECT 1 FROM site_declarations r WHERE r.id = a.resource_id',
   'official-submission': 'SELECT 1 FROM official_submissions r WHERE r.id = a.resource_id',
+  vehicle: 'SELECT 1 FROM vehicles r WHERE r.id = a.resource_id',
+  'vehicle-assignment': 'SELECT 1 FROM vehicle_assignments r WHERE r.id = a.resource_id',
+  trip: 'SELECT 1 FROM vehicle_trips r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -54,6 +58,7 @@ interface PolicyRow {
   audit_years: number | null;
   ended_record_years: number | null;
   official_submission_years: number | null;
+  mileage_years: number | null;
   version: number;
 }
 
@@ -89,7 +94,9 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM absences t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM absence_requests t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = w.id)
-  OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worker_id = w.id))`;
+  OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
@@ -98,6 +105,7 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -133,6 +141,20 @@ const ENDED_DELETES = [
      WHERE p.state = 'archived' AND p.updated_at < ?2
        AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
      LIMIT ?3)`,
+  // Vehicle assignments (E3) ended before the cutoff, once no trip of that worker on that
+  // vehicle remains in their range; then archived vehicles nothing refers to any more.
+  `DELETE FROM vehicle_assignments WHERE id IN (
+     SELECT a.id FROM vehicle_assignments a
+     WHERE a.ends_on IS NOT NULL AND a.ends_on < ?1
+       AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = a.vehicle_id
+         AND t.worker_id = a.worker_id AND t.trip_date BETWEEN a.starts_on AND a.ends_on)
+     LIMIT ?3)`,
+  `DELETE FROM vehicles WHERE id IN (
+     SELECT v.id FROM vehicles v
+     WHERE v.state = 'archived' AND v.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
+     LIMIT ?3)`,
 ] as const;
 
 const changes = (result: D1Result | undefined): number => result?.meta.changes ?? 0;
@@ -154,7 +176,7 @@ export class D1RetentionStore implements RetentionStore {
     const row = (
       await this.db
         .prepare(
-          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, version FROM retention_policy WHERE id = 1',
+          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, mileage_years, version FROM retention_policy WHERE id = 1',
         )
         .all<PolicyRow>()
     ).results[0];
@@ -166,6 +188,7 @@ export class D1RetentionStore implements RetentionStore {
           auditYears: null,
           endedRecordYears: null,
           officialSubmissionYears: null,
+          mileageYears: null,
           version: 0,
         }
       : {
@@ -175,6 +198,7 @@ export class D1RetentionStore implements RetentionStore {
           auditYears: row.audit_years,
           endedRecordYears: row.ended_record_years,
           officialSubmissionYears: row.official_submission_years,
+          mileageYears: row.mileage_years,
           version: row.version,
         };
   }
@@ -192,20 +216,22 @@ export class D1RetentionStore implements RetentionStore {
       years.auditYears,
       years.endedRecordYears,
       years.officialSubmissionYears,
+      years.mileageYears,
     ];
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
               `INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, ended_record_years,
-                 official_submission_years, version, updated_by, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+                 official_submission_years, mileage_years, version, updated_by, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...values, actorId, at)
         : this.db
             .prepare(
               `UPDATE retention_policy SET time_record_years = ?, plan_years = ?, work_order_years = ?, audit_years = ?,
-                 ended_record_years = ?, official_submission_years = ?, version = version + 1, updated_by = ?, updated_at = ?
+                 ended_record_years = ?, official_submission_years = ?, mileage_years = ?, version = version + 1,
+                 updated_by = ?, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
             .bind(...values, actorId, at, expectedVersion);
@@ -216,7 +242,7 @@ export class D1RetentionStore implements RetentionStore {
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'retention-policy.update', 'retention-policy', '1', ?,
              json_object('timeRecordYears', ?, 'planYears', ?, 'workOrderYears', ?, 'auditYears', ?,
-               'endedRecordYears', ?, 'officialSubmissionYears', ?)
+               'endedRecordYears', ?, 'officialSubmissionYears', ?, 'mileageYears', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, at, ...values),
@@ -573,13 +599,37 @@ export class D1RetentionStore implements RetentionStore {
     const results = await this.db.batch(
       ENDED_DELETES.map((sql) => this.db.prepare(sql).bind(cutoff, cutoffIso, limit)),
     );
-    const [assignments, engagements, workers, , worksites, projects] = results.map(changes);
+    const [assignments, engagements, workers, , worksites, projects, vehicleAssignments, vehicles] =
+      results.map(changes);
     return {
       assignments: assignments ?? 0,
       engagements: engagements ?? 0,
       workers: workers ?? 0,
       worksites: worksites ?? 0,
       projects: projects ?? 0,
+      vehicleAssignments: vehicleAssignments ?? 0,
+      vehicles: vehicles ?? 0,
+    };
+  }
+
+  async deleteOldTrips(beforeDate: LocalDate, limit: number): Promise<DeletedTrips> {
+    const old = 'SELECT id FROM vehicle_trips WHERE trip_date < ?1 ORDER BY trip_date LIMIT ?2';
+    // Audit events and corrections first, chosen by the same query, then the trips.
+    const [auditEvents, corrections, trips] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'trip' AND resource_id IN (${old})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM vehicle_trip_corrections WHERE trip_id IN (${old})`)
+        .bind(beforeDate, limit),
+      this.db.prepare(`DELETE FROM vehicle_trips WHERE id IN (${old})`).bind(beforeDate, limit),
+    ]);
+    return {
+      trips: changes(trips),
+      corrections: changes(corrections),
+      auditEvents: changes(auditEvents),
     };
   }
 

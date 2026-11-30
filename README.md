@@ -22,6 +22,7 @@ Flie is a free, open-source app for small construction and field-service compani
 - **Weekly timesheets** to review, correct with a reason and approve, then download as a payroll CSV. Every approval and reopening is kept.
 - **Planning** of shifts and work orders per site, published to the crew's phones.
 - **Your people, subcontractors, projects and sites** with dated assignments, so each worker only sees the sites they work on.
+- **Vans and mileage.** Assign company vehicles to people by date and hand a shared van over. Drivers type the odometer at the start and end of a trip, with no location tracking; overlapping or backward readings are refused, corrections keep the original, and each role exports the trips it may see.
 
 ## Why Flie
 

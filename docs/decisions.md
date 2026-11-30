@@ -37,3 +37,4 @@
 | [D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8) | Flie serves Belgian construction companies as fully as it can |
 | [D-3a9722da-0993-46f9-ab21-ba75ac04c46b](decisions-details.md#d-3a9722da-0993-46f9-ab21-ba75ac04c46b) | Peppol through the company's own provider, in three steps |
 | [D-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9](decisions-details.md#d-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9) | Holiday and absence requests with fixed reasons, approved onto the plan (proposed) |
+| [D-127da0a2-919a-4f84-937e-93c003683040](decisions-details.md#d-127da0a2-919a-4f84-937e-93c003683040) | Mileage from typed odometer readings, never from location |

@@ -13,6 +13,7 @@ import { CompanyProfile } from '../company/company.service';
 import { AccountCache } from '../offline/account-cache';
 import { HealthStatus } from '../health/health-status';
 import { TimeCard } from './time-card';
+import { TripCard } from './trip-card';
 import { OfficialRegistration } from './official-registration';
 import { MyWorkOrders } from './work-orders';
 import { Overview } from './overview';
@@ -32,6 +33,7 @@ import { Session } from '../session/session.service';
     Overview,
     RouterLink,
     TimeCard,
+    TripCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -74,6 +76,7 @@ import { Session } from '../session/session.service';
           <flie-my-schedule />
           <flie-my-work-orders />
           <flie-my-absences />
+          <flie-trip-card [day]="day()" />
         }
 
         <flie-health-status />
@@ -96,9 +99,15 @@ import { Session } from '../session/session.service';
                 <a class="btn btn-secondary" routerLink="/official-attendance">{{
                   i18n.t('officialDay.title')
                 }}</a>
+                <a class="btn btn-secondary" routerLink="/vehicles">{{
+                  i18n.t('vehicles.title')
+                }}</a>
               </div>
             </section>
           }
+          <p class="small">
+            <a routerLink="/trips">{{ i18n.t('trips.reviewLink') }}</a>
+          </p>
         </div>
       }
     </div>

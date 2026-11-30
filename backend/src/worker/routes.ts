@@ -90,7 +90,17 @@ export type RouteId =
   | 'me.absenceRequests.create'
   | 'absenceRequests.list'
   | 'absenceRequest.get'
-  | 'absenceRequest.act';
+  | 'absenceRequest.act'
+  | 'vehicles.list'
+  | 'vehicles.create'
+  | 'vehicle.update'
+  | 'vehicle.assignments.create'
+  | 'vehicleAssignment.end'
+  | 'me.vehicles'
+  | 'me.trips.create'
+  | 'trips.list'
+  | 'trip.get'
+  | 'trip.corrections.create';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -151,6 +161,15 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/official-submissions/:id/reconcile',
     methods: { POST: 'officialSubmission.reconcile' },
   },
+  { path: '/vehicles', methods: { GET: 'vehicles.list', POST: 'vehicles.create' } },
+  { path: '/vehicles/:id', methods: { PATCH: 'vehicle.update' } },
+  { path: '/vehicles/:id/assignments', methods: { POST: 'vehicle.assignments.create' } },
+  { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
+  { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
+  { path: '/me/trips', methods: { POST: 'me.trips.create' } },
+  { path: '/trips', methods: { GET: 'trips.list' } },
+  { path: '/trips/:id', methods: { GET: 'trip.get' } },
+  { path: '/trips/:id/corrections', methods: { POST: 'trip.corrections.create' } },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },

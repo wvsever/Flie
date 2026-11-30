@@ -144,6 +144,34 @@ const SECTIONS: readonly {
           ORDER BY o.created_at`,
   },
   {
+    // Vehicles and trips (E3): odometer readings only, never a location.
+    name: 'vehicleAssignments',
+    by: 'worker',
+    sql: `SELECT a.id, v.label AS vehicle, v.plate, a.starts_on AS startsOn, a.ends_on AS endsOn
+          FROM vehicle_assignments a JOIN vehicles v ON v.id = a.vehicle_id WHERE a.worker_id = ?1
+          ORDER BY a.starts_on`,
+  },
+  {
+    name: 'trips',
+    by: 'worker',
+    sql: `SELECT t.id, v.label AS vehicle, v.plate, v.odometer_unit AS unit, t.trip_date AS tripDate,
+            t.recorded_start_reading AS recordedStartReading, t.recorded_end_reading AS recordedEndReading,
+            t.start_reading AS startReading, t.end_reading AS endReading, t.purpose, s.label AS worksite,
+            t.recorded_at AS recordedAt
+          FROM vehicle_trips t JOIN vehicles v ON v.id = t.vehicle_id LEFT JOIN worksites s ON s.id = t.worksite_id
+          WHERE t.worker_id = ?1 ORDER BY t.trip_date, t.start_reading`,
+  },
+  {
+    name: 'tripCorrections',
+    by: 'worker',
+    sql: `SELECT c.id, c.trip_id AS tripId, c.previous_start_reading AS previousStartReading,
+            c.previous_end_reading AS previousEndReading, c.start_reading AS startReading,
+            c.end_reading AS endReading, c.reason, u.display_name AS madeBy, c.corrected_at AS correctedAt
+          FROM vehicle_trip_corrections c JOIN vehicle_trips t ON t.id = c.trip_id
+            LEFT JOIN users u ON u.id = c.corrected_by
+          WHERE t.worker_id = ?1 ORDER BY c.corrected_at`,
+  },
+  {
     name: 'auditEvents',
     by: 'both',
     sql: `SELECT id, CASE WHEN actor_user_id = ?1 THEN 'by this person' ELSE 'about this person' END AS relation,
@@ -256,6 +284,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       count('engagements WHERE worker_id = ?1 AND (ends_on IS NULL OR ends_on >= ?2)', w, today),
       count('assignments WHERE worker_id = ?1 AND (ends_on IS NULL OR ends_on >= ?2)', w, today),
       count('shifts WHERE worker_id = ?1 AND shift_date >= ?2', w, today),
+
       count(
         `work_orders WHERE state <> 'accepted' AND (assignee_worker_id = ?2
            OR id IN (SELECT work_order_id FROM work_order_photos WHERE uploader_user_id = ?1))`,
@@ -272,6 +301,12 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db
         .prepare("SELECT week_start FROM timesheets WHERE worker_id = ?1 AND state = 'approved'")
         .bind(w),
+      // Last, so the positions above stay as they are.
+      count(
+        'vehicle_assignments WHERE worker_id = ?1 AND (ends_on IS NULL OR ends_on >= ?2)',
+        w,
+        today,
+      ),
     ]);
     const n = (index: number): number =>
       (results[index]?.results[0] as { n: number } | undefined)?.n ?? 0;
@@ -280,6 +315,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       liveSessions: n(1),
       activeEngagements: n(2),
       activeAssignments: n(3),
+      activeVehicleAssignments: n(9),
       futureShifts: n(4),
       openWorkOrders: n(5),
       unapprovedTimesheets: n(6),

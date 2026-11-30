@@ -33,13 +33,14 @@
 - Administrators plan and publish shifts, and workers see their next two weeks and what changed ([F1](docs/implementation-plan.md#ticket-f1)).
 - Workers ask for holiday and other leave on Today, for a reason from a fixed list with no free text, and cancel it while it waits or before it starts; administrators approve or refuse it on the Plan page with the shifts it overlaps in view, and approved days appear on the plan ([E2](docs/implementation-plan.md#ticket-e2), first slice, [ADR 0018](docs/adr/0018-absence-requests.md)). Payroll mappings are not started.
 - Supervisors and administrators see who is working, starts without a site, weeks to approve and work to accept on Today ([DASH1](docs/implementation-plan.md#ticket-dash1)).
+- Administrators register company vehicles with a fixed odometer unit and assign each to one worker per day; a shared van is handed over by ending one assignment and starting the next ([E3](docs/implementation-plan.md#ticket-e3), [ADR 0019](docs/adr/0019-vehicles-and-mileage.md)). A worker records a trip on Today from the odometer at the start and end, with no location; overlapping or backward readings are refused, administrators correct readings with a reason while the recorded ones stay, and **Trips** lists and exports, as a CSV made on the device, what each role may see. Recording a trip needs a connection.
 - Workers add private photos to work orders, resized on the phone and uploaded when there is signal ([F2](docs/implementation-plan.md#ticket-f2)). Each company sets how long photos are kept and a storage budget; uploads stop before the budget and old photos of accepted work are deleted nightly.
 
 ### Operations, privacy and accessibility
 
 - Operators have a [backup and restore runbook](docs/deployment.md#backup-and-restore), rehearsed locally on every check ([REL1](docs/implementation-plan.md#ticket-rel1)).
 - Administrators can export everything held about one person, described in the [personal data inventory](docs/privacy-inventory.md).
-- Expired sessions and spent invitations are deleted nightly, and time records once an administrator chooses how many years to keep them. Past plans, accepted work orders and audit history each get a retention period the company chooses. Until a period is set, nothing of that kind is deleted.
+- Expired sessions and spent invitations are deleted nightly, and time records once an administrator chooses how many years to keep them. Past plans, accepted work orders and audit history each get a retention period the company chooses, and so do vehicle trips. Until a period is set, nothing of that kind is deleted.
 - Administrators can erase a former worker once nothing depends on them; their name becomes a neutral label.
 - Every screen passes automated accessibility checks in English, Dutch and French, at 320 CSS pixels and by keyboard. The main flows work by keyboard alone.
 - A local capacity run with 100 workers starting in the same minute, an outage backlog and a year of exports stays within the per-request limits.
