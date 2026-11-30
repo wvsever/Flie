@@ -140,6 +140,11 @@ describe('erasing a person', () => {
   it('replaces the name everywhere and removes what is only about them', async () => {
     const person = await formerWorker();
     expect(await mentions(NAME)).toBeGreaterThan(0);
+    await env.DB.prepare(
+      "INSERT INTO rate_limit_refusals (minute, kind, subject) VALUES ('2026-03-03T07:00:00.000Z', 'mutation', ?), ('2026-03-03T07:00:00.000Z', 'mutation', ?)",
+    )
+      .bind(person.userId, DEMO.employee)
+      .run();
     const response = await erase(admin, {
       workerId: person.workerId,
       confirmName: ` ${NAME.toUpperCase()} `,
@@ -163,6 +168,9 @@ describe('erasing a person', () => {
     expect(await count('invitations WHERE accepted_user_id = ?', person.userId)).toBe(0);
     expect(await count('absences WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('work_order_photos WHERE uploader_user_id = ?', person.userId)).toBe(0);
+    // Minutes their changes hit a rate limit go; another member's stay.
+    expect(await count('rate_limit_refusals WHERE subject = ?', person.userId)).toBe(0);
+    expect(await count('rate_limit_refusals WHERE subject = ?', DEMO.employee)).toBe(1);
     expect(await env.FILES.get(person.photoKey)).toBeNull();
     // What others depend on stays, under the label.
     expect(await count('timesheets WHERE worker_id = ?', person.workerId)).toBe(1);

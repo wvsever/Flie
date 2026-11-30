@@ -1,3 +1,5 @@
+
+**Results: a varied demo plan, 30 November 2026** — The demo plan no longer gives every worker 07:00–15:30 at one site: each site has its own hours, supervisors move between their sites, the electrician splits the week, the roofers come Tuesday to Thursday, two workers start some mornings at the yard, Mechelen starts at 06:00 for a concrete pour, and next week has a doctor's appointment, a day of leave and a training afternoon. The app accepted all 112 shifts and 3 absences through its planning rules. The rebuilt snapshot has 3,316 rows (760 KB, 158 KB compressed); a reset writes 19,640 rows. `npm run e2e:demo` checks the yard morning, the Gent Thursday, the leave, the training and the 06:00 start: 6 of 6 passed. `npm run check` passed after merging main: backend 537 tests, workloads 2, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, demo guide 6, browser 106; Worker bundle 1,050.02 KiB, 212.56 KiB compressed. Seen while checking the worker's plan, not changed: a day with two shifts is listed as two entries with the same date, and a worker's own absences do not appear in their plan.
 # Release evidence details
 
 [Back to the release evidence index](test-and-release-evidence.md)
@@ -450,6 +452,14 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Full check:** `npm run check` passed with 439 backend tests, 103 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests.
 - **Not proven:** screen-reader output for the announced count, and typing on physical phones.
 
+**Results: sign-in and laptop layout (U1), 30 November 2026** — Local only, synthetic data. The demo sign-in lists each role with what it does, worker first. On laptops the navigation shares the header row and Today, Plan, Sites, Workers and People use two columns; phones and tablets keep one column in the same order.
+
+- **Screens checked** in Chromium at 1440 × 900, 820 × 1180 and 390 × 844 as the administrator and a worker: the administrator's Today fits in 900 pixels (it scrolled before), and the worker's Today is 981 pixels tall (1,056 before).
+- **Unit test:** `sign-in.spec.ts` checks the worker first, each choice's accessible name ("Continue as …, Worker"), the role hint and the initials.
+- **Bundle size:** 300.00 kB initial, at the 300 kB budget (299.59 kB before); the sign-in and connection styles load with their own pages.
+- **Full check:** `npm run check` passed (exit 0) with 503 backend tests, 135 Angular tests, 2 workloads, 14 smoke checks, 18 backup rehearsal checks, 10 bootstrap checks and 106 Playwright tests, including the Axe checks on every screen.
+- **Not proven:** layout on physical phones and laptops, and a screen-reader test by a person.
+
 **CI for site search** — Run 46 at `1f8781f` (https://github.com/wvsever/Flie/actions/runs/46374962077): **success**.
 
 **Results: retention of plans, work orders and audit events (REL1), 30 November 2026** — Three more retention periods, each unset by default ([ADR 0012](adr/0012-record-retention.md#amendment-plans-accepted-work-orders-and-audit-events-30-november-2026)). Local D1 and R2 in workerd, synthetic data only.
@@ -580,6 +590,31 @@ The initial bundle is 298.50 kB.
 | Review screen | Angular tests: **Change time** appears on recorded entries only. It sends one `replace` with the new instant and no site; for a start it sends the site and no time. It stays disabled until something changes and a reason is given. A refusal keeps the form open, and voided entries are listed as no longer counting. Browser test: a worker starts and stops, an administrator moves the stop one second earlier with **Change time**, and Axe passes on mobile and desktop. |
 | Demo company | The corrected week two weeks back now also has a Friday stop tapped at 21:47, moved by the supervisor with `replace` before reapproval; `npm run rehearse:demo` passes. |
 
+**Results: alerts when a rate limit is hit (REL1), 30 November 2026** — [ADR 0015 amendment](adr/0015-rate-limits.md#amendment-alerts-when-a-limit-is-hit-30-november-2026), migration `0022`. Local only, synthetic data, on top of `50ce6de`. `npm run check` passed (exit 0):
+
+- backend: 508 tests in 40 files;
+- Angular: 138 tests;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 106.
+
+The initial bundle is 299.59 kB, the same as main without this change; the change adds 0.08 kB to the compressed transfer.
+
+| Check | Actual result |
+|---|---|
+| Noted once a minute | With limits of 2, six changes from one member and six sign-ins from one address gave four 429s each. That made exactly two notes: `mutation` for the member and `auth` with an empty subject. The address `203.0.113.9` appears nowhere in the table. |
+| Administrator's view | `GET /rate-limit-alerts` lists the member by name, with 1 minute and the minute noted, and the sign-in limit with no member. With notes 2 min, 5 min, 65 min, 23 h 58 min and 24 h 5 min old, it counts 1 sign-in minute and 3 member minutes, latest first, and leaves out the one older than a day. |
+| Access | Supervisors and workers get 403, anonymous callers 401. |
+| Bounded per instance | A unit test notes a limit and subject once a minute, refuses a fourth subject past a limit of 3 a minute, and notes again in the next minute. |
+| Retention | The nightly run deleted notes 31 days and 30 days plus a minute old and kept one 29 days old. |
+| Privacy | A member's notes are in their data export, as `rateLimitRefusals`. Erasure deletes the erased member's notes and leaves another member's. |
+| Overview | Angular tests: an administrator sees both entries in words, in a status region, with the rest of the overview. Nothing is shown when there are no notes or the request fails. A supervisor never requests it. |
+
+- **Not proven:** the binding and the log notification in a real Cloudflare account. There is no browser test of the alert, because the browser tests cannot reach the limits without refusing other tests' requests in the shared database. The alert is in a status region using existing styles, but Axe has not been run over it.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
@@ -654,6 +689,39 @@ The checks:
   - The administrator's card saves with the version it read, explains a host refusal in words and removes a link.
 - **Browser:** an administrator gets the refusal, then saves a link. The worker chooses Harbour Lane and sees the action with the link next to **Start work**. Axe passes on both pages, on mobile and desktop. The test removes the link afterwards.
 - **Not shown:** a real link from a declaration of works, whose format RSZ does not publish; only its host is checked.
+
+**Results: official attendance ports, policy resolver and mock provider (BE2), 30 November 2026** — [ADR 0017](adr/0017-official-attendance-ports.md), migration `0021`. Local only, with synthetic declarations and a mock provider; there is no real adapter and nothing was sent to RSZ. At commit `8f2195b`, `npm run check` passed (exit 0):
+
+- backend: 526 tests in 41 files;
+- Angular: 135 tests;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 28 tables;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 106.
+
+The checks:
+
+- **Resolver** (domain tests, 11):
+  - Construction goes to CIAW on 31 March 2027 and to CIaO on 1 April 2027, by Brussels day. It is covered at €500,000 and not at €499,999.99.
+  - An `other` activity gets *none*. An unknown activity, meat, an unknown, malformed or amountless declaration, and an unconfigured start date each get *review*. Concrete before the start date gets *review*.
+  - The cleaning thresholds hold at €30,000 with no subcontractor, €5,000 with one, and any amount with two, from 1 September 2024.
+  - CIaO timing allows up to exactly 10 minutes, refuses 1 ms more as `too-old`, and refuses the future. CIAW allows today and tomorrow only.
+  - The lifecycle sends only from *prepared*. It is *received* only with a non-empty reference, and an expired lease becomes *outcome-unknown*.
+- **Application**, in workerd with D1 and the mock (12 tests):
+  - A CIaO arrival by the worker is received after one send, and a replay sends nothing. The same id with another action is refused.
+  - Supervisors and administrators get 403 for a CIaO arrival.
+  - A tap 11 minutes old is refused; nothing is stored or sent.
+  - A refusal is stored with its codes and no receipt. An empty receipt, a timeout and a transport error each leave the outcome unknown.
+  - A timeout's replay does not send again. Lookups go not-found, then found, and the submission becomes received with one send in total.
+  - A crash with the lease held is reported as unknown only after the lease expires, and is not sent again.
+  - Below the threshold, an exempt activity, an unknown activity and an unknown declaration store and send nothing.
+  - With no provider enabled, the default, the request answers unavailable.
+  - A CIAW presence: the worker and the supervisor get 403, the administrator is received, yesterday is refused, and `in` is not a CIAW action.
+  - An internal start through the API creates no submission and no submission audit event.
+- **Privacy:** the export has an `officialSubmissions` section, and ended-record retention keeps a worker or site that has submissions.
+- **Not shown:** any real provider, mapping of national register numbers, and the routes and screens; these are next in BE2, then BE3 in simulation.
 
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
@@ -752,10 +820,10 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Required evidence** — API tests for the flag values, the provider override, the refused features and the nightly reset; screen tests for the banner and the demo sign-in; the full check; a deployed demo answering health and a JSON 404.
 
-**Results, 30 November 2026** — `backend/test/worker/demo-api.test.ts` covers demo sign-in on a non-loopback host, a worker kept to their own records, a refused deactivated member, four wrong flag values, a configured provider turning the mode off, a cross-site sign-in, refused invitations and photo uploads, invitations still working outside demo mode, and the reset restoring the seed, deleting every object and ending sessions while a non-demo installation is never reset. It also runs a demo without a photo bucket (sign-in, nightly reset) and checks that an installation without a bucket refuses uploads with 503 `no-photo-storage` and stores nothing. The app's specs cover the banner and the **Try Flie** section. `npm run check` passed locally: backend 476 tests, frontend 110, workloads 2, smoke 14/14, backup rehearsal 17/17, bootstrap rehearsal 10/10 and 100 browser tests. After merging main with its rate limits it passed again: backend 484, frontend 124, browser 102. In one run the smoke test failed to load the seed with a local `SQLITE_BUSY` lock and passed when run again with the steps after it. First deployment attempt, from a hosted agent session into a free Cloudflare account with no payment method: D1 database `flie-demo` created in Western Europe, all 17 migrations applied remotely, and the seed loaded (63 rows written, 26 tables). `wrangler deploy` then failed with 401 on the static asset upload because the session's proxy replaced Wrangler's upload token with the stored API token, so the Worker was not published. The deploy workflow gained a `demo` target for a run from GitHub Actions instead. The **Deploy** workflow then deployed the demo from `main` with the target `demo` (run 46416247418: migrations, seed, deploy and health all passed), still with no payment method on the account. A browser check against the live `workers.dev` address on an emulated phone found: health `ok`, `/api/v1/auth/methods` reporting `demo: true` and no provider, `X-Robots-Tag: noindex, nofollow` and the Content-Security-Policy on the page, a JSON 404 for an unknown API path, the banner and **Try Flie** with the three active synthetic members, the worker starting work at their assigned site and refused the member list (403), and the administrator refused an invitation (403 `demo-disabled`). Not yet observed live: a nightly reset.
+**Results, 30 November 2026** — `backend/test/worker/demo-api.test.ts` covers demo sign-in on a non-loopback host, a worker kept to their own records, a refused deactivated member, four wrong flag values, a configured provider turning the mode off, a cross-site sign-in, refused invitations and photo uploads, invitations still working outside demo mode, and the reset restoring the seed, deleting every object and ending sessions while a non-demo installation is never reset. It also runs a demo without a photo bucket (sign-in, nightly reset) and checks that an installation without a bucket refuses uploads with 503 `no-photo-storage` and stores nothing. The app's specs cover the banner and the **Try Flie** section. `npm run check` passed locally: backend 476 tests, frontend 110, workloads 2, smoke 14/14, backup rehearsal 17/17, bootstrap rehearsal 10/10 and 100 browser tests. After merging main with its rate limits it passed again: backend 484, frontend 124, browser 102. In one run the smoke test failed to load the seed with a local `SQLITE_BUSY` lock and passed when run again with the steps after it. First deployment attempt, from a hosted agent session into a free Cloudflare account with no payment method: D1 database `flie-demo` created in Western Europe, all 17 migrations applied remotely, and the seed loaded (63 rows written, 26 tables). `wrangler deploy` then failed with 401 on the static asset upload because the session's proxy replaced Wrangler's upload token with the stored API token, so the Worker was not published. The deploy workflow gained a `demo` target for a run from GitHub Actions instead. The **Deploy** workflow then deployed the demo from `main` with the target `demo` (run 46416247418: migrations, seed, deploy and health all passed), still with no payment method on the account. A browser check against the live `workers.dev` address on an emulated phone found: health `ok`, `/api/v1/auth/methods` reporting `demo: true` and no provider, `X-Robots-Tag: noindex, nofollow` and the Content-Security-Policy on the page, a JSON 404 for an unknown API path, the banner and **Try Flie** with the three active synthetic members, the worker starting work at their assigned site and refused the member list (403), and the administrator refused an invitation (403 `demo-disabled`). Not yet observed live: a nightly reset. The realistic demo company was then built locally (`npm run demo:data -- --reset`, 25 seconds), exported with `npm run demo:export` (3,566 rows in 19 tables; photos, sessions and the invitation left out) and loaded first into a fresh local database over the seed, with no foreign-key violations, then into the live demo, which reported 17,497 rows written. On the live address the administrator's overview showed nine people working, one start without a site, seven weeks to approve and two work orders to accept, and a worker saw her site and today's break. The **Refresh demo data** workflow, started by hand from `main` (run 46429147529), applied the pending migrations to the live database, rebuilt the company and loaded it; afterwards the demo reported health `ok` and 11 members to sign in as. Its first scheduled run is due the next morning.
 
 **Owner** — Operator
 
-**Results: the demo company snapshot, 30 November 2026** — Local only, no account. `npm run demo:snapshot` built the company through the app and wrote 3,500 rows in 24 tables as 25 statements (815 KB, 155 KB compressed), after merging main's T4 late-stop correction into the demo. `backend/test/worker/demo-snapshot.test.ts`, 7 tests: shifting by whole weeks never lands after today; the Brussels rule matches the time-zone database six times a day from 2026 to 2030; a reset in the reference week shows weeks to approve and two work orders to accept, and a waiting week approves with its stored revision; a reset 31 weeks later, in summer time, keeps every local start time unchanged, with plan dates, audit `occurredAt` values and week identifiers moved consistently and no lookup table left behind; two resets give identical tables; the nightly run in demo mode loads it. One reset is 29 statements in one batch writing 20,700 rows, indexes included, of the free 100,000 a day. Building the statements took 1.5 to 2.1 ms on a cold start and about 0.6 ms warm in Node; edge CPU is not measured. `node scripts/demo-hosted-sql.ts` output loaded into a local database over the old seed with `wrangler d1 execute --file`, including two reasons that contain semicolons. The Worker bundle with the snapshot is 1,098.73 KiB, 208.05 KiB compressed. Not verified: the remote load and a nightly reset on Cloudflare.
+**Results: the demo company snapshot, 30 November 2026** — Local only, no account. `npm run demo:snapshot` built the company through the app and wrote 3,500 rows in 24 tables as 25 statements (815 KB, 155 KB compressed), after merging main's T4 late-stop correction into the demo. `backend/test/worker/demo-snapshot.test.ts`, 7 tests: shifting by whole weeks never lands after today; the Brussels rule matches the time-zone database six times a day from 2026 to 2030; a reset in the reference week shows weeks to approve and two work orders to accept, and a waiting week approves with its stored revision; a reset 31 weeks later, in summer time, keeps every local start time unchanged, with plan dates, audit `occurredAt` values and week identifiers moved consistently and no lookup table left behind; two resets give identical tables; the nightly run in demo mode loads it. One reset is 29 statements in one batch writing 20,700 rows, indexes included, of the free 100,000 a day. Building the statements took 1.5 to 2.1 ms on a cold start and about 0.6 ms warm in Node; edge CPU is not measured. `node scripts/demo-hosted-sql.ts` output loaded into a local database over the old seed with `wrangler d1 execute --file`, including two reasons that contain semicolons. That loader was dropped when this work was merged with the morning refresh, whose fresh build is loaded the same way. The Worker bundle with the snapshot is 1,098.73 KiB, 208.05 KiB compressed. Not verified: the remote load and a nightly reset on Cloudflare.
 
 **Results: demo guide walk, 30 November 2026** — `npm run e2e:demo`: 6 of 6 Chromium tests passed in 29 s after a 23.8 s build, checking every person the guide names, Dries Aerts's site, plan revision 2 and work order on a phone, Wim Hermans's start without a site, the reopened week's history and approval for Tom Wouters, the gutter order's accept and send-back with photos, Jan Renard's site scope, and next week's plan, people and a CSV for Kevin Vermeulen. Writing it found two things the guide promised wrongly: the sign-in page orders people alphabetically, not as the generator prints them, and an approved week's history cannot be opened in the app (it shows only while a week is open for correction). The guide now names people, and the demo's reopened week, corrected with a missing break and a late stop moved in one correction, waits for approval again. `npm run demo:data -- --crew 25` built 25 more employees, 370 planned shifts and 190 approved weeks in 99 s, mostly waiting out the change rate limit. `npm run check` passed after merging main: backend 509 tests, workloads 2, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, demo guide 6, browser 106.

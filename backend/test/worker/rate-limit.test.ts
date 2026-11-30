@@ -4,6 +4,7 @@ import {
   LIMITS,
   limitFor,
   MemoryRateLimiter,
+  RefusalNotes,
   type LimitKind,
   type LimitRule,
 } from '../../src/worker/rate-limit';
@@ -159,5 +160,19 @@ describe('rate limits on the API', () => {
     expect((await send({ ...stop, id: crypto.randomUUID() }, supervisor)).status).not.toBe(429);
     clock.now += 60_000;
     expect((await send(stop)).status).toBe(201);
+  });
+});
+
+describe('refusal notes', () => {
+  it('notes each limit and subject once a minute, and at most a set number a minute', () => {
+    const notes = new RefusalNotes(3);
+    const minute = '2026-11-30T12:00:00.000Z';
+    expect(notes.take(minute, 'mutation', 'a')).toBe(true);
+    expect(notes.take(minute, 'mutation', 'a')).toBe(false);
+    expect(notes.take(minute, 'auth', 'a')).toBe(true);
+    expect(notes.take(minute, 'mutation', 'b')).toBe(true);
+    // A fourth subject in the same minute is not noted: a flood costs a few writes.
+    expect(notes.take(minute, 'mutation', 'c')).toBe(false);
+    expect(notes.take('2026-11-30T12:01:00.000Z', 'mutation', 'a')).toBe(true);
   });
 });

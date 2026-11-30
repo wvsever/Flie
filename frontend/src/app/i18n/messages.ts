@@ -53,6 +53,9 @@ const en = {
   'signIn.devHint': 'Only on this computer. Choose a synthetic account to explore Flie.',
   'signIn.continueAs': 'Continue as {name}',
   'signIn.demoTitle': 'Try Flie',
+  'signIn.roleHint.employee': 'Clock in, log work and add photos.',
+  'signIn.roleHint.supervisor': 'Plan crews and approve hours.',
+  'signIn.roleHint.admin': 'Manage people, sites and settings.',
   'signIn.demoHint': 'Choose a role to explore the invented demo company. No account is needed.',
   'signIn.error.forbidden':
     'This account has no access to {company}. Ask your administrator for an invitation.',

@@ -100,6 +100,37 @@ Result: both adapters can sign in a Worker, well within the 10 ms CPU of a free 
 - Web Crypto cannot read a `.p12` or `.pfx`. The operator converts the key to PKCS #8 once, outside Flie, and stores it as a Worker secret. If the GlobalSign certificate for CIAW comes only on a hardware token, the key cannot leave it and a Worker cannot use it; the CIAW adapter would then need a signing host next to the token. That is unknown until a company orders the certificate.
 - Whether Workers' outbound TLS accepts the HARICA chain, and the edge CPU, can only be shown in BE3.
 
+## Crews without personal phones: what the law allows
+
+Read on 30 November 2026 from the consolidated [Welfare Act of 4 August 1996](https://www.ejustice.just.fgov.be/eli/wet/1996/08/04/1996012650/justel), articles 31bis to 31octies as amended by the Programme Act of 30 May 2026, and the [CIaO questions and answers](https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/documents/pdf/faq_ciao_nl.pdf) of 15 October 2025, which cover cleaning. The royal decree that lists the permitted registration means and their technical specifications (art. 31ter § 3, 5°) was not read. This is a reading of the text, not legal advice.
+
+**How the law is built.** The registration system has three parts (art. 31ter § 1). The database is the government's. The registration device (_registratieapparaat_) is the equipment on site in which registrations are made and sent. The registration means (_registratiemiddel_) is "the means each natural person must use to prove his identity at registration". The device can be shared. The means is personal.
+
+| Method | Verdict for official registration from the CIaO start date | Basis |
+|---|---|---|
+| Shared reader or tablet on site, with a personal badge per worker, each worker tapping in and out themselves | Allowed in principle. This is the device-plus-means model of the law. The employer must hand each worker a means compatible with the device on site. | Art. 31ter § 1; art. 31sexies § 2; RSZ lists "a badge, track and trace or another application" through the web service |
+| The foreman's phone as the reader, each worker tapping their own badge on it | Allowed on the same basis: the device may be anyone's, the act and the badge must be the worker's own. | Art. 31ter § 1; art. 31sexies § 1 |
+| The foreman or employer registering the crew | Not allowed. Each person "is required to register his presence on the site immediately". The paragraph that permitted registration at a distance (art. 31sexies § 3) is repealed. RSZ: "As employer you may not register your workers." | Art. 31sexies § 1 and § 3 as amended; RSZ how-to-register page |
+| One shared company phone using the government's online service | Not workable. Where the online application is the means used on site, "each person who presents himself must himself have a registration means". Sign-in is by itsme or MyGov, which are personal. | Art. 31sexies § 2, last paragraph; RSZ leaflet |
+| A worker lending their badge to a colleague | Not allowed: the colleague then registers for them. A static badge that can be copied is weak proof of identity. | Art. 31ter § 1, 3°; art. 31sexies § 1 |
+
+**Duties around a shared reader**
+
+- **Who provides it.** The party in charge of execution and each contractor down the chain make the registration system available to those they engage, or agree in writing on another method with equivalent guarantees. They are responsible for supplying, placing and keeping the device working on site (art. 31quater). Every contractor and subcontractor takes the measures needed so that each person can register before entering or leaving (art. 31quinquies).
+- **Who is the employer on the record.** Each registration carries the worker's employer (art. 31ter § 2). A temporary agency worker registers under the agency's company number, while the user company organises the means (art. 31octies; CIaO questions 25 and 26).
+- **A worker who refuses a private phone.** In the cleaning guidance the contractor chooses the means, and where there is no agreement on using a private phone the employer must provide another means. An employer who lets someone work without registration is responsible for the missing registrations (CIaO questions 20 and 55). Expect the same reasoning for construction, to be confirmed in construction guidance.
+- **A forgotten or missing badge.** No registration exists and it cannot be put right. An employer who provided the means and the instructions is not responsible for a worker's forgetfulness; the worker can be sanctioned after a finding on site (CIaO question 52; procedures v5.0).
+- **Integrity.** The system must guarantee that data cannot be changed unnoticed after sending (art. 31ter § 2). Flie therefore never edits or resends an official registration.
+
+**What this means for Flie**
+
+- **Foreman crew entry (C1)** is internal timekeeping only, before and after the start date. It never produces an official registration. Until the start date, the Checkinatwork adapter can still let an authorised employer register a worker for the day.
+- **Shared clock with personal badges (C2)** is the lawful route to official registration for a crew without phones, through the CIaO adapter and only on each worker's own tap. Flie must record which reader, which badge and which employer, show the worker's name for confirmation, and never batch or backdate.
+- **Fingerprints and face recognition are not used** to stop badge lending. Biometric data is a special category under the GDPR and Flie collects none. This follows the project's privacy rules; Belgian guidance on biometric time clocks was not read in this review.
+- **Still to confirm:** the royal decree's list of permitted means and its technical conditions for a badge, and any construction-specific guidance RSZ publishes before the start date.
+
+The consolidated text on Justel, updated to 8 September 2026, marks the 2026 amendments as entering into force on 1 January 2027, while RSZ announces 1 April 2027. See the start date row above.
+
 ## Workers without a company email, Flie login or personal phone
 
 Reviewed 29 November 2026. Resolve the applicable regime for the activity, declared site and date first. A worker record can exist without a login. A company email address plays no role in selecting the statutory channel. The actor who initiates an event, the worker whose attendance is registered and the organisation authorised to transmit it are distinct.
@@ -124,6 +155,9 @@ Reviewed 29 November 2026. Resolve the applicable regime for the activity, decla
 - **BE3:** in authorised simulation, demonstrate the approved badge channel with a worker's own action, successful receipt and later processing remarks, ambiguous timeout and reconciliation. Record the environment, activity, specification version and redacted result. Include the official fallback in the pilot language. No production or simulation access was exercised in this documentation review. [CIaO web service and simulation](https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/introduction/webservice.htm)
 
 ## Adapter contract
+
+Status, 30 November 2026: the ports, the policy resolver and the submission lifecycle below are implemented with a mock provider only ([ADR 0017](adr/0017-official-attendance-ports.md)). No real adapter exists, no provider is enabled by default, and nothing has been sent to RSZ.
+
 Domain interface: determine capabilities, register permitted attendance action, look up/reconcile status, correct/cancel only when officially allowed. Use separate adapters for CIAW and CIaO and a mock adapter for development. Do not invent endpoint paths, authentication assertions, certificate schemes or field mappings; generate/validate against official WSDL/OpenAPI and current manuals. Verify worker/site identifiers and required authorisation. Keep regulatory configuration versioned by effective date and jurisdiction.
 
 ## Workflow and failure handling

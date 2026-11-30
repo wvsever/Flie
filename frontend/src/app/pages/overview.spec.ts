@@ -87,4 +87,79 @@ describe('Overview', () => {
     expect(root.querySelector('[role="alert"]')).not.toBeNull();
     expect(root.textContent).not.toContain('Working now');
   });
+
+  describe('rate-limit alerts', () => {
+    async function renderAs(
+      role: 'admin' | 'supervisor',
+      refusals: unknown[] | 'error' | null,
+    ): Promise<{ root: HTMLElement; http: HttpTestingController }> {
+      TestBed.configureTestingModule({
+        imports: [Overview],
+        providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      });
+      TestBed.inject(Session).user.set({ id: 'u', displayName: 'Alex', role });
+      const http = TestBed.inject(HttpTestingController);
+      const fixture = TestBed.createComponent(Overview);
+      fixture.detectChanges();
+      await settle(fixture);
+      if (refusals !== null) {
+        const request = http.expectOne('/api/v1/rate-limit-alerts');
+        if (refusals === 'error')
+          request.flush({ status: 500 }, { status: 500, statusText: 'Server Error' });
+        else
+          request.flush({
+            asOf: '2026-06-10T08:15:00.000Z',
+            since: '2026-06-09T08:15:00.000Z',
+            refusals,
+          });
+      }
+      http.expectOne('/api/v1/dashboard').flush(FIGURES);
+      await settle(fixture);
+      return { root: fixture.nativeElement as HTMLElement, http };
+    }
+
+    it('shows an administrator each limit hit in the last day, in words', async () => {
+      const { root } = await renderAs('admin', [
+        {
+          kind: 'mutation',
+          userId: 'u2',
+          memberName: 'Robin',
+          minutes: 3,
+          lastAt: '2026-06-10T07:41:00.000Z',
+        },
+        {
+          kind: 'auth',
+          userId: null,
+          memberName: null,
+          minutes: 1,
+          lastAt: '2026-06-10T06:02:00.000Z',
+        },
+      ]);
+      const alert = root.querySelector('[aria-labelledby="rate-limit-heading"]');
+      expect(alert?.getAttribute('role')).toBe('status');
+      expect(alert?.textContent).toContain('Requests refused for coming too fast');
+      expect(alert?.textContent).toContain(
+        'Changes from Robin: refused in 3 minute(s) of the last 24 hours, last at 09:41.',
+      );
+      expect(alert?.textContent).toContain('Sign-in: refused in 1 minute(s)');
+      expect(alert?.textContent).toContain('last at 08:02.');
+      // The rest of the overview is there as usual.
+      expect(root.textContent).toMatch(/Working now\s*2/);
+    });
+
+    it('shows nothing when no limit was hit, or the alert cannot be read', async () => {
+      for (const refusals of [[], 'error'] as const) {
+        const { root } = await renderAs('admin', refusals === 'error' ? 'error' : []);
+        expect(root.querySelector('[aria-labelledby="rate-limit-heading"]')).toBeNull();
+        expect(root.textContent).toMatch(/Working now\s*2/);
+        TestBed.resetTestingModule();
+      }
+    });
+
+    it('does not ask for it as a supervisor', async () => {
+      const { http } = await renderAs('supervisor', null);
+      http.expectNone('/api/v1/rate-limit-alerts');
+      http.verify();
+    });
+  });
 });

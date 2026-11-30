@@ -1,0 +1,53 @@
+# Rebuilds the realistic demo company of a public demo installation every morning, so its
+# dates stay current (ADR 0016). Its dates are relative to the day it is built. It touches only
+# the "demo" GitHub environment's D1 database and never deploys code. The Worker's own nightly
+# reset (03:17 UTC) loads a snapshot of the same company first, so the demo stays realistic
+# if this run fails.
+#
+# Environment "demo": secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; variable D1_DATABASE_ID.
+name: Refresh demo data
+
+on:
+  schedule:
+    # 07:13 UTC: after the morning clock-ins the demo company records for today.
+    - cron: '13 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-demo
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && vars.DEMO_REFRESH != 'off'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: demo
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w frontend
+      - name: Build the realistic demo company
+        run: node scripts/demo-data.ts --reset && node scripts/demo-export.ts --output demo-company.sql
+      - name: Write the deployment configuration
+        run: node scripts/render-wrangler-config.ts demo
+        env:
+          D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
+      # The build uses the latest schema; bring the demo's database up to it first.
+      - name: Apply database migrations
+        run: npx wrangler d1 migrations apply DB --remote --env demo --config private-deployments/wrangler.jsonc
+      - name: Load the realistic demo company
+        run: npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file demo-company.sql

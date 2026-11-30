@@ -24,7 +24,7 @@ Labels below are given as English / Nederlands / Français. Change the language 
 
 Sign in as **Dries Aerts**, who works at Rijwoning Brugge and has a work order in progress.
 
-1. **Today / Vandaag / Aujourd'hui** shows the site and its address, the published plan for two weeks and today's work order. On a local demo during working hours, the time has been running since this morning.
+1. **Today / Vandaag / Aujourd'hui** shows the site and its address, today's work order and the published plan for two weeks: mostly Brugge, Thursdays helping in Gent, and next Monday an early morning loading material at the yard in Kortrijk. On a local demo during working hours, the time has been running since this morning.
 2. Tap **Take a break / Pauze nemen / Prendre une pause**, then resume, then **Stop work / Stop werk / Terminer le travail**. Each tap is one large button.
 3. Turn the connection off (device toolbar: _Offline_), tap **Start work** again, and turn it back on. The tap waits on the device and is sent once.
 4. Open the work order, **Add photo / Foto toevoegen / Ajouter une photo**, then **Mark complete / Klaar melden / Marquer comme terminé** with a note.
@@ -48,7 +48,7 @@ A supervisor sees only the sites they supervise. Sign in as **Jan Renard**, who 
 
 Sign in as **Kevin Vermeulen**.
 
-1. **Plan / Planning**: next week has an absence on Tuesday and a later start on Thursday (revision 2). Move a shift and **Publish / Publiceren / Publier**; the worker sees what changed on Today.
+1. **Plan / Planning**: each site keeps its own hours, supervisors move between their sites and the roofers come from Tuesday to Thursday. Next week has a doctor's appointment, a day of leave, a safety training afternoon, an early start for a concrete pour in Mechelen, and a later start on Thursday in Gent (revision 2). Move a shift and **Publish / Publiceren / Publier**; the worker sees what changed on Today.
 2. **Sites**: create a work order or assign the draft scaffolding order at Mechelen.
 3. **Hours**, a week two or more weeks back: **Download CSV / CSV downloaden / Télécharger le CSV** and open it in a spreadsheet. Only approved weeks are exported.
 4. **People / Mensen / Personnes**: one invitation is pending and one former employee is deactivated. **Invite someone / Iemand uitnodigen / Inviter quelqu’un** creates a one-time link (turned off on a hosted demo).

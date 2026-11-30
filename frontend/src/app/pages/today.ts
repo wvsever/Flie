@@ -24,58 +24,63 @@ import { Session } from '../session/session.service';
   imports: [HealthStatus, MySchedule, MyWorkOrders, Overview, RouterLink, TimeCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page">
+    <div class="page page-split">
       <header class="page-header">
         <h1>{{ i18n.t('today.greeting', { name: firstName() }) }}</h1>
         <p class="muted">{{ i18n.t('today.date', { date: today() }) }}</p>
       </header>
 
-      @if (day(); as day) {
-        <section class="card card-accent" aria-labelledby="site-heading">
-          <h2 id="site-heading">
-            {{
-              day.assignments.length > 1 ? i18n.t('today.sitesTitle') : i18n.t('today.siteTitle')
-            }}
-          </h2>
-          @for (assignment of day.assignments; track assignment.assignmentId) {
-            <div class="site-today">
-              <p class="site-name">{{ assignment.worksite.label }}</p>
-              @if (assignment.worksite.address) {
-                <p class="muted">{{ assignment.worksite.address }}</p>
-              }
-              @if (assignment.siteRole === 'supervisor') {
-                <p class="small">
-                  <span class="badge">{{ i18n.t('today.supervising') }}</span>
-                </p>
-              }
-            </div>
-          } @empty {
-            <p>{{ day.worker === null ? i18n.t('today.noWorker') : i18n.t('today.noSite') }}</p>
-          }
-        </section>
-      }
+      <div class="col col-main">
+        @if (day(); as day) {
+          <section class="card card-accent" aria-labelledby="site-heading">
+            <h2 id="site-heading">
+              {{
+                day.assignments.length > 1 ? i18n.t('today.sitesTitle') : i18n.t('today.siteTitle')
+              }}
+            </h2>
+            @for (assignment of day.assignments; track assignment.assignmentId) {
+              <div class="site-today">
+                <p class="site-name">{{ assignment.worksite.label }}</p>
+                @if (assignment.worksite.address) {
+                  <p class="muted">{{ assignment.worksite.address }}</p>
+                }
+                @if (assignment.siteRole === 'supervisor') {
+                  <p class="small">
+                    <span class="badge">{{ i18n.t('today.supervising') }}</span>
+                  </p>
+                }
+              </div>
+            } @empty {
+              <p>{{ day.worker === null ? i18n.t('today.noWorker') : i18n.t('today.noSite') }}</p>
+            }
+          </section>
+        }
 
-      <flie-time-card [day]="day()" [scannedSiteId]="scannedSiteId" />
+        <flie-time-card [day]="day()" [scannedSiteId]="scannedSiteId" />
 
-      @if (day()?.worker) {
-        <flie-my-schedule />
-        <flie-my-work-orders />
-      }
+        @if (day()?.worker) {
+          <flie-my-schedule />
+          <flie-my-work-orders />
+        }
 
+        <flie-health-status />
+        <p class="muted small">{{ i18n.t('app.devBuild') }}</p>
+      </div>
+
+      <!-- Supervisors and administrators also see what needs attention, beside their own day. -->
       @if (reviewer()) {
-        <flie-overview />
-      }
+        <div class="col col-side">
+          <flie-overview />
 
-      @if (session.isAdmin()) {
-        <section class="card" aria-labelledby="admin-heading">
-          <h2 id="admin-heading">{{ i18n.t('today.adminTitle') }}</h2>
-          <p>{{ i18n.t('today.adminBody') }}</p>
-          <a class="btn btn-primary" routerLink="/people">{{ i18n.t('today.managePeople') }}</a>
-        </section>
+          @if (session.isAdmin()) {
+            <section class="card" aria-labelledby="admin-heading">
+              <h2 id="admin-heading">{{ i18n.t('today.adminTitle') }}</h2>
+              <p>{{ i18n.t('today.adminBody') }}</p>
+              <a class="btn btn-primary" routerLink="/people">{{ i18n.t('today.managePeople') }}</a>
+            </section>
+          }
+        </div>
       }
-
-      <flie-health-status />
-      <p class="muted small">{{ i18n.t('app.devBuild') }}</p>
     </div>
   `,
 })

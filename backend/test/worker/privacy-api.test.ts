@@ -53,8 +53,15 @@ async function fixture(): Promise<void> {
       "INSERT INTO absences (id, worker_id, absence_date, starts_at, ends_at, reason, created_by, created_at) VALUES (?, ?, '2026-06-03', '13:00', '15:00', 'Doctor (demo)', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, DEMO.admin, at),
     env.DB.prepare(
+      "INSERT INTO official_submissions (id, provider, worker_id, worksite_id, declaration_reference, action, occurred_at, registration_date, state, receipt_reference, created_by, created_at, updated_at) VALUES (?, 'ciao', ?, ?, '1Y1SYNTHETXC0', 'in', ?, '2026-06-01', 'received', 'MOCK-1', ?, ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, HARBOUR, at, DEMO.employee, at, at),
+    env.DB.prepare(
       "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at) VALUES (?, ?, 'timesheet.approved', 'timesheet', ?, ?)",
     ).bind(crypto.randomUUID(), DEMO.admin, `${ROBIN}/2026-06-01`, at),
+    // A minute in which Robin's changes hit the rate limit, and one for the sign-in limit.
+    env.DB.prepare(
+      "INSERT INTO rate_limit_refusals (minute, kind, subject) VALUES ('2026-06-02T07:01:00.000Z', 'mutation', ?), ('2026-06-02T07:01:00.000Z', 'auth', '')",
+    ).bind(DEMO.employee),
     // Kim's records, which must not appear in Robin's export.
     env.DB.prepare(
       "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 1, 'start', ?, ?, ?, ?)",
@@ -90,7 +97,9 @@ describe('personal data export', () => {
         'auditEvents',
         'engagements',
         'member',
+        'officialSubmissions',
         'photos',
+        'rateLimitRefusals',
         'sessions',
         'shifts',
         'siteLinks',

@@ -48,6 +48,9 @@ export const fr: CoreMessages = {
     'Uniquement sur cet ordinateur. Choisissez un compte fictif pour découvrir Flie.',
   'signIn.continueAs': 'Continuer en tant que {name}',
   'signIn.demoTitle': 'Essayer Flie',
+  'signIn.roleHint.employee': 'Pointer, noter le travail et ajouter des photos.',
+  'signIn.roleHint.supervisor': "Planifier l'équipe et approuver ses heures.",
+  'signIn.roleHint.admin': 'Gérer le personnel, les chantiers et les paramètres.',
   'signIn.demoHint':
     "Choisissez un rôle pour découvrir l'entreprise de démonstration inventée. Aucun compte n'est nécessaire.",
   'signIn.error.forbidden':

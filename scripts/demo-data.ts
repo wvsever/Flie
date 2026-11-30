@@ -138,6 +138,8 @@ function isoWeekday(date: string): number {
 }
 
 const mondayOf = (date: string): string => addDays(date, 1 - isoWeekday(date));
+const hhmm = (minutes: number): string =>
+  `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 
 /** Belgian public holidays: fixed dates and the Easter-based ones. */
 function holidays(year: number): Set<string> {
@@ -355,19 +357,26 @@ const supervisorOf: Partial<Record<SiteKey, PersonKey>> = {
 function siteFor(key: PersonKey, date: string): SiteKey | null {
   const day = isoWeekday(date);
   switch (key) {
+    // Supervisors move between the sites they supervise.
     case 'sup1':
+      return (['mechelen', 'bruges', 'ghent', 'mechelen', 'bruges'] as const)[day - 1] ?? null;
+    case 'sup2':
+      return day % 2 === 1 ? 'leuven' : 'namur';
     case 'e3':
     case 'e4':
-    case 'el1':
       return 'mechelen';
-    case 'sup2':
+    // The electrician splits the week between the two apartment sites.
+    case 'el1':
+      return day <= 3 ? 'mechelen' : 'ghent';
     case 'e6':
       return 'leuven';
     case 'e1':
     case 'e2':
+      return 'bruges';
+    // The roofers come from Tuesday to Thursday.
     case 'r1':
     case 'r2':
-      return 'bruges';
+      return day >= 2 && day <= 4 ? 'bruges' : null;
     case 'former':
       return date <= formerLastDay ? 'bruges' : null;
     case 'e5':
@@ -383,14 +392,15 @@ function siteFor(key: PersonKey, date: string): SiteKey | null {
 const crewSites: Partial<Record<PersonKey, SiteKey[]>> = {
   sup1: ['mechelen'],
   sup2: ['leuven'],
-  e1: ['bruges'],
+  // Two workers also load material at the yard some mornings; one helps in Gent on Thursdays.
+  e1: ['bruges', 'yard', 'ghent'],
   e2: ['bruges'],
-  e3: ['mechelen'],
+  e3: ['mechelen', 'yard'],
   e4: ['mechelen'],
   e5: ['ghent'],
   e6: ['leuven'],
   e7: ['leuven', 'namur'],
-  el1: ['mechelen'],
+  el1: ['mechelen', 'ghent'],
   r1: ['bruges'],
   r2: ['bruges'],
   former: ['bruges'],
@@ -599,10 +609,11 @@ function historyStatements(): string[] {
       const site = siteFor(p.key, date);
       if (site === null) continue;
       if (random() < 0.04) continue; // Sick or on leave.
-      const start = 7 * 60 + between(-8, 12);
+      const hours = SITE_HOURS[site];
+      const start = hours.start + between(-8, 12);
       const pause = 12 * 60 + between(0, 5);
       const resume = pause + 30 + between(0, 3);
-      const stop = (friday ? 14 * 60 : 15 * 60 + 30) + between(-5, 20);
+      const stop = (friday ? hours.friday : hours.end) + between(-5, 20);
       // Two weeks ago on Friday, one worker forgot to clock their lunch break.
       const noBreak = p.key === 'e1' && friday && mondayOf(date) === twoWeeksAgo;
       const day: HistoryEvent[] = [
@@ -1020,44 +1031,117 @@ async function workOrders(): Promise<number> {
   return steps.length;
 }
 
+/** Working hours per site, in minutes after midnight: a city office starts later, Fridays end early. */
+const SITE_HOURS: Record<SiteKey, { start: number; end: number; friday: number }> = {
+  bruges: { start: 450, end: 960, friday: 870 },
+  mechelen: { start: 420, end: 930, friday: 840 },
+  ghent: { start: 420, end: 930, friday: 840 },
+  leuven: { start: 450, end: 960, friday: 870 },
+  namur: { start: 480, end: 990, friday: 900 },
+  mons: { start: 420, end: 930, friday: 840 },
+  yard: { start: 390, end: 510, friday: 510 },
+};
+
+interface PlannedShift {
+  readonly site: SiteKey;
+  readonly start: number;
+  readonly end: number;
+}
+interface PlannedDay {
+  readonly shifts: readonly PlannedShift[];
+  readonly absence?: { readonly start: number; readonly end: number; readonly reason: string };
+}
+
+/** One worker's plan for one day: their site's hours, with next week's exceptions. */
+function planDay(key: PersonKey, date: string): PlannedDay {
+  const site = siteFor(key, date);
+  if (site === null) return { shifts: [] };
+  const day = isoWeekday(date);
+  const hours = SITE_HOURS[site];
+  const end = day === 5 ? hours.friday : hours.end;
+  const normal: PlannedDay = { shifts: [{ site, start: hours.start, end }] };
+  if (key === 'sup1' && day === 2) {
+    // Brugge in the morning, Gent in the afternoon.
+    return {
+      shifts: [
+        { site: 'bruges', start: 450, end: 720 },
+        { site: 'ghent', start: 780, end: 930 },
+      ],
+    };
+  }
+  if (key === 'e1' && day === 4) {
+    // Helping with the facade insulation in Gent.
+    return { shifts: [{ site: 'ghent', start: 420, end: 930 }] };
+  }
+  if (date < addDays(thisMonday, 7)) return normal;
+  // Next week's exceptions.
+  if (key === 'r2') return { shifts: [] }; // Booked by another customer.
+  if (site === 'mechelen' && day === 4 && key !== 'sup1') {
+    return { shifts: [{ site, start: 360, end: 870 }] }; // A concrete pour: an early start.
+  }
+  if ((key === 'e1' && day === 1) || (key === 'e3' && day === 3)) {
+    // Loading material at the yard before driving to the site.
+    return {
+      shifts: [
+        { site: 'yard', start: 390, end: 510 },
+        { site, start: 540, end },
+      ],
+    };
+  }
+  if (key === 'e4' && day === 2) {
+    return {
+      shifts: [{ site, start: 690, end }],
+      absence: { start: hours.start, end: 660, reason: text.absence },
+    };
+  }
+  if (key === 'e2' && day === 5) {
+    return { shifts: [], absence: { start: hours.start, end, reason: text.leave } };
+  }
+  if (key === 'e6' && day === 3) {
+    return {
+      shifts: [{ site, start: hours.start, end: 720 }],
+      absence: { start: 780, end, reason: text.training },
+    };
+  }
+  return normal;
+}
+
 async function plan(): Promise<number> {
   const days: string[] = [];
   for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
     if (isWorkday(date)) days.push(date);
   }
-  const absenceDay = days.find((d) => d >= addDays(thisMonday, 7) && isoWeekday(d) === 2) ?? null;
   const helpDay = days.find((d) => d >= addDays(thisMonday, 7) && isoWeekday(d) === 4) ?? null;
   let helpShift: string | null = null;
   let shifts = 0;
   for (const date of days) {
     for (const [key] of Object.entries(crewSites) as [PersonKey, SiteKey[]][]) {
-      const site = siteFor(key, date);
-      if (site === null || person(key).deactivated) continue;
-      const friday = isoWeekday(date) === 5;
-      let startsAt = '07:00';
-      if (key === 'e4' && date === absenceDay) {
+      if (person(key).deactivated) continue;
+      const planned = planDay(key, date);
+      if (planned.absence !== undefined) {
         await api('admin', 'POST', '/plan/absences', {
           id: randomUUID(),
           workerId: workerOf(key),
           date,
-          startsAt: '07:00',
-          endsAt: '12:00',
-          reason: text.absence,
+          startsAt: hhmm(planned.absence.start),
+          endsAt: hhmm(planned.absence.end),
+          reason: planned.absence.reason,
         });
-        startsAt = '12:30';
       }
-      const id = randomUUID();
-      await api('admin', 'POST', '/plan/shifts', {
-        id,
-        workerId: workerOf(key),
-        worksiteId: siteIds[site],
-        date,
-        startsAt,
-        endsAt: friday ? '14:00' : '15:30',
-        note: site === 'mechelen' && date === days[1] ? text.concreteNote : '',
-      });
-      if (key === 'e5' && date === helpDay) helpShift = id;
-      shifts += 1;
+      for (const shift of planned.shifts) {
+        const id = randomUUID();
+        await api('admin', 'POST', '/plan/shifts', {
+          id,
+          workerId: workerOf(key),
+          worksiteId: siteIds[shift.site],
+          date,
+          startsAt: hhmm(shift.start),
+          endsAt: hhmm(shift.end),
+          note: shift.start === 360 ? text.concreteNote : '',
+        });
+        if (key === 'e5' && date === helpDay) helpShift = id;
+        shifts += 1;
+      }
     }
   }
   await api('admin', 'POST', '/plan/publish', { mutationId: randomUUID(), basedOn: null });
@@ -1081,14 +1165,13 @@ async function plan(): Promise<number> {
 /** Today, live: crews clock in at their sites, if it is a working day and during working hours. */
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
-  const startAt = Math.min(7 * 60, nowMinutes - 20);
   let clockedIn = 0;
   for (const [key] of Object.entries(crewSites) as [PersonKey, SiteKey[]][]) {
     const site = siteFor(key, today);
     const p = person(key);
     if (site === null || p.deactivated) continue;
     if (key === 'e5') continue; // Not started yet.
-    const start = startAt + between(-5, 10);
+    const start = Math.min(SITE_HOURS[site].start, nowMinutes - 20) + between(-5, 10);
     const at = (minutes: number): string => instant(today, Math.min(minutes, nowMinutes - 1));
     if (p.userId === null) {
       await api(supervisorOf[site] ?? 'admin', 'POST', '/timesheets/corrections', {
@@ -1129,8 +1212,15 @@ async function today_(): Promise<number> {
 // ---------------------------------------------------------------------------
 // 5. The public demo's snapshot (ADR 0016): every table, with expressions that move dates.
 
-/** Tables a snapshot never carries: migration history, SQLite internals and sign-ins. */
-const NOT_IN_SNAPSHOT = new Set(['d1_migrations', 'sqlite_sequence', 'sessions', 'auth_flows']);
+/** Tables a snapshot never carries: migration history, SQLite internals, sign-ins and refusals. */
+const NOT_IN_SNAPSHOT = new Set([
+  'd1_migrations',
+  'sqlite_sequence',
+  'sessions',
+  'auth_flows',
+  // Operational records of refused requests: the build's own throttling is not demo data.
+  'rate_limit_refusals',
+]);
 const DATE_COLUMNS = new Set([
   'starts_on',
   'ends_on',
@@ -1178,7 +1268,7 @@ function writeSnapshot(file: string): string {
   const sql = tableNames
     .map(
       (t) =>
-        `SELECT json_group_array(name) AS columns FROM (SELECT name FROM pragma_table_info('${t}') ORDER BY cid); SELECT * FROM "${t}" ORDER BY rowid;`,
+        `SELECT json_group_array(name) AS columns FROM (SELECT name FROM pragma_table_info('${t}') ORDER BY cid); SELECT * FROM "${t}" ORDER BY 1;`,
     )
     .join(' ');
   const parts = JSON.parse(wrangler(['d1', 'execute', 'DB', '--json', '--command', sql])) as {

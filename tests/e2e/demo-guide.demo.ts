@@ -45,6 +45,10 @@ test.describe('as a worker, on a phone', () => {
     await signInAs(page, 'Dries Aerts');
     await expect(page.getByText('Kapucijnenvoer 41, 8000 Brugge')).toBeVisible();
     await expect(page.getByText(/Planningsversie 2/)).toBeVisible();
+    // His two weeks vary: a Thursday in Gent and an early morning at the yard.
+    const plan = page.getByRole('region', { name: 'Jouw planning' });
+    await expect(plan.getByText(/Appartementen Gent/).first()).toBeVisible();
+    await expect(plan.getByText(/06:30–08:30 · Stapelplaats Kortrijk/)).toBeVisible();
     await expect(page.getByText('Badkamer: leidingen plaatsen')).toBeVisible();
     await expect(page.getByText('Bezig').first()).toBeVisible();
   });
@@ -101,6 +105,10 @@ test('Kevin Vermeulen sees next week’s plan, people and an exportable week', a
   await page.goto('/plan');
   await page.getByRole('button', { name: 'Volgende week' }).click();
   await expect(page.getByText(/Doktersbezoek/).first()).toBeVisible();
+  await expect(page.getByText(/Verlof/).first()).toBeVisible();
+  await expect(page.getByText(/Opleiding veiligheid/).first()).toBeVisible();
+  // A concrete pour in Mechelen starts early.
+  await expect(page.getByText(/06:00–14:30/).first()).toBeVisible();
   // Revision 2 moved one Thursday shift to a later start.
   await expect(page.getByText(/09:00–15:30/).first()).toBeVisible();
 

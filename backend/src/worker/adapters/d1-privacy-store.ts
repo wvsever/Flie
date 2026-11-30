@@ -34,6 +34,11 @@ const SECTIONS: readonly {
           FROM sessions WHERE user_id = ?1 ORDER BY created_at`,
   },
   {
+    name: 'rateLimitRefusals',
+    by: 'user',
+    sql: `SELECT minute FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1 ORDER BY minute`,
+  },
+  {
     name: 'worker',
     by: 'worker',
     sql: `SELECT id, display_name AS displayName, active, created_at AS createdAt, updated_at AS updatedAt
@@ -114,6 +119,16 @@ const SECTIONS: readonly {
     by: 'worker',
     sql: `SELECT id, absence_date AS date, starts_at AS startsAt, ends_at AS endsAt, reason
           FROM absences WHERE worker_id = ?1 ORDER BY absence_date, starts_at`,
+  },
+  {
+    // Official attendance submissions (BE2): provider, action, times and the provider's receipt.
+    name: 'officialSubmissions',
+    by: 'worker',
+    sql: `SELECT o.id, o.provider, o.action, s.label AS worksite, o.declaration_reference AS declarationReference,
+            o.occurred_at AS occurredAt, o.registration_date AS registrationDate, o.state,
+            o.receipt_reference AS receiptReference, o.created_at AS createdAt
+          FROM official_submissions o JOIN worksites s ON s.id = o.worksite_id WHERE o.worker_id = ?1
+          ORDER BY o.created_at`,
   },
   {
     name: 'auditEvents',
@@ -334,6 +349,10 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         .bind(this.newId(), actorId, subject.workerId ?? subject.userId ?? '', at, u, w),
       this.db.prepare('SELECT display_name FROM workers WHERE id = ?1').bind(w),
       this.db.prepare('SELECT display_name FROM users WHERE id = ?1').bind(u),
+      // Last, so the reads above keep their positions: minutes their changes hit a rate limit.
+      this.db
+        .prepare("DELETE FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1")
+        .bind(u),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;
