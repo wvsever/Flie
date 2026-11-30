@@ -1,5 +1,7 @@
 # Project status
 
+> **Accepted, not implemented:** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) replaces hosted anonymous sign-in with Google and Microsoft authentication followed by selecting and switching existing fictional personas across all three roles. One shared company and nightly reset remain. Existing hosted sign-in remains until tested cutover.
+
 [Back to the README](README.md) · [Documentation index](docs/README.md)
 
 **Phase 0, pre-release.** No release is tagged and Flie has never been installed in a real cloud account. Everything below works locally and in CI with synthetic data. The [draft 0.1.0 release notes](docs/release-notes.md) list what works, its evidence and the known limitations; the [roadmap](ROADMAP.md) status column and the [implementation plan](docs/implementation-plan.md) show where each ticket stands.

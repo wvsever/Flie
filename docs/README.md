@@ -1,5 +1,7 @@
 # Documentation index
 
+> [Authenticated shared demo — accepted target and delivery plan](implementation-plan.md#ticket-demo-auth) · [Architecture decision](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).
+
 [Back to the README](../README.md)
 
 Start here. Choose a topic for the task at hand. Each governance register opens on a compact ID index. Select an ID to read its matching entry on the details page. Most capabilities are still planned; each feature's details page states what is implemented. Application code uses strict TypeScript throughout.
