@@ -93,7 +93,10 @@ test('an administrator adds a forgotten stop with a reason, and the week becomes
   const now = await page.evaluate(() => {
     const date = new Date();
     const pad = (n: number) => String(n).padStart(2, '0');
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+    // Chromium keeps a datetime-local value with zero seconds as HH:MM, and Playwright then calls
+    // HH:MM:00 malformed; write it the browser's way (CI run 46409083603 failed on such a second).
+    const seconds = date.getSeconds() === 0 ? '' : `:${pad(date.getSeconds())}`;
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}${seconds}`;
   });
   await robin.getByLabel('Date and time').fill(now);
   await robin.getByLabel('Reason').fill('Forgot to tap stop');
