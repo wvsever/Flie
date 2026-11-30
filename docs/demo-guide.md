@@ -31,6 +31,8 @@ Sign in as **Dries Aerts**, who works at Rijwoning Brugge and has a work order i
 3. Turn the connection off (device toolbar: _Offline_), tap **Start work** again, and turn it back on. The tap waits on the device and is sent once.
 4. Open the work order, **Add photo / Foto toevoegen / Ajouter une photo**, then **Mark complete / Klaar melden / Marquer comme terminé** with a note.
 5. When stopped, **Hand in this week** sends the week for review.
+6. **Mileage / Kilometers / Kilométrage**: Dries drives Bestelwagen 1 (demo) and logged last week's trips from its odometer. Record a trip with the readings at departure and arrival and the site. His latest trip was typed with an extra digit; the administrator corrected it with a reason, and the recorded readings stay visible.
+7. **Time off / Verlof / Congés**: ask for a holiday or another kind of leave. An administrator answers; approved days go on the plan. Sickness is not asked for in Flie.
 
 On a local demo during working hours, sign in as **Wim Hermans** at Appartementen Mechelen, who started without choosing a site. Today shows **Site not chosen yet**; choose the site afterwards.
 
@@ -51,11 +53,14 @@ A supervisor sees only the sites they supervise. Sign in as **Jan Renard**, who 
 Sign in as **Kevin Vermeulen**. The tab bar shows Today, Plan, Hours and Sites; everything else, including payroll export, vehicles and official attendance, is under **More / Meer / Plus**.
 
 1. **Plan / Planning**: each site keeps its own hours, supervisors move between their sites and the roofers come from Tuesday to Thursday. Next week has a doctor's appointment, a day of leave, a safety training afternoon, an early start for a concrete pour in Mechelen, and a later start on Thursday in Gent (revision 2). Move a shift and **Publish / Publiceren / Publier**; the worker sees what changed on Today.
-2. **Sites**: create a work order or assign the draft scaffolding order at Mechelen.
-3. **Hours**, a week two or more weeks back: **Download CSV / CSV downloaden / Télécharger le CSV** and open it in a spreadsheet. Only approved weeks are exported.
-4. Under **More**, **People / Mensen / Personnes**: one invitation is pending and one former employee is deactivated. **Invite someone / Iemand uitnodigen / Inviter quelqu’un** creates a one-time link (turned off on a hosted demo).
-5. Under **More**, **Workers / Medewerkers / Ouvriers**: the subcontractors' workers, and **Export data** for everything held about one person.
-6. **Settings / Instellingen / Paramètres**, under **More** or in the menu under your initials: company name and language, photo retention and storage budget, and how long records are kept.
+2. **Plan**, **Time-off requests / Verlofaanvragen / Demandes de congé**: two requests are waiting, a compensatory rest day and a training morning. **Approve / Goedkeuren / Approuver** one or refuse it with a reason from the list. A holiday and a family event are already approved, and an unpaid day was refused for lack of staff.
+3. **Sites**: create a work order or assign the draft scaffolding order at Mechelen.
+4. **Hours**, a week two or more weeks back: **Download CSV / CSV downloaden / Télécharger le CSV** and open it in a spreadsheet. Only approved weeks are exported.
+5. Under **More**, **People / Mensen / Personnes**: one invitation is pending and one former employee is deactivated. **Invite someone / Iemand uitnodigen / Inviter quelqu’un** creates a one-time link (turned off on a hosted demo).
+6. Under **More**, **Workers / Medewerkers / Ouvriers**: the subcontractors' workers, and **Export data** for everything held about one person.
+7. Under **More**, **Vehicles / Voertuigen / Véhicules**: two vans with their drivers and a pick-up not assigned to anyone; assign it from a later day. **Trips / Ritten / Trajets** lists last week's trips with one correction, and downloads them as CSV.
+8. Under **More**, **Payroll export / Loonexport / Export de paie**, two weeks back: the approved hours as lines with the example payroll codes, checked to the minute against the approved figures before you can download. The mapping has two versions; the second, from two weeks ago, adds codes for family events and training.
+9. **Settings / Instellingen / Paramètres**, under **More** or in the menu under your initials: company name and language, photo retention and storage budget, and how long records are kept.
 
 ## Known limits of the demo
 

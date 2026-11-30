@@ -227,6 +227,9 @@ export interface DemoText {
   readonly training: string;
   readonly concreteNote: string;
   readonly helpNote: string;
+  readonly vehicles: { readonly van1: string; readonly van2: string; readonly pickup: string };
+  readonly tripTypo: string;
+  readonly payrollFormat: string;
 }
 
 export const TEXT: Record<DemoLanguage, DemoText> = {
@@ -320,6 +323,13 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     training: 'Opleiding veiligheid (VCA)',
     concreteNote: 'Betonlevering om 10 uur.',
     helpNote: 'Later starten: levering isolatieplaten om 9 uur.',
+    vehicles: {
+      van1: 'Bestelwagen 1 (demo)',
+      van2: 'Bestelwagen 2 (demo)',
+      pickup: 'Pick-up met laadbak (demo)',
+    },
+    tripTypo: 'Eindstand met een cijfer te veel ingetikt.',
+    payrollFormat: 'Voorbeeld loonbestand (demo)',
   },
   fr: {
     company: 'Flie Demo',
@@ -411,5 +421,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     training: 'Formation sécurité (VCA)',
     concreteNote: 'Livraison de béton à 10 h.',
     helpNote: 'Début plus tard : livraison des panneaux isolants à 9 h.',
+    vehicles: {
+      van1: 'Camionnette 1 (démo)',
+      van2: 'Camionnette 2 (démo)',
+      pickup: 'Pick-up à benne (démo)',
+    },
+    tripTypo: 'Relevé de fin tapé avec un chiffre de trop.',
+    payrollFormat: 'Fichier de paie exemple (démo)',
   },
 };
