@@ -135,7 +135,7 @@ test.describe('without the service worker', () => {
     // Block sending before reconnecting, or the reconnect would send it at once.
     await page.route('**/api/v1/me/time-events', (route) => route.abort('internetdisconnected'));
     await context.setOffline(false);
-    await page.locator('summary').click();
+    await page.getByLabel('Account menu').click();
     let warned = '';
     page.once('dialog', (dialog) => {
       warned = dialog.message();
@@ -151,7 +151,7 @@ test.describe('without the service worker', () => {
 
     // Back as Sam, the action is still there and is sent.
     await page.unroute('**/api/v1/me/time-events');
-    await page.locator('summary').click();
+    await page.getByLabel('Account menu').click();
     await page.getByRole('button', { name: 'Sign out' }).click();
     await page.getByRole('button', { name: /Sam Supervisor/ }).click();
     await expect(card(page)).not.toContainText('recorded on this device');

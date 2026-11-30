@@ -1005,6 +1005,35 @@ The checks:
 - **Browser:** the browser-test server enables the mock, so the existing CIAW presence test still registers through it and no pointer appears, as intended.
 - **Not shown:** anything in the Checkinatwork service itself, which needs the company's secured access.
 
+**Results: the compliance engine's first slice (BC1), 30 November 2026** — [ADR 0025](adr/0025-compliance-engine.md). Local only, with synthetic data.
+
+`npm run check`:
+
+- **Passed:** backend 690 tests; workload 21; Angular 228; smoke 14/14; backup rehearsal 18/18 over 43 tables; bootstrap 10/10; Node host rehearsal 15/15; demo rehearsal.
+- **Failed:** two Playwright tests, `offline.spec.ts` "signing out with unsent actions asks first" on both projects. The test opened the account menu with `locator('summary')`, which now also matched the card's **Rules and sources** disclosure.
+- **Fix:** that test and three others using the same locator now open the account menu by its label. The whole Playwright suite then passed, 126 of 126.
+
+The checks:
+
+- **Domain** (7 tests):
+  - Every validated rule names its instrument and effective date.
+  - Covered construction before the start date is required through CIAW and points to Checkinatwork without a provider. From the start date it is CIaO, and workers register personally.
+  - A site without a declaration, without an amount or without a configured start date is unknown, with the matching next action. Below the threshold is not applicable.
+  - The declaration of works is unknown with `rule-not-validated`.
+  - A day before the first recorded version is unknown, not "no duty".
+  - A new version from 1 July 2027 changes evaluation from that day only; 30 June evaluates as before.
+- **API** (2 tests):
+  - An administrator sees both open sites, not the archived one.
+  - Without a declaration, attendance is unknown and asks for the declaration. After a covered cleaning declaration it is required through CIaO, with workers registering personally.
+  - The supervisor sees only Harbour Lane, the worker gets 403, and anonymous gets 401.
+- **Angular** (3 tests): unknown is shown before required; each obligation shows its next action, and the reason when it is not required. The rules show their instruments, or "not recorded". Sites are ordered by name, and the word "compliant" never appears.
+- **Browser:**
+  - The administrator sees Harbour Lane with two unknown obligations, the next action and the sources. Axe passes.
+  - The supervisor sees one site, and the worker sees no card.
+  - The accessibility gate covers the card on Today for the administrator and the supervisor.
+- **Demo:** the demo company now declares construction above €500,000 at Gent and below it at Leuven, and the snapshot was regenerated. The demo guide has the steps.
+- **Not shown:** evidence states, stored evaluations, chain and regional rules, and any obligation beyond these two.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**
