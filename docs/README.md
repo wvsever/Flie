@@ -1,4 +1,6 @@
 # Documentation index
+> [Authenticated shared demo — accepted target and delivery plan](implementation-plan.md#ticket-demo-auth) · [Architecture decision](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).
+
 
 [Back to the README](../README.md)
 

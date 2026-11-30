@@ -39,3 +39,4 @@
 | [D-79544ca0-6f91-4515-acf6-3f96215f2bbf](decisions-details.md#d-79544ca0-6f91-4515-acf6-3f96215f2bbf) | No CIAW adapter; official Checkinatwork route until the CIaO start date (proposed) |
 | [D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8) | Flie serves Belgian construction companies as fully as it can |
 | [D-3a9722da-0993-46f9-ab21-ba75ac04c46b](decisions-details.md#d-3a9722da-0993-46f9-ab21-ba75ac04c46b) | Peppol through the company's own provider, in three steps |
+| [D-9b53b3a2-c4ac-4e06-9585-0b19631090b1](decisions-details.md#d-9b53b3a2-c4ac-4e06-9585-0b19631090b1) | Authenticated shared demo with Google and Microsoft and selectable synthetic personas (accepted; planned) |

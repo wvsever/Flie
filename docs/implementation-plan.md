@@ -1,4 +1,6 @@
 # Flie implementation plan
+
+> Accepted parallel work: [DEMO-AUTH](#ticket-demo-auth) — authenticated shared demo; planned, not implemented. Existing regulatory work sequence remains unchanged.
 29 November 2026 · Architecture review and Claude Code work queue
 
 ## Review and release decision
@@ -316,3 +318,20 @@ Pilot candidate C1 covers foreman entry for workers without a phone. Prioritise 
 ## Belgian construction expansion (proposed queue)
 
 See [BC1–BC21 delivery plan](belgian-construction-plan.md) for priority, dependencies, acceptance scenarios and qualification gates. Research BC1–BC3 alongside BE1–BE3, but retain the existing next engineering task and internal pilot exit criteria. Owner prioritisation and specialist review required before implementation/activation. Market evidence is in [market research](market-research.md). No ticket is marked completed.
+
+## DEMO-AUTH — Authenticated shared demo
+
+<a id="ticket-demo-auth"></a>
+
+**Status:** accepted / planned, 30 November 2026. **Priority:** independent demo track; no change to regulatory pilot critical path. **Dependencies:** I1, T2, ADR 0016 snapshot/reset/deployment. [Decision](decisions-details.md#d-9b53b3a2-c4ac-4e06-9585-0b19631090b1) · [ADR](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).
+
+| Subtask | Deliverable and acceptance |
+|---|---|
+| DEMO-AUTH1 — mode | Explicit authenticated-demo mode and dedicated deployment guard. Separate demo restrictions/reset from provider presence. No invalid-config fallback, production bypass or hosted dev route. Keep free-tier refresh/deploy. |
+| DEMO-AUTH2 — provider/reviewer | Reuse OIDC code/PKCE/state/nonce; qualify Google and Microsoft personal/work-school issuer, tenant and audience validation. Auto-provision reviewer only, minimal identity, separate session; document registration and secrets. |
+| DEMO-AUTH3 — persona UI/API | Authenticated list and switch routes (GET /api/v1/demo/personas, POST /api/v1/demo/persona). Active synthetic member only, derive role/site scope server-side. Role filter, persona list, persistent label/banner, switching and logout, NL/FR/EN, mobile. |
+| DEMO-AUTH4 — security/privacy | No business actor before selection; secure cookies, short expiry, same-origin, version/rotation on switch and stale-tab rejection. Persona-bound offline queue or require settlement/discard before switching. Clear caches. Restricted reviewer/persona audit, minimal retention, reviewer/client rate limits. |
+| DEMO-AUTH5 — lifecycle | Preserve no invitations/uploads/live authority submissions/payments/external side effects. Nightly reset and morning refresh invalidate sessions; exclude reviewer metadata from snapshots. Two reviewers see same data but cannot change each other's session persona. |
+| DEMO-AUTH6 — gate | Unit, Worker API, Angular and browser tests for all roles/personas, unauthenticated/forged/deactivated requests, cross-tab/offline/logout/reset, invalid providers and mix-up, local and production regression, free-tier workload. Real Google and Microsoft personal/work-school staging tests. Update OpenAPI, release evidence and deployment; cut over only after passing. |
+
+**Non-goals:** isolated workspaces, multi-tenancy, D1 cloning, personal reset, custom passwords, mandatory provider for companies or additional paid hosting. Existing public demo remains until verified cutover; no silent fallback. Mark implemented only with evidence.

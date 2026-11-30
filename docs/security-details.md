@@ -75,3 +75,9 @@ A worker's national number, which an official attendance registration needs, is 
 - **Decryption:** only the official attendance adapter decrypts it, when it sends.
 
 Losing the key makes the stored numbers unreadable; they are then entered again. Generate the key with `openssl rand -base64 32` and store it as a secret, never in a file.
+
+## SEC-44e6e12d-8104-4318-af17-f49e25e54e70
+
+**Authenticated demonstration identity and persona boundary (planned)**
+
+A real OIDC reviewer is not a company member; the active synthetic persona is the effective business actor. Server validates persona and derives current role/site scope. Maintain independent reviewer sessions, secure cookies, short expiry, same-origin checks, version/rotation on switch, and no business access before persona selection. Reject stale or cross-persona offline requests. Restrict audit with reviewer correlation and effective persona to operator-only access; never expose reviewer records, claims or tokens in shared business exports, logs or UI. Minimize identity data and retention; invalidate sessions during reset/refresh. Explicit demo-only deployment, no production persona endpoints or invitation bypass, no anonymous fallback, no live government calls, uploads, invitations or real side effects. Test invalid provider configuration and issuers/tenants, provider mix-up, forged roles, inactive personas, concurrent tabs, logout/reset and production regressions. [ADR](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).

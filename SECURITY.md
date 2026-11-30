@@ -11,3 +11,4 @@ Report suspected vulnerabilities privately. See [reporting instructions](docs/se
 | [SEC-de44c5bf-ded1-4b80-8a38-71b25138c851](docs/security-details.md#sec-de44c5bf-ded1-4b80-8a38-71b25138c851) | Responding to a suspected incident |
 | [SEC-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23](docs/security-details.md#sec-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23) | Reviewed changes only on main |
 | [SEC-a812b1a4-1f0e-47cd-86ba-7949090b05a3](docs/security-details.md#sec-a812b1a4-1f0e-47cd-86ba-7949090b05a3) | National numbers sealed at rest |
+| [SEC-44e6e12d-8104-4318-af17-f49e25e54e70](docs/security-details.md#sec-44e6e12d-8104-4318-af17-f49e25e54e70) | Authenticated demo identity and persona boundary (planned) |
