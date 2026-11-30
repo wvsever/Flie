@@ -67,22 +67,28 @@ interface Overlay {
       <h2 id="time-heading">{{ i18n.t('time.title') }}</h2>
 
       <p #status class="time-status" role="status" aria-live="polite" tabindex="-1">
-        @switch (state()) {
-          @case ('working') {
-            <span class="dot dot-working" aria-hidden="true"></span>
-            {{ i18n.t('time.working', { time: clock(overlay().openStart?.startedAt) }) }}
-          }
-          @case ('on-break') {
-            <span class="dot dot-break" aria-hidden="true"></span>
-            {{ i18n.t('time.onBreak', { time: clock(overlay().since) }) }}
-          }
-          @default {
-            {{ i18n.t('time.off') }}
+        @if (!ready()) {
+          {{ i18n.t('common.loading') }}
+        } @else {
+          @switch (state()) {
+            @case ('working') {
+              <span class="dot dot-working" aria-hidden="true"></span>
+              {{ i18n.t('time.working', { time: clock(overlay().openStart?.startedAt) }) }}
+            }
+            @case ('on-break') {
+              <span class="dot dot-break" aria-hidden="true"></span>
+              {{ i18n.t('time.onBreak', { time: clock(overlay().since) }) }}
+            }
+            @default {
+              {{ i18n.t('time.off') }}
+            }
           }
         }
       </p>
 
-      @if (noWorker()) {
+      @if (!ready()) {
+        <!-- Nothing to tap until the day is known: an unlinked member must never see Start work. -->
+      } @else if (noWorker()) {
         <p>{{ i18n.t('error.no-worker') }}</p>
       } @else if (state() === 'off') {
         <p class="time-site">
@@ -355,6 +361,8 @@ export class TimeCard implements OnInit, OnDestroy {
   protected readonly pick = signal('');
   /** The member has no worker record, so there is nothing to start. */
   protected readonly noWorker = signal(false);
+  /** False until the day is known from this device, its waiting actions or the server. */
+  protected readonly ready = signal(false);
   protected readonly storageOk = signal(true);
   private readonly labels = signal<SiteLabel[]>([]);
   /** '' means "site pending"; undefined means "use the default". */
@@ -512,7 +520,14 @@ export class TimeCard implements OnInit, OnDestroy {
     await this.outbox.load();
     const cached = await this.cache.get<MyTime>('time');
     if (cached !== undefined && this.time() === null) this.time.set(cached);
-    await this.syncNow();
+    // A saved day or a waiting tap shows at once, so the card works offline without waiting.
+    if (cached !== undefined || this.outbox.pending().length > 0) this.ready.set(true);
+    try {
+      await this.syncNow();
+    } finally {
+      // Answered, refused or offline: show the card either way, as before.
+      this.ready.set(true);
+    }
     await this.applyScannedSite();
   }
 
