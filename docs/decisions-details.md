@@ -456,3 +456,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — E3; later C4 (vehicle terminals) maps to these vehicles.
 
 **Owning detail** — [ADR 0019](adr/0019-vehicles-and-mileage.md)
+
+## D-2d58b076-55fc-42a1-8415-ed35886d6a42
+
+**Versioned payroll mappings and a payroll file reconciled in the browser (proposed)**
+
+**Status** — Proposed, implemented locally for E2's second slice on 30 November 2026; needs the owner's acceptance
+
+**Decision and reason** — An administrator enters the code the company's payroll provider uses for approved working time and for each absence category; Flie ships no provider's codes. Each save is a new, immutable version effective from a later Monday, audited, so the version in force for a week is unique and an earlier file can be built again. The server keeps the versions, who may change them and the approved figures; the browser builds the payroll file in exact minutes and reconciles its totals per worker and kind with the approved hours (snapshots that include corrections) and approved leave, and refuses the download when a used kind has no code or a total differs.
+
+**Alternatives considered** — Built-in codes for named Belgian payroll providers, which Flie cannot verify and must not guess; editing a mapping in place, which would change files already handed to payroll; building the file on the server, which the frontend-first rule reserves for what must be trusted; decimal hours, which cannot show every minute exactly; dropping minutes of an unmapped kind with a warning, which would let payroll miss approved time.
+
+**Affected tickets** — E2 (this slice), T3, BC5.
+
+**Owning detail** — [ADR 0021](adr/0021-payroll-mappings.md)

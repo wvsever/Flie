@@ -19,6 +19,7 @@ const SCREENS: Readonly<
       '/official-attendance',
       '/vehicles',
       '/trips',
+      '/payroll',
     ],
   },
   supervisor: {

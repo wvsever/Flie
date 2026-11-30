@@ -39,6 +39,7 @@ export async function resetDatabase(): Promise<void> {
       'photo_policy',
       'schedule_revisions',
       'absences',
+      'payroll_mappings',
       'absence_request_changes',
       'absence_request_days',
       'absence_requests',

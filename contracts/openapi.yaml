@@ -1809,6 +1809,81 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /payroll/mappings:
+    get:
+      operationId: listPayrollMappings
+      summary: Every payroll mapping version, newest first (administrators; E2, ADR 0021).
+      responses:
+        '200':
+          description: The versions; empty until an administrator saves one.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [mappings]
+                properties:
+                  mappings: { type: array, items: { $ref: '#/components/schemas/PayrollMapping' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createPayrollMapping
+      summary: Save a new payroll mapping version on top of the latest one (administrators).
+      description: >-
+        Versions are never edited or deleted. basedOnVersion is the latest version the administrator saw (0 before
+        the first); otherwise 409 stale-version. effectiveFrom is a Monday after the latest version's (422
+        not-after-latest). Each code is optional, at most 20 characters, starts with a letter or digit and holds only
+        letters, digits, dot, underscore, hyphen and slash; at least one kind must be mapped. A repeated mutationId
+        with the same body answers 200 with replayed true; a different body is 409 mutation-reused. Audited.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mutationId, basedOnVersion, effectiveFrom, formatName, codes]
+              properties:
+                mutationId: { type: string, format: uuid }
+                basedOnVersion: { type: integer, minimum: 0 }
+                effectiveFrom: { type: string, format: date }
+                formatName: { type: string, minLength: 1, maxLength: 60 }
+                codes: { $ref: '#/components/schemas/PayrollCodes' }
+      responses:
+        '201':
+          description: Saved as the next version.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayrollMappingOutcome' }
+        '200':
+          description: A replay of the same save.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayrollMappingOutcome' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /payroll/week:
+    get:
+      operationId: payrollWeek
+      summary: The approved figures of one week and the mapping to export them with (administrators).
+      description: >-
+        Approved weeks carry their approval snapshot, as the CSV export does; weeks with time that is not approved are
+        listed as not-approved and hold back the worker's lines; approved absence days come from approved requests.
+        The mapping is the version in force on the week's Monday, or the named version to build an earlier file
+        again (404 when it does not exist). The browser builds the payroll file and reconciles its totals.
+      parameters:
+        - { name: week, in: query, required: true, schema: { type: string, format: date } }
+        - { name: version, in: query, required: false, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: The week.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayrollWeek' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /photo-policy:
     get:
       operationId: getPhotoPolicy
@@ -2637,6 +2712,70 @@ components:
       properties:
         request: { $ref: '#/components/schemas/AbsenceRequest' }
         replayed: { type: boolean }
+    PayrollCodes:
+      type: object
+      additionalProperties: false
+      description: The payroll provider's code for each kind of hours, or null when not mapped. Entered by the company; Flie ships no provider's codes.
+      properties:
+        worked: { type: [string, 'null'], maxLength: 20 }
+        holiday: { type: [string, 'null'], maxLength: 20 }
+        compensatory-rest: { type: [string, 'null'], maxLength: 20 }
+        unpaid-leave: { type: [string, 'null'], maxLength: 20 }
+        family-event: { type: [string, 'null'], maxLength: 20 }
+        training: { type: [string, 'null'], maxLength: 20 }
+        other-leave: { type: [string, 'null'], maxLength: 20 }
+    PayrollMapping:
+      type: object
+      required: [version, effectiveFrom, formatName, codes, createdAt]
+      properties:
+        version: { type: integer, minimum: 1 }
+        effectiveFrom: { type: string, format: date, description: A Monday. }
+        formatName: { type: string }
+        codes: { $ref: '#/components/schemas/PayrollCodes' }
+        createdAt: { type: string, format: date-time }
+    PayrollMappingOutcome:
+      type: object
+      required: [mapping, replayed]
+      properties:
+        mapping: { $ref: '#/components/schemas/PayrollMapping' }
+        replayed: { type: boolean }
+    PayrollWeek:
+      type: object
+      required: [week, timeZone, mapping, workers]
+      properties:
+        week: { type: string, format: date }
+        timeZone: { type: string }
+        mapping:
+          oneOf: [{ $ref: '#/components/schemas/PayrollMapping' }, { type: 'null' }]
+        workers:
+          type: array
+          items:
+            type: object
+            required:
+              [workerId, workerName, timesheet, revision, approvedAt, dailyMs, totalMs, absences]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              timesheet: { type: string, enum: [approved, not-approved, no-time] }
+              revision: { type: [string, 'null'] }
+              approvedAt: { type: [string, 'null'], format: date-time }
+              dailyMs:
+                type: [array, 'null']
+                items: { type: integer }
+                description: Worked milliseconds per day, Monday first, from the approval snapshot.
+              totalMs: { type: [integer, 'null'] }
+              absences:
+                type: array
+                items:
+                  type: object
+                  required: [requestId, date, category, startsAt, endsAt, minutes]
+                  properties:
+                    requestId: { type: string, format: uuid }
+                    date: { type: string, format: date }
+                    category: { $ref: '#/components/schemas/AbsenceCategory' }
+                    startsAt: { type: string }
+                    endsAt: { type: string }
+                    minutes: { type: integer }
     RevisionSummary:
       type: object
       required: [number, publishedAt]

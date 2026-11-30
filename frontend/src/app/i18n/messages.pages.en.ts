@@ -682,4 +682,57 @@ export const pagesEn = {
   'trips.error.not-assigned-to-site': 'You are not assigned to that site on that day.',
   'trips.error.reason': 'Give a reason of at least 3 characters.',
   'trips.error.range': 'Choose a period of at most a year.',
+  'payroll.title': 'Payroll export',
+  'payroll.open': 'Payroll export',
+  'payroll.intro':
+    "Approved hours and approved leave of a week, as lines with your payroll provider's codes. The file is built on this device and checked against the approved figures before you can download it.",
+  'payroll.exportTitle': 'Export this week',
+  'payroll.versionChoice': 'Mapping version',
+  'payroll.versionInForce': 'The version in force for this week',
+  'payroll.versionOption': 'Version {version}, from {date}',
+  'payroll.inForce': 'Mapping version {version} ({format}), in force from {date}.',
+  'payroll.noMapping':
+    'No payroll mapping is in force for this week. Save one below before exporting.',
+  'payroll.heldBack': 'Not in the file because their hours are not approved yet: {names}.',
+  'payroll.missing':
+    'These kinds of hours have no code in mapping version {version}: {kinds}. Save a new version with a code before exporting.',
+  'payroll.nothing': 'Nothing approved to export for this week.',
+  'payroll.reconciliation': 'Reconciliation',
+  'payroll.person': 'Person',
+  'payroll.kind': 'Kind',
+  'payroll.approved': 'Approved',
+  'payroll.inFile': 'In the file',
+  'payroll.difference': 'Difference',
+  'payroll.rowMatches': 'matches',
+  'payroll.matches': 'The file matches the approved hours and leave to the minute.',
+  'payroll.differs':
+    'Totals that differ from the approved figures: {count}. The file cannot be downloaded.',
+  'payroll.download': 'Download payroll file',
+  'payroll.downloadHint':
+    'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line.',
+  'payroll.kind.worked': 'Hours worked',
+  'payroll.mappingTitle': 'Payroll mapping',
+  'payroll.mappingIntro':
+    "Enter the code your payroll provider uses for each kind of hours; Flie knows no provider's codes. A saved version never changes: to change a code, save a new version from a later Monday.",
+  'payroll.versions': 'Versions',
+  'payroll.noVersions': 'No mapping saved yet.',
+  'payroll.versionLine': 'Version {version} · from {date} · {format}',
+  'payroll.notMapped': 'not mapped',
+  'payroll.newVersion': 'New version',
+  'payroll.effectiveFrom': 'In force from',
+  'payroll.effectiveHint': 'A Monday after the latest version starts.',
+  'payroll.formatName': 'Name of the payroll format',
+  'payroll.codes': 'Codes',
+  'payroll.codeHint':
+    'Up to 20 letters, digits, dots, underscores, hyphens or slashes, starting with a letter or digit. Leave a kind empty if you do not use it.',
+  'payroll.save': 'Save as new version',
+  'payroll.saved': 'Version {version} saved.',
+  'payroll.notMonday': 'Choose a Monday.',
+  'payroll.notAfterLatest': 'Choose a Monday after the latest version starts.',
+  'payroll.noCodes': 'Enter at least one code.',
+  'payroll.badCode':
+    'A code has at most 20 letters, digits, dots, underscores, hyphens or slashes, and starts with a letter or digit.',
+  'payroll.badName': 'Enter a name of at most 60 characters.',
+  'payroll.staleVersion':
+    'Someone saved another version in the meantime. The list is up to date now; check it and save again.',
 } as const;
