@@ -443,3 +443,19 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — B3, B4 and BC10. The provider's key is a secret and stays on the server; previews, allocation screens and file formatting stay in the frontend.
 
 **Owning detail** — [Commercial workflows](commercial-and-hosting-options.md#ticket-b4)
+
+## D-9b53b3a2-c4ac-4e06-9585-0b19631090b1
+
+**Authenticated shared demo with Google and Microsoft and selectable synthetic personas**
+
+**Status** — Accepted by project owner, 30 November 2026; implementation pending. Extends D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3 for the hosted demo only.
+
+**Trigger** — Real reviewer authentication while retaining every fictional role without invitations or repeated provider login.
+
+**Alternatives** — Anonymous sign-in (retired after cutover); provider account per persona (rejected); private workspaces/database clones (explicitly rejected by owner).
+
+**Decision and reason** — One separate synthetic company, shared D1 database and independent reviewer sessions. Google and Microsoft (personal and work/school accounts); automatically provision reviewers, never company members. Select an active fictional person by role; derive permissions and assignments server-side. Switch freely without provider re-login. Preserve nightly reset and morning refresh, demo restrictions, free-tier target, local development and production invitation-based OIDC. Shared edits are accepted.
+
+**Affected tickets** — [DEMO-AUTH](implementation-plan.md#ticket-demo-auth), I1/T2/REL1 regression coverage. Real-provider qualification is a release gate.
+
+**Owning detail** — [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).
