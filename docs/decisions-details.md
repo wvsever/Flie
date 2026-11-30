@@ -422,6 +422,20 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Owning detail** — [ADR 0019](adr/0019-official-identifiers.md)
 
+## D-79544ca0-6f91-4515-acf6-3f96215f2bbf
+
+**No CIAW adapter; official Checkinatwork route until the CIaO start date (proposed)**
+
+**Status** — Proposed on 30 November 2026; needs the owner's decision
+
+**Decision and reason** — Build no CIAW adapter now. Covered construction leaves CIAW on the CIaO start date, announced for 1 April 2027, so an adapter would serve about four months. Its WS-Security and SAML holder-of-key signing would need either an XML-signature library around which Flie still writes its own security structure, or a separate signing host if the qualified certificate's key is on a hardware token. And it could not be proven before a registered company runs BE3. Until the start date, companies register daily presence through the official Checkinatwork service. Flie shows the CIAW decision with a pointer to that service and never records a submission or a success.
+
+**Alternatives considered** — An adapter with `xmldsigjs` in the Worker, preferred if the owner wants one and the key can be exported; a separate signing host, needed if it cannot; BE1's own signing code, excluded by the rule against own authentication cryptography.
+
+**Affected tickets** — BE2, BE3.
+
+**Owning detail** — [ADR 0020](adr/0020-ciaw-signing.md)
+
 ## D-2d3bbb36-63b3-407e-b5c1-d575f04266e8
 
 **Flie serves Belgian construction companies as fully as it can**
