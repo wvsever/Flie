@@ -12,6 +12,12 @@ test('an administrator publishes a plan, changes it, and the worker sees what ch
   browser,
 }, testInfo) => {
   const { iso } = plannedDate(testInfo.project.name);
+  // The button names the day, as the app formats it ("2 Dec 2026" or "Dec 2, 2026").
+  const [year, month, day] = iso.split('-').map(Number);
+  const monthName = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' }).format(
+    new Date(Date.UTC(2026, (month ?? 1) - 1, 1)),
+  );
+  const onDate = `(${String(day)} ${monthName}|${monthName} ${String(day)},) ${String(year)}`;
   const adminContext = await browser.newContext();
   const admin = await adminContext.newPage();
   await signInAs(admin, /Alex Admin/);
@@ -46,7 +52,9 @@ test('an administrator publishes a plan, changes it, and the worker sees what ch
   // While the phone is offline, the administrator moves the shift and publishes again.
   await workerContext.setOffline(true);
   await admin
-    .getByRole('button', { name: /Remove the shift of Robin Worker \(demo\) at 06:00/ })
+    .getByRole('button', {
+      name: new RegExp(`Remove the shift of Robin Worker \\(demo\\) on ${onDate} at 06:00`),
+    })
     .click();
   await expect(admin.getByRole('status')).toContainText('Removed.');
   await addShift('05:00', '06:00');

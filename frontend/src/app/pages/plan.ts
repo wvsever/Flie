@@ -360,6 +360,7 @@ interface Plan {
                                 [attr.aria-label]="
                                   i18n.t('plan.removeShift', {
                                     name: shift.workerName,
+                                    date: i18n.formatLocalDate(shift.date),
                                     time: shift.startsAt,
                                   })
                                 "
@@ -385,6 +386,7 @@ interface Plan {
                                 [attr.aria-label]="
                                   i18n.t('plan.removeAbsence', {
                                     name: absence.workerName,
+                                    date: i18n.formatLocalDate(absence.date),
                                     time: absence.startsAt,
                                   })
                                 "
@@ -461,7 +463,11 @@ interface Plan {
                   [disabled]="busy()"
                   (click)="removeShift(shift.id)"
                   [attr.aria-label]="
-                    i18n.t('plan.removeShift', { name: shift.workerName, time: shift.startsAt })
+                    i18n.t('plan.removeShift', {
+                      name: shift.workerName,
+                      date: i18n.formatLocalDate(shift.date),
+                      time: shift.startsAt,
+                    })
                   "
                   [attr.title]="i18n.t('plan.remove')"
                 >
@@ -486,6 +492,7 @@ interface Plan {
                   [attr.aria-label]="
                     i18n.t('plan.removeAbsence', {
                       name: absence.workerName,
+                      date: i18n.formatLocalDate(absence.date),
                       time: absence.startsAt,
                     })
                   "
@@ -752,6 +759,8 @@ export class PlanPage implements OnInit {
 
   protected async add(): Promise<void> {
     const shift = this.kind() === 'shift';
+    // On a phone, show the day of the new entry when it is in the week on screen.
+    if (this.days().includes(this.date())) this.selectedDay.set(this.date());
     await this.run(
       () =>
         this.api.send('POST', shift ? '/plan/shifts' : '/plan/absences', {
