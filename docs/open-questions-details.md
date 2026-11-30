@@ -60,6 +60,24 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Progress** — 29 November 2026: desk review recorded in [belgium.md](belgium.md). Both adapters are in scope ([D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec](decisions-details.md#d-c6725738-dbf8-4fc3-b344-2e4d1ae609ec)). CIAW access needs a GlobalSign certificate and a technical user. CIaO access needs the company's main access manager, a REST channel with a certificate in Chaman and OAuth client credentials. Each registration needs the worker's national register number, or a Limosa number under CIAW, and the declaration reference. Still open: the CIAW specification and whether its SOAP security fits a Worker, the current CIaO contract version, the place-of-work rule for a fixed reader, simulation identities and whether a company-operated installation needs anything beyond its own certificate.
 
+**Progress** — 30 November 2026 (BE1): the public contracts are listed in the [source manifest](belgium-sources.md) and summarised in [belgium.md](belgium.md).
+
+Now known from public documents:
+
+- **CIaO:** the contract is OpenAPI 1.4.1 with the 10-minute rule of release 1.7. Each company registers on the portal, appoints a main access manager, and creates a REST web service account in Chaman with the "Check In And Out @ Work" authorisation and its own certificate. The certificate may be self-signed (RSA 2048 to 4096 or EC P-384/P-521). Chaman issues a `self_service_expeditor_X` client ID, used in a signed JWT client assertion. A company's own certificate both registers and reads, so a company-operated installation needs nothing beyond its own account and certificate. A fixed reader may send the site's configured coordinates or address.
+- **CIAW:** the contract is PresenceRegistration v1.11. The access manager registers a technical user and uploads a GlobalSign "Personal Class 3 pro" certificate in Chaman, which issues an expeditor number. Calls use an STS-issued SAML 1.1 holder-of-key token, and requests are signed with RSA-SHA256. Both signing profiles run in a Worker locally.
+
+Still needs portal access or a person:
+
+- the CIaO activity codes and the live remark list (`/refData`, behind a token);
+- the release 2.0.0 contract the manual mentions;
+- whether an address-only CIaO registration raises remark `CIAO_25`;
+- the CIAW "too late to cancel" boundary and its remark list;
+- whether the CIAW endpoints accept the X.509 profile without the STS;
+- whether the GlobalSign certificate's key is exportable;
+- permitted simulation identities (INSZ, company and declaration numbers) for both services;
+- the instrument behind 1 April 2027, since Justel refuses automated reading.
+
 ## Q-03a6f092-d9fd-4839-86f5-ff32343595e3
 
 **Recovery time and recovery point**
