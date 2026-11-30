@@ -12,8 +12,62 @@ export interface OidcConfig {
   readonly clientId: string;
   /** Optional: confidential clients authenticate with client_secret_basic; public clients rely on PKCE. */
   readonly clientSecret?: string | undefined;
+  /** See `SignInProviderConfig.tenantIssuer`: Microsoft Entra ID's multi-tenant endpoints. */
+  readonly tenantIssuer?: boolean | undefined;
   /** Test seam: lets tests serve a synthetic identity provider without network access. */
   readonly fetch?: OidcFetch | undefined;
+}
+
+/** The placeholder Microsoft Entra ID's multi-tenant discovery documents put in the issuer. */
+export const TENANT_PLACEHOLDER = '{tenantid}';
+const TENANT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/**
+ * The issuer a multi-tenant ID token must carry: the discovered template with the token's own
+ * tenant id. Throws, so the library refuses the token, when the tenant id is missing or not a
+ * UUID. This is Microsoft's documented validation for the `common`, `organizations` and
+ * `consumers` endpoints; the token's `iss` must still match it exactly.
+ */
+export function tenantIssuer(template: string, claims: Readonly<Record<string, unknown>>): string {
+  const tenant = claims['tid'];
+  if (typeof tenant !== 'string' || !TENANT_ID.test(tenant))
+    throw new Error('ID token has no valid tenant id');
+  return template.replace(TENANT_PLACEHOLDER, tenant);
+}
+
+/**
+ * Checks a multi-tenant discovery document's issuer: an https URL on the configured issuer's
+ * own origin with exactly one tenant placeholder, which is the only part allowed to differ.
+ */
+export function validTenantTemplate(configuredIssuer: string, discoveredIssuer: string): boolean {
+  const parts = discoveredIssuer.split(TENANT_PLACEHOLDER);
+  if (parts.length !== 2) return false;
+  let discovered: URL;
+  try {
+    discovered = new URL(discoveredIssuer.replace(TENANT_PLACEHOLDER, 'tenant'));
+  } catch {
+    return false;
+  }
+  return discovered.protocol === 'https:' && discovered.origin === new URL(configuredIssuer).origin;
+}
+
+/** The ID token's claims from a token response, unverified: only to pick the expected issuer. */
+async function unverifiedIdTokenClaims(response: Response): Promise<Record<string, unknown>> {
+  const body: unknown = await response
+    .clone()
+    .json()
+    .catch(() => null);
+  const token =
+    typeof body === 'object' && body !== null && 'id_token' in body ? body.id_token : undefined;
+  const payload = typeof token === 'string' ? token.split('.')[1] : undefined;
+  if (payload === undefined) return {};
+  try {
+    const json = atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
+    const claims: unknown = JSON.parse(json);
+    return typeof claims === 'object' && claims !== null ? (claims as Record<string, unknown>) : {};
+  } catch {
+    return {};
+  }
 }
 
 /**
@@ -43,9 +97,23 @@ export class OauthOidcProvider implements OidcProvider {
   private authorizationServer(): Promise<oauth.AuthorizationServer> {
     if (this.metadata === null) {
       const issuer = new URL(this.config.issuer);
+      const tenant = this.config.tenantIssuer === true;
       this.metadata = oauth
         .discoveryRequest(issuer, { algorithm: 'oidc', ...this.options() })
-        .then((response) => oauth.processDiscoveryResponse(issuer, response))
+        .then(async (response) => {
+          if (!tenant) return oauth.processDiscoveryResponse(issuer, response);
+          // The document names a templated issuer. Check the template, then let the library
+          // match the document against exactly that template; each ID token is held to the
+          // tenant-specific issuer in completeSignIn.
+          const document: unknown = await response.clone().json();
+          const template =
+            typeof document === 'object' && document !== null && 'issuer' in document
+              ? document.issuer
+              : undefined;
+          if (typeof template !== 'string' || !validTenantTemplate(this.config.issuer, template))
+            throw new Error('Identity provider issuer is not a tenant template');
+          return oauth.processDiscoveryResponse(new URL(template), response);
+        })
         .catch((error: unknown) => {
           this.metadata = null; // retry discovery on the next sign-in
           throw error;
@@ -96,7 +164,14 @@ export class OauthOidcProvider implements OidcProvider {
       input.codeVerifier,
       this.options(),
     );
-    const result = await oauth.processAuthorizationCodeResponse(as, this.client, response, {
+    // A multi-tenant provider: the expected issuer is the template with this token's tenant.
+    // Reading the tenant id here verifies nothing; the library below checks the token's
+    // issuer against it, with its audience, expiry and nonce, as for any other provider.
+    const expected =
+      this.config.tenantIssuer === true
+        ? { ...as, issuer: tenantIssuer(as.issuer, await unverifiedIdTokenClaims(response)) }
+        : as;
+    const result = await oauth.processAuthorizationCodeResponse(expected, this.client, response, {
       expectedNonce: input.nonce,
       requireIdToken: true,
     });

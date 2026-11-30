@@ -3,12 +3,39 @@
  * an unknown API path answers a JSON 404. Retries briefly while the new
  * version propagates.
  *
- * Usage: node scripts/verify-health.ts https://flie.example.invalid
+ * With `--demo reviewer` or `--demo one-click`, it also checks that a demo installation offers
+ * exactly that sign-in (ADR 0016): an authenticated demo with at least one provider and no
+ * one-click members, so a configuration mistake fails the deployment instead of going unseen.
+ *
+ * Usage: node scripts/verify-health.ts https://flie.example.invalid [--demo reviewer|one-click]
  */
 const base = (process.argv[2] ?? '').replace(/\/+$/, '');
-if (!/^https:\/\/[^/]+$/.test(base)) {
-  console.error('Usage: node scripts/verify-health.ts https://<host>');
+const demoFlag = process.argv[3];
+const demo = process.argv[4] ?? '';
+if (
+  !/^https:\/\/[^/]+$/.test(base) ||
+  (demoFlag !== undefined && (demoFlag !== '--demo' || !['reviewer', 'one-click'].includes(demo)))
+) {
+  console.error('Usage: node scripts/verify-health.ts https://<host> [--demo reviewer|one-click]');
   process.exit(2);
+}
+
+/** What a demo's sign-in methods must say, or null when they say it. */
+async function demoSignInProblem(): Promise<string | null> {
+  if (demoFlag === undefined) return null;
+  const response = await fetch(`${base}/api/v1/auth/methods`);
+  const methods = (await response.json()) as {
+    demo?: unknown;
+    demoSignIn?: unknown;
+    providers?: unknown;
+    development?: unknown;
+  };
+  const providers = Array.isArray(methods.providers) ? methods.providers.length : 0;
+  if (methods.demo !== true || methods.demoSignIn !== demo || methods.development !== false)
+    return `sign-in methods are not a ${demo} demo: ${JSON.stringify(methods)}`;
+  if (demo === 'reviewer' && providers === 0) return 'the authenticated demo offers no provider';
+  if (demo === 'one-click' && providers !== 0) return 'the one-click demo offers a provider';
+  return null;
 }
 
 async function attempt(): Promise<string | null> {
@@ -19,7 +46,7 @@ async function attempt(): Promise<string | null> {
   if (missing.status !== 404 || !(missing.headers.get('content-type') ?? '').includes('json')) {
     return `unknown API path returned HTTP ${missing.status}`;
   }
-  return null;
+  return demoSignInProblem();
 }
 
 let lastError = 'no attempt made';

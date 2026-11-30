@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const port = Number(process.env['DEMO_E2E_PORT'] ?? 8791);
+/** The authenticated shared demo (DEMO-AUTH) on the small seed, for demo-reviewer.demo.ts. */
+export const reviewerPort = Number(process.env['DEMO_REVIEWER_E2E_PORT'] ?? 8792);
 
 /**
  * Walks the demo guide (docs/demo-guide.md) against a freshly generated demo company, so the
@@ -22,14 +24,24 @@ export default defineConfig({
     trace: 'off',
     serviceWorkers: 'block',
   },
-  webServer: {
-    command: `node scripts/demo-data.ts --serve --port ${String(port)}`,
-    // The server answers health checks while the company is still being built, so wait for
-    // the generator's own line instead of a URL.
-    wait: { stdout: /Serving the demo company/ },
-    timeout: 300_000,
-    reuseExistingServer: false,
-    stdout: 'pipe',
-    stderr: 'pipe',
-  },
+  webServer: [
+    {
+      command: `node scripts/demo-data.ts --serve --port ${String(port)}`,
+      // The server answers health checks while the company is still being built, so wait for
+      // the generator's own line instead of a URL.
+      wait: { stdout: /Serving the demo company/ },
+      timeout: 300_000,
+      reuseExistingServer: false,
+      stdout: 'pipe',
+      stderr: 'pipe',
+    },
+    {
+      command: `node scripts/e2e-server.ts ${String(reviewerPort)} authenticated-demo`,
+      url: `http://127.0.0.1:${String(reviewerPort)}/api/v1/health`,
+      timeout: 120_000,
+      reuseExistingServer: false,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+  ],
 });
