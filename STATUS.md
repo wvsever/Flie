@@ -50,8 +50,8 @@
 
 ## Official attendance
 
-Flie records internal hours. It does not yet make any official attendance registration, such as the Belgian Checkinatwork or Check In and Out at Work, and using Flie alone does not fulfil that duty. A link to the official service per worksite and the government adapters are planned. See [Belgian statutory attendance](docs/belgium.md).
+Flie records internal hours. It does not yet make any official attendance registration, such as the Belgian Checkinatwork or Check In and Out at Work, and using Flie alone does not fulfil that duty. An administrator can store a site's official Check In and Out at Work link, and Today then offers **Register official attendance**, which opens the government service where the worker registers personally; Flie sends nothing there. The government adapters are planned. See [Belgian statutory attendance](docs/belgium.md).
 
 ## Next
 
-The next engineering work is the official CIaO link per worksite (BE2, first slice). The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution). Also open: [T4](docs/implementation-plan.md#ticket-t4), so a reviewer can change the time of a recorded entry or the site of a start from an earlier day; today neither can be corrected once a later day follows.
+The next engineering work is T4, changing the time of a recorded entry in one correction. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution). Also open: [T4](docs/implementation-plan.md#ticket-t4), so a reviewer can change the time of a recorded entry or the site of a start from an earlier day; today neither can be corrected once a later day follows.

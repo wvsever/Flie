@@ -110,3 +110,45 @@ test('a supervisor does not see site codes', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'Crew' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Site code' })).toHaveCount(0);
 });
+
+test('an administrator stores the official attendance link, and the worker opens the government service from Today', async ({
+  browser,
+}) => {
+  const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+  const link = 'https://checkinout.socialsecurity.be/?example=synthetic-declaration';
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto(`/sites/${HARBOUR}`);
+  const card = admin.getByRole('region', { name: /Official attendance/ });
+  await card.getByLabel('Official link').fill('https://example.invalid/checkin');
+  await card.getByRole('button', { name: 'Save link' }).click();
+  await expect(card).toContainText('The link must point to checkinout.socialsecurity.be');
+  await card.getByLabel('Official link').fill(link);
+  await card.getByRole('button', { name: 'Save link' }).click();
+  await expect(card).toContainText('Official link saved.');
+  await expectNoAxeViolations(admin);
+
+  const workerContext = await browser.newContext();
+  const worker = await workerContext.newPage();
+  await signInAs(worker, /Robin Worker/);
+  // Earlier tests plan Robin at a second site, so the worker chooses Harbour Lane first.
+  const timeCard = worker.getByRole('region', { name: 'Working time' });
+  await timeCard.getByRole('button', { name: 'Change site' }).click();
+  await timeCard.getByLabel('Harbour Lane 12 (demo)').check();
+  await timeCard.getByRole('button', { name: 'Use this site' }).click();
+  const official = worker.getByRole('link', { name: 'Register official attendance' });
+  await expect(official).toHaveAttribute('href', link);
+  await expect(official).toHaveAttribute('target', '_blank');
+  await expect(worker.getByRole('button', { name: 'Start work' })).toBeVisible();
+  await expect(
+    worker.getByText('Flie sends nothing there and does not register you.'),
+  ).toBeVisible();
+  await expectNoAxeViolations(worker);
+  await workerContext.close();
+
+  // Leave the demo data as the other tests expect it.
+  await card.getByRole('button', { name: 'Remove link' }).click();
+  await expect(card).toContainText('Official link removed.');
+  await adminContext.close();
+});

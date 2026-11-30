@@ -488,4 +488,54 @@ describe('TimeCard', () => {
     await render(day());
     expect(root.textContent).toContain('not an official attendance registration');
   });
+
+  describe('official attendance link', () => {
+    const LINK = 'https://checkinout.socialsecurity.be/?example=synthetic';
+    const LINKED = { ...HARBOUR, officialAttendanceUrl: LINK };
+
+    function official(): HTMLAnchorElement | null {
+      return [...root.querySelectorAll('a')].find((a) =>
+        a.textContent.includes('Register official attendance'),
+      ) ?? null;
+    }
+
+    it('opens the government service for the planned site, next to Start work, and says Flie sends nothing', async () => {
+      await render(day(LINKED));
+      const link = official();
+      expect(link?.getAttribute('href')).toBe(LINK);
+      expect(link?.getAttribute('target')).toBe('_blank');
+      expect(link?.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(root.textContent).toContain('Flie sends nothing there and does not register you.');
+      expect(() => button('Start work')).not.toThrow();
+      // Opening it records nothing.
+      link?.dispatchEvent(new MouseEvent('click', { cancelable: true }));
+      http.expectNone({ method: 'POST' });
+    });
+
+    it('shows nothing for a site without a link, or before a site is chosen', async () => {
+      await render(day(HARBOUR));
+      expect(official()).toBeNull();
+      fixture.destroy();
+      TestBed.resetTestingModule();
+      await render(day(LINKED, YARD));
+      expect(official()).toBeNull();
+    });
+
+    it('stays offered while working at the site, for registering departure', async () => {
+      const working: MyTime = {
+        ...WORKING,
+        sessions: WORKING.sessions.map((session) => ({ ...session, worksiteId: HARBOUR.id })),
+      };
+      await render(day(LINKED), working);
+      expect(official()?.getAttribute('href')).toBe(LINK);
+    });
+
+    it('says the official service needs a connection when offline', async () => {
+      await render(day(LINKED));
+      window.dispatchEvent(new Event('offline'));
+      await settle(fixture);
+      expect(root.textContent).toContain('Registering official attendance needs a connection.');
+      window.dispatchEvent(new Event('online'));
+    });
+  });
 });

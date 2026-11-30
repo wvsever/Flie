@@ -55,8 +55,43 @@ export interface Worksite {
   readonly timezone: string;
   readonly latitude: number | null;
   readonly longitude: number | null;
+  /**
+   * The site's official Check In and Out at Work link, which opens the government service.
+   * Visible wherever the address is, and to no one else.
+   */
+  readonly officialAttendanceUrl: string | null;
   readonly state: RecordState;
   readonly version: number;
+}
+
+/**
+ * Hosts an official attendance link may point to: the government service where a worker
+ * registers attendance personally (RSZ, Check In and Out at Work). Kept in this one place.
+ */
+export const OFFICIAL_ATTENDANCE_HOSTS: readonly string[] = ['checkinout.socialsecurity.be'];
+export const OFFICIAL_ATTENDANCE_URL_MAX = 500;
+
+/**
+ * Reads an official attendance link: null or '' clears it; otherwise only an HTTPS address on
+ * an allowed host, with no credentials or port, is accepted. Returns the reason otherwise.
+ */
+export function readOfficialAttendanceUrl(
+  value: unknown,
+): { readonly url: string | null } | { readonly reason: 'type' | 'length' | 'https' | 'host' } {
+  if (value === null || value === '') return { url: null };
+  if (typeof value !== 'string') return { reason: 'type' };
+  const text = value.trim();
+  if (text.length > OFFICIAL_ATTENDANCE_URL_MAX) return { reason: 'length' };
+  let url: URL;
+  try {
+    url = new URL(text);
+  } catch {
+    return { reason: 'https' };
+  }
+  if (url.protocol !== 'https:' || url.username !== '' || url.password !== '' || url.port !== '')
+    return { reason: 'https' };
+  if (!OFFICIAL_ATTENDANCE_HOSTS.includes(url.hostname)) return { reason: 'host' };
+  return { url: url.toString() };
 }
 
 export interface Assignment extends DateRange {

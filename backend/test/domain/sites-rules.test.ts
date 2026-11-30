@@ -68,6 +68,7 @@ const site: Worksite = {
   timezone: 'Europe/Brussels',
   latitude: null,
   longitude: null,
+  officialAttendanceUrl: null,
   state: 'active',
   version: 1,
 };

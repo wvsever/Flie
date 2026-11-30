@@ -9,6 +9,7 @@ import {
   checkNewEngagement,
   isEffectiveOn,
   isSelectable,
+  readOfficialAttendanceUrl,
   validCoordinates,
   type Assignment,
   type Employer,
@@ -463,6 +464,11 @@ async function readWorksitePatch(
     patch.latitude = latitude as number | null;
     patch.longitude = longitude as number | null;
   }
+  if (body['officialAttendanceUrl'] !== undefined) {
+    const read = readOfficialAttendanceUrl(body['officialAttendanceUrl']);
+    if ('reason' in read) return invalid('officialAttendanceUrl', read.reason);
+    patch.officialAttendanceUrl = read.url;
+  }
   if (body['state'] !== undefined) {
     if (!isState(body['state'])) return invalid('state', 'unknown-state');
     patch.state = body['state'];
@@ -487,6 +493,7 @@ export async function createWorksite(
     projectId: patch.value.projectId ?? null,
     latitude: patch.value.latitude ?? null,
     longitude: patch.value.longitude ?? null,
+    officialAttendanceUrl: patch.value.officialAttendanceUrl ?? null,
     state: 'active',
     version: 1,
   };
@@ -603,7 +610,7 @@ export interface MyAssignment {
   readonly siteRole: SiteRole;
   readonly worksite: Pick<
     Worksite,
-    'id' | 'label' | 'address' | 'timezone' | 'latitude' | 'longitude'
+    'id' | 'label' | 'address' | 'timezone' | 'latitude' | 'longitude' | 'officialAttendanceUrl'
   >;
 }
 
@@ -653,6 +660,7 @@ export async function myDay(deps: SiteDeps, actor: Actor | null): Promise<Result
         timezone: site.timezone,
         latitude: site.latitude,
         longitude: site.longitude,
+        officialAttendanceUrl: site.officialAttendanceUrl,
       },
     });
   }

@@ -98,6 +98,8 @@ export interface Worksite {
   readonly timezone: string;
   readonly latitude: number | null;
   readonly longitude: number | null;
+  /** The official Check In and Out at Work link; opened only, never sent to. */
+  readonly officialAttendanceUrl: string | null;
   readonly state: RecordState;
   readonly version: number;
 }
@@ -120,7 +122,7 @@ export interface MyDay {
     readonly assignmentId: string;
     readonly siteRole: SiteRole;
     readonly worksite: Pick<Worksite, 'id' | 'label' | 'address' | 'timezone'> &
-      Partial<Pick<Worksite, 'latitude' | 'longitude'>>;
+      Partial<Pick<Worksite, 'latitude' | 'longitude' | 'officialAttendanceUrl'>>;
   }[];
 }
 

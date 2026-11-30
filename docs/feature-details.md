@@ -400,7 +400,7 @@ Support company-operated installations, export and migration. For the portable h
 
 **Official CIaO link per worksite**
 
-**Status** — Planned.
+**Status** — Implemented locally (BE2, first slice, 30 November 2026). An administrator stores the link in the **Official attendance** card on the site page. A link that is not HTTPS on `checkinout.socialsecurity.be`, or that carries credentials or a port, is refused with the reason in words. Today shows **Register official attendance** for a planned site with a link, before work starts and while working. It opens the government service in a new tab and records nothing. The link travels with the address, so other workers and unassigned sites never receive it. Offline, the card says registering needs a connection. API, Angular and browser tests cover it, including accessibility checks; results are in [EV-14c0067c-539c-4d20-a93d-d4c3b4ee61ce](test-and-release-evidence-details.md#ev-14c0067c-539c-4d20-a93d-d4c3b4ee61ce). Not checked: a real link from a declaration of works, whose format is not published.
 
 An administrator stores the official Check In and Out at Work link of a worksite. Accept only an HTTPS address on the government service's host. Today shows **Register official attendance** next to **Start work** when the selected site has a link. The action opens the government service in the browser. Flie sends nothing, stores no result and never shows an official registration as done. The action needs a connection and says so when offline. See [D-bc8847cb-6945-48fe-90cf-5231e77fe3f3](decisions-details.md#d-bc8847cb-6945-48fe-90cf-5231e77fe3f3).
 

@@ -33,7 +33,25 @@ export const pagesNl: PageMessages = {
   'settings.timezoneHint': 'Wordt gebruikt om tijden en datums van je werven te tonen.',
   'settings.saved': 'Instellingen opgeslagen.',
   'time.title': 'Werktijd',
+  'officialLink.title': 'Officiële aanwezigheid (Check in and out at work)',
+  'officialLink.hint':
+    'Plak de link of het QR-doel van de werf uit de aangifte van werken. Werkers die hier gepland zijn, zien dan Officiële aanwezigheid registreren op Vandaag, dat de overheidsdienst opent. Flie verstuurt daar niets.',
+  'officialLink.label': 'Officiële link',
+  'officialLink.save': 'Link opslaan',
+  'officialLink.clear': 'Link verwijderen',
+  'officialLink.saved': 'Officiële link opgeslagen.',
+  'officialLink.cleared': 'Officiële link verwijderd.',
+  'officialLink.needsHttps':
+    'De link moet een volledig https://-adres zijn, zonder gebruikersnaam of poort.',
+  'officialLink.wrongHost':
+    'De link moet naar checkinout.socialsecurity.be wijzen, de overheidsdienst.',
+  'officialLink.tooLong': 'De link is te lang (hoogstens 500 tekens).',
   'time.start': 'Start werk',
+  'time.officialRegister': 'Officiële aanwezigheid registreren',
+  'time.officialNote':
+    'Opent Check in and out at work, de overheidsdienst waar je je zelf registreert. Flie verstuurt daar niets en registreert je niet.',
+  'time.officialOffline':
+    'Officiële aanwezigheid registreren vraagt een verbinding. Je uren hier blijven op dit toestel bewaard, maar zijn geen officiële registratie.',
   'time.break': 'Pauze nemen',
   'time.resume': 'Verder werken',
   'time.stop': 'Stop werk',
