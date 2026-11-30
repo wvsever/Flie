@@ -43,7 +43,7 @@
 - Every screen passes automated accessibility checks in English, Dutch and French, at 320 CSS pixels and by keyboard. The main flows work by keyboard alone.
 - A local capacity run with 100 workers starting in the same minute, an outage backlog and a year of exports stays within the per-request limits.
 - The [company deployment guide](docs/company-deployment.md#operator-checklist-from-a-fresh-account-to-a-pilot-crew) has an operator checklist.
-- A [public demo installation](docs/deployment.md#public-demo-installation) lets reviewers try each role with one click on invented data that resets every night. It runs on Cloudflare's free products only, with no photo storage and no payment method.
+- A [public demo installation](docs/deployment.md#public-demo-installation) lets reviewers try each role with one click on invented data that resets every night. It runs on Cloudflare's free products only, with no photo storage and no payment method, and can show the realistic demo company, rebuilt every morning.
 
 ### Belgian government services
 
