@@ -1,6 +1,6 @@
 /**
  * The part of Cloudflare's R2Bucket binding that Flie calls, over a private S3-compatible bucket
- * (REL2, ADR 0020). The Worker's R2ObjectStore and the demo reset run on it unchanged.
+ * (REL2, ADR 0022). The Worker's R2ObjectStore and the demo reset run on it unchanged.
  *
  * Requests are signed with AWS Signature Version 4 by aws4fetch (MIT). Every write signs the
  * SHA-256 of its body, sends it as `x-amz-checksum-sha256` so the store refuses a body that

@@ -654,7 +654,7 @@ const SITE_HANDLERS = {
     }),
 } satisfies Partial<Record<RouteId, Handler>>;
 
-/** Vehicles and trips (E3, ADR 0019). */
+/** Vehicles and trips (E3, ADR 0021). */
 function vehicleDeps(c: Context): vehicles.VehicleDeps {
   return {
     vehicles: new D1VehicleStore(c.env.DB),

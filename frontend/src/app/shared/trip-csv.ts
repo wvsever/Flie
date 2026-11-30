@@ -1,7 +1,7 @@
 import type { Trip } from '../api/models';
 
 /**
- * The mileage export (E3, ADR 0019), built on the device from the trips the server let this
+ * The mileage export (E3, ADR 0021), built on the device from the trips the server let this
  * reader see. Column names are stable English keys for payroll and accounting tools, whatever
  * the interface language. Readings and distances are whole numbers in the vehicle's own unit;
  * a file never adds kilometres to miles.

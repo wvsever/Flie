@@ -187,7 +187,7 @@ Check each copied object's SHA-256 against `photos.json` before relying on the b
 
 ## Leaving Cloudflare
 
-An installation can be moved to the experimental [Node.js host](node-host.md): one Node.js process with a SQLite file and a private S3-compatible bucket, running the same Worker code. Its `import` command takes the backup above and checks every photo against its recorded SHA-256 before and after writing it. It is proven locally only ([ADR 0020](adr/0020-node-host.md)); do not run a pilot on it yet.
+An installation can be moved to the experimental [Node.js host](node-host.md): one Node.js process with a SQLite file and a private S3-compatible bucket, running the same Worker code. Its `import` command takes the backup above and checks every photo against its recorded SHA-256 before and after writing it. It is proven locally only ([ADR 0022](adr/0022-node-host.md)); do not run a pilot on it yet.
 
 ## Public demo installation
 

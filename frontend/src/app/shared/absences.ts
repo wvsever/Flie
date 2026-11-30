@@ -1,7 +1,7 @@
 import type { I18n } from '../i18n/i18n.service';
 import { shiftDays } from './today';
 
-/** The fixed reasons a worker can give; no free text (ADR 0018). Sickness is not one of them. */
+/** The fixed reasons a worker can give; no free text (ADR 0020). Sickness is not one of them. */
 export const ABSENCE_CATEGORIES = [
   'holiday',
   'compensatory-rest',

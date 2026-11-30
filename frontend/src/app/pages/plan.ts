@@ -34,7 +34,7 @@ interface PlanAbsence {
   readonly startsAt: string;
   readonly endsAt: string;
   readonly reason: string;
-  /** Set when the absence is a day of an approved time-off request (ADR 0018). */
+  /** Set when the absence is a day of an approved time-off request (ADR 0020). */
   readonly requestId: string | null;
   readonly category: AbsenceCategory | null;
 }

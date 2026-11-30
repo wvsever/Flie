@@ -1,6 +1,6 @@
 /**
  * Applies database/migrations to a SQLite file the way `wrangler d1 migrations apply` does
- * (REL2, ADR 0020): files in name order, each in its own transaction, recorded in the same
+ * (REL2, ADR 0022): files in name order, each in its own transaction, recorded in the same
  * `d1_migrations` table. A D1 export carries that table, so an imported database continues
  * from the migrations it already has.
  */

@@ -1,4 +1,4 @@
-# ADR 0018 — Holiday and absence requests
+# ADR 0020 — Holiday and absence requests
 
 Status: proposed, implemented locally for the first slice of ticket E2, 30 November 2026. Register entry: [D-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9](../decisions-details.md#d-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9).
 
@@ -20,6 +20,6 @@ Workers ask their administrator for holiday and other leave, often by phone or a
 
 ## Consequences
 
-A request is three tables (`absence_requests`, `absence_request_days`, `absence_request_changes`) and one nullable column on `absences` (migration 0025). Reading a request is one query with its days. The administrator's list costs a fixed four queries whatever the number of requests. The local crew workload measured 25 requests and 25 approvals at 23 and 35 rows written each. A shift planned between the conflict check and the approval batch is not seen by that approval; the plan's own check then refuses later shifts over the approved days.
+A request is three tables (`absence_requests`, `absence_request_days`, `absence_request_changes`) and one nullable column on `absences` (migration 0026). Reading a request is one query with its days. The administrator's list costs a fixed four queries whatever the number of requests. The local crew workload measured 25 requests and 25 approvals at 23 and 35 rows written each. A shift planned between the conflict check and the approval batch is not seen by that approval; the plan's own check then refuses later shifts over the approved days.
 
 Not in this slice: payroll mappings and the reconciliation of exported totals (E2's second part), leave balances and entitlements, notifications, supervisors deciding for their sites, requests on behalf of a worker, and public holidays and sector rest days (BC12).

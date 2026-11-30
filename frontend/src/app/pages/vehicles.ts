@@ -29,7 +29,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
 };
 
 /**
- * Company vehicles for administrators (E3, ADR 0019): register one with its odometer unit,
+ * Company vehicles for administrators (E3, ADR 0021): register one with its odometer unit,
  * assign it to one worker over dates, end that to hand a shared vehicle to someone else, and
  * archive it once nobody holds it.
  */

@@ -1,7 +1,7 @@
 /**
- * Versioned payroll mappings (ticket E2, second slice; ADR 0021). A mapping names the code a
+ * Versioned payroll mappings (ticket E2, second slice; ADR 0023). A mapping names the code a
  * company's payroll provider uses for each kind of hours Flie exports: approved working time and
- * each absence category of ADR 0018. Codes are entered by an administrator; Flie ships none, so
+ * each absence category of ADR 0020. Codes are entered by an administrator; Flie ships none, so
  * nothing here claims to know a real provider's format.
  */
 import { ABSENCE_CATEGORIES } from './absence-requests';

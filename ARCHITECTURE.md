@@ -64,7 +64,7 @@ Internal timekeeping and official submissions are separate bounded contexts. Pro
 Free tier is a target, not an SLA. Monitor Worker CPU, bundle size, requests, D1 scanned/written rows and R2 bytes/operations. Prefer efficient indexes, bounded requests, direct compressed uploads, caching static assets only, and no polling loops. Free quotas can reject requests; provide graceful failure and official statutory fallback. Benchmark signing/authentication within the Worker limits. EU D1/R2 jurisdiction does not ensure EU-only compute; assess transfer terms and alternative EU-hosted deployment before real personal data.
 
 ## Portability
-Keep domain rules independent, SQL migrations SQLite-compatible where possible, and storage behind an object-store interface. Document exports in CSV/JSON and object manifest. Cloudflare is first deployment target, not a promise of zero vendor dependencies. An experimental [Node.js host](docs/node-host.md) runs the same Worker module with SQLite and an S3-compatible bucket in place of D1 and R2 and passes the same API conformance suite ([ADR 0020](docs/adr/0020-node-host.md)).
+Keep domain rules independent, SQL migrations SQLite-compatible where possible, and storage behind an object-store interface. Document exports in CSV/JSON and object manifest. Cloudflare is first deployment target, not a promise of zero vendor dependencies. An experimental [Node.js host](docs/node-host.md) runs the same Worker module with SQLite and an S3-compatible bucket in place of D1 and R2 and passes the same API conformance suite ([ADR 0022](docs/adr/0022-node-host.md)).
 
 ## Official platform references
 - https://developers.cloudflare.com/workers/languages/typescript/

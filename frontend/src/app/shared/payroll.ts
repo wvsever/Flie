@@ -1,6 +1,6 @@
 /**
  * The payroll file and its reconciliation, built on the phone or laptop from the approved figures
- * the server sends (ticket E2, second slice; ADR 0021). Pure functions: nothing here talks to the
+ * the server sends (ticket E2, second slice; ADR 0023). Pure functions: nothing here talks to the
  * server, so the same week and mapping always give the same file.
  */
 import { ABSENCE_CATEGORIES, type AbsenceCategory } from './absences';

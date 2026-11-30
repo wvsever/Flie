@@ -34,7 +34,7 @@ const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
 };
 
 /**
- * The worker asks for time off and follows their requests (E2, ADR 0018). Asking needs a
+ * The worker asks for time off and follows their requests (E2, ADR 0020). Asking needs a
  * connection: nothing is queued on the phone, so a request is never sent days later.
  */
 @Component({

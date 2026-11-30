@@ -442,7 +442,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — E2 (this slice; payroll mappings and reconciliation follow), BC5, BC12.
 
-**Owning detail** — [ADR 0018](adr/0018-absence-requests.md)
+**Owning detail** — [ADR 0020](adr/0020-absence-requests.md)
 ## D-127da0a2-919a-4f84-937e-93c003683040
 
 **Mileage from typed odometer readings, never from location**
@@ -455,7 +455,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — E3; later C4 (vehicle terminals) maps to these vehicles.
 
-**Owning detail** — [ADR 0019](adr/0019-vehicles-and-mileage.md)
+**Owning detail** — [ADR 0021](adr/0021-vehicles-and-mileage.md)
 
 ## D-2d58b076-55fc-42a1-8415-ed35886d6a42
 
@@ -469,4 +469,4 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — E2 (this slice), T3, BC5.
 
-**Owning detail** — [ADR 0021](adr/0021-payroll-mappings.md)
+**Owning detail** — [ADR 0023](adr/0023-payroll-mappings.md)

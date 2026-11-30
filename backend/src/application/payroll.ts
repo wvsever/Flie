@@ -1,6 +1,6 @@
 /**
  * Versioned payroll mappings and the approved figures of a payroll week (ticket E2, second slice;
- * ADR 0021). The server keeps what must be trusted: the stored versions, who may change them, and
+ * ADR 0023). The server keeps what must be trusted: the stored versions, who may change them, and
  * which approved figures and absences exist. The phone builds the payroll file and reconciles it.
  */
 import type { AbsenceCategory } from '../domain/absence-requests';

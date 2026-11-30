@@ -19,7 +19,7 @@ import { totalsByUnit, tripsCsv } from '../shared/trip-csv';
 import { tripErrorKey } from '../shared/trip-errors';
 
 /**
- * Trips over a period, as far as the reader may see them (E3, ADR 0019): every trip for
+ * Trips over a period, as far as the reader may see them (E3, ADR 0021): every trip for
  * administrators, their own and their sites' for supervisors, their own for workers. Totals and
  * the CSV file are made here, on the device, from what the server returned. Administrators
  * correct readings with a reason; what was recorded stays visible.

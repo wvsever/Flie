@@ -7,7 +7,7 @@ export interface PayrollMapping extends PayrollMappingInput {
   readonly createdAt: string;
 }
 
-/** One day of an approved absence request, as counted when it was asked for (ADR 0018). */
+/** One day of an approved absence request, as counted when it was asked for (ADR 0020). */
 export interface ApprovedAbsenceDay {
   readonly requestId: string;
   readonly workerId: string;

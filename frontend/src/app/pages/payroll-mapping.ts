@@ -32,7 +32,7 @@ function refusalKey(error: ApiError): MessageKey | null {
 }
 
 /**
- * The payroll mapping's versions and a form to save the next one (E2, ADR 0021). A saved version
+ * The payroll mapping's versions and a form to save the next one (E2, ADR 0023). A saved version
  * is never changed; the form starts from the latest so an administrator changes only what differs.
  */
 @Component({

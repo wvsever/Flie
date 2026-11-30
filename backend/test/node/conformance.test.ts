@@ -2,7 +2,7 @@ import { afterAll, beforeAll, expect } from 'vitest';
 import { conformanceSuite } from '../conformance/suite';
 import { startTestHost, type TestHost } from './support';
 
-// The Node.js host: Node's HTTP server, SQLite and an S3-compatible bucket (REL2, ADR 0020).
+// The Node.js host: Node's HTTP server, SQLite and an S3-compatible bucket (REL2, ADR 0022).
 // Every request goes over a real HTTP connection to the host.
 let running: TestHost | null = null;
 beforeAll(async () => {

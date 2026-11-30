@@ -16,7 +16,7 @@ import { holdFocus } from '../shared/focus';
 import { tripErrorKey } from '../shared/trip-errors';
 
 /**
- * Today's mileage card (E3, ADR 0019): shown only to a worker who holds a vehicle today. They
+ * Today's mileage card (E3, ADR 0021): shown only to a worker who holds a vehicle today. They
  * type the odometer at the start and at the end; nothing reads their position. The start
  * reading is offered from the vehicle's last recorded reading, which they can change. It needs
  * a connection: offline, nothing is kept and the card says so.

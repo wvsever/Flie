@@ -116,7 +116,7 @@ export interface RecordYears {
   readonly endedRecordYears: number | null;
   /** Settled official attendance submissions (received or rejected), after their last change. */
   readonly officialSubmissionYears: number | null;
-  /** Vehicle trips and their corrections, after the trip's date (E3, ADR 0019). */
+  /** Vehicle trips and their corrections, after the trip's date (E3, ADR 0021). */
   readonly mileageYears: number | null;
 }
 

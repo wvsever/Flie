@@ -1,6 +1,6 @@
 /**
  * A small in-process S3-compatible server for tests and rehearsals of the Node.js host (REL2,
- * ADR 0020). It is not a production store and holds objects in memory.
+ * ADR 0022). It is not a production store and holds objects in memory.
  *
  * It checks what a hosted S3 service checks for the requests Flie makes, independently of the
  * client library: the AWS Signature Version 4 of every request (against its own implementation

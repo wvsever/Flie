@@ -1,6 +1,6 @@
 # Node.js host (experimental)
 
-[Back to the documentation index](README.md) · [Deployment](deployment.md) · [ADR 0020](adr/0020-node-host.md)
+[Back to the documentation index](README.md) · [Deployment](deployment.md) · [ADR 0022](adr/0022-node-host.md)
 
 **Status: first slice of [REL2](implementation-plan.md#ticket-rel2), proven locally only.** Flie can run outside Cloudflare as one Node.js process with a SQLite file and a private S3-compatible bucket. The same API and app conformance tests pass on both hosts. It has never run on a server, behind TLS, against a hosted S3 provider or with a real identity provider. Use Cloudflare for a pilot; treat this page as the way to rehearse a move, not yet as an installation guide.
 
@@ -75,7 +75,7 @@ Measured by `npm run rehearse:node-host` on 30 November 2026 on one machine: a L
 | Host bundle | 373 KB, plus the built app |
 | Latency p50 / p95, ms | health 1.0 / 2.6 · weekly review of 28 workers 4.0 / 8.8 · dashboard 2.0 / 5.4 · photo 2.6 / 6.0 · app page 0.9 / 1.9 |
 
-The first measurement found the process at 584 MiB after the same requests, and above 1.9 GiB in a longer loop of weekly reviews: the shared date code built a new `Intl.DateTimeFormat` for every call, and Node frees their native memory late. The formatters are now reused per time zone, which also helps the Worker ([ADR 0020](adr/0020-node-host.md)).
+The first measurement found the process at 584 MiB after the same requests, and above 1.9 GiB in a longer loop of weekly reviews: the shared date code built a new `Intl.DateTimeFormat` for every call, and Node frees their native memory late. The formatters are now reused per time zone, which also helps the Worker ([ADR 0022](adr/0022-node-host.md)).
 
 ## Not proven
 

@@ -62,7 +62,7 @@ export default tseslint.config(
     },
   },
   {
-    // The Node.js host (REL2, ADR 0020) needs Node's types beside the Worker's.
+    // The Node.js host (REL2, ADR 0022) needs Node's types beside the Worker's.
     files: ['backend/src/node/**/*.ts', 'backend/test/node/**/*.ts'],
     languageOptions: {
       parserOptions: { projectService: false, project: './backend/tsconfig.node-host.json' },

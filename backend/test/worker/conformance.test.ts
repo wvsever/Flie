@@ -3,7 +3,7 @@ import worker from '../../src/worker/index';
 import { conformanceSuite } from '../conformance/suite';
 import { ORIGIN, resetDatabase, workerEnv } from '../support/api';
 
-// The Cloudflare host: the Worker in workerd with local D1 and R2 (REL2, ADR 0020).
+// The Cloudflare host: the Worker in workerd with local D1 and R2 (REL2, ADR 0022).
 beforeAll(resetDatabase);
 
 conformanceSuite('Worker in workerd, D1 and R2', () => ({

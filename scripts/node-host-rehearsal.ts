@@ -1,5 +1,5 @@
 /**
- * Node.js host rehearsal (ticket REL2, ADR 0020), entirely local. It builds a synthetic
+ * Node.js host rehearsal (ticket REL2, ADR 0022), entirely local. It builds a synthetic
  * Cloudflare installation with local D1 and R2, backs it up the way the runbook in
  * docs/deployment.md describes, imports the backup into the Node.js host (a SQLite file and an
  * S3-compatible test bucket), compares every table and photo checksum, and checks that a

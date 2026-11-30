@@ -20,7 +20,7 @@ export interface DeletedPlans {
   readonly shifts: number;
   readonly absences: number;
   readonly revisions: number;
-  /** Absence requests whose last day is before the cutoff, with their days and history (ADR 0018). */
+  /** Absence requests whose last day is before the cutoff, with their days and history (ADR 0020). */
   readonly absenceRequests: number;
   readonly auditEvents: number;
 }

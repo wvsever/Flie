@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config';
 
-// The Node.js host's tests (REL2, ADR 0020) run in plain Node, not workerd: they need
+// The Node.js host's tests (REL2, ADR 0022) run in plain Node, not workerd: they need
 // node:sqlite and node:http. test/worker/ runs in workerd through vitest.config.ts.
 export default defineConfig({
   plugins: [

@@ -63,7 +63,7 @@ Planned features, such as statutory registration, leave balances, materials, quo
 - **Retention is your decision.** Photos are kept 730 days by default. Time records, past plans, accepted work orders, vehicle trips and audit history are each kept until an administrator sets a period, because the period comes from the company's legal duties ([ADR 0012](adr/0012-record-retention.md)). Ended engagements and assignments, archived sites and projects, and former workers without a login have a period of their own, also unset by default, and go only once no kept hours, plan or work order refers to them. A large backlog is deleted over weeks of nightly runs, not at once.
 - **Erasure** renames a former worker to a neutral label but does not rewrite free text others wrote about them. Backups taken before an erasure keep the name ([ADR 0013](adr/0013-erasure.md)).
 - **Offline grace:** a phone keeps the signed-in member's view for 14 days without a connection ([ADR 0007](adr/0007-offline-outbox.md)).
-- **Portable hosting is experimental.** The [Node.js host](node-host.md) (SQLite and S3-compatible storage) passes the same API conformance checks as Cloudflare and imports a Cloudflare backup with checksums, but only locally, against a test S3 server. It has no container, TLS setup, tested sign-in or backup procedure yet (REL2, [ADR 0020](adr/0020-node-host.md)).
+- **Portable hosting is experimental.** The [Node.js host](node-host.md) (SQLite and S3-compatible storage) passes the same API conformance checks as Cloudflare and imports a Cloudflare backup with checksums, but only locally, against a test S3 server. It has no container, TLS setup, tested sign-in or backup procedure yet (REL2, [ADR 0022](adr/0022-node-host.md)).
 
 ### Before a pilot
 

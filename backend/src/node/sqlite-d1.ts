@@ -1,6 +1,6 @@
 /**
  * The part of Cloudflare's D1Database binding that Flie calls, over a SQLite file opened with
- * Node's built-in `node:sqlite` (REL2, ADR 0020). The Worker's D1 adapters run on it unchanged.
+ * Node's built-in `node:sqlite` (REL2, ADR 0022). The Worker's D1 adapters run on it unchanged.
  *
  * Semantics kept from D1:
  * - a statement outside a batch commits on its own;

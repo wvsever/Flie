@@ -1,4 +1,4 @@
--- Migration 0027: versioned payroll mappings (E2, second slice). See docs/adr/0021-payroll-mappings.md.
+-- Migration 0028: versioned payroll mappings (E2, second slice). See docs/adr/0023-payroll-mappings.md.
 -- Each version maps Flie's kinds of hours (approved working time and each absence category) to
 -- the codes the company's payroll provider uses. Versions are never changed or deleted; a new one
 -- takes effect from a later Monday. No personal data: who saved a version is in audit_events.

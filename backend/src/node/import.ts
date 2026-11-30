@@ -1,5 +1,5 @@
 /**
- * Moves a Cloudflare installation to the Node host (REL2, ADR 0020): a `wrangler d1 export`
+ * Moves a Cloudflare installation to the Node host (REL2, ADR 0022): a `wrangler d1 export`
  * file becomes a new SQLite file, and every photo object the database lists as stored goes
  * into the S3-compatible bucket. Every object is checked against the SHA-256 the database
  * recorded when it was uploaded, before it is written and again after it is read back.

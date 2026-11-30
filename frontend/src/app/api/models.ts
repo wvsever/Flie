@@ -321,7 +321,7 @@ export interface OfficialDay {
   readonly unsettled: readonly OfficialSubmission[];
 }
 
-/** Vehicles and trips (E3, ADR 0019): odometer readings only, never a location. */
+/** Vehicles and trips (E3, ADR 0021): odometer readings only, never a location. */
 export type OdometerUnit = 'km' | 'mi';
 export const TRIP_PURPOSES = ['site', 'supplies', 'client', 'other'] as const;
 export type TripPurpose = (typeof TRIP_PURPOSES)[number];

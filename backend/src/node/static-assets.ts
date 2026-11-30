@@ -1,6 +1,6 @@
 /**
  * Serves the built Angular app the way the Worker's static assets do in wrangler.jsonc
- * (REL2, ADR 0020): files from one directory, the app's index.html for any other path
+ * (REL2, ADR 0022): files from one directory, the app's index.html for any other path
  * (single-page-application fallback), and the response headers from its `_headers` file,
  * which carries the Content-Security-Policy and other security headers.
  *

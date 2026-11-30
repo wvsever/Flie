@@ -1,5 +1,5 @@
--- Migration 0026: company vehicles, dated vehicle assignments and trips from odometer readings
--- (E3, ADR 0019). Mileage comes from two readings a person types; there is no location data.
+-- Migration 0027: company vehicles, dated vehicle assignments and trips from odometer readings
+-- (E3, ADR 0021). Mileage comes from two readings a person types; there is no location data.
 -- A trip keeps the readings as recorded; a correction changes the current readings, with a
 -- reason, and is kept as its own row. Overlap and order checks are in the application; the
 -- insert also re-checks overlap so two concurrent trips cannot both pass.

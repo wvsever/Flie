@@ -24,7 +24,7 @@ import { localToday, mondayOf, shiftDays } from '../shared/today';
 import { PayrollMappingEditor } from './payroll-mapping';
 
 /**
- * The payroll export (E2, ADR 0021), for administrators: approved hours and approved leave of a
+ * The payroll export (E2, ADR 0023), for administrators: approved hours and approved leave of a
  * week as lines with the company's payroll codes, built and reconciled on this device, and the
  * mapping's versions. The file can be downloaded only when it matches the approved figures.
  */

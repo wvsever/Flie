@@ -1,4 +1,4 @@
-# ADR 0019 — Vehicles and mileage from odometer readings
+# ADR 0021 — Vehicles and mileage from odometer readings
 
 Status: accepted for ticket E3, 30 November 2026. Register entry: [D-127da0a2-919a-4f84-937e-93c003683040](../decisions-details.md#d-127da0a2-919a-4f84-937e-93c003683040).
 
@@ -20,4 +20,4 @@ Small construction companies share vans between crews and need the kilometres dr
 
 ## Consequences
 
-Mileage is as accurate as the readings people type; the checks catch overlaps and readings that go backwards, not a plausible wrong number. Flie does not classify trips as business, commuting or private for tax or benefit-in-kind purposes; the purpose is an internal category and the CSV is input for whoever does that. A vehicle cannot pass between two people on the same day. Recording offline, a worker's own correction before review, fuel and maintenance records, and vehicle terminals ([C4](../crew-and-site-operations.md#ticket-c4)) are later work. Migration `0026` adds the four tables and the retention column.
+Mileage is as accurate as the readings people type; the checks catch overlaps and readings that go backwards, not a plausible wrong number. Flie does not classify trips as business, commuting or private for tax or benefit-in-kind purposes; the purpose is an internal category and the CSV is input for whoever does that. A vehicle cannot pass between two people on the same day. Recording offline, a worker's own correction before review, fuel and maintenance records, and vehicle terminals ([C4](../crew-and-site-operations.md#ticket-c4)) are later work. Migration `0027` adds the four tables and the retention column.

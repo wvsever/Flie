@@ -431,7 +431,7 @@ describe('A3 crew week', () => {
       )
     ).text();
     expect(csv.split('\n').filter((line) => line.includes('(synthetic)'))).toHaveLength(CREW);
-    // The payroll export (E2, ADR 0021): one mapping version, then the week the browser builds the file from.
+    // The payroll export (E2, ADR 0023): one mapping version, then the week the browser builds the file from.
     await metered(approvalDay, 'POST /payroll/mappings', '/api/v1/payroll/mappings', {
       method: 'POST',
       cookie: admin,

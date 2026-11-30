@@ -1,5 +1,5 @@
 /**
- * Host conformance suite (REL2, ADR 0020). One set of HTTP-level checks, written once against a
+ * Host conformance suite (REL2, ADR 0022). One set of HTTP-level checks, written once against a
  * host-agnostic `fetch`, and run on every host Flie claims: the Worker in workerd with D1 and R2
  * (test/worker/conformance.test.ts) and the Node.js host with SQLite and an S3-compatible bucket
  * (test/node/conformance.test.ts). Nothing here reads or writes the database directly; each

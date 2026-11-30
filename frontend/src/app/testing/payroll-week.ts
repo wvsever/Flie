@@ -1,7 +1,7 @@
 import type { PayrollMapping, PayrollWeek } from '../shared/payroll';
 
 /**
- * An invented crew week for the payroll reconciliation (E2, ADR 0021). Its expected totals are in
+ * An invented crew week for the payroll reconciliation (E2, ADR 0023). Its expected totals are in
  * payroll-reference.csv beside it. Names, ids and codes are made up; the codes belong to no real
  * payroll provider.
  */

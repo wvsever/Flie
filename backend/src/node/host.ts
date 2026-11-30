@@ -1,5 +1,5 @@
 /**
- * The Node.js host (REL2, ADR 0020): the same Worker module, served by Node's HTTP server, with
+ * The Node.js host (REL2, ADR 0022): the same Worker module, served by Node's HTTP server, with
  * SQLite in place of D1, a private S3-compatible bucket in place of R2 and the built app from a
  * directory in place of static assets. The Worker's code is not changed or forked; only its
  * bindings are.

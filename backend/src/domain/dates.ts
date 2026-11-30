@@ -20,7 +20,7 @@ export function isLocalDate(value: unknown): value is LocalDate {
 /**
  * One formatter per time zone and purpose, reused. Building an Intl.DateTimeFormat for every
  * call made a weekly review allocate thousands of them; on Node.js their native memory is freed
- * late and the process grew past 1 GiB (REL2, ADR 0020).
+ * late and the process grew past 1 GiB (REL2, ADR 0022).
  */
 function cachedFormat(
   cache: Map<string, Intl.DateTimeFormat>,

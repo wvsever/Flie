@@ -1,5 +1,5 @@
 /**
- * Command line for the Node.js host (REL2, ADR 0020). Built into one file by
+ * Command line for the Node.js host (REL2, ADR 0022). Built into one file by
  * `npm run build:node -w backend`; see docs/node-host.md.
  *
  *   node flie-node.mjs migrate       apply pending migrations to the SQLite file
