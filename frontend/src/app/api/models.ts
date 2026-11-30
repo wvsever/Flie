@@ -203,6 +203,19 @@ export interface WorkOrderOutcome {
   readonly replayed: boolean;
 }
 
+/** Minutes in the last day in which a rate limit refused requests (administrators). */
+export interface RateLimitAlerts {
+  readonly asOf: string;
+  readonly since: string;
+  readonly refusals: readonly {
+    readonly kind: 'auth' | 'mutation';
+    readonly userId: string | null;
+    readonly memberName: string | null;
+    readonly minutes: number;
+    readonly lastAt: string;
+  }[];
+}
+
 export interface Dashboard {
   readonly asOf: string;
   readonly workingNow: readonly {

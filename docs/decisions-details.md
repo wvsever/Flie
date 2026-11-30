@@ -348,6 +348,8 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Alternatives considered** — A counter in D1, which is exact but spends one written row on every counted request, the same allowance the limits protect; limiting reads, which costs a call on every page without stopping anything that matters; no limits.
 
+**Progress** — 30 November 2026: administrators now see the minutes of the last day in which a limit was hit, on the Overview, and the Worker logs a warning; neither stores the client address ([ADR 0015](adr/0015-rate-limits.md#amendment-alerts-when-a-limit-is-hit-30-november-2026)).
+
 **Owning detail** — [ADR 0015](adr/0015-rate-limits.md)
 
 ## D-4b541b21-7cac-4b86-93c8-41f119841016

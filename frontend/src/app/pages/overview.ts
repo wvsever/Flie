@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { Dashboard } from '../api/models';
+import type { Dashboard, RateLimitAlerts } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { Session } from '../session/session.service';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
 @Component({
@@ -32,6 +33,28 @@ import { I18n } from '../i18n/i18n.service';
       <h2 id="overview-heading">{{ i18n.t('overview.title') }}</h2>
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+      @if (refusals(); as alerts) {
+        <div class="notice" role="status" aria-labelledby="rate-limit-heading">
+          <h3 id="rate-limit-heading">{{ i18n.t('overview.rateLimits') }}</h3>
+          <ul>
+            @for (row of alerts.refusals; track row.kind + (row.userId ?? '')) {
+              <li>
+                {{
+                  i18n.t(
+                    row.kind === 'auth' ? 'overview.rateLimitSignIn' : 'overview.rateLimitMember',
+                    {
+                      name: row.memberName ?? '',
+                      minutes: row.minutes,
+                      time: clock(row.lastAt),
+                    }
+                  )
+                }}
+              </li>
+            }
+          </ul>
+          <p class="small">{{ i18n.t('overview.rateLimitHint') }}</p>
+        </div>
       }
       @if (figures(); as f) {
         <p class="muted small">
@@ -121,7 +144,10 @@ export class Overview implements OnInit {
   protected readonly i18n = inject(I18n);
   protected readonly company = inject(CompanyProfile);
   private readonly api = inject(Api);
+  private readonly session = inject(Session);
   protected readonly figures = signal<Dashboard | null>(null);
+  /** Shown only when a limit was hit in the last day; administrators only. */
+  protected readonly refusals = signal<RateLimitAlerts | null>(null);
   protected readonly error = signal<string | null>(null);
 
   ngOnInit(): void {
@@ -129,11 +155,22 @@ export class Overview implements OnInit {
   }
 
   protected async load(): Promise<void> {
+    if (this.session.isAdmin()) void this.loadRefusals();
     try {
       this.figures.set(await this.api.get<Dashboard>('/dashboard'));
       this.error.set(null);
     } catch (error: unknown) {
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
+    }
+  }
+
+  /** A failure here leaves the alert out; the rest of the overview does not depend on it. */
+  private async loadRefusals(): Promise<void> {
+    try {
+      const alerts = await this.api.get<RateLimitAlerts>('/rate-limit-alerts');
+      this.refusals.set(alerts.refusals.length > 0 ? alerts : null);
+    } catch {
+      this.refusals.set(null);
     }
   }
 
