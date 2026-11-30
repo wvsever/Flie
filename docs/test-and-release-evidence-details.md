@@ -244,7 +244,24 @@ Run 25 at `cc62c3bef3c881a794c973760aec8f25331a8e8d` (https://github.com/wvsever
 
 **CI for F1 planning** — Run 28 at `75f0d49559b7dfd9bee8f26444a6143e6b0ed169` (https://github.com/wvsever/Flie/actions/runs/46326406291) **failed** in the lost-answer test, which runs 25 to 27 had passed. **Send now** stayed disabled, so the intercepted request never settled. That showed a real gap: time actions had no send timeout, so a request that hangs on a site network would block the outbox indefinitely. Outbox sends now give up after 10 seconds and count as offline. The action stays on the device, and resending it is a replay. A unit test covers a request that never answers, and the browser test allows for the timeout. The desktop airplane-mode failure followed from the first, through the shared database.
 
-**Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Photo retention and an R2 byte budget. Planning cost at scale (snapshot size with many future shifts). Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever/Flie/actions/runs/46327620876): **success**.
+
+**Results: F2 retention and storage budget, 30 November 2026** — Commit `39d5c308f59bde8c2de959eb96d1be91e736a6db`. `npm run check`: pass, with 370 backend tests (3 of them for retention and the budget), 90 Angular tests, the cost workload, 68 Playwright tests (2 of them for photo settings) and 14 of 14 smoke checks.
+
+- **Policy:**
+  - The defaults are 730 days and 8 GiB until saved, and usage counts all photos.
+  - Saving needs the version read (an old version gets 409), and values outside 30–3650 days or below 100 MB get 422.
+  - Supervisors and workers get 403.
+- **Budget:** with a 100 MB budget filled to two photos short, two uploads succeed and the third is refused with `storage-budget`.
+- **Retention:** the scheduled handler deleted a 31-day-old photo of an accepted order with a 30-day period, object and record, with one audit event. It kept a 29-day-old one and a 400-day-old photo of a completed but not yet accepted order. A second run deleted nothing more.
+- **Cost:** the nightly run read 3 rows when nothing had expired.
+- **Bundle:** moving the 41 page-only error messages out of the core catalogue keeps the initial bundle at 297.27 kB.
+- **Lost-answer test:**
+  - A logged run showed that, with Playwright's `route.fetch()`, the page's request sometimes completed normally without being intercepted.
+  - The test now blocks the phone's own sends, posts the phone's exact stored request itself, and checks that the resend is a replay that records nothing new.
+  - It passed 30 of 30 runs (5 repetitions of the offline file on both projects).
+
+**Not yet evidenced** — Keeping earlier approved snapshots as records. A browser test of refused storage. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
 
