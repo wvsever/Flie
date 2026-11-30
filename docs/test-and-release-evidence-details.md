@@ -500,7 +500,29 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Full check:** `npm run check` passed with 458 backend tests, 110 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests. The initial bundle is 298.35 kB.
 - **Not proven:** Cloudflare's binding in a real account, including its terms on each plan, counting per location, and behaviour under real traffic.
 
-**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**Results: offline work-order actions (F1, T2), 30 November 2026** — [ADR 0009 amendment](adr/0009-work-orders.md#amendment-offline-actions-30-november-2026). Local only, synthetic data, at commit `89c7753`. `npm run check` passed (exit 0):
+
+- backend: 470 tests in 35 files;
+- Angular: 122 tests in 25 files;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 17/17;
+- bootstrap checks: 10/10;
+- Playwright: 102.
+
+The initial bundle is 298.50 kB.
+
+| Check | Actual result |
+|---|---|
+| Start and complete offline | An Angular test answers both sends as unreachable. The order shows **In progress**, then **Completed** with the note, marked as waiting. On reconnect the start is sent with version 2, then the completion with version 3 and the note. |
+| Replay after a lost answer | The resend carries the same mutation ID; a `replayed: true` answer clears the outbox. |
+| Conflict with a supervisor's change | A `stale-version` refusal stays on the order as "Start was not accepted: the order changed meanwhile". **Try again** fetches the order and sends the same action against version 3. |
+| Another worker's order | A 403 for an order that leaves the list is shown at the top of the card by title, with the permission message, until **Discard**. |
+| Photo taken between an offline start and completion | An outbox test holds back the completion while an earlier photo waits; a time tap behind it is sent. A component test holds the photo until the start is answered, then uploads it. The browser test does start, photo and complete offline on mobile and desktop. On reconnect all three arrive, and the supervisor sees **Completed**, the note and the photo. |
+| Found and fixed on the way | Two bugs, each fixed and tested:<ul><li>An online start was confirmed before the card noticed it waiting, so the card did not reload. A reload that failed offline then showed the order as assigned again. The card now reacts to a count of answered actions and keeps confirmed ones; a unit test fails without the fix.</li><li>One sync on reconnecting could fail while the connection settled, so the card now retries up to three times.</li></ul> |
+| Throttled outbox | A 429 with `Retry-After: 30` keeps both taps, sends nothing for 29 s and sends both at 30 s. |
+
+**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
 
