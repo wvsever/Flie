@@ -1,7 +1,8 @@
 # Rebuilds the realistic demo company of a public demo installation every morning, so its
 # dates stay current (ADR 0016). Its dates are relative to the day it is built. It touches only
 # the "demo" GitHub environment's D1 database and never deploys code. The Worker's own nightly
-# reset (03:17 UTC) restores the small seed first, so the demo stays clean if this run fails.
+# reset (03:17 UTC) loads a snapshot of the same company first, so the demo stays realistic
+# if this run fails.
 #
 # Environment "demo": secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; variable D1_DATABASE_ID,
 # and optionally KV_NAMESPACE_ID for the demo company's photos.

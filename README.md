@@ -39,7 +39,7 @@ Flie records internal hours. It does not yet make any official attendance regist
 
 Flie is installed by your company, into your own cloud account, with the help of an AI agent. The [company deployment guide](docs/company-deployment.md) has a prompt to give your agent and an [operator checklist](docs/company-deployment.md#operator-checklist-from-a-fresh-account-to-a-pilot-crew) from a fresh account to a pilot crew.
 
-To look before you install, the [demo guide](docs/demo-guide.md) runs a realistic Belgian demo company on one computer with `npm run demo` and walks you through it as a worker, a supervisor and the office.
+To look before you install, the [demo guide](docs/demo-guide.md) walks you through a realistic Belgian demo company as a worker, a supervisor and the office.
 
 The Flie project runs no hosted service and provides no support or service level. You own the installation, its data, its costs and its recovery.
 

@@ -65,7 +65,7 @@ import { D1TimesheetStore } from './adapters/d1-timesheet-store';
 import { D1WorkOrderStore } from './adapters/d1-work-order-store';
 import { parseSignInProviders } from '../domain/sign-in-providers';
 import demoSeedSql from '../../../database/seed/demo.sql';
-import { DEMO_DISABLED, publicDemoActive, resetDemoData } from './demo';
+import { DEMO_DISABLED, demoResetStatements, publicDemoActive, resetDemoData } from './demo';
 import { OauthOidcProvider } from './adapters/oidc-provider';
 import {
   SESSION_COOKIE,
@@ -536,6 +536,10 @@ const SITE_HANDLERS = {
   'declaration.remove': siteMutation((c, b) =>
     declarations.removeDeclaration(officialDeps(c), c.actor, id(c), b),
   ),
+  'officialDay.get': siteRead(
+    (c) => declarations.officialDay(officialDeps(c), c.actor, c.url.searchParams.get('date')),
+    (day) => day,
+  ),
   'me.official': siteRead(
     (c) => declarations.myOfficialStatus(officialDeps(c), c.actor),
     (status) => status,
@@ -934,8 +938,10 @@ export default {
   /** Daily maintenance (see the cron trigger in wrangler.jsonc): photo retention and abandoned uploads. */
   async scheduled(_controller, env): Promise<void> {
     if (publicDemoActive(env, signInProviders(env).offered.length > 0)) {
-      // A public demo starts every day from the synthetic seed (ADR 0016).
-      const reset = await resetDemoData(env.DB, env.FILES, demoSeedSql);
+      // A public demo starts every day from the demo company, moved to this week, when its
+      // entry registered one (demo-entry.ts); otherwise from the small seed (ADR 0016).
+      const statements = demoResetStatements(Date.now(), demoSeedSql);
+      const reset = await resetDemoData(env.DB, env.FILES, statements);
       console.log(JSON.stringify({ level: 'info', message: 'demo reset', ...reset }));
       return;
     }

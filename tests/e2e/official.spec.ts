@@ -61,3 +61,38 @@ test('an administrator declares covered cleaning, and the worker registers an ar
   await expect(card).toContainText('No declaration recorded.');
   await adminContext.close();
 });
+
+test('an administrator registers a CIAW daily presence through the mock and sees it in words', async ({
+  page,
+}, testInfo) => {
+  // Each project registers a different worker, as the two runs share one database.
+  const name =
+    testInfo.project.name === 'mobile-chromium' ? 'Robin Worker (demo)' : 'Sam Supervisor (demo)';
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/sites/${HARBOUR}`);
+  const card = page.getByRole('region', { name: 'Declaration of works' });
+  await card.getByLabel('Activity').selectOption('construction');
+  await card.getByLabel('Declaration reference').fill('1Y1SYNTHETXC0');
+  await card.getByLabel('Total amount excluding VAT (€)').fill('750000');
+  await card.getByLabel('From', { exact: true }).fill('2024-01-01');
+  await card.getByRole('button', { name: 'Save declaration' }).click();
+  await expect(card).toContainText('Checkin@Work (CIAW)');
+
+  await card.getByRole('link', { name: 'Open official attendance for the day' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Official attendance');
+  await expect(page.getByText('Test provider: nothing is sent to the government.')).toBeVisible();
+  await page.getByRole('button', { name: `Register the daily presence of ${name}` }).click();
+  const day = page.getByRole('region', { name: 'Registrations on this day' });
+  await expect(day.getByRole('listitem').filter({ hasText: name })).toContainText(
+    /Received by the service, reference MOCK-/,
+  );
+  await expect(
+    page.getByRole('button', { name: `Register the daily presence of ${name}` }),
+  ).toHaveCount(0);
+  await expectNoAxeViolations(page);
+
+  // Leave the demo data as the other tests expect it.
+  await page.goto(`/sites/${HARBOUR}`);
+  await card.getByRole('button', { name: 'Remove declaration 1Y1SYNTHETXC0' }).click();
+  await expect(card).toContainText('No declaration recorded.');
+});

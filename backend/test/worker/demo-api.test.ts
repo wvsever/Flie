@@ -158,7 +158,7 @@ describe('nightly demo reset', () => {
     for (const statement of statements) expect(statement).toMatch(/^(INSERT|UPDATE) /);
   });
 
-  it('restores the synthetic seed and deletes every stored object and session', async () => {
+  it('without the demo entry, restores the small seed and deletes every stored object and session', async () => {
     const admin = await demoSignIn(DEMO.admin);
     await env.DB.prepare(
       `UPDATE company_settings SET display_name = 'Changed by a reviewer'`,

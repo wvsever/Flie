@@ -14,8 +14,11 @@
  * It needs no Cloudflare account and touches no cloud resource.
  *
  * Usage:
- *   node scripts/demo-data.ts [--reset] [--language nl|fr] [--port 8790]
- *   node scripts/demo-data.ts --rehearse   (throwaway database, then checks; used by npm run check)
+ *   node scripts/demo-data.ts [--reset] [--language nl|fr] [--crew 25] [--port 8790]
+ *   node scripts/demo-data.ts --rehearse   (throwaway database, then checks)
+ *   node scripts/demo-data.ts --serve      (throwaway database, then keeps serving; for the guide's browser test)
+ *   node scripts/demo-data.ts --snapshot database/seed/demo-company.sql
+ *                                          (the public demo's company: no photos, no live clock-ins)
  */
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
@@ -44,8 +47,11 @@ const { values: options } = parseArgs({
   options: {
     reset: { type: 'boolean', default: false },
     rehearse: { type: 'boolean', default: false },
+    serve: { type: 'boolean', default: false },
+    snapshot: { type: 'string' },
     language: { type: 'string', default: 'nl' },
     port: { type: 'string', default: '8790' },
+    crew: { type: 'string', default: '0' },
   },
 });
 if (options.language !== 'nl' && options.language !== 'fr') {
@@ -53,7 +59,9 @@ if (options.language !== 'nl' && options.language !== 'fr') {
 }
 const language: DemoLanguage = options.language;
 const text: DemoText = TEXT[language];
-const workDir = options.rehearse ? mkdtempSync(join(tmpdir(), 'flie-demo-')) : null;
+const snapshotFile = options.snapshot;
+const throwaway = options.rehearse || options.serve || snapshotFile !== undefined;
+const workDir = throwaway ? mkdtempSync(join(tmpdir(), 'flie-demo-')) : null;
 const persistDir = workDir ?? join(backend, '.wrangler', 'state');
 const port = Number(options.port);
 const base = `http://127.0.0.1:${String(port)}`;
@@ -130,6 +138,8 @@ function isoWeekday(date: string): number {
 }
 
 const mondayOf = (date: string): string => addDays(date, 1 - isoWeekday(date));
+const hhmm = (minutes: number): string =>
+  `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 
 /** Belgian public holidays: fixed dates and the Easter-based ones. */
 function holidays(year: number): Set<string> {
@@ -178,7 +188,9 @@ const formerLastDay = addDays(thisMonday, -7 * 3 - 3); // Friday, four weeks ago
 // ---------------------------------------------------------------------------
 // The company.
 
+/** The core cast, which the demo guide names, and `x1`, `x2`… for the extra crew of --crew. */
 type PersonKey =
+  | `x${number}`
   | 'admin'
   | 'sup1'
   | 'sup2'
@@ -257,6 +269,43 @@ function person(key: PersonKey): Person {
   if (found === undefined) throw new Error(`unknown person ${key}`);
   return found;
 }
+
+// --crew adds employees of the company, spread over the active sites. Their names come from a
+// separate sequence, so the core cast keeps the names the demo guide uses.
+const extraCrew = Number(options.crew);
+if (!Number.isInteger(extraCrew) || extraCrew < 0 || extraCrew > 200) {
+  throw new Error('--crew must be a whole number from 0 to 200');
+}
+const CREW_SITES: readonly SiteKey[] = ['bruges', 'mechelen', 'ghent', 'leuven', 'namur'];
+const extraSites = new Map<PersonKey, SiteKey>();
+{
+  const pick = mulberry32(4242);
+  const taken = new Set(personNames);
+  const other: DemoLanguage = language === 'nl' ? 'fr' : 'nl';
+  const candidates = [...FIRST_NAMES[language], ...FIRST_NAMES[other].slice(0, 6)].flatMap(
+    (first) =>
+      [...SURNAMES[language], ...SURNAMES[other].slice(0, 6)].map((last) => `${first} ${last}`),
+  );
+  for (let i = candidates.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(pick() * (i + 1));
+    [candidates[i], candidates[j]] = [candidates[j] ?? '', candidates[i] ?? ''];
+  }
+  const free = candidates.filter((name) => !taken.has(name));
+  for (let i = 0; i < extraCrew; i += 1) {
+    const key: PersonKey = `x${i + 1}`;
+    people.set(key, {
+      key,
+      name: free[i] ?? `Crew member ${String(i + 1)}`,
+      role: 'employee',
+      employer: 'own',
+      userId: randomUUID(),
+      workerId: randomUUID(),
+      deactivated: false,
+    });
+    extraSites.set(key, CREW_SITES[i % CREW_SITES.length] ?? 'bruges');
+  }
+}
+
 const workerOf = (key: PersonKey): string => {
   const id = person(key).workerId;
   if (id === null) throw new Error(`${key} is not a worker`);
@@ -308,19 +357,26 @@ const supervisorOf: Partial<Record<SiteKey, PersonKey>> = {
 function siteFor(key: PersonKey, date: string): SiteKey | null {
   const day = isoWeekday(date);
   switch (key) {
+    // Supervisors move between the sites they supervise.
     case 'sup1':
+      return (['mechelen', 'bruges', 'ghent', 'mechelen', 'bruges'] as const)[day - 1] ?? null;
+    case 'sup2':
+      return day % 2 === 1 ? 'leuven' : 'namur';
     case 'e3':
     case 'e4':
-    case 'el1':
       return 'mechelen';
-    case 'sup2':
+    // The electrician splits the week between the two apartment sites.
+    case 'el1':
+      return day <= 3 ? 'mechelen' : 'ghent';
     case 'e6':
       return 'leuven';
     case 'e1':
     case 'e2':
+      return 'bruges';
+    // The roofers come from Tuesday to Thursday.
     case 'r1':
     case 'r2':
-      return 'bruges';
+      return day >= 2 && day <= 4 ? 'bruges' : null;
     case 'former':
       return date <= formerLastDay ? 'bruges' : null;
     case 'e5':
@@ -329,22 +385,26 @@ function siteFor(key: PersonKey, date: string): SiteKey | null {
       return day <= 3 ? 'leuven' : 'namur';
     case 'admin':
       return null;
+    default:
+      return extraSites.get(key) ?? null;
   }
 }
 const crewSites: Partial<Record<PersonKey, SiteKey[]>> = {
   sup1: ['mechelen'],
   sup2: ['leuven'],
-  e1: ['bruges'],
+  // Two workers also load material at the yard some mornings; one helps in Gent on Thursdays.
+  e1: ['bruges', 'yard', 'ghent'],
   e2: ['bruges'],
-  e3: ['mechelen'],
+  e3: ['mechelen', 'yard'],
   e4: ['mechelen'],
   e5: ['ghent'],
   e6: ['leuven'],
   e7: ['leuven', 'namur'],
-  el1: ['mechelen'],
+  el1: ['mechelen', 'ghent'],
   r1: ['bruges'],
   r2: ['bruges'],
   former: ['bruges'],
+  ...Object.fromEntries([...extraSites].map(([key, site]) => [key, [site]])),
 };
 
 // ---------------------------------------------------------------------------
@@ -499,26 +559,41 @@ function baseStatements(): string[] {
     );
   }
   for (const [key, sites] of Object.entries(crewSites) as [PersonKey, SiteKey[]][]) {
-    for (const site of sites) {
-      if (supervisorOf[site] === key) continue; // Already assigned as the site's supervisor.
-      assignments.push(
-        row(
-          randomUUID(),
-          workerOf(key),
-          siteIds[site],
-          'crew',
-          setupDate,
-          key === 'former' ? formerLastDay : null,
-          setupAt,
-          setupAt,
-        ),
-      );
-    }
+    sites.forEach((site, index) => {
+      if (supervisorOf[site] === key) return; // Already assigned as the site's supervisor.
+      // The first site is the worker's own, open-ended. Any other site is assigned only for
+      // the days it is used, so Today lists just the sites of that day.
+      const runs: [string, string | null][] =
+        index === 0 ? [[setupDate, key === 'former' ? formerLastDay : null]] : usedRuns(key, site);
+      for (const [from, to] of runs) {
+        assignments.push(
+          row(randomUUID(), workerOf(key), siteIds[site], 'crew', from, to, setupAt, setupAt),
+        );
+      }
+    });
   }
   statements.push(
     `INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES ${assignments.join(',\n')};`,
   );
   return statements;
+}
+
+/** The runs of consecutive days a worker uses a site, in the history and the two planned weeks. */
+function usedRuns(key: PersonKey, site: SiteKey): [string, string][] {
+  const runs: [string, string][] = [];
+  const end = addDays(thisMonday, 14);
+  for (let date = weeks[0] ?? thisMonday; date < end; date = addDays(date, 1)) {
+    const used =
+      date < today
+        ? siteFor(key, date) === site
+        : planDay(key, date).shifts.some((shift) => shift.site === site) ||
+          siteFor(key, date) === site;
+    if (!used || !isWorkday(date)) continue;
+    const last = runs.at(-1);
+    if (last !== undefined && addDays(last[1], 1) === date) last[1] = date;
+    else runs.push([date, date]);
+  }
+  return runs;
 }
 
 // ---------------------------------------------------------------------------
@@ -549,10 +624,11 @@ function historyStatements(): string[] {
       const site = siteFor(p.key, date);
       if (site === null) continue;
       if (random() < 0.04) continue; // Sick or on leave.
-      const start = 7 * 60 + between(-8, 12);
+      const hours = SITE_HOURS[site];
+      const start = hours.start + between(-8, 12);
       const pause = 12 * 60 + between(0, 5);
       const resume = pause + 30 + between(0, 3);
-      const stop = (friday ? 14 * 60 : 15 * 60 + 30) + between(-5, 20);
+      const stop = (friday ? hours.friday : hours.end) + between(-5, 20);
       // Two weeks ago on Friday, one worker forgot to clock their lunch break.
       const noBreak = p.key === 'e1' && friday && mondayOf(date) === twoWeeksAgo;
       const day: HistoryEvent[] = [
@@ -679,6 +755,12 @@ async function api<T>(as: PersonKey, method: string, path: string, body?: unknow
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
+  if (response.status === 429) {
+    // The rate limit (ADR 0015) counts changes per member per minute; wait as asked, then retry.
+    const wait = Number(response.headers.get('retry-after') ?? '5');
+    await new Promise((resolve) => setTimeout(resolve, (wait + 1) * 1000));
+    return api<T>(as, method, path, body);
+  }
   const payload = await response.text();
   if (!response.ok) {
     throw new Error(`${as} ${method} ${path} answered ${String(response.status)}: ${payload}`);
@@ -708,7 +790,7 @@ async function startServer(): Promise<ChildProcess> {
   for (let attempt = 0; attempt < 120; attempt += 1) {
     if (dev.exitCode !== null) throw new Error(`wrangler dev exited:\n${log}`);
     try {
-      const health = await fetch(`${base}/api/v1/health`);
+      const health = await fetch(`${base}/api/v1/health`, { signal: AbortSignal.timeout(5000) });
       if (health.status === 200) return dev;
     } catch {
       // Not listening yet.
@@ -782,7 +864,7 @@ async function timesheets(): Promise<number> {
     }
   }
   // Two weeks ago, one Friday lunch break was never clocked. The office reopens the
-  // approved week, the supervisor adds the break with a reason, and approves it again.
+  // approved week and the supervisor adds the break with a reason.
   if (forgottenBreakDay !== null) {
     const day = forgottenBreakDay;
     await api('admin', 'POST', '/timesheets/reopen', {
@@ -813,7 +895,8 @@ async function timesheets(): Promise<number> {
         occurredAt: lateStop.actual,
         reason: text.lateStop,
       });
-    await approve('e1', twoWeeksAgo);
+    // He hands the corrected week in again; a reviewer sees the history and approves it.
+    await submit('e1', twoWeeksAgo);
   }
   return approved;
 }
@@ -941,7 +1024,8 @@ async function workOrders(): Promise<number> {
     await act('admin', 'assign', { workerId: workerOf(step.assignee) });
     if (step.until === 'assigned') continue;
     await act(step.assignee, 'start');
-    for (const scene of PHOTOS[step.key] ?? []) {
+    // A public demo has no photo storage, so its snapshot has no photos.
+    for (const scene of snapshotFile === undefined ? (PHOTOS[step.key] ?? []) : []) {
       await uploadPhoto(step.assignee, order.id, sitePhoto(scene, photoSeed++));
       photos += 1;
     }
@@ -962,44 +1046,117 @@ async function workOrders(): Promise<number> {
   return steps.length;
 }
 
+/** Working hours per site, in minutes after midnight: a city office starts later, Fridays end early. */
+const SITE_HOURS: Record<SiteKey, { start: number; end: number; friday: number }> = {
+  bruges: { start: 450, end: 960, friday: 870 },
+  mechelen: { start: 420, end: 930, friday: 840 },
+  ghent: { start: 420, end: 930, friday: 840 },
+  leuven: { start: 450, end: 960, friday: 870 },
+  namur: { start: 480, end: 990, friday: 900 },
+  mons: { start: 420, end: 930, friday: 840 },
+  yard: { start: 390, end: 510, friday: 510 },
+};
+
+interface PlannedShift {
+  readonly site: SiteKey;
+  readonly start: number;
+  readonly end: number;
+}
+interface PlannedDay {
+  readonly shifts: readonly PlannedShift[];
+  readonly absence?: { readonly start: number; readonly end: number; readonly reason: string };
+}
+
+/** One worker's plan for one day: their site's hours, with next week's exceptions. */
+function planDay(key: PersonKey, date: string): PlannedDay {
+  const site = siteFor(key, date);
+  if (site === null) return { shifts: [] };
+  const day = isoWeekday(date);
+  const hours = SITE_HOURS[site];
+  const end = day === 5 ? hours.friday : hours.end;
+  const normal: PlannedDay = { shifts: [{ site, start: hours.start, end }] };
+  if (key === 'sup1' && day === 2) {
+    // Brugge in the morning, Gent in the afternoon.
+    return {
+      shifts: [
+        { site: 'bruges', start: 450, end: 720 },
+        { site: 'ghent', start: 780, end: 930 },
+      ],
+    };
+  }
+  if (key === 'e1' && day === 4) {
+    // Helping with the facade insulation in Gent.
+    return { shifts: [{ site: 'ghent', start: 420, end: 930 }] };
+  }
+  if (date < addDays(thisMonday, 7)) return normal;
+  // Next week's exceptions.
+  if (key === 'r2') return { shifts: [] }; // Booked by another customer.
+  if (site === 'mechelen' && day === 4 && key !== 'sup1') {
+    return { shifts: [{ site, start: 360, end: 870 }] }; // A concrete pour: an early start.
+  }
+  if ((key === 'e1' && day === 1) || (key === 'e3' && day === 3)) {
+    // Loading material at the yard before driving to the site.
+    return {
+      shifts: [
+        { site: 'yard', start: 390, end: 510 },
+        { site, start: 540, end },
+      ],
+    };
+  }
+  if (key === 'e4' && day === 2) {
+    return {
+      shifts: [{ site, start: 690, end }],
+      absence: { start: hours.start, end: 660, reason: text.absence },
+    };
+  }
+  if (key === 'e2' && day === 5) {
+    return { shifts: [], absence: { start: hours.start, end, reason: text.leave } };
+  }
+  if (key === 'e6' && day === 3) {
+    return {
+      shifts: [{ site, start: hours.start, end: 720 }],
+      absence: { start: 780, end, reason: text.training },
+    };
+  }
+  return normal;
+}
+
 async function plan(): Promise<number> {
   const days: string[] = [];
   for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
     if (isWorkday(date)) days.push(date);
   }
-  const absenceDay = days.find((d) => d >= addDays(thisMonday, 7) && isoWeekday(d) === 2) ?? null;
   const helpDay = days.find((d) => d >= addDays(thisMonday, 7) && isoWeekday(d) === 4) ?? null;
   let helpShift: string | null = null;
   let shifts = 0;
   for (const date of days) {
     for (const [key] of Object.entries(crewSites) as [PersonKey, SiteKey[]][]) {
-      const site = siteFor(key, date);
-      if (site === null || person(key).deactivated) continue;
-      const friday = isoWeekday(date) === 5;
-      let startsAt = '07:00';
-      if (key === 'e4' && date === absenceDay) {
+      if (person(key).deactivated) continue;
+      const planned = planDay(key, date);
+      if (planned.absence !== undefined) {
         await api('admin', 'POST', '/plan/absences', {
           id: randomUUID(),
           workerId: workerOf(key),
           date,
-          startsAt: '07:00',
-          endsAt: '12:00',
-          reason: text.absence,
+          startsAt: hhmm(planned.absence.start),
+          endsAt: hhmm(planned.absence.end),
+          reason: planned.absence.reason,
         });
-        startsAt = '12:30';
       }
-      const id = randomUUID();
-      await api('admin', 'POST', '/plan/shifts', {
-        id,
-        workerId: workerOf(key),
-        worksiteId: siteIds[site],
-        date,
-        startsAt,
-        endsAt: friday ? '14:00' : '15:30',
-        note: site === 'mechelen' && date === days[1] ? text.concreteNote : '',
-      });
-      if (key === 'e5' && date === helpDay) helpShift = id;
-      shifts += 1;
+      for (const shift of planned.shifts) {
+        const id = randomUUID();
+        await api('admin', 'POST', '/plan/shifts', {
+          id,
+          workerId: workerOf(key),
+          worksiteId: siteIds[shift.site],
+          date,
+          startsAt: hhmm(shift.start),
+          endsAt: hhmm(shift.end),
+          note: shift.start === 360 ? text.concreteNote : '',
+        });
+        if (key === 'e5' && date === helpDay) helpShift = id;
+        shifts += 1;
+      }
     }
   }
   await api('admin', 'POST', '/plan/publish', { mutationId: randomUUID(), basedOn: null });
@@ -1023,14 +1180,13 @@ async function plan(): Promise<number> {
 /** Today, live: crews clock in at their sites, if it is a working day and during working hours. */
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
-  const startAt = Math.min(7 * 60, nowMinutes - 20);
   let clockedIn = 0;
   for (const [key] of Object.entries(crewSites) as [PersonKey, SiteKey[]][]) {
     const site = siteFor(key, today);
     const p = person(key);
     if (site === null || p.deactivated) continue;
     if (key === 'e5') continue; // Not started yet.
-    const start = startAt + between(-5, 10);
+    const start = Math.min(SITE_HOURS[site].start, nowMinutes - 20) + between(-5, 10);
     const at = (minutes: number): string => instant(today, Math.min(minutes, nowMinutes - 1));
     if (p.userId === null) {
       await api(supervisorOf[site] ?? 'admin', 'POST', '/timesheets/corrections', {
@@ -1068,6 +1224,156 @@ async function today_(): Promise<number> {
 
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// 5. The public demo's snapshot (ADR 0016): every table, with expressions that move dates.
+
+/** Tables a snapshot never carries: migration history, SQLite internals, sign-ins and refusals. */
+const NOT_IN_SNAPSHOT = new Set([
+  'd1_migrations',
+  'sqlite_sequence',
+  'sessions',
+  'auth_flows',
+  // Operational records of refused requests: the build's own throttling is not demo data.
+  'rate_limit_refusals',
+]);
+const DATE_COLUMNS = new Set([
+  'starts_on',
+  'ends_on',
+  'week_start',
+  'planned_on',
+  'shift_date',
+  'absence_date',
+  'from_date',
+]);
+/** Columns that hold dates inside other values, and how to move them. */
+const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
+  'schedule_revisions.shifts': 'plan',
+  'audit_events.metadata': 'audit',
+  // A week's audit events name it as `<workerId>/<week start>`; retention matches on it.
+  'audit_events.resource_id': 'week-suffix',
+};
+/** `_at` columns that hold a local clock time (HH:MM), which never moves. */
+const CLOCK_TIMES = new Set([
+  'shifts.starts_at',
+  'shifts.ends_at',
+  'absences.starts_at',
+  'absences.ends_at',
+]);
+const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+const STATEMENT_BYTES = 90_000; // D1 allows 100 KB per statement.
+const DATE_LIKE = /\d{4}-\d{2}-\d{2}/;
+
+type Cell = string | number | null;
+
+function writeSnapshot(file: string): string {
+  const tableNames = (
+    JSON.parse(
+      wrangler([
+        'd1',
+        'execute',
+        'DB',
+        '--json',
+        '--command',
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE '\\_cf\\_%' ESCAPE '\\' ORDER BY name",
+      ]),
+    ) as { results: { name: string }[] }[]
+  )
+    .flatMap((part) => part.results.map((r) => r.name))
+    .filter((name) => !NOT_IN_SNAPSHOT.has(name));
+  const sql = tableNames
+    .map(
+      (t) =>
+        `SELECT json_group_array(name) AS columns FROM (SELECT name FROM pragma_table_info('${t}') ORDER BY cid); SELECT * FROM "${t}" ORDER BY 1;`,
+    )
+    .join(' ');
+  const parts = JSON.parse(wrangler(['d1', 'execute', 'DB', '--json', '--command', sql])) as {
+    results: Record<string, Cell>[];
+  }[];
+
+  const dates = new Set<string>();
+  const statements: string[] = [];
+  let rows = 0;
+  tableNames.forEach((table, index) => {
+    const columns = JSON.parse(
+      String(parts[index * 2]?.results[0]?.['columns'] ?? '[]'),
+    ) as string[];
+    const records = parts[index * 2 + 1]?.results ?? [];
+    if (table === 'work_order_photos' && records.length > 0) {
+      throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
+    }
+    const timestamp = (expr: string): string =>
+      `strftime('%Y-%m-%dT%H:%M:%fZ', ${expr}, (SELECT m FROM demo_shift WHERE d = substr(${expr}, 1, 10)))`;
+    const expressions = columns.map((column, i) => {
+      const c = `column${String(i + 1)}`;
+      const json = JSON_DATES[`${table}.${column}`];
+      if (json === 'plan') {
+        return `(SELECT json_group_array(json_set(j.value, '$.date', date(json_extract(j.value, '$.date'), '{{DAYS}} days'))) FROM json_each(${c}) AS j)`;
+      }
+      if (json === 'audit') {
+        const at = `json_extract(${c}, '$.occurredAt')`;
+        return `CASE WHEN ${at} IS NULL THEN ${c} ELSE json_set(${c}, '$.occurredAt', ${timestamp(at)}) END`;
+      }
+      if (json === 'week-suffix') {
+        const slash = `instr(${c}, '/')`;
+        return `CASE WHEN ${slash} = 0 THEN ${c} ELSE substr(${c}, 1, ${slash}) || date(substr(${c}, ${slash} + 1), '{{DAYS}} days') END`;
+      }
+      if (DATE_COLUMNS.has(column)) return `date(${c}, '{{DAYS}} days')`;
+      if (column.endsWith('_at') && !CLOCK_TIMES.has(`${table}.${column}`)) return timestamp(c);
+      return c;
+    });
+    // Every date must be moved: refuse values that look like dates in a column we do not move.
+    for (const record of records) {
+      columns.forEach((column) => {
+        const value = record[column] ?? null;
+        if (typeof value !== 'string') return;
+        const json = JSON_DATES[`${table}.${column}`];
+        if (CLOCK_TIMES.has(`${table}.${column}`)) return;
+        if (column.endsWith('_at')) {
+          if (!ISO_TIMESTAMP.test(value)) {
+            throw new Error(`${table}.${column} holds "${value}", not a timestamp: classify it.`);
+          }
+          dates.add(value.slice(0, 10));
+        } else if (json === 'audit') {
+          const at = (JSON.parse(value) as { occurredAt?: string }).occurredAt;
+          if (at !== undefined) dates.add(at.slice(0, 10));
+        } else if (json === 'week-suffix') {
+          if (DATE_LIKE.test(value) && !/^[^/]+\/\d{4}-\d{2}-\d{2}$/.test(value)) {
+            throw new Error(`Unexpected date in ${table}.${column}: ${value}`);
+          }
+        } else if (json === undefined && !DATE_COLUMNS.has(column) && DATE_LIKE.test(value)) {
+          // Free text may mention a date only in invented notes; none of ours do.
+          throw new Error(`Unclassified date in ${table}.${column}: classify it in writeSnapshot.`);
+        }
+      });
+    }
+    const head = `INSERT INTO "${table}" (${columns.map((c) => `"${c}"`).join(', ')}) SELECT ${expressions.join(', ')} FROM (VALUES `;
+    let chunk: string[] = [];
+    let size = head.length;
+    const flush = (): void => {
+      if (chunk.length > 0) statements.push(`${head}${chunk.join(',\n')})`);
+      chunk = [];
+      size = head.length;
+    };
+    for (const record of records) {
+      const values = row(...columns.map((column) => record[column] ?? null));
+      if (size + values.length + 2 > STATEMENT_BYTES) flush();
+      chunk.push(values);
+      size += values.length + 2;
+      rows += 1;
+    }
+    flush();
+  });
+  const header = [
+    `-- flie-demo-snapshot reference=${today} timezone=${TZ}`,
+    `tables=${tableNames.join(',')}`,
+    `dates=${[...dates].sort().join(',')}`,
+  ].join(' ');
+  const comment =
+    '-- Generated by node scripts/demo-data.ts --snapshot. Synthetic data only; do not edit by hand.';
+  writeFileSync(join(root, file), `${header}\n${comment}\n${statements.join('\n--;;\n')}\n`);
+  return `${String(rows)} rows in ${String(tableNames.length)} tables, ${String(statements.length)} statements`;
+}
+
 interface Dashboard {
   readonly workingNow: unknown[];
   readonly pendingSites: unknown[];
@@ -1081,7 +1387,7 @@ async function main(): Promise<void> {
   if (!existsSync(join(root, 'frontend', 'dist', 'frontend', 'browser', 'index.html'))) {
     throw new Error('Frontend build missing: run "npm run build -w frontend" first.');
   }
-  if (!options.rehearse) {
+  if (!throwaway) {
     if (options.reset) {
       rmSync(persistDir, { recursive: true, force: true });
     } else if (existingUsers() > 0) {
@@ -1098,7 +1404,8 @@ async function main(): Promise<void> {
     const orders = await workOrders();
     const shifts = await plan();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
-    const working = await today_();
+    // A snapshot is replayed on later days, so it records nothing of today.
+    const working = snapshotFile === undefined ? await today_() : 0;
     const dashboard = await api<Dashboard>('admin', 'GET', '/dashboard');
 
     const checks: [string, boolean][] = [
@@ -1120,10 +1427,14 @@ async function main(): Promise<void> {
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;
 
-    if (!options.rehearse) {
+    if (snapshotFile !== undefined) {
+      const written = writeSnapshot(snapshotFile);
+      console.log(`  Snapshot written to ${snapshotFile}: ${written}.`);
+    }
+    if (!throwaway) {
       console.log('\nSign in on the demo sign-in page as:');
       for (const p of people.values()) {
-        if (p.userId === null) continue;
+        if (p.userId === null || extraSites.has(p.key)) continue;
         const role = p.deactivated ? 'former employee' : (p.role ?? '');
         const supervised = (Object.entries(supervisorOf) as [SiteKey, PersonKey][])
           .filter(([, key]) => key === p.key)
@@ -1132,10 +1443,19 @@ async function main(): Promise<void> {
         const sites = p.role === 'supervisor' ? supervised : crew;
         console.log(`  ${p.name.padEnd(20)} ${role.padEnd(16)} ${sites.join(', ')}`);
       }
+      if (extraCrew > 0)
+        console.log(`  … and ${String(extraCrew)} more employees across the sites`);
       console.log('\nWhat to try with each role: docs/demo-guide.md');
       console.log('Start the app with "npm run dev -w backend" and open http://localhost:8787.');
     }
     process.exitCode = 0;
+    if (options.serve) {
+      console.log(`Serving the demo company on ${base} until stopped.`);
+      await new Promise<void>((resolve) => {
+        process.once('SIGTERM', resolve);
+        process.once('SIGINT', resolve);
+      });
+    }
   } finally {
     dev.kill('SIGTERM');
     if (workDir !== null) rmSync(workDir, { recursive: true, force: true });

@@ -62,7 +62,8 @@ jobs:
         run: node scripts/verify-health.ts "${{ vars.PUBLIC_URL }}"
 
   # A public demo with synthetic data, no identity provider and no R2 bucket (ADR 0016).
-  # Every run reloads the demo company, so a redeploy also restores it.
+  # Every run reloads the demo company, so a redeploy also restores it; the Worker's nightly
+  # reset loads the snapshot (database/seed/demo-company.sql) until the morning refresh.
   demo:
     if: inputs.target == 'demo' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04

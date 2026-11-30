@@ -129,8 +129,15 @@ describe('retention of plans, work orders and audit events', () => {
         workOrderYears: null,
         auditYears: null,
         endedRecordYears: null,
+        officialSubmissionYears: null,
       }),
-    ).toEqual({ plans: null, workOrders: null, audit: null, ended: null });
+    ).toEqual({
+      plans: null,
+      workOrders: null,
+      audit: null,
+      ended: null,
+      officialSubmissions: null,
+    });
   });
 
   it('puts the boundary on the same calendar day, whole years back, never later than a year ago', () => {
@@ -140,12 +147,14 @@ describe('retention of plans, work orders and audit events', () => {
         workOrderYears: 5,
         auditYears: 30,
         endedRecordYears: 7,
+        officialSubmissionYears: 2,
       }),
     ).toEqual({
       plans: '2025-11-30',
       workOrders: '2021-11-30',
       audit: '1996-11-30',
       ended: '2019-11-30',
+      officialSubmissions: '2024-11-30',
     });
     expect(recordCutoff('2028-02-29', 1)).toBe('2027-02-28');
     expect(recordCutoff('2028-02-29', 4)).toBe('2024-02-29');

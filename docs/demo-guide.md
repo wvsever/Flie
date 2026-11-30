@@ -2,9 +2,11 @@
 
 A guided tour for construction companies evaluating Flie. It takes about 30 minutes and uses only the synthetic demo company; never enter real names, hours or photos.
 
-## Start the demo
+## Open the demo
 
-Someone with Node.js 22 installs Flie once ([prerequisites](deployment.md#local-development)), then runs:
+**On a hosted demo.** If someone gives you the address of a Flie demo, open it on your computer or phone and choose a person under **Try Flie**. A banner on every screen reminds you that the data is invented and shared with everyone who opens the demo, and that it is reset every night. Photos and invitations are turned off there, so the photo steps below only work on your own computer. The company is rebuilt every night with dates moved to the current week, so it is freshest early in the week.
+
+**On your own computer.** Someone with Node.js 22 installs Flie once ([prerequisites](deployment.md#local-development)), then runs:
 
 ```sh
 npm ci
@@ -12,55 +14,58 @@ npm run demo                          # Dutch; replaces any local demo data
 npm run build -w frontend && npm run demo:data -- --reset --language fr && npm run dev -w backend   # French
 ```
 
-Open http://localhost:8787. The sign-in page lists every demo member; the command prints each one's role and sites. The demo sign-in works only on the computer that runs it, so show it to others by screen sharing. To see the phone layout in a desktop browser, use the browser's device toolbar (F12, then the phone icon).
+Open http://localhost:8787 and choose a person on the sign-in page; the command prints each one's role and sites. This sign-in works only on that computer, so show it to others by screen sharing. Dates are relative to the day you run the command; on a weekday between 06:30 and 21:00, crews are clocked in. Run it again to start over.
 
-Dates are relative to the day you run the command. Run it on a weekday between 06:30 and 21:00 to see crews clocked in. Run it again to start over.
+The people below are those of the Dutch demo company; the French one has other names, and the command prints them. To see the phone layout in a desktop browser, use the browser's device toolbar (F12, then the phone icon).
 
 Labels below are given as English / Nederlands / Français. Change the language in the menu under your initials.
 
 ## As a worker
 
-Sign in as the **employee at Rijwoning Brugge** who has a work order in progress (the first employee listed).
+Sign in as **Dries Aerts**, who works at Rijwoning Brugge and has a work order in progress.
 
-1. **Today / Vandaag / Aujourd'hui** shows the site and its address, the time running since this morning, the published plan for two weeks and today's work order.
+1. **Today / Vandaag / Aujourd'hui** shows the site and its address, today's work order and the published plan for two weeks: mostly Brugge, Thursdays helping in Gent, and next Monday an early morning loading material at the yard in Kortrijk (**Show all / Alle … tonen / Afficher les …** for the second week). On a local demo during working hours, the time has been running since this morning.
 2. Tap **Take a break / Pauze nemen / Prendre une pause**, then resume, then **Stop work / Stop werk / Terminer le travail**. Each tap is one large button.
 3. Turn the connection off (device toolbar: _Offline_), tap **Start work** again, and turn it back on. The tap waits on the device and is sent once.
 4. Open the work order, **Add photo / Foto toevoegen / Ajouter une photo**, then **Mark complete / Klaar melden / Marquer comme terminé** with a note.
 5. When stopped, **Hand in this week** sends the week for review.
 
-Then sign in as the **employee at Appartementen Mechelen** who started without choosing a site (the third employee listed). Today shows **Site not chosen yet**; choose the site afterwards.
+On a local demo during working hours, sign in as **Wim Hermans** at Appartementen Mechelen, who started without choosing a site. Today shows **Site not chosen yet**; choose the site afterwards.
 
 ## As a site supervisor
 
-Sign in as the **supervisor of Brugge, Mechelen and Gent**.
+Sign in as **Tom Wouters**, who supervises Rijwoning Brugge, Appartementen Mechelen and Appartementen Gent.
 
-1. **Today** shows the overview: who is working now and where, the start without a site, weeks to approve and work orders to accept.
+1. **Today** shows the overview: weeks to approve and work orders to accept, and on a local demo during working hours, who is working now and the start without a site.
 2. **Hours / Uren / Heures**, previous week: compare the handed-in weeks and **Approve week / Week goedkeuren / Approuver la semaine**. One worker in Gent has not handed in yet. The two roofers have no phone: their hours were entered from a paper week sheet, each with a reason.
-3. Two weeks back, the first Brugge employee's week shows an **approval history**: approved, reopened because a lunch break was missing and the Friday stop was tapped hours late, corrected with a reason and approved again. The late stop was moved with **Change time** in one correction; it stays listed as no longer counting, under the stop that replaced it. Recorded entries are never edited.
-4. **Correct / Corrigeren / Corriger** a week: add today's stop for a roofer, with a reason.
-5. **Sites / Werven / Chantiers**, Rijwoning Brugge: the gutter work order is complete with a photo. **Accept / Aanvaarden / Accepter** it, or **Send back / Terugsturen / Renvoyer** it with a reason. At Mechelen, one order was already sent back.
+3. Two weeks back, Dries Aerts's approved week was reopened because a lunch break was missing and the Friday stop was tapped hours late, corrected with reasons, and handed in again. The late stop was moved with **Change time** in one correction; it stays listed as no longer counting, under the stop that replaced it. Open **Correct / Corrigeren / Corriger** to see the week's **approval history**, then approve it again. Recorded entries are never edited.
+4. **Correct / Corrigeren / Corriger** a week: add a missing entry for one of the roofers, with a reason.
+5. **Sites / Werven / Chantiers**, Rijwoning Brugge: the gutter work order is complete (with a photo on a local demo). **Accept / Aanvaarden / Accepter** it, or **Send back / Terugsturen / Renvoyer** it with a reason. At Mechelen, one order was already sent back.
 
-A supervisor sees only the sites they supervise. Sign in as the **supervisor of Leuven and Namen** to compare.
+A supervisor sees only the sites they supervise. Sign in as **Jan Renard**, who supervises Basisschool Leuven and Kantoren Namen, to compare.
 
 ## As the administrator
 
-1. **Plan / Planning**: next week has an absence on Tuesday and a later start on Thursday (revision 2). Move a shift and **Publish / Publiceren / Publier**; the worker sees what changed on Today.
+Sign in as **Kevin Vermeulen**.
+
+1. **Plan / Planning**: each site keeps its own hours, supervisors move between their sites and the roofers come from Tuesday to Thursday. Next week has a doctor's appointment, a day of leave, a safety training afternoon, an early start for a concrete pour in Mechelen, and a later start on Thursday in Gent (revision 2). Move a shift and **Publish / Publiceren / Publier**; the worker sees what changed on Today.
 2. **Sites**: create a work order or assign the draft scaffolding order at Mechelen.
 3. **Hours**, a week two or more weeks back: **Download CSV / CSV downloaden / Télécharger le CSV** and open it in a spreadsheet. Only approved weeks are exported.
-4. **People / Mensen / Personnes**: one invitation is pending and one former employee is deactivated. **Invite someone / Iemand uitnodigen / Inviter quelqu’un** creates a one-time link.
+4. **People / Mensen / Personnes**: one invitation is pending and one former employee is deactivated. **Invite someone / Iemand uitnodigen / Inviter quelqu’un** creates a one-time link (turned off on a hosted demo).
 5. **Workers / Medewerkers / Ouvriers**: the subcontractors' workers, and **Export data** for everything held about one person.
 6. **Settings / Instellingen / Paramètres**, in the menu under your initials: company name and language, photo retention and storage budget, and how long records are kept.
 
 ## Known limits of the demo
 
 - Sign-in is the demo list. A real installation signs in through the company's own identity provider.
-- Photos are drawn by the generator, not taken on a site.
+- Photos are drawn by the generator, not taken on a site, and only the local demo has them.
+- A hosted demo is shared: other visitors may change the same records until the nightly reset.
 - A reviewer cannot yet change the time or site of an entry from an earlier day ([T4](implementation-plan.md#ticket-t4)).
 - No official attendance registration is sent. Flie records internal working time only.
 
 ## Feedback
 
-Note your answers and send them to whoever showed you Flie. Screenshots of the demo contain only synthetic data.
+Send your answers in the public [demo feedback form](https://github.com/wvsever/Flie/issues/new?template=demo-feedback.yml), or to whoever showed you Flie. Never include real names, hours, customer data or photos; screenshots of the demo contain only synthetic data.
 
 - Could your workers start, pause and stop in a few seconds with gloves on, without help?
 - Does the weekly hand-in and approval match how you check hours today? Who approves at your company?
