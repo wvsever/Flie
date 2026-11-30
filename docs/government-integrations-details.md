@@ -1,0 +1,45 @@
+# Government and external integrations details
+
+[Back to index](government-integrations.md)
+
+## INT-6b83ce63-751f-442b-82f9-627a73c3e5a5
+
+**Catena and legacy work declarations**
+
+**Priority P0; planned.** [RSZ Catena transition](https://www.socialsecurity.be/site_nl/employer/infos/catena.htm) and [REST contract](https://www.socialsecurity.be/site_nl/employer/applics/ddt/introduction/webservice.htm). Published REST v1; check simulation onboarding, contract version, authorisation, employer/mandate, rate limits, IDs, chain amendments, retention and migration. Start with official link and recorded evidence; implement server-held credentials and simulation only when authorised. Test uncertain submission reconciliation, concurrent edits and transition. No guessed payload or silent conversion. Delivery BC2.
+
+## INT-e5219857-d0bf-443b-bdf0-2e45158c27b1
+
+**CIAW and CIaO**
+
+**Priority P0; existing BE1–BE3.** [Owning technical specification](belgium.md) and [source manifest](belgium-sources.md). No adapters qualified yet. Keep legacy and new regimes separate; use official channels, worker's own action and authority receipt. Verify updated Catena site identifiers with RSZ. No offline CIaO submission.
+
+## INT-c1bd7c53-fea6-46f4-8c5e-9f4d68f4e14a
+
+**BillRetainment**
+
+**Priority P0; planned.** [RSZ withholding guidance](https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm) and [BillRetainment REST](https://www.socialsecurity.be/site_nl/employer/applics/30bis/introduction/webservice.htm). REST available; verify endpoints, credentials, response semantics, freshness and payment preparation independently. Begin read-only checks, then reviewer-approved payment instructions; no bank transfers. Test invalid credentials, timeouts, partial withholding and combined limits. Delivery BC3.
+
+## INT-ec582f58-5223-4656-b33d-9484a743a6b5
+
+**Limosa, KBO, Dimona and RSVZ**
+
+**Priority P1; discovery.** Start with official portals and user-provided reference/evidence: [Limosa](https://www.workinginbelgium.be/en/limosa.html), [KBO](https://kbopub.economie.fgov.be/), [RSZ](https://www.socialsecurity.be/), [RSVZ](https://www.rsvz-inasti.fgov.be/nl). Confirm machine access, terms, mandate, fields, purpose and fees separately. No scraping authenticated portals or assuming public API. Delivery BC4.
+
+## INT-7f9cc9f0-50b7-49f2-93f1-8b2d758e520f
+
+**RVA and social secretariats**
+
+**Priority P1; discovery.** Official links for eC3.2 and employer actions; payroll export adapters with approved samples (e.g. SD Worx, Liantis, Acerta, Securex, Partena). Verify whether integration is available, costs and authorisation. Never submit a worker control card on behalf of the worker. Delivery BC5/BC6.
+
+## INT-b222c7a5-2336-4d2c-b135-f040d9393b99
+
+**Peppol, accounting, public procurement**
+
+**Priority P1 for Peppol, P2/P3 for B2G/tenders.** Reuse B3/B4 and [commercial specification](commercial-and-hosting-options.md). Company-selected access point and sandbox, incoming/outgoing invoices, credit notes, reconciliation; no Flie-operated access point. Research Mercurius and e-Procurement via official portals. No guaranteed free provider.
+
+## INT-1f7838f5-2307-4169-a5cb-78877e0e43d6
+
+**Regional utilities, permits and training**
+
+**Priority P2; discovery.** KLIP, GIPOD, other regions, Constructiv and training verification. Official links first; confirm provider access/fees/permission and regional applicability before adapter. Delivery BC8/BC9.

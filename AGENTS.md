@@ -44,3 +44,7 @@ For decisions, open questions, refusals, risks, security and release evidence, m
 Generate each new governance register ID independently as the existing category prefix, a hyphen and a full lowercase UUID v4 (use `crypto.randomUUID()` in TypeScript). Generate it once and reuse it in the index and detail heading. GitHub heading fragments use the lowercase ID. Before merging, verify uniqueness, one matching heading per index row and valid links. When concurrent changes touch the same file, retain both entries during the merge.
 
 Maintain the [feature index](docs/features.md) and its companion details when product scope changes. Use a stable FEAT-prefixed UUID v4 per capability. Link the delivery tickets and include an observable acceptance scenario.
+
+## Belgian expansion research
+
+For proposed BC1–BC10 work, read [construction expansion](docs/belgian-construction-plan.md), [regulatory register](docs/regulations.md) and [integration register](docs/government-integrations.md). The existing next task and accepted decisions remain in force. Maintain the new index/details registers with UUID v4 IDs and source/effective-date evidence. Do not treat research candidates as binding law or owner-approved architecture. Keep frontend-first previews, server-side integrity checks, separate internal and official time, and no live filings or payments without explicit authorisation.

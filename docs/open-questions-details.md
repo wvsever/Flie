@@ -185,3 +185,27 @@ Still needs portal access or a person:
 **Evidence that closes it** — Agree each value from the field usability pilot and the privacy review. Decide which values an installation may configure. Record the result in the decision register, and move configurable values into company settings with tests.
 
 **Answer** — Closed 29 November 2026 by [D-480db0dd-8f0e-442e-baf6-0cf47d09e391](decisions-details.md#d-480db0dd-8f0e-442e-baf6-0cf47d09e391). The project owner accepted every value in the table as the pilot default. None is configurable per installation yet. REL1 reviews the values against the field pilot and the privacy review and reopens a value only on evidence.
+
+## Q-4fa17022-846c-4112-9c54-d8dc17ac81d1
+
+**Catena legal transition and migration**
+
+**Status** — Open. **Owner** — Belgian integration lead. **Resolution** — Identify binding instrument, precise transition date, legacy/new thresholds, identifiers, subcontracting semantics, simulation access, credentials/costs, and mapping to CIaO. Attach source versions and simulation evidence. No production activation before resolution.
+
+## Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2
+
+**Withholding and payroll rule qualification**
+
+**Status** — Open. **Owner** — Compliance/payroll lead with accountant/social secretariat. **Resolution** — Validate combined caps/order, attestations, partial payments, joint liability, CBA effective dates and mobility rates, non-PC124 scope, tax/rounding and approved export examples.
+
+## Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d
+
+**Regional scope, permits and inspection evidence**
+
+**Status** — Open. **Owner** — Product/compliance lead. **Resolution** — Validate each regional obligation, safety and inspection role, access, evidence, lawful retention, and applicable exclusions with specialists. Do not collect medical or identity documents without established need.
+
+## Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879
+
+**Pilot demand and integration economics**
+
+**Status** — Open. **Owner** — Product lead. **Resolution** — Obtain anonymised field feedback and measure effort; compare third-party fees, onboarding, authentication and support. Confirm owner priorities before expansion.
