@@ -63,6 +63,7 @@ describe('TimeCard', () => {
     myDay: MyDay,
     time: MyTime | 'no-worker' = OFF,
     scannedSiteId: string | null = null,
+    whileWaiting?: (card: HTMLElement) => void,
   ): Promise<void> {
     device = new MemoryDeviceStore(true);
     TestBed.configureTestingModule({
@@ -81,6 +82,7 @@ describe('TimeCard', () => {
     fixture.detectChanges();
     await settle(fixture);
     const request = http.expectOne('/api/v1/me/time');
+    whileWaiting?.(fixture.nativeElement as HTMLElement);
     if (time === 'no-worker')
       request.flush({ status: 409, reason: 'no-worker' }, { status: 409, statusText: 'Conflict' });
     else request.flush(time);
@@ -338,6 +340,22 @@ describe('TimeCard', () => {
   it('explains instead of offering Start work when the member has no worker record', async () => {
     await render({ date: '2026-11-30', worker: null, assignments: [] }, 'no-worker');
     expect(root.textContent).toContain('not linked to a worker record');
+    expect(() => button('Start work')).toThrow();
+  });
+
+  it('shows no Start work while the day is still loading', async () => {
+    let waiting = '';
+    await render(
+      { date: '2026-11-30', worker: null, assignments: [] },
+      'no-worker',
+      null,
+      (card) => {
+        waiting = card.textContent;
+        expect(card.querySelector('.btn-primary')).toBeNull();
+      },
+    );
+    expect(waiting).toContain('Loading');
+    expect(waiting).not.toContain('You are not working');
     expect(() => button('Start work')).toThrow();
   });
 

@@ -12,6 +12,8 @@ export const fr: CoreMessages = {
   'nav.settings': 'Paramètres',
   'nav.more': 'Plus',
   'nav.official': 'Présence officielle',
+  'nav.payroll': 'Export de paie',
+  'nav.vehicles': 'Véhicules',
   'nav.main': 'Menu principal',
   'nav.account': 'Menu du compte',
   'language.label': 'Langue',

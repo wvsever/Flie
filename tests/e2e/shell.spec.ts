@@ -40,7 +40,14 @@ test('an administrator reaches every destination from the tab bar and its More m
   }
   const more = nav.getByRole('button', { name: 'More' });
   await more.click();
-  for (const name of ['Workers', 'People', 'Official attendance', 'Settings']) {
+  for (const name of [
+    'Workers',
+    'People',
+    'Payroll export',
+    'Vehicles',
+    'Official attendance',
+    'Settings',
+  ]) {
     await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
   }
   await expectNoAxeViolations(page);

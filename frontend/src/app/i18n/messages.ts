@@ -18,6 +18,8 @@ const en = {
   'nav.settings': 'Settings',
   'nav.more': 'More',
   'nav.official': 'Official attendance',
+  'nav.payroll': 'Payroll export',
+  'nav.vehicles': 'Vehicles',
   'nav.main': 'Main',
   'nav.account': 'Account menu',
   'language.label': 'Language',

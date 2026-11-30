@@ -19,6 +19,8 @@ Build a genuinely usable, free/open-source workforce management application for 
 1. Read README, STATUS, ARCHITECTURE, ROADMAP, SECURITY and relevant docs. Inspect existing files before changing them.
 2. Pick one small roadmap slice, state assumptions and acceptance criteria. Record significant architecture changes in an ADR under docs/adr/.
 3. Implement end-to-end with synthetic data and tests; keep vendor adapters separate from domain logic.
+   - **Menu:** every new page a role can use is reachable from the navigation in `frontend/src/app/shell/shell.ts` for that role. The tab bar shows four items and **More** holds the rest, so add the page to the role's list and extend the shell browser test in `tests/e2e/shell.spec.ts`. A page that belongs to another page, such as a detail or a settings sub-page, may instead be linked from that page.
+   - **Demo data:** extend `scripts/demo-data.ts` (with names and text in `scripts/demo-fixtures.ts`) so the demo company shows the feature in use, then regenerate the public demo's snapshot with `npm run demo:snapshot` and add the steps to try it to [the demo guide](docs/demo-guide.md). Only synthetic data; nothing that reaches a live government or provider service.
 4. Run formatters, lint, type checks, tests and applicable build commands. Report actual results and failures. Never invent test results.
 5. Update docs and roadmap only for genuinely completed work. Keep diffs reviewable. Do not commit generated build outputs or secrets.
 
