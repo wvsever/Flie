@@ -24,3 +24,8 @@ Anyone who finds a demo's address can act as its administrator until the next re
 Search engines are asked not to index any Flie installation (`X-Robots-Tag: noindex, nofollow` on static assets), because a sign-in page of a private business application has no reason to be indexed either.
 
 The demo is a separate installation with its own D1 database. It is never a step towards a company's production installation, and its data is never promoted.
+
+## Amendment: the realistic demo company (30 November 2026)
+
+A hosted demo may show the realistic company that `scripts/demo-data.ts` builds, instead of only the small seed. `scripts/demo-export.ts` turns the local build into one SQL file that empties every application table and inserts the company. It leaves out sessions, sign-in attempts, invitations and photo records, so a demo without a bucket shows no broken images. The company's dates are relative to the day it is built, so a scheduled GitHub Actions workflow rebuilds and loads it every morning, after the Worker's nightly reset to the seed. The Worker itself does not build the company: that would need the build script's sign-in and API calls inside a scheduled run. If the workflow fails or is turned off, the demo keeps the small seed.
+

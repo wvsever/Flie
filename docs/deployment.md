@@ -202,7 +202,17 @@ npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc
 node scripts/verify-health.ts https://flie-demo.<your-subdomain>.workers.dev
 ```
 
-Or run the manual **Deploy** workflow with the target `demo` from `main`. Give its `demo` GitHub environment the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and the variables `D1_DATABASE_ID` and `PUBLIC_URL`. The token needs Workers Scripts, D1 and Workers R2 Storage edit for that account. Each run applies migrations, reloads the synthetic company, deploys and checks health.
+To show the realistic [demo company](#demo-company) instead of the small seed, build it locally and load it over the seed. `npm run demo:export` writes one SQL file that empties every table and inserts the company, leaving out sessions, sign-in attempts, the invitation and photo records, because a free demo has no bucket:
+
+```sh
+npm run demo:data -- --reset
+npm run demo:export -- --output demo-company.sql
+npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file demo-company.sql
+```
+
+The company's dates are relative to the day it is built, so the **Refresh demo data** workflow rebuilds and reloads it every morning at 07:13 UTC, after the Worker's nightly reset has restored the small seed. It uses about 17,500 D1 row writes, a fifth of the free daily allowance, and deploys no code. Set the `demo` environment variable `DEMO_REFRESH` to `off` to stop it.
+
+Or run the manual **Deploy** workflow with the target `demo` from `main`. Give its `demo` GitHub environment the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and the variables `D1_DATABASE_ID` and `PUBLIC_URL`. The token needs Workers Scripts, D1 and Workers R2 Storage edit for that account. Each run applies migrations, loads the seed and the realistic demo company, deploys and checks health.
 
 `wrangler deploy` uploads static assets with a short-lived upload token of its own. A sandbox whose proxy replaces the `Authorization` header of every request to `api.cloudflare.com` with a stored token, as some hosted agent environments do, makes that upload fail with 401; deploy from GitHub Actions or a workstation instead.
 
