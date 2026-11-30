@@ -12,6 +12,8 @@ export const nl: CoreMessages = {
   'nav.settings': 'Instellingen',
   'nav.more': 'Meer',
   'nav.official': 'Officiële aanwezigheid',
+  'nav.payroll': 'Loonexport',
+  'nav.vehicles': 'Voertuigen',
   'nav.main': 'Hoofdmenu',
   'nav.account': 'Accountmenu',
   'language.label': 'Taal',
