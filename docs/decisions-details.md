@@ -293,3 +293,17 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — I1 (sign-in) and REL1 (a staging run with each real provider).
 
 **Owning detail** — [ADR 0014](adr/0014-several-sign-in-providers.md)
+
+## D-1c4cdf61-6e39-49cd-8a88-5c7fd334fa9e
+
+**Each company decides its recovery targets**
+
+**Status** — Accepted by the project owner, 30 November 2026
+
+**Decision and reason** — The project sets no recovery point or restore time for an installation. Each company decides how much data it can afford to lose and how long a restore may take, and sets its backup frequency to match. The project supplies the [backup and restore runbook](deployment.md#backup-and-restore) and the rehearsal command, so that a company can time a restore of its own installation before it decides.
+
+**Alternatives considered** — Project-wide targets of 24 hours and 4 hours, as first proposed for the pilot. Declined: the project operates no installation and cannot meet a target on a company's behalf.
+
+**Affected tickets** — REL1 keeps the runbook and the rehearsal and no longer proposes targets.
+
+**Owning detail** — [Backup and restore](deployment.md#backup-and-restore)

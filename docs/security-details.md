@@ -28,7 +28,7 @@ Protect employee identities, location/work patterns, timesheets, photos, access 
 - Explicit privacy notice, role-based access, retention/deletion/export policy and least-privilege support access. Minimise identifiers; do not collect national numbers unless required and lawfully justified. No continuous GPS; no hidden tracking.
 - Review controller/processor roles, lawful bases, employment rules, applicable retention, DPA/subprocessors and international transfers; EU storage restrictions do not guarantee EU processing. Employee consent is not assumed sufficient in employment settings. Evaluate DPIA requirements. Never claim automatic GDPR compliance.
 - Local device drafts need bounded retention, account isolation and secure logout; browser storage is not a secure vault. Do not cache government identifiers or secrets offline.
-- Backups require access controls, independent restore testing, RPO/RTO targets, documented deletion lifecycle and incident recovery. Free quotas and service outages are operational risks.
+- Backups require access controls, independent restore testing, recovery targets that each company sets for itself, documented deletion lifecycle and incident recovery. Free quotas and service outages are operational risks.
 
 ## SEC-1a43a5c8-b56d-4ab5-a63d-5e71326b186e
 
