@@ -23,6 +23,103 @@ import { WeekCorrections } from './week-corrections';
   selector: 'flie-timesheets',
   imports: [ApprovalHistory, WeekCorrections],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .page.page-wide {
+      max-width: 80rem;
+    }
+    .sheet {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.25rem 0.75rem;
+      align-items: start;
+    }
+    .sheet-who p {
+      margin: 0;
+    }
+    .sheet-blocker {
+      margin-top: 0.25rem;
+    }
+    .sheet-scroll,
+    .sheet-actions,
+    .sheet-detail {
+      grid-column: 1 / -1;
+    }
+    .sheet-days {
+      margin: 0.25rem 0;
+    }
+    .sheet-zero {
+      color: var(--muted);
+    }
+    .sheet-columns {
+      display: none;
+    }
+    /* Laptops: one aligned row per person, so a crew of twenty fits on about two screens. */
+    @media (min-width: 1100px) {
+      .sheet-list {
+        gap: 0.375rem;
+      }
+      .sheet,
+      .sheet-columns {
+        grid-template-columns: minmax(10rem, 1fr) 28rem 8.5rem 17rem;
+        gap: 0 1rem;
+        align-items: center;
+      }
+      .sheet {
+        padding: 0.5rem 1rem;
+      }
+      .sheet-columns {
+        display: grid;
+        padding: 0 1rem;
+        margin-bottom: -0.5rem;
+        color: var(--muted);
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+      .sheet-columns-days {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        text-align: center;
+      }
+      .sheet-who {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .sheet-scroll {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .sheet-state {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: start;
+      }
+      .sheet-actions {
+        grid-column: 4;
+        grid-row: 1;
+        justify-content: flex-end;
+      }
+      .sheet-actions .btn {
+        min-height: 40px;
+        padding: 0 0.875rem;
+      }
+      .sheet-days {
+        table-layout: fixed;
+        margin: 0;
+      }
+      /* The strip above the list names the columns; each table keeps its own header for screen readers. */
+      .sheet-days thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      .sheet-detail {
+        grid-column: 1 / -1;
+        padding-bottom: 0.5rem;
+      }
+    }
+  `,
   template: `
     <div class="page page-wide">
       <header class="page-header">
@@ -62,18 +159,35 @@ import { WeekCorrections } from './week-corrections';
         <p class="card muted">{{ i18n.t('timesheets.empty') }}</p>
       }
 
+      <!-- On wide screens each person is one row; this strip labels the columns once.
+           Every row keeps its own labelled table for screen readers. -->
+      @if (rows().length > 0) {
+        <div class="sheet-columns" aria-hidden="true">
+          <span>{{ i18n.t('plan.worker') }}</span>
+          <span class="sheet-columns-days">
+            @for (day of days(); track day.date) {
+              <span>{{ day.short }}</span>
+            }
+            <span>{{ i18n.t('timesheets.total') }}</span>
+          </span>
+        </div>
+      }
+
       <ul class="sheet-list">
         @for (row of rows(); track row.workerId) {
-          <li class="card sheet">
-            <div class="sheet-head">
-              <div>
-                <h2 class="sheet-name" tabindex="-1" [id]="'sheet-' + row.workerId">
-                  {{ row.workerName }}
-                </h2>
-                <p class="muted small">{{ row.employerName ?? '' }}</p>
-              </div>
-              <span class="badge" [attr.data-status]="row.state">{{ stateLabel(row.state) }}</span>
+          <li class="card sheet" [class.sheet-open]="open() === row.workerId">
+            <div class="sheet-who">
+              <h2 class="sheet-name" tabindex="-1" [id]="'sheet-' + row.workerId">
+                {{ row.workerName }}
+              </h2>
+              <p class="muted small">{{ row.employerName ?? '' }}</p>
+              @if (blocker(row); as reason) {
+                <p class="small muted sheet-blocker">{{ reason }}</p>
+              }
             </div>
+            <span class="badge sheet-state" [attr.data-status]="row.state">{{
+              stateLabel(row.state)
+            }}</span>
             <!-- A wide table scrolls inside its box, never the page (WCAG 1.4.10 allows this for data tables). -->
             <div
               class="sheet-scroll"
@@ -100,17 +214,14 @@ import { WeekCorrections } from './week-corrections';
                 <tbody>
                   <tr>
                     @for (ms of row.dailyMs; track $index) {
-                      <td>{{ hours(ms) }}</td>
+                      <td [class.sheet-zero]="ms === 0">{{ hours(ms) }}</td>
                     }
                     <td class="sheet-total">{{ hours(row.totalMs) }}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            @if (blocker(row); as reason) {
-              <p class="small muted">{{ reason }}</p>
-            }
-            <div class="row-actions">
+            <div class="row-actions sheet-actions">
               @if (row.state !== 'approved') {
                 <button
                   type="button"
@@ -142,17 +253,19 @@ import { WeekCorrections } from './week-corrections';
               }
             </div>
             @if (open() === row.workerId) {
-              <flie-week-corrections
-                [workerId]="row.workerId"
-                [week]="week()"
-                (changed)="reload()"
-              />
-              <flie-approval-history
-                [workerId]="row.workerId"
-                [week]="week()"
-                [canDownload]="admin()"
-                [stamp]="row.state + row.revision"
-              />
+              <div class="sheet-detail">
+                <flie-week-corrections
+                  [workerId]="row.workerId"
+                  [week]="week()"
+                  (changed)="reload()"
+                />
+                <flie-approval-history
+                  [workerId]="row.workerId"
+                  [week]="week()"
+                  [canDownload]="admin()"
+                  [stamp]="row.state + row.revision"
+                />
+              </div>
             }
           </li>
         }

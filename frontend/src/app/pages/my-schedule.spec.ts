@@ -73,4 +73,23 @@ describe('MySchedule', () => {
     expect(root.textContent).toContain('No plan has been published yet.');
     expect(root.querySelector('[role="status"]')).toBeNull();
   });
+
+  it('shows the next five shifts and the rest on request', async () => {
+    const shifts = Array.from({ length: 8 }, (_, n) => ({
+      ...SHIFT,
+      id: `s${String(n)}`,
+      date: `2026-06-${String(11 + n)}`,
+    }));
+    const root = await render(null, { ...REVISION_1, shifts });
+    expect(root.querySelectorAll('li.shift')).toHaveLength(5);
+    const more = [...root.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Show all 8 shifts'),
+    );
+    expect(more?.getAttribute('aria-expanded')).toBe('false');
+    more?.click();
+    await new Promise((resolve) => setTimeout(resolve));
+    TestBed.tick();
+    expect(root.querySelectorAll('li.shift')).toHaveLength(8);
+    expect(more?.getAttribute('aria-expanded')).toBe('true');
+  });
 });
