@@ -365,6 +365,11 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
   - Supervisors and workers get 403, anonymous callers 401, an unknown worker 404 and a malformed ID 422.
   - The audit event names the administrator, the IDs and the labels, and not the old name.
 - **Browser:** for a worker whose engagement had not ended, **Erase** listed "Their engagement has not ended.", Axe found no violations and the worker was unchanged.
+- **CI run 39 and the sticky bars:**
+  - CI run 39 at `e823581` (https://github.com/wvsever/Flie/actions/runs/46352444230) **failed** one mobile check: Axe's `target-size` rule in the new erase test.
+  - Locally, forcing the DejaVu Serif font reproduced it. The test had scrolled down to the panel, so another row's **Deactivate** button sat half under the sticky top bar, and Axe counts a partly covered button as too small. Where that happens depends only on the scroll position and the fonts installed, not on the layout.
+  - The Axe helper now takes the top bar and the tab bar out of the sticky and fixed positions while it scans, and puts them back afterwards. It also names the elements behind any violation.
+  - With the serif font forced, the same scan passed on mobile and desktop.
 - **Not proven:** erasure through the browser end to end, because the shared browser-test database has no fully settled former worker (the API tests cover it). Erasing a member without a worker record has no button yet. Free text others wrote is not rewritten.
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.

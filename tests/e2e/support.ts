@@ -18,12 +18,24 @@ export async function signInAs(page: Page, name: RegExp): Promise<void> {
 }
 
 export async function expectNoAxeViolations(page: Page): Promise<void> {
+  // Content scrolls under the sticky top bar and the fixed tab bar, which is expected. Axe would
+  // count a button half under a bar as too small, depending only on where the page was scrolled
+  // and on the fonts installed, so the bars join the normal flow while it scans.
+  const unpin = await page.addStyleTag({
+    content: '.topbar, .tabbar { position: static !important; }',
+  });
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
     .analyze();
+  await unpin.evaluate((element) => {
+    (element as Element).remove();
+  });
   expect(
     results.violations.map(
-      (violation) => `${violation.id}: ${violation.help} (${violation.nodes.length})`,
+      (violation) =>
+        `${violation.id}: ${violation.help} (${violation.nodes.length}): ${violation.nodes
+          .map((node) => node.target.join(' '))
+          .join(', ')}`,
     ),
   ).toEqual([]);
 }
