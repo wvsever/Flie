@@ -52,3 +52,14 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-9ad65437-f0b7-4367-9c97-79fb2ed37c86](feature-details.md#feat-9ad65437-f0b7-4367-9c97-79fb2ed37c86) | Digital handover and regional project obligations |
 | [FEAT-8eeb4da2-8243-4fd5-b66a-819bdecd2240](feature-details.md#feat-8eeb4da2-8243-4fd5-b66a-819bdecd2240) | Belgian billing, extras and cash-flow extensions |
 | [FEAT-238190e2-bd20-405a-9620-92b9d6d8e970](feature-details.md#feat-238190e2-bd20-405a-9620-92b9d6d8e970) | Public demo installation |
+| [FEAT-3d1e4427-7a8e-4f29-bf13-4ebdfdafecbb](feature-details.md#feat-3d1e4427-7a8e-4f29-bf13-4ebdfdafecbb) | Ready-to-start check |
+| [FEAT-4f7afb97-f765-44e3-9e51-d8b849b5cc3f](feature-details.md#feat-4f7afb97-f765-44e3-9e51-d8b849b5cc3f) | Sector calendar in planning |
+| [FEAT-f56784a7-ec5a-4f14-b77c-7e2485b8e521](feature-details.md#feat-f56784a7-ec5a-4f14-b77c-7e2485b8e521) | Purchase requests and delivery notes |
+| [FEAT-b8129734-d3ee-44e9-8ab4-19464890c291](feature-details.md#feat-b8129734-d3ee-44e9-8ab4-19464890c291) | Expense receipts by photo |
+| [FEAT-234e6410-10d3-4b35-87c8-6e6079987692](feature-details.md#feat-234e6410-10d3-4b35-87c8-6e6079987692) | Temporary agency workers and agency invoices |
+| [FEAT-86f3ca5f-d59e-4fc4-b8a1-fc84c88ddeea](feature-details.md#feat-86f3ca5f-d59e-4fc4-b8a1-fc84c88ddeea) | Municipal permits with expiry reminders |
+| [FEAT-6d6c772f-5fce-41c3-8854-d17c84b660ab](feature-details.md#feat-6d6c772f-5fce-41c3-8854-d17c84b660ab) | Renovation premium paperwork for the customer |
+| [FEAT-6edc9ca9-935b-4c26-a1c9-6a2398e33d13](feature-details.md#feat-6edc9ca9-935b-4c26-a1c9-6a2398e33d13) | Customer link per project |
+| [FEAT-10962736-98ef-49d7-98f7-f708036e137d](feature-details.md#feat-10962736-98ef-49d7-98f7-f708036e137d) | Snag list at handover |
+| [FEAT-ba0de658-1a49-4851-a35d-363c67174b8f](feature-details.md#feat-ba0de658-1a49-4851-a35d-363c67174b8f) | Multilingual crew messages |
+| [FEAT-0be340a2-436a-47e5-a7f8-27ea430e5779](feature-details.md#feat-0be340a2-436a-47e5-a7f8-27ea430e5779) | Low-emission zone check for vehicles |

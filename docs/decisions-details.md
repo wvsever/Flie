@@ -404,7 +404,7 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Alternatives considered** — Keeping Flie to internal time registration only, with the wider scope as unapproved research. Declined by the owner.
 
-**Affected tickets** — BC1 to BC10, alongside the existing BE, B, C and E tickets they extend.
+**Affected tickets** — BC1 to BC10, and BC11 to BC21 added the same day, alongside the existing BE, B, C and E tickets they extend.
 
 **Owning detail** — [Belgian construction plan](belgian-construction-plan.md)
 

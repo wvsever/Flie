@@ -295,4 +295,4 @@ Pilot candidate C1 covers foreman entry for workers without a phone. Prioritise 
 
 ## Belgian construction expansion (proposed queue)
 
-See [BC1–BC10 delivery plan](belgian-construction-plan.md) for priority, dependencies, acceptance scenarios and qualification gates. Research BC1–BC3 alongside BE1–BE3, but retain the existing next engineering task and internal pilot exit criteria. Owner prioritisation and specialist review required before implementation/activation. Market evidence is in [market research](market-research.md). No ticket is marked completed.
+See [BC1–BC21 delivery plan](belgian-construction-plan.md) for priority, dependencies, acceptance scenarios and qualification gates. Research BC1–BC3 alongside BE1–BE3, but retain the existing next engineering task and internal pilot exit criteria. Owner prioritisation and specialist review required before implementation/activation. Market evidence is in [market research](market-research.md). No ticket is marked completed.

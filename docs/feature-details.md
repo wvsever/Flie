@@ -539,3 +539,135 @@ An operator deploys a separate installation with `DEMO_MODE=public-demo`, synthe
 **Delivery tickets** None in the roadmap. [Deployment](deployment.md#public-demo-installation).
 
 **Acceptance scenario** — On a demo host, sign in as the worker with one click and start work; sign out and sign in as the administrator and see the worker's time. Inviting someone or uploading a photo is refused with an explanation. A configured sign-in provider turns the one-click roles off. After the nightly run the company name and records are back to the seed and every session has ended.
+
+## FEAT-3d1e4427-7a8e-4f29-bf13-4ebdfdafecbb
+
+**Ready-to-start check**
+
+**Status** — Planned.
+
+The evening before and on the day, show the office every planned worker and site that is not ready: no Dimona or Limosa reference on file where one applies, an ended engagement, a missing declaration of works or official registration link, or an expired safety qualification. Each item names the gap and the next action. Flie checks only what is recorded in the installation and never states that a government declaration exists.
+
+**Delivery tickets** [BC11](belgian-construction-plan.md#ticket-bc11).
+
+**Acceptance scenario** — Plan three workers for tomorrow: one complete, one posted worker without a Limosa reference and one on a site without a declaration reference. The office sees two gaps with their actions and no gap for the first. Filling in a reference clears its gap. A worker or supervisor sees nothing beyond their own scope. A rule the project could not validate shows as unknown, not as ready.
+
+## FEAT-4f7afb97-f765-44e3-9e51-d8b849b5cc3f
+
+**Sector calendar in planning**
+
+**Status** — Planned.
+
+An administrator loads the year's public holidays, the sector's collective rest days and the building holiday for the company's region into planning, from a file or by hand, and can adjust them. The planning board marks those days and warns when a shift is planned on one. The project ships no dates as law: each year's dates come from the company or from a published sector source recorded with its origin.
+
+**Delivery tickets** [BC12](belgian-construction-plan.md#ticket-bc12).
+
+**Acceptance scenario** — Load a synthetic calendar with one rest day and a two-week closure. Planning a shift on the rest day warns and still allows it with a reason. Changing the calendar updates the warnings without changing published shifts. An employee sees the days off on Today.
+
+## FEAT-f56784a7-ec5a-4f14-b77c-7e2485b8e521
+
+**Purchase requests and delivery notes**
+
+**Status** — Planned.
+
+A foreman requests materials for a site or work order from the phone. The office turns the request into an order to a supplier. On delivery the worker confirms quantities and photographs the delivery note. Flie matches request, order, delivery and, once received over Peppol, the supplier's invoice, and shows differences per project.
+
+**Delivery tickets** [BC13](belgian-construction-plan.md#ticket-bc13).
+
+**Acceptance scenario** — Request ten units, order ten, receive eight with a photographed note, then receive an invoice for ten. The project shows the shortfall and the invoice stays unapproved until a person resolves it. A delivery confirmed twice offline counts once. A worker cannot see prices.
+
+## FEAT-b8129734-d3ee-44e9-8ab4-19464890c291
+
+**Expense receipts by photo**
+
+**Status** — Planned.
+
+A worker photographs a receipt for parking, fuel or a small purchase, enters the amount and picks the site or work order. A supervisor approves it. Approved expenses count as project costs and appear in an export for the accountant. Receipts are private files with the same retention controls as photos.
+
+**Delivery tickets** [BC14](belgian-construction-plan.md#ticket-bc14).
+
+**Acceptance scenario** — Submit a receipt offline, reconnect and see it once. A supervisor of another site cannot open it. A rejected receipt keeps its reason and adds no cost. The export lists approved receipts with date, amount, project and worker reference.
+
+## FEAT-234e6410-10d3-4b35-87c8-6e6079987692
+
+**Temporary agency workers and agency invoices**
+
+**Status** — Planned.
+
+Record a temporary agency worker under the agency as employer, with the dated engagement. Their approved hours in Flie are compared with the hours on the agency's invoice per week, and differences are listed for the office.
+
+**Delivery tickets** [BC15](belgian-construction-plan.md#ticket-bc15).
+
+**Acceptance scenario** — An agency worker has 38 approved hours in a week and the invoice lists 40. The office sees a two-hour difference and can accept or dispute it with a note. Ending the engagement keeps the history. Official registrations for that worker use the agency's company number.
+
+## FEAT-86f3ca5f-d59e-4fc4-b8a1-fc84c88ddeea
+
+**Municipal permits with expiry reminders**
+
+**Status** — Planned.
+
+Record per site the permits a municipality or road authority issued, such as occupying the public road with a container, scaffold or crane: reference, dates, conditions and the document. Remind the office before a permit ends and show the site as uncovered when work is planned beyond its end date. Flie requests no permit and decides no permit duty.
+
+**Delivery tickets** [BC16](belgian-construction-plan.md#ticket-bc16).
+
+**Acceptance scenario** — A permit ends on Friday and a shift is planned for the following Monday. The office gets a reminder a configured number of days before and the plan shows the gap. Extending the permit clears it. The document is visible to the office and the site's supervisor only.
+
+## FEAT-6d6c772f-5fce-41c3-8854-d17c84b660ab
+
+**Renovation premium paperwork for the customer**
+
+**Status** — Planned.
+
+For a private customer who applies for a regional renovation premium, produce the invoice details and the contractor's statement that the region asks for, from the approved quotation, work and invoice. Rules and forms are versioned by region and date and come from the region's own published requirements, recorded with their source.
+
+**Delivery tickets** [BC17](belgian-construction-plan.md#ticket-bc17).
+
+**Acceptance scenario** — For a synthetic renovation in one region, generate the statement for an invoice and show which required field is missing. A region or category without a validated rule shows as not supported. Changing a rule version does not alter a statement already issued.
+
+## FEAT-6edc9ca9-935b-4c26-a1c9-6a2398e33d13
+
+**Customer link per project**
+
+**Status** — Planned.
+
+Give a customer a private link, without an account, to follow one project: selected progress photos, the list of extra works to approve, and handover sign-off. The office chooses what is shared. A link can be revoked and expires.
+
+**Delivery tickets** [BC18](belgian-construction-plan.md#ticket-bc18).
+
+**Acceptance scenario** — Share two photos and one extra-work proposal. The customer approves it from the link and the approval is recorded with time and the link used. A revoked or expired link shows nothing. The link exposes no worker names, hours, costs or other projects.
+
+## FEAT-10962736-98ef-49d7-98f7-f708036e137d
+
+**Snag list at handover**
+
+**Status** — Planned.
+
+At handover, record each defect with a photo, location, description and the responsible party, on site and offline. Track each item until it is fixed and accepted, and include the list in the handover file.
+
+**Delivery tickets** [BC19](belgian-construction-plan.md#ticket-bc19).
+
+**Acceptance scenario** — Record three snags offline in one visit, assign one to a subcontractor and close it with a photo. The open count on the project falls to two. The handover file lists all three with their states. A subcontractor's supervisor sees only the items assigned to their company.
+
+## FEAT-ba0de658-1a49-4851-a35d-363c67174b8f
+
+**Multilingual crew messages**
+
+**Status** — Planned.
+
+Send a site instruction or safety note to a crew and show it to each worker in their chosen language. Translations are entered or reviewed by a person. A message can ask for confirmation that it was read.
+
+**Delivery tickets** [BC20](belgian-construction-plan.md#ticket-bc20).
+
+**Acceptance scenario** — Send a note in Dutch with a French version to a crew of two. Each worker sees it in their language on Today and confirms it. A worker whose language has no version sees the original, marked as untranslated. The sender sees who confirmed.
+
+## FEAT-0be340a2-436a-47e5-a7f8-27ea430e5779
+
+**Low-emission zone check for vehicles**
+
+**Status** — Planned.
+
+Record each vehicle's emission class and each site's low-emission zone, if any. Warn when a vehicle that may not enter a zone is planned for a site inside it. Zone rules are versioned by city and date from the city's published rules, recorded with their source.
+
+**Delivery tickets** [BC21](belgian-construction-plan.md#ticket-bc21).
+
+**Acceptance scenario** — Plan an older van for a site marked as inside a zone. The planner sees a warning and can choose another vehicle or keep the plan with a reason. A site with no zone or a zone without a validated rule gives no warning and says the rule is unknown.
