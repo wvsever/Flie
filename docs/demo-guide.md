@@ -48,7 +48,7 @@ A supervisor sees only the sites they supervise. Sign in as **Jan Renard**, who 
 
 ## As the administrator
 
-Sign in as **Kevin Vermeulen**. The tab bar shows Today, Plan, Hours and Sites; everything else is under **More / Meer / Plus**.
+Sign in as **Kevin Vermeulen**. The tab bar shows Today, Plan, Hours and Sites; everything else, including payroll export, vehicles and official attendance, is under **More / Meer / Plus**.
 
 1. **Plan / Planning**: each site keeps its own hours, supervisors move between their sites and the roofers come from Tuesday to Thursday. Next week has a doctor's appointment, a day of leave, a safety training afternoon, an early start for a concrete pour in Mechelen, and a later start on Thursday in Gent (revision 2). Move a shift and **Publish / Publiceren / Publier**; the worker sees what changed on Today.
 2. **Sites**: create a work order or assign the draft scaffolding order at Mechelen.
