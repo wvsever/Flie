@@ -43,6 +43,9 @@ const dev = spawn(
     '--persist-to',
     persistDir,
     '--show-interactive-dev-session=false',
+    // The mock official attendance provider (BE2): sends nothing anywhere, loopback only.
+    '--var',
+    'OFFICIAL_ATTENDANCE_MOCK:enabled',
   ],
   { cwd: backend, env, stdio: 'inherit' },
 );

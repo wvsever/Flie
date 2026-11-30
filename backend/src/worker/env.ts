@@ -34,6 +34,11 @@ export interface Env {
    */
   readonly OFFICIAL_ATTENDANCE_MOCK?: string;
   /**
+   * The CIaO start date for construction and ready-mixed concrete (YYYY-MM-DD), once the
+   * company has confirmed it from the legal instrument. Unset, those sites go to a person.
+   */
+  readonly CIAO_START_DATE?: string;
+  /**
    * "public-demo" only on a demonstration installation with synthetic data (ADR 0016).
    * Ignored while a sign-in provider is configured.
    */

@@ -48,6 +48,7 @@
 ### Belgian government services
 
 - The official Belgian web service contracts are listed in a [source manifest](docs/belgium-sources.md), and local probes show both government signatures can be made in a Worker ([BE1](docs/implementation-plan.md#ticket-be1)); no adapter exists yet.
+- Administrators record each site's declaration of works and see what official registration, if any, applies today. A separate official arrival and departure on Today works locally through a mock provider that sends nothing ([BE2](docs/implementation-plan.md#ticket-be2)).
 
 ## Official attendance
 
@@ -55,4 +56,4 @@ Flie records internal hours. It does not yet make any official attendance regist
 
 ## Next
 
-Official attendance now has provider ports, a policy resolver, a submission lifecycle and a mock provider, with no provider enabled and nothing sent to RSZ ([ADR 0017](docs/adr/0017-official-attendance-ports.md)). The next engineering work is the declaration of works per site and an explicit official registration through the mock. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).
+Official attendance now has provider ports, a policy resolver, a submission lifecycle and a mock provider, with no provider enabled and nothing sent to RSZ ([ADR 0017](docs/adr/0017-official-attendance-ports.md)). Administrators record each site's declaration of works and see on the site page what applies today. Where CIaO applies and the local mock provider is enabled, Today offers a separate **Official registration** with arrival and departure; it is refused offline, never queued, and shown as received only with a receipt. No deployment enables a provider. The next engineering work is an administrator screen for official submissions and CIAW presence through the mock. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).
