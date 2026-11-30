@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { TimeoutError, firstValueFrom, timeout } from 'rxjs';
 import type { MessageKey } from '../i18n/messages';
 
 /** A failed API call. status 0 means the request never reached the server. */
@@ -72,6 +72,8 @@ export class ApiError extends Error {
 }
 
 function toApiError(error: unknown): ApiError {
+  // A request that never answered is treated like no connection: the caller keeps the work and retries.
+  if (error instanceof TimeoutError) return new ApiError(0, null, null);
   if (error instanceof HttpErrorResponse) {
     const body: unknown = error.error;
     const isProblem = typeof body === 'object' && body !== null && 'status' in body;
@@ -100,14 +102,21 @@ export class Api {
     }
   }
 
+  /** `timeoutMs` gives up on a request that hangs; it then fails like an offline one (status 0). */
   async send<T>(
     method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
     path: string,
     body?: unknown,
+    options: { readonly timeoutMs?: number } = {},
   ): Promise<T> {
     try {
+      const request = this.http.request<T>(
+        method,
+        `/api/v1${path}`,
+        body === undefined ? {} : { body },
+      );
       return await firstValueFrom(
-        this.http.request<T>(method, `/api/v1${path}`, body === undefined ? {} : { body }),
+        options.timeoutMs === undefined ? request : request.pipe(timeout(options.timeoutMs)),
       );
     } catch (error: unknown) {
       throw toApiError(error);

@@ -60,6 +60,8 @@ test.describe('without the service worker', () => {
   test('a response lost after the server committed is resent and recorded once', async ({
     page,
   }) => {
+    // If the intercepted request hangs instead of failing, the app gives up after its 10-second send timeout.
+    test.setTimeout(60_000);
     await signInAs(page, /Sam Supervisor/);
     await expect(card(page).getByRole('button', { name: 'Start work' })).toBeVisible();
     const before = await serverEvents(page);

@@ -24,6 +24,12 @@ export interface OutboxAction {
   readonly meta: Readonly<Record<string, string>>;
 }
 
+/**
+ * A send that has not answered by then is treated as offline: the action stays
+ * on the device and can be sent again (a replay if the server got it).
+ */
+export const SEND_TIMEOUT_MS = 10_000;
+
 export type SyncOutcome = 'idle' | 'synced' | 'offline' | 'signed-out' | 'rejected';
 
 const PREFIX = 'outbox:';
@@ -120,7 +126,7 @@ export class Outbox {
     let outcome: SyncOutcome = 'idle';
     for (const action of this.pending()) {
       try {
-        await this.api.send('POST', action.path, action.body);
+        await this.api.send('POST', action.path, action.body, { timeoutMs: SEND_TIMEOUT_MS });
         await this.remove(action.id);
         this.confirmed.update((done) => [...done, action]);
         if (outcome === 'idle') outcome = 'synced';

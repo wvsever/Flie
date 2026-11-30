@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { Session } from '../session/session.service';
 import { MemoryDeviceStore } from './device-store';
 import { DEVICE_STORE } from './device-store.token';
-import { Outbox } from './outbox';
+import { Outbox, SEND_TIMEOUT_MS } from './outbox';
 
 const ROBIN = { id: 'robin', displayName: 'Robin', role: 'employee' as const };
 const SAM = { id: 'sam', displayName: 'Sam', role: 'supervisor' as const };
@@ -82,6 +82,23 @@ describe('Outbox', () => {
       .flush({ replayed: false }, { status: 201, statusText: 'Created' });
     expect(await second).toBe('synced');
     expect(outbox.pending()).toEqual([]);
+  });
+
+  it('gives up on a send that never answers and keeps the action for a retry', async () => {
+    vi.useFakeTimers();
+    try {
+      const outbox = setup();
+      await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
+      const run = outbox.sync();
+      await vi.advanceTimersByTimeAsync(0);
+      const hanging = http.expectOne('/api/v1/me/time-events');
+      await vi.advanceTimersByTimeAsync(SEND_TIMEOUT_MS);
+      expect(hanging.cancelled).toBe(true);
+      expect(await run).toBe('offline');
+      expect(outbox.pending().map((action) => action.id)).toEqual(['a1']);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('marks a refused action as rejected with its reason and keeps sending the rest', async () => {
