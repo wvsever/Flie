@@ -30,7 +30,8 @@
     "check:docs": "node scripts/check-docs.ts",
     "check:secrets": "node scripts/check-secrets.ts",
     "check:licenses": "node scripts/check-licenses.ts",
-    "check:repo": "npm run check:docs && npm run check:secrets && npm run check:licenses",
+    "check:release-notes": "node scripts/check-release-notes.ts",
+    "check:repo": "npm run check:docs && npm run check:secrets && npm run check:licenses && npm run check:release-notes",
     "workload": "npm run workload -w backend",
     "rehearse:backup": "node scripts/backup-rehearsal.ts"
   },

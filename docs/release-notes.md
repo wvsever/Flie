@@ -1,0 +1,72 @@
+# Release notes
+
+## 0.1.0 — first pilot release (draft, not tagged)
+
+**Status, 30 November 2026:** draft. No release is tagged, the package versions are still `0.0.0`, and Flie has never been installed in a real cloud account. Everything below was tested locally and in CI with synthetic data only. Do not use it with real people's data until the open gates under [Before a pilot](#before-a-pilot) are closed by the company that installs it.
+
+Flie is a free, open-source workforce app for one small field-service or construction company per installation. It runs as one Cloudflare Worker that serves the Angular app and the API, with D1 for records and a private R2 bucket for photos. The project provides no hosting, support or service level. The installing company operates it with the [company deployment guide](company-deployment.md) and these notes.
+
+### What an installation can do
+
+- **Workers** sign in on their phone, see today's site and their plan for the next two weeks, and start, break, resume and stop work with one tap. This works offline too: taps wait on the phone and are sent exactly once when the connection returns. They add photos to the work orders they do.
+- **Supervisors** see who is working at their sites, starts without a site, weeks to approve and work to accept. They review and correct their crew's hours with a reason, and accept or return work orders.
+- **Administrators** manage members, workers (with or without a login), employers, projects, sites and assignments. They plan and publish shifts and approve weeks, and they download a payroll CSV from approved weeks. They set photo retention and a storage budget, and choose how long time records are kept. They can export everything held about one person, and erase a former worker once nothing depends on them.
+- **Everyone** can use English, Dutch or French, on a phone or a desktop browser.
+
+### Features
+
+The status of each feature comes from its **Status** line in the [feature details](feature-details.md); `npm run check:release-notes` fails if this table disagrees with it. The evidence entry holds the commands, test counts and results.
+
+| Feature | Status | Evidence | What is not there yet |
+|---|---|---|---|
+| [Company and members](feature-details.md#feat-97ca89fd-6789-466c-bc57-b387a142496f) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | A guided command for the first administrator |
+| [Worksite selection](feature-details.md#feat-835c7ba8-6360-4796-8d6a-fa1c8e703fe1) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Search in long site lists |
+| [Internal time events](feature-details.md#feat-e549d2ed-2df7-48ba-b2d0-d454eff03398) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Statutory attendance: these are internal records only |
+| [Timesheets](feature-details.md#feat-3d590b74-61cb-4583-8f0b-c5b5e7c2cce6) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Payroll mappings and pay rules |
+| [Offline](feature-details.md#feat-cc8d4e06-8876-45cd-903c-eca420fa949e) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Offline work-order actions |
+| [Planning](feature-details.md#feat-3f1d232f-5b93-412a-9be4-78b3f4f3bf52) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Overnight shifts, recurring patterns, notifications |
+| [Photos](feature-details.md#feat-c8d62f85-f522-4a7f-9bee-233af0d11cc4) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Thumbnails, the optional original, a check on physical phones |
+| [Work orders](feature-details.md#feat-ba2caee6-682a-4eb8-bdcf-44d002fc1080) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Customer signatures and materials |
+| [Export](feature-details.md#feat-fc47d50a-4bbc-4a39-9753-2585efcdd424) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Formats other than CSV |
+| [Accessibility](feature-details.md#feat-556c3a63-d7b7-4cb6-acec-ba7a24880a98) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | A screen-reader test and native-speaker review of Dutch and French |
+| [Privacy](feature-details.md#feat-c699fe16-c239-4698-a42b-1ff2d38a6305) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Retention for plans, work orders and audit events; self-service download |
+| [Employee and subcontractor records](feature-details.md#feat-1ca39d6d-7f67-49f7-ad6b-7fbc71de36e2) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | — |
+| [Projects and worksite administration](feature-details.md#feat-f5d5a8fd-443b-47f9-bda8-937b95c474b4) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | — |
+| [Company branding](feature-details.md#feat-39361737-c577-40ce-9f67-42472f59534a) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Logo and colours |
+| [Admin and supervisor dashboard](feature-details.md#feat-7fd6f096-9772-4000-8e45-706615afd9be) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Actions still waiting on a worker's phone |
+| [AI-assisted company deployment](feature-details.md#feat-ee0660c1-6f8a-4622-a834-05f8a7276dad) | Partly done | [EV-2fba9480-d07a-42c3-a559-c39434a5c246](test-and-release-evidence-details.md#ev-2fba9480-d07a-42c3-a559-c39434a5c246) | Any run against a real account |
+
+Planned features, such as statutory registration, holidays, vehicles, materials, quotations and invoicing, are not in this release; see the [feature index](features.md). Belgian government integrations are not implemented, and nothing in Flie registers attendance with an authority.
+
+### Measured locally
+
+- **Cost:** a 25-worker crew uses under 2 % of the free daily D1 and Workers allowances. A 100-worker crew starting in the same minute, an outage backlog with replays and a year of exports stay under 5,000 rows and 50 D1 calls per request ([EV-e4020727-48dc-4cb4-938e-42cc3b842c82](test-and-release-evidence-details.md#ev-e4020727-48dc-4cb4-938e-42cc3b842c82)).
+- **Recovery:** the [backup and restore runbook](deployment.md#backup-and-restore) restores a synthetic installation into empty storage on every check, comparing every table and photo checksum.
+- **Accessibility:** every screen of every role passes automated WCAG 2.2 AA checks in three languages, on mobile and desktop, at 320 CSS pixels with WCAG text spacing.
+
+### Known limitations
+
+- **Never deployed.** The deployment workflow and Wrangler template exist but have not run against a real Cloudflare account. Edge CPU time, latency, remote D1 behaviour and the nightly scheduled run on a deployed Worker are unmeasured.
+- **Sign-in needs your identity provider.** Flie signs in only through an OpenID Connect provider the company chooses; it is not yet tested against a real provider. The first administrator is created with one SQL insert ([sign-in configuration](deployment.md#sign-in-configuration)); there is no guided command yet.
+- **No rate limiting**, and no human review yet of logs for personal data, of the threat model or of the privacy documents.
+- **Not checked on physical phones:** scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos.
+- **Accessibility needs people:** a screen-reader pass (VoiceOver, TalkBack, NVDA) and native-speaker review of Dutch and French are still to be done.
+- **Retention is your decision.** Photos are kept 730 days by default. Time records are kept until an administrator sets a period, because the period comes from the company's legal duty ([ADR 0012](adr/0012-record-retention.md)). Plans, work orders and most audit events are not deleted automatically.
+- **Erasure** renames a former worker to a neutral label but does not rewrite free text others wrote about them. Backups taken before an erasure keep the name ([ADR 0013](adr/0013-erasure.md)).
+- **Offline grace:** a phone keeps the signed-in member's view for 14 days without a connection ([ADR 0007](adr/0007-offline-outbox.md)).
+- **Portable hosting** (Node.js, SQLite and S3-compatible storage) is not available yet (REL2).
+
+### Before a pilot
+
+The company that installs Flie closes these itself, with its own accounts and people. The [operator checklist](company-deployment.md#operator-checklist-from-a-fresh-account-to-a-pilot-crew) lists them in order.
+
+1. Install in a staging account with synthetic data, and run the acceptance checks in the deployment guide.
+2. Sign in through the chosen identity provider, including a denied sign-in and the account recovery procedure.
+3. Rehearse backup and restore in that account (D1 Time Travel and R2 copies are not covered by the local rehearsal).
+4. Run the field workflow on the crew's real phones.
+5. Decide the photo budget, the time-record retention period and the backup schedule.
+6. Have the privacy documents, the threat model and the logs reviewed by a person.
+
+### Upgrading
+
+This is the first release, so there is nothing to upgrade from. Migrations `0001` to `0015` apply in order to an empty D1 database (`wrangler d1 migrations apply`). Later releases follow the expand, migrate and contract rules in [migrations and rollback](deployment.md#migrations-and-rollback).

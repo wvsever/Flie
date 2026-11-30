@@ -1,6 +1,6 @@
 # Deploy Flie in your company's cloud account
 
-**Release status, 29 November 2026:** this is the installation plan. The repository currently contains specifications. An installable release must include the application, migrations, provider configuration, tested commands and recovery instructions. Until that release exists, your agent can prepare a cost estimate and a deployment proposal without creating cloud resources.
+**Release status, 30 November 2026:** the application, its migrations, a Wrangler template, a deployment workflow and a rehearsed backup runbook exist, and the [0.1.0 release notes](release-notes.md) are a draft. No release is tagged and Flie has never been installed in a real account. Until a tagged release with tested provider instructions exists, your agent can prepare a cost estimate and a deployment proposal, and install in a staging account only with your explicit authorisation and synthetic data.
 
 ## Choose an installation
 
@@ -21,6 +21,24 @@ Each company owns its cloud account, data, billing and recovery access, and runs
 2. The agent resolves a release tag to a commit, verifies its published integrity information, reads its supported provider matrix and identifies the last known rollback version. Match the runtime and package-manager versions to the release. Build from the lockfile and run both Angular and backend unit suites plus local integration checks.
 3. The agent inventories existing resources read-only and presents proposed creates, reuses and changes. Include account, environment and region on the private plan. Estimate monthly storage growth from crew × photos per day × workdays × compressed size, plus retention, derivatives and backups. Include domain, authentication, email delivery if used, and monitoring. Explain whether each budget control alerts or blocks additional usage.
 4. The owner decides the workload, retention, backup location and the charge the company accepts. The project guarantees no €0 installation. The agent checks the provider's current billing terms, including whether a payment method is required and whether a hard spending limit exists, and reports the result. The owner approves a named environment and budget. If approval is for €0 only and an operation can create an unbounded charge, explain the exposure and resolve it before applying. On retry, match resources against the saved private inventory and verify ownership before reuse.
+
+## Operator checklist: from a fresh account to a pilot crew
+
+Work through this in order, first in staging with synthetic data, then in production with the same release. Keep each result in the private installation record. Commands come from the repository's `package.json` and Wrangler; the linked sections give the details.
+
+1. **Release and checks.** Check out the release commit and install with `npm ci`. Run `npm run check`, which covers formatting, lint, type checks, repository checks, unit suites, the cost and capacity workloads, the build, the smoke test, the backup rehearsal and the browser tests. Record the commit and the result.
+2. **Account and storage.** Create one D1 database and one private R2 bucket per environment, with public bucket access off. Fill a private copy of `infrastructure/wrangler.example.jsonc` with their identifiers ([Cloudflare target](deployment.md#cloudflare-target)). Check that the copy keeps the cron trigger `17 3 * * *`, which runs nightly maintenance.
+3. **Identity provider.** Register an OIDC client with the redirect URI `https://<your-host>/api/v1/auth/callback`. Set `OIDC_ISSUER` and `OIDC_CLIENT_ID`, and put the client secret in the Worker's secret store ([sign-in configuration](deployment.md#sign-in-configuration)). Never set `DEV_SIGN_IN` outside a local machine.
+4. **Deploy.** Run the manual deployment workflow for the environment, or the same steps from a private checkout: apply the D1 migrations, deploy, and check `/api/v1/health` and a JSON 404 ([CI/CD](deployment.md#cicd)). Before any later migration, record a D1 Time Travel bookmark ([migrations and rollback](deployment.md#migrations-and-rollback)).
+5. **First administrator.** Insert the administrator's row and sign in once through the provider, as [sign-in configuration](deployment.md#sign-in-configuration) describes. Confirm that a person without an invitation is refused.
+6. **Company settings.** In **Settings**, set the company name, default language and time zone. The time zone decides where every week and day starts, so set it before anyone records time.
+7. **Photo storage.** In **Settings → Photo storage**, set the retention period and the storage budget the company accepts ([ADR 0010](adr/0010-work-order-photos.md)). The defaults are 730 days and 8 GiB.
+8. **Time-record retention.** Decide how many years the company must keep working-time records, from its own legal duty, and record the reason. Set it in **Settings → Time records**. Leave it unset until that decision is made: nothing is deleted while it is unset ([ADR 0012](adr/0012-record-retention.md)).
+9. **Backups.** Start the daily D1 export and photo copy, kept outside the Cloudflare account, as the [backup and restore runbook](deployment.md#backup-and-restore) describes. Take the first backup, restore it into isolated storage, compare the tables and photo checksums, and record the time it took.
+10. **Nightly run.** The morning after deploying, check the Worker's logs for the `photo maintenance` and `retention maintenance` lines ([scheduled maintenance](deployment.md#scheduled-maintenance)). They hold counts only.
+11. **Crew data.** Add employers, workers, projects, sites and assignments, then invite each member with a link handed over in person or by message. Keep workers without a login as worker records only.
+12. **Witnessed acceptance.** Run the [acceptance the company can witness](#acceptance-the-company-can-witness) on the crew's own phones, including offline start and stop, a photo, a refused unassigned worker and a restore.
+13. **Handover.** Complete the [handover](#updates-rollback-and-handover) and give the crew the one-page guide. Read the [release notes](release-notes.md#known-limitations) with the owner and decide which limitations the pilot accepts.
 
 ## Cloudflare installation sequence
 

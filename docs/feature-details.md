@@ -12,7 +12,7 @@ Invitations and user deactivation; role changes enforced server-side; no access 
 
 **Acceptance scenario** — Revoke a synthetic member and replay a write; verify denial. Verify a worker cannot read a colleague's records.
 
-**Status** — The member half is implemented in I1: deactivating a member and then replaying their write is denied, as the API and browser tests show. Colleague records do not exist until T1, so that half of the scenario is still to be tested.
+**Status** — Implemented in I1 and T1. Deactivating a member and then replaying their write is denied, as the API and browser tests show; a deactivated member replaying a start is refused too. A worker asking for another worker's time event, work-order photos or erasure gets 404 or 403, as the API tests show. Since REL1, a former member can be erased ([ADR 0013](adr/0013-erasure.md)).
 
 ## FEAT-835c7ba8-6360-4796-8d6a-fa1c8e703fe1
 
@@ -36,7 +36,7 @@ Start/stop/break; prevent inconsistent overlapping sessions or require audited c
 
 **Acceptance scenario** — Record a shift across midnight and a daylight-saving transition; review an overlapping start.
 
-**Status** — Core implemented in T1 ([ADR 0006](adr/0006-internal-time-events.md)). Start, break, resume and stop are immutable events. Overlapping or out-of-order starts are refused with a reason. Overnight shifts and both Brussels DST days total correctly in domain tests. Since T3, reviewers correct wrong or missing entries with an audited reason, without editing recorded events.
+**Status** — Implemented in T1 ([ADR 0006](adr/0006-internal-time-events.md)). Start, break, resume and stop are immutable events. Overlapping or out-of-order starts are refused with a reason. Overnight shifts and both Brussels DST days total correctly in domain tests. Since T3, reviewers correct wrong or missing entries with an audited reason, without editing recorded events.
 
 ## FEAT-3d590b74-61cb-4583-8f0b-c5b5e7c2cce6
 
@@ -60,7 +60,7 @@ Local queue with visible pending state; reconnect and foreground retry; idempote
 
 **Acceptance scenario** — Interrupt sync after server commit and retry twice; exactly one event appears.
 
-**Status** — Implemented in T2 ([ADR 0007](adr/0007-offline-outbox.md)). Taps are stored on the device first, shown at once with a waiting count, and sent in order on start-up, reconnect or **Send now**. A response lost after the server committed is resent as a replay, and browser tests confirm exactly one event. Refused actions are shown with **Discard**. The offline grace period is a proposal awaiting agreement.
+**Status** — Implemented in T2 ([ADR 0007](adr/0007-offline-outbox.md)). Taps are stored on the device first, shown at once with a waiting count, and sent in order on start-up, reconnect or **Send now**. A response lost after the server committed is resent as a replay, and browser tests confirm exactly one event. Refused actions are shown with **Discard**. The 14-day offline grace period was accepted by the owner.
 
 ## FEAT-3f1d232f-5b93-412a-9be4-78b3f4f3bf52
 
@@ -84,7 +84,7 @@ Client-side compression, optional original, private storage, retryable uploads a
 
 **Acceptance scenario** — Compress a synthetic photo, interrupt upload and retry; check orientation and reject a download by a worker not assigned to the site.
 
-**Status** — Partly implemented (F2 first slice, [ADR 0010](adr/0010-work-order-photos.md)). The assigned worker adds photos to a work order in progress on Today. They are resized on the device to WebP or JPEG, wait on the phone when offline, and upload with progress and retry. Administrators and the site's supervisor see them on the site page. Storage is private, and an interrupted upload is finished on retry or swept. A worker not on the order gets 404 for its photos. Each company sets how long photos are kept and a storage budget in Settings; uploads are refused before the budget is reached, and a nightly run deletes expired photos of accepted work orders. Not yet done: the optional original, AVIF, thumbnails and a physical-device orientation check.
+**Status** — Partly implemented in F2 ([ADR 0010](adr/0010-work-order-photos.md)). The assigned worker adds photos to a work order in progress on Today. They are resized on the device to WebP or JPEG, wait on the phone when offline, and upload with progress and retry. Administrators and the site's supervisor see them on the site page. Storage is private, and an interrupted upload is finished on retry or swept. A worker not on the order gets 404 for its photos. Each company sets how long photos are kept and a storage budget in Settings; uploads are refused before the budget is reached, and a nightly run deletes expired photos of accepted work orders. Not yet done: the optional original, AVIF, thumbnails and a physical-device orientation check.
 
 ## FEAT-ba2caee6-682a-4eb8-bdcf-44d002fc1080
 
@@ -96,7 +96,7 @@ Assigned task, status, notes and completion evidence; signatures deferred pendin
 
 **Acceptance scenario** — Complete an assigned order and verify a stale edit raises a conflict.
 
-**Status** — Partly implemented (F1 first slice, [ADR 0009](adr/0009-work-orders.md)). Assigned task, status and a completion note work: an administrator creates and assigns orders on the site page, the worker starts and completes them on Today, and the site's supervisor accepts them or sends them back with a reason. A change from an outdated screen is refused and the latest version is shown, as the browser test checks. Completion evidence such as photos (F2) and signatures are not implemented.
+**Status** — Partly implemented (F1 first slice, [ADR 0009](adr/0009-work-orders.md)). Assigned task, status and a completion note work: an administrator creates and assigns orders on the site page, the worker starts and completes them on Today, and the site's supervisor accepts them or sends them back with a reason. A change from an outdated screen is refused and the latest version is shown, as the browser test checks. Photos are added as completion evidence ([FEAT-c8d62f85-f522-4a7f-9bee-233af0d11cc4](#feat-c8d62f85-f522-4a7f-9bee-233af0d11cc4)). Not yet done: customer signatures and materials.
 
 ## FEAT-fc47d50a-4bbc-4a39-9753-2585efcdd424
 
@@ -132,7 +132,7 @@ Dutch/French/English translation keys, large touch targets, keyboard support, la
 
 **Acceptance scenario** — Complete Today in Dutch, French and English with long labels and a screen reader.
 
-**Status** — Partly implemented with I1. Every message exists in NL/FR/EN, checked at compile time and in tests, with runtime switching. There are 48 px touch targets, a skip link, explicit field labels and text alongside every status colour. Automated axe WCAG 2.2 AA scans pass on sign-in, Today, People, Settings, Sites, a site's crew and Workers. Dutch and French messages load on demand to keep the first download small. Still open: native-speaker review of Dutch and French, a manual screen-reader pass, and Today's site and **Start work** (I2, T1).
+**Status** — Partly implemented with I1. Every message exists in NL/FR/EN, checked at compile time and in tests, with runtime switching. There are 48 px touch targets, a skip link, explicit field labels and text alongside every status colour. Since REL1, every screen of every role passes automated Axe WCAG 2.2 AA scans in English, Dutch and French on mobile and desktop. Screens also fit at 320 CSS pixels with WCAG text spacing, and a worker starts and stops work by keyboard with visible focus. Dutch and French messages load on demand to keep the first download small. Still open: native-speaker review of Dutch and French, a manual screen-reader pass, and keyboard-only checks of the site chooser, approvals, work orders and planning.
 
 ## FEAT-c699fe16-c239-4698-a42b-1ff2d38a6305
 
@@ -254,7 +254,7 @@ Guide an operator through release selection, cost review, staging verification a
 
 **Acceptance scenario** — Have an independent operator install a synthetic company and exercise restore using the release guide.
 
-**Status** — A2 delivered the building blocks: the Wrangler template, a rendered private configuration, and a manual deployment workflow with separate protected staging and production jobs and a health check. It has never been run against a real account. The guided installation and restore belong to REL1.
+**Status** — Partly implemented. A2 delivered the building blocks: the Wrangler template, a rendered private configuration, and a manual deployment workflow with separate protected staging and production jobs and a health check. It has never been run against a real account. The guided installation and restore belong to REL1.
 
 ## FEAT-ca87db18-3d81-446c-95cc-9cc8293099dd
 

@@ -372,6 +372,21 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
   - With the serif font forced, the same scan passed on mobile and desktop.
 - **Not proven:** erasure through the browser end to end, because the shared browser-test database has no fully settled former worker (the API tests cover it). Erasing a member without a worker record has no button yet. Free text others wrote is not rewritten.
 
+**CI for the Axe fix** — Run 40 at `8b55b9b` (https://github.com/wvsever/Flie/actions/runs/46354695373): **success**.
+
+**Results: REL1 release notes, 30 November 2026** — Drafted [0.1.0 release notes](release-notes.md) and an [operator checklist](company-deployment.md#operator-checklist-from-a-fresh-account-to-a-pilot-crew).
+
+- **Claims checked:** each status in the release notes was checked against the feature details, and each feature against its evidence results. Four Status lines were out of date and were corrected:
+  - colleague records are tested;
+  - the offline grace was accepted;
+  - photos are work-order evidence;
+  - accessibility covers every screen.
+
+  Two Status lines were reworded to start with a status word.
+- **New check:** `npm run check:release-notes` passes with 37 features, 16 listed and 26 `npm run` commands that all exist. Changing one status in the notes to a wrong value made it fail with a message naming the feature.
+- **Fixed in `check-docs`:** it took a table row linking a feature named "AI-assisted …" for a register entry. Register IDs never contain spaces, so it now ignores link text with spaces; the register count stayed at 101.
+- **Not proven:** the checklist has not been followed in a real account, and the first administrator still needs SQL.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246

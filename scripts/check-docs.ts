@@ -15,7 +15,10 @@ import { repoFiles, repoRoot, report } from './lib.ts';
 /** A register prefix is one or more uppercase segments, e.g. D, SEC, F-R. */
 const PREFIX = '[A-Z]+(?:-[A-Z]+)*';
 const UUID_V4 = '[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}';
-const REGISTER_ROW = new RegExp(`^\\|\\s*\\[(${PREFIX}-[^\\]]+)\\]\\(([^)#]+)#([^)]+)\\)\\s*\\|`);
+/** A register ID has no spaces, so a row linking a feature by its name ("AI-assisted …") is not one. */
+const REGISTER_ROW = new RegExp(
+  `^\\|\\s*\\[(${PREFIX}-[^\\]\\s]+)\\]\\(([^)#]+)#([^)]+)\\)\\s*\\|`,
+);
 const problems: string[] = [];
 
 /** Strip fenced code blocks and inline code so example links are not checked. */
