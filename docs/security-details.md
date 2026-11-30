@@ -61,3 +61,17 @@ A collaborator account can be compromised or misused to slip malicious code into
 ### Planned Belgian compliance evidence
 
 BC1–BC10 introduce additional risks, not implemented controls. Before any new store or adapter: update the privacy inventory, threat model and retention/export/erasure tests. Treat statutory identifiers and documents as restricted, keep credentials and authoritative mutations server-side, isolate worker/foreman/office roles, and log only minimal correlation metadata. Require purpose/recipient and site scope on inspection exports. Do not keep full national identifiers in general logs, photos or browser caches. Audit reviewer, rule version, source and authority response; no assumed clearance after timeout. Use synthetic fixtures and separately approved simulations.
+
+## SEC-a812b1a4-1f0e-47cd-86ba-7949090b05a3
+
+**National numbers sealed at rest**
+
+A worker's national number, which an official attendance registration needs, is stored only in `worker_official_ids`, apart from every other record ([ADR 0019](adr/0019-official-identifiers.md)). It is protected in these ways:
+
+- **Encryption:** it is encrypted with AES-256-GCM under the Worker secret `OFFICIAL_ID_KEY`, with a fresh IV per value and the worker's id as additional authenticated data.
+- **Who writes it:** administrators only.
+- **Who reads it back:** nobody through the API; only its last four digits are shown.
+- **Where it never appears:** logs, audit metadata and exports, where a person's own export shows only the last four digits.
+- **Decryption:** only the official attendance adapter decrypts it, when it sends.
+
+Losing the key makes the stored numbers unreadable; they are then entered again. Generate the key with `openssl rand -base64 32` and store it as a secret, never in a file.

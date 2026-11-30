@@ -41,6 +41,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Public demo mode decision | [docs/adr/0016-public-demo-mode.md](adr/0016-public-demo-mode.md) |
 | Official attendance ports decision | [docs/adr/0017-official-attendance-ports.md](adr/0017-official-attendance-ports.md) |
 | CIaO adapter decision | [docs/adr/0018-ciao-adapter.md](adr/0018-ciao-adapter.md) |
+| Restricted official identifiers decision | [docs/adr/0019-official-identifiers.md](adr/0019-official-identifiers.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

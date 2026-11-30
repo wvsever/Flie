@@ -55,6 +55,10 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO official_submissions (id, provider, worker_id, worksite_id, declaration_reference, action, occurred_at, registration_date, state, receipt_reference, created_by, created_at, updated_at) VALUES (?, 'ciao', ?, ?, '1Y1SYNTHETXC0', 'in', ?, '2026-06-01', 'received', 'MOCK-1', ?, ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, HARBOUR, at, DEMO.employee, at, at),
+    // A sealed national number (ADR 0019); the export shows only its last four digits.
+    env.DB.prepare(
+      "INSERT INTO worker_official_ids (worker_id, national_number_ciphertext, national_number_last4, updated_by, updated_at) VALUES (?, 'v1.c3ludGhldGlj.c2VhbGVk', '8901', ?, ?)",
+    ).bind(ROBIN, DEMO.admin, at),
     env.DB.prepare(
       "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at) VALUES (?, ?, 'timesheet.approved', 'timesheet', ?, ?)",
     ).bind(crypto.randomUUID(), DEMO.admin, `${ROBIN}/2026-06-01`, at),
@@ -97,6 +101,7 @@ describe('personal data export', () => {
         'auditEvents',
         'engagements',
         'member',
+        'officialIdentifiers',
         'officialSubmissions',
         'photos',
         'rateLimitRefusals',
@@ -116,6 +121,8 @@ describe('personal data export', () => {
     expect(text).not.toContain('Kim only');
     expect(text).not.toContain('id_hash');
     expect(text).not.toContain('oidc_subject');
+    expect(data.sections['officialIdentifiers']?.[0]?.['nationalNumber']).toBe('•••••••8901');
+    expect(text).not.toContain('v1.c3ludGhldGlj');
     expect(data.sections['photos']?.[0]?.['download']).toMatch(
       /^\/api\/v1\/work-orders\/.+\/photos\/.+$/,
     );

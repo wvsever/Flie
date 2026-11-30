@@ -29,6 +29,9 @@ export async function resetDatabase(): Promise<void> {
     [
       'official_submissions',
       'site_declarations',
+      'worker_official_ids',
+      'employer_official_ids',
+      'site_official_places',
       'retention_policy',
       'rate_limit_refusals',
       'erasure_labels',

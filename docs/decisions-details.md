@@ -408,6 +408,20 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Owning detail** — [ADR 0018](adr/0018-ciao-adapter.md)
 
+## D-8733233b-d639-40c4-bf70-1748586c6856
+
+**Restricted official identifiers, national numbers sealed at rest (proposed)**
+
+**Status** — Proposed, implemented locally on 30 November 2026; needs the owner's acceptance
+
+**Decision and reason** — Workers' national numbers, employers' official numbers and sites' places of work live in their own tables, entered by administrators only. The national number is sealed with AES-256-GCM under a Worker secret and shown back only by its last four digits. The official attendance adapter alone decrypts it, when it sends. A national number is a national identification number under Article 87 of the GDPR, and only an official registration the law requires needs it.
+
+**Alternatives considered** — Storing the number in clear on the worker record, where every list, plan and export query could reach it; asking the worker to type it on each registration, which a shared reader and a worker without a phone cannot do; keeping it outside Flie, which would leave the adapter nothing to send.
+
+**Affected tickets** — BE2 (this slice), BE3.
+
+**Owning detail** — [ADR 0019](adr/0019-official-identifiers.md)
+
 ## D-2d3bbb36-63b3-407e-b5c1-d575f04266e8
 
 **Flie serves Belgian construction companies as fully as it can**
