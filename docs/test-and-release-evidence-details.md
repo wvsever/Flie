@@ -632,6 +632,86 @@ The initial bundle is 299.59 kB, the same as main without this change; the chang
 
 - **Not proven:** the binding and the log notification in a real Cloudflare account. There is no browser test of the alert, because the browser tests cannot reach the limits without refusing other tests' requests in the shared database. The alert is in a status region using existing styles, but Axe has not been run over it.
 
+**Results: holiday and absence requests (E2, first slice), 30 November 2026** — [ADR 0024](adr/0024-absence-requests.md), migration `0026`. Local only, synthetic data, on top of `c932b49`. `npm run check` passed (exit 0):
+
+- backend: 580 tests in 47 files (9 domain rules and 10 API tests new);
+- Angular: 167 tests in 34 files (13 new);
+- workload: 2;
+- first download: 294.43 kB raw, 79.52 kB with Brotli;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 33 tables;
+- bootstrap checks: 10/10;
+- demo browser tests: 6;
+- Playwright: 112.
+
+| Check | Actual result |
+|---|---|
+| Time zone | Domain tests: a whole 28 March 2027 counts 1,380 minutes and a whole 25 October 2026 1,500 in Europe/Brussels; 01:00–04:00 on 28 March counts 120; 02:30 that day does not exist and is refused (`nonexistent-time`, also through the API), while 02:30 the next day is accepted; 02:30 on 25 October is its first occurrence, 00:30 UTC. |
+| Days and reasons | 31 consecutive days across a month end are accepted, 32 refused; gaps, backwards days, an impossible date, a free-text category and `sick` are refused with 422; the past and more than 400 days ahead are refused; an overlap with one's own pending request is `overlapping-request`, while the free afternoon of a half day is accepted. A member without a worker record gets `no-worker`. |
+| Replays and versions | The same request again answers 200 with `replayed: true`; a changed body under the same id, or another worker using it, is 409 `mutation-reused`. A repeated decision replays; the same mutation id with another action is `mutation-reused`; an old version is `stale-version`. |
+| Own-record boundary | With Robin's request id, Sam (a supervisor with his own worker record) gets 404 on read, cancel and approve, and Robin gets 404 on Sam's. Workers and supervisors get 403 on the administrator's list, and Robin 403 when approving or refusing his own. |
+| Schedule conflict | With a shift planned on the first day, the administrator's list shows it as `planned` and approval is 409 `overlapping-shift` with the shift id as blocker. After the shift is removed, approval puts both days on the plan with the category and request id; a shift over them is then `worker-absent`, and removing one on the plan is `from-request`. An administrator's cancellation without a reason is 422; with one, the days leave the plan. |
+| Cancellation | The worker cancels a pending request and an approved one 30 days ahead; an approved one starting today is `already-started`. Domain tests: an administrator cancels an approved request until its last day, then `absence-over`. |
+| Privacy and retention | The export lists the request with its category, state, refusal reason and the deciding administrator's name. With a one-year plan period, the nightly run deleted a request whose last day was one day past the cutoff, with its days, history, planned day and audit event, and kept one on the cutoff day. Erasing a former worker deleted their request, days and history. |
+| Screens | Angular tests: the worker's list with states and refusal reasons, cancelling with the version seen, a three-day range sent as whole days, a part day on 28 March 2027 sent with its times and the server's `nonexistent-time` shown in words, a backwards range refused before sending, and both buttons disabled offline with the connection notice. The administrator's card keeps **Approve** disabled while a planned shift overlaps, refuses with an optional reason, cancels only with a reason, and asks the plan to reload after an approval or cancellation. |
+| Browser | `tests/e2e/absences.spec.ts`, on mobile and desktop Chromium: Robin asks for three days of compensatory rest, Alex approves them on **Plan**, and Robin sees **Approved** after a reload; Axe passes on both screens. The accessibility suite covers the new cards on Today and Plan in three languages and at 320 CSS pixels. |
+| Cost | Crew workload, 25 workers, in a run with the report printed: each asks for a five-day holiday and the administrator approves each from the reloaded list. Rows read and written per request: `POST /me/absence-requests` 26 / 23, `GET /me/absence-requests` 12 / 0, `GET /absence-requests` 274 mean and 310 max / 0, an approval 34 / 35. The busiest day stays at 0.88 % of the free requests, 1.69 % of reads and 4.32 % of writes. |
+
+- **Not proven:** a shift planned between the conflict check and the approval batch, which the approval does not see (ADR 0024); payroll mappings and the reconciliation of exported totals, which are not built.
+
+**Results: versioned payroll mappings and a reconciled payroll file (E2, second slice), 30 November 2026** — [ADR 0023](adr/0023-payroll-mappings.md), migration `0028`. Local only, synthetic data and invented `EX-` codes, on top of `94e807a`. `E2E_PORT=8799 DEMO_E2E_PORT=8800 npm run check` passed (exit 0):
+
+- backend: 591 tests in 49 files (6 domain rules and 5 API tests new);
+- Angular: 181 tests in 36 files (14 new);
+- workload: 2;
+- first download: 294.53 kB raw, 79.58 kB with Brotli; the payroll page loads on demand (17.19 kB raw);
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 34 tables;
+- bootstrap checks: 10/10;
+- demo browser tests: 6;
+- Playwright: 114.
+
+| Check | Actual result |
+|---|---|
+| Reference file | `frontend/src/app/testing/payroll-reference.csv` holds the expected totals of an invented crew week (`payroll-week.ts`): two approved weeks, one worker with leave only and one whose time is not approved. The built file reconciles exactly to it, kind by kind and code by code, and the totals computed from the approved figures equal it. |
+| Rounding | One approved week of 480:30, 479:45, 480:00 and 260:10 exports 480, 480, 480 and 260 minutes, the approved 1,700; rounding each day alone would give 1,701. A tie gives the leftover minute to the earlier day. Days that do not add up to the total are rounded alone and the reconciliation shows the difference. |
+| Mismatch | With no code for training, the screen names "Training (4:00)", the reconciliation shows −4:00 for that worker and the download stays disabled; with no mapping in force, every used kind is listed. A line added, lost or changed by one minute against the reference file is detected. |
+| Versions | Only administrators read or save mappings and read a payroll week; supervisors and workers get 403, anonymous 401. Versions are numbered 1 and 2 and audited by the saving administrator. A repeated save replays with 200, a changed body under the same id is `mutation-reused`, a save based on an older or a missing version is `stale-version`, an effective date not after the latest is `not-after-latest` and a Tuesday `monday`; a code starting with `=` is refused. |
+| Effective dates | With version 1 from 25 May 2026 and version 2 from 8 June: the week of 18 May has none, 25 May and 1 June use version 1, 8 June version 2, and `version=1` rebuilds 8 June with version 1; version 9 is 404. |
+| Week figures | An approved week returns its snapshot (8:30 and 8:00, 16.5 hours) and its approved holiday; a week with time not approved is `not-approved` and held back whole; a worker with only approved training is exported. Refused, cancelled and next week's requests are left out. |
+| Screens | Angular tests: the matching summary, the held-back name, the file built in the browser with the version on every line, a refused download with the missing kind, a chosen earlier version, the form starting from the latest version, the same mutation id kept after an unanswered save, and `stale-version` and refused codes in words. |
+| Browser | `tests/e2e/payroll.spec.ts`, on mobile and desktop Chromium: Robin asks for a day of holiday, Alex approves it on **Plan**, saves a mapping from **Hours → Payroll export**, opens the week of the holiday, sees it match and downloads `flie-payroll-<week>-v<n>.csv` with the holiday line and code; Axe passes. The accessibility suite covers `/payroll` in three languages and at 320 CSS pixels. |
+| Cost | Crew workload, 25 workers: `GET /payroll/week` reads 1,300 rows for the crew week, against 1,212 mean for `GET /timesheets`; saving a mapping reads 9 and writes 8. The new index on absence days adds one row written per requested day: a five-day request now writes 28 rows instead of 23. |
+
+- **Not proven:** a correction after a week was exported as a traceable adjustment line, any real payroll provider's import, and file layouts other than the one CSV.
+
+**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+
+**Results: vehicles and mileage (E3), 30 November 2026** — [ADR 0021](adr/0021-vehicles-and-mileage.md), decision [D-127da0a2-919a-4f84-937e-93c003683040](decisions-details.md#d-127da0a2-919a-4f84-937e-93c003683040), migration `0027`. Local only, synthetic data, on top of `c932b49`. `npm run check` passed (exit 0):
+
+- backend: 589 tests in 47 files;
+- Angular: 168 tests in 35 files;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 (34 tables);
+- bootstrap checks: 10/10;
+- demo browser tests: 6;
+- Playwright: 112.
+
+The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip screens load as their own chunks (about 10 kB each).
+
+| Check | Actual result |
+|---|---|
+| Shared vehicle reassignment | Robin holds the van from ten days ago and records yesterday's trip, 1000 to 1050. Assigning Sam from today gets 409 `overlapping-vehicle-assignment`; after Robin's assignment is ended yesterday, Sam's is accepted. Today `GET /me/vehicles` gives Sam the van with last reading 1050 and Robin nothing; Robin's trip today gets 409 `vehicle-not-assigned`, Sam's 1050 to 1080 answers 201. A forgotten trip of Robin's yesterday at 1040 to 1060 gets 409 `overlapping-trip`, and one at 1100 to 1110 gets 409 `reading-out-of-order`. |
+| Readings and checks | Domain tests: touching end points allowed, overlap on any day refused, a later day starting below an earlier day's end refused, any order on one day allowed, the trip itself ignored on correction. API: fractions, a reversed range, more than 2,000 in one trip, an unknown purpose and a malformed id get 422 with the field; a later day, more than seven days back and a site the worker is not on that day are refused. |
+| Replays and races | The same trip again answers 200 with `replayed: true`; the same id with another end reading gets 409 `mutation-reused`; one row is stored. Calling the store directly with an overlapping trip, as if the application's check had read first, returns `overlapping-trip` from the conditional insert. |
+| Role scope | Over 30 days the administrator sees all three trips (`complete: true`), Robin his two, and Sam his own plus Robin's trip linked to Harbour Lane, which he supervises, but not Robin's trip without a site. By id, Robin gets 404 for Sam's trip and an unknown id; Sam gets 404 for Robin's unlinked trip. A period longer than 366 days gets 422. |
+| Correction | An administrator's correction answers 201 with readings 1000 to 1050, the recorded 1000 to 1500 kept, version 2 and one correction row with its reason; a replay answers 200, a reused id 409, a stale version 409 `version-mismatch`. Workers and supervisors get 403; a blank reason 422; readings overlapping the next trip 409; unchanged readings 409 `nothing-to-correct`. The audit event holds identifiers only, not the reason. |
+| Privacy and retention | The data export has `vehicleAssignments`, `trips` (recorded and corrected readings) and `tripCorrections`, and nothing of Kim's later assignment. Erasing Kim while he holds a van is refused with `active-vehicle-assignment`. With `mileageYears` 2, the nightly run deleted a trip 800 days old with its correction and kept one 300 days old. Archiving a van with a running assignment gets 409 `vehicle-assigned`. |
+| Screens | Angular tests: the Today card is hidden without a vehicle, starts from the last reading, shows the distance, warns when the end is below the start, explains a refusal and says nothing was kept offline; **Trips** shows totals per unit, makes the CSV on the device and lets an administrator correct with a reason; **Vehicles** adds a vehicle with its unit and explains an overlapping assignment. The CSV helper escapes formulas and never adds kilometres to miles. Browser test, mobile and desktop: an administrator adds and assigns a van, Robin records 1000 to 1042 on Today, downloads the CSV from **Trips** with only his own trip in it, and the administrator corrects it; Axe passes on each screen. The accessibility gate now covers **Vehicles** and **Trips** for every role that can open them, in three languages and at 320 CSS pixels. |
+
+- **Not proven:** recording a trip offline (not built), a handover within one day (not supported), and the screens on physical phones.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
@@ -861,6 +941,51 @@ The adapter tests (13 tests):
 
   These need a registered company's Chaman REST account with the Check In And Out @ Work authorisation, its certificate and key, a declaration of works and simulation test persons. None of these exists in the project, and BE3 stays open.
 
+**Results: restricted official identifiers (BE2), 30 November 2026** — [ADR 0019](adr/0019-official-identifiers.md), migration `0025`. Local only, with synthetic values. The national number used has birth month 13, which no Belgian numbering scheme uses. `npm run check` passed with exit code 0:
+
+- backend: 584 tests in 47 files;
+- Angular: 160 tests;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 33 tables;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 118.
+
+The checks:
+
+- **Sealing** (API tests):
+  - A national number typed with dots and a dash is stored as `v1.` ciphertext with its last four digits.
+  - The full number appears nowhere in `worker_official_ids` or `audit_events`, nor in the administrator's summary, which also omits the ciphertext.
+  - It is audited as `official-id.set` with empty metadata.
+- **Refusals:**
+  - A wrong check digit gets 422 `check-digits`, and no key gets 503 `official-id-key-missing`. An unknown worker gets 404.
+  - Supervisors and workers get 403 to read, set and remove, and nothing is stored.
+  - Removal works for administrators.
+- **Employer numbers and places:**
+  - An enterprise number with dots is stored as digits, and one with a wrong check is refused. A foreign VAT number is stored in capitals.
+  - A Belgian address is stored. Post code 0999 and latitude 91 are refused. Supervisors and workers get 403.
+- **The adapter's read:**
+  - It gives the full context only once the number, the employer number of the engagement in force and the place are all set.
+  - A sealed value copied to another worker, and a value read with another key, do not decrypt.
+  - A malformed key is refused.
+  - The mapping alone enables no provider.
+- **Privacy:**
+  - The person's export has an `officialIdentifiers` section showing `•••••••8901`, without the ciphertext.
+  - Erasure deletes the row.
+  - Ended-record retention deletes a former worker's number and an archived site's place with them, in one run.
+- **Angular:**
+  - The page shows only "Set, ending in 0172".
+  - A wrong number is refused before any request. A stored one is cleared from the field.
+  - Without a key it says so.
+  - The page's checks match the server's.
+- **Browser** (mobile and desktop):
+  - The administrator opens **Official identifiers** from **Official attendance**. A wrong number is refused, and a right one is saved and cleared from the field.
+  - The row shows the last four digits, and the full number is nowhere on the page. Axe passes.
+  - The test removes it afterwards.
+  - The accessibility gate includes the page in three languages and at 320 CSS pixels.
+- **Not shown:** key rotation, entry from the worker's own phone, and any check against the national register.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**
@@ -902,6 +1027,7 @@ The adapter tests (13 tests):
 - **Bundles.** The initial Angular bundle is 300.11 kB raw, 80.69 kB estimated transfer: `main` 290.34 kB, of which about 17 kB is the eager English message catalogue, and styles 9.78 kB. The largest lazy chunks are the site page (29.83 kB, including the QR encoder), Today (21.54 kB) and the French and Dutch catalogues (14.85 and 13.69 kB). The Worker bundle is 166.98 KiB, 34.69 KiB gzip.
 - **Message split (U1), 29 November 2026.** Splitting the messages into a core catalogue and a page catalogue per language moved the initial bundle from 303.72 kB to 296.33 kB raw, and from 81.60 kB to 79.57 kB estimated transfer. The page catalogues load before the signed-in shell opens: 8.26 kB for English, 8.87 kB for Dutch and 9.65 kB for French. The warning budget is back at 300 kB. `npm run check` passed with 342 backend tests, 77 Angular tests (including the completeness of every core and page catalogue in all three languages), the cost workload, 58 Playwright tests and 14 of 14 smoke checks. The existing browser test that opens the app offline still passed, so the service worker serves the page catalogue from its cache.
 - **Service worker without its Angular module, 30 November 2026.** The initial total had reached 300.00 kB (`main` 289.07 kB). Nothing used `SwUpdate`, so the app now registers `ngsw-worker.js` with `navigator.serviceWorker.register` once the page has loaded, and `@angular/service-worker` is no longer in the first download: 294.12 kB raw and 79.49 kB with Brotli (80.89 kB estimated transfer before). The build still emits `ngsw-worker.js` and `ngsw.json`. What is left is almost all framework: in `main`, Angular core about 154 kB, the router 101 kB, common (mostly the HTTP client) 33 kB, rxjs 24 kB and Flie's own code about 18 kB. `npm run check:bundle` reads the built `index.html`, measures the files it loads before the first screen, and fails above 300 kB raw or 90 kB with Brotli; it was checked to fail with a lower limit. The browser tests that wait for `navigator.serviceWorker.ready` and reload offline exercise the new registration, and passed: `npm run check` exited 0 with 547 backend tests, 151 Angular tests (3 new for the registration), both workloads, the first-download check, 14/14 smoke checks, 18/18 backup rehearsal checks, 10/10 bootstrap checks, the demo rehearsal and 108 Playwright tests.
+- **A new version is offered, 30 November 2026.** After a demo deploy, a phone kept showing the previous version: the worker serves the version it holds and downloads the new one in the background, and nothing told the person. The app now listens for the worker's `VERSION_READY` message and shows **A new version of Flie is ready** with **Reload**; actions waiting to be sent are stored on the device, so a reload loses none. Checked locally in Chromium: page on `main-BBYMIJXB.js`, a rebuilt version served, the bar appeared after the next reload, and **Reload** switched the page to `main-STPQJDW2.js`. `npm run check` exited 0 with 575 backend tests, 156 Angular tests (1 new for the message), the first-download check at 295.03 kB, 14/14 smoke checks, 18/18 backup rehearsal checks, 10/10 bootstrap checks, the demo rehearsal and 110 Playwright tests. Not proven: Safari on a physical iPhone.
 - **Request rate.** Each worker makes about 25 Worker requests per workday in this model, so a crew uses well under 1 % of the 100,000 daily requests. The planning figure of ten requests per action in the cost acceptance model was conservative. Static assets are not Worker requests.
 
 **Results: REL1 capacity gate, local, 30 November 2026** — Run with `npm run workload` (`backend/test/workload/capacity.workload.ts`) on Linux, Node 22.23.5, local D1 in workerd, with no Cloudflare account. The crew is 100 synthetic workers on one site, with 13 weeks of finished shifts and 52 approved weeks each. The burst has every worker open Today and start within the same minute. In the outage backlog, each phone sends four queued actions on reconnect (break, resume and stop from the day before, then a start), and half the phones repeat their first two because the answers were lost. The supervisor and the administrator then each open the dashboard and the weekly review. Finally, the administrator exports each of the last 52 weeks.
@@ -966,3 +1092,24 @@ All four periods are set to one year, and the nightly run repeats until every sw
 **Results: the demo company snapshot, 30 November 2026** — Local only, no account. `npm run demo:snapshot` built the company through the app and wrote 3,500 rows in 24 tables as 25 statements (815 KB, 155 KB compressed), after merging main's T4 late-stop correction into the demo. `backend/test/worker/demo-snapshot.test.ts`, 7 tests: shifting by whole weeks never lands after today; the Brussels rule matches the time-zone database six times a day from 2026 to 2030; a reset in the reference week shows weeks to approve and two work orders to accept, and a waiting week approves with its stored revision; a reset 31 weeks later, in summer time, keeps every local start time unchanged, with plan dates, audit `occurredAt` values and week identifiers moved consistently and no lookup table left behind; two resets give identical tables; the nightly run in demo mode loads it. One reset is 29 statements in one batch writing 20,700 rows, indexes included, of the free 100,000 a day. Building the statements took 1.5 to 2.1 ms on a cold start and about 0.6 ms warm in Node; edge CPU is not measured. `node scripts/demo-hosted-sql.ts` output loaded into a local database over the old seed with `wrangler d1 execute --file`, including two reasons that contain semicolons. That loader was dropped when this work was merged with the morning refresh, whose fresh build is loaded the same way. The Worker bundle with the snapshot is 1,098.73 KiB, 208.05 KiB compressed. Not verified: the remote load and a nightly reset on Cloudflare.
 
 **Results: demo guide walk, 30 November 2026** — `npm run e2e:demo`: 6 of 6 Chromium tests passed in 29 s after a 23.8 s build, checking every person the guide names, Dries Aerts's site, plan revision 2 and work order on a phone, Wim Hermans's start without a site, the reopened week's history and approval for Tom Wouters, the gutter order's accept and send-back with photos, Jan Renard's site scope, and next week's plan, people and a CSV for Kevin Vermeulen. Writing it found two things the guide promised wrongly: the sign-in page orders people alphabetically, not as the generator prints them, and an approved week's history cannot be opened in the app (it shows only while a week is open for correction). The guide now names people, and the demo's reopened week, corrected with a missing break and a late stop moved in one correction, waits for approval again. `npm run demo:data -- --crew 25` built 25 more employees, 370 planned shifts and 190 approved weeks in 99 s, mostly waiting out the change rate limit. `npm run check` passed after merging main: backend 509 tests, workloads 2, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, demo guide 6, browser 106.
+
+## EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4
+
+**Portable Node.js host**
+
+**Gate** — REL2 ([ADR 0022](adr/0022-node-host.md), [Node.js host](node-host.md))
+
+**Required evidence** — The same domain and HTTP conformance tests passing on Cloudflare (workerd, D1, R2) and on Node.js with SQLite and private S3-compatible storage; an import from Cloudflare with object integrity verified; measured operating requirements with the machine stated; and, later, a server install, a hosted bucket and a restore on the Node.js host.
+
+**Owner** — Engineering, then the operator for a server install
+
+**Results: first slice, 30 November 2026** — Local only, synthetic data, no account, no hosted S3 provider.
+
+- **Conformance:** `backend/test/conformance/suite.ts`, 8 tests covering health and problem JSON, the app fallback, sign-in and the session cookie, cross-site refusal, role checks, time recording with a replay and a refused changed replay, weekly approval bound to a revision and the CSV, a work-order photo stored, read back byte for byte and replayed, the personal data export, the retention policy version and a maintenance run. 8/8 pass in workerd with local D1 and R2 (`test/worker/conformance.test.ts`), and 8/8 over real HTTP on the Node.js host with SQLite and the in-process S3 test server (`test/node/conformance.test.ts`), with no request refused by the bucket for its signature or checksum.
+- **Node-specific tests:** 13 more in `test/node/host.test.ts`: D1 result shapes, boolean and `undefined` binding, batch rollback with SQLite's constraint message, deferred foreign keys in a batch, the app's `_headers` security headers, refused traversal and dotfile paths, a photo whose stored bytes were changed answered with 500 and never served, paged listing, a refused wrong secret that does not appear in the error, AWS's published Signature Version 4 example reproduced by the test server, a refused start with an unapplied migration, a refused development sign-in on a non-loopback address, and a client's `cf-connecting-ip` header replaced by the connection's address.
+- **Import rehearsal:** `npm run rehearse:node-host` passed 15/15 checks: a real `wrangler d1 export` of a local installation and its 3 R2 photos imported into SQLite and the test bucket; 30 tables and 53 rows identical to the D1 side, including the migration log; no pending migrations; each object's SHA-256 matching the database; an import with one changed backed-up object refused with exit code 1 and the object named; an import over an existing database refused; the app served with its CSP; sign-in, the weekly review of a 25-worker measurement crew and all 3 photos served with their original bytes; one maintenance run. Timings: Cloudflare installation and backup 25.3 s, import 0.19 s, verification 3.6 s.
+- **Measured operating requirements:** Linux container, Intel Xeon at 2.10 GHz, 4 logical CPUs, 16 GiB RAM, Node 22.23.5, loopback HTTP, sequential requests. Data: the imported installation plus 25 workers with 52 weeks of weekday clock-ins (13,000 time events). Start-up to listening 67 ms (87 and 115 ms in earlier runs); resident memory 53.2 MiB idle and 101.8 MiB after 1,100 requests (peak 101.8 MiB); SQLite file 6,500,352 bytes; host bundle 372,872 bytes. Latency p50 / p95 in ms: health 1.0 / 2.6 (300 requests), weekly review 4.0 / 8.8 (200), dashboard 2.0 / 5.4 (200), photo 2.6 / 6.0 (200), app page 0.9 / 1.9 (200).
+- **Second run, inside `npm run check`:** start-up 67 ms; 53.2 MiB idle, 99.7 MiB after 1,100 requests; SQLite file 6,533,120 bytes; p50 / p95 in ms: health 1.0 / 1.9, weekly review 3.3 / 5.8, dashboard 1.9 / 3.7, photo 2.9 / 5.5, app page 0.8 / 2.7.
+- **Full check:** `npm run check` passed: format, lint, type checks (now including `tsconfig.node-host.json`), repository checks, backend 569 tests in workerd and 21 on Node.js, Angular 154, workloads 2, build, bundle 294.16 kB, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo guide 6 and browser 110.
+- **Found by the measurement and fixed:** the first run ended at 583.8 MiB resident, with the weekly review at 14.6 / 33.3 ms. A loop of 1,000 weekly reviews took the process past 1.9 GiB while the JavaScript heap stayed under 70 MiB. The cause was the shared date code building a new `Intl.DateTimeFormat` on every call; their native memory is freed late. Reusing one formatter per time zone brought the same loop to a flat 139 MiB and gave the figures above. The Worker uses the same code, so it allocates less too; that was not measured in workerd.
+- **Not proven:** a hosted S3 provider (only the test server, path-style), a container or server install, TLS behind a reverse proxy, OIDC sign-in on Node.js, backup and restore of the SQLite file, concurrent load, rate limits per process, and moving back to Cloudflare.

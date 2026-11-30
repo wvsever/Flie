@@ -9,6 +9,7 @@ import type {
   AuditSweep,
   DeletedEndedRecords,
   DeletedSubmissions,
+  DeletedTrips,
   DeletedPlans,
   DeletedTime,
   DeletedWorkOrders,
@@ -33,11 +34,15 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   assignment: 'SELECT 1 FROM assignments r WHERE r.id = a.resource_id',
   shift: 'SELECT 1 FROM shifts r WHERE r.id = a.resource_id',
   absence: 'SELECT 1 FROM absences r WHERE r.id = a.resource_id',
+  'absence-request': 'SELECT 1 FROM absence_requests r WHERE r.id = a.resource_id',
   schedule: 'SELECT 1 FROM schedule_revisions r WHERE r.number = CAST(a.resource_id AS INTEGER)',
   'work-order': 'SELECT 1 FROM work_orders r WHERE r.id = a.resource_id',
   'time-event': 'SELECT 1 FROM time_events r WHERE r.id = a.resource_id',
   declaration: 'SELECT 1 FROM site_declarations r WHERE r.id = a.resource_id',
   'official-submission': 'SELECT 1 FROM official_submissions r WHERE r.id = a.resource_id',
+  vehicle: 'SELECT 1 FROM vehicles r WHERE r.id = a.resource_id',
+  'vehicle-assignment': 'SELECT 1 FROM vehicle_assignments r WHERE r.id = a.resource_id',
+  trip: 'SELECT 1 FROM vehicle_trips r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -53,6 +58,7 @@ interface PolicyRow {
   audit_years: number | null;
   ended_record_years: number | null;
   official_submission_years: number | null;
+  mileage_years: number | null;
   version: number;
 }
 
@@ -69,6 +75,7 @@ const WORKER_HAS_OLD = (worker: string): string => `(
   OR EXISTS (SELECT 1 FROM timesheet_approvals t WHERE t.worker_id = ${worker} AND t.week_start < ?1)
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worker_id = ${worker} AND t.shift_date < ?1)
   OR EXISTS (SELECT 1 FROM absences t WHERE t.worker_id = ${worker} AND t.absence_date < ?1)
+  OR EXISTS (SELECT 1 FROM absence_requests t WHERE t.worker_id = ${worker} AND t.first_date < ?1)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = ${worker} AND t.planned_on < ?1))`;
 const SITE_HAS_OLD = (site: string): string => `(
   EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = ${site} AND t.occurred_at < ?2)
@@ -85,8 +92,11 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM timesheet_approvals t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM absences t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM absence_requests t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = w.id)
-  OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worker_id = w.id))`;
+  OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
@@ -95,6 +105,7 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -111,12 +122,22 @@ const ENDED_DELETES = [
      LIMIT ?3)`,
   // A former worker: no login, deactivated before the cutoff, and nothing left that refers to
   // them. Their name goes with the row; no snapshot or audit detail holds it (ADR 0013).
-  `DELETE FROM workers WHERE id IN (
+  // A former worker's restricted national number goes with them; the worker follows once it is gone.
+  `DELETE FROM worker_official_ids WHERE worker_id IN (
      SELECT w.id FROM workers w
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
+  `DELETE FROM workers WHERE id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+       AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
+     LIMIT ?3)`,
   // A site's declarations of works go with it; the site follows once none is left.
   `DELETE FROM site_declarations WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  `DELETE FROM site_official_places WHERE worksite_id IN (
      SELECT s.id FROM worksites s
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
@@ -124,11 +145,26 @@ const ENDED_DELETES = [
      SELECT s.id FROM worksites s
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
        AND NOT EXISTS (SELECT 1 FROM site_declarations t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM site_official_places t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   `DELETE FROM projects WHERE id IN (
      SELECT p.id FROM projects p
      WHERE p.state = 'archived' AND p.updated_at < ?2
        AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+     LIMIT ?3)`,
+  // Vehicle assignments (E3) ended before the cutoff, once no trip of that worker on that
+  // vehicle remains in their range; then archived vehicles nothing refers to any more.
+  `DELETE FROM vehicle_assignments WHERE id IN (
+     SELECT a.id FROM vehicle_assignments a
+     WHERE a.ends_on IS NOT NULL AND a.ends_on < ?1
+       AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = a.vehicle_id
+         AND t.worker_id = a.worker_id AND t.trip_date BETWEEN a.starts_on AND a.ends_on)
+     LIMIT ?3)`,
+  `DELETE FROM vehicles WHERE id IN (
+     SELECT v.id FROM vehicles v
+     WHERE v.state = 'archived' AND v.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
 ] as const;
 
@@ -151,7 +187,7 @@ export class D1RetentionStore implements RetentionStore {
     const row = (
       await this.db
         .prepare(
-          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, version FROM retention_policy WHERE id = 1',
+          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, mileage_years, version FROM retention_policy WHERE id = 1',
         )
         .all<PolicyRow>()
     ).results[0];
@@ -163,6 +199,7 @@ export class D1RetentionStore implements RetentionStore {
           auditYears: null,
           endedRecordYears: null,
           officialSubmissionYears: null,
+          mileageYears: null,
           version: 0,
         }
       : {
@@ -172,6 +209,7 @@ export class D1RetentionStore implements RetentionStore {
           auditYears: row.audit_years,
           endedRecordYears: row.ended_record_years,
           officialSubmissionYears: row.official_submission_years,
+          mileageYears: row.mileage_years,
           version: row.version,
         };
   }
@@ -189,20 +227,22 @@ export class D1RetentionStore implements RetentionStore {
       years.auditYears,
       years.endedRecordYears,
       years.officialSubmissionYears,
+      years.mileageYears,
     ];
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
               `INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, ended_record_years,
-                 official_submission_years, version, updated_by, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+                 official_submission_years, mileage_years, version, updated_by, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...values, actorId, at)
         : this.db
             .prepare(
               `UPDATE retention_policy SET time_record_years = ?, plan_years = ?, work_order_years = ?, audit_years = ?,
-                 ended_record_years = ?, official_submission_years = ?, version = version + 1, updated_by = ?, updated_at = ?
+                 ended_record_years = ?, official_submission_years = ?, mileage_years = ?, version = version + 1,
+                 updated_by = ?, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
             .bind(...values, actorId, at, expectedVersion);
@@ -213,7 +253,7 @@ export class D1RetentionStore implements RetentionStore {
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'retention-policy.update', 'retention-policy', '1', ?,
              json_object('timeRecordYears', ?, 'planYears', ?, 'workOrderYears', ?, 'auditYears', ?,
-               'endedRecordYears', ?, 'officialSubmissionYears', ?)
+               'endedRecordYears', ?, 'officialSubmissionYears', ?, 'mileageYears', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, at, ...values),
@@ -394,6 +434,12 @@ export class D1RetentionStore implements RetentionStore {
       `SELECT id FROM shifts WHERE shift_date < ${date} ORDER BY shift_date, id LIMIT ${max}`;
     const absences = (date: string, max: string): string =>
       `SELECT id FROM absences WHERE absence_date < ${date} ORDER BY absence_date, id LIMIT ${max}`;
+    // A request goes once its last day is past the cutoff and none of its days is left on the
+    // plan; its days and history go with it.
+    const requests = (date: string, max: string): string =>
+      `SELECT id FROM absence_requests r WHERE last_date < ${date}
+         AND NOT EXISTS (SELECT 1 FROM absences t WHERE t.request_id = r.id)
+       ORDER BY last_date, id LIMIT ${max}`;
     const revisions = (iso: string, max: string, kept: string): string =>
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
@@ -417,13 +463,33 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM schedule_revisions WHERE number IN (${revisions('?1', '?2', '?3')})`)
         .bind(beforeIso, limit, keptRevisions),
+      // After the absences, so a request whose last planned day went just now can go too.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'absence-request'
+             AND resource_id IN (${requests('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(
+          `DELETE FROM absence_request_changes WHERE request_id IN (${requests('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM absence_request_days WHERE request_id IN (${requests('?1', '?2')})`)
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM absence_requests WHERE id IN (${requests('?1', '?2')})`)
+        .bind(beforeDate, limit),
     ]);
-    const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions] = results.map(changes);
+    const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
+      results.map(changes);
     return {
       shifts: deletedShifts ?? 0,
       absences: deletedAbsences ?? 0,
       revisions: deletedRevisions ?? 0,
-      auditEvents: auditEvents ?? 0,
+      absenceRequests: changes(results[7]),
+      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0),
     };
   }
 
@@ -544,13 +610,47 @@ export class D1RetentionStore implements RetentionStore {
     const results = await this.db.batch(
       ENDED_DELETES.map((sql) => this.db.prepare(sql).bind(cutoff, cutoffIso, limit)),
     );
-    const [assignments, engagements, workers, , worksites, projects] = results.map(changes);
+    const [
+      assignments,
+      engagements,
+      ,
+      workers,
+      ,
+      ,
+      worksites,
+      projects,
+      vehicleAssignments,
+      vehicles,
+    ] = results.map(changes);
     return {
       assignments: assignments ?? 0,
       engagements: engagements ?? 0,
       workers: workers ?? 0,
       worksites: worksites ?? 0,
       projects: projects ?? 0,
+      vehicleAssignments: vehicleAssignments ?? 0,
+      vehicles: vehicles ?? 0,
+    };
+  }
+
+  async deleteOldTrips(beforeDate: LocalDate, limit: number): Promise<DeletedTrips> {
+    const old = 'SELECT id FROM vehicle_trips WHERE trip_date < ?1 ORDER BY trip_date LIMIT ?2';
+    // Audit events and corrections first, chosen by the same query, then the trips.
+    const [auditEvents, corrections, trips] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'trip' AND resource_id IN (${old})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM vehicle_trip_corrections WHERE trip_id IN (${old})`)
+        .bind(beforeDate, limit),
+      this.db.prepare(`DELETE FROM vehicle_trips WHERE id IN (${old})`).bind(beforeDate, limit),
+    ]);
+    return {
+      trips: changes(trips),
+      corrections: changes(corrections),
+      auditEvents: changes(auditEvents),
     };
   }
 

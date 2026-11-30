@@ -408,6 +408,34 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Owning detail** — [ADR 0018](adr/0018-ciao-adapter.md)
 
+## D-8733233b-d639-40c4-bf70-1748586c6856
+
+**Restricted official identifiers, national numbers sealed at rest (proposed)**
+
+**Status** — Proposed, implemented locally on 30 November 2026; needs the owner's acceptance
+
+**Decision and reason** — Workers' national numbers, employers' official numbers and sites' places of work live in their own tables, entered by administrators only. The national number is sealed with AES-256-GCM under a Worker secret and shown back only by its last four digits. The official attendance adapter alone decrypts it, when it sends. A national number is a national identification number under Article 87 of the GDPR, and only an official registration the law requires needs it.
+
+**Alternatives considered** — Storing the number in clear on the worker record, where every list, plan and export query could reach it; asking the worker to type it on each registration, which a shared reader and a worker without a phone cannot do; keeping it outside Flie, which would leave the adapter nothing to send.
+
+**Affected tickets** — BE2 (this slice), BE3.
+
+**Owning detail** — [ADR 0019](adr/0019-official-identifiers.md)
+
+## D-79544ca0-6f91-4515-acf6-3f96215f2bbf
+
+**No CIAW adapter; official Checkinatwork route until the CIaO start date (proposed)**
+
+**Status** — Proposed on 30 November 2026; needs the owner's decision
+
+**Decision and reason** — Build no CIAW adapter now. Covered construction leaves CIAW on the CIaO start date, announced for 1 April 2027, so an adapter would serve about four months. Its WS-Security and SAML holder-of-key signing would need either an XML-signature library around which Flie still writes its own security structure, or a separate signing host if the qualified certificate's key is on a hardware token. And it could not be proven before a registered company runs BE3. Until the start date, companies register daily presence through the official Checkinatwork service. Flie shows the CIAW decision with a pointer to that service and never records a submission or a success.
+
+**Alternatives considered** — An adapter with `xmldsigjs` in the Worker, preferred if the owner wants one and the key can be exported; a separate signing host, needed if it cannot; BE1's own signing code, excluded by the rule against own authentication cryptography.
+
+**Affected tickets** — BE2, BE3.
+
+**Owning detail** — [ADR 0020](adr/0020-ciaw-signing.md)
+
 ## D-2d3bbb36-63b3-407e-b5c1-d575f04266e8
 
 **Flie serves Belgian construction companies as fully as it can**
@@ -443,3 +471,74 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — B3, B4 and BC10. The provider's key is a secret and stays on the server; previews, allocation screens and file formatting stay in the frontend.
 
 **Owning detail** — [Commercial workflows](commercial-and-hosting-options.md#ticket-b4)
+
+## D-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9
+
+**Holiday and absence requests with fixed reasons, approved onto the plan**
+
+**Status** — Accepted by the project owner, 30 November 2026; implemented locally for E2's first slice
+
+**Decision and reason** — A worker asks for consecutive whole or part days in the company's time zone, for a reason from a fixed list with no free text and no sickness category, so no health or family detail is collected. An administrator approves or refuses; the worker cancels while pending or before the first day. Approval writes the days into the plan's absences, so the existing shift checks apply, and is refused while a draft shift overlaps. Requests are online only, replay-safe and versioned.
+
+**Alternatives considered** — A free-text reason, which invites medical detail; a sickness category, which is health data and not something to approve; approving over a conflicting shift with an acknowledgement, which leaves a worker both planned and on leave; planning reading approved requests directly, which would add a second absence source to every shift check; queuing requests offline, which could send one days later over a newer plan.
+
+**Affected tickets** — E2 (this slice; payroll mappings and reconciliation follow), BC5, BC12.
+
+**Owning detail** — [ADR 0024](adr/0024-absence-requests.md)
+## D-127da0a2-919a-4f84-937e-93c003683040
+
+**Mileage from typed odometer readings, never from location**
+
+**Status** — Accepted by the project owner, 30 November 2026, for E3
+
+**Decision and reason** — Record vehicle mileage as trips with a start and an end odometer reading typed by the driver, on a vehicle assigned to them that day, with no location data. A vehicle has one unit for life and is with one worker a day; readings of one vehicle may not overlap or go back in time, and only an administrator corrects them, with a reason, keeping what was recorded. The list is scoped by role and the CSV is made on the device. This meets the need for kilometres per vehicle and per person without continuous tracking, which Flie does not do.
+
+**Alternatives considered** — GPS trip logging on the phone or a vehicle tracker, declined because it is continuous location tracking; letting workers correct their own trips, deferred until trips have a review step; a server-built CSV, not needed because no approval snapshot has to be locked.
+
+**Affected tickets** — E3; later C4 (vehicle terminals) maps to these vehicles.
+
+**Owning detail** — [ADR 0021](adr/0021-vehicles-and-mileage.md)
+
+## D-2d58b076-55fc-42a1-8415-ed35886d6a42
+
+**Versioned payroll mappings and a payroll file reconciled in the browser**
+
+**Status** — Accepted by the project owner as a generic export, 30 November 2026; implemented locally for E2's second slice
+
+**Decision and reason** — An administrator enters the code the company's payroll provider uses for approved working time and for each absence category; Flie ships no provider's codes. Each save is a new, immutable version effective from a later Monday, audited, so the version in force for a week is unique and an earlier file can be built again. The server keeps the versions, who may change them and the approved figures; the browser builds the payroll file in exact minutes and reconciles its totals per worker and kind with the approved hours (snapshots that include corrections) and approved leave, and refuses the download when a used kind has no code or a total differs.
+
+**Alternatives considered** — Built-in codes for named Belgian payroll providers, which Flie cannot verify and must not guess; editing a mapping in place, which would change files already handed to payroll; building the file on the server, which the frontend-first rule reserves for what must be trusted; decimal hours, which cannot show every minute exactly; dropping minutes of an unmapped kind with a warning, which would let payroll miss approved time.
+
+**Affected tickets** — E2 (this slice), T3, BC5.
+
+**Owning detail** — [ADR 0023](adr/0023-payroll-mappings.md)
+
+## D-9b53b3a2-c4ac-4e06-9585-0b19631090b1
+
+**Authenticated shared demo with Google and Microsoft and selectable synthetic personas**
+
+**Status** — Accepted by project owner, 30 November 2026; implementation pending. Extends D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3 for the hosted demo only.
+
+**Trigger** — Real reviewer authentication while retaining every fictional role without invitations or repeated provider login.
+
+**Alternatives** — Anonymous sign-in (retired after cutover); provider account per persona (rejected); private workspaces/database clones (explicitly rejected by owner).
+
+**Decision and reason** — One separate synthetic company, shared D1 database and independent reviewer sessions. Google and Microsoft (personal and work/school accounts); automatically provision reviewers, never company members. Select an active fictional person by role; derive permissions and assignments server-side. Switch freely without provider re-login. Preserve nightly reset and morning refresh, demo restrictions, free-tier target, local development and production invitation-based OIDC. Shared edits are accepted.
+
+**Affected tickets** — [DEMO-AUTH](implementation-plan.md#ticket-demo-auth), I1/T2/REL1 regression coverage. Real-provider qualification is a release gate.
+
+**Owning detail** — [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).
+
+## D-4e513975-f36e-4d9e-ac0d-cd4c7fe41750
+
+**An experimental Node.js host with SQLite and S3-compatible storage**
+
+**Status** — Accepted by the project owner as experimental, 30 November 2026
+
+**Decision and reason** — Serve the unchanged Worker module on Node.js, with D1 replaced by Node's built-in SQLite and R2 by a private S3-compatible bucket signed with `aws4fetch`, so a company can leave Cloudflare without a second code base. The same API conformance suite runs on both hosts, and an import moves a Cloudflare backup across with checksums compared. It stays experimental until a hosted S3 provider, sign-in through an identity provider, a reverse proxy and backups on the Node host are proven.
+
+**Alternatives considered** — A separate Node.js application, which would fork the domain and the HTTP layer; injecting S3 through the `ObjectStore` port instead of imitating the R2 binding, which is cleaner but changes the Worker's wiring. The binding imitation was kept for this slice; every R2 feature Flie uses later must also be added to the S3 adapter.
+
+**Affected tickets** — REL2.
+
+**Owning detail** — [ADR 0022](adr/0022-node-host.md)

@@ -17,10 +17,17 @@ const SCREENS: Readonly<
       '/people',
       '/settings',
       '/official-attendance',
+      '/vehicles',
+      '/trips',
+      '/payroll',
+      '/official-identifiers',
     ],
   },
-  supervisor: { who: /Sam Supervisor/, paths: ['/', '/timesheets', '/sites', `/sites/${HARBOUR}`] },
-  worker: { who: /Robin Worker/, paths: ['/'] },
+  supervisor: {
+    who: /Sam Supervisor/,
+    paths: ['/', '/timesheets', '/sites', `/sites/${HARBOUR}`, '/trips'],
+  },
+  worker: { who: /Robin Worker/, paths: ['/', '/trips'] },
 };
 
 async function checkScreen(page: Page, path: string, label: string): Promise<void> {

@@ -18,3 +18,4 @@
 | [K-e4388a39-6011-44fc-a3f5-0c915df7d8ae](risks-details.md#k-e4388a39-6011-44fc-a3f5-0c915df7d8ae) | Sensitive subcontractor and inspection evidence exposure |
 | [K-6c27952c-8ef3-4318-947e-53e8f28f392d](risks-details.md#k-6c27952c-8ef3-4318-947e-53e8f28f392d) | Integration fees, availability and scope creep |
 | [K-b9cef924-482f-4c0c-9726-51a1c4f445c2](risks-details.md#k-b9cef924-482f-4c0c-9726-51a1c4f445c2) | Abuse of a public demo installation |
+| [K-cc5c665d-721a-4af9-b9e8-45c47d9b789a](risks-details.md#k-cc5c665d-721a-4af9-b9e8-45c47d9b789a) | Reviewer/persona confusion, provider validation and shared demo abuse |

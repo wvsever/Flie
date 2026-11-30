@@ -17,15 +17,41 @@ export function isLocalDate(value: unknown): value is LocalDate {
   );
 }
 
+/**
+ * One formatter per time zone and purpose, reused. Building an Intl.DateTimeFormat for every
+ * call made a weekly review allocate thousands of them; on Node.js their native memory is freed
+ * late and the process grew past 1 GiB (REL2, ADR 0022).
+ */
+function cachedFormat(
+  cache: Map<string, Intl.DateTimeFormat>,
+  timeZone: string,
+  create: () => Intl.DateTimeFormat,
+): Intl.DateTimeFormat {
+  let format = cache.get(timeZone);
+  if (format === undefined) {
+    format = create();
+    cache.set(timeZone, format);
+  }
+  return format;
+}
+
+const DATE_FORMATS = new Map<string, Intl.DateTimeFormat>();
+const OFFSET_FORMATS = new Map<string, Intl.DateTimeFormat>();
+
 /** The calendar date of an instant in a time zone. */
 export function localDateIn(instant: Date, timeZone: string): LocalDate {
   // en-CA formats as YYYY-MM-DD.
-  return new Intl.DateTimeFormat('en-CA', {
+  return cachedFormat(
+    DATE_FORMATS,
     timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(instant);
+    () =>
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }),
+  ).format(instant);
 }
 
 export interface DateRange {
@@ -56,16 +82,21 @@ export function covers(outer: DateRange, inner: DateRange): boolean {
 
 /** Offset of a time zone from UTC at an instant, in milliseconds (positive east of UTC). */
 function offsetMs(instantMs: number, timeZone: string): number {
-  const parts = new Intl.DateTimeFormat('en-US', {
+  const parts = cachedFormat(
+    OFFSET_FORMATS,
     timeZone,
-    hourCycle: 'h23',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  }).formatToParts(new Date(instantMs));
+    () =>
+      new Intl.DateTimeFormat('en-US', {
+        timeZone,
+        hourCycle: 'h23',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      }),
+  ).formatToParts(new Date(instantMs));
   const value = (type: string): number =>
     Number(parts.find((part) => part.type === type)?.value ?? 0);
   const asUtc = Date.UTC(
@@ -87,4 +118,27 @@ export function startOfLocalDay(date: LocalDate, timeZone: string): string {
   // A second pass corrects days where the offset changes between the guess and the answer.
   instant = wallClock - offsetMs(instant, timeZone);
   return new Date(instant).toISOString();
+}
+
+/**
+ * The instant of a local wall-clock time ("HH:MM", or "24:00" for the end of the day) on a local
+ * date, in milliseconds. Null when that time does not exist, in the hour skipped when clocks go
+ * forward; a time that happens twice, when clocks go back, is its first occurrence.
+ */
+export function localInstant(date: LocalDate, time: string, timeZone: string): number | null {
+  const [year = 1970, month = 1, day = 1] = date.split('-').map(Number);
+  const [hours = 0, minutes = 0] = time.split(':').map(Number);
+  // Date.UTC rolls 24:00 over to midnight of the next day.
+  const wallClock = Date.UTC(year, month - 1, day, hours, minutes);
+  const DAY = 86_400_000;
+  // A day has at most one offset change, so the offsets a day either side cover both.
+  const offsets = new Set([
+    offsetMs(wallClock - DAY, timeZone),
+    offsetMs(wallClock + DAY, timeZone),
+  ]);
+  const instants = [...offsets]
+    .map((offset) => wallClock - offset)
+    .filter((instant) => offsetMs(instant, timeZone) === wallClock - instant)
+    .sort((a, b) => a - b);
+  return instants[0] ?? null;
 }

@@ -49,6 +49,9 @@ const dev = spawn(
     // A synthetic, far-future CIaO start, so declared construction resolves to CIAW in tests.
     '--var',
     'CIAO_START_DATE:2099-01-01',
+    // A synthetic AES key for sealing national numbers in tests (ADR 0019); bytes 1 to 32.
+    '--var',
+    'OFFICIAL_ID_KEY:AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=',
   ],
   { cwd: backend, env, stdio: 'inherit' },
 );

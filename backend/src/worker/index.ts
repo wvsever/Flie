@@ -32,8 +32,14 @@ import {
   type OfficialAttendanceDeps,
 } from '../application/official-attendance';
 import { D1DeclarationStore } from './adapters/d1-declaration-store';
+import * as vehicles from '../application/vehicles';
+import { D1VehicleStore } from './adapters/d1-vehicle-store';
 import { D1SubmissionStore } from './adapters/d1-submission-store';
 import { ciaoStartDate, officialProviders } from './official-providers';
+import * as officialIds from '../application/official-identifiers';
+import type { OfficialContextSource } from '../application/official-attendance-ports';
+import { D1OfficialContexts, D1OfficialIdStore } from './adapters/d1-official-id-store';
+import { OfficialIdCipher } from './adapters/official-id-cipher';
 import * as time from '../application/time';
 import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
@@ -42,6 +48,12 @@ import * as workOrders from '../application/work-orders';
 import { dashboard } from '../application/dashboard';
 import * as photos from '../application/photos';
 import * as planning from '../application/planning';
+import * as absenceRequests from '../application/absence-requests';
+import type { AbsenceRequestDeps } from '../application/absence-requests';
+import { D1AbsenceRequestStore } from './adapters/d1-absence-request-store';
+import * as payroll from '../application/payroll';
+import type { PayrollDeps } from '../application/payroll';
+import { D1PayrollStore } from './adapters/d1-payroll-store';
 import { erasePerson, exportPersonalData } from '../application/privacy';
 import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
@@ -86,7 +98,13 @@ interface Context {
   readonly requestId: string;
   readonly params: Readonly<Record<string, string>>;
   readonly deps: IdentityDeps;
-  readonly sites: TimesheetDeps & WorkOrderDeps & PhotoDeps & PlanningDeps & RetentionDeps;
+  readonly sites: TimesheetDeps &
+    WorkOrderDeps &
+    PhotoDeps &
+    PlanningDeps &
+    RetentionDeps &
+    AbsenceRequestDeps &
+    PayrollDeps;
   readonly actor: Actor | null;
   readonly signIn: SignInProviders;
 }
@@ -497,6 +515,47 @@ const SITE_HANDLERS = {
     (c) => planning.mySchedule(c.sites, c.actor),
     (schedule) => schedule,
   ),
+  'me.absenceRequests': siteRead(
+    (c) => absenceRequests.myAbsenceRequests(c.sites, c.actor),
+    (requests) => ({ requests }),
+  ),
+  'me.absenceRequests.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await absenceRequests.requestAbsence(c.sites, c.actor, body);
+      // A replay answers 200 with the stored request, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'absenceRequests.list': siteRead(
+    (c) => absenceRequests.openAbsenceRequests(c.sites, c.actor),
+    (requests) => ({ requests }),
+  ),
+  'absenceRequest.get': siteRead(
+    (c) => absenceRequests.getAbsenceRequest(c.sites, c.actor, id(c)),
+    (request) => request,
+  ),
+  'absenceRequest.act': siteMutation((c, b) =>
+    absenceRequests.actOnAbsenceRequest(c.sites, c.actor, id(c), b),
+  ),
+  'payrollMappings.list': siteRead(
+    (c) => payroll.listPayrollMappings(c.sites, c.actor),
+    (mappings) => ({ mappings }),
+  ),
+  'payrollMappings.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await payroll.createPayrollMapping(c.sites, c.actor, body);
+      // A replay answers 200 with the stored version, so a retried save is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'payrollWeek.get': siteRead(
+    (c) =>
+      payroll.payrollWeek(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('week'),
+        c.url.searchParams.get('version'),
+      ),
+    (week) => week,
+  ),
   'dashboard.get': siteRead(
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
@@ -536,6 +595,31 @@ const SITE_HANDLERS = {
   'declaration.remove': siteMutation((c, b) =>
     declarations.removeDeclaration(officialDeps(c), c.actor, id(c), b),
   ),
+  'officialIdentifiers.get': siteRead(
+    async (c) => officialIds.officialIdentifiers(await idDeps(c), c.actor),
+    (summary) => summary,
+  ),
+  'worker.nationalNumber.set': siteMutation(async (c, b) =>
+    officialIds.setNationalNumber(await idDeps(c), c.actor, id(c), b),
+  ),
+  'worker.nationalNumber.remove': siteRead(
+    async (c) => officialIds.removeNationalNumber(await idDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'employer.officialNumber.set': siteMutation(async (c, b) =>
+    officialIds.setEmployerNumber(await idDeps(c), c.actor, id(c), b),
+  ),
+  'employer.officialNumber.remove': siteRead(
+    async (c) => officialIds.removeEmployerNumber(await idDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.officialPlace.set': siteMutation(async (c, b) =>
+    officialIds.setSitePlace(await idDeps(c), c.actor, id(c), b),
+  ),
+  'worksite.officialPlace.remove': siteRead(
+    async (c) => officialIds.removeSitePlace(await idDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'officialDay.get': siteRead(
     (c) => declarations.officialDay(officialDeps(c), c.actor, c.url.searchParams.get('date')),
     (day) => day,
@@ -550,7 +634,89 @@ const SITE_HANDLERS = {
   'officialSubmission.reconcile': siteMutation((c) =>
     reconcileSubmission(officialDeps(c), c.actor, id(c)),
   ),
+  'vehicles.list': siteRead(
+    (c) => vehicles.listVehicles(vehicleDeps(c), c.actor),
+    (list) => ({ vehicles: list }),
+  ),
+  'vehicles.create': siteMutation(
+    (c, b) => vehicles.createVehicle(vehicleDeps(c), c.actor, b),
+    201,
+  ),
+  'vehicle.update': siteMutation((c, b) =>
+    vehicles.updateVehicle(vehicleDeps(c), c.actor, id(c), b),
+  ),
+  'vehicle.assignments.create': siteMutation(
+    (c, b) => vehicles.assignVehicle(vehicleDeps(c), c.actor, id(c), b),
+    201,
+  ),
+  'vehicleAssignment.end': siteMutation((c, b) =>
+    vehicles.endVehicleAssignment(vehicleDeps(c), c.actor, id(c), b),
+  ),
+  'me.vehicles': siteRead(
+    (c) => vehicles.myVehicles(vehicleDeps(c), c.actor),
+    (value) => value,
+  ),
+  'me.trips.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await vehicles.recordTrip(vehicleDeps(c), c.actor, body);
+      // A replay answers 200 with the stored trip, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'trips.list': siteRead(
+    (c) =>
+      vehicles.listTrips(
+        vehicleDeps(c),
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (list) => list,
+  ),
+  'trip.get': siteRead(
+    (c) => vehicles.getTrip(vehicleDeps(c), c.actor, id(c)),
+    (trip) => trip,
+  ),
+  'trip.corrections.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await vehicles.correctTrip(vehicleDeps(c), c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
 } satisfies Partial<Record<RouteId, Handler>>;
+
+/** Vehicles and trips (E3, ADR 0021). */
+function vehicleDeps(c: Context): vehicles.VehicleDeps {
+  return {
+    vehicles: new D1VehicleStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    random: c.sites.random,
+    companyTimeZone: c.sites.companyTimeZone,
+  };
+}
+
+/** Restricted identifiers (ADR 0019): national numbers are sealed only when OFFICIAL_ID_KEY is set. */
+async function idDeps(c: Context): Promise<officialIds.OfficialIdentifierDeps> {
+  return {
+    ids: new D1OfficialIdStore(c.env.DB),
+    sealer: await OfficialIdCipher.fromSecret(c.env.OFFICIAL_ID_KEY),
+    store: c.sites.store,
+    clock: c.sites.clock,
+  };
+}
+
+/** The adapter's read of the restricted identifiers, or null without OFFICIAL_ID_KEY. */
+function officialContexts(env: Env): OfficialContextSource | null {
+  if (env.OFFICIAL_ID_KEY === undefined) return null;
+  const cipher = OfficialIdCipher.fromSecret(env.OFFICIAL_ID_KEY);
+  return {
+    forSubmission: async (submission) => {
+      const ready = await cipher;
+      return ready === null
+        ? null
+        : new D1OfficialContexts(env.DB, ready).forSubmission(submission);
+    },
+  };
+}
 
 /** Declarations and official attendance (BE2): no provider unless the mock is enabled locally. */
 function officialDeps(c: Context): declarations.DeclarationDeps & OfficialAttendanceDeps {
@@ -558,7 +724,11 @@ function officialDeps(c: Context): declarations.DeclarationDeps & OfficialAttend
   return {
     declarations: declarationStore,
     submissions: new D1SubmissionStore(c.env.DB),
-    providers: officialProviders(c.env, c.url.hostname),
+    // The adapter's own settings (ADR 0018) keep it off; the mapping alone does not enable it.
+    providers: officialProviders(c.env, c.url.hostname, {
+      contexts: officialContexts(c.env),
+      fetch: (input, init) => fetch(input, init),
+    }),
     store: c.sites.store,
     clock: c.sites.clock,
     random: c.sites.random,
@@ -868,6 +1038,8 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     workOrders: new D1WorkOrderStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     planning: new D1PlanningStore(env.DB),
+    absenceRequests: new D1AbsenceRequestStore(env.DB),
+    payroll: new D1PayrollStore(env.DB),
     retention: new D1RetentionStore(env.DB),
     objects: objectStore(env),
     sha256Hex: sha256OfBytes,
@@ -985,6 +1157,7 @@ export default {
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,
         shifts: kept.records?.plans?.shifts ?? null,
+        absenceRequests: kept.records?.plans?.absenceRequests ?? null,
         workOrders: kept.records?.workOrders?.workOrders ?? null,
         auditEvents: kept.records?.audit?.deleted ?? null,
       }),

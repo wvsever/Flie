@@ -320,3 +320,121 @@ export interface OfficialDay {
   readonly submissions: readonly OfficialSubmission[];
   readonly unsettled: readonly OfficialSubmission[];
 }
+
+/** Vehicles and trips (E3, ADR 0021): odometer readings only, never a location. */
+export type OdometerUnit = 'km' | 'mi';
+export const TRIP_PURPOSES = ['site', 'supplies', 'client', 'other'] as const;
+export type TripPurpose = (typeof TRIP_PURPOSES)[number];
+
+export interface Vehicle {
+  readonly id: string;
+  readonly label: string;
+  readonly plate: string | null;
+  readonly unit: OdometerUnit;
+  readonly state: RecordState;
+  readonly version: number;
+}
+
+export interface VehicleAssignment {
+  readonly id: string;
+  readonly vehicleId: string;
+  readonly workerId: string;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+  readonly version: number;
+}
+
+export interface VehicleView extends Vehicle {
+  readonly assignments: readonly (VehicleAssignment & { readonly workerName: string })[];
+  readonly lastReading: number | null;
+}
+
+export interface MyVehicle {
+  readonly id: string;
+  readonly label: string;
+  readonly plate: string | null;
+  readonly unit: OdometerUnit;
+  readonly lastReading: number | null;
+}
+
+export interface MyVehicles {
+  readonly date: string;
+  readonly earliestDate: string;
+  readonly workerId: string | null;
+  readonly vehicles: readonly MyVehicle[];
+}
+
+export interface TripCorrection {
+  readonly id: string;
+  readonly tripId: string;
+  readonly previousStartReading: number;
+  readonly previousEndReading: number;
+  readonly startReading: number;
+  readonly endReading: number;
+  readonly reason: string;
+  readonly correctedBy: string;
+  readonly correctedByName: string | null;
+  readonly correctedAt: string;
+}
+
+export interface Trip {
+  readonly id: string;
+  readonly vehicleId: string;
+  readonly vehicleLabel: string;
+  readonly plate: string | null;
+  readonly unit: OdometerUnit;
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly tripDate: string;
+  readonly startReading: number;
+  readonly endReading: number;
+  readonly recordedStartReading: number;
+  readonly recordedEndReading: number;
+  readonly purpose: TripPurpose | null;
+  readonly worksiteId: string | null;
+  readonly worksiteLabel: string | null;
+  readonly recordedBy: string;
+  readonly recordedAt: string;
+  readonly version: number;
+  readonly corrections: readonly TripCorrection[];
+}
+
+export interface TripList {
+  readonly from: string;
+  readonly to: string;
+  readonly complete: boolean;
+  readonly trips: readonly Trip[];
+}
+
+/** A site's configured place of work for official registrations (ADR 0019). */
+export type OfficialPlace =
+  | { readonly kind: 'coordinates'; readonly latitude: number; readonly longitude: number }
+  | {
+      readonly kind: 'address';
+      readonly postCode: string;
+      readonly municipalityName: string;
+      readonly streetName: string;
+      readonly houseNumber: string | null;
+      readonly boxNumber: string | null;
+    };
+
+/** What an administrator sees of the restricted identifiers: never a national number. */
+export interface OfficialIdentifiers {
+  readonly workers: readonly {
+    readonly workerId: string;
+    readonly last4: string;
+    readonly updatedAt: string;
+  }[];
+  readonly employers: readonly {
+    readonly employerId: string;
+    readonly kind: 'enterprise' | 'foreign-vat';
+    readonly number: string;
+    readonly updatedAt: string;
+  }[];
+  readonly sites: readonly {
+    readonly worksiteId: string;
+    readonly place: OfficialPlace;
+    readonly updatedAt: string;
+  }[];
+  readonly canStoreNationalNumbers: boolean;
+}

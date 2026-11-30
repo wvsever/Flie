@@ -96,3 +96,33 @@ test('an administrator registers a CIAW daily presence through the mock and sees
   await card.getByRole('button', { name: 'Remove declaration 1Y1SYNTHETXC0' }).click();
   await expect(card).toContainText('No declaration recorded.');
 });
+
+test('an administrator stores a national number, sees only its last four digits, and removes it', async ({
+  page,
+}) => {
+  // Synthetic: birth month 13 is used by no Belgian numbering scheme.
+  const national = '99.13.99-001.72';
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/official-attendance');
+  await page.getByRole('link', { name: 'Official identifiers' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Official identifiers');
+  const numbers = page.getByRole('region', { name: 'National numbers' });
+  await numbers.getByLabel('Worker').selectOption({ label: 'Kim Roofer (demo, no login)' });
+  await numbers.getByLabel('National number', { exact: true }).fill('99139900173');
+  await numbers.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('This is not a valid national number')).toBeVisible();
+  await numbers.getByLabel('National number', { exact: true }).fill(national);
+  await numbers.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('The number ending in 0172 is stored encrypted.')).toBeVisible();
+  await expect(numbers.getByLabel('National number', { exact: true })).toHaveValue('');
+  const kim = numbers.getByRole('listitem').filter({ hasText: 'Kim Roofer' });
+  await expect(kim).toContainText('Set, ending in 0172');
+  await expect(page.locator('body')).not.toContainText('99139900172');
+  await expectNoAxeViolations(page);
+
+  // Leave the demo data as the other tests expect it.
+  await kim
+    .getByRole('button', { name: 'Remove the national number of Kim Roofer (demo, no login)' })
+    .click();
+  await expect(kim).toContainText('Not set');
+});

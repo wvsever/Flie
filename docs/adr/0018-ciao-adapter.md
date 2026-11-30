@@ -34,7 +34,7 @@ ADR 0017 gave official attendance a provider port, a resolver and a lifecycle, w
   - the secret `CIAO_PRIVATE_KEY`;
   - a restricted mapping.
 
-  The Worker passes no mapping, so no installation can enable the adapter today. No file in the repository sets any of these. The local mock, where enabled, replaces every real adapter.
+  Since ADR 0019 the Worker passes the restricted mapping whenever `OFFICIAL_ID_KEY` is set, so the adapter's own settings are what keep it off. No file in the repository sets any of these. The local mock, where enabled, replaces every real adapter.
 - **Tests.** Synthetic fixtures under `backend/test/fixtures/ciao/` are shaped like the contract and invented: none was recorded from RSZ, and the identifiers fail their check digits on purpose. The tests inject `fetch`, and `jose` verifies the client assertion independently.
 
 ## Consequences

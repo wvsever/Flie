@@ -1,5 +1,5 @@
 import { ApprovalHistory } from './approval-history';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,7 +21,7 @@ import { WeekCorrections } from './week-corrections';
 /** Weekly review for supervisors (their sites) and administrators (everyone). */
 @Component({
   selector: 'flie-timesheets',
-  imports: [ApprovalHistory, WeekCorrections],
+  imports: [ApprovalHistory, RouterLink, WeekCorrections],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .page.page-wide {
@@ -152,6 +152,11 @@ import { WeekCorrections } from './week-corrections';
             >{{ i18n.t('timesheets.export') }}</a
           >
           <span class="muted small">{{ i18n.t('timesheets.exportHint') }}</span>
+        </p>
+        <p>
+          <a class="btn btn-secondary" routerLink="/payroll" [queryParams]="{ week: week() }">{{
+            i18n.t('payroll.open')
+          }}</a>
         </p>
       }
 

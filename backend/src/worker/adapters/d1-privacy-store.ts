@@ -121,6 +121,19 @@ const SECTIONS: readonly {
           FROM absences WHERE worker_id = ?1 ORDER BY absence_date, starts_at`,
   },
   {
+    // Holiday and absence requests (E2, ADR 0024): reason category, days and decisions.
+    name: 'absenceRequests',
+    by: 'worker',
+    sql: `SELECT r.id, r.category, r.first_date AS firstDate, r.last_date AS lastDate, r.minutes,
+            (SELECT json_group_array(json_object('date', d.day_date, 'startsAt', d.starts_at,
+                'endsAt', d.ends_at, 'minutes', d.minutes))
+               FROM (SELECT * FROM absence_request_days WHERE request_id = r.id ORDER BY day_date) d) AS days,
+            r.state, r.decision_reason AS decisionReason, u.display_name AS decidedBy,
+            r.decided_at AS decidedAt, r.created_at AS createdAt, r.updated_at AS updatedAt
+          FROM absence_requests r LEFT JOIN users u ON u.id = r.decided_by
+          WHERE r.worker_id = ?1 ORDER BY r.first_date`,
+  },
+  {
     // Official attendance submissions (BE2): provider, action, times and the provider's receipt.
     name: 'officialSubmissions',
     by: 'worker',
@@ -129,6 +142,41 @@ const SECTIONS: readonly {
             o.receipt_reference AS receiptReference, o.created_at AS createdAt
           FROM official_submissions o JOIN worksites s ON s.id = o.worksite_id WHERE o.worker_id = ?1
           ORDER BY o.created_at`,
+  },
+  {
+    // Vehicles and trips (E3): odometer readings only, never a location.
+    name: 'vehicleAssignments',
+    by: 'worker',
+    sql: `SELECT a.id, v.label AS vehicle, v.plate, a.starts_on AS startsOn, a.ends_on AS endsOn
+          FROM vehicle_assignments a JOIN vehicles v ON v.id = a.vehicle_id WHERE a.worker_id = ?1
+          ORDER BY a.starts_on`,
+  },
+  {
+    name: 'trips',
+    by: 'worker',
+    sql: `SELECT t.id, v.label AS vehicle, v.plate, v.odometer_unit AS unit, t.trip_date AS tripDate,
+            t.recorded_start_reading AS recordedStartReading, t.recorded_end_reading AS recordedEndReading,
+            t.start_reading AS startReading, t.end_reading AS endReading, t.purpose, s.label AS worksite,
+            t.recorded_at AS recordedAt
+          FROM vehicle_trips t JOIN vehicles v ON v.id = t.vehicle_id LEFT JOIN worksites s ON s.id = t.worksite_id
+          WHERE t.worker_id = ?1 ORDER BY t.trip_date, t.start_reading`,
+  },
+  {
+    name: 'tripCorrections',
+    by: 'worker',
+    sql: `SELECT c.id, c.trip_id AS tripId, c.previous_start_reading AS previousStartReading,
+            c.previous_end_reading AS previousEndReading, c.start_reading AS startReading,
+            c.end_reading AS endReading, c.reason, u.display_name AS madeBy, c.corrected_at AS correctedAt
+          FROM vehicle_trip_corrections c JOIN vehicle_trips t ON t.id = c.trip_id
+            LEFT JOIN users u ON u.id = c.corrected_by
+          WHERE t.worker_id = ?1 ORDER BY c.corrected_at`,
+  },
+  {
+    // Restricted identifiers (ADR 0019): whether a national number is held, never the number.
+    name: 'officialIdentifiers',
+    by: 'worker',
+    sql: `SELECT '•••••••' || national_number_last4 AS nationalNumber, updated_at AS updatedAt
+          FROM worker_official_ids WHERE worker_id = ?1`,
   },
   {
     name: 'auditEvents',
@@ -243,6 +291,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       count('engagements WHERE worker_id = ?1 AND (ends_on IS NULL OR ends_on >= ?2)', w, today),
       count('assignments WHERE worker_id = ?1 AND (ends_on IS NULL OR ends_on >= ?2)', w, today),
       count('shifts WHERE worker_id = ?1 AND shift_date >= ?2', w, today),
+
       count(
         `work_orders WHERE state <> 'accepted' AND (assignee_worker_id = ?2
            OR id IN (SELECT work_order_id FROM work_order_photos WHERE uploader_user_id = ?1))`,
@@ -259,6 +308,12 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db
         .prepare("SELECT week_start FROM timesheets WHERE worker_id = ?1 AND state = 'approved'")
         .bind(w),
+      // Last, so the positions above stay as they are.
+      count(
+        'vehicle_assignments WHERE worker_id = ?1 AND (ends_on IS NULL OR ends_on >= ?2)',
+        w,
+        today,
+      ),
     ]);
     const n = (index: number): number =>
       (results[index]?.results[0] as { n: number } | undefined)?.n ?? 0;
@@ -267,6 +322,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       liveSessions: n(1),
       activeEngagements: n(2),
       activeAssignments: n(3),
+      activeVehicleAssignments: n(9),
       futureShifts: n(4),
       openWorkOrders: n(5),
       unapprovedTimesheets: n(6),
@@ -353,6 +409,13 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db
         .prepare("DELETE FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1")
         .bind(u),
+      // Their absence requests, with days and history; the planned days went with the absences.
+      ...[
+        'DELETE FROM absence_request_changes WHERE request_id IN (SELECT id FROM absence_requests WHERE worker_id = ?1)',
+        'DELETE FROM absence_request_days WHERE request_id IN (SELECT id FROM absence_requests WHERE worker_id = ?1)',
+        'DELETE FROM absence_requests WHERE worker_id = ?1',
+      ].map((sql) => this.db.prepare(sql).bind(w)),
+      this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;

@@ -64,7 +64,7 @@ Internal timekeeping and official submissions are separate bounded contexts. Pro
 Free tier is a target, not an SLA. Monitor Worker CPU, bundle size, requests, D1 scanned/written rows and R2 bytes/operations. Prefer efficient indexes, bounded requests, direct compressed uploads, caching static assets only, and no polling loops. Free quotas can reject requests; provide graceful failure and official statutory fallback. Benchmark signing/authentication within the Worker limits. EU D1/R2 jurisdiction does not ensure EU-only compute; assess transfer terms and alternative EU-hosted deployment before real personal data.
 
 ## Portability
-Keep domain rules independent, SQL migrations SQLite-compatible where possible, and storage behind an object-store interface. Document exports in CSV/JSON and object manifest. Cloudflare is first deployment target, not a promise of zero vendor dependencies.
+Keep domain rules independent, SQL migrations SQLite-compatible where possible, and storage behind an object-store interface. Document exports in CSV/JSON and object manifest. Cloudflare is first deployment target, not a promise of zero vendor dependencies. An experimental [Node.js host](docs/node-host.md) runs the same Worker module with SQLite and an S3-compatible bucket in place of D1 and R2 and passes the same API conformance suite ([ADR 0022](docs/adr/0022-node-host.md)).
 
 ## Official platform references
 - https://developers.cloudflare.com/workers/languages/typescript/
@@ -73,3 +73,7 @@ Keep domain rules independent, SQL migrations SQLite-compatible where possible, 
 - https://developers.cloudflare.com/workers/local-development/
 - https://developers.cloudflare.com/d1/platform/pricing/
 - https://developers.cloudflare.com/r2/pricing/
+
+## Hosted demo target (accepted; implementation pending)
+
+One shared synthetic company on existing Cloudflare Worker/D1/KV, independent reviewer sessions through Google and Microsoft OIDC. Reviewer principal is not a company member; active fictional member is the effective RBAC actor. Selection is server-side and role/site scope is checked on each request. No workspace or tenant dimension. Demo environment detection is separate from provider configuration; preserve restrictions/reset, no anonymous fallback and no production persona API. [ADR amendment](docs/adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026) · [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth).
