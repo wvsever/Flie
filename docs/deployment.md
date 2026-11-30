@@ -23,6 +23,7 @@ npm run check                   # format, lint, type checks, both unit suites, c
 | `npm run smoke` | Starts `wrangler dev --local` in a throwaway directory and checks health before and after migration, JSON 404s for unknown API paths, SPA fallback, security headers, manifest and icons, and a private R2 put/get/delete. Needs `npm run build` first. |
 | `npm run dev` | Builds the frontend, applies local D1 migrations and serves the app and API on http://localhost:8787. Run `npm run db:seed:local` once for the synthetic demo company, members, workers (one without a login, from a subcontractor), projects, sites and assignments, then use a demo account on the sign-in page. |
 | `npm run workload` | The A3 cost workload: a 25-worker crew works one week through the Worker against local D1 after a year of seeded history. Prints rows read and written per day and per route, and fails if a day exceeds the D1 or Workers free allowance or a request reads 5,000 rows or more. Takes about 15 seconds. See [cost workload](#cost-workload). |
+| `npm run rehearse:backup` | Backup and restore rehearsal (REL1): builds a synthetic installation in a throwaway directory, exports D1 and copies every photo object, restores both into empty local storage and compares every table and photo checksum. It also checks that the comparison catches a changed row. Needs `npm run build -w frontend` first. Takes about 30 seconds. See [backup and restore](#backup-and-restore). |
 | `npm run e2e` | Playwright browser tests (mobile and desktop Chromium) against a fresh local database. Needs `npm run build -w frontend`. |
 | `npm run dev:web` | Angular dev server on http://localhost:4200 with `/api` proxied to `npm run dev -w backend`. |
 | `npm run db:migrate:local` / `npm run db:seed:local` | Apply migrations from `database/migrations` and the synthetic seed to the local D1 database in `backend/.wrangler/`. |
@@ -84,6 +85,38 @@ Test each migration on a disposable local database (`npm run smoke` starts from 
 
 ## Operational limits
 Check current official limits and set conservative monitoring thresholds. Free quotas may hard-fail and R2 can incur billable overages. Evaluate CPU for auth/signing, D1 query efficiency, photo size, storage, upload operations and account-wide limits. Establish retention, backup and restoration costs; no assumption of free production availability. For statutory registration, provide direct official fallback in the app and operating procedure.
+
+## Backup and restore
+
+Each company runs its own backups; the project holds no copy of anyone's data. The procedure below is rehearsed locally by `npm run rehearse:backup` on every check. Remote behaviour (export size limits, D1 Time Travel, R2 throughput) has not been measured; check the current Cloudflare documentation for your plan before relying on it.
+
+**What to back up**
+
+- **D1:** the whole database, as one SQL export. It holds the schema, the migration log, every record and the photo index.
+- **R2 photos:** every object the database lists as stored (`work_order_photos.object_key`), with its recorded SHA-256. A photo without a database row is not part of the installation and is not backed up.
+- **Configuration:** the filled-in Wrangler configuration and the names of its secrets, from the operator's private repository or secret store. Secret values stay in the secret store; never put them in a backup.
+
+**How often and where.** Export D1 daily and copy new photos daily, keeping at least 14 daily and 8 weekly copies. Keep the copies outside the Cloudflare account, in storage the company controls, encrypted and readable only by the operator. They contain personal data, so the same retention rules apply as for the live data. D1 Time Travel restores the live database to a moment within the last 30 days (see `wrangler d1 time-travel restore --help`). It is a fast undo for mistakes, not a backup: it disappears with the account.
+
+**Back up** (names in angle brackets come from the operator's configuration)
+
+```sh
+wrangler d1 export <database> --remote --output backup/d1-$(date -u +%Y%m%d).sql
+wrangler d1 execute <database> --remote --json --command \
+  "SELECT object_key, sha256 FROM work_order_photos WHERE state = 'stored'" > backup/photos.json
+# For each listed key that is not in the backup yet:
+wrangler r2 object get <bucket>/<object_key> --remote --file backup/objects/<file>
+```
+
+Check each copied object's SHA-256 against `photos.json` before relying on the backup.
+
+**Restore into a fresh environment**
+
+1. Create an empty D1 database and a private R2 bucket, and put their IDs in a copy of the configuration.
+2. `wrangler d1 execute <new database> --remote --file backup/d1-<date>.sql`. The export carries the schema and the migration log, so do not apply migrations first. Afterwards `wrangler d1 migrations list` must report nothing to apply for that release.
+3. Put every object back under its original key: `wrangler r2 object put <new bucket>/<object_key> --remote --file backup/objects/<file>`.
+4. Deploy the same release, sign in as an administrator, and check the health endpoint, a week's timesheet export and a photo. Then compare row counts and photo checksums with the backup, as the rehearsal does.
+5. Only then point the domain at the restored environment.
 
 ## Scheduled maintenance
 
