@@ -15,19 +15,20 @@ npm run check                   # format, lint, type checks, repository checks, 
 
 | Command | What it does |
 |---|---|
-| `npm test` | Backend suite (Vitest in workerd with local D1/R2), then the Angular suite (Vitest with jsdom). Each fails if it finds zero tests. |
+| `npm test` | Backend suite (Vitest in workerd with local D1/R2), the [Node.js host](node-host.md) suite (Vitest in plain Node with SQLite and a test S3 server, including the same API conformance checks), then the Angular suite (Vitest with jsdom). Each fails if it finds zero tests. |
 | `npm run test -w backend` / `npm run test -w frontend` | One suite only. |
 | `npm run typecheck` | Strict TypeScript for the Worker, the Angular app and specs, and the tooling scripts. |
 | `npm run lint` / `npm run format:check` | ESLint (strict type-checked and Angular template accessibility rules) and Prettier. |
-| `npm run build` | Production Angular PWA to `frontend/dist/frontend/browser`, then a Worker dry-run bundle to `backend/dist`. Nothing is uploaded. |
+| `npm run build` | Production Angular PWA to `frontend/dist/frontend/browser`, then a Worker dry-run bundle to `backend/dist` and the [Node.js host](node-host.md) bundle to `backend/dist/node-host/flie-node.mjs`. Nothing is uploaded. |
 | `npm run smoke` | Starts `wrangler dev --local` in a throwaway directory and checks health before and after migration, JSON 404s for unknown API paths, SPA fallback, security headers, manifest and icons, and a private R2 put/get/delete. Needs `npm run build` first. |
 | `npm run dev` | Builds the frontend, applies local D1 migrations and serves the app and API on http://localhost:8787. Run `npm run db:seed:local` once for the synthetic demo company, members, workers (one without a login, from a subcontractor), projects, sites and assignments, then use a demo account on the sign-in page. |
 | `npm run workload` | The A3 cost workload: a 25-worker crew works one week through the Worker against local D1 after a year of seeded history. Prints rows read and written per day and per route, and fails if a day exceeds the D1 or Workers free allowance or a request reads 5,000 rows or more. Takes about 15 seconds. See [cost workload](#cost-workload). |
 | `npm run rehearse:backup` | Backup and restore rehearsal (REL1): builds a synthetic installation in a throwaway directory, exports D1 and copies every photo object, restores both into empty local storage and compares every table and photo checksum. It also checks that the comparison catches a changed row. Needs `npm run build -w frontend` first. Takes about 30 seconds. See [backup and restore](#backup-and-restore). |
 | `npm run rehearse:bootstrap` | Rehearses `npm run bootstrap:admin` against a throwaway local database: an empty database, a repeated run before the link is used, a run once an administrator exists, and bad input. Takes about 25 seconds. See [sign-in configuration](#sign-in-configuration). |
+| `npm run rehearse:node-host` | Node.js host rehearsal (REL2): builds a synthetic Cloudflare installation in local D1 and R2, backs it up, imports the backup into the [Node.js host](node-host.md) (SQLite and an in-process S3 test server), compares every table and photo checksum, checks that a changed object is refused, then serves it and prints start-up time, memory and request latency. Needs `npm run build` first. Takes about 35 seconds. |
 | `npm run demo` | Builds the frontend, **replaces** the local database with a realistic demo company and serves it on http://localhost:8787. See [demo company](#demo-company). |
 | `npm run demo:data -- [--reset] [--language nl\|fr] [--crew 25]` | Builds only the demo company. Refuses to replace existing local data without `--reset`. `--crew` adds up to 200 more employees across the active sites; 25 take about two minutes, mostly waiting out the change rate limit. |
-| `npm run demo:reviewer` | Like `npm run demo`, but serves the demo entry as an authenticated shared demo: on the sign-in page choose **Continue as a local reviewer**, then a person; switch from the banner. Loopback only; no identity provider. See [authenticated demo target](#authenticated-demo-target). |
+| `npm run demo:reviewer` | Like `npm run demo`, but serves the demo entry as an authenticated shared demo: on the sign-in page choose **Sign in** under the local accounts, then a person; switch from the banner. Loopback only; no identity provider. See [authenticated demo target](#authenticated-demo-target). |
 | `npm run demo:snapshot` | Rebuilds `database/seed/demo-company.sql`, the public demo's company, through the app in a throwaway database: no photos and no clock-ins for today. Run it after a migration; a backend test fails until it is rebuilt. Needs `npm run build -w frontend`. See [public demo installation](#public-demo-installation). |
 | `npm run rehearse:demo` | Builds the demo company in a throwaway database and checks the dashboard has work waiting, so a schema change cannot quietly break the demo. Takes about 20 seconds. |
 | `npm run e2e:demo` | Builds the demo company in a throwaway database, serves it, and walks the [demo guide](demo-guide.md) in Chromium: every person it names, the plan revision, the reopened week's history, work to accept, a supervisor's site scope and the CSV. Part of `npm run check`; takes about 30 seconds after the build. |
@@ -186,6 +187,10 @@ Check each copied object's SHA-256 against `photos.json` before relying on the b
 3. Put every object back under its original key: `wrangler r2 object put <new bucket>/<object_key> --remote --file backup/objects/<file>`.
 4. Deploy the same release, sign in as an administrator, and check the health endpoint, a week's timesheet export and a photo. Then compare row counts and photo checksums with the backup, as the rehearsal does.
 5. Only then point the domain at the restored environment.
+
+## Leaving Cloudflare
+
+An installation can be moved to the experimental [Node.js host](node-host.md): one Node.js process with a SQLite file and a private S3-compatible bucket, running the same Worker code. Its `import` command takes the backup above and checks every photo against its recorded SHA-256 before and after writing it. It is proven locally only ([ADR 0022](adr/0022-node-host.md)); do not run a pilot on it yet.
 
 ## Public demo installation
 

@@ -1181,6 +1181,144 @@ async function plan(): Promise<number> {
 }
 
 /** Today, live: crews clock in at their sites, if it is a working day and during working hours. */
+// ---------------------------------------------------------------------------
+// Vehicles and mileage (E3), time-off requests (E2) and payroll mappings, all through the API.
+
+interface TripOutcome {
+  readonly trip: { readonly id: string; readonly version: number };
+}
+
+/** Three vehicles: two vans with drivers who logged last week's trips, and one in the pool. */
+async function vehicles(): Promise<number> {
+  const drivers: [PersonKey, string, number][] = [
+    ['e1', text.vehicles.van1, 48_210],
+    ['sup1', text.vehicles.van2, 112_840],
+  ];
+  let trips = 0;
+  for (const [key, label, odometer] of drivers) {
+    const { id } = await api<{ id: string }>('admin', 'POST', '/vehicles', { label, unit: 'km' });
+    await api('admin', 'POST', `/vehicles/${id}/assignments`, {
+      workerId: workerOf(key),
+      startsOn: setupDate,
+      endsOn: null,
+    });
+    // A worker may record a trip up to seven days back; today stays empty, as in a snapshot.
+    const days = Array.from({ length: 7 }, (_, n) => addDays(today, n - 7)).filter(
+      (date) => isWorkday(date) && siteFor(key, date) !== null,
+    );
+    let reading = odometer;
+    for (const [index, date] of days.entries()) {
+      const site = siteFor(key, date) ?? 'yard';
+      const distance = between(18, 74);
+      const supplies = site === 'yard';
+      // The van driver's latest trip is typed with an extra digit, and corrected below.
+      const typo = key === 'e1' && index === days.length - 1;
+      const outcome = await api<TripOutcome>(key, 'POST', '/me/trips', {
+        id: randomUUID(),
+        vehicleId: id,
+        tripDate: date,
+        startReading: reading,
+        endReading: reading + (typo ? distance * 10 : distance),
+        purpose: supplies ? 'supplies' : 'site',
+        worksiteId: supplies ? null : siteIds[site],
+      });
+      if (typo) {
+        await api('admin', 'POST', `/trips/${outcome.trip.id}/corrections`, {
+          id: randomUUID(),
+          version: outcome.trip.version,
+          startReading: reading,
+          endReading: reading + distance,
+          reason: text.tripTypo,
+        });
+      }
+      reading += distance;
+      trips += 1;
+    }
+  }
+  await api('admin', 'POST', '/vehicles', { label: text.vehicles.pickup, unit: 'km' });
+  return trips;
+}
+
+/** The first workday on or after a date. */
+function workdayFrom(date: string): string {
+  let day = date;
+  while (!isWorkday(day)) day = addDays(day, 1);
+  return day;
+}
+
+/** Time off asked for in the coming weeks: two waiting, two approved and one refused. */
+async function timeOffRequests(): Promise<number> {
+  interface Asked {
+    readonly key: PersonKey;
+    readonly category: string;
+    readonly from: number;
+    readonly days: number;
+    readonly half?: boolean;
+    readonly answer?: { readonly action: 'approve' | 'refuse'; readonly reason?: string };
+  }
+  const asked: Asked[] = [
+    { key: 'e2', category: 'holiday', from: 21, days: 3, answer: { action: 'approve' } },
+    { key: 'sup2', category: 'family-event', from: 16, days: 1, answer: { action: 'approve' } },
+    {
+      key: 'e7',
+      category: 'unpaid-leave',
+      from: 11,
+      days: 1,
+      answer: { action: 'refuse', reason: 'staffing' },
+    },
+    { key: 'e5', category: 'compensatory-rest', from: 15, days: 1 },
+    { key: 'e6', category: 'training', from: 18, days: 1, half: true },
+  ];
+  for (const request of asked) {
+    const days: { date: string; startsAt?: string; endsAt?: string }[] = [];
+    let date = workdayFrom(addDays(today, request.from));
+    while (days.length < request.days) {
+      days.push(request.half === true ? { date, startsAt: '08:00', endsAt: '12:00' } : { date });
+      date = workdayFrom(addDays(date, 1));
+    }
+    const created = await api<{ request: { id: string; version: number } }>(
+      request.key,
+      'POST',
+      '/me/absence-requests',
+      { id: randomUUID(), category: request.category, days },
+    );
+    if (request.answer !== undefined) {
+      await api('admin', 'POST', `/absence-requests/${created.request.id}/actions`, {
+        mutationId: randomUUID(),
+        version: created.request.version,
+        action: request.answer.action,
+        ...(request.answer.reason === undefined ? {} : { reason: request.answer.reason }),
+      });
+    }
+  }
+  return asked.length;
+}
+
+/** A payroll mapping from the first week of history, and a second version from two weeks ago. */
+async function payrollMappings(): Promise<number> {
+  const first = await api<{ mapping: { version: number } }>('admin', 'POST', '/payroll/mappings', {
+    mutationId: randomUUID(),
+    basedOnVersion: 0,
+    effectiveFrom: weeks[0],
+    formatName: text.payrollFormat,
+    codes: { worked: 'D-100', holiday: 'D-200', 'compensatory-rest': 'D-210' },
+  });
+  await api('admin', 'POST', '/payroll/mappings', {
+    mutationId: randomUUID(),
+    basedOnVersion: first.mapping.version,
+    effectiveFrom: twoWeeksAgo,
+    formatName: text.payrollFormat,
+    codes: {
+      worked: 'D-100',
+      holiday: 'D-200',
+      'compensatory-rest': 'D-210',
+      'family-event': 'D-220',
+      training: 'D-300',
+    },
+  });
+  return 2;
+}
+
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
   let clockedIn = 0;
@@ -1250,6 +1388,11 @@ const DATE_COLUMNS = new Set([
   'shift_date',
   'absence_date',
   'from_date',
+  'trip_date',
+  'first_date',
+  'last_date',
+  'day_date',
+  'effective_from',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -1264,6 +1407,8 @@ const CLOCK_TIMES = new Set([
   'shifts.ends_at',
   'absences.starts_at',
   'absences.ends_at',
+  'absence_request_days.starts_at',
+  'absence_request_days.ends_at',
 ]);
 const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const STATEMENT_BYTES = 90_000; // D1 allows 100 KB per statement.
@@ -1409,6 +1554,9 @@ async function main(): Promise<void> {
     const approvedWeeks = await timesheets();
     const orders = await workOrders();
     const shifts = await plan();
+    const trips = await vehicles();
+    const requests = await timeOffRequests();
+    const mappings = await payrollMappings();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -1429,6 +1577,9 @@ async function main(): Promise<void> {
     );
     console.log(
       `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
+    );
+    console.log(
+      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;

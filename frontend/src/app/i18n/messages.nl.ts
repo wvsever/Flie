@@ -12,6 +12,8 @@ export const nl: CoreMessages = {
   'nav.settings': 'Instellingen',
   'nav.more': 'Meer',
   'nav.official': 'Officiële aanwezigheid',
+  'nav.payroll': 'Loonexport',
+  'nav.vehicles': 'Voertuigen',
   'nav.main': 'Hoofdmenu',
   'nav.account': 'Accountmenu',
   'language.label': 'Taal',
@@ -83,18 +85,14 @@ export const nl: CoreMessages = {
   'account.signOutOffline':
     'Afmelden kan alleen met verbinding. Probeer opnieuw als je online bent.',
   'error.persona-changed':
-    'Een ander tabblad handelt nu als iemand anders. Deze pagina is bijgewerkt; controleer als wie je handelt en probeer opnieuw.',
+    'Een ander tabblad handelt nu als iemand anders. Controleer wie je bent en probeer opnieuw.',
   'demo.sharedBanner':
-    'Gedeelde demo met verzonnen gegevens. Elke bezoeker ziet hetzelfde bedrijf en kan het wijzigen; alles wordt elke nacht teruggezet. Voer geen echte gegevens in.',
+    'Gedeelde demo met verzonnen gegevens, elke nacht teruggezet. Andere bezoekers zien je wijzigingen. Voer geen echte gegevens in.',
   'demo.actingAs': 'Je handelt als {name}, {role}',
   'demo.switch': 'Andere persoon',
-  'signIn.reviewerTitle': 'Probeer de demo van Flie',
   'signIn.reviewerHint':
-    'Meld je aan met je Google- of Microsoft-account en kies daarna een verzonnen persoon. Je account opent alleen de demo: andere bezoekers zien nooit wie je bent.',
-  'signIn.devReviewer': 'Doorgaan als lokale bezoeker',
-  'signIn.devReviewerHint': 'Alleen op deze computer: probeer de demo zonder identiteitsprovider.',
-  'signIn.error.session-ended':
-    'Je demosessie is afgelopen, bijvoorbeeld na het nachtelijke terugzetten. Meld je opnieuw aan.',
+    'Meld je aan met Google of Microsoft en kies daarna een verzonnen persoon. Andere bezoekers zien nooit wie je bent.',
+  'signIn.error.session-ended': 'Je demosessie is afgelopen. Meld je opnieuw aan.',
   'persona.current': 'Huidig',
   'account.signedInAs': 'Aangemeld als {name}',
   'account.unsentWarning':

@@ -11,7 +11,9 @@ import { Api, ApiError } from '../api/api';
 import type { Worker, Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import type { AbsenceCategory } from '../shared/absences';
 import { holdFocus } from '../shared/focus';
+import { AbsenceReview } from './absence-review';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 
 interface PlanShift {
@@ -32,6 +34,9 @@ interface PlanAbsence {
   readonly startsAt: string;
   readonly endsAt: string;
   readonly reason: string;
+  /** Set when the absence is a day of an approved time-off request (ADR 0024). */
+  readonly requestId: string | null;
+  readonly category: AbsenceCategory | null;
 }
 interface Plan {
   readonly shifts: PlanShift[];
@@ -43,6 +48,7 @@ interface Plan {
 /** Administrators plan shifts per worker and site, then publish a revision workers see. */
 @Component({
   selector: 'flie-plan',
+  imports: [AbsenceReview],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .page.plan-page {
@@ -304,6 +310,8 @@ interface Plan {
         </div>
       </section>
 
+      <flie-absence-review (changed)="reload()" />
+
       <section class="card" aria-labelledby="week-heading">
         <div class="week-head">
           <h2 id="week-heading">
@@ -376,24 +384,27 @@ interface Plan {
                                 >{{ absence.startsAt }}–{{ absence.endsAt }}</span
                               >
                               <span class="entry-site"
-                                >{{ i18n.t('plan.absent') }} {{ absence.reason }}</span
+                                >{{ i18n.t('plan.absent') }} {{ absenceLabel(absence) }}</span
                               >
-                              <button
-                                type="button"
-                                class="entry-remove"
-                                [disabled]="busy()"
-                                (click)="removeAbsence(absence.id)"
-                                [attr.aria-label]="
-                                  i18n.t('plan.removeAbsence', {
-                                    name: absence.workerName,
-                                    date: i18n.formatLocalDate(absence.date),
-                                    time: absence.startsAt,
-                                  })
-                                "
-                                [attr.title]="i18n.t('plan.remove')"
-                              >
-                                ×
-                              </button>
+                              <!-- A day of an approved request goes by cancelling the request. -->
+                              @if (absence.requestId === null) {
+                                <button
+                                  type="button"
+                                  class="entry-remove"
+                                  [disabled]="busy()"
+                                  (click)="removeAbsence(absence.id)"
+                                  [attr.aria-label]="
+                                    i18n.t('plan.removeAbsence', {
+                                      name: absence.workerName,
+                                      date: i18n.formatLocalDate(absence.date),
+                                      time: absence.startsAt,
+                                    })
+                                  "
+                                  [attr.title]="i18n.t('plan.remove')"
+                                >
+                                  ×
+                                </button>
+                              }
                             </div>
                           }
                           @if (
@@ -481,25 +492,27 @@ interface Plan {
                   <span class="row-title">{{ absence.workerName }}</span>
                   <span class="row-meta">
                     <span class="badge" data-status="draft">{{ i18n.t('plan.absent') }}</span>
-                    {{ absence.startsAt }}–{{ absence.endsAt }} {{ absence.reason }}
+                    {{ absence.startsAt }}–{{ absence.endsAt }} {{ absenceLabel(absence) }}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  class="entry-remove"
-                  [disabled]="busy()"
-                  (click)="removeAbsence(absence.id)"
-                  [attr.aria-label]="
-                    i18n.t('plan.removeAbsence', {
-                      name: absence.workerName,
-                      date: i18n.formatLocalDate(absence.date),
-                      time: absence.startsAt,
-                    })
-                  "
-                  [attr.title]="i18n.t('plan.remove')"
-                >
-                  ×
-                </button>
+                @if (absence.requestId === null) {
+                  <button
+                    type="button"
+                    class="entry-remove"
+                    [disabled]="busy()"
+                    (click)="removeAbsence(absence.id)"
+                    [attr.aria-label]="
+                      i18n.t('plan.removeAbsence', {
+                        name: absence.workerName,
+                        date: i18n.formatLocalDate(absence.date),
+                        time: absence.startsAt,
+                      })
+                    "
+                    [attr.title]="i18n.t('plan.remove')"
+                  >
+                    ×
+                  </button>
+                }
               </li>
             }
             @if (countOn(selectedDay()) === 0) {
@@ -714,6 +727,18 @@ export class PlanPage implements OnInit {
 
   protected absencesFor(workerId: string, day: string): PlanAbsence[] {
     return this.absencesOn(day).filter((absence) => absence.workerId === workerId);
+  }
+
+  /** The free-text reason of an absence entered here, or the category of a request's day. */
+  protected absenceLabel(absence: PlanAbsence): string {
+    return absence.category === null
+      ? absence.reason
+      : this.i18n.t(`absence.category.${absence.category}`);
+  }
+
+  /** After a request is approved or cancelled, its days appear on or leave the plan. */
+  protected reload(): void {
+    void this.load();
   }
 
   protected countOn(day: string): number {

@@ -11,6 +11,7 @@ export type ErasureBlocker =
   | 'live-session'
   | 'active-engagement'
   | 'active-assignment'
+  | 'active-vehicle-assignment'
   | 'future-shift'
   | 'open-work-order'
   | 'unapproved-week';
@@ -20,6 +21,8 @@ export interface ErasureFacts {
   readonly liveSessions: number;
   readonly activeEngagements: number;
   readonly activeAssignments: number;
+  /** Vehicle assignments that run today or later (E3). */
+  readonly activeVehicleAssignments: number;
   readonly futureShifts: number;
   /** Work orders assigned to them, or with their photos, not yet accepted. */
   readonly openWorkOrders: number;
@@ -40,6 +43,7 @@ export function erasureBlockers(
   if (facts.liveSessions > 0) blockers.push('live-session');
   if (facts.activeEngagements > 0) blockers.push('active-engagement');
   if (facts.activeAssignments > 0) blockers.push('active-assignment');
+  if (facts.activeVehicleAssignments > 0) blockers.push('active-vehicle-assignment');
   if (facts.futureShifts > 0) blockers.push('future-shift');
   if (facts.openWorkOrders > 0) blockers.push('open-work-order');
   if (

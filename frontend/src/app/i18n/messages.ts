@@ -18,6 +18,8 @@ const en = {
   'nav.settings': 'Settings',
   'nav.more': 'More',
   'nav.official': 'Official attendance',
+  'nav.payroll': 'Payroll export',
+  'nav.vehicles': 'Vehicles',
   'nav.main': 'Main',
   'nav.account': 'Account menu',
   'language.label': 'Language',
@@ -84,20 +86,14 @@ const en = {
   'health.recheck': 'Check again',
   'account.signOut': 'Sign out',
   'account.signOutOffline': 'Signing out needs a connection. Try again when you are online.',
-  'error.persona-changed':
-    'Another tab now acts as someone else. This page has been updated; check who you are acting as and try again.',
+  'error.persona-changed': 'Another tab now acts as someone else. Check who you are and try again.',
   'demo.sharedBanner':
-    'Shared demo with invented data. Every reviewer sees the same company and can change it; it is reset every night. Do not enter real information.',
+    'Shared demo with invented data, reset every night. Other reviewers see your changes. Do not enter real information.',
   'demo.actingAs': 'Acting as {name}, {role}',
   'demo.switch': 'Switch person',
-  'signIn.reviewerTitle': 'Try the Flie demo',
   'signIn.reviewerHint':
-    'Sign in with your Google or Microsoft account, then choose an invented person to act as. Your account only opens the demo: other reviewers never see who you are.',
-  'signIn.devReviewer': 'Continue as a local reviewer',
-  'signIn.devReviewerHint':
-    'Only on this computer: try the demo reviewer flow without an identity provider.',
-  'signIn.error.session-ended':
-    'Your demo session has ended, for example after the nightly reset. Please sign in again.',
+    'Sign in with Google or Microsoft, then choose an invented person. Other reviewers never see who you are.',
+  'signIn.error.session-ended': 'Your demo session has ended. Please sign in again.',
   'persona.current': 'Current',
   'account.signedInAs': 'Signed in as {name}',
   'account.unsentWarning':

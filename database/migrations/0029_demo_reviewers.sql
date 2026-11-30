@@ -1,4 +1,4 @@
--- Migration 0026: reviewers of an authenticated shared demo (DEMO-AUTH, ADR 0016 amendment).
+-- Migration 0029: reviewers of an authenticated shared demo (DEMO-AUTH, ADR 0016 amendment).
 -- A reviewer signs in with a real identity provider but is never a company member: the
 -- business actor is the synthetic person the reviewer selects. Only a one-way hash of the
 -- provider identity is kept, never a name, email address, claim or token. The tables stay

@@ -12,6 +12,8 @@ export const fr: CoreMessages = {
   'nav.settings': 'Paramètres',
   'nav.more': 'Plus',
   'nav.official': 'Présence officielle',
+  'nav.payroll': 'Export de paie',
+  'nav.vehicles': 'Véhicules',
   'nav.main': 'Menu principal',
   'nav.account': 'Menu du compte',
   'language.label': 'Langue',
@@ -85,19 +87,14 @@ export const fr: CoreMessages = {
   'account.signOut': 'Se déconnecter',
   'account.signOutOffline': 'La déconnexion nécessite une connexion. Réessayez une fois en ligne.',
   'error.persona-changed':
-    'Un autre onglet agit maintenant en tant que quelqu’un d’autre. Cette page a été mise à jour ; vérifiez en tant que qui vous agissez et réessayez.',
+    'Un autre onglet agit maintenant en tant que quelqu’un d’autre. Vérifiez qui vous êtes et réessayez.',
   'demo.sharedBanner':
-    'Démo partagée avec des données inventées. Chaque visiteur voit la même entreprise et peut la modifier ; tout est réinitialisé chaque nuit. N’entrez pas de vraies informations.',
+    'Démo partagée avec des données inventées, réinitialisée chaque nuit. Les autres visiteurs voient vos modifications. N’entrez pas de vraies informations.',
   'demo.actingAs': 'Vous agissez en tant que {name}, {role}',
   'demo.switch': 'Changer de personne',
-  'signIn.reviewerTitle': 'Essayer la démo de Flie',
   'signIn.reviewerHint':
-    'Connectez-vous avec votre compte Google ou Microsoft, puis choisissez une personne inventée. Votre compte ouvre seulement la démo : les autres visiteurs ne voient jamais qui vous êtes.',
-  'signIn.devReviewer': 'Continuer comme visiteur local',
-  'signIn.devReviewerHint':
-    'Uniquement sur cet ordinateur : essayez la démo sans fournisseur d’identité.',
-  'signIn.error.session-ended':
-    'Votre session de démo est terminée, par exemple après la réinitialisation nocturne. Veuillez vous reconnecter.',
+    'Connectez-vous avec Google ou Microsoft, puis choisissez une personne inventée. Les autres visiteurs ne voient jamais qui vous êtes.',
+  'signIn.error.session-ended': 'Votre session de démo est terminée. Veuillez vous reconnecter.',
   'persona.current': 'Actuel',
   'account.signedInAs': 'Connecté en tant que {name}',
   'account.unsentWarning':

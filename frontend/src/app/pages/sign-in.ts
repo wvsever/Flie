@@ -171,14 +171,14 @@ const KNOWN_ERRORS = new Set([
           <!-- Loopback development of the authenticated demo: the persona flow without a provider. -->
           <section class="dev-accounts" aria-labelledby="dev-reviewer-heading">
             <h2 id="dev-reviewer-heading">{{ i18n.t('signIn.devTitle') }}</h2>
-            <p class="muted small">{{ i18n.t('signIn.devReviewerHint') }}</p>
+            <p class="muted small">{{ i18n.t('signIn.devHint') }}</p>
             <button
               type="button"
               class="btn btn-secondary btn-block"
               (click)="devReviewerSignIn()"
               [disabled]="busy()"
             >
-              {{ i18n.t('signIn.devReviewer') }}
+              {{ i18n.t('signIn.button') }}
             </button>
           </section>
         }
@@ -259,7 +259,7 @@ export class SignIn implements OnInit {
     this.demoOnly()
       ? 'signIn.demoTitle'
       : this.reviewerDemo()
-        ? 'signIn.reviewerTitle'
+        ? 'signIn.demoTitle'
         : 'signIn.title',
   );
   protected readonly intro = computed<MessageKey>(() =>

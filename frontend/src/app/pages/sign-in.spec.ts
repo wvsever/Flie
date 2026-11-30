@@ -164,8 +164,8 @@ describe('SignIn', () => {
     // No one-click people: reviewers sign in first and choose a person afterwards.
     http.expectNone('/api/v1/dev/members');
     const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelector('h1')?.textContent.trim()).toBe('Try the Flie demo');
-    expect(page.textContent).toContain('other reviewers never see who you are');
+    expect(page.querySelector('h1')?.textContent.trim()).toBe('Try Flie');
+    expect(page.textContent).toContain('Other reviewers never see who you are');
     expect(page.querySelector('flie-persona-list')).toBeNull();
     expect(buttons().map((button) => button.textContent.trim())).toEqual([
       'Sign in with Google',
@@ -184,8 +184,9 @@ describe('SignIn', () => {
     });
     const page = fixture.nativeElement as HTMLElement;
     expect(page.textContent).not.toContain('not set up');
-    const local = [...page.querySelectorAll('button')].find((b) =>
-      b.textContent.includes('Continue as a local reviewer'),
+    expect(page.textContent).toContain('Only on this computer');
+    const local = [...page.querySelectorAll('button')].find(
+      (b) => b.textContent.trim() === 'Sign in',
     );
     local?.click();
     const request = http.expectOne({ method: 'POST', url: '/api/v1/dev/reviewer' });

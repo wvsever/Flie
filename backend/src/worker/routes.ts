@@ -89,6 +89,24 @@ export type RouteId =
   | 'officialSubmissions.create'
   | 'officialSubmission.reconcile'
   | 'officialDay.get'
+  | 'me.absenceRequests'
+  | 'me.absenceRequests.create'
+  | 'absenceRequests.list'
+  | 'absenceRequest.get'
+  | 'absenceRequest.act'
+  | 'vehicles.list'
+  | 'vehicles.create'
+  | 'vehicle.update'
+  | 'vehicle.assignments.create'
+  | 'vehicleAssignment.end'
+  | 'me.vehicles'
+  | 'me.trips.create'
+  | 'trips.list'
+  | 'trip.get'
+  | 'trip.corrections.create'
+  | 'payrollMappings.list'
+  | 'payrollMappings.create'
+  | 'payrollWeek.get'
   | 'officialIdentifiers.get'
   | 'worker.nationalNumber.set'
   | 'worker.nationalNumber.remove'
@@ -172,6 +190,15 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/official-submissions/:id/reconcile',
     methods: { POST: 'officialSubmission.reconcile' },
   },
+  { path: '/vehicles', methods: { GET: 'vehicles.list', POST: 'vehicles.create' } },
+  { path: '/vehicles/:id', methods: { PATCH: 'vehicle.update' } },
+  { path: '/vehicles/:id/assignments', methods: { POST: 'vehicle.assignments.create' } },
+  { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
+  { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
+  { path: '/me/trips', methods: { POST: 'me.trips.create' } },
+  { path: '/trips', methods: { GET: 'trips.list' } },
+  { path: '/trips/:id', methods: { GET: 'trip.get' } },
+  { path: '/trips/:id/corrections', methods: { POST: 'trip.corrections.create' } },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
@@ -203,6 +230,18 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/plan/absences/:id', methods: { DELETE: 'plan.absence.delete' } },
   { path: '/plan/publish', methods: { POST: 'plan.publish' } },
   { path: '/me/schedule', methods: { GET: 'me.schedule' } },
+  {
+    path: '/me/absence-requests',
+    methods: { GET: 'me.absenceRequests', POST: 'me.absenceRequests.create' },
+  },
+  { path: '/absence-requests', methods: { GET: 'absenceRequests.list' } },
+  { path: '/absence-requests/:id', methods: { GET: 'absenceRequest.get' } },
+  { path: '/absence-requests/:id/actions', methods: { POST: 'absenceRequest.act' } },
+  {
+    path: '/payroll/mappings',
+    methods: { GET: 'payrollMappings.list', POST: 'payrollMappings.create' },
+  },
+  { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
   { path: '/photo-policy', methods: { GET: 'photoPolicy.get', PUT: 'photoPolicy.update' } },
   { path: '/rate-limit-alerts', methods: { GET: 'rateLimitAlerts.get' } },
   {

@@ -1,0 +1,331 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Api, ApiError } from '../api/api';
+import { CompanyProfile } from '../company/company.service';
+import { I18n } from '../i18n/i18n.service';
+import {
+  buildPayrollFile,
+  expectedTotals,
+  hoursAndMinutes,
+  payrollCsv,
+  reconcile,
+  type PayrollKind,
+  type PayrollMapping,
+  type PayrollWeek,
+} from '../shared/payroll';
+import { localToday, mondayOf, shiftDays } from '../shared/today';
+import { PayrollMappingEditor } from './payroll-mapping';
+
+/**
+ * The payroll export (E2, ADR 0023), for administrators: approved hours and approved leave of a
+ * week as lines with the company's payroll codes, built and reconciled on this device, and the
+ * mapping's versions. The file can be downloaded only when it matches the approved figures.
+ */
+@Component({
+  selector: 'flie-payroll',
+  imports: [PayrollMappingEditor],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="page">
+      <header class="page-header">
+        <h1>{{ i18n.t('payroll.title') }}</h1>
+        <p class="muted">{{ i18n.t('payroll.intro') }}</p>
+      </header>
+
+      <nav class="week-nav" [attr.aria-label]="i18n.t('timesheets.week')">
+        <button type="button" class="btn btn-secondary" (click)="move(-7)">
+          ← {{ i18n.t('timesheets.previous') }}
+        </button>
+        <p class="week-label">{{ weekLabel() }}</p>
+        <button type="button" class="btn btn-secondary" (click)="move(7)">
+          {{ i18n.t('timesheets.next') }} →
+        </button>
+      </nav>
+
+      <section class="card" aria-labelledby="payroll-export-heading">
+        <h2 id="payroll-export-heading">{{ i18n.t('payroll.exportTitle') }}</h2>
+        <div class="field">
+          <label class="field-label" for="payroll-version">{{
+            i18n.t('payroll.versionChoice')
+          }}</label>
+          <select id="payroll-version" (change)="choose($any($event.target).value)">
+            <option value="" [selected]="chosen() === null">
+              {{ i18n.t('payroll.versionInForce') }}
+            </option>
+            @for (mapping of mappings(); track mapping.version) {
+              <option [value]="mapping.version" [selected]="chosen() === mapping.version">
+                {{
+                  i18n.t('payroll.versionOption', {
+                    version: mapping.version,
+                    date: i18n.formatLocalDate(mapping.effectiveFrom),
+                  })
+                }}
+              </option>
+            }
+          </select>
+        </div>
+
+        @if (error(); as error) {
+          <p class="notice notice-error" role="alert">{{ error }}</p>
+        }
+
+        @if (data(); as data) {
+          @if (data.mapping; as mapping) {
+            <p>
+              {{
+                i18n.t('payroll.inForce', {
+                  version: mapping.version,
+                  format: mapping.formatName,
+                  date: i18n.formatLocalDate(mapping.effectiveFrom),
+                })
+              }}
+            </p>
+          } @else {
+            <p class="notice notice-error" role="alert">{{ i18n.t('payroll.noMapping') }}</p>
+          }
+
+          @if (file().heldBack.length > 0) {
+            <p class="notice notice-pending">
+              {{ i18n.t('payroll.heldBack', { names: heldBackNames() }) }}
+            </p>
+          }
+          @if (data.mapping !== null && file().missing.length > 0) {
+            <p class="notice notice-error" role="alert">
+              {{
+                i18n.t('payroll.missing', { version: data.mapping.version, kinds: missingKinds() })
+              }}
+            </p>
+          }
+
+          @if (result().rows.length === 0) {
+            <p class="muted">{{ i18n.t('payroll.nothing') }}</p>
+          } @else {
+            <h3 class="small">{{ i18n.t('payroll.reconciliation') }}</h3>
+            <p
+              class="notice"
+              [class.notice-error]="!result().matches"
+              [attr.role]="result().matches ? 'status' : 'alert'"
+            >
+              {{
+                result().matches
+                  ? i18n.t('payroll.matches')
+                  : i18n.t('payroll.differs', { count: differing() })
+              }}
+            </p>
+            <!-- A wide table scrolls inside its box, never the page (WCAG 1.4.10 allows this for data tables). -->
+            <div
+              class="payroll-scroll"
+              tabindex="0"
+              role="region"
+              [attr.aria-label]="i18n.t('payroll.reconciliation')"
+            >
+              <table class="payroll-table">
+                <caption class="visually-hidden">
+                  {{
+                    i18n.t('payroll.reconciliation')
+                  }}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{{ i18n.t('payroll.person') }}</th>
+                    <th scope="col">{{ i18n.t('payroll.kind') }}</th>
+                    <th scope="col">{{ i18n.t('payroll.approved') }}</th>
+                    <th scope="col">{{ i18n.t('payroll.inFile') }}</th>
+                    <th scope="col">{{ i18n.t('payroll.difference') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of result().rows; track row.workerId + row.kind) {
+                    <tr [class.payroll-differs]="row.difference !== 0">
+                      <th scope="row">{{ names().get(row.workerId) ?? row.workerId }}</th>
+                      <td>{{ kindLabel(row.kind) }}</td>
+                      <td>{{ hours(row.expected) }}</td>
+                      <td>{{ hours(row.exported) }}</td>
+                      <td>
+                        {{
+                          row.difference === 0
+                            ? i18n.t('payroll.rowMatches')
+                            : (row.difference > 0 ? '+' : '') + hours(row.difference)
+                        }}
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+
+          <p>
+            <button
+              type="button"
+              class="btn btn-primary"
+              [disabled]="!downloadable()"
+              (click)="download()"
+            >
+              {{ i18n.t('payroll.download') }}
+            </button>
+          </p>
+          <p class="muted small">{{ i18n.t('payroll.downloadHint') }}</p>
+        }
+      </section>
+
+      <flie-payroll-mapping [mappings]="mappings()" (changed)="reloadAll()" />
+    </div>
+  `,
+  styles: `
+    .payroll-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .payroll-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .payroll-table th,
+    .payroll-table td {
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .payroll-differs td,
+    .payroll-differs th {
+      font-weight: 700;
+    }
+  `,
+})
+export class Payroll implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly company = inject(CompanyProfile);
+
+  /** A link may name the week (?week=YYYY-MM-DD); any day is moved to its Monday. */
+  private readonly linkedWeek = inject(ActivatedRoute).snapshot.queryParamMap.get('week');
+  protected readonly week = signal(
+    mondayOf(
+      this.linkedWeek !== null && /^\d{4}-\d{2}-\d{2}$/.test(this.linkedWeek)
+        ? this.linkedWeek
+        : localToday(this.company.timeZone()),
+    ),
+  );
+  protected readonly mappings = signal<readonly PayrollMapping[]>([]);
+  /** A version chosen to build an earlier file again; null for the version in force. */
+  protected readonly chosen = signal<number | null>(null);
+  protected readonly data = signal<PayrollWeek | null>(null);
+  protected readonly error = signal<string | null>(null);
+
+  protected readonly file = computed(() => {
+    const data = this.data();
+    return data === null ? { lines: [], missing: [], heldBack: [] } : buildPayrollFile(data);
+  });
+  protected readonly result = computed(() => {
+    const data = this.data();
+    return reconcile(this.file().lines, data === null ? [] : expectedTotals(data));
+  });
+  protected readonly differing = computed(
+    () => this.result().rows.filter((row) => row.difference !== 0).length,
+  );
+  protected readonly names = computed(
+    () => new Map((this.data()?.workers ?? []).map((w) => [w.workerId, w.workerName])),
+  );
+  protected readonly heldBackNames = computed(() =>
+    this.file()
+      .heldBack.map((worker) => worker.workerName)
+      .join(', '),
+  );
+  protected readonly missingKinds = computed(() =>
+    this.file()
+      .missing.map((missing) => `${this.kindLabel(missing.kind)} (${this.hours(missing.minutes)})`)
+      .join(', '),
+  );
+  protected readonly downloadable = computed(
+    () =>
+      this.data()?.mapping != null &&
+      this.file().lines.length > 0 &&
+      this.file().missing.length === 0 &&
+      this.result().matches,
+  );
+  protected readonly weekLabel = computed(() =>
+    this.i18n.t('timesheets.weekOf', {
+      from: this.i18n.formatLocalDate(this.week()),
+      to: this.i18n.formatLocalDate(shiftDays(this.week(), 6)),
+    }),
+  );
+
+  ngOnInit(): void {
+    void this.reloadAll();
+  }
+
+  protected async reloadAll(): Promise<void> {
+    try {
+      this.mappings.set(
+        (await this.api.get<{ mappings: PayrollMapping[] }>('/payroll/mappings')).mappings,
+      );
+    } catch (error: unknown) {
+      this.fail(error);
+    }
+    await this.load();
+  }
+
+  protected async move(days: number): Promise<void> {
+    this.week.set(shiftDays(this.week(), days));
+    await this.load();
+  }
+
+  protected async choose(value: string): Promise<void> {
+    this.chosen.set(value === '' ? null : Number(value));
+    await this.load();
+  }
+
+  private async load(): Promise<void> {
+    this.error.set(null);
+    const version = this.chosen();
+    try {
+      this.data.set(
+        await this.api.get<PayrollWeek>(
+          `/payroll/week?week=${this.week()}${version === null ? '' : `&version=${String(version)}`}`,
+        ),
+      );
+    } catch (error: unknown) {
+      this.data.set(null);
+      this.fail(error);
+    }
+  }
+
+  private fail(error: unknown): void {
+    this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
+  }
+
+  protected kindLabel(kind: PayrollKind): string {
+    return this.i18n.t(kind === 'worked' ? 'payroll.kind.worked' : `absence.category.${kind}`);
+  }
+
+  protected hours(minutes: number): string {
+    return hoursAndMinutes(minutes);
+  }
+
+  /** Builds the file on this device and hands it to the browser; nothing is sent anywhere. */
+  protected download(): void {
+    const data = this.data();
+    if (data?.mapping == null || !this.downloadable()) return;
+    const csv = payrollCsv(data.week, data.mapping, this.file().lines);
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `flie-payroll-${data.week}-v${String(data.mapping.version)}.csv`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 0);
+  }
+}

@@ -36,6 +36,11 @@
 | [D-1259376f-2cbf-4a29-86a3-a89d3179f875](decisions-details.md#d-1259376f-2cbf-4a29-86a3-a89d3179f875) | Official attendance ports, policy and submission lifecycle (proposed) |
 | [D-032031c5-a4cf-482f-a475-f20ff84d2984](decisions-details.md#d-032031c5-a4cf-482f-a475-f20ff84d2984) | CIaO adapter built against synthetic fixtures, off until fully configured (proposed) |
 | [D-8733233b-d639-40c4-bf70-1748586c6856](decisions-details.md#d-8733233b-d639-40c4-bf70-1748586c6856) | Restricted official identifiers, national numbers sealed at rest (proposed) |
+| [D-79544ca0-6f91-4515-acf6-3f96215f2bbf](decisions-details.md#d-79544ca0-6f91-4515-acf6-3f96215f2bbf) | No CIAW adapter; official Checkinatwork route until the CIaO start date (proposed) |
 | [D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8) | Flie serves Belgian construction companies as fully as it can |
 | [D-3a9722da-0993-46f9-ab21-ba75ac04c46b](decisions-details.md#d-3a9722da-0993-46f9-ab21-ba75ac04c46b) | Peppol through the company's own provider, in three steps |
 | [D-9b53b3a2-c4ac-4e06-9585-0b19631090b1](decisions-details.md#d-9b53b3a2-c4ac-4e06-9585-0b19631090b1) | Authenticated shared demo with Google and Microsoft and selectable synthetic personas (accepted; planned) |
+| [D-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9](decisions-details.md#d-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9) | Holiday and absence requests with fixed reasons, approved onto the plan |
+| [D-127da0a2-919a-4f84-937e-93c003683040](decisions-details.md#d-127da0a2-919a-4f84-937e-93c003683040) | Mileage from typed odometer readings, never from location |
+| [D-2d58b076-55fc-42a1-8415-ed35886d6a42](decisions-details.md#d-2d58b076-55fc-42a1-8415-ed35886d6a42) | Versioned payroll mappings and a payroll file reconciled in the browser |
+| [D-4e513975-f36e-4d9e-ac0d-cd4c7fe41750](decisions-details.md#d-4e513975-f36e-4d9e-ac0d-cd4c7fe41750) | An experimental Node.js host with SQLite and S3-compatible storage |

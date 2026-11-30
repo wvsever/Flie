@@ -180,6 +180,8 @@ export class Shell {
     if (role === 'admin') {
       items.push({ path: '/workers', label: 'nav.workers', icon: 'workers' });
       items.push({ path: '/people', label: 'nav.people', icon: 'people' });
+      items.push({ path: '/payroll', label: 'nav.payroll', icon: 'payroll' });
+      items.push({ path: '/vehicles', label: 'nav.vehicles', icon: 'vehicles' });
       items.push({ path: '/official-attendance', label: 'nav.official', icon: 'official' });
       items.push({ path: '/settings', label: 'nav.settings', icon: 'settings' });
     }

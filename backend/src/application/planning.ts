@@ -213,7 +213,12 @@ export async function addAbsence(
   if (!slot.ok) return slot;
   const reason = readText(body, 'reason', 200);
   if (!reason.ok) return reason;
-  const absence: Absence = { ...slot.value, reason: reason.value };
+  const absence: Absence = {
+    ...slot.value,
+    reason: reason.value,
+    requestId: null,
+    category: null,
+  };
   const existing = await deps.planning.getAbsence(absence.id);
   if (existing !== null) {
     const same =
@@ -243,6 +248,10 @@ export async function removeAbsence(
 ): Promise<Result<{ removed: true }>> {
   const allowed = admin(actor);
   if (!allowed.ok) return allowed;
+  // An approved request's days go when the request is cancelled, so its history stays true.
+  const absence = UUID.test(id) ? await deps.planning.getAbsence(id) : null;
+  if (absence !== null && absence.requestId !== null)
+    return fail({ kind: 'conflict', reason: 'from-request' });
   const now = new Date(deps.clock.now()).toISOString();
   return UUID.test(id) && (await deps.planning.deleteAbsence(id, allowed.value.userId, now))
     ? ok({ removed: true })

@@ -57,6 +57,7 @@ export async function updateRetentionPolicy(
     auditYears: current.auditYears,
     endedRecordYears: current.endedRecordYears,
     officialSubmissionYears: current.officialSubmissionYears,
+    mileageYears: current.mileageYears,
   };
   // A field left out keeps its saved value, so a client that sets one period leaves the others.
   for (const field of Object.keys(years) as (keyof RetentionYears)[]) {
@@ -160,7 +161,7 @@ export async function sweepOldTime(
  * so these keep the three sweeps together near 3,000 rows read, and the nightly run under the
  * 5,000-row guard. The capacity workload measures it.
  */
-/** Shifts, absences and revisions deleted per run, of each. */
+/** Shifts, absences, absence requests and revisions deleted per run, of each. */
 export const PLANS_PER_SWEEP = 100;
 /** Work orders deleted per run; each can still hold up to 20 photo objects. */
 export const WORK_ORDERS_PER_SWEEP = 8;
@@ -172,6 +173,8 @@ export const AUDIT_OCCURRENCES_PER_SWEEP = 150;
 export const ENDED_RECORDS_PER_SWEEP = 10;
 /** Settled official submissions deleted per run, with their few audit events. */
 export const SUBMISSIONS_PER_SWEEP = 100;
+/** Trips deleted per run, with their few corrections and audit events. */
+export const TRIPS_PER_SWEEP = 100;
 
 /**
  * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
@@ -189,6 +192,7 @@ export async function sweepOldRecords(
     auditYears: policy.auditYears,
     endedRecordYears: policy.endedRecordYears,
     officialSubmissionYears: policy.officialSubmissionYears,
+    mileageYears: policy.mileageYears,
   };
   if (Object.values(years).every((value) => value === null)) return null;
   const timeZone = await deps.companyTimeZone();
@@ -236,12 +240,23 @@ export async function sweepOldRecords(
           SUBMISSIONS_PER_SWEEP,
         );
 
+  // Trips past the mileage period, by their date; corrections and audit events go with them.
+  const mileage =
+    cutoffs.mileage === null
+      ? null
+      : await deps.retention.deleteOldTrips(cutoffs.mileage, TRIPS_PER_SWEEP);
+
   // Ended records wait for a night when plans, work orders and submissions deleted nothing:
   // those may still refer to them, and one run never does all of it at full size.
   const plansDeleted =
-    (plans?.shifts ?? 0) + (plans?.absences ?? 0) + (plans?.revisions ?? 0) > 0 ||
+    (plans?.shifts ?? 0) +
+      (plans?.absences ?? 0) +
+      (plans?.revisions ?? 0) +
+      (plans?.absenceRequests ?? 0) >
+      0 ||
     (workOrders?.workOrders ?? 0) > 0 ||
-    (officialSubmissions?.submissions ?? 0) > 0;
+    (officialSubmissions?.submissions ?? 0) > 0 ||
+    (mileage?.trips ?? 0) > 0;
   const ended =
     cutoffs.ended === null || plansDeleted
       ? null
@@ -263,6 +278,7 @@ export async function sweepOldRecords(
   const record: RecordsSweepRecord = {
     ended,
     officialSubmissions,
+    mileage,
     plans,
     workOrders,
     audit,
