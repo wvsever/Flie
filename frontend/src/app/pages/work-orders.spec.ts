@@ -4,6 +4,7 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import type { Assignment, WorkOrder } from '../api/models';
 import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
+import { Outbox } from '../offline/outbox';
 import { Session } from '../session/session.service';
 import { localToday } from '../shared/today';
 import { settle } from '../testing/settle';
@@ -101,7 +102,7 @@ describe('MyWorkOrders', () => {
     });
   });
 
-  it('reloads and explains when someone changed the order first', async () => {
+  it('keeps a refused start on the order with its reason, and tries again against the new version', async () => {
     await render([order()]);
     button(root, 'Start').click();
     await settle(fixture);
@@ -109,12 +110,137 @@ describe('MyWorkOrders', () => {
       .expectOne('/api/v1/work-orders/o1/actions')
       .flush({ status: 409, reason: 'stale-version' }, { status: 409, statusText: 'Conflict' });
     await settle(fixture);
+    // The supervisor changed the order meanwhile; the list is fetched again.
     http
       .expectOne('/api/v1/me/work-orders')
       .flush({ workOrders: [order({ title: 'Replace both gutters', version: 3 })] });
     await settle(fixture);
-    expect(root.querySelector('[role="alert"]')?.textContent).toContain('changed this work order');
+    expect(root.querySelector('[role="alert"]')?.textContent).toContain(
+      'Start was not accepted: the order changed meanwhile',
+    );
     expect(root.textContent).toContain('Replace both gutters');
+
+    button(root, 'Try again').click();
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/me/work-orders')
+      .flush({ workOrders: [order({ title: 'Replace both gutters', version: 3 })] });
+    await settle(fixture);
+    const retry = http.expectOne('/api/v1/work-orders/o1/actions');
+    expect(retry.request.body).toMatchObject({ action: 'start', version: 3 });
+    retry.flush({ workOrder: order({ state: 'in-progress', version: 4 }), replayed: false });
+    await settle(fixture);
+    http.expectOne('/api/v1/me/work-orders').flush({
+      workOrders: [order({ title: 'Replace both gutters', state: 'in-progress', version: 4 })],
+    });
+    await settle(fixture);
+    expect(root.querySelector('[role="alert"]')).toBeNull();
+    expect(root.textContent).toContain('In progress');
+  });
+
+  it('starts and completes offline, shows both at once, and sends them in order on reconnect', async () => {
+    await render([order()]);
+    const offline = () => {
+      http
+        .expectOne('/api/v1/work-orders/o1/actions')
+        .error(new ProgressEvent('error'), { status: 0, statusText: 'Unknown Error' });
+    };
+
+    button(root, 'Start').click();
+    await settle(fixture);
+    offline();
+    await settle(fixture);
+    expect(root.textContent).toContain('In progress');
+    expect(root.textContent).toContain('Waiting to be sent from this device.');
+
+    button(root, 'Mark complete').click();
+    await settle(fixture);
+    const note = root.querySelector('textarea');
+    if (note === null) throw new Error('no note field');
+    note.value = 'Done without signal';
+    note.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    button(root, 'Send').click();
+    await settle(fixture);
+    // Still offline: the run tries the start again and stops.
+    offline();
+    await settle(fixture);
+    expect(root.textContent).toContain('Completed');
+    expect(root.textContent).toContain('Note: Done without signal');
+
+    // Back online: the start, then the completion against the version the start produced.
+    void TestBed.inject(Outbox).sync();
+    await settle(fixture);
+    const start = http.expectOne('/api/v1/work-orders/o1/actions');
+    expect(start.request.body).toMatchObject({ action: 'start', version: 2 });
+    start.flush({ workOrder: order({ state: 'in-progress', version: 3 }), replayed: false });
+    await settle(fixture);
+    const complete = http.expectOne({ method: 'POST', url: '/api/v1/work-orders/o1/actions' });
+    expect(complete.request.body).toMatchObject({
+      action: 'complete',
+      version: 3,
+      note: 'Done without signal',
+    });
+    complete.flush({
+      workOrder: order({ state: 'completed', version: 4, completionNote: 'Done without signal' }),
+      replayed: false,
+    });
+    await settle(fixture);
+    for (const reload of http.match('/api/v1/me/work-orders'))
+      reload.flush({
+        workOrders: [
+          order({ state: 'completed', version: 4, completionNote: 'Done without signal' }),
+        ],
+      });
+    await settle(fixture);
+    expect(root.textContent).not.toContain('Waiting to be sent');
+    expect(root.textContent).toContain('Completed');
+  });
+
+  it('resends the same mutation after a lost answer, and a replay clears it', async () => {
+    await render([order()]);
+    button(root, 'Start').click();
+    await settle(fixture);
+    const first = http.expectOne('/api/v1/work-orders/o1/actions');
+    const mutationId = (first.request.body as { mutationId: string }).mutationId;
+    first.error(new ProgressEvent('error'), { status: 0, statusText: 'Unknown Error' });
+    await settle(fixture);
+
+    void TestBed.inject(Outbox).sync();
+    await settle(fixture);
+    const again = http.expectOne('/api/v1/work-orders/o1/actions');
+    expect((again.request.body as { mutationId: string }).mutationId).toBe(mutationId);
+    again.flush({ workOrder: order({ state: 'in-progress', version: 3 }), replayed: true });
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/me/work-orders')
+      .flush({ workOrders: [order({ state: 'in-progress', version: 3 })] });
+    await settle(fixture);
+    expect(TestBed.inject(Outbox).actions()).toEqual([]);
+    expect(root.textContent).toContain('In progress');
+  });
+
+  it('shows the refusal for an order that is not the worker’s, and discards it', async () => {
+    await render([order({ id: 'o2', title: 'Someone else’s job' })]);
+    button(root, 'Start').click();
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/work-orders/o2/actions')
+      .flush({ status: 403 }, { status: 403, statusText: 'Forbidden' });
+    await settle(fixture);
+    http.expectOne('/api/v1/me/work-orders').flush({ workOrders: [] });
+    await settle(fixture);
+    // The order left the worker's list; its refusal is still shown, by title, until discarded.
+    expect(root.textContent).toContain('No work orders for today.');
+    const alert = root.querySelector('[role="alert"]')?.textContent ?? '';
+    expect(alert).toContain('“Someone else’s job” is no longer in your work orders.');
+    expect(alert).toContain('Start was not accepted: You do not have permission to do this.');
+    button(root, 'Discard').click();
+    await settle(fixture);
+    http.expectOne('/api/v1/me/work-orders').flush({ workOrders: [] });
+    await settle(fixture);
+    expect(TestBed.inject(Outbox).actions()).toEqual([]);
+    expect(root.querySelector('[role="alert"]')).toBeNull();
   });
 
   it('says when there is nothing for today', async () => {

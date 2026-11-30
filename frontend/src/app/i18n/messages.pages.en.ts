@@ -82,6 +82,8 @@ export const pagesEn = {
     'This browser does not let Flie store data on the device. Your actions are lost if you close the app before they are sent.',
   'time.signInAgain':
     'Your sign-in has expired. Your actions are kept on this device; sign in again to send them.',
+  'time.throttled':
+    'Flie asked this phone to slow down. Your actions are kept on this device and sent again in a minute.',
   'timesheets.title': 'Hours to review',
   'timesheets.hintAdmin':
     'Everyone’s internal working time for the week. Approve weeks to include them in the export.',
@@ -202,6 +204,14 @@ export const pagesEn = {
     'Someone changed this work order in the meantime. The latest version is shown; check it and try again.',
   'workOrders.cancel': 'Cancel',
   'workOrders.send': 'Send',
+  'workOrders.waiting': 'Waiting to be sent from this device.',
+  'workOrders.notSent': '{action} was not accepted: {reason}',
+  'workOrders.notSentGone': '“{title}” is no longer in your work orders.',
+  'workOrders.changedMeanwhile':
+    'the order changed meanwhile, for example it was reassigned or sent back.',
+  'workOrders.tryAgain': 'Try again',
+  'workOrders.discard': 'Discard',
+  'workOrders.gone': 'This work order is no longer yours. Your action was discarded.',
   'workOrderState.draft': 'Draft',
   'workOrderState.assigned': 'Assigned',
   'workOrderState.in-progress': 'In progress',

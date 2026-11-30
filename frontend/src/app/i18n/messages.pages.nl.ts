@@ -82,6 +82,8 @@ export const pagesNl: PageMessages = {
     'Deze browser laat Flie geen gegevens op het toestel bewaren. Je acties gaan verloren als je de app sluit voor ze verzonden zijn.',
   'time.signInAgain':
     'Je aanmelding is verlopen. Je acties blijven op dit toestel bewaard; meld je opnieuw aan om ze te verzenden.',
+  'time.throttled':
+    'Flie vroeg dit toestel om trager te verzenden. Je acties blijven op dit toestel bewaard en worden over een minuut opnieuw verzonden.',
   'timesheets.title': 'Uren nakijken',
   'timesheets.hintAdmin':
     'De interne werktijd van iedereen voor de week. Keur weken goed om ze in de export op te nemen.',
@@ -203,6 +205,14 @@ export const pagesNl: PageMessages = {
     'Iemand wijzigde deze werkbon intussen. De nieuwste versie staat er nu; controleer en probeer opnieuw.',
   'workOrders.cancel': 'Annuleren',
   'workOrders.send': 'Versturen',
+  'workOrders.waiting': 'Wacht om verzonden te worden vanaf dit toestel.',
+  'workOrders.notSent': '{action} werd niet aanvaard: {reason}',
+  'workOrders.notSentGone': '“{title}” staat niet meer bij je werkopdrachten.',
+  'workOrders.changedMeanwhile':
+    'de werkopdracht is intussen gewijzigd, bijvoorbeeld opnieuw toegewezen of teruggestuurd.',
+  'workOrders.tryAgain': 'Opnieuw proberen',
+  'workOrders.discard': 'Verwijderen',
+  'workOrders.gone': 'Deze werkopdracht is niet meer de jouwe. Je actie werd verwijderd.',
   'workOrderState.draft': 'Ontwerp',
   'workOrderState.assigned': 'Toegewezen',
   'workOrderState.in-progress': 'Bezig',

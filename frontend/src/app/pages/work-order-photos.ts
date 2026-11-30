@@ -2,16 +2,20 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   signal,
+  untracked,
   type OnDestroy,
   type OnInit,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import type { WorkOrder } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
+import { Outbox } from '../offline/outbox';
 import { PhotoQueue } from '../offline/photo-queue';
+import { workOrderIdOf } from '../offline/work-order-queue';
 import { resizeForUpload } from '../shared/photo-resize';
 
 interface PhotoView {
@@ -130,6 +134,7 @@ export class WorkOrderPhotos implements OnInit, OnDestroy {
   protected readonly i18n = inject(I18n);
   protected readonly queue = inject(PhotoQueue);
   private readonly api = inject(Api);
+  private readonly outbox = inject(Outbox);
   readonly order = input.required<WorkOrder>();
   /** True for the assigned worker on Today; the server enforces it regardless. */
   readonly canAdd = input(false);
@@ -139,7 +144,24 @@ export class WorkOrderPhotos implements OnInit, OnDestroy {
   protected readonly queued = computed(() =>
     this.queue.mine().filter((item) => item.workOrderId === this.order().id),
   );
+  /**
+   * The worker's own actions on this order still waiting in the outbox. A photo waits for those
+   * made before it: the server takes a photo only for an order it knows is in progress.
+   */
+  private readonly orderActions = computed(() =>
+    this.outbox.pending().filter((action) => workOrderIdOf(action) === this.order().id),
+  );
   private retryTimer: ReturnType<typeof setTimeout> | undefined;
+
+  constructor() {
+    // Send the photos as soon as some of the order's own actions have gone.
+    let waitingBefore = 0;
+    effect(() => {
+      const waitingNow = this.orderActions().length;
+      if (waitingNow < waitingBefore) void untracked(() => this.sendWaiting());
+      waitingBefore = waitingNow;
+    });
+  }
   /** The connection often returns in steps, so a failed attempt after reconnecting is tried again a few times. */
   private readonly onOnline = (): void => {
     void this.retryWaiting(3);
@@ -199,7 +221,12 @@ export class WorkOrderPhotos implements OnInit, OnDestroy {
 
   protected async send(id: string): Promise<void> {
     this.message.set(null);
+    const item = this.queue.mine().find((candidate) => candidate.id === id);
+    // An action made before this photo, such as an offline start, must reach the server first.
+    if (item !== undefined && this.orderActions().some((a) => a.capturedAt <= item.addedAt)) return;
     if (await this.queue.upload(id)) {
+      // A completion made after this photo may have been held back for it.
+      if (this.orderActions().length > 0) void this.outbox.sync();
       this.message.set({ text: this.i18n.t('photos.added'), error: false });
       if (this.shown()) await this.loadPhotos();
       return;

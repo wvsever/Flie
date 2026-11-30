@@ -60,7 +60,7 @@ Local queue with visible pending state; reconnect and foreground retry; idempote
 
 **Acceptance scenario** — Interrupt sync after server commit and retry twice; exactly one event appears.
 
-**Status** — Implemented in T2 ([ADR 0007](adr/0007-offline-outbox.md)). Taps are stored on the device first, shown at once with a waiting count, and sent in order on start-up, reconnect or **Send now**. A response lost after the server committed is resent as a replay, and browser tests confirm exactly one event. Refused actions are shown with **Discard**. The 14-day offline grace period was accepted by the owner.
+**Status** — Implemented in T2 ([ADR 0007](adr/0007-offline-outbox.md)). Taps are stored on the device first, shown at once with a waiting count, and sent in order on start-up, reconnect or **Send now**. A response lost after the server committed is resent as a replay, and browser tests confirm exactly one event. Refused actions are shown with **Discard**. The 14-day offline grace period was accepted by the owner. Since 30 November 2026 the assigned worker's **Start** and **Mark complete** on a work order wait in the same outbox, with the version they build on, and a refused one stays on its order with **Try again** and **Discard** ([ADR 0009](adr/0009-work-orders.md#amendment-offline-actions-30-november-2026)). A throttled outbox sends again after the server's `Retry-After`.
 
 ## FEAT-3f1d232f-5b93-412a-9be4-78b3f4f3bf52
 
@@ -96,7 +96,7 @@ Assigned task, status, notes and completion evidence; signatures deferred pendin
 
 **Acceptance scenario** — Complete an assigned order and verify a stale edit raises a conflict.
 
-**Status** — Partly implemented (F1 first slice, [ADR 0009](adr/0009-work-orders.md)). Assigned task, status and a completion note work: an administrator creates and assigns orders on the site page, the worker starts and completes them on Today, and the site's supervisor accepts them or sends them back with a reason. A change from an outdated screen is refused and the latest version is shown, as the browser test checks. Photos are added as completion evidence ([FEAT-c8d62f85-f522-4a7f-9bee-233af0d11cc4](#feat-c8d62f85-f522-4a7f-9bee-233af0d11cc4)). Not yet done: customer signatures and materials.
+**Status** — Partly implemented (F1 first slice, [ADR 0009](adr/0009-work-orders.md)). Assigned task, status and a completion note work: an administrator creates and assigns orders on the site page, the worker starts and completes them on Today, also offline, and the site's supervisor accepts them or sends them back with a reason. A change from an outdated screen is refused and the latest version is shown, as the browser test checks. Photos are added as completion evidence ([FEAT-c8d62f85-f522-4a7f-9bee-233af0d11cc4](#feat-c8d62f85-f522-4a7f-9bee-233af0d11cc4)). Not yet done: customer signatures and materials.
 
 ## FEAT-fc47d50a-4bbc-4a39-9753-2585efcdd424
 

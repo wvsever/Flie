@@ -90,6 +90,14 @@ export class PhotoQueue {
     this.items.set(loaded.sort((a, b) => a.addedAt.localeCompare(b.addedAt)));
   }
 
+  /** True while a photo for the order, added before the given time, still waits to upload. */
+  waitingFor(workOrderId: string, before: string): boolean {
+    return this.mine().some(
+      (item) =>
+        item.workOrderId === workOrderId && item.state === 'waiting' && item.addedAt < before,
+    );
+  }
+
   /** Keeps the photo on the device first; 'full' when the queue is at its limit. */
   async add(workOrderId: string, blob: Blob): Promise<QueuedPhoto | 'full'> {
     const userId = this.session.user()?.id;

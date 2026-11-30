@@ -2,6 +2,8 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import { Session } from '../session/session.service';
 import { DEVICE_STORE } from './device-store.token';
+import { PhotoQueue } from './photo-queue';
+import { queuedAction, workOrderIdOf } from './work-order-queue';
 
 export type OutboxState = 'pending' | 'rejected';
 
@@ -30,7 +32,12 @@ export interface OutboxAction {
  */
 export const SEND_TIMEOUT_MS = 10_000;
 
-export type SyncOutcome = 'idle' | 'synced' | 'offline' | 'signed-out' | 'rejected';
+export type SyncOutcome = 'idle' | 'synced' | 'offline' | 'signed-out' | 'rejected' | 'throttled';
+
+/** When the server asks the phone to slow down without saying for how long. */
+export const DEFAULT_RETRY_AFTER_SECONDS = 60;
+/** Never wait longer than this before trying a throttled queue again. */
+const MAX_RETRY_AFTER_SECONDS = 300;
 
 const PREFIX = 'outbox:';
 
@@ -45,9 +52,11 @@ export class Outbox {
   private readonly api = inject(Api);
   private readonly session = inject(Session);
   private readonly device = inject(DEVICE_STORE);
+  private readonly photos = inject(PhotoQueue);
 
   private readonly items = signal<OutboxAction[]>([]);
   private running: Promise<SyncOutcome> | null = null;
+  private retryTimer: ReturnType<typeof setTimeout> | null = null;
 
   /** Only the signed-in member's actions; other accounts' drafts stay hidden. */
   readonly actions = computed(() => {
@@ -90,16 +99,22 @@ export class Outbox {
     this.items.set(loaded.sort((a, b) => a.order - b.order));
   }
 
-  /** Stores the action before any network attempt, so a crash or closed tab loses nothing. */
+  /**
+   * Stores the action before any network attempt, so a crash or closed tab loses nothing.
+   * Its client mutation id is the body's `id` (time events) or `mutationId` (work orders).
+   */
   async add(
     path: string,
-    body: Record<string, unknown> & { id: string },
+    body: Record<string, unknown> & ({ id: string } | { mutationId: string }),
     meta: Record<string, string> = {},
   ): Promise<OutboxAction> {
     const userId = this.session.user()?.id;
     if (userId === undefined) throw new Error('No signed-in member');
     const action: OutboxAction = {
-      id: body.id,
+      id:
+        'mutationId' in body
+          ? (body as { mutationId: string }).mutationId
+          : (body as { id: string }).id,
       userId,
       path,
       body,
@@ -132,23 +147,40 @@ export class Outbox {
     // A tap made while this run is sending joins it, so look for waiting actions again after each
     // send rather than only those waiting when the run began; each is tried once per run, in order.
     const tried = new Set<string>();
+    // Work orders whose next action waits for a photo taken before it: the server takes photos
+    // only while an order is in progress, so a completion goes after the photos that preceded it.
+    const held = new Set<string>();
     for (;;) {
       const action = this.pending().find((candidate) => !tried.has(candidate.id));
       if (action === undefined) break;
       tried.add(action.id);
+      const orderId = workOrderIdOf(action);
+      if (orderId !== null) {
+        if (held.has(orderId)) continue;
+        if (
+          queuedAction(action) === 'complete' &&
+          this.photos.waitingFor(orderId, action.capturedAt)
+        ) {
+          held.add(orderId);
+          continue;
+        }
+      }
       try {
         await this.api.send('POST', action.path, action.body, { timeoutMs: SEND_TIMEOUT_MS });
         await this.remove(action.id);
         this.confirmed.update((done) => [...done, action]);
         if (outcome === 'idle') outcome = 'synced';
       } catch (error: unknown) {
-        // Unreachable, a server error or too many requests at once: keep it and try again later.
-        if (
-          !(error instanceof ApiError) ||
-          error.status === 0 ||
-          error.status === 429 ||
-          error.status >= 500
-        ) {
+        if (error instanceof ApiError && error.status === 429) {
+          // Too many requests at once: nothing was recorded. Keep it and send again once the
+          // server's wait has passed, without waiting for a reconnect or another tap.
+          await this.save({ ...action, attempts: action.attempts + 1 });
+          this.retryLater(error.retryAfterSeconds ?? DEFAULT_RETRY_AFTER_SECONDS);
+          outcome = 'throttled';
+          break;
+        }
+        // Unreachable or a server error: keep it and try again later.
+        if (!(error instanceof ApiError) || error.status === 0 || error.status >= 500) {
           await this.save({ ...action, attempts: action.attempts + 1 });
           outcome = 'offline';
           break;
@@ -169,6 +201,16 @@ export class Outbox {
     }
     this.lastOutcome.set(outcome);
     return outcome;
+  }
+
+  /** Schedules one more run once the server's wait has passed. */
+  private retryLater(seconds: number): void {
+    if (this.retryTimer !== null) return;
+    const wait = Math.min(Math.max(seconds, 1), MAX_RETRY_AFTER_SECONDS) * 1000;
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = null;
+      void this.sync();
+    }, wait);
   }
 
   private async save(action: OutboxAction): Promise<void> {

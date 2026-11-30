@@ -53,4 +53,4 @@ Flie records internal hours. It does not yet make any official attendance regist
 
 ## Next
 
-The next engineering work is work-order actions offline. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).
+The next engineering work is retention for worker, engagement, assignment and site records (REL1). The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).
