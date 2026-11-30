@@ -253,6 +253,13 @@ export const pagesEn = {
   'overview.toAccept': 'Work orders to accept',
   'overview.week': 'week of {date}',
   'overview.none': 'Nothing to do.',
+  'overview.rateLimits': 'Requests refused for coming too fast',
+  'overview.rateLimitSignIn':
+    'Sign-in: refused in {minutes} minute(s) of the last 24 hours, last at {time}.',
+  'overview.rateLimitMember':
+    'Changes from {name}: refused in {minutes} minute(s) of the last 24 hours, last at {time}.',
+  'overview.rateLimitHint':
+    'A phone or script sent more requests than Flie allows in a minute. Phones send their waiting work again by themselves. If it keeps happening, check that phone, or see Rate limits in the deployment guide.',
   'photos.add': 'Add photo',
   'photos.show': 'Show photos',
   'photos.hide': 'Hide photos',

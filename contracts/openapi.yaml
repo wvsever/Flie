@@ -1375,6 +1375,22 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /rate-limit-alerts:
+    get:
+      operationId: getRateLimitAlerts
+      summary: Minutes in the last 24 hours in which a rate limit refused requests (administrators).
+      description: >-
+        One entry for the sign-in limit (userId and memberName null), and one per member whose changes were refused.
+        minutes counts the distinct minutes in which the limit was hit, noted at most once a minute per Worker instance;
+        lastAt is the start of the latest. The client address is never stored. Notes are deleted after 30 days.
+        Supervisors and workers get 403.
+      responses:
+        '200':
+          description: The last day of refusals.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RateLimitAlerts' }
+        '403': { $ref: '#/components/responses/Problem' }
   /retention-policy:
     get:
       operationId: getRetentionPolicy
@@ -2039,6 +2055,23 @@ components:
         version: { type: integer, minimum: 0 }
         storedBytes: { type: integer, description: Photos stored or being uploaded. }
         photoCount: { type: integer }
+    RateLimitAlerts:
+      type: object
+      required: [asOf, since, refusals]
+      properties:
+        asOf: { type: string, format: date-time }
+        since: { type: string, format: date-time }
+        refusals:
+          type: array
+          items:
+            type: object
+            required: [kind, userId, memberName, minutes, lastAt]
+            properties:
+              kind: { type: string, enum: [auth, mutation] }
+              userId: { type: [string, 'null'], format: uuid }
+              memberName: { type: [string, 'null'] }
+              minutes: { type: integer, minimum: 1 }
+              lastAt: { type: string, format: date-time }
     RetentionPolicy:
       type: object
       required: [timeRecordYears, planYears, workOrderYears, auditYears, endedRecordYears, version]

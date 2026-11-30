@@ -260,6 +260,13 @@ export const pagesFr: PageMessages = {
   'overview.toAccept': 'Bons de travail à accepter',
   'overview.week': 'semaine du {date}',
   'overview.none': 'Rien à faire.',
+  'overview.rateLimits': 'Requêtes refusées car trop rapprochées',
+  'overview.rateLimitSignIn':
+    'Connexion : refusée pendant {minutes} minute(s) des dernières 24 heures, dernière fois à {time}.',
+  'overview.rateLimitMember':
+    'Modifications de {name} : refusées pendant {minutes} minute(s) des dernières 24 heures, dernière fois à {time}.',
+  'overview.rateLimitHint':
+    "Un téléphone ou un script a envoyé plus de requêtes que Flie n'en permet par minute. Les téléphones renvoient eux-mêmes leur travail en attente. Si cela se répète, vérifiez ce téléphone ou consultez Rate limits dans le guide de déploiement.",
   'photos.add': 'Ajouter une photo',
   'photos.show': 'Voir les photos',
   'photos.hide': 'Masquer les photos',

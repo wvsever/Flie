@@ -254,6 +254,13 @@ export const pagesNl: PageMessages = {
   'overview.toAccept': 'Werkbonnen te aanvaarden',
   'overview.week': 'week van {date}',
   'overview.none': 'Niets te doen.',
+  'overview.rateLimits': 'Verzoeken geweigerd omdat ze te snel kwamen',
+  'overview.rateLimitSignIn':
+    'Aanmelden: geweigerd in {minutes} minuut/minuten van de laatste 24 uur, laatst om {time}.',
+  'overview.rateLimitMember':
+    'Wijzigingen van {name}: geweigerd in {minutes} minuut/minuten van de laatste 24 uur, laatst om {time}.',
+  'overview.rateLimitHint':
+    'Een telefoon of script stuurde meer verzoeken dan Flie per minuut toelaat. Telefoons sturen hun wachtende werk zelf opnieuw. Gebeurt het blijvend, controleer dan die telefoon of lees Rate limits in de installatiegids.',
   'photos.add': 'Foto toevoegen',
   'photos.show': 'Foto’s tonen',
   'photos.hide': 'Foto’s verbergen',

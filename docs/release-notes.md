@@ -51,7 +51,7 @@ Planned features, such as statutory registration, holidays, vehicles, materials,
 
 - **Never deployed.** The deployment workflow and Wrangler template exist but have not run against a real Cloudflare account. Edge CPU time, latency, remote D1 behaviour and the nightly scheduled run on a deployed Worker are unmeasured.
 - **Sign-in needs your identity provider.** Flie signs in only through OpenID Connect providers the company chooses, one or several ([ADR 0014](adr/0014-several-sign-in-providers.md)); it is not yet tested against a real provider. The first administrator is invited with `npm run bootstrap:admin`, rehearsed locally only ([sign-in configuration](deployment.md#sign-in-configuration)).
-- **Rate limits are coarse.** Sign-in steps are limited per client address and changes per member, a minute at a time, and Cloudflare counts them separately in each location ([ADR 0015](adr/0015-rate-limits.md)). There are no alerts when a limit is hit.
+- **Rate limits are coarse.** Sign-in steps are limited per client address and changes per member, a minute at a time, and Cloudflare counts them separately in each location ([ADR 0015](adr/0015-rate-limits.md)). When one is hit, administrators see it on the Overview and the Worker logs a warning; Flie sends no message itself.
 - **No human review yet** of logs for personal data, of the threat model or of the privacy documents.
 - **Not checked on physical phones:** scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos.
 - **Accessibility needs people:** a screen-reader pass (VoiceOver, TalkBack, NVDA) and native-speaker review of Dutch and French are still to be done.

@@ -105,6 +105,16 @@ npm run bootstrap:admin -- --name "<their name>" --url https://<your-host> --rem
 ## Cloudflare target
 Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings, the two rate-limit bindings `AUTH_RATE_LIMIT` and `MUTATION_RATE_LIMIT`, and staging and production environments. Without the rate-limit bindings, each Worker instance counts in its own memory, which is only a backstop ([ADR 0015](adr/0015-rate-limits.md)). Check the current Cloudflare terms for the rate-limiting binding on your plan before production. Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.
 
+### Rate limits
+
+Sign-in steps are limited to 600 a minute per client address, and changes to 300 a minute per member ([ADR 0015](adr/0015-rate-limits.md)). When a limit refuses requests, the Worker logs a `rate limit hit` warning with the limit's kind, and administrators see the minutes in which it happened, over the last 24 hours, on the **Overview** card on Today. Changes are listed by member; sign-in is not, and the client address is never stored. To act on it:
+
+- **One member's changes:** a phone or script is sending in a loop. Phones keep refused work and send it again by themselves, so nothing is lost; check that phone's app version and connection, or sign it out from **People**.
+- **Sign-in:** many sign-in attempts from one address. A crew larger than about 300 behind one network can reach the limit at shift start; raise `LIMITS` in `backend/src/worker/rate-limit.ts` and the template together. Otherwise it is someone probing; your identity provider's own logs show who.
+- **Alerts outside Flie:** Cloudflare's Workers logs can notify you on the `rate limit hit` message; set that up in your account if you want a message rather than a line on the Overview.
+
+The notes are deleted after 30 days.
+
 ## CI/CD
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. In one job it installs with `npm ci`, then runs `npm audit --audit-level=high`, format, lint, type checks, the repository checks, both unit suites, the build, the smoke test and the Playwright browser tests. If browser tests fail, it uploads their report. Each unit suite fails when a test fails or when it finds no tests. The workflow uses no secrets, its token can only read contents, and every action is pinned to a full commit SHA with the release tag in a comment. Update a pin only after reviewing the new release.
@@ -185,7 +195,17 @@ npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc
 node scripts/verify-health.ts https://flie-demo.<your-subdomain>.workers.dev
 ```
 
-Or run the manual **Deploy** workflow with the target `demo` from `main`. Give its `demo` GitHub environment the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and the variables `D1_DATABASE_ID` and `PUBLIC_URL`. The token needs Workers Scripts, D1 and Workers R2 Storage edit for that account. Each run applies migrations, reloads the synthetic company, deploys and checks health.
+To show the realistic [demo company](#demo-company) instead of the small seed, build it locally and load it over the seed. `npm run demo:export` writes one SQL file that empties every table and inserts the company, leaving out sessions, sign-in attempts, the invitation and photo records, because a free demo has no bucket:
+
+```sh
+npm run demo:data -- --reset
+npm run demo:export -- --output demo-company.sql
+npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file demo-company.sql
+```
+
+The company's dates are relative to the day it is built, so the **Refresh demo data** workflow rebuilds and reloads it every morning at 07:13 UTC, after the Worker's nightly reset has restored the small seed. It uses about 17,500 D1 row writes, a fifth of the free daily allowance, and deploys no code. Set the `demo` environment variable `DEMO_REFRESH` to `off` to stop it.
+
+Or run the manual **Deploy** workflow with the target `demo` from `main`. Give its `demo` GitHub environment the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and the variables `D1_DATABASE_ID` and `PUBLIC_URL`. The token needs Workers Scripts, D1 and Workers R2 Storage edit for that account. Each run applies migrations, loads the seed and the realistic demo company, deploys and checks health.
 
 `wrangler deploy` uploads static assets with a short-lived upload token of its own. A sandbox whose proxy replaces the `Authorization` header of every request to `api.cloudflare.com` with a stored token, as some hosted agent environments do, makes that upload fail with 401; deploy from GitHub Actions or a workstation instead.
 

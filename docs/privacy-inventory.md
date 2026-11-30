@@ -8,6 +8,7 @@ What personal data a Flie installation holds, why, and for how long. Each compan
 |---|---|---|---|
 | `users` | Display name, role, status, the identity provider's issuer and subject | Signing in and permissions | While the member exists. Deactivated members are kept so earlier records stay attributable. |
 | `sessions` | Session token **hash**, created, expiry and revocation times | Keeping a member signed in | Until expiry (14 days) or revocation; the nightly run then deletes the row ([ADR 0012](adr/0012-record-retention.md)) |
+| `rate_limit_refusals` | The minutes in which a member's changes hit the rate limit; for the sign-in limit, only the minute, never the client address | Telling administrators when a phone or script sends too fast | 30 days; deleted nightly, included in the member's export and deleted when they are erased ([ADR 0015](adr/0015-rate-limits.md#amendment-alerts-when-a-limit-is-hit-30-november-2026)) |
 | `invitations` | Invitee display name, invitation token **hash** | Inviting a member | Deleted by the nightly run 30 days after it was accepted, revoked or expired |
 | `auth_flows` | Short-lived sign-in state, no profile data | Completing a sign-in | Minutes; expired rows are deleted nightly |
 | `workers`, `engagements`, `assignments` | Name, employer, dated site assignments | Who works where and for whom | Until an administrator sets a period for ended records under **Settings → Record retention**, nothing is deleted. Once set, the nightly run deletes engagements and assignments that ended longer ago, and deactivated workers without a login, each only once no kept time record, plan or work order refers to it ([ADR 0012](adr/0012-record-retention.md#amendment-ended-and-archived-records-30-november-2026)). Workers with a login are kept with their member account. |
@@ -35,7 +36,7 @@ Flie stores no location. **Use my location** ranks sites on the phone and never 
 An administrator can erase a former worker or member from **Workers → Erase**, after typing their name ([ADR 0013](adr/0013-erasure.md)). Erasure is refused, with every reason listed, while the person is still active, signed in, engaged, assigned or planned, has open work, or has a week of time that is not approved. Once allowed:
 
 - **Renamed:** the name becomes a numbered label such as `Former worker 3`, numbered by a counter that never reuses a number in `workers`, `users` and every approval snapshot in `timesheets` and `timesheet_approvals`.
-- **Deleted:** the sign-in identity, `sessions`, accepted `invitations`, `absences`, and the `work_order_photos` they uploaded with their R2 objects.
+- **Deleted:** the sign-in identity, `sessions`, accepted `invitations`, their `rate_limit_refusals`, `absences`, and the `work_order_photos` they uploaded with their R2 objects.
 - **Kept under the label:** engagements, assignments, past shifts, time records, approved weeks and accepted work orders. They stay until retention removes them, because other people's records and the payroll export depend on them.
 - **Not rewritten:** free text others wrote, such as work-order descriptions, completion notes, shift notes and correction reasons. Review it after an erasure.
 - **Backups:** copies made before the erasure keep the name until they are deleted.

@@ -111,3 +111,30 @@ export function rateLimiter(env: {
     return new BindingRateLimiter({ auth: env.AUTH_RATE_LIMIT, mutation: env.MUTATION_RATE_LIMIT });
   return memory;
 }
+
+/**
+ * Decides which refusals to note (ADR 0015 amendment): the first for each limit and subject in a
+ * minute, and at most `perMinute` notes a minute in this Worker instance, so a flood of refused
+ * requests costs a few D1 writes. Its memory holds only the current minute.
+ */
+export class RefusalNotes {
+  private minute = '';
+  private readonly seen = new Set<string>();
+
+  constructor(private readonly perMinute = 20) {}
+
+  /** True when this refusal should be noted; `minute` is the start of the current minute. */
+  take(minute: string, kind: LimitKind, subject: string): boolean {
+    if (minute !== this.minute) {
+      this.minute = minute;
+      this.seen.clear();
+    }
+    const id = `${kind}|${subject}`;
+    if (this.seen.has(id) || this.seen.size >= this.perMinute) return false;
+    this.seen.add(id);
+    return true;
+  }
+}
+
+/** One per Worker instance, like the memory limiter. */
+export const refusalNotes = new RefusalNotes();

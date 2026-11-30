@@ -1,4 +1,6 @@
-import { LIMITS, limitFor, rateLimiter } from './rate-limit';
+import { LIMITS, limitFor, rateLimiter, refusalNotes } from './rate-limit';
+import { deleteOldRefusals, minuteOf, rateLimitAlerts } from '../application/rate-limit-alerts';
+import { D1RefusalStore } from './adapters/d1-refusal-store';
 import { checkHealth } from '../application/check-health';
 import type { Actor, OidcProvider } from '../application/identity-ports';
 import {
@@ -398,6 +400,11 @@ const SITE_HANDLERS = {
     (c) => retention.getRetentionPolicy(c.sites, c.actor),
     (policy) => policy,
   ),
+  'rateLimitAlerts.get': siteRead(
+    (c) =>
+      rateLimitAlerts({ refusals: new D1RefusalStore(c.env.DB), clock: c.deps.clock }, c.actor),
+    (alerts) => alerts,
+  ),
   'retentionPolicy.update': siteMutation((c, b) =>
     retention.updateRetentionPolicy(c.sites, c.actor, b),
   ),
@@ -758,6 +765,27 @@ const CROSS_SITE: ProblemDetails = {
 };
 
 /** Everything the site, time, work-order, photo and planning use cases need, for one request or run. */
+/**
+ * Notes that a limit was hit, for the administrator's alert and the log: once per limit and
+ * member a minute, never with the client address. A failure to note never changes the answer.
+ */
+async function noteRefusal(
+  env: Env,
+  requestId: string,
+  kind: 'auth' | 'mutation',
+  userId: string | null,
+): Promise<void> {
+  const subject = kind === 'mutation' ? (userId ?? '') : '';
+  const minute = minuteOf(Date.now());
+  if (!refusalNotes.take(minute, kind, subject)) return;
+  console.warn(JSON.stringify({ level: 'warn', requestId, message: 'rate limit hit', kind }));
+  try {
+    await new D1RefusalStore(env.DB).record(minute, kind, subject);
+  } catch (error: unknown) {
+    logError(requestId, 'could not note a rate-limit refusal', error);
+  }
+}
+
 function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
   return {
     store: new D1SiteStore(env.DB),
@@ -816,7 +844,8 @@ export default {
             request.headers.get('cf-connecting-ip'),
           );
           // Counted before the handler runs, so a refused request changes nothing.
-          if (limit !== null && !(await rateLimiter(env).allow(limit.kind, limit.key)))
+          if (limit !== null && !(await rateLimiter(env).allow(limit.kind, limit.key))) {
+            await noteRefusal(env, requestId, limit.kind, actor?.userId ?? null);
             return problemResponse(
               {
                 status: 429,
@@ -827,6 +856,7 @@ export default {
               requestId,
               { 'retry-after': String(LIMITS[limit.kind].periodSeconds) },
             );
+          }
           const context: Context = {
             request,
             url,
@@ -865,12 +895,17 @@ export default {
     const result = await photos.photoMaintenance(siteDeps(env, deps), now);
     // Counts only: never photo ids, keys or personal data.
     console.log(JSON.stringify({ level: 'info', message: 'photo maintenance', ...result }));
+    const refusals = await deleteOldRefusals({
+      refusals: new D1RefusalStore(env.DB),
+      clock: deps.clock,
+    });
     const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
     console.log(
       JSON.stringify({
         level: 'info',
         message: 'retention maintenance',
         sessions: kept.sessions,
+        rateLimitRefusals: refusals,
         invitations: kept.invitations,
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
