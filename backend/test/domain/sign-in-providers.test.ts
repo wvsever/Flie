@@ -98,4 +98,22 @@ describe('sign-in provider configuration', () => {
       );
     }
   });
+
+  it('marks a multi-tenant provider only when the list says so, as a boolean', () => {
+    const tenant = { ...second, issuer: 'https://login.example.invalid/common/v2.0' };
+    expect(
+      parseSignInProviders({
+        providersJson: JSON.stringify([first, { ...tenant, tenantIssuer: true }]),
+      }),
+    ).toEqual([
+      { ...first, clientSecret: undefined },
+      { ...tenant, clientSecret: undefined, tenantIssuer: true },
+    ]);
+    expect(
+      parseSignInProviders({ providersJson: JSON.stringify([{ ...tenant, tenantIssuer: false }]) }),
+    ).toEqual([{ ...tenant, clientSecret: undefined }]);
+    expect(
+      parseSignInProviders({ providersJson: JSON.stringify([{ ...tenant, tenantIssuer: 'yes' }]) }),
+    ).toEqual([]);
+  });
 });

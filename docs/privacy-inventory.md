@@ -54,6 +54,12 @@ An administrator can erase a former worker or member from **Workers → Erase**,
 - A person's own self-service download.
 - Erasing a member who has no worker record from the People page (the API supports it).
 
-## Planned hosted demo reviewer information
+## Hosted demo reviewer information
 
 [DEMO-AUTH](implementation-plan.md#ticket-demo-auth) adds real reviewer authentication to the shared synthetic installation. Store only a pseudonymous reviewer key derived from validated issuer/subject, session token hash/expiry, selected synthetic persona and restricted reviewer/persona correlation events. Do not retain provider tokens, email, name or avatar; keep reviewer metadata out of shared UI, business exports and snapshots. Define operator-only access, privacy notice and retention before activation; default to daily reset/refresh deletion and short expiry, with any longer security-log retention explicitly justified. Disclose shared synthetic changes and provider processing. Company privacy inventory unchanged. Implemented locally as `demo_reviewers` (id, SHA-256 of issuer and subject, creation time) and `demo_sessions` (session token hash, reviewer, selected synthetic member, persona version, creation, expiry at most eight hours later, revocation); both are emptied by the nightly reset and the morning refresh, and persona choices are logged to the operator's Worker log with the pseudonymous reviewer id only. The privacy notice is still to be written before activation.
+
+### Draft notice for demo reviewers
+
+Draft, not yet published: the operator adds their identity and contact, and reviews it, before the demo is opened to reviewers. Link it from the Google consent screen and the Microsoft application registration.
+
+> **Signing in to the Flie demo.** `<Operator name and contact>` runs this demonstration. When you sign in with Google or Microsoft, the demo receives a token from them, checks it, and keeps only a one-way hash of the account identifier they send, so it can recognise your next sign-in; it does not keep your name, email address, picture or the token. Your session lasts at most eight hours and every session and reviewer record is deleted in the nightly reset. The demo's operator log records which invented person a session chose, under a random reviewer number; it is kept only if the operator turns Worker logs on, for the period they set there. Everything in the demo company is invented and shared: other reviewers see your changes until the reset, so do not enter real information. Other reviewers never see who you are. Google or Microsoft process your sign-in under their own privacy terms. Questions or requests: `<contact>`.

@@ -54,16 +54,18 @@
         },
       ],
     },
-    // A public demonstration with synthetic data only (ADR 0016): one-click roles, no identity
-    // provider, nightly reset. It has no R2 bucket, so it uses only free-plan products and needs
-    // no payment method; photo uploads are off. Never add OIDC variables or real records here.
+    // A demonstration with synthetic data only (ADR 0016): nightly reset, no R2 bucket, so it
+    // uses only free-plan products and needs no payment method; photo uploads are off. The
+    // renderer sets DEMO_MODE from DEMO_SIGN_IN: "authenticated-demo" (reviewers sign in with
+    // Google or Microsoft, OIDC_PROVIDERS required, client secrets in the OIDC_CLIENT_SECRETS
+    // Worker secret) or "public-demo" (one-click roles, no provider). Never real records here.
     "demo": {
       "name": "flie-demo",
       // The demo's own entry adds the demo company its nightly reset loads; other
       // environments keep the plain Worker, without it.
       "main": "../backend/src/worker/demo-entry.ts",
       "workers_dev": true,
-      "vars": { "DEMO_MODE": "public-demo" },
+      "vars": { "DEMO_MODE": "<demo-mode>", "OIDC_PROVIDERS": "<demo-oidc-providers>" },
       "d1_databases": [
         {
           "binding": "DB",

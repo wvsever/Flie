@@ -2,7 +2,10 @@
  * Starts `wrangler dev --local` for browser tests with a fresh, migrated and
  * seeded local database in a throwaway directory.
  *
- * Usage: node scripts/e2e-server.ts [port]
+ * Usage: node scripts/e2e-server.ts [port] [authenticated-demo]
+ *
+ * With `authenticated-demo`, it serves the demo Worker entry as the authenticated shared demo
+ * (ADR 0016), where a loopback development reviewer replaces Google and Microsoft.
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -11,6 +14,7 @@ import { join } from 'node:path';
 import { repoRoot } from './lib.ts';
 
 const port = process.argv[2] ?? '8790';
+const authenticatedDemo = process.argv[3] === 'authenticated-demo';
 const backend = join(repoRoot, 'backend');
 const wrangler = join(repoRoot, 'node_modules', '.bin', 'wrangler');
 const persistDir = mkdtempSync(join(tmpdir(), 'flie-e2e-'));
@@ -35,6 +39,9 @@ const dev = spawn(
   wrangler,
   [
     'dev',
+    ...(authenticatedDemo
+      ? ['src/worker/demo-entry.ts', '--var', 'DEMO_MODE:authenticated-demo']
+      : []),
     '--local',
     '--ip',
     '127.0.0.1',

@@ -1,5 +1,5 @@
 # Project status
-> **Implemented locally, not deployed:** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) replaces hosted anonymous sign-in with Google and Microsoft authentication followed by selecting and switching existing fictional personas across all three roles; `npm run demo:reviewer` runs it on this computer. One shared company and nightly reset remain. Real-provider qualification and the staging gate are still open, so the hosted demo keeps one-click sign-in until a tested cutover.
+> **Implemented locally, not deployed:** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) replaces hosted anonymous sign-in with Google and Microsoft authentication followed by selecting and switching existing fictional personas across all three roles; `npm run demo:reviewer` runs it on this computer. One shared company and nightly reset remain. Microsoft multi-tenant sign-in is validated and the demo's deployment now expects Google and Microsoft clients (`OIDC_PROVIDERS`); registering them and checking real sign-in in the deployed demo are still open.
 
 
 [Back to the README](README.md) · [Documentation index](docs/README.md)
