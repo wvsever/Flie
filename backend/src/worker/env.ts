@@ -6,6 +6,11 @@ export interface Env {
    * uploads are refused and nothing is stored.
    */
   readonly FILES?: R2Bucket;
+  /**
+   * Photo objects in Workers KV, used only when FILES is absent: a free public demo keeps its
+   * generated demo photos here (ADR 0016).
+   */
+  readonly FILES_KV?: KVNamespace;
   readonly ASSETS: Fetcher;
   /** OIDC issuer URL, e.g. https://id.example.invalid. Sign-in is disabled when unset. */
   readonly OIDC_ISSUER?: string;

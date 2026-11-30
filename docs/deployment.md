@@ -210,6 +210,17 @@ npm run demo:export -- --output demo-company.sql
 npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file demo-company.sql
 ```
 
+To show the company's ten generated photos as well, create a Workers KV namespace (free, no payment method) and pass its ID as `KV_NAMESPACE_ID` to `render-wrangler-config.ts demo`; the token then also needs Workers KV Storage edit. Upload the images before the records:
+
+```sh
+npx wrangler kv namespace create flie-demo-photos     # note the id it prints
+npm run demo:export -- --output demo-company.sql --photos demo-photos.json
+npx wrangler kv bulk put demo-photos.json --binding FILES_KV --remote --env demo --config private-deployments/wrangler.jsonc
+npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file demo-company.sql
+```
+
+Uploads stay refused in a demo, so only these images are ever stored. In GitHub, set the `demo` environment variable `KV_NAMESPACE_ID` and both demo workflows upload the photos too.
+
 The company's dates are relative to the day it is built, so the **Refresh demo data** workflow rebuilds and reloads it every morning at 07:13 UTC, after the Worker's nightly reset has restored the small seed. It uses about 17,500 D1 row writes, a fifth of the free daily allowance, and deploys no code. Set the `demo` environment variable `DEMO_REFRESH` to `off` to stop it.
 
 Or run the manual **Deploy** workflow with the target `demo` from `main`. Give its `demo` GitHub environment the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and the variables `D1_DATABASE_ID` and `PUBLIC_URL`. The token needs Workers Scripts, D1 and Workers R2 Storage edit for that account. Each run applies migrations, loads the seed and the realistic demo company, deploys and checks health.

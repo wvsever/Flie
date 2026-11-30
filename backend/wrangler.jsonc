@@ -29,6 +29,8 @@
       "bucket_name": "flie-files-local",
     },
   ],
+  // Used only when no R2 bucket is bound (a free public demo, ADR 0016); the tests use it.
+  "kv_namespaces": [{ "binding": "FILES_KV", "id": "00000000000000000000000000000000" }],
   // Local only: enables the demo sign-in, which also requires a loopback host.
   // Never set this in a deployment configuration.
   "vars": { "DEV_SIGN_IN": "enabled" },

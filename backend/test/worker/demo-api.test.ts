@@ -238,3 +238,88 @@ describe('a free demo without a photo bucket', () => {
     expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM work_order_photos').first('n')).toBe(0);
   });
 });
+
+describe('a free demo with its photos in Workers KV', () => {
+  const KV_ONLY: EnvOverrides = { ...DEMO_ENV, FILES: undefined };
+  const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+  const ROBIN_WORKER = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+  const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, ...new Array<number>(60).fill(7)]);
+
+  /** A stored demo photo, written the way the deployment tooling writes it. */
+  async function demoPhoto(): Promise<{ orderId: string; photoId: string; key: string }> {
+    const orderId = crypto.randomUUID();
+    const photoId = crypto.randomUUID();
+    const key = `photos/${crypto.randomUUID()}`;
+    const at = new Date().toISOString();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO work_orders (id, worksite_id, title, planned_on, assignee_worker_id, state, created_by, created_at, updated_at) VALUES (?, ?, 'Gutter (demo)', ?, ?, 'in-progress', ?, ?, ?)",
+      ).bind(orderId, HARBOUR, at.slice(0, 10), ROBIN_WORKER, DEMO.admin, at, at),
+      env.DB.prepare(
+        "INSERT INTO work_order_photos (id, work_order_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, ?, ?, ?, 'image/jpeg', ?, ?, 'stored', ?, ?)",
+      ).bind(photoId, orderId, DEMO.employee, key, JPEG.byteLength, 'a'.repeat(64), at, at),
+    ]);
+    await env.FILES_KV.put(key, JPEG, { metadata: { contentType: 'image/jpeg' } });
+    return { orderId, photoId, key };
+  }
+
+  beforeEach(async () => {
+    for (const entry of (await env.FILES_KV.list()).keys) await env.FILES_KV.delete(entry.name);
+  });
+
+  it('shows a demo photo to people who may see the order, from KV alone', async () => {
+    const { orderId, photoId, key } = await demoPhoto();
+    for (const userId of [DEMO.employee, DEMO.supervisor, DEMO.admin]) {
+      const response = await demoCall(
+        '/api/v1/dev/sign-in',
+        { method: 'POST', body: { userId } },
+        KV_ONLY,
+      );
+      const cookie = (response.headers.get('set-cookie') ?? '').split(';')[0] ?? '';
+      const image = await demoCall(
+        `/api/v1/work-orders/${orderId}/photos/${photoId}`,
+        { cookie },
+        KV_ONLY,
+      );
+      expect(image.status).toBe(200);
+      expect(image.headers.get('content-type')).toBe('image/jpeg');
+      expect(new Uint8Array(await image.arrayBuffer())).toEqual(JPEG);
+    }
+    await env.FILES_KV.delete(key);
+  });
+
+  it('still refuses uploads, so strangers cannot fill the namespace', async () => {
+    const { orderId, key } = await demoPhoto();
+    const worker = await demoCall(
+      '/api/v1/dev/sign-in',
+      { method: 'POST', body: { userId: DEMO.employee } },
+      KV_ONLY,
+    );
+    const cookie = (worker.headers.get('set-cookie') ?? '').split(';')[0] ?? '';
+    const response = await demoCall(
+      `/api/v1/work-orders/${orderId}/photos/${crypto.randomUUID()}`,
+      { method: 'PUT', cookie, headers: { 'content-type': 'image/jpeg' }, body: 'synthetic bytes' },
+      KV_ONLY,
+    );
+    expect(response.status).toBe(403);
+    expect((await env.FILES_KV.list()).keys.map((entry) => entry.name)).toEqual([key]);
+    await env.FILES_KV.delete(key);
+  });
+
+  it('answers 404 for a photo record whose object is missing', async () => {
+    const { orderId, photoId, key } = await demoPhoto();
+    await env.FILES_KV.delete(key);
+    const admin = await demoCall(
+      '/api/v1/dev/sign-in',
+      { method: 'POST', body: { userId: DEMO.admin } },
+      KV_ONLY,
+    );
+    const cookie = (admin.headers.get('set-cookie') ?? '').split(';')[0] ?? '';
+    const image = await demoCall(
+      `/api/v1/work-orders/${orderId}/photos/${photoId}`,
+      { cookie },
+      KV_ONLY,
+    );
+    expect(image.status).toBe(404);
+  });
+});

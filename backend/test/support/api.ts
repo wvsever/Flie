@@ -74,6 +74,7 @@ export function workerEnv(overrides: EnvOverrides = {}): Env {
   return {
     DB: env.DB,
     FILES: env.FILES,
+    FILES_KV: env.FILES_KV,
     ASSETS: assets,
     DEV_SIGN_IN: 'enabled',
     AUTH_RATE_LIMIT: UNLIMITED,

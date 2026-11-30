@@ -69,6 +69,9 @@
           "migrations_dir": "../database/migrations",
         },
       ],
+      // Optional: the demo company's generated photos in Workers KV (free plan, no card).
+      // The renderer removes this line when KV_NAMESPACE_ID is unset; the demo then shows none.
+      "kv_namespaces": [{ "binding": "FILES_KV", "id": "<demo-kv-namespace-id>" }],
       // The same rate limits as the other environments (ADR 0015), in their own namespaces.
       "ratelimits": [
         {

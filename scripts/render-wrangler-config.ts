@@ -9,7 +9,8 @@
  * { id, name, issuer, clientId } instead of OIDC_ISSUER and OIDC_CLIENT_ID.
  *
  * The demo target (ADR 0016) needs only D1_DATABASE_ID: a public demo has no sign-in
- * provider and no R2 bucket.
+ * provider and no R2 bucket. KV_NAMESPACE_ID, when set, binds the Workers KV namespace that
+ * holds the demo company's photos; without it that binding is left out.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -68,9 +69,21 @@ if (target === 'demo') {
   }
 }
 
-const template = readFileSync(join(repoRoot, 'infrastructure', 'wrangler.example.jsonc'), 'utf8');
+const kvNamespaceId = (process.env['KV_NAMESPACE_ID'] ?? '').trim();
+if (kvNamespaceId !== '' && (target !== 'demo' || !/^[0-9a-f]{32}$/.test(kvNamespaceId))) {
+  console.error('KV_NAMESPACE_ID is only for the demo target and must be a 32-character hex ID.');
+  process.exit(2);
+}
+
+let template = readFileSync(join(repoRoot, 'infrastructure', 'wrangler.example.jsonc'), 'utf8');
+if (kvNamespaceId === '')
+  template = template
+    .split('\n')
+    .filter((line) => !line.includes('<demo-kv-namespace-id>'))
+    .join('\n');
 const rendered = template
   .replaceAll(`<${target}-d1-database-id>`, databaseId)
+  .replaceAll('<demo-kv-namespace-id>', kvNamespaceId)
   .replaceAll(`<${target}-private-bucket>`, bucket)
   .replaceAll(`<${target}-oidc-issuer-url>`, issuer)
   .replaceAll(`<${target}-oidc-client-id>`, clientId)
