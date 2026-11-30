@@ -39,6 +39,7 @@ ADR 0017 gave official attendance a provider port, a resolver and a lifecycle, w
 
 ## Consequences
 
+- **Already seen:** on 30 November 2026 the simulation host answered unauthenticated calls with the Belgif problems `noAccessToken` and `invalidAccessToken`, which the adapter reads as refusals. Both the local Workers runtime and curl accepted the TLS chain.
 - **What BE3 must show** in an authorised simulation with a registered company:
   - that the token endpoint accepts the assertion as built, including the `client_id` form field the library adds;
   - which `activity` codes apply to construction and concrete;
