@@ -90,8 +90,6 @@ describe('official attendance link per worksite', () => {
     // Company site labels never carry it, and an unassigned site stays out of reach.
     const labels = await call('/api/v1/site-labels', { cookie: worker });
     expect(await labels.text()).not.toContain('checkinout');
-    expect((await call(`/api/v1/worksites/${SITE.yard}`, { cookie: worker })).status).not.toBe(
-      200,
-    );
+    expect((await call(`/api/v1/worksites/${SITE.yard}`, { cookie: worker })).status).not.toBe(200);
   });
 });

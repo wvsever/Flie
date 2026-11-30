@@ -494,9 +494,11 @@ describe('TimeCard', () => {
     const LINKED = { ...HARBOUR, officialAttendanceUrl: LINK };
 
     function official(): HTMLAnchorElement | null {
-      return [...root.querySelectorAll('a')].find((a) =>
-        a.textContent.includes('Register official attendance'),
-      ) ?? null;
+      return (
+        [...root.querySelectorAll('a')].find((a) =>
+          a.textContent.includes('Register official attendance'),
+        ) ?? null
+      );
     }
 
     it('opens the government service for the planned site, next to Start work, and says Flie sends nothing', async () => {
