@@ -63,17 +63,29 @@ test('screens reflow at 320 CSS pixels (200 % zoom) with the longest labels and 
   for (const path of SCREENS['administrator']?.paths ?? []) {
     await checkScreen(page, path, `320px ${path}`);
     // WCAG 1.4.12 text spacing: content must still fit with wider letters, words and lines.
-    // This also covers runners whose fallback fonts are wider than the ones used locally.
+    // DejaVu Sans, the wide fallback font of Linux CI runners, makes local runs match CI.
     await page.addStyleTag({
       content:
-        '* { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important; } p { margin-bottom: 2em !important; }',
+        '* { font-family: "DejaVu Sans" !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important; } p { margin-bottom: 2em !important; }',
     });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     );
-    expect(overflow, `320px ${path} with WCAG text spacing scrolls sideways`).toBeLessThanOrEqual(
-      0,
+    // Name what sticks out, so a failure on another machine's fonts can be fixed without it.
+    const wide = await page.evaluate(() =>
+      [...document.querySelectorAll('body *')]
+        .filter((element) => element.getBoundingClientRect().right > window.innerWidth + 1)
+        .slice(0, 5)
+        .map(
+          (element) =>
+            `${element.tagName.toLowerCase()} "${element.textContent.trim().slice(0, 40)}"`,
+        )
+        .join(', '),
     );
+    expect(
+      overflow,
+      `320px ${path} with WCAG text spacing scrolls sideways: ${wide}`,
+    ).toBeLessThanOrEqual(0);
     // With wider text, tables may scroll inside their boxes; those boxes must stay keyboard-reachable.
     await expectNoAxeViolations(page);
   }

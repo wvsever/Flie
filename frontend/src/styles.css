@@ -778,6 +778,8 @@ a.row-title {
 .sheet-name {
   margin: 0;
   font-size: 1.0625rem;
+  /* A long name, or one with a long number in it, wraps instead of widening the card. */
+  overflow-wrap: anywhere;
 }
 
 .sheet-head .muted {

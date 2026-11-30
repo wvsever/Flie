@@ -48,8 +48,10 @@ async function expectFocusOn(page: Page, target: Locator, after: string): Promis
 
 /** Tab enters a radio group at its checked option, or at the first when none is checked. */
 async function radioEntry(group: Locator): Promise<Locator> {
-  // The site list loads when the chooser opens; wait for it before looking for the checked option.
+  // The site list loads when the chooser opens and re-renders the options when it arrives;
+  // wait until it has, or the arrow keys move through options that are about to be replaced.
   await expect(group.getByRole('radio').first()).toBeVisible();
+  await group.page().waitForLoadState('networkidle');
   const checked = group.locator('input[type="radio"]:checked');
   return (await checked.count()) > 0 ? checked.first() : group.getByRole('radio').first();
 }

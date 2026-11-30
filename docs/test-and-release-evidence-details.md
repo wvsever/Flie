@@ -418,6 +418,12 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Full check:** `npm run check` passed with 415 backend tests, 90 Angular tests and 94 Playwright tests. Two test-side problems were fixed on the way:
   - Tab enters a radio group at the checked option, so the helper starts there;
   - the chooser's options load after it opens, so the helper waits for them.
+- **CI run 44 and long names:**
+  - CI run 44 at `0a960ce` (https://github.com/wvsever/Flie/actions/runs/46366801899) **failed** the 320-pixel reflow check on the Hours page: 22 px too wide with WCAG text spacing.
+  - Forcing DejaVu Sans locally, after the whole mobile suite had run, reproduced it. The keyboard test's worker "Keyboard leaver 1796017470173 (demo)" had a long unbreakable number, and its name heading widened the timesheet card.
+  - Names in timesheet headings now wrap anywhere, as row titles already did. The reflow check now always uses DejaVu Sans, so local runs match the runners, and its failure message names the elements that stick out.
+  - The first full check afterwards showed one flaky step: the site chooser re-renders its options when the site list arrives, and arrowing through them before that missed the target. The test now waits for the list, which passed three runs in a row. The flaky run also left a worker working, which made four later time and timesheet tests fail; they passed once it was fixed.
+  - `npm run check` then passed with 439 backend tests, 94 Angular tests and 94 Playwright tests.
 - **Not proven:** screen-reader output itself (VoiceOver, TalkBack, NVDA), keyboard use of every other screen and dialog, and physical keyboards on phones.
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
