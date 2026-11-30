@@ -211,3 +211,5 @@ Still needs portal access or a person:
 **Pilot demand and integration economics**
 
 **Status** — Open. **Owner** — Product lead. **Resolution** — Obtain anonymised field feedback and measure effort; compare third-party fees, onboarding, authentication and support. Confirm owner priorities before expansion.
+
+**Progress** — 30 November 2026: the owner confirmed the priority ([D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8)): Flie should cover as much of a Belgian construction company's work as it can. Still open: anonymised field feedback, measured effort and the comparison of third-party fees and onboarding, which decide the order of the tickets.

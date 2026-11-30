@@ -33,3 +33,4 @@
 | [D-4b541b21-7cac-4b86-93c8-41f119841016](decisions-details.md#d-4b541b21-7cac-4b86-93c8-41f119841016) | Effective-dated deterministic Belgian compliance (proposed) |
 | [D-1b6afc88-11fe-4da5-87e9-9cbb5e391da0](decisions-details.md#d-1b6afc88-11fe-4da5-87e9-9cbb5e391da0) | Government links first, qualified adapters second (proposed) |
 | [D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3](decisions-details.md#d-5194dbd6-40ba-46de-9c65-3f7f357e9aa3) | Public demo mode with one-click roles |
+| [D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8) | Flie serves Belgian construction companies as fully as it can |
