@@ -213,3 +213,13 @@ Still needs portal access or a person:
 **Status** — Open. **Owner** — Product lead. **Resolution** — Obtain anonymised field feedback and measure effort; compare third-party fees, onboarding, authentication and support. Confirm owner priorities before expansion.
 
 **Progress** — 30 November 2026: the owner confirmed the priority ([D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8)): Flie should cover as much of a Belgian construction company's work as it can. Still open: anonymised field feedback, measured effort and the comparison of third-party fees and onboarding, which decide the order of the tickets.
+
+## Q-25cbe11b-9196-4fe0-9682-7219160e7f52
+
+**Google and Microsoft demo registration and issuer compatibility**
+
+**Question** — Can the deployed demo callback/domain be registered with both providers without paid services, and can the current adapter safely handle Microsoft personal and work/school accounts?
+
+**Status** — Open; provider selection is accepted by [D-9b53b3a2-c4ac-4e06-9585-0b19631090b1](decisions-details.md#d-9b53b3a2-c4ac-4e06-9585-0b19631090b1). **Owner** — Identity/deployment maintainer. **Milestone** — Before DEMO-AUTH cutover.
+
+**Evidence that closes it** — Confirm Google external app publishing, domain/consent and redirect requirements; Microsoft registration/account types, multitenant issuer and tenant validation from official guidance. Real staging success and rejection tests, free-tier eligibility, operator-owned registrations and Worker secrets. If the workers.dev hostname is unsuitable, document approved alternative before cutover. No anonymous fallback. Confirm minimal privacy notice and audit retention.

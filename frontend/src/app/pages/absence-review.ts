@@ -30,7 +30,7 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
 };
 
 /**
- * Administrators answer time-off requests (E2, ADR 0020). A request that overlaps a planned
+ * Administrators answer time-off requests (E2, ADR 0024). A request that overlaps a planned
  * shift cannot be approved until the shift moves; the shifts are listed so they can be found.
  */
 @Component({

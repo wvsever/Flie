@@ -73,3 +73,7 @@ Keep domain rules independent, SQL migrations SQLite-compatible where possible, 
 - https://developers.cloudflare.com/workers/local-development/
 - https://developers.cloudflare.com/d1/platform/pricing/
 - https://developers.cloudflare.com/r2/pricing/
+
+## Hosted demo target (accepted; implementation pending)
+
+One shared synthetic company on existing Cloudflare Worker/D1/KV, independent reviewer sessions through Google and Microsoft OIDC. Reviewer principal is not a company member; active fictional member is the effective RBAC actor. Selection is server-side and role/site scope is checked on each request. No workspace or tenant dimension. Demo environment detection is separate from provider configuration; preserve restrictions/reset, no anonymous fallback and no production persona API. [ADR amendment](docs/adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026) · [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth).

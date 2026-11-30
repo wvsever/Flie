@@ -422,6 +422,20 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Owning detail** — [ADR 0019](adr/0019-official-identifiers.md)
 
+## D-79544ca0-6f91-4515-acf6-3f96215f2bbf
+
+**No CIAW adapter; official Checkinatwork route until the CIaO start date (proposed)**
+
+**Status** — Proposed on 30 November 2026; needs the owner's decision
+
+**Decision and reason** — Build no CIAW adapter now. Covered construction leaves CIAW on the CIaO start date, announced for 1 April 2027, so an adapter would serve about four months. Its WS-Security and SAML holder-of-key signing would need either an XML-signature library around which Flie still writes its own security structure, or a separate signing host if the qualified certificate's key is on a hardware token. And it could not be proven before a registered company runs BE3. Until the start date, companies register daily presence through the official Checkinatwork service. Flie shows the CIAW decision with a pointer to that service and never records a submission or a success.
+
+**Alternatives considered** — An adapter with `xmldsigjs` in the Worker, preferred if the owner wants one and the key can be exported; a separate signing host, needed if it cannot; BE1's own signing code, excluded by the rule against own authentication cryptography.
+
+**Affected tickets** — BE2, BE3.
+
+**Owning detail** — [ADR 0020](adr/0020-ciaw-signing.md)
+
 ## D-2d3bbb36-63b3-407e-b5c1-d575f04266e8
 
 **Flie serves Belgian construction companies as fully as it can**
@@ -470,7 +484,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — E2 (this slice; payroll mappings and reconciliation follow), BC5, BC12.
 
-**Owning detail** — [ADR 0020](adr/0020-absence-requests.md)
+**Owning detail** — [ADR 0024](adr/0024-absence-requests.md)
 ## D-127da0a2-919a-4f84-937e-93c003683040
 
 **Mileage from typed odometer readings, never from location**
@@ -498,3 +512,19 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — E2 (this slice), T3, BC5.
 
 **Owning detail** — [ADR 0023](adr/0023-payroll-mappings.md)
+
+## D-9b53b3a2-c4ac-4e06-9585-0b19631090b1
+
+**Authenticated shared demo with Google and Microsoft and selectable synthetic personas**
+
+**Status** — Accepted by project owner, 30 November 2026; implementation pending. Extends D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3 for the hosted demo only.
+
+**Trigger** — Real reviewer authentication while retaining every fictional role without invitations or repeated provider login.
+
+**Alternatives** — Anonymous sign-in (retired after cutover); provider account per persona (rejected); private workspaces/database clones (explicitly rejected by owner).
+
+**Decision and reason** — One separate synthetic company, shared D1 database and independent reviewer sessions. Google and Microsoft (personal and work/school accounts); automatically provision reviewers, never company members. Select an active fictional person by role; derive permissions and assignments server-side. Switch freely without provider re-login. Preserve nightly reset and morning refresh, demo restrictions, free-tier target, local development and production invitation-based OIDC. Shared edits are accepted.
+
+**Affected tickets** — [DEMO-AUTH](implementation-plan.md#ticket-demo-auth), I1/T2/REL1 regression coverage. Real-provider qualification is a release gate.
+
+**Owning detail** — [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).

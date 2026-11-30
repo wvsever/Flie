@@ -268,4 +268,10 @@ Each request gets a D1 binding wrapper that adds up `rows_read` and `rows_writte
 3. Read the D1 rows read and written, and the Worker requests and CPU time, from the Cloudflare dashboard's analytics for that window. Compare them with the local figures.
 4. Record the region, the date, the CPU time distribution per route and the maximum, errors and the quotas consumed. Store them as new results under the same evidence entry.
 5. Delete the staging data, or keep it as synthetic staging data only.
+## Authenticated demo target
 
+**Planned; not deployable yet.** [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026) · [DEMO-AUTH](implementation-plan.md#ticket-demo-auth). Current public-demo instructions above remain valid until cutover.
+
+Use the separate demo Worker, D1 and optional generated-photo KV, no R2. Register Google and Microsoft clients for the exact demo origin plus `/api/v1/auth/callback`, with Microsoft personal and work/school account support. Verify official issuer/discovery, tenant, redirect and consent requirements. Configure `OIDC_PROVIDERS` as a deployment-specific JSON string containing id/name/issuer/clientId, and `OIDC_CLIENT_SECRETS` as a Worker secret keyed by provider ID. Never commit credentials. Implement and validate the new `DEMO_MODE=authenticated-demo` value before using it; never set `DEV_SIGN_IN` on hosted demo or fall back to anonymous access.
+
+Ensure deployment renderer and scheduled refresh preserve configuration/secrets, reset and synthetic data, and invalidate reviewer sessions. Exclude reviewer records from snapshots and exports. Disable live external operations. Verify both real provider flows, logout, persona switching, security tests, free-tier quotas and privacy notice in staging before deploying passing CI. Report any provider or hostname registration blocker; do not claim the new mode is live.

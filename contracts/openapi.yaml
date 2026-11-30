@@ -1815,7 +1815,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
     post:
       operationId: requestAbsence
-      summary: Ask for time off for oneself (E2, ADR 0020). Needs a connection; nothing is queued offline.
+      summary: Ask for time off for oneself (E2, ADR 0024). Needs a connection; nothing is queued offline.
       description: >-
         One to 31 consecutive days from today on, at most 400 days ahead, each whole or part of a day in the
         company's time zone. The id is the mutation id: the same request again answers 200 with replayed true, a
@@ -2743,7 +2743,7 @@ components:
           oneOf: [{ $ref: '#/components/schemas/AbsenceCategory' }, { type: 'null' }]
     AbsenceCategory:
       type: string
-      description: A fixed list with no free text. Sickness is not a category (ADR 0020).
+      description: A fixed list with no free text. Sickness is not a category (ADR 0024).
       enum: [holiday, compensatory-rest, unpaid-leave, family-event, training, other-leave]
     AbsenceDecisionReason:
       type: string

@@ -1,4 +1,4 @@
--- Migration 0026: holiday and absence requests (E2, first slice). See docs/adr/0020-absence-requests.md.
+-- Migration 0026: holiday and absence requests (E2, first slice). See docs/adr/0024-absence-requests.md.
 -- A worker asks for one or more consecutive days off, each whole or part of a day, in the
 -- company's time zone, for a reason from a fixed list with no free text. An administrator
 -- approves or refuses; the worker cancels while it is pending or before it starts.

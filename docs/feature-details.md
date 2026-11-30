@@ -238,7 +238,7 @@ Request, approve or cancel leave, including partial days and scheduling conflict
 
 **Acceptance scenario** — Approve a half-day absence and check the conflict while restricting access to the reason.
 
-**Status** — Partly implemented in E2's first slice ([ADR 0020](adr/0020-absence-requests.md)), locally with synthetic data. A worker asks for time off on Today: one to 31 consecutive days, whole days or the same part of each day, for a reason from a fixed list with no free text and no sickness category. Time is counted in the company's time zone, so the day clocks go forward counts 23 hours and a time in the skipped hour is refused. An administrator sees pending requests on the **Plan** page with the shifts they overlap; approval is refused until those shifts move, and approved days then appear on the plan and keep shifts out. The worker cancels a pending request, or an approved one before it starts; an administrator cancels an approved one with a reason. Only the worker and administrators see a request; asking and cancelling need a connection. Approved leave is exported with the company's payroll codes since E2's second slice ([FEAT-3456b23d-a3c4-4bc9-8711-f2bdb2f19736](#feat-3456b23d-a3c4-4bc9-8711-f2bdb2f19736)). Not yet done: leave balances and entitlements, notifications and supervisors deciding for their sites.
+**Status** — Partly implemented in E2's first slice ([ADR 0024](adr/0024-absence-requests.md)), locally with synthetic data. A worker asks for time off on Today: one to 31 consecutive days, whole days or the same part of each day, for a reason from a fixed list with no free text and no sickness category. Time is counted in the company's time zone, so the day clocks go forward counts 23 hours and a time in the skipped hour is refused. An administrator sees pending requests on the **Plan** page with the shifts they overlap; approval is refused until those shifts move, and approved days then appear on the plan and keep shifts out. The worker cancels a pending request, or an approved one before it starts; an administrator cancels an approved one with a reason. Only the worker and administrators see a request; asking and cancelling need a connection. Approved leave is exported with the company's payroll codes since E2's second slice ([FEAT-3456b23d-a3c4-4bc9-8711-f2bdb2f19736](#feat-3456b23d-a3c4-4bc9-8711-f2bdb2f19736)). Not yet done: leave balances and entitlements, notifications and supervisors deciding for their sites.
 
 ## FEAT-72b73530-5561-4d66-97e6-f31f43329b3a
 
@@ -681,3 +681,15 @@ Record each vehicle's emission class and each site's low-emission zone, if any. 
 **Delivery tickets** [BC21](belgian-construction-plan.md#ticket-bc21).
 
 **Acceptance scenario** — Plan an older van for a site marked as inside a zone. The planner sees a warning and can choose another vehicle or keep the plan with a reason. A site with no zone or a zone without a validated rule gives no warning and says the rule is unknown.
+
+## FEAT-ef99d59c-91d3-4194-8db8-c0dd48dcf426
+
+**Authenticated demo reviewer and persona switching**
+
+**Status** — Planned; owner accepted 30 November 2026. Extends FEAT-238190e2-bd20-405a-9620-92b9d6d8e970; one-click hosted mode remains current until cutover.
+
+Authenticate once with Google or Microsoft, select Employee, Supervisor or Administrator and an active synthetic person. No invitation. Persistent demo banner, effective persona/role, switch-persona and reviewer logout in NL/FR/EN on mobile and desktop. Shared fictional edits are visible to all reviewers until reset; no isolated workspaces. Reviewer identities are not exposed.
+
+**Delivery tickets** [DEMO-AUTH](implementation-plan.md#ticket-demo-auth). [ADR](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).
+
+**Acceptance scenario** — Sign in with Google, Microsoft personal and Microsoft work/school accounts; select employee and record time, switch to supervisor and approve as permitted, then administrator sees the same data. Two reviewers share business data but not session personas. Reject unauthenticated, inactive, forged-role and stale requests. Never replay offline writes as a different person. Logout/reset revoke sessions. Retain production/local behavior and demo safety limits.

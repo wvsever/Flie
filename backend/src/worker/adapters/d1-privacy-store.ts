@@ -121,7 +121,7 @@ const SECTIONS: readonly {
           FROM absences WHERE worker_id = ?1 ORDER BY absence_date, starts_at`,
   },
   {
-    // Holiday and absence requests (E2, ADR 0020): reason category, days and decisions.
+    // Holiday and absence requests (E2, ADR 0024): reason category, days and decisions.
     name: 'absenceRequests',
     by: 'worker',
     sql: `SELECT r.id, r.category, r.first_date AS firstDate, r.last_date AS lastDate, r.minutes,

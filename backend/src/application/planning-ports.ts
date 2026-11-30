@@ -6,7 +6,7 @@ export interface Absence extends TimeRange {
   readonly workerId: string;
   readonly date: string;
   readonly reason: string;
-  /** The approved absence request this day comes from (ADR 0020); null when entered on the plan. */
+  /** The approved absence request this day comes from (ADR 0024); null when entered on the plan. */
   readonly requestId: string | null;
   readonly category: AbsenceCategory | null;
 }

@@ -1,5 +1,5 @@
 /**
- * Holiday and absence requests (ticket E2, first slice; ADR 0020). A worker asks for one or more
+ * Holiday and absence requests (ticket E2, first slice; ADR 0024). A worker asks for one or more
  * consecutive days, each whole or part of a day, in the company's time zone. The reason is one of
  * a fixed list and nothing else: no free text that could carry health or family details.
  */
@@ -9,7 +9,7 @@ import { addDays } from './timesheets';
 
 /**
  * Sickness is deliberately not a category: it is not asked for and approved, and recording it
- * would be health data. Absence for sickness is handled outside Flie (ADR 0020).
+ * would be health data. Absence for sickness is handled outside Flie (ADR 0024).
  */
 export const ABSENCE_CATEGORIES = [
   'holiday',

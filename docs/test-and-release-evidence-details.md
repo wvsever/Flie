@@ -632,7 +632,7 @@ The initial bundle is 299.59 kB, the same as main without this change; the chang
 
 - **Not proven:** the binding and the log notification in a real Cloudflare account. There is no browser test of the alert, because the browser tests cannot reach the limits without refusing other tests' requests in the shared database. The alert is in a status region using existing styles, but Axe has not been run over it.
 
-**Results: holiday and absence requests (E2, first slice), 30 November 2026** — [ADR 0020](adr/0020-absence-requests.md), migration `0026`. Local only, synthetic data, on top of `c932b49`. `npm run check` passed (exit 0):
+**Results: holiday and absence requests (E2, first slice), 30 November 2026** — [ADR 0024](adr/0024-absence-requests.md), migration `0026`. Local only, synthetic data, on top of `c932b49`. `npm run check` passed (exit 0):
 
 - backend: 580 tests in 47 files (9 domain rules and 10 API tests new);
 - Angular: 167 tests in 34 files (13 new);
@@ -657,7 +657,7 @@ The initial bundle is 299.59 kB, the same as main without this change; the chang
 | Browser | `tests/e2e/absences.spec.ts`, on mobile and desktop Chromium: Robin asks for three days of compensatory rest, Alex approves them on **Plan**, and Robin sees **Approved** after a reload; Axe passes on both screens. The accessibility suite covers the new cards on Today and Plan in three languages and at 320 CSS pixels. |
 | Cost | Crew workload, 25 workers, in a run with the report printed: each asks for a five-day holiday and the administrator approves each from the reloaded list. Rows read and written per request: `POST /me/absence-requests` 26 / 23, `GET /me/absence-requests` 12 / 0, `GET /absence-requests` 274 mean and 310 max / 0, an approval 34 / 35. The busiest day stays at 0.88 % of the free requests, 1.69 % of reads and 4.32 % of writes. |
 
-- **Not proven:** a shift planned between the conflict check and the approval batch, which the approval does not see (ADR 0020); payroll mappings and the reconciliation of exported totals, which are not built.
+- **Not proven:** a shift planned between the conflict check and the approval batch, which the approval does not see (ADR 0024); payroll mappings and the reconciliation of exported totals, which are not built.
 
 **Results: versioned payroll mappings and a reconciled payroll file (E2, second slice), 30 November 2026** — [ADR 0023](adr/0023-payroll-mappings.md), migration `0028`. Local only, synthetic data and invented `EX-` codes, on top of `94e807a`. `E2E_PORT=8799 DEMO_E2E_PORT=8800 npm run check` passed (exit 0):
 
