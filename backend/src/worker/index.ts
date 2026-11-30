@@ -40,6 +40,7 @@ import type { PhotoDeps } from '../application/photos';
 import { PHOTO_MAX_BYTES } from '../domain/photos';
 import { D1PhotoStore } from './adapters/d1-photo-store';
 import { R2ObjectStore } from './adapters/r2-object-store';
+import { NoObjectStore } from './adapters/no-object-store';
 import type { WorkOrderDeps } from '../application/work-orders';
 import type { Member } from '../domain/members';
 import { D1DatabaseProbe } from './adapters/d1-database-probe';
@@ -405,6 +406,16 @@ const SITE_HANDLERS = {
   ),
   'workOrder.photo.put': async (c) => {
     if (publicDemo(c)) return demoDisabled(c);
+    if (c.env.FILES === undefined)
+      return problemResponse(
+        {
+          status: 503,
+          title: 'Service Unavailable',
+          detail: 'No photo storage is configured for this installation.',
+          extensions: { reason: 'no-photo-storage' },
+        },
+        c.requestId,
+      );
     // Refuse an oversized body before reading it; the declared length is checked again on the bytes.
     const tooLarge = (): Response =>
       problemResponse(
@@ -757,7 +768,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     photos: new D1PhotoStore(env.DB),
     planning: new D1PlanningStore(env.DB),
     retention: new D1RetentionStore(env.DB),
-    objects: new R2ObjectStore(env.FILES),
+    objects: env.FILES === undefined ? new NoObjectStore() : new R2ObjectStore(env.FILES),
     sha256Hex: sha256OfBytes,
     companyTimeZone: async () => (await deps.store.getCompany())?.timezone ?? 'Europe/Brussels',
   };

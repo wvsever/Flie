@@ -197,3 +197,44 @@ describe('nightly demo reset', () => {
     await env.FILES.delete('photos/synthetic-object');
   });
 });
+
+describe('a free demo without a photo bucket', () => {
+  const NO_BUCKET: EnvOverrides = { ...DEMO_ENV, FILES: undefined };
+
+  it('signs in, shows work orders and resets nightly without R2', async () => {
+    const supervisor = await demoCall(
+      '/api/v1/dev/sign-in',
+      { method: 'POST', body: { userId: DEMO.supervisor } },
+      NO_BUCKET,
+    );
+    expect(supervisor.status).toBe(204);
+    const cookie = (supervisor.headers.get('set-cookie') ?? '').split(';')[0] ?? '';
+    const today = await demoCall('/api/v1/session', { cookie }, NO_BUCKET);
+    expect(await json(today)).toMatchObject({ user: { id: DEMO.supervisor } });
+
+    await env.DB.prepare(
+      `UPDATE company_settings SET display_name = 'Changed by a reviewer'`,
+    ).run();
+    await runNightly(NO_BUCKET);
+    expect(
+      await env.DB.prepare('SELECT display_name FROM company_settings').first('display_name'),
+    ).toBe('Example Construction (demo)');
+  });
+
+  it('refuses a photo upload with no-photo-storage outside demo mode, storing nothing', async () => {
+    const worker = await signIn(DEMO.employee);
+    const response = await call(
+      '/api/v1/work-orders/00000000-0000-4000-8000-000000000001/photos/00000000-0000-4000-8000-000000000002',
+      {
+        method: 'PUT',
+        cookie: worker,
+        headers: { 'content-type': 'image/jpeg' },
+        body: 'synthetic bytes',
+        env: { FILES: undefined },
+      },
+    );
+    expect(response.status).toBe(503);
+    expect(await json(response)).toMatchObject({ reason: 'no-photo-storage' });
+    expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM work_order_photos').first('n')).toBe(0);
+  });
+});

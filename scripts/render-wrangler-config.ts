@@ -8,8 +8,8 @@
  * For several sign-in providers, set OIDC_PROVIDERS to a JSON array of
  * { id, name, issuer, clientId } instead of OIDC_ISSUER and OIDC_CLIENT_ID.
  *
- * The demo target (ADR 0015) needs only D1_DATABASE_ID and R2_BUCKET_NAME: a public demo
- * has no sign-in provider.
+ * The demo target (ADR 0015) needs only D1_DATABASE_ID: a public demo has no sign-in
+ * provider and no R2 bucket.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -27,7 +27,7 @@ if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(datab
   console.error('D1_DATABASE_ID must be the UUID of the D1 database.');
   process.exit(2);
 }
-if (!/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket)) {
+if (target !== 'demo' && !/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket)) {
   console.error('R2_BUCKET_NAME must be a valid R2 bucket name.');
   process.exit(2);
 }

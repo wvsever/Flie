@@ -41,7 +41,8 @@
       "r2_buckets": [{ "binding": "FILES", "bucket_name": "<staging-private-bucket>" }],
     },
     // A public demonstration with synthetic data only (ADR 0015): one-click roles, no identity
-    // provider, nightly reset. Never add OIDC variables or real records here.
+    // provider, nightly reset. It has no R2 bucket, so it uses only free-plan products and needs
+    // no payment method; photo uploads are off. Never add OIDC variables or real records here.
     "demo": {
       "name": "flie-demo",
       "workers_dev": true,
@@ -54,7 +55,6 @@
           "migrations_dir": "../database/migrations",
         },
       ],
-      "r2_buckets": [{ "binding": "FILES", "bucket_name": "<demo-private-bucket>" }],
     },
     "production": {
       "name": "flie-production",

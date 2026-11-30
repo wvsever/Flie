@@ -43,12 +43,12 @@ export interface DemoReset {
 
 /**
  * Empties every application table and reloads the synthetic seed in one D1 batch, which runs
- * as a single transaction, then deletes every stored object. Tables are discovered from the
+ * as a single transaction, then deletes every stored object when there is a bucket. Tables are discovered from the
  * schema so a table added by a later migration is reset too.
  */
 export async function resetDemoData(
   db: D1Database,
-  files: R2Bucket,
+  files: R2Bucket | undefined,
   seedSql: string,
 ): Promise<DemoReset> {
   const tables = await db
@@ -67,6 +67,9 @@ export async function resetDemoData(
   ]);
 
   let objects = 0;
+  // A free demo may run without a bucket; then there is nothing to delete.
+  if (files === undefined)
+    return { tables: tables.results.length, statements: statements.length, objects };
   let cursor: string | undefined;
   do {
     const page = await files.list(cursor === undefined ? {} : { cursor });
