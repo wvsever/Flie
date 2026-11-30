@@ -60,7 +60,7 @@ Local queue with visible pending state; reconnect and foreground retry; idempote
 
 **Acceptance scenario** — Interrupt sync after server commit and retry twice; exactly one event appears.
 
-**Status** — Implemented in T2 ([ADR 0007](adr/0007-offline-outbox.md)). Taps are stored on the device first, shown at once with a waiting count, and sent in order on start-up, reconnect or **Send now**. A response lost after the server committed is resent as a replay, and browser tests confirm exactly one event. Refused actions are shown with **Discard**. The 14-day offline grace period was accepted by the owner.
+**Status** — Implemented in T2 ([ADR 0007](adr/0007-offline-outbox.md)). Taps are stored on the device first, shown at once with a waiting count, and sent in order on start-up, reconnect or **Send now**. A response lost after the server committed is resent as a replay, and browser tests confirm exactly one event. Refused actions are shown with **Discard**. The 14-day offline grace period was accepted by the owner. Since 30 November 2026 the assigned worker's **Start** and **Mark complete** on a work order wait in the same outbox, with the version they build on, and a refused one stays on its order with **Try again** and **Discard** ([ADR 0009](adr/0009-work-orders.md#amendment-offline-actions-30-november-2026)). A throttled outbox sends again after the server's `Retry-After`.
 
 ## FEAT-3f1d232f-5b93-412a-9be4-78b3f4f3bf52
 
@@ -96,7 +96,7 @@ Assigned task, status, notes and completion evidence; signatures deferred pendin
 
 **Acceptance scenario** — Complete an assigned order and verify a stale edit raises a conflict.
 
-**Status** — Partly implemented (F1 first slice, [ADR 0009](adr/0009-work-orders.md)). Assigned task, status and a completion note work: an administrator creates and assigns orders on the site page, the worker starts and completes them on Today, and the site's supervisor accepts them or sends them back with a reason. A change from an outdated screen is refused and the latest version is shown, as the browser test checks. Photos are added as completion evidence ([FEAT-c8d62f85-f522-4a7f-9bee-233af0d11cc4](#feat-c8d62f85-f522-4a7f-9bee-233af0d11cc4)). Not yet done: customer signatures and materials.
+**Status** — Partly implemented (F1 first slice, [ADR 0009](adr/0009-work-orders.md)). Assigned task, status and a completion note work: an administrator creates and assigns orders on the site page, the worker starts and completes them on Today, also offline, and the site's supervisor accepts them or sends them back with a reason. A change from an outdated screen is refused and the latest version is shown, as the browser test checks. Photos are added as completion evidence ([FEAT-c8d62f85-f522-4a7f-9bee-233af0d11cc4](#feat-c8d62f85-f522-4a7f-9bee-233af0d11cc4)). Not yet done: customer signatures and materials.
 
 ## FEAT-fc47d50a-4bbc-4a39-9753-2585efcdd424
 
@@ -407,3 +407,123 @@ An administrator stores the official Check In and Out at Work link of a worksite
 **Delivery tickets** [BE2](implementation-plan.md#ticket-be2). [Specification](belgium.md#what-flie-does).
 
 **Acceptance scenario** — Store a synthetic link on one site. A worker assigned there sees the action and it opens that address in a new context. A site without a link shows no action. A link on another host is refused. Starting work in Flie makes no request to the government host. Offline, the action explains that official registration needs a connection.
+
+## FEAT-2c254564-9edb-4703-b384-27871d81e80f
+
+**Compliance engine and owner dashboard**
+
+**Status** — Planned (P0); no implementation evidence.
+
+Evaluate versioned applicability by region, date, role, activity, value and chain. States required/not applicable/unknown, pending/confirmed/remarks/refused and stale; show evidence and next action. Frontend previews; server enforces recorded rule versions and trusted evidence. No AI legal decisions.
+
+**Delivery tickets** [BC1](belgian-construction-plan.md#ticket-bc1).
+
+**Acceptance scenario** — A mixed-site project with missing scope stays unknown; a new rule changes prospective evaluation but not historical evidence. Verify supervisor and worker isolation.
+
+## FEAT-4bf5dfef-1a4c-4837-8be5-38c8f8e39b38
+
+**Aangifte van werken and Catena**
+
+**Status** — Planned (P0); no implementation evidence.
+
+Extend projects with contract scope/value, chain graph, declaration IDs and deadlines; manual link and reference first, qualified REST adapter second; migration plan and reconciliation to BE2/BE3.
+
+**Delivery tickets** [BC2](belgian-construction-plan.md#ticket-bc2).
+
+**Acceptance scenario** — Synthetic threshold and chain changes, 2027 cutover, rejected and unknown response; no duplicate declaration after lost response.
+
+## FEAT-85a61ffa-e42f-41cf-a961-74bb75eafe5b
+
+**BillRetainment withholding checks**
+
+**Status** — Planned (P0); no implementation evidence.
+
+Counterparty checks with timestamp and official evidence; fresh check before applicable payment, review combined rules/attestations, produce proposed instructions. Never transfer funds.
+
+**Delivery tickets** [BC3](belgian-construction-plan.md#ticket-bc3).
+
+**Acceptance scenario** — Test no obligation, multiple obligations, partial invoice, stale and unavailable responses; no cleared status on failure.
+
+## FEAT-ed238874-7b90-418a-aa82-13f687f36ac7
+
+**Subcontractor and posted-worker compliance dossier**
+
+**Status** — Planned (P1); no implementation evidence.
+
+Record company and engagement, contract scope and actual work, necessary Limosa/A1/permit/insurance/qualification evidence, expiry, review and reminders. Add KBO working partners/helpers and Dimona references where applicable. Optional worker languages after pilot discovery.
+
+**Delivery tickets** [BC4](belgian-construction-plan.md#ticket-bc4).
+
+**Acceptance scenario** — Domestic, posted and exempt engagements; unknown applicability, expiry and onward subcontracting flag; no data exposed to unrelated crew.
+
+## FEAT-4d69377d-5397-49ea-ae22-7094120e82ca
+
+**PC 124 payroll and mobility**
+
+**Status** — Planned (P1); no implementation evidence.
+
+Effective-dated joint committee, CBA and provider mappings; approved hours, overtime/rest/holiday/absence, trips with mode, actual km and driver/passengers, separate travel and mobility allowances. Export payroll-ready values; do not replace payroll calculation.
+
+**Delivery tickets** [BC5](belgian-construction-plan.md#ticket-bc5).
+
+**Acceptance scenario** — Rate boundary, driver/passenger, own vehicle, non-PC124, revisions, payroll reconciliation against approved synthetic examples.
+
+## FEAT-6f28c78a-2d11-4afc-977b-9c93e08a5dfc
+
+**Weather interruption and eC3.2 guidance**
+
+**Status** — Planned (P1); no implementation evidence.
+
+Foreman records interruption, affected crew, reason and actual intervals. Update internal plan, identify conflicts, show worker/employer official actions and links. No automatic unemployment filing.
+
+**Delivery tickets** [BC6](belgian-construction-plan.md#ticket-bc6).
+
+**Acceptance scenario** — Partial day and alternative site, offline interruption, contradictory hours; worker control card remains separate.
+
+## FEAT-101c874c-d2aa-4705-abfe-e21c13085ce3
+
+**Inspection mode and site diary**
+
+**Status** — Planned (P1); no implementation evidence.
+
+Daily worksite summary of hours, crew, work, weather, quantities/deliveries and photos with missing-data labels. Generate scoped inspection dossier against current SIOD checklist, evidence manifest, recipient and audit; export only authorised scope.
+
+**Delivery tickets** [BC7](belgian-construction-plan.md#ticket-bc7).
+
+**Acceptance scenario** — Two sites and multiple employers; inspector export excludes unrelated sensitive records and clearly labels missing or unconfirmed evidence.
+
+## FEAT-ae36de8c-234c-44a0-9298-50c111e82224
+
+**Safety qualifications and site safety**
+
+**Status** — Planned (P1); no implementation evidence.
+
+Record applicable basic safety training, exemptions, qualifications, toolbox talks, risk assessments, safety coordination, incident and equipment inspection records. Minimal fitness status only when necessary.
+
+**Delivery tickets** [BC8](belgian-construction-plan.md#ticket-bc8).
+
+**Acceptance scenario** — Missing or expired qualification raises planning warning; actual hours always recordable; restricted incident details.
+
+## FEAT-9ad65437-f0b7-4367-9c97-79fb2ed37c86
+
+**Digital handover and regional project obligations**
+
+**Status** — Planned (P2); no implementation evidence.
+
+Track applicable contract/insurance/permit conditions, defects and acceptance, PID documents, utility plans, asbestos and waste evidence, EPB/PEB by region. Export structured dossier and revision history.
+
+**Delivery tickets** [BC9](belgian-construction-plan.md#ticket-bc9).
+
+**Acceptance scenario** — Flemish, Brussels and Walloon examples, unknown scope, phased handover, expired permit and file authorisation.
+
+## FEAT-8eeb4da2-8243-4fd5-b66a-819bdecd2240
+
+**Belgian billing, extras and cash-flow extensions**
+
+**Status** — Planned (P1); no implementation evidence.
+
+Extend existing quotations/costs/progress invoices/Peppol with signed additional works, actual purchase allocation, estimate variance, applicable VAT/reverse charge, price revisions, payment ageing, reminders and disputes. Receive structured invoices via approved provider.
+
+**Delivery tickets** [BC10](belgian-construction-plan.md#ticket-bc10).
+
+**Acceptance scenario** — Two progress claims, additional work, partial receipt, dispute, credit, invalid VAT classification, duplicate delivery; no double billing.

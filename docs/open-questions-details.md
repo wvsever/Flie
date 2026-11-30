@@ -60,6 +60,24 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 
 **Progress** — 29 November 2026: desk review recorded in [belgium.md](belgium.md). Both adapters are in scope ([D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec](decisions-details.md#d-c6725738-dbf8-4fc3-b344-2e4d1ae609ec)). CIAW access needs a GlobalSign certificate and a technical user. CIaO access needs the company's main access manager, a REST channel with a certificate in Chaman and OAuth client credentials. Each registration needs the worker's national register number, or a Limosa number under CIAW, and the declaration reference. Still open: the CIAW specification and whether its SOAP security fits a Worker, the current CIaO contract version, the place-of-work rule for a fixed reader, simulation identities and whether a company-operated installation needs anything beyond its own certificate.
 
+**Progress** — 30 November 2026 (BE1): the public contracts are listed in the [source manifest](belgium-sources.md) and summarised in [belgium.md](belgium.md).
+
+Now known from public documents:
+
+- **CIaO:** the contract is OpenAPI 1.4.1 with the 10-minute rule of release 1.7. Each company registers on the portal, appoints a main access manager, and creates a REST web service account in Chaman with the "Check In And Out @ Work" authorisation and its own certificate. The certificate may be self-signed (RSA 2048 to 4096 or EC P-384/P-521). Chaman issues a `self_service_expeditor_X` client ID, used in a signed JWT client assertion. A company's own certificate both registers and reads, so a company-operated installation needs nothing beyond its own account and certificate. A fixed reader may send the site's configured coordinates or address.
+- **CIAW:** the contract is PresenceRegistration v1.11. The access manager registers a technical user and uploads a GlobalSign "Personal Class 3 pro" certificate in Chaman, which issues an expeditor number. Calls use an STS-issued SAML 1.1 holder-of-key token, and requests are signed with RSA-SHA256. Both signing profiles run in a Worker locally.
+
+Still needs portal access or a person:
+
+- the CIaO activity codes and the live remark list (`/refData`, behind a token);
+- the release 2.0.0 contract the manual mentions;
+- whether an address-only CIaO registration raises remark `CIAO_25`;
+- the CIAW "too late to cancel" boundary and its remark list;
+- whether the CIAW endpoints accept the X.509 profile without the STS;
+- whether the GlobalSign certificate's key is exportable;
+- permitted simulation identities (INSZ, company and declaration numbers) for both services;
+- the instrument behind 1 April 2027, since Justel refuses automated reading.
+
 ## Q-03a6f092-d9fd-4839-86f5-ff32343595e3
 
 **Recovery time and recovery point**
@@ -167,3 +185,27 @@ To close a question, add the answer, date and decision or PR reference. Keep cus
 **Evidence that closes it** — Agree each value from the field usability pilot and the privacy review. Decide which values an installation may configure. Record the result in the decision register, and move configurable values into company settings with tests.
 
 **Answer** — Closed 29 November 2026 by [D-480db0dd-8f0e-442e-baf6-0cf47d09e391](decisions-details.md#d-480db0dd-8f0e-442e-baf6-0cf47d09e391). The project owner accepted every value in the table as the pilot default. None is configurable per installation yet. REL1 reviews the values against the field pilot and the privacy review and reopens a value only on evidence.
+
+## Q-4fa17022-846c-4112-9c54-d8dc17ac81d1
+
+**Catena legal transition and migration**
+
+**Status** — Open. **Owner** — Belgian integration lead. **Resolution** — Identify binding instrument, precise transition date, legacy/new thresholds, identifiers, subcontracting semantics, simulation access, credentials/costs, and mapping to CIaO. Attach source versions and simulation evidence. No production activation before resolution.
+
+## Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2
+
+**Withholding and payroll rule qualification**
+
+**Status** — Open. **Owner** — Compliance/payroll lead with accountant/social secretariat. **Resolution** — Validate combined caps/order, attestations, partial payments, joint liability, CBA effective dates and mobility rates, non-PC124 scope, tax/rounding and approved export examples.
+
+## Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d
+
+**Regional scope, permits and inspection evidence**
+
+**Status** — Open. **Owner** — Product/compliance lead. **Resolution** — Validate each regional obligation, safety and inspection role, access, evidence, lawful retention, and applicable exclusions with specialists. Do not collect medical or identity documents without established need.
+
+## Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879
+
+**Pilot demand and integration economics**
+
+**Status** — Open. **Owner** — Product lead. **Resolution** — Obtain anonymised field feedback and measure effort; compare third-party fees, onboarding, authentication and support. Confirm owner priorities before expansion.

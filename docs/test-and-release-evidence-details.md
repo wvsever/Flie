@@ -487,7 +487,46 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Tests:** an outbox test taps Stop work while the start is being sent; it fails without the fix. Afterwards `npm run check` passed with 450 backend tests, 108 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests, and a second browser run passed all 100 tests.
 - **Likely link to run 47:** the same stranded tap can leave the shared test worker in the wrong state for the tests after it. That fits run 47's failures too, though it is not proven.
 
-**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**CI for the outbox fix** — Run 52 at `ea3cc77` (https://github.com/wvsever/Flie/actions/runs/46386894945), which includes `e2899fd`: **success**. Runs 50 and 51 were cancelled by newer pushes.
+
+**Results: rate limits (REL1), 30 November 2026** — [ADR 0015](adr/0015-rate-limits.md). Local workerd, synthetic data; no Cloudflare account, so the binding itself was not exercised.
+
+- **Backend tests** (`rate-limit.test.ts`, 8 tests):
+  - **Memory counter:** 3 of a limit of 3 allowed and the 4th refused. It was still refused 1 ms before the window ended and allowed when the new one began. Keys and kinds counted separately. 1,000 keys with room for 100 left at most 100 in memory.
+  - **Which requests count:** sign-in start, callback, invitation preview and the development sign-in by address, with `unknown` when the address is missing. Changes count by member; reads and changes without a session do not.
+  - **Template:** the limits in `infrastructure/wrangler.example.jsonc` match the code in both environments.
+  - **Sign-in:** the 4th sign-in from one address in a window got 429 with `Retry-After: 60` and reason `rate-limited`, and no session cookie. Another address still signed in.
+  - **Changes:** a start and two replays used up a member's limit of 3. The stop that followed got 429 and was not recorded. A read and another member's change were not refused. After the window, the same stop was recorded.
+- **Capacity workload:** the burst (100 workers starting in one minute) and the outage backlog (500 changes with replays) ran against the production limits in one memory counter, with no refusals. Rows read and written were unchanged.
+- **Deployment template:** rendered for staging with synthetic values. `wrangler deploy --dry-run` listed `AUTH_RATE_LIMIT (600 requests/60s)` and `MUTATION_RATE_LIMIT (300 requests/60s)`.
+- **Phones:** an outbox test and a photo-queue test show a 429 leaving the action or photo waiting on the phone, not refused. The message exists in English, Dutch and French.
+- **Resend after the wait** (added later on 30 November 2026): an outbox test answers `429` with `Retry-After: 30`. Both queued taps stay pending, nothing is sent for 29 s, and both are sent at 30 s without a tap or reconnect. An API test reads the wait from the header. Today's notice that the phone was asked to slow down exists in English, Dutch and French. Frontend tests: 112 passed.
+- **Full check:** `npm run check` passed with 458 backend tests, 110 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests. The initial bundle is 298.35 kB.
+- **Not proven:** Cloudflare's binding in a real account, including its terms on each plan, counting per location, and behaviour under real traffic.
+
+**Results: offline work-order actions (F1, T2), 30 November 2026** — [ADR 0009 amendment](adr/0009-work-orders.md#amendment-offline-actions-30-november-2026). Local only, synthetic data, at commit `89c7753`. `npm run check` passed (exit 0):
+
+- backend: 470 tests in 35 files;
+- Angular: 122 tests in 25 files;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 17/17;
+- bootstrap checks: 10/10;
+- Playwright: 102.
+
+The initial bundle is 298.50 kB.
+
+| Check | Actual result |
+|---|---|
+| Start and complete offline | An Angular test answers both sends as unreachable. The order shows **In progress**, then **Completed** with the note, marked as waiting. On reconnect the start is sent with version 2, then the completion with version 3 and the note. |
+| Replay after a lost answer | The resend carries the same mutation ID; a `replayed: true` answer clears the outbox. |
+| Conflict with a supervisor's change | A `stale-version` refusal stays on the order as "Start was not accepted: the order changed meanwhile". **Try again** fetches the order and sends the same action against version 3. |
+| Another worker's order | A 403 for an order that leaves the list is shown at the top of the card by title, with the permission message, until **Discard**. |
+| Photo taken between an offline start and completion | An outbox test holds back the completion while an earlier photo waits; a time tap behind it is sent. A component test holds the photo until the start is answered, then uploads it. The browser test does start, photo and complete offline on mobile and desktop. On reconnect all three arrive, and the supervisor sees **Completed**, the note and the photo. |
+| Found and fixed on the way | Two bugs, each fixed and tested:<ul><li>An online start was confirmed before the card noticed it waiting, so the card did not reload. A reload that failed offline then showed the order as assigned again. The card now reacts to a count of answered actions and keeps confirmed ones; a unit test fails without the fix.</li><li>One sync on reconnecting could fail while the connection settled, so the card now retries up to three times.</li></ul> |
+| Throttled outbox | A 429 with `Retry-After: 30` keeps both taps, sends nothing for 29 s and sends both at 30 s. |
+
+**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
 
@@ -524,6 +563,17 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 **Required evidence** — Versioned contract, authorised simulation result per enabled operation, handling of rejection and unknown outcome, fallback rehearsal and deployment owner approval.
 
 **Owner** — Integration maintainer and operator
+
+**Results: BE1 contracts and Worker probes, 30 November 2026** — On Linux, Node 22.23.5, workerd through `@cloudflare/vitest-plugin` 1.10.1, with no Cloudflare account and no request to any RSZ service.
+
+- **Contracts:** downloaded from public pages and recorded by SHA-256 in the [source manifest](belgium-sources.md). No copy is committed, because the reuse terms for downloadable documents are unclear.
+- **CIaO probe:** `backend/test/belgium/ciao-client-assertion.test.ts` passes (4 tests). It signs the documented client assertion with Web Crypto using RS256 (RSA 2048) and ES384 (P-384) keys generated in the test. `jose` verifies issuer, subject, audience and expiry independently, and a changed claim fails. Time per sign and verify on the workerd clock was 0.76 ms (RS256) and 0.88 ms (ES384) in one run, and 0.98 ms and 1.50 ms in another. Node CPU time was 0.68 ms per RS256 assertion. The probe adds no library; its code is 1,223 bytes minified (757 gzip).
+- **CIAW probe:** `backend/test/belgium/ciaw-ws-security.test.ts` passes (7 tests). It builds a synthetic self-signed X.509 certificate, an STS `RequestSecurityToken` signed to the X.509 token profile (BinarySecurityToken, Timestamp and Body references, exclusive C14N, SHA-256, RSA-SHA256) and a 200-item `registerPresences` signed holder-of-key around a synthetic SAML assertion carried verbatim. Time on the workerd clock was 1.18 ms per STS envelope and 3.86 ms per 200-item envelope. Node CPU time was 1.31 ms and 6.93 ms. The probe adds no library; its code is 7,166 bytes minified (2,959 gzip).
+- **Independent check:** the same module, run under Node, wrote the envelopes and the public key.
+  - A Python script using lxml exclusive C14N and the `cryptography` package recomputed every reference digest and verified both signatures.
+  - lxml found the `registerPresences` body valid against `PresenceRegistration_protocol_v1.xsd` from the contract archive.
+  - `openssl x509` parsed the certificate as v3, SHA256withRSA, 2048-bit, key usage critical, not a CA.
+- **Not shown:** acceptance by RSZ, the STS response parsing, outbound TLS to the HARICA-certified hosts from a Worker, and edge CPU. These belong to BE3.
 
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 

@@ -90,6 +90,14 @@ export class PhotoQueue {
     this.items.set(loaded.sort((a, b) => a.addedAt.localeCompare(b.addedAt)));
   }
 
+  /** True while a photo for the order, added before the given time, still waits to upload. */
+  waitingFor(workOrderId: string, before: string): boolean {
+    return this.mine().some(
+      (item) =>
+        item.workOrderId === workOrderId && item.state === 'waiting' && item.addedAt < before,
+    );
+  }
+
   /** Keeps the photo on the device first; 'full' when the queue is at its limit. */
   async add(workOrderId: string, blob: Blob): Promise<QueuedPhoto | 'full'> {
     const userId = this.session.user()?.id;
@@ -130,8 +138,9 @@ export class PhotoQueue {
       }
       const body = (result.body ?? {}) as { reason?: unknown };
       const reason = typeof body.reason === 'string' ? body.reason : null;
-      // A refusal (4xx) needs the worker's attention; no answer or a server error just waits for a retry.
-      const refused = result.status >= 400 && result.status < 500;
+      // A refusal (4xx) needs the worker's attention; no answer, a server error or too many
+      // requests at once (429) just waits for a retry.
+      const refused = result.status >= 400 && result.status < 500 && result.status !== 429;
       await this.save({ ...item, state: refused ? 'failed' : 'waiting', reason });
       return false;
     } finally {

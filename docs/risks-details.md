@@ -60,6 +60,8 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Progress** — 29 November 2026: the Programme Act of 30 May 2026 as published sets the start "at the latest on 1 January 2027", while RSZ announces 1 April 2027. The instrument that moved the date was not found. The date already moved once, so treat it as able to move again and keep the start date a configured value.
 
+**Progress** — 30 November 2026 (BE1): the contract versions now in use are pinned by SHA-256 in the [source manifest](belgium-sources.md): CIaO OpenAPI 1.4.1 with release note 1.7 and manual 1.4, and CIAW PresenceRegistration 1.11 with STS v2. The CIaO manual of 3 September 2026 already refers to a release 2.0.0 whose OpenAPI and release note are not published, so a contract change before 1 April 2027 is likely. The 1 April 2027 instrument is still not found; the RSZ notice of 30 July 2026 cites only the Programme Act. Compare the manifest hashes on every BE2 and BE3 run and before activation.
+
 **Owner / gate** — Integration · BE3
 
 ## K-91c281f1-b7c1-4c39-88b4-cdf0065bca2e
@@ -112,6 +114,8 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Progress** — 29 November 2026: the review in [belgium.md](belgium.md) proposes internal hours only until an adapter passes BE3, with the official CIaO link on each site. The CIAW adapter is useful only until the CIaO start date, so its BE3 evidence must arrive well before then. A forgotten official registration cannot be corrected, so the app must not let a Flie start look like one.
 
+**Progress** — 30 November 2026 (BE1): no runtime blocker. Both signing profiles run in a Worker locally, with no library and well under the free CPU limit, so BE2 needs no separate backend unless the CIAW key is bound to a hardware token. The remaining lead time is authority onboarding. Each company needs a registration on the portal, Chaman accounts and certificates; CIAW also needs a GlobalSign certificate that takes several days to issue. Simulation identities are still unknown. CIAW serves construction only until the CIaO start date, four months from now, so its BE3 evidence may not arrive in time to be useful.
+
 **Owner / gate** — Integration · BE1/BE3
 
 ## K-c10c76e9-c253-47b7-9d2f-68aba232a887
@@ -133,3 +137,21 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Mitigation and verification** — The route requires both the flag and a `localhost`, `127.0.0.1` or `[::1]` host, and answers 404 otherwise. Tests cover a missing flag and a non-loopback host. The deployment template does not define the flag. Before REL1, add a deployment check that fails when the flag is present outside local development.
 
 **Owner / gate** — Identity maintainer · REL1
+
+## K-9458a747-5787-4424-88d4-b4ca402e9534
+
+**Misclassified regulatory obligation or stale rule**
+
+**Risk** — False compliance, penalties or payroll errors. **Mitigation** — Version, provenance, effective dates, unknown state, review, boundary tests and release gates; recheck sources before activation. **Residual** — Legal interpretation and authority changes. **Owner** — Compliance lead.
+
+## K-e4388a39-6011-44fc-a3f5-0c915df7d8ae
+
+**Sensitive subcontractor and inspection evidence exposure**
+
+**Risk** — National identifiers, permits and incident records leak through export, offline cache or backup. **Mitigation** — Minimisation, scope, redaction, audit, private storage, expiry/hold, secure recovery and explicit export recipient. **Owner** — Security lead.
+
+## K-6c27952c-8ef3-4318-947e-53e8f28f392d
+
+**Integration fees, availability and scope creep**
+
+**Risk** — Government credentials, Peppol providers or new ERP features undermine simple low-cost deployment. **Mitigation** — Pilot first, feature gates, publish total costs, manual fallback, provider-independent export, no assumed API. **Owner** — Product lead.

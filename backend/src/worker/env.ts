@@ -15,6 +15,12 @@ export interface Env {
   readonly OIDC_PROVIDERS?: string;
   /** Secret; a JSON object mapping a provider id to its client secret. */
   readonly OIDC_CLIENT_SECRETS?: string;
+  /**
+   * Cloudflare rate-limiting bindings (ADR 0015). Without them, each Worker instance counts in
+   * its own memory instead.
+   */
+  readonly AUTH_RATE_LIMIT?: RateLimit;
+  readonly MUTATION_RATE_LIMIT?: RateLimit;
   /** "enabled" only in local development configuration; also requires a loopback host. */
   readonly DEV_SIGN_IN?: string;
 }

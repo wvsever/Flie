@@ -27,6 +27,7 @@ export const fr: CoreMessages = {
   'common.loading': 'Chargement…',
   'common.copy': 'Copier le lien',
   'common.copied': 'Copié',
+  'error.rate-limited': 'Trop de demandes en peu de temps. Attendez une minute et réessayez.',
   'error.offline': 'Vous êtes hors ligne. Vérifiez votre connexion et réessayez.',
   'error.conflict':
     "Quelqu'un d'autre a modifié ceci entre-temps. La dernière version est affichée ; veuillez réessayer.",

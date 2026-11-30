@@ -40,7 +40,9 @@ Human approval of authentication, threat model, access-control testing, backup r
 
 - the privacy export and the [personal data inventory](privacy-inventory.md);
 - retention of sessions, invitations and time records ([ADR 0012](adr/0012-record-retention.md));
-- erasure of one person by a neutral label, refused while obligations remain ([ADR 0013](adr/0013-erasure.md)).
+- erasure of one person by a neutral label, refused while obligations remain ([ADR 0013](adr/0013-erasure.md));
+- retention of plans, accepted work orders and audit events, each unset by default;
+- rate limits: sign-in steps per client address and changes per member, refused with 429 before anything changes ([ADR 0015](adr/0015-rate-limits.md)).
 
 Human review of the privacy documents is still needed.
 
@@ -55,3 +57,7 @@ Report through the private channel above. The maintainers identify the affected 
 **Reviewed changes only on main**
 
 A collaborator account can be compromised or misused to slip malicious code into `main`, and from there into every company's installation. Collaborators cannot push directly to `main`. Their changes arrive as pull requests that a code owner approves after the last push and that pass CI. Administrators bypass the rules and can push directly, so the Admin role is limited to the owner. Release tags are reserved for administrators, and deployment environments accept only `main`. The rules are committed under `.github/rulesets` and take effect only once the owner imports them; setup and verification are in [repository protection](repository-protection.md). Status: active on the public repository since 2026-11-29. Both rulesets show as Active, both deployment environments require the owner's review and accept only `main`, and secret scanning with push protection is on.
+
+### Planned Belgian compliance evidence
+
+BC1–BC10 introduce additional risks, not implemented controls. Before any new store or adapter: update the privacy inventory, threat model and retention/export/erasure tests. Treat statutory identifiers and documents as restricted, keep credentials and authoritative mutations server-side, isolate worker/foreman/office roles, and log only minimal correlation metadata. Require purpose/recipient and site scope on inspection exports. Do not keep full national identifiers in general logs, photos or browser caches. Audit reviewer, rule version, source and authority response; no assumed clearance after timeout. Use synthetic fixtures and separately approved simulations.

@@ -1,3 +1,4 @@
+import { LIMITS, limitFor, rateLimiter } from './rate-limit';
 import { checkHealth } from '../application/check-health';
 import type { Actor, OidcProvider } from '../application/identity-ports';
 import {
@@ -769,6 +770,24 @@ export default {
             match.route === 'health'
               ? null
               : await authenticate(deps, readCookie(request, SESSION_COOKIE));
+          const limit = limitFor(
+            match.route,
+            request.method,
+            actor?.userId ?? null,
+            request.headers.get('cf-connecting-ip'),
+          );
+          // Counted before the handler runs, so a refused request changes nothing.
+          if (limit !== null && !(await rateLimiter(env).allow(limit.kind, limit.key)))
+            return problemResponse(
+              {
+                status: 429,
+                title: 'Too Many Requests',
+                detail: 'Too many requests in a short time. Wait a minute and try again.',
+                extensions: { reason: 'rate-limited' },
+              },
+              requestId,
+              { 'retry-after': String(LIMITS[limit.kind].periodSeconds) },
+            );
           const context: Context = {
             request,
             url,

@@ -5,6 +5,7 @@ import { Session } from '../session/session.service';
 import { MemoryDeviceStore } from './device-store';
 import { DEVICE_STORE } from './device-store.token';
 import { Outbox, SEND_TIMEOUT_MS } from './outbox';
+import { PhotoQueue } from './photo-queue';
 
 const ROBIN = { id: 'robin', displayName: 'Robin', role: 'employee' as const };
 const SAM = { id: 'sam', displayName: 'Sam', role: 'supervisor' as const };
@@ -66,6 +67,39 @@ describe('Outbox', () => {
     expect(await joined).toBe('synced');
     expect(outbox.pending()).toEqual([]);
     expect(outbox.confirmed().map((action) => action.id)).toEqual(['a1', 'a2']);
+  });
+
+  it('keeps an action waiting, not refused, on too many requests, and resends it after Retry-After', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
+    await outbox.add('/me/time-events', { id: 'a2', type: 'stop' });
+    vi.useFakeTimers({ toFake: ['setTimeout'] });
+    try {
+      const run = outbox.sync();
+      await vi.advanceTimersByTimeAsync(0);
+      http
+        .expectOne('/api/v1/me/time-events')
+        .flush(
+          { status: 429, reason: 'rate-limited' },
+          { status: 429, statusText: 'Too Many Requests', headers: { 'retry-after': '30' } },
+        );
+      expect(await run).toBe('throttled');
+      // Nothing is refused, and nothing is sent again until the wait has passed.
+      expect(outbox.pending().map((action) => action.id)).toEqual(['a1', 'a2']);
+      expect(outbox.rejected()).toEqual([]);
+      await vi.advanceTimersByTimeAsync(29_000);
+      http.expectNone('/api/v1/me/time-events');
+
+      await vi.advanceTimersByTimeAsync(1_000);
+      http.expectOne('/api/v1/me/time-events').flush({}, { status: 201, statusText: 'Created' });
+      await vi.advanceTimersByTimeAsync(0);
+      http.expectOne('/api/v1/me/time-events').flush({}, { status: 201, statusText: 'Created' });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(outbox.pending()).toEqual([]);
+      expect(outbox.lastOutcome()).toBe('synced');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('keeps everything and stops when the network fails, then resends the identical body', async () => {
@@ -153,6 +187,41 @@ describe('Outbox', () => {
       .flush({ status: 401 }, { status: 401, statusText: 'Unauthorized' });
     expect(await run).toBe('signed-out');
     expect(outbox.pending().map((action) => action.id)).toEqual(['a1']);
+  });
+
+  it('holds back a work-order completion until a photo taken before it has uploaded', async () => {
+    const outbox = setup();
+    const photos = TestBed.inject(PhotoQueue);
+    await outbox.add('/work-orders/o1/actions', { mutationId: 'm1', action: 'start', version: 2 });
+    await new Promise((resolve) => setTimeout(resolve, 2));
+    const photo = await photos.add('o1', new Blob([new Uint8Array(4)], { type: 'image/webp' }));
+    if (photo === 'full') throw new Error('queue full');
+    await new Promise((resolve) => setTimeout(resolve, 2));
+    await outbox.add('/work-orders/o1/actions', {
+      mutationId: 'm2',
+      action: 'complete',
+      version: 3,
+    });
+    await outbox.add('/me/time-events', { id: 't1', type: 'stop' });
+
+    const run = outbox.sync();
+    await flushMicrotasks();
+    http
+      .expectOne('/api/v1/work-orders/o1/actions')
+      .flush({ replayed: false }, { status: 200, statusText: 'OK' });
+    await flushMicrotasks();
+    // The completion waits for the photo; the time tap behind it is not held up.
+    http.expectOne('/api/v1/me/time-events').flush({}, { status: 201, statusText: 'Created' });
+    expect(await run).toBe('synced');
+    expect(outbox.pending().map((action) => action.id)).toEqual(['m2']);
+
+    await photos.remove(photo.id);
+    const next = outbox.sync();
+    await flushMicrotasks();
+    const complete = http.expectOne('/api/v1/work-orders/o1/actions');
+    expect(complete.request.body).toMatchObject({ action: 'complete' });
+    complete.flush({ replayed: false }, { status: 200, statusText: 'OK' });
+    expect(await next).toBe('synced');
   });
 
   it('survives a restart and hides another account’s actions', async () => {

@@ -4,12 +4,12 @@ Status is as of 29 November 2026. Ticket IDs refer to rows in the [implementatio
 
 | Phase | Tickets | Scope | Exit criteria | Status |
 |---|---|---|---|---|
-| 0 — Foundation | A0–A3, BE1 | Repo, Angular and TypeScript Worker scaffold, local Wrangler, D1/R2 smoke tests, CI, demo branding | Reproducible local build; tests pass; record bundle/CPU measurements and free-tier feasibility; no remote resources required | In progress: A0, A1 and A2 done; A3 local workload done (edge CPU needs staging); BE1 (Belgian evidence) open |
+| 0 — Foundation | A0–A3, BE1 | Repo, Angular and TypeScript Worker scaffold, local Wrangler, D1/R2 smoke tests, CI, demo branding | Reproducible local build; tests pass; record bundle/CPU measurements and free-tier feasibility; no remote resources required | In progress: A0, A1 and A2 done; A3 local workload done (edge CPU needs staging); BE1 done for public documents (contracts in a manifest; both signing probes run in a Worker) |
 | 1 — Identity and worksites | I1, I2, U1 | OIDC/session decision, company settings, users and RBAC, employees, worksites, assignments | Role and assigned-site access tests pass; employee can select company-visible site labels while protected site records remain access-controlled; admins manage users and settings | In progress: I1 done except provider choice; I2 done except the export check, which needs T3; U1 partly done (site search done; screen-reader and native-speaker review need people) |
 | 2 — Internal timekeeping | T1–T4 | Start/stop, breaks, corrections, weekly timesheets, approval, CSV, assignment-based check-in, optional QR shortcut, offline drafts | Duplicate/replayed requests safe; DST and overnight cases pass; pending state visible; no government submissions | Done: T1, T2 (with the offline grace accepted) and T3, including the approval history. Open: [T4](docs/implementation-plan.md#ticket-t4), changing the time of a recorded entry |
 | 3 — Site documentation | F1, F2, DASH1 | Planning, work orders, photos, upload retry and private viewing | Mobile capture and offline retry tested; unauthorised file access denied; details readable | In progress: work orders and planning (F1), dashboard (DASH1) and work-order photos with retention and a storage budget (F2) done |
 | 4 — Belgian attendance | BE2, BE3 | Official CIaO link per site; CIAW adapter until the CIaO start date and CIaO badge adapter, each with official simulation, acknowledgement/reconciliation and fallback | Current specifications verified; credentials approved; simulation tests documented; no false confirmations | Planned |
-| 5 — Pilot hardening | REL1 | Backup/restore, privacy, security review, accessibility, capacity tests, operational runbook | Production approval gates satisfied; documented failover and recovery; separate human deployment approval | In progress: backup and restore runbook rehearsed locally; personal data export and inventory done; automated accessibility gate passes; local capacity gate passes with 100 workers; retention of sessions, invitations, time records, plans, accepted work orders and audit events and erasure of one person done; 0.1.0 release notes drafted with an operator checklist; first-administrator command rehearsed locally; main flows checked by keyboard; staging rehearsal and edge CPU, screen-reader review and the release tag open |
+| 5 — Pilot hardening | REL1 | Backup/restore, privacy, security review, accessibility, capacity tests, operational runbook | Production approval gates satisfied; documented failover and recovery; separate human deployment approval | In progress: backup and restore runbook rehearsed locally; personal data export and inventory done; automated accessibility gate passes; local capacity gate passes with 100 workers; retention of sessions, invitations, time records, plans, accepted work orders and audit events, erasure of one person and rate limits done; 0.1.0 release notes drafted with an operator checklist; first-administrator command rehearsed locally; main flows checked by keyboard; staging rehearsal and edge CPU, screen-reader review and the release tag open |
 | 6 — Extensions | E1–E3, REL2 | Materials, signatures, payroll adapters, holidays, mileage | Prioritised by field feedback; legal and business semantics verified | Planned |
 
 ## Priority risk spike (during Phase 0)
@@ -22,4 +22,18 @@ Track individual work packages and release gates in the [implementation plan](do
 
 ## Optional extensions and crew pilot
 
-Pilot foreman-assisted entry after individual timekeeping. Sequence shared time clocks, badges, fleet adapters, stock and the operations overview by operator need (C1–C6). Follow with quotation and job-costing workflows before billing and optional external integrations (B1–B6). Qualify portable company-operated hosting separately (H1). The project offers no managed hosting or support. See the [documentation index](README.md) for each work package’s detail page.
+Pilot foreman-assisted entry after individual timekeeping. Sequence shared time clocks, badges, fleet adapters, stock and the operations overview by operator need (C1–C6). Follow with quotation and job-costing workflows before billing and optional external integrations (B1–B6). Qualify portable company-operated hosting separately (H1). The project offers no managed hosting or support. See the [documentation index](docs/README.md) for each work package’s detail page.
+
+## Belgian construction expansion (proposed)
+
+The [BC1–BC10 queue](docs/belgian-construction-plan.md) extends the existing phases; all entries are planned. The current engineering next task and pilot gates are unchanged.
+
+| Sequence | Scope | Status |
+|---|---|---|
+| Parallel discovery / Phase 4 | BC1–BC3: effective-dated obligations, Catena, BillRetainment; coordinate BE1–BE3 | Planned; verify announced 1 April 2027 transition and legal instruments |
+| After internal pilot | BC4–BC6: subcontractor evidence, PC 124 payroll and mobility, weather and temporary unemployment | Planned |
+| After core evidence is available | BC7–BC8: site diary, inspection and safety | Planned |
+| Commercial extension | BC10: Belgian billing, extra works, cash-flow and Peppol extensions; B1–B4 dependencies | Planned |
+| Regional expansion | BC9: handover, permits, environmental and utility workflows | Planned |
+
+Scope is driven by [market evidence](docs/market-research.md) and [regulatory applicability](docs/regulations.md), not by a claim of legal compliance. Retain the simple worker experience and company-operated deployment.

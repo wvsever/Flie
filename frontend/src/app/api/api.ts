@@ -11,6 +11,8 @@ export class ApiError extends Error {
     readonly field: string | null,
     /** Why an action cannot be done yet, when the server lists several reasons. */
     readonly blockers: readonly string[] = [],
+    /** For 429: how long the server asked to wait before trying again. */
+    readonly retryAfterSeconds: number | null = null,
   ) {
     super(`API error ${status}${reason === null ? '' : ` (${reason})`}`);
   }
@@ -18,6 +20,7 @@ export class ApiError extends Error {
   /** The message to show for this failure. */
   messageKey(): MessageKey {
     if (this.status === 0) return 'error.offline';
+    if (this.status === 429) return 'error.rate-limited';
     if (
       this.reason === 'last-admin' ||
       this.reason === 'self-deactivation' ||
@@ -91,7 +94,14 @@ function toApiError(error: unknown): ApiError {
     const blockers = Array.isArray(listed)
       ? listed.filter((item): item is string => typeof item === 'string')
       : [];
-    return new ApiError(error.status, reason, field, blockers);
+    const retryAfter = Number.parseInt(error.headers.get('retry-after') ?? '', 10);
+    return new ApiError(
+      error.status,
+      reason,
+      field,
+      blockers,
+      Number.isFinite(retryAfter) && retryAfter >= 0 ? retryAfter : null,
+    );
   }
   return new ApiError(0, null, null);
 }

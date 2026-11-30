@@ -60,6 +60,9 @@ export async function resetDatabase(): Promise<void> {
 /** Overrides may set a variable to undefined to simulate it being absent. */
 export type EnvOverrides = { [K in keyof Env]?: Env[K] | undefined };
 
+/** A rate-limit binding that never refuses, so suites that sign in and write quickly are not limited. */
+export const UNLIMITED: RateLimit = { limit: () => Promise.resolve({ success: true }) };
+
 export function workerEnv(overrides: EnvOverrides = {}): Env {
   const assets = {
     fetch: () => Promise.resolve(new Response('<flie-root></flie-root>')),
@@ -69,6 +72,8 @@ export function workerEnv(overrides: EnvOverrides = {}): Env {
     FILES: env.FILES,
     ASSETS: assets,
     DEV_SIGN_IN: 'enabled',
+    AUTH_RATE_LIMIT: UNLIMITED,
+    MUTATION_RATE_LIMIT: UNLIMITED,
     ...overrides,
   } as Env;
 }

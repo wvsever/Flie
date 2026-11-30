@@ -1,0 +1,113 @@
+/**
+ * Rate limits (REL1, ADR 0015). Two limits, each a fixed window of 60 seconds:
+ * sign-in steps per client address, and changes per signed-in member. Both are
+ * generous: a crew signing in from one site network, or a phone replaying a
+ * fortnight's offline backlog, stays well under them. They stop a runaway client
+ * or script from filling D1 and the free daily allowances.
+ */
+import type { RouteId } from './routes';
+
+export type LimitKind = 'auth' | 'mutation';
+
+export interface LimitRule {
+  /** Requests allowed in one window. */
+  readonly limit: number;
+  /** Window length in seconds: 10 or 60, the periods Cloudflare's binding accepts. */
+  readonly periodSeconds: 10 | 60;
+}
+
+/** Keep in line with the `ratelimits` entries in infrastructure/wrangler.example.jsonc. */
+export const LIMITS: Readonly<Record<LimitKind, LimitRule>> = {
+  auth: { limit: 600, periodSeconds: 60 },
+  mutation: { limit: 300, periodSeconds: 60 },
+};
+
+/** Sign-in steps reachable without a session. Invitations are accepted through auth.login. */
+const AUTH_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
+  'auth.login',
+  'auth.callback',
+  'invitations.preview',
+  'dev.signIn',
+]);
+
+/** Which limit applies to a request, and the key it counts under; null when none applies. */
+export function limitFor(
+  route: RouteId,
+  method: string,
+  actorUserId: string | null,
+  clientAddress: string | null,
+): { kind: LimitKind; key: string } | null {
+  if (AUTH_ROUTES.has(route)) return { kind: 'auth', key: `auth:${clientAddress ?? 'unknown'}` };
+  if (method === 'GET' || method === 'HEAD' || actorUserId === null) return null;
+  return { kind: 'mutation', key: `member:${actorUserId}` };
+}
+
+/** Counts a request against a limit; false when the limit is reached. */
+export interface RateLimiter {
+  allow(kind: LimitKind, key: string): Promise<boolean>;
+}
+
+/** Cloudflare's rate-limiting binding: counted per Cloudflare location, with no D1 rows. */
+export class BindingRateLimiter implements RateLimiter {
+  constructor(private readonly bindings: Readonly<Record<LimitKind, RateLimit>>) {}
+
+  async allow(kind: LimitKind, key: string): Promise<boolean> {
+    return (await this.bindings[kind].limit({ key })).success;
+  }
+}
+
+/**
+ * A fixed-window counter in this Worker instance's memory, for local development, tests and
+ * hosts without the binding. Several instances each count on their own, so it is a backstop,
+ * not an exact limit.
+ */
+export class MemoryRateLimiter implements RateLimiter {
+  private readonly windows = new Map<string, { start: number; count: number }>();
+
+  constructor(
+    private readonly rules: Readonly<Record<LimitKind, LimitRule>> = LIMITS,
+    private readonly now: () => number = Date.now,
+    /** Keys kept at most; old windows are dropped first, so memory stays bounded. */
+    private readonly maxKeys = 10_000,
+  ) {}
+
+  allow(kind: LimitKind, key: string): Promise<boolean> {
+    const rule = this.rules[kind];
+    const now = this.now();
+    const windowMs = rule.periodSeconds * 1000;
+    const id = `${kind}|${key}`;
+    let window = this.windows.get(id);
+    if (window === undefined || now - window.start >= windowMs) {
+      window = { start: now - (now % windowMs), count: 0 };
+      this.windows.delete(id);
+      if (this.windows.size >= this.maxKeys) this.dropExpired(now);
+      this.windows.set(id, window);
+    }
+    window.count += 1;
+    return Promise.resolve(window.count <= rule.limit);
+  }
+
+  private dropExpired(now: number): void {
+    for (const [id, window] of this.windows) {
+      const kind = id.slice(0, id.indexOf('|')) as LimitKind;
+      if (now - window.start >= this.rules[kind].periodSeconds * 1000) this.windows.delete(id);
+    }
+    // Still full: drop the oldest entries, which Map keeps first.
+    for (const id of this.windows.keys()) {
+      if (this.windows.size < this.maxKeys) break;
+      this.windows.delete(id);
+    }
+  }
+}
+
+/** One per Worker instance, so its counts last across requests. */
+const memory = new MemoryRateLimiter();
+
+export function rateLimiter(env: {
+  readonly AUTH_RATE_LIMIT?: RateLimit;
+  readonly MUTATION_RATE_LIMIT?: RateLimit;
+}): RateLimiter {
+  if (env.AUTH_RATE_LIMIT !== undefined && env.MUTATION_RATE_LIMIT !== undefined)
+    return new BindingRateLimiter({ auth: env.AUTH_RATE_LIMIT, mutation: env.MUTATION_RATE_LIMIT });
+  return memory;
+}

@@ -337,3 +337,27 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — None; demo tooling. A new site needs the same check, recorded here.
 
 **Owning detail** — [Demo company](deployment.md#demo-company)
+
+## D-6d167fc0-ac93-458d-a59f-2bd8b13147d6
+
+**Rate limits per client for sign-in and per member for changes**
+
+**Status** — Accepted for REL1, 30 November 2026
+
+**Decision and reason** — Limit sign-in steps to 600 a minute per client address and changes to 300 a minute per signed-in member, with Cloudflare's rate-limiting binding behind a port and a counter in memory where the binding is absent. The limits stop runaway volume from filling D1 and the free allowances without ever refusing a crew signing in from one network or a phone's offline backlog. A refused request gets 429 and changes nothing, and phones keep refused work to send later.
+
+**Alternatives considered** — A counter in D1, which is exact but spends one written row on every counted request, the same allowance the limits protect; limiting reads, which costs a call on every page without stopping anything that matters; no limits.
+
+**Owning detail** — [ADR 0015](adr/0015-rate-limits.md)
+
+## D-4b541b21-7cac-4b86-93c8-41f119841016
+
+**Effective-dated deterministic Belgian compliance (proposed)**
+
+**Status** — Proposed, not owner-approved. **Decision and reason** — Put country/regional applicability in versioned deterministic rules; frontend previews and server verifies authoritative record mutations, credentials and receipts. Keep historical rule and evidence versions. AI research/drafting only. **Alternatives** — Static checklist (insufficient for changes), LLM legal decisions (not auditable). **Affected tickets** — BC1–BC10. **Owning detail** — [Expansion plan](belgian-construction-plan.md).
+
+## D-1b6afc88-11fe-4da5-87e9-9cbb5e391da0
+
+**Government links first, qualified adapters second (proposed)**
+
+**Status** — Proposed. **Decision and reason** — Reuse existing BE2/BE3 pattern for new services; official links/manual evidence are useful without assuming API access, fees or mandates. No autonomous payment movement. **Affected tickets** — BC2–BC6, BC9–BC10. **Owning detail** — [Integrations](government-integrations.md).

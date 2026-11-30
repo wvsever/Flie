@@ -8,6 +8,10 @@ info:
     timestamps. Errors use RFC 9457 problem details. Every response carries an
     x-request-id header and Cache-Control: no-store. Any path under /api that
     is not listed here returns a 404 problem, never the web application shell.
+    Sign-in steps are limited per client address and changes (any method but
+    GET) per signed-in member; over a limit the answer is a 429 problem with
+    reason rate-limited and a Retry-After header in seconds, and nothing is
+    changed (ADR 0015).
   license:
     name: Apache-2.0
     identifier: Apache-2.0

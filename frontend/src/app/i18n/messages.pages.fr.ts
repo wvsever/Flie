@@ -85,6 +85,8 @@ export const pagesFr: PageMessages = {
     "Ce navigateur ne permet pas à Flie d'enregistrer des données sur l'appareil. Vos actions sont perdues si vous fermez l'application avant leur envoi.",
   'time.signInAgain':
     'Votre connexion a expiré. Vos actions restent sur cet appareil ; reconnectez-vous pour les envoyer.',
+  'time.throttled':
+    'Flie a demandé à ce téléphone de ralentir. Vos actions restent sur cet appareil et seront renvoyées dans une minute.',
   'timesheets.title': 'Heures à vérifier',
   'timesheets.hintAdmin':
     'Le temps de travail interne de chacun pour la semaine. Approuvez les semaines pour les inclure dans l’export.',
@@ -208,6 +210,15 @@ export const pagesFr: PageMessages = {
     'Quelqu’un a modifié ce bon entre-temps. La dernière version est affichée ; vérifiez et réessayez.',
   'workOrders.cancel': 'Annuler',
   'workOrders.send': 'Envoyer',
+  'workOrders.waiting': 'En attente d’envoi depuis cet appareil.',
+  'workOrders.notSent': '{action} n’a pas été accepté : {reason}',
+  'workOrders.notSentGone': '« {title} » ne fait plus partie de vos ordres de travail.',
+  'workOrders.changedMeanwhile':
+    'l’ordre de travail a changé entre-temps, par exemple réattribué ou renvoyé.',
+  'workOrders.tryAgain': 'Réessayer',
+  'workOrders.discard': 'Supprimer',
+  'workOrders.gone':
+    'Cet ordre de travail ne vous est plus attribué. Votre action a été supprimée.',
   'workOrderState.draft': 'Brouillon',
   'workOrderState.assigned': 'Attribué',
   'workOrderState.in-progress': 'En cours',
