@@ -7,6 +7,7 @@ import { AccountCache } from '../offline/account-cache';
 import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
 import { MySchedule } from './my-schedule';
+import { localToday, shiftDays } from '../shared/today';
 
 const SHIFT = {
   id: 's1',
@@ -91,5 +92,23 @@ describe('MySchedule', () => {
     TestBed.tick();
     expect(root.querySelectorAll('li.shift')).toHaveLength(8);
     expect(more?.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('names today and tomorrow, and later days by weekday', async () => {
+    // The company profile is not loaded in this test, so the app uses its default time zone.
+    const today = localToday('Europe/Brussels');
+    const shifts = [0, 1, 2].map((n) => ({
+      ...SHIFT,
+      id: `d${String(n)}`,
+      date: shiftDays(today, n),
+    }));
+    const root = await render(null, { ...REVISION_1, shifts });
+    const days = [...root.querySelectorAll('.shift-day')].map((day) => day.textContent.trim());
+    expect(days[0]).toBe('Today');
+    expect(days[1]).toBe('Tomorrow');
+    const weekday = new Intl.DateTimeFormat('en', { weekday: 'short', timeZone: 'UTC' }).format(
+      new Date(`${shiftDays(today, 2)}T12:00:00Z`),
+    );
+    expect(days[2]).toContain(weekday);
   });
 });
