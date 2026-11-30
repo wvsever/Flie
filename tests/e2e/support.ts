@@ -39,3 +39,10 @@ export async function expectNoAxeViolations(page: Page): Promise<void> {
     ),
   ).toEqual([]);
 }
+
+/** Opens a destination that sits behind the tab bar's "More" menu. */
+export async function openFromMore(page: Page, name: string): Promise<void> {
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await nav.getByRole('button', { name: 'More' }).click();
+  await nav.getByRole('link', { name }).click();
+}

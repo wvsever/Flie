@@ -615,14 +615,27 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   },
 
   'session.delete': async (context) => {
-    await signOut(context.deps, context.actor);
+    const headers = { 'set-cookie': clearedSessionCookie(), 'cache-control': 'no-store' };
+    try {
+      await signOut(context.deps, context.actor);
+    } catch (error: unknown) {
+      // The session could not be ended (for example, D1 refuses writes over its daily limit).
+      // This browser still forgets the cookie, and the answer says the session was not ended.
+      logError(context.requestId, 'could not end a session', error);
+      return problemResponse(
+        {
+          status: 503,
+          title: 'Service Unavailable',
+          detail: 'Signed out on this device, but the session could not be ended on the server.',
+          extensions: { reason: 'session-not-ended' },
+        },
+        context.requestId,
+        headers,
+      );
+    }
     return new Response(null, {
       status: 204,
-      headers: {
-        'set-cookie': clearedSessionCookie(),
-        'cache-control': 'no-store',
-        'x-request-id': context.requestId,
-      },
+      headers: { ...headers, 'x-request-id': context.requestId },
     });
   },
 

@@ -1,5 +1,12 @@
 import type { ElementRef } from '@angular/core';
-import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
@@ -17,6 +24,8 @@ interface NavItem {
   readonly icon: IconName;
 }
 
+const MAX_TABS = 5;
+
 @Component({
   selector: 'flie-shell',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, LanguagePicker],
@@ -32,7 +41,7 @@ interface NavItem {
       <!-- With a single destination (workers today), a navigation bar adds nothing. -->
       @if (items().length > 1) {
         <nav class="tabbar" [attr.aria-label]="i18n.t('nav.main')">
-          @for (item of items(); track item.path) {
+          @for (item of tabs(); track item.path) {
             <a
               [routerLink]="item.path"
               routerLinkActive="active"
@@ -44,6 +53,39 @@ interface NavItem {
               </svg>
               <span>{{ i18n.t(item.label) }}</span>
             </a>
+          }
+          <!-- The rest of the destinations sit behind "More", so labels never get cut off. -->
+          @if (more().length > 0) {
+            <button
+              type="button"
+              class="tabbar-more"
+              [class.active]="moreActive()"
+              popovertarget="nav-more"
+              aria-haspopup="true"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path [attr.d]="icons.more" />
+              </svg>
+              <span>{{ i18n.t('nav.more') }}</span>
+            </button>
+            <div id="nav-more" class="more-menu" popover #moreMenu>
+              <ul>
+                @for (item of more(); track item.path) {
+                  <li>
+                    <a
+                      [routerLink]="item.path"
+                      routerLinkActive="active"
+                      ariaCurrentWhenActive="page"
+                    >
+                      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                        <path [attr.d]="icons[item.icon]" />
+                      </svg>
+                      <span>{{ i18n.t(item.label) }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </div>
           }
         </nav>
       }
@@ -69,6 +111,9 @@ interface NavItem {
           <button type="button" class="btn btn-secondary btn-block" (click)="signOut()">
             {{ i18n.t('account.signOut') }}
           </button>
+          @if (signOutOffline()) {
+            <p class="notice notice-error" role="alert">{{ i18n.t('account.signOutOffline') }}</p>
+          }
         </div>
       </details>
     </header>
@@ -86,6 +131,9 @@ export class Shell {
   private readonly router = inject(Router);
   protected readonly icons = ICONS;
   private readonly account = viewChild<ElementRef<HTMLDetailsElement>>('account');
+  private readonly moreMenu = viewChild<ElementRef<HTMLElement>>('moreMenu');
+  private readonly url = signal(this.router.url);
+  protected readonly signOutOffline = signal(false);
 
   constructor() {
     // Close the account menu after navigating.
@@ -94,9 +142,16 @@ export class Shell {
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => {
+      .subscribe((event) => {
+        this.url.set(event.urlAfterRedirects);
         this.closeAccountMenu();
+        this.closeMoreMenu();
       });
+  }
+
+  private closeMoreMenu(): void {
+    const menu = this.moreMenu()?.nativeElement;
+    if (menu?.matches(':popover-open') === true) menu.hidePopover();
   }
 
   protected closeAccountMenu(): void {
@@ -115,8 +170,24 @@ export class Shell {
     if (role === 'admin') {
       items.push({ path: '/workers', label: 'nav.workers', icon: 'workers' });
       items.push({ path: '/people', label: 'nav.people', icon: 'people' });
+      items.push({ path: '/official-attendance', label: 'nav.official', icon: 'official' });
+      items.push({ path: '/settings', label: 'nav.settings', icon: 'settings' });
     }
     return items;
+  });
+
+  /** A phone's tab bar fits five labels; beyond that, four tabs and "More". */
+  private readonly split = computed(() => {
+    const items = this.items();
+    return items.length <= MAX_TABS
+      ? { tabs: items, more: [] }
+      : { tabs: items.slice(0, MAX_TABS - 1), more: items.slice(MAX_TABS - 1) };
+  });
+  protected readonly tabs = computed(() => this.split().tabs);
+  protected readonly more = computed(() => this.split().more);
+  protected readonly moreActive = computed(() => {
+    const path = this.url().split(/[?#]/)[0] ?? '';
+    return this.more().some((item) => path === item.path || path.startsWith(`${item.path}/`));
   });
 
   protected readonly initials = computed(() =>
@@ -138,7 +209,14 @@ export class Shell {
     // Unsent actions stay on this device for this account; say so before signing out.
     if (waiting > 0 && !window.confirm(this.i18n.t('account.unsentWarning', { count: waiting })))
       return;
-    await this.session.signOut();
-    await this.router.navigate(['/sign-in'], { queryParams: { signedOut: 1 } });
+    this.signOutOffline.set(false);
+    const result = await this.session.signOut();
+    if (result === 'offline') {
+      this.signOutOffline.set(true);
+      return;
+    }
+    await this.router.navigate(['/sign-in'], {
+      queryParams: { signedOut: result === 'ended' ? 1 : 'not-ended' },
+    });
   }
 }

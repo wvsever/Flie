@@ -52,12 +52,26 @@ describe('Session and guards', () => {
     expect(session.offline()).toBe(true);
   });
 
-  it('clears the user on sign-out even if the request fails', async () => {
+  it('clears the user on sign-out when the server cannot end the session', async () => {
+    const session = TestBed.inject(Session);
+    session.user.set({ id: 'u1', displayName: 'Robin', role: 'employee' });
+    const out = session.signOut();
+    http
+      .expectOne({ method: 'DELETE', url: '/api/v1/session' })
+      .flush(
+        { status: 503, reason: 'session-not-ended' },
+        { status: 503, statusText: 'Service Unavailable' },
+      );
+    await expect(out).resolves.toBe('not-ended');
+    expect(session.user()).toBeNull();
+  });
+
+  it('keeps the user signed in when sign-out has no connection', async () => {
     const session = TestBed.inject(Session);
     session.user.set({ id: 'u1', displayName: 'Robin', role: 'employee' });
     const out = session.signOut();
     http.expectOne({ method: 'DELETE', url: '/api/v1/session' }).error(new ProgressEvent('error'));
-    await expect(out).rejects.toBeTruthy();
-    expect(session.user()).toBeNull();
+    await expect(out).resolves.toBe('offline');
+    expect(session.user()?.id).toBe('u1');
   });
 });

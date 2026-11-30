@@ -406,6 +406,8 @@ export class SignIn implements OnInit {
     } else if (this.session.offline()) {
       // The session cannot be confirmed without a connection; say so instead of implying a sign-out.
       this.notice.set({ text: this.i18n.t('error.offline'), error: true });
+    } else if (query.get('signedOut') === 'not-ended') {
+      this.notice.set({ text: this.i18n.t('signIn.signedOutNotEnded'), error: true });
     } else if (query.get('signedOut') !== null) {
       this.notice.set({ text: this.i18n.t('signIn.signedOut'), error: false });
     }

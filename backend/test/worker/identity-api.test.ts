@@ -63,6 +63,23 @@ describe('session', () => {
     expect(await json(await call('/api/v1/session', { cookie }))).toEqual({ user: null });
   });
 
+  it('clears the cookie and says so when the session cannot be ended', async () => {
+    const cookie = await signIn(DEMO.employee);
+    // Stands in for D1 refusing writes, as it does over the free plan's daily limit.
+    await env.DB.prepare(
+      "CREATE TRIGGER refuse_revoke BEFORE UPDATE ON sessions BEGIN SELECT RAISE(ABORT, 'write refused'); END",
+    ).run();
+    try {
+      const signOut = await call('/api/v1/session', { method: 'DELETE', cookie });
+      expect(signOut.status).toBe(503);
+      expect(signOut.headers.get('set-cookie')).toContain('Max-Age=0');
+      expect(signOut.headers.get('cache-control')).toBe('no-store');
+      expect(await json(signOut)).toMatchObject({ reason: 'session-not-ended' });
+    } finally {
+      await env.DB.prepare('DROP TRIGGER refuse_revoke').run();
+    }
+  });
+
   it('rejects forged, malformed and expired session cookies', async () => {
     for (const cookie of [
       '__Host-flie_session=forged-value-that-is-long-enough-to-hash-0000',

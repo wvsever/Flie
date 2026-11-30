@@ -10,6 +10,8 @@ export const nl: CoreMessages = {
   'nav.today': 'Vandaag',
   'nav.people': 'Mensen',
   'nav.settings': 'Instellingen',
+  'nav.more': 'Meer',
+  'nav.official': 'Officiële aanwezigheid',
   'nav.main': 'Hoofdmenu',
   'nav.account': 'Accountmenu',
   'language.label': 'Taal',
@@ -62,6 +64,8 @@ export const nl: CoreMessages = {
     'Deze uitnodiging kan niet meer worden gebruikt. Vraag een nieuwe.',
   'signIn.error.not-configured': 'Aanmelden is nog niet ingesteld voor deze installatie.',
   'signIn.signedOut': 'Je bent afgemeld.',
+  'signIn.signedOutNotEnded':
+    'Je bent afgemeld op dit toestel, maar Flie kon dit niet bevestigen bij de server. Op een gedeeld toestel meld je je later opnieuw aan en af.',
   'invite.title': 'Je bent uitgenodigd',
   'invite.body': '{company} nodigt {name} uit als {role}.',
   'invite.accept': 'Aanvaarden en aanmelden',
@@ -76,6 +80,8 @@ export const nl: CoreMessages = {
     'Flie-dienst niet beschikbaar. Controleer je verbinding en probeer opnieuw.',
   'health.recheck': 'Opnieuw controleren',
   'account.signOut': 'Afmelden',
+  'account.signOutOffline':
+    'Afmelden kan alleen met verbinding. Probeer opnieuw als je online bent.',
   'account.signedInAs': 'Aangemeld als {name}',
   'account.unsentWarning':
     '{count} actie(s) zijn nog niet verzonden. Ze blijven op dit toestel en worden verzonden zodra je opnieuw aanmeldt met dit account. Toch afmelden?',
