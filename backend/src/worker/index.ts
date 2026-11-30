@@ -27,6 +27,9 @@ import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
 import { dashboard } from '../application/dashboard';
 import * as photos from '../application/photos';
+import * as planning from '../application/planning';
+import type { PlanningDeps } from '../application/planning';
+import { D1PlanningStore } from './adapters/d1-planning-store';
 import type { PhotoDeps } from '../application/photos';
 import { PHOTO_MAX_BYTES } from '../domain/photos';
 import { D1PhotoStore } from './adapters/d1-photo-store';
@@ -59,7 +62,7 @@ interface Context {
   readonly requestId: string;
   readonly params: Readonly<Record<string, string>>;
   readonly deps: IdentityDeps;
-  readonly sites: TimesheetDeps & WorkOrderDeps & PhotoDeps;
+  readonly sites: TimesheetDeps & WorkOrderDeps & PhotoDeps & PlanningDeps;
   readonly actor: Actor | null;
   readonly oidc: OidcProvider | null;
 }
@@ -345,6 +348,31 @@ const SITE_HANDLERS = {
       },
     });
   },
+  'plan.get': siteRead(
+    (c) =>
+      planning.planFor(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (plan) => plan,
+  ),
+  'plan.shifts.create': siteMutation((c, b) => planning.addShift(c.sites, c.actor, b), 201),
+  'plan.shift.delete': siteRead(
+    (c) => planning.removeShift(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'plan.absences.create': siteMutation((c, b) => planning.addAbsence(c.sites, c.actor, b), 201),
+  'plan.absence.delete': siteRead(
+    (c) => planning.removeAbsence(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'plan.publish': siteMutation((c, b) => planning.publishPlan(c.sites, c.actor, b), 201),
+  'me.schedule': siteRead(
+    (c) => planning.mySchedule(c.sites, c.actor),
+    (schedule) => schedule,
+  ),
   'dashboard.get': siteRead(
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
@@ -649,6 +677,7 @@ export default {
               timesheets: new D1TimesheetStore(env.DB),
               workOrders: new D1WorkOrderStore(env.DB),
               photos: new D1PhotoStore(env.DB),
+              planning: new D1PlanningStore(env.DB),
               objects: new R2ObjectStore(env.FILES),
               sha256Hex: sha256OfBytes,
               companyTimeZone: async () =>

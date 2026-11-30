@@ -1062,6 +1062,154 @@ paths:
         '409': { $ref: '#/components/responses/Problem' }
         '413': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /plan:
+    get:
+      operationId: getPlan
+      summary: Draft shifts and absences for a date range, with the publication state (administrators).
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - {
+            name: to,
+            in: query,
+            required: true,
+            description: At most 62 days after from.,
+            schema: { type: string, format: date },
+          }
+      responses:
+        '200':
+          description: The plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [shifts, absences, latestRevision, unpublished]
+                properties:
+                  shifts: { type: array, items: { $ref: '#/components/schemas/Shift' } }
+                  absences: { type: array, items: { $ref: '#/components/schemas/Absence' } }
+                  latestRevision:
+                    { oneOf: [{ $ref: '#/components/schemas/RevisionSummary' }, { type: 'null' }] }
+                  unpublished:
+                    {
+                      type: boolean,
+                      description: The draft from today on differs from the latest revision.,
+                    }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /plan/shifts:
+    post:
+      operationId: addShift
+      summary: Plan a shift (administrators).
+      description: >-
+        The worker must be active, engaged and assigned to the site on that date. 409 reasons are overlapping-shift,
+        worker-absent, no-engagement, worker-inactive, site-archived and mutation-reused; the same id and fields replay.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, workerId, worksiteId, date, startsAt, endsAt]
+              properties:
+                id: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                worksiteId: { type: string, format: uuid }
+                date: { type: string, format: date }
+                startsAt: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+                endsAt: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+                note: { type: string, maxLength: 500 }
+      responses:
+        '201': { description: Planned, or a replay of the same request. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /plan/shifts/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeShift
+      summary: Remove a draft shift (administrators). Published revisions keep it until the next publish.
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /plan/absences:
+    post:
+      operationId: addAbsence
+      summary: Record a partial-day absence (administrators). A shift in that time is 409 overlapping-shift.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, workerId, date, startsAt, endsAt]
+              properties:
+                id: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                date: { type: string, format: date }
+                startsAt: { type: string }
+                endsAt: { type: string }
+                reason: { type: string, maxLength: 200 }
+      responses:
+        '201': { description: Recorded, or a replay. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /plan/absences/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeAbsence
+      summary: Remove an absence (administrators).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /plan/publish:
+    post:
+      operationId: publishPlan
+      summary: Publish the draft from today on as the next revision (administrators).
+      description: basedOn names the latest revision the administrator saw (null for none); otherwise 409 stale-revision. A repeated mutationId replays.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mutationId, basedOn]
+              properties:
+                mutationId: { type: string, format: uuid }
+                basedOn: { type: [integer, 'null'] }
+      responses:
+        '201': { description: Published, or a replay. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /me/schedule:
+    get:
+      operationId: mySchedule
+      summary: The signed-in worker's published shifts for the next 14 days, and their changes since the previous revision.
+      responses:
+        '200':
+          description: The schedule.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [revision, shifts, changes]
+                properties:
+                  revision:
+                    { oneOf: [{ $ref: '#/components/schemas/RevisionSummary' }, { type: 'null' }] }
+                  shifts: { type: array, items: { $ref: '#/components/schemas/Shift' } }
+                  changes:
+                    type: array
+                    items:
+                      type: object
+                      required: [kind, shift, worksiteLabel]
+                      properties:
+                        kind: { type: string, enum: [added, removed, changed] }
+                        shift: { $ref: '#/components/schemas/Shift' }
+                        before: { $ref: '#/components/schemas/Shift' }
+                        worksiteLabel: { type: string }
 components:
   securitySchemes:
     session:
@@ -1581,6 +1729,36 @@ components:
       properties:
         photo: { $ref: '#/components/schemas/Photo' }
         replayed: { type: boolean }
+    Shift:
+      type: object
+      required: [id, workerId, worksiteId, date, startsAt, endsAt, note]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        date: { type: string, format: date }
+        startsAt: { type: string }
+        endsAt: { type: string }
+        note: { type: string }
+        workerName: { type: string }
+        worksiteLabel: { type: string }
+    Absence:
+      type: object
+      required: [id, workerId, date, startsAt, endsAt, reason]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        date: { type: string, format: date }
+        startsAt: { type: string }
+        endsAt: { type: string }
+        reason: { type: string }
+        workerName: { type: string }
+    RevisionSummary:
+      type: object
+      required: [number, publishedAt]
+      properties:
+        number: { type: integer, minimum: 1 }
+        publishedAt: { type: string, format: date-time }
     WorkOrderOutcome:
       type: object
       required: [workOrder, replayed]

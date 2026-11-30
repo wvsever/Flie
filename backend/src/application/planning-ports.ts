@@ -1,0 +1,37 @@
+import type { PlannedShift, TimeRange } from '../domain/planning';
+
+export interface Absence extends TimeRange {
+  readonly id: string;
+  readonly workerId: string;
+  readonly date: string;
+  readonly reason: string;
+}
+
+export interface ScheduleRevision {
+  readonly number: number;
+  readonly mutationId: string;
+  readonly publishedBy: string;
+  readonly publishedAt: string;
+  readonly fromDate: string;
+  readonly shifts: readonly PlannedShift[];
+}
+
+/** Draft shifts and absences, and the immutable published revisions. */
+export interface PlanningStore {
+  shiftsBetween(from: string, to: string): Promise<PlannedShift[]>;
+  shiftsOn(workerId: string, date: string): Promise<PlannedShift[]>;
+  getShift(id: string): Promise<PlannedShift | null>;
+  /** 'duplicate-id' when the id exists. Writes an audit event. */
+  addShift(shift: PlannedShift, actorId: string, at: string): Promise<'added' | 'duplicate-id'>;
+  deleteShift(id: string, actorId: string, at: string): Promise<boolean>;
+  absencesBetween(from: string, to: string): Promise<Absence[]>;
+  absencesOn(workerId: string, date: string): Promise<Absence[]>;
+  getAbsence(id: string): Promise<Absence | null>;
+  addAbsence(absence: Absence, actorId: string, at: string): Promise<'added' | 'duplicate-id'>;
+  deleteAbsence(id: string, actorId: string, at: string): Promise<boolean>;
+  /** The latest revision and the one before it, newest first. */
+  latestRevisions(count: number): Promise<ScheduleRevision[]>;
+  revisionByMutation(mutationId: string): Promise<ScheduleRevision | null>;
+  /** Inserts revision `number`; 'taken' when another publish took that number first. */
+  publish(revision: ScheduleRevision): Promise<'published' | 'taken'>;
+}

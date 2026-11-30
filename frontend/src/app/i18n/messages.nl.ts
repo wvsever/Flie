@@ -133,4 +133,7 @@ export const nl: CoreMessages = {
     'Deze werknemer is op de geplande datum niet aan de werf toegewezen.',
   'error.not-in-progress': 'Foto’s kunnen alleen toegevoegd worden terwijl het werk bezig is.',
   'error.too-many-photos': 'Deze werkbon heeft al het maximale aantal foto’s.',
+  'nav.plan': 'Planning',
+  'error.overlapping-shift': 'Dit overlapt met een andere shift of afwezigheid van deze werknemer.',
+  'error.worker-absent': 'De werknemer is op dat moment afwezig.',
 };

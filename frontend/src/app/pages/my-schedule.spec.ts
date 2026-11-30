@@ -1,0 +1,76 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { MemoryDeviceStore } from '../offline/device-store';
+import { DEVICE_STORE } from '../offline/device-store.token';
+import { AccountCache } from '../offline/account-cache';
+import { Session } from '../session/session.service';
+import { settle } from '../testing/settle';
+import { MySchedule } from './my-schedule';
+
+const SHIFT = {
+  id: 's1',
+  date: '2026-06-11',
+  startsAt: '07:00',
+  endsAt: '15:00',
+  worksiteLabel: 'Harbour Lane 12',
+};
+const REVISION_1 = {
+  revision: { number: 1, publishedAt: '2026-06-09T16:00:00.000Z' },
+  shifts: [SHIFT],
+  changes: [],
+};
+const REVISION_2 = {
+  revision: { number: 2, publishedAt: '2026-06-10T16:00:00.000Z' },
+  shifts: [{ ...SHIFT, startsAt: '08:00' }],
+  changes: [
+    { kind: 'changed', shift: { ...SHIFT, startsAt: '08:00' }, worksiteLabel: 'Harbour Lane 12' },
+  ],
+};
+
+describe('MySchedule', () => {
+  async function render(cached: unknown, answer: object | 'offline') {
+    const device = new MemoryDeviceStore(true);
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(device) },
+      ],
+    });
+    TestBed.inject(Session).user.set({ id: 'robin', displayName: 'Robin', role: 'employee' });
+    if (cached !== null) await TestBed.inject(AccountCache).put('schedule', cached);
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(MySchedule);
+    fixture.detectChanges();
+    await settle(fixture);
+    const request = http.expectOne('/api/v1/me/schedule');
+    if (answer === 'offline') request.flush('', { status: 504, statusText: 'Gateway Timeout' });
+    else request.flush(answer);
+    await settle(fixture);
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('says the plan changed since the phone last saw it, and lists the change', async () => {
+    const root = await render(REVISION_1, REVISION_2);
+    expect(root.querySelector('[role="status"]')?.textContent).toContain(
+      'changed since you last looked (revision 1)',
+    );
+    expect(root.textContent).toContain('Changed:');
+    expect(root.textContent).toContain('08:00–15:00 · Harbour Lane 12');
+    expect(root.textContent).toContain('Plan revision 2');
+  });
+
+  it('shows the last plan seen while offline and says so', async () => {
+    const root = await render(REVISION_1, 'offline');
+    expect(root.textContent).toContain('Plan revision 1');
+    expect(root.textContent).toContain('offline, last plan seen');
+    expect(root.textContent).toContain('07:00–15:00');
+  });
+
+  it('explains when nothing has been published', async () => {
+    const root = await render(null, { revision: null, shifts: [], changes: [] });
+    expect(root.textContent).toContain('No plan has been published yet.');
+    expect(root.querySelector('[role="status"]')).toBeNull();
+  });
+});

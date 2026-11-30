@@ -39,6 +39,15 @@ interface NavItem {
           </p>
           <p class="muted">{{ roleLabel() }}</p>
           <flie-language-picker />
+          @if (session.isAdmin()) {
+            <a
+              class="btn btn-secondary btn-block"
+              routerLink="/settings"
+              (click)="closeAccountMenu()"
+            >
+              {{ i18n.t('nav.settings') }}
+            </a>
+          }
           <button type="button" class="btn btn-secondary btn-block" (click)="signOut()">
             {{ i18n.t('account.signOut') }}
           </button>
@@ -99,6 +108,7 @@ export class Shell {
   protected readonly items = computed<NavItem[]>(() => {
     const items: NavItem[] = [{ path: '/', label: 'nav.today', icon: 'today' }];
     const role = this.session.user()?.role;
+    if (role === 'admin') items.push({ path: '/plan', label: 'nav.plan', icon: 'plan' });
     if (role === 'admin' || role === 'supervisor') {
       items.push({ path: '/timesheets', label: 'nav.timesheets', icon: 'hours' });
       items.push({ path: '/sites', label: 'nav.sites', icon: 'sites' });
@@ -106,7 +116,6 @@ export class Shell {
     if (role === 'admin') {
       items.push({ path: '/workers', label: 'nav.workers', icon: 'workers' });
       items.push({ path: '/people', label: 'nav.people', icon: 'people' });
-      items.push({ path: '/settings', label: 'nav.settings', icon: 'settings' });
     }
     return items;
   });

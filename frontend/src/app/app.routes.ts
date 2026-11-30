@@ -20,6 +20,11 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/today').then((m) => m.Today),
       },
       {
+        path: 'plan',
+        canActivate: [adminOnly],
+        loadComponent: () => import('./pages/plan').then((m) => m.PlanPage),
+      },
+      {
         path: 'timesheets',
         canActivate: [supervisorOrAdmin],
         loadComponent: () => import('./pages/timesheets').then((m) => m.Timesheets),

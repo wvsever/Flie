@@ -72,6 +72,8 @@ Assigned worksite/date/task; employees see changes on sync; no sensitive details
 
 **Acceptance scenario** — Change a published assignment while the phone is offline; reconnect and show the revised schedule.
 
+**Status** — Implemented for dated shifts ([ADR 0011](adr/0011-shift-planning.md)). Administrators plan shifts and partial-day absences on the **Plan** page and publish numbered revisions. Workers see their next two weeks on Today, with what changed since the previous revision. A phone that was offline says the plan changed when it reconnects, as the browser test shows. Assigned tasks are work orders ([FEAT-ba2caee6-682a-4eb8-bdcf-44d002fc1080](#feat-ba2caee6-682a-4eb8-bdcf-44d002fc1080)). No notifications are sent yet. Not yet done: overnight shifts and recurring patterns.
+
 ## FEAT-c8d62f85-f522-4a7f-9bee-233af0d11cc4
 
 **Photos**

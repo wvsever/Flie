@@ -15,12 +15,13 @@ import { HealthStatus } from '../health/health-status';
 import { TimeCard } from './time-card';
 import { MyWorkOrders } from './work-orders';
 import { Overview } from './overview';
+import { MySchedule } from './my-schedule';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 
 @Component({
   selector: 'flie-today',
-  imports: [HealthStatus, MyWorkOrders, Overview, RouterLink, TimeCard],
+  imports: [HealthStatus, MySchedule, MyWorkOrders, Overview, RouterLink, TimeCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -57,6 +58,7 @@ import { Session } from '../session/session.service';
       <flie-time-card [day]="day()" [scannedSiteId]="scannedSiteId" />
 
       @if (day()?.worker) {
+        <flie-my-schedule />
         <flie-my-work-orders />
       }
 

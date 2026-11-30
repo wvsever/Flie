@@ -164,6 +164,16 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 **Owning detail** — [ADR 0010](adr/0010-work-order-photos.md)
 
+## D-6ef3c350-6b32-4744-b7e8-27868b1ca0b9
+
+**Shift plans published as immutable revisions**
+
+**Status** — Accepted for the planning part of F1, 29 November 2026
+
+**Decision and reason** — Let administrators edit drafts freely and publish numbered, immutable revisions. A publish names the revision it was based on, and workers see only published revisions and what changed since the previous one. Alternatives considered were live editing, which shows half-made plans to workers, and per-shift publishing, which makes "what changed" hard to explain.
+
+**Owning detail** — [ADR 0011](adr/0011-shift-planning.md)
+
 ## D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec
 
 **Checkinatwork and CIaO adapters**

@@ -1,0 +1,185 @@
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
+import { addDays } from '../../src/domain/timesheets';
+import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
+
+const SITE = {
+  harbour: '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01',
+  yard: '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02',
+};
+const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+const KIM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03';
+
+interface Schedule {
+  revision: { number: number } | null;
+  shifts: { id: string; date: string; worksiteLabel: string }[];
+  changes: { kind: string; shift: { id: string } }[];
+}
+
+const tomorrow = (): string => addDays(localDateIn(new Date(), 'Europe/Brussels'), 1);
+
+let admin = '';
+beforeEach(async () => {
+  await resetDatabase();
+  admin = await signIn(DEMO.admin);
+});
+
+const post = (path: string, body: Record<string, unknown>, cookie = admin) =>
+  call(`/api/v1${path}`, { method: 'POST', cookie, body });
+
+const shift = (overrides: Record<string, unknown> = {}) => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  worksiteId: SITE.harbour,
+  date: tomorrow(),
+  startsAt: '07:00',
+  endsAt: '12:00',
+  ...overrides,
+});
+
+async function reason(response: Response): Promise<string | undefined> {
+  return (await json<{ reason?: string }>(response)).reason;
+}
+
+describe('planning shifts', () => {
+  it('plans shifts back to back, refuses overlaps and replays a repeated request', async () => {
+    const first = shift();
+    expect((await post('/plan/shifts', first)).status).toBe(201);
+    const again = await post('/plan/shifts', first);
+    expect((await json<{ replayed: boolean }>(again)).replayed).toBe(true);
+    expect(await reason(await post('/plan/shifts', { ...first, endsAt: '13:00' }))).toBe(
+      'mutation-reused',
+    );
+    expect((await post('/plan/shifts', shift({ startsAt: '12:00', endsAt: '16:00' }))).status).toBe(
+      201,
+    );
+    expect(
+      await reason(await post('/plan/shifts', shift({ startsAt: '11:00', endsAt: '13:00' }))),
+    ).toBe('overlapping-shift');
+  });
+
+  it('respects partial-day absences in both directions', async () => {
+    expect((await post('/plan/shifts', shift())).status).toBe(201);
+    const overlapping = {
+      id: crypto.randomUUID(),
+      workerId: ROBIN,
+      date: tomorrow(),
+      startsAt: '11:00',
+      endsAt: '14:00',
+      reason: 'Doctor (demo)',
+    };
+    expect(await reason(await post('/plan/absences', overlapping))).toBe('overlapping-shift');
+    expect(
+      (await post('/plan/absences', { ...overlapping, startsAt: '13:00', endsAt: '15:00' })).status,
+    ).toBe(201);
+    expect(
+      await reason(await post('/plan/shifts', shift({ startsAt: '14:00', endsAt: '17:00' }))),
+    ).toBe('worker-absent');
+    expect((await post('/plan/shifts', shift({ startsAt: '15:00', endsAt: '17:00' }))).status).toBe(
+      201,
+    );
+  });
+
+  it('plans only where and when the worker is engaged and assigned', async () => {
+    const yard = await post('/plan/shifts', shift({ worksiteId: SITE.yard }));
+    expect(yard.status).toBe(422);
+    expect(await json(yard)).toMatchObject({ field: 'workerId', reason: 'not-assigned-to-site' });
+    expect(await reason(await post('/plan/shifts', shift({ date: '2025-12-01' })))).toBe(
+      'no-engagement',
+    );
+    expect((await post('/plan/shifts', shift({ startsAt: '15:00', endsAt: '07:00' }))).status).toBe(
+      422,
+    );
+  });
+
+  it('is for administrators only', async () => {
+    for (const userId of [DEMO.supervisor, DEMO.employee]) {
+      const cookie = await signIn(userId);
+      expect((await post('/plan/shifts', shift(), cookie)).status).toBe(403);
+      expect(
+        (await post('/plan/publish', { mutationId: crypto.randomUUID(), basedOn: null }, cookie))
+          .status,
+      ).toBe(403);
+      expect(
+        (await call(`/api/v1/plan?from=${tomorrow()}&to=${tomorrow()}`, { cookie })).status,
+      ).toBe(403);
+    }
+    expect(
+      (
+        await call(`/api/v1/plan/shifts/${crypto.randomUUID()}`, {
+          method: 'DELETE',
+          cookie: admin,
+        })
+      ).status,
+    ).toBe(404);
+  });
+});
+
+describe('publishing', () => {
+  it('shows workers only published shifts, with what changed since the previous revision', async () => {
+    const robin = await signIn(DEMO.employee);
+    const first = shift();
+    await post('/plan/shifts', first);
+    await post('/plan/shifts', shift({ workerId: KIM }));
+    expect(
+      (await json<Schedule>(await call('/api/v1/me/schedule', { cookie: robin }))).revision,
+    ).toBeNull();
+
+    const published = await post('/plan/publish', {
+      mutationId: crypto.randomUUID(),
+      basedOn: null,
+    });
+    expect(published.status).toBe(201);
+    const one = await json<Schedule>(await call('/api/v1/me/schedule', { cookie: robin }));
+    expect(one.revision?.number).toBe(1);
+    expect(one.shifts.map((s) => s.id)).toEqual([first.id]);
+    expect(one.shifts[0]?.worksiteLabel).toBe('Harbour Lane 12 (demo)');
+    expect(one.changes).toEqual([]);
+
+    // Moving the shift is a draft change until the next publish.
+    await call(`/api/v1/plan/shifts/${first.id}`, { method: 'DELETE', cookie: admin });
+    const moved = shift({ startsAt: '08:00', endsAt: '16:00' });
+    await post('/plan/shifts', moved);
+    const plan = await json<{ unpublished: boolean; latestRevision: { number: number } }>(
+      await call(`/api/v1/plan?from=${tomorrow()}&to=${tomorrow()}`, { cookie: admin }),
+    );
+    expect(plan).toMatchObject({ unpublished: true, latestRevision: { number: 1 } });
+    expect(
+      (await json<Schedule>(await call('/api/v1/me/schedule', { cookie: robin }))).shifts.map(
+        (s) => s.id,
+      ),
+    ).toEqual([first.id]);
+
+    const mutationId = crypto.randomUUID();
+    expect((await post('/plan/publish', { mutationId, basedOn: 1 })).status).toBe(201);
+    expect(
+      (await json<{ replayed: boolean }>(await post('/plan/publish', { mutationId, basedOn: 1 })))
+        .replayed,
+    ).toBe(true);
+    expect(
+      await reason(await post('/plan/publish', { mutationId: crypto.randomUUID(), basedOn: 1 })),
+    ).toBe('stale-revision');
+
+    const two = await json<Schedule>(await call('/api/v1/me/schedule', { cookie: robin }));
+    expect(two.revision?.number).toBe(2);
+    expect(two.shifts.map((s) => s.id)).toEqual([moved.id]);
+    expect(two.changes.map((c) => [c.kind, c.shift.id]).sort()).toEqual(
+      [
+        ['added', moved.id],
+        ['removed', first.id],
+      ].sort(),
+    );
+    // Robin never sees Kim's shift.
+    expect(JSON.stringify(two)).not.toContain(KIM);
+  });
+
+  it('records each change in the audit trail', async () => {
+    await post('/plan/shifts', shift());
+    await post('/plan/publish', { mutationId: crypto.randomUUID(), basedOn: null });
+    const actions = await env.DB.prepare(
+      "SELECT action FROM audit_events WHERE resource_type IN ('shift', 'schedule') ORDER BY occurred_at",
+    ).all<{ action: string }>();
+    expect(actions.results.map((row) => row.action)).toEqual(['shift.add', 'schedule.publish']);
+  });
+});

@@ -135,4 +135,7 @@ export const fr: CoreMessages = {
   'error.not-assigned-to-site': 'Ce travailleur n’est pas affecté au chantier à la date prévue.',
   'error.not-in-progress': 'Les photos ne peuvent être ajoutées que pendant le travail.',
   'error.too-many-photos': 'Ce bon de travail a déjà le nombre maximal de photos.',
+  'nav.plan': 'Planning',
+  'error.overlapping-shift': 'Cela chevauche un autre poste ou une absence de ce travailleur.',
+  'error.worker-absent': 'Le travailleur est absent à ce moment-là.',
 };

@@ -132,6 +132,9 @@ const en = {
   'error.not-assigned-to-site': 'This worker is not assigned to the site on the planned date.',
   'error.not-in-progress': 'Photos can be added only while the work is in progress.',
   'error.too-many-photos': 'This work order already has the maximum number of photos.',
+  'nav.plan': 'Plan',
+  'error.overlapping-shift': 'This overlaps another shift or absence for this worker.',
+  'error.worker-absent': 'The worker is absent at that time.',
 } as const;
 
 export type CoreKey = keyof typeof en;

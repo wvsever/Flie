@@ -59,6 +59,8 @@ export class ApiError extends Error {
       'not-assigned-to-site',
       'not-in-progress',
       'too-many-photos',
+      'overlapping-shift',
+      'worker-absent',
     ];
     if (this.reason !== null && known.includes(this.reason))
       return `error.${this.reason}` as MessageKey;

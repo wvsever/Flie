@@ -63,7 +63,14 @@ export type RouteId =
   | 'dashboard.get'
   | 'workOrder.photos.list'
   | 'workOrder.photo.get'
-  | 'workOrder.photo.put';
+  | 'workOrder.photo.put'
+  | 'plan.get'
+  | 'plan.shifts.create'
+  | 'plan.shift.delete'
+  | 'plan.absences.create'
+  | 'plan.absence.delete'
+  | 'plan.publish'
+  | 'me.schedule';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -135,6 +142,13 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/me/work-orders', methods: { GET: 'me.workOrders' } },
   { path: '/dashboard', methods: { GET: 'dashboard.get' } },
   { path: '/work-orders/:id/photos', methods: { GET: 'workOrder.photos.list' } },
+  { path: '/plan', methods: { GET: 'plan.get' } },
+  { path: '/plan/shifts', methods: { POST: 'plan.shifts.create' } },
+  { path: '/plan/shifts/:id', methods: { DELETE: 'plan.shift.delete' } },
+  { path: '/plan/absences', methods: { POST: 'plan.absences.create' } },
+  { path: '/plan/absences/:id', methods: { DELETE: 'plan.absence.delete' } },
+  { path: '/plan/publish', methods: { POST: 'plan.publish' } },
+  { path: '/me/schedule', methods: { GET: 'me.schedule' } },
   {
     path: '/work-orders/:id/photos/:photoId',
     methods: { GET: 'workOrder.photo.get', PUT: 'workOrder.photo.put' },
