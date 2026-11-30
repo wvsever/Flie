@@ -27,6 +27,7 @@ export function execStatements(sql: string): string {
 export async function resetDatabase(): Promise<void> {
   await env.DB.batch(
     [
+      'official_submissions',
       'retention_policy',
       'erasure_labels',
       'photo_policy',

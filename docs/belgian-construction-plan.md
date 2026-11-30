@@ -1,6 +1,6 @@
 # Belgian construction expansion — delivery plan
 
-30 November 2026. Proposed scope, subject to project-owner prioritisation and legal validation. Existing internal pilot and BE1–BE3 remain unchanged; no release is implied. Start discovery in parallel; deliver small vertical slices after the internal pilot. P0 means highest research/integration priority, not an instruction to bypass release gates.
+30 November 2026. The project owner approved this scope as the direction of the project on 30 November 2026 ([D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8)). Legal validation and the gates below still apply to every ticket. Existing internal pilot and BE1–BE3 remain unchanged; no release is implied. Start discovery in parallel; deliver small vertical slices after the internal pilot. P0 means highest research/integration priority, not an instruction to bypass release gates.
 
 Sources and evidence: [market research](market-research.md), [regulations](regulations.md), [integrations](government-integrations.md), [competitors](competitors.md). Existing B1–B6, C1–C6, E1–E3 and BE1–BE3 own their original scopes; these tickets extend rather than duplicate them.
 
