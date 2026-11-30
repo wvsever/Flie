@@ -282,15 +282,24 @@ export const pagesNl: PageMessages = {
   'settings.photoHint':
     'Uploads worden geweigerd voor het budget bereikt is. Foto’s van aanvaarde werkbonnen ouder dan de termijn worden ’s nachts verwijderd; foto’s van open werk nooit.',
   'settings.photoSaved': 'Foto-instellingen opgeslagen.',
-  'settings.records': 'Tijdsregistraties',
+  'settings.records': 'Bewaartermijnen',
   'settings.recordYears': 'Tijdsregistraties bewaren',
   'settings.recordNotSet': 'Niet ingesteld: alles bewaren',
   'settings.recordYearsOption': '{years} jaar',
   'settings.recordUnsetHint':
-    'Er wordt niets verwijderd tot je een keuze maakt. Kies de termijn volgens je wettelijke plicht om arbeidstijd te bewaren.',
+    'Er wordt niets verwijderd tot je een termijn kiest. Kies elke termijn op basis van je wettelijke plichten en eigen noden; gegevens worden elke nacht verwijderd zodra hun hele termijn voorbij is.',
   'settings.recordHint':
-    'Elke nacht worden goedgekeurde weken die langer dan deze termijn geleden eindigden verwijderd, met hun correcties en goedkeuringen. Een week die niet goedgekeurd is, wordt nooit verwijderd.',
-  'settings.recordSaved': 'Instelling voor tijdsregistraties opgeslagen.',
+    'Goedgekeurde weken die langer geleden eindigden, worden verwijderd met hun correcties en goedkeuringen. Een week die niet is goedgekeurd, wordt nooit verwijderd. Kies dit op basis van je wettelijke plicht om arbeidstijd te bewaren.',
+  'settings.planYears': 'Vroegere planning bewaren',
+  'settings.planHint':
+    'Diensten en afwezigheden van langer geleden, en oudere gepubliceerde planningen. De twee nieuwste planningen blijven altijd bewaard.',
+  'settings.workOrderYears': 'Aanvaarde werkbonnen bewaren',
+  'settings.workOrderHint':
+    "Aanvaarde werkbonnen die langer geleden voor het laatst wijzigden, met hun foto's en geschiedenis. Openstaand werk wordt nooit verwijderd.",
+  'settings.auditYears': 'Auditgeschiedenis bewaren',
+  'settings.auditHint':
+    'Oudere aanmeldingen en geschiedenis over gegevens die niet meer bestaan. Geschiedenis over gegevens die nog bewaard worden, blijft.',
+  'settings.recordSaved': 'Bewaartermijnen opgeslagen.',
   'error.last-admin': 'Het bedrijf heeft minstens één actieve beheerder nodig.',
   'error.self-deactivation': 'Je kunt je eigen account niet deactiveren.',
   'error.self-demotion':

@@ -1,15 +1,44 @@
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
 import { Api, ApiError } from '../api/api';
+import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 
-interface RetentionPolicy {
-  readonly timeRecordYears: number | null;
-  readonly version: number;
+type Period = 'timeRecordYears' | 'planYears' | 'workOrderYears' | 'auditYears';
+
+type RetentionPolicy = Readonly<Record<Period, number | null>> & { readonly version: number };
+
+interface PeriodField {
+  readonly period: Period;
+  readonly id: string;
+  readonly label: MessageKey;
+  readonly hint: MessageKey;
 }
 
 const YEARS = Array.from({ length: 30 }, (_, index) => index + 1);
 
-/** How long time records are kept. Unset until the company chooses from its legal duty. */
+const FIELDS: readonly PeriodField[] = [
+  {
+    period: 'timeRecordYears',
+    id: 'record-years',
+    label: 'settings.recordYears',
+    hint: 'settings.recordHint',
+  },
+  { period: 'planYears', id: 'plan-years', label: 'settings.planYears', hint: 'settings.planHint' },
+  {
+    period: 'workOrderYears',
+    id: 'work-order-years',
+    label: 'settings.workOrderYears',
+    hint: 'settings.workOrderHint',
+  },
+  {
+    period: 'auditYears',
+    id: 'audit-years',
+    label: 'settings.auditYears',
+    hint: 'settings.auditHint',
+  },
+];
+
+/** How long each kind of record is kept. Each is unset until the company chooses. */
 @Component({
   selector: 'flie-retention-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,27 +49,28 @@ const YEARS = Array.from({ length: 30 }, (_, index) => index + 1);
       (submit)="$event.preventDefault(); save()"
     >
       <h2 id="retention-settings-heading">{{ i18n.t('settings.records') }}</h2>
-      <div class="field">
-        <label class="field-label" for="record-years">{{ i18n.t('settings.recordYears') }}</label>
-        <select
-          id="record-years"
-          aria-describedby="record-years-hint"
-          [disabled]="policy() === null"
-          (change)="years.set(parse($any($event.target).value))"
-        >
-          <option value="" [selected]="years() === null">
-            {{ i18n.t('settings.recordNotSet') }}
-          </option>
-          @for (option of options; track option) {
-            <option [value]="option" [selected]="option === years()">
-              {{ i18n.t('settings.recordYearsOption', { years: option }) }}
+      <p class="muted small">{{ i18n.t('settings.recordUnsetHint') }}</p>
+      @for (field of fields; track field.period) {
+        <div class="field">
+          <label class="field-label" [for]="field.id">{{ i18n.t(field.label) }}</label>
+          <select
+            [id]="field.id"
+            [attr.aria-describedby]="field.id + '-hint'"
+            [disabled]="policy() === null"
+            (change)="set(field.period, $any($event.target).value)"
+          >
+            <option value="" [selected]="years()[field.period] === null">
+              {{ i18n.t('settings.recordNotSet') }}
             </option>
-          }
-        </select>
-        <span id="record-years-hint" class="muted small">{{
-          i18n.t(years() === null ? 'settings.recordUnsetHint' : 'settings.recordHint')
-        }}</span>
-      </div>
+            @for (option of options; track option) {
+              <option [value]="option" [selected]="option === years()[field.period]">
+                {{ i18n.t('settings.recordYearsOption', { years: option }) }}
+              </option>
+            }
+          </select>
+          <span [id]="field.id + '-hint'" class="muted small">{{ i18n.t(field.hint) }}</span>
+        </div>
+      }
       @if (message(); as message) {
         <p
           class="notice"
@@ -60,8 +90,14 @@ export class RetentionSettings implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   protected readonly options = YEARS;
+  protected readonly fields = FIELDS;
   protected readonly policy = signal<RetentionPolicy | null>(null);
-  protected readonly years = signal<number | null>(null);
+  protected readonly years = signal<Readonly<Record<Period, number | null>>>({
+    timeRecordYears: null,
+    planYears: null,
+    workOrderYears: null,
+    auditYears: null,
+  });
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
 
@@ -69,13 +105,18 @@ export class RetentionSettings implements OnInit {
     void this.load();
   }
 
-  protected parse(value: string): number | null {
-    return value === '' ? null : Number(value);
+  protected set(period: Period, value: string): void {
+    this.years.update((years) => ({ ...years, [period]: value === '' ? null : Number(value) }));
   }
 
   private show(policy: RetentionPolicy): void {
     this.policy.set(policy);
-    this.years.set(policy.timeRecordYears);
+    this.years.set({
+      timeRecordYears: policy.timeRecordYears,
+      planYears: policy.planYears,
+      workOrderYears: policy.workOrderYears,
+      auditYears: policy.auditYears,
+    });
   }
 
   private fail(error: unknown): void {
@@ -100,7 +141,7 @@ export class RetentionSettings implements OnInit {
     try {
       this.show(
         await this.api.send<RetentionPolicy>('PUT', '/retention-policy', {
-          timeRecordYears: this.years(),
+          ...this.years(),
           version: current.version,
         }),
       );

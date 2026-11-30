@@ -182,6 +182,8 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 **Decision and reason** — Ship no default retention period for time records: nothing is deleted until an administrator chooses a period in whole years, from the company's own legal duty. Then delete each night only whole approved weeks that ended more than the period ago, with their corrections, approvals and audit events. Stop at the first week that is not approved. Delete expired sessions and spent invitations without a setting. A default period was rejected because the project cannot know each company's legal duty. Deleting by date regardless of approval was rejected because it could remove time no one has checked.
 
+**Progress** — 30 November 2026: the same rule, with no default, now covers plans, accepted work orders and audit events, each with its own period ([ADR 0012](adr/0012-record-retention.md#amendment-plans-accepted-work-orders-and-audit-events-30-november-2026)).
+
 **Owning detail** — [ADR 0012](adr/0012-record-retention.md)
 
 ## D-981e14ab-5353-417a-b72c-7235cea074b2
@@ -274,7 +276,7 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Affected tickets** — A3 measures and publishes resource use per action instead of qualifying a €0 profile. F2 and REL1 deliver the upload budget, storage view and retention setting. The company deployment guide carries the estimate and the billing check.
 
-**Progress** — 30 November 2026: F2 delivered the photo retention period and budget. REL1 delivered the time-record retention setting, unset by default ([D-27d842b8-b18c-4090-aac9-0ab7a061316e](#d-27d842b8-b18c-4090-aac9-0ab7a061316e)).
+**Progress** — 30 November 2026: F2 delivered the photo retention period and budget. REL1 delivered the time-record retention setting, unset by default ([D-27d842b8-b18c-4090-aac9-0ab7a061316e](#d-27d842b8-b18c-4090-aac9-0ab7a061316e)), and then periods for plans, accepted work orders and audit events, also unset by default.
 
 **Owning detail** — [Company deployment](company-deployment.md)
 

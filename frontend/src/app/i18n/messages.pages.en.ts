@@ -280,15 +280,24 @@ export const pagesEn = {
   'settings.photoHint':
     'Uploads are refused before the budget is reached. Photos of accepted work orders older than the period are deleted each night; photos of open work are never deleted.',
   'settings.photoSaved': 'Photo settings saved.',
-  'settings.records': 'Time records',
+  'settings.records': 'Record retention',
   'settings.recordYears': 'Keep time records for',
   'settings.recordNotSet': 'Not set: keep everything',
   'settings.recordYearsOption': '{years} year(s)',
   'settings.recordUnsetHint':
-    'Nothing is deleted until you choose. Choose the period from your legal duty to keep working-time records.',
+    'Nothing is deleted until you choose a period. Choose each from your legal duties and your own needs; records are deleted each night once their whole period has passed.',
   'settings.recordHint':
-    'Each night, approved weeks that ended more than this long ago are deleted with their corrections and approvals. A week that is not approved is never deleted.',
-  'settings.recordSaved': 'Time record setting saved.',
+    'Approved weeks that ended more than this long ago are deleted with their corrections and approvals. A week that is not approved is never deleted. Choose this from your legal duty to keep working-time records.',
+  'settings.planYears': 'Keep past plans for',
+  'settings.planHint':
+    'Shifts and absences dated longer ago, and older published schedules. The two newest schedules are always kept.',
+  'settings.workOrderYears': 'Keep accepted work orders for',
+  'settings.workOrderHint':
+    'Accepted work orders last changed longer ago, with their photos and history. Open work is never deleted.',
+  'settings.auditYears': 'Keep audit history for',
+  'settings.auditHint':
+    'Older sign-ins, and history about records that no longer exist. History about records that are still kept stays.',
+  'settings.recordSaved': 'Retention settings saved.',
   'error.last-admin': 'The company needs at least one active administrator.',
   'error.self-deactivation': 'You cannot deactivate your own account.',
   'error.self-demotion':

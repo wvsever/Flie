@@ -2,17 +2,29 @@ import { localDateIn, startOfLocalDay } from '../domain/dates';
 import {
   firstKeptWeek,
   INVITATION_GRACE_DAYS,
+  KEPT_REVISIONS,
   planTimeRetention,
+  recordCutoffs,
   TIME_RECORD_YEARS_RANGE,
 } from '../domain/retention';
 import { hasPermission } from '../domain/roles';
 import { weekStart } from '../domain/timesheets';
 import type { Actor, Clock } from './identity-ports';
+import type { ObjectStore } from './ports';
 import { fail, ok, type Result } from './result';
-import type { DeletedTime, RetentionPolicy, RetentionStore, SweepRecord } from './retention-ports';
+import type {
+  DeletedTime,
+  RecordsSweepRecord,
+  RetentionPolicy,
+  RetentionStore,
+  RetentionYears,
+  SweepRecord,
+} from './retention-ports';
 
 export interface RetentionDeps {
   readonly retention: RetentionStore;
+  /** Photo objects of deleted work orders. */
+  readonly objects: ObjectStore;
   readonly clock: Clock;
   readonly companyTimeZone: () => Promise<string>;
 }
@@ -37,15 +49,27 @@ export async function updateRetentionPolicy(
     string,
     unknown
   >;
-  const years = body['timeRecordYears'];
-  if (
-    years !== null &&
-    (typeof years !== 'number' ||
-      !Number.isInteger(years) ||
-      years < TIME_RECORD_YEARS_RANGE[0] ||
-      years > TIME_RECORD_YEARS_RANGE[1])
-  )
-    return fail({ kind: 'invalid', field: 'timeRecordYears', reason: 'range' });
+  const current = await deps.retention.getPolicy();
+  const years: { -readonly [K in keyof RetentionYears]: number | null } = {
+    timeRecordYears: current.timeRecordYears,
+    planYears: current.planYears,
+    workOrderYears: current.workOrderYears,
+    auditYears: current.auditYears,
+  };
+  // A field left out keeps its saved value, so a client that sets one period leaves the others.
+  for (const field of Object.keys(years) as (keyof RetentionYears)[]) {
+    if (!(field in body)) continue;
+    const value = body[field];
+    if (
+      value !== null &&
+      (typeof value !== 'number' ||
+        !Number.isInteger(value) ||
+        value < TIME_RECORD_YEARS_RANGE[0] ||
+        value > TIME_RECORD_YEARS_RANGE[1])
+    )
+      return fail({ kind: 'invalid', field, reason: 'range' });
+    years[field] = value;
+  }
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isInteger(version) || version < 0)
     return fail({ kind: 'invalid', field: 'version', reason: 'integer' });
@@ -129,13 +153,107 @@ export async function sweepOldTime(
   return record;
 }
 
-/** The nightly retention run: spent sessions and invitations, then old time records. */
+/*
+ * Per-run limits. Deleting a row reads about five (the row, its indexes and its audit events),
+ * so these keep the three sweeps together near 3,000 rows read, and the nightly run under the
+ * 5,000-row guard. The capacity workload measures it.
+ */
+/** Shifts, absences and revisions deleted per run, of each. */
+export const PLANS_PER_SWEEP = 100;
+/** Work orders deleted per run; each can still hold up to 20 photo objects. */
+export const WORK_ORDERS_PER_SWEEP = 8;
+/** Old audit events looked at per run, after the stored cursor. */
+export const AUDIT_WINDOW = 200;
+/** Old sign-in and sweep records deleted per run, found directly by action. */
+export const AUDIT_OCCURRENCES_PER_SWEEP = 150;
+
+/**
+ * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
+ * does nothing until its period is set, and records are deleted only once their whole period
+ * has passed. Bounded per run and safe to repeat; a backlog drains over several nights.
+ */
+export async function sweepOldRecords(
+  deps: RetentionDeps,
+  now: string,
+): Promise<RecordsSweepRecord | null> {
+  const policy = await deps.retention.getPolicy();
+  const years = {
+    planYears: policy.planYears,
+    workOrderYears: policy.workOrderYears,
+    auditYears: policy.auditYears,
+  };
+  if (years.planYears === null && years.workOrderYears === null && years.auditYears === null)
+    return null;
+  const timeZone = await deps.companyTimeZone();
+  const cutoffs = recordCutoffs(localDateIn(new Date(now), timeZone), years);
+
+  let plans: RecordsSweepRecord['plans'] = null;
+  if (cutoffs.plans !== null)
+    plans = await deps.retention.deleteOldPlans(
+      cutoffs.plans,
+      startOfLocalDay(cutoffs.plans, timeZone),
+      KEPT_REVISIONS,
+      PLANS_PER_SWEEP,
+    );
+
+  let workOrders: RecordsSweepRecord['workOrders'] = null;
+  if (cutoffs.workOrders !== null) {
+    const beforeIso = startOfLocalDay(cutoffs.workOrders, timeZone);
+    const old = await deps.retention.oldAcceptedWorkOrders(beforeIso, WORK_ORDERS_PER_SWEEP);
+    // Objects first: a failure here leaves the rows, so the next run tries the same orders again,
+    // and deleting an object that is already gone is not an error.
+    let objects = 0;
+    for (const order of old)
+      for (const key of order.objectKeys) {
+        await deps.objects.delete(key);
+        objects += 1;
+      }
+    const deleted =
+      old.length === 0
+        ? { workOrders: 0, changes: 0, photos: 0, auditEvents: 0 }
+        : await deps.retention.deleteWorkOrders(
+            old.map((order) => order.id),
+            beforeIso,
+          );
+    workOrders = { ...deleted, objects };
+  }
+
+  const audit =
+    cutoffs.audit === null
+      ? null
+      : await deps.retention.sweepAudit(
+          startOfLocalDay(cutoffs.audit, timeZone),
+          AUDIT_WINDOW,
+          AUDIT_OCCURRENCES_PER_SWEEP,
+        );
+
+  const record: RecordsSweepRecord = { plans, workOrders, audit, years };
+  await deps.retention.recordRecordsSweep(record, now);
+  return record;
+}
+
+/** The nightly retention run: spent sessions and invitations, old time records, then the rest. */
 export async function retentionMaintenance(
   deps: RetentionDeps,
   now: string,
-): Promise<{ sessions: number; invitations: number; time: SweepRecord | null }> {
+): Promise<{
+  sessions: number;
+  invitations: number;
+  time: SweepRecord | null;
+  records: RecordsSweepRecord | null;
+}> {
   const sessions = await deps.retention.deleteSpentSessions(now, 500);
   const graceStart = new Date(Date.parse(now) - INVITATION_GRACE_DAYS * 86_400_000).toISOString();
   const invitations = await deps.retention.deleteSpentInvitations(graceStart, 500);
-  return { sessions, invitations, time: await sweepOldTime(deps, now) };
+  const time = await sweepOldTime(deps, now);
+  // A night that deleted time records has used most of its row budget; the other sweeps wait for
+  // a night without, so one run never does both at full size. A worker blocked by an unapproved
+  // week deletes nothing, so it never holds them up.
+  const timeDeleted = time !== null && time.events + time.timesheets + time.adjustments > 0;
+  return {
+    sessions,
+    invitations,
+    time,
+    records: timeDeleted ? null : await sweepOldRecords(deps, now),
+  };
 }

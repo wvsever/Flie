@@ -1,11 +1,49 @@
 import type { LocalDate } from '../domain/dates';
-import type { RetentionEvent } from '../domain/retention';
+import type { RecordYears, RetentionEvent } from '../domain/retention';
 
-export interface RetentionPolicy {
+export interface RetentionPolicy extends RecordYears {
   /** Null until an administrator chooses; then nothing older is kept. */
   readonly timeRecordYears: number | null;
   /** 0 before the first save. */
   readonly version: number;
+}
+
+export type RetentionYears = Omit<RetentionPolicy, 'version'>;
+
+/** An accepted work order past its period, with every photo object it still has. */
+export interface OldWorkOrder {
+  readonly id: string;
+  readonly objectKeys: readonly string[];
+}
+
+export interface DeletedPlans {
+  readonly shifts: number;
+  readonly absences: number;
+  readonly revisions: number;
+  readonly auditEvents: number;
+}
+
+export interface DeletedWorkOrders {
+  readonly workOrders: number;
+  readonly changes: number;
+  readonly photos: number;
+  readonly auditEvents: number;
+}
+
+export interface AuditSweep {
+  readonly deleted: number;
+  /** Old events looked at in this run's window. */
+  readonly scanned: number;
+  /** True when the window reached the newest old event and the next run starts again. */
+  readonly passComplete: boolean;
+}
+
+/** Counts only, recorded once per nightly run with any of the three periods set. */
+export interface RecordsSweepRecord {
+  readonly plans: DeletedPlans | null;
+  readonly workOrders: (DeletedWorkOrders & { readonly objects: number }) | null;
+  readonly audit: AuditSweep | null;
+  readonly years: RecordYears;
 }
 
 /** One worker's oldest records before the first kept week, read together. */
@@ -38,7 +76,7 @@ export interface RetentionStore {
   getPolicy(): Promise<RetentionPolicy>;
   /** Saves with its audit event; false when the version read is stale. */
   savePolicy(
-    years: number | null,
+    years: RetentionYears,
     expectedVersion: number,
     actorId: string,
     at: string,
@@ -63,4 +101,25 @@ export interface RetentionStore {
     beforeWeekIso: string,
   ): Promise<DeletedTime>;
   recordSweep(record: SweepRecord, at: string): Promise<void>;
+  /**
+   * Deletes, in one batch, shifts and absences dated before `beforeDate`, schedule revisions
+   * published before `beforeIso` except the newest `keptRevisions`, and their audit events.
+   * At most `limit` of each.
+   */
+  deleteOldPlans(
+    beforeDate: LocalDate,
+    beforeIso: string,
+    keptRevisions: number,
+    limit: number,
+  ): Promise<DeletedPlans>;
+  /** Accepted work orders whose last change was before `beforeIso`, oldest first. */
+  oldAcceptedWorkOrders(beforeIso: string, limit: number): Promise<OldWorkOrder[]>;
+  /** Deletes the work orders, still accepted and old, with photos, history and audit events. */
+  deleteWorkOrders(ids: readonly string[], beforeIso: string): Promise<DeletedWorkOrders>;
+  /**
+   * Deletes audit events before `beforeIso` that record an occurrence, or describe a record
+   * that no longer exists, reading at most `window` old events after the stored cursor.
+   */
+  sweepAudit(beforeIso: string, window: number, occurrenceLimit: number): Promise<AuditSweep>;
+  recordRecordsSweep(record: RecordsSweepRecord, at: string): Promise<void>;
 }

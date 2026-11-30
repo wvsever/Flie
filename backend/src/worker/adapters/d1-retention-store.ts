@@ -1,12 +1,54 @@
 import type { LocalDate } from '../../domain/dates';
+import {
+  AUDIT_OCCURRENCE_ACTIONS,
+  AUDIT_RECORD_TYPES,
+  type AuditRecordType,
+} from '../../domain/retention';
 import type { EventType } from '../../domain/time';
 import type {
+  AuditSweep,
+  DeletedPlans,
   DeletedTime,
+  DeletedWorkOrders,
   OldTime,
+  OldWorkOrder,
+  RecordsSweepRecord,
   RetentionPolicy,
   RetentionStore,
+  RetentionYears,
   SweepRecord,
 } from '../../application/retention-ports';
+
+/** Where the record an audit event describes lives; looked up by primary key. */
+const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
+  user: 'SELECT 1 FROM users r WHERE r.id = a.resource_id',
+  invitation: 'SELECT 1 FROM invitations r WHERE r.id = a.resource_id',
+  employer: 'SELECT 1 FROM employers r WHERE r.id = a.resource_id',
+  worker: 'SELECT 1 FROM workers r WHERE r.id = a.resource_id',
+  engagement: 'SELECT 1 FROM engagements r WHERE r.id = a.resource_id',
+  project: 'SELECT 1 FROM projects r WHERE r.id = a.resource_id',
+  worksite: 'SELECT 1 FROM worksites r WHERE r.id = a.resource_id',
+  assignment: 'SELECT 1 FROM assignments r WHERE r.id = a.resource_id',
+  shift: 'SELECT 1 FROM shifts r WHERE r.id = a.resource_id',
+  absence: 'SELECT 1 FROM absences r WHERE r.id = a.resource_id',
+  schedule: 'SELECT 1 FROM schedule_revisions r WHERE r.number = CAST(a.resource_id AS INTEGER)',
+  'work-order': 'SELECT 1 FROM work_orders r WHERE r.id = a.resource_id',
+  'time-event': 'SELECT 1 FROM time_events r WHERE r.id = a.resource_id',
+};
+const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
+/** 1 when the event may go: an occurrence, or about a record that no longer exists. */
+const AUDIT_GONE = `CASE
+  WHEN a.action IN (${OCCURRENCES}) THEN 1
+  ${AUDIT_RECORD_TYPES.map((type) => `WHEN a.resource_type = '${type}' THEN NOT EXISTS (${AUDIT_RECORD_TABLES[type]})`).join('\n  ')}
+  ELSE 0 END`;
+
+interface PolicyRow {
+  time_record_years: number | null;
+  plan_years: number | null;
+  work_order_years: number | null;
+  audit_years: number | null;
+  version: number;
+}
 
 const changes = (result: D1Result | undefined): number => result?.meta.changes ?? 0;
 
@@ -19,43 +61,60 @@ export class D1RetentionStore implements RetentionStore {
   async getPolicy(): Promise<RetentionPolicy> {
     const row = (
       await this.db
-        .prepare('SELECT time_record_years, version FROM retention_policy WHERE id = 1')
-        .all<{ time_record_years: number | null; version: number }>()
+        .prepare(
+          'SELECT time_record_years, plan_years, work_order_years, audit_years, version FROM retention_policy WHERE id = 1',
+        )
+        .all<PolicyRow>()
     ).results[0];
     return row === undefined
-      ? { timeRecordYears: null, version: 0 }
-      : { timeRecordYears: row.time_record_years, version: row.version };
+      ? {
+          timeRecordYears: null,
+          planYears: null,
+          workOrderYears: null,
+          auditYears: null,
+          version: 0,
+        }
+      : {
+          timeRecordYears: row.time_record_years,
+          planYears: row.plan_years,
+          workOrderYears: row.work_order_years,
+          auditYears: row.audit_years,
+          version: row.version,
+        };
   }
 
   async savePolicy(
-    years: number | null,
+    years: RetentionYears,
     expectedVersion: number,
     actorId: string,
     at: string,
   ): Promise<boolean> {
+    const values = [years.timeRecordYears, years.planYears, years.workOrderYears, years.auditYears];
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
-              `INSERT INTO retention_policy (id, time_record_years, version, updated_by, updated_at)
-               VALUES (1, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+              `INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, version, updated_by, updated_at)
+               VALUES (1, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
             )
-            .bind(years, actorId, at)
+            .bind(...values, actorId, at)
         : this.db
             .prepare(
-              `UPDATE retention_policy SET time_record_years = ?, version = version + 1, updated_by = ?, updated_at = ?
+              `UPDATE retention_policy SET time_record_years = ?, plan_years = ?, work_order_years = ?, audit_years = ?,
+                 version = version + 1, updated_by = ?, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
-            .bind(years, actorId, at, expectedVersion);
+            .bind(...values, actorId, at, expectedVersion);
     const [result] = await this.db.batch([
       write,
       this.db
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
-           SELECT ?, ?, 'retention-policy.update', 'retention-policy', '1', ?, json_object('timeRecordYears', ?)
+           SELECT ?, ?, 'retention-policy.update', 'retention-policy', '1', ?,
+             json_object('timeRecordYears', ?, 'planYears', ?, 'workOrderYears', ?, 'auditYears', ?)
            WHERE changes() = 1`,
         )
-        .bind(this.newId(), actorId, at, years),
+        .bind(this.newId(), actorId, at, ...values),
     ]);
     return changes(result) === 1;
   }
@@ -212,6 +271,153 @@ export class D1RetentionStore implements RetentionStore {
       .prepare(
         `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
          VALUES (?, NULL, 'retention.sweep', 'retention-policy', '1', ?, ?)`,
+      )
+      .bind(this.newId(), at, JSON.stringify(record))
+      .run();
+  }
+
+  async deleteOldPlans(
+    beforeDate: LocalDate,
+    beforeIso: string,
+    keptRevisions: number,
+    limit: number,
+  ): Promise<DeletedPlans> {
+    // The same ordered, limited selections in every statement, so the audit events deleted are
+    // exactly those of the records deleted after them in the same batch.
+    // Parameters are passed by name, as D1 wants exactly the parameters each statement uses.
+    const shifts = (date: string, max: string): string =>
+      `SELECT id FROM shifts WHERE shift_date < ${date} ORDER BY shift_date, id LIMIT ${max}`;
+    const absences = (date: string, max: string): string =>
+      `SELECT id FROM absences WHERE absence_date < ${date} ORDER BY absence_date, id LIMIT ${max}`;
+    const revisions = (iso: string, max: string, kept: string): string =>
+      `SELECT number FROM schedule_revisions
+       WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
+       ORDER BY number LIMIT ${max}`;
+    const results = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE
+             (resource_type = 'shift' AND resource_id IN (${shifts('?1', '?3')}))
+             OR (resource_type = 'absence' AND resource_id IN (${absences('?1', '?3')}))
+             OR (resource_type = 'schedule'
+                 AND resource_id IN (SELECT CAST(number AS TEXT) FROM (${revisions('?2', '?3', '?4')})))`,
+        )
+        .bind(beforeDate, beforeIso, limit, keptRevisions),
+      this.db
+        .prepare(`DELETE FROM shifts WHERE id IN (${shifts('?1', '?2')})`)
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM absences WHERE id IN (${absences('?1', '?2')})`)
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM schedule_revisions WHERE number IN (${revisions('?1', '?2', '?3')})`)
+        .bind(beforeIso, limit, keptRevisions),
+    ]);
+    const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions] = results.map(changes);
+    return {
+      shifts: deletedShifts ?? 0,
+      absences: deletedAbsences ?? 0,
+      revisions: deletedRevisions ?? 0,
+      auditEvents: auditEvents ?? 0,
+    };
+  }
+
+  async oldAcceptedWorkOrders(beforeIso: string, limit: number): Promise<OldWorkOrder[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT w.id,
+           (SELECT json_group_array(p.object_key) FROM work_order_photos p WHERE p.work_order_id = w.id) AS keys
+         FROM work_orders w WHERE w.state = 'accepted' AND w.updated_at < ? ORDER BY w.updated_at LIMIT ?`,
+      )
+      .bind(beforeIso, limit)
+      .all<{ id: string; keys: string }>();
+    return rows.results.map((row) => ({
+      id: row.id,
+      objectKeys: JSON.parse(row.keys) as string[],
+    }));
+  }
+
+  async deleteWorkOrders(ids: readonly string[], beforeIso: string): Promise<DeletedWorkOrders> {
+    // Checked again here: an order changed since it was read is left for another night.
+    const orders = `SELECT id FROM work_orders
+      WHERE id IN (SELECT value FROM json_each(?1)) AND state = 'accepted' AND updated_at < ?2`;
+    const bind = (statement: string): D1PreparedStatement =>
+      this.db.prepare(statement).bind(JSON.stringify(ids), beforeIso);
+    const results = await this.db.batch([
+      bind(
+        `DELETE FROM audit_events WHERE resource_type = 'work-order' AND resource_id IN (${orders})`,
+      ),
+      bind(`DELETE FROM work_order_photos WHERE work_order_id IN (${orders})`),
+      bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
+      bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
+    ]);
+    const [auditEvents, photos, history, workOrders] = results.map(changes);
+    return {
+      workOrders: workOrders ?? 0,
+      changes: history ?? 0,
+      photos: photos ?? 0,
+      auditEvents: auditEvents ?? 0,
+    };
+  }
+
+  async sweepAudit(
+    beforeIso: string,
+    window: number,
+    occurrenceLimit: number,
+  ): Promise<AuditSweep> {
+    const [occurrences, cursor] = await this.db.batch([
+      // Sign-ins and sweep records are most of the volume; the index finds them by action.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE id IN (
+             SELECT id FROM audit_events WHERE action IN (${OCCURRENCES}) AND occurred_at < ?1 LIMIT ?2)`,
+        )
+        .bind(beforeIso, occurrenceLimit),
+      this.db.prepare(
+        'SELECT audit_cursor_at AS at, audit_cursor_id AS id FROM retention_policy WHERE id = 1',
+      ),
+    ]);
+    const from = (cursor?.results[0] ?? {}) as { at?: string | null; id?: string | null };
+    const rows = await this.db
+      .prepare(
+        `SELECT a.id, a.occurred_at, ${AUDIT_GONE} AS gone FROM audit_events a
+         WHERE a.occurred_at >= ?2 AND a.occurred_at < ?1 AND (a.occurred_at > ?2 OR a.id > ?3)
+         ORDER BY a.occurred_at, a.id LIMIT ?4`,
+      )
+      .bind(beforeIso, from.at ?? '', from.id ?? '', window)
+      .all<{ id: string; occurred_at: string; gone: number }>();
+    const gone = rows.results.filter((row) => row.gone === 1).map((row) => row.id);
+    const last = rows.results.at(-1);
+    // A short window reached the end: the next run starts a new pass from the oldest event.
+    const passComplete = rows.results.length < window;
+    const [deleted] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE id IN (SELECT value FROM json_each(?1)) AND occurred_at < ?2`,
+        )
+        .bind(JSON.stringify(gone), beforeIso),
+      this.db
+        .prepare(
+          'UPDATE retention_policy SET audit_cursor_at = ?, audit_cursor_id = ? WHERE id = 1',
+        )
+        .bind(
+          passComplete ? null : (last?.occurred_at ?? null),
+          passComplete ? null : (last?.id ?? null),
+        ),
+    ]);
+    return {
+      deleted: changes(occurrences) + changes(deleted),
+      scanned: rows.results.length,
+      passComplete,
+    };
+  }
+
+  async recordRecordsSweep(record: RecordsSweepRecord, at: string): Promise<void> {
+    // Counts only: no record identifiers or personal data.
+    await this.db
+      .prepare(
+        `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+         VALUES (?, NULL, 'retention.records-sweep', 'retention-policy', '1', ?, ?)`,
       )
       .bind(this.newId(), at, JSON.stringify(record))
       .run();

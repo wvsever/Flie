@@ -445,6 +445,25 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Full check:** `npm run check` passed with 439 backend tests, 103 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests.
 - **Not proven:** screen-reader output for the announced count, and typing on physical phones.
 
+**CI for site search** — Run 46 at `1f8781f` (https://github.com/wvsever/Flie/actions/runs/46374962077): **success**.
+
+**Results: retention of plans, work orders and audit events (REL1), 30 November 2026** — Three more retention periods, each unset by default ([ADR 0012](adr/0012-record-retention.md#amendment-plans-accepted-work-orders-and-audit-events-30-november-2026)). Local D1 and R2 in workerd, synthetic data only.
+
+- **API tests** (`retention-records-api.test.ts`, 8 tests):
+  - **Unset default:** shifts, absences, revisions, an accepted work order and audit events 20 years old stayed, and no `retention.records-sweep` event was written.
+  - **Setting periods:** setting one period kept the others, and each change was audited with all four values.
+  - **Refusals:** 0, 31, 1.5, "2" and `true` got 422 naming the field. Supervisors and workers got 403, anonymous callers 401, and nothing was saved.
+  - **Plans:** a shift and an absence on the day before the cutoff were deleted with their audit events. Those on the cutoff day and a future shift stayed. Of four old schedule revisions, the newest two stayed.
+  - **Work orders:** an accepted order last changed the day before the cutoff was deleted with its photo row, R2 object, history and audit event. Kept were an accepted order changed on the cutoff day, plus a completed and an assigned order 400 days older, each with its photo object.
+  - **Audit events:** an old sign-in and old events about a deleted shift and a deleted work order were deleted. Kept were a recent sign-in and old events about the existing worker and site, the company, an erasure and a timesheet.
+  - **Audit window:** with 600 old events about a kept worker and one about a deleted shift, the first run looked at 200 and stopped there. The later runs reached the orphan, deleted it and started a new pass. All 600 kept events stayed.
+  - **Repeated sweep:** a second run deleted nothing more.
+- **Domain tests:** cutoffs for unset periods, the same calendar day whole years back, 29 February, and the audit type lists.
+- **Settings page:** 2 Angular tests and the browser test show four labelled choices, all unset. Saving sends all four with the version, and they survive a reload; Axe found no violations. The test sets them back to unset for the shared database.
+- **Found by the capacity run and fixed:** see the capacity results in [EV-e4020727-48dc-4cb4-938e-42cc3b842c82](#ev-e4020727-48dc-4cb4-938e-42cc3b842c82). The first version's nightly run read 10,849 rows and made 77 D1 calls. The other sweeps now skip a night that deleted time records, run with smaller limits, and walk old audit events through an index range. The photo sweep, built earlier, made one D1 call per expired photo and now makes one per batch.
+- **Full check:** `npm run check` passed with 450 backend tests, 105 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests. The initial bundle is 298.21 kB.
+- **Not proven:** the sweeps against a remote D1 database, R2 deletes in a real bucket, and the nightly trigger in staging.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
@@ -549,6 +568,26 @@ All scenarios together, counted as one day, are 756 requests (0.76 % of the free
 - **Slowest requests.** Measured by rows and calls, the slowest are the weekly review and the dashboard above. Local wall-clock time in workerd says nothing about the edge, so latency and CPU stay unmeasured until staging.
 
 **CI for the capacity gate** — Run 37 at `5a6e2e1` (https://github.com/wvsever/Flie/actions/runs/46346110286): **success**.
+
+**Results: nightly sweeps with every period set, local, 30 November 2026** — The capacity workload now also seeds, from about two years back:
+
+- 6,000 shifts, one per worker on each of 60 days, each with its audit event;
+- 300 accepted work orders, 50 of them with a photo object;
+- 5,000 sign-ins;
+- 2,000 events about the crew's worker records, which are still kept.
+
+All four periods are set to one year, and the nightly run repeats until every sweep is done.
+
+| Nightly run | Runs | Rows read (total / max per run) | Rows written | D1 calls (max per run) |
+|---|---:|---:|---:|---:|
+| First version | 35 | 212,130 / 10,849 | 24,435 | 77 |
+| After the fixes | 92 | 248,513 / 4,684 | 24,912 | 19 |
+
+- **Drain time:** after the fixes, the time-record backlog took 26 nights, as before. The rest took 65 more, the shifts being the slowest at 100 a night. Afterwards no old shift, old accepted work order or old sign-in was left, and the 2,000 events about kept worker records were all there.
+- **What the first version did wrong:**
+  - The extra sweeps ran on the same nights as the time sweep.
+  - Their larger limits each read about five rows per row deleted.
+  - The photo sweep, already in place, made one D1 call per expired photo: 50 old photos cost 50 calls.
 
 **Not yet evidenced** — Edge CPU time and its distribution per route, latency and cold starts, remote D1 row counting and the per-invocation query limit on a real account, the burst and backlog against staging, and photo storage and R2 operations in staging. The staged procedure is in [cost workload](deployment.md#cost-workload).
 

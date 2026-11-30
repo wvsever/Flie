@@ -99,6 +99,8 @@ async function setYears(admin: string, years: number | null): Promise<void> {
   expect(saved.status).toBe(200);
 }
 
+const UNSET = { timeRecordYears: null, planYears: null, workOrderYears: null, auditYears: null };
+
 let admin = '';
 const today = (): string => localDateIn(new Date(), 'Europe/Brussels');
 
@@ -113,13 +115,13 @@ describe('retention policy', () => {
     const before = await json<{ timeRecordYears: number | null; version: number }>(
       await call('/api/v1/retention-policy', { cookie: admin }),
     );
-    expect(before).toEqual({ timeRecordYears: null, version: 0 });
+    expect(before).toEqual({ ...UNSET, version: 0 });
     const saved = await call('/api/v1/retention-policy', {
       method: 'PUT',
       cookie: admin,
       body: { timeRecordYears: 5, version: 0 },
     });
-    expect(await json(saved)).toEqual({ timeRecordYears: 5, version: 1 });
+    expect(await json(saved)).toEqual({ ...UNSET, timeRecordYears: 5, version: 1 });
     const stale = await call('/api/v1/retention-policy', {
       method: 'PUT',
       cookie: admin,
@@ -128,14 +130,14 @@ describe('retention policy', () => {
     expect(stale.status).toBe(409);
     await setYears(admin, null);
     expect(await json(await call('/api/v1/retention-policy', { cookie: admin }))).toEqual({
-      timeRecordYears: null,
+      ...UNSET,
       version: 2,
     });
     expect(await count('audit_events', "action = 'retention-policy.update'")).toBe(2);
   });
 
   it('refuses periods outside 1 to 30 whole years, and anyone but administrators', async () => {
-    for (const timeRecordYears of [0, 31, 2.5, '5', undefined])
+    for (const timeRecordYears of [0, 31, 2.5, '5', false])
       expect(
         (
           await call('/api/v1/retention-policy', {

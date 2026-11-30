@@ -33,8 +33,8 @@ export interface PhotoStore {
   usage(): Promise<{ bytes: number; count: number }>;
   /** Stored photos created before the instant whose work order is accepted, oldest first. */
   expired(before: string, limit: number): Promise<Photo[]>;
-  /** Deletes a stored photo's record with an audit event (the object is deleted first by the caller). */
-  deleteExpired(id: string, at: string): Promise<void>;
+  /** Deletes stored photos' records, each with an audit event, in one call (the objects are deleted first by the caller). */
+  deleteExpired(ids: readonly string[], at: string): Promise<void>;
   /** The saved policy, or null for the defaults. */
   getPolicy(): Promise<PhotoPolicy | null>;
   /** Saves when the stored version is still `expectedVersion` (0 for none yet). */

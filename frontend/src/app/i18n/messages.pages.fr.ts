@@ -287,15 +287,24 @@ export const pagesFr: PageMessages = {
   'settings.photoHint':
     'Les envois sont refusés avant d’atteindre le budget. Les photos des bons acceptés plus anciennes que la période sont supprimées chaque nuit ; celles du travail en cours jamais.',
   'settings.photoSaved': 'Paramètres photo enregistrés.',
-  'settings.records': 'Relevés de temps',
+  'settings.records': 'Durées de conservation',
   'settings.recordYears': 'Conserver les relevés de temps',
   'settings.recordNotSet': 'Non défini : tout conserver',
   'settings.recordYearsOption': '{years} an(s)',
   'settings.recordUnsetHint':
-    'Rien n’est supprimé tant que vous n’avez pas choisi. Choisissez la durée selon votre obligation légale de conserver le temps de travail.',
+    "Rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
   'settings.recordHint':
-    'Chaque nuit, les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n’est jamais supprimée.',
-  'settings.recordSaved': 'Paramètre des relevés de temps enregistré.',
+    "Les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n'est jamais supprimée. Choisissez cette durée selon votre obligation légale de conserver le temps de travail.",
+  'settings.planYears': 'Conserver les plannings passés',
+  'settings.planHint':
+    'Services et absences plus anciens, et plannings publiés plus anciens. Les deux plannings les plus récents sont toujours conservés.',
+  'settings.workOrderYears': 'Conserver les bons de travail acceptés',
+  'settings.workOrderHint':
+    "Bons de travail acceptés modifiés pour la dernière fois depuis plus longtemps, avec leurs photos et leur historique. Le travail en cours n'est jamais supprimé.",
+  'settings.auditYears': "Conserver l'historique d'audit",
+  'settings.auditHint':
+    "Connexions plus anciennes et historique de données qui n'existent plus. L'historique des données encore conservées reste.",
+  'settings.recordSaved': 'Durées de conservation enregistrées.',
   'error.last-admin': "L'entreprise a besoin d'au moins un administrateur actif.",
   'error.self-deactivation': 'Vous ne pouvez pas désactiver votre propre compte.',
   'error.self-demotion':

@@ -2,8 +2,9 @@
  * REL1 capacity gate, local: a 100-worker crew with 13 weeks of history.
  * Measures a shift-start burst, an outage backlog with replays, the
  * dashboard and weekly review for the whole crew, and a year of weekly
- * exports, and the nightly retention sweep with a one-year period, against
- * the 5,000-row guard and the free daily allowances.
+ * exports, and the nightly retention sweeps with every period set to one year
+ * (time records, plans, accepted work orders and audit events), against the
+ * 5,000-row guard and the free daily allowances.
  * Edge CPU and latency are not measured here.
  */
 import { env } from 'cloudflare:workers';
@@ -63,6 +64,82 @@ async function metered(
   if (response.status >= 400) tally.refused += 1;
   scenarios.set(scenario, tally);
   return response;
+}
+
+/** Two years of old plans, work orders and audit events, for the other retention sweeps. */
+const OLD_DAYS = 60;
+const OLD_WORK_ORDERS = 300;
+const OLD_SIGN_INS = 5_000;
+const OLD_KEPT_EVENTS = 2_000;
+
+/**
+ * Plans, accepted work orders and audit events from about two years ago: a shift per worker on
+ * each of 60 days with its audit event, 300 accepted orders (50 with a photo object), old sign-ins,
+ * and old events about the crew's worker records, which are kept because the records are.
+ */
+async function seedOldRecords(crew: readonly { userId: string; workerId: string }[]): Promise<{
+  shifts: number;
+}> {
+  const rows: D1PreparedStatement[] = [];
+  const audit = (action: string, type: string, id: string, at: string): D1PreparedStatement =>
+    env.DB.prepare(
+      "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES (?, ?, ?, ?, ?, ?, '{}')",
+    ).bind(crypto.randomUUID(), DEMO.admin, action, type, id, at);
+  for (let day = 0; day < OLD_DAYS; day += 1) {
+    const date = addDays(MONDAY, -730 - day);
+    for (const member of crew) {
+      const id = crypto.randomUUID();
+      rows.push(
+        env.DB.prepare(
+          "INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, created_by, created_at) VALUES (?, ?, ?, ?, '07:00', '15:30', ?, ?)",
+        ).bind(id, member.workerId, SITE, date, DEMO.admin, brussels(date, '06:00:00')),
+        audit('shift.add', 'shift', id, brussels(date, '06:00:00')),
+      );
+    }
+  }
+  for (let index = 0; index < OLD_WORK_ORDERS; index += 1) {
+    const id = crypto.randomUUID();
+    const at = brussels(addDays(MONDAY, -730 - (index % OLD_DAYS)), '16:00:00');
+    const member = crew[index % crew.length];
+    rows.push(
+      env.DB.prepare(
+        "INSERT INTO work_orders (id, worksite_id, title, planned_on, assignee_worker_id, state, created_by, created_at, updated_at) VALUES (?, ?, 'Old order (synthetic)', ?, ?, 'accepted', ?, ?, ?)",
+      ).bind(id, SITE, at.slice(0, 10), member?.workerId ?? null, DEMO.admin, at, at),
+      env.DB.prepare(
+        "INSERT INTO work_order_changes (id, work_order_id, action, actor_user_id, version_after, note, occurred_at) VALUES (?, ?, 'accept', ?, 5, NULL, ?)",
+      ).bind(crypto.randomUUID(), id, DEMO.supervisor, at),
+      audit('work-order.accept', 'work-order', id, at),
+    );
+    if (index < 50) {
+      const key = `photos/${crypto.randomUUID()}`;
+      await env.FILES.put(key, new Uint8Array([0xff, 0xd8, 0xff]));
+      rows.push(
+        env.DB.prepare(
+          "INSERT INTO work_order_photos (id, work_order_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, ?, ?, ?, 'image/jpeg', 3, ?, 'stored', ?, ?)",
+        ).bind(
+          crypto.randomUUID(),
+          id,
+          member?.userId ?? DEMO.employee,
+          key,
+          'd'.repeat(64),
+          at,
+          at,
+        ),
+      );
+    }
+  }
+  for (let index = 0; index < OLD_SIGN_INS + OLD_KEPT_EVENTS; index += 1) {
+    const member = crew[index % crew.length];
+    const at = new Date(Date.parse(brussels(addDays(MONDAY, -800), '08:00:00')) + index * 60_000);
+    rows.push(
+      index < OLD_SIGN_INS
+        ? audit('session.created', 'user', member?.userId ?? DEMO.employee, at.toISOString())
+        : audit('worker.updated', 'worker', member?.workerId ?? '', at.toISOString()),
+    );
+  }
+  for (let start = 0; start < rows.length; start += 500)
+    await env.DB.batch(rows.slice(start, start + 500));
+  return { shifts: OLD_DAYS * crew.length };
 }
 
 const brussels = (day: string, time: string): string =>
@@ -245,9 +322,10 @@ describe('REL1 capacity', () => {
       expect(response.status).toBe(200);
     }
 
-    // 5. The nightly run with a one-year period, repeated until the backlog is gone.
+    // 5. The nightly run with every period set to one year, repeated until each backlog is gone.
+    const old = await seedOldRecords(crew);
     await env.DB.prepare(
-      'INSERT INTO retention_policy (id, time_record_years, version, updated_by, updated_at) VALUES (1, 1, 1, ?, ?)',
+      'INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, version, updated_by, updated_at) VALUES (1, 1, 1, 1, 1, 1, ?, ?)',
     )
       .bind(DEMO.admin, new Date().toISOString())
       .run();
@@ -255,13 +333,15 @@ describe('REL1 capacity', () => {
       n: number;
     }>();
     let nights = 0;
+    let timeNights = 0;
+    let recordNights = 0;
     for (;;) {
       const meter = newMeter();
       await worker.scheduled(
         { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
         workerEnv({ DB: meteredD1(env.DB, meter) }),
       );
-      const tally = scenarios.get('nightly run, retention set') ?? {
+      const tally = scenarios.get('nightly run, all periods set') ?? {
         requests: 0,
         rowsRead: 0,
         rowsWritten: 0,
@@ -274,14 +354,47 @@ describe('REL1 capacity', () => {
       tally.rowsWritten += meter.rowsWritten;
       tally.maxRead = Math.max(tally.maxRead, meter.rowsRead);
       tally.maxCalls = Math.max(tally.maxCalls, meter.calls);
-      scenarios.set('nightly run, retention set', tally);
+      scenarios.set('nightly run, all periods set', tally);
       nights += 1;
       const last = await env.DB.prepare(
         "SELECT metadata FROM audit_events WHERE action = 'retention.sweep' ORDER BY rowid DESC LIMIT 1",
       ).first<{ metadata: string }>();
-      if ((JSON.parse(last?.metadata ?? '{}') as { workers?: number }).workers === 0) break;
-      expect(nights).toBeLessThan(60);
+      const records = await env.DB.prepare(
+        "SELECT metadata FROM audit_events WHERE action = 'retention.records-sweep' ORDER BY rowid DESC LIMIT 1",
+      ).first<{ metadata: string }>();
+      const swept = JSON.parse(records?.metadata ?? '{}') as {
+        plans?: { shifts: number };
+        workOrders?: { workOrders: number };
+        audit?: { deleted: number; passComplete: boolean };
+      };
+      const recordsLeft =
+        (swept.plans?.shifts ?? 0) > 0 ||
+        (swept.workOrders?.workOrders ?? 0) > 0 ||
+        (swept.audit?.deleted ?? 0) > 0 ||
+        swept.audit?.passComplete !== true;
+      if (recordsLeft) recordNights = nights;
+      const timeDone = (JSON.parse(last?.metadata ?? '{}') as { workers?: number }).workers === 0;
+      if (timeDone && timeNights === 0) timeNights = nights;
+      if (timeDone && !recordsLeft) break;
+      expect(nights).toBeLessThan(120);
     }
+    expect(await env.DB.prepare('SELECT count(*) AS n FROM shifts').first('n')).toBe(0);
+    expect(
+      await env.DB.prepare(
+        "SELECT count(*) AS n FROM work_orders WHERE title = 'Old order (synthetic)'",
+      ).first('n'),
+    ).toBe(0);
+    expect(
+      await env.DB.prepare(
+        "SELECT count(*) AS n FROM audit_events WHERE action = 'session.created' AND occurred_at < '2025-01-01'",
+      ).first('n'),
+    ).toBe(0);
+    // Events about the crew's worker records stay, because the records are kept.
+    expect(
+      await env.DB.prepare(
+        "SELECT count(*) AS n FROM audit_events WHERE action = 'worker.updated'",
+      ).first('n'),
+    ).toBe(OLD_KEPT_EVENTS);
     const eventsAfter = await env.DB.prepare('SELECT count(*) AS n FROM time_events').first<{
       n: number;
     }>();
@@ -316,7 +429,8 @@ describe('REL1 capacity', () => {
       '',
       `All scenarios together, as if on one day: ${fmt(total.requests)} requests (${pct(total.requests, FREE.requestsPerDay)} of the free daily requests), ` +
         `${fmt(total.rowsRead)} rows read (${pct(total.rowsRead, FREE.rowsReadPerDay)}), ${fmt(total.rowsWritten)} rows written (${pct(total.rowsWritten, FREE.rowsWrittenPerDay)}).`,
-      `The retention sweep took ${String(nights)} nightly runs to delete ${fmt(CREW * EXPIRED_WEEKS.length)} expired worker-weeks.`,
+      `The time-record sweep took ${String(timeNights)} nightly runs to delete ${fmt(CREW * EXPIRED_WEEKS.length)} expired worker-weeks.`,
+      `The other sweeps took ${String(recordNights)} nightly runs to delete ${fmt(old.shifts)} shifts with their audit events, ${fmt(OLD_WORK_ORDERS)} accepted work orders and ${fmt(OLD_SIGN_INS)} old sign-ins, keeping ${fmt(OLD_KEPT_EVENTS)} old events about kept worker records.`,
     );
     console.log(`\n${report.join('\n')}\n`);
 

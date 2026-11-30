@@ -1,0 +1,364 @@
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn, startOfLocalDay } from '../../src/domain/dates';
+import { AUDIT_WINDOW } from '../../src/application/retention';
+import { yearsBefore } from '../../src/domain/retention';
+import { addDays } from '../../src/domain/timesheets';
+import worker from '../../src/worker/index';
+import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
+
+const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const ZONE = 'Europe/Brussels';
+const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+
+const today = (): string => localDateIn(new Date(), ZONE);
+/** The first day still kept with a one-year period. */
+const cutoff = (): string => yearsBefore(today(), 1);
+/** An instant on the given company day. */
+const on = (date: string, hours = 10): string =>
+  new Date(Date.parse(startOfLocalDay(date, ZONE)) + hours * 3_600_000).toISOString();
+
+async function runMaintenance(): Promise<void> {
+  await worker.scheduled(
+    { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+    workerEnv(),
+  );
+}
+
+async function count(table: string, where = '1 = 1', ...values: unknown[]): Promise<number> {
+  const row = await env.DB.prepare(`SELECT count(*) AS n FROM ${table} WHERE ${where}`)
+    .bind(...values)
+    .first<{ n: number }>();
+  return row?.n ?? 0;
+}
+
+async function audit(action: string, type: string, id: string, at: string): Promise<string> {
+  const auditId = crypto.randomUUID();
+  await env.DB.prepare(
+    "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES (?, ?, ?, ?, ?, ?, '{}')",
+  )
+    .bind(auditId, DEMO.admin, action, type, id, at)
+    .run();
+  return auditId;
+}
+
+async function shift(date: string): Promise<string> {
+  const id = crypto.randomUUID();
+  await env.DB.prepare(
+    "INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, created_by, created_at) VALUES (?, ?, ?, ?, '07:00', '15:00', ?, ?)",
+  )
+    .bind(id, ROBIN, HARBOUR, date, DEMO.admin, on(date, -24))
+    .run();
+  await audit('shift.add', 'shift', id, on(date, -24));
+  return id;
+}
+
+async function absence(date: string): Promise<string> {
+  const id = crypto.randomUUID();
+  await env.DB.prepare(
+    "INSERT INTO absences (id, worker_id, absence_date, starts_at, ends_at, reason, created_by, created_at) VALUES (?, ?, ?, '08:00', '12:00', 'Unavailable', ?, ?)",
+  )
+    .bind(id, ROBIN, date, DEMO.admin, on(date, -24))
+    .run();
+  return id;
+}
+
+async function revision(number: number, publishedOn: string): Promise<void> {
+  await env.DB.prepare(
+    "INSERT INTO schedule_revisions (number, mutation_id, published_by, published_at, from_date, shifts) VALUES (?, ?, ?, ?, ?, '[]')",
+  )
+    .bind(number, crypto.randomUUID(), DEMO.admin, on(publishedOn), publishedOn)
+    .run();
+  await audit('schedule.publish', 'schedule', String(number), on(publishedOn));
+}
+
+/** A work order in the given state, last changed on `changedOn`, with one photo and its object. */
+async function workOrder(state: string, changedOn: string): Promise<{ id: string; key: string }> {
+  const id = crypto.randomUUID();
+  const at = on(changedOn);
+  const key = `photos/${crypto.randomUUID()}`;
+  await env.FILES.put(key, JPEG);
+  await env.DB.batch([
+    env.DB.prepare(
+      'INSERT INTO work_orders (id, worksite_id, title, planned_on, assignee_worker_id, state, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    ).bind(id, HARBOUR, 'Gutter (demo)', changedOn, ROBIN, state, DEMO.admin, at, at),
+    env.DB.prepare(
+      "INSERT INTO work_order_changes (id, work_order_id, action, actor_user_id, version_after, note, occurred_at) VALUES (?, ?, 'create', ?, 1, NULL, ?)",
+    ).bind(crypto.randomUUID(), id, DEMO.admin, at),
+    env.DB.prepare(
+      "INSERT INTO work_order_photos (id, work_order_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, ?, ?, ?, 'image/jpeg', ?, ?, 'stored', ?, ?)",
+    ).bind(crypto.randomUUID(), id, DEMO.employee, key, JPEG.byteLength, 'c'.repeat(64), at, at),
+  ]);
+  await audit('work-order.accept', 'work-order', id, at);
+  return { id, key };
+}
+
+async function policy(
+  cookie: string,
+): Promise<{ timeRecordYears: number | null; planYears: number | null; version: number }> {
+  return json(await call('/api/v1/retention-policy', { cookie }));
+}
+
+async function setPeriods(cookie: string, periods: Record<string, number | null>): Promise<void> {
+  const { version } = await policy(cookie);
+  const saved = await call('/api/v1/retention-policy', {
+    method: 'PUT',
+    cookie,
+    body: { ...periods, version },
+  });
+  expect(saved.status).toBe(200);
+}
+
+async function lastSweep(): Promise<Record<string, unknown> | null> {
+  const row = await env.DB.prepare(
+    "SELECT metadata FROM audit_events WHERE action = 'retention.records-sweep' ORDER BY rowid DESC LIMIT 1",
+  ).first<{ metadata: string }>();
+  return row === null ? null : (JSON.parse(row.metadata) as Record<string, unknown>);
+}
+
+let admin = '';
+
+beforeEach(async () => {
+  await resetDatabase();
+  admin = await signIn(DEMO.admin);
+});
+
+describe('retention periods for plans, work orders and audit events', () => {
+  it('are unset by default; setting one keeps the others, and each change is audited', async () => {
+    expect(await policy(admin)).toEqual({
+      timeRecordYears: null,
+      planYears: null,
+      workOrderYears: null,
+      auditYears: null,
+      version: 0,
+    });
+    await setPeriods(admin, { timeRecordYears: 7 });
+    await setPeriods(admin, { planYears: 2, workOrderYears: 5 });
+    await setPeriods(admin, { auditYears: 3 });
+    expect(await policy(admin)).toEqual({
+      timeRecordYears: 7,
+      planYears: 2,
+      workOrderYears: 5,
+      auditYears: 3,
+      version: 3,
+    });
+    await setPeriods(admin, { planYears: null });
+    expect((await policy(admin)).planYears).toBeNull();
+    const last = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'retention-policy.update' ORDER BY rowid DESC LIMIT 1",
+    ).first<{ metadata: string }>();
+    expect(JSON.parse(last?.metadata ?? '{}')).toEqual({
+      timeRecordYears: 7,
+      planYears: null,
+      workOrderYears: 5,
+      auditYears: 3,
+    });
+  });
+
+  it('refuses periods outside 1 to 30 whole years for each kind, and anyone but administrators', async () => {
+    for (const field of ['planYears', 'workOrderYears', 'auditYears'])
+      for (const value of [0, 31, 1.5, '2', true]) {
+        const response = await call('/api/v1/retention-policy', {
+          method: 'PUT',
+          cookie: admin,
+          body: { [field]: value, version: 0 },
+        });
+        expect(response.status).toBe(422);
+        expect((await json<{ field?: string }>(response)).field).toBe(field);
+      }
+    for (const userId of [DEMO.supervisor, DEMO.employee]) {
+      const cookie = await signIn(userId);
+      const response = await call('/api/v1/retention-policy', {
+        method: 'PUT',
+        cookie,
+        body: { planYears: 1, workOrderYears: 1, auditYears: 1, version: 0 },
+      });
+      expect(response.status).toBe(403);
+    }
+    expect(
+      (
+        await call('/api/v1/retention-policy', {
+          method: 'PUT',
+          body: { auditYears: 1, version: 0 },
+        })
+      ).status,
+    ).toBe(401);
+    expect(await count('retention_policy')).toBe(0);
+  });
+});
+
+describe('nightly sweep of plans, work orders and audit events', () => {
+  it('deletes nothing while the periods are unset, however old the records', async () => {
+    const ancient = addDays(today(), -365 * 20);
+    await shift(ancient);
+    await absence(ancient);
+    await revision(1, ancient);
+    await revision(2, ancient);
+    await revision(3, ancient);
+    const order = await workOrder('accepted', ancient);
+    const signIn = await audit('session.created', 'user', DEMO.employee, on(ancient));
+    const goneShift = await audit('shift.delete', 'shift', crypto.randomUUID(), on(ancient));
+    await setPeriods(admin, { timeRecordYears: 30 });
+    await runMaintenance();
+    expect(await count('shifts')).toBe(1);
+    expect(await count('absences')).toBe(1);
+    expect(await count('schedule_revisions')).toBe(3);
+    // The photo itself is past the photo period and goes by that rule; the order stays.
+    expect(await count('work_orders', 'id = ?', order.id)).toBe(1);
+    expect(await count('work_order_changes', 'work_order_id = ?', order.id)).toBe(1);
+    expect(await count('audit_events', 'id IN (?, ?)', signIn, goneShift)).toBe(2);
+    expect(await lastSweep()).toBeNull();
+  });
+
+  it('deletes plans dated before the boundary day with their audit events, keeping the boundary day and the newest revisions', async () => {
+    const boundary = cutoff();
+    const old = await shift(addDays(boundary, -1));
+    const kept = await shift(boundary);
+    const future = await shift(addDays(today(), 3));
+    await absence(addDays(boundary, -1));
+    const keptAbsence = await absence(boundary);
+    // Four revisions, all old: the newest two stay, because workers' plans are read from them.
+    for (const number of [1, 2, 3, 4]) await revision(number, addDays(boundary, -30 + number));
+    await setPeriods(admin, { planYears: 1 });
+    await runMaintenance();
+
+    const shifts = (
+      await env.DB.prepare('SELECT id FROM shifts').all<{ id: string }>()
+    ).results.map((row) => row.id);
+    expect(shifts.sort()).toEqual([kept, future].sort());
+    expect(await count('absences')).toBe(1);
+    expect(await count('absences', 'id = ?', keptAbsence)).toBe(1);
+    expect(
+      (
+        await env.DB.prepare('SELECT number FROM schedule_revisions ORDER BY number').all<{
+          number: number;
+        }>()
+      ).results.map((row) => row.number),
+    ).toEqual([3, 4]);
+    expect(await count('audit_events', "resource_type = 'shift' AND resource_id = ?", old)).toBe(0);
+    expect(await count('audit_events', "resource_type = 'shift' AND resource_id = ?", kept)).toBe(
+      1,
+    );
+    expect(await count('audit_events', "resource_type = 'schedule'")).toBe(2);
+    expect(await lastSweep()).toMatchObject({
+      plans: { shifts: 1, absences: 1, revisions: 2, auditEvents: 3 },
+      workOrders: null,
+      audit: null,
+      years: { planYears: 1, workOrderYears: null, auditYears: null },
+    });
+  });
+
+  it('deletes accepted work orders past the period with photos, objects, history and audit events, and never open ones', async () => {
+    const boundary = cutoff();
+    const old = await workOrder('accepted', addDays(boundary, -1));
+    const atBoundary = await workOrder('accepted', boundary);
+    const openOld = await workOrder('completed', addDays(boundary, -400));
+    const assignedOld = await workOrder('assigned', addDays(boundary, -400));
+    await setPeriods(admin, { workOrderYears: 1 });
+    await runMaintenance();
+
+    expect(await count('work_orders', 'id = ?', old.id)).toBe(0);
+    expect(await count('work_order_photos', 'work_order_id = ?', old.id)).toBe(0);
+    expect(await count('work_order_changes', 'work_order_id = ?', old.id)).toBe(0);
+    expect(await count('audit_events', 'resource_id = ?', old.id)).toBe(0);
+    expect(await env.FILES.head(old.key)).toBeNull();
+    for (const keptOrder of [atBoundary, openOld, assignedOld]) {
+      expect(await count('work_orders', 'id = ?', keptOrder.id)).toBe(1);
+      expect(await count('work_order_photos', 'work_order_id = ?', keptOrder.id)).toBe(1);
+      expect(await env.FILES.head(keptOrder.key)).not.toBeNull();
+    }
+    expect(await lastSweep()).toMatchObject({
+      workOrders: { workOrders: 1, changes: 1, photos: 1, auditEvents: 1, objects: 1 },
+    });
+  });
+
+  it('deletes old sign-ins, sweep records and events about deleted records, and keeps events about kept records', async () => {
+    const before = on(addDays(cutoff(), -1));
+    const recent = on(addDays(today(), -1));
+    const signInOld = await audit('session.created', 'user', DEMO.employee, before);
+    const signInRecent = await audit('session.created', 'user', DEMO.employee, recent);
+    const goneShift = await audit('shift.delete', 'shift', crypto.randomUUID(), before);
+    const goneOrder = await audit('work-order.accept', 'work-order', crypto.randomUUID(), before);
+    const keptWorker = await audit('worker.created', 'worker', ROBIN, before);
+    const keptSite = await audit('worksite.created', 'worksite', HARBOUR, before);
+    const company = await audit('company.updated', 'company', '1', before);
+    const erasure = await audit('privacy.erase', 'person', crypto.randomUUID(), before);
+    const timesheet = await audit('timesheet.approved', 'timesheet', `${ROBIN}/2020-01-06`, before);
+    await setPeriods(admin, { auditYears: 1 });
+    await runMaintenance();
+
+    const left = new Set(
+      (await env.DB.prepare('SELECT id FROM audit_events').all<{ id: string }>()).results.map(
+        (row) => row.id,
+      ),
+    );
+    for (const id of [signInOld, goneShift, goneOrder]) expect(left.has(id), id).toBe(false);
+    for (const id of [signInRecent, keptWorker, keptSite, company, erasure, timesheet])
+      expect(left.has(id), id).toBe(true);
+    expect(await lastSweep()).toMatchObject({ audit: { deleted: 3, passComplete: true } });
+  });
+
+  it('reads a bounded window of old audit events per night and starts a new pass at the end', async () => {
+    const before = addDays(cutoff(), -5);
+    // More old events about a kept worker than one window, then one about a deleted shift.
+    const kept = Array.from({ length: AUDIT_WINDOW + 100 }, () => crypto.randomUUID());
+    await env.DB.batch(
+      kept.map((id, index) =>
+        env.DB.prepare(
+          "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES (?, ?, 'worker.updated', 'worker', ?, ?, '{}')",
+        ).bind(
+          id,
+          DEMO.admin,
+          ROBIN,
+          new Date(Date.parse(on(before)) + index * 1000).toISOString(),
+        ),
+      ),
+    );
+    const orphan = await audit('shift.delete', 'shift', crypto.randomUUID(), on(before, 20));
+    await setPeriods(admin, { auditYears: 1 });
+
+    await runMaintenance();
+    expect(await lastSweep()).toMatchObject({
+      audit: { deleted: 0, scanned: AUDIT_WINDOW, passComplete: false },
+    });
+    expect(await count('audit_events', 'id = ?', orphan)).toBe(1);
+
+    await runMaintenance();
+    expect(await lastSweep()).toMatchObject({ audit: { deleted: 1, passComplete: true } });
+    expect(await count('audit_events', 'id = ?', orphan)).toBe(0);
+    expect(await count('audit_events', "action = 'worker.updated'")).toBe(kept.length);
+  });
+
+  it('is safe to repeat: a second run deletes nothing more and keeps the same records', async () => {
+    const boundary = cutoff();
+    await shift(addDays(boundary, -10));
+    await shift(boundary);
+    await workOrder('accepted', addDays(boundary, -10));
+    await audit('session.created', 'user', DEMO.employee, on(addDays(boundary, -10)));
+    await setPeriods(admin, { planYears: 1, workOrderYears: 1, auditYears: 1 });
+    await runMaintenance();
+    const afterFirst = {
+      shifts: await count('shifts'),
+      orders: await count('work_orders'),
+      audit: await count(
+        'audit_events',
+        "action <> 'retention.records-sweep' AND action <> 'session.created'",
+      ),
+    };
+    await runMaintenance();
+    expect(await count('shifts')).toBe(afterFirst.shifts);
+    expect(await count('work_orders')).toBe(afterFirst.orders);
+    expect(
+      await count(
+        'audit_events',
+        "action <> 'retention.records-sweep' AND action <> 'session.created'",
+      ),
+    ).toBe(afterFirst.audit);
+    expect(await lastSweep()).toMatchObject({
+      plans: { shifts: 0, absences: 0, revisions: 0, auditEvents: 0 },
+      workOrders: { workOrders: 0, objects: 0 },
+      audit: { deleted: 0 },
+    });
+  });
+});

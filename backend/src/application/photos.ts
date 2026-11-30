@@ -228,7 +228,7 @@ export async function updatePhotoPolicy(
 export async function sweepExpiredPhotos(
   deps: PhotoDeps,
   now: string,
-  maxPerRun = 500,
+  maxPerRun = 200,
 ): Promise<number> {
   const policy = await currentPolicy(deps);
   const before = new Date(Date.parse(now) - policy.retentionDays * 86_400_000).toISOString();
@@ -236,11 +236,12 @@ export async function sweepExpiredPhotos(
   while (removed < maxPerRun) {
     const batch = await deps.photos.expired(before, Math.min(100, maxPerRun - removed));
     if (batch.length === 0) break;
-    for (const photo of batch) {
-      await deps.objects.delete(photo.objectKey);
-      await deps.photos.deleteExpired(photo.id, now);
-      removed += 1;
-    }
+    for (const photo of batch) await deps.objects.delete(photo.objectKey);
+    await deps.photos.deleteExpired(
+      batch.map((photo) => photo.id),
+      now,
+    );
+    removed += batch.length;
   }
   return removed;
 }

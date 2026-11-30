@@ -1358,30 +1358,36 @@ paths:
   /retention-policy:
     get:
       operationId: getRetentionPolicy
-      summary: How long time records are kept (administrators).
+      summary: How long time records, plans, accepted work orders and audit events are kept (administrators).
       responses:
         '200':
-          description: The policy. timeRecordYears is null until an administrator chooses; then nothing is deleted.
+          description: The policy. Each period is null until an administrator chooses it, and while it is null nothing of that kind is deleted.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RetentionPolicy' }
         '403': { $ref: '#/components/responses/Problem' }
     put:
       operationId: updateRetentionPolicy
-      summary: Set or clear how long time records are kept (administrators).
+      summary: Set or clear how long time records, plans, accepted work orders and audit events are kept (administrators).
       description: >-
-        The nightly run then deletes approved weeks that ended more than this many years ago, with their events,
-        corrections, adjustments and approvals. A week that is not approved is never deleted. null stops deletion.
-        version is the one read (0 before the first save); otherwise 409 version-mismatch.
+        The nightly run then deletes approved weeks that ended more than timeRecordYears ago, with their events,
+        corrections, adjustments and approvals; a week that is not approved is never deleted. It deletes shifts and absences
+        dated more than planYears ago and older schedule revisions except the newest two; accepted work orders last changed
+        more than workOrderYears ago, with their photos and history; and audit events older than auditYears that record a
+        sign-in or a sweep, or describe a record that no longer exists. null stops deletion of that kind. A field left out
+        keeps its saved value. version is the one read (0 before the first save); otherwise 409 version-mismatch.
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [timeRecordYears, version]
+              required: [version]
               properties:
                 timeRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+                planYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+                workOrderYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+                auditYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -1988,9 +1994,12 @@ components:
         photoCount: { type: integer }
     RetentionPolicy:
       type: object
-      required: [timeRecordYears, version]
+      required: [timeRecordYears, planYears, workOrderYears, auditYears, version]
       properties:
         timeRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+        planYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+        workOrderYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+        auditYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         version: { type: integer, minimum: 0 }
     WorkOrderOutcome:
       type: object

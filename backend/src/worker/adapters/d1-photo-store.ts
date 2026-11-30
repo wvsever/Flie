@@ -139,17 +139,21 @@ export class D1PhotoStore implements PhotoStore {
     return rows.results.map(toPhoto);
   }
 
-  async deleteExpired(id: string, at: string): Promise<void> {
-    await this.db.batch([
-      this.db
-        .prepare(
-          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
-           SELECT ?, NULL, 'work-order.photo-expired', 'work-order', work_order_id, ?, json_object('photo', id)
-           FROM work_order_photos WHERE id = ? AND state = 'stored'`,
-        )
-        .bind(this.newId(), at, id),
-      this.db.prepare("DELETE FROM work_order_photos WHERE id = ? AND state = 'stored'").bind(id),
-    ]);
+  async deleteExpired(ids: readonly string[], at: string): Promise<void> {
+    if (ids.length === 0) return;
+    // One D1 call for the whole batch, so a run's calls do not grow with the photos it removes.
+    await this.db.batch(
+      ids.flatMap((id) => [
+        this.db
+          .prepare(
+            `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+             SELECT ?, NULL, 'work-order.photo-expired', 'work-order', work_order_id, ?, json_object('photo', id)
+             FROM work_order_photos WHERE id = ? AND state = 'stored'`,
+          )
+          .bind(this.newId(), at, id),
+        this.db.prepare("DELETE FROM work_order_photos WHERE id = ? AND state = 'stored'").bind(id),
+      ]),
+    );
   }
 
   async getPolicy(): Promise<PhotoPolicy | null> {

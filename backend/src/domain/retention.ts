@@ -95,3 +95,73 @@ export function planTimeRetention(input: RetentionInput): RetentionPlan {
     return { throughSequence: through, beforeWeek: boundary, blocked };
   }
 }
+
+/**
+ * Retention of plans, accepted work orders and audit events. Each has its own
+ * period in whole years, chosen by the company; while a period is unset
+ * nothing of that kind is deleted. A record goes only once its whole period
+ * has passed: a shift on the cutoff day itself is still kept.
+ */
+export type RecordKind = 'plans' | 'workOrders' | 'audit';
+
+export interface RecordYears {
+  readonly planYears: number | null;
+  readonly workOrderYears: number | null;
+  readonly auditYears: number | null;
+}
+
+/** Records dated before this day are past their period; null keeps everything. */
+export function recordCutoff(today: LocalDate, years: number | null): LocalDate | null {
+  return years === null ? null : yearsBefore(today, years);
+}
+
+export function recordCutoffs(
+  today: LocalDate,
+  years: RecordYears,
+): Readonly<Record<RecordKind, LocalDate | null>> {
+  return {
+    plans: recordCutoff(today, years.planYears),
+    workOrders: recordCutoff(today, years.workOrderYears),
+    audit: recordCutoff(today, years.auditYears),
+  };
+}
+
+/**
+ * Audit actions that record an occurrence, not the state of a record: sign-ins and the
+ * nightly sweeps' own counts. They go once the audit period has passed.
+ */
+export const AUDIT_OCCURRENCE_ACTIONS = [
+  'session.created',
+  'retention.sweep',
+  'retention.records-sweep',
+] as const;
+
+/**
+ * Resource types whose audit events go once the audit period has passed and the record they
+ * describe no longer exists. Every other type is kept: time records and timesheets are covered
+ * by time-record retention, and company, policy and person events (exports and erasures)
+ * are what explains the installation's current state.
+ */
+export const AUDIT_RECORD_TYPES = [
+  'user',
+  'invitation',
+  'employer',
+  'worker',
+  'engagement',
+  'project',
+  'worksite',
+  'assignment',
+  'shift',
+  'absence',
+  'schedule',
+  'work-order',
+  'time-event',
+] as const;
+
+export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];
+
+/**
+ * Of the schedule revisions, the newest ones are always kept, whatever their age: workers'
+ * plans and what changed are read from them.
+ */
+export const KEPT_REVISIONS = 2;

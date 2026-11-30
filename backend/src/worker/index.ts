@@ -811,6 +811,9 @@ export default {
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,
+        shifts: kept.records?.plans?.shifts ?? null,
+        workOrders: kept.records?.workOrders?.workOrders ?? null,
+        auditEvents: kept.records?.audit?.deleted ?? null,
       }),
     );
   },

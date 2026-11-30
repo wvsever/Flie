@@ -1,4 +1,4 @@
-# ADR 0012 — Retention of sessions, invitations and time records
+# ADR 0012 — Retention of sessions, invitations, time records, plans, work orders and audit events
 
 Status: accepted for ticket REL1, 30 November 2026. Register entry: [D-27d842b8-b18c-4090-aac9-0ab7a061316e](../decisions-details.md#d-27d842b8-b18c-4090-aac9-0ab7a061316e).
 
@@ -9,7 +9,7 @@ Flie kept every session, invitation and time record forever. Expired sessions an
 ## Decision
 
 - **Sessions and invitations.** The daily scheduled run (cron `17 3 * * *`) deletes expired or revoked sessions and expired sign-in flows. It deletes invitations 30 days after they were accepted, revoked or expired, so an administrator still sees recent ones. The audit trail keeps who invited whom.
-- **Time records: no default.** A single-row `retention_policy` holds `time_record_years`, from 1 to 30, or null. While it is null, which is the state of every new installation, nothing is deleted. An administrator sets it under **Settings → Time records**, and each change is audited.
+- **Time records: no default.** A single-row `retention_policy` holds `time_record_years`, from 1 to 30, or null. While it is null, which is the state of every new installation, nothing is deleted. An administrator sets it under **Settings → Time records** (since the amendment below, **Settings → Record retention**), and each change is audited.
 - **What is deleted.** The run deletes only whole weeks that ended more than the period ago, and only weeks whose timesheet is approved. Together with each week it deletes:
   - its events, site links and reviewers' adjustments;
   - its timesheet and every approval of it;
@@ -17,6 +17,18 @@ Flie kept every session, invitation and time record forever. Expired sessions an
 - **Stops and boundaries.** A week that is not approved stops deletion for that worker at that week, so nothing after it goes either, and the run reports the worker as blocked. Sessions are deleted whole: a shift that starts before the boundary and ends after it keeps its whole week. The rules are a pure domain function with unit tests.
 - **Bounded runs.** A run looks at most at 4 workers, chosen at random among those with old records, and reads at most 200 old events. This keeps each run under the 5,000-row guard and the per-invocation D1 query limit. A backlog drains over several nights. Each run with a period set writes one `retention.sweep` audit event with counts only.
 
+## Amendment: plans, accepted work orders and audit events (30 November 2026)
+
+- **Three more periods, no defaults.** `retention_policy` also holds `plan_years`, `work_order_years` and `audit_years`, each from 1 to 30 or null. While one is null, nothing of that kind is deleted. An administrator sets them under **Settings → Record retention**; a change to any of them is audited with all four values.
+- **Boundary.** A record goes once its whole period has passed: the cutoff is the same calendar day that many years ago in the company time zone, and a record dated on the cutoff day is kept.
+- **Plans.** Shifts and absences dated before the cutoff, with their audit events. Schedule revisions published before it, except the newest two, which workers' plans and "what changed" are read from. A future or current shift can never be before a cutoff at least a year back.
+- **Work orders.** Only accepted work orders, whose last change was before the cutoff, with their photos and R2 objects, history and audit events. An order that is not accepted is never deleted. Objects are deleted first, so a failed run leaves the rows to try again.
+- **Audit events.** Sign-ins (`session.created`) and the sweeps' own records once older than the period. Other events older than the period go only when the record they describe no longer exists, looked up by primary key for users, invitations, employers, workers, engagements, projects, sites, assignments, shifts, absences, schedule revisions, work orders and time events. Events about time records and timesheets follow time-record retention. Company, policy and person events (exports and erasures) are kept: they explain the installation's current state.
+- **Bounded runs.** Each run deletes at most 100 shifts, absences and revisions of each, 8 work orders and 150 sign-ins, and looks at 200 other old audit events after a cursor stored in `retention_policy`, so a full pass over old events takes several nights and then starts again. A night that deleted time records skips these sweeps, so one run never does both at full size; a worker blocked by an unapproved week deletes nothing and holds nothing up. Each run with any of the three periods set writes one `retention.records-sweep` audit event with counts only.
+- **Photo sweep.** The capacity run found the existing photo sweep making one D1 call per expired photo (77 calls in one nightly run with 50 old photos). It now deletes each batch of up to 100 photo records in one call, and at most 200 per run.
+
 ## Consequences
 
-The capacity workload measured at most 2,654 rows read and 17 D1 calls per nightly run. Deleting 500 expired worker-weeks (5,000 events) took 26 nights. A company that turns retention on with a long backlog will see it disappear over weeks, not at once; that is acceptable because nothing depends on old records being gone by a date. An approved week stays exportable until it is deleted, and after that it is gone from Flie: a company that must keep payroll figures longer keeps its exported CSVs. Not yet built: retention for plans, work orders and audit events, and erasure of one person on request.
+The capacity workload measured at most 2,654 rows read and 17 D1 calls per nightly run. Deleting 500 expired worker-weeks (5,000 events) took 26 nights. A company that turns retention on with a long backlog will see it disappear over weeks, not at once; that is acceptable because nothing depends on old records being gone by a date. An approved week stays exportable until it is deleted, and after that it is gone from Flie: a company that must keep payroll figures longer keeps its exported CSVs.
+
+With every period set to one year, the capacity workload measured at most 4,684 rows read and 19 D1 calls in one nightly run. Deleting 500 expired worker-weeks took 26 nights. Then 6,000 shifts with their audit events, 300 accepted work orders and 5,000 old sign-ins took 65 more nights, the shifts being the slowest, while 2,000 old events about kept worker records stayed. Erasure of one person is [ADR 0013](0013-erasure.md). Not built: retention for engagements, assignments, worker and site records, which other records refer to.

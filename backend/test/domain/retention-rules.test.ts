@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
 import {
+  AUDIT_OCCURRENCE_ACTIONS,
+  AUDIT_RECORD_TYPES,
   firstKeptWeek,
+  recordCutoff,
+  recordCutoffs,
   planTimeRetention,
   yearsBefore,
   type RetentionEvent,
@@ -114,5 +118,28 @@ describe('planTimeRetention', () => {
       weekOf,
     });
     expect(plan).toEqual({ throughSequence: null, beforeWeek: kept, blocked: false });
+  });
+});
+
+describe('retention of plans, work orders and audit events', () => {
+  it('keeps everything of a kind whose period is unset', () => {
+    expect(
+      recordCutoffs('2026-11-30', { planYears: null, workOrderYears: null, auditYears: null }),
+    ).toEqual({ plans: null, workOrders: null, audit: null });
+  });
+
+  it('puts the boundary on the same calendar day, whole years back, never later than a year ago', () => {
+    expect(
+      recordCutoffs('2026-11-30', { planYears: 1, workOrderYears: 5, auditYears: 30 }),
+    ).toEqual({ plans: '2025-11-30', workOrders: '2021-11-30', audit: '1996-11-30' });
+    expect(recordCutoff('2028-02-29', 1)).toBe('2027-02-28');
+    expect(recordCutoff('2028-02-29', 4)).toBe('2024-02-29');
+  });
+
+  it('lists each audit resource type once, and never time records, timesheets or the company', () => {
+    expect(new Set(AUDIT_RECORD_TYPES).size).toBe(AUDIT_RECORD_TYPES.length);
+    for (const type of ['timesheet', 'worker-time', 'company', 'person', 'retention-policy'])
+      expect(AUDIT_RECORD_TYPES).not.toContain(type);
+    expect(AUDIT_OCCURRENCE_ACTIONS).toContain('session.created');
   });
 });
