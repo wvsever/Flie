@@ -17,3 +17,4 @@
 | [K-9458a747-5787-4424-88d4-b4ca402e9534](risks-details.md#k-9458a747-5787-4424-88d4-b4ca402e9534) | Misclassified regulatory obligation or stale rule |
 | [K-e4388a39-6011-44fc-a3f5-0c915df7d8ae](risks-details.md#k-e4388a39-6011-44fc-a3f5-0c915df7d8ae) | Sensitive subcontractor and inspection evidence exposure |
 | [K-6c27952c-8ef3-4318-947e-53e8f28f392d](risks-details.md#k-6c27952c-8ef3-4318-947e-53e8f28f392d) | Integration fees, availability and scope creep |
+| [K-b9cef924-482f-4c0c-9726-51a1c4f445c2](risks-details.md#k-b9cef924-482f-4c0c-9726-51a1c4f445c2) | Abuse of a public demo installation |

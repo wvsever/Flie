@@ -361,3 +361,17 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Government links first, qualified adapters second (proposed)**
 
 **Status** — Proposed. **Decision and reason** — Reuse existing BE2/BE3 pattern for new services; official links/manual evidence are useful without assuming API access, fees or mandates. No autonomous payment movement. **Affected tickets** — BC2–BC6, BC9–BC10. **Owning detail** — [Integrations](government-integrations.md).
+
+## D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3
+
+**Public demo mode with one-click roles**
+
+**Status** — Accepted by the project owner, 30 November 2026
+
+**Decision and reason** — A demonstration installation can set `DEMO_MODE=public-demo` so reviewers sign in with one click as the synthetic administrator, supervisor or worker, without an identity provider. Reviewers need to try every role, and registering a provider client or sending invitations for a demo is a barrier. The mode is off whenever a sign-in provider is configured, shows a banner on every screen, turns off photo uploads and invitations, and resets the data to the synthetic seed every night.
+
+**Alternatives considered** — Enabling `DEV_SIGN_IN` on a public host, declined because a real installation that copied the flag would open to anyone; a shared demo provider account, declined because the project runs no service and a shared password leaks; screenshots only, declined because reviewers could not try offline time recording or approvals.
+
+**Affected tickets** — None in the roadmap; demo installations are outside the pilot gates. The REL1 rate limits apply to demos too.
+
+**Owning detail** — [ADR 0016](adr/0016-public-demo-mode.md)

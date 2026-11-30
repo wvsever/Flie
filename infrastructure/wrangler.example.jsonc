@@ -54,6 +54,35 @@
         },
       ],
     },
+    // A public demonstration with synthetic data only (ADR 0016): one-click roles, no identity
+    // provider, nightly reset. It has no R2 bucket, so it uses only free-plan products and needs
+    // no payment method; photo uploads are off. Never add OIDC variables or real records here.
+    "demo": {
+      "name": "flie-demo",
+      "workers_dev": true,
+      "vars": { "DEMO_MODE": "public-demo" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "flie-demo",
+          "database_id": "<demo-d1-database-id>",
+          "migrations_dir": "../database/migrations",
+        },
+      ],
+      // The same rate limits as the other environments (ADR 0015), in their own namespaces.
+      "ratelimits": [
+        {
+          "name": "AUTH_RATE_LIMIT",
+          "namespace_id": "1103",
+          "simple": { "limit": 600, "period": 60 },
+        },
+        {
+          "name": "MUTATION_RATE_LIMIT",
+          "namespace_id": "1104",
+          "simple": { "limit": 300, "period": 60 },
+        },
+      ],
+    },
     "production": {
       "name": "flie-production",
       "vars": {

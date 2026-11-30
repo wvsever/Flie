@@ -44,6 +44,8 @@ export interface SignInMethods {
   readonly oidc: boolean;
   readonly providers: readonly SignInProvider[];
   readonly development: boolean;
+  /** A public demonstration installation with synthetic data (ADR 0016). */
+  readonly demo: boolean;
 }
 
 export interface DevMember {

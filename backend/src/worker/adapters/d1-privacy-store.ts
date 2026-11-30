@@ -274,17 +274,29 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
     const u = subject.userId ?? NONE;
     const w = subject.workerId ?? NONE;
     const label = '(SELECT display_name FROM workers WHERE id = ?1)';
-    const results = await this.db.batch([
+    // The label's number comes from a counter that never goes back: the nightly retention run can
+    // later delete an erased worker, and counting erased rows would then give a number out twice.
+    const bump = (kind: 'worker' | 'member', table: string, id: string): D1PreparedStatement =>
       this.db
         .prepare(
-          `UPDATE workers SET display_name = 'Former worker ' || (SELECT count(*) + 1 FROM workers WHERE erased_at IS NOT NULL),
+          `INSERT INTO erasure_labels (kind, last_number)
+           SELECT ?2, 1 WHERE EXISTS (SELECT 1 FROM ${table} WHERE id = ?1 AND erased_at IS NULL)
+           ON CONFLICT (kind) DO UPDATE SET last_number = last_number + 1`,
+        )
+        .bind(id, kind);
+    const results = await this.db.batch([
+      bump('worker', 'workers', w),
+      bump('member', 'users', u),
+      this.db
+        .prepare(
+          `UPDATE workers SET display_name = 'Former worker ' || (SELECT last_number FROM erasure_labels WHERE kind = 'worker'),
              erased_at = ?2, active = 0, version = version + 1, updated_at = ?2
            WHERE id = ?1 AND erased_at IS NULL`,
         )
         .bind(w, at),
       this.db
         .prepare(
-          `UPDATE users SET display_name = 'Former member ' || (SELECT count(*) + 1 FROM users WHERE erased_at IS NOT NULL),
+          `UPDATE users SET display_name = 'Former member ' || (SELECT last_number FROM erasure_labels WHERE kind = 'member'),
              oidc_issuer = NULL, oidc_subject = NULL, erased_at = ?2, version = version + 1, updated_at = ?2
            WHERE id = ?1 AND erased_at IS NULL`,
         )
@@ -326,9 +338,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;
     return {
-      workerLabel: name(10),
-      memberLabel: name(11),
-      photosDeleted: results[6]?.meta.changes ?? 0,
+      workerLabel: name(12),
+      memberLabel: name(13),
+      photosDeleted: results[8]?.meta.changes ?? 0,
     };
   }
 }

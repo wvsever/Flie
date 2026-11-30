@@ -33,7 +33,7 @@ Flie stores no location. **Use my location** ranks sites on the phone and never 
 
 An administrator can erase a former worker or member from **Workers → Erase**, after typing their name ([ADR 0013](adr/0013-erasure.md)). Erasure is refused, with every reason listed, while the person is still active, signed in, engaged, assigned or planned, has open work, or has a week of time that is not approved. Once allowed:
 
-- **Renamed:** the name becomes a numbered label such as `Former worker 3` in `workers`, `users` and every approval snapshot in `timesheets` and `timesheet_approvals`.
+- **Renamed:** the name becomes a numbered label such as `Former worker 3`, numbered by a counter that never reuses a number in `workers`, `users` and every approval snapshot in `timesheets` and `timesheet_approvals`.
 - **Deleted:** the sign-in identity, `sessions`, accepted `invitations`, `absences`, and the `work_order_photos` they uploaded with their R2 objects.
 - **Kept under the label:** engagements, assignments, past shifts, time records, approved weeks and accepted work orders. They stay until retention removes them, because other people's records and the payroll export depend on them.
 - **Not rewritten:** free text others wrote, such as work-order descriptions, completion notes, shift notes and correction reasons. Review it after an erasure.

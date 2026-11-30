@@ -51,3 +51,4 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-ae36de8c-234c-44a0-9298-50c111e82224](feature-details.md#feat-ae36de8c-234c-44a0-9298-50c111e82224) | Safety qualifications and site safety |
 | [FEAT-9ad65437-f0b7-4367-9c97-79fb2ed37c86](feature-details.md#feat-9ad65437-f0b7-4367-9c97-79fb2ed37c86) | Digital handover and regional project obligations |
 | [FEAT-8eeb4da2-8243-4fd5-b66a-819bdecd2240](feature-details.md#feat-8eeb4da2-8243-4fd5-b66a-819bdecd2240) | Belgian billing, extras and cash-flow extensions |
+| [FEAT-238190e2-bd20-405a-9620-92b9d6d8e970](feature-details.md#feat-238190e2-bd20-405a-9620-92b9d6d8e970) | Public demo installation |

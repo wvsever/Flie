@@ -28,6 +28,7 @@ export async function resetDatabase(): Promise<void> {
   await env.DB.batch(
     [
       'retention_policy',
+      'erasure_labels',
       'photo_policy',
       'schedule_revisions',
       'absences',

@@ -122,6 +122,13 @@ const ENDED_DELETES = [
 
 const changes = (result: D1Result | undefined): number => result?.meta.changes ?? 0;
 
+/**
+ * Workers the time sweep looks at per run: this many from a random identifier and this many from
+ * the start, so at most 50. A crew up to that size is looked at whole every night; a larger one
+ * over a few nights, at a cost that no longer grows with every former worker.
+ */
+const TIME_WORKER_WINDOW = 25;
+
 export class D1RetentionStore implements RetentionStore {
   constructor(
     private readonly db: D1Database,
@@ -231,17 +238,20 @@ export class D1RetentionStore implements RetentionStore {
     firstKeptWeek: LocalDate,
     limit: number,
   ): Promise<string[]> {
-    // Indexed existence checks, about one row per worker; random order, so a worker whose
-    // unapproved old week blocks deletion does not hold up everyone else.
+    // Indexed existence checks on a window of workers from a random point, so the rows read stay
+    // bounded however many former workers accumulate; random order, so a worker whose unapproved
+    // old week blocks deletion does not hold up everyone else.
     const rows = await this.db
       .prepare(
         `SELECT w.id FROM workers w
-         WHERE EXISTS (SELECT 1 FROM time_events e WHERE e.worker_id = w.id AND e.occurred_at < ?1)
+         WHERE w.id IN (SELECT id FROM (SELECT id FROM workers WHERE id >= ?4 ORDER BY id LIMIT ?5)
+                        UNION ALL SELECT id FROM (SELECT id FROM workers WHERE id < ?4 ORDER BY id LIMIT ?5))
+           AND (EXISTS (SELECT 1 FROM time_events e WHERE e.worker_id = w.id AND e.occurred_at < ?1)
             OR EXISTS (SELECT 1 FROM time_adjustments a WHERE a.worker_id = w.id AND a.occurred_at < ?1)
-            OR EXISTS (SELECT 1 FROM timesheets t WHERE t.worker_id = w.id AND t.week_start < ?2 AND t.state = 'approved')
+            OR EXISTS (SELECT 1 FROM timesheets t WHERE t.worker_id = w.id AND t.week_start < ?2 AND t.state = 'approved'))
          ORDER BY random() LIMIT ?3`,
       )
-      .bind(beforeIso, firstKeptWeek, limit)
+      .bind(beforeIso, firstKeptWeek, limit, crypto.randomUUID(), TIME_WORKER_WINDOW)
       .all<{ id: string }>();
     return rows.results.map((row) => row.id);
   }

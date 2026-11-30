@@ -30,6 +30,7 @@ describe('SignIn', () => {
       oidc: true,
       providers: [{ id: 'default', name: null }],
       development: false,
+      demo: false,
     });
     expect(buttons().map((button) => button.textContent.trim())).toEqual(['Sign in']);
   });
@@ -42,6 +43,7 @@ describe('SignIn', () => {
         { id: 'second', name: 'Second ID' },
       ],
       development: false,
+      demo: false,
     });
     expect(buttons().map((button) => button.textContent.trim())).toEqual([
       'Sign in with First ID',
@@ -59,8 +61,39 @@ describe('SignIn', () => {
   });
 
   it('says sign-in is not set up when no provider is offered', async () => {
-    const { fixture, buttons } = await render({ oidc: false, providers: [], development: false });
+    const { fixture, buttons } = await render({
+      oidc: false,
+      providers: [],
+      development: false,
+      demo: false,
+    });
     expect(buttons()).toEqual([]);
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('not set up');
+  });
+
+  it('offers one-click roles in a public demo instead of saying sign-in is not set up', async () => {
+    const { http, fixture } = await render({
+      oidc: false,
+      providers: [],
+      development: false,
+      demo: true,
+    });
+    http.expectOne('/api/v1/dev/members').flush({
+      members: [
+        { id: 'a', displayName: 'Alex Admin (demo)', role: 'admin' },
+        { id: 'w', displayName: 'Robin Worker (demo)', role: 'employee' },
+      ],
+    });
+    await settle(fixture);
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('#dev-heading')?.textContent.trim()).toBe('Try Flie');
+    expect(page.textContent).not.toContain('not set up');
+    expect(page.textContent).not.toContain('Only on this computer');
+    expect(
+      [...page.querySelectorAll('.dev-accounts button')].map((b) => b.textContent.trim()),
+    ).toEqual([
+      expect.stringContaining('Continue as Alex Admin (demo)'),
+      expect.stringContaining('Continue as Robin Worker (demo)'),
+    ]);
   });
 });

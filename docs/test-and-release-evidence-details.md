@@ -549,6 +549,15 @@ The initial bundle is 298.50 kB.
 | Capacity | With every period at one year and 60 former workers at 20 closed sites of 5 closed projects added, all of them are gone by the end of the nightly loop. The busiest night read 4,924 rows with 19 D1 calls, against 4,684 before. Every night of the loop counts toward that figure. |
 | Finding | The 240 extra rows come from the existing time sweep's worker check: about four rows per worker record every night, so the nightly cost grows with the number of worker records. Deleting former workers lowers it again. Plan nights are the busiest, so the new sweep runs only on nights without plan or work-order deletions. A first version also checked every published schedule for a site; it now checks only the newest two, which are the ones the app reads. |
 
+**Results: erasure labels and a bounded time-sweep check (REL1 follow-up), 30 November 2026** — Two consequences of ended-record retention, fixed on top of `62b0393`. Local only, synthetic data.
+
+| Check | Actual result |
+|---|---|
+| Duplicate label, reproduced | A new test in `retention-ended-api.test.ts` erases two former workers (`Former worker 1` and `2`), lets the nightly run delete the first, and erases a third. Against the previous erasure code it **failed**: the third got `Former worker 2` a second time. |
+| Duplicate label, fixed | With the counter (migration `0019`, `erasure_labels`, seeded from the existing count), the third gets `Former worker 3`. The 15 existing erasure tests pass unchanged. |
+| Time-sweep worker check | Now a window of at most 50 workers a night. Same capacity workload, before and after: busiest night 4,924 → 4,572 rows read, rows read over the whole drain 273,352 → 242,588, D1 calls per night 19 both times. The time-record backlog took 26 nights before and 23 after; the other sweeps 91 and 96 nights, which varies with the random order. |
+| Full check | `npm run check` passed (exit 0): 479 backend tests in 36 files, 122 Angular tests in 25 files, both workloads, 14/14 smoke checks, 18/18 backup rehearsal checks, 10/10 bootstrap checks, the demo rehearsal and 102 Playwright tests. The initial bundle is 298.50 kB. |
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
@@ -598,7 +607,7 @@ The initial bundle is 298.50 kB.
   - `openssl x509` parsed the certificate as v3, SHA256withRSA, 2048-bit, key usage critical, not a CA.
 - **Not shown:** acceptance by RSZ, the STS response parsing, outbound TLS to the HARICA-certified hosts from a Worker, and edge CPU. These belong to BE3.
 
-**Results: official CIaO link per worksite (BE2, first slice), 30 November 2026** — Decision [D-bc8847cb-6945-48fe-90cf-5231e77fe3f3](decisions-details.md#d-bc8847cb-6945-48fe-90cf-5231e77fe3f3), migration `0019`. Local only, with synthetic links; no link was opened and nothing was sent to RSZ. At commit `ecfdf51`, `npm run check` passed (exit 0):
+**Results: official CIaO link per worksite (BE2, first slice), 30 November 2026** — Decision [D-bc8847cb-6945-48fe-90cf-5231e77fe3f3](decisions-details.md#d-bc8847cb-6945-48fe-90cf-5231e77fe3f3), migration `0020`. Local only, with synthetic links; no link was opened and nothing was sent to RSZ. At commit `ecfdf51`, `npm run check` passed (exit 0):
 
 - backend: 482 tests in 37 files;
 - Angular: 129 tests in 26 files;
@@ -713,3 +722,14 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Not yet evidenced** — Edge CPU time and its distribution per route, latency and cold starts, remote D1 row counting and the per-invocation query limit on a real account, the burst and backlog against staging, and photo storage and R2 operations in staging. The staged procedure is in [cost workload](deployment.md#cost-workload).
 
+## EV-74de2b71-e0ab-4230-8881-bd8419bac84b
+
+**Public demo installation**
+
+**Gate** — None; a demo is outside the pilot gates ([ADR 0016](adr/0016-public-demo-mode.md)).
+
+**Required evidence** — API tests for the flag values, the provider override, the refused features and the nightly reset; screen tests for the banner and the demo sign-in; the full check; a deployed demo answering health and a JSON 404.
+
+**Results, 30 November 2026** — `backend/test/worker/demo-api.test.ts` covers demo sign-in on a non-loopback host, a worker kept to their own records, a refused deactivated member, four wrong flag values, a configured provider turning the mode off, a cross-site sign-in, refused invitations and photo uploads, invitations still working outside demo mode, and the reset restoring the seed, deleting every object and ending sessions while a non-demo installation is never reset. It also runs a demo without a photo bucket (sign-in, nightly reset) and checks that an installation without a bucket refuses uploads with 503 `no-photo-storage` and stores nothing. The app's specs cover the banner and the **Try Flie** section. `npm run check` passed locally: backend 476 tests, frontend 110, workloads 2, smoke 14/14, backup rehearsal 17/17, bootstrap rehearsal 10/10 and 100 browser tests. After merging main with its rate limits it passed again: backend 484, frontend 124, browser 102. In one run the smoke test failed to load the seed with a local `SQLITE_BUSY` lock and passed when run again with the steps after it. First deployment attempt, from a hosted agent session into a free Cloudflare account with no payment method: D1 database `flie-demo` created in Western Europe, all 17 migrations applied remotely, and the seed loaded (63 rows written, 26 tables). `wrangler deploy` then failed with 401 on the static asset upload because the session's proxy replaced Wrangler's upload token with the stored API token, so the Worker was not published. The deploy workflow gained a `demo` target for a run from GitHub Actions instead. No deployment has been verified yet.
+
+**Owner** — Operator

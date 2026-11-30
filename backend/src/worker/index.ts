@@ -41,6 +41,7 @@ import type { PhotoDeps } from '../application/photos';
 import { PHOTO_MAX_BYTES } from '../domain/photos';
 import { D1PhotoStore } from './adapters/d1-photo-store';
 import { R2ObjectStore } from './adapters/r2-object-store';
+import { NoObjectStore } from './adapters/no-object-store';
 import type { WorkOrderDeps } from '../application/work-orders';
 import type { Member } from '../domain/members';
 import { D1DatabaseProbe } from './adapters/d1-database-probe';
@@ -50,6 +51,8 @@ import { D1TimeStore } from './adapters/d1-time-store';
 import { D1TimesheetStore } from './adapters/d1-timesheet-store';
 import { D1WorkOrderStore } from './adapters/d1-work-order-store';
 import { parseSignInProviders } from '../domain/sign-in-providers';
+import demoSeedSql from '../../../database/seed/demo.sql';
+import { DEMO_DISABLED, publicDemoActive, resetDemoData } from './demo';
 import { OauthOidcProvider } from './adapters/oidc-provider';
 import {
   SESSION_COOKIE,
@@ -81,6 +84,28 @@ const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 function developmentSignInEnabled(context: Context): boolean {
   return context.env.DEV_SIGN_IN === 'enabled' && LOOPBACK_HOSTS.has(context.url.hostname);
+}
+
+/** Public demo mode (ADR 0016): only with the flag set and no sign-in provider configured. */
+function publicDemo(context: Context): boolean {
+  return publicDemoActive(context.env, context.signIn.offered.length > 0);
+}
+
+/** One-click sign-in as a synthetic member: local development, or a public demo installation. */
+function memberSignInEnabled(context: Context): boolean {
+  return developmentSignInEnabled(context) || publicDemo(context);
+}
+
+function demoDisabled(context: Context): Response {
+  return problemResponse(
+    {
+      status: 403,
+      title: 'Forbidden',
+      detail: 'This feature is turned off in the public demo.',
+      extensions: { reason: DEMO_DISABLED },
+    },
+    context.requestId,
+  );
 }
 
 interface SignInProviders {
@@ -381,6 +406,17 @@ const SITE_HANDLERS = {
     (list) => ({ photos: list }),
   ),
   'workOrder.photo.put': async (c) => {
+    if (publicDemo(c)) return demoDisabled(c);
+    if (c.env.FILES === undefined)
+      return problemResponse(
+        {
+          status: 503,
+          title: 'Service Unavailable',
+          detail: 'No photo storage is configured for this installation.',
+          extensions: { reason: 'no-photo-storage' },
+        },
+        c.requestId,
+      );
     // Refuse an oversized body before reading it; the declared length is checked again on the bytes.
     const tooLarge = (): Response =>
       problemResponse(
@@ -539,6 +575,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
           oidc: context.signIn.offered.length > 0,
           providers: context.signIn.offered,
           development: developmentSignInEnabled(context),
+          demo: publicDemo(context),
         },
         200,
         context.requestId,
@@ -595,7 +632,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   },
 
   'dev.members': async (context) => {
-    if (!developmentSignInEnabled(context))
+    if (!memberSignInEnabled(context))
       return failureResponse({ kind: 'not-found' }, context.requestId);
     const members = (await context.deps.store.listMembers()).filter(
       (member) => member.status === 'active',
@@ -614,7 +651,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   },
 
   'dev.signIn': (context) => {
-    if (!developmentSignInEnabled(context))
+    if (!memberSignInEnabled(context))
       return Promise.resolve(failureResponse({ kind: 'not-found' }, context.requestId));
     return withJson(context, async (body) => {
       const userId = (body as { userId?: unknown } | null)?.userId;
@@ -668,18 +705,20 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     })),
 
   'invitations.create': (context) =>
-    withJson(context, async (body) =>
-      respond(
-        context,
-        await createInvitation(context.deps, context.actor, body),
-        // The token is returned once, inside a fragment the server never receives again.
-        ({ invitation, token }) => ({
-          invitation,
-          invitationUrl: `${context.url.origin}/invite#token=${token}`,
-        }),
-        201,
-      ),
-    ),
+    publicDemo(context)
+      ? Promise.resolve(demoDisabled(context))
+      : withJson(context, async (body) =>
+          respond(
+            context,
+            await createInvitation(context.deps, context.actor, body),
+            // The token is returned once, inside a fragment the server never receives again.
+            ({ invitation, token }) => ({
+              invitation,
+              invitationUrl: `${context.url.origin}/invite#token=${token}`,
+            }),
+            201,
+          ),
+        ),
 
   'invitations.preview': (context) =>
     withJson(context, async (body) => {
@@ -730,7 +769,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     photos: new D1PhotoStore(env.DB),
     planning: new D1PlanningStore(env.DB),
     retention: new D1RetentionStore(env.DB),
-    objects: new R2ObjectStore(env.FILES),
+    objects: env.FILES === undefined ? new NoObjectStore() : new R2ObjectStore(env.FILES),
     sha256Hex: sha256OfBytes,
     companyTimeZone: async () => (await deps.store.getCompany())?.timezone ?? 'Europe/Brussels',
   };
@@ -810,6 +849,12 @@ export default {
 
   /** Daily maintenance (see the cron trigger in wrangler.jsonc): photo retention and abandoned uploads. */
   async scheduled(_controller, env): Promise<void> {
+    if (publicDemoActive(env, signInProviders(env).offered.length > 0)) {
+      // A public demo starts every day from the synthetic seed (ADR 0016).
+      const reset = await resetDemoData(env.DB, env.FILES, demoSeedSql);
+      console.log(JSON.stringify({ level: 'info', message: 'demo reset', ...reset }));
+      return;
+    }
     const deps: IdentityDeps = {
       store: new D1IdentityStore(env.DB),
       clock: { now: () => new Date().toISOString() },

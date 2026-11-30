@@ -1,7 +1,11 @@
 /** Cloudflare bindings and variables declared in wrangler.jsonc. Keep this list explicit. */
 export interface Env {
   readonly DB: D1Database;
-  readonly FILES: R2Bucket;
+  /**
+   * Private photo bucket. Only a public demo may leave it out (ADR 0016); without it, photo
+   * uploads are refused and nothing is stored.
+   */
+  readonly FILES?: R2Bucket;
   readonly ASSETS: Fetcher;
   /** OIDC issuer URL, e.g. https://id.example.invalid. Sign-in is disabled when unset. */
   readonly OIDC_ISSUER?: string;
@@ -23,4 +27,9 @@ export interface Env {
   readonly MUTATION_RATE_LIMIT?: RateLimit;
   /** "enabled" only in local development configuration; also requires a loopback host. */
   readonly DEV_SIGN_IN?: string;
+  /**
+   * "public-demo" only on a demonstration installation with synthetic data (ADR 0016).
+   * Ignored while a sign-in provider is configured.
+   */
+  readonly DEMO_MODE?: string;
 }
