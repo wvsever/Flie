@@ -11,6 +11,8 @@ const en = {
   'app.name': 'Flie',
   'app.skip': 'Skip to content',
   'app.devBuild': 'Development build with synthetic data only.',
+  'app.updateReady': 'A new version of Flie is ready.',
+  'app.reload': 'Reload',
   'nav.today': 'Today',
   'nav.people': 'People',
   'nav.settings': 'Settings',
