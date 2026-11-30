@@ -55,4 +55,4 @@ Flie records internal hours. It does not yet make any official attendance regist
 
 ## Next
 
-The next engineering work is BE2's provider ports, policy resolver and mock adapter, with no real government adapter. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).
+Official attendance now has provider ports, a policy resolver, a submission lifecycle and a mock provider, with no provider enabled and nothing sent to RSZ ([ADR 0017](docs/adr/0017-official-attendance-ports.md)). The next engineering work is the declaration of works per site and an explicit official registration through the mock. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).

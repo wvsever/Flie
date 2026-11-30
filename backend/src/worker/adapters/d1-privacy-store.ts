@@ -121,6 +121,16 @@ const SECTIONS: readonly {
           FROM absences WHERE worker_id = ?1 ORDER BY absence_date, starts_at`,
   },
   {
+    // Official attendance submissions (BE2): provider, action, times and the provider's receipt.
+    name: 'officialSubmissions',
+    by: 'worker',
+    sql: `SELECT o.id, o.provider, o.action, s.label AS worksite, o.declaration_reference AS declarationReference,
+            o.occurred_at AS occurredAt, o.registration_date AS registrationDate, o.state,
+            o.receipt_reference AS receiptReference, o.created_at AS createdAt
+          FROM official_submissions o JOIN worksites s ON s.id = o.worksite_id WHERE o.worker_id = ?1
+          ORDER BY o.created_at`,
+  },
+  {
     name: 'auditEvents',
     by: 'both',
     sql: `SELECT id, CASE WHEN actor_user_id = ?1 THEN 'by this person' ELSE 'about this person' END AS relation,

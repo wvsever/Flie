@@ -100,6 +100,8 @@ Still needs portal access or a person:
 
 **Evidence that closes it** — Observe a synthetic crew using foreman entry and shared-device identification, including offline corrections.
 
+**Progress** — 30 November 2026: the legal part is answered in [belgium.md](belgium.md#crews-without-personal-phones-what-the-law-allows). For official registration the law allows a shared reader with a personal badge and the worker's own tap, and does not allow a foreman to register the crew or a shared phone on the government's online service. Foreman entry stays internal. Still open: which badge type (NFC or QR) and which screen flow a crew handles best, to be observed in the field, and the royal decree's technical conditions for a badge.
+
 ## Q-168d1eee-c3fe-4fb7-b61e-937ed725be24
 
 **Worker sign-in without company email**
@@ -209,3 +211,5 @@ Still needs portal access or a person:
 **Pilot demand and integration economics**
 
 **Status** — Open. **Owner** — Product lead. **Resolution** — Obtain anonymised field feedback and measure effort; compare third-party fees, onboarding, authentication and support. Confirm owner priorities before expansion.
+
+**Progress** — 30 November 2026: the owner confirmed the priority ([D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8)): Flie should cover as much of a Belgian construction company's work as it can. Still open: anonymised field feedback, measured effort and the comparison of third-party fees and onboarding, which decide the order of the tickets.

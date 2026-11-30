@@ -31,7 +31,7 @@ The capacity workload counts the burst and the outage backlog against these limi
 
 ## Amendment: alerts when a limit is hit (30 November 2026)
 
-- **What is noted.** A refused request is noted as one minute in which a limit was hit, in `rate_limit_refusals` (migration `0021`): the minute, the limit, and for the change limit the member. The sign-in limit is noted without a subject, and the client address is never noted or logged.
+- **What is noted.** A refused request is noted as one minute in which a limit was hit, in `rate_limit_refusals` (migration `0022`): the minute, the limit, and for the change limit the member. The sign-in limit is noted without a subject, and the client address is never noted or logged.
 - **Bounded cost.** Each Worker instance notes a limit and subject at most once a minute, and at most 20 notes a minute in all, so a flood of refused requests costs a few D1 writes rather than one per request. Several instances can each note the same minute; the row is the same, so the note is written once. A note that fails to write never changes the 429.
 - **Log.** The same first refusal writes a `rate limit hit` warning with the limit's kind and the request id, for Cloudflare's log-based notifications; nothing else.
 - **Who sees it.** `GET /rate-limit-alerts`, for administrators, returns the minutes of the last 24 hours per limit and member, with the member's name. The Overview card on Today shows them in words only when there are any, with what to do; supervisors and workers never request it. The [deployment guide](../deployment.md#rate-limits) says how to act on each case.
