@@ -30,6 +30,11 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/timesheets').then((m) => m.Timesheets),
       },
       {
+        path: 'payroll',
+        canActivate: [adminOnly],
+        loadComponent: () => import('./pages/payroll').then((m) => m.Payroll),
+      },
+      {
         path: 'sites',
         canActivate: [supervisorOrAdmin],
         loadComponent: () => import('./pages/sites').then((m) => m.Sites),
@@ -44,6 +49,15 @@ export const routes: Routes = [
         canActivate: [adminOnly],
         loadComponent: () =>
           import('./pages/official-attendance').then((m) => m.OfficialAttendance),
+      },
+      {
+        path: 'vehicles',
+        canActivate: [adminOnly],
+        loadComponent: () => import('./pages/vehicles').then((m) => m.Vehicles),
+      },
+      {
+        path: 'trips',
+        loadComponent: () => import('./pages/trips').then((m) => m.Trips),
       },
       {
         path: 'official-identifiers',

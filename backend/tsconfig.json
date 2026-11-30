@@ -18,5 +18,7 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "test/**/*.ts"]
+  "include": ["src/**/*.ts", "test/**/*.ts"],
+  // The Node.js host and its tests need Node's types too: tsconfig.node-host.json.
+  "exclude": ["src/node/**", "test/node/**"]
 }

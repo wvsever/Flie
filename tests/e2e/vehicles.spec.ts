@@ -1,0 +1,80 @@
+import { readFileSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { collectProblems, expectNoAxeViolations, signInAs } from './support';
+
+test.describe.configure({ mode: 'serial' });
+
+test('an administrator assigns a van, the worker records a trip from odometer readings and exports it', async ({
+  page,
+  browser,
+}) => {
+  // Both browser projects share one database: each run brings its own van.
+  const label = `Van ${String(Date.now()).slice(-6)} (demo)`;
+
+  await signInAs(page, /Alex Admin/);
+  await page.getByRole('link', { name: 'Vehicles' }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Vehicles' })).toBeVisible();
+  // From here on, nothing on the administrator's pages may fail. (Today itself answers 409 for
+  // an administrator without a worker record, which is expected.)
+  const problems = collectProblems(page);
+  await page.getByLabel('Name').fill(label);
+  await page.getByLabel('Plate (optional)').fill('1-abc-123');
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('Vehicle added.');
+  const row = page.getByRole('listitem').filter({ hasText: label });
+  await expect(row).toContainText('1-ABC-123');
+  await row.getByLabel(`Assign ${label} to`).selectOption({ label: 'Robin Worker (demo)' });
+  await row.getByRole('button', { name: 'Assign', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('Vehicle assigned.');
+  await expect(row.locator('.vehicle-assignments')).toContainText('Robin Worker (demo)');
+  await expectNoAxeViolations(page);
+
+  // A context of its own, so Axe can scan the worker's page too.
+  const context = await browser.newContext();
+  const worker = await context.newPage();
+  await signInAs(worker, /Robin Worker/);
+  const card = worker.getByRole('region', { name: 'Mileage' });
+  await expect(card).toBeVisible();
+  // An earlier run may have left Robin another van: choose this one.
+  const choose = card.getByLabel('Vehicle');
+  if ((await choose.count()) > 0) await choose.selectOption({ label });
+  await card.getByLabel('Odometer at start (km)').fill('1000');
+  await card.getByLabel('Odometer at end (km)').fill('1042');
+  await expect(card).toContainText('Distance: 42 km');
+  await card.getByLabel('Purpose').selectOption({ label: 'Site travel' });
+  await card.getByRole('button', { name: 'Record trip' }).click();
+  await expect(card.getByRole('status')).toContainText('Trip recorded: 42 km.');
+  await expectNoAxeViolations(worker);
+
+  await card.getByRole('link', { name: 'My trips' }).click();
+  await expect(worker.getByRole('heading', { level: 1, name: 'Trips' })).toBeVisible();
+  const trip = worker.getByRole('listitem').filter({ hasText: label });
+  await expect(trip).toContainText('42 km');
+  await expectNoAxeViolations(worker);
+  const [download] = await Promise.all([
+    worker.waitForEvent('download'),
+    worker.getByRole('button', { name: 'Download CSV' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(
+    /^flie-trips-\d{4}-\d{2}-01-\d{4}-\d{2}-\d{2}\.csv$/,
+  );
+  const csv = readFileSync(await download.path(), 'utf8');
+  expect(csv.split('\r\n')[0]).toContain('"tripDate","workerReference","workerName","vehicle"');
+  expect(csv).toContain(`"Robin Worker (demo)","${label}","1-ABC-123","km","1000","1042","42"`);
+  // A worker sees only their own trips: no other worker's name is in the file.
+  expect(csv).not.toContain('Sam Supervisor');
+  await context.close();
+
+  // The administrator corrects the end reading with a reason; what was recorded stays visible.
+  await page.goto('/trips');
+  const recorded = page.getByRole('listitem').filter({ hasText: label });
+  await recorded.getByRole('button', { name: /Correct the readings/ }).click();
+  await recorded.getByLabel('End reading').fill('1024');
+  await recorded.getByLabel('Reason').fill('Typed 42 instead of 24');
+  await recorded.getByRole('button', { name: 'Save correction' }).click();
+  await expect(page.getByRole('status').first()).toContainText('Correction saved.');
+  await expect(recorded).toContainText('Recorded as 1,000 to 1,042');
+  await expect(recorded).toContainText('Typed 42 instead of 24');
+  await expectNoAxeViolations(page);
+  expect(problems).toEqual([]);
+});

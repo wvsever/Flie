@@ -165,3 +165,13 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Mitigation and verification** — Demo mode needs the exact value `public-demo` and is ignored while a sign-in provider is configured; photo uploads and invitations are refused before any data is stored, and a demo has no R2 bucket, so the account needs no payment method; every screen carries a banner; the nightly cron reset reloads the synthetic demo company and deletes every object; it writes about 21,000 rows a day and the morning refresh about 17,500, together about 38,000 of the free 100,000, measured in local D1. API tests cover the flag values, the provider override, both refusals, a deactivated member and the reset. Sign-in and changes are rate limited ([ADR 0015](adr/0015-rate-limits.md)); the remaining gap is that the limits are generous and reviewers who pick the same role share one member's change limit. Operators run a demo in an account with nothing else on its free plan and delete the Worker when it is no longer needed.
 
 **Owner / gate** — Identity maintainer · none (demos are outside the pilot gates)
+
+## K-cc5c665d-721a-4af9-b9e8-45c47d9b789a
+
+**Reviewer/persona confusion, provider validation and shared demo abuse**
+
+**Failure and consequence** — Demo mode could bypass production authorization; provider presence could disable demo restrictions/reset; stale tabs or offline writes might execute under another persona; reviewer identities could be exposed to synthetic administrators; Microsoft multitenant issuer validation could accept an unintended issuer. Authenticated visitors can still deface shared data or exhaust quotas.
+
+**Mitigation and verification** — Explicit dedicated demo deployment, fail closed without valid OIDC, separate reviewer/effective actor, server-side active persona selection, session rotation or version checks, cache/outbox isolation and restricted operator-only reviewer audit. Validate state/nonce/PKCE/issuer/audience and tenant rules. Per-reviewer/client limits, optional Turnstile, nightly reset, no real external side effects. Existing shared-data risk K-b9cef924-482f-4c0c-9726-51a1c4f445c2 remains accepted; no workspace isolation.
+
+**Owner / gate** — Identity/demo maintainers · DEMO-AUTH real-provider and security regression evidence. [ADR](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).

@@ -1,0 +1,451 @@
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
+import { yearsBefore } from '../../src/domain/retention';
+import { addDays } from '../../src/domain/timesheets';
+import worker from '../../src/worker/index';
+import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
+
+const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+
+interface Request {
+  id: string;
+  workerId: string;
+  workerName: string;
+  category: string;
+  firstDate: string;
+  lastDate: string;
+  minutes: number;
+  days: { date: string; startsAt: string; endsAt: string; minutes: number }[];
+  state: string;
+  decisionReason: string | null;
+  version: number;
+  conflicts?: { shiftId: string; kind: string }[];
+}
+
+const today = (): string => localDateIn(new Date(), 'Europe/Brussels');
+const inDays = (n: number): string => addDays(today(), n);
+
+let admin = '';
+let robin = '';
+let sam = '';
+beforeEach(async () => {
+  await resetDatabase();
+  [admin, robin, sam] = await Promise.all([
+    signIn(DEMO.admin),
+    signIn(DEMO.employee),
+    signIn(DEMO.supervisor),
+  ]);
+});
+
+const ask = (cookie: string, body: Record<string, unknown>) =>
+  call('/api/v1/me/absence-requests', { method: 'POST', cookie, body });
+
+const holiday = (overrides: Record<string, unknown> = {}) => ({
+  id: crypto.randomUUID(),
+  category: 'holiday',
+  days: [{ date: inDays(10) }, { date: inDays(11), startsAt: '08:00', endsAt: '12:00' }],
+  ...overrides,
+});
+
+const act = (cookie: string, request: Request, body: Record<string, unknown>) =>
+  call(`/api/v1/absence-requests/${request.id}/actions`, {
+    method: 'POST',
+    cookie,
+    body: { mutationId: crypto.randomUUID(), version: request.version, ...body },
+  });
+
+async function created(cookie: string, body = holiday()): Promise<Request> {
+  const response = await ask(cookie, body);
+  expect(response.status).toBe(201);
+  return (await json<{ request: Request }>(response)).request;
+}
+
+async function problem(response: Response): Promise<Record<string, unknown>> {
+  return { status: response.status, ...(await json(response)) };
+}
+
+const planShift = (date: string, startsAt = '07:00', endsAt = '15:00') =>
+  call('/api/v1/plan/shifts', {
+    method: 'POST',
+    cookie: admin,
+    body: { id: crypto.randomUUID(), workerId: ROBIN, worksiteId: HARBOUR, date, startsAt, endsAt },
+  });
+
+describe('requesting time off', () => {
+  it('records a request for the signed-in worker, counted in the company time zone, and replays it', async () => {
+    const body = holiday();
+    const response = await ask(robin, body);
+    expect(response.status).toBe(201);
+    const { request, replayed } = await json<{ request: Request; replayed: boolean }>(response);
+    expect(replayed).toBe(false);
+    expect(request).toMatchObject({
+      workerId: ROBIN,
+      category: 'holiday',
+      firstDate: inDays(10),
+      lastDate: inDays(11),
+      state: 'pending',
+      version: 1,
+    });
+    expect(request.days[1]).toEqual({
+      date: inDays(11),
+      startsAt: '08:00',
+      endsAt: '12:00',
+      minutes: 240,
+    });
+
+    const again = await ask(robin, body);
+    expect(again.status).toBe(200);
+    expect((await json<{ replayed: boolean }>(again)).replayed).toBe(true);
+    expect(await problem(await ask(robin, { ...body, category: 'training' }))).toMatchObject({
+      status: 409,
+      reason: 'mutation-reused',
+    });
+    // Another worker cannot take over the id either.
+    expect(await problem(await ask(sam, body))).toMatchObject({
+      status: 409,
+      reason: 'mutation-reused',
+    });
+    const mine = await json<{ requests: Request[] }>(
+      await call('/api/v1/me/absence-requests', { cookie: robin }),
+    );
+    expect(mine.requests.map((r) => r.id)).toEqual([body.id]);
+  });
+
+  it('counts the spring DST day as 23 hours and refuses a time that does not exist', async () => {
+    const whole = await created(robin, holiday({ days: [{ date: '2027-03-28' }] }));
+    expect(whole.minutes).toBe(23 * 60);
+    // The same time the next day exists.
+    const nextDay = await created(
+      robin,
+      holiday({ days: [{ date: '2027-03-29', startsAt: '02:30', endsAt: '04:00' }] }),
+    );
+    expect(nextDay.minutes).toBe(90);
+    expect(
+      await problem(
+        await ask(
+          robin,
+          holiday({ days: [{ date: '2027-03-28', startsAt: '02:30', endsAt: '04:00' }] }),
+        ),
+      ),
+    ).toMatchObject({ status: 422, field: 'days', reason: 'nonexistent-time' });
+  });
+
+  it('refuses free-text reasons, gaps, the past, overlaps with an open request and people without a worker record', async () => {
+    const invalid = async (body: Record<string, unknown>) => problem(await ask(robin, body));
+    expect(await invalid(holiday({ category: 'Doctor' }))).toMatchObject({
+      status: 422,
+      field: 'category',
+    });
+    expect(await invalid(holiday({ category: 'sick' }))).toMatchObject({ status: 422 });
+    expect(
+      await invalid(holiday({ days: [{ date: inDays(3) }, { date: inDays(5) }] })),
+    ).toMatchObject({ status: 422, reason: 'not-consecutive' });
+    expect(await invalid(holiday({ days: [{ date: inDays(-1) }] }))).toMatchObject({
+      status: 422,
+      reason: 'in-the-past',
+    });
+    expect(await invalid(holiday({ days: [{ date: inDays(500) }] }))).toMatchObject({
+      status: 422,
+      reason: 'too-far-ahead',
+    });
+    await created(robin);
+    expect(
+      await invalid(holiday({ days: [{ date: inDays(11), startsAt: '11:00', endsAt: '13:00' }] })),
+    ).toMatchObject({ status: 409, reason: 'overlapping-request' });
+    // The afternoon of the half day is still free.
+    await created(
+      robin,
+      holiday({
+        category: 'family-event',
+        days: [{ date: inDays(11), startsAt: '12:00', endsAt: '16:00' }],
+      }),
+    );
+    expect(await problem(await ask(admin, holiday()))).toMatchObject({
+      status: 409,
+      reason: 'no-worker',
+    });
+    expect(
+      (await call('/api/v1/me/absence-requests', { method: 'POST', body: holiday() })).status,
+    ).toBe(401);
+  });
+});
+
+describe('who sees and decides', () => {
+  it("keeps one worker's request from another, and from supervisors", async () => {
+    const request = await created(robin);
+    const other = await created(sam, holiday({ category: 'training' }));
+    // Sam is a supervisor with a worker record: he sees his own and nothing of Robin's.
+    expect((await call(`/api/v1/absence-requests/${request.id}`, { cookie: sam })).status).toBe(
+      404,
+    );
+    expect((await act(sam, request, { action: 'cancel' })).status).toBe(404);
+    expect((await act(sam, request, { action: 'approve' })).status).toBe(404);
+    expect((await call(`/api/v1/absence-requests/${other.id}`, { cookie: robin })).status).toBe(
+      404,
+    );
+    expect((await act(robin, other, { action: 'cancel' })).status).toBe(404);
+    const samsOwn = await json<{ requests: Request[] }>(
+      await call('/api/v1/me/absence-requests', { cookie: sam }),
+    );
+    expect(samsOwn.requests.map((r) => r.id)).toEqual([other.id]);
+    // Only administrators list everyone's open requests, and decide.
+    for (const cookie of [robin, sam])
+      expect((await call('/api/v1/absence-requests', { cookie })).status).toBe(403);
+    expect((await act(robin, request, { action: 'approve' })).status).toBe(403);
+    expect((await act(robin, request, { action: 'refuse' })).status).toBe(403);
+    expect((await call(`/api/v1/absence-requests/${request.id}`, { cookie: robin })).status).toBe(
+      200,
+    );
+    expect(
+      (await call(`/api/v1/absence-requests/${crypto.randomUUID()}`, { cookie: admin })).status,
+    ).toBe(404);
+  });
+
+  it('refuses with an optional reason from the list, and replays the decision', async () => {
+    const request = await created(robin);
+    const body = { action: 'refuse', reason: 'staffing', mutationId: crypto.randomUUID() };
+    const refused = await act(admin, request, body);
+    expect(refused.status).toBe(200);
+    expect((await json<{ request: Request }>(refused)).request).toMatchObject({
+      state: 'refused',
+      decisionReason: 'staffing',
+      version: 2,
+    });
+    const replay = await act(admin, request, body);
+    expect(await json(replay)).toMatchObject({ replayed: true });
+    expect(await problem(await act(admin, request, { ...body, action: 'approve' }))).toMatchObject({
+      status: 409,
+      reason: 'mutation-reused',
+    });
+    expect(
+      await problem(await act(admin, { ...request, version: 2 }, { action: 'approve' })),
+    ).toMatchObject({ status: 409, reason: 'invalid-transition' });
+    const second = await created(robin, holiday({ days: [{ date: inDays(20) }] }));
+    expect(
+      await problem(await act(admin, second, { action: 'refuse', reason: 'Too busy' })),
+    ).toMatchObject({ status: 422, field: 'reason' });
+    expect(
+      await problem(await act(admin, { ...second, version: 7 }, { action: 'refuse' })),
+    ).toMatchObject({ status: 409, reason: 'stale-version' });
+  });
+});
+
+describe('approval and the plan', () => {
+  it('shows conflicting shifts, refuses approval until they move, then puts the days on the plan', async () => {
+    const date = inDays(10);
+    const shift = await json<{ shift: { id: string } }>(await planShift(date));
+    const request = await created(robin);
+
+    const open = await json<{ requests: Request[] }>(
+      await call('/api/v1/absence-requests', { cookie: admin }),
+    );
+    expect(open.requests).toHaveLength(1);
+    expect(open.requests[0]?.workerName).toBe('Robin Worker (demo)');
+    expect(open.requests[0]?.conflicts).toEqual([
+      expect.objectContaining({ shiftId: shift.shift.id, kind: 'planned', date }),
+    ]);
+    expect(await problem(await act(admin, request, { action: 'approve' }))).toMatchObject({
+      status: 409,
+      reason: 'overlapping-shift',
+      blockers: [shift.shift.id],
+    });
+
+    expect(
+      (await call(`/api/v1/plan/shifts/${shift.shift.id}`, { method: 'DELETE', cookie: admin }))
+        .status,
+    ).toBe(200);
+    const approved = await act(admin, request, { action: 'approve' });
+    expect(approved.status).toBe(200);
+    expect((await json<{ request: Request }>(approved)).request.state).toBe('approved');
+
+    const plan = await json<{
+      absences: {
+        id: string;
+        date: string;
+        startsAt: string;
+        endsAt: string;
+        category: string;
+        requestId: string;
+      }[];
+    }>(await call(`/api/v1/plan?from=${date}&to=${inDays(11)}`, { cookie: admin }));
+    expect(
+      plan.absences.map((a) => [a.date, a.startsAt, a.endsAt, a.category, a.requestId]),
+    ).toEqual([
+      [date, '00:00', '24:00', 'holiday', request.id],
+      [inDays(11), '08:00', '12:00', 'holiday', request.id],
+    ]);
+    // The approved days now keep shifts out, and are removed by cancelling the request.
+    expect((await json<{ reason: string }>(await planShift(date, '13:00', '15:00'))).reason).toBe(
+      'worker-absent',
+    );
+    expect((await planShift(inDays(11), '12:00', '16:00')).status).toBe(201);
+    expect(
+      await problem(
+        await call(`/api/v1/plan/absences/${plan.absences[0]?.id ?? ''}`, {
+          method: 'DELETE',
+          cookie: admin,
+        }),
+      ),
+    ).toMatchObject({ status: 409, reason: 'from-request' });
+    expect(
+      await problem(await act(admin, { ...request, version: 2 }, { action: 'cancel' })),
+    ).toMatchObject({ status: 422, field: 'reason', reason: 'required' });
+    const cancelled = await act(
+      admin,
+      { ...request, version: 2 },
+      {
+        action: 'cancel',
+        reason: 'entered-in-error',
+      },
+    );
+    expect((await json<{ request: Request }>(cancelled)).request).toMatchObject({
+      state: 'cancelled',
+      decisionReason: 'entered-in-error',
+      version: 3,
+    });
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM absences WHERE request_id = ?')
+        .bind(request.id)
+        .first<{ n: number }>(),
+    ).toEqual({ n: 0 });
+  });
+
+  it('lets the worker cancel a pending request, or an approved one before it starts', async () => {
+    const pending = await created(robin);
+    const cancelled = await act(robin, pending, { action: 'cancel' });
+    expect((await json<{ request: Request }>(cancelled)).request.state).toBe('cancelled');
+
+    const later = await created(robin, holiday({ days: [{ date: inDays(30) }] }));
+    await act(admin, later, { action: 'approve' });
+    const withdrawn = await act(robin, { ...later, version: 2 }, { action: 'cancel' });
+    expect((await json<{ request: Request }>(withdrawn)).request.state).toBe('cancelled');
+    const absences = await env.DB.prepare('SELECT count(*) AS n FROM absences').first<{
+      n: number;
+    }>();
+    expect(absences?.n).toBe(0);
+
+    const todayOnly = await created(robin, holiday({ days: [{ date: today() }] }));
+    await act(admin, todayOnly, { action: 'approve' });
+    expect(
+      await problem(await act(robin, { ...todayOnly, version: 2 }, { action: 'cancel' })),
+    ).toMatchObject({ status: 409, reason: 'already-started' });
+  });
+});
+
+describe('privacy and retention', () => {
+  it('exports a worker’s requests with their days and decisions', async () => {
+    const request = await created(robin);
+    await act(admin, request, { action: 'refuse', reason: 'short-notice' });
+    const exported = await json<{ sections: { absenceRequests: Record<string, unknown>[] } }>(
+      await call(`/api/v1/privacy/export?workerId=${ROBIN}`, { cookie: admin }),
+    );
+    expect(exported.sections.absenceRequests).toEqual([
+      expect.objectContaining({
+        id: request.id,
+        category: 'holiday',
+        state: 'refused',
+        decisionReason: 'short-notice',
+        decidedBy: 'Alex Admin (demo)',
+      }),
+    ]);
+  });
+
+  it('deletes requests past the plan period with their days, history and planned days', async () => {
+    const old = addDays(yearsBefore(today(), 1), -1);
+    const id = crypto.randomUUID();
+    const kept = crypto.randomUUID();
+    const at = `${old}T10:00:00.000Z`;
+    const insert = (requestId: string, date: string) => [
+      env.DB.prepare(
+        `INSERT INTO absence_requests (id, worker_id, category, first_date, last_date, minutes, state, decided_by,
+           decided_at, version, requested_by, created_at, updated_at)
+         VALUES (?, ?, 'holiday', ?, ?, 1440, 'approved', ?, ?, 2, ?, ?, ?)`,
+      ).bind(requestId, ROBIN, date, date, DEMO.admin, at, DEMO.employee, at, at),
+      env.DB.prepare("INSERT INTO absence_request_days VALUES (?, ?, '00:00', '24:00', 1440)").bind(
+        requestId,
+        date,
+      ),
+      env.DB.prepare(
+        "INSERT INTO absence_request_changes VALUES (?, ?, 'request', ?, NULL, 1, ?)",
+      ).bind(requestId, requestId, DEMO.employee, at),
+      env.DB.prepare(
+        `INSERT INTO absences (id, worker_id, absence_date, starts_at, ends_at, reason, created_by, created_at, request_id)
+         VALUES (?, ?, ?, '00:00', '24:00', '', ?, ?, ?)`,
+      ).bind(crypto.randomUUID(), ROBIN, date, DEMO.admin, at, requestId),
+      env.DB.prepare(
+        `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at)
+         VALUES (?, ?, 'absence-request.request', 'absence-request', ?, ?)`,
+      ).bind(crypto.randomUUID(), DEMO.employee, requestId, at),
+    ];
+    await env.DB.batch([...insert(id, old), ...insert(kept, yearsBefore(today(), 1))]);
+    const policy = await json<{ version: number }>(
+      await call('/api/v1/retention-policy', { cookie: admin }),
+    );
+    expect(
+      (
+        await call('/api/v1/retention-policy', {
+          method: 'PUT',
+          cookie: admin,
+          body: { planYears: 1, version: policy.version },
+        })
+      ).status,
+    ).toBe(200);
+    await worker.scheduled(
+      { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+      workerEnv(),
+    );
+    const count = async (table: string, column: string, value: string): Promise<number> =>
+      (
+        await env.DB.prepare(`SELECT count(*) AS n FROM ${table} WHERE ${column} = ?`)
+          .bind(value)
+          .first<{ n: number }>()
+      )?.n ?? -1;
+    for (const [table, column] of [
+      ['absence_requests', 'id'],
+      ['absence_request_days', 'request_id'],
+      ['absence_request_changes', 'request_id'],
+      ['absences', 'request_id'],
+      ['audit_events', 'resource_id'],
+    ] as const) {
+      expect(await count(table, column, id)).toBe(0);
+      expect(await count(table, column, kept)).toBe(1);
+    }
+  });
+
+  it('deletes a person’s requests when they are erased', async () => {
+    const userId = crypto.randomUUID();
+    const workerId = crypto.randomUUID();
+    const at = '2026-03-03T07:00:00.000Z';
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO users (id, display_name, role, status, created_at, updated_at, deactivated_at) VALUES (?, 'Lee Gone (synthetic)', 'employee', 'deactivated', ?, ?, ?)",
+      ).bind(userId, at, at, at),
+      env.DB.prepare(
+        "INSERT INTO workers (id, display_name, user_id, active, created_at, updated_at) VALUES (?, 'Lee Gone (synthetic)', ?, 0, ?, ?)",
+      ).bind(workerId, userId, at, at),
+      env.DB.prepare(
+        `INSERT INTO absence_requests (id, worker_id, category, first_date, last_date, minutes, state, version,
+           requested_by, created_at, updated_at)
+         VALUES (?, ?, 'unpaid-leave', '2026-03-10', '2026-03-10', 1440, 'pending', 1, ?, ?, ?)`,
+      ).bind(workerId, workerId, userId, at, at),
+      env.DB.prepare(
+        "INSERT INTO absence_request_days VALUES (?, '2026-03-10', '00:00', '24:00', 1440)",
+      ).bind(workerId),
+      env.DB.prepare(
+        "INSERT INTO absence_request_changes VALUES (?, ?, 'request', ?, NULL, 1, ?)",
+      ).bind(workerId, workerId, userId, at),
+    ]);
+    const erased = await call('/api/v1/privacy/erase', {
+      method: 'POST',
+      cookie: admin,
+      body: { workerId, confirmName: 'Lee Gone (synthetic)' },
+    });
+    expect(erased.status).toBe(200);
+    for (const table of ['absence_requests', 'absence_request_days', 'absence_request_changes'])
+      expect(
+        (await env.DB.prepare(`SELECT count(*) AS n FROM ${table}`).first<{ n: number }>())?.n,
+      ).toBe(0);
+  });
+});

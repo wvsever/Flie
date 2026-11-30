@@ -1,0 +1,228 @@
+/**
+ * Versioned payroll mappings and the approved figures of a payroll week (ticket E2, second slice;
+ * ADR 0023). The server keeps what must be trusted: the stored versions, who may change them, and
+ * which approved figures and absences exist. The phone builds the payroll file and reconciles it.
+ */
+import type { AbsenceCategory } from '../domain/absence-requests';
+import { readMapping, mappingInForce, sameMapping } from '../domain/payroll';
+import { hasPermission } from '../domain/roles';
+import { addDays, isWeekStart } from '../domain/timesheets';
+import type { Actor } from './identity-ports';
+import type { PayrollMapping, PayrollStore } from './payroll-ports';
+import { fail, ok, type Result } from './result';
+import { listTimesheets, type TimesheetDeps } from './timesheets';
+
+export interface PayrollDeps extends TimesheetDeps {
+  readonly payroll: PayrollStore;
+}
+
+export interface MappingOutcome {
+  readonly mapping: PayrollMapping;
+  /** True when this save repeated one already stored; nothing changed. */
+  readonly replayed: boolean;
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+type Body = Readonly<Record<string, unknown>>;
+const asBody = (body: unknown): Body =>
+  typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Body) : {};
+
+function adminOnly(actor: Actor | null): Result<Actor> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  return hasPermission(actor.role, 'sites:manage') ? ok(actor) : fail({ kind: 'forbidden' });
+}
+
+/** Every mapping version, newest first. Administrators only. */
+export async function listPayrollMappings(
+  deps: PayrollDeps,
+  actor: Actor | null,
+): Promise<Result<PayrollMapping[]>> {
+  const allowed = adminOnly(actor);
+  if (!allowed.ok) return allowed;
+  return ok(await deps.payroll.list());
+}
+
+/**
+ * Saves a new version on top of the one the administrator saw. Versions are never edited: a
+ * change is a new version from a later Monday, so every earlier export can be built again.
+ */
+export async function createPayrollMapping(
+  deps: PayrollDeps,
+  actor: Actor | null,
+  input: unknown,
+): Promise<Result<MappingOutcome>> {
+  const allowed = adminOnly(actor);
+  if (!allowed.ok) return allowed;
+  const body = asBody(input);
+  const mutationId = body['mutationId'];
+  if (typeof mutationId !== 'string' || !UUID.test(mutationId))
+    return fail({ kind: 'invalid', field: 'mutationId', reason: 'uuid' });
+  const basedOn = body['basedOnVersion'];
+  if (typeof basedOn !== 'number' || !Number.isInteger(basedOn) || basedOn < 0)
+    return fail({ kind: 'invalid', field: 'basedOnVersion', reason: 'required' });
+  const read = readMapping(body);
+  if (!read.ok) return fail({ kind: 'invalid', ...read.violation });
+
+  const replay = async (): Promise<Result<MappingOutcome>> => {
+    const stored = await deps.payroll.byMutation(mutationId);
+    if (stored === null) return fail({ kind: 'conflict', reason: 'stale-version' });
+    return sameMapping(stored, read.mapping) && stored.version === basedOn + 1
+      ? ok({ mapping: stored, replayed: true })
+      : fail({ kind: 'conflict', reason: 'mutation-reused' });
+  };
+  if ((await deps.payroll.byMutation(mutationId)) !== null) return replay();
+
+  const [latest] = await deps.payroll.list();
+  if ((latest?.version ?? 0) !== basedOn)
+    return fail({ kind: 'conflict', reason: 'stale-version' });
+  if (latest !== undefined && read.mapping.effectiveFrom <= latest.effectiveFrom)
+    return fail({ kind: 'invalid', field: 'effectiveFrom', reason: 'not-after-latest' });
+
+  const now = new Date(deps.clock.now()).toISOString();
+  const outcome = await deps.payroll.create(
+    read.mapping,
+    basedOn,
+    mutationId,
+    allowed.value.userId,
+    now,
+  );
+  if (outcome === 'duplicate') return replay();
+  if (outcome === 'stale') return fail({ kind: 'conflict', reason: 'stale-version' });
+  const stored = await deps.payroll.get(basedOn + 1);
+  return stored === null ? fail({ kind: 'not-found' }) : ok({ mapping: stored, replayed: false });
+}
+
+export interface PayrollAbsenceDay {
+  readonly requestId: string;
+  readonly date: string;
+  readonly category: AbsenceCategory;
+  readonly startsAt: string;
+  readonly endsAt: string;
+  readonly minutes: number;
+}
+
+/**
+ * One worker's approved figures for the week. `approved` weeks carry the approval snapshot's
+ * milliseconds; `not-approved` weeks have time that still waits for approval and are held back
+ * whole; `no-time` workers had no recorded time and may still have approved absences.
+ */
+export interface PayrollWorker {
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly timesheet: 'approved' | 'not-approved' | 'no-time';
+  readonly revision: string | null;
+  readonly approvedAt: string | null;
+  readonly dailyMs: readonly number[] | null;
+  readonly totalMs: number | null;
+  readonly absences: readonly PayrollAbsenceDay[];
+}
+
+export interface PayrollWeek {
+  readonly week: string;
+  readonly timeZone: string;
+  /** The version in force for the week, or the one asked for; null when none is in force. */
+  readonly mapping: PayrollMapping | null;
+  readonly workers: readonly PayrollWorker[];
+}
+
+interface Snapshot {
+  readonly dailyMs?: number[];
+  readonly totalMs?: number;
+  readonly workerName?: string;
+}
+
+/**
+ * The approved figures of one week and the mapping to export them with: the version in force
+ * on its Monday, or a named version to build an earlier file again. Administrators only.
+ */
+export async function payrollWeek(
+  deps: PayrollDeps,
+  actor: Actor | null,
+  week: unknown,
+  version: string | null,
+): Promise<Result<PayrollWeek>> {
+  if (!isWeekStart(week)) return fail({ kind: 'invalid', field: 'week', reason: 'monday' });
+  const allowed = adminOnly(actor);
+  if (!allowed.ok) return allowed;
+  let mapping: PayrollMapping | null;
+  if (version === null) {
+    mapping = mappingInForce(await deps.payroll.list(), week);
+  } else {
+    if (!/^[1-9]\d{0,8}$/.test(version))
+      return fail({ kind: 'invalid', field: 'version', reason: 'number' });
+    mapping = await deps.payroll.get(Number(version));
+    if (mapping === null) return fail({ kind: 'not-found' });
+  }
+
+  const [rows, records, absenceDays, timeZone] = await Promise.all([
+    listTimesheets(deps, actor, week),
+    deps.timesheets.listWeek(week),
+    deps.payroll.approvedAbsenceDays(week, addDays(week, 6)),
+    deps.companyTimeZone(),
+  ]);
+  if (!rows.ok) return rows;
+
+  const workers = new Map<string, PayrollWorker>();
+  const absent = (workerId: string): PayrollAbsenceDay[] =>
+    absenceDays
+      .filter((day) => day.workerId === workerId)
+      .map(({ requestId, date, category, startsAt, endsAt, minutes }) => ({
+        requestId,
+        date,
+        category,
+        startsAt,
+        endsAt,
+        minutes,
+      }));
+  // Approved weeks come from their snapshot, as the T3 export does, even if the worker's
+  // engagement has since ended.
+  for (const record of records) {
+    if (record.state !== 'approved') continue;
+    const snapshot = JSON.parse(record.snapshot ?? '{}') as Snapshot;
+    workers.set(record.workerId, {
+      workerId: record.workerId,
+      workerName: snapshot.workerName ?? '',
+      timesheet: 'approved',
+      revision: record.revision,
+      approvedAt: record.approvedAt,
+      dailyMs: [0, 1, 2, 3, 4, 5, 6].map((day) => snapshot.dailyMs?.[day] ?? 0),
+      totalMs: snapshot.totalMs ?? 0,
+      absences: absent(record.workerId),
+    });
+  }
+  for (const row of rows.value) {
+    if (workers.has(row.workerId)) continue;
+    const absences = absent(row.workerId);
+    if (row.sessionCount === 0 && absences.length === 0) continue;
+    workers.set(row.workerId, {
+      workerId: row.workerId,
+      workerName: row.workerName,
+      timesheet: row.sessionCount === 0 ? 'no-time' : 'not-approved',
+      revision: null,
+      approvedAt: null,
+      dailyMs: null,
+      totalMs: null,
+      absences,
+    });
+  }
+  // A worker with approved absence days but no engagement listed this week is still exported.
+  for (const day of absenceDays) {
+    if (workers.has(day.workerId)) continue;
+    workers.set(day.workerId, {
+      workerId: day.workerId,
+      workerName: day.workerName,
+      timesheet: 'no-time',
+      revision: null,
+      approvedAt: null,
+      dailyMs: null,
+      totalMs: null,
+      absences: absent(day.workerId),
+    });
+  }
+  return ok({
+    week,
+    timeZone,
+    mapping,
+    workers: [...workers.values()].sort((a, b) => a.workerId.localeCompare(b.workerId)),
+  });
+}

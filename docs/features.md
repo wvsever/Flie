@@ -63,3 +63,4 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-10962736-98ef-49d7-98f7-f708036e137d](feature-details.md#feat-10962736-98ef-49d7-98f7-f708036e137d) | Snag list at handover |
 | [FEAT-ba0de658-1a49-4851-a35d-363c67174b8f](feature-details.md#feat-ba0de658-1a49-4851-a35d-363c67174b8f) | Multilingual crew messages |
 | [FEAT-0be340a2-436a-47e5-a7f8-27ea430e5779](feature-details.md#feat-0be340a2-436a-47e5-a7f8-27ea430e5779) | Low-emission zone check for vehicles |
+| [FEAT-ef99d59c-91d3-4194-8db8-c0dd48dcf426](feature-details.md#feat-ef99d59c-91d3-4194-8db8-c0dd48dcf426) | Authenticated demo reviewer and persona switching |

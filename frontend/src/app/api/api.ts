@@ -68,6 +68,10 @@ export class ApiError extends Error {
       'worker-absent',
       'storage-budget',
       'demo-disabled',
+      'overlapping-request',
+      'from-request',
+      'already-started',
+      'absence-over',
     ];
     if (this.reason !== null && known.includes(this.reason))
       return `error.${this.reason}` as MessageKey;

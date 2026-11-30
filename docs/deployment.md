@@ -15,16 +15,17 @@ npm run check                   # format, lint, type checks, repository checks, 
 
 | Command | What it does |
 |---|---|
-| `npm test` | Backend suite (Vitest in workerd with local D1/R2), then the Angular suite (Vitest with jsdom). Each fails if it finds zero tests. |
+| `npm test` | Backend suite (Vitest in workerd with local D1/R2), the [Node.js host](node-host.md) suite (Vitest in plain Node with SQLite and a test S3 server, including the same API conformance checks), then the Angular suite (Vitest with jsdom). Each fails if it finds zero tests. |
 | `npm run test -w backend` / `npm run test -w frontend` | One suite only. |
 | `npm run typecheck` | Strict TypeScript for the Worker, the Angular app and specs, and the tooling scripts. |
 | `npm run lint` / `npm run format:check` | ESLint (strict type-checked and Angular template accessibility rules) and Prettier. |
-| `npm run build` | Production Angular PWA to `frontend/dist/frontend/browser`, then a Worker dry-run bundle to `backend/dist`. Nothing is uploaded. |
+| `npm run build` | Production Angular PWA to `frontend/dist/frontend/browser`, then a Worker dry-run bundle to `backend/dist` and the [Node.js host](node-host.md) bundle to `backend/dist/node-host/flie-node.mjs`. Nothing is uploaded. |
 | `npm run smoke` | Starts `wrangler dev --local` in a throwaway directory and checks health before and after migration, JSON 404s for unknown API paths, SPA fallback, security headers, manifest and icons, and a private R2 put/get/delete. Needs `npm run build` first. |
 | `npm run dev` | Builds the frontend, applies local D1 migrations and serves the app and API on http://localhost:8787. Run `npm run db:seed:local` once for the synthetic demo company, members, workers (one without a login, from a subcontractor), projects, sites and assignments, then use a demo account on the sign-in page. |
 | `npm run workload` | The A3 cost workload: a 25-worker crew works one week through the Worker against local D1 after a year of seeded history. Prints rows read and written per day and per route, and fails if a day exceeds the D1 or Workers free allowance or a request reads 5,000 rows or more. Takes about 15 seconds. See [cost workload](#cost-workload). |
 | `npm run rehearse:backup` | Backup and restore rehearsal (REL1): builds a synthetic installation in a throwaway directory, exports D1 and copies every photo object, restores both into empty local storage and compares every table and photo checksum. It also checks that the comparison catches a changed row. Needs `npm run build -w frontend` first. Takes about 30 seconds. See [backup and restore](#backup-and-restore). |
 | `npm run rehearse:bootstrap` | Rehearses `npm run bootstrap:admin` against a throwaway local database: an empty database, a repeated run before the link is used, a run once an administrator exists, and bad input. Takes about 25 seconds. See [sign-in configuration](#sign-in-configuration). |
+| `npm run rehearse:node-host` | Node.js host rehearsal (REL2): builds a synthetic Cloudflare installation in local D1 and R2, backs it up, imports the backup into the [Node.js host](node-host.md) (SQLite and an in-process S3 test server), compares every table and photo checksum, checks that a changed object is refused, then serves it and prints start-up time, memory and request latency. Needs `npm run build` first. Takes about 35 seconds. |
 | `npm run demo` | Builds the frontend, **replaces** the local database with a realistic demo company and serves it on http://localhost:8787. See [demo company](#demo-company). |
 | `npm run demo:data -- [--reset] [--language nl\|fr] [--crew 25]` | Builds only the demo company. Refuses to replace existing local data without `--reset`. `--crew` adds up to 200 more employees across the active sites; 25 take about two minutes, mostly waiting out the change rate limit. |
 | `npm run demo:snapshot` | Rebuilds `database/seed/demo-company.sql`, the public demo's company, through the app in a throwaway database: no photos and no clock-ins for today. Run it after a migration; a backend test fails until it is rebuilt. Needs `npm run build -w frontend`. See [public demo installation](#public-demo-installation). |
@@ -186,6 +187,10 @@ Check each copied object's SHA-256 against `photos.json` before relying on the b
 4. Deploy the same release, sign in as an administrator, and check the health endpoint, a week's timesheet export and a photo. Then compare row counts and photo checksums with the backup, as the rehearsal does.
 5. Only then point the domain at the restored environment.
 
+## Leaving Cloudflare
+
+An installation can be moved to the experimental [Node.js host](node-host.md): one Node.js process with a SQLite file and a private S3-compatible bucket, running the same Worker code. Its `import` command takes the backup above and checks every photo against its recorded SHA-256 before and after writing it. It is proven locally only ([ADR 0022](adr/0022-node-host.md)); do not run a pilot on it yet.
+
 ## Public demo installation
 
 A public demo lets reviewers try Flie as the synthetic administrator, supervisor or worker with one click, without an identity provider ([ADR 0016](adr/0016-public-demo-mode.md)). It is a separate installation with its own database, synthetic data only, and is never promoted to production.
@@ -263,4 +268,10 @@ Each request gets a D1 binding wrapper that adds up `rows_read` and `rows_writte
 3. Read the D1 rows read and written, and the Worker requests and CPU time, from the Cloudflare dashboard's analytics for that window. Compare them with the local figures.
 4. Record the region, the date, the CPU time distribution per route and the maximum, errors and the quotas consumed. Store them as new results under the same evidence entry.
 5. Delete the staging data, or keep it as synthetic staging data only.
+## Authenticated demo target
 
+**Planned; not deployable yet.** [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026) · [DEMO-AUTH](implementation-plan.md#ticket-demo-auth). Current public-demo instructions above remain valid until cutover.
+
+Use the separate demo Worker, D1 and optional generated-photo KV, no R2. Register Google and Microsoft clients for the exact demo origin plus `/api/v1/auth/callback`, with Microsoft personal and work/school account support. Verify official issuer/discovery, tenant, redirect and consent requirements. Configure `OIDC_PROVIDERS` as a deployment-specific JSON string containing id/name/issuer/clientId, and `OIDC_CLIENT_SECRETS` as a Worker secret keyed by provider ID. Never commit credentials. Implement and validate the new `DEMO_MODE=authenticated-demo` value before using it; never set `DEV_SIGN_IN` on hosted demo or fall back to anonymous access.
+
+Ensure deployment renderer and scheduled refresh preserve configuration/secrets, reset and synthetic data, and invalidate reviewer sessions. Exclude reviewer records from snapshots and exports. Disable live external operations. Verify both real provider flows, logout, persona switching, security tests, free-tier quotas and privacy notice in staging before deploying passing CI. Report any provider or hostname registration blocker; do not claim the new mode is live.

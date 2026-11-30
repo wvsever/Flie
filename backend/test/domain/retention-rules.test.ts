@@ -130,6 +130,7 @@ describe('retention of plans, work orders and audit events', () => {
         auditYears: null,
         endedRecordYears: null,
         officialSubmissionYears: null,
+        mileageYears: null,
       }),
     ).toEqual({
       plans: null,
@@ -137,6 +138,7 @@ describe('retention of plans, work orders and audit events', () => {
       audit: null,
       ended: null,
       officialSubmissions: null,
+      mileage: null,
     });
   });
 
@@ -148,6 +150,7 @@ describe('retention of plans, work orders and audit events', () => {
         auditYears: 30,
         endedRecordYears: 7,
         officialSubmissionYears: 2,
+        mileageYears: 10,
       }),
     ).toEqual({
       plans: '2025-11-30',
@@ -155,6 +158,7 @@ describe('retention of plans, work orders and audit events', () => {
       audit: '1996-11-30',
       ended: '2019-11-30',
       officialSubmissions: '2024-11-30',
+      mileage: '2016-11-30',
     });
     expect(recordCutoff('2028-02-29', 1)).toBe('2027-02-28');
     expect(recordCutoff('2028-02-29', 4)).toBe('2024-02-29');

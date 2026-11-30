@@ -1,4 +1,5 @@
 import type { Absence, PlanningStore, ScheduleRevision } from '../../application/planning-ports';
+import type { AbsenceCategory } from '../../domain/absence-requests';
 import type { PlannedShift } from '../../domain/planning';
 
 interface ShiftRow {
@@ -17,6 +18,8 @@ interface AbsenceRow {
   starts_at: string;
   ends_at: string;
   reason: string;
+  request_id: string | null;
+  category: AbsenceCategory | null;
 }
 interface RevisionRow {
   number: number;
@@ -43,6 +46,8 @@ const toAbsence = (r: AbsenceRow): Absence => ({
   startsAt: r.starts_at,
   endsAt: r.ends_at,
   reason: r.reason,
+  requestId: r.request_id,
+  category: r.category,
 });
 const toRevision = (r: RevisionRow): ScheduleRevision => ({
   number: r.number,
@@ -52,6 +57,10 @@ const toRevision = (r: RevisionRow): ScheduleRevision => ({
   fromDate: r.from_date,
   shifts: JSON.parse(r.shifts) as PlannedShift[],
 });
+
+/** Absences with the category of the request they come from, if any. */
+const ABSENCES = `SELECT a.*, r.category FROM absences a
+  LEFT JOIN absence_requests r ON r.id = a.request_id`;
 
 const isDuplicate = (error: unknown): boolean =>
   error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message);
@@ -131,7 +140,7 @@ export class D1PlanningStore implements PlanningStore {
   async absencesBetween(from: string, to: string): Promise<Absence[]> {
     const rows = await this.db
       .prepare(
-        'SELECT * FROM absences WHERE absence_date BETWEEN ? AND ? ORDER BY absence_date, starts_at LIMIT 1000',
+        `${ABSENCES} WHERE a.absence_date BETWEEN ? AND ? ORDER BY a.absence_date, a.starts_at LIMIT 1000`,
       )
       .bind(from, to)
       .all<AbsenceRow>();
@@ -140,17 +149,14 @@ export class D1PlanningStore implements PlanningStore {
 
   async absencesOn(workerId: string, date: string): Promise<Absence[]> {
     const rows = await this.db
-      .prepare('SELECT * FROM absences WHERE absence_date = ? AND worker_id = ?')
+      .prepare(`${ABSENCES} WHERE a.absence_date = ? AND a.worker_id = ?`)
       .bind(date, workerId)
       .all<AbsenceRow>();
     return rows.results.map(toAbsence);
   }
 
   async getAbsence(id: string): Promise<Absence | null> {
-    const rows = await this.db
-      .prepare('SELECT * FROM absences WHERE id = ?')
-      .bind(id)
-      .all<AbsenceRow>();
+    const rows = await this.db.prepare(`${ABSENCES} WHERE a.id = ?`).bind(id).all<AbsenceRow>();
     const row = rows.results[0];
     return row === undefined ? null : toAbsence(row);
   }

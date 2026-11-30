@@ -67,3 +67,11 @@ A maintainer can reopen a proposal when its underlying requirement or evidence c
 **Unnecessary sensitive dossier and mandatory internal clock restrictions (proposed guardrail)**
 
 **Status** — Proposed extension. No medical diagnoses, wholesale identity-document collection, continuous tracking or blocking internal hours because a regulatory document is missing. Store only necessary evidence, show exceptions, and enforce actor/eligibility requirements on official actions separately.
+
+## F-R-9723d977-eaa9-48cd-ac40-993370b865e4
+
+**Isolated reviewer workspaces and database cloning**
+
+**Declined approach** — Private company per reviewer, tenant IDs, workspace overlays, D1 copies or personal reset endpoints.
+
+**Status** — Declined by owner, 30 November 2026. One shared synthetic company, independent reviewer sessions and selection of active fictional personas. Shared edits and nightly reset are accepted. Preserve one company per installation and free-tier footprint. See [D-9b53b3a2-c4ac-4e06-9585-0b19631090b1](decisions-details.md#d-9b53b3a2-c4ac-4e06-9585-0b19631090b1).

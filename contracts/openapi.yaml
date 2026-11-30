@@ -885,6 +885,253 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /vehicles:
+    get:
+      operationId: listVehicles
+      summary: Every company vehicle with its dated assignments and last odometer reading (administrators).
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [vehicles]
+                properties:
+                  vehicles: { type: array, items: { $ref: '#/components/schemas/VehicleView' } }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createVehicle
+      summary: Register a company vehicle (administrators). Its odometer unit is fixed for life.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [label, unit]
+              properties:
+                label: { type: string, minLength: 1, maxLength: 80 }
+                plate: { type: [string, 'null'], maxLength: 20 }
+                unit: { $ref: '#/components/schemas/OdometerUnit' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Vehicle' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicles/{id}:
+    patch:
+      operationId: updateVehicle
+      summary: Rename a vehicle, change its plate, archive or restore it (administrators).
+      description: >-
+        The unit cannot change (422 unit fixed). Archiving is refused with 409 vehicle-assigned while an assignment runs
+        today or later; a stale version is 409 version-mismatch.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                label: { type: string, minLength: 1, maxLength: 80 }
+                plate: { type: [string, 'null'], maxLength: 20 }
+                state: { type: string, enum: [active, archived] }
+                version: { type: integer }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Vehicle' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicles/{id}/assignments:
+    post:
+      operationId: assignVehicle
+      summary: Give a vehicle to one worker over an inclusive date range (administrators).
+      description: >-
+        A vehicle is with one worker on any day: an assignment overlapping another of the same vehicle is 409
+        overlapping-vehicle-assignment. To reassign a shared vehicle, end the current assignment and start the next on a
+        later day. 409 vehicle-archived or worker-inactive otherwise.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [workerId, startsOn]
+              properties:
+                workerId: { type: string, format: uuid }
+                startsOn: { $ref: '#/components/schemas/LocalDate' }
+                endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehicleAssignment' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicle-assignments/{id}/end:
+    post:
+      operationId: endVehicleAssignment
+      summary: Set a vehicle assignment's last day (administrators); it is never deleted.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { $ref: '#/components/requestBodies/End' }
+      responses:
+        '200':
+          description: Ended
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehicleAssignment' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/vehicles:
+    get:
+      operationId: getMyVehicles
+      summary: The vehicles the member holds today, with each one's last reading, for recording a trip.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyVehicles' }
+  /me/trips:
+    post:
+      operationId: recordTrip
+      summary: Record one of the member's own trips from two odometer readings; there is no location data.
+      description: >-
+        id is the client's mutation id: a replay returns the stored trip with 200, and the same id with other values is
+        409 mutation-reused. The vehicle must be the member's on tripDate (409 vehicle-not-assigned, also for any other
+        vehicle id), and tripDate today or up to 7 days back (409 in-the-future or too-old). Readings are whole numbers
+        in the vehicle's unit, end not below start, at most 2000 apart. A range overlapping another trip of the vehicle
+        is 409 overlapping-trip; readings that go back in time against another day's trip are 409 reading-out-of-order.
+        worksiteId must be a site the member is assigned to that day (422 not-assigned-to-site).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, vehicleId, tripDate, startReading, endReading]
+              properties:
+                id: { type: string, format: uuid }
+                vehicleId: { type: string, format: uuid }
+                tripDate: { $ref: '#/components/schemas/LocalDate' }
+                startReading: { type: integer, minimum: 0, maximum: 9999999 }
+                endReading: { type: integer, minimum: 0, maximum: 9999999 }
+                purpose: { oneOf: [{ $ref: '#/components/schemas/TripPurpose' }, { type: 'null' }] }
+                worksiteId: { type: [string, 'null'], format: uuid }
+      responses:
+        '200':
+          description: A replay; the stored trip.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TripOutcome' }
+        '201':
+          description: Recorded
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TripOutcome' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /trips:
+    get:
+      operationId: listTrips
+      summary: Trips dated in a period the reader may see, for the list and the CSV export built on the device.
+      description: >-
+        Administrators see every trip; supervisors their own and those linked to a site they supervise on the trip's day;
+        workers only their own. complete is true only for administrators. The period is at most 366 days; more than 5000
+        trips is 409 too-many-trips rather than a partial answer.
+      parameters:
+        - {
+            name: from,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+        - {
+            name: to,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [from, to, complete, trips]
+                properties:
+                  from: { $ref: '#/components/schemas/LocalDate' }
+                  to: { $ref: '#/components/schemas/LocalDate' }
+                  complete: { type: boolean }
+                  trips: { type: array, items: { $ref: '#/components/schemas/Trip' } }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /trips/{id}:
+    get:
+      operationId: getTrip
+      summary: One trip with its corrections, under the same scope as the list; 404 otherwise.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Trip' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /trips/{id}/corrections:
+    post:
+      operationId: correctTrip
+      summary: Correct a trip's odometer readings with a reason (administrators); what was recorded is kept.
+      description: >-
+        id is the correction's mutation id: a replay returns the trip with 200; the same id with other values is 409
+        mutation-reused. version is the trip's version read (409 version-mismatch). The new readings are checked like a
+        new trip's against the vehicle's other trips; unchanged readings are 409 nothing-to-correct.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, version, startReading, endReading, reason]
+              properties:
+                id: { type: string, format: uuid }
+                version: { type: integer }
+                startReading: { type: integer, minimum: 0, maximum: 9999999 }
+                endReading: { type: integer, minimum: 0, maximum: 9999999 }
+                reason: { type: string, minLength: 3, maxLength: 500 }
+      responses:
+        '200':
+          description: A replay; the trip as it is.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TripOutcome' }
+        '201':
+          description: Corrected
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TripOutcome' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /me/day:
     get:
       operationId: getMyDay
@@ -1501,7 +1748,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     delete:
       operationId: removeAbsence
-      summary: Remove an absence (administrators).
+      summary: Remove an absence (administrators). A day of an approved request is 409 from-request; cancel the request instead.
       responses:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -1551,6 +1798,201 @@ paths:
                         shift: { $ref: '#/components/schemas/Shift' }
                         before: { $ref: '#/components/schemas/Shift' }
                         worksiteLabel: { type: string }
+  /me/absence-requests:
+    get:
+      operationId: myAbsenceRequests
+      summary: The signed-in worker's own holiday and absence requests, newest first (at most 100).
+      responses:
+        '200':
+          description: The requests; empty for a member without a worker record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [requests]
+                properties:
+                  requests: { type: array, items: { $ref: '#/components/schemas/AbsenceRequest' } }
+        '401': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: requestAbsence
+      summary: Ask for time off for oneself (E2, ADR 0024). Needs a connection; nothing is queued offline.
+      description: >-
+        One to 31 consecutive days from today on, at most 400 days ahead, each whole or part of a day in the
+        company's time zone. The id is the mutation id: the same request again answers 200 with replayed true, a
+        different body under the same id is 409 mutation-reused. 409 no-worker, worker-inactive, no-engagement or
+        overlapping-request (with one's own pending or approved request); 422 for a category outside the list, days
+        that are empty, too many, not consecutive, in the past, too far ahead or at a time that does not exist
+        (nonexistent-time, in the hour skipped when clocks go forward).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, category, days]
+              properties:
+                id: { type: string, format: uuid }
+                category: { $ref: '#/components/schemas/AbsenceCategory' }
+                days:
+                  type: array
+                  minItems: 1
+                  maxItems: 31
+                  items: { $ref: '#/components/schemas/RequestedDay' }
+      responses:
+        '201':
+          description: Requested; pending.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AbsenceRequestOutcome' }
+        '200':
+          description: A replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AbsenceRequestOutcome' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /absence-requests:
+    get:
+      operationId: openAbsenceRequests
+      summary: Pending requests with the shifts they overlap, and approved ones not yet over (administrators).
+      responses:
+        '200':
+          description: The open requests, pending first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [requests]
+                properties:
+                  requests: { type: array, items: { $ref: '#/components/schemas/AbsenceRequest' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /absence-requests/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getAbsenceRequest
+      summary: One request, for its worker or an administrator; 404 for anyone else.
+      responses:
+        '200':
+          description: The request, with its conflicts.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AbsenceRequest' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /absence-requests/{id}/actions:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: actOnAbsenceRequest
+      summary: Approve, refuse or cancel a request from the version the person saw.
+      description: >-
+        Administrators approve or refuse a pending request, never their own (409 self-approval); a refusal may carry a
+        reason from the list. Approval is refused with 409 overlapping-shift, listing the shift ids as blockers, while a
+        draft shift overlaps the requested time; once approved, each day becomes an absence on the plan. The worker
+        cancels a pending request, or an approved one before its first day (409 already-started); an administrator
+        cancels someone else's approved request until its last day has passed (409 absence-over), with a required
+        reason. A repeated mutationId replays; a stale version is 409 stale-version. Someone else's request is 404.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action, mutationId, version]
+              properties:
+                action: { type: string, enum: [approve, refuse, cancel] }
+                mutationId: { type: string, format: uuid }
+                version: { type: integer, minimum: 1 }
+                reason: { $ref: '#/components/schemas/AbsenceDecisionReason' }
+      responses:
+        '200':
+          description: Changed, or a replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AbsenceRequestOutcome' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /payroll/mappings:
+    get:
+      operationId: listPayrollMappings
+      summary: Every payroll mapping version, newest first (administrators; E2, ADR 0023).
+      responses:
+        '200':
+          description: The versions; empty until an administrator saves one.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [mappings]
+                properties:
+                  mappings: { type: array, items: { $ref: '#/components/schemas/PayrollMapping' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createPayrollMapping
+      summary: Save a new payroll mapping version on top of the latest one (administrators).
+      description: >-
+        Versions are never edited or deleted. basedOnVersion is the latest version the administrator saw (0 before
+        the first); otherwise 409 stale-version. effectiveFrom is a Monday after the latest version's (422
+        not-after-latest). Each code is optional, at most 20 characters, starts with a letter or digit and holds only
+        letters, digits, dot, underscore, hyphen and slash; at least one kind must be mapped. A repeated mutationId
+        with the same body answers 200 with replayed true; a different body is 409 mutation-reused. Audited.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mutationId, basedOnVersion, effectiveFrom, formatName, codes]
+              properties:
+                mutationId: { type: string, format: uuid }
+                basedOnVersion: { type: integer, minimum: 0 }
+                effectiveFrom: { type: string, format: date }
+                formatName: { type: string, minLength: 1, maxLength: 60 }
+                codes: { $ref: '#/components/schemas/PayrollCodes' }
+      responses:
+        '201':
+          description: Saved as the next version.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayrollMappingOutcome' }
+        '200':
+          description: A replay of the same save.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayrollMappingOutcome' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /payroll/week:
+    get:
+      operationId: payrollWeek
+      summary: The approved figures of one week and the mapping to export them with (administrators).
+      description: >-
+        Approved weeks carry their approval snapshot, as the CSV export does; weeks with time that is not approved are
+        listed as not-approved and hold back the worker's lines; approved absence days come from approved requests.
+        The mapping is the version in force on the week's Monday, or the named version to build an earlier file
+        again (404 when it does not exist). The browser builds the payroll file and reconciles its totals.
+      parameters:
+        - { name: week, in: query, required: true, schema: { type: string, format: date } }
+        - { name: version, in: query, required: false, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: The week.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayrollWeek' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /photo-policy:
     get:
       operationId: getPhotoPolicy
@@ -1662,7 +2104,8 @@ paths:
         sign-in or a sweep, or describe a record that no longer exists. With endedRecordYears it deletes engagements and
         assignments that ended more than that many years ago, archived worksites and projects, and deactivated workers
         without a login, each only once no kept record refers to it. With officialSubmissionYears it deletes received and rejected official
-        submissions last changed more than that many years ago, with their audit events; an unsettled one is never deleted. null stops deletion of that kind. A field left out
+        submissions last changed more than that many years ago, with their audit events; an unsettled one is never deleted. With mileageYears it deletes
+        vehicle trips dated more than that many years ago, with their corrections and audit events. null stops deletion of that kind. A field left out
         keeps its saved value. version is the one read (0 before the first save); otherwise 409 version-mismatch.
       requestBody:
         required: true
@@ -1678,6 +2121,7 @@ paths:
                 auditYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+                mileageYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -2291,6 +2735,156 @@ components:
         endsAt: { type: string }
         reason: { type: string }
         workerName: { type: string }
+        requestId:
+          type: [string, 'null']
+          format: uuid
+          description: The approved absence request this day comes from; such a day is removed by cancelling the request (409 from-request otherwise).
+        category:
+          oneOf: [{ $ref: '#/components/schemas/AbsenceCategory' }, { type: 'null' }]
+    AbsenceCategory:
+      type: string
+      description: A fixed list with no free text. Sickness is not a category (ADR 0024).
+      enum: [holiday, compensatory-rest, unpaid-leave, family-event, training, other-leave]
+    AbsenceDecisionReason:
+      type: string
+      enum: [staffing, schedule-conflict, short-notice, worker-asked, entered-in-error, other]
+    RequestedDay:
+      type: object
+      required: [date]
+      description: A whole day when startsAt and endsAt are left out; otherwise part of it, in the company's time zone. endsAt may be 24:00.
+      properties:
+        date: { type: string, format: date }
+        startsAt: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        endsAt: { type: string, pattern: '^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$' }
+    AbsenceRequest:
+      type: object
+      required:
+        [
+          id,
+          workerId,
+          workerName,
+          category,
+          firstDate,
+          lastDate,
+          minutes,
+          days,
+          state,
+          decisionReason,
+          decidedAt,
+          version,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        workerName: { type: string }
+        category: { $ref: '#/components/schemas/AbsenceCategory' }
+        firstDate: { type: string, format: date }
+        lastDate: { type: string, format: date }
+        minutes:
+          type: integer
+          description: Elapsed minutes over all days in the company's time zone; a whole DST day counts 23 or 25 hours.
+        days:
+          type: array
+          items:
+            type: object
+            required: [date, startsAt, endsAt, minutes]
+            properties:
+              date: { type: string, format: date }
+              startsAt: { type: string }
+              endsAt: { type: string }
+              minutes: { type: integer }
+        state: { type: string, enum: [pending, approved, refused, cancelled] }
+        decisionReason:
+          oneOf: [{ $ref: '#/components/schemas/AbsenceDecisionReason' }, { type: 'null' }]
+        decidedAt: { type: [string, 'null'], format: date-time }
+        version: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        conflicts:
+          type: array
+          description: Only on the administrator's list and a single read. Planned shifts block approval (409 overlapping-shift); published ones were removed from the draft but are still in the plan workers see until the next publish.
+          items:
+            type: object
+            required: [shiftId, date, startsAt, endsAt, worksiteLabel, kind]
+            properties:
+              shiftId: { type: string, format: uuid }
+              date: { type: string, format: date }
+              startsAt: { type: string }
+              endsAt: { type: string }
+              worksiteLabel: { type: string }
+              kind: { type: string, enum: [planned, published] }
+    AbsenceRequestOutcome:
+      type: object
+      required: [request, replayed]
+      properties:
+        request: { $ref: '#/components/schemas/AbsenceRequest' }
+        replayed: { type: boolean }
+    PayrollCodes:
+      type: object
+      additionalProperties: false
+      description: The payroll provider's code for each kind of hours, or null when not mapped. Entered by the company; Flie ships no provider's codes.
+      properties:
+        worked: { type: [string, 'null'], maxLength: 20 }
+        holiday: { type: [string, 'null'], maxLength: 20 }
+        compensatory-rest: { type: [string, 'null'], maxLength: 20 }
+        unpaid-leave: { type: [string, 'null'], maxLength: 20 }
+        family-event: { type: [string, 'null'], maxLength: 20 }
+        training: { type: [string, 'null'], maxLength: 20 }
+        other-leave: { type: [string, 'null'], maxLength: 20 }
+    PayrollMapping:
+      type: object
+      required: [version, effectiveFrom, formatName, codes, createdAt]
+      properties:
+        version: { type: integer, minimum: 1 }
+        effectiveFrom: { type: string, format: date, description: A Monday. }
+        formatName: { type: string }
+        codes: { $ref: '#/components/schemas/PayrollCodes' }
+        createdAt: { type: string, format: date-time }
+    PayrollMappingOutcome:
+      type: object
+      required: [mapping, replayed]
+      properties:
+        mapping: { $ref: '#/components/schemas/PayrollMapping' }
+        replayed: { type: boolean }
+    PayrollWeek:
+      type: object
+      required: [week, timeZone, mapping, workers]
+      properties:
+        week: { type: string, format: date }
+        timeZone: { type: string }
+        mapping:
+          oneOf: [{ $ref: '#/components/schemas/PayrollMapping' }, { type: 'null' }]
+        workers:
+          type: array
+          items:
+            type: object
+            required:
+              [workerId, workerName, timesheet, revision, approvedAt, dailyMs, totalMs, absences]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              timesheet: { type: string, enum: [approved, not-approved, no-time] }
+              revision: { type: [string, 'null'] }
+              approvedAt: { type: [string, 'null'], format: date-time }
+              dailyMs:
+                type: [array, 'null']
+                items: { type: integer }
+                description: Worked milliseconds per day, Monday first, from the approval snapshot.
+              totalMs: { type: [integer, 'null'] }
+              absences:
+                type: array
+                items:
+                  type: object
+                  required: [requestId, date, category, startsAt, endsAt, minutes]
+                  properties:
+                    requestId: { type: string, format: uuid }
+                    date: { type: string, format: date }
+                    category: { $ref: '#/components/schemas/AbsenceCategory' }
+                    startsAt: { type: string }
+                    endsAt: { type: string }
+                    minutes: { type: integer }
     RevisionSummary:
       type: object
       required: [number, publishedAt]
@@ -2508,6 +3102,7 @@ components:
           auditYears,
           endedRecordYears,
           officialSubmissionYears,
+          mileageYears,
           version,
         ]
       properties:
@@ -2517,7 +3112,145 @@ components:
         auditYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+        mileageYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         version: { type: integer, minimum: 0 }
+    OdometerUnit:
+      type: string
+      enum: [km, mi]
+    TripPurpose:
+      type: string
+      description: An internal category only; Flie does not classify trips for tax or benefit-in-kind purposes.
+      enum: [site, supplies, client, other]
+    Vehicle:
+      type: object
+      required: [id, label, plate, unit, state, version]
+      properties:
+        id: { type: string, format: uuid }
+        label: { type: string }
+        plate: { type: [string, 'null'] }
+        unit: { $ref: '#/components/schemas/OdometerUnit' }
+        state: { type: string, enum: [active, archived] }
+        version: { type: integer }
+    VehicleAssignment:
+      type: object
+      required: [id, vehicleId, workerId, startsOn, endsOn, version]
+      properties:
+        id: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        startsOn: { $ref: '#/components/schemas/LocalDate' }
+        endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        version: { type: integer }
+    VehicleView:
+      allOf:
+        - { $ref: '#/components/schemas/Vehicle' }
+        - type: object
+          required: [assignments, lastReading]
+          properties:
+            assignments:
+              type: array
+              items:
+                allOf:
+                  - { $ref: '#/components/schemas/VehicleAssignment' }
+                  - type: object
+                    required: [workerName]
+                    properties:
+                      workerName: { type: string }
+            lastReading: { type: [integer, 'null'] }
+    MyVehicles:
+      type: object
+      required: [date, earliestDate, workerId, vehicles]
+      properties:
+        date: { $ref: '#/components/schemas/LocalDate' }
+        earliestDate: { $ref: '#/components/schemas/LocalDate' }
+        workerId: { type: [string, 'null'], format: uuid }
+        vehicles:
+          type: array
+          items:
+            type: object
+            required: [id, label, plate, unit, lastReading]
+            properties:
+              id: { type: string, format: uuid }
+              label: { type: string }
+              plate: { type: [string, 'null'] }
+              unit: { $ref: '#/components/schemas/OdometerUnit' }
+              lastReading: { type: [integer, 'null'] }
+    TripCorrection:
+      type: object
+      required:
+        [
+          id,
+          tripId,
+          previousStartReading,
+          previousEndReading,
+          startReading,
+          endReading,
+          reason,
+          correctedBy,
+          correctedByName,
+          correctedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        tripId: { type: string, format: uuid }
+        previousStartReading: { type: integer }
+        previousEndReading: { type: integer }
+        startReading: { type: integer }
+        endReading: { type: integer }
+        reason: { type: string }
+        correctedBy: { type: string, format: uuid }
+        correctedByName: { type: [string, 'null'] }
+        correctedAt: { type: string, format: date-time }
+    Trip:
+      type: object
+      required:
+        [
+          id,
+          vehicleId,
+          vehicleLabel,
+          plate,
+          unit,
+          workerId,
+          workerName,
+          tripDate,
+          startReading,
+          endReading,
+          recordedStartReading,
+          recordedEndReading,
+          purpose,
+          worksiteId,
+          worksiteLabel,
+          recordedBy,
+          recordedAt,
+          version,
+          corrections,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        vehicleLabel: { type: string }
+        plate: { type: [string, 'null'] }
+        unit: { $ref: '#/components/schemas/OdometerUnit' }
+        workerId: { type: string, format: uuid }
+        workerName: { type: string }
+        tripDate: { $ref: '#/components/schemas/LocalDate' }
+        startReading: { type: integer, description: The reading in force, after any correction. }
+        endReading: { type: integer }
+        recordedStartReading: { type: integer, description: As first recorded; never changed. }
+        recordedEndReading: { type: integer }
+        purpose: { oneOf: [{ $ref: '#/components/schemas/TripPurpose' }, { type: 'null' }] }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        worksiteLabel: { type: [string, 'null'] }
+        recordedBy: { type: string, format: uuid }
+        recordedAt: { type: string, format: date-time }
+        version: { type: integer }
+        corrections: { type: array, items: { $ref: '#/components/schemas/TripCorrection' } }
+    TripOutcome:
+      type: object
+      required: [trip, replayed]
+      properties:
+        trip: { $ref: '#/components/schemas/Trip' }
+        replayed: { type: boolean }
     WorkOrderOutcome:
       type: object
       required: [workOrder, replayed]
