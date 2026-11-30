@@ -8,6 +8,7 @@ import {
   output,
   signal,
   untracked,
+  type OnDestroy,
   type OnInit,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
@@ -342,7 +343,7 @@ export class WorkOrderNote {
     </section>
   `,
 })
-export class MyWorkOrders extends WorkOrderList implements OnInit {
+export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
   private readonly cache = inject(AccountCache);
   private readonly company = inject(CompanyProfile);
   private readonly outbox = inject(Outbox);
@@ -386,8 +387,35 @@ export class MyWorkOrders extends WorkOrderList implements OnInit {
     });
   }
 
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  /**
+   * The connection often returns in steps, so a send that still fails just after reconnecting
+   * is tried a few more times, as the photo queue does.
+   */
+  private readonly onOnline = (): void => {
+    void this.sendAfterReconnect(3);
+  };
+
   ngOnInit(): void {
+    window.addEventListener('online', this.onOnline);
     void this.reload();
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('online', this.onOnline);
+    clearTimeout(this.retryTimer);
+  }
+
+  private async sendAfterReconnect(attemptsLeft: number): Promise<void> {
+    if (this.waiting().size === 0) return;
+    const outcome = await this.outbox.sync();
+    if (outcome === 'offline' && attemptsLeft > 0) {
+      clearTimeout(this.retryTimer);
+      this.retryTimer = setTimeout(
+        () => void this.sendAfterReconnect(attemptsLeft - 1),
+        (4 - attemptsLeft) * 3000,
+      );
+    }
   }
 
   protected async reload(): Promise<void> {
