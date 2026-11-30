@@ -48,6 +48,26 @@ describe('Outbox', () => {
     expect(outbox.pending()).toEqual([]);
   });
 
+  it('sends a tap made while a run is already sending, in the same run and in order', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
+    const run = outbox.sync();
+    await flushMicrotasks();
+    const first = http.expectOne('/api/v1/me/time-events');
+    // The worker taps Stop work while the start is on its way; that sync joins the running one.
+    await outbox.add('/me/time-events', { id: 'a2', type: 'stop' });
+    const joined = outbox.sync();
+    first.flush({ replayed: false }, { status: 201, statusText: 'Created' });
+    await flushMicrotasks();
+    const second = http.expectOne('/api/v1/me/time-events');
+    expect(second.request.body).toEqual({ id: 'a2', type: 'stop' });
+    second.flush({ replayed: false }, { status: 201, statusText: 'Created' });
+    expect(await run).toBe('synced');
+    expect(await joined).toBe('synced');
+    expect(outbox.pending()).toEqual([]);
+    expect(outbox.confirmed().map((action) => action.id)).toEqual(['a1', 'a2']);
+  });
+
   it('keeps everything and stops when the network fails, then resends the identical body', async () => {
     const outbox = setup();
     await outbox.add('/me/time-events', {

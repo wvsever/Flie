@@ -129,7 +129,13 @@ export class Outbox {
 
   private async run(): Promise<SyncOutcome> {
     let outcome: SyncOutcome = 'idle';
-    for (const action of this.pending()) {
+    // A tap made while this run is sending joins it, so look for waiting actions again after each
+    // send rather than only those waiting when the run began; each is tried once per run, in order.
+    const tried = new Set<string>();
+    for (;;) {
+      const action = this.pending().find((candidate) => !tried.has(candidate.id));
+      if (action === undefined) break;
+      tried.add(action.id);
       try {
         await this.api.send('POST', action.path, action.body, { timeoutMs: SEND_TIMEOUT_MS });
         await this.remove(action.id);

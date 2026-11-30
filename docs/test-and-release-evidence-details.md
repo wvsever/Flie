@@ -475,6 +475,14 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Tests:** two Angular tests reproduce the race with a refresh still on its way when the worker taps **Start work**. The first fails without the fix. Afterwards `npm run check` passed with 450 backend tests, 107 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests.
 - **Not proven:** that this was the only cause of run 47's failure. The shared browser-test database can still let one test's worker state affect another.
 
+**CI run 49 and a tap during a running sync, 30 November 2026:**
+
+- **The failure:** CI run 49 at `79bb12f` (https://github.com/wvsever/Flie/actions/runs/46382551722) **failed** the keyboard flow on desktop. The worker stopped work, but the card still showed "1 action(s) recorded on this device, waiting to be sent". The server therefore still had the worker working, and three later tests that start work for the same worker timed out.
+- **The cause, in the app:** a tap made while the outbox was already sending joined that run. The run only sent the actions that were waiting when it began, so the new tap stayed on the phone until the next reconnect, tap or **Send now**. A worker could believe they had stopped while the server never heard it.
+- **The fix:** the run now looks again for waiting actions after each send, still in order and trying each once per run.
+- **Tests:** an outbox test taps Stop work while the start is being sent; it fails without the fix. Afterwards `npm run check` passed with 450 backend tests, 108 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests, and a second browser run passed all 100 tests.
+- **Likely link to run 47:** the same stranded tap can leave the shared test worker in the wrong state for the tests after it. That fits run 47's failures too, though it is not proven.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
