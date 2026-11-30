@@ -72,7 +72,8 @@ export type RouteId =
   | 'plan.publish'
   | 'me.schedule'
   | 'photoPolicy.get'
-  | 'photoPolicy.update';
+  | 'photoPolicy.update'
+  | 'timesheets.approvals';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -134,6 +135,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/timesheets/export', methods: { GET: 'timesheets.export' } },
   { path: '/me/timesheets/submit', methods: { POST: 'me.timesheets.submit' } },
   { path: '/timesheets/entries', methods: { GET: 'timesheets.entries' } },
+  { path: '/timesheets/approvals', methods: { GET: 'timesheets.approvals' } },
   { path: '/timesheets/corrections', methods: { POST: 'timesheets.corrections' } },
   {
     path: '/worksites/:id/work-orders',

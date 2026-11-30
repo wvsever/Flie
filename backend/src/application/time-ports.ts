@@ -43,6 +43,28 @@ export interface TimesheetRecord {
   readonly version: number;
 }
 
+/** One approval of a week, kept as it was. */
+export interface TimesheetApproval {
+  readonly id: string;
+  readonly workerId: string;
+  readonly weekStart: string;
+  readonly sequence: number;
+  readonly revision: string;
+  readonly snapshot: string;
+  readonly approvedBy: string | null;
+  readonly approvedAt: string;
+  readonly reopenedBy: string | null;
+  readonly reopenedAt: string | null;
+  readonly reopenReason: string | null;
+  readonly approvedByName: string | null;
+  readonly reopenedByName: string | null;
+}
+
+/** Written in the same batch as the timesheet, and only when its write applied. */
+export type ApprovalEvent =
+  | { readonly kind: 'approved'; readonly id: string }
+  | { readonly kind: 'reopened'; readonly reason: string };
+
 /** Persistence for weekly timesheet state. Writes are conditional on the version read. */
 export interface TimesheetStore {
   get(workerId: string, weekStart: string): Promise<TimesheetRecord | null>;
@@ -54,5 +76,9 @@ export interface TimesheetStore {
     actorId: string,
     action: string,
     now: string,
+    event?: ApprovalEvent,
   ): Promise<boolean>;
+  /** Every approval of the week, oldest first. */
+  approvals(workerId: string, weekStart: string): Promise<TimesheetApproval[]>;
+  getApproval(id: string): Promise<TimesheetApproval | null>;
 }

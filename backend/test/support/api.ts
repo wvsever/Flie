@@ -34,6 +34,7 @@ export async function resetDatabase(): Promise<void> {
       'work_order_photos',
       'work_order_changes',
       'work_orders',
+      'timesheet_approvals',
       'time_adjustments',
       'timesheets',
       'time_corrections',

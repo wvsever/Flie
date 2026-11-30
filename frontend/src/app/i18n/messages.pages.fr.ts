@@ -338,4 +338,11 @@ export const pagesFr: PageMessages = {
   'error.worker-absent': 'Le travailleur est absent à ce moment-là.',
   'error.storage-budget':
     'Le stockage photo de l’entreprise est plein. Demandez à un administrateur d’augmenter le budget ou de raccourcir la conservation.',
+  'history.title': 'Historique des approbations',
+  'history.approval': 'Approbation {n} : {total}',
+  'history.approvedBy': 'Approuvée par {name}, {time}',
+  'history.reopenedBy': 'Rouverte par {name}, {time} : {reason}',
+  'history.download': 'Télécharger',
+  'history.downloadLabel': 'Télécharger l’approbation {n} en CSV',
+  'history.none': 'Pas encore approuvée.',
 };

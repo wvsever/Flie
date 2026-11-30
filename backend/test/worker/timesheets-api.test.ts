@@ -313,3 +313,104 @@ describe('submitting a week', () => {
     expect(await json(response)).toMatchObject({ reason: 'nothing-to-approve' });
   });
 });
+
+describe('approval history', () => {
+  interface Approval {
+    id: string;
+    sequence: number;
+    totalMs: number;
+    approvedByName: string | null;
+    reopenedByName: string | null;
+    reopenReason: string | null;
+  }
+  const history = async (cookie: string, workerId = WORKER.robin): Promise<Response> =>
+    call(`/api/v1/timesheets/approvals?workerId=${workerId}&week=${WEEK}`, { cookie });
+  const reopen = (cookie: string, reason: string) =>
+    call('/api/v1/timesheets/reopen', {
+      method: 'POST',
+      body: { workerId: WORKER.robin, week: WEEK, reason },
+      cookie,
+    });
+  const exported = async (cookie: string, approval?: string): Promise<string> =>
+    (
+      await call(
+        `/api/v1/timesheets/export?week=${WEEK}${approval === undefined ? '' : `&approval=${approval}`}`,
+        { cookie },
+      )
+    ).text();
+  const robinRow = async (cookie: string) =>
+    (await rows(cookie)).find((row) => row.workerId === WORKER.robin);
+
+  it('keeps every approval unchanged through reopening and reapproving, and exports any of them', async () => {
+    await robinsWeek();
+    const admin = await signIn(DEMO.admin);
+    expect(
+      (await approve(admin, WORKER.robin, (await robinRow(admin))?.revision ?? '')).status,
+    ).toBe(200);
+    const firstSnapshot = await env.DB.prepare(
+      'SELECT snapshot FROM timesheet_approvals WHERE worker_id = ? AND sequence = 1',
+    )
+      .bind(WORKER.robin)
+      .first<{ snapshot: string }>();
+
+    expect((await reopen(admin, 'Friday morning missing')).status).toBe(200);
+    await insertEvents(WORKER.robin, DEMO.employee, [
+      ['start', '2026-06-05T06:00:00.000Z', SITE.harbour],
+      ['stop', '2026-06-05T10:00:00.000Z', null],
+    ]);
+    expect(
+      (await approve(admin, WORKER.robin, (await robinRow(admin))?.revision ?? '')).status,
+    ).toBe(200);
+    // A repeated approval is refused and records nothing.
+    const replay = await approve(admin, WORKER.robin, (await robinRow(admin))?.revision ?? '');
+    expect(replay.status).toBe(409);
+    expect((await reopen(admin, 'Check the site of Friday')).status).toBe(200);
+    expect(
+      (await approve(admin, WORKER.robin, (await robinRow(admin))?.revision ?? '')).status,
+    ).toBe(200);
+
+    const approvals = (await json<{ approvals: Approval[] }>(await history(admin))).approvals;
+    expect(approvals.map((a) => [a.sequence, a.totalMs / 3_600_000, a.reopenReason])).toEqual([
+      [1, 16.5, 'Friday morning missing'],
+      [2, 20.5, 'Check the site of Friday'],
+      [3, 20.5, null],
+    ]);
+    expect(approvals[0]).toMatchObject({
+      approvedByName: 'Alex Admin (demo)',
+      reopenedByName: 'Alex Admin (demo)',
+    });
+
+    const afterwards = await env.DB.prepare(
+      'SELECT snapshot FROM timesheet_approvals WHERE worker_id = ? AND sequence = 1',
+    )
+      .bind(WORKER.robin)
+      .first<{ snapshot: string }>();
+    expect(afterwards?.snapshot).toBe(firstSnapshot?.snapshot);
+
+    // The default export is the latest approval; a named one exports that approval's figures.
+    const latest = await exported(admin);
+    expect(latest).toContain('"1230"');
+    const first = await exported(admin, approvals[0]?.id);
+    expect(first).toContain('"990"');
+    expect(first).not.toContain('"1230"');
+    const unknown = await call(
+      `/api/v1/timesheets/export?week=2026-06-08&approval=${approvals[0]?.id ?? ''}`,
+      {
+        cookie: admin,
+      },
+    );
+    expect(unknown.status).toBe(404);
+  });
+
+  it('shows the history to the supervisor of the site, and to nobody else', async () => {
+    await robinsWeek();
+    const admin = await signIn(DEMO.admin);
+    await approve(admin, WORKER.robin, (await robinRow(admin))?.revision ?? '');
+    const sam = await signIn(DEMO.supervisor);
+    expect((await history(sam)).status).toBe(200);
+    // Kim has no time this week, so the supervisor cannot see a history for that worker.
+    expect((await history(sam, WORKER.kim)).status).toBe(404);
+    expect((await history(await signIn(DEMO.employee))).status).toBe(403);
+    expect((await history('')).status).toBe(401);
+  });
+});

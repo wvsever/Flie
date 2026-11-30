@@ -213,6 +213,7 @@ export async function approveTimesheet(
     actor?.userId ?? '',
     'timesheet.approved',
     now,
+    { kind: 'approved', id: deps.random.uuid() },
   );
   return saved ? ok(record) : fail({ kind: 'conflict', reason: 'version-mismatch' });
 }
@@ -255,6 +256,7 @@ export async function reopenTimesheet(
     actor?.userId ?? '',
     `timesheet.reopened: ${reason.slice(0, 200)}`,
     deps.clock.now(),
+    { kind: 'reopened', reason },
   );
   return saved ? ok(record) : fail({ kind: 'conflict', reason: 'version-mismatch' });
 }
@@ -304,14 +306,27 @@ export async function exportWeek(
   deps: TimesheetDeps,
   actor: Actor | null,
   week: unknown,
+  approvalId: string | null = null,
 ): Promise<Result<string>> {
   if (!isWeekStart(week)) return fail({ kind: 'invalid', field: 'week', reason: 'monday' });
   if (actor === null) return fail({ kind: 'unauthenticated' });
   if (!hasPermission(actor.role, 'sites:manage')) return fail({ kind: 'forbidden' });
   const timeZone = await deps.companyTimeZone();
-  const records = (await deps.timesheets.listWeek(week)).filter(
-    (record) => record.state === 'approved',
-  );
+  let records: Pick<
+    TimesheetRecord,
+    'workerId' | 'weekStart' | 'snapshot' | 'revision' | 'approvedAt'
+  >[];
+  if (approvalId === null) {
+    // The latest approval of each week that is approved now.
+    records = (await deps.timesheets.listWeek(week)).filter(
+      (record) => record.state === 'approved',
+    );
+  } else {
+    // One named approval, also an earlier one that was later reopened.
+    const approval = await deps.timesheets.getApproval(approvalId);
+    if (approval?.weekStart !== week) return fail({ kind: 'not-found' });
+    records = [approval];
+  }
   const header = [
     'worker_id',
     'worker_name',
@@ -350,4 +365,49 @@ export async function exportWeek(
     );
   }
   return ok(`${lines.join('\r\n')}\r\n`);
+}
+
+export interface ApprovalView {
+  readonly id: string;
+  readonly sequence: number;
+  readonly revision: string;
+  readonly totalMs: number;
+  readonly approvedAt: string;
+  readonly approvedByName: string | null;
+  readonly reopenedAt: string | null;
+  readonly reopenedByName: string | null;
+  readonly reopenReason: string | null;
+}
+
+/** Every approval of a worker's week, oldest first, with who reopened it and why. */
+export async function approvalHistory(
+  deps: TimesheetDeps,
+  actor: Actor | null,
+  workerId: unknown,
+  week: unknown,
+): Promise<Result<ApprovalView[]>> {
+  if (!isWeekStart(week)) return fail({ kind: 'invalid', field: 'week', reason: 'monday' });
+  if (typeof workerId !== 'string')
+    return fail({ kind: 'invalid', field: 'workerId', reason: 'required' });
+  const scope = await scopeFor(deps, actor, week);
+  if (!scope.ok) return scope;
+  if (!scope.value.all) {
+    // Supervisors see the history of weeks they could approve: all of the worker's time is at their sites.
+    const current = await workerWeek(deps, workerId, week, scope.value);
+    if (!current.complete || current.summary.sessionCount === 0) return fail({ kind: 'not-found' });
+  }
+  const approvals = await deps.timesheets.approvals(workerId, week);
+  return ok(
+    approvals.map((approval) => ({
+      id: approval.id,
+      sequence: approval.sequence,
+      revision: approval.revision,
+      totalMs: (JSON.parse(approval.snapshot) as { totalMs?: number }).totalMs ?? 0,
+      approvedAt: approval.approvedAt,
+      approvedByName: approval.approvedByName,
+      reopenedAt: approval.reopenedAt,
+      reopenedByName: approval.reopenedByName,
+      reopenReason: approval.reopenReason,
+    })),
+  );
 }

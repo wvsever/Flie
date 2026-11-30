@@ -775,11 +775,68 @@ paths:
               schema: { $ref: '#/components/schemas/TimesheetRecord' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+  /timesheets/approvals:
+    get:
+      operationId: timesheetApprovals
+      summary: Every approval of a worker's week, oldest first, with who reopened it and why.
+      description: Administrators; supervisors for weeks whose time is all at sites they supervise (otherwise 404). Approved snapshots are never changed.
+      parameters:
+        - { name: workerId, in: query, required: true, schema: { type: string, format: uuid } }
+        - {
+            name: week,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: The approvals.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [approvals]
+                properties:
+                  approvals:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        [
+                          id,
+                          sequence,
+                          revision,
+                          totalMs,
+                          approvedAt,
+                          approvedByName,
+                          reopenedAt,
+                          reopenedByName,
+                          reopenReason,
+                        ]
+                      properties:
+                        id: { type: string, format: uuid }
+                        sequence: { type: integer, minimum: 1 }
+                        revision: { type: string }
+                        totalMs: { type: integer }
+                        approvedAt: { type: string, format: date-time }
+                        approvedByName: { type: [string, 'null'] }
+                        reopenedAt: { type: [string, 'null'], format: date-time }
+                        reopenedByName: { type: [string, 'null'] }
+                        reopenReason: { type: [string, 'null'] }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /timesheets/export:
     get:
       operationId: exportTimesheets
       summary: CSV of approved weeks from their approval snapshots (administrators). Formula-like text is prefixed with an apostrophe.
       parameters:
+        - {
+            name: approval,
+            in: query,
+            required: false,
+            description: 'An approval id from /timesheets/approvals, to export that approval instead of the latest.',
+            schema: { type: string },
+          }
         - {
             name: week,
             in: query,

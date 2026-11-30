@@ -39,6 +39,19 @@ test('a worker hands in the week, an administrator approves and exports it, then
   await expect(robin).toContainText('Not handed in');
   const after = await page.evaluate(async (url) => (await fetch(url ?? '')).text(), href);
   expect(after).not.toContain('Robin Worker (demo)');
+
+  // The earlier approval is kept, with who reopened it and why, and can still be downloaded.
+  await robin.getByRole('button', { name: 'Correct' }).click();
+  const history = robin.getByRole('region', { name: 'Approval history' });
+  await expect(history).toContainText('Approved by Alex Admin (demo)');
+  await expect(history).toContainText('Checked with the crew');
+  const earlier = await history
+    .getByRole('link', { name: /Download approval \d+ as CSV/ })
+    .last()
+    .getAttribute('href');
+  const kept = await page.evaluate(async (url) => (await fetch(url ?? '')).text(), earlier);
+  expect(kept).toContain('"Robin Worker (demo)"');
+  await expectNoAxeViolations(page);
 });
 
 test('a supervisor reviews the hours of their crew', async ({ page }) => {

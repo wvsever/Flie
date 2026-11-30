@@ -271,6 +271,16 @@ const SITE_HANDLERS = {
       );
     }),
   'me.timeEvent.linkSite': siteMutation((c, b) => time.linkSite(c.sites, c.actor, id(c), b), 201),
+  'timesheets.approvals': siteRead(
+    (c) =>
+      timesheets.approvalHistory(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('workerId'),
+        c.url.searchParams.get('week'),
+      ),
+    (approvals) => ({ approvals }),
+  ),
   'timesheets.list': siteRead(
     (c) => timesheets.listTimesheets(c.sites, c.actor, c.url.searchParams.get('week')),
     (rows) => ({ timesheets: rows }),
@@ -388,7 +398,12 @@ const SITE_HANDLERS = {
   ),
   'timesheets.export': async (context) => {
     const week = context.url.searchParams.get('week');
-    const result = await timesheets.exportWeek(context.sites, context.actor, week);
+    const result = await timesheets.exportWeek(
+      context.sites,
+      context.actor,
+      week,
+      context.url.searchParams.get('approval'),
+    );
     if (!result.ok) return failureResponse(result.failure, context.requestId);
     return new Response(result.value, {
       status: 200,

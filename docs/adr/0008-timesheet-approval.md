@@ -1,6 +1,6 @@
 # ADR 0008 — Weekly timesheet approval and export
 
-Status: accepted for ticket T3, 29 November 2026; corrections added the same day. Register entry: [D-8aaecfe9-0211-46fb-902e-e5dc4a6a95ce](../decisions-details.md#d-8aaecfe9-0211-46fb-902e-e5dc4a6a95ce).
+Status: accepted for ticket T3, 29 November 2026; corrections added the same day; approval history added on 30 November 2026. Register entry: [D-8aaecfe9-0211-46fb-902e-e5dc4a6a95ce](../decisions-details.md#d-8aaecfe9-0211-46fb-902e-e5dc4a6a95ce).
 
 ## Context
 
@@ -17,6 +17,8 @@ Supervisors and administrators must review a worker's week, approve it, and hand
 - **CSV.** Columns are worker ID, worker name, week start, time zone, minutes per day, total minutes, revision and approval time. Every field is quoted, and text starting with `=`, `+`, `-`, `@`, a tab or a carriage return gets a leading apostrophe against spreadsheet formula injection. Export is for administrators only.
 - **Submit.** A worker can hand in their own week (`submitted`). Reviewers see that state; approving does not require it.
 - **Corrections.** A reviewer adds a missing event or voids a mistaken one through \`time_adjustments\`, with a reason of at least 3 characters and a client mutation ID for safe retries. Recorded events are never changed. The effective timeline (recorded events minus voided ones plus added ones) is what Today, live recording and weekly totals use. An event is voided at most once, an added event cannot be in the future, and an added start needs a site. The resulting timeline must stay consistent: from the first start in the 40 days before the change, every transition must be valid, so a stop placed before a later start is refused. Corrections are refused on an approved week until it is reopened, and nobody corrects their own time. Administrators may correct anyone; supervisors only time at sites they supervised that day, and anything else answers 404 before the timeline is examined. Each correction is audited with its reason and changes the week's revision, so an approval made before it becomes stale.
+
+- **Approval history.** Every approval is also kept as its own row in `timesheet_approvals`, with a sequence number per worker and week, the revision, the snapshot, and who approved it and when. The row is written in the same batch as the timesheet, only when that write applied. Reopening records who reopened the latest approval, when and why, once; the snapshot columns are never updated and rows are never deleted. Administrators and supervisors who could approve the week see the history. The export takes the latest approval by default or a named earlier one. Weeks approved before this change were copied into the history by the migration.
 
 ## Consequences
 

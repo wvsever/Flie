@@ -327,4 +327,11 @@ export const pagesEn = {
   'error.worker-absent': 'The worker is absent at that time.',
   'error.storage-budget':
     'The company’s photo storage is full. Ask an administrator to raise the budget or shorten how long photos are kept.',
+  'history.title': 'Approval history',
+  'history.approval': 'Approval {n}: {total}',
+  'history.approvedBy': 'Approved by {name}, {time}',
+  'history.reopenedBy': 'Reopened by {name}, {time}: {reason}',
+  'history.download': 'Download',
+  'history.downloadLabel': 'Download approval {n} as CSV',
+  'history.none': 'Not approved yet.',
 } as const;

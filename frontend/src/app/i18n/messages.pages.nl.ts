@@ -333,4 +333,11 @@ export const pagesNl: PageMessages = {
   'error.worker-absent': 'De werknemer is op dat moment afwezig.',
   'error.storage-budget':
     'De fotoruimte van het bedrijf is vol. Vraag een beheerder het budget te verhogen of foto’s korter te bewaren.',
+  'history.title': 'Goedkeuringsgeschiedenis',
+  'history.approval': 'Goedkeuring {n}: {total}',
+  'history.approvedBy': 'Goedgekeurd door {name}, {time}',
+  'history.reopenedBy': 'Heropend door {name}, {time}: {reason}',
+  'history.download': 'Downloaden',
+  'history.downloadLabel': 'Goedkeuring {n} downloaden als CSV',
+  'history.none': 'Nog niet goedgekeurd.',
 };

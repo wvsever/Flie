@@ -1,3 +1,4 @@
+import { ApprovalHistory } from './approval-history';
 import { ActivatedRoute } from '@angular/router';
 import {
   ChangeDetectionStrategy,
@@ -19,7 +20,7 @@ import { WeekCorrections } from './week-corrections';
 /** Weekly review for supervisors (their sites) and administrators (everyone). */
 @Component({
   selector: 'flie-timesheets',
-  imports: [WeekCorrections],
+  imports: [ApprovalHistory, WeekCorrections],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-wide">
@@ -134,6 +135,12 @@ import { WeekCorrections } from './week-corrections';
                 [workerId]="row.workerId"
                 [week]="week()"
                 (changed)="reload()"
+              />
+              <flie-approval-history
+                [workerId]="row.workerId"
+                [week]="week()"
+                [canDownload]="admin()"
+                [stamp]="row.state + row.revision"
               />
             }
           </li>
