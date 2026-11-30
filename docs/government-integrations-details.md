@@ -36,7 +36,7 @@
 
 **Peppol, accounting, public procurement**
 
-**Priority P1 for Peppol, P2/P3 for B2G/tenders.** Reuse B3/B4 and [commercial specification](commercial-and-hosting-options.md). Company-selected access point and sandbox, incoming/outgoing invoices, credit notes, reconciliation; no Flie-operated access point. Research Mercurius and e-Procurement via official portals. No guaranteed free provider.
+**Priority P1 for Peppol, P2/P3 for B2G/tenders.** Reuse B3/B4 and [commercial specification](commercial-and-hosting-options.md). Company-selected access point and sandbox, incoming/outgoing invoices, credit notes, reconciliation; no Flie-operated access point. Order of work ([D-3a9722da-0993-46f9-ab21-ba75ac04c46b](decisions-details.md#d-3a9722da-0993-46f9-ab21-ba75ac04c46b)): hand-over to the company's invoicing tool, then receiving supplier invoices for project costs, then sending. Research Mercurius and e-Procurement via official portals. No guaranteed free provider.
 
 ## INT-1f7838f5-2307-4169-a5cb-78877e0e43d6
 

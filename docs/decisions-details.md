@@ -348,6 +348,8 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Alternatives considered** — A counter in D1, which is exact but spends one written row on every counted request, the same allowance the limits protect; limiting reads, which costs a call on every page without stopping anything that matters; no limits.
 
+**Progress** — 30 November 2026: administrators now see the minutes of the last day in which a limit was hit, on the Overview, and the Worker logs a warning; neither stores the client address ([ADR 0015](adr/0015-rate-limits.md#amendment-alerts-when-a-limit-is-hit-30-november-2026)).
+
 **Owning detail** — [ADR 0015](adr/0015-rate-limits.md)
 
 ## D-4b541b21-7cac-4b86-93c8-41f119841016
@@ -375,3 +377,53 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — None in the roadmap; demo installations are outside the pilot gates. The REL1 rate limits apply to demos too.
 
 **Owning detail** — [ADR 0016](adr/0016-public-demo-mode.md)
+
+## D-1259376f-2cbf-4a29-86a3-a89d3179f875
+
+**Official attendance ports, policy and submission lifecycle (proposed)**
+
+**Status** — Proposed, implemented locally with a mock provider on 30 November 2026; needs the owner's acceptance
+
+**Decision and reason** — One pure resolver decides whether a registration goes to no provider, CIAW, CIaO or a person's review, from the activity, the declaration amount, the Brussels day and a configured CIaO start date. A submission is stored before it is sent, sent once under a dispatch lease, received only with a positive receipt, and never re-sent when its outcome is unknown. No provider is enabled by default, and internal time never creates a submission. This keeps Flie from guessing applicability, sending twice or showing success it cannot prove.
+
+**Alternatives considered** — Deciding the provider inside each adapter, which would duplicate and hide the legal rules; retrying unknown outcomes automatically, which could file twice; queuing offline taps for later sending, which CIaO refuses after 10 minutes and the law treats as a missed registration.
+
+**Affected tickets** — BE2 (this slice), BE3.
+
+**Owning detail** — [ADR 0017](adr/0017-official-attendance-ports.md)
+
+## D-2d3bbb36-63b3-407e-b5c1-d575f04266e8
+
+**Flie serves Belgian construction companies as fully as it can**
+
+**Status** — Accepted by the project owner, 30 November 2026
+
+**Decision and reason** — Flie aims to cover as much of a Belgian construction company's work as software can: time and attendance, the official registrations, declarations of works, withholding checks, subcontractor and posted-worker files, sector payroll and mobility data, weather interruptions, inspection files, safety records, handover and billing. The scope in the [Belgian construction plan](belgian-construction-plan.md), tickets BC1 to BC10, is approved as the direction of the project. Each company deploys and hosts its own installation, so every part must work from the release and its documentation alone.
+
+**What this does not change** — The plan's order and its gates. A ticket is built only after its legal instrument, effective date and official contract are identified and recorded. A rule the project could not validate is shown as unknown, never as compliant. No official filing, payment or live government request happens without a qualified adapter and the company's explicit authorisation. The worker's Today screen stays simple, and internal time stays separate from official registration.
+
+**Alternatives considered** — Keeping Flie to internal time registration only, with the wider scope as unapproved research. Declined by the owner.
+
+**Affected tickets** — BC1 to BC10, and BC11 to BC21 added the same day, alongside the existing BE, B, C and E tickets they extend.
+
+**Owning detail** — [Belgian construction plan](belgian-construction-plan.md)
+
+## D-3a9722da-0993-46f9-ab21-ba75ac04c46b
+
+**Peppol through the company's own provider, in three steps**
+
+**Status** — Accepted by the project owner, 30 November 2026
+
+**Decision and reason** — Flie exchanges invoices over Peppol through an access-point provider that each company chooses and pays for. Flie operates no access point. Structured electronic invoices have been mandatory between Belgian VAT-liable businesses since 1 January 2026, in-scope businesses must also be able to receive them, and a PDF alone no longer suffices ([federal e-invoicing page](https://efactuur.belgium.be/nl/article/voor-wie-wordt-e-facturatie-verplicht), read 30 November 2026). The work is ordered by value to a contractor:
+
+1. Hand approved hours and completed work orders to the invoicing tool the company already uses.
+2. Receive supplier invoices and credit notes and allocate them to project costs.
+3. Send invoices and credit notes from Flie once it issues them (B3).
+
+Peppol is required for invoices to Belgian businesses and to government, and optional for private customers.
+
+**Alternatives considered** — Keeping Peppol optional, which no longer matches Belgian law for business customers; Flie running its own access point, which needs certification and a hosted service the project does not offer; sending first, which duplicates what a company's accounting package already does.
+
+**Affected tickets** — B3, B4 and BC10. The provider's key is a secret and stays on the server; previews, allocation screens and file formatting stay in the frontend.
+
+**Owning detail** — [Commercial workflows](commercial-and-hosting-options.md#ticket-b4)

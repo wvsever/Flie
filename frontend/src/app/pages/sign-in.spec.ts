@@ -86,14 +86,16 @@ describe('SignIn', () => {
     });
     await settle(fixture);
     const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelector('#dev-heading')?.textContent.trim()).toBe('Try Flie');
+    expect(page.querySelector('h1')?.textContent.trim()).toBe('Try Flie');
     expect(page.textContent).not.toContain('not set up');
     expect(page.textContent).not.toContain('Only on this computer');
-    expect(
-      [...page.querySelectorAll('.dev-accounts button')].map((b) => b.textContent.trim()),
-    ).toEqual([
-      expect.stringContaining('Continue as Alex Admin (demo)'),
-      expect.stringContaining('Continue as Robin Worker (demo)'),
+    // The worker comes first, and each choice says what that role does.
+    const choices = [...page.querySelectorAll('.dev-accounts button')];
+    expect(choices.map((b) => b.getAttribute('aria-label'))).toEqual([
+      'Continue as Robin Worker (demo), Worker',
+      'Continue as Alex Admin (demo), Administrator',
     ]);
+    expect(choices[0]?.textContent).toContain('Clock in');
+    expect(choices[0]?.querySelector('.role-avatar')?.textContent.trim()).toBe('RW');
   });
 });

@@ -29,6 +29,24 @@ interface NavItem {
         <img src="icons/flie-icon-192.png" alt="" width="36" height="36" />
         <span class="brand-name">{{ company.name() }}</span>
       </a>
+      <!-- With a single destination (workers today), a navigation bar adds nothing. -->
+      @if (items().length > 1) {
+        <nav class="tabbar" [attr.aria-label]="i18n.t('nav.main')">
+          @for (item of items(); track item.path) {
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              ariaCurrentWhenActive="page"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path [attr.d]="icons[item.icon]" />
+              </svg>
+              <span>{{ i18n.t(item.label) }}</span>
+            </a>
+          }
+        </nav>
+      }
       <details class="account" #account>
         <summary [attr.aria-label]="i18n.t('nav.account')">
           <span class="avatar" aria-hidden="true">{{ initials() }}</span>
@@ -54,25 +72,6 @@ interface NavItem {
         </div>
       </details>
     </header>
-
-    <!-- With a single destination (workers today), a navigation bar adds nothing. -->
-    @if (items().length > 1) {
-      <nav class="tabbar" [attr.aria-label]="i18n.t('nav.main')">
-        @for (item of items(); track item.path) {
-          <a
-            [routerLink]="item.path"
-            routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-            ariaCurrentWhenActive="page"
-          >
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-              <path [attr.d]="icons[item.icon]" />
-            </svg>
-            <span>{{ i18n.t(item.label) }}</span>
-          </a>
-        }
-      </nav>
-    }
 
     <main id="main" tabindex="-1" [class.no-tabbar]="items().length <= 1">
       <router-outlet />

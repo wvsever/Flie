@@ -450,6 +450,14 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Full check:** `npm run check` passed with 439 backend tests, 103 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests.
 - **Not proven:** screen-reader output for the announced count, and typing on physical phones.
 
+**Results: sign-in and laptop layout (U1), 30 November 2026** — Local only, synthetic data. The demo sign-in lists each role with what it does, worker first. On laptops the navigation shares the header row and Today, Plan, Sites, Workers and People use two columns; phones and tablets keep one column in the same order.
+
+- **Screens checked** in Chromium at 1440 × 900, 820 × 1180 and 390 × 844 as the administrator and a worker: the administrator's Today fits in 900 pixels (it scrolled before), and the worker's Today is 981 pixels tall (1,056 before).
+- **Unit test:** `sign-in.spec.ts` checks the worker first, each choice's accessible name ("Continue as …, Worker"), the role hint and the initials.
+- **Bundle size:** 300.00 kB initial, at the 300 kB budget (299.59 kB before); the sign-in and connection styles load with their own pages.
+- **Full check:** `npm run check` passed (exit 0) with 503 backend tests, 135 Angular tests, 2 workloads, 14 smoke checks, 18 backup rehearsal checks, 10 bootstrap checks and 106 Playwright tests, including the Axe checks on every screen.
+- **Not proven:** layout on physical phones and laptops, and a screen-reader test by a person.
+
 **CI for site search** — Run 46 at `1f8781f` (https://github.com/wvsever/Flie/actions/runs/46374962077): **success**.
 
 **Results: retention of plans, work orders and audit events (REL1), 30 November 2026** — Three more retention periods, each unset by default ([ADR 0012](adr/0012-record-retention.md#amendment-plans-accepted-work-orders-and-audit-events-30-november-2026)). Local D1 and R2 in workerd, synthetic data only.
@@ -580,6 +588,31 @@ The initial bundle is 298.50 kB.
 | Review screen | Angular tests: **Change time** appears on recorded entries only. It sends one `replace` with the new instant and no site; for a start it sends the site and no time. It stays disabled until something changes and a reason is given. A refusal keeps the form open, and voided entries are listed as no longer counting. Browser test: a worker starts and stops, an administrator moves the stop one second earlier with **Change time**, and Axe passes on mobile and desktop. |
 | Demo company | The corrected week two weeks back now also has a Friday stop tapped at 21:47, moved by the supervisor with `replace` before reapproval; `npm run rehearse:demo` passes. |
 
+**Results: alerts when a rate limit is hit (REL1), 30 November 2026** — [ADR 0015 amendment](adr/0015-rate-limits.md#amendment-alerts-when-a-limit-is-hit-30-november-2026), migration `0022`. Local only, synthetic data, on top of `50ce6de`. `npm run check` passed (exit 0):
+
+- backend: 508 tests in 40 files;
+- Angular: 138 tests;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 106.
+
+The initial bundle is 299.59 kB, the same as main without this change; the change adds 0.08 kB to the compressed transfer.
+
+| Check | Actual result |
+|---|---|
+| Noted once a minute | With limits of 2, six changes from one member and six sign-ins from one address gave four 429s each. That made exactly two notes: `mutation` for the member and `auth` with an empty subject. The address `203.0.113.9` appears nowhere in the table. |
+| Administrator's view | `GET /rate-limit-alerts` lists the member by name, with 1 minute and the minute noted, and the sign-in limit with no member. With notes 2 min, 5 min, 65 min, 23 h 58 min and 24 h 5 min old, it counts 1 sign-in minute and 3 member minutes, latest first, and leaves out the one older than a day. |
+| Access | Supervisors and workers get 403, anonymous callers 401. |
+| Bounded per instance | A unit test notes a limit and subject once a minute, refuses a fourth subject past a limit of 3 a minute, and notes again in the next minute. |
+| Retention | The nightly run deleted notes 31 days and 30 days plus a minute old and kept one 29 days old. |
+| Privacy | A member's notes are in their data export, as `rateLimitRefusals`. Erasure deletes the erased member's notes and leaves another member's. |
+| Overview | Angular tests: an administrator sees both entries in words, in a status region, with the rest of the overview. Nothing is shown when there are no notes or the request fails. A supervisor never requests it. |
+
+- **Not proven:** the binding and the log notification in a real Cloudflare account. There is no browser test of the alert, because the browser tests cannot reach the limits without refusing other tests' requests in the shared database. The alert is in a status region using existing styles, but Axe has not been run over it.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
@@ -654,6 +687,39 @@ The checks:
   - The administrator's card saves with the version it read, explains a host refusal in words and removes a link.
 - **Browser:** an administrator gets the refusal, then saves a link. The worker chooses Harbour Lane and sees the action with the link next to **Start work**. Axe passes on both pages, on mobile and desktop. The test removes the link afterwards.
 - **Not shown:** a real link from a declaration of works, whose format RSZ does not publish; only its host is checked.
+
+**Results: official attendance ports, policy resolver and mock provider (BE2), 30 November 2026** — [ADR 0017](adr/0017-official-attendance-ports.md), migration `0021`. Local only, with synthetic declarations and a mock provider; there is no real adapter and nothing was sent to RSZ. At commit `8f2195b`, `npm run check` passed (exit 0):
+
+- backend: 526 tests in 41 files;
+- Angular: 135 tests;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 28 tables;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 106.
+
+The checks:
+
+- **Resolver** (domain tests, 11):
+  - Construction goes to CIAW on 31 March 2027 and to CIaO on 1 April 2027, by Brussels day. It is covered at €500,000 and not at €499,999.99.
+  - An `other` activity gets *none*. An unknown activity, meat, an unknown, malformed or amountless declaration, and an unconfigured start date each get *review*. Concrete before the start date gets *review*.
+  - The cleaning thresholds hold at €30,000 with no subcontractor, €5,000 with one, and any amount with two, from 1 September 2024.
+  - CIaO timing allows up to exactly 10 minutes, refuses 1 ms more as `too-old`, and refuses the future. CIAW allows today and tomorrow only.
+  - The lifecycle sends only from *prepared*. It is *received* only with a non-empty reference, and an expired lease becomes *outcome-unknown*.
+- **Application**, in workerd with D1 and the mock (12 tests):
+  - A CIaO arrival by the worker is received after one send, and a replay sends nothing. The same id with another action is refused.
+  - Supervisors and administrators get 403 for a CIaO arrival.
+  - A tap 11 minutes old is refused; nothing is stored or sent.
+  - A refusal is stored with its codes and no receipt. An empty receipt, a timeout and a transport error each leave the outcome unknown.
+  - A timeout's replay does not send again. Lookups go not-found, then found, and the submission becomes received with one send in total.
+  - A crash with the lease held is reported as unknown only after the lease expires, and is not sent again.
+  - Below the threshold, an exempt activity, an unknown activity and an unknown declaration store and send nothing.
+  - With no provider enabled, the default, the request answers unavailable.
+  - A CIAW presence: the worker and the supervisor get 403, the administrator is received, yesterday is refused, and `in` is not a CIAW action.
+  - An internal start through the API creates no submission and no submission audit event.
+- **Privacy:** the export has an `officialSubmissions` section, and ended-record retention keeps a worker or site that has submissions.
+- **Not shown:** any real provider, mapping of national register numbers, and the routes and screens; these are next in BE2, then BE3 in simulation.
 
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 

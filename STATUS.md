@@ -18,7 +18,7 @@
 
 - Members, roles, invitations and company settings ([I1](docs/implementation-plan.md#ticket-i1)), and projects, worksites, workers, subcontractors and dated assignments ([I2](docs/implementation-plan.md#ticket-i2)), work locally in English, Dutch and French.
 - Production sign-in needs an identity provider of the company's choice. `npm run bootstrap:admin` invites the first administrator without SQL.
-- Sign-in steps and changes are rate-limited, and phones keep refused work to send later.
+- Sign-in steps and changes are rate-limited, and phones keep refused work to send later. Administrators see on the Overview when a limit was hit in the last day.
 
 ### Time
 
@@ -55,4 +55,4 @@ Flie records internal hours. It does not yet make any official attendance regist
 
 ## Next
 
-The next engineering work is BE2's provider ports, policy resolver and mock adapter, with no real government adapter. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).
+Official attendance now has provider ports, a policy resolver, a submission lifecycle and a mock provider, with no provider enabled and nothing sent to RSZ ([ADR 0017](docs/adr/0017-official-attendance-ports.md)). The next engineering work is the declaration of works per site and an explicit official registration through the mock. The copy-ready task is in the [implementation plan](docs/implementation-plan.md#claude-code-execution).

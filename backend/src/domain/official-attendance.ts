@@ -1,0 +1,197 @@
+/**
+ * Official attendance registration (BE2, ADR 0017): which provider, if any, a registration
+ * belongs to, and the lifecycle of one submission. Pure rules, no provider code.
+ *
+ * Sources are in docs/belgium.md. Internal time is separate: nothing here is derived from an
+ * internal start or stop, and nothing reports success without a positive receipt.
+ */
+import { addDays } from './timesheets';
+import type { LocalDate } from './dates';
+
+/** The activity of the declared works. Only what the resolver models; anything else is `other`. */
+export type OfficialActivity =
+  'construction' | 'ready-mixed-concrete' | 'cleaning' | 'meat' | 'other';
+
+export type OfficialProviderId = 'ciaw' | 'ciao';
+
+/** What the provider registers for that activity. */
+export type RegistrationModel =
+  /** CIAW: one presence per person, declaration and day, made before work begins. */
+  | 'daily-presence'
+  /** CIaO construction: IN on each arrival and OUT on each departure; breaks are not registered. */
+  | 'arrival-departure'
+  /** CIaO cleaning: start, end and rest breaks. */
+  | 'start-end-breaks';
+
+/** Works at or above this total, excluding VAT, are covered (construction and concrete). */
+export const CONSTRUCTION_THRESHOLD_EUR = 500_000;
+/** Cleaning follows the declaration-of-works thresholds, by subcontracting level. */
+export const CLEANING_THRESHOLD_EUR = { none: 30_000, one: 5_000 } as const;
+/** CIaO has applied to covered cleaning since this day. */
+export const CIAO_CLEANING_SINCE: LocalDate = '2024-09-01';
+/** CIaO refuses a registration whose time is more than this old when it arrives (release 1.7). */
+export const CIAO_MAX_AGE_MS = 10 * 60_000;
+
+export interface ApplicabilityInput {
+  readonly activity: OfficialActivity | null;
+  /** The 13-character declaration-of-works reference, when known. */
+  readonly declarationReference: string | null;
+  readonly amountExclVatEur: number | null;
+  /** Cleaning only: 0 without subcontractor, 1 with one, 2 or more. */
+  readonly subcontractingLevels: number | null;
+  /** The working day in Europe/Brussels. */
+  readonly date: LocalDate;
+  /**
+   * The CIaO start for construction and concrete, configured per installation. RSZ announces
+   * 1 April 2027; the instrument setting it is not confirmed, so it is never hard-coded.
+   */
+  readonly ciaoStartDate: LocalDate | null;
+}
+
+export type Applicability =
+  | { readonly kind: 'none'; readonly reason: NoneReason }
+  | { readonly kind: 'review'; readonly reason: ReviewReason }
+  | {
+      readonly kind: 'provider';
+      readonly provider: OfficialProviderId;
+      readonly model: RegistrationModel;
+    };
+
+export type NoneReason = 'activity-not-covered' | 'below-threshold' | 'before-cleaning-start';
+/** Applicability that cannot be settled from the data: a person decides, never a guess. */
+export type ReviewReason =
+  | 'activity-unknown'
+  | 'activity-not-modelled'
+  | 'declaration-unknown'
+  | 'start-date-unknown'
+  | 'concrete-before-ciao-start';
+
+const DECLARATION_REFERENCE = /^[A-HJ-NP-Z0-9]{13}$/;
+
+function declarationKnown(input: ApplicabilityInput): boolean {
+  return (
+    input.declarationReference !== null &&
+    DECLARATION_REFERENCE.test(input.declarationReference) &&
+    input.amountExclVatEur !== null &&
+    Number.isFinite(input.amountExclVatEur) &&
+    input.amountExclVatEur >= 0
+  );
+}
+
+/** Which provider a registration on this day belongs to, if any. */
+export function resolveProvider(input: ApplicabilityInput): Applicability {
+  const { activity } = input;
+  if (activity === null) return { kind: 'review', reason: 'activity-unknown' };
+  if (activity === 'other') return { kind: 'none', reason: 'activity-not-covered' };
+  // CIAW still covers the meat sector, which Flie does not model.
+  if (activity === 'meat') return { kind: 'review', reason: 'activity-not-modelled' };
+
+  if (activity === 'cleaning') {
+    if (input.date < CIAO_CLEANING_SINCE) return { kind: 'none', reason: 'before-cleaning-start' };
+    if (!declarationKnown(input) || input.subcontractingLevels === null)
+      return { kind: 'review', reason: 'declaration-unknown' };
+    const levels = input.subcontractingLevels;
+    const threshold =
+      levels <= 0 ? CLEANING_THRESHOLD_EUR.none : levels === 1 ? CLEANING_THRESHOLD_EUR.one : 0;
+    return (input.amountExclVatEur ?? 0) >= threshold
+      ? { kind: 'provider', provider: 'ciao', model: 'start-end-breaks' }
+      : { kind: 'none', reason: 'below-threshold' };
+  }
+
+  // Works in immovable property (construction) and ready-mixed concrete deliveries.
+  if (input.ciaoStartDate === null) return { kind: 'review', reason: 'start-date-unknown' };
+  if (!declarationKnown(input)) return { kind: 'review', reason: 'declaration-unknown' };
+  if ((input.amountExclVatEur ?? 0) < CONSTRUCTION_THRESHOLD_EUR)
+    return { kind: 'none', reason: 'below-threshold' };
+  if (input.date >= input.ciaoStartDate)
+    return { kind: 'provider', provider: 'ciao', model: 'arrival-departure' };
+  // Before the start, concrete deliveries are newly covered only from the start date; whether
+  // CIAW applies to a given delivery is not settled by the public documents.
+  if (activity === 'ready-mixed-concrete')
+    return { kind: 'review', reason: 'concrete-before-ciao-start' };
+  return { kind: 'provider', provider: 'ciaw', model: 'daily-presence' };
+}
+
+/** What a submission registers. */
+export type OfficialAction = 'in' | 'out' | 'presence';
+
+export function actionsFor(model: RegistrationModel): readonly OfficialAction[] {
+  return model === 'daily-presence' ? ['presence'] : ['in', 'out'];
+}
+
+/**
+ * Timing rules that keep an official registration real: CIaO takes only a registration made
+ * now (at most 10 minutes old, never in the future), so an offline tap is never sent later;
+ * CIAW takes today or tomorrow only, never a past day.
+ */
+export function timingProblem(
+  provider: OfficialProviderId,
+  occurredAt: string,
+  registrationDate: LocalDate,
+  now: string,
+  today: LocalDate,
+): 'too-old' | 'in-the-future' | 'date-not-allowed' | null {
+  if (provider === 'ciao') {
+    const age = Date.parse(now) - Date.parse(occurredAt);
+    if (age < 0) return 'in-the-future';
+    if (age > CIAO_MAX_AGE_MS) return 'too-old';
+    return null;
+  }
+  return registrationDate === today || registrationDate === addDays(today, 1)
+    ? null
+    : 'date-not-allowed';
+}
+
+/**
+ * A submission's lifecycle. It is stored as `prepared` before anything is sent, sent only by
+ * whoever holds the dispatch lease, and `received` only with the provider's positive receipt.
+ * A send whose outcome is not known is never repeated automatically: only a documented status
+ * lookup, or a person, settles it.
+ */
+export type SubmissionState =
+  'prepared' | 'dispatching' | 'received' | 'rejected' | 'outcome-unknown';
+
+export type SubmissionEvent =
+  | { readonly kind: 'lease'; readonly until: string; readonly now: string }
+  | { readonly kind: 'receipt'; readonly reference: string }
+  | { readonly kind: 'rejection' }
+  | { readonly kind: 'unknown' }
+  | { readonly kind: 'lease-expired'; readonly now: string };
+
+const NEXT: Readonly<Record<SubmissionEvent['kind'], readonly SubmissionState[]>> = {
+  lease: ['prepared'],
+  receipt: ['dispatching', 'outcome-unknown'],
+  rejection: ['dispatching', 'outcome-unknown'],
+  unknown: ['dispatching'],
+  'lease-expired': ['dispatching'],
+};
+
+/** The state after an event, or null when the event is not allowed in this state. */
+export function nextState(
+  state: SubmissionState,
+  event: SubmissionEvent,
+  leaseUntil: string | null,
+): SubmissionState | null {
+  if (!NEXT[event.kind].includes(state)) return null;
+  switch (event.kind) {
+    case 'lease':
+      return 'dispatching';
+    case 'receipt':
+      // Without a reference it is not a positive receipt.
+      return event.reference.trim() === '' ? null : 'received';
+    case 'rejection':
+      return 'rejected';
+    case 'unknown':
+      return 'outcome-unknown';
+    case 'lease-expired':
+      // A send that may have happened but never reported back: its outcome is unknown.
+      return leaseUntil !== null && Date.parse(event.now) >= Date.parse(leaseUntil)
+        ? 'outcome-unknown'
+        : null;
+  }
+}
+
+/** True for a state that will not change without a person or a status lookup. */
+export function isSettled(state: SubmissionState): boolean {
+  return state === 'received' || state === 'rejected';
+}

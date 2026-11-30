@@ -81,7 +81,8 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM timesheet_approvals t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM absences t WHERE t.worker_id = w.id)
-  OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = w.id))`;
+  OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
@@ -89,6 +90,7 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM time_corrections t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r

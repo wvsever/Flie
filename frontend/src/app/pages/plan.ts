@@ -61,7 +61,7 @@ interface Plan {
     }
   `,
   template: `
-    <div class="page">
+    <div class="page page-split">
       <header class="page-header">
         <h1>{{ i18n.t('plan.title') }}</h1>
         <p class="muted">{{ i18n.t('plan.intro') }}</p>
@@ -81,207 +81,216 @@ interface Plan {
         }
       }
 
-      <section class="card" aria-labelledby="publish-heading">
-        <h2 id="publish-heading">{{ i18n.t('plan.publishTitle') }}</h2>
-        <div class="publish">
-          <p>
-            @if (plan()?.latestRevision; as revision) {
-              {{
-                i18n.t('plan.published', {
-                  n: revision.number,
-                  time: i18n.formatDate(revision.publishedAt, company.timeZone(), 'short'),
-                })
-              }}
-            } @else {
-              {{ i18n.t('plan.neverPublished') }}
-            }
-            @if (plan()?.unpublished) {
-              <span class="badge" data-status="pending">{{ i18n.t('plan.unpublished') }}</span>
-            }
-          </p>
-          <button
-            type="button"
-            class="btn btn-primary"
-            [disabled]="busy() || !plan()?.unpublished"
-            (click)="publish()"
-          >
-            {{ i18n.t('plan.publish') }}
-          </button>
-        </div>
-      </section>
+      <div class="col col-main">
+        <section class="card" aria-labelledby="publish-heading">
+          <h2 id="publish-heading">{{ i18n.t('plan.publishTitle') }}</h2>
+          <div class="publish">
+            <p>
+              @if (plan()?.latestRevision; as revision) {
+                {{
+                  i18n.t('plan.published', {
+                    n: revision.number,
+                    time: i18n.formatDate(revision.publishedAt, company.timeZone(), 'short'),
+                  })
+                }}
+              } @else {
+                {{ i18n.t('plan.neverPublished') }}
+              }
+              @if (plan()?.unpublished) {
+                <span class="badge" data-status="pending">{{ i18n.t('plan.unpublished') }}</span>
+              }
+            </p>
+            <button
+              type="button"
+              class="btn btn-primary"
+              [disabled]="busy() || !plan()?.unpublished"
+              (click)="publish()"
+            >
+              {{ i18n.t('plan.publish') }}
+            </button>
+          </div>
+        </section>
 
-      <section class="card" aria-labelledby="week-heading">
-        <h2 id="week-heading">{{ i18n.t('plan.week', { date: i18n.formatLocalDate(week()) }) }}</h2>
-        <div class="week-nav">
-          <button type="button" class="btn btn-secondary" (click)="move(-7)">
-            {{ i18n.t('plan.previous') }}
-          </button>
-          <button type="button" class="btn btn-secondary" (click)="move(7)">
-            {{ i18n.t('plan.next') }}
-          </button>
-        </div>
-        @for (day of days(); track day) {
-          <div class="day">
-            <h3>{{ i18n.formatDate(day + 'T12:00:00Z', 'UTC') }}</h3>
-            <ul class="rows">
-              @for (shift of shiftsOn(day); track shift.id) {
-                <li class="row">
-                  <div class="row-main">
-                    <span class="row-title">{{ shift.workerName }}</span>
-                    <span class="row-meta"
-                      >{{ shift.startsAt }}–{{ shift.endsAt }} · {{ shift.worksiteLabel }}</span
-                    >
-                  </div>
-                  <div class="row-actions">
-                    <button
-                      type="button"
-                      class="btn btn-secondary"
-                      [disabled]="busy()"
-                      (click)="removeShift(shift.id)"
-                      [attr.aria-label]="
-                        i18n.t('plan.removeShift', { name: shift.workerName, time: shift.startsAt })
-                      "
-                    >
-                      {{ i18n.t('plan.remove') }}
-                    </button>
-                  </div>
-                </li>
-              }
-              @for (absence of absencesOn(day); track absence.id) {
-                <li class="row">
-                  <div class="row-main">
-                    <span class="row-title">{{ absence.workerName }}</span>
-                    <span class="row-meta">
-                      <span class="badge" data-status="draft">{{ i18n.t('plan.absent') }}</span>
-                      {{ absence.startsAt }}–{{ absence.endsAt }} {{ absence.reason }}
-                    </span>
-                  </div>
-                  <div class="row-actions">
-                    <button
-                      type="button"
-                      class="btn btn-secondary"
-                      [disabled]="busy()"
-                      (click)="removeAbsence(absence.id)"
-                      [attr.aria-label]="
-                        i18n.t('plan.removeAbsence', {
-                          name: absence.workerName,
-                          time: absence.startsAt,
-                        })
-                      "
-                    >
-                      {{ i18n.t('plan.remove') }}
-                    </button>
-                  </div>
-                </li>
-              }
-              @if (shiftsOn(day).length === 0 && absencesOn(day).length === 0) {
-                <li class="muted small">{{ i18n.t('plan.nothing') }}</li>
-              }
-            </ul>
+        <section class="card" aria-labelledby="week-heading">
+          <h2 id="week-heading">
+            {{ i18n.t('plan.week', { date: i18n.formatLocalDate(week()) }) }}
+          </h2>
+          <div class="week-nav">
+            <button type="button" class="btn btn-secondary" (click)="move(-7)">
+              {{ i18n.t('plan.previous') }}
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="move(7)">
+              {{ i18n.t('plan.next') }}
+            </button>
           </div>
-        }
-      </section>
+          @for (day of days(); track day) {
+            <div class="day">
+              <h3>{{ i18n.formatDate(day + 'T12:00:00Z', 'UTC') }}</h3>
+              <ul class="rows">
+                @for (shift of shiftsOn(day); track shift.id) {
+                  <li class="row">
+                    <div class="row-main">
+                      <span class="row-title">{{ shift.workerName }}</span>
+                      <span class="row-meta"
+                        >{{ shift.startsAt }}–{{ shift.endsAt }} · {{ shift.worksiteLabel }}</span
+                      >
+                    </div>
+                    <div class="row-actions">
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        [disabled]="busy()"
+                        (click)="removeShift(shift.id)"
+                        [attr.aria-label]="
+                          i18n.t('plan.removeShift', {
+                            name: shift.workerName,
+                            time: shift.startsAt,
+                          })
+                        "
+                      >
+                        {{ i18n.t('plan.remove') }}
+                      </button>
+                    </div>
+                  </li>
+                }
+                @for (absence of absencesOn(day); track absence.id) {
+                  <li class="row">
+                    <div class="row-main">
+                      <span class="row-title">{{ absence.workerName }}</span>
+                      <span class="row-meta">
+                        <span class="badge" data-status="draft">{{ i18n.t('plan.absent') }}</span>
+                        {{ absence.startsAt }}–{{ absence.endsAt }} {{ absence.reason }}
+                      </span>
+                    </div>
+                    <div class="row-actions">
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        [disabled]="busy()"
+                        (click)="removeAbsence(absence.id)"
+                        [attr.aria-label]="
+                          i18n.t('plan.removeAbsence', {
+                            name: absence.workerName,
+                            time: absence.startsAt,
+                          })
+                        "
+                      >
+                        {{ i18n.t('plan.remove') }}
+                      </button>
+                    </div>
+                  </li>
+                }
+                @if (shiftsOn(day).length === 0 && absencesOn(day).length === 0) {
+                  <li class="muted small">{{ i18n.t('plan.nothing') }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </section>
+      </div>
 
-      <section class="card" aria-labelledby="add-heading">
-        <h2 id="add-heading">{{ i18n.t('plan.add') }}</h2>
-        <form class="form" (submit)="$event.preventDefault(); add()">
-          <div class="field">
-            <label class="field-label" for="plan-kind">{{ i18n.t('plan.kind') }}</label>
-            <select id="plan-kind" (change)="kind.set($any($event.target).value)">
-              <option value="shift" [selected]="kind() === 'shift'">
-                {{ i18n.t('plan.kindShift') }}
-              </option>
-              <option value="absence" [selected]="kind() === 'absence'">
-                {{ i18n.t('plan.kindAbsence') }}
-              </option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="field-label" for="plan-worker">{{ i18n.t('plan.worker') }}</label>
-            <select id="plan-worker" required (change)="workerId.set($any($event.target).value)">
-              <option value="" [selected]="workerId() === ''" disabled>—</option>
-              @for (worker of workers(); track worker.id) {
-                <option [value]="worker.id" [selected]="worker.id === workerId()">
-                  {{ worker.displayName }}
-                </option>
-              }
-            </select>
-          </div>
-          @if (kind() === 'shift') {
+      <div class="col col-side col-sticky">
+        <section class="card" aria-labelledby="add-heading">
+          <h2 id="add-heading">{{ i18n.t('plan.add') }}</h2>
+          <form class="form" (submit)="$event.preventDefault(); add()">
             <div class="field">
-              <label class="field-label" for="plan-site">{{ i18n.t('plan.site') }}</label>
-              <select id="plan-site" required (change)="siteId.set($any($event.target).value)">
-                <option value="" [selected]="siteId() === ''" disabled>—</option>
-                @for (site of sites(); track site.id) {
-                  <option [value]="site.id" [selected]="site.id === siteId()">
-                    {{ site.label }}
+              <label class="field-label" for="plan-kind">{{ i18n.t('plan.kind') }}</label>
+              <select id="plan-kind" (change)="kind.set($any($event.target).value)">
+                <option value="shift" [selected]="kind() === 'shift'">
+                  {{ i18n.t('plan.kindShift') }}
+                </option>
+                <option value="absence" [selected]="kind() === 'absence'">
+                  {{ i18n.t('plan.kindAbsence') }}
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="plan-worker">{{ i18n.t('plan.worker') }}</label>
+              <select id="plan-worker" required (change)="workerId.set($any($event.target).value)">
+                <option value="" [selected]="workerId() === ''" disabled>—</option>
+                @for (worker of workers(); track worker.id) {
+                  <option [value]="worker.id" [selected]="worker.id === workerId()">
+                    {{ worker.displayName }}
                   </option>
                 }
               </select>
             </div>
+            @if (kind() === 'shift') {
+              <div class="field">
+                <label class="field-label" for="plan-site">{{ i18n.t('plan.site') }}</label>
+                <select id="plan-site" required (change)="siteId.set($any($event.target).value)">
+                  <option value="" [selected]="siteId() === ''" disabled>—</option>
+                  @for (site of sites(); track site.id) {
+                    <option [value]="site.id" [selected]="site.id === siteId()">
+                      {{ site.label }}
+                    </option>
+                  }
+                </select>
+              </div>
+            }
+            <div class="form-row">
+              <div class="field">
+                <label class="field-label" for="plan-date">{{ i18n.t('plan.date') }}</label>
+                <input
+                  id="plan-date"
+                  type="date"
+                  required
+                  [value]="date()"
+                  (input)="date.set($any($event.target).value)"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label" for="plan-start">{{ i18n.t('plan.from') }}</label>
+                <input
+                  id="plan-start"
+                  type="time"
+                  required
+                  [value]="startsAt()"
+                  (input)="startsAt.set($any($event.target).value)"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label" for="plan-end">{{ i18n.t('plan.until') }}</label>
+                <input
+                  id="plan-end"
+                  type="time"
+                  required
+                  [value]="endsAt()"
+                  (input)="endsAt.set($any($event.target).value)"
+                />
+              </div>
+            </div>
+            @if (kind() === 'absence') {
+              <div class="field">
+                <label class="field-label" for="plan-reason">{{ i18n.t('plan.reason') }}</label>
+                <input
+                  id="plan-reason"
+                  maxlength="200"
+                  [value]="reason()"
+                  (input)="reason.set($any($event.target).value)"
+                />
+              </div>
+            }
+            <button type="submit" class="btn btn-primary" [disabled]="busy() || !canAdd()">
+              {{ i18n.t('plan.addButton') }}
+            </button>
+          </form>
+          <!-- Feedback where the person is looking: the form is at the bottom of a long page. -->
+          @if (notice(); as notice) {
+            @if (notice.at === 'form') {
+              <p
+                id="plan-notice-form"
+                tabindex="-1"
+                class="notice"
+                [class.notice-error]="notice.error"
+                [attr.role]="notice.error ? 'alert' : 'status'"
+              >
+                {{ notice.text }}
+              </p>
+            }
           }
-          <div class="form-row">
-            <div class="field">
-              <label class="field-label" for="plan-date">{{ i18n.t('plan.date') }}</label>
-              <input
-                id="plan-date"
-                type="date"
-                required
-                [value]="date()"
-                (input)="date.set($any($event.target).value)"
-              />
-            </div>
-            <div class="field">
-              <label class="field-label" for="plan-start">{{ i18n.t('plan.from') }}</label>
-              <input
-                id="plan-start"
-                type="time"
-                required
-                [value]="startsAt()"
-                (input)="startsAt.set($any($event.target).value)"
-              />
-            </div>
-            <div class="field">
-              <label class="field-label" for="plan-end">{{ i18n.t('plan.until') }}</label>
-              <input
-                id="plan-end"
-                type="time"
-                required
-                [value]="endsAt()"
-                (input)="endsAt.set($any($event.target).value)"
-              />
-            </div>
-          </div>
-          @if (kind() === 'absence') {
-            <div class="field">
-              <label class="field-label" for="plan-reason">{{ i18n.t('plan.reason') }}</label>
-              <input
-                id="plan-reason"
-                maxlength="200"
-                [value]="reason()"
-                (input)="reason.set($any($event.target).value)"
-              />
-            </div>
-          }
-          <button type="submit" class="btn btn-primary" [disabled]="busy() || !canAdd()">
-            {{ i18n.t('plan.addButton') }}
-          </button>
-        </form>
-        <!-- Feedback where the person is looking: the form is at the bottom of a long page. -->
-        @if (notice(); as notice) {
-          @if (notice.at === 'form') {
-            <p
-              id="plan-notice-form"
-              tabindex="-1"
-              class="notice"
-              [class.notice-error]="notice.error"
-              [attr.role]="notice.error ? 'alert' : 'status'"
-            >
-              {{ notice.text }}
-            </p>
-          }
-        }
-      </section>
+        </section>
+      </div>
     </div>
   `,
 })

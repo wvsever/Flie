@@ -28,6 +28,12 @@ export interface Env {
   /** "enabled" only in local development configuration; also requires a loopback host. */
   readonly DEV_SIGN_IN?: string;
   /**
+   * "enabled" turns on the mock official attendance provider (BE2, ADR 0017) for local
+   * development and tests. It sends nothing anywhere. Never set in a deployment configuration;
+   * no real provider exists yet.
+   */
+  readonly OFFICIAL_ATTENDANCE_MOCK?: string;
+  /**
    * "public-demo" only on a demonstration installation with synthetic data (ADR 0016).
    * Ignored while a sign-in provider is configured.
    */

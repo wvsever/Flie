@@ -47,6 +47,9 @@ export const nl: CoreMessages = {
   'signIn.devHint': 'Alleen op deze computer. Kies een fictief account om Flie te verkennen.',
   'signIn.continueAs': 'Verdergaan als {name}',
   'signIn.demoTitle': 'Probeer Flie',
+  'signIn.roleHint.employee': 'Inklokken, werk registreren en foto’s toevoegen.',
+  'signIn.roleHint.supervisor': 'De ploeg plannen en hun uren goedkeuren.',
+  'signIn.roleHint.admin': 'Mensen, werven en instellingen beheren.',
   'signIn.demoHint':
     'Kies een rol om het verzonnen demobedrijf te verkennen. Je hebt geen account nodig.',
   'signIn.error.forbidden':
