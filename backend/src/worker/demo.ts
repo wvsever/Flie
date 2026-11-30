@@ -21,6 +21,38 @@ export function publicDemoActive(
   return env.DEMO_MODE === PUBLIC_DEMO && !providersConfigured;
 }
 
+/**
+ * Splits a seed file into single statements: drops comment lines and splits on semicolons.
+ * The seed must not contain a semicolon inside a literal; a test checks the statement count.
+ */
+export function seedStatements(sql: string): string[] {
+  return sql
+    .split('\n')
+    .filter((line) => !line.trimStart().startsWith('--'))
+    .join('\n')
+    .split(';')
+    .map((statement) => statement.trim())
+    .filter((statement) => statement !== '');
+}
+
+/** Builds the demo company's statements for a moment in time. */
+export type DemoCompany = (nowMs: number) => string[];
+
+let demoCompany: DemoCompany | null = null;
+
+/**
+ * Registered by the demo Worker's own entry (`demo-entry.ts`), which only the `demo`
+ * environment uses, so other installations do not carry the demo company in their bundle.
+ */
+export function registerDemoCompany(company: DemoCompany): void {
+  demoCompany = company;
+}
+
+/** The demo company's statements, or the small seed's when no company is registered. */
+export function demoResetStatements(nowMs: number, seedSql: string): string[] {
+  return demoCompany === null ? seedStatements(seedSql) : demoCompany(nowMs);
+}
+
 export interface DemoReset {
   readonly tables: number;
   readonly statements: number;

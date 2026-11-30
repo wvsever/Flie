@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import snapshotSql from '../../../database/seed/demo-company.sql?raw';
-import worker from '../../src/worker/index';
+import worker from '../../src/worker/demo-entry';
 import { resetDemoData, type DemoReset } from '../../src/worker/demo';
 import {
   localParts,
@@ -178,7 +178,7 @@ describe('the public demo snapshot', () => {
     );
   });
 
-  it('is what the nightly run loads in a public demo', async () => {
+  it("is what the demo entry's nightly run loads in a public demo", async () => {
     await env.DB.prepare(
       `UPDATE company_settings SET display_name = 'Changed by a reviewer'`,
     ).run();

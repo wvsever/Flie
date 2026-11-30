@@ -59,6 +59,9 @@
     // no payment method; photo uploads are off. Never add OIDC variables or real records here.
     "demo": {
       "name": "flie-demo",
+      // The demo's own entry adds the demo company its nightly reset loads; other
+      // environments keep the plain Worker, without it.
+      "main": "../backend/src/worker/demo-entry.ts",
       "workers_dev": true,
       "vars": { "DEMO_MODE": "public-demo" },
       "d1_databases": [

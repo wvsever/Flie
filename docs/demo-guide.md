@@ -24,7 +24,7 @@ Labels below are given as English / Nederlands / Français. Change the language 
 
 Sign in as **Dries Aerts**, who works at Rijwoning Brugge and has a work order in progress.
 
-1. **Today / Vandaag / Aujourd'hui** shows the site and its address, today's work order and the published plan for two weeks: mostly Brugge, Thursdays helping in Gent, and next Monday an early morning loading material at the yard in Kortrijk. On a local demo during working hours, the time has been running since this morning.
+1. **Today / Vandaag / Aujourd'hui** shows the site and its address, today's work order and the published plan for two weeks: mostly Brugge, Thursdays helping in Gent, and next Monday an early morning loading material at the yard in Kortrijk (**Show all / Alle … tonen / Afficher les …** for the second week). On a local demo during working hours, the time has been running since this morning.
 2. Tap **Take a break / Pauze nemen / Prendre une pause**, then resume, then **Stop work / Stop werk / Terminer le travail**. Each tap is one large button.
 3. Turn the connection off (device toolbar: _Offline_), tap **Start work** again, and turn it back on. The tap waits on the device and is sent once.
 4. Open the work order, **Add photo / Foto toevoegen / Ajouter une photo**, then **Mark complete / Klaar melden / Marquer comme terminé** with a note.

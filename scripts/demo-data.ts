@@ -559,26 +559,41 @@ function baseStatements(): string[] {
     );
   }
   for (const [key, sites] of Object.entries(crewSites) as [PersonKey, SiteKey[]][]) {
-    for (const site of sites) {
-      if (supervisorOf[site] === key) continue; // Already assigned as the site's supervisor.
-      assignments.push(
-        row(
-          randomUUID(),
-          workerOf(key),
-          siteIds[site],
-          'crew',
-          setupDate,
-          key === 'former' ? formerLastDay : null,
-          setupAt,
-          setupAt,
-        ),
-      );
-    }
+    sites.forEach((site, index) => {
+      if (supervisorOf[site] === key) return; // Already assigned as the site's supervisor.
+      // The first site is the worker's own, open-ended. Any other site is assigned only for
+      // the days it is used, so Today lists just the sites of that day.
+      const runs: [string, string | null][] =
+        index === 0 ? [[setupDate, key === 'former' ? formerLastDay : null]] : usedRuns(key, site);
+      for (const [from, to] of runs) {
+        assignments.push(
+          row(randomUUID(), workerOf(key), siteIds[site], 'crew', from, to, setupAt, setupAt),
+        );
+      }
+    });
   }
   statements.push(
     `INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES ${assignments.join(',\n')};`,
   );
   return statements;
+}
+
+/** The runs of consecutive days a worker uses a site, in the history and the two planned weeks. */
+function usedRuns(key: PersonKey, site: SiteKey): [string, string][] {
+  const runs: [string, string][] = [];
+  const end = addDays(thisMonday, 14);
+  for (let date = weeks[0] ?? thisMonday; date < end; date = addDays(date, 1)) {
+    const used =
+      date < today
+        ? siteFor(key, date) === site
+        : planDay(key, date).shifts.some((shift) => shift.site === site) ||
+          siteFor(key, date) === site;
+    if (!used || !isWorkday(date)) continue;
+    const last = runs.at(-1);
+    if (last !== undefined && addDays(last[1], 1) === date) last[1] = date;
+    else runs.push([date, date]);
+  }
+  return runs;
 }
 
 // ---------------------------------------------------------------------------

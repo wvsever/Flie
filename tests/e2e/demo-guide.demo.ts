@@ -44,10 +44,14 @@ test.describe('as a worker, on a phone', () => {
     });
     await signInAs(page, 'Dries Aerts');
     await expect(page.getByText('Kapucijnenvoer 41, 8000 Brugge')).toBeVisible();
+    // Today lists only today's site, not the yard or Gent he goes to on other days.
+    const sites = page.getByRole('region', { name: /Je werven? vandaag/ });
+    await expect(sites.getByText('Stapelplaats Kortrijk')).toHaveCount(0);
     await expect(page.getByText(/Planningsversie 2/)).toBeVisible();
     // His two weeks vary: a Thursday in Gent and an early morning at the yard.
     const plan = page.getByRole('region', { name: 'Jouw planning' });
     await expect(plan.getByText(/Appartementen Gent/).first()).toBeVisible();
+    await plan.getByRole('button', { name: /Alle \d+ shiften tonen/ }).click();
     await expect(plan.getByText(/06:30–08:30 · Stapelplaats Kortrijk/)).toBeVisible();
     await expect(page.getByText('Badkamer: leidingen plaatsen')).toBeVisible();
     await expect(page.getByText('Bezig').first()).toBeVisible();

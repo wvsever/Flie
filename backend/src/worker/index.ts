@@ -62,9 +62,8 @@ import { D1TimeStore } from './adapters/d1-time-store';
 import { D1TimesheetStore } from './adapters/d1-timesheet-store';
 import { D1WorkOrderStore } from './adapters/d1-work-order-store';
 import { parseSignInProviders } from '../domain/sign-in-providers';
-import demoCompanySql from '../../../database/seed/demo-company.sql';
-import { DEMO_DISABLED, publicDemoActive, resetDemoData } from './demo';
-import { snapshotStatements } from './demo-snapshot';
+import demoSeedSql from '../../../database/seed/demo.sql';
+import { DEMO_DISABLED, demoResetStatements, publicDemoActive, resetDemoData } from './demo';
 import { OauthOidcProvider } from './adapters/oidc-provider';
 import {
   SESSION_COOKIE,
@@ -926,8 +925,9 @@ export default {
   /** Daily maintenance (see the cron trigger in wrangler.jsonc): photo retention and abandoned uploads. */
   async scheduled(_controller, env): Promise<void> {
     if (publicDemoActive(env, signInProviders(env).offered.length > 0)) {
-      // A public demo starts every day from the demo company, moved to this week (ADR 0016).
-      const statements = snapshotStatements(demoCompanySql, Date.now());
+      // A public demo starts every day from the demo company, moved to this week, when its
+      // entry registered one (demo-entry.ts); otherwise from the small seed (ADR 0016).
+      const statements = demoResetStatements(Date.now(), demoSeedSql);
       const reset = await resetDemoData(env.DB, env.FILES, statements);
       console.log(JSON.stringify({ level: 'info', message: 'demo reset', ...reset }));
       return;
