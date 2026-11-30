@@ -104,6 +104,34 @@ export const pagesEn = {
   'official.state.rejected': 'Refused by the service ({codes}). Not registered.',
   'official.state.outcome-unknown':
     'Not known whether the service received it. Do not register again; an administrator checks it.',
+  'settings.officialSubmissionYears': 'Keep official attendance registrations for',
+  'settings.officialSubmissionHint':
+    'Counted from when a registration was received or refused by the service. One whose outcome is not known is never deleted.',
+  'declarations.openDay': 'Open official attendance for the day',
+  'officialDay.title': 'Official attendance',
+  'officialDay.intro':
+    'What applies at each declared site, the daily presence registrations and anything whose outcome is not known yet.',
+  'officialDay.dayTitle': 'Day',
+  'officialDay.date': 'Date',
+  'officialDay.mock':
+    'Test provider: nothing is sent to the government. This only shows how official registration will work.',
+  'officialDay.noDeclarations': 'No site has a declaration of works for this day.',
+  'officialDay.nobodyPlanned': 'Nobody is planned here on this day.',
+  'officialDay.register': 'Register presence',
+  'officialDay.registerFor': 'Register the daily presence of {name}',
+  'officialDay.presence': 'Daily presence',
+  'officialDay.line': '{name} · {action} · {site} · {date}',
+  'officialDay.dateNotAllowed':
+    'A daily presence can be registered for today or tomorrow only. Nothing was registered.',
+  'officialDay.unsettledTitle': 'Needs checking',
+  'officialDay.unsettledHint':
+    'Not known whether the service received these. Check with the service: Flie asks it and never sends them again.',
+  'officialDay.check': 'Check with the service',
+  'officialDay.checkOne': 'Check with the service: {what}',
+  'officialDay.stillUnknown': 'The service could not confirm it yet: {state}',
+  'officialDay.settled': 'Checked: {state}',
+  'officialDay.submissionsTitle': 'Registrations on this day',
+  'officialDay.noSubmissions': 'No official registrations on this day.',
   'officialLink.title': 'Official attendance (Check In and Out at Work)',
   'officialLink.hint':
     'Paste the site’s link or QR target from the declaration of works. Workers planned here then see Register official attendance on Today, which opens the government service. Flie sends nothing there.',

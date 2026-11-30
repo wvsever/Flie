@@ -132,6 +132,7 @@ describe('retention periods for plans, work orders and audit events', () => {
       workOrderYears: null,
       auditYears: null,
       endedRecordYears: null,
+      officialSubmissionYears: null,
       version: 0,
     });
     await setPeriods(admin, { timeRecordYears: 7 });
@@ -143,6 +144,7 @@ describe('retention periods for plans, work orders and audit events', () => {
       workOrderYears: 5,
       auditYears: 3,
       endedRecordYears: null,
+      officialSubmissionYears: null,
       version: 3,
     });
     await setPeriods(admin, { planYears: null });
@@ -156,11 +158,18 @@ describe('retention periods for plans, work orders and audit events', () => {
       workOrderYears: 5,
       auditYears: 3,
       endedRecordYears: null,
+      officialSubmissionYears: null,
     });
   });
 
   it('refuses periods outside 1 to 30 whole years for each kind, and anyone but administrators', async () => {
-    for (const field of ['planYears', 'workOrderYears', 'auditYears', 'endedRecordYears'])
+    for (const field of [
+      'planYears',
+      'workOrderYears',
+      'auditYears',
+      'endedRecordYears',
+      'officialSubmissionYears',
+    ])
       for (const value of [0, 31, 1.5, '2', true]) {
         const response = await call('/api/v1/retention-policy', {
           method: 'PUT',

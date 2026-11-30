@@ -105,6 +105,7 @@ const UNSET = {
   workOrderYears: null,
   auditYears: null,
   endedRecordYears: null,
+  officialSubmissionYears: null,
 };
 
 let admin = '';

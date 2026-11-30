@@ -101,6 +101,34 @@ export const pagesNl: PageMessages = {
   'official.state.rejected': 'Geweigerd door de dienst ({codes}). Niet geregistreerd.',
   'official.state.outcome-unknown':
     'Niet bekend of de dienst het ontving. Registreer niet opnieuw; een beheerder kijkt het na.',
+  'settings.officialSubmissionYears': 'Officiële aanwezigheidsregistraties bewaren',
+  'settings.officialSubmissionHint':
+    'Geteld vanaf het moment dat de dienst een registratie ontving of weigerde. Een registratie met onbekende uitkomst wordt nooit verwijderd.',
+  'declarations.openDay': 'Officiële aanwezigheid van de dag openen',
+  'officialDay.title': 'Officiële aanwezigheid',
+  'officialDay.intro':
+    'Wat er op elke aangegeven werf geldt, de dagelijkse aanwezigheidsregistraties en alles waarvan de uitkomst nog niet bekend is.',
+  'officialDay.dayTitle': 'Dag',
+  'officialDay.date': 'Datum',
+  'officialDay.mock':
+    'Testdienst: er gaat niets naar de overheid. Dit toont alleen hoe officiële registratie zal werken.',
+  'officialDay.noDeclarations': 'Geen enkele werf heeft een aangifte van werken voor deze dag.',
+  'officialDay.nobodyPlanned': 'Niemand is hier op deze dag ingepland.',
+  'officialDay.register': 'Aanwezigheid registreren',
+  'officialDay.registerFor': 'De dagelijkse aanwezigheid van {name} registreren',
+  'officialDay.presence': 'Dagelijkse aanwezigheid',
+  'officialDay.line': '{name} · {action} · {site} · {date}',
+  'officialDay.dateNotAllowed':
+    'Een dagelijkse aanwezigheid kan alleen voor vandaag of morgen worden geregistreerd. Er is niets geregistreerd.',
+  'officialDay.unsettledTitle': 'Na te kijken',
+  'officialDay.unsettledHint':
+    'Niet bekend of de dienst deze ontving. Kijk het na bij de dienst: Flie vraagt het na en verstuurt ze nooit opnieuw.',
+  'officialDay.check': 'Nakijken bij de dienst',
+  'officialDay.checkOne': 'Nakijken bij de dienst: {what}',
+  'officialDay.stillUnknown': 'De dienst kon het nog niet bevestigen: {state}',
+  'officialDay.settled': 'Nagekeken: {state}',
+  'officialDay.submissionsTitle': 'Registraties op deze dag',
+  'officialDay.noSubmissions': 'Geen officiële registraties op deze dag.',
   'officialLink.title': 'Officiële aanwezigheid (Check in and out at work)',
   'officialLink.hint':
     'Plak de link of het QR-doel van de werf uit de aangifte van werken. Werkers die hier gepland zijn, zien dan Officiële aanwezigheid registreren op Vandaag, dat de overheidsdienst opent. Flie verstuurt daar niets.',

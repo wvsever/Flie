@@ -19,6 +19,7 @@ import {
 } from '../domain/official-attendance';
 import { hasPermission } from '../domain/roles';
 import { isEffectiveOn } from '../domain/sites';
+import { isLocalDate } from '../domain/dates';
 import type { Actor, Clock, Random } from './identity-ports';
 import type {
   OfficialAttendanceProvider,
@@ -30,6 +31,7 @@ import type { SiteStore } from './site-ports';
 
 export interface DeclarationStore {
   listForSite(worksiteId: string): Promise<SiteDeclaration[]>;
+  listOn(date: LocalDate): Promise<SiteDeclaration[]>;
   get(id: string): Promise<SiteDeclaration | null>;
   create(declaration: SiteDeclaration, actorId: string, now: string): Promise<void>;
   /** False when the version no longer matches. */
@@ -38,10 +40,15 @@ export interface DeclarationStore {
 
 export interface DeclarationDeps {
   readonly declarations: DeclarationStore;
-  readonly submissions: Pick<SubmissionStore, 'listForWorker'>;
+  readonly submissions: Pick<SubmissionStore, 'listForWorker' | 'listForDay' | 'listUnsettled'>;
   readonly store: Pick<
     SiteStore,
-    'getWorksite' | 'findWorkerByUser' | 'listEngagements' | 'listAssignmentsForWorker'
+    | 'getWorksite'
+    | 'findWorkerByUser'
+    | 'listEngagements'
+    | 'listAssignmentsForWorker'
+    | 'listAssignmentsForWorksite'
+    | 'listWorkers'
   >;
   readonly providers: readonly Pick<OfficialAttendanceProvider, 'id'>[];
   readonly clock: Clock;
@@ -216,4 +223,70 @@ export async function myOfficialStatus(
       (submission) => submission.registrationDate === date && submission.createdBy === actor.userId,
     ),
   });
+}
+
+export interface OfficialDaySite {
+  readonly worksiteId: string;
+  readonly decision: Applicability;
+  readonly providerEnabled: boolean;
+  /** Workers planned on the site that day. */
+  readonly workerIds: readonly string[];
+}
+
+export interface OfficialDay {
+  readonly date: LocalDate;
+  readonly today: LocalDate;
+  /** Sites with a declaration in force that day, and what the resolver decides for each. */
+  readonly sites: readonly OfficialDaySite[];
+  /** Every submission for that day. */
+  readonly submissions: readonly Submission[];
+  /** Submissions of any day whose outcome is not settled yet, for a person to reconcile. */
+  readonly unsettled: readonly Submission[];
+}
+
+/**
+ * The administrator's view of one day's official attendance: what applies at each declared
+ * site, who is planned there, what was submitted, and what still needs reconciling. Names,
+ * sorting and wording are the page's work.
+ */
+export async function officialDay(
+  deps: DeclarationDeps,
+  actor: Actor | null,
+  rawDate: string | null,
+): Promise<Result<OfficialDay>> {
+  const allowed = admin(actor);
+  if (!allowed.ok) return allowed;
+  const today = await todayIn(deps);
+  const date = rawDate ?? today;
+  if (!isLocalDate(date)) return fail({ kind: 'invalid', field: 'date', reason: 'date' });
+  const [declarations, workers, engagements, submissions, unsettled] = await Promise.all([
+    deps.declarations.listOn(date),
+    deps.store.listWorkers(),
+    deps.store.listEngagements(),
+    deps.submissions.listForDay(date, 500),
+    deps.submissions.listUnsettled(100),
+  ]);
+  const byId = new Map(workers.map((worker) => [worker.id, worker]));
+  const sites: OfficialDaySite[] = [];
+  for (const declaration of declarations) {
+    const decision = decide(deps, declaration, date);
+    const assignments = await deps.store.listAssignmentsForWorksite(declaration.worksiteId);
+    const workerIds = [
+      ...new Set(
+        assignments
+          .filter((assignment) => {
+            const worker = byId.get(assignment.workerId);
+            return worker !== undefined && isEffectiveOn(assignment, date, worker, engagements);
+          })
+          .map((assignment) => assignment.workerId),
+      ),
+    ];
+    sites.push({
+      worksiteId: declaration.worksiteId,
+      decision,
+      providerEnabled: decision.kind === 'provider' && enabled(deps, decision.provider),
+      workerIds,
+    });
+  }
+  return ok({ date, today, sites, submissions, unsettled });
 }

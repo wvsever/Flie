@@ -83,4 +83,8 @@ export interface SubmissionStore {
   ): Promise<Submission | null>;
   /** Submissions of a worker, newest first; to count and to show. */
   listForWorker(workerId: string, limit: number): Promise<Submission[]>;
+  /** Every submission for one registration day, newest first. */
+  listForDay(date: LocalDate, limit: number): Promise<Submission[]>;
+  /** Submissions not yet received or rejected, of any day, newest first. */
+  listUnsettled(limit: number): Promise<Submission[]>;
 }
