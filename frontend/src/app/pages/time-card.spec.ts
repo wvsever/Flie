@@ -331,6 +331,119 @@ describe('TimeCard', () => {
     expect(() => button('Start work')).toThrow();
   });
 
+  /** 40 synthetic sites: 38 plain ones, one with accents and one more "Chaussée" without. */
+  const FORTY = {
+    sites: [
+      ...Array.from({ length: 38 }, (_, index) => ({
+        id: `site-${String(index + 1)}`,
+        label: `Demo site ${String(index + 1).padStart(2, '0')}`,
+        latitude: null,
+        longitude: null,
+      })),
+      { id: 'mons', label: 'Chaussée de Mons 12', latitude: null, longitude: null },
+      { id: 'mons-depot', label: 'CHAUSSEE depot', latitude: null, longitude: null },
+    ],
+  };
+
+  async function openLongChooser(myDay: MyDay = day(HARBOUR, YARD)): Promise<HTMLInputElement> {
+    await render(myDay);
+    button('Change site').click();
+    await settle(fixture);
+    http.expectOne('/api/v1/site-labels').flush(FORTY);
+    await settle(fixture);
+    const field = root.querySelector<HTMLInputElement>('input[type="search"]');
+    if (field === null) throw new Error('no search field');
+    return field;
+  }
+
+  async function type(field: HTMLInputElement, text: string): Promise<void> {
+    field.value = text;
+    field.dispatchEvent(new Event('input'));
+    await settle(fixture);
+  }
+
+  function radioValues(): string[] {
+    return [...root.querySelectorAll<HTMLInputElement>('input[type="radio"]')].map(
+      (input) => input.value,
+    );
+  }
+
+  function liveText(): string {
+    return (
+      root.querySelector('.chooser [role="status"][aria-live="polite"]')?.textContent.trim() ?? ''
+    );
+  }
+
+  it('offers no search field for eight sites or fewer', async () => {
+    await render(day());
+    await openChooserWithLabels();
+    expect(root.querySelector('input[type="search"]')).toBeNull();
+    expect(otherSiteOrder()).toHaveLength(4);
+  });
+
+  it('labels the search field and filters 40 sites by name, ignoring case and accents', async () => {
+    const field = await openLongChooser();
+    const label = root.querySelector(`label[for="${field.id}"]`);
+    expect(label?.textContent.trim()).toBe('Search sites');
+    expect(field.getAttribute('aria-describedby')).toBeTruthy();
+    expect(radioValues()).toHaveLength(2 + 40 + 1);
+    expect(liveText()).toBe('');
+
+    await type(field, 'chaussee');
+    expect(radioValues()).toEqual(['s1', 's2', 'mons', 'mons-depot', '']);
+    expect(liveText()).toBe('Other sites matching: 2 of 40');
+
+    await type(field, 'CHAUSSÉE mons');
+    expect(radioValues()).toEqual(['s1', 's2', 'mons', '']);
+    expect(liveText()).toBe('Other sites matching: 1 of 40');
+
+    await type(field, '  ');
+    expect(radioValues()).toHaveLength(43);
+    expect(liveText()).toBe('');
+  });
+
+  it('keeps planned sites, the selected site and "choose later" when nothing matches', async () => {
+    const field = await openLongChooser();
+    const site = [...root.querySelectorAll<HTMLInputElement>('input[type="radio"]')].find(
+      (input) => input.value === 'site-7',
+    );
+    site?.click();
+    await settle(fixture);
+    await type(field, 'no such place');
+    expect(radioValues()).toEqual(['s1', 's2', 'site-7', '']);
+    expect(liveText()).toBe('No other site matches "no such place".');
+    expect(root.textContent).toContain('Not known yet, choose later');
+    button('Use this site').click();
+    await settle(fixture);
+    expect(root.querySelector('.time-site')?.textContent).toContain('at Demo site 07');
+  });
+
+  it('starts fresh the next time the chooser opens', async () => {
+    const field = await openLongChooser();
+    await type(field, 'mons');
+    button('Cancel').click();
+    await settle(fixture);
+    button('Change site').click();
+    await settle(fixture);
+    const again = root.querySelector<HTMLInputElement>('input[type="search"]');
+    expect(again?.value).toBe('');
+    expect(radioValues()).toHaveLength(43);
+  });
+
+  it('searches the cached list when the site list cannot be fetched', async () => {
+    await render(day());
+    await device.set('cache:robin:site-labels', FORTY.sites);
+    button('Change site').click();
+    await settle(fixture);
+    http.expectOne('/api/v1/site-labels').flush('', { status: 504, statusText: 'Gateway Timeout' });
+    await settle(fixture);
+    const field = root.querySelector<HTMLInputElement>('input[type="search"]');
+    expect(field).not.toBeNull();
+    if (field === null) return;
+    await type(field, 'mons 12');
+    expect(radioValues()).toEqual(['mons', '']);
+  });
+
   it('always says this is not an official attendance registration', async () => {
     await render(day());
     expect(root.textContent).toContain('not an official attendance registration');

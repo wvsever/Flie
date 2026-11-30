@@ -428,6 +428,25 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
   - A local full check afterwards failed five worker-time tests: Robin was clocked in by an unknown start a minute after a test had stopped work. The keyboard tests had left signed-in pages from their extra browser contexts open for the rest of the run, which is the likely source; the cause is not proven. Each keyboard test now closes the contexts it opens. Two full runs then passed, the second as `npm run check` with 439 backend, 94 Angular and 94 Playwright tests. If an unexplained start reappears, look for another page that stays signed in as Robin.
 - **Not proven:** screen-reader output itself (VoiceOver, TalkBack, NVDA), keyboard use of every other screen and dialog, and physical keyboards on phones.
 
+**CI for the long-names fix** — Run 45 at `83ee7ca` (https://github.com/wvsever/Flie/actions/runs/46372161476): **success**.
+
+**Results: search in long site lists (U1), 30 November 2026** — Today's site chooser shows a search field when it lists more than eight sites. Tested with a synthetic list of 40 sites, two of them spelled "Chaussée" and "CHAUSSEE".
+
+- **Unit tests** (`site-search.spec.ts`, 4 tests; `time-card.spec.ts`, 5 new tests):
+  - "chaussee" and "CHAUSSÉE" find both spellings; every word must match, in any order;
+  - eight sites or fewer show no field;
+  - with no match, the planned sites, the selected site and **Not known yet, choose later** stay listed, and the chosen site can still be confirmed;
+  - the field is empty again the next time the chooser opens;
+  - with the site list request failing, the search runs on the list cached on the device.
+- **Browser tests** (`tests/e2e/site-search.spec.ts`, 3 tests on mobile and desktop Chromium, the 40 sites served by the test):
+  - typing narrows the list and the polite live region reads "Other sites matching: 2 of 40", or "No other site matches …"; Axe found no violations with the field open;
+  - after a reload with the site list request cut off, the search still finds the site from the cached list;
+  - by keyboard: Tab reaches the labelled field with a visible focus ring, Enter in it does nothing, Tab enters the radio group, the arrow keys reach the match, and **Use this site** returns focus to the state line.
+- **Scope:** the search matches site names only. Addresses of sites the worker is not planned on stay access-controlled and are not sent to the phone ([ADR 0005](adr/0005-worksite-access-and-effective-dates.md)), so the task's address search is limited to what the worker can already see.
+- **Bundle size:** the initial total is 298.21 kB, under the 300 kB budget (298.10 kB before).
+- **Full check:** `npm run check` passed with 439 backend tests, 103 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests.
+- **Not proven:** screen-reader output for the announced count, and typing on physical phones.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.

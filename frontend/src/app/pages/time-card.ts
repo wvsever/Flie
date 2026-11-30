@@ -17,9 +17,12 @@ import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Outbox } from '../offline/outbox';
 import { formatDistance, rankByDistance } from '../shared/geo';
+import { matchesSearch } from '../shared/site-search';
 import { mondayOf } from '../shared/today';
 
 const EVENTS_PATH = '/me/time-events';
+/** The chooser offers a search field once it lists more sites than this. */
+export const SEARCH_THRESHOLD = 8;
 
 /** The local view of the day: server state with this device's unconfirmed actions applied. */
 interface Overlay {
@@ -43,6 +46,9 @@ interface Overlay {
   selector: 'flie-time-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    .site-search {
+      margin: 0.75rem 0 0;
+    }
     .locate {
       display: flex;
       flex-wrap: wrap;
@@ -136,6 +142,33 @@ interface Overlay {
               }
             </p>
           }
+          @if (searchable()) {
+            <div class="field site-search">
+              <label class="field-label" for="site-search">{{ i18n.t('time.searchSites') }}</label>
+              <input
+                id="site-search"
+                type="search"
+                autocomplete="off"
+                enterkeyhint="search"
+                aria-describedby="site-search-hint"
+                [value]="query()"
+                (input)="query.set($any($event.target).value)"
+                (keydown.enter)="$event.preventDefault()"
+              />
+              <span id="site-search-hint" class="muted small">{{ i18n.t('time.searchHint') }}</span>
+            </div>
+            <p class="small" role="status" aria-live="polite">
+              @if (query().trim() !== '') {
+                @if (matchCount() === 0) {
+                  {{ i18n.t('time.searchNone', { query: query().trim() }) }}
+                } @else {
+                  {{
+                    i18n.t('time.searchCount', { count: matchCount(), total: otherSites().length })
+                  }}
+                }
+              }
+            </p>
+          }
           @if (plannedSites().length > 0) {
             <p class="chooser-group">{{ i18n.t('time.plannedSites') }}</p>
             @for (site of plannedSites(); track site.id) {
@@ -154,9 +187,9 @@ interface Overlay {
               </label>
             }
           }
-          @if (otherSites().length > 0) {
+          @if (visibleOtherSites().length > 0) {
             <p class="chooser-group">{{ i18n.t('time.otherSites') }}</p>
-            @for (site of otherSites(); track site.id) {
+            @for (site of visibleOtherSites(); track site.id) {
               <label class="choice">
                 <input
                   type="radio"
@@ -361,6 +394,28 @@ export class TimeCard implements OnInit, OnDestroy {
       (a, b) => (distances.get(a.id) ?? Infinity) - (distances.get(b.id) ?? Infinity),
     );
   });
+  /** What the worker typed in the chooser's search field; kept on the device only. */
+  protected readonly query = signal('');
+  /** Long lists get a search field; short ones stay a plain list. */
+  protected readonly searchable = computed(
+    () => this.plannedSites().length + this.otherSites().length > SEARCH_THRESHOLD,
+  );
+  /**
+   * Other sites whose name matches the search. Planned sites and "choose later" are always
+   * listed separately. Addresses of unplanned sites never reach the device (ADR 0005), so
+   * the search matches names.
+   */
+  private readonly matchingOtherSites = computed(() => {
+    const query = this.searchable() ? this.query() : '';
+    return this.otherSites().filter((site) => matchesSearch(query, [site.label]));
+  });
+  protected readonly matchCount = computed(() => this.matchingOtherSites().length);
+  /** The matches, plus the selected site so a choice never disappears while typing. */
+  protected readonly visibleOtherSites = computed(() => {
+    const matching = new Set(this.matchingOtherSites().map((site) => site.id));
+    const picked = this.pick();
+    return this.otherSites().filter((site) => matching.has(site.id) || site.id === picked);
+  });
   /** One planned site is the default; with none or several the worker chooses, or starts with the site pending. */
   protected readonly chosenSite = computed<SiteLabel | null>(() => {
     const chosen = this.chosenId();
@@ -523,6 +578,7 @@ export class TimeCard implements OnInit, OnDestroy {
 
   protected closeChooser(): void {
     this.chooser.set(null);
+    this.query.set('');
     // The chooser and its buttons go away; focus the state line instead of losing focus to the page.
     this.focusStatus();
   }
