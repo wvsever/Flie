@@ -8,6 +8,7 @@ import {
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CheckinatworkRoute } from './checkinatwork-route';
 import { Api, ApiError } from '../api/api';
 import {
   DECLARED_ACTIVITIES,
@@ -34,7 +35,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-site-declarations',
-  imports: [RouterLink],
+  imports: [CheckinatworkRoute, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="card" aria-labelledby="declarations-heading">
@@ -55,6 +56,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                 : i18n.t('declarations.notEnabled')
             }}
           </p>
+          @if (status.today.provider === 'ciaw' && !status.providerEnabled) {
+            <flie-checkinatwork-route />
+          }
         }
         <ul class="rows">
           @for (declaration of status.declarations; track declaration.id) {

@@ -249,6 +249,16 @@ describe('TimeCard', () => {
     expect(Math.abs(Date.parse(body.occurredAt) - Date.now())).toBeLessThan(5000);
   });
 
+  it('shows the planned site with its address, and keeps it visible while working without a site', async () => {
+    await render(day(HARBOUR));
+    expect(root.querySelector('.time-address')?.textContent).toContain('12 Harbour Lane');
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    await render(day(HARBOUR), WORKING);
+    // Started with the site pending: the card still says where the worker is planned today.
+    expect(root.textContent).toContain('Planned today: Harbour Lane 12, 12 Harbour Lane');
+  });
+
   it('starts with the site pending when several or no sites are planned', async () => {
     await render(day(HARBOUR, YARD));
     expect(root.querySelector('.time-site')?.textContent).toContain('Site not chosen yet');

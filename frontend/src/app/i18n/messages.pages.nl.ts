@@ -176,6 +176,12 @@ export const pagesNl: PageMessages = {
   'officialIds.badPostCode': 'Vul een Belgische postcode van 4 cijfers in.',
   'officialIds.badCoordinates':
     'Vul een breedtegraad van −90 tot 90 en een lengtegraad van −180 tot 180 in.',
+  'ciaw.instruction':
+    'Registreer de dagelijkse aanwezigheid van elke ingeplande werknemer in Checkinatwork, de onlinedienst van de overheid, elke werkdag vóór het werk begint.',
+  'ciaw.open': 'Checkinatwork openen',
+  'ciaw.note':
+    'Opent de officiële dienst in een nieuw tabblad, waar je aanmeldt met de beveiligde toegang van het bedrijf. Flie stuurt er niets naartoe, bewaart geen resultaat en registreert niemand.',
+  'ciaw.offline': 'Checkinatwork heeft verbinding nodig. Flie bewaart niets om later te versturen.',
   'officialLink.title': 'Officiële aanwezigheid (Check in and out at work)',
   'officialLink.hint':
     'Plak de link of het QR-doel van de werf uit de aangifte van werken. Werkers die hier gepland zijn, zien dan Officiële aanwezigheid registreren op Vandaag, dat de overheidsdienst opent. Flie verstuurt daar niets.',
@@ -199,6 +205,7 @@ export const pagesNl: PageMessages = {
   'time.resume': 'Verder werken',
   'time.stop': 'Stop werk',
   'time.at': 'op {site}',
+  'time.plannedToday': 'Gepland vandaag: {site}',
   'time.sitePending': 'Nog geen werf gekozen',
   'time.changeSite': 'Andere werf',
   'time.chooseSite': 'Kies de werf',
@@ -461,6 +468,8 @@ export const pagesNl: PageMessages = {
   'schedule.empty': 'Geen shifts voor jou in de komende twee weken.',
   'schedule.all': 'Alle {n} shiften tonen',
   'schedule.fewer': 'Minder tonen',
+  'schedule.today': 'Vandaag',
+  'schedule.tomorrow': 'Morgen',
   'settings.photos': 'Fotoruimte',
   'settings.photoUsage': '{used} MB van {budget} MB gebruikt ({percent} %), {count} foto(’s).',
   'settings.photoUsageLabel': 'Gebruikte fotoruimte',

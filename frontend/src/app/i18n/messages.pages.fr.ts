@@ -177,6 +177,12 @@ export const pagesFr: PageMessages = {
   'officialIds.badForeignVat': 'Indiquez le numéro de TVA étranger, 30 caractères au maximum.',
   'officialIds.badPostCode': 'Indiquez un code postal belge de 4 chiffres.',
   'officialIds.badCoordinates': 'Indiquez une latitude de −90 à 90 et une longitude de −180 à 180.',
+  'ciaw.instruction':
+    'Enregistrez la présence journalière de chaque travailleur planifié dans Checkinatwork, le service en ligne de l’administration, chaque jour de travail avant le début du travail.',
+  'ciaw.open': 'Ouvrir Checkinatwork',
+  'ciaw.note':
+    'Ouvre le service officiel dans un nouvel onglet, où vous vous connectez avec l’accès sécurisé de l’entreprise. Flie n’y envoie rien, ne garde aucun résultat et n’enregistre personne.',
+  'ciaw.offline': 'Checkinatwork demande une connexion. Flie ne garde rien à envoyer plus tard.',
   'officialLink.title': 'Présence officielle (Check in and out at work)',
   'officialLink.hint':
     'Collez le lien ou la cible du QR du chantier, issu de la déclaration de travaux. Les travailleurs planifiés ici voient alors Enregistrer la présence officielle sur Aujourd’hui, qui ouvre le service public. Flie n’y envoie rien.',
@@ -200,6 +206,7 @@ export const pagesFr: PageMessages = {
   'time.resume': 'Reprendre le travail',
   'time.stop': 'Terminer le travail',
   'time.at': 'à {site}',
+  'time.plannedToday': 'Prévu aujourd’hui : {site}',
   'time.sitePending': 'Chantier pas encore choisi',
   'time.changeSite': 'Changer de chantier',
   'time.chooseSite': 'Choisir le chantier',
@@ -468,6 +475,8 @@ export const pagesFr: PageMessages = {
   'schedule.empty': 'Aucun poste prévu pour vous dans les deux prochaines semaines.',
   'schedule.all': 'Afficher les {n} services',
   'schedule.fewer': 'Afficher moins',
+  'schedule.today': 'Aujourd’hui',
+  'schedule.tomorrow': 'Demain',
   'settings.photos': 'Stockage des photos',
   'settings.photoUsage': '{used} Mo sur {budget} Mo utilisés ({percent} %), {count} photo(s).',
   'settings.photoUsageLabel': 'Stockage photo utilisé',

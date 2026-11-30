@@ -44,37 +44,42 @@ import { Session } from '../session/session.service';
       </header>
 
       <div class="col col-main">
+        <!-- A worker with one site sees it, with its address, in the working-time card below. -->
         @if (day(); as day) {
-          <section class="card card-accent" aria-labelledby="site-heading">
-            <h2 id="site-heading">
-              {{
-                day.assignments.length > 1 ? i18n.t('today.sitesTitle') : i18n.t('today.siteTitle')
-              }}
-            </h2>
-            @for (assignment of day.assignments; track assignment.assignmentId) {
-              <div class="site-today">
-                <p class="site-name">{{ assignment.worksite.label }}</p>
-                @if (assignment.worksite.address) {
-                  <p class="muted">{{ assignment.worksite.address }}</p>
-                }
-                @if (assignment.siteRole === 'supervisor') {
-                  <p class="small">
-                    <span class="badge">{{ i18n.t('today.supervising') }}</span>
-                  </p>
-                }
-              </div>
-            } @empty {
-              <p>{{ day.worker === null ? i18n.t('today.noWorker') : i18n.t('today.noSite') }}</p>
-            }
-          </section>
+          @if (!singleCrewSite()) {
+            <section class="card card-accent" aria-labelledby="site-heading">
+              <h2 id="site-heading">
+                {{
+                  day.assignments.length > 1
+                    ? i18n.t('today.sitesTitle')
+                    : i18n.t('today.siteTitle')
+                }}
+              </h2>
+              @for (assignment of day.assignments; track assignment.assignmentId) {
+                <div class="site-today">
+                  <p class="site-name">{{ assignment.worksite.label }}</p>
+                  @if (assignment.worksite.address) {
+                    <p class="muted">{{ assignment.worksite.address }}</p>
+                  }
+                  @if (assignment.siteRole === 'supervisor') {
+                    <p class="small">
+                      <span class="badge">{{ i18n.t('today.supervising') }}</span>
+                    </p>
+                  }
+                </div>
+              } @empty {
+                <p>{{ day.worker === null ? i18n.t('today.noWorker') : i18n.t('today.noSite') }}</p>
+              }
+            </section>
+          }
         }
 
         <flie-time-card [day]="day()" [scannedSiteId]="scannedSiteId" />
 
         @if (day()?.worker) {
           <flie-official-registration [day]="day()" />
-          <flie-my-schedule />
           <flie-my-work-orders />
+          <flie-my-schedule />
           <flie-my-absences />
           <flie-trip-card [day]="day()" />
         }
@@ -125,6 +130,16 @@ export class Today implements OnInit {
   private readonly api = inject(Api);
   private readonly cache = inject(AccountCache);
   protected readonly day = signal<MyDay | null>(null);
+  /** One site, as crew: the working-time card already names it, so no separate card. */
+  protected readonly singleCrewSite = computed(() => {
+    const day = this.day();
+    return (
+      day !== null &&
+      day.worker !== null &&
+      day.assignments.length === 1 &&
+      day.assignments[0]?.siteRole === 'crew'
+    );
+  });
 
   /** Site id from a scanned QR code; read once, then removed from the address bar. */
   protected readonly scannedSiteId: string | null =

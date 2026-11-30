@@ -92,6 +92,37 @@ describe('OfficialAttendance', () => {
     expect(root.textContent).toContain('Received by the service, reference MOCK-1');
   });
 
+  it('points to Checkinatwork, with no presence button, where CIAW applies and no provider is enabled', async () => {
+    await render({
+      ...DAY,
+      sites: DAY.sites.map((site) => ({ ...site, providerEnabled: false })),
+      submissions: [],
+    });
+    expect(root.querySelector('flie-checkinatwork-route a')?.getAttribute('href')).toBe(
+      'https://checkinatwork.socialsecurity.be/checkinatwork/',
+    );
+    expect(button('Register the daily presence of Sam Supervisor')).toBeNull();
+  });
+
+  it('shows no pointer where the mock provider is enabled, or for CIaO', async () => {
+    await render(DAY);
+    expect(root.querySelector('flie-checkinatwork-route')).toBeNull();
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    await render({
+      ...DAY,
+      sites: [
+        {
+          worksiteId: 's1',
+          decision: { kind: 'provider', provider: 'ciao', model: 'arrival-departure' },
+          providerEnabled: false,
+          workerIds: ['w1'],
+        },
+      ],
+    });
+    expect(root.querySelector('flie-checkinatwork-route')).toBeNull();
+  });
+
   it('offers no presence for a day after tomorrow', async () => {
     await render({ ...DAY, date: '2026-12-02', submissions: [] });
     expect(button('Register the daily presence of Sam Supervisor')).toBeNull();

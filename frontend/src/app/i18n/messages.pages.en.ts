@@ -175,6 +175,12 @@ export const pagesEn = {
   'officialIds.badForeignVat': 'Enter the foreign VAT number, at most 30 characters.',
   'officialIds.badPostCode': 'Enter a Belgian post code of 4 digits.',
   'officialIds.badCoordinates': 'Enter a latitude from −90 to 90 and a longitude from −180 to 180.',
+  'ciaw.instruction':
+    'Register each planned worker’s daily presence in Checkinatwork, the government’s online service, every working day before work begins.',
+  'ciaw.open': 'Open Checkinatwork',
+  'ciaw.note':
+    'Opens the official service in a new tab, where you sign in with the company’s secured access. Flie sends nothing there, keeps no result and does not register anyone.',
+  'ciaw.offline': 'Checkinatwork needs a connection. Flie keeps nothing to send later.',
   'officialLink.title': 'Official attendance (Check In and Out at Work)',
   'officialLink.hint':
     'Paste the site’s link or QR target from the declaration of works. Workers planned here then see Register official attendance on Today, which opens the government service. Flie sends nothing there.',
@@ -198,6 +204,7 @@ export const pagesEn = {
   'time.resume': 'Resume work',
   'time.stop': 'Stop work',
   'time.at': 'at {site}',
+  'time.plannedToday': 'Planned today: {site}',
   'time.sitePending': 'Site not chosen yet',
   'time.changeSite': 'Change site',
   'time.chooseSite': 'Choose the site',
@@ -457,6 +464,8 @@ export const pagesEn = {
   'schedule.empty': 'No shifts planned for you in the next two weeks.',
   'schedule.all': 'Show all {n} shifts',
   'schedule.fewer': 'Show fewer',
+  'schedule.today': 'Today',
+  'schedule.tomorrow': 'Tomorrow',
   'settings.photos': 'Photo storage',
   'settings.photoUsage': '{used} MB of {budget} MB used ({percent} %), {count} photo(s).',
   'settings.photoUsageLabel': 'Photo storage used',
