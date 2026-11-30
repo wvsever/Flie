@@ -444,6 +444,46 @@ describe('TimeCard', () => {
     expect(radioValues()).toEqual(['mons', '']);
   });
 
+  it('keeps a tap when an answer from before it arrives late, so a site can be linked at once', async () => {
+    await render(day(HARBOUR, YARD));
+    // A refresh is on its way (here from reconnecting) when the worker taps Start work.
+    window.dispatchEvent(new Event('online'));
+    await settle(fixture);
+    const before = http.expectOne('/api/v1/me/time');
+    button('Start work').click();
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/me/time-events')
+      .flush({ replayed: false }, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    const after = http.expectOne('/api/v1/me/time');
+    // The older answer, from before the start, arrives last but one: it must not undo the start.
+    before.flush(OFF);
+    await settle(fixture);
+    expect(root.querySelector('[role="status"]')?.textContent).toContain('Working since');
+    after.flush(WORKING);
+    await settle(fixture);
+    expect(root.querySelector('[role="status"]')?.textContent).toContain('Working since');
+  });
+
+  it('keeps a confirmed tap applied when the answer was requested before the tap was confirmed', async () => {
+    await render(day(HARBOUR));
+    window.dispatchEvent(new Event('online'));
+    await settle(fixture);
+    const before = http.expectOne('/api/v1/me/time');
+    button('Start work').click();
+    await settle(fixture);
+    const send = http.expectOne('/api/v1/me/time-events');
+    // The stale answer lands while the start is still being sent.
+    before.flush(OFF);
+    await settle(fixture);
+    expect(root.querySelector('[role="status"]')?.textContent).toContain('Working since');
+    send.flush({ replayed: false }, { status: 201, statusText: 'Created' });
+    await answerRefresh(WORKING);
+    expect(root.querySelector('[role="status"]')?.textContent).toContain('Working since');
+    expect(() => button('Stop work')).not.toThrow();
+  });
+
   it('always says this is not an official attendance registration', async () => {
     await render(day());
     expect(root.textContent).toContain('not an official attendance registration');

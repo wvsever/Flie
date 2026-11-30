@@ -64,9 +64,14 @@ export class Outbox {
    */
   readonly confirmed = signal<OutboxAction[]>([]);
 
-  /** Call after loading server state that includes everything confirmed so far. */
-  clearConfirmed(): void {
-    this.confirmed.set([]);
+  /**
+   * Call after loading server state, with the actions that were confirmed when its request was
+   * sent: the state includes those. An action confirmed while the request was on its way may be
+   * missing from it, so it stays applied on top until a later refresh.
+   */
+  clearConfirmed(included: readonly OutboxAction[] = this.confirmed()): void {
+    const done = new Set(included.map((action) => action.id));
+    this.confirmed.update((confirmed) => confirmed.filter((action) => !done.has(action.id)));
   }
   readonly lastOutcome = signal<SyncOutcome>('idle');
 

@@ -465,6 +465,16 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Full check:** `npm run check` passed with 450 backend tests, 105 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests. The initial bundle is 298.21 kB.
 - **Not proven:** the sweeps against a remote D1 database, R2 deletes in a real bucket, and the nightly trigger in staging.
 
+**CI for retention of plans, work orders and audit events** — Run 48 at `aab1702` (https://github.com/wvsever/Flie/actions/runs/46379895447): **success**.
+
+**CI run 47 and a late time refresh, 30 November 2026:**
+
+- **The failure:** CI run 47 at `e7f25d6` (https://github.com/wvsever/Flie/actions/runs/46377936113) **failed** two desktop browser tests. In the first, a worker started with the site pending and then chose a site. The card briefly showed "You are not working." with the site chooser open, then "Working since" again, and **Use this site** did nothing. The second, a timesheet test, timed out after it. Run 48 on the next commit passed.
+- **The cause, in the app:** each refresh of the time card asks the server for the day. A refresh sent before a tap could answer after it. The card then showed the day as it was before the tap, and dropped the tap from the actions confirmed on the device. A site chosen at that moment found no open start, and the chooser silently stayed open.
+- **The fix:** a refresh now drops only the actions that were confirmed when it was sent, and an answer is ignored once a newer refresh has been sent.
+- **Tests:** two Angular tests reproduce the race with a refresh still on its way when the worker taps **Start work**. The first fails without the fix. Afterwards `npm run check` passed with 450 backend tests, 107 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests.
+- **Not proven:** that this was the only cause of run 47's failure. The shared browser-test database can still let one test's worker state affect another.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.

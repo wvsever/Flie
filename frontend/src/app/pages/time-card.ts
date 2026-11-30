@@ -325,6 +325,8 @@ export class TimeCard implements OnInit, OnDestroy {
   private readonly chosenId = signal<string | undefined>(undefined);
   private readonly now = signal(Date.now());
   private loadedAt = Date.now();
+  /** Numbers each refresh, so an answer that arrives after a newer request was sent is ignored. */
+  private refreshes = 0;
   private timer: ReturnType<typeof setInterval> | undefined;
   private readonly onOnline = (): void => {
     void this.syncNow();
@@ -532,10 +534,15 @@ export class TimeCard implements OnInit, OnDestroy {
   }
 
   private async refresh(): Promise<void> {
+    const request = ++this.refreshes;
+    // A tap confirmed while this request is on its way may be missing from its answer.
+    const included = this.outbox.confirmed();
     try {
       const time = await this.api.get<MyTime>('/me/time');
+      // An older answer arriving late would show the day as it was before a tap.
+      if (request !== this.refreshes) return;
       this.time.set(time);
-      this.outbox.clearConfirmed();
+      this.outbox.clearConfirmed(included);
       this.noWorker.set(false);
       this.loadedAt = Date.now();
       this.now.set(this.loadedAt);
