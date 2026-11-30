@@ -814,6 +814,40 @@ The checks:
   - The browser-test server uses a synthetic far-future `CIAO_START_DATE`.
 - **Not shown:** any real provider, mapping of national register numbers, and CIAW cancellation.
 
+**Results: the CIaO adapter against synthetic fixtures (BE2), 30 November 2026** — [ADR 0018](adr/0018-ciao-adapter.md). Tested only through an injected `fetch` with invented fixtures (`backend/test/fixtures/ciao/`); no request was made to RSZ's simulation or production services, and the adapter cannot be enabled in a running Worker. The OpenAPI archive was downloaded again from the public page and matched the manifest's SHA-256 values for the zip and the YAML. `npm run check` passed with exit code 0:
+
+- backend: 574 tests in 46 files;
+- Angular: 154 tests;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 30 tables;
+- bootstrap checks: 10/10;
+- demo rehearsal: passed;
+- Playwright: 110.
+
+The first full run failed the secret scan on the PEM label text in the key parser; that text was replaced by a generic armour pattern, and the scan passed.
+
+The adapter tests (13 tests):
+
+- **Token request:**
+  - It goes to the production token endpoint with `client_credentials`, the JWT-bearer assertion type and the enterprise scope.
+  - `jose` verifies the RS256 assertion independently against the public key, with audience the token endpoint, issuer and subject the client id, and a lifetime of at most 60 seconds.
+  - A token is reused at 8 minutes and renewed once less than a minute is left.
+  - A failed token request registers nothing and sends no registration.
+- **Registration:**
+  - It is sent once to the simulation base URL with the bearer token, as exactly the contract's fields, with the submission id as `customReference`. It is received with the provider's id.
+  - A configured address with a foreign VAT number is sent without coordinates.
+  - The two documented `errorCode`s and the problems `badRequest`, `invalidAccessToken` and `tooManyRequests` are each rejected with their code.
+  - A timeout, a network error, a 500, a 503, an empty object, a non-JSON body and a created item without an id each stay unknown.
+  - A missing restricted context, a national number in the wrong form and a CIAW presence make no request at all.
+  - A problem's echoed values are not kept.
+- **Lookup:** it finds only the item carrying this submission's custom reference. It reports not found for an empty page, and unavailable for a 500 or a network error.
+- **Enabling:**
+  - The adapter exists only with the flag, the environment, the client id, the key, the algorithm and a mapping.
+  - The Worker passes no mapping, so a fully configured installation still gets none, and the local mock replaces it. No request is made.
+- **Through the application:** a timed-out arrival stays unknown, and a replay does not send it again. The administrator's reconciliation then finds it by search and marks it received, with one `registerInBulk` call in total.
+- **Not shown:** anything against RSZ, including whether the token endpoint accepts the assertion as built and the real error codes; that is BE3. The restricted mapping does not exist yet.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**
