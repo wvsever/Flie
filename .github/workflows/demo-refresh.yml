@@ -1,11 +1,13 @@
-# Rebuilds the realistic demo company of a public demo installation every morning, so its
-# dates stay current (ADR 0016). Its dates are relative to the day it is built. It touches only
-# the "demo" GitHub environment's D1 database and never deploys code. The Worker's own nightly
+# Every morning, brings a public demo installation up to date (ADR 0016): it deploys the latest
+# main, but only when CI passed on that exact commit, then rebuilds the realistic demo company
+# so its dates stay current. Its dates are relative to the day it is built. It touches only the
+# "demo" GitHub environment's Worker, D1 database and KV namespace. The Worker's own nightly
 # reset (03:17 UTC) loads a snapshot of the same company first, so the demo stays realistic
 # if this run fails.
 #
-# Environment "demo": secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; variable D1_DATABASE_ID,
-# and optionally KV_NAMESPACE_ID for the demo company's photos.
+# Environment "demo": secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; variables
+# D1_DATABASE_ID and PUBLIC_URL, optionally KV_NAMESPACE_ID for the demo company's photos, and
+# DEMO_AUTODEPLOY set to off to refresh the data without deploying.
 name: Refresh demo data
 
 on:
@@ -16,6 +18,8 @@ on:
 
 permissions:
   contents: read
+  # To read whether CI passed on the commit before deploying it.
+  checks: read
 
 concurrency:
   group: deploy-demo
@@ -56,9 +60,26 @@ jobs:
         env:
           D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
           KV_NAMESPACE_ID: ${{ vars.KV_NAMESPACE_ID }}
+      # Deploy only a commit whose CI run passed; otherwise keep the deployed version today.
+      - name: Check CI on this commit
+        id: ci
+        if: vars.DEMO_AUTODEPLOY != 'off'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" \
+            --jq '[.check_runs[] | select(.name == "Lint, test, build, smoke and browser tests")][0].conclusion // "missing"')
+          echo "CI on $GITHUB_SHA: $conclusion"
+          echo "passed=$([ "$conclusion" = success ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       # The build uses the latest schema; bring the demo's database up to it first.
       - name: Apply database migrations
         run: npx wrangler d1 migrations apply DB --remote --env demo --config private-deployments/wrangler.jsonc
+      - name: Deploy the latest main
+        if: steps.ci.outputs.passed == 'true'
+        run: npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc --message "main ${GITHUB_SHA::12}"
+      - name: Verify health
+        if: steps.ci.outputs.passed == 'true'
+        run: node scripts/verify-health.ts "${{ vars.PUBLIC_URL }}"
       # Images first, so no photo record ever points at a missing image.
       - name: Upload the demo photos to Workers KV
         if: vars.KV_NAMESPACE_ID != ''
