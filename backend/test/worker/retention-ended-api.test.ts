@@ -139,6 +139,23 @@ describe('retention of ended and archived records', () => {
     ).toBeGreaterThan(0);
   });
 
+  it("deletes an archived site's declarations of works with the site", async () => {
+    await setEndedYears(admin, 1);
+    const old = await former(addDays(cutoff(), -1));
+    const declaration = crypto.randomUUID();
+    await env.DB.prepare(
+      `INSERT INTO site_declarations (id, worksite_id, starts_on, ends_on, activity, declaration_reference,
+         amount_excl_vat_cents, subcontracting_levels, created_by, created_at, updated_at)
+       VALUES (?, ?, '2020-01-01', NULL, 'construction', '1Y1SYNTHETXC0', 75000000, NULL, ?, ?, ?)`,
+    )
+      .bind(declaration, old.site, DEMO.admin, on(cutoff()), on(cutoff()))
+      .run();
+    await runMaintenance();
+    expect(await exists('site_declarations', declaration)).toBe(false);
+    expect(await exists('worksites', old.site)).toBe(false);
+    expect(await exists('projects', old.project)).toBe(false);
+  });
+
   it('keeps records that ended on the cutoff day, and a worker who is still active', async () => {
     await setEndedYears(admin, 1);
     const boundary = await former(cutoff());

@@ -1,0 +1,118 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import type { SiteOfficialStatus } from '../api/models';
+import { settle } from '../testing/settle';
+import { SiteDeclarations } from './site-declarations';
+
+const EMPTY: SiteOfficialStatus = {
+  date: '2026-11-30',
+  declarations: [],
+  today: { kind: 'review', reason: 'activity-unknown' },
+  providerEnabled: false,
+};
+const CLEANING: SiteOfficialStatus = {
+  date: '2026-11-30',
+  declarations: [
+    {
+      id: 'd1',
+      worksiteId: 's1',
+      startsOn: '2024-09-01',
+      endsOn: null,
+      activity: 'cleaning',
+      declarationReference: '1Y1SYNTHETXC0',
+      amountExclVatCents: 4_000_000,
+      subcontractingLevels: 0,
+      version: 1,
+    },
+  ],
+  today: { kind: 'provider', provider: 'ciao', model: 'start-end-breaks' },
+  providerEnabled: false,
+};
+
+describe('SiteDeclarations', () => {
+  let fixture: ComponentFixture<SiteDeclarations>;
+  let http: HttpTestingController;
+  let root: HTMLElement;
+
+  async function render(status: SiteOfficialStatus): Promise<void> {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(SiteDeclarations);
+    fixture.componentRef.setInput('siteId', 's1');
+    fixture.detectChanges();
+    http.expectOne('/api/v1/worksites/s1/official').flush(status);
+    await settle(fixture);
+    root = fixture.nativeElement as HTMLElement;
+  }
+
+  function type(selector: string, value: string): void {
+    const field = root.querySelector<HTMLInputElement | HTMLSelectElement>(selector);
+    if (field === null) throw new Error(`no ${selector}`);
+    field.value = value;
+    field.dispatchEvent(new Event(field instanceof HTMLSelectElement ? 'change' : 'input'));
+  }
+
+  afterEach(() => {
+    fixture.destroy();
+  });
+
+  it('says in words that a person decides when there is no declaration', async () => {
+    await render(EMPTY);
+    expect(root.querySelector('.declaration-today')?.textContent).toContain(
+      'a person must decide (no declaration of works for today)',
+    );
+  });
+
+  it('records a cleaning declaration with its subcontracting level, then shows CIaO for today', async () => {
+    await render(EMPTY);
+    type('#declaration-activity', 'cleaning');
+    await settle(fixture);
+    type('#declaration-levels', '0');
+    type('#declaration-reference', ' 1y1synthetxc0 ');
+    type('#declaration-amount', '40000');
+    type('#declaration-start', '2024-09-01');
+    await settle(fixture);
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    const request = http.expectOne({ method: 'POST', url: '/api/v1/worksites/s1/declarations' });
+    expect(request.request.body).toEqual({
+      activity: 'cleaning',
+      declarationReference: '1y1synthetxc0',
+      amountExclVatEur: 40_000,
+      subcontractingLevels: 0,
+      startsOn: '2024-09-01',
+      endsOn: null,
+    });
+    request.flush(CLEANING.declarations[0] ?? null);
+    await settle(fixture);
+    http.expectOne('/api/v1/worksites/s1/official').flush(CLEANING);
+    await settle(fixture);
+    expect(root.textContent).toContain('Declaration saved.');
+    expect(root.querySelector('.declaration-today')?.textContent).toContain(
+      'Check In and Out at Work (CIaO)',
+    );
+    expect(root.textContent).toContain('No official service is connected in this installation');
+    expect(root.textContent).toContain('1Y1SYNTHETXC0');
+  });
+
+  it('explains an overlap in words', async () => {
+    await render(CLEANING);
+    type('#declaration-reference', '1Y1SYNTHETXC0');
+    type('#declaration-amount', '1');
+    type('#declaration-start', '2026-01-01');
+    await settle(fixture);
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    http
+      .expectOne({ method: 'POST', url: '/api/v1/worksites/s1/declarations' })
+      .flush(
+        { status: 409, reason: 'declaration-overlaps' },
+        { status: 409, statusText: 'Conflict' },
+      );
+    await settle(fixture);
+    expect(root.querySelector('.notice-error')?.textContent).toContain(
+      'Another declaration of this site covers some of these days.',
+    );
+  });
+});

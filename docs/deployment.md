@@ -61,6 +61,13 @@ The Worker serves static assets and the API from one origin. `run_worker_first` 
 
 `frontend/public/_headers` sets a Content-Security-Policy for static assets. Scripts are restricted to `'self'`; styles allow `'unsafe-inline'` because Angular injects component styles at runtime and a static host cannot issue nonces. Critical-CSS inlining is disabled because it emits an inline event handler. The policy denies camera and microphone until a ticket that needs them (U1) enables them for the app's own origin. Geolocation is allowed for the app's own origin only, for the one-shot **Use my location** site suggestion (T1); no third-party frame can ask for it.
 
+## Official attendance settings
+
+No official attendance provider is enabled in any deployment; Flie registers nothing with a government service ([ADR 0017](adr/0017-official-attendance-ports.md)).
+
+- `CIAO_START_DATE` (optional, `YYYY-MM-DD`): the day from which CIaO replaces CIAW for construction and ready-mixed concrete, once the company has confirmed it from the legal instrument. Unset or malformed, the site page says a person must decide for those sites; it is never assumed.
+- `OFFICIAL_ATTENDANCE_MOCK=enabled` turns on the mock provider, which sends nothing anywhere, and only on `localhost`, `127.0.0.1` or `[::1]`. The browser tests set it on the `wrangler dev` command line (`scripts/e2e-server.ts`). Never set it in a deployment. To try the official registration locally, run `wrangler dev --var OFFICIAL_ATTENDANCE_MOCK:enabled` from `backend/`, record a covered cleaning declaration on a site, and open Today as a worker planned there.
+
 ## Sign-in configuration
 
 Locally, `backend/wrangler.jsonc` sets `DEV_SIGN_IN=enabled`, and the sign-in page lists the synthetic demo members. That route only answers on `localhost`, `127.0.0.1` or `[::1]`. Never set the flag in a deployment ([ADR 0004](adr/0004-provider-neutral-sign-in.md)).

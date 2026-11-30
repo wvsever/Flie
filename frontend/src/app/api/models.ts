@@ -244,3 +244,66 @@ export interface Dashboard {
     readonly assigneeName: string | null;
   }[];
 }
+
+/** Declared activity of the works, as far as official attendance needs it (BE2). */
+export type DeclaredActivity = 'construction' | 'ready-mixed-concrete' | 'cleaning' | 'other';
+export const DECLARED_ACTIVITIES: readonly DeclaredActivity[] = [
+  'construction',
+  'ready-mixed-concrete',
+  'cleaning',
+  'other',
+];
+
+export interface Declaration {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+  readonly activity: DeclaredActivity;
+  readonly declarationReference: string;
+  readonly amountExclVatCents: number;
+  readonly subcontractingLevels: number | null;
+  readonly version: number;
+}
+
+export type OfficialProvider = 'ciaw' | 'ciao';
+
+/** What the server's resolver decides; never a guess. */
+export type Applicability =
+  | { readonly kind: 'none'; readonly reason: string }
+  | { readonly kind: 'review'; readonly reason: string }
+  | { readonly kind: 'provider'; readonly provider: OfficialProvider; readonly model: string };
+
+export interface SiteOfficialStatus {
+  readonly date: string;
+  readonly declarations: readonly Declaration[];
+  readonly today: Applicability;
+  readonly providerEnabled: boolean;
+}
+
+export type SubmissionState =
+  'prepared' | 'dispatching' | 'received' | 'rejected' | 'outcome-unknown';
+
+export interface OfficialSubmission {
+  readonly id: string;
+  readonly provider: OfficialProvider;
+  readonly workerId: string;
+  readonly worksiteId: string;
+  readonly action: 'in' | 'out' | 'presence';
+  readonly occurredAt: string;
+  readonly registrationDate: string;
+  readonly state: SubmissionState;
+  readonly receiptReference: string | null;
+  readonly problems: readonly string[];
+}
+
+export interface MyOfficialStatus {
+  readonly date: string;
+  readonly workerId: string | null;
+  readonly sites: readonly {
+    readonly worksiteId: string;
+    readonly provider: OfficialProvider;
+    readonly actions: readonly ('in' | 'out')[];
+  }[];
+  readonly submissions: readonly OfficialSubmission[];
+}
