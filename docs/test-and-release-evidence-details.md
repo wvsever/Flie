@@ -986,6 +986,23 @@ The checks:
   - The accessibility gate includes the page in three languages and at 320 CSS pixels.
 - **Not shown:** key rotation, entry from the worker's own phone, and any check against the national register.
 
+**Results: the official Checkinatwork route instead of a CIAW adapter (BE2), 30 November 2026** — [ADR 0020](adr/0020-ciaw-signing.md), accepted by the project owner. Nothing is sent to RSZ. The service address, `https://checkinatwork.socialsecurity.be/checkinatwork/`, was read from RSZ's Checkinatwork employer page ([sources](belgium-sources.md)).
+
+`npm run check`:
+
+- **Passed:** backend 650 tests; workload 21; Angular 208; smoke 14/14; backup rehearsal 18/18 over 41 tables; bootstrap 10/10; Node host rehearsal 15/15; demo rehearsal passed.
+- **Failed:** one Playwright test of 124, `payroll.spec.ts` on desktop. The payroll mapping's "Version saved" status did not appear within 5 seconds. That test covers another ticket's screen, which this change does not touch.
+- **Re-runs:** it then passed alone on both projects, and the whole Playwright suite passed on a second run, 124 of 124. It is recorded as flaky, not fixed.
+
+The checks:
+
+- **Angular:**
+  - The pointer opens only `checkinatwork.socialsecurity.be`, in a new context with `noopener`. It says to register before work begins and that Flie sends nothing, and offline it says a connection is needed.
+  - On the official attendance page it appears for a CIAW site without an enabled provider, and no presence button is offered there. It does not appear with the mock enabled, or for CIaO.
+  - On the site's declaration card it appears for CIAW today and not for CIaO.
+- **Browser:** the browser-test server enables the mock, so the existing CIAW presence test still registers through it and no pointer appears, as intended.
+- **Not shown:** anything in the Checkinatwork service itself, which needs the company's secured access.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**
