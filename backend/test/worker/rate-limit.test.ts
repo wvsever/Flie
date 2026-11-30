@@ -78,13 +78,16 @@ describe('which requests are limited', () => {
     expect(limitFor('me.timeEvents.create', 'POST', null, '192.0.2.1')).toBeNull();
   });
 
-  it('match the bindings in the deployment template, in both environments', () => {
+  it('match the bindings in the deployment template, in every environment', () => {
     const entries = [
       ...template.matchAll(
         /"name": "(AUTH|MUTATION)_RATE_LIMIT",[^}]*"simple": \{ "limit": (\d+), "period": (\d+) \}/g,
       ),
     ].map(([, name, limit, period]) => [name, Number(limit), Number(period)]);
     expect(entries).toEqual([
+      // staging, demo (ADR 0016) and production
+      ['AUTH', LIMITS.auth.limit, LIMITS.auth.periodSeconds],
+      ['MUTATION', LIMITS.mutation.limit, LIMITS.mutation.periodSeconds],
       ['AUTH', LIMITS.auth.limit, LIMITS.auth.periodSeconds],
       ['MUTATION', LIMITS.mutation.limit, LIMITS.mutation.periodSeconds],
       ['AUTH', LIMITS.auth.limit, LIMITS.auth.periodSeconds],

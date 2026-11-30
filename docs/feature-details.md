@@ -527,3 +527,15 @@ Extend existing quotations/costs/progress invoices/Peppol with signed additional
 **Delivery tickets** [BC10](belgian-construction-plan.md#ticket-bc10).
 
 **Acceptance scenario** — Two progress claims, additional work, partial receipt, dispute, credit, invalid VAT classification, duplicate delivery; no double billing.
+
+## FEAT-238190e2-bd20-405a-9620-92b9d6d8e970
+
+**Public demo installation**
+
+**Status** — Implemented and tested locally on 30 November 2026; see [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b).
+
+An operator deploys a separate installation with `DEMO_MODE=public-demo`, synthetic data and no identity provider. Anyone who opens it chooses **Try Flie** as the demo administrator, supervisor or worker and uses the app with that role's normal permissions. A banner on every screen says the data is invented, shared and reset every night. Photo uploads and invitations are off, and a demo needs no R2 bucket, so it runs on free-plan products only and the account needs no payment method. See [ADR 0016](adr/0016-public-demo-mode.md) and [D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3](decisions-details.md#d-5194dbd6-40ba-46de-9c65-3f7f357e9aa3).
+
+**Delivery tickets** None in the roadmap. [Deployment](deployment.md#public-demo-installation).
+
+**Acceptance scenario** — On a demo host, sign in as the worker with one click and start work; sign out and sign in as the administrator and see the worker's time. Inviting someone or uploading a photo is refused with an explanation. A configured sign-in provider turns the one-click roles off. After the nightly run the company name and records are back to the seed and every session has ended.

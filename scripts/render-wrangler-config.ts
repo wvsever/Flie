@@ -7,14 +7,17 @@
  *
  * For several sign-in providers, set OIDC_PROVIDERS to a JSON array of
  * { id, name, issuer, clientId } instead of OIDC_ISSUER and OIDC_CLIENT_ID.
+ *
+ * The demo target (ADR 0016) needs only D1_DATABASE_ID: a public demo has no sign-in
+ * provider and no R2 bucket.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { repoRoot } from './lib.ts';
 
 const target = process.argv[2];
-if (target !== 'staging' && target !== 'production') {
-  console.error('Usage: node scripts/render-wrangler-config.ts staging|production');
+if (target !== 'staging' && target !== 'production' && target !== 'demo') {
+  console.error('Usage: node scripts/render-wrangler-config.ts staging|production|demo');
   process.exit(2);
 }
 
@@ -24,7 +27,7 @@ if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(datab
   console.error('D1_DATABASE_ID must be the UUID of the D1 database.');
   process.exit(2);
 }
-if (!/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket)) {
+if (target !== 'demo' && !/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket)) {
   console.error('R2_BUCKET_NAME must be a valid R2 bucket name.');
   process.exit(2);
 }
@@ -32,7 +35,12 @@ if (!/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket)) {
 const providers = (process.env['OIDC_PROVIDERS'] ?? '').trim();
 let issuer = process.env['OIDC_ISSUER'] ?? '';
 let clientId = process.env['OIDC_CLIENT_ID'] ?? '';
-if (providers !== '') {
+if (target === 'demo') {
+  if (providers !== '' || issuer !== '' || clientId !== '') {
+    console.error('A public demo has no sign-in provider; unset the OIDC variables.');
+    process.exit(2);
+  }
+} else if (providers !== '') {
   // The Worker validates each entry; here only make sure the list is readable JSON.
   let parsed: unknown;
   try {

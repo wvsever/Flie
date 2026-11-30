@@ -155,3 +155,13 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Integration fees, availability and scope creep**
 
 **Risk** — Government credentials, Peppol providers or new ERP features undermine simple low-cost deployment. **Mitigation** — Pilot first, feature gates, publish total costs, manual fallback, provider-independent export, no assumed API. **Owner** — Product lead.
+
+## K-b9cef924-482f-4c0c-9726-51a1c4f445c2
+
+**Abuse of a public demo installation**
+
+**Failure and consequence** — Anyone who reaches a demo signs in as its administrator. They can deface visible text until the nightly reset, use up the account's free Workers and D1 allowances with heavy traffic, which makes the demo unavailable until the next day but costs nothing on the free plan, or try to store content in the operator's account. A real installation that sets the flag by mistake would open to anyone.
+
+**Mitigation and verification** — Demo mode needs the exact value `public-demo` and is ignored while a sign-in provider is configured; photo uploads and invitations are refused before any data is stored, and a demo has no R2 bucket, so the account needs no payment method; every screen carries a banner; the nightly cron reset reloads the synthetic seed and deletes every object. API tests cover the flag values, the provider override, both refusals, a deactivated member and the reset. Sign-in and changes are rate limited ([ADR 0015](adr/0015-rate-limits.md)); the remaining gap is that the limits are generous and reviewers who pick the same role share one member's change limit. Operators run a demo in an account with nothing else on its free plan and delete the Worker when it is no longer needed.
+
+**Owner / gate** — Identity maintainer · none (demos are outside the pilot gates)

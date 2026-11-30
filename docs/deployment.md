@@ -49,7 +49,7 @@ What is in it, with dates relative to today in Brussels time:
 - A published plan for this week and next with an absence, and a second revision that changes one shift.
 - A pending invitation, and on a working day between 06:30 and 21:00, crews clocked in at their sites, one of them without choosing a site yet.
 
-`--language fr` writes the company, sites and notes in French. Names and addresses are synthetic: real first names, surnames and streets, never a real combination ([D-2f33b6d2-09bb-4cec-aae9-b4063cc223c2](decisions-details.md#d-2f33b6d2-09bb-4cec-aae9-b4063cc223c2)). Past clock events are written directly, as the [cost workload](#cost-workload) does; approvals, corrections, work orders, the plan and today's clock-ins go through the running Worker and its rules. The local sign-in works only on `localhost`, so this demo runs on the evaluator's own computer or is shown by screen sharing; it is not a hosted service.
+`--language fr` writes the company, sites and notes in French. Names and addresses are synthetic: real first names, surnames and streets, never a real combination ([D-2f33b6d2-09bb-4cec-aae9-b4063cc223c2](decisions-details.md#d-2f33b6d2-09bb-4cec-aae9-b4063cc223c2)). Past clock events are written directly, as the [cost workload](#cost-workload) does; approvals, corrections, work orders, the plan and today's clock-ins go through the running Worker and its rules. The local sign-in works only on `localhost`, so this demo runs on the evaluator's own computer or is shown by screen sharing. A hosted [public demo installation](#public-demo-installation) uses the smaller synthetic seed instead, because it rebuilds itself every night without this script.
 
 ## Repository layout
 
@@ -164,6 +164,30 @@ Check each copied object's SHA-256 against `photos.json` before relying on the b
 3. Put every object back under its original key: `wrangler r2 object put <new bucket>/<object_key> --remote --file backup/objects/<file>`.
 4. Deploy the same release, sign in as an administrator, and check the health endpoint, a week's timesheet export and a photo. Then compare row counts and photo checksums with the backup, as the rehearsal does.
 5. Only then point the domain at the restored environment.
+
+## Public demo installation
+
+A public demo lets reviewers try Flie as the synthetic administrator, supervisor or worker with one click, without an identity provider ([ADR 0016](adr/0016-public-demo-mode.md)). It is a separate installation with its own database, synthetic data only, and is never promoted to production.
+
+- **What it does:** `DEMO_MODE=public-demo` offers **Try Flie** on the sign-in page, shows a banner on every screen, refuses photo uploads and invitations, and replaces the nightly maintenance with a reset to `database/seed/demo.sql` that ends every session (and deletes stored objects if a bucket is bound).
+- **What keeps it off elsewhere:** any other value leaves it off, and a configured sign-in provider turns it off. Never set `DEV_SIGN_IN` on a demo.
+- **Cost:** it uses only Workers and D1, which never bill on the free plan: past the daily allowance, requests and queries fail until the next day. It has no R2 bucket, so the account needs no payment method, and without one Cloudflare has nothing to charge. The template gives the demo the same rate limits as other installations ([ADR 0015](adr/0015-rate-limits.md)), but heavy use can still make the demo unavailable until the allowance resets. Run it in an account with nothing else on its free plan, and delete the Worker when it is no longer needed.
+
+The template's `demo` environment publishes on the account's `workers.dev` address. From a checkout with a scoped API token in `CLOUDFLARE_API_TOKEN` and the account in `CLOUDFLARE_ACCOUNT_ID`:
+
+```sh
+npm ci && npm run check
+npx wrangler d1 create flie-demo                 # note the database_id it prints
+D1_DATABASE_ID=<id> node scripts/render-wrangler-config.ts demo
+npx wrangler d1 migrations apply DB --remote --env demo --config private-deployments/wrangler.jsonc
+npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file database/seed/demo.sql
+npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc
+node scripts/verify-health.ts https://flie-demo.<your-subdomain>.workers.dev
+```
+
+Or run the manual **Deploy** workflow with the target `demo` from `main`. Give its `demo` GitHub environment the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and the variables `D1_DATABASE_ID` and `PUBLIC_URL`. The token needs Workers Scripts, D1 and Workers R2 Storage edit for that account. Each run applies migrations, reloads the synthetic company, deploys and checks health.
+
+`wrangler deploy` uploads static assets with a short-lived upload token of its own. A sandbox whose proxy replaces the `Authorization` header of every request to `api.cloudflare.com` with a stored token, as some hosted agent environments do, makes that upload fail with 401; deploy from GitHub Actions or a workstation instead.
 
 ## Scheduled maintenance
 

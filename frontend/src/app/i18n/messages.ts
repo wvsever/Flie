@@ -38,6 +38,10 @@ const en = {
   'error.conflict':
     'Someone else changed this in the meantime. The latest version is shown; please try again.',
   'error.forbidden': 'You do not have permission to do this.',
+  'error.demo-disabled': 'This is turned off in the public demo.',
+  'demo.label': 'Public demo',
+  'demo.banner':
+    'Public demo with invented data. Anyone can see and change it, and it is reset every night. Do not enter real information.',
   'error.generic': 'Something went wrong. Please try again.',
   'signIn.title': 'Sign in',
   'signIn.intro': 'Sign in to record your work and see your day.',
@@ -48,6 +52,8 @@ const en = {
   'signIn.devTitle': 'Local demo accounts',
   'signIn.devHint': 'Only on this computer. Choose a synthetic account to explore Flie.',
   'signIn.continueAs': 'Continue as {name}',
+  'signIn.demoTitle': 'Try Flie',
+  'signIn.demoHint': 'Choose a role to explore the invented demo company. No account is needed.',
   'signIn.error.forbidden':
     'This account has no access to {company}. Ask your administrator for an invitation.',
   'signIn.error.sign-in-expired': 'The sign-in took too long. Please start again.',

@@ -35,6 +35,7 @@ The status of each feature comes from its **Status** line in the [feature detail
 | [Company branding](feature-details.md#feat-39361737-c577-40ce-9f67-42472f59534a) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Logo and colours |
 | [Admin and supervisor dashboard](feature-details.md#feat-7fd6f096-9772-4000-8e45-706615afd9be) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Actions still waiting on a worker's phone |
 | [AI-assisted company deployment](feature-details.md#feat-ee0660c1-6f8a-4622-a834-05f8a7276dad) | Partly done | [EV-2fba9480-d07a-42c3-a559-c39434a5c246](test-and-release-evidence-details.md#ev-2fba9480-d07a-42c3-a559-c39434a5c246) | Any run against a real account |
+| [Public demo installation](feature-details.md#feat-238190e2-bd20-405a-9620-92b9d6d8e970) | Done | [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b) | A verified deployment |
 
 Planned features, such as statutory registration, holidays, vehicles, materials, quotations and invoicing, are not in this release; see the [feature index](features.md). Belgian government integrations are not implemented, and nothing in Flie registers attendance with an authority.
 

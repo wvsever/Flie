@@ -459,10 +459,11 @@ describe('development sign-in gate', () => {
       oidc: false,
       providers: [],
       development: true,
+      demo: false,
     });
     expect(
       await json(await call('/api/v1/auth/methods', { env: { DEV_SIGN_IN: undefined } })),
-    ).toEqual({ oidc: false, providers: [], development: false });
+    ).toEqual({ oidc: false, providers: [], development: false, demo: false });
   });
 
   const TWO_PROVIDERS = JSON.stringify([
@@ -483,6 +484,7 @@ describe('development sign-in gate', () => {
         { id: 'second', name: 'Second ID' },
       ],
       development: true,
+      demo: false,
     });
   });
 
