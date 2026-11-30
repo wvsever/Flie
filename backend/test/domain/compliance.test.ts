@@ -5,6 +5,7 @@ import {
   OBLIGATIONS,
   RULES,
   versionOn,
+  type ObligationId,
   type RuleVersion,
   type SiteFacts,
 } from '../../src/domain/compliance';
@@ -22,8 +23,17 @@ const construction: SiteFacts = {
   ciaoStartDate: '2027-04-01',
 };
 
-const state = (facts: SiteFacts, obligation = OBLIGATIONS[0]!, party = 'company' as const) =>
-  evaluate(RULES, obligation, facts, party);
+const state = (
+  facts: SiteFacts,
+  obligation: ObligationId = 'attendance-ciaw',
+  party = 'company' as const,
+) => evaluate(RULES, obligation, facts, party);
+
+function ruleFor(obligation: ObligationId): RuleVersion {
+  const rule = RULES.find((candidate) => candidate.obligation === obligation);
+  if (rule === undefined) throw new Error(`no rule for ${obligation}`);
+  return rule;
+}
 
 describe('rule catalogue', () => {
   it('records an instrument and a validated start for every validated rule', () => {
@@ -212,7 +222,7 @@ describe('unvalidated rules', () => {
 });
 
 describe('versions', () => {
-  const base = RULES.find((rule) => rule.obligation === 'attendance-ciaw')!;
+  const base = ruleFor('attendance-ciaw');
   const v1: RuleVersion = { ...base, validUntil: '2027-01-01' };
   // A synthetic second version that lowers the threshold from 1 January 2027.
   const v2: RuleVersion = {
@@ -243,7 +253,7 @@ describe('versions', () => {
 
 describe('regional rules', () => {
   const regional: RuleVersion = {
-    ...RULES[0]!,
+    ...ruleFor('attendance-ciaw'),
     obligation: 'declaration-of-works',
     jurisdiction: 'flanders',
     decide: () => ({ state: 'required', reason: 'threshold-reached' }),

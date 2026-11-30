@@ -1005,6 +1005,37 @@ The checks:
 - **Browser:** the browser-test server enables the mock, so the existing CIAW presence test still registers through it and no pointer appears, as intended.
 - **Not shown:** anything in the Checkinatwork service itself, which needs the company's secured access.
 
+**Results: compliance engine, first slice (BC1), 30 November 2026** — [ADR 0025](adr/0025-compliance-engine.md), proposed. Local only, synthetic data, no new table or migration, nothing sent to any authority.
+
+`npm run check` ran every stage, with these results:
+
+- format, lint (after fixing 12 lint errors in the new tests), type and repository checks passed;
+- backend: 702 tests in 57 files in workerd, and 21 on Node.js;
+- Angular: 234 tests in 45 files;
+- workload: 2;
+- first download: 299.84 kB raw, 80.86 kB with Brotli (the card is in the lazily loaded Today chunk, not `main`);
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 43 tables;
+- bootstrap checks: 10/10;
+- Node host: 15/15;
+- demo browser tests: 7.
+
+Playwright then failed 2 tests, both caused by this change. A supervisor's page now has a second `<summary>`, so the shared `summary` selector in the sign-out tests matched two elements. The tests now open the account menu by its label, and a separate `npm run e2e` run passed 126 of 126.
+
+| Check | Actual result |
+|---|---|
+| Rule catalogue | Domain tests: every validated version names at least one instrument with an https link and a register entry; the unvalidated declaration-of-works version names none; at most one version decides any obligation on a day. |
+| Three states | CIAW is required for covered construction (€750,000 and exactly €500,000) before a configured start, CIaO from it, for the company and, for CIaO, for each person on site. At €499,999.99 the result is not applicable. A missing declaration, amount or subcontracting level, or an unset start date, is unknown with the next action that would settle it. A day before a version's validated start is unknown with no version. Cleaning follows €30,000/€5,000/none by subcontracting level from 1 September 2024. |
+| Agreement with BE2 | Across activities, amounts, chains, two dates and two start settings, the engine requires exactly the obligation the official attendance resolver picks, and none where it picks none or review. |
+| Versions | A synthetic version 2 from 1 January 2027 decides 1 January but not 31 December 2026, which stays with version 1; after a version that ended without a successor the rule is not in force. |
+| Regions | A synthetic Flemish rule is unknown for a site without a region and not applicable in Wallonia. |
+| Resolver order | A declared construction amount below €500,000 is now *none* without a start date (it was *review*); without a declaration it stays *review*. |
+| API and isolation | `GET /compliance` for a mixed project: the declared site requires CIAW and returns the declaration version and amount it read; the undeclared site of the same project stays unknown; the archived site is left out. The supervisor sees only Harbour Lane 12, and nothing before their assignment starts. Workers get 403, anonymous callers 401, an invalid day 422. Query fields other than `date` are ignored. |
+| Screen | Angular tests: per-project counts that keep unknowns, unknown before required, rows with the same reason joined, administrator links to the site and the official attendance page, none for supervisors, an unexplained reason shown as such, sources with `noopener`, and Dutch and French text. Browser: the administrator follows the yard's link to its site page, sees the Welfare Act source and no "compliant" wording, and Axe passes; the supervisor does not see the yard. An Axe target-size violation on stacked source links was fixed before the run. |
+| Demo | The demo company declares cleaning at the school (required), construction in Gent (unknown: no start date configured) and a small house in Brugge (not applicable). Mechelen has none (unknown). The generator checks all three states and the demo guide browser test checks each site. |
+
+- **Not shown:** kept evaluations as evidence and their states, deadlines, site regions, project value and chain, evaluation per worker, any validated declaration-of-works rule, and the three obligations against a legal adviser's reading.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**

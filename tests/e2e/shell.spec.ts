@@ -75,7 +75,7 @@ test('signing out lands on sign-in even when the server cannot end the session',
         })
       : route.continue(),
   );
-  await page.locator('summary').click();
+  await page.getByLabel('Account menu').click();
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
   await expect(page.getByRole('alert')).toContainText('could not confirm it with the server');
@@ -91,7 +91,7 @@ test('signing out without a connection says it needs one and stays signed in', a
         ? route.abort('internetdisconnected')
         : route.continue(),
     );
-  await page.locator('summary').click();
+  await page.getByLabel('Account menu').click();
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.getByRole('alert')).toContainText('Signing out needs a connection');
   await expect(page.getByRole('heading', { name: /Hello, Robin/ })).toBeVisible();

@@ -71,7 +71,7 @@ describe('compliance overview', () => {
     const response = await overview(admin, '?date=2026-12-01');
     expect(response.status).toBe(200);
     expect(response.headers.get('cache-control')).toContain('no-store');
-    const body = (await json(response)) as Overview;
+    const body = await json<Overview>(response);
     expect(body.date).toBe('2026-12-01');
     // Archived sites are left out; both sites of the active project are in.
     expect(body.sites.map((s) => s.worksiteId).sort()).toEqual([HARBOUR, YARD].sort());
@@ -109,7 +109,7 @@ describe('compliance overview', () => {
       cookie: admin,
       body: construction,
     });
-    const body = (await json(await overview(admin, '?date=2026-12-01', {}))) as Overview;
+    const body = await json<Overview>(await overview(admin, '?date=2026-12-01', {}));
     expect(find(body, HARBOUR, 'attendance-ciaw')).toMatchObject({
       state: 'unknown',
       reason: 'start-date-unknown',
@@ -123,7 +123,7 @@ describe('compliance overview', () => {
       cookie: admin,
       body: construction,
     });
-    const body = (await json(await overview(admin, '?date=2026-06-01'))) as Overview;
+    const body = await json<Overview>(await overview(admin, '?date=2026-06-01'));
     expect(find(body, HARBOUR, 'attendance-ciaw')).toMatchObject({
       state: 'unknown',
       reason: 'period-not-validated',
@@ -132,10 +132,10 @@ describe('compliance overview', () => {
   });
 
   it('shows a supervisor only the sites they supervise that day', async () => {
-    const body = (await json(await overview(supervisor, '?date=2026-12-01'))) as Overview;
+    const body = await json<Overview>(await overview(supervisor, '?date=2026-12-01'));
     expect(body.sites.map((s) => s.worksiteId)).toEqual([HARBOUR]);
     // Before the supervisor's assignment starts, nothing.
-    const before = (await json(await overview(supervisor, '?date=2026-01-01'))) as Overview;
+    const before = await json<Overview>(await overview(supervisor, '?date=2026-01-01'));
     expect(before.sites).toEqual([]);
   });
 
@@ -152,7 +152,7 @@ describe('compliance overview', () => {
       cookie: admin,
       env: START,
     });
-    const body = (await json(response)) as Overview;
+    const body = await json<Overview>(response);
     expect(find(body, YARD, 'attendance-ciaw')).toMatchObject({ state: 'unknown' });
     expect(
       (await call('/api/v1/compliance', { method: 'POST', cookie: admin, body: {} })).status,

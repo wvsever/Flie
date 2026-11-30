@@ -86,7 +86,7 @@ test('deactivating a member signs them out everywhere', async ({ page, browser }
 
 test('the language follows the member choice', async ({ page }) => {
   await signInAs(page, /Robin Worker/);
-  await page.locator('summary').click();
+  await page.getByLabel('Account menu').click();
   await page.getByLabel('Language', { exact: true }).selectOption('fr');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bonjour, Robin');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');

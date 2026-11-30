@@ -121,7 +121,7 @@ describe('ComplianceCard', () => {
 
   it('lists obligations per project and site with the reason and the next action', async () => {
     const { root } = await render('admin');
-    const text = root.textContent ?? '';
+    const text = root.textContent;
     expect(text).toContain('Harbour Lane renovation');
     expect(text).toContain('1 required, 2 unknown');
     expect(text).toContain('Daily presence in Checkinatwork (CIAW)');
@@ -130,8 +130,8 @@ describe('ComplianceCard', () => {
     expect(text).toContain('Not applicable (1)');
     expect(text).not.toMatch(/compliant/i);
     // Unknown comes before required on a site.
-    const yard = [...root.querySelectorAll('.site')][1]!;
-    expect(yard.querySelector('.badge')?.textContent?.trim()).toBe('Unknown');
+    const yard = root.querySelectorAll('.site')[1];
+    expect(yard?.querySelector('.badge')?.textContent.trim()).toBe('Unknown');
   });
 
   it('links an administrator to where the gap is closed', async () => {
