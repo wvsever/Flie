@@ -1,5 +1,5 @@
-# Every morning, brings a public demo installation up to date (ADR 0016): it deploys the latest
-# main, but only when CI passed on that exact commit, then rebuilds the realistic demo company
+# Every morning, brings a public demo installation up to date (ADR 0016): it deploys the newest
+# commit on main whose CI passed, then rebuilds the realistic demo company
 # so its dates stay current. Its dates are relative to the day it is built. It touches only the
 # "demo" GitHub environment's Worker, D1 database and KV namespace. The Worker's own nightly
 # reset (03:17 UTC) loads a snapshot of the same company first, so the demo stays realistic
@@ -36,8 +36,30 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
+      # Other pushes often cancel CI on main's newest commits, so take the newest of the last 20
+      # whose CI passed. The data is built from the same commit, so app and data always match.
+      # With none (or DEMO_AUTODEPLOY=off), build from main as it is and keep the deployed app.
+      - name: Find the newest main commit that passed CI
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTODEPLOY: ${{ vars.DEMO_AUTODEPLOY }}
+        run: |
+          sha="$GITHUB_SHA"; deploy=false
+          if [ "$AUTODEPLOY" != off ]; then
+            for candidate in $(gh api "repos/$GITHUB_REPOSITORY/commits?sha=$GITHUB_SHA&per_page=20" --jq '.[].sha'); do
+              conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$candidate/check-runs?per_page=100" \
+                --jq '[.check_runs[] | select(.name == "Lint, test, build, smoke and browser tests")][0].conclusion // "missing"')
+              echo "CI on ${candidate::12}: $conclusion"
+              if [ "$conclusion" = success ]; then sha="$candidate"; deploy=true; break; fi
+            done
+          fi
+          echo "Using ${sha::12}; deploy: $deploy"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ steps.pick.outputs.sha }}
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -60,25 +82,14 @@ jobs:
         env:
           D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
           KV_NAMESPACE_ID: ${{ vars.KV_NAMESPACE_ID }}
-      # Deploy only a commit whose CI run passed; otherwise keep the deployed version today.
-      - name: Check CI on this commit
-        id: ci
-        if: vars.DEMO_AUTODEPLOY != 'off'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" \
-            --jq '[.check_runs[] | select(.name == "Lint, test, build, smoke and browser tests")][0].conclusion // "missing"')
-          echo "CI on $GITHUB_SHA: $conclusion"
-          echo "passed=$([ "$conclusion" = success ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       # The build uses the latest schema; bring the demo's database up to it first.
       - name: Apply database migrations
         run: npx wrangler d1 migrations apply DB --remote --env demo --config private-deployments/wrangler.jsonc
       - name: Deploy the latest main
-        if: steps.ci.outputs.passed == 'true'
-        run: npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc --message "main ${GITHUB_SHA::12}"
+        if: steps.pick.outputs.deploy == 'true'
+        run: npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc --message "main ${{ steps.pick.outputs.sha }}"
       - name: Verify health
-        if: steps.ci.outputs.passed == 'true'
+        if: steps.pick.outputs.deploy == 'true'
         run: node scripts/verify-health.ts "${{ vars.PUBLIC_URL }}"
       # Images first, so no photo record ever points at a missing image.
       - name: Upload the demo photos to Workers KV
