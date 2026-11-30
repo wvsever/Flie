@@ -11,6 +11,7 @@ import { Api, ApiError } from '../api/api';
 import type { EventType, SiteLabel } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { holdFocus } from '../shared/focus';
 
 interface Entry {
   readonly id: string;
@@ -189,6 +190,8 @@ export class WeekCorrections implements OnInit {
   }
 
   private async send(body: Record<string, unknown>): Promise<void> {
+    // The add button is disabled once the reason is cleared: continue at the first field.
+    const restore = holdFocus(() => document.getElementById(`${this.id}-type`));
     this.busy.set(true);
     this.error.set(null);
     try {
@@ -204,6 +207,7 @@ export class WeekCorrections implements OnInit {
       this.error.set(this.message(error));
     } finally {
       this.busy.set(false);
+      restore();
     }
   }
 

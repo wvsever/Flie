@@ -11,6 +11,7 @@ import type { Employer, Engagement, Member, Worker } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { EndDate } from '../shared/end-date';
+import { holdFocus } from '../shared/focus';
 import { EraseWorker } from './erase-worker';
 import { localToday } from '../shared/today';
 
@@ -310,6 +311,7 @@ export class Workers implements OnInit {
   }
 
   private async run(action: () => Promise<void>): Promise<void> {
+    const restore = holdFocus(() => document.getElementById('worker-name'));
     this.busy.set(true);
     this.error.set(null);
     this.notice.set(null);
@@ -321,6 +323,7 @@ export class Workers implements OnInit {
         await this.load().catch(() => undefined);
     } finally {
       this.busy.set(false);
+      restore();
     }
   }
 }

@@ -2,9 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  type ElementRef,
   inject,
   input,
   signal,
+  viewChild,
   type OnDestroy,
   type OnInit,
 } from '@angular/core';
@@ -52,7 +54,7 @@ interface Overlay {
     <section class="card card-accent time-card" aria-labelledby="time-heading">
       <h2 id="time-heading">{{ i18n.t('time.title') }}</h2>
 
-      <p class="time-status" role="status" aria-live="polite">
+      <p #status class="time-status" role="status" aria-live="polite" tabindex="-1">
         @switch (state()) {
           @case ('working') {
             <span class="dot dot-working" aria-hidden="true"></span>
@@ -191,7 +193,7 @@ interface Overlay {
             >
               {{ i18n.t('time.useSite') }}
             </button>
-            <button type="button" class="btn btn-secondary" (click)="chooser.set(null)">
+            <button type="button" class="btn btn-secondary" (click)="closeChooser()">
               {{ i18n.t('common.cancel') }}
             </button>
           </div>
@@ -265,6 +267,7 @@ export class TimeCard implements OnInit, OnDestroy {
   private readonly company = inject(CompanyProfile);
   protected readonly outbox = inject(Outbox);
   private readonly cache = inject(AccountCache);
+  private readonly status = viewChild<ElementRef<HTMLElement>>('status');
 
   /** Today's planned assignments, from GET /me/day (or its cached copy). */
   readonly day = input<MyDay | null>(null);
@@ -500,7 +503,7 @@ export class TimeCard implements OnInit, OnDestroy {
   protected async confirmChooser(purpose: 'start' | 'link'): Promise<void> {
     if (purpose === 'start') {
       this.chosenId.set(this.pick());
-      this.chooser.set(null);
+      this.closeChooser();
       return;
     }
     const open = this.overlay().openStart;
@@ -514,8 +517,18 @@ export class TimeCard implements OnInit, OnDestroy {
       { id: crypto.randomUUID(), worksiteId: this.pick() },
       { label },
     );
-    this.chooser.set(null);
+    this.closeChooser();
     await this.syncNow();
+  }
+
+  protected closeChooser(): void {
+    this.chooser.set(null);
+    // The chooser and its buttons go away; focus the state line instead of losing focus to the page.
+    this.focusStatus();
+  }
+
+  private focusStatus(): void {
+    this.status()?.nativeElement.focus({ preventScroll: false });
   }
 
   /** Stores the tap first, shows it at once, then tries to send it. */
@@ -536,6 +549,8 @@ export class TimeCard implements OnInit, OnDestroy {
       text: this.i18n.t('time.recorded', { time: this.clock(occurredAt) }),
       error: false,
     });
+    // The button just pressed is replaced; keep keyboard and screen-reader users on the new state.
+    this.focusStatus();
     await this.syncNow();
   }
 

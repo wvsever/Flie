@@ -1,7 +1,17 @@
-import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  type ElementRef,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { holdFocus } from '../shared/focus';
 
 const BLOCKERS = new Set([
   'active-member',
@@ -22,6 +32,7 @@ const BLOCKERS = new Set([
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button
+      #toggleButton
       type="button"
       class="btn btn-secondary"
       [attr.aria-expanded]="open()"
@@ -33,6 +44,7 @@ const BLOCKERS = new Set([
     </button>
     @if (open()) {
       <form
+        (keydown.escape)="close()"
         class="erase-panel form"
         [id]="'erase-' + workerId()"
         [attr.aria-label]="i18n.t('workers.eraseFor', { name: name() })"
@@ -67,7 +79,7 @@ const BLOCKERS = new Set([
           <button type="submit" class="btn btn-danger" [disabled]="busy() || typed().trim() === ''">
             {{ i18n.t('workers.eraseConfirm') }}
           </button>
-          <button type="button" class="btn btn-secondary" (click)="toggle()">
+          <button type="button" class="btn btn-secondary" (click)="close()">
             {{ i18n.t('common.cancel') }}
           </button>
         </div>
@@ -86,6 +98,13 @@ export class EraseWorker {
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly blockers = signal<MessageKey[]>([]);
+  private readonly toggleButton = viewChild<ElementRef<HTMLButtonElement>>('toggleButton');
+
+  /** Escape or Cancel: close the panel and return to the button that opened it. */
+  protected close(): void {
+    this.toggle();
+    this.toggleButton()?.nativeElement.focus();
+  }
 
   protected toggle(): void {
     this.open.update((open) => !open);
@@ -95,6 +114,7 @@ export class EraseWorker {
   }
 
   protected async erase(): Promise<void> {
+    const restore = holdFocus();
     this.busy.set(true);
     this.error.set(null);
     this.blockers.set([]);
@@ -122,6 +142,7 @@ export class EraseWorker {
       }
     } finally {
       this.busy.set(false);
+      restore();
     }
   }
 }

@@ -28,7 +28,7 @@ The status of each feature comes from its **Status** line in the [feature detail
 | [Photos](feature-details.md#feat-c8d62f85-f522-4a7f-9bee-233af0d11cc4) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Thumbnails, the optional original, a check on physical phones |
 | [Work orders](feature-details.md#feat-ba2caee6-682a-4eb8-bdcf-44d002fc1080) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Customer signatures and materials |
 | [Export](feature-details.md#feat-fc47d50a-4bbc-4a39-9753-2585efcdd424) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Formats other than CSV |
-| [Accessibility](feature-details.md#feat-556c3a63-d7b7-4cb6-acec-ba7a24880a98) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | A screen-reader test and native-speaker review of Dutch and French |
+| [Accessibility](feature-details.md#feat-556c3a63-d7b7-4cb6-acec-ba7a24880a98) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | A screen-reader test and native-speaker review of Dutch and French; keyboard checks cover five main flows, not every screen |
 | [Privacy](feature-details.md#feat-c699fe16-c239-4698-a42b-1ff2d38a6305) | Partly done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Retention for plans, work orders and audit events; self-service download |
 | [Employee and subcontractor records](feature-details.md#feat-1ca39d6d-7f67-49f7-ad6b-7fbc71de36e2) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | — |
 | [Projects and worksite administration](feature-details.md#feat-f5d5a8fd-443b-47f9-bda8-937b95c474b4) | Done | [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | — |
@@ -43,7 +43,7 @@ Planned features, such as statutory registration, holidays, vehicles, materials,
 - **Cost:** a 25-worker crew uses under 2 % of the free daily D1 and Workers allowances. A 100-worker crew starting in the same minute, an outage backlog with replays and a year of exports stay under 5,000 rows and 50 D1 calls per request ([EV-e4020727-48dc-4cb4-938e-42cc3b842c82](test-and-release-evidence-details.md#ev-e4020727-48dc-4cb4-938e-42cc3b842c82)).
 - **First administrator:** `npm run bootstrap:admin` is rehearsed against a throwaway local database on every check.
 - **Recovery:** the [backup and restore runbook](deployment.md#backup-and-restore) restores a synthetic installation into empty storage on every check, comparing every table and photo checksum.
-- **Accessibility:** every screen of every role passes automated WCAG 2.2 AA checks in three languages, on mobile and desktop, at 320 CSS pixels with WCAG text spacing.
+- **Accessibility:** every screen of every role passes automated WCAG 2.2 AA checks in three languages, on mobile and desktop, at 320 CSS pixels with WCAG text spacing. Five main flows work by keyboard alone, with focus kept on the result of each action.
 
 ### Known limitations
 

@@ -13,6 +13,7 @@ import type { Assignment, WorkOrder, WorkOrderAction, WorkOrderOutcome } from '.
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
+import { afterPaint } from '../shared/focus';
 import { localToday } from '../shared/today';
 import { WorkOrderPhotos } from './work-order-photos';
 
@@ -41,8 +42,27 @@ abstract class WorkOrderList {
   protected readonly pending = signal<PendingNote | null>(null);
   protected abstract reload(): Promise<void>;
 
+  /**
+   * After an action the pressed button is replaced or disabled; move focus to the order's
+   * title once the list has re-rendered, so keyboard and screen-reader users stay on it.
+   */
+  protected focusOrder(id: string): void {
+    afterPaint(() => {
+      document.getElementById(`wo-${id}`)?.focus();
+    });
+  }
+
   protected askNote(order: WorkOrder, action: PendingNote['action']): void {
     this.pending.set({ orderId: order.id, action });
+    // The button that asked is replaced by the note form: continue in its field.
+    afterPaint(() => {
+      document.getElementById(`note-${order.id}`)?.focus();
+    });
+  }
+
+  protected cancelNote(order: WorkOrder): void {
+    this.pending.set(null);
+    this.focusOrder(order.id);
   }
 
   protected isPending(order: WorkOrder, action: PendingNote['action']): boolean {
@@ -67,6 +87,7 @@ abstract class WorkOrderList {
         list.map((candidate) => (candidate.id === order.id ? outcome.workOrder : candidate)),
       );
       this.pending.set(null);
+      this.focusOrder(order.id);
     } catch (error: unknown) {
       const reason = error instanceof ApiError ? error.reason : null;
       if (reason === 'stale-version' || reason === 'invalid-transition') {
@@ -141,7 +162,7 @@ const STYLES = `
   styles: STYLES,
   host: { class: 'row-main' },
   template: `
-    <span class="row-title">{{ order().title }}</span>
+    <span class="row-title" tabindex="-1" [id]="'wo-' + order().id">{{ order().title }}</span>
     <span class="row-meta">
       <span class="badge" [attr.data-status]="order().state">{{ state() }}</span>
       · {{ order().worksiteLabel }}
@@ -234,7 +255,7 @@ export class WorkOrderNote {
                 [returning]="isPending(order, 'return')"
                 [busy]="busy()"
                 (sent)="sendNote(order, $event)"
-                (cancelled)="pending.set(null)"
+                (cancelled)="cancelNote(order)"
               />
             } @else if (order.state === 'assigned') {
               <div class="row-actions">
@@ -330,7 +351,7 @@ export class MyWorkOrders extends WorkOrderList implements OnInit {
                 [returning]="isPending(order, 'return')"
                 [busy]="busy()"
                 (sent)="sendNote(order, $event)"
-                (cancelled)="pending.set(null)"
+                (cancelled)="cancelNote(order)"
               />
             } @else if (canManage() && (order.state === 'draft' || order.state === 'assigned')) {
               <form class="form-row wo-assign" (submit)="$event.preventDefault(); assign(order)">
@@ -509,6 +530,7 @@ export class SiteWorkOrders extends WorkOrderList implements OnInit {
         },
       );
       this.orders.update((list) => [outcome.workOrder, ...list]);
+      this.focusOrder(outcome.workOrder.id);
       this.title.set('');
       this.description.set('');
       this.notice.set({ text: this.i18n.t('workOrders.created'), error: false });

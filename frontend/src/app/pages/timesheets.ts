@@ -13,6 +13,7 @@ import type { TimesheetRow } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
+import { holdFocus } from '../shared/focus';
 import { Session } from '../session/session.service';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 import { WeekCorrections } from './week-corrections';
@@ -66,7 +67,9 @@ import { WeekCorrections } from './week-corrections';
           <li class="card sheet">
             <div class="sheet-head">
               <div>
-                <h2 class="sheet-name">{{ row.workerName }}</h2>
+                <h2 class="sheet-name" tabindex="-1" [id]="'sheet-' + row.workerId">
+                  {{ row.workerName }}
+                </h2>
                 <p class="muted small">{{ row.employerName ?? '' }}</p>
               </div>
               <span class="badge" [attr.data-status]="row.state">{{ stateLabel(row.state) }}</span>
@@ -265,7 +268,7 @@ export class Timesheets implements OnInit {
   }
 
   protected async approve(row: TimesheetRow): Promise<void> {
-    await this.run(() =>
+    await this.run(row, () =>
       this.api.send('POST', '/timesheets/approve', {
         workerId: row.workerId,
         week: this.week(),
@@ -277,7 +280,7 @@ export class Timesheets implements OnInit {
   protected async reopen(row: TimesheetRow): Promise<void> {
     const reason = window.prompt(this.i18n.t('timesheets.reopenReason', { name: row.workerName }));
     if (reason === null || reason.trim().length < 3) return;
-    await this.run(() =>
+    await this.run(row, () =>
       this.api.send('POST', '/timesheets/reopen', {
         workerId: row.workerId,
         week: this.week(),
@@ -286,7 +289,9 @@ export class Timesheets implements OnInit {
     );
   }
 
-  private async run(action: () => Promise<unknown>): Promise<void> {
+  /** Approving or reopening replaces the button pressed; focus then moves to the person's name. */
+  private async run(row: TimesheetRow, action: () => Promise<unknown>): Promise<void> {
+    const restore = holdFocus(() => document.getElementById(`sheet-${row.workerId}`));
     this.busy.set(true);
     this.error.set(null);
     try {
@@ -296,6 +301,7 @@ export class Timesheets implements OnInit {
     } finally {
       this.busy.set(false);
       await this.load();
+      restore();
     }
   }
 }

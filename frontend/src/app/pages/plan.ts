@@ -10,6 +10,7 @@ import { Api, ApiError } from '../api/api';
 import type { Worker, Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { holdFocus } from '../shared/focus';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 
 interface PlanShift {
@@ -69,6 +70,8 @@ interface Plan {
       @if (notice(); as notice) {
         @if (notice.at === 'top') {
           <p
+            id="plan-notice-top"
+            tabindex="-1"
             class="notice"
             [class.notice-error]="notice.error"
             [attr.role]="notice.error ? 'alert' : 'status'"
@@ -268,6 +271,8 @@ interface Plan {
         @if (notice(); as notice) {
           @if (notice.at === 'form') {
             <p
+              id="plan-notice-form"
+              tabindex="-1"
               class="notice"
               [class.notice-error]="notice.error"
               [attr.role]="notice.error ? 'alert' : 'status'"
@@ -382,6 +387,7 @@ export class PlanPage implements OnInit {
     done: 'plan.shiftAdded' | 'plan.absenceAdded' | 'plan.removed' | 'plan.publishedNow',
   ): Promise<void> {
     const at = done === 'plan.shiftAdded' || done === 'plan.absenceAdded' ? 'form' : 'top';
+    const restore = holdFocus(() => document.getElementById(`plan-notice-${at}`));
     this.busy.set(true);
     try {
       await action();
@@ -392,6 +398,7 @@ export class PlanPage implements OnInit {
       this.busy.set(false);
     }
     await this.load();
+    restore();
   }
 
   private fail(error: unknown, at: 'top' | 'form' = 'top'): void {

@@ -89,6 +89,15 @@ a {
   outline-offset: 2px;
 }
 
+/* Date and time fields take focus inside their own day, month and year parts, where Chromium
+   matches neither :focus-visible nor :focus on the field itself; ring the whole field instead. */
+input[type='date']:focus-within,
+input[type='time']:focus-within,
+input[type='datetime-local']:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .muted {
   color: var(--muted);
 }

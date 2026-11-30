@@ -398,6 +398,28 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **API test** (415 backend tests in all): an invitation in the command's format previews as an administrator invitation. Reactivating or promoting the setup record gets 409 `setup-record`.
 - **Not proven:** a run against a remote D1 database and a sign-in through a real identity provider.
 
+**CI for the first-administrator command** — Run 42 at `1584eb3` (https://github.com/wvsever/Flie/actions/runs/46359559026): **success**.
+
+**Results: keyboard-only main flows (U1, REL1), 30 November 2026** — `tests/e2e/keyboard.spec.ts`: 5 flows on mobile and desktop Chromium, 10 runs, all passing. They use only Tab, Enter, the arrow keys, Escape and typed text. Every element focused on the way had to show a focus ring, and after each action focus had to land on a named element, never the page body.
+
+- **Flows:**
+  - a worker chooses a site, starts with the site pending, links it later and stops;
+  - an administrator creates and assigns a work order, the worker starts and completes it with a note, and the supervisor accepts it;
+  - an administrator plans and publishes a shift;
+  - a reviewer adds a forgotten stop with a reason and approves the week;
+  - an administrator adds a worker, deactivates them, reaches the erase refusal and closes it with Escape.
+- **Found and fixed in the app:**
+  - **Time actions:** after Start work, Stop work, and closing or confirming the site chooser, focus fell to the page body, because the pressed button was replaced. Focus now moves to the state line ("Working since …"), which a screen reader reads.
+  - **Work orders:** after create, assign, start, complete and accept, focus also fell to the page body. It now moves to the order's title. Mark complete moves focus into the note field, and Cancel returns to the order.
+  - **Disabled while saving:** adding a worker, adding a shift, publishing, adding a correction, approving and a refused erase lost focus, because a focused button that becomes disabled loses focus in Chromium. A shared helper now puts focus back on that control after the view updates, or on a sensible fallback when it is gone: the name field, the plan confirmation, the correction's first field or the person's name. It acts only if focus was actually lost.
+  - **Date fields:** they showed no focus ring while their day, month or year part had focus. They now get the same ring through `:focus-within`.
+  - **Erase panel:** it now closes with Escape and returns focus to its Erase button.
+- **Bundle size:** the first version used Angular's `afterNextRender` and pushed the initial bundle from 297.95 kB to 300.47 kB, over its 300 kB warning budget. Waiting two animation frames does the same here, and the bundle is 298.10 kB.
+- **Full check:** `npm run check` passed with 415 backend tests, 90 Angular tests and 94 Playwright tests. Two test-side problems were fixed on the way:
+  - Tab enters a radio group at the checked option, so the helper starts there;
+  - the chooser's options load after it opens, so the helper waits for them.
+- **Not proven:** screen-reader output itself (VoiceOver, TalkBack, NVDA), keyboard use of every other screen and dialog, and physical keyboards on phones.
+
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
 ## EV-2fba9480-d07a-42c3-a559-c39434a5c246
