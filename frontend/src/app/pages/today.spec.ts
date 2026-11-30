@@ -21,6 +21,11 @@ async function render(day: MyDay): Promise<HTMLElement> {
     request.flush({ status: 'ok' });
   });
   await settle(fixture);
+  // The working-time card waits for the day's time before it shows the site and buttons.
+  http.match('/api/v1/me/time').forEach((request) => {
+    request.flush({ date: day.date, state: 'off', workedTodayMs: 0, sessions: [], events: [] });
+  });
+  await settle(fixture);
   return fixture.nativeElement as HTMLElement;
 }
 
