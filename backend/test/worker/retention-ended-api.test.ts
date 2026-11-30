@@ -236,6 +236,41 @@ describe('retention of ended and archived records', () => {
     });
   });
 
+  it('deletes kept compliance evaluations past the submission period, with their audit events', async () => {
+    const { version } = await json<{ version: number }>(
+      await call('/api/v1/retention-policy', { cookie: admin }),
+    );
+    await call('/api/v1/retention-policy', {
+      method: 'PUT',
+      cookie: admin,
+      body: { officialSubmissionYears: 1, version },
+    });
+    const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+    const rows: [string, string][] = [
+      [crypto.randomUUID(), on(addDays(cutoff(), -1))],
+      [crypto.randomUUID(), on(cutoff())],
+    ];
+    for (const [id, at] of rows)
+      await env.DB.batch([
+        env.DB.prepare(
+          `INSERT INTO compliance_evidence (id, worksite_id, evaluation_date, obligation, party, rule_version,
+             state, reason, next_action, inputs, recorded_by, recorded_at, updated_at)
+           VALUES (?, ?, ?, 'attendance-ciaw', 'company', 1, 'unknown', 'activity-unknown',
+             'record-declaration', '{}', ?, ?, ?)`,
+        ).bind(id, HARBOUR, at.slice(0, 10), DEMO.admin, at, at),
+        env.DB.prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           VALUES (?, ?, 'compliance-evidence.kept', 'compliance-evidence', ?, ?, '{}')`,
+        ).bind(crypto.randomUUID(), DEMO.admin, id, at),
+      ]);
+    await runMaintenance();
+    expect(await exists('compliance_evidence', rows[0]?.[0] ?? '')).toBe(false);
+    expect(await exists('compliance_evidence', rows[1]?.[0] ?? '')).toBe(true);
+    expect(await lastSweep()).toMatchObject({
+      officialSubmissions: { complianceEvidence: 1, auditEvents: 1 },
+    });
+  });
+
   it('keeps records that ended on the cutoff day, and a worker who is still active', async () => {
     await setEndedYears(admin, 1);
     const boundary = await former(cutoff());

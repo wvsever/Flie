@@ -314,6 +314,30 @@ export interface SiteCompliance {
     readonly ciaoStartDate: string | null;
   };
   readonly evaluations: readonly ComplianceEvaluation[];
+  /** Evaluations of this day kept as evidence, newest first. */
+  readonly kept: readonly KeptEvaluation[];
+}
+
+/** A person's record about a kept, required obligation; never an authority's answer. */
+export type EvidenceStatus = 'pending' | 'confirmed' | 'remarks' | 'refused';
+
+export interface KeptEvaluation {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly date: string;
+  readonly evaluation: ComplianceEvaluation;
+  readonly inputs: SiteCompliance['inputs'];
+  readonly status: EvidenceStatus;
+  readonly statusReference: string | null;
+  readonly statusBy: string | null;
+  readonly statusAt: string | null;
+  readonly recordedBy: string;
+  readonly recordedAt: string;
+  readonly version: number;
+  readonly recordedByName?: string;
+  readonly statusByName?: string | null;
+  /** That day now evaluates differently: the facts or the rule changed since it was kept. */
+  readonly stale?: boolean;
 }
 
 export interface ComplianceOverview {

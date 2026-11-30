@@ -159,3 +159,188 @@ describe('compliance overview', () => {
     ).toBe(405);
   });
 });
+
+interface Kept {
+  id: string;
+  evaluation: { obligation: string; state: string; ruleVersion: number | null };
+  inputs: Record<string, unknown>;
+  status: string;
+  statusReference: string | null;
+  version: number;
+  recordedByName?: string;
+  statusByName?: string | null;
+  stale?: boolean;
+}
+interface KeptResult {
+  kept: Kept;
+  replayed: boolean;
+}
+
+describe('kept evaluations', () => {
+  async function declareHarbour(amount = 750_000) {
+    const response = await call(`/api/v1/worksites/${HARBOUR}/declarations`, {
+      method: 'POST',
+      cookie: admin,
+      body: { ...construction, amountExclVatEur: amount },
+    });
+    return json<{ id: string; version: number }>(response);
+  }
+
+  async function keep(body: Record<string, unknown>, cookie = admin, env: object = START) {
+    return call('/api/v1/compliance/evidence', { method: 'POST', cookie, body, env });
+  }
+
+  const ciaw = (overrides: Record<string, unknown> = {}) => ({
+    id: crypto.randomUUID(),
+    worksiteId: HARBOUR,
+    date: '2026-11-29',
+    obligation: 'attendance-ciaw',
+    ...overrides,
+  });
+
+  async function setStatus(id: string, body: Record<string, unknown>, cookie = admin) {
+    return call(`/api/v1/compliance/evidence/${id}/status`, {
+      method: 'POST',
+      cookie,
+      body: { mutationId: crypto.randomUUID(), ...body },
+      env: START,
+    });
+  }
+
+  async function keptOn(cookie = admin, env: object = START): Promise<Kept[]> {
+    const body = await json<{ sites: { worksiteId: string; kept: Kept[] }[] }>(
+      await overview(cookie, '?date=2026-11-29', env),
+    );
+    return body.sites.find((s) => s.worksiteId === HARBOUR)?.kept ?? [];
+  }
+
+  it('are evaluated on the server from stored facts, kept once and replayed', async () => {
+    await declareHarbour();
+    const body = ciaw({ state: 'not-applicable', inputs: { activity: 'other' } });
+    const created = await keep(body);
+    expect(created.status).toBe(201);
+    const result = await json<KeptResult>(created);
+    expect(result.kept).toMatchObject({
+      evaluation: { obligation: 'attendance-ciaw', state: 'required', ruleVersion: 1 },
+      inputs: { activity: 'construction', amountExclVatCents: 75_000_000 },
+      status: 'pending',
+      version: 1,
+    });
+    const again = await keep(body);
+    expect(again.status).toBe(200);
+    expect(await json<KeptResult>(again)).toMatchObject({ replayed: true });
+    const reused = await keep({ ...body, obligation: 'attendance-ciao-construction' });
+    expect(reused.status).toBe(409);
+    expect(await json(reused)).toMatchObject({ reason: 'mutation-reused' });
+    const listed = await keptOn();
+    expect(listed).toHaveLength(1);
+    expect(listed[0]).toMatchObject({ recordedByName: expect.any(String), stale: false });
+  });
+
+  it('stay as kept when the facts change, and are then shown as stale', async () => {
+    const declaration = await declareHarbour();
+    const { kept } = await json<KeptResult>(await keep(ciaw()));
+    await call(`/api/v1/declarations/${declaration.id}`, {
+      method: 'DELETE',
+      cookie: admin,
+      body: { version: declaration.version },
+    });
+    const [after] = await keptOn();
+    expect(after).toMatchObject({
+      id: kept.id,
+      evaluation: { state: 'required' },
+      inputs: { activity: 'construction' },
+      stale: true,
+    });
+    // Another configured start date also makes it stale, without changing it.
+    await declareHarbour();
+    expect((await keptOn(admin, {}))[0]).toMatchObject({
+      stale: true,
+      evaluation: { state: 'required' },
+    });
+  });
+
+  it('take a status from a person, once per change, only when required', async () => {
+    await declareHarbour();
+    const { kept } = await json<KeptResult>(await keep(ciaw()));
+    const mutationId = crypto.randomUUID();
+    const remarks = await setStatus(kept.id, {
+      mutationId,
+      version: 1,
+      status: 'remarks',
+      reference: ' R-2026/17 ',
+    });
+    expect(remarks.status).toBe(200);
+    expect(await json<KeptResult>(remarks)).toMatchObject({
+      kept: { status: 'remarks', statusReference: 'R-2026/17', version: 2 },
+    });
+    const replay = await setStatus(kept.id, {
+      mutationId,
+      version: 1,
+      status: 'remarks',
+      reference: 'R-2026/17',
+    });
+    expect(await json<KeptResult>(replay)).toMatchObject({ replayed: true });
+    expect(
+      await json(await setStatus(kept.id, { mutationId, version: 1, status: 'refused' })),
+    ).toMatchObject({ reason: 'mutation-reused' });
+    expect(await json(await setStatus(kept.id, { version: 1, status: 'confirmed' }))).toMatchObject(
+      {
+        reason: 'stale-version',
+      },
+    );
+    expect((await setStatus(kept.id, { version: 2, status: 'confirmed' })).status).toBe(200);
+    expect(await json(await setStatus(kept.id, { version: 3, status: 'refused' }))).toMatchObject({
+      reason: 'status-not-allowed',
+    });
+    expect((await setStatus(kept.id, { version: 3, status: 'pending' })).status).toBe(422);
+    expect(
+      (await setStatus(kept.id, { version: 3, status: 'refused', reference: 'x\ny' })).status,
+    ).toBe(422);
+    expect((await keptOn())[0]).toMatchObject({
+      status: 'confirmed',
+      statusByName: expect.any(String),
+    });
+
+    // An unknown obligation cannot be confirmed.
+    const unknown = await json<KeptResult>(
+      await keep(ciaw({ obligation: 'declaration-of-works' })),
+    );
+    expect(unknown.kept.evaluation.state).toBe('unknown');
+    expect(
+      await json(await setStatus(unknown.kept.id, { version: 1, status: 'confirmed' })),
+    ).toMatchObject({ reason: 'not-required' });
+  });
+
+  it('are refused for a future day, an unknown site or obligation, and anyone but administrators', async () => {
+    expect((await keep(ciaw({ date: '2999-01-01' }))).status).toBe(422);
+    expect((await keep(ciaw({ worksiteId: '00000000-0000-4000-8000-0000000000ff' }))).status).toBe(
+      404,
+    );
+    expect((await keep(ciaw({ obligation: 'anything' }))).status).toBe(422);
+    expect((await keep(ciaw({ id: 'not-a-uuid' }))).status).toBe(422);
+    expect((await keep(ciaw(), supervisor)).status).toBe(403);
+    expect((await keep(ciaw(), worker)).status).toBe(403);
+    expect(
+      (await call('/api/v1/compliance/evidence', { method: 'POST', body: ciaw() })).status,
+    ).toBe(401);
+    const { kept } = await json<KeptResult>(await keep(ciaw()));
+    expect((await setStatus(kept.id, { version: 1, status: 'confirmed' }, supervisor)).status).toBe(
+      403,
+    );
+    expect(
+      (await setStatus('00000000-0000-4000-8000-0000000000ff', { version: 1, status: 'confirmed' }))
+        .status,
+    ).toBe(404);
+  });
+
+  it('are visible to the supervisor of the site only', async () => {
+    await json<KeptResult>(await keep(ciaw()));
+    await json<KeptResult>(await keep(ciaw({ worksiteId: YARD })));
+    expect(await keptOn(supervisor)).toHaveLength(1);
+    const body = await json<{ sites: { worksiteId: string }[] }>(
+      await overview(supervisor, '?date=2026-11-29'),
+    );
+    expect(body.sites.map((s) => s.worksiteId)).not.toContain(YARD);
+  });
+});

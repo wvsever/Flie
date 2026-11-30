@@ -32,6 +32,7 @@ const site = (
     ciaoStartDate: null,
   },
   evaluations,
+  kept: [],
 });
 
 describe('compliance summary', () => {

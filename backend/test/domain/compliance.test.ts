@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   evaluate,
   evaluateAll,
+  isStale,
+  readReference,
+  statusAllowed,
   OBLIGATIONS,
   RULES,
   versionOn,
@@ -281,5 +284,45 @@ describe('regional rules', () => {
         'company',
       ),
     ).toMatchObject({ state: 'required' });
+  });
+});
+
+describe('kept evaluations', () => {
+  it('let a person move pending to confirmed, remarks or refused, and remarks on once', () => {
+    expect(statusAllowed('pending', 'confirmed')).toBe(true);
+    expect(statusAllowed('pending', 'remarks')).toBe(true);
+    expect(statusAllowed('remarks', 'refused')).toBe(true);
+    expect(statusAllowed('remarks', 'remarks')).toBe(false);
+    expect(statusAllowed('confirmed', 'refused')).toBe(false);
+    expect(statusAllowed('refused', 'confirmed')).toBe(false);
+  });
+
+  it('accept a one-line reference only', () => {
+    expect(readReference(undefined)).toBeNull();
+    expect(readReference('  ')).toBeNull();
+    expect(readReference(' CIAW-2026/0042 ')).toBe('CIAW-2026/0042');
+    expect(readReference('a'.repeat(64))).toBe('a'.repeat(64));
+    expect(readReference('a'.repeat(65))).toBe('invalid');
+    expect(readReference('line\nbreak')).toBe('invalid');
+    expect(readReference('<script>')).toBe('invalid');
+    expect(readReference(42)).toBe('invalid');
+  });
+
+  it('are stale when the facts, the rule version or the result for that day changed', () => {
+    const inputs = {
+      declarationId: 'd1',
+      declarationVersion: 1,
+      activity: 'construction' as const,
+      amountExclVatCents: 60_000_000,
+      subcontractingLevels: null,
+      ciaoStartDate: '2027-04-01',
+    };
+    const evaluation = evaluate(RULES, 'attendance-ciaw', construction, 'company');
+    const kept = { inputs, evaluation };
+    expect(isStale(kept, kept)).toBe(false);
+    expect(isStale(kept, { inputs: { ...inputs, declarationVersion: 2 }, evaluation })).toBe(true);
+    expect(isStale(kept, { inputs: { ...inputs, ciaoStartDate: null }, evaluation })).toBe(true);
+    expect(isStale(kept, { inputs, evaluation: { ...evaluation, ruleVersion: 2 } })).toBe(true);
+    expect(isStale(kept, { inputs, evaluation: { ...evaluation, state: 'unknown' } })).toBe(true);
   });
 });

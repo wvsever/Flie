@@ -49,6 +49,7 @@ const OVERVIEW: ComplianceOverview = {
       projectId: 'p1',
       projectLabel: 'Harbour Lane renovation',
       inputs: { ...inputs, activity: 'construction', amountExclVatCents: 75_000_000 },
+      kept: [],
       evaluations: [
         {
           obligation: 'attendance-ciaw',
@@ -74,6 +75,7 @@ const OVERVIEW: ComplianceOverview = {
       projectId: 'p1',
       projectLabel: 'Harbour Lane renovation',
       inputs,
+      kept: [],
       evaluations: [
         {
           obligation: 'attendance-ciaw',

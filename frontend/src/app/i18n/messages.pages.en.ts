@@ -463,6 +463,27 @@ export const pagesEn = {
   'compliance.action.configure-ciao-start':
     'ask whoever runs the installation to set the CIaO start date',
   'compliance.action.ask-adviser': 'check with your adviser or social secretariat',
+  'compliance.keep': 'Keep as evidence',
+  'compliance.kept': 'Kept. It will not change when the rules or facts change.',
+  'compliance.offline': 'Keeping evidence and recording a status need a connection.',
+  'compliance.keptTitle': 'Kept as evidence ({count})',
+  'compliance.keptBy': 'Kept {time} by {name}, rule version {version}.',
+  'compliance.stale': 'Stale',
+  'compliance.statusLabel': 'What you learned',
+  'compliance.reference': 'Reference (optional)',
+  'compliance.record': 'Record',
+  'compliance.recorded': 'Recorded.',
+  'compliance.referenceInvalid':
+    'Use one line of letters, digits, spaces and . / : # _ - (at most 64).',
+  'compliance.statusNote':
+    'Stale means the facts or the rule for that day changed since it was kept; keep it again to see the new result. A status is what a person recorded, not an answer from an authority.',
+  'compliance.noStatus': 'Not required when kept, so it takes no status.',
+  'compliance.noReference': 'no reference',
+  'compliance.statusBy': '{status}, recorded {time} by {name} ({reference}).',
+  'compliance.status.pending': 'No status recorded yet.',
+  'compliance.status.confirmed': 'Confirmed',
+  'compliance.status.remarks': 'Remarks',
+  'compliance.status.refused': 'Refused',
   'overview.rateLimits': 'Requests refused for coming too fast',
   'overview.rateLimitSignIn':
     'Sign-in: refused in {minutes} minute(s) of the last 24 hours, last at {time}.',

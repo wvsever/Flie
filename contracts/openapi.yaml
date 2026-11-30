@@ -1702,6 +1702,78 @@ paths:
               schema: { $ref: '#/components/schemas/ComplianceOverview' }
         '422': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+  /compliance/evidence:
+    post:
+      operationId: keepComplianceEvaluation
+      summary: Keeps one obligation's evaluation of one site and day as evidence (BC1).
+      description: >-
+        Administrators only. The server evaluates again from stored facts and stores the result with the facts and rule
+        version it used; the body names only what to keep. The id is chosen by the browser: the same request again
+        answers 200 with the stored evaluation, another request under the same id is 409 mutation-reused. A future day
+        is 422. A kept evaluation never changes; the overview marks it stale when that day now evaluates differently.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, worksiteId, date, obligation]
+              properties:
+                id: { type: string, format: uuid }
+                worksiteId: { type: string, format: uuid }
+                date: { $ref: '#/components/schemas/LocalDate' }
+                obligation: { $ref: '#/components/schemas/ObligationId' }
+      responses:
+        '200':
+          description: A replay; the stored evaluation.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KeptEvaluationResult' }
+        '201':
+          description: Kept.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KeptEvaluationResult' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /compliance/evidence/{id}/status:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: recordComplianceEvidenceStatus
+      summary: Records what a person learned about a kept, required obligation.
+      description: >-
+        Administrators only. Pending may become confirmed, remarks or refused, and remarks confirmed or refused. The
+        record says who recorded it and when; it never states that an authority decided. Only a kept evaluation whose
+        state is required takes a status (409 not-required). A replayed mutation id returns the stored record; an old
+        version is 409 stale-version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mutationId, version, status]
+              properties:
+                mutationId: { type: string, format: uuid }
+                version: { type: integer, minimum: 1 }
+                status: { type: string, enum: [confirmed, remarks, refused] }
+                reference:
+                  type: [string, 'null']
+                  maxLength: 64
+                  description: 'A receipt or case number: one line of letters, digits, spaces and . / : # _ -'
+      responses:
+        '200':
+          description: The record after the change, or the stored record on a replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KeptEvaluationResult' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/photos:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -2868,7 +2940,8 @@ components:
           type: array
           items:
             type: object
-            required: [worksiteId, worksiteLabel, projectId, projectLabel, inputs, evaluations]
+            required:
+              [worksiteId, worksiteLabel, projectId, projectLabel, inputs, evaluations, kept]
             properties:
               worksiteId: { type: string, format: uuid }
               worksiteLabel: { type: string }
@@ -2897,6 +2970,9 @@ components:
                   subcontractingLevels: { type: [integer, 'null'] }
                   ciaoStartDate:
                     { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+              kept:
+                type: array
+                items: { $ref: '#/components/schemas/KeptEvaluation' }
               evaluations:
                 type: array
                 items:
@@ -2920,6 +2996,77 @@ components:
                         - configure-ciao-start
                         - ask-adviser
                         - null
+    ComplianceEvaluation:
+      type: object
+      required: [obligation, ruleVersion, party, state, reason, nextAction]
+      properties:
+        obligation: { $ref: '#/components/schemas/ObligationId' }
+        ruleVersion: { type: [integer, 'null'] }
+        party: { type: string, enum: [company, person-on-site] }
+        state: { type: string, enum: [required, not-applicable, unknown] }
+        reason: { type: string }
+        nextAction: { type: [string, 'null'] }
+    ComplianceInputs:
+      type: object
+      required:
+        [
+          declarationId,
+          declarationVersion,
+          activity,
+          amountExclVatCents,
+          subcontractingLevels,
+          ciaoStartDate,
+        ]
+      properties:
+        declarationId: { type: [string, 'null'], format: uuid }
+        declarationVersion: { type: [integer, 'null'] }
+        activity: { type: [string, 'null'] }
+        amountExclVatCents: { type: [integer, 'null'] }
+        subcontractingLevels: { type: [integer, 'null'] }
+        ciaoStartDate: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    KeptEvaluation:
+      type: object
+      required:
+        [
+          id,
+          worksiteId,
+          date,
+          evaluation,
+          inputs,
+          status,
+          statusReference,
+          statusBy,
+          statusAt,
+          recordedBy,
+          recordedAt,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        date: { $ref: '#/components/schemas/LocalDate' }
+        evaluation: { $ref: '#/components/schemas/ComplianceEvaluation' }
+        inputs: { $ref: '#/components/schemas/ComplianceInputs' }
+        status: { type: string, enum: [pending, confirmed, remarks, refused] }
+        statusReference: { type: [string, 'null'] }
+        statusBy: { type: [string, 'null'], format: uuid }
+        statusAt: { type: [string, 'null'], format: date-time }
+        recordedBy: { type: string, format: uuid }
+        recordedAt: { type: string, format: date-time }
+        version: { type: integer, minimum: 1 }
+        recordedByName: { type: string, description: 'In the overview only.' }
+        statusByName: { type: [string, 'null'], description: 'In the overview only.' }
+        stale:
+          {
+            type: boolean,
+            description: 'In the overview only: that day now evaluates differently.',
+          }
+    KeptEvaluationResult:
+      type: object
+      required: [kept, replayed]
+      properties:
+        kept: { $ref: '#/components/schemas/KeptEvaluation' }
+        replayed: { type: boolean }
     ObligationId:
       type: string
       enum:

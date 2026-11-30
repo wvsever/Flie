@@ -57,7 +57,13 @@ import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
 import { dashboard } from '../application/dashboard';
-import { complianceOverview } from '../application/compliance';
+import {
+  complianceOverview,
+  keepEvaluation,
+  recordEvidenceStatus,
+  type ComplianceDeps,
+} from '../application/compliance';
+import { D1EvidenceStore } from './adapters/d1-evidence-store';
 import * as photos from '../application/photos';
 import * as planning from '../application/planning';
 import * as absenceRequests from '../application/absence-requests';
@@ -593,19 +599,17 @@ const SITE_HANDLERS = {
     (figures) => figures,
   ),
   'compliance.get': siteRead(
-    (c) =>
-      complianceOverview(
-        {
-          declarations: new D1DeclarationStore(c.env.DB),
-          store: c.sites.store,
-          clock: c.sites.clock,
-          companyTimeZone: c.sites.companyTimeZone,
-          ciaoStartDate: ciaoStartDate(c.env),
-        },
-        c.actor,
-        c.url.searchParams.get('date'),
-      ),
+    (c) => complianceOverview(complianceDeps(c), c.actor, c.url.searchParams.get('date')),
     (overview) => overview,
+  ),
+  'complianceEvidence.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await keepEvaluation(complianceDeps(c), c.actor, body);
+      // A replay answers 200 with the stored evaluation, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'complianceEvidence.status': siteMutation((c, b) =>
+    recordEvidenceStatus(complianceDeps(c), c.actor, id(c), b),
   ),
   'me.workOrders': siteRead(
     (c) => workOrders.myWorkOrders(c.sites, c.actor),
@@ -766,6 +770,17 @@ function officialContexts(env: Env): OfficialContextSource | null {
 }
 
 /** Declarations and official attendance (BE2): no provider unless the mock is enabled locally. */
+function complianceDeps(c: Context): ComplianceDeps {
+  return {
+    declarations: new D1DeclarationStore(c.env.DB),
+    evidence: new D1EvidenceStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+    ciaoStartDate: ciaoStartDate(c.env),
+  };
+}
+
 function officialDeps(c: Context): declarations.DeclarationDeps & OfficialAttendanceDeps {
   const declarationStore = new D1DeclarationStore(c.env.DB);
   return {

@@ -43,3 +43,18 @@ Not in this slice:
 - the declaration of works as a validated rule.
 
 Each needs its instrument recorded first, where it is a rule, and its own slice.
+
+## Amendment: kept evaluations (30 November 2026)
+
+Proposed with the second slice of BC1, implemented locally with synthetic data.
+
+- **Keeping.** An administrator keeps an obligation's evaluation of one site and day as evidence (`POST /compliance/evidence`). The day may be today or earlier, never later. The body names only the site, day and obligation. The server evaluates again from stored facts and stores the result: rule version, state, reason and next action. It also stores the facts it read (declaration id and version, activity, amount, subcontracting level, CIaO start), who kept it and when. The id is chosen by the browser, so a retried request returns the stored record (200). Another request under the same id is `mutation-reused`. A kept evaluation is never changed by a rule or a fact. Keeping again makes a new record.
+- **Stale.** When the overview evaluates the same day again, it marks a kept record *stale* if the facts, the rule version or the result differ. The record itself stays as kept. A new rule version therefore changes later days and makes affected records stale, but never rewrites them. An application test proves this with a synthetic version 2.
+- **Status.** On a kept evaluation whose state was *required*, an administrator records what they learned (`POST /compliance/evidence/{id}/status`):
+  - *confirmed*, *remarks* or *refused*, from *pending*;
+  - *confirmed* or *refused*, from *remarks*.
+
+  Each status may carry a one-line reference of up to 64 characters (a receipt or case number). The record says who recorded it and when. It never states that an authority decided, and Flie sets no status itself. Replays, stale versions and statuses outside this order are refused (`mutation-reused`, `stale-version`, `status-not-allowed`). An unknown or not-applicable evaluation takes no status (`not-required`).
+- **Access.** Administrators keep and record. Supervisors read the kept records of the sites they supervise that day. Workers see nothing.
+- **Storage, retention and erasure.** One table, `compliance_evidence` (migration 0030), with an audit event in the same batch for each change. Records share the retention period of settled official submissions, counted from their last change, and go with their audit events. A site is not deleted while a record refers to it. Erasure leaves the member rows in place under a neutral label, so a record names the erased member by that label.
+- **Not in this amendment:** deadlines, a person's own list of what they recorded in their export, kept evaluations per worker, and any automatic status from a provider. An adapter that receives an official answer would record it as such, separately from a person's status.

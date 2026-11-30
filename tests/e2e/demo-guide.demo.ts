@@ -136,6 +136,7 @@ test('Kevin Vermeulen sees the obligations per site on Today', async ({ page }) 
   await expect(
     school.getByRole('listitem').filter({ hasText: 'schoonmaak' }).filter({ hasText: 'Verplicht' }),
   ).toBeVisible();
+  await expect(school.getByRole('button', { name: 'Bewaren als bewijs' })).toBeVisible();
   // Gent waits for the installation's CIaO start date; Mechelen has no declaration.
   await expect(
     obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }),

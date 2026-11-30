@@ -358,7 +358,7 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Status** — Proposed, not owner-approved. **Decision and reason** — Put country/regional applicability in versioned deterministic rules; frontend previews and server verifies authoritative record mutations, credentials and receipts. Keep historical rule and evidence versions. AI research/drafting only. **Alternatives** — Static checklist (insufficient for changes), LLM legal decisions (not auditable). **Affected tickets** — BC1–BC10. **Owning detail** — [Expansion plan](belgian-construction-plan.md).
 
-**Progress** — 30 November 2026: BC1's first slice applies this locally, proposed in [ADR 0025](adr/0025-compliance-engine.md). Rule versions in code record their instruments and the days they decide, and the server evaluates them from stored facts. Kept evaluations as evidence are the next slice.
+**Progress** — 30 November 2026: BC1's first slice applies this locally, proposed in [ADR 0025](adr/0025-compliance-engine.md). Rule versions in code record their instruments and the days they decide, and the server evaluates them from stored facts. Kept evaluations followed the same day in its [amendment](adr/0025-compliance-engine.md#amendment-kept-evaluations-30-november-2026). They record the rule version and facts, never change, and are marked stale when that day evaluates differently.
 
 ## D-1b6afc88-11fe-4da5-87e9-9cbb5e391da0
 

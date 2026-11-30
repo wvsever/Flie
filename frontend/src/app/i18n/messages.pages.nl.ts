@@ -466,6 +466,27 @@ export const pagesNl: PageMessages = {
   'compliance.action.configure-ciao-start':
     'vraag wie de installatie beheert om de startdatum van CIaO in te stellen',
   'compliance.action.ask-adviser': 'kijk het na met je adviseur of sociaal secretariaat',
+  'compliance.keep': 'Bewaren als bewijs',
+  'compliance.kept': 'Bewaard. Het verandert niet als de regels of gegevens veranderen.',
+  'compliance.offline': 'Bewijs bewaren en een status vastleggen vragen een verbinding.',
+  'compliance.keptTitle': 'Bewaard als bewijs ({count})',
+  'compliance.keptBy': 'Bewaard {time} door {name}, regelversie {version}.',
+  'compliance.stale': 'Verouderd',
+  'compliance.statusLabel': 'Wat je vernam',
+  'compliance.reference': 'Referentie (optioneel)',
+  'compliance.record': 'Vastleggen',
+  'compliance.recorded': 'Vastgelegd.',
+  'compliance.referenceInvalid':
+    'Gebruik één regel met letters, cijfers, spaties en . / : # _ - (hoogstens 64).',
+  'compliance.statusNote':
+    'Verouderd betekent dat de gegevens of de regel voor die dag veranderd zijn sinds het bewaard werd; bewaar opnieuw om het nieuwe resultaat te zien. Een status is wat een persoon vastlegde, geen antwoord van een overheid.',
+  'compliance.noStatus': 'Niet verplicht bij het bewaren, dus zonder status.',
+  'compliance.noReference': 'geen referentie',
+  'compliance.statusBy': '{status}, vastgelegd {time} door {name} ({reference}).',
+  'compliance.status.pending': 'Nog geen status vastgelegd.',
+  'compliance.status.confirmed': 'Bevestigd',
+  'compliance.status.remarks': 'Opmerkingen',
+  'compliance.status.refused': 'Geweigerd',
   'overview.rateLimits': 'Verzoeken geweigerd omdat ze te snel kwamen',
   'overview.rateLimitSignIn':
     'Aanmelden: geweigerd in {minutes} minuut/minuten van de laatste 24 uur, laatst om {time}.',

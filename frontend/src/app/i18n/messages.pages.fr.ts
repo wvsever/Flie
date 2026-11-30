@@ -477,6 +477,27 @@ export const pagesFr: PageMessages = {
   'compliance.action.configure-ciao-start':
     'demandez à la personne qui gère l’installation de configurer la date de début de CIaO',
   'compliance.action.ask-adviser': 'vérifiez auprès de votre conseiller ou secrétariat social',
+  'compliance.keep': 'Conserver comme preuve',
+  'compliance.kept': 'Conservé. Cela ne change pas si les règles ou les données changent.',
+  'compliance.offline': 'Conserver une preuve et enregistrer un statut nécessitent une connexion.',
+  'compliance.keptTitle': 'Conservé comme preuve ({count})',
+  'compliance.keptBy': 'Conservé le {time} par {name}, version de règle {version}.',
+  'compliance.stale': 'Périmé',
+  'compliance.statusLabel': 'Ce que vous avez appris',
+  'compliance.reference': 'Référence (facultative)',
+  'compliance.record': 'Enregistrer',
+  'compliance.recorded': 'Enregistré.',
+  'compliance.referenceInvalid':
+    'Utilisez une ligne de lettres, chiffres, espaces et . / : # _ - (64 au maximum).',
+  'compliance.statusNote':
+    'Périmé signifie que les données ou la règle de ce jour ont changé depuis la conservation ; conservez à nouveau pour voir le nouveau résultat. Un statut est ce qu’une personne a enregistré, pas une réponse d’une autorité.',
+  'compliance.noStatus': 'Non obligatoire lors de la conservation, donc sans statut.',
+  'compliance.noReference': 'sans référence',
+  'compliance.statusBy': '{status}, enregistré le {time} par {name} ({reference}).',
+  'compliance.status.pending': 'Aucun statut enregistré.',
+  'compliance.status.confirmed': 'Confirmé',
+  'compliance.status.remarks': 'Remarques',
+  'compliance.status.refused': 'Refusé',
   'overview.rateLimits': 'Requêtes refusées car trop rapprochées',
   'overview.rateLimitSignIn':
     'Connexion : refusée pendant {minutes} minute(s) des dernières 24 heures, dernière fois à {time}.',

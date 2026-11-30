@@ -73,6 +73,13 @@ test('the overview lists obligations per site, keeps a missing declaration unkno
     .click();
   await expect(admin).toHaveURL(/\/sites\/8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02$/);
   await admin.goBack();
+  // Keep the yard's result as evidence: it is listed with who kept it and takes no status.
+  await yard.getByRole('button', { name: 'Keep as evidence' }).click();
+  await expect(yard).toContainText('Kept. It will not change');
+  await expect(yard.getByText(/Kept as evidence \(\d+\)/)).toBeVisible();
+  await expect(yard).toContainText('Kept ');
+  await expect(yard).toContainText('by Alex Admin (demo)');
+  await expect(yard).toContainText('Not required when kept, so it takes no status.');
   await obligations.getByText('Rules and sources').click();
   await expect(
     obligations.getByRole('link', { name: /Welfare Act of 4 August 1996/ }).first(),

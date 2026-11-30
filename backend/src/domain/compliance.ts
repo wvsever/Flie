@@ -310,3 +310,80 @@ export function evaluateAll(
   const obligations = [...new Set(rules.map((rule) => rule.obligation))];
   return obligations.map((obligation) => evaluate(rules, obligation, facts, party));
 }
+
+/**
+ * Kept evaluations (BC1, ADR 0025 amendment): what a person recorded about an obligation the
+ * evaluation required. Flie never sets these itself and none of them states what an authority
+ * decided: each one says who recorded it, when, and with what reference.
+ */
+export type EvidenceStatus = 'pending' | 'confirmed' | 'remarks' | 'refused';
+
+const STATUS_NEXT: Readonly<Record<EvidenceStatus, readonly EvidenceStatus[]>> = {
+  pending: ['confirmed', 'remarks', 'refused'],
+  // Remarks are answered: the matter is then confirmed or refused.
+  remarks: ['confirmed', 'refused'],
+  confirmed: [],
+  refused: [],
+};
+
+export function statusAllowed(from: EvidenceStatus, to: EvidenceStatus): boolean {
+  return STATUS_NEXT[from].includes(to);
+}
+
+export const EVIDENCE_STATUSES: readonly EvidenceStatus[] = [
+  'pending',
+  'confirmed',
+  'remarks',
+  'refused',
+];
+
+/** A receipt or case number as a person copies it: 1 to 64 printable characters, one line. */
+const REFERENCE = /^[\p{L}\p{N}][\p{L}\p{N} ./:#_-]{0,63}$/u;
+
+/** The trimmed reference, null when none was given, or 'invalid'. */
+export function readReference(raw: unknown): string | null | 'invalid' {
+  if (raw === undefined || raw === null) return null;
+  if (typeof raw !== 'string') return 'invalid';
+  const trimmed = raw.trim();
+  if (trimmed === '') return null;
+  return REFERENCE.test(trimmed) ? trimmed : 'invalid';
+}
+
+/** The facts a kept evaluation read; compared with today's to tell whether it is stale. */
+export interface EvaluationInputs {
+  readonly declarationId: string | null;
+  readonly declarationVersion: number | null;
+  readonly activity: OfficialActivity | null;
+  readonly amountExclVatCents: number | null;
+  readonly subcontractingLevels: number | null;
+  readonly ciaoStartDate: LocalDate | null;
+}
+
+/**
+ * True when evaluating the same day again would not give what was kept: the stored facts
+ * changed, or another rule version or result decides it now. A stale record is never changed;
+ * it is shown as stale so a person can keep a new one.
+ */
+export function isStale(
+  kept: { readonly inputs: EvaluationInputs; readonly evaluation: Evaluation },
+  current: { readonly inputs: EvaluationInputs; readonly evaluation: Evaluation },
+): boolean {
+  const a = kept.inputs;
+  const b = current.inputs;
+  const factsChanged =
+    a.declarationId !== b.declarationId ||
+    a.declarationVersion !== b.declarationVersion ||
+    a.activity !== b.activity ||
+    a.amountExclVatCents !== b.amountExclVatCents ||
+    a.subcontractingLevels !== b.subcontractingLevels ||
+    a.ciaoStartDate !== b.ciaoStartDate;
+  const e = kept.evaluation;
+  const f = current.evaluation;
+  return (
+    factsChanged ||
+    e.ruleVersion !== f.ruleVersion ||
+    e.state !== f.state ||
+    e.reason !== f.reason ||
+    e.nextAction !== f.nextAction
+  );
+}

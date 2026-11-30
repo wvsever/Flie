@@ -61,6 +61,8 @@ export interface DeletedTrips {
 export interface DeletedSubmissions {
   readonly submissions: number;
   readonly auditEvents: number;
+  /** Kept compliance evaluations past the same period (BC1). */
+  readonly complianceEvidence: number;
 }
 
 /** Counts only, recorded once per nightly run with any of these periods set. */
