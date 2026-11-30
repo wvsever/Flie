@@ -389,3 +389,19 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — BE2 (this slice), BE3.
 
 **Owning detail** — [ADR 0017](adr/0017-official-attendance-ports.md)
+
+## D-2d3bbb36-63b3-407e-b5c1-d575f04266e8
+
+**Flie serves Belgian construction companies as fully as it can**
+
+**Status** — Accepted by the project owner, 30 November 2026
+
+**Decision and reason** — Flie aims to cover as much of a Belgian construction company's work as software can: time and attendance, the official registrations, declarations of works, withholding checks, subcontractor and posted-worker files, sector payroll and mobility data, weather interruptions, inspection files, safety records, handover and billing. The scope in the [Belgian construction plan](belgian-construction-plan.md), tickets BC1 to BC10, is approved as the direction of the project. Each company deploys and hosts its own installation, so every part must work from the release and its documentation alone.
+
+**What this does not change** — The plan's order and its gates. A ticket is built only after its legal instrument, effective date and official contract are identified and recorded. A rule the project could not validate is shown as unknown, never as compliant. No official filing, payment or live government request happens without a qualified adapter and the company's explicit authorisation. The worker's Today screen stays simple, and internal time stays separate from official registration.
+
+**Alternatives considered** — Keeping Flie to internal time registration only, with the wider scope as unapproved research. Declined by the owner.
+
+**Affected tickets** — BC1 to BC10, alongside the existing BE, B, C and E tickets they extend.
+
+**Owning detail** — [Belgian construction plan](belgian-construction-plan.md)
