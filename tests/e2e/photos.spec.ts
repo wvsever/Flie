@@ -46,7 +46,7 @@ test('a worker adds a photo offline, it uploads on reconnect and the supervisor 
   await expect(mine).toContainText('Photo added.', { timeout: 20_000 });
   await expect(mine).not.toContainText('waiting to upload');
   await mine.getByRole('button', { name: 'Mark complete' }).click();
-  await mine.getByRole('button', { name: 'Send' }).click();
+  await mine.getByRole('button', { name: 'Send', exact: true }).click();
   await expect(mine).toContainText('Completed');
   await workerContext.close();
 
@@ -101,7 +101,7 @@ test('a worker starts, photographs and completes a work order offline; all of it
   await expect(mine).toContainText('Photo waiting to upload.');
   await mine.getByRole('button', { name: 'Mark complete' }).click();
   await mine.getByLabel('Note for the supervisor (optional)').fill('Done without signal');
-  await mine.getByRole('button', { name: 'Send' }).click();
+  await mine.getByRole('button', { name: 'Send', exact: true }).click();
   await expect(mine).toContainText('Completed');
   await expect(mine).toContainText('Note: Done without signal');
   await expectNoAxeViolations(worker);

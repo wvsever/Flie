@@ -377,12 +377,12 @@ export class MyWorkOrders extends WorkOrderList implements OnInit {
 
   constructor() {
     super();
-    // Once actions have been sent, fetch the orders as the server now has them.
-    let waitingBefore = 0;
+    // Once the server has answered an action, fetch the orders as it now has them.
+    let seen: number | null = null;
     effect(() => {
-      const waitingNow = this.queued().filter((action) => action.state === 'pending').length;
-      if (waitingNow < waitingBefore) void untracked(() => this.reload());
-      waitingBefore = waitingNow;
+      const settled = this.outbox.workOrdersSettled();
+      if (seen !== null && settled !== seen) void untracked(() => this.reload());
+      seen = settled;
     });
   }
 

@@ -154,12 +154,12 @@ export class WorkOrderPhotos implements OnInit, OnDestroy {
   private retryTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    // Send the photos as soon as some of the order's own actions have gone.
-    let waitingBefore = 0;
+    // Send waiting photos as soon as the server has answered one of the worker's actions.
+    let seen: number | null = null;
     effect(() => {
-      const waitingNow = this.orderActions().length;
-      if (waitingNow < waitingBefore) void untracked(() => this.sendWaiting());
-      waitingBefore = waitingNow;
+      const settled = this.outbox.workOrdersSettled();
+      if (seen !== null && settled !== seen) void untracked(() => this.sendWaiting());
+      seen = settled;
     });
   }
   /** The connection often returns in steps, so a failed attempt after reconnecting is tried again a few times. */

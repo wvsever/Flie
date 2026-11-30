@@ -83,6 +83,11 @@ export class Outbox {
     this.confirmed.update((confirmed) => confirmed.filter((action) => !done.has(action.id)));
   }
   readonly lastOutcome = signal<SyncOutcome>('idle');
+  /**
+   * Counts work-order actions the server has answered, confirmed or refused. Views that show
+   * work orders reload when it changes; a count cannot be missed the way a passing state can.
+   */
+  readonly workOrdersSettled = signal(0);
 
   async persistent(): Promise<boolean> {
     return (await this.device).persistent;
@@ -169,6 +174,7 @@ export class Outbox {
         await this.api.send('POST', action.path, action.body, { timeoutMs: SEND_TIMEOUT_MS });
         await this.remove(action.id);
         this.confirmed.update((done) => [...done, action]);
+        if (orderId !== null) this.workOrdersSettled.update((count) => count + 1);
         if (outcome === 'idle') outcome = 'synced';
       } catch (error: unknown) {
         if (error instanceof ApiError && error.status === 429) {
@@ -196,6 +202,7 @@ export class Outbox {
           reason: error.reason ?? `http-${String(error.status)}`,
           attempts: action.attempts + 1,
         });
+        if (orderId !== null) this.workOrdersSettled.update((count) => count + 1);
         outcome = 'rejected';
       }
     }
