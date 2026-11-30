@@ -483,7 +483,27 @@ Run 29 at `11fff317951b482bf4a5b988e287649664ed519e` (https://github.com/wvsever
 - **Tests:** an outbox test taps Stop work while the start is being sent; it fails without the fix. Afterwards `npm run check` passed with 450 backend tests, 108 Angular tests, 14 smoke checks, 17 backup rehearsal checks, 10 bootstrap checks and 100 Playwright tests, and a second browser run passed all 100 tests.
 - **Likely link to run 47:** the same stranded tap can leave the shared test worker in the wrong state for the tests after it. That fits run 47's failures too, though it is not proven.
 
-**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
+**Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Offline work-order actions. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting at the edge (local results below). Log redaction review. Backup restore.
+
+**Results: rate limits (REL1), 30 November 2026** — [ADR 0015](adr/0015-rate-limits.md), local only. `npm run check` passed (exit 0) on Linux, Node 22.23.5, with:
+
+- backend: 475 tests in 36 files;
+- frontend: 111 tests in 23 files;
+- workload: 2;
+- smoke checks: 14/14;
+- backup rehearsal: 17/17;
+- bootstrap checks: 10/10;
+- Playwright: 100.
+
+| Check | Actual result |
+|---|---|
+| Limit edge, per member | With the emulated Cloudflare binding and the real limits, one new time event and 119 replays pass. The 121st mutation gets `429`, `Retry-After: 60` and `reason: rate-limited`. `time_events` still holds one row. Reads stay allowed, and another member's change passes. |
+| Limit edge, per client | Invitation previews: 10 pass and the 11th is refused, while a second address passes. Sign-in starts and callbacks are counted separately (30 each). Development sign-in: 300 pass, and the 301st is refused with no cookie and no new session. The body never echoes the address. |
+| Reset after the window | Tested on the in-memory fixed-window limiter with a fake clock: refused 1 ms before the next window and allowed again at it. The emulated binding is not waited out for a minute. |
+| Outage backlog | The 100-worker capacity run uses the real limits, with each phone signing in from its own address. It sends 100 starts and 500 backlog sends, including replays, with 0 refusals in every scenario. Rows read and written are unchanged, because the limiter adds no D1 work. |
+| Phone behaviour | An outbox test answers `429` with `Retry-After: 30`. Both taps stay pending, none is rejected, nothing is sent for 29 s, and both are sent at 30 s. An API test maps a 429 to the localised rate-limit message. |
+| Configuration | A test checks that `wrangler.jsonc` and both environments of the deployment template declare the five bindings with the limits in `RATE_LIMITS`. A missing or failing binding lets requests through and reports the fault. |
+| Not shown | Whether the binding is available on the Workers Free plan, its edge latency, and counting across Cloudflare locations. These need an authorised staging account. |
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
 
