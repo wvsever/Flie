@@ -44,6 +44,10 @@ Each company deploys Flie into its own cloud account. An installation serves exa
 
 Isolation between companies comes from separate deployments, databases and buckets. Inside an installation, authorise every read and write by role, assigned sites and record ownership: a worker reaches their own records, a supervisor their assigned sites and crews. Enforce object authorization before upload/download. D1 does not provide automatic row-level security: test every data path. Use prepared statements, indexed queries and pagination.
 
+## Where code runs
+
+Frontend first ([D-4af09161-0295-485a-bbdc-c8442983d726](docs/decisions-details.md#d-4af09161-0295-485a-bbdc-c8442983d726)). Put new logic in the frontend unless it must run on the server. The server keeps only what a phone cannot be trusted with: sign-in and sessions, authorisation, the rules that keep records valid (one timeline, idempotency, versions, approvals), storage, audit, retention and erasure, scheduled work, and anything that holds a secret such as provider or government credentials. Everything else belongs in the frontend: screens, wording, calculations for display, filtering, sorting, summaries, file formatting, suggestions and warnings. A check the frontend makes for the user's convenience never replaces the server's check. The API returns authorised records and the frontend shapes them, so an endpoint that only reformats or summarises data the caller may already read is not added. Existing server code is not rewritten for this rule; it applies to new work and to code that is changed anyway.
+
 ## API conventions
 `/api/v1` JSON, documented OpenAPI, camelCase, UTC ISO 8601 timestamps plus IANA timezone for display, opaque IDs. Use consistent problem responses, explicit status codes, validation and request IDs. Mutations have idempotency keys scoped to actor and operation; same key with different payload returns conflict. Never trust client-calculated totals or permissions. Optimistic versions detect concurrent edits. Workflows use immutable raw events and auditable corrections.
 

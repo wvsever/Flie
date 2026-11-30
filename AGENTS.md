@@ -13,6 +13,7 @@ Build a genuinely usable, free/open-source workforce management application for 
 - Never claim government registration success unless positively confirmed by the authoritative service. No guessed statutory payloads, no fake attendance, no silent backdating.
 - Never deploy to production, create paid services, access real data, or send real government requests without explicit human authorization. Default to local and mock environments.
 - No continuous employee location tracking; request only proportionate data for a defined purpose.
+- Frontend first. Put new logic in the frontend unless it must run on the server. The server keeps only what a phone cannot be trusted with: sign-in and sessions, authorisation, the rules that keep records valid (one timeline, idempotency, versions, approvals), storage, audit, retention and erasure, scheduled work, and anything that holds a secret such as provider or government credentials. Everything else belongs in the frontend: screens, wording, calculations for display, filtering, sorting, summaries, file formatting, suggestions and warnings. A check the frontend makes for the user's convenience never replaces the server's check.
 
 ## Workflow
 1. Read README, ARCHITECTURE, ROADMAP, SECURITY and relevant docs. Inspect existing files before changing them.

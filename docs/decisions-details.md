@@ -307,3 +307,17 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 **Affected tickets** — REL1 keeps the runbook and the rehearsal and no longer proposes targets.
 
 **Owning detail** — [Backup and restore](deployment.md#backup-and-restore)
+
+## D-4af09161-0295-485a-bbdc-c8442983d726
+
+**Frontend first: the server keeps only what a phone cannot be trusted with**
+
+**Status** — Accepted by the project owner, 30 November 2026
+
+**Decision and reason** — New logic goes in the frontend unless it must run on the server. A smaller server is cheaper to run within a company's own account, has less to secure and upgrade, and keeps the app useful offline. The server keeps sign-in and sessions, authorisation, the rules that keep records valid, storage, audit, retention and erasure, scheduled work and anything that holds a secret. A phone can be altered by its holder, so a check made only in the frontend protects nothing.
+
+**Alternatives considered** — Moving authorisation and record rules to the frontend, which would let a worker change their own hours or read a colleague's records; letting the browser reach the database directly, which D1 does not support safely; rewriting the existing server code, which would discard tested work for no gain to a user.
+
+**Affected tickets** — All new work. The Belgian adapters keep only signing, sending and the receipt on the server. Existing endpoints stay as they are until changed for another reason.
+
+**Owning detail** — [Architecture](../ARCHITECTURE.md#where-code-runs)
