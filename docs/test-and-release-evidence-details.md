@@ -1036,6 +1036,32 @@ Playwright then failed 2 tests, both caused by this change. A supervisor's page 
 
 - **Not shown:** kept evaluations as evidence and their states, deadlines, site regions, project value and chain, evaluation per worker, any validated declaration-of-works rule, and the three obligations against a legal adviser's reading.
 
+**Results: kept compliance evaluations (BC1), 30 November 2026** — [ADR 0025 amendment](adr/0025-compliance-engine.md#amendment-kept-evaluations-30-november-2026), migration `0030`. Local only, synthetic data, nothing sent to any authority.
+
+The first `npm run check` stopped at lint on 3 errors in the new code: a redundant union type and two `expect.any` assertions. After fixing them, `npm run check` passed with exit 0:
+
+- backend: 722 tests in workerd, and 21 on Node.js;
+- Angular: 239 tests;
+- workload: 2;
+- first download: 299.95 kB raw, 80.86 kB with Brotli, 0.05 kB under the 300 kB budget;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 44 tables;
+- bootstrap checks: 10/10;
+- Node host: 15/15;
+- demo browser tests: 8;
+- Playwright: 126.
+
+| Check | Actual result |
+|---|---|
+| Kept from stored facts | A request naming another state and inputs was ignored: the server kept CIAW as required, rule version 1, with the declaration's €750,000 and version. The same request again answered 200 `replayed`; another obligation under the same id was 409 `mutation-reused`. |
+| Never rewritten, marked stale | After the declaration was removed, the kept record still read required and construction, marked stale. With the CIaO start date unset it stayed required and stale. Application test: with a synthetic version 2 from 1 January 2027, 15 January evaluates to version 2 and required. 31 December stays version 1. The record kept under version 1 is unchanged and stale. |
+| Status | Remarks with reference ` R-2026/17 ` was stored trimmed at version 2. The same mutation id replayed, and with another status it was `mutation-reused`. An old version was `stale-version`. Remarks then confirmed was accepted, confirmed then refused was `status-not-allowed`, and `pending` or a two-line reference were 422. An unknown kept evaluation was `not-required`. |
+| Access | Supervisors and workers get 403 on keeping and recording, anonymous callers 401. A supervisor reads only the records of their own site. A future day is 422, an unknown site 404, an unknown obligation or a malformed id 422. |
+| Retention | With a one-year official-registration period, the nightly run deleted a record changed one day before the cutoff, with its audit event, and kept one changed on the cutoff day. |
+| Screen | Angular tests cover: one keep request per required or unknown obligation, none for not applicable; a lost keep sent again with the same ids; a status with its reference; a reference with markup refused before sending; stale and recorded statuses shown; and no form or button for supervisors. In the browser, the administrator kept the yard's result and saw who kept it and that it takes no status. Axe passes on every administrator, supervisor and worker screen in three languages. |
+
+- **Not shown:** deadlines, a person's own export of what they recorded, and evidence per worker.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**
