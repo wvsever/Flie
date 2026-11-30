@@ -88,3 +88,32 @@ export interface SubmissionStore {
   /** Submissions not yet received or rejected, of any day, newest first. */
   listUnsettled(limit: number): Promise<Submission[]>;
 }
+
+/**
+ * What a provider needs to send one registration that Flie keeps out of
+ * `official_submissions`: the worker's national number, the employer's number and the place of
+ * work. It comes from a restricted mapping, read only by an adapter when it sends.
+ */
+export interface OfficialRegistrationContext {
+  /** The worker's social security identification number (11 digits). */
+  readonly nationalNumber: string;
+  readonly employer:
+    | { readonly kind: 'enterprise'; readonly number: string }
+    | { readonly kind: 'foreign-vat'; readonly number: string };
+  /** Configured per site: coordinates or a Belgian address, never the worker's position. */
+  readonly placeOfWork:
+    | { readonly kind: 'coordinates'; readonly latitude: number; readonly longitude: number }
+    | {
+        readonly kind: 'address';
+        readonly postCode: string;
+        readonly municipalityName: string;
+        readonly streetName: string;
+        readonly houseNumber: string | null;
+        readonly boxNumber: string | null;
+      };
+}
+
+/** The restricted mapping an adapter reads; null when it lacks anything a send needs. */
+export interface OfficialContextSource {
+  forSubmission(submission: Submission): Promise<OfficialRegistrationContext | null>;
+}

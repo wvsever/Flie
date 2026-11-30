@@ -159,7 +159,7 @@ Reviewed 29 November 2026. Resolve the applicable regime for the activity, decla
 
 ## Adapter contract
 
-Status, 30 November 2026: the ports, the policy resolver and the submission lifecycle below are implemented with a mock provider only ([ADR 0017](adr/0017-official-attendance-ports.md)). No real adapter exists, no provider is enabled by default, and nothing has been sent to RSZ.
+Status, 30 November 2026: the ports, the policy resolver and the submission lifecycle below are implemented with a mock provider ([ADR 0017](adr/0017-official-attendance-ports.md)). A CIaO adapter is built against the published OpenAPI 1.4.1 and tested only with invented fixtures ([ADR 0018](adr/0018-ciao-adapter.md)); it cannot be enabled until a restricted mapping of national numbers exists. No provider is enabled by default, and nothing has been sent to RSZ.
 
 Domain interface: determine capabilities, register permitted attendance action, look up/reconcile status, correct/cancel only when officially allowed. Use separate adapters for CIAW and CIaO and a mock adapter for development. Do not invent endpoint paths, authentication assertions, certificate schemes or field mappings; generate/validate against official WSDL/OpenAPI and current manuals. Verify worker/site identifiers and required authorisation. Keep regulatory configuration versioned by effective date and jurisdiction.
 

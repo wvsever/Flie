@@ -13,3 +13,9 @@ declare module '*.jsonc?raw' {
   const jsonc: string;
   export default jsonc;
 }
+
+/** Synthetic provider fixtures, read as text and parsed by the test. */
+declare module '*.json?raw' {
+  const content: string;
+  export default content;
+}

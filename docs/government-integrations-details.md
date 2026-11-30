@@ -14,6 +14,8 @@
 
 **Priority P0; existing BE1–BE3.** [Owning technical specification](belgium.md) and [source manifest](belgium-sources.md). No adapters qualified yet. Keep legacy and new regimes separate; use official channels, worker's own action and authority receipt. Verify updated Catena site identifiers with RSZ. No offline CIaO submission.
 
+**Progress** — 30 November 2026: a CIaO adapter is built against the published OpenAPI 1.4.1 and tested only with invented fixtures ([ADR 0018](adr/0018-ciao-adapter.md)); it cannot be enabled until a restricted mapping of national numbers exists, and nothing has been sent to RSZ. No adapter is qualified.
+
 ## INT-c1bd7c53-fea6-46f4-8c5e-9f4d68f4e14a
 
 **BillRetainment**

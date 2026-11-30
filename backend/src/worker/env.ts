@@ -44,6 +44,18 @@ export interface Env {
    */
   readonly CIAO_START_DATE?: string;
   /**
+   * The CIaO adapter (ADR 0018): off unless "enabled", with CIAO_ENVIRONMENT ("simulation" or
+   * "production"), CIAO_CLIENT_ID (the Chaman client id), CIAO_KEY_ALGORITHM ("RS256" or
+   * "ES384") and the secret CIAO_PRIVATE_KEY (PKCS #8 PEM). It also needs a restricted mapping
+   * of national numbers, which Flie does not provide yet, so it cannot be enabled today.
+   */
+  readonly CIAO_ADAPTER?: string;
+  readonly CIAO_ENVIRONMENT?: string;
+  readonly CIAO_CLIENT_ID?: string;
+  readonly CIAO_KEY_ALGORITHM?: string;
+  /** Secret. */
+  readonly CIAO_PRIVATE_KEY?: string;
+  /**
    * "public-demo" only on a demonstration installation with synthetic data (ADR 0016).
    * Ignored while a sign-in provider is configured.
    */
