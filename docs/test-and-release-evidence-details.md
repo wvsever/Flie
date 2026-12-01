@@ -1062,6 +1062,16 @@ The first `npm run check` stopped at lint on 3 errors in the new code: a redunda
 
 - **Not shown:** deadlines, a person's own export of what they recorded, and evidence per worker.
 
+**Results: kept evidence in the demo and earlier days on the obligations card (BC1), 1 December 2026** — Local only, synthetic data.
+
+- **Card:** the obligations card moves to earlier days and back, never past today. An Angular test asks for `?date=2026-11-30`, shows it, and asks for today again without a day.
+- **Demo data:** the demo generator keeps yesterday's results. The school's CIaO result is recorded as confirmed with `SYNTH-0001`. Gent's CIAW result was kept before its declared amount was corrected, so it shows as stale. The generator checks both, and `npm run demo:snapshot` wrote 3,472 rows in 38 tables. The demo guide browser test goes back one day and checks both records.
+- **Bug found by the demo:** an uncommitted edit had removed the day from the wrong insert. The generator's keep answered 500 until both bindings were put right, and the API tests then passed again. The broken version never reached a commit.
+- **Snapshot test:** it assumed the snapshot was made on a Monday. Made on a Tuesday, it asked for a Tuesday as last week and got 422. It now takes the Monday of the previous week.
+- **Full check:** `npm run check` stopped once at lint, on a missing return type in the generator.
+  - After the fix, every stage passed: backend 722 tests in workerd and 21 on Node.js; Angular 240; first download 299.95 kB (80.88 kB with Brotli); smoke 14/14; backup 18/18 over 44 tables; bootstrap 10/10; Node host 15/15; demo browser tests 8.
+  - Playwright then had 1 failure out of 126: the desktop vehicles test saw a 409. It passed alone on both projects, and a second `npm run e2e` passed 126 of 126. It looks like a clash between the mobile and desktop runs in the shared test database, not related to this change.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**
