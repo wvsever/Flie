@@ -122,7 +122,7 @@ export class D1EvidenceStore implements EvidenceStore {
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            VALUES (?, ?, 'compliance-evidence.kept', 'compliance-evidence', ?, ?,
-             json_object('worksiteId', ?, 'date', ?, 'obligation', ?, 'state', ?))`,
+             json_object('worksiteId', ?, 'obligation', ?, 'state', ?))`,
         )
         .bind(
           this.newId(),
@@ -130,7 +130,6 @@ export class D1EvidenceStore implements EvidenceStore {
           kept.id,
           kept.recordedAt,
           kept.worksiteId,
-          kept.date,
           e.obligation,
           e.state,
         ),

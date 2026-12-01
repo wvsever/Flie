@@ -405,6 +405,10 @@ export const pagesEn = {
   'compliance.intro':
     'What the recorded rules say for each site today. Unknown means Flie cannot tell from what is recorded; it is never treated as not required.',
   'compliance.date': 'For {date}, for the company.',
+  'compliance.dayNav': 'Day shown',
+  'compliance.previousDay': 'Previous day',
+  'compliance.nextDay': 'Next day',
+  'compliance.today': 'Today',
   'compliance.noProject': 'Sites without a project',
   'compliance.counts': '{required} required, {unknown} unknown',
   'compliance.noSites': 'No active sites to check.',

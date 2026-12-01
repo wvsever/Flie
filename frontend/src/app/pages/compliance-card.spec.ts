@@ -118,7 +118,7 @@ describe('ComplianceCard', () => {
     await settle(fixture);
     http.expectOne('/api/v1/compliance').flush(OVERVIEW);
     await settle(fixture);
-    return { http, root: fixture.nativeElement as HTMLElement };
+    return { http, fixture, root: fixture.nativeElement as HTMLElement };
   }
 
   it('lists obligations per project and site with the reason and the next action', async () => {
@@ -164,5 +164,23 @@ describe('ComplianceCard', () => {
     ({ root } = await render('admin', 'fr'));
     expect(root.textContent).toContain('Déclaration de travaux');
     expect(root.textContent).toContain('1 obligatoires, 2 inconnues');
+  });
+
+  it('moves to an earlier day and back, never past today', async () => {
+    const { http, fixture, root } = await render('admin');
+    const button = (name: string) =>
+      [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === name);
+    expect(button('Next day')?.disabled).toBe(true);
+    expect(button('Today')).toBeUndefined();
+    button('Previous day')?.click();
+    await settle(fixture);
+    http.expectOne('/api/v1/compliance?date=2026-11-30').flush({ ...OVERVIEW, date: '2026-11-30' });
+    await settle(fixture);
+    expect(root.textContent).toContain('For 30 Nov 2026');
+    expect(button('Next day')?.disabled).toBe(false);
+    button('Next day')?.click();
+    await settle(fixture);
+    // Today again: asked for without a day.
+    http.expectOne('/api/v1/compliance').flush(OVERVIEW);
   });
 });

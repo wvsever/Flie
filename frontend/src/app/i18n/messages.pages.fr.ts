@@ -415,6 +415,10 @@ export const pagesFr: PageMessages = {
   'compliance.intro':
     'Ce que les règles enregistrées disent aujourd’hui pour chaque chantier. Inconnu signifie que Flie ne peut pas le déduire de ce qui est enregistré ; ce n’est jamais traité comme non obligatoire.',
   'compliance.date': 'Pour le {date}, pour l’entreprise.',
+  'compliance.dayNav': 'Jour affiché',
+  'compliance.previousDay': 'Jour précédent',
+  'compliance.nextDay': 'Jour suivant',
+  'compliance.today': 'Aujourd’hui',
   'compliance.noProject': 'Chantiers sans projet',
   'compliance.counts': '{required} obligatoires, {unknown} inconnues',
   'compliance.noSites': 'Aucun chantier actif à vérifier.',

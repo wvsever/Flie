@@ -408,6 +408,10 @@ export const pagesNl: PageMessages = {
   'compliance.intro':
     'Wat de vastgelegde regels vandaag per werf zeggen. Onbekend betekent dat Flie het niet kan afleiden uit wat is vastgelegd; het wordt nooit als niet verplicht behandeld.',
   'compliance.date': 'Voor {date}, voor het bedrijf.',
+  'compliance.dayNav': 'Getoonde dag',
+  'compliance.previousDay': 'Vorige dag',
+  'compliance.nextDay': 'Volgende dag',
+  'compliance.today': 'Vandaag',
   'compliance.noProject': 'Werven zonder project',
   'compliance.counts': '{required} verplicht, {unknown} onbekend',
   'compliance.noSites': 'Geen actieve werven om na te kijken.',

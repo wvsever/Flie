@@ -74,6 +74,9 @@ const REASONS: readonly string[] = [
     .sources li {
       margin-bottom: 0.375rem;
     }
+    .day-nav {
+      margin-bottom: 0.5rem;
+    }
     .instruments {
       list-style: none;
       padding-left: 0;
@@ -95,6 +98,28 @@ const REASONS: readonly string[] = [
         <p class="muted small">
           {{ i18n.t('compliance.date', { date: i18n.formatLocalDate(o.date) }) }}
         </p>
+        <div
+          class="row-actions day-nav"
+          role="group"
+          [attr.aria-label]="i18n.t('compliance.dayNav')"
+        >
+          <button type="button" class="btn btn-secondary" (click)="move(-1)">
+            {{ i18n.t('compliance.previousDay') }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            [disabled]="!beforeToday(o.date)"
+            (click)="move(1)"
+          >
+            {{ i18n.t('compliance.nextDay') }}
+          </button>
+          @if (today() !== null && o.date !== today()) {
+            <button type="button" class="btn btn-secondary" (click)="showToday()">
+              {{ i18n.t('compliance.today') }}
+            </button>
+          }
+        </div>
         @for (project of projects(); track project.projectId) {
           <div class="project">
             <h4>
@@ -193,6 +218,9 @@ export class ComplianceCard implements OnInit {
   private readonly session = inject(Session);
   protected readonly overview = signal<ComplianceOverview | null>(null);
   protected readonly error = signal<string | null>(null);
+  /** The day shown; null is today. Earlier days show what was evaluated and kept then. */
+  private readonly day = signal<string | null>(null);
+  protected readonly today = signal<string | null>(null);
   protected readonly projects = computed(() => {
     const overview = this.overview();
     return overview === null
@@ -205,12 +233,41 @@ export class ComplianceCard implements OnInit {
   }
 
   async load(): Promise<void> {
+    const day = this.day();
     try {
-      this.overview.set(await this.api.get<ComplianceOverview>('/compliance'));
+      const overview = await this.api.get<ComplianceOverview>(
+        day === null ? '/compliance' : `/compliance?date=${day}`,
+      );
+      // The first answer, without a day, gives the company's today.
+      if (day === null) this.today.set(overview.date);
+      this.overview.set(overview);
       this.error.set(null);
     } catch (error: unknown) {
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
     }
+  }
+
+  /** Moves the shown day by whole days; never past today, where nothing can be kept yet. */
+  protected move(days: number): void {
+    const from = this.overview()?.date;
+    if (from === undefined) return;
+    const [year, month, date] = from.split('-').map(Number);
+    const next = new Date(Date.UTC(year ?? 1970, (month ?? 1) - 1, (date ?? 1) + days))
+      .toISOString()
+      .slice(0, 10);
+    const today = this.today();
+    this.day.set(today !== null && next >= today ? null : next);
+    void this.load();
+  }
+
+  protected beforeToday(date: string): boolean {
+    const today = this.today();
+    return today !== null && date < today;
+  }
+
+  protected showToday(): void {
+    this.day.set(null);
+    void this.load();
   }
 
   /** What needs a person: unknown first, then required, one line per shared reason. */

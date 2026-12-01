@@ -137,6 +137,18 @@ test('Kevin Vermeulen sees the obligations per site on Today', async ({ page }) 
     school.getByRole('listitem').filter({ hasText: 'schoonmaak' }).filter({ hasText: 'Verplicht' }),
   ).toBeVisible();
   await expect(school.getByRole('button', { name: 'Bewaren als bewijs' })).toBeVisible();
+  // Yesterday's evidence: confirmed at the school, stale at Gent after a corrected amount.
+  await obligations.getByRole('button', { name: 'Vorige dag' }).click();
+  const keptSchool = obligations.locator('.site').filter({ hasText: 'Basisschool Leuven' });
+  await expect(keptSchool).toContainText('Bevestigd, vastgelegd');
+  await expect(keptSchool).toContainText('(SYNTH-0001)');
+  await expect(
+    obligations
+      .locator('.site')
+      .filter({ hasText: 'Appartementen Gent' })
+      .getByText('Verouderd', { exact: true }),
+  ).toBeVisible();
+  await obligations.getByRole('button', { name: 'Vandaag' }).click();
   // Gent waits for the installation's CIaO start date; Mechelen has no declaration.
   await expect(
     obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }),

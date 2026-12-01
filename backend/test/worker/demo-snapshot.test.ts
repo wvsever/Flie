@@ -9,6 +9,7 @@ import {
   shiftDays,
   snapshotStatements,
 } from '../../src/worker/demo-snapshot';
+import { weekStart } from '../../src/domain/timesheets';
 import { call, json, workerEnv } from '../support/api';
 
 const { header } = parseSnapshot(snapshotSql);
@@ -104,7 +105,8 @@ describe('the public demo snapshot', () => {
     expect(dashboard.awaitingApproval.length).toBeGreaterThan(0);
     expect(dashboard.awaitingAcceptance.length).toBeGreaterThanOrEqual(2);
 
-    const lastWeek = addDays(header.reference, -7);
+    // The Monday of the week before the snapshot's reference day, whatever weekday that is.
+    const lastWeek = weekStart(addDays(header.reference, -7));
     const { timesheets } = await json<{
       timesheets: { workerId: string; state: string; revision: string }[];
     }>(await call(`/api/v1/timesheets?week=${lastWeek}`, { cookie: admin }));
