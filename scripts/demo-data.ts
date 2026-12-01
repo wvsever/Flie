@@ -1361,7 +1361,10 @@ async function keptEvidence(
   declared: ReadonlyMap<SiteKey, { id: string; version: number }>,
 ): Promise<number> {
   const yesterday = addDays(today, -1);
-  const keep = (site: SiteKey, obligation: string) =>
+  const keep = (
+    site: SiteKey,
+    obligation: string,
+  ): Promise<{ kept: { id: string; version: number } }> =>
     api<{ kept: { id: string; version: number } }>('admin', 'POST', '/compliance/evidence', {
       id: randomUUID(),
       worksiteId: siteIds[site],
