@@ -32,6 +32,20 @@ test('a reviewer chooses, switches and signs out; a stale tab catches up', async
   await expect(page).toHaveURL(/\/persona$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose who to be');
   await expectNoAxeViolations(page);
+
+  // On a laptop, switching role tabs changes how many people show; the tabs must stay put.
+  // The small seed has one person per role, so grow the list as a longer role would.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const tabs = page.locator('.persona-tabs');
+  const before = await tabs.boundingBox();
+  await page.locator('flie-persona-list').evaluate((list) => {
+    (list as HTMLElement).style.minHeight = '420px';
+  });
+  expect((await tabs.boundingBox())?.y).toBe(before?.y);
+  await page.locator('flie-persona-list').evaluate((list) => {
+    (list as HTMLElement).style.minHeight = '';
+  });
+  await page.setViewportSize(viewport);
   await choose(page, 'Worker', /Continue as Robin/);
   const banner = page.getByRole('complementary', { name: 'Public demo' });
   await expect(banner).toContainText('Acting as Robin');
