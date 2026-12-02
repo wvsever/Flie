@@ -9,6 +9,7 @@
  * disagree. Pure functions, no I/O.
  */
 import type { LocalDate } from './dates';
+import type { ContractRole } from './sites';
 import {
   resolveProvider,
   type OfficialActivity,
@@ -70,7 +71,7 @@ export interface LegalSource {
 /** The facts a rule reads for one site and day. Every one of them may be missing. */
 export interface SiteFacts {
   readonly date: LocalDate;
-  /** The site's region; sites do not record one yet, so it is null in this slice. */
+  /** The site's region; null until an administrator records it (ADR 0025, second amendment). */
   readonly region: Region | null;
   readonly activity: OfficialActivity | null;
   readonly declarationReference: string | null;
@@ -79,6 +80,14 @@ export interface SiteFacts {
   readonly subcontractingLevels: number | null;
   /** The configured CIaO start for construction (ADR 0017); null when not configured. */
   readonly ciaoStartDate: LocalDate | null;
+  /**
+   * The site's project scope (BC2's inputs, ADR 0025 second amendment): its contract value
+   * excluding VAT, the company's place in the chain and the levels below it. No rule reads
+   * them yet; each is null when the site has no project or the project does not record it.
+   */
+  readonly contractValueExclVatEur: number | null;
+  readonly contractRole: ContractRole | null;
+  readonly projectSubcontractingLevels: number | null;
 }
 
 export type Decision =
@@ -351,7 +360,12 @@ export function readReference(
   return REFERENCE.test(trimmed) ? { valid: true, reference: trimmed } : { valid: false };
 }
 
-/** The facts a kept evaluation read; compared with today's to tell whether it is stale. */
+/**
+ * The facts a kept evaluation read; compared with today's to tell whether it is stale. The
+ * site and project facts of the second amendment are absent from a record kept before they
+ * were read (migration 0031); an absent fact was not part of that evaluation and is not
+ * compared, so such a record goes stale only when its own facts or result change.
+ */
 export interface EvaluationInputs {
   readonly declarationId: string | null;
   readonly declarationVersion: number | null;
@@ -359,6 +373,34 @@ export interface EvaluationInputs {
   readonly amountExclVatCents: number | null;
   readonly subcontractingLevels: number | null;
   readonly ciaoStartDate: LocalDate | null;
+  readonly region?: Region | null;
+  readonly projectId?: string | null;
+  readonly contractValueExclVatCents?: number | null;
+  readonly contractRole?: ContractRole | null;
+  readonly projectSubcontractingLevels?: number | null;
+}
+
+/** The facts compared for staleness, in the order a person would read them. */
+const COMPARED: readonly (keyof EvaluationInputs)[] = [
+  'declarationId',
+  'declarationVersion',
+  'activity',
+  'amountExclVatCents',
+  'subcontractingLevels',
+  'ciaoStartDate',
+  'region',
+  'projectId',
+  'contractValueExclVatCents',
+  'contractRole',
+  'projectSubcontractingLevels',
+];
+
+/** The facts that differ between a kept evaluation and today's; absent kept facts are skipped. */
+export function changedFacts(
+  kept: EvaluationInputs,
+  current: EvaluationInputs,
+): (keyof EvaluationInputs)[] {
+  return COMPARED.filter((key) => kept[key] !== undefined && kept[key] !== current[key]);
 }
 
 /**
@@ -370,19 +412,10 @@ export function isStale(
   kept: { readonly inputs: EvaluationInputs; readonly evaluation: Evaluation },
   current: { readonly inputs: EvaluationInputs; readonly evaluation: Evaluation },
 ): boolean {
-  const a = kept.inputs;
-  const b = current.inputs;
-  const factsChanged =
-    a.declarationId !== b.declarationId ||
-    a.declarationVersion !== b.declarationVersion ||
-    a.activity !== b.activity ||
-    a.amountExclVatCents !== b.amountExclVatCents ||
-    a.subcontractingLevels !== b.subcontractingLevels ||
-    a.ciaoStartDate !== b.ciaoStartDate;
   const e = kept.evaluation;
   const f = current.evaluation;
   return (
-    factsChanged ||
+    changedFacts(kept.inputs, current.inputs).length > 0 ||
     e.ruleVersion !== f.ruleVersion ||
     e.state !== f.state ||
     e.reason !== f.reason ||

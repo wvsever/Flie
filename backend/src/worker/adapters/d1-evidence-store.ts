@@ -48,6 +48,7 @@ const toKept = (r: Row): KeptEvaluation => ({
     reason: r.reason,
     nextAction: r.next_action,
   },
+  // A record kept before migration 0031 lacks the site and project facts; they stay absent.
   inputs: JSON.parse(r.inputs) as EvaluationInputs,
   status: r.status,
   statusReference: r.status_reference,

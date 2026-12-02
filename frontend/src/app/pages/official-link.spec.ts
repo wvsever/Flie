@@ -14,6 +14,7 @@ const SITE: Worksite = {
   latitude: null,
   longitude: null,
   officialAttendanceUrl: null,
+  region: null,
   state: 'active',
   version: 4,
 };

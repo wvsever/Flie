@@ -48,7 +48,16 @@ const OVERVIEW: ComplianceOverview = {
       worksiteLabel: 'Harbour Lane 12',
       projectId: 'p1',
       projectLabel: 'Harbour Lane renovation',
-      inputs: { ...inputs, activity: 'construction', amountExclVatCents: 75_000_000 },
+      inputs: {
+        ...inputs,
+        activity: 'construction',
+        amountExclVatCents: 75_000_000,
+        region: 'flanders',
+        projectId: 'p1',
+        contractValueExclVatCents: 90_000_000,
+        contractRole: 'main-contractor',
+        projectSubcontractingLevels: 1,
+      },
       kept: [],
       evaluations: [
         {
@@ -92,6 +101,31 @@ const OVERVIEW: ComplianceOverview = {
           state: 'unknown',
           reason: 'some-future-reason',
           nextAction: 'ask-adviser',
+        },
+      ],
+    },
+  ],
+};
+
+/** A site whose only gap is its region, as a regional rule would report it. */
+const REGIONAL: ComplianceOverview = {
+  ...OVERVIEW,
+  sites: [
+    {
+      worksiteId: 's3',
+      worksiteLabel: 'Canal depot',
+      projectId: 'p2',
+      projectLabel: 'Canal works',
+      inputs: { ...inputs, region: null, projectId: 'p2' },
+      kept: [],
+      evaluations: [
+        {
+          obligation: 'declaration-of-works',
+          ruleVersion: 1,
+          party: 'company',
+          state: 'unknown',
+          reason: 'region-unknown',
+          nextAction: 'record-region',
         },
       ],
     },
@@ -182,5 +216,32 @@ describe('ComplianceCard', () => {
     await settle(fixture);
     // Today again: asked for without a day.
     http.expectOne('/api/v1/compliance').flush(OVERVIEW);
+  });
+
+  it('names the region and project scope each site was evaluated with', async () => {
+    const { root } = await render('admin');
+    const [harbour, yard] = [...root.querySelectorAll('.site .facts')].map((p) =>
+      p.textContent.trim(),
+    );
+    expect(harbour).toBe(
+      'Region: Flanders · Project: contract value €900,000.00 excluding VAT, main contractor, one level of subcontractors',
+    );
+    // The fixture without the second amendment's facts says nothing is recorded.
+    expect(yard).toBe('No region recorded');
+  });
+
+  it('links to the site to record a missing region, and says what is not recorded', async () => {
+    const { http, fixture, root } = await render('admin');
+    // Reload with the regional fixture through the day navigation's today request.
+    fixture.componentInstance['overview'].set(REGIONAL);
+    await settle(fixture);
+    http.verify();
+    expect([...root.querySelectorAll('.site a')].map((a) => a.getAttribute('href'))).toEqual([
+      '/sites/s3',
+    ]);
+    expect(root.textContent).toContain('record the region of this site');
+    expect(root.querySelector('.facts')?.textContent.trim()).toBe(
+      'No region recorded · Project: no contract value recorded, place in the chain not recorded, subcontracting not recorded',
+    );
   });
 });

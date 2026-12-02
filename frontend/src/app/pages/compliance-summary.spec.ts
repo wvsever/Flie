@@ -1,5 +1,12 @@
 import type { ComplianceEvaluation, SiteCompliance } from '../api/models';
-import { byAttention, countStates, groupByProject, lines } from './compliance-summary';
+import {
+  byAttention,
+  changedFactKeys,
+  countStates,
+  groupByProject,
+  lines,
+  scopeFacts,
+} from './compliance-summary';
 
 const evaluation = (
   obligation: ComplianceEvaluation['obligation'],
@@ -91,5 +98,71 @@ describe('compliance summary', () => {
       new Intl.Collator('en'),
     );
     expect(groups.map((group) => group.projectId)).toEqual(['b', 'z', null]);
+  });
+
+  const base: SiteCompliance['inputs'] = {
+    declarationId: 'd1',
+    declarationVersion: 1,
+    activity: 'construction',
+    amountExclVatCents: 75_000_000,
+    subcontractingLevels: null,
+    ciaoStartDate: null,
+    region: null,
+    projectId: 'p1',
+    contractValueExclVatCents: null,
+    contractRole: null,
+    projectSubcontractingLevels: null,
+  };
+  // Echoes the key and its parameters, so the test reads which words were chosen.
+  const t = (key: string, params: Readonly<Record<string, string | number>> = {}): string =>
+    Object.keys(params).length === 0 ? key : `${key}(${Object.values(params).join(',')})`;
+  const money = (cents: number): string => `€${cents / 100}`;
+
+  it('says which site and project facts are not recorded', () => {
+    expect(scopeFacts(base, t, money)).toEqual({
+      region: 'scope.noRegion',
+      project: ['scope.noValue', 'scope.noRole', 'scope.noLevels'],
+    });
+    // A site without a project says nothing about a project's scope.
+    expect(scopeFacts({ ...base, projectId: null }, t, money).project).toEqual([]);
+    // A record kept before these facts were read has none of them.
+    const { region, projectId, ...older } = base;
+    expect([region, projectId]).toEqual([null, 'p1']);
+    expect(scopeFacts(older, t, money)).toEqual({ region: 'scope.noRegion', project: [] });
+  });
+
+  it('names the recorded facts', () => {
+    const facts = scopeFacts(
+      {
+        ...base,
+        region: 'brussels',
+        contractValueExclVatCents: 90_000_050,
+        contractRole: 'subcontractor',
+        projectSubcontractingLevels: 2,
+      },
+      t,
+      money,
+    );
+    expect(facts).toEqual({
+      region: 'scope.region(scope.region.brussels)',
+      project: ['scope.value(€900000.5)', 'scope.role.subcontractor', 'scope.levels2'],
+    });
+  });
+
+  it('lists what changed since a record was kept, skipping facts it never read', () => {
+    expect(changedFactKeys(base, base)).toEqual([]);
+    expect(
+      changedFactKeys(base, {
+        ...base,
+        region: 'flanders',
+        declarationVersion: 2,
+        amountExclVatCents: 1,
+        projectSubcontractingLevels: 1,
+        contractRole: 'main-contractor',
+      }),
+    ).toEqual(['scope.changed.declaration', 'scope.changed.region', 'scope.changed.chain']);
+    const { region, ...older } = base;
+    expect(region).toBeNull();
+    expect(changedFactKeys(older, { ...base, region: 'wallonia' })).toEqual([]);
   });
 });

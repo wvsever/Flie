@@ -23,12 +23,21 @@ import { EndDate } from '../shared/end-date';
 import { SiteQr } from '../shared/site-qr';
 import { OfficialLink } from './official-link';
 import { SiteDeclarations } from './site-declarations';
+import { SiteRegionCard } from './site-region';
 import { SiteWorkOrders } from './work-orders';
 import { localToday } from '../shared/today';
 
 @Component({
   selector: 'flie-site-detail',
-  imports: [RouterLink, EndDate, OfficialLink, SiteDeclarations, SiteQr, SiteWorkOrders],
+  imports: [
+    RouterLink,
+    EndDate,
+    OfficialLink,
+    SiteDeclarations,
+    SiteQr,
+    SiteRegionCard,
+    SiteWorkOrders,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -143,6 +152,7 @@ import { localToday } from '../shared/today';
         }
 
         @if (admin() && site.state === 'active') {
+          <flie-site-region [site]="site" (saved)="replaceSite($event)" />
           <flie-site-declarations [siteId]="site.id" />
           <flie-official-link [site]="site" (saved)="replaceSite($event)" />
           <flie-site-qr [siteId]="site.id" [siteLabel]="site.label" />

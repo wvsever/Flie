@@ -1354,6 +1354,65 @@ async function declarations(): Promise<Map<SiteKey, { id: string; version: numbe
   return ids;
 }
 
+/** The region of each site, all but the yard, which has no project (ADR 0025 second amendment). */
+const SITE_REGION: Partial<Record<SiteKey, 'flanders' | 'brussels' | 'wallonia'>> = {
+  bruges: 'flanders',
+  mechelen: 'flanders',
+  ghent: 'flanders',
+  leuven: 'flanders',
+  namur: 'wallonia',
+};
+
+/**
+ * Project scope for BC2's coming rules: the house and the flats as main contractor, the school's
+ * cleaning as a subcontractor. The offices keep theirs unrecorded, so the card says what is
+ * missing. Recorded before evidence is kept, so the kept records name them.
+ */
+const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
+  house: {
+    contractValueExclVatEur: 180_000,
+    contractRole: 'main-contractor',
+    subcontractingLevels: 0,
+  },
+  flats: {
+    contractValueExclVatEur: 1_650_000,
+    contractRole: 'main-contractor',
+    subcontractingLevels: 1,
+  },
+  school: {
+    contractValueExclVatEur: 42_000,
+    contractRole: 'subcontractor',
+    subcontractingLevels: 0,
+  },
+};
+
+async function regionsAndScope(): Promise<number> {
+  let recorded = 0;
+  for (const [site, region] of Object.entries(SITE_REGION) as [SiteKey, string][]) {
+    const current = await api<{ version: number }>('admin', 'GET', `/worksites/${siteIds[site]}`);
+    await api('admin', 'PATCH', `/worksites/${siteIds[site]}`, {
+      region,
+      version: current.version,
+    });
+    recorded++;
+  }
+  const { projects } = await api<{ projects: { id: string; version: number }[] }>(
+    'admin',
+    'GET',
+    '/projects',
+  );
+  for (const [key, scope] of Object.entries(PROJECT_SCOPE) as [
+    ProjectKey,
+    Record<string, unknown>,
+  ][]) {
+    const current = projects.find((project) => project.id === projectIds[key]);
+    if (current === undefined) throw new Error(`Project ${key} is missing.`);
+    await api('admin', 'PATCH', `/projects/${current.id}`, { ...scope, version: current.version });
+    recorded++;
+  }
+  return recorded;
+}
+
 /**
  * Yesterday's obligations kept as evidence (BC1, ADR 0025 amendment). At the school, CIaO for
  * cleaning was required; the administrator kept it and recorded it as confirmed with a
@@ -1635,15 +1694,20 @@ async function main(): Promise<void> {
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
     const declared = await declarations();
+    const scoped = await regionsAndScope();
     const kept = await keptEvidence(declared);
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
     const dashboard = await api<Dashboard>('admin', 'GET', '/dashboard');
     const obligations = await api<{
-      sites: { evaluations: { state: string }[] }[];
+      sites: {
+        evaluations: { state: string }[];
+        inputs: { region?: string | null; contractValueExclVatCents?: number | null };
+      }[];
     }>('admin', 'GET', '/compliance');
     const states = obligations.sites.flatMap((site) => site.evaluations.map((e) => e.state));
+    const inputs = obligations.sites.map((site) => site.inputs);
     const yesterdays = await api<{
       sites: { kept: { status: string; stale: boolean }[] }[];
     }>('admin', 'GET', `/compliance?date=${addDays(today, -1)}`);
@@ -1662,6 +1726,13 @@ async function main(): Promise<void> {
         ['required', 'not-applicable', 'unknown'].every((state) => states.includes(state)),
       ],
       [
+        'regions and project scope, recorded and not recorded',
+        inputs.some((i) => i.region === 'flanders') &&
+          inputs.some((i) => i.region === null) &&
+          inputs.some((i) => typeof i.contractValueExclVatCents === 'number') &&
+          inputs.some((i) => i.contractValueExclVatCents === null),
+      ],
+      [
         "yesterday's evidence: one confirmed, one stale",
         keptRows.some((row) => row.status === 'confirmed' && !row.stale) &&
           keptRows.some((row) => row.stale),
@@ -1675,7 +1746,7 @@ async function main(): Promise<void> {
       `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     console.log(
-      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(kept)} kept evaluations.`,
+      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;

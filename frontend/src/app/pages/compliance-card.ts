@@ -18,7 +18,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { ComplianceEvidence } from './compliance-evidence';
-import { groupByProject, lines, type ComplianceLine } from './compliance-summary';
+import { groupByProject, lines, scopeFacts, type ComplianceLine } from './compliance-summary';
 
 /** Reasons the server gives that this page has words for (domain/compliance.ts). */
 const REASONS: readonly string[] = [
@@ -63,6 +63,9 @@ const REASONS: readonly string[] = [
     }
     .site h5 {
       font-size: 0.9375rem;
+    }
+    .facts {
+      margin: 0.125rem 0 0;
     }
     .site ul {
       margin: 0.25rem 0 0;
@@ -136,6 +139,7 @@ const REASONS: readonly string[] = [
             @for (site of project.sites; track site.worksiteId) {
               <div class="site">
                 <h5>{{ site.worksiteLabel }}</h5>
+                <p class="small muted facts">{{ facts(site) }}</p>
                 <ul>
                   @for (
                     line of attention(site);
@@ -270,6 +274,19 @@ export class ComplianceCard implements OnInit {
     void this.load();
   }
 
+  /** The site's region and its project's scope as the evaluation read them, or not recorded. */
+  protected facts(site: SiteCompliance): string {
+    const money = new Intl.NumberFormat(this.i18n.locale(), { style: 'currency', currency: 'EUR' });
+    const read = scopeFacts(
+      site.inputs,
+      (key, params) => this.i18n.t(key, params),
+      (cents) => money.format(cents / 100),
+    );
+    return read.project.length === 0
+      ? read.region
+      : `${read.region} · ${this.i18n.t('scope.project', { facts: read.project.join(', ') })}`;
+  }
+
   /** What needs a person: unknown first, then required, one line per shared reason. */
   protected attention(site: SiteCompliance): ComplianceLine[] {
     return lines(site.evaluations).filter((line) => line.state !== 'not-applicable');
@@ -312,7 +329,8 @@ export class ComplianceCard implements OnInit {
   /** Administrators get a link to where the gap is closed; supervisors only the words. */
   protected linkFor(action: ComplianceNextAction, site: SiteCompliance): string[] | null {
     if (!this.session.isAdmin()) return null;
-    if (action === 'record-declaration') return ['/sites', site.worksiteId];
+    if (action === 'record-declaration' || action === 'record-region')
+      return ['/sites', site.worksiteId];
     if (action === 'register-ciaw-before-work') return ['/official-attendance'];
     return null;
   }

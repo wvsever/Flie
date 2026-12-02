@@ -1,0 +1,157 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import type { Project } from '../api/models';
+import { settle } from '../testing/settle';
+import { ProjectScope, readEuro } from './project-scope';
+
+const PROJECT: Project = {
+  id: 'p1',
+  label: 'Riverside housing',
+  contractValueExclVatCents: null,
+  contractRole: null,
+  subcontractingLevels: null,
+  state: 'active',
+  version: 2,
+};
+
+describe('readEuro', () => {
+  it('reads euro with a decimal point or comma into cents, and refuses the rest', () => {
+    expect(readEuro('')).toBeNull();
+    expect(readEuro('  ')).toBeNull();
+    expect(readEuro('900000')).toBe(90_000_000);
+    expect(readEuro('1250000,5')).toBe(125_000_050);
+    expect(readEuro('0.07')).toBe(7);
+    expect(readEuro('10000000000')).toBe(1_000_000_000_000);
+    expect(readEuro('10000000000.01')).toBe('invalid');
+    expect(readEuro('10.005')).toBe('invalid');
+    expect(readEuro('-5')).toBe('invalid');
+    expect(readEuro('1 000')).toBe('invalid');
+    expect(readEuro('€5')).toBe('invalid');
+  });
+});
+
+describe('ProjectScope', () => {
+  let fixture: ComponentFixture<ProjectScope>;
+  let http: HttpTestingController;
+  let root: HTMLElement;
+  let saved: Project[];
+
+  async function render(project: Project): Promise<void> {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(ProjectScope);
+    fixture.componentRef.setInput('project', project);
+    saved = [];
+    fixture.componentInstance.saved.subscribe((value) => saved.push(value));
+    fixture.detectChanges();
+    await settle(fixture);
+    root = fixture.nativeElement as HTMLElement;
+  }
+
+  const field = (name: string): HTMLInputElement | HTMLSelectElement => {
+    const element = root.querySelector<HTMLInputElement | HTMLSelectElement>(
+      `[data-scope="${name}"]`,
+    );
+    if (element === null) throw new Error(`no ${name}`);
+    return element;
+  };
+
+  function set(name: string, value: string): void {
+    const element = field(name);
+    element.value = value;
+    element.dispatchEvent(new Event(element instanceof HTMLSelectElement ? 'change' : 'input'));
+  }
+
+  async function save(): Promise<void> {
+    await settle(fixture);
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+  }
+
+  afterEach(() => {
+    fixture.destroy();
+  });
+
+  it('labels each field and shows every fact as not recorded', async () => {
+    await render(PROJECT);
+    expect(root.querySelector('summary')?.textContent).toContain('Contract and chain');
+    const value = field('value');
+    expect(value.value).toBe('');
+    expect(root.querySelector(`label[for="${value.id}"]`)?.textContent).toContain(
+      'Contract value excluding VAT',
+    );
+    expect(field('role').value).toBe('');
+    expect(field('levels').value).toBe('');
+  });
+
+  it('saves the facts with the version read and hands back the project', async () => {
+    await render(PROJECT);
+    set('value', '900000,50');
+    set('role', 'subcontractor');
+    set('levels', '1');
+    await save();
+    const request = http.expectOne({ method: 'PATCH', url: '/api/v1/projects/p1' });
+    expect(request.request.body).toEqual({
+      contractValueExclVatEur: 900_000.5,
+      contractRole: 'subcontractor',
+      subcontractingLevels: 1,
+      version: 2,
+    });
+    request.flush({
+      ...PROJECT,
+      contractValueExclVatCents: 90_000_050,
+      contractRole: 'subcontractor',
+      subcontractingLevels: 1,
+      version: 3,
+    });
+    await settle(fixture);
+    expect(saved.map((project) => project.version)).toEqual([3]);
+    expect(root.querySelector('[role="status"]')?.textContent).toContain('Saved.');
+  });
+
+  it('clears facts back to not recorded', async () => {
+    await render({
+      ...PROJECT,
+      contractValueExclVatCents: 50_000_000,
+      contractRole: 'main-contractor',
+      subcontractingLevels: 0,
+    });
+    expect(field('value').value).toBe('500000.00');
+    set('value', '');
+    set('role', '');
+    set('levels', '');
+    await save();
+    expect(http.expectOne('/api/v1/projects/p1').request.body).toEqual({
+      contractValueExclVatEur: null,
+      contractRole: null,
+      subcontractingLevels: null,
+      version: 2,
+    });
+  });
+
+  it('refuses an amount it cannot read without sending it, and names the field', async () => {
+    await render(PROJECT);
+    set('value', '12.345');
+    await save();
+    http.expectNone('/api/v1/projects/p1');
+    const value = field('value');
+    expect(value.getAttribute('aria-invalid')).toBe('true');
+    const error = root.querySelector(`#${value.getAttribute('aria-describedby') ?? 'none'}`);
+    expect(error?.textContent).toContain('at most two decimals');
+  });
+
+  it('shows the server’s refusal of a stale version', async () => {
+    await render(PROJECT);
+    set('role', 'main-contractor');
+    await save();
+    http
+      .expectOne('/api/v1/projects/p1')
+      .flush({ status: 409, reason: 'stale-version' }, { status: 409, statusText: 'Conflict' });
+    await settle(fixture);
+    expect(saved).toEqual([]);
+    expect(root.querySelector('.notice-error')).not.toBeNull();
+  });
+});

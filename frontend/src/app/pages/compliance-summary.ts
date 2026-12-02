@@ -7,9 +7,12 @@ import type {
   ComplianceEvaluation,
   ComplianceNextAction,
   ComplianceState,
+  ContractRole,
   ObligationId,
   SiteCompliance,
+  SiteRegion,
 } from '../api/models';
+import type { MessageKey } from '../i18n/messages';
 
 export interface ProjectCompliance {
   readonly projectId: string | null;
@@ -99,4 +102,96 @@ export function groupByProject(
       if (b.projectId === null) return -1;
       return collator.compare(a.projectLabel ?? '', b.projectLabel ?? '');
     });
+}
+
+type Inputs = SiteCompliance['inputs'];
+
+/** Words for a message key in the reader's language (I18n.t). */
+export type Translate = (
+  key: MessageKey,
+  params?: Readonly<Record<string, string | number>>,
+) => string;
+
+/** The site and project facts an evaluation read, worded. */
+export interface ScopeFacts {
+  readonly region: string;
+  /** Empty when the site has no project, whose scope there is then nothing to say about. */
+  readonly project: readonly string[];
+}
+
+/**
+ * The site and project facts an evaluation read (ADR 0025, second amendment), each named, or
+ * said to be not recorded, so a reader sees what a missing fact keeps unknown. The amount is
+ * formatted by the caller's locale.
+ */
+export function scopeFacts(
+  inputs: Inputs,
+  t: Translate,
+  money: (cents: number) => string,
+): ScopeFacts {
+  const region =
+    inputs.region === undefined || inputs.region === null
+      ? t('scope.noRegion')
+      : t('scope.region', { region: t(regionKey(inputs.region)) });
+  if (inputs.projectId === undefined || inputs.projectId === null) return { region, project: [] };
+  const value = inputs.contractValueExclVatCents ?? null;
+  const role = inputs.contractRole ?? null;
+  const levels = inputs.projectSubcontractingLevels ?? null;
+  return {
+    region,
+    project: [
+      value === null ? t('scope.noValue') : t('scope.value', { amount: money(value) }),
+      t(role === null ? 'scope.noRole' : roleKey(role)),
+      t(levels === null ? 'scope.noLevels' : chainKey(levels)),
+    ],
+  };
+}
+
+/** The levels below the company, worded to read inside a sentence. */
+function chainKey(levels: number): MessageKey {
+  return levels <= 0 ? 'scope.levels0' : levels === 1 ? 'scope.levels1' : 'scope.levels2';
+}
+
+/** The message key of a region's name. */
+export function regionKey(region: SiteRegion): MessageKey {
+  return `scope.region.${region}` as MessageKey;
+}
+
+export function roleKey(role: ContractRole): MessageKey {
+  return `scope.role.${role}` as MessageKey;
+}
+
+export function levelsKey(levels: number): MessageKey {
+  return levels <= 0
+    ? 'declarations.levels0'
+    : levels === 1
+      ? 'declarations.levels1'
+      : 'declarations.levels2';
+}
+
+/** The facts the reader sees as changed on a stale record: the server's comparison, worded. */
+const FACT_KEYS: Readonly<Record<keyof Inputs, MessageKey>> = {
+  declarationId: 'scope.changed.declaration',
+  declarationVersion: 'scope.changed.declaration',
+  activity: 'scope.changed.declaration',
+  amountExclVatCents: 'scope.changed.declaration',
+  subcontractingLevels: 'scope.changed.declaration',
+  ciaoStartDate: 'scope.changed.ciaoStart',
+  region: 'scope.changed.region',
+  projectId: 'scope.changed.project',
+  contractValueExclVatCents: 'scope.changed.value',
+  contractRole: 'scope.changed.chain',
+  projectSubcontractingLevels: 'scope.changed.chain',
+};
+
+/**
+ * Which facts differ between a kept record and the day's evaluation, as message keys without
+ * repeats. A fact absent from an older record was not read then and is not compared, as on
+ * the server; a stale record whose facts all match changed by its rule or result.
+ */
+export function changedFactKeys(kept: Inputs, current: Inputs): MessageKey[] {
+  const keys = (Object.keys(FACT_KEYS) as (keyof Inputs)[])
+    .filter((key) => kept[key] !== undefined && kept[key] !== current[key])
+    .map((key) => FACT_KEYS[key]);
+  return [...new Set(keys)];
 }

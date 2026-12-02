@@ -14,6 +14,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { CompanyProfile } from '../company/company.service';
 import { Session } from '../session/session.service';
+import { changedFactKeys } from './compliance-summary';
 
 /** What a person may record next, after the status a kept evaluation has now. */
 const NEXT: Readonly<Record<EvidenceStatus, readonly EvidenceStatus[]>> = {
@@ -89,6 +90,8 @@ const REFERENCE = /^[\p{L}\p{N}][\p{L}\p{N} ./:#_-]{0,63}$/u;
               {{ i18n.t(stateKey(row)) }}
               @if (row.stale) {
                 <span class="badge" data-compliance="stale">{{ i18n.t('compliance.stale') }}</span>
+                <br />
+                {{ changedText(row) }}
               }
               <br />
               {{
@@ -290,6 +293,16 @@ export class ComplianceEvidence implements OnInit, OnDestroy {
       time: row.statusAt === null ? '' : this.when(row.statusAt),
       reference: row.statusReference ?? this.i18n.t('compliance.noReference'),
     });
+  }
+
+  /** What made a kept record stale: the facts that differ now, or else the rule or result. */
+  protected changedText(row: KeptEvaluation): string {
+    const keys = changedFactKeys(row.inputs, this.site().inputs);
+    return keys.length === 0
+      ? this.i18n.t('compliance.changedRule')
+      : this.i18n.t('compliance.changed', {
+          facts: keys.map((key) => this.i18n.t(key)).join(', '),
+        });
   }
 
   protected obligationKey(obligation: ObligationId): MessageKey {

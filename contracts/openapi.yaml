@@ -2563,10 +2563,23 @@ components:
         endsOn: { $ref: '#/components/schemas/LocalDate' }
     Project:
       type: object
-      required: [id, label, state, version]
+      required:
+        [id, label, contractValueExclVatCents, contractRole, subcontractingLevels, state, version]
       properties:
         id: { type: string, format: uuid }
         label: { type: string }
+        contractValueExclVatCents:
+          type: [integer, 'null']
+          description: The contract value excluding VAT, in euro cents; null until recorded (ADR 0025, second amendment).
+        contractRole:
+          type: [string, 'null']
+          enum: [main-contractor, subcontractor, null]
+          description: The company's place in the chain; null until recorded.
+        subcontractingLevels:
+          type: [integer, 'null']
+          minimum: 0
+          maximum: 2
+          description: Subcontracting levels below the company (0 none, 1 one, 2 two or more); null until recorded.
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     ProjectCreate:
@@ -2574,11 +2587,27 @@ components:
       required: [label]
       properties:
         label: { type: string, minLength: 1, maxLength: 120 }
+        contractValueExclVatEur:
+          type: [number, 'null']
+          minimum: 0
+          maximum: 10000000000
+          description: >-
+            In euro, at most two decimals; kept in cents. null clears it. Else 422 with reason range or cents.
+        contractRole: { type: [string, 'null'], enum: [main-contractor, subcontractor, null] }
+        subcontractingLevels: { type: [integer, 'null'], minimum: 0, maximum: 2 }
     ProjectPatch:
       type: object
       required: [version]
       properties:
         label: { type: string, minLength: 1, maxLength: 120 }
+        contractValueExclVatEur:
+          type: [number, 'null']
+          minimum: 0
+          maximum: 10000000000
+          description: >-
+            In euro, at most two decimals; kept in cents. null clears it. Else 422 with reason range or cents.
+        contractRole: { type: [string, 'null'], enum: [main-contractor, subcontractor, null] }
+        subcontractingLevels: { type: [integer, 'null'], minimum: 0, maximum: 2 }
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     Worksite:
@@ -2593,6 +2622,7 @@ components:
           latitude,
           longitude,
           officialAttendanceUrl,
+          region,
           state,
           version,
         ]
@@ -2609,6 +2639,12 @@ components:
           description: >-
             The site's official Check In and Out at Work link. Flie only opens it; it sends nothing to the government
             service and stores no result. Visible wherever the address is.
+        region:
+          type: [string, 'null']
+          enum: [flanders, brussels, wallonia, null]
+          description: >-
+            The site's region; null until an administrator records it, and regional rules stay unknown until then
+            (ADR 0025, second amendment).
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     WorksiteWrite:
@@ -2627,6 +2663,10 @@ components:
           description: >-
             null or empty clears it. Otherwise an HTTPS address on checkinout.socialsecurity.be, without credentials
             or port; else 422 with field officialAttendanceUrl and reason type, length, https or host.
+        region:
+          type: [string, 'null']
+          enum: [flanders, brussels, wallonia, null]
+          description: null clears it; else 422 with field region and reason unknown-region.
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     SiteRole:
@@ -2953,29 +2993,7 @@ components:
               worksiteLabel: { type: string }
               projectId: { type: [string, 'null'], format: uuid }
               projectLabel: { type: [string, 'null'] }
-              inputs:
-                type: object
-                required:
-                  [
-                    declarationId,
-                    declarationVersion,
-                    activity,
-                    amountExclVatCents,
-                    subcontractingLevels,
-                    ciaoStartDate,
-                  ]
-                properties:
-                  declarationId: { type: [string, 'null'], format: uuid }
-                  declarationVersion: { type: [integer, 'null'] }
-                  activity:
-                    {
-                      type: [string, 'null'],
-                      enum: [construction, ready-mixed-concrete, cleaning, meat, other, null],
-                    }
-                  amountExclVatCents: { type: [integer, 'null'] }
-                  subcontractingLevels: { type: [integer, 'null'] }
-                  ciaoStartDate:
-                    { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+              inputs: { $ref: '#/components/schemas/ComplianceInputs' }
               kept:
                 type: array
                 items: { $ref: '#/components/schemas/KeptEvaluation' }
@@ -3030,6 +3048,16 @@ components:
         amountExclVatCents: { type: [integer, 'null'] }
         subcontractingLevels: { type: [integer, 'null'] }
         ciaoStartDate: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        region:
+          type: [string, 'null']
+          enum: [flanders, brussels, wallonia, null]
+          description: >-
+            The site facts and project scope below were added by ADR 0025's second amendment. Always present in an
+            evaluation; absent from a record kept before them, which is then not compared on them.
+        projectId: { type: [string, 'null'], format: uuid }
+        contractValueExclVatCents: { type: [integer, 'null'] }
+        contractRole: { type: [string, 'null'], enum: [main-contractor, subcontractor, null] }
+        projectSubcontractingLevels: { type: [integer, 'null'] }
     KeptEvaluation:
       type: object
       required:

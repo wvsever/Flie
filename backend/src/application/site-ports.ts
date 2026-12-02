@@ -1,10 +1,12 @@
 import type { LocalDate } from '../domain/dates';
 import type {
   Assignment,
+  ContractRole,
   Employer,
   Engagement,
   Project,
   RecordState,
+  SiteRegion,
   SiteRole,
   Worker,
   Worksite,
@@ -20,7 +22,13 @@ export type WorkerPatch = {
   readonly userId?: string | null;
   readonly active?: boolean;
 };
-export type ProjectPatch = { readonly label?: string; readonly state?: RecordState };
+export type ProjectPatch = {
+  readonly label?: string;
+  readonly contractValueExclVatCents?: number | null;
+  readonly contractRole?: ContractRole | null;
+  readonly subcontractingLevels?: number | null;
+  readonly state?: RecordState;
+};
 export type WorksitePatch = {
   readonly label?: string;
   readonly address?: string;
@@ -29,6 +37,7 @@ export type WorksitePatch = {
   readonly latitude?: number | null;
   readonly longitude?: number | null;
   readonly officialAttendanceUrl?: string | null;
+  readonly region?: SiteRegion | null;
   readonly state?: RecordState;
 };
 

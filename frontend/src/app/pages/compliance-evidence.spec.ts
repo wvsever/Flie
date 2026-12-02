@@ -194,4 +194,14 @@ describe('ComplianceEvidence', () => {
     expect(root.textContent).toContain('(C-1)');
     expect(root.textContent).toContain('Not required when kept, so it takes no status.');
   });
+
+  it('says what changed on a stale record, or that the rule or result did', async () => {
+    const { root } = await render('admin', [
+      kept({ stale: true, inputs: { ...inputs, amountExclVatCents: 40_000_000 } }),
+      kept({ id: 'k2', stale: true }),
+    ]);
+    const rows = [...root.querySelectorAll('[data-kept]')].map((li) => li.textContent);
+    expect(rows[0]).toContain('Changed since it was kept: declaration of works.');
+    expect(rows[1]).toContain('The rule or its result changed since it was kept.');
+  });
 });

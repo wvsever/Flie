@@ -9,10 +9,12 @@ import type {
 import type { LocalDate } from '../../domain/dates';
 import type {
   Assignment,
+  ContractRole,
   Employer,
   Engagement,
   Project,
   RecordState,
+  SiteRegion,
   SiteRole,
   Worker,
   Worksite,
@@ -46,6 +48,9 @@ interface EngagementRow {
 interface ProjectRow {
   id: string;
   label: string;
+  contract_value_excl_vat_cents: number | null;
+  contract_role: ContractRole | null;
+  subcontracting_levels: number | null;
   state: RecordState;
   version: number;
 }
@@ -58,6 +63,7 @@ interface WorksiteRow {
   latitude: number | null;
   longitude: number | null;
   official_attendance_url: string | null;
+  region: SiteRegion | null;
   state: RecordState;
   version: number;
 }
@@ -98,6 +104,9 @@ const toEngagement = (r: EngagementRow): Engagement => ({
 const toProject = (r: ProjectRow): Project => ({
   id: r.id,
   label: r.label,
+  contractValueExclVatCents: r.contract_value_excl_vat_cents,
+  contractRole: r.contract_role,
+  subcontractingLevels: r.subcontracting_levels,
   state: r.state,
   version: r.version,
 });
@@ -110,6 +119,7 @@ const toWorksite = (r: WorksiteRow): Worksite => ({
   latitude: r.latitude,
   longitude: r.longitude,
   officialAttendanceUrl: r.official_attendance_url,
+  region: r.region,
   state: r.state,
   version: r.version,
 });
@@ -130,7 +140,13 @@ const COLUMNS: Readonly<Record<Table, Readonly<Record<string, string>>>> = {
   employers: { displayName: 'display_name', state: 'state' },
   workers: { displayName: 'display_name', userId: 'user_id', active: 'active' },
   engagements: { endsOn: 'ends_on' },
-  projects: { label: 'label', state: 'state' },
+  projects: {
+    label: 'label',
+    contractValueExclVatCents: 'contract_value_excl_vat_cents',
+    contractRole: 'contract_role',
+    subcontractingLevels: 'subcontracting_levels',
+    state: 'state',
+  },
   worksites: {
     label: 'label',
     address: 'address',
@@ -139,6 +155,7 @@ const COLUMNS: Readonly<Record<Table, Readonly<Record<string, string>>>> = {
     latitude: 'latitude',
     longitude: 'longitude',
     officialAttendanceUrl: 'official_attendance_url',
+    region: 'region',
     state: 'state',
   },
   assignments: { endsOn: 'ends_on' },
@@ -366,7 +383,19 @@ export class D1SiteStore implements SiteStore {
     return row === null ? null : toProject(row);
   }
   createProject(actorId: string, p: Project, now: string): Promise<void> {
-    return this.insert(actorId, 'projects', { id: p.id, label: p.label, state: p.state }, now);
+    return this.insert(
+      actorId,
+      'projects',
+      {
+        id: p.id,
+        label: p.label,
+        contract_value_excl_vat_cents: p.contractValueExclVatCents,
+        contract_role: p.contractRole,
+        subcontracting_levels: p.subcontractingLevels,
+        state: p.state,
+      },
+      now,
+    );
   }
   updateProject(
     actorId: string,
@@ -414,6 +443,7 @@ export class D1SiteStore implements SiteStore {
         latitude: w.latitude,
         longitude: w.longitude,
         official_attendance_url: w.officialAttendanceUrl,
+        region: w.region,
         state: w.state,
       },
       now,

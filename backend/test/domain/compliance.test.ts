@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   evaluate,
+  changedFacts,
   evaluateAll,
   isStale,
   readReference,
@@ -24,6 +25,9 @@ const construction: SiteFacts = {
   amountExclVatEur: 600_000,
   subcontractingLevels: null,
   ciaoStartDate: '2027-04-01',
+  contractValueExclVatEur: null,
+  contractRole: null,
+  projectSubcontractingLevels: null,
 };
 
 const state = (
@@ -324,5 +328,79 @@ describe('kept evaluations', () => {
     expect(isStale(kept, { inputs: { ...inputs, ciaoStartDate: null }, evaluation })).toBe(true);
     expect(isStale(kept, { inputs, evaluation: { ...evaluation, ruleVersion: 2 } })).toBe(true);
     expect(isStale(kept, { inputs, evaluation: { ...evaluation, state: 'unknown' } })).toBe(true);
+  });
+
+  it('are stale when the site region or the project scope changed (second amendment)', () => {
+    const inputs = {
+      declarationId: 'd1',
+      declarationVersion: 1,
+      activity: 'construction' as const,
+      amountExclVatCents: 60_000_000,
+      subcontractingLevels: null,
+      ciaoStartDate: '2027-04-01',
+      region: null,
+      projectId: 'p1',
+      contractValueExclVatCents: null,
+      contractRole: null,
+      projectSubcontractingLevels: null,
+    };
+    const evaluation = evaluate(RULES, 'attendance-ciaw', construction, 'company');
+    const kept = { inputs, evaluation };
+    expect(isStale(kept, { inputs: { ...inputs }, evaluation })).toBe(false);
+    const changes = [
+      { region: 'flanders' as const },
+      { projectId: 'p2' },
+      { projectId: null },
+      { contractValueExclVatCents: 120_000_000 },
+      { contractRole: 'subcontractor' as const },
+      { projectSubcontractingLevels: 1 },
+    ];
+    for (const change of changes) {
+      const current = { ...inputs, ...change };
+      expect(isStale(kept, { inputs: current, evaluation }), JSON.stringify(change)).toBe(true);
+      expect(changedFacts(inputs, current)).toEqual(Object.keys(change));
+    }
+  });
+
+  it('kept before the second amendment are not stale for facts they never read', () => {
+    const before = {
+      declarationId: 'd1',
+      declarationVersion: 1,
+      activity: 'construction' as const,
+      amountExclVatCents: 60_000_000,
+      subcontractingLevels: null,
+      ciaoStartDate: '2027-04-01',
+    };
+    const evaluation = evaluate(RULES, 'attendance-ciaw', construction, 'company');
+    const now = {
+      ...before,
+      region: 'wallonia' as const,
+      projectId: 'p1',
+      contractValueExclVatCents: 1,
+      contractRole: 'main-contractor' as const,
+      projectSubcontractingLevels: 0,
+    };
+    expect(isStale({ inputs: before, evaluation }, { inputs: now, evaluation })).toBe(false);
+    expect(
+      isStale(
+        { inputs: before, evaluation },
+        { inputs: { ...now, declarationVersion: 2 }, evaluation },
+      ),
+    ).toBe(true);
+  });
+});
+
+describe('project scope (second amendment)', () => {
+  it('changes no evaluation of the current catalogue, which has no rule reading it', () => {
+    const scoped: SiteFacts = {
+      ...construction,
+      region: 'brussels',
+      contractValueExclVatEur: 9_000_000,
+      contractRole: 'subcontractor',
+      projectSubcontractingLevels: 2,
+    };
+    for (const party of ['company', 'person-on-site'] as const) {
+      expect(evaluateAll(RULES, scoped, party)).toEqual(evaluateAll(RULES, construction, party));
+    }
   });
 });

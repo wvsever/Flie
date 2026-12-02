@@ -9,7 +9,11 @@ import {
   checkNewEngagement,
   isEffectiveOn,
   isSelectable,
+  readContractRole,
+  readContractValue,
   readOfficialAttendanceUrl,
+  readRegion,
+  readSubcontractingLevels,
   validCoordinates,
   type Assignment,
   type Employer,
@@ -22,7 +26,7 @@ import {
 } from '../domain/sites';
 import type { Actor, Clock, Random } from './identity-ports';
 import { fail, ok, type Result } from './result';
-import type { AssignmentView, SiteStore, WorksitePatch } from './site-ports';
+import type { AssignmentView, ProjectPatch, SiteStore, WorksitePatch } from './site-ports';
 
 export interface SiteDeps {
   readonly store: SiteStore;
@@ -323,6 +327,30 @@ export async function endEngagement(
 
 // ---- Projects -----------------------------------------------------------
 
+/**
+ * The project's scope as sent: only the fields present are read, and null clears one (ADR 0025,
+ * second amendment). The value arrives in euro and is kept in cents.
+ */
+function readProjectScope(body: Body): Result<ProjectPatch> {
+  const patch: { -readonly [K in keyof ProjectPatch]: ProjectPatch[K] } = {};
+  if (body['contractValueExclVatEur'] !== undefined) {
+    const read = readContractValue(body['contractValueExclVatEur']);
+    if (!('value' in read)) return invalid('contractValueExclVatEur', read.reason);
+    patch.contractValueExclVatCents = read.value;
+  }
+  if (body['contractRole'] !== undefined) {
+    const read = readContractRole(body['contractRole']);
+    if (!('value' in read)) return invalid('contractRole', read.reason);
+    patch.contractRole = read.value;
+  }
+  if (body['subcontractingLevels'] !== undefined) {
+    const read = readSubcontractingLevels(body['subcontractingLevels']);
+    if (!('value' in read)) return invalid('subcontractingLevels', read.reason);
+    patch.subcontractingLevels = read.value;
+  }
+  return ok(patch);
+}
+
 export async function listProjects(
   deps: SiteDeps,
   actor: Actor | null,
@@ -340,9 +368,14 @@ export async function createProject(
   if (!allowed.ok) return allowed;
   const body = asBody(raw);
   if (!validDisplayName(body['label'])) return invalid('label', 'length');
+  const scope = readProjectScope(body);
+  if (!scope.ok) return scope;
   const project: Project = {
     id: deps.random.uuid(),
     label: body['label'].trim(),
+    contractValueExclVatCents: scope.value.contractValueExclVatCents ?? null,
+    contractRole: scope.value.contractRole ?? null,
+    subcontractingLevels: scope.value.subcontractingLevels ?? null,
     state: 'active',
     version: 1,
   };
@@ -361,7 +394,9 @@ export async function updateProject(
   const body = asBody(raw);
   const version = versionOf(body);
   if (version === null) return invalid('version', 'required');
-  const patch: { label?: string; state?: RecordState } = {};
+  const scope = readProjectScope(body);
+  if (!scope.ok) return scope;
+  const patch: { -readonly [K in keyof ProjectPatch]: ProjectPatch[K] } = { ...scope.value };
   if (body['label'] !== undefined) {
     if (!validDisplayName(body['label'])) return invalid('label', 'length');
     patch.label = body['label'].trim();
@@ -469,6 +504,11 @@ async function readWorksitePatch(
     if ('reason' in read) return invalid('officialAttendanceUrl', read.reason);
     patch.officialAttendanceUrl = read.url;
   }
+  if (body['region'] !== undefined) {
+    const read = readRegion(body['region']);
+    if (!('value' in read)) return invalid('region', read.reason);
+    patch.region = read.value;
+  }
   if (body['state'] !== undefined) {
     if (!isState(body['state'])) return invalid('state', 'unknown-state');
     patch.state = body['state'];
@@ -494,6 +534,7 @@ export async function createWorksite(
     latitude: patch.value.latitude ?? null,
     longitude: patch.value.longitude ?? null,
     officialAttendanceUrl: patch.value.officialAttendanceUrl ?? null,
+    region: patch.value.region ?? null,
     state: 'active',
     version: 1,
   };

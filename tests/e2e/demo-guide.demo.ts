@@ -160,4 +160,30 @@ test('Kevin Vermeulen sees the obligations per site on Today', async ({ page }) 
   await expect(obligations.locator('.site').filter({ hasText: 'Rijwoning Brugge' })).toContainText(
     'Niet van toepassing (3)',
   );
+  // Each site names the region and project scope it was evaluated with, or that none is recorded.
+  await expect(school.locator('.facts')).toContainText('Gewest: Vlaanderen');
+  await expect(school.locator('.facts')).toContainText('onderaannemer, geen onderaannemers');
+  await expect(
+    obligations.locator('.site').filter({ hasText: 'Kantoren Namen' }).locator('.facts'),
+  ).toContainText('Gewest: Wallonië · Project: geen contractwaarde vastgelegd');
+  await expect(
+    obligations.locator('.site').filter({ hasText: 'Stapelplaats Kortrijk' }).locator('.facts'),
+  ).toHaveText('Geen gewest vastgelegd');
+});
+
+test('Kevin Vermeulen finds a project’s contract and chain and a site’s region', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/sites');
+  const projects = page.locator('section[aria-labelledby="projects-heading"]');
+  const flats = projects.getByRole('listitem').filter({ hasText: 'Nieuwbouw appartementen' });
+  await flats.getByText('Contract en keten').click();
+  await expect(flats.getByLabel('Contractwaarde zonder btw (€)')).toHaveValue('1650000.00');
+  await expect(flats.getByLabel('Je bedrijf is')).toHaveValue('main-contractor');
+  const offices = projects.getByRole('listitem').filter({ hasText: 'Inrichting kantoren' });
+  await offices.getByText('Contract en keten').click();
+  await expect(offices.getByLabel('Contractwaarde zonder btw (€)')).toHaveValue('');
+  await page.getByRole('link', { name: 'Stapelplaats Kortrijk' }).click();
+  await expect(page.getByLabel('Gewest van deze werf')).toHaveValue('');
 });

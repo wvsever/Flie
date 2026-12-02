@@ -9,7 +9,7 @@ import {
 import type { Actor } from '../../src/application/identity-ports';
 import { RULES, type RuleVersion } from '../../src/domain/compliance';
 import type { SiteDeclaration } from '../../src/domain/declarations';
-import type { Worksite } from '../../src/domain/sites';
+import type { Project, Worksite } from '../../src/domain/sites';
 
 // BC1 acceptance: a new rule version changes what a later day evaluates to, but never an
 // evaluation already kept as evidence. In memory, with an injected catalogue.
@@ -24,6 +24,7 @@ const site: Worksite = {
   latitude: null,
   longitude: null,
   officialAttendanceUrl: null,
+  region: null,
   state: 'active',
   version: 1,
 };
@@ -68,6 +69,7 @@ function deps(rules: readonly RuleVersion[], evidence: MemoryEvidence): Complian
     store: {
       listWorksites: () => Promise.resolve([site]),
       listProjects: () => Promise.resolve([]),
+      getProject: () => Promise.resolve(null),
       worksiteIdsForUser: () => Promise.resolve([]),
     },
     clock: { now: () => '2027-02-01T09:00:00.000Z' },
@@ -120,6 +122,120 @@ describe('a new rule version', () => {
     });
     expect(evidence.rows.get('8f0e7a3c-1d2b-4c5e-9f6a-7b8c9d0e1f2a')?.evaluation.ruleVersion).toBe(
       1,
+    );
+  });
+});
+
+describe('site region and project scope (second amendment)', () => {
+  const project: Project = {
+    id: 'p1',
+    label: 'Synthetic project',
+    contractValueExclVatCents: null,
+    contractRole: null,
+    subcontractingLevels: null,
+    state: 'active',
+    version: 1,
+  };
+  // A synthetic Flemish rule: the catalogue itself has no regional rule yet.
+  const flemish: RuleVersion = {
+    ...ciaw,
+    jurisdiction: 'flanders',
+    decide: () => ({ state: 'required', reason: 'threshold-reached' }),
+  };
+
+  function scoped(
+    evidence: MemoryEvidence,
+    current: { site: Worksite; project: Project },
+  ): ComplianceDeps {
+    const base = deps([flemish], evidence);
+    return {
+      ...base,
+      store: {
+        listWorksites: () => Promise.resolve([current.site]),
+        listProjects: () => Promise.resolve([current.project]),
+        getProject: (id: string) =>
+          Promise.resolve(id === current.project.id ? current.project : null),
+        worksiteIdsForUser: () => Promise.resolve([]),
+      },
+    };
+  }
+
+  it('reads the stored region: unknown until set, then decided; the inputs name the facts', async () => {
+    const evidence = new MemoryEvidence();
+    const current: { site: Worksite; project: Project } = {
+      site: { ...site, projectId: 'p1' },
+      project,
+    };
+    const unset = await complianceOverview(scoped(evidence, current), admin, '2027-01-15');
+    if (!unset.ok) throw new Error('overview refused');
+    expect(unset.value.sites[0]?.evaluations[0]).toMatchObject({
+      state: 'unknown',
+      reason: 'region-unknown',
+      nextAction: 'record-region',
+    });
+    expect(unset.value.sites[0]?.inputs).toMatchObject({
+      region: null,
+      projectId: 'p1',
+      contractValueExclVatCents: null,
+      contractRole: null,
+      projectSubcontractingLevels: null,
+    });
+
+    current.site = { ...current.site, region: 'wallonia' };
+    const other = await complianceOverview(scoped(evidence, current), admin, '2027-01-15');
+    expect(other.ok && other.value.sites[0]?.evaluations[0]).toMatchObject({
+      state: 'not-applicable',
+      reason: 'other-region',
+    });
+    current.site = { ...current.site, region: 'flanders' };
+    const set = await complianceOverview(scoped(evidence, current), admin, '2027-01-15');
+    expect(set.ok && set.value.sites[0]?.evaluations[0]).toMatchObject({ state: 'required' });
+  });
+
+  it('keeps the region and project scope with an evaluation, and marks it stale when they change', async () => {
+    const evidence = new MemoryEvidence();
+    const current: { site: Worksite; project: Project } = {
+      site: { ...site, projectId: 'p1', region: 'flanders' },
+      project: {
+        ...project,
+        contractValueExclVatCents: 90_000_000,
+        contractRole: 'main-contractor',
+        subcontractingLevels: 1,
+      },
+    };
+    const kept = await keepEvaluation(scoped(evidence, current), admin, {
+      id: '2b7c4e1a-9d3f-4a6b-8c5e-1f2a3b4c5d6e',
+      worksiteId: 's1',
+      date: '2027-01-15',
+      obligation: 'attendance-ciaw',
+    });
+    expect(kept.ok && kept.value.kept.inputs).toMatchObject({
+      region: 'flanders',
+      projectId: 'p1',
+      contractValueExclVatCents: 90_000_000,
+      contractRole: 'main-contractor',
+      projectSubcontractingLevels: 1,
+    });
+
+    const staleAfter = async (): Promise<boolean | undefined> => {
+      const read = await complianceOverview(scoped(evidence, current), admin, '2027-01-15');
+      if (!read.ok) throw new Error('overview refused');
+      return read.value.sites[0]?.kept[0]?.stale;
+    };
+    expect(await staleAfter()).toBe(false);
+    // Another contract value: the result is the same, but a fact it read changed.
+    current.project = { ...current.project, contractValueExclVatCents: 95_000_000 };
+    expect(await staleAfter()).toBe(true);
+    current.project = { ...current.project, contractValueExclVatCents: 90_000_000 };
+    expect(await staleAfter()).toBe(false);
+    current.project = { ...current.project, subcontractingLevels: 2 };
+    expect(await staleAfter()).toBe(true);
+    current.project = { ...current.project, subcontractingLevels: 1 };
+    current.site = { ...current.site, region: 'brussels' };
+    expect(await staleAfter()).toBe(true);
+    // The kept record itself never changed.
+    expect(evidence.rows.get('2b7c4e1a-9d3f-4a6b-8c5e-1f2a3b4c5d6e')?.inputs.region).toBe(
+      'flanders',
     );
   });
 });

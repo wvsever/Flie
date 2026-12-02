@@ -11,11 +11,12 @@ import { Api, ApiError } from '../api/api';
 import type { Project, RecordState, Worksite } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
+import { ProjectScope } from './project-scope';
 
 /** Administrators manage projects and sites; supervisors see the sites they supervise today. */
 @Component({
   selector: 'flie-sites',
-  imports: [RouterLink],
+  imports: [RouterLink, ProjectScope],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split page-split-form">
@@ -162,6 +163,9 @@ import { Session } from '../session/session.service';
                         i18n.recordState(project.state)
                       }}</span></span
                     >
+                    @if (project.state === 'active') {
+                      <flie-project-scope [project]="project" (saved)="replaceProject($event)" />
+                    }
                   </div>
                   <div class="row-actions">
                     <button
@@ -254,6 +258,12 @@ export class Sites implements OnInit {
       await this.api.send('PATCH', `/worksites/${site.id}`, { state, version: site.version });
       await this.load();
     });
+  }
+
+  protected replaceProject(project: Project): void {
+    this.projects.update((list) =>
+      list.map((candidate) => (candidate.id === project.id ? project : candidate)),
+    );
   }
 
   protected async setProjectState(project: Project, state: RecordState): Promise<void> {

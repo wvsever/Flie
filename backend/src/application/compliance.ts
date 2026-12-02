@@ -28,6 +28,7 @@ import {
 } from '../domain/compliance';
 import { declarationOn, type SiteDeclaration } from '../domain/declarations';
 import { hasPermission } from '../domain/roles';
+import type { Project, Worksite } from '../domain/sites';
 import type { Actor, Clock } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { SiteStore } from './site-ports';
@@ -80,7 +81,10 @@ export interface EvidenceStore {
 export interface ComplianceDeps {
   readonly declarations: { listOn(date: LocalDate): Promise<SiteDeclaration[]> };
   readonly evidence: EvidenceStore;
-  readonly store: Pick<SiteStore, 'listWorksites' | 'listProjects' | 'worksiteIdsForUser'>;
+  readonly store: Pick<
+    SiteStore,
+    'listWorksites' | 'listProjects' | 'getProject' | 'worksiteIdsForUser'
+  >;
   readonly clock: Clock;
   readonly companyTimeZone: () => Promise<string>;
   readonly ciaoStartDate: LocalDate | null;
@@ -137,11 +141,12 @@ const summary = (rule: RuleVersion): RuleSummary => ({
 function siteFacts(
   deps: ComplianceDeps,
   declarations: readonly SiteDeclaration[],
-  worksiteId: string,
+  site: Worksite,
+  project: Project | null,
   date: LocalDate,
 ): { readonly facts: SiteFacts; readonly inputs: ComplianceInputs } {
   const declaration = declarationOn(
-    declarations.filter((candidate) => candidate.worksiteId === worksiteId),
+    declarations.filter((candidate) => candidate.worksiteId === site.id),
     date,
   );
   const inputs: ComplianceInputs = {
@@ -151,18 +156,29 @@ function siteFacts(
     amountExclVatCents: declaration?.amountExclVatCents ?? null,
     subcontractingLevels: declaration?.subcontractingLevels ?? null,
     ciaoStartDate: deps.ciaoStartDate,
+    region: site.region,
+    projectId: project?.id ?? null,
+    contractValueExclVatCents: project?.contractValueExclVatCents ?? null,
+    contractRole: project?.contractRole ?? null,
+    projectSubcontractingLevels: project?.subcontractingLevels ?? null,
   };
   return {
     inputs,
     facts: {
       date,
-      // Sites record no region yet; a regional rule therefore stays unknown.
-      region: null,
+      // Null until recorded: a regional rule then stays unknown (region-unknown).
+      region: site.region,
       activity: inputs.activity,
       declarationReference: declaration?.declarationReference ?? null,
       amountExclVatEur: declaration === null ? null : declaration.amountExclVatCents / 100,
       subcontractingLevels: inputs.subcontractingLevels,
       ciaoStartDate: deps.ciaoStartDate,
+      contractValueExclVatEur:
+        project === null || project.contractValueExclVatCents === null
+          ? null
+          : project.contractValueExclVatCents / 100,
+      contractRole: project?.contractRole ?? null,
+      projectSubcontractingLevels: project?.subcontractingLevels ?? null,
     },
   };
 }
@@ -212,19 +228,22 @@ export async function complianceOverview(
       : deps.store.worksiteIdsForUser(allowed.value.actor.userId, date, 'supervisor'),
   ]);
   const scope = supervised === null ? null : new Set(supervised);
-  const projectLabel = new Map(projects.map((project) => [project.id, project.label]));
+  const projectById = new Map(projects.map((project) => [project.id, project]));
+  const projectOf = (site: Worksite): Project | null =>
+    site.projectId === null ? null : (projectById.get(site.projectId) ?? null);
 
   const sites: SiteCompliance[] = worksites
     .filter((site) => site.state === 'active' && (scope === null || scope.has(site.id)))
     .map((site) => {
-      const { facts, inputs } = siteFacts(deps, declarations, site.id, date);
+      const project = projectOf(site);
+      const { facts, inputs } = siteFacts(deps, declarations, site, project, date);
       const evaluations = evaluateAll(rules, facts, 'company');
       const current = new Map(evaluations.map((evaluation) => [evaluation.obligation, evaluation]));
       return {
         worksiteId: site.id,
         worksiteLabel: site.label,
         projectId: site.projectId,
-        projectLabel: site.projectId === null ? null : (projectLabel.get(site.projectId) ?? null),
+        projectLabel: project?.label ?? null,
         inputs,
         evaluations,
         kept: kept
@@ -289,7 +308,14 @@ export async function keepEvaluation(
   const [site] = await deps.store.listWorksites([worksiteId]);
   if (site === undefined) return fail({ kind: 'not-found' });
 
-  const { facts, inputs } = siteFacts(deps, await deps.declarations.listOn(date), site.id, date);
+  const project = site.projectId === null ? null : await deps.store.getProject(site.projectId);
+  const { facts, inputs } = siteFacts(
+    deps,
+    await deps.declarations.listOn(date),
+    site,
+    project,
+    date,
+  );
   const now = new Date(deps.clock.now()).toISOString();
   const kept: KeptEvaluation = {
     id,

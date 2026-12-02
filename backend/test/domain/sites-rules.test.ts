@@ -69,10 +69,19 @@ const site: Worksite = {
   latitude: null,
   longitude: null,
   officialAttendanceUrl: null,
+  region: null,
   state: 'active',
   version: 1,
 };
-const project: Project = { id: 'p', label: 'Project', state: 'active', version: 1 };
+const project: Project = {
+  id: 'p',
+  label: 'Project',
+  contractValueExclVatCents: null,
+  contractRole: null,
+  subcontractingLevels: null,
+  state: 'active',
+  version: 1,
+};
 const engagement: Engagement = {
   id: 'e',
   workerId: 'w',

@@ -109,9 +109,20 @@ export interface Worker {
 export interface Project {
   readonly id: string;
   readonly label: string;
+  /** In euro cents; null until recorded (ADR 0025, second amendment). */
+  readonly contractValueExclVatCents: number | null;
+  readonly contractRole: ContractRole | null;
+  /** Subcontracting levels below the company: 0, 1, or 2 for two or more. */
+  readonly subcontractingLevels: number | null;
   readonly state: RecordState;
   readonly version: number;
 }
+
+/** The company's place in a project's chain. */
+export type ContractRole = 'main-contractor' | 'subcontractor';
+
+/** The Belgian region a site lies in; regional rules read it. */
+export type SiteRegion = 'flanders' | 'brussels' | 'wallonia';
 
 export interface Worksite {
   readonly id: string;
@@ -123,6 +134,8 @@ export interface Worksite {
   readonly longitude: number | null;
   /** The official Check In and Out at Work link; opened only, never sent to. */
   readonly officialAttendanceUrl: string | null;
+  /** Null until an administrator records it; regional rules stay unknown until then. */
+  readonly region: SiteRegion | null;
   readonly state: RecordState;
   readonly version: number;
 }
@@ -317,6 +330,12 @@ export interface SiteCompliance {
     readonly amountExclVatCents: number | null;
     readonly subcontractingLevels: number | null;
     readonly ciaoStartDate: string | null;
+    /** Absent from a record kept before the second amendment of ADR 0025. */
+    readonly region?: SiteRegion | null;
+    readonly projectId?: string | null;
+    readonly contractValueExclVatCents?: number | null;
+    readonly contractRole?: ContractRole | null;
+    readonly projectSubcontractingLevels?: number | null;
   };
   readonly evaluations: readonly ComplianceEvaluation[];
   /** Evaluations of this day kept as evidence, newest first. */

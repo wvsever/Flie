@@ -1072,6 +1072,32 @@ The first `npm run check` stopped at lint on 3 errors in the new code: a redunda
   - After the fix, every stage passed: backend 722 tests in workerd and 21 on Node.js; Angular 240; first download 299.95 kB (80.88 kB with Brotli); smoke 14/14; backup 18/18 over 44 tables; bootstrap 10/10; Node host 15/15; demo browser tests 8.
   - Playwright then had 1 failure out of 126: the desktop vehicles test saw a 409. It passed alone on both projects, and a second `npm run e2e` passed 126 of 126. It looks like a clash between the mobile and desktop runs in the shared test database, not related to this change.
 
+**Results: site regions and project scope (BC1), 2 December 2026** — [ADR 0025 second amendment](adr/0025-compliance-engine.md#amendment-site-region-and-project-scope-2-december-2026), proposed, migration `0031`. Local only, synthetic data, no new rule, nothing sent to any authority.
+
+`npm run check` passed with exit 0 on the first run:
+
+- backend: 740 tests in workerd, and 21 on Node.js;
+- Angular: 255 tests;
+- workload: 2;
+- first download: 299.95 kB raw, 80.91 kB with Brotli, unchanged;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 44 tables;
+- bootstrap checks: 10/10;
+- Node host: 15/15;
+- demo browser tests: 9;
+- Playwright: 126.
+
+| Check | Actual result |
+|---|---|
+| Recording | A site's region is null by default. An administrator set and cleared it, and a new site took one on creation. `Flanders`, `belgium`, `''` and `3` were 422 `unknown-region`. A project's value arrived as €1,250,000.50 and was stored as 125,000,050 cents. A field left out kept its value, and null cleared one. -1, over €10 billion, a string and 10.005 were 422 (`range`, `cents`). A role `client` was `unknown-role`, and levels 3 or 1.5 were `range`. An old version was 409, and the project was unchanged after each refusal. |
+| Isolation | Supervisors and workers got 403 on changing a region or a project and on listing projects. A supervisor read the region of their own site, and another site's identifier answered 404. Their overview held only their site and none of another site's region. A worker's own day did not contain the region, and the overview refused them. |
+| Inputs and stale | The overview named the region, project, value, role and levels. A record kept with them became stale when the levels changed, fresh again when they were set back, and stale after the region changed. The supervisor saw that same record unchanged and stale. Application tests showed that a synthetic Flemish rule is unknown (`region-unknown`, next action "record the region") until a region is set. It is not applicable in Wallonia and required in Flanders. Domain tests showed that each new fact alone makes a record stale. A record kept before migration 0031 is not stale for facts it never read, and the current catalogue evaluates the same with or without the project facts. |
+| Screen | Angular tests covered the region card (save, clear, refusal), the project form (euro with a decimal comma read to cents, three decimals refused before sending and tied to the field, clearing, a stale version), the facts line per site, the link to record a region, and the wording of what changed on a stale record. Axe passes on every screen in three languages. |
+| Demo | The generator recorded 5 regions and 3 project scopes before keeping evidence and checked that both recorded and unrecorded facts appear. `npm run demo:snapshot` wrote 3,550 rows in 38 tables. The demo guide's browser test checks the facts on the card, a project's contract and chain, and the yard without a region. |
+| Bundle | A separate project page added about 110 bytes of routes to the first download and went 64 bytes over the budget. Moving two constants out of the shared models was not enough. The form now sits in each project's row on the lazily loaded Sites page instead, and the first download stays at 299.95 kB. |
+
+- **Not shown:** any regional or declaration-of-works rule, the chain's parties (BC2), deadlines and evaluation per worker.
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**

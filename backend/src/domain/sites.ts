@@ -42,8 +42,68 @@ export interface Engagement extends DateRange {
 export interface Project {
   readonly id: string;
   readonly label: string;
+  /**
+   * The project's scope, as BC2's rules will read it (ADR 0025, second amendment). Each is null
+   * until an administrator records it, and a rule that needs it stays unknown until then.
+   * The contract value excluding VAT, in euro cents so amounts are exact.
+   */
+  readonly contractValueExclVatCents: number | null;
+  /** The company's place in the chain: hired by the client, or by another contractor. */
+  readonly contractRole: ContractRole | null;
+  /** Subcontracting levels below the company: 0 none, 1 one, 2 two or more. */
+  readonly subcontractingLevels: number | null;
   readonly state: RecordState;
   readonly version: number;
+}
+
+export type ContractRole = 'main-contractor' | 'subcontractor';
+export const CONTRACT_ROLES: readonly ContractRole[] = ['main-contractor', 'subcontractor'];
+
+/** The Belgian region a site lies in; regional rules read it (ADR 0025, second amendment). */
+export type SiteRegion = 'flanders' | 'brussels' | 'wallonia';
+export const SITE_REGIONS: readonly SiteRegion[] = ['flanders', 'brussels', 'wallonia'];
+
+/** The same ceiling as a declared amount of works (domain/declarations.ts). */
+export const MAX_CONTRACT_VALUE_EUR = 10_000_000_000;
+
+type Read<T> = { readonly value: T } | { readonly reason: string };
+
+/** A region, or null to clear it. */
+export function readRegion(value: unknown): Read<SiteRegion | null> {
+  if (value === null) return { value: null };
+  return typeof value === 'string' && (SITE_REGIONS as readonly string[]).includes(value)
+    ? { value: value as SiteRegion }
+    : { reason: 'unknown-region' };
+}
+
+/** A contract value in euro, at most to the cent, returned in cents; null clears it. */
+export function readContractValue(value: unknown): Read<number | null> {
+  if (value === null) return { value: null };
+  if (
+    typeof value !== 'number' ||
+    !Number.isFinite(value) ||
+    value < 0 ||
+    value > MAX_CONTRACT_VALUE_EUR
+  )
+    return { reason: 'range' };
+  const cents = Math.round(value * 100);
+  // More than two decimals would be rounded silently; refuse it instead.
+  return Math.abs(cents - value * 100) > 1e-6 ? { reason: 'cents' } : { value: cents };
+}
+
+export function readContractRole(value: unknown): Read<ContractRole | null> {
+  if (value === null) return { value: null };
+  return typeof value === 'string' && (CONTRACT_ROLES as readonly string[]).includes(value)
+    ? { value: value as ContractRole }
+    : { reason: 'unknown-role' };
+}
+
+/** 0, 1 or 2 (two or more), as a declaration of works counts them; null clears it. */
+export function readSubcontractingLevels(value: unknown): Read<number | null> {
+  if (value === null) return { value: null };
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 2
+    ? { value }
+    : { reason: 'range' };
 }
 
 /** The physical place where work happens. */
@@ -60,6 +120,8 @@ export interface Worksite {
    * Visible wherever the address is, and to no one else.
    */
   readonly officialAttendanceUrl: string | null;
+  /** Null until an administrator records it; regional rules stay unknown until then. */
+  readonly region: SiteRegion | null;
   readonly state: RecordState;
   readonly version: number;
 }
