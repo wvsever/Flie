@@ -31,6 +31,7 @@ export async function resetDatabase(): Promise<void> {
       'vehicle_trips',
       'vehicle_assignments',
       'vehicles',
+      'compliance_evidence',
       'official_submissions',
       'site_declarations',
       'worker_official_ids',

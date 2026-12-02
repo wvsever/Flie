@@ -182,32 +182,6 @@ export const pagesNl: PageMessages = {
   'ciaw.note':
     'Opent de officiële dienst in een nieuw tabblad, waar je aanmeldt met de beveiligde toegang van het bedrijf. Flie stuurt er niets naartoe, bewaart geen resultaat en registreert niemand.',
   'ciaw.offline': 'Checkinatwork heeft verbinding nodig. Flie bewaart niets om later te versturen.',
-  'compliance.title': 'Verplichtingen vandaag',
-  'compliance.hint':
-    'Wat de vastgelegde regels voor elke open werf vandaag zeggen. Onbekend betekent dat iemand het moet nakijken: Flie gokt nooit en geeft geen algemeen oordeel over naleving.',
-  'compliance.obligation.official-attendance': 'Officiële aanwezigheidsregistratie',
-  'compliance.obligation.declaration-of-works': 'Aangifte van werken',
-  'compliance.state.required': 'Verplicht',
-  'compliance.state.not-applicable': 'Niet van toepassing',
-  'compliance.state.unknown': 'Onbekend',
-  'compliance.service': 'Via {service}.',
-  'compliance.action.register-through-provider': 'Registraties gaan via de gekoppelde dienst.',
-  'compliance.action.register-in-checkinatwork':
-    'Registreer de dagelijkse aanwezigheid van elke ingeplande werknemer in Checkinatwork vóór het werk begint.',
-  'compliance.action.workers-register-in-ciao':
-    'Elke werknemer registreert aankomst en vertrek zelf, op de werf, via een officiële weg.',
-  'compliance.action.record-declaration': 'Leg de aangifte van werken van de werf vast.',
-  'compliance.action.configure-ciao-start':
-    'Stel de startdatum van CIaO voor de bouw in zodra die bevestigd is.',
-  'compliance.action.review': 'Iemand moet dit nakijken.',
-  'compliance.action.none': 'Niets te doen.',
-  'compliance.reason.rule-not-validated':
-    'Het rechtsinstrument en de datum van inwerkingtreding zijn nog niet vastgelegd in Flie',
-  'compliance.reason.no-rule-recorded': 'Er is geen regel vastgelegd voor deze dag',
-  'compliance.reason.not-modelled': 'Flie modelleert deze verplichting nog niet',
-  'compliance.noSites': 'Geen open werven.',
-  'compliance.sources': 'Regels en bronnen',
-  'compliance.notRecorded': 'rechtsinstrument en datum niet vastgelegd',
   'officialLink.title': 'Officiële aanwezigheid (Check in and out at work)',
   'officialLink.hint':
     'Plak de link of het QR-doel van de werf uit de aangifte van werken. Werkers die hier gepland zijn, zien dan Officiële aanwezigheid registreren op Vandaag, dat de overheidsdienst opent. Flie verstuurt daar niets.',
@@ -430,6 +404,93 @@ export const pagesNl: PageMessages = {
   'overview.toAccept': 'Werkbonnen te aanvaarden',
   'overview.week': 'week van {date}',
   'overview.none': 'Niets te doen.',
+  'compliance.title': 'Verplichtingen',
+  'compliance.intro':
+    'Wat de vastgelegde regels vandaag per werf zeggen. Onbekend betekent dat Flie het niet kan afleiden uit wat is vastgelegd; het wordt nooit als niet verplicht behandeld.',
+  'compliance.date': 'Voor {date}, voor het bedrijf.',
+  'compliance.dayNav': 'Getoonde dag',
+  'compliance.previousDay': 'Vorige dag',
+  'compliance.nextDay': 'Volgende dag',
+  'compliance.today': 'Vandaag',
+  'compliance.noProject': 'Werven zonder project',
+  'compliance.counts': '{required} verplicht, {unknown} onbekend',
+  'compliance.noSites': 'Geen actieve werven om na te kijken.',
+  'compliance.next': 'Volgende stap:',
+  'compliance.notApplicable': 'Niet van toepassing ({count})',
+  'compliance.sources': 'Regels en bronnen',
+  'compliance.version': 'versie {version}',
+  'compliance.validFrom': 'beslist vanaf {date}',
+  'compliance.noInstrument':
+    'Nog geen rechtsbron vastgelegd, dus deze regel staat alleen als onbekend.',
+  'compliance.notAdvice':
+    'Dit is een lezing van de vastgelegde bronnen, geen juridisch advies. Kijk het na met je adviseur of sociaal secretariaat.',
+  'compliance.obligation.attendance-ciaw': 'Dagelijkse aanwezigheid in Checkinatwork (CIAW)',
+  'compliance.obligation.attendance-ciao-construction':
+    'Aankomst en vertrek in Check In and Out at Work (CIaO), bouw',
+  'compliance.obligation.attendance-ciao-cleaning':
+    'Begin, einde en pauzes in Check In and Out at Work (CIaO), schoonmaak',
+  'compliance.obligation.declaration-of-works': 'Aangifte van werken',
+  'compliance.state.required': 'Verplicht',
+  'compliance.state.not-applicable': 'Niet van toepassing',
+  'compliance.state.unknown': 'Onbekend',
+  'compliance.reason.threshold-reached':
+    'De vastgelegde aangifte valt onder de regel en bereikt de drempel.',
+  'compliance.reason.activity-not-covered': 'De aangegeven activiteit valt niet onder deze regel.',
+  'compliance.reason.below-threshold': 'Het aangegeven bedrag ligt onder de drempel.',
+  'compliance.reason.before-cleaning-start': 'Vóór de startdatum voor schoonmaak.',
+  'compliance.reason.before-ciao-start': 'Vóór de ingestelde startdatum van CIaO.',
+  'compliance.reason.from-ciao-start': 'Vanaf de ingestelde startdatum van CIaO geldt CIaO.',
+  'compliance.reason.not-in-force': 'Deze regel geldt op deze dag niet meer.',
+  'compliance.reason.other-region': 'Deze regel hoort bij een ander gewest.',
+  'compliance.reason.no-duty-for-party': 'Deze regel legt het bedrijf hier geen plicht op.',
+  'compliance.reason.activity-unknown':
+    'Voor deze werf is op deze dag geen aangifte van werken vastgelegd.',
+  'compliance.reason.activity-not-modelled': 'Flie modelleert deze activiteit niet.',
+  'compliance.reason.declaration-unknown':
+    'Bij de aangifte ontbreekt het nummer, het bedrag of het niveau van onderaanneming.',
+  'compliance.reason.start-date-unknown':
+    'De startdatum van CIaO voor de bouw is in deze installatie niet ingesteld.',
+  'compliance.reason.concrete-before-ciao-start':
+    'Of CIAW deze betonlevering vóór de start van CIaO dekt, is niet uitgeklaard.',
+  'compliance.reason.region-unknown': 'Voor de werf is geen gewest vastgelegd.',
+  'compliance.reason.rule-not-validated':
+    'De rechtsbron en de datum van inwerkingtreding van deze regel zijn nog niet vastgelegd.',
+  'compliance.reason.period-not-validated': 'Voor deze dag is geen versie van de regel nagekeken.',
+  'compliance.reason.other': 'Er is geen uitleg beschikbaar voor dit resultaat.',
+  'compliance.action.register-ciaw-before-work':
+    'registreer elke werknemer elke werkdag in Checkinatwork voordat het werk begint',
+  'compliance.action.provide-registration-means':
+    'zorg dat elke persoon op de werf zich kan registreren en dat ook doet',
+  'compliance.action.register-arrival-departure':
+    'elke persoon registreert zelf elke aankomst en elk vertrek',
+  'compliance.action.register-start-end-breaks':
+    'elke persoon registreert zelf begin, einde en pauzes',
+  'compliance.action.record-declaration': 'leg de aangifte van werken voor deze werf vast',
+  'compliance.action.record-region': 'leg het gewest van deze werf vast',
+  'compliance.action.configure-ciao-start':
+    'vraag wie de installatie beheert om de startdatum van CIaO in te stellen',
+  'compliance.action.ask-adviser': 'kijk het na met je adviseur of sociaal secretariaat',
+  'compliance.keep': 'Bewaren als bewijs',
+  'compliance.kept': 'Bewaard. Het verandert niet als de regels of gegevens veranderen.',
+  'compliance.offline': 'Bewijs bewaren en een status vastleggen vragen een verbinding.',
+  'compliance.keptTitle': 'Bewaard als bewijs ({count})',
+  'compliance.keptBy': 'Bewaard {time} door {name}, regelversie {version}.',
+  'compliance.stale': 'Verouderd',
+  'compliance.statusLabel': 'Wat je vernam',
+  'compliance.reference': 'Referentie (optioneel)',
+  'compliance.record': 'Vastleggen',
+  'compliance.recorded': 'Vastgelegd.',
+  'compliance.referenceInvalid':
+    'Gebruik één regel met letters, cijfers, spaties en . / : # _ - (hoogstens 64).',
+  'compliance.statusNote':
+    'Verouderd betekent dat de gegevens of de regel voor die dag veranderd zijn sinds het bewaard werd; bewaar opnieuw om het nieuwe resultaat te zien. Een status is wat een persoon vastlegde, geen antwoord van een overheid.',
+  'compliance.noStatus': 'Niet verplicht bij het bewaren, dus zonder status.',
+  'compliance.noReference': 'geen referentie',
+  'compliance.statusBy': '{status}, vastgelegd {time} door {name} ({reference}).',
+  'compliance.status.pending': 'Nog geen status vastgelegd.',
+  'compliance.status.confirmed': 'Bevestigd',
+  'compliance.status.remarks': 'Opmerkingen',
+  'compliance.status.refused': 'Geweigerd',
   'overview.rateLimits': 'Verzoeken geweigerd omdat ze te snel kwamen',
   'overview.rateLimitSignIn':
     'Aanmelden: geweigerd in {minutes} minuut/minuten van de laatste 24 uur, laatst om {time}.',

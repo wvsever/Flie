@@ -145,12 +145,18 @@ paths:
                     description: The configured OIDC providers, in display order.
                     items:
                       type: object
-                      required: [id, name]
+                      required: [id, name, brand]
                       properties:
                         id: { type: string }
                         name:
                           type: [string, 'null']
                           description: Shown on the sign-in button. Null for a single unnamed provider.
+                        brand:
+                          type: [string, 'null']
+                          enum: [google, microsoft, null]
+                          description: >-
+                            Derived from the issuer, never from the name: the app shows that
+                            provider's own branded button. Null for any other provider.
                   development: { type: boolean, description: Local development only. }
                   demo:
                     type: boolean
@@ -862,22 +868,6 @@ paths:
               schema: { $ref: '#/components/schemas/OfficialDay' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
-  /compliance:
-    get:
-      operationId: getComplianceOverview
-      summary: Statutory obligations per open site today, evaluated under the recorded rule versions (administrators all sites, supervisors their supervised sites).
-      description: >-
-        Each evaluation is required, not-applicable or unknown, with the rule version used, a reason code and a next action.
-        Unknown is never resolved by a guess, a rule whose instrument or effective date is not recorded is always unknown,
-        and a day without a recorded rule is unknown. rules lists the recorded versions with their instruments and sources
-        (ADR 0025). Workers get 403.
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/ComplianceOverview' }
-        '403': { $ref: '#/components/responses/Problem' }
   /official-identifiers:
     get:
       operationId: getOfficialIdentifiers
@@ -1695,6 +1685,101 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Dashboard' }
         '403': { $ref: '#/components/responses/Problem' }
+  /compliance:
+    get:
+      operationId: getCompliance
+      summary: Obligations of the rule catalogue, evaluated per active site for one day (BC1).
+      description: >-
+        Each obligation is required, not applicable or unknown for the company, with the rule version that decided it,
+        the reason, the next action and the stored facts it read. Unknown is never resolved by a guess. Administrators
+        see every active site; supervisors only the sites they supervise on that day. Workers get 403. Nothing is
+        read from the request except the day.
+      parameters:
+        - name: date
+          in: query
+          required: false
+          description: The day to evaluate, in the company's time zone. Defaults to today.
+          schema: { $ref: '#/components/schemas/LocalDate' }
+      responses:
+        '200':
+          description: The evaluations.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ComplianceOverview' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /compliance/evidence:
+    post:
+      operationId: keepComplianceEvaluation
+      summary: Keeps one obligation's evaluation of one site and day as evidence (BC1).
+      description: >-
+        Administrators only. The server evaluates again from stored facts and stores the result with the facts and rule
+        version it used; the body names only what to keep. The id is chosen by the browser: the same request again
+        answers 200 with the stored evaluation, another request under the same id is 409 mutation-reused. A future day
+        is 422. A kept evaluation never changes; the overview marks it stale when that day now evaluates differently.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, worksiteId, date, obligation]
+              properties:
+                id: { type: string, format: uuid }
+                worksiteId: { type: string, format: uuid }
+                date: { $ref: '#/components/schemas/LocalDate' }
+                obligation: { $ref: '#/components/schemas/ObligationId' }
+      responses:
+        '200':
+          description: A replay; the stored evaluation.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KeptEvaluationResult' }
+        '201':
+          description: Kept.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KeptEvaluationResult' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /compliance/evidence/{id}/status:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: recordComplianceEvidenceStatus
+      summary: Records what a person learned about a kept, required obligation.
+      description: >-
+        Administrators only. Pending may become confirmed, remarks or refused, and remarks confirmed or refused. The
+        record says who recorded it and when; it never states that an authority decided. Only a kept evaluation whose
+        state is required takes a status (409 not-required). A replayed mutation id returns the stored record; an old
+        version is 409 stale-version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mutationId, version, status]
+              properties:
+                mutationId: { type: string, format: uuid }
+                version: { type: integer, minimum: 1 }
+                status: { type: string, enum: [confirmed, remarks, refused] }
+                reference:
+                  type: [string, 'null']
+                  maxLength: 64
+                  description: 'A receipt or case number: one line of letters, digits, spaces and . / : # _ -'
+      responses:
+        '200':
+          description: The record after the change, or the stored record on a replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KeptEvaluationResult' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/photos:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -2812,6 +2897,191 @@ components:
               worksiteId: { type: string, format: uuid }
               worksiteLabel: { type: string }
               assigneeName: { type: [string, 'null'] }
+    ComplianceOverview:
+      type: object
+      required: [date, evaluatedAt, rules, sites]
+      properties:
+        date: { $ref: '#/components/schemas/LocalDate' }
+        evaluatedAt: { type: string, format: date-time }
+        rules:
+          type: array
+          items:
+            type: object
+            required:
+              [
+                obligation,
+                version,
+                jurisdiction,
+                instruments,
+                register,
+                validFrom,
+                validUntil,
+                validated,
+              ]
+            properties:
+              obligation: { $ref: '#/components/schemas/ObligationId' }
+              version: { type: integer, minimum: 1 }
+              jurisdiction: { type: string, enum: [federal, flanders, brussels, wallonia] }
+              instruments:
+                type: array
+                items:
+                  type: object
+                  required: [citation, url]
+                  properties:
+                    citation: { type: string }
+                    url: { type: string, format: uri }
+              register:
+                {
+                  type: string,
+                  description: 'The regulatory register entry that holds the research.',
+                }
+              validFrom: { $ref: '#/components/schemas/LocalDate' }
+              validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+              validated:
+                {
+                  type: boolean,
+                  description: 'False when the instrument or effective date is not recorded.',
+                }
+        sites:
+          type: array
+          items:
+            type: object
+            required:
+              [worksiteId, worksiteLabel, projectId, projectLabel, inputs, evaluations, kept]
+            properties:
+              worksiteId: { type: string, format: uuid }
+              worksiteLabel: { type: string }
+              projectId: { type: [string, 'null'], format: uuid }
+              projectLabel: { type: [string, 'null'] }
+              inputs:
+                type: object
+                required:
+                  [
+                    declarationId,
+                    declarationVersion,
+                    activity,
+                    amountExclVatCents,
+                    subcontractingLevels,
+                    ciaoStartDate,
+                  ]
+                properties:
+                  declarationId: { type: [string, 'null'], format: uuid }
+                  declarationVersion: { type: [integer, 'null'] }
+                  activity:
+                    {
+                      type: [string, 'null'],
+                      enum: [construction, ready-mixed-concrete, cleaning, meat, other, null],
+                    }
+                  amountExclVatCents: { type: [integer, 'null'] }
+                  subcontractingLevels: { type: [integer, 'null'] }
+                  ciaoStartDate:
+                    { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+              kept:
+                type: array
+                items: { $ref: '#/components/schemas/KeptEvaluation' }
+              evaluations:
+                type: array
+                items:
+                  type: object
+                  required: [obligation, ruleVersion, party, state, reason, nextAction]
+                  properties:
+                    obligation: { $ref: '#/components/schemas/ObligationId' }
+                    ruleVersion: { type: [integer, 'null'] }
+                    party: { type: string, enum: [company, person-on-site] }
+                    state: { type: string, enum: [required, not-applicable, unknown] }
+                    reason: { type: string }
+                    nextAction:
+                      type: [string, 'null']
+                      enum:
+                        - register-ciaw-before-work
+                        - provide-registration-means
+                        - register-arrival-departure
+                        - register-start-end-breaks
+                        - record-declaration
+                        - record-region
+                        - configure-ciao-start
+                        - ask-adviser
+                        - null
+    ComplianceEvaluation:
+      type: object
+      required: [obligation, ruleVersion, party, state, reason, nextAction]
+      properties:
+        obligation: { $ref: '#/components/schemas/ObligationId' }
+        ruleVersion: { type: [integer, 'null'] }
+        party: { type: string, enum: [company, person-on-site] }
+        state: { type: string, enum: [required, not-applicable, unknown] }
+        reason: { type: string }
+        nextAction: { type: [string, 'null'] }
+    ComplianceInputs:
+      type: object
+      required:
+        [
+          declarationId,
+          declarationVersion,
+          activity,
+          amountExclVatCents,
+          subcontractingLevels,
+          ciaoStartDate,
+        ]
+      properties:
+        declarationId: { type: [string, 'null'], format: uuid }
+        declarationVersion: { type: [integer, 'null'] }
+        activity: { type: [string, 'null'] }
+        amountExclVatCents: { type: [integer, 'null'] }
+        subcontractingLevels: { type: [integer, 'null'] }
+        ciaoStartDate: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    KeptEvaluation:
+      type: object
+      required:
+        [
+          id,
+          worksiteId,
+          date,
+          evaluation,
+          inputs,
+          status,
+          statusReference,
+          statusBy,
+          statusAt,
+          recordedBy,
+          recordedAt,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        date: { $ref: '#/components/schemas/LocalDate' }
+        evaluation: { $ref: '#/components/schemas/ComplianceEvaluation' }
+        inputs: { $ref: '#/components/schemas/ComplianceInputs' }
+        status: { type: string, enum: [pending, confirmed, remarks, refused] }
+        statusReference: { type: [string, 'null'] }
+        statusBy: { type: [string, 'null'], format: uuid }
+        statusAt: { type: [string, 'null'], format: date-time }
+        recordedBy: { type: string, format: uuid }
+        recordedAt: { type: string, format: date-time }
+        version: { type: integer, minimum: 1 }
+        recordedByName: { type: string, description: 'In the overview only.' }
+        statusByName: { type: [string, 'null'], description: 'In the overview only.' }
+        stale:
+          {
+            type: boolean,
+            description: 'In the overview only: that day now evaluates differently.',
+          }
+    KeptEvaluationResult:
+      type: object
+      required: [kept, replayed]
+      properties:
+        kept: { $ref: '#/components/schemas/KeptEvaluation' }
+        replayed: { type: boolean }
+    ObligationId:
+      type: string
+      enum:
+        [
+          attendance-ciaw,
+          attendance-ciao-construction,
+          attendance-ciao-cleaning,
+          declaration-of-works,
+        ]
     Photo:
       type: object
       required: [id, workOrderId, contentType, sizeBytes, createdAt]
@@ -3151,65 +3421,6 @@ components:
               place: { $ref: '#/components/schemas/OfficialPlace' }
               updatedAt: { type: string, format: date-time }
         canStoreNationalNumbers: { type: boolean }
-    ComplianceOverview:
-      type: object
-      required: [date, sites, rules]
-      properties:
-        date: { $ref: '#/components/schemas/LocalDate' }
-        sites:
-          type: array
-          items:
-            type: object
-            required: [worksiteId, evaluations]
-            properties:
-              worksiteId: { type: string, format: uuid }
-              evaluations:
-                type: array
-                items:
-                  type: object
-                  required: [obligation, ruleVersion, state, reason, provider, nextAction]
-                  properties:
-                    obligation: { type: string, enum: [official-attendance, declaration-of-works] }
-                    ruleVersion: { type: [string, 'null'] }
-                    state: { type: string, enum: [required, not-applicable, unknown] }
-                    reason: { type: string }
-                    provider: { type: [string, 'null'], enum: [ciaw, ciao, null] }
-                    nextAction:
-                      type: string
-                      enum:
-                        [
-                          register-through-provider,
-                          register-in-checkinatwork,
-                          workers-register-in-ciao,
-                          record-declaration,
-                          configure-ciao-start,
-                          review,
-                          none,
-                        ]
-        rules:
-          type: array
-          items:
-            type: object
-            required:
-              [
-                obligation,
-                version,
-                region,
-                instrument,
-                source,
-                effectiveFrom,
-                effectiveUntil,
-                validated,
-              ]
-            properties:
-              obligation: { type: string }
-              version: { type: string }
-              region: { type: string }
-              instrument: { type: [string, 'null'] }
-              source: { type: string }
-              effectiveFrom: { type: [string, 'null'], format: date }
-              effectiveUntil: { type: [string, 'null'], format: date }
-              validated: { type: boolean }
     OfficialSubmissionCreate:
       type: object
       required: [id, workerId, worksiteId, action, occurredAt]

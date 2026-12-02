@@ -256,6 +256,7 @@ export async function sweepOldRecords(
       0 ||
     (workOrders?.workOrders ?? 0) > 0 ||
     (officialSubmissions?.submissions ?? 0) > 0 ||
+    (officialSubmissions?.complianceEvidence ?? 0) > 0 ||
     (mileage?.trips ?? 0) > 0;
   const ended =
     cutoffs.ended === null || plansDeleted

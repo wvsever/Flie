@@ -37,7 +37,6 @@ import {
 import type { Failure, Result } from '../application/result';
 import * as sites from '../application/sites';
 import * as declarations from '../application/declarations';
-import { complianceOverview } from '../application/compliance';
 import {
   reconcileSubmission,
   submitOfficialAttendance,
@@ -58,6 +57,13 @@ import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
 import { dashboard } from '../application/dashboard';
+import {
+  complianceOverview,
+  keepEvaluation,
+  recordEvidenceStatus,
+  type ComplianceDeps,
+} from '../application/compliance';
+import { D1EvidenceStore } from './adapters/d1-evidence-store';
 import * as photos from '../application/photos';
 import * as planning from '../application/planning';
 import * as absenceRequests from '../application/absence-requests';
@@ -87,7 +93,11 @@ import { D1SiteStore } from './adapters/d1-site-store';
 import { D1TimeStore } from './adapters/d1-time-store';
 import { D1TimesheetStore } from './adapters/d1-timesheet-store';
 import { D1WorkOrderStore } from './adapters/d1-work-order-store';
-import { parseSignInProviders } from '../domain/sign-in-providers';
+import {
+  parseSignInProviders,
+  providerBrand,
+  type ProviderBrand,
+} from '../domain/sign-in-providers';
 import demoSeedSql from '../../../database/seed/demo.sql';
 import {
   DEMO_DISABLED,
@@ -173,7 +183,12 @@ function demoDisabled(context: Context): Response {
 
 interface SignInProviders {
   /** What the sign-in page may show: never issuers, client ids or secrets. */
-  readonly offered: readonly { readonly id: string; readonly name: string | null }[];
+  readonly offered: readonly {
+    readonly id: string;
+    readonly name: string | null;
+    /** From the issuer: the app may show that provider's own branded button. */
+    readonly brand: ProviderBrand | null;
+  }[];
   readonly find: OidcProviders;
 }
 
@@ -200,7 +215,11 @@ function signInProviders(env: Env): SignInProviders {
     cachedProviders = {
       key,
       providers: {
-        offered: configs.map(({ id, name }) => ({ id, name })),
+        offered: configs.map(({ id, name, issuer }) => ({
+          id,
+          name,
+          brand: providerBrand(issuer),
+        })),
         find: (providerId) => adapters.get(providerId) ?? null,
       },
     };
@@ -592,6 +611,19 @@ const SITE_HANDLERS = {
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
   ),
+  'compliance.get': siteRead(
+    (c) => complianceOverview(complianceDeps(c), c.actor, c.url.searchParams.get('date')),
+    (overview) => overview,
+  ),
+  'complianceEvidence.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await keepEvaluation(complianceDeps(c), c.actor, body);
+      // A replay answers 200 with the stored evaluation, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'complianceEvidence.status': siteMutation((c, b) =>
+    recordEvidenceStatus(complianceDeps(c), c.actor, id(c), b),
+  ),
   'me.workOrders': siteRead(
     (c) => workOrders.myWorkOrders(c.sites, c.actor),
     (orders) => ({ workOrders: orders }),
@@ -626,10 +658,6 @@ const SITE_HANDLERS = {
   ),
   'declaration.remove': siteMutation((c, b) =>
     declarations.removeDeclaration(officialDeps(c), c.actor, id(c), b),
-  ),
-  'compliance.get': siteRead(
-    (c) => complianceOverview({ ...officialDeps(c), store: c.sites.store }, c.actor),
-    (overview) => overview,
   ),
   'officialIdentifiers.get': siteRead(
     async (c) => officialIds.officialIdentifiers(await idDeps(c), c.actor),
@@ -755,6 +783,17 @@ function officialContexts(env: Env): OfficialContextSource | null {
 }
 
 /** Declarations and official attendance (BE2): no provider unless the mock is enabled locally. */
+function complianceDeps(c: Context): ComplianceDeps {
+  return {
+    declarations: new D1DeclarationStore(c.env.DB),
+    evidence: new D1EvidenceStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+    ciaoStartDate: ciaoStartDate(c.env),
+  };
+}
+
 function officialDeps(c: Context): declarations.DeclarationDeps & OfficialAttendanceDeps {
   const declarationStore = new D1DeclarationStore(c.env.DB);
   return {

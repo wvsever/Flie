@@ -12,6 +12,12 @@ export interface SignInProviderConfig {
   readonly issuer: string;
   readonly clientId: string;
   readonly clientSecret?: string | undefined;
+  /**
+   * A multi-tenant provider such as Microsoft Entra ID's `common` endpoint, whose discovered
+   * issuer names a `{tenantid}` placeholder: each ID token's issuer must then equal that
+   * template filled with the token's own `tid`. Only from the JSON list, never implied.
+   */
+  readonly tenantIssuer?: boolean;
 }
 
 export interface SignInProviderSettings {
@@ -75,14 +81,22 @@ function readList(
   const issuers = new Set<string>();
   for (const entry of parsed as unknown[]) {
     if (typeof entry !== 'object' || entry === null) return [];
-    const { id, name, issuer, clientId } = entry as Record<string, unknown>;
+    const { id, name, issuer, clientId, tenantIssuer } = entry as Record<string, unknown>;
     if (typeof id !== 'string' || !ID_PATTERN.test(id) || ids.has(id)) return [];
     if (typeof name !== 'string' || name.trim() === '' || name.length > 40) return [];
     if (typeof issuer !== 'string' || !isHttpsUrl(issuer) || issuers.has(issuer)) return [];
     if (typeof clientId !== 'string' || clientId.trim() === '' || clientId.length > 200) return [];
+    if (tenantIssuer !== undefined && typeof tenantIssuer !== 'boolean') return [];
     ids.add(id);
     issuers.add(issuer);
-    providers.push({ id, name: name.trim(), issuer, clientId, clientSecret: secrets.get(id) });
+    providers.push({
+      id,
+      name: name.trim(),
+      issuer,
+      clientId,
+      clientSecret: secrets.get(id),
+      ...(tenantIssuer === true ? { tenantIssuer: true } : {}),
+    });
   }
   return providers;
 }
@@ -104,4 +118,26 @@ export function parseSignInProviders(
       clientSecret: settings.clientSecret,
     },
   ];
+}
+
+/** A provider whose own sign-in button the app may show, under that provider's brand rules. */
+export type ProviderBrand = 'google' | 'microsoft';
+
+/**
+ * The brand of a provider, from its issuer only, never from its configured name: Google's
+ * single issuer, or Microsoft Entra ID's login host (any tenant or the multi-tenant endpoints).
+ * Any other issuer has no brand and gets the app's own button.
+ */
+export function providerBrand(issuer: string): ProviderBrand | null {
+  let url: URL;
+  try {
+    url = new URL(issuer);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:') return null;
+  if (url.host === 'accounts.google.com' && (url.pathname === '/' || url.pathname === ''))
+    return 'google';
+  if (url.host === 'login.microsoftonline.com') return 'microsoft';
+  return null;
 }

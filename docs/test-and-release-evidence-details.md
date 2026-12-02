@@ -1005,34 +1005,72 @@ The checks:
 - **Browser:** the browser-test server enables the mock, so the existing CIAW presence test still registers through it and no pointer appears, as intended.
 - **Not shown:** anything in the Checkinatwork service itself, which needs the company's secured access.
 
-**Results: the compliance engine's first slice (BC1), 30 November 2026** — [ADR 0025](adr/0025-compliance-engine.md). Local only, with synthetic data.
+**Results: compliance engine, first slice (BC1), 30 November 2026** — [ADR 0025](adr/0025-compliance-engine.md), proposed. Local only, synthetic data, no new table or migration, nothing sent to any authority.
 
-`npm run check`:
+`npm run check` ran every stage, with these results:
 
-- **Passed:** backend 690 tests; workload 21; Angular 228; smoke 14/14; backup rehearsal 18/18 over 43 tables; bootstrap 10/10; Node host rehearsal 15/15; demo rehearsal.
-- **Failed:** two Playwright tests, `offline.spec.ts` "signing out with unsent actions asks first" on both projects. The test opened the account menu with `locator('summary')`, which now also matched the card's **Rules and sources** disclosure.
-- **Fix:** that test and three others using the same locator now open the account menu by its label. The whole Playwright suite then passed, 126 of 126.
+- format, lint (after fixing 12 lint errors in the new tests), type and repository checks passed;
+- backend: 702 tests in 57 files in workerd, and 21 on Node.js;
+- Angular: 234 tests in 45 files;
+- workload: 2;
+- first download: 299.84 kB raw, 80.86 kB with Brotli (the card is in the lazily loaded Today chunk, not `main`);
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 43 tables;
+- bootstrap checks: 10/10;
+- Node host: 15/15;
+- demo browser tests: 7.
 
-The checks:
+Playwright then failed 2 tests, both caused by this change. A supervisor's page now has a second `<summary>`, so the shared `summary` selector in the sign-out tests matched two elements. The tests now open the account menu by its label, and a separate `npm run e2e` run passed 126 of 126.
 
-- **Domain** (7 tests):
-  - Every validated rule names its instrument and effective date.
-  - Covered construction before the start date is required through CIAW and points to Checkinatwork without a provider. From the start date it is CIaO, and workers register personally.
-  - A site without a declaration, without an amount or without a configured start date is unknown, with the matching next action. Below the threshold is not applicable.
-  - The declaration of works is unknown with `rule-not-validated`.
-  - A day before the first recorded version is unknown, not "no duty".
-  - A new version from 1 July 2027 changes evaluation from that day only; 30 June evaluates as before.
-- **API** (2 tests):
-  - An administrator sees both open sites, not the archived one.
-  - Without a declaration, attendance is unknown and asks for the declaration. After a covered cleaning declaration it is required through CIaO, with workers registering personally.
-  - The supervisor sees only Harbour Lane, the worker gets 403, and anonymous gets 401.
-- **Angular** (3 tests): unknown is shown before required; each obligation shows its next action, and the reason when it is not required. The rules show their instruments, or "not recorded". Sites are ordered by name, and the word "compliant" never appears.
-- **Browser:**
-  - The administrator sees Harbour Lane with two unknown obligations, the next action and the sources. Axe passes.
-  - The supervisor sees one site, and the worker sees no card.
-  - The accessibility gate covers the card on Today for the administrator and the supervisor.
-- **Demo:** the demo company now declares construction above €500,000 at Gent and below it at Leuven, and the snapshot was regenerated. The demo guide has the steps.
-- **Not shown:** evidence states, stored evaluations, chain and regional rules, and any obligation beyond these two.
+| Check | Actual result |
+|---|---|
+| Rule catalogue | Domain tests: every validated version names at least one instrument with an https link and a register entry; the unvalidated declaration-of-works version names none; at most one version decides any obligation on a day. |
+| Three states | CIAW is required for covered construction (€750,000 and exactly €500,000) before a configured start, CIaO from it, for the company and, for CIaO, for each person on site. At €499,999.99 the result is not applicable. A missing declaration, amount or subcontracting level, or an unset start date, is unknown with the next action that would settle it. A day before a version's validated start is unknown with no version. Cleaning follows €30,000/€5,000/none by subcontracting level from 1 September 2024. |
+| Agreement with BE2 | Across activities, amounts, chains, two dates and two start settings, the engine requires exactly the obligation the official attendance resolver picks, and none where it picks none or review. |
+| Versions | A synthetic version 2 from 1 January 2027 decides 1 January but not 31 December 2026, which stays with version 1; after a version that ended without a successor the rule is not in force. |
+| Regions | A synthetic Flemish rule is unknown for a site without a region and not applicable in Wallonia. |
+| Resolver order | A declared construction amount below €500,000 is now *none* without a start date (it was *review*); without a declaration it stays *review*. |
+| API and isolation | `GET /compliance` for a mixed project: the declared site requires CIAW and returns the declaration version and amount it read; the undeclared site of the same project stays unknown; the archived site is left out. The supervisor sees only Harbour Lane 12, and nothing before their assignment starts. Workers get 403, anonymous callers 401, an invalid day 422. Query fields other than `date` are ignored. |
+| Screen | Angular tests: per-project counts that keep unknowns, unknown before required, rows with the same reason joined, administrator links to the site and the official attendance page, none for supervisors, an unexplained reason shown as such, sources with `noopener`, and Dutch and French text. Browser: the administrator follows the yard's link to its site page, sees the Welfare Act source and no "compliant" wording, and Axe passes; the supervisor does not see the yard. An Axe target-size violation on stacked source links was fixed before the run. |
+| Demo | The demo company declares cleaning at the school (required), construction in Gent (unknown: no start date configured) and a small house in Brugge (not applicable). Mechelen has none (unknown). The generator checks all three states and the demo guide browser test checks each site. |
+
+- **Not shown:** kept evaluations as evidence and their states, deadlines, site regions, project value and chain, evaluation per worker, any validated declaration-of-works rule, and the three obligations against a legal adviser's reading.
+
+**Results: kept compliance evaluations (BC1), 30 November 2026** — [ADR 0025 amendment](adr/0025-compliance-engine.md#amendment-kept-evaluations-30-november-2026), migration `0030`. Local only, synthetic data, nothing sent to any authority.
+
+The first `npm run check` stopped at lint on 3 errors in the new code: a redundant union type and two `expect.any` assertions. After fixing them, `npm run check` passed with exit 0:
+
+- backend: 722 tests in workerd, and 21 on Node.js;
+- Angular: 239 tests;
+- workload: 2;
+- first download: 299.95 kB raw, 80.86 kB with Brotli, 0.05 kB under the 300 kB budget;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 44 tables;
+- bootstrap checks: 10/10;
+- Node host: 15/15;
+- demo browser tests: 8;
+- Playwright: 126.
+
+| Check | Actual result |
+|---|---|
+| Kept from stored facts | A request naming another state and inputs was ignored: the server kept CIAW as required, rule version 1, with the declaration's €750,000 and version. The same request again answered 200 `replayed`; another obligation under the same id was 409 `mutation-reused`. |
+| Never rewritten, marked stale | After the declaration was removed, the kept record still read required and construction, marked stale. With the CIaO start date unset it stayed required and stale. Application test: with a synthetic version 2 from 1 January 2027, 15 January evaluates to version 2 and required. 31 December stays version 1. The record kept under version 1 is unchanged and stale. |
+| Status | Remarks with reference ` R-2026/17 ` was stored trimmed at version 2. The same mutation id replayed, and with another status it was `mutation-reused`. An old version was `stale-version`. Remarks then confirmed was accepted, confirmed then refused was `status-not-allowed`, and `pending` or a two-line reference were 422. An unknown kept evaluation was `not-required`. |
+| Access | Supervisors and workers get 403 on keeping and recording, anonymous callers 401. A supervisor reads only the records of their own site. A future day is 422, an unknown site 404, an unknown obligation or a malformed id 422. |
+| Retention | With a one-year official-registration period, the nightly run deleted a record changed one day before the cutoff, with its audit event, and kept one changed on the cutoff day. |
+| Screen | Angular tests cover: one keep request per required or unknown obligation, none for not applicable; a lost keep sent again with the same ids; a status with its reference; a reference with markup refused before sending; stale and recorded statuses shown; and no form or button for supervisors. In the browser, the administrator kept the yard's result and saw who kept it and that it takes no status. Axe passes on every administrator, supervisor and worker screen in three languages. |
+
+- **Not shown:** deadlines, a person's own export of what they recorded, and evidence per worker.
+
+**Results: kept evidence in the demo and earlier days on the obligations card (BC1), 1 December 2026** — Local only, synthetic data.
+
+- **Card:** the obligations card moves to earlier days and back, never past today. An Angular test asks for `?date=2026-11-30`, shows it, and asks for today again without a day.
+- **Demo data:** the demo generator keeps yesterday's results. The school's CIaO result is recorded as confirmed with `SYNTH-0001`. Gent's CIAW result was kept before its declared amount was corrected, so it shows as stale. The generator checks both, and `npm run demo:snapshot` wrote 3,472 rows in 38 tables. The demo guide browser test goes back one day and checks both records.
+- **Bug found by the demo:** an uncommitted edit had removed the day from the wrong insert. The generator's keep answered 500 until both bindings were put right, and the API tests then passed again. The broken version never reached a commit.
+- **Snapshot test:** it assumed the snapshot was made on a Monday. Made on a Tuesday, it asked for a Tuesday as last week and got 422. It now takes the Monday of the previous week.
+- **Full check:** `npm run check` stopped once at lint, on a missing return type in the generator.
+  - After the fix, every stage passed: backend 722 tests in workerd and 21 on Node.js; Angular 240; first download 299.95 kB (80.88 kB with Brotli); smoke 14/14; backup 18/18 over 44 tables; bootstrap 10/10; Node host 15/15; demo browser tests 8.
+  - Playwright then had 1 failure out of 126: the desktop vehicles test saw a 409. It passed alone on both projects, and a second `npm run e2e` passed 126 of 126. It looks like a clash between the mobile and desktop runs in the shared test database, not related to this change.
 
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
@@ -1151,7 +1189,7 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Owner** — Operator
 
-**Results: local implementation, 30 November 2026** — Local only; no provider registered, nothing deployed. `backend/test/worker/demo-auth-api.test.ts` (22 tests) covers the methods answer, no one-click members even on loopback, the development reviewer refused off loopback or without the flag, persona routes absent elsewhere, an invitation-carrying sign-in refused, no business actor before a choice (401), only active members listed and only to a reviewer, nothing written to the company audit log and only an identity hash stored, the role read from D1 despite a forged `role`, switching without signing in again, deactivated, unknown and malformed choices, a stale choice refused with 409 `persona-changed`, a cross-site choice refused, a persona deactivated after selection dropping to no actor, changes naming an earlier or no persona version refused and the current one accepted, reads naming an earlier version refused, two reviewers keeping their own personas, sign-out, the eight-hour expiry, the nightly reset ending sessions and forgetting reviewers, and invitations refused as the administrator persona. `oidc-flow.test.ts` adds 6 reviewer tests against a synthetic provider: any valid identity becomes a reviewer and never a member, a returning identity is recognised, the same subject at two providers stays apart, a callback answered by another provider (mix-up), a wrong audience and a wrong issuer are refused, and an attempt with an invitation is refused. `demo-api.test.ts` adds that the authenticated flag outside the demo entry offers no sign-in, honours no session and never resets data. Frontend: `persona.spec.ts` (7, after the compact role tabs), new cases in `session.service.spec.ts` (5) and `sign-in.spec.ts` (2). A Chromium walk on `npm run demo:reviewer` at 390 px signed in as a local development reviewer, chose a worker, switched to the administrator from the banner, switched a second tab to a supervisor, saw the first tab's change refused with 409 and signed out to `{"user":null}`. Full `npm run check`: exit 0; backend 615 tests, frontend 175 after the compact persona page, workload 2, smoke 14/14, backup rehearsal 18/18, bootstrap 10/10, demo guide browser tests 6/6, browser tests 118/118; first download 299.58 kB of 300 kB after moving the persona page's messages to the page catalogue. After merging main (E2, E3 and the Node.js host), the full check passed again: backend 681 tests in workerd and 21 on Node.js, frontend 225, workload 2, smoke 14/14, backup rehearsal 18/18, bootstrap 10/10, Node host rehearsal 15/15, demo guide 6/6, browser tests 124/124; first download 299.84 kB of 300 kB after shortening the demo's core messages, so the budget has almost no room left. **Not done:** real Google and Microsoft sign-in (Microsoft's multi-tenant issuer is a known blocker for the strict issuer check), staging, free-tier measurement of the new routes, a browser test in CI for the persona flow, and the privacy notice.
+**Results: local implementation, 30 November 2026** — Local only; no provider registered, nothing deployed. `backend/test/worker/demo-auth-api.test.ts` (22 tests) covers the methods answer, no one-click members even on loopback, the development reviewer refused off loopback or without the flag, persona routes absent elsewhere, an invitation-carrying sign-in refused, no business actor before a choice (401), only active members listed and only to a reviewer, nothing written to the company audit log and only an identity hash stored, the role read from D1 despite a forged `role`, switching without signing in again, deactivated, unknown and malformed choices, a stale choice refused with 409 `persona-changed`, a cross-site choice refused, a persona deactivated after selection dropping to no actor, changes naming an earlier or no persona version refused and the current one accepted, reads naming an earlier version refused, two reviewers keeping their own personas, sign-out, the eight-hour expiry, the nightly reset ending sessions and forgetting reviewers, and invitations refused as the administrator persona. `oidc-flow.test.ts` adds 6 reviewer tests against a synthetic provider: any valid identity becomes a reviewer and never a member, a returning identity is recognised, the same subject at two providers stays apart, a callback answered by another provider (mix-up), a wrong audience and a wrong issuer are refused, and an attempt with an invitation is refused. `demo-api.test.ts` adds that the authenticated flag outside the demo entry offers no sign-in, honours no session and never resets data. Frontend: `persona.spec.ts` (7, after the compact role tabs), new cases in `session.service.spec.ts` (5) and `sign-in.spec.ts` (2). A Chromium walk on `npm run demo:reviewer` at 390 px signed in as a local development reviewer, chose a worker, switched to the administrator from the banner, switched a second tab to a supervisor, saw the first tab's change refused with 409 and signed out to `{"user":null}`. Full `npm run check`: exit 0; backend 615 tests, frontend 175 after the compact persona page, workload 2, smoke 14/14, backup rehearsal 18/18, bootstrap 10/10, demo guide browser tests 6/6, browser tests 118/118; first download 299.58 kB of 300 kB after moving the persona page's messages to the page catalogue. After merging main (E2, E3 and the Node.js host), the full check passed again: backend 681 tests in workerd and 21 on Node.js, frontend 225, workload 2, smoke 14/14, backup rehearsal 18/18, bootstrap 10/10, Node host rehearsal 15/15, demo guide 6/6, browser tests 124/124; first download 299.84 kB of 300 kB after shortening the demo's core messages, so the budget has almost no room left. **Superseded below:** the multi-tenant issuer, the browser test and a draft privacy notice followed.
 
 ## EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4
 
@@ -1173,3 +1211,5 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `npm run check` passed: format, lint, type checks (now including `tsconfig.node-host.json`), repository checks, backend 569 tests in workerd and 21 on Node.js, Angular 154, workloads 2, build, bundle 294.16 kB, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo guide 6 and browser 110.
 - **Found by the measurement and fixed:** the first run ended at 583.8 MiB resident, with the weekly review at 14.6 / 33.3 ms. A loop of 1,000 weekly reviews took the process past 1.9 GiB while the JavaScript heap stayed under 70 MiB. The cause was the shared date code building a new `Intl.DateTimeFormat` on every call; their native memory is freed late. Reusing one formatter per time zone brought the same loop to a flat 139 MiB and gave the figures above. The Worker uses the same code, so it allocates less too; that was not measured in workerd.
 - **Not proven:** a hosted S3 provider (only the test server, path-style), a container or server install, TLS behind a reverse proxy, OIDC sign-in on Node.js, backup and restore of the SQLite file, concurrent load, rate limits per process, and moving back to Cloudflare.
+
+**Results: Microsoft multi-tenant issuer, deployment configuration and browser test, 30 November 2026** — Local only; no client registered, nothing deployed. `backend/test/worker/oidc-tenant.test.ts`, 9 tests against a synthetic Entra-style `common` provider through the adapter's fetch seam: a token carrying its own tenant's issuer is accepted and stored with that issuer; the same subject in two tenants stays apart; an issuer of another tenant than `tid`, a missing `tid`, and `tid` values `common`, `../evil`, a UUID with a path, a number and an upper-case UUID are refused; a token for another client is refused; discovery documents with a fixed issuer, another origin, two placeholders or plain http are refused; without `tenantIssuer` the templated issuer fails as before. `sign-in-providers.test.ts` adds that `tenantIssuer` is read only as a boolean from the list. `scripts/render-wrangler-config.ts demo` was run by hand: with no provider list it refused (exit 2); `DEMO_SIGN_IN=one-click` rendered `public-demo` with no providers; one-click with providers and an unknown value were refused; with a Google and Microsoft list it rendered `authenticated-demo`, and `wrangler deploy --dry-run --env demo` showed both variables (1,240.95 KiB, 252.44 KiB compressed). `tests/e2e/demo-reviewer.demo.ts` on a Pixel 7 viewport against the demo entry on loopback: sign-in without one-click people, the persona page with no axe violations, a worker, a switch to the administrator from the banner, a second tab switching to the supervisor while the first tab's next navigation catches up to the supervisor, and sign-out; `npm run e2e:demo` 7/7 in 41 s. A draft privacy notice is in the [privacy inventory](privacy-inventory.md#draft-notice-for-demo-reviewers). **Not done:** registering Google and Microsoft, real sign-in with Google, personal and work or school Microsoft accounts in the deployed demo, the operator's identity in the notice, and free-tier measurement of the new routes.

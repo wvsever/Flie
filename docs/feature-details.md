@@ -422,7 +422,7 @@ An administrator stores the official Check In and Out at Work link of a worksite
 
 **Compliance engine and owner dashboard**
 
-**Status** — Partly: the first slice works locally (BC1, 30 November 2026, [ADR 0025](adr/0025-compliance-engine.md)). Versioned rules record their instrument, effective dates and region, and a day is evaluated under the version in force that day. The **Obligations today** card shows administrators every open site and supervisors their own, each with official attendance registration (validated) and the declaration of works (unknown until its instrument and date are recorded), as required, not applicable or unknown, with the reason and the next action. Not yet: evidence states, stored evaluations, chain and regional rules.
+**Status** — Partly implemented in BC1's first slice ([ADR 0025](adr/0025-compliance-engine.md), accepted), locally with synthetic data. Rule versions record their instruments, jurisdiction and the days they decide. The server evaluates each active site from its stored declaration as required, not applicable or unknown, for the company. The Overview lists the result per project and site in three languages with reasons, next actions and sources. Covered: the CIAW daily presence and CIaO for construction and for cleaning. The declaration of works is listed as unvalidated and is always unknown. An administrator keeps an evaluation as evidence with the facts and rule version it used. Kept records never change and are marked stale when that day evaluates differently. A person records confirmed, remarks or refused on a required one with an optional reference, and the card moves to earlier days to show what was kept then ([amendment](adr/0025-compliance-engine.md#amendment-kept-evaluations-30-november-2026)). Not yet: deadlines, site regions, project value and chain, and evaluation per worker.
 
 Evaluate versioned applicability by region, date, role, activity, value and chain. States required/not applicable/unknown, pending/confirmed/remarks/refused and stale; show evidence and next action. Frontend previews; server enforces recorded rule versions and trusted evidence. No AI legal decisions.
 
@@ -686,7 +686,7 @@ Record each vehicle's emission class and each site's low-emission zone, if any. 
 
 **Authenticated demo reviewer and persona switching**
 
-**Status** — Partly implemented: built and tested locally on 30 November 2026 with a loopback development reviewer and a synthetic identity provider; not deployed. Real Google and Microsoft qualification and the staging gate are open. Extends FEAT-238190e2-bd20-405a-9620-92b9d6d8e970; one-click hosted mode remains current until cutover.
+**Status** — Partly implemented: built and tested locally on 30 November 2026 with a loopback development reviewer and a synthetic identity provider; not deployed. Microsoft multi-tenant issuer validation and the deployment configuration are in place; registering the Google and Microsoft clients and verifying real sign-in in the deployed demo are open. Extends FEAT-238190e2-bd20-405a-9620-92b9d6d8e970; one-click hosted mode remains current until cutover.
 
 Authenticate once with Google or Microsoft, select Employee, Supervisor or Administrator and an active synthetic person. No invitation. Persistent demo banner, effective persona/role, switch-persona and reviewer logout in NL/FR/EN on mobile and desktop. Shared fictional edits are visible to all reviewers until reset; no isolated workspaces. Reviewer identities are not exposed.
 

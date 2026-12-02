@@ -3,6 +3,7 @@ import {
   DEFAULT_PROVIDER_ID,
   MAX_SIGN_IN_PROVIDERS,
   parseSignInProviders,
+  providerBrand,
 } from '../../src/domain/sign-in-providers';
 
 const first = {
@@ -97,5 +98,40 @@ describe('sign-in provider configuration', () => {
         [],
       );
     }
+  });
+
+  it('marks a multi-tenant provider only when the list says so, as a boolean', () => {
+    const tenant = { ...second, issuer: 'https://login.example.invalid/common/v2.0' };
+    expect(
+      parseSignInProviders({
+        providersJson: JSON.stringify([first, { ...tenant, tenantIssuer: true }]),
+      }),
+    ).toEqual([
+      { ...first, clientSecret: undefined },
+      { ...tenant, clientSecret: undefined, tenantIssuer: true },
+    ]);
+    expect(
+      parseSignInProviders({ providersJson: JSON.stringify([{ ...tenant, tenantIssuer: false }]) }),
+    ).toEqual([{ ...tenant, clientSecret: undefined }]);
+    expect(
+      parseSignInProviders({ providersJson: JSON.stringify([{ ...tenant, tenantIssuer: 'yes' }]) }),
+    ).toEqual([]);
+  });
+
+  it('recognises a brand only from the Google or Microsoft https issuer', () => {
+    expect(providerBrand('https://accounts.google.com')).toBe('google');
+    expect(providerBrand('https://login.microsoftonline.com/common/v2.0')).toBe('microsoft');
+    expect(
+      providerBrand('https://login.microsoftonline.com/11111111-2222-4333-8444-555555555555/v2.0'),
+    ).toBe('microsoft');
+    for (const issuer of [
+      'http://accounts.google.com',
+      'https://accounts.google.com.example.invalid',
+      'https://accounts.google.com/evil',
+      'https://login.microsoftonline.com.example.invalid/common/v2.0',
+      'https://id.example.invalid',
+      'not a url',
+    ])
+      expect(providerBrand(issuer)).toBeNull();
   });
 });

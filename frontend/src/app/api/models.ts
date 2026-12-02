@@ -38,6 +38,11 @@ export interface SignInProvider {
   readonly id: string;
   /** Null for a single provider configured without a name. */
   readonly name: string | null;
+  /**
+   * Set by the server from the provider's issuer: show that provider's own sign-in button,
+   * following its brand guidelines. Null for any other identity provider.
+   */
+  readonly brand: 'google' | 'microsoft' | null;
 }
 
 export interface SignInMethods {
@@ -261,6 +266,92 @@ export interface Dashboard {
   }[];
 }
 
+/** BC1: an obligation of the rule catalogue (ADR 0025). */
+export type ObligationId =
+  | 'attendance-ciaw'
+  | 'attendance-ciao-construction'
+  | 'attendance-ciao-cleaning'
+  | 'declaration-of-works';
+
+export type ComplianceState = 'required' | 'not-applicable' | 'unknown';
+
+export type ComplianceNextAction =
+  | 'register-ciaw-before-work'
+  | 'provide-registration-means'
+  | 'register-arrival-departure'
+  | 'register-start-end-breaks'
+  | 'record-declaration'
+  | 'record-region'
+  | 'configure-ciao-start'
+  | 'ask-adviser';
+
+export interface ComplianceEvaluation {
+  readonly obligation: ObligationId;
+  readonly ruleVersion: number | null;
+  readonly party: 'company' | 'person-on-site';
+  readonly state: ComplianceState;
+  readonly reason: string;
+  readonly nextAction: ComplianceNextAction | null;
+}
+
+export interface ComplianceRule {
+  readonly obligation: ObligationId;
+  readonly version: number;
+  readonly jurisdiction: 'federal' | 'flanders' | 'brussels' | 'wallonia';
+  readonly instruments: readonly { readonly citation: string; readonly url: string }[];
+  readonly register: string;
+  readonly validFrom: string;
+  readonly validUntil: string | null;
+  readonly validated: boolean;
+}
+
+export interface SiteCompliance {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly projectId: string | null;
+  readonly projectLabel: string | null;
+  readonly inputs: {
+    readonly declarationId: string | null;
+    readonly declarationVersion: number | null;
+    readonly activity: string | null;
+    readonly amountExclVatCents: number | null;
+    readonly subcontractingLevels: number | null;
+    readonly ciaoStartDate: string | null;
+  };
+  readonly evaluations: readonly ComplianceEvaluation[];
+  /** Evaluations of this day kept as evidence, newest first. */
+  readonly kept: readonly KeptEvaluation[];
+}
+
+/** A person's record about a kept, required obligation; never an authority's answer. */
+export type EvidenceStatus = 'pending' | 'confirmed' | 'remarks' | 'refused';
+
+export interface KeptEvaluation {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly date: string;
+  readonly evaluation: ComplianceEvaluation;
+  readonly inputs: SiteCompliance['inputs'];
+  readonly status: EvidenceStatus;
+  readonly statusReference: string | null;
+  readonly statusBy: string | null;
+  readonly statusAt: string | null;
+  readonly recordedBy: string;
+  readonly recordedAt: string;
+  readonly version: number;
+  readonly recordedByName?: string;
+  readonly statusByName?: string | null;
+  /** That day now evaluates differently: the facts or the rule changed since it was kept. */
+  readonly stale?: boolean;
+}
+
+export interface ComplianceOverview {
+  readonly date: string;
+  readonly evaluatedAt: string;
+  readonly rules: readonly ComplianceRule[];
+  readonly sites: readonly SiteCompliance[];
+}
+
 /** Declared activity of the works, as far as official attendance needs it (BE2). */
 export type DeclaredActivity = 'construction' | 'ready-mixed-concrete' | 'cleaning' | 'other';
 export const DECLARED_ACTIVITIES: readonly DeclaredActivity[] = [
@@ -453,38 +544,4 @@ export interface OfficialIdentifiers {
     readonly updatedAt: string;
   }[];
   readonly canStoreNationalNumbers: boolean;
-}
-
-/** One obligation for one site on one day, under a recorded rule version (BC1, ADR 0025). */
-export interface ComplianceEvaluation {
-  readonly obligation: 'official-attendance' | 'declaration-of-works';
-  readonly ruleVersion: string | null;
-  readonly state: 'required' | 'not-applicable' | 'unknown';
-  readonly reason: string;
-  readonly provider: 'ciaw' | 'ciao' | null;
-  readonly nextAction:
-    | 'register-through-provider'
-    | 'register-in-checkinatwork'
-    | 'workers-register-in-ciao'
-    | 'record-declaration'
-    | 'configure-ciao-start'
-    | 'review'
-    | 'none';
-}
-
-export interface ComplianceOverview {
-  readonly date: string;
-  readonly sites: readonly {
-    readonly worksiteId: string;
-    readonly evaluations: readonly ComplianceEvaluation[];
-  }[];
-  readonly rules: readonly {
-    readonly obligation: string;
-    readonly version: string;
-    readonly instrument: string | null;
-    readonly source: string;
-    readonly effectiveFrom: string | null;
-    readonly effectiveUntil: string | null;
-    readonly validated: boolean;
-  }[];
 }

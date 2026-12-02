@@ -98,11 +98,12 @@ export function resolveProvider(input: ApplicabilityInput): Applicability {
       : { kind: 'none', reason: 'below-threshold' };
   }
 
-  // Works in immovable property (construction) and ready-mixed concrete deliveries.
-  if (input.ciaoStartDate === null) return { kind: 'review', reason: 'start-date-unknown' };
+  // Works in immovable property (construction) and ready-mixed concrete deliveries. CIAW and
+  // CIaO share the threshold, so a known amount below it settles the day without a start date.
   if (!declarationKnown(input)) return { kind: 'review', reason: 'declaration-unknown' };
   if ((input.amountExclVatEur ?? 0) < CONSTRUCTION_THRESHOLD_EUR)
     return { kind: 'none', reason: 'below-threshold' };
+  if (input.ciaoStartDate === null) return { kind: 'review', reason: 'start-date-unknown' };
   if (input.date >= input.ciaoStartDate)
     return { kind: 'provider', provider: 'ciao', model: 'arrival-departure' };
   // Before the start, concrete deliveries are newly covered only from the start date; whether

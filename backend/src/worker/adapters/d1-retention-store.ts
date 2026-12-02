@@ -105,6 +105,7 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM compliance_evidence t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
@@ -586,8 +587,10 @@ export class D1RetentionStore implements RetentionStore {
   async deleteSettledSubmissions(beforeIso: string, limit: number): Promise<DeletedSubmissions> {
     const old = `SELECT id FROM official_submissions
       WHERE state IN ('received', 'rejected') AND updated_at < ?1 ORDER BY updated_at LIMIT ?2`;
-    // Audit events first, chosen by the same query, then the submissions themselves.
-    const [auditEvents, submissions] = await this.db.batch([
+    // Kept compliance evaluations (BC1) share this period: evidence about the same obligations.
+    const kept = `SELECT id FROM compliance_evidence WHERE updated_at < ?1 ORDER BY updated_at LIMIT ?2`;
+    // Audit events first, chosen by the same query, then the records themselves.
+    const [auditEvents, submissions, keptAudit, keptEvidence] = await this.db.batch([
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'official-submission' AND resource_id IN (${old})`,
@@ -596,8 +599,20 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM official_submissions WHERE id IN (${old})`)
         .bind(beforeIso, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'compliance-evidence' AND resource_id IN (${kept})`,
+        )
+        .bind(beforeIso, limit),
+      this.db
+        .prepare(`DELETE FROM compliance_evidence WHERE id IN (${kept})`)
+        .bind(beforeIso, limit),
     ]);
-    return { submissions: changes(submissions), auditEvents: changes(auditEvents) };
+    return {
+      submissions: changes(submissions),
+      auditEvents: changes(auditEvents) + changes(keptAudit),
+      complianceEvidence: changes(keptEvidence),
+    };
   }
 
   async deleteEndedRecords(

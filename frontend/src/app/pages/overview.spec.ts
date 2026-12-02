@@ -159,6 +159,12 @@ describe('Overview', () => {
     it('does not ask for it as a supervisor', async () => {
       const { http } = await renderAs('supervisor', null);
       http.expectNone('/api/v1/rate-limit-alerts');
+      http.expectOne('/api/v1/compliance').flush({
+        date: '2026-06-10',
+        evaluatedAt: '2026-06-10T08:15:00.000Z',
+        rules: [],
+        sites: [],
+      });
       http.verify();
     });
   });

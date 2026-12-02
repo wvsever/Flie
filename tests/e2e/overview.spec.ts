@@ -52,3 +52,49 @@ test('a supervisor sees what needs attention at their site and opens it from the
   ).toContainText('Completed');
   await supervisorContext.close();
 });
+
+test('the overview lists obligations per site, keeps a missing declaration unknown and names its sources', async ({
+  browser,
+}) => {
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await signInAs(admin, /Alex Admin/);
+  const obligations = admin.getByRole('region', { name: 'Obligations' });
+  await expect(obligations).toContainText('Harbour Lane renovation (demo)');
+  // The yard has no declaration of works: every attendance rule stays unknown, on one line.
+  const yard = obligations.locator('.site').filter({ hasText: 'Harbour Lane yard (demo)' });
+  const missing = yard.getByRole('listitem').filter({
+    hasText: 'No declaration of works is recorded for this site on this day.',
+  });
+  await expect(missing).toContainText('Daily presence in Checkinatwork (CIAW)');
+  await expect(missing).toContainText('Unknown');
+  await missing
+    .getByRole('link', { name: 'record the declaration of works for this site' })
+    .click();
+  await expect(admin).toHaveURL(/\/sites\/8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02$/);
+  await admin.goBack();
+  // Keep the yard's result as evidence: it is listed with who kept it and takes no status.
+  await yard.getByRole('button', { name: 'Keep as evidence' }).click();
+  await expect(yard).toContainText('Kept. It will not change');
+  await expect(yard.getByText(/Kept as evidence \(\d+\)/)).toBeVisible();
+  await expect(yard).toContainText('Kept ');
+  await expect(yard).toContainText('by Alex Admin (demo)');
+  await expect(yard).toContainText('Not required when kept, so it takes no status.');
+  await obligations.getByText('Rules and sources').click();
+  await expect(
+    obligations.getByRole('link', { name: /Welfare Act of 4 August 1996/ }).first(),
+  ).toBeVisible();
+  await expect(obligations).toContainText('No legal instrument recorded yet');
+  await expect(obligations).not.toContainText(/compliant/i);
+  await expectNoAxeViolations(admin);
+  await adminContext.close();
+
+  // A supervisor sees only the site they supervise, without the administrator's links.
+  const supervisorContext = await browser.newContext();
+  const supervisor = await supervisorContext.newPage();
+  await signInAs(supervisor, /Sam Supervisor/);
+  const theirs = supervisor.getByRole('region', { name: 'Obligations' });
+  await expect(theirs).toContainText('Harbour Lane 12 (demo)');
+  await expect(theirs).not.toContainText('Harbour Lane yard (demo)');
+  await supervisorContext.close();
+});

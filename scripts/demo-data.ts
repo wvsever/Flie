@@ -546,41 +546,6 @@ function baseStatements(): string[] {
       },
     ).join(',\n')};`,
   );
-  // Declarations of works (BE2, BC1), so the official attendance and obligations cards show real
-  // cases: large construction works, which stay unknown until a CIaO start date is configured,
-  // and small works below the threshold. Invented references with the letters CIaO accepts.
-  statements.push(
-    `INSERT INTO site_declarations (id, worksite_id, starts_on, ends_on, activity, declaration_reference, amount_excl_vat_cents, subcontracting_levels, version, created_by, created_at, updated_at) VALUES ${[
-      row(
-        randomUUID(),
-        siteIds.ghent,
-        setupDate,
-        null,
-        'construction',
-        '1Y1DEMXGHENT1',
-        82_000_000,
-        null,
-        1,
-        userOf('admin'),
-        setupAt,
-        setupAt,
-      ),
-      row(
-        randomUUID(),
-        siteIds.leuven,
-        setupDate,
-        null,
-        'construction',
-        '1Y1DEMXLEUVN2',
-        18_500_000,
-        null,
-        1,
-        userOf('admin'),
-        setupAt,
-        setupAt,
-      ),
-    ].join(',\n')};`,
-  );
   const assignments: string[] = [];
   for (const [site, supervisor] of Object.entries(supervisorOf) as [SiteKey, PersonKey][]) {
     assignments.push(
@@ -1305,12 +1270,15 @@ async function timeOffRequests(): Promise<number> {
     { key: 'e6', category: 'training', from: 18, days: 1, half: true },
   ];
   for (const request of asked) {
-    const days: { date: string; startsAt?: string; endsAt?: string }[] = [];
-    let date = workdayFrom(addDays(today, request.from));
-    while (days.length < request.days) {
-      days.push(request.half === true ? { date, startsAt: '08:00', endsAt: '12:00' } : { date });
-      date = workdayFrom(addDays(date, 1));
-    }
+    // One request covers consecutive days, so start where that many days in a row are all
+    // workdays: a weekend or a public holiday (Christmas, three weeks before it) must not split it.
+    let start = workdayFrom(addDays(today, request.from));
+    const run = (from: string): string[] =>
+      Array.from({ length: request.days }, (_, n) => addDays(from, n));
+    while (!run(start).every(isWorkday)) start = workdayFrom(addDays(start, 1));
+    const days = run(start).map((date) =>
+      request.half === true ? { date, startsAt: '08:00', endsAt: '12:00' } : { date },
+    );
     const created = await api<{ request: { id: string; version: number } }>(
       request.key,
       'POST',
@@ -1350,6 +1318,79 @@ async function payrollMappings(): Promise<number> {
       'family-event': 'D-220',
       training: 'D-300',
     },
+  });
+  return 2;
+}
+
+/**
+ * Declarations of works for the obligations card (BC1): covered cleaning at the school, which
+ * CIaO requires; covered construction at one of the two flats sites, which stays unknown until
+ * the installation sets its CIaO start date; and a small house renovation below the threshold.
+ * The other flats site has none, so that project shows an unknown. Synthetic references only.
+ */
+async function declarations(): Promise<Map<SiteKey, { id: string; version: number }>> {
+  const declared: [SiteKey, Record<string, unknown>][] = [
+    ['leuven', { activity: 'cleaning', amountExclVatEur: 42_000, subcontractingLevels: 0 }],
+    ['ghent', { activity: 'construction', amountExclVatEur: 820_000 }],
+    ['bruges', { activity: 'construction', amountExclVatEur: 180_000 }],
+  ];
+  const ids = new Map<SiteKey, { id: string; version: number }>();
+  for (const [index, [site, body]] of declared.entries()) {
+    ids.set(
+      site,
+      await api<{ id: string; version: number }>(
+        'admin',
+        'POST',
+        `/worksites/${siteIds[site]}/declarations`,
+        {
+          ...body,
+          declarationReference: `SYNTHDEM0000${String(index + 1)}`,
+          startsOn: weeks[0],
+          endsOn: null,
+        },
+      ),
+    );
+  }
+  return ids;
+}
+
+/**
+ * Yesterday's obligations kept as evidence (BC1, ADR 0025 amendment). At the school, CIaO for
+ * cleaning was required; the administrator kept it and recorded it as confirmed with a
+ * synthetic reference. At Gent the CIAW result was kept, and afterwards the declaration's amount
+ * was corrected, so the kept result stays as it was and shows as stale.
+ */
+async function keptEvidence(
+  declared: ReadonlyMap<SiteKey, { id: string; version: number }>,
+): Promise<number> {
+  const yesterday = addDays(today, -1);
+  const keep = (
+    site: SiteKey,
+    obligation: string,
+  ): Promise<{ kept: { id: string; version: number } }> =>
+    api<{ kept: { id: string; version: number } }>('admin', 'POST', '/compliance/evidence', {
+      id: randomUUID(),
+      worksiteId: siteIds[site],
+      date: yesterday,
+      obligation,
+    });
+  const school = await keep('leuven', 'attendance-ciao-cleaning');
+  await api('admin', 'POST', `/compliance/evidence/${school.kept.id}/status`, {
+    mutationId: randomUUID(),
+    version: school.kept.version,
+    status: 'confirmed',
+    reference: 'SYNTH-0001',
+  });
+  await keep('ghent', 'attendance-ciaw');
+  const ghent = declared.get('ghent');
+  if (ghent === undefined) throw new Error('Gent has no declaration to correct.');
+  await api('admin', 'DELETE', `/declarations/${ghent.id}`, { version: ghent.version });
+  await api('admin', 'POST', `/worksites/${siteIds.ghent}/declarations`, {
+    activity: 'construction',
+    amountExclVatEur: 760_000,
+    declarationReference: 'SYNTHDEM00004',
+    startsOn: weeks[0],
+    endsOn: null,
   });
   return 2;
 }
@@ -1428,6 +1469,7 @@ const DATE_COLUMNS = new Set([
   'last_date',
   'day_date',
   'effective_from',
+  'evaluation_date',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -1592,10 +1634,20 @@ async function main(): Promise<void> {
     const trips = await vehicles();
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
+    const declared = await declarations();
+    const kept = await keptEvidence(declared);
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
     const dashboard = await api<Dashboard>('admin', 'GET', '/dashboard');
+    const obligations = await api<{
+      sites: { evaluations: { state: string }[] }[];
+    }>('admin', 'GET', '/compliance');
+    const states = obligations.sites.flatMap((site) => site.evaluations.map((e) => e.state));
+    const yesterdays = await api<{
+      sites: { kept: { status: string; stale: boolean }[] }[];
+    }>('admin', 'GET', `/compliance?date=${addDays(today, -1)}`);
+    const keptRows = yesterdays.sites.flatMap((site) => site.kept);
 
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
@@ -1604,6 +1656,15 @@ async function main(): Promise<void> {
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,
+      ],
+      [
+        'obligations required, not applicable and unknown',
+        ['required', 'not-applicable', 'unknown'].every((state) => states.includes(state)),
+      ],
+      [
+        "yesterday's evidence: one confirmed, one stale",
+        keptRows.some((row) => row.status === 'confirmed' && !row.stale) &&
+          keptRows.some((row) => row.stale),
       ],
     ];
     const seconds = ((performance.now() - started) / 1000).toFixed(1);
@@ -1614,7 +1675,7 @@ async function main(): Promise<void> {
       `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     console.log(
-      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions.`,
+      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(kept)} kept evaluations.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;

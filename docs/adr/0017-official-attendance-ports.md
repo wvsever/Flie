@@ -12,7 +12,7 @@ BE1 showed that both Belgian services can be signed for in a Worker. Before any 
   - **Construction and ready-mixed concrete:** covered at €500,000 or more excluding VAT. CIAW applies before the configured CIaO start date, and CIaO from it, by Brussels calendar day. Concrete before the start date goes to review.
   - **Cleaning:** CIaO since 1 September 2024. The threshold is €30,000 with no subcontractor, €5,000 with one, and none with two or more.
   - **Other activities:** *none*.
-  - **Meat (not modelled), an unknown activity or declaration, or an unconfigured start date:** *review*. A person decides; Flie never guesses.
+  - **Meat (not modelled), an unknown activity or declaration, or an unconfigured start date:** *review*. A person decides; Flie never guesses. Since 30 November 2026 ([ADR 0025](0025-compliance-engine.md)), a declared construction or concrete amount below €500,000 is *none* even without a start date, because CIAW and CIaO share that threshold.
 - **Timing guards.** CIaO takes a registration only when it is at most 10 minutes old and not in the future. An offline tap is therefore refused, never queued. CIAW takes a presence for today or tomorrow only.
 - **Ports.** `OfficialAttendanceProvider` (register, lookup), `SubmissionStore` and `DeclarationSource` live in `backend/src/application/official-attendance-ports.ts`, so adapters stay in `src/integrations` and another country can add its own.
 - **Lifecycle.** A submission is keyed by the client's mutation id and stored as *prepared* before anything is sent. A conditional update takes the dispatch lease (*dispatching*, 30 seconds) and sends once. The outcome is one of three:

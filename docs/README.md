@@ -45,10 +45,10 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | CIaO adapter decision | [docs/adr/0018-ciao-adapter.md](adr/0018-ciao-adapter.md) |
 | Restricted official identifiers decision | [docs/adr/0019-official-identifiers.md](adr/0019-official-identifiers.md) |
 | CIAW signing decision | [docs/adr/0020-ciaw-signing.md](adr/0020-ciaw-signing.md) |
-| Compliance engine decision | [docs/adr/0025-compliance-engine.md](adr/0025-compliance-engine.md) |
 | Vehicles and mileage decision | [docs/adr/0021-vehicles-and-mileage.md](adr/0021-vehicles-and-mileage.md) |
 | Node.js host decision | [docs/adr/0022-node-host.md](adr/0022-node-host.md) |
 | Payroll mappings decision | [docs/adr/0023-payroll-mappings.md](adr/0023-payroll-mappings.md) |
+| Compliance engine decision | [docs/adr/0025-compliance-engine.md](adr/0025-compliance-engine.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

@@ -1,5 +1,5 @@
 # Roadmap
-> **Parallel demo track (implemented locally; provider qualification and staging gate open):** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) — Google/Microsoft authentication, selectable synthetic employee/supervisor/administrator personas, one shared company. No isolated workspaces or change to regulatory pilot sequence.
+> **Parallel demo track (implemented and configured; real Google/Microsoft registration and deployed verification open):** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) — Google/Microsoft authentication, selectable synthetic employee/supervisor/administrator personas, one shared company. No isolated workspaces or change to regulatory pilot sequence.
 
 
 Status is as of 29 November 2026. Ticket IDs refer to rows in the [implementation plan](docs/implementation-plan.md). Do not mark a feature done without test evidence. Deliver vertical slices; defer advanced features until daily usage proves their value.
@@ -28,11 +28,11 @@ Pilot foreman-assisted entry after individual timekeeping. Sequence shared time 
 
 ## Belgian construction expansion (proposed)
 
-The [BC1–BC21 queue](docs/belgian-construction-plan.md) extends the existing phases; BC1's first slice works locally and the other entries are planned. The current engineering next task and pilot gates are unchanged.
+The [BC1–BC21 queue](docs/belgian-construction-plan.md) extends the existing phases; all entries are planned except the first slice of BC1, done locally. The current engineering next task and pilot gates are unchanged.
 
 | Sequence | Scope | Status |
 |---|---|---|
-| Parallel discovery / Phase 4 | BC1–BC3: effective-dated obligations, Catena, BillRetainment; coordinate BE1–BE3 | In progress: BC1's first slice (versioned rules, per-site obligations on Today) works locally; BC2 and BC3 planned; verify the announced 1 April 2027 transition and legal instruments |
+| Parallel discovery / Phase 4 | BC1–BC3: effective-dated obligations, Catena, BillRetainment; coordinate BE1–BE3 | BC1 first slice done locally ([ADR 0025](docs/adr/0025-compliance-engine.md)); the rest planned. Verify the announced 1 April 2027 transition and legal instruments |
 | After internal pilot | BC4–BC6: subcontractor evidence, PC 124 payroll and mobility, weather and temporary unemployment | Planned |
 | After core evidence is available | BC7–BC8: site diary, inspection and safety | Planned |
 | Commercial extension | BC10: Belgian billing, extra works, cash-flow and Peppol extensions; B1–B4 dependencies | Planned |

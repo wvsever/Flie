@@ -183,33 +183,6 @@ export const pagesFr: PageMessages = {
   'ciaw.note':
     'Ouvre le service officiel dans un nouvel onglet, où vous vous connectez avec l’accès sécurisé de l’entreprise. Flie n’y envoie rien, ne garde aucun résultat et n’enregistre personne.',
   'ciaw.offline': 'Checkinatwork demande une connexion. Flie ne garde rien à envoyer plus tard.',
-  'compliance.title': 'Obligations du jour',
-  'compliance.hint':
-    'Ce que disent les règles enregistrées pour chaque chantier ouvert aujourd’hui. Inconnu signifie qu’une personne doit vérifier : Flie ne devine jamais et ne donne aucun verdict général de conformité.',
-  'compliance.obligation.official-attendance': 'Enregistrement officiel des présences',
-  'compliance.obligation.declaration-of-works': 'Déclaration de travaux',
-  'compliance.state.required': 'Obligatoire',
-  'compliance.state.not-applicable': 'Non applicable',
-  'compliance.state.unknown': 'Inconnu',
-  'compliance.service': 'Via {service}.',
-  'compliance.action.register-through-provider':
-    'Les enregistrements passent par le service connecté.',
-  'compliance.action.register-in-checkinatwork':
-    'Enregistrez la présence journalière de chaque travailleur planifié dans Checkinatwork avant le début du travail.',
-  'compliance.action.workers-register-in-ciao':
-    'Chaque travailleur enregistre lui-même son arrivée et son départ, sur le chantier, par une voie officielle.',
-  'compliance.action.record-declaration': 'Enregistrez la déclaration de travaux du chantier.',
-  'compliance.action.configure-ciao-start':
-    'Configurez la date de début de CIaO pour la construction dès qu’elle est confirmée.',
-  'compliance.action.review': 'Une personne doit vérifier.',
-  'compliance.action.none': 'Rien à faire.',
-  'compliance.reason.rule-not-validated':
-    'Son instrument juridique et sa date d’entrée en vigueur ne sont pas encore enregistrés dans Flie',
-  'compliance.reason.no-rule-recorded': 'Aucune règle n’est enregistrée pour ce jour',
-  'compliance.reason.not-modelled': 'Flie ne modélise pas encore cette obligation',
-  'compliance.noSites': 'Aucun chantier ouvert.',
-  'compliance.sources': 'Règles et sources',
-  'compliance.notRecorded': 'instrument juridique et date non enregistrés',
   'officialLink.title': 'Présence officielle (Check in and out at work)',
   'officialLink.hint':
     'Collez le lien ou la cible du QR du chantier, issu de la déclaration de travaux. Les travailleurs planifiés ici voient alors Enregistrer la présence officielle sur Aujourd’hui, qui ouvre le service public. Flie n’y envoie rien.',
@@ -438,6 +411,97 @@ export const pagesFr: PageMessages = {
   'overview.toAccept': 'Bons de travail à accepter',
   'overview.week': 'semaine du {date}',
   'overview.none': 'Rien à faire.',
+  'compliance.title': 'Obligations',
+  'compliance.intro':
+    'Ce que les règles enregistrées disent aujourd’hui pour chaque chantier. Inconnu signifie que Flie ne peut pas le déduire de ce qui est enregistré ; ce n’est jamais traité comme non obligatoire.',
+  'compliance.date': 'Pour le {date}, pour l’entreprise.',
+  'compliance.dayNav': 'Jour affiché',
+  'compliance.previousDay': 'Jour précédent',
+  'compliance.nextDay': 'Jour suivant',
+  'compliance.today': 'Aujourd’hui',
+  'compliance.noProject': 'Chantiers sans projet',
+  'compliance.counts': '{required} obligatoires, {unknown} inconnues',
+  'compliance.noSites': 'Aucun chantier actif à vérifier.',
+  'compliance.next': 'Étape suivante :',
+  'compliance.notApplicable': 'Non applicables ({count})',
+  'compliance.sources': 'Règles et sources',
+  'compliance.version': 'version {version}',
+  'compliance.validFrom': 'décide à partir du {date}',
+  'compliance.noInstrument':
+    'Aucune source juridique n’est encore enregistrée ; cette règle n’apparaît donc que comme inconnue.',
+  'compliance.notAdvice':
+    'Ceci est une lecture des sources enregistrées, pas un avis juridique. Vérifiez auprès de votre conseiller ou secrétariat social.',
+  'compliance.obligation.attendance-ciaw': 'Présence quotidienne dans Checkinatwork (CIAW)',
+  'compliance.obligation.attendance-ciao-construction':
+    'Arrivée et départ dans Check In and Out at Work (CIaO), construction',
+  'compliance.obligation.attendance-ciao-cleaning':
+    'Début, fin et pauses dans Check In and Out at Work (CIaO), nettoyage',
+  'compliance.obligation.declaration-of-works': 'Déclaration de travaux',
+  'compliance.state.required': 'Obligatoire',
+  'compliance.state.not-applicable': 'Non applicable',
+  'compliance.state.unknown': 'Inconnu',
+  'compliance.reason.threshold-reached':
+    'La déclaration enregistrée entre dans le champ et atteint le seuil.',
+  'compliance.reason.activity-not-covered':
+    'L’activité déclarée n’est pas couverte par cette règle.',
+  'compliance.reason.below-threshold': 'Le montant déclaré est inférieur au seuil.',
+  'compliance.reason.before-cleaning-start': 'Avant la date de début pour le nettoyage.',
+  'compliance.reason.before-ciao-start': 'Avant la date de début de CIaO configurée.',
+  'compliance.reason.from-ciao-start':
+    'À partir de la date de début de CIaO configurée, CIaO s’applique.',
+  'compliance.reason.not-in-force': 'Cette règle n’est plus en vigueur ce jour-là.',
+  'compliance.reason.other-region': 'Cette règle relève d’une autre région.',
+  'compliance.reason.no-duty-for-party':
+    'Cette règle n’impose ici aucune obligation à l’entreprise.',
+  'compliance.reason.activity-unknown':
+    'Aucune déclaration de travaux n’est enregistrée pour ce chantier ce jour-là.',
+  'compliance.reason.activity-not-modelled': 'Flie ne modélise pas cette activité.',
+  'compliance.reason.declaration-unknown':
+    'Il manque à la déclaration sa référence, son montant ou son niveau de sous-traitance.',
+  'compliance.reason.start-date-unknown':
+    'La date de début de CIaO pour la construction n’est pas configurée dans cette installation.',
+  'compliance.reason.concrete-before-ciao-start':
+    'Il n’est pas établi si CIAW couvre cette livraison de béton avant le début de CIaO.',
+  'compliance.reason.region-unknown': 'Aucune région n’est enregistrée pour ce chantier.',
+  'compliance.reason.rule-not-validated':
+    'La source juridique et la date d’entrée en vigueur de cette règle ne sont pas encore enregistrées.',
+  'compliance.reason.period-not-validated':
+    'Aucune version de la règle n’a été vérifiée pour ce jour.',
+  'compliance.reason.other': 'Aucune explication n’est disponible pour ce résultat.',
+  'compliance.action.register-ciaw-before-work':
+    'enregistrez chaque travailleur dans Checkinatwork chaque jour de travail avant le début du travail',
+  'compliance.action.provide-registration-means':
+    'veillez à ce que chaque personne sur le chantier puisse s’enregistrer et le fasse',
+  'compliance.action.register-arrival-departure':
+    'chaque personne enregistre elle-même chaque arrivée et chaque départ',
+  'compliance.action.register-start-end-breaks':
+    'chaque personne enregistre elle-même le début, la fin et les pauses',
+  'compliance.action.record-declaration': 'enregistrez la déclaration de travaux de ce chantier',
+  'compliance.action.record-region': 'enregistrez la région de ce chantier',
+  'compliance.action.configure-ciao-start':
+    'demandez à la personne qui gère l’installation de configurer la date de début de CIaO',
+  'compliance.action.ask-adviser': 'vérifiez auprès de votre conseiller ou secrétariat social',
+  'compliance.keep': 'Conserver comme preuve',
+  'compliance.kept': 'Conservé. Cela ne change pas si les règles ou les données changent.',
+  'compliance.offline': 'Conserver une preuve et enregistrer un statut nécessitent une connexion.',
+  'compliance.keptTitle': 'Conservé comme preuve ({count})',
+  'compliance.keptBy': 'Conservé le {time} par {name}, version de règle {version}.',
+  'compliance.stale': 'Périmé',
+  'compliance.statusLabel': 'Ce que vous avez appris',
+  'compliance.reference': 'Référence (facultative)',
+  'compliance.record': 'Enregistrer',
+  'compliance.recorded': 'Enregistré.',
+  'compliance.referenceInvalid':
+    'Utilisez une ligne de lettres, chiffres, espaces et . / : # _ - (64 au maximum).',
+  'compliance.statusNote':
+    'Périmé signifie que les données ou la règle de ce jour ont changé depuis la conservation ; conservez à nouveau pour voir le nouveau résultat. Un statut est ce qu’une personne a enregistré, pas une réponse d’une autorité.',
+  'compliance.noStatus': 'Non obligatoire lors de la conservation, donc sans statut.',
+  'compliance.noReference': 'sans référence',
+  'compliance.statusBy': '{status}, enregistré le {time} par {name} ({reference}).',
+  'compliance.status.pending': 'Aucun statut enregistré.',
+  'compliance.status.confirmed': 'Confirmé',
+  'compliance.status.remarks': 'Remarques',
+  'compliance.status.refused': 'Refusé',
   'overview.rateLimits': 'Requêtes refusées car trop rapprochées',
   'overview.rateLimitSignIn':
     'Connexion : refusée pendant {minutes} minute(s) des dernières 24 heures, dernière fois à {time}.',

@@ -64,6 +64,9 @@ export type RouteId =
   | 'workOrder.act'
   | 'me.workOrders'
   | 'dashboard.get'
+  | 'compliance.get'
+  | 'complianceEvidence.create'
+  | 'complianceEvidence.status'
   | 'workOrder.photos.list'
   | 'workOrder.photo.get'
   | 'workOrder.photo.put'
@@ -113,8 +116,7 @@ export type RouteId =
   | 'employer.officialNumber.set'
   | 'employer.officialNumber.remove'
   | 'worksite.officialPlace.set'
-  | 'worksite.officialPlace.remove'
-  | 'compliance.get';
+  | 'worksite.officialPlace.remove';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -175,7 +177,6 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/official-submissions', methods: { POST: 'officialSubmissions.create' } },
   { path: '/official-attendance', methods: { GET: 'officialDay.get' } },
   { path: '/official-identifiers', methods: { GET: 'officialIdentifiers.get' } },
-  { path: '/compliance', methods: { GET: 'compliance.get' } },
   {
     path: '/workers/:id/national-number',
     methods: { PUT: 'worker.nationalNumber.set', DELETE: 'worker.nationalNumber.remove' },
@@ -224,6 +225,9 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/work-orders/:id/actions', methods: { POST: 'workOrder.act' } },
   { path: '/me/work-orders', methods: { GET: 'me.workOrders' } },
   { path: '/dashboard', methods: { GET: 'dashboard.get' } },
+  { path: '/compliance', methods: { GET: 'compliance.get' } },
+  { path: '/compliance/evidence', methods: { POST: 'complianceEvidence.create' } },
+  { path: '/compliance/evidence/:id/status', methods: { POST: 'complianceEvidence.status' } },
   { path: '/work-orders/:id/photos', methods: { GET: 'workOrder.photos.list' } },
   { path: '/plan', methods: { GET: 'plan.get' } },
   { path: '/plan/shifts', methods: { POST: 'plan.shifts.create' } },

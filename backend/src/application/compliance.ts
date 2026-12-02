@@ -1,88 +1,365 @@
 /**
- * The owner's view of statutory obligations per site for one day (BC1, ADR 0025). The server
- * evaluates the recorded rule versions, because the versions and the site data it reads are
- * the server's; wording and order are the page's work. Administrators see every open site,
- * supervisors only the sites they supervise that day, workers nothing.
+ * The owner's compliance overview (BC1, ADR 0025): every obligation of the rule catalogue,
+ * evaluated for each active site the actor answers for, from facts the server stores. Nothing
+ * from the request body or the browser feeds an evaluation. Wording, grouping, sorting and
+ * summaries are the page's work.
+ *
+ * An administrator can keep an evaluation as evidence (ADR 0025 amendment): the server
+ * evaluates again from stored facts and stores the result with the facts and rule version it
+ * used. A kept evaluation never changes; when today's evaluation of that day differs it is
+ * shown as stale. A person may record a status on a required one, never Flie or an authority.
  */
-import { RULES, evaluateSite, type Evaluation, type RuleVersion } from '../domain/compliance';
-import { localDateIn, type LocalDate } from '../domain/dates';
-import { declarationOn } from '../domain/declarations';
+import { isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
+import {
+  evaluate,
+  evaluateAll,
+  isStale,
+  readReference,
+  RULES,
+  statusAllowed,
+  type Evaluation,
+  type EvaluationInputs,
+  type EvidenceStatus,
+  type Jurisdiction,
+  type LegalSource,
+  type ObligationId,
+  type RuleVersion,
+  type SiteFacts,
+} from '../domain/compliance';
+import { declarationOn, type SiteDeclaration } from '../domain/declarations';
 import { hasPermission } from '../domain/roles';
-import { isSelectable } from '../domain/sites';
-import type { DeclarationStore } from './declarations';
 import type { Actor, Clock } from './identity-ports';
-import type { OfficialAttendanceProvider } from './official-attendance-ports';
 import { fail, ok, type Result } from './result';
 import type { SiteStore } from './site-ports';
 
+/** A kept evaluation as stored. */
+export interface KeptEvaluation {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly date: LocalDate;
+  readonly evaluation: Evaluation;
+  readonly inputs: EvaluationInputs;
+  readonly status: EvidenceStatus;
+  readonly statusReference: string | null;
+  readonly statusBy: string | null;
+  readonly statusAt: string | null;
+  readonly statusMutationId: string | null;
+  readonly recordedBy: string;
+  readonly recordedAt: string;
+  readonly version: number;
+}
+
+/** A kept evaluation as the page reads it, with names and whether it is stale. */
+export interface KeptEvaluationView extends KeptEvaluation {
+  readonly recordedByName: string;
+  readonly statusByName: string | null;
+  readonly stale: boolean;
+}
+
+export interface EvidenceStore {
+  get(id: string): Promise<KeptEvaluation | null>;
+  /** Every kept evaluation of a day, with the recording members' current names. */
+  listOn(
+    date: LocalDate,
+  ): Promise<(KeptEvaluation & { recordedByName: string; statusByName: string | null })[]>;
+  create(kept: KeptEvaluation): Promise<void>;
+  /** False when the version no longer matches. */
+  setStatus(
+    id: string,
+    version: number,
+    change: {
+      readonly status: EvidenceStatus;
+      readonly reference: string | null;
+      readonly mutationId: string;
+      readonly by: string;
+      readonly at: string;
+    },
+  ): Promise<boolean>;
+}
+
 export interface ComplianceDeps {
-  readonly declarations: Pick<DeclarationStore, 'listOn'>;
+  readonly declarations: { listOn(date: LocalDate): Promise<SiteDeclaration[]> };
+  readonly evidence: EvidenceStore;
   readonly store: Pick<SiteStore, 'listWorksites' | 'listProjects' | 'worksiteIdsForUser'>;
-  readonly providers: readonly Pick<OfficialAttendanceProvider, 'id'>[];
   readonly clock: Clock;
   readonly companyTimeZone: () => Promise<string>;
   readonly ciaoStartDate: LocalDate | null;
+  /** The catalogue; tests pass their own versions. */
+  readonly rules?: readonly RuleVersion[];
 }
+
+/** A rule version as the page shows it, without its decision function. */
+export interface RuleSummary {
+  readonly obligation: ObligationId;
+  readonly version: number;
+  readonly jurisdiction: Jurisdiction;
+  readonly instruments: readonly LegalSource[];
+  readonly register: string;
+  readonly validFrom: LocalDate;
+  readonly validUntil: LocalDate | null;
+  readonly validated: boolean;
+}
+
+/** The stored facts an evaluation read, so it can be checked against the declaration. */
+export type ComplianceInputs = EvaluationInputs;
 
 export interface SiteCompliance {
   readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly projectId: string | null;
+  readonly projectLabel: string | null;
+  readonly inputs: ComplianceInputs;
   readonly evaluations: readonly Evaluation[];
+  /** Evaluations of this day kept as evidence, newest first. */
+  readonly kept: readonly KeptEvaluationView[];
 }
 
 export interface ComplianceOverview {
   readonly date: LocalDate;
+  readonly evaluatedAt: string;
+  /** The versions that decided this day, one per obligation that has one. */
+  readonly rules: readonly RuleSummary[];
   readonly sites: readonly SiteCompliance[];
-  /** The recorded rule versions, with their instruments, so the page can show its sources. */
-  readonly rules: readonly RuleVersion[];
 }
 
-export async function complianceOverview(
+const summary = (rule: RuleVersion): RuleSummary => ({
+  obligation: rule.obligation,
+  version: rule.version,
+  jurisdiction: rule.jurisdiction,
+  instruments: rule.instruments,
+  register: rule.register,
+  validFrom: rule.validFrom,
+  validUntil: rule.validUntil,
+  validated: rule.validated,
+});
+
+/** The facts the server stores for one site and day, and the inputs to keep with them. */
+function siteFacts(
   deps: ComplianceDeps,
-  actor: Actor | null,
-): Promise<Result<ComplianceOverview>> {
+  declarations: readonly SiteDeclaration[],
+  worksiteId: string,
+  date: LocalDate,
+): { readonly facts: SiteFacts; readonly inputs: ComplianceInputs } {
+  const declaration = declarationOn(
+    declarations.filter((candidate) => candidate.worksiteId === worksiteId),
+    date,
+  );
+  const inputs: ComplianceInputs = {
+    declarationId: declaration?.id ?? null,
+    declarationVersion: declaration?.version ?? null,
+    activity: declaration?.activity ?? null,
+    amountExclVatCents: declaration?.amountExclVatCents ?? null,
+    subcontractingLevels: declaration?.subcontractingLevels ?? null,
+    ciaoStartDate: deps.ciaoStartDate,
+  };
+  return {
+    inputs,
+    facts: {
+      date,
+      // Sites record no region yet; a regional rule therefore stays unknown.
+      region: null,
+      activity: inputs.activity,
+      declarationReference: declaration?.declarationReference ?? null,
+      amountExclVatEur: declaration === null ? null : declaration.amountExclVatCents / 100,
+      subcontractingLevels: inputs.subcontractingLevels,
+      ciaoStartDate: deps.ciaoStartDate,
+    },
+  };
+}
+
+function reader(actor: Actor | null): Result<{ readonly admin: boolean; readonly actor: Actor }> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   const admin = hasPermission(actor.role, 'sites:manage');
   if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
     return fail({ kind: 'forbidden' });
-  const date = localDateIn(new Date(deps.clock.now()), await deps.companyTimeZone());
-  const visible = admin
-    ? null
-    : await deps.store.worksiteIdsForUser(actor.userId, date, 'supervisor');
-  if (visible !== null && visible.length === 0) return ok({ date, sites: [], rules: RULES });
-  const [sites, projects, declarations] = await Promise.all([
-    visible === null ? deps.store.listWorksites() : deps.store.listWorksites(visible),
+  return ok({ admin, actor });
+}
+
+function administrator(actor: Actor | null): Result<Actor> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'sites:manage')) return fail({ kind: 'forbidden' });
+  return ok(actor);
+}
+
+async function todayIn(deps: ComplianceDeps): Promise<LocalDate> {
+  return localDateIn(new Date(deps.clock.now()), await deps.companyTimeZone());
+}
+
+/**
+ * Administrators see every active site; supervisors only the sites they supervise on that day.
+ * Workers are refused. Evaluated for the company's duties, the owner's view.
+ */
+export async function complianceOverview(
+  deps: ComplianceDeps,
+  actor: Actor | null,
+  rawDate: string | null,
+): Promise<Result<ComplianceOverview>> {
+  const allowed = reader(actor);
+  if (!allowed.ok) return allowed;
+  const { admin } = allowed.value;
+  const now = new Date(deps.clock.now());
+  const date = rawDate ?? (await todayIn(deps));
+  if (!isLocalDate(date)) return fail({ kind: 'invalid', field: 'date', reason: 'date' });
+  const rules = deps.rules ?? RULES;
+
+  const [worksites, projects, declarations, kept, supervised] = await Promise.all([
+    deps.store.listWorksites(),
     deps.store.listProjects(),
     deps.declarations.listOn(date),
+    deps.evidence.listOn(date),
+    admin
+      ? Promise.resolve(null)
+      : deps.store.worksiteIdsForUser(allowed.value.actor.userId, date, 'supervisor'),
   ]);
-  const byProject = new Map(projects.map((project) => [project.id, project]));
-  const open = sites.filter((site) =>
-    isSelectable(site, site.projectId === null ? null : (byProject.get(site.projectId) ?? null)),
-  );
-  return ok({
-    date,
-    rules: RULES,
-    sites: open.map((site) => {
-      const declaration = declarationOn(
-        declarations.filter((d) => d.worksiteId === site.id),
-        date,
-      );
+  const scope = supervised === null ? null : new Set(supervised);
+  const projectLabel = new Map(projects.map((project) => [project.id, project.label]));
+
+  const sites: SiteCompliance[] = worksites
+    .filter((site) => site.state === 'active' && (scope === null || scope.has(site.id)))
+    .map((site) => {
+      const { facts, inputs } = siteFacts(deps, declarations, site.id, date);
+      const evaluations = evaluateAll(rules, facts, 'company');
+      const current = new Map(evaluations.map((evaluation) => [evaluation.obligation, evaluation]));
       return {
         worksiteId: site.id,
-        evaluations: evaluateSite({
-          date,
-          declaration:
-            declaration === null
-              ? null
-              : {
-                  activity: declaration.activity,
-                  declarationReference: declaration.declarationReference,
-                  amountExclVatEur: declaration.amountExclVatCents / 100,
-                  subcontractingLevels: declaration.subcontractingLevels,
-                },
-          ciaoStartDate: deps.ciaoStartDate,
-          providerEnabled: (provider) => deps.providers.some((p) => p.id === provider),
-        }),
+        worksiteLabel: site.label,
+        projectId: site.projectId,
+        projectLabel: site.projectId === null ? null : (projectLabel.get(site.projectId) ?? null),
+        inputs,
+        evaluations,
+        kept: kept
+          .filter((row) => row.worksiteId === site.id)
+          .sort((a, b) => (a.recordedAt < b.recordedAt ? 1 : a.recordedAt > b.recordedAt ? -1 : 0))
+          .map((row) => {
+            const now = current.get(row.evaluation.obligation);
+            return {
+              ...row,
+              stale: now === undefined || isStale(row, { inputs, evaluation: now }),
+            };
+          }),
       };
-    }),
+    });
+
+  const deciding = rules.filter(
+    (rule) => rule.validFrom <= date && (rule.validUntil === null || date < rule.validUntil),
+  );
+  return ok({ date, evaluatedAt: now.toISOString(), rules: deciding.map(summary), sites });
+}
+
+type Body = Readonly<Record<string, unknown>>;
+const asBody = (raw: unknown): Body =>
+  typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Body) : {};
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+/**
+ * Keeps today's or an earlier day's evaluation of one obligation at one site. The id is
+ * chosen by the browser: the same request again returns the stored evaluation, a different
+ * one under the same id is refused. The server evaluates; the body names only what to keep.
+ */
+export async function keepEvaluation(
+  deps: ComplianceDeps,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<Result<{ readonly kept: KeptEvaluation; readonly replayed: boolean }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const body = asBody(raw);
+  const { id, worksiteId, date, obligation } = body;
+  if (typeof id !== 'string' || !UUID.test(id))
+    return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
+  if (typeof worksiteId !== 'string')
+    return fail({ kind: 'invalid', field: 'worksiteId', reason: 'required' });
+  if (!isLocalDate(date)) return fail({ kind: 'invalid', field: 'date', reason: 'date' });
+  const rules = deps.rules ?? RULES;
+  if (typeof obligation !== 'string' || !rules.some((rule) => rule.obligation === obligation))
+    return fail({ kind: 'invalid', field: 'obligation', reason: 'unknown-obligation' });
+
+  const existing = await deps.evidence.get(id);
+  if (existing !== null) {
+    return existing.worksiteId === worksiteId &&
+      existing.date === date &&
+      existing.evaluation.obligation === obligation &&
+      existing.recordedBy === allowed.value.userId
+      ? ok({ kept: existing, replayed: true })
+      : fail({ kind: 'conflict', reason: 'mutation-reused' });
+  }
+  // A day that has not happened yet has no evidence to keep.
+  if (date > (await todayIn(deps)))
+    return fail({ kind: 'invalid', field: 'date', reason: 'future' });
+  const [site] = await deps.store.listWorksites([worksiteId]);
+  if (site === undefined) return fail({ kind: 'not-found' });
+
+  const { facts, inputs } = siteFacts(deps, await deps.declarations.listOn(date), site.id, date);
+  const now = new Date(deps.clock.now()).toISOString();
+  const kept: KeptEvaluation = {
+    id,
+    worksiteId: site.id,
+    date,
+    evaluation: evaluate(rules, obligation as ObligationId, facts, 'company'),
+    inputs,
+    status: 'pending',
+    statusReference: null,
+    statusBy: null,
+    statusAt: null,
+    statusMutationId: null,
+    recordedBy: allowed.value.userId,
+    recordedAt: now,
+    version: 1,
+  };
+  await deps.evidence.create(kept);
+  return ok({ kept, replayed: false });
+}
+
+/**
+ * Records what a person learned about a required obligation: confirmed, remarks or refused,
+ * with an optional reference. Flie records who said so and when, never that an authority did.
+ */
+export async function recordEvidenceStatus(
+  deps: ComplianceDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<{ readonly kept: KeptEvaluation; readonly replayed: boolean }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const body = asBody(raw);
+  const { mutationId, version, status } = body;
+  if (typeof mutationId !== 'string' || !UUID.test(mutationId))
+    return fail({ kind: 'invalid', field: 'mutationId', reason: 'uuid' });
+  if (typeof version !== 'number' || !Number.isSafeInteger(version))
+    return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  if (status !== 'confirmed' && status !== 'remarks' && status !== 'refused')
+    return fail({ kind: 'invalid', field: 'status', reason: 'unknown-status' });
+  const read = readReference(body['reference']);
+  if (!read.valid) return fail({ kind: 'invalid', field: 'reference', reason: 'format' });
+  const reference = read.reference;
+
+  const kept = await deps.evidence.get(id);
+  if (kept === null) return fail({ kind: 'not-found' });
+  if (kept.statusMutationId === mutationId) {
+    return kept.status === status && kept.statusReference === reference
+      ? ok({ kept, replayed: true })
+      : fail({ kind: 'conflict', reason: 'mutation-reused' });
+  }
+  if (kept.evaluation.state !== 'required')
+    return fail({ kind: 'conflict', reason: 'not-required' });
+  if (kept.version !== version) return fail({ kind: 'conflict', reason: 'stale-version' });
+  if (!statusAllowed(kept.status, status))
+    return fail({ kind: 'conflict', reason: 'status-not-allowed' });
+  const at = new Date(deps.clock.now()).toISOString();
+  const change = { status, reference, mutationId, by: allowed.value.userId, at } as const;
+  if (!(await deps.evidence.setStatus(id, version, change)))
+    return fail({ kind: 'conflict', reason: 'stale-version' });
+  return ok({
+    kept: {
+      ...kept,
+      status,
+      statusReference: reference,
+      statusBy: change.by,
+      statusAt: at,
+      statusMutationId: mutationId,
+      version: version + 1,
+    },
+    replayed: false,
   });
 }

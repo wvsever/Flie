@@ -181,32 +181,6 @@ export const pagesEn = {
   'ciaw.note':
     'Opens the official service in a new tab, where you sign in with the company’s secured access. Flie sends nothing there, keeps no result and does not register anyone.',
   'ciaw.offline': 'Checkinatwork needs a connection. Flie keeps nothing to send later.',
-  'compliance.title': 'Obligations today',
-  'compliance.hint':
-    'What the recorded rules say for each open site today. Unknown means a person must check: Flie never guesses and gives no general compliance verdict.',
-  'compliance.obligation.official-attendance': 'Official attendance registration',
-  'compliance.obligation.declaration-of-works': 'Declaration of works',
-  'compliance.state.required': 'Required',
-  'compliance.state.not-applicable': 'Not applicable',
-  'compliance.state.unknown': 'Unknown',
-  'compliance.service': 'Through {service}.',
-  'compliance.action.register-through-provider': 'Registrations go through the connected service.',
-  'compliance.action.register-in-checkinatwork':
-    'Register each planned worker’s daily presence in Checkinatwork before work begins.',
-  'compliance.action.workers-register-in-ciao':
-    'Each worker registers arrival and departure personally, on site, through an official route.',
-  'compliance.action.record-declaration': 'Record the site’s declaration of works.',
-  'compliance.action.configure-ciao-start':
-    'Set the CIaO start date for construction once it is confirmed.',
-  'compliance.action.review': 'A person must check this.',
-  'compliance.action.none': 'Nothing to do.',
-  'compliance.reason.rule-not-validated':
-    'Its legal instrument and effective date are not recorded in Flie yet',
-  'compliance.reason.no-rule-recorded': 'No rule is recorded for this day',
-  'compliance.reason.not-modelled': 'Flie does not model this obligation yet',
-  'compliance.noSites': 'No open sites.',
-  'compliance.sources': 'Rules and sources',
-  'compliance.notRecorded': 'instrument and effective date not recorded',
   'officialLink.title': 'Official attendance (Check In and Out at Work)',
   'officialLink.hint':
     'Paste the site’s link or QR target from the declaration of works. Workers planned here then see Register official attendance on Today, which opens the government service. Flie sends nothing there.',
@@ -427,6 +401,93 @@ export const pagesEn = {
   'overview.toAccept': 'Work orders to accept',
   'overview.week': 'week of {date}',
   'overview.none': 'Nothing to do.',
+  'compliance.title': 'Obligations',
+  'compliance.intro':
+    'What the recorded rules say for each site today. Unknown means Flie cannot tell from what is recorded; it is never treated as not required.',
+  'compliance.date': 'For {date}, for the company.',
+  'compliance.dayNav': 'Day shown',
+  'compliance.previousDay': 'Previous day',
+  'compliance.nextDay': 'Next day',
+  'compliance.today': 'Today',
+  'compliance.noProject': 'Sites without a project',
+  'compliance.counts': '{required} required, {unknown} unknown',
+  'compliance.noSites': 'No active sites to check.',
+  'compliance.next': 'Next:',
+  'compliance.notApplicable': 'Not applicable ({count})',
+  'compliance.sources': 'Rules and sources',
+  'compliance.version': 'version {version}',
+  'compliance.validFrom': 'decides from {date}',
+  'compliance.noInstrument':
+    'No legal instrument recorded yet, so this rule is shown only as unknown.',
+  'compliance.notAdvice':
+    'This is a reading of the recorded sources, not legal advice. Check with your adviser or social secretariat.',
+  'compliance.obligation.attendance-ciaw': 'Daily presence in Checkinatwork (CIAW)',
+  'compliance.obligation.attendance-ciao-construction':
+    'Arrival and departure in Check In and Out at Work (CIaO), construction',
+  'compliance.obligation.attendance-ciao-cleaning':
+    'Start, end and breaks in Check In and Out at Work (CIaO), cleaning',
+  'compliance.obligation.declaration-of-works': 'Declaration of works',
+  'compliance.state.required': 'Required',
+  'compliance.state.not-applicable': 'Not applicable',
+  'compliance.state.unknown': 'Unknown',
+  'compliance.reason.threshold-reached':
+    'The recorded declaration is in scope and reaches the threshold.',
+  'compliance.reason.activity-not-covered': 'The declared activity is not covered by this rule.',
+  'compliance.reason.below-threshold': 'The declared amount is below the threshold.',
+  'compliance.reason.before-cleaning-start': 'Before the start date for cleaning.',
+  'compliance.reason.before-ciao-start': 'Before the configured CIaO start date.',
+  'compliance.reason.from-ciao-start': 'From the configured CIaO start date, CIaO applies instead.',
+  'compliance.reason.not-in-force': 'This rule is no longer in force on this day.',
+  'compliance.reason.other-region': 'This rule belongs to another region.',
+  'compliance.reason.no-duty-for-party': 'This rule gives the company no duty here.',
+  'compliance.reason.activity-unknown':
+    'No declaration of works is recorded for this site on this day.',
+  'compliance.reason.activity-not-modelled': 'Flie does not model this activity.',
+  'compliance.reason.declaration-unknown':
+    'The declaration is missing its reference, amount or subcontracting level.',
+  'compliance.reason.start-date-unknown':
+    'The CIaO start date for construction is not configured in this installation.',
+  'compliance.reason.concrete-before-ciao-start':
+    'Whether CIAW covers this concrete delivery before the CIaO start is not settled.',
+  'compliance.reason.region-unknown': 'The site has no region recorded.',
+  'compliance.reason.rule-not-validated':
+    'The legal instrument and effective date of this rule are not recorded yet.',
+  'compliance.reason.period-not-validated': 'No rule version has been checked for this day.',
+  'compliance.reason.other': 'No explanation is available for this result.',
+  'compliance.action.register-ciaw-before-work':
+    'register each worker in Checkinatwork every working day before work begins',
+  'compliance.action.provide-registration-means':
+    'make sure each person on the site can register and does so',
+  'compliance.action.register-arrival-departure':
+    'each person registers every arrival and departure personally',
+  'compliance.action.register-start-end-breaks':
+    'each person registers start, end and breaks personally',
+  'compliance.action.record-declaration': 'record the declaration of works for this site',
+  'compliance.action.record-region': 'record the region of this site',
+  'compliance.action.configure-ciao-start':
+    'ask whoever runs the installation to set the CIaO start date',
+  'compliance.action.ask-adviser': 'check with your adviser or social secretariat',
+  'compliance.keep': 'Keep as evidence',
+  'compliance.kept': 'Kept. It will not change when the rules or facts change.',
+  'compliance.offline': 'Keeping evidence and recording a status need a connection.',
+  'compliance.keptTitle': 'Kept as evidence ({count})',
+  'compliance.keptBy': 'Kept {time} by {name}, rule version {version}.',
+  'compliance.stale': 'Stale',
+  'compliance.statusLabel': 'What you learned',
+  'compliance.reference': 'Reference (optional)',
+  'compliance.record': 'Record',
+  'compliance.recorded': 'Recorded.',
+  'compliance.referenceInvalid':
+    'Use one line of letters, digits, spaces and . / : # _ - (at most 64).',
+  'compliance.statusNote':
+    'Stale means the facts or the rule for that day changed since it was kept; keep it again to see the new result. A status is what a person recorded, not an answer from an authority.',
+  'compliance.noStatus': 'Not required when kept, so it takes no status.',
+  'compliance.noReference': 'no reference',
+  'compliance.statusBy': '{status}, recorded {time} by {name} ({reference}).',
+  'compliance.status.pending': 'No status recorded yet.',
+  'compliance.status.confirmed': 'Confirmed',
+  'compliance.status.remarks': 'Remarks',
+  'compliance.status.refused': 'Refused',
   'overview.rateLimits': 'Requests refused for coming too fast',
   'overview.rateLimitSignIn':
     'Sign-in: refused in {minutes} minute(s) of the last 24 hours, last at {time}.',

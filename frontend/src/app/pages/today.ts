@@ -17,7 +17,6 @@ import { TripCard } from './trip-card';
 import { OfficialRegistration } from './official-registration';
 import { MyWorkOrders } from './work-orders';
 import { Overview } from './overview';
-import { Compliance } from './compliance';
 import { MySchedule } from './my-schedule';
 import { MyAbsences } from './my-absences';
 import { I18n } from '../i18n/i18n.service';
@@ -26,7 +25,6 @@ import { Session } from '../session/session.service';
 @Component({
   selector: 'flie-today',
   imports: [
-    Compliance,
     HealthStatus,
     MyAbsences,
     MySchedule,
@@ -94,7 +92,6 @@ import { Session } from '../session/session.service';
       @if (reviewer()) {
         <div class="col col-side">
           <flie-overview />
-          <flie-compliance />
 
           @if (session.isAdmin()) {
             <section class="card" aria-labelledby="admin-heading">

@@ -14,6 +14,7 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | projects | id, label, state |
 | worksites | id, project_id, label, address, optional coordinates, timezone, active. The physical site. |
 | site_declarations | worksite_id, activity, authority declaration reference, valid_from/to |
+| compliance_evidence | worksite_id, evaluation_date, obligation, rule_version, state, reason, inputs (JSON), status, status_reference, recorded_by, status_by |
 | assignments | worker_id, worksite_id, start/end, task, schedule revision |
 | time_events | id, worker_id, nullable worksite_id, event_type, occurred_at (device), received_at (server), source, recorded_by, mutation_id; unique mutation_id |
 | time_corrections | event_id, actor_id, reason, replacement, timestamp |
