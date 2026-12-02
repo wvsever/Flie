@@ -272,7 +272,7 @@ Each request gets a D1 binding wrapper that adds up `rows_read` and `rows_writte
 5. Delete the staging data, or keep it as synthetic staging data only.
 ## Authenticated demo target
 
-**Ready to configure; not yet verified with real providers.** Try it locally with `npm run demo:reviewer` (loopback only, a development reviewer instead of a provider). [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026) · [DEMO-AUTH](implementation-plan.md#ticket-demo-auth).
+**Deployed and verified with Google, a personal Microsoft account and a code by email on 2 December 2026** ([evidence](test-and-release-evidence-details.md#ev-c6322b48-19aa-4e89-ad15-395f5e37f8f7)); a work or school account is not yet tried. Try it locally with `npm run demo:reviewer` (loopback only, a development reviewer instead of a provider). [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026) · [DEMO-AUTH](implementation-plan.md#ticket-demo-auth).
 
 The demo keeps its own Worker (the `demo` environment, whose entry is `backend/src/worker/demo-entry.ts`), D1 database and optional photo KV, and no R2. `DEMO_MODE=authenticated-demo` only works with that entry; elsewhere it turns sign-in and the nightly reset off.
 
