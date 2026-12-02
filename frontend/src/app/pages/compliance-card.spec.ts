@@ -244,7 +244,9 @@ describe('ComplianceCard', () => {
   it('moves to an earlier day and back, never past today', async () => {
     const { http, fixture, root } = await render('admin');
     const button = (name: string) =>
-      [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === name);
+      [...root.querySelectorAll('button')].find(
+        (b) => b.textContent.replace(/[←→]/g, '').trim() === name,
+      );
     expect(button('Next day')?.disabled).toBe(true);
     expect(button('Today')).toBeUndefined();
     button('Previous day')?.click();
