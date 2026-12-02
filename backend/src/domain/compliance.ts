@@ -422,3 +422,30 @@ export function isStale(
     e.nextAction !== f.nextAction
   );
 }
+
+/**
+ * Choices each company makes for itself (ADR 0025, third amendment). Both are off until an
+ * administrator turns them on: supervisors then see no project contract value, and a person's
+ * data export lists no kept evaluations.
+ */
+export interface CompliancePolicy {
+  /** Whether supervisors see the contract value among the facts their sites were evaluated with. */
+  readonly supervisorsSeeContractValue: boolean;
+  /** Whether a person's data export lists the kept evaluations they kept or recorded a status on. */
+  readonly exportIncludesEvidence: boolean;
+  /** 0 while the company has not saved a choice. */
+  readonly version: number;
+}
+
+export const DEFAULT_COMPLIANCE_POLICY: CompliancePolicy = {
+  supervisorsSeeContractValue: false,
+  exportIncludesEvidence: false,
+  version: 0,
+};
+
+/** The inputs without the contract value, for a reader the company does not show it to. */
+export function withoutContractValue(inputs: EvaluationInputs): EvaluationInputs {
+  const rest: { -readonly [K in keyof EvaluationInputs]: EvaluationInputs[K] } = { ...inputs };
+  delete rest.contractValueExclVatCents;
+  return rest;
+}

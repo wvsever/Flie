@@ -96,6 +96,17 @@ test('Tom Wouters reviews weeks, the approval history and work to accept', async
   await expect(gutter.getByText('Foto’s tonen')).toBeVisible();
 });
 
+test('Tom Wouters sees his sites’ facts without the contract value', async ({ page }) => {
+  await signInAs(page, 'Tom Wouters');
+  const obligations = page.getByRole('region', { name: 'Verplichtingen' });
+  await expect(
+    obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }).locator('.facts'),
+  ).toHaveText(
+    'Gewest: Vlaanderen · Project: contractwaarde niet zichtbaar voor ploegleiders, hoofdaannemer, één niveau onderaannemers',
+  );
+  await expect(obligations).not.toContainText('1.650.000');
+});
+
 test('Jan Renard sees only the sites he supervises', async ({ page }) => {
   await signInAs(page, 'Jan Renard');
   await page.goto('/sites');

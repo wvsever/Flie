@@ -59,10 +59,13 @@ import * as workOrders from '../application/work-orders';
 import { dashboard } from '../application/dashboard';
 import {
   complianceOverview,
+  getCompliancePolicy,
   keepEvaluation,
   recordEvidenceStatus,
+  updateCompliancePolicy,
   type ComplianceDeps,
 } from '../application/compliance';
+import { D1CompliancePolicyStore } from './adapters/d1-compliance-policy-store';
 import { D1EvidenceStore } from './adapters/d1-evidence-store';
 import * as photos from '../application/photos';
 import * as planning from '../application/planning';
@@ -454,7 +457,13 @@ const SITE_HANDLERS = {
   'me.timeEvent.linkSite': siteMutation((c, b) => time.linkSite(c.sites, c.actor, id(c), b), 201),
   'privacy.export': async (c) => {
     const result = await exportPersonalData(
-      { privacy: new D1PrivacyStore(c.env.DB), clock: c.deps.clock },
+      {
+        privacy: new D1PrivacyStore(c.env.DB),
+        clock: c.deps.clock,
+        includeComplianceEvidence: async () =>
+          (await new D1CompliancePolicyStore(c.env.DB).getPolicy())?.exportIncludesEvidence ??
+          false,
+      },
       c.actor,
       c.url.searchParams.get('userId'),
       c.url.searchParams.get('workerId'),
@@ -675,6 +684,13 @@ const SITE_HANDLERS = {
   'complianceEvidence.status': siteMutation((c, b) =>
     recordEvidenceStatus(complianceDeps(c), c.actor, id(c), b),
   ),
+  'compliancePolicy.get': siteRead(
+    (c) => getCompliancePolicy(complianceDeps(c), c.actor),
+    (policy) => policy,
+  ),
+  'compliancePolicy.update': siteMutation((c, b) =>
+    updateCompliancePolicy(complianceDeps(c), c.actor, b),
+  ),
   'me.workOrders': siteRead(
     (c) => workOrders.myWorkOrders(c.sites, c.actor),
     (orders) => ({ workOrders: orders }),
@@ -838,6 +854,7 @@ function complianceDeps(c: Context): ComplianceDeps {
   return {
     declarations: new D1DeclarationStore(c.env.DB),
     evidence: new D1EvidenceStore(c.env.DB),
+    policy: new D1CompliancePolicyStore(c.env.DB),
     store: c.sites.store,
     clock: c.sites.clock,
     companyTimeZone: c.sites.companyTimeZone,

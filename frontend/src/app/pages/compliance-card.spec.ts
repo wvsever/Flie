@@ -18,6 +18,7 @@ const inputs = {
 };
 
 const OVERVIEW: ComplianceOverview = {
+  contractValueShown: true,
   date: '2026-12-01',
   evaluatedAt: '2026-12-01T08:00:00.000Z',
   rules: [
@@ -242,6 +243,23 @@ describe('ComplianceCard', () => {
     expect(root.textContent).toContain('record the region of this site');
     expect(root.querySelector('.facts')?.textContent.trim()).toBe(
       'No region recorded · Project: no contract value recorded, place in the chain not recorded, subcontracting not recorded',
+    );
+  });
+
+  it('says the contract value is not shown when the company keeps it from supervisors', async () => {
+    const { fixture, root } = await render('supervisor');
+    const site = OVERVIEW.sites[0];
+    if (site === undefined) throw new Error('fixture without a site');
+    const inputs = { ...site.inputs };
+    delete inputs.contractValueExclVatCents;
+    fixture.componentInstance['overview'].set({
+      ...OVERVIEW,
+      contractValueShown: false,
+      sites: [{ ...site, inputs }],
+    });
+    await settle(fixture);
+    expect(root.querySelector('.facts')?.textContent.trim()).toBe(
+      'Region: Flanders · Project: contract value not shown to supervisors, main contractor, one level of subcontractors',
     );
   });
 });

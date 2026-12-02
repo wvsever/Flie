@@ -11,12 +11,15 @@
  */
 import { isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
 import {
+  DEFAULT_COMPLIANCE_POLICY,
   evaluate,
   evaluateAll,
   isStale,
   readReference,
   RULES,
   statusAllowed,
+  withoutContractValue,
+  type CompliancePolicy,
   type Evaluation,
   type EvaluationInputs,
   type EvidenceStatus,
@@ -78,7 +81,20 @@ export interface EvidenceStore {
   ): Promise<boolean>;
 }
 
+/** The company's compliance choices; null until an administrator saves them. */
+export interface CompliancePolicyStore {
+  getPolicy(): Promise<CompliancePolicy | null>;
+  /** False when the expected version (0 for none saved yet) no longer matches. */
+  savePolicy(
+    policy: Omit<CompliancePolicy, 'version'>,
+    expectedVersion: number,
+    actorId: string,
+    at: string,
+  ): Promise<boolean>;
+}
+
 export interface ComplianceDeps {
+  readonly policy: CompliancePolicyStore;
   readonly declarations: { listOn(date: LocalDate): Promise<SiteDeclaration[]> };
   readonly evidence: EvidenceStore;
   readonly store: Pick<
@@ -124,6 +140,11 @@ export interface ComplianceOverview {
   /** The versions that decided this day, one per obligation that has one. */
   readonly rules: readonly RuleSummary[];
   readonly sites: readonly SiteCompliance[];
+  /**
+   * False when the company does not show supervisors the contract value: it is then left out of
+   * every input in this overview, the current and the kept ones (ADR 0025 third amendment).
+   */
+  readonly contractValueShown: boolean;
 }
 
 const summary = (rule: RuleVersion): RuleSummary => ({
@@ -218,7 +239,7 @@ export async function complianceOverview(
   if (!isLocalDate(date)) return fail({ kind: 'invalid', field: 'date', reason: 'date' });
   const rules = deps.rules ?? RULES;
 
-  const [worksites, projects, declarations, kept, supervised] = await Promise.all([
+  const [worksites, projects, declarations, kept, supervised, policy] = await Promise.all([
     deps.store.listWorksites(),
     deps.store.listProjects(),
     deps.declarations.listOn(date),
@@ -226,7 +247,13 @@ export async function complianceOverview(
     admin
       ? Promise.resolve(null)
       : deps.store.worksiteIdsForUser(allowed.value.actor.userId, date, 'supervisor'),
+    admin ? Promise.resolve(null) : deps.policy.getPolicy(),
   ]);
+  // Staleness is decided on the full facts; only what is shown is trimmed afterwards.
+  const contractValueShown =
+    admin || (policy ?? DEFAULT_COMPLIANCE_POLICY).supervisorsSeeContractValue;
+  const shown = (inputs: EvaluationInputs): EvaluationInputs =>
+    contractValueShown ? inputs : withoutContractValue(inputs);
   const scope = supervised === null ? null : new Set(supervised);
   const projectById = new Map(projects.map((project) => [project.id, project]));
   const projectOf = (site: Worksite): Project | null =>
@@ -244,7 +271,7 @@ export async function complianceOverview(
         worksiteLabel: site.label,
         projectId: site.projectId,
         projectLabel: project?.label ?? null,
-        inputs,
+        inputs: shown(inputs),
         evaluations,
         kept: kept
           .filter((row) => row.worksiteId === site.id)
@@ -253,6 +280,7 @@ export async function complianceOverview(
             const now = current.get(row.evaluation.obligation);
             return {
               ...row,
+              inputs: shown(row.inputs),
               stale: now === undefined || isStale(row, { inputs, evaluation: now }),
             };
           }),
@@ -262,7 +290,13 @@ export async function complianceOverview(
   const deciding = rules.filter(
     (rule) => rule.validFrom <= date && (rule.validUntil === null || date < rule.validUntil),
   );
-  return ok({ date, evaluatedAt: now.toISOString(), rules: deciding.map(summary), sites });
+  return ok({
+    date,
+    evaluatedAt: now.toISOString(),
+    rules: deciding.map(summary),
+    sites,
+    contractValueShown,
+  });
 }
 
 type Body = Readonly<Record<string, unknown>>;
@@ -388,4 +422,40 @@ export async function recordEvidenceStatus(
     },
     replayed: false,
   });
+}
+
+/** The company's compliance choices, for administrators; the defaults until one is saved. */
+export async function getCompliancePolicy(
+  deps: Pick<ComplianceDeps, 'policy'>,
+  actor: Actor | null,
+): Promise<Result<CompliancePolicy>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'company:update')) return fail({ kind: 'forbidden' });
+  return ok((await deps.policy.getPolicy()) ?? DEFAULT_COMPLIANCE_POLICY);
+}
+
+/** Saves both choices at once against the version read; an older version is refused. */
+export async function updateCompliancePolicy(
+  deps: Pick<ComplianceDeps, 'policy' | 'clock'>,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<Result<CompliancePolicy>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'company:update')) return fail({ kind: 'forbidden' });
+  const body = asBody(raw);
+  const { supervisorsSeeContractValue, exportIncludesEvidence, version } = body;
+  if (typeof supervisorsSeeContractValue !== 'boolean')
+    return fail({ kind: 'invalid', field: 'supervisorsSeeContractValue', reason: 'boolean' });
+  if (typeof exportIncludesEvidence !== 'boolean')
+    return fail({ kind: 'invalid', field: 'exportIncludesEvidence', reason: 'boolean' });
+  if (typeof version !== 'number' || !Number.isInteger(version) || version < 0)
+    return fail({ kind: 'invalid', field: 'version', reason: 'integer' });
+  const saved = await deps.policy.savePolicy(
+    { supervisorsSeeContractValue, exportIncludesEvidence },
+    version,
+    actor.userId,
+    new Date(deps.clock.now()).toISOString(),
+  );
+  if (!saved) return fail({ kind: 'conflict', reason: 'stale-version' });
+  return ok({ supervisorsSeeContractValue, exportIncludesEvidence, version: version + 1 });
 }

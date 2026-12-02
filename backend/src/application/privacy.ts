@@ -15,6 +15,8 @@ import { fail, ok, type Result } from './result';
 export interface PrivacyDeps {
   readonly privacy: PrivacyStore;
   readonly clock: Clock;
+  /** The company's choice to list kept compliance evaluations (ADR 0025 third amendment). */
+  readonly includeComplianceEvidence: () => Promise<boolean>;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -38,7 +40,9 @@ export async function exportPersonalData(
   const subject = await deps.privacy.resolve(user, worker);
   if (subject === null) return fail({ kind: 'not-found' });
   const generatedAt = new Date(deps.clock.now()).toISOString();
-  const sections = await deps.privacy.collect(subject.userId, subject.workerId);
+  const sections = await deps.privacy.collect(subject.userId, subject.workerId, {
+    includeComplianceEvidence: await deps.includeComplianceEvidence(),
+  });
   await deps.privacy.recordExport(actor.userId, subject.userId, subject.workerId, generatedAt);
   return ok({ generatedAt, subject, sections });
 }

@@ -7,6 +7,22 @@ import type {
 } from '../../application/privacy-ports';
 import type { ErasureFacts } from '../../domain/erasure';
 
+/**
+ * Kept compliance evaluations the person kept or recorded a status on, listed only when the
+ * company chose so (ADR 0025 third amendment). Site facts only; no other person's name.
+ */
+const COMPLIANCE_EVIDENCE = {
+  name: 'complianceEvidence',
+  by: 'user',
+  sql: `SELECT e.id, w.label AS worksiteLabel, e.evaluation_date AS date, e.obligation,
+          e.rule_version AS ruleVersion, e.state, e.reason, e.status,
+          e.status_reference AS statusReference,
+          CASE WHEN e.recorded_by = ?1 THEN e.recorded_at END AS keptAt,
+          CASE WHEN e.status_by = ?1 THEN e.status_at END AS statusRecordedAt
+        FROM compliance_evidence e JOIN worksites w ON w.id = e.worksite_id
+        WHERE e.recorded_by = ?1 OR e.status_by = ?1 ORDER BY e.evaluation_date, e.recorded_at`,
+} as const;
+
 /** NULL ids never match, so a person without a login or worker record simply has empty sections. */
 const NONE = '00000000-0000-0000-0000-000000000000';
 
@@ -220,9 +236,13 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
   async collect(
     userId: string | null,
     workerId: string | null,
+    options: { readonly includeComplianceEvidence: boolean },
   ): Promise<PersonalDataExport['sections']> {
+    const sections = options.includeComplianceEvidence
+      ? [...SECTIONS, COMPLIANCE_EVIDENCE]
+      : SECTIONS;
     const results = await this.db.batch(
-      SECTIONS.map((section) => {
+      sections.map((section) => {
         const statement = this.db.prepare(section.sql);
         // D1 wants exactly the parameters a query uses: user and worker sections use ?1, the audit section both.
         if (section.by === 'user') return statement.bind(userId ?? NONE);
@@ -231,7 +251,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       }),
     );
     return Object.fromEntries(
-      SECTIONS.map((section, index) => [
+      sections.map((section, index) => [
         section.name,
         (results[index]?.results ?? []) as Record<string, unknown>[],
       ]),

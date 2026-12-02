@@ -369,6 +369,8 @@ export interface ComplianceOverview {
   readonly evaluatedAt: string;
   readonly rules: readonly ComplianceRule[];
   readonly sites: readonly SiteCompliance[];
+  /** False when the company does not show this supervisor the contract value. */
+  readonly contractValueShown: boolean;
 }
 
 /** Declared activity of the works, as far as official attendance needs it (BE2). */

@@ -122,12 +122,14 @@ export interface ScopeFacts {
 /**
  * The site and project facts an evaluation read (ADR 0025, second amendment), each named, or
  * said to be not recorded, so a reader sees what a missing fact keeps unknown. The amount is
- * formatted by the caller's locale.
+ * formatted by the caller's locale. When the company does not show the reader the contract
+ * value, the server leaves it out and this says so rather than calling it not recorded.
  */
 export function scopeFacts(
   inputs: Inputs,
   t: Translate,
   money: (cents: number) => string,
+  valueShown = true,
 ): ScopeFacts {
   const region =
     inputs.region === undefined || inputs.region === null
@@ -140,7 +142,11 @@ export function scopeFacts(
   return {
     region,
     project: [
-      value === null ? t('scope.noValue') : t('scope.value', { amount: money(value) }),
+      !valueShown
+        ? t('scope.valueHidden')
+        : value === null
+          ? t('scope.noValue')
+          : t('scope.value', { amount: money(value) }),
       t(role === null ? 'scope.noRole' : roleKey(role)),
       t(levels === null ? 'scope.noLevels' : chainKey(levels)),
     ],

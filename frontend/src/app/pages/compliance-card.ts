@@ -281,6 +281,7 @@ export class ComplianceCard implements OnInit {
       site.inputs,
       (key, params) => this.i18n.t(key, params),
       (cents) => money.format(cents / 100),
+      this.overview()?.contractValueShown ?? true,
     );
     return read.project.length === 0
       ? read.region

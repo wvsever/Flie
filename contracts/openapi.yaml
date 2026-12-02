@@ -2194,6 +2194,41 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /compliance-policy:
+    get:
+      operationId: getCompliancePolicy
+      summary: The company's compliance choices (administrators, ADR 0025 third amendment).
+      responses:
+        '200':
+          description: The choices; both false, version 0, until an administrator saves them.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompliancePolicy' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: updateCompliancePolicy
+      summary: Change the company's compliance choices (administrators).
+      description: version is the one read (0 before the first save); otherwise 409 stale-version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [supervisorsSeeContractValue, exportIncludesEvidence, version]
+              properties:
+                supervisorsSeeContractValue: { type: boolean }
+                exportIncludesEvidence: { type: boolean }
+                version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompliancePolicy' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /photo-policy:
     get:
       operationId: getPhotoPolicy
@@ -2939,10 +2974,15 @@ components:
               assigneeName: { type: [string, 'null'] }
     ComplianceOverview:
       type: object
-      required: [date, evaluatedAt, rules, sites]
+      required: [date, evaluatedAt, rules, sites, contractValueShown]
       properties:
         date: { $ref: '#/components/schemas/LocalDate' }
         evaluatedAt: { type: string, format: date-time }
+        contractValueShown:
+          type: boolean
+          description: >-
+            False for a supervisor when the company does not show them the contract value; it is then left out of
+            every input in this overview, current and kept (ADR 0025 third amendment). Always true for administrators.
         rules:
           type: array
           items:
@@ -3030,6 +3070,19 @@ components:
         state: { type: string, enum: [required, not-applicable, unknown] }
         reason: { type: string }
         nextAction: { type: [string, 'null'] }
+    CompliancePolicy:
+      type: object
+      required: [supervisorsSeeContractValue, exportIncludesEvidence, version]
+      properties:
+        supervisorsSeeContractValue:
+          type: boolean
+          description: Whether supervisors see the contract value of the projects of the sites they supervise.
+        exportIncludesEvidence:
+          type: boolean
+          description: >-
+            Whether a person's data export has a complianceEvidence section listing the kept evaluations they kept
+            or recorded a status on.
+        version: { type: integer, minimum: 0 }
     ComplianceInputs:
       type: object
       required:

@@ -942,4 +942,15 @@ export const pagesNl: PageMessages = {
   'projectScope.saved': 'Bewaard.',
   'projectScope.valueInvalid':
     'Vul een bedrag in van 0 tot 10 miljard euro, met hoogstens twee decimalen.',
+  'complianceSettings.title': 'Nalevingsgegevens',
+  'complianceSettings.supervisorsSeeContractValue':
+    'Ploegleiders zien de contractwaarde van hun projecten',
+  'complianceSettings.supervisorsHint':
+    'Op de kaart Verplichtingen, bij de gegevens waarmee elke werf beoordeeld werd. Beheerders zien ze altijd.',
+  'complianceSettings.exportIncludesEvidence':
+    'De gegevensexport van een persoon toont de beoordelingen die die als bewijs bewaarde',
+  'complianceSettings.exportHint':
+    'Ook die waarvoor die een status vastlegde, met de werf, dag, verplichting, status en referentie.',
+  'complianceSettings.saved': 'Bewaard.',
+  'scope.valueHidden': 'contractwaarde niet zichtbaar voor ploegleiders',
 };

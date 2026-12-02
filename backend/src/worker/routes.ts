@@ -67,6 +67,8 @@ export type RouteId =
   | 'compliance.get'
   | 'complianceEvidence.create'
   | 'complianceEvidence.status'
+  | 'compliancePolicy.get'
+  | 'compliancePolicy.update'
   | 'workOrder.photos.list'
   | 'workOrder.photo.get'
   | 'workOrder.photo.put'
@@ -228,6 +230,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/compliance', methods: { GET: 'compliance.get' } },
   { path: '/compliance/evidence', methods: { POST: 'complianceEvidence.create' } },
   { path: '/compliance/evidence/:id/status', methods: { POST: 'complianceEvidence.status' } },
+  {
+    path: '/compliance-policy',
+    methods: { GET: 'compliancePolicy.get', PUT: 'compliancePolicy.update' },
+  },
   { path: '/work-orders/:id/photos', methods: { GET: 'workOrder.photos.list' } },
   { path: '/plan', methods: { GET: 'plan.get' } },
   { path: '/plan/shifts', methods: { POST: 'plan.shifts.create' } },

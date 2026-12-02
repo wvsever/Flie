@@ -957,4 +957,15 @@ export const pagesFr: PageMessages = {
   'projectScope.saved': 'Enregistré.',
   'projectScope.valueInvalid':
     'Indiquez un montant de 0 à 10 milliards d’euros, avec au plus deux décimales.',
+  'complianceSettings.title': 'Données de conformité',
+  'complianceSettings.supervisorsSeeContractValue':
+    'Les chefs d’équipe voient la valeur du contrat de leurs projets',
+  'complianceSettings.supervisorsHint':
+    'Sur la carte Obligations, parmi les données avec lesquelles chacun de leurs chantiers a été évalué. Les administrateurs la voient toujours.',
+  'complianceSettings.exportIncludesEvidence':
+    'L’export des données d’une personne liste les évaluations qu’elle a conservées comme preuve',
+  'complianceSettings.exportHint':
+    'Ainsi que celles dont elle a enregistré le statut, avec le chantier, le jour, l’obligation, le statut et la référence.',
+  'complianceSettings.saved': 'Enregistré.',
+  'scope.valueHidden': 'valeur du contrat non visible pour les chefs d’équipe',
 };

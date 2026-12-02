@@ -65,6 +65,7 @@ function deps(rules: readonly RuleVersion[], evidence: MemoryEvidence): Complian
   return {
     rules,
     evidence,
+    policy: { getPolicy: () => Promise.resolve(null), savePolicy: () => Promise.resolve(true) },
     declarations: { listOn: () => Promise.resolve([declaration]) },
     store: {
       listWorksites: () => Promise.resolve([site]),

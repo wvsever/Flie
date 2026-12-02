@@ -12,8 +12,15 @@ export interface PrivacyStore {
     userId: string | null,
     workerId: string | null,
   ): Promise<{ userId: string | null; workerId: string | null } | null>;
-  /** Reads every section for the person. */
-  collect(userId: string | null, workerId: string | null): Promise<PersonalDataExport['sections']>;
+  /**
+   * Reads every section for the person. Kept compliance evaluations are a section only when the
+   * company chose to include them (ADR 0025 third amendment).
+   */
+  collect(
+    userId: string | null,
+    workerId: string | null,
+    options: { readonly includeComplianceEvidence: boolean },
+  ): Promise<PersonalDataExport['sections']>;
   /** Records that an export was made, by whom and about whom. */
   recordExport(
     actorId: string,

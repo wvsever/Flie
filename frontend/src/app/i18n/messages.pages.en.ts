@@ -929,4 +929,15 @@ export const pagesEn = {
   'projectScope.saved': 'Saved.',
   'projectScope.valueInvalid':
     'Enter an amount from 0 to 10 billion euro, with at most two decimals.',
+  'complianceSettings.title': 'Compliance records',
+  'complianceSettings.supervisorsSeeContractValue':
+    'Supervisors see the contract value of their projects',
+  'complianceSettings.supervisorsHint':
+    'On the Obligations card, among the facts each of their sites was evaluated with. Administrators always see it.',
+  'complianceSettings.exportIncludesEvidence':
+    'A person’s data export lists the evaluations they kept as evidence',
+  'complianceSettings.exportHint':
+    'Also those they recorded a status on, with the site, day, obligation, status and reference.',
+  'complianceSettings.saved': 'Saved.',
+  'scope.valueHidden': 'contract value not shown to supervisors',
 } as const;
