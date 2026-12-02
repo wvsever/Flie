@@ -35,6 +35,10 @@ test('an administrator assigns a van, the worker records a trip from odometer re
   await signInAs(worker, /Robin Worker/);
   const card = worker.getByRole('region', { name: 'Mileage' });
   await expect(card).toBeVisible();
+  // The form opens on request, so a day without a trip keeps Today short.
+  await expect(card.getByLabel('Odometer at end (km)')).toHaveCount(0);
+  await card.getByRole('button', { name: 'Enter a trip' }).click();
+  await expect(card.getByLabel('Odometer at start (km)')).toBeVisible();
   // An earlier run may have left Robin another van: choose this one.
   const choose = card.getByLabel('Vehicle');
   if ((await choose.count()) > 0) await choose.selectOption({ label });

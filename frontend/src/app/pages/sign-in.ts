@@ -37,6 +37,225 @@ const KNOWN_ERRORS = new Set([
   // Unscoped so the footer can lay out the shared language picker; every selector is sign-in only.
   encapsulation: ViewEncapsulation.None,
   styles: `
+    /* The page fills the viewport below the demo banner without scrolling on its own account. */
+    flie-root:has(.sign-in-page) {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    flie-root:has(.sign-in-page) > flie-sign-in {
+      display: flex;
+      flex: 1;
+    }
+
+    .sign-in-page {
+      flex: 1;
+      display: grid;
+      /* No tab bar here, so none of the space other pages keep free for it. */
+      padding: 0;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* A brand panel beside the form on wide screens; on a phone the card says it all. */
+    .sign-in-hero {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .sign-in-page {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      }
+
+      .sign-in-hero {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        padding: 3rem clamp(2rem, 5vw, 4.5rem);
+        color: #fff;
+        background:
+          radial-gradient(circle at 15% 10%, rgb(255 255 255 / 12%), transparent 45%),
+          radial-gradient(circle at 90% 95%, rgb(76 195 138 / 35%), transparent 50%),
+          linear-gradient(160deg, #13724c 0%, #0f5e3f 45%, #0a3f2a 100%);
+      }
+
+      .sign-in-card .auth-brand {
+        display: none;
+      }
+
+      /* The brand moved to the side panel, so the demo's heading is shown again. */
+      .sign-in-card h1.visually-hidden {
+        position: static;
+        width: auto;
+        height: auto;
+        clip: auto;
+        white-space: normal;
+      }
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.25rem;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-brand img {
+      flex: none;
+      border-radius: 12px;
+      box-shadow: 0 0 0 1px rgb(255 255 255 / 25%);
+    }
+
+    .hero-body {
+      max-width: 30rem;
+      margin-block: auto;
+    }
+
+    .hero-title {
+      margin: 0 0 1.75rem;
+      font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .hero-points {
+      display: grid;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-points li {
+      display: grid;
+      grid-template-columns: 2.25rem 1fr;
+      align-items: center;
+      gap: 0.875rem;
+      font-size: 1.0625rem;
+      line-height: 1.4;
+    }
+
+    .hero-points svg {
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0.5rem;
+      border-radius: 10px;
+      background: rgb(255 255 255 / 14%);
+    }
+
+    /* The form side: language in the corner, the card centred in the space that is left. */
+    .sign-in-panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 1rem;
+    }
+
+    .sign-in-lang {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+    }
+
+    .sign-in-lang .field {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+    }
+
+    .sign-in-lang .field-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .sign-in-lang select {
+      width: auto;
+      min-height: 44px;
+      padding-block: 0.25rem;
+    }
+
+    .sign-in-main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem 0 2rem;
+    }
+
+    .sign-in-card {
+      width: min(100%, 26rem);
+      padding: 2rem 1.75rem;
+    }
+
+    @media (min-width: 960px) {
+      .sign-in-panel {
+        padding: 1.25rem 2rem;
+      }
+
+      /* Next to the brand panel the form needs no box of its own. */
+      .sign-in-card {
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sign-in-main {
+        place-items: start center;
+        padding-top: 0.5rem;
+      }
+
+      .sign-in-card {
+        padding: 1.5rem 1.25rem;
+      }
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0 0 1.5rem;
+      font-weight: 700;
+      font-size: 1.0625rem;
+      overflow-wrap: anywhere;
+    }
+
+    .auth-brand img {
+      flex: none;
+      border-radius: 10px;
+    }
+
+    .auth-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .auth-header h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+
+    .auth-header .muted {
+      margin: 0.5rem 0 0;
+      line-height: 1.5;
+    }
+
+    .sign-in-methods {
+      display: grid;
+      gap: 0.75rem;
+    }
+
     /* Branded sign-in buttons, in the colours Google's and Microsoft's guidelines give. */
     .btn-brand {
       display: flex;
@@ -46,7 +265,7 @@ const KNOWN_ERRORS = new Set([
       width: 100%;
       min-height: 48px;
       padding: 0 1rem;
-      border-radius: 8px;
+      border-radius: 10px;
       font: inherit;
       font-weight: 600;
       cursor: pointer;
@@ -54,6 +273,10 @@ const KNOWN_ERRORS = new Set([
 
     .btn-brand svg {
       flex: none;
+    }
+
+    .btn-brand:not(:disabled):hover {
+      box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
     }
 
     .btn-brand:disabled {
@@ -101,77 +324,25 @@ const KNOWN_ERRORS = new Set([
       }
     }
 
-    .auth-footer {
-      margin-top: 1.5rem;
-      padding-top: 0.25rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .auth-footer .field {
-      grid-template-columns: auto 1fr;
+    .sign-in-or {
+      display: flex;
       align-items: center;
       gap: 0.75rem;
-    }
-
-    .auth-footer .field-label {
+      margin: 0.25rem 0;
       color: var(--muted);
       font-size: 0.875rem;
     }
 
-    .auth-footer select {
-      min-height: 44px;
-    }
-
-    .auth-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin: 0 0 1.25rem;
-      font-weight: 700;
-      font-size: 1.0625rem;
-      overflow-wrap: anywhere;
-    }
-
-    .auth-card:has(.dev-accounts-only) {
-      padding-top: 1.25rem;
-    }
-
-    .center-page:has(.dev-accounts-only) {
-      padding-top: 1rem;
-    }
-
-    .auth-header:has(h1.visually-hidden) {
-      margin-bottom: 1rem;
-    }
-
-    .auth-header:has(h1.visually-hidden) .auth-brand {
-      margin-bottom: 0;
-    }
-
-    .auth-header:has(h1.visually-hidden) .muted {
-      font-size: 0.875rem;
-    }
-
-    .auth-brand img {
-      flex: none;
-      border-radius: 10px;
-    }
-
-    .auth-header {
-      margin-bottom: 1.25rem;
-    }
-
-    .auth-header .muted {
-      margin: 0.5rem 0 0;
-    }
-
-    .auth-header h1 {
-      margin: 0;
+    .sign-in-or::before,
+    .sign-in-or::after {
+      content: '';
+      flex: 1;
+      border-top: 1px solid var(--border);
     }
 
     .dev-accounts {
       margin-top: 1.5rem;
-      padding-top: 1rem;
+      padding-top: 1.25rem;
       border-top: 1px dashed var(--border);
     }
 
@@ -191,174 +362,254 @@ const KNOWN_ERRORS = new Set([
     }
   `,
   template: `
-    <main id="main" class="center-page">
-      <div class="auth-card">
-        <header class="auth-header">
-          <p class="auth-brand">
-            <img src="icons/flie-icon-192.png" alt="" width="40" height="40" />
-            <span>{{ company.name() }}</span>
-          </p>
-          <!-- In a demo the logo, company name and role cards say enough; the heading stays for screen readers. -->
-          <h1 id="sign-in-heading" [class.visually-hidden]="demoOnly()">
-            {{ i18n.t(heading()) }}
-          </h1>
-          <!-- In a demo the role cards explain themselves; a real sign-in says what it is for. -->
-          <p class="muted">{{ i18n.t(intro()) }}</p>
-        </header>
+    <main id="main" class="sign-in-page">
+      <!-- Decoration for wide screens: the card below repeats the name, so readers skip it. -->
+      <div class="sign-in-hero" aria-hidden="true">
+        <p class="hero-brand">
+          <img src="icons/flie-icon-192.png" alt="" width="44" height="44" />
+          <span>{{ company.name() }}</span>
+        </p>
+        <div class="hero-body">
+          <p class="hero-title">{{ i18n.t('signIn.heroTitle') }}</p>
+          <ul class="hero-points">
+            <li>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="13" r="8" />
+                <path d="M12 9v4l2.5 2.5M9 2h6" />
+              </svg>
+              <span>{{ i18n.t('signIn.roleHint.employee') }}</span>
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M3 10h18M8 3v4M16 3v4m-7 8 2 2 4-4" />
+              </svg>
+              <span>{{ i18n.t('signIn.roleHint.supervisor') }}</span>
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12" />
+                <circle cx="16" cy="6" r="2" />
+                <circle cx="10" cy="12" r="2" />
+                <circle cx="18" cy="18" r="2" />
+              </svg>
+              <span>{{ i18n.t('signIn.roleHint.admin') }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
 
-        @if (notice(); as notice) {
-          <p class="notice" [class.notice-error]="notice.error" role="alert">{{ notice.text }}</p>
-        }
-
-        @if (methods()?.oidc) {
-          <div class="stack">
-            @for (provider of methods()?.providers; track provider.id) {
-              @switch (provider.brand) {
-                <!-- Google's and Microsoft's own buttons, as their sign-in brand guidelines ask. -->
-                @case ('google') {
-                  <button
-                    type="button"
-                    class="btn-brand btn-brand-google"
-                    (click)="signInWithProvider(provider)"
-                    [disabled]="busy()"
-                  >
-                    <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
-                      <path
-                        fill="#EA4335"
-                        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
-                      />
-                      <path
-                        fill="#4285F4"
-                        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
-                      />
-                    </svg>
-                    <span>{{ i18n.t('signIn.with', { name: 'Google' }) }}</span>
-                  </button>
-                }
-                @case ('microsoft') {
-                  <button
-                    type="button"
-                    class="btn-brand btn-brand-microsoft"
-                    (click)="signInWithProvider(provider)"
-                    [disabled]="busy()"
-                  >
-                    <svg viewBox="0 0 21 21" width="21" height="21" aria-hidden="true">
-                      <rect x="1" y="1" width="9" height="9" fill="#F25022" />
-                      <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
-                      <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
-                      <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
-                    </svg>
-                    <span>{{ i18n.t('signIn.with', { name: 'Microsoft' }) }}</span>
-                  </button>
-                }
-                @default {
-                  @if (provider.kind === 'email-code') {
-                    <button
-                      type="button"
-                      class="btn-brand btn-email"
-                      (click)="signInWithProvider(provider)"
-                      [disabled]="busy()"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="20"
-                        height="20"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <rect x="3" y="5" width="18" height="14" rx="2" />
-                        <path d="m3 7 9 6 9-6" />
-                      </svg>
-                      <span>{{ i18n.t('signIn.withEmailCode') }}</span>
-                    </button>
-                  } @else {
-                    <button
-                      type="button"
-                      class="btn btn-primary btn-block btn-large"
-                      (click)="signInWithProvider(provider)"
-                      [disabled]="busy()"
-                    >
-                      {{
-                        provider.name === null
-                          ? i18n.t('signIn.button')
-                          : i18n.t('signIn.with', { name: provider.name })
-                      }}
-                    </button>
-                  }
-                }
-              }
-            }
-          </div>
-        } @else if (methods() && !methods()?.development && !oneClick() && !devReviewer()) {
-          <p class="notice">{{ i18n.t('signIn.notConfigured') }}</p>
-        }
-
-        @if (devReviewer()) {
-          <!-- Loopback development of the authenticated demo: the persona flow without a provider. -->
-          <section class="dev-accounts" aria-labelledby="dev-reviewer-heading">
-            <h2 id="dev-reviewer-heading">{{ i18n.t('signIn.devTitle') }}</h2>
-            <p class="muted small">{{ i18n.t('signIn.devHint') }}</p>
-            <button
-              type="button"
-              class="btn btn-secondary btn-block"
-              (click)="devReviewerSignIn()"
-              [disabled]="busy()"
-            >
-              {{ i18n.t('signIn.button') }}
-            </button>
-          </section>
-        }
-
-        @if (methods()?.development || oneClick()) {
-          <section
-            class="dev-accounts"
-            [class.dev-accounts-only]="demoOnly()"
-            [attr.aria-labelledby]="demoOnly() ? 'sign-in-heading' : 'dev-heading'"
+      <div class="sign-in-panel">
+        <div class="sign-in-lang">
+          <!-- A globe, so the control is recognisable in a language the visitor cannot read. -->
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
           >
-            @if (!demoOnly()) {
-              <h2 id="dev-heading">
-                {{ i18n.t(oneClick() ? 'signIn.demoTitle' : 'signIn.devTitle') }}
-              </h2>
-              <p class="muted small">
-                {{ i18n.t(oneClick() ? 'signIn.demoHint' : 'signIn.devHint') }}
+            <circle cx="12" cy="12" r="9" />
+            <path
+              d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"
+            />
+          </svg>
+          <flie-language-picker />
+        </div>
+
+        <div class="sign-in-main">
+          <div class="auth-card sign-in-card">
+            <header class="auth-header">
+              <p class="auth-brand">
+                <img src="icons/flie-icon-192.png" alt="" width="40" height="40" />
+                <span>{{ company.name() }}</span>
+              </p>
+              <!-- In a demo the logo, company name and role cards say enough; the heading stays for screen readers. -->
+              <h1 id="sign-in-heading" [class.visually-hidden]="demoOnly()">
+                {{ i18n.t(heading()) }}
+              </h1>
+              <p class="muted">{{ i18n.t(intro()) }}</p>
+            </header>
+
+            @if (notice(); as notice) {
+              <p class="notice" [class.notice-error]="notice.error" role="alert">
+                {{ notice.text }}
               </p>
             }
-            <!-- People grouped by role: each role says once what it does. -->
-            <flie-persona-list
-              [members]="devMembers()"
-              [limit]="limit()"
-              [busy]="busy()"
-              [pendingId]="pendingId()"
-              [headingLevel]="demoOnly() ? 2 : 3"
-              (choose)="devSignIn($event)"
-            />
-            @if (hidden() > 0) {
-              <button
-                type="button"
-                class="btn btn-secondary btn-block show-all"
-                (click)="showAll.set(true)"
-              >
-                {{ i18n.t('signIn.showEveryone', { n: devMembers().length }) }}
-              </button>
-            }
-          </section>
-        }
 
-        <footer class="auth-footer">
-          <flie-language-picker />
-        </footer>
+            @if (methods()?.oidc) {
+              <div class="sign-in-methods">
+                @for (provider of providers(); track provider.id; let index = $index) {
+                  @if (index === firstEmailCode() && index > 0) {
+                    <p class="sign-in-or" aria-hidden="true">{{ i18n.t('signIn.or') }}</p>
+                  }
+                  @switch (provider.brand) {
+                    <!-- Google's and Microsoft's own buttons, as their sign-in brand guidelines ask. -->
+                    @case ('google') {
+                      <button
+                        type="button"
+                        class="btn-brand btn-brand-google"
+                        (click)="signInWithProvider(provider)"
+                        [disabled]="busy()"
+                      >
+                        <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
+                          <path
+                            fill="#EA4335"
+                            d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+                          />
+                          <path
+                            fill="#4285F4"
+                            d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+                          />
+                          <path
+                            fill="#FBBC05"
+                            d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+                          />
+                          <path
+                            fill="#34A853"
+                            d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+                          />
+                        </svg>
+                        <span>{{ i18n.t('signIn.with', { name: 'Google' }) }}</span>
+                      </button>
+                    }
+                    @case ('microsoft') {
+                      <button
+                        type="button"
+                        class="btn-brand btn-brand-microsoft"
+                        (click)="signInWithProvider(provider)"
+                        [disabled]="busy()"
+                      >
+                        <svg viewBox="0 0 21 21" width="21" height="21" aria-hidden="true">
+                          <rect x="1" y="1" width="9" height="9" fill="#F25022" />
+                          <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
+                          <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
+                          <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
+                        </svg>
+                        <span>{{ i18n.t('signIn.with', { name: 'Microsoft' }) }}</span>
+                      </button>
+                    }
+                    @default {
+                      @if (provider.kind === 'email-code') {
+                        <button
+                          type="button"
+                          class="btn-brand btn-email"
+                          (click)="signInWithProvider(provider)"
+                          [disabled]="busy()"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="m3 7 9 6 9-6" />
+                          </svg>
+                          <span>{{ i18n.t('signIn.withEmailCode') }}</span>
+                        </button>
+                      } @else {
+                        <button
+                          type="button"
+                          class="btn btn-primary btn-block btn-large"
+                          (click)="signInWithProvider(provider)"
+                          [disabled]="busy()"
+                        >
+                          {{
+                            provider.name === null
+                              ? i18n.t('signIn.button')
+                              : i18n.t('signIn.with', { name: provider.name })
+                          }}
+                        </button>
+                      }
+                    }
+                  }
+                }
+              </div>
+            } @else if (methods() && !methods()?.development && !oneClick() && !devReviewer()) {
+              <p class="notice">{{ i18n.t('signIn.notConfigured') }}</p>
+            }
+
+            @if (devReviewer()) {
+              <!-- Loopback development of the authenticated demo: the persona flow without a provider. -->
+              <section class="dev-accounts" aria-labelledby="dev-reviewer-heading">
+                <h2 id="dev-reviewer-heading">{{ i18n.t('signIn.devTitle') }}</h2>
+                <p class="muted small">{{ i18n.t('signIn.devHint') }}</p>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-block"
+                  (click)="devReviewerSignIn()"
+                  [disabled]="busy()"
+                >
+                  {{ i18n.t('signIn.button') }}
+                </button>
+              </section>
+            }
+
+            @if (methods()?.development || oneClick()) {
+              <section
+                class="dev-accounts"
+                [class.dev-accounts-only]="demoOnly()"
+                [attr.aria-labelledby]="demoOnly() ? 'sign-in-heading' : 'dev-heading'"
+              >
+                @if (!demoOnly()) {
+                  <h2 id="dev-heading">
+                    {{ i18n.t(oneClick() ? 'signIn.demoTitle' : 'signIn.devTitle') }}
+                  </h2>
+                  <p class="muted small">
+                    {{ i18n.t(oneClick() ? 'signIn.demoHint' : 'signIn.devHint') }}
+                  </p>
+                }
+                <!-- People grouped by role: each role says once what it does. -->
+                <flie-persona-list
+                  [members]="devMembers()"
+                  [limit]="limit()"
+                  [busy]="busy()"
+                  [pendingId]="pendingId()"
+                  [headingLevel]="demoOnly() ? 2 : 3"
+                  (choose)="devSignIn($event)"
+                />
+                @if (hidden() > 0) {
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-block show-all"
+                    (click)="showAll.set(true)"
+                  >
+                    {{ i18n.t('signIn.showEveryone', { n: devMembers().length }) }}
+                  </button>
+                }
+              </section>
+            }
+          </div>
+        </div>
       </div>
     </main>
   `,
@@ -378,6 +629,11 @@ export class SignIn implements OnInit {
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
   protected readonly pendingId = signal<string | null>(null);
   protected readonly showAll = signal(false);
+  protected readonly providers = computed(() => this.methods()?.providers ?? []);
+  /** A code by email follows the account providers after an "or", like most sign-in pages. */
+  protected readonly firstEmailCode = computed(() =>
+    this.providers().findIndex((provider) => provider.kind === 'email-code'),
+  );
   /** The one-click public demo: synthetic members without an identity provider. */
   protected readonly oneClick = computed(() => this.methods()?.demoSignIn === 'one-click');
   /** The authenticated shared demo: provider sign-in first, then a persona. */

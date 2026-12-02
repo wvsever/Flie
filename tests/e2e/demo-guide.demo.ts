@@ -163,10 +163,12 @@ test('Kevin Vermeulen sees the obligations per site on Today', async ({ page }) 
   // Gent waits for the installation's CIaO start date; Mechelen has no declaration.
   await expect(
     obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }),
-  ).toContainText('De startdatum van CIaO voor de bouw is in deze installatie niet ingesteld.');
+  ).toContainText(
+    'De startdatum van CIaO voor de bouw is in deze installatie niet ingesteld, dus Flie',
+  );
   await expect(
     obligations.locator('.site').filter({ hasText: 'Appartementen Mechelen' }),
-  ).toContainText('Voor deze werf is op deze dag geen aangifte van werken vastgelegd.');
+  ).toContainText('Voor deze werf is op deze dag geen aangifte van werken vastgelegd, en');
   // Brugge is below the threshold: attendance is not applicable.
   await expect(obligations.locator('.site').filter({ hasText: 'Rijwoning Brugge' })).toContainText(
     'Niet van toepassing (3)',

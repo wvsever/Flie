@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/flie-logo.png" alt="Flie" width="360"></p>
 
-> **Planned demo improvement:** Google and Microsoft authentication followed by choosing a fictional employee, supervisor or administrator in one shared demo company. Existing one-click demonstration remains until verified cutover. [Implementation plan](docs/implementation-plan.md#ticket-demo-auth).
+> **Shared demo:** sign in with Google, Microsoft or a code by email, then choose a fictional employee, supervisor or administrator in one shared demo company. The demo keeps no password and no email address, and everything is reset every night. [Implementation plan](docs/implementation-plan.md#ticket-demo-auth).
 
 # Flie
 
