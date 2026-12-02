@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { collectProblems, expectNoAxeViolations, signInAs } from './support';
 
 test.describe.configure({ mode: 'serial' });
@@ -15,7 +15,9 @@ test('an administrator assigns a van, the worker records a trip from odometer re
   await page.getByRole('link', { name: 'Vehicles' }).first().click();
   await expect(page.getByRole('heading', { level: 1, name: 'Vehicles' })).toBeVisible();
   // From here on, nothing on the administrator's pages may fail. (Today itself answers 409 for
-  // an administrator without a worker record, which is expected.)
+  // an administrator without a worker record, which is expected. On a busy machine that answer can
+  // arrive after the Vehicles page opened, so let Today's requests finish first.)
+  await page.waitForLoadState('networkidle');
   const problems = collectProblems(page);
   await page.getByLabel('Name').fill(label);
   await page.getByLabel('Plate (optional)').fill('1-abc-123');

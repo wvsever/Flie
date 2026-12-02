@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   type ElementRef,
   inject,
   input,
@@ -464,6 +465,19 @@ export class TimeCard implements OnInit, OnDestroy {
   readonly day = input<MyDay | null>(null);
   /** A site id from a scanned site QR code (/?site=…); preselects it for explicit confirmation. */
   readonly scannedSiteId = input<string | null>(null);
+  /**
+   * False while the page is still asking for today's plan. The card waits for that answer
+   * before asking for the day's time, so an account without a worker record is not sent a
+   * request that can only be refused. Standalone, the card does not wait.
+   */
+  readonly dayKnown = input(true);
+  private resolveDayKnown: () => void = () => undefined;
+  private readonly dayAnswered = new Promise<void>((resolve) => {
+    this.resolveDayKnown = resolve;
+  });
+  private readonly watchDay = effect(() => {
+    if (this.dayKnown()) this.resolveDayKnown();
+  });
   protected readonly canLocate = typeof navigator !== 'undefined' && 'geolocation' in navigator;
   protected readonly locating = signal(false);
   protected readonly locationNote = signal<string | null>(null);
@@ -669,6 +683,7 @@ export class TimeCard implements OnInit, OnDestroy {
     if (cached !== undefined && this.time() === null) this.time.set(cached);
     // A saved day or a waiting tap shows at once, so the card works offline without waiting.
     if (cached !== undefined || this.outbox.pending().length > 0) this.ready.set(true);
+    await this.dayAnswered;
     try {
       await this.syncNow();
     } finally {
@@ -758,6 +773,11 @@ export class TimeCard implements OnInit, OnDestroy {
   }
 
   private async refresh(): Promise<void> {
+    // No worker record, as today's plan says: there is no working time to ask for.
+    if (this.day()?.worker === null) {
+      this.time.set(null);
+      return;
+    }
     const request = ++this.refreshes;
     // A tap confirmed while this request is on its way may be missing from its answer.
     const included = this.outbox.confirmed();

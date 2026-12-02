@@ -242,7 +242,7 @@ export async function sweepOldRecords(
       }
     const deleted =
       old.length === 0
-        ? { workOrders: 0, changes: 0, photos: 0, materials: 0, auditEvents: 0 }
+        ? { workOrders: 0, changes: 0, photos: 0, materials: 0, signatures: 0, auditEvents: 0 }
         : await deps.retention.deleteWorkOrders(
             old.map((order) => order.id),
             beforeIso,

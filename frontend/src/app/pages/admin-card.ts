@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../i18n/i18n.service';
-import { Icon } from '../shared/icon';
 import { CARD_HEAD_STYLES } from '../shared/card-styles';
+import { Icon } from '../shared/icon';
 
-/** An administrator's way into the company's people, official attendance and vehicles. */
+/** Shortcuts for an administrator on Today: people, official attendance and vehicles. */
 @Component({
-  selector: 'flie-admin-shortcuts',
+  selector: 'flie-admin-card',
   imports: [Icon, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
@@ -42,6 +42,6 @@ import { CARD_HEAD_STYLES } from '../shared/card-styles';
     </section>
   `,
 })
-export class AdminShortcuts {
+export class AdminCard {
   protected readonly i18n = inject(I18n);
 }

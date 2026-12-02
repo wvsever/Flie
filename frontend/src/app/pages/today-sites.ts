@@ -35,8 +35,16 @@ import { CARD_HEAD_STYLES } from '../shared/card-styles';
         font-size: 1.0625rem;
         font-weight: 700;
       }
-      .badge {
-        margin-top: 0.375rem;
+      /* Several sites: the name and its role on one line each, so the list stays short. */
+      .site-label .badge {
+        margin-left: 0.25rem;
+        vertical-align: 0.125rem;
+      }
+      .compact {
+        gap: 0.5rem;
+      }
+      .compact > li + li {
+        padding-top: 0.5rem;
       }
     `,
   ],
@@ -53,15 +61,17 @@ import { CARD_HEAD_STYLES } from '../shared/card-styles';
             </h2>
           </div>
           @if (day.assignments.length > 0) {
-            <ul class="sites">
+            <ul class="sites" [class.compact]="day.assignments.length > 1">
               @for (assignment of day.assignments; track assignment.assignmentId) {
                 <li>
-                  <p class="site-label">{{ assignment.worksite.label }}</p>
+                  <p class="site-label">
+                    {{ assignment.worksite.label }}
+                    @if (assignment.siteRole === 'supervisor') {
+                      <span class="badge">{{ i18n.t('today.supervising') }}</span>
+                    }
+                  </p>
                   @if (assignment.worksite.address) {
                     <p class="muted">{{ assignment.worksite.address }}</p>
-                  }
-                  @if (assignment.siteRole === 'supervisor') {
-                    <span class="badge">{{ i18n.t('today.supervising') }}</span>
                   }
                 </li>
               }

@@ -56,6 +56,7 @@ export class Outbox {
 
   private readonly items = signal<OutboxAction[]>([]);
   private running: Promise<SyncOutcome> | null = null;
+  private again: Promise<SyncOutcome> | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
 
   /** Only the signed-in member's actions; other accounts' drafts stay hidden. */
@@ -139,12 +140,27 @@ export class Outbox {
     this.items.update((items) => items.filter((item) => item.id !== id));
   }
 
-  /** Sends pending actions; concurrent calls share one run. */
+  /**
+   * Sends pending actions. A call made while a run is sending gets one more run after it: the
+   * current run may already have tried an action before this call (for example while the device
+   * was offline, just before it reconnected), and would end without trying it again. Calls made
+   * meanwhile share that follow-up run, so a burst of calls costs at most two runs.
+   */
   sync(): Promise<SyncOutcome> {
-    this.running ??= this.run().finally(() => {
-      this.running = null;
+    if (this.running === null) {
+      this.running = this.run().finally(() => {
+        this.running = null;
+      });
+      return this.running;
+    }
+    // The caller hears what happened to its actions: the follow-up's outcome, or the current
+    // run's when the follow-up found nothing left to send.
+    this.again ??= this.running.then(async (first) => {
+      this.again = null;
+      const second = await this.sync();
+      return second === 'idle' ? first : second;
     });
-    return this.running;
+    return this.again;
   }
 
   private async run(): Promise<SyncOutcome> {

@@ -514,8 +514,10 @@ export class D1RetentionStore implements RetentionStore {
 
   async deleteWorkOrders(ids: readonly string[], beforeIso: string): Promise<DeletedWorkOrders> {
     // Checked again here: an order changed since it was read is left for another night.
-    const orders = `SELECT id FROM work_orders
-      WHERE id IN (SELECT value FROM json_each(?1)) AND state = 'accepted' AND updated_at < ?2`;
+    // CROSS JOIN keeps the given ids as the outer loop, so each is found by its key instead of
+    // scanning every old accepted order for each statement.
+    const orders = `SELECT w.id FROM json_each(?1) j CROSS JOIN work_orders w ON w.id = j.value
+      WHERE w.state = 'accepted' AND w.updated_at < ?2`;
     const bind = (statement: string): D1PreparedStatement =>
       this.db.prepare(statement).bind(JSON.stringify(ids), beforeIso);
     const results = await this.db.batch([
@@ -524,15 +526,17 @@ export class D1RetentionStore implements RetentionStore {
       ),
       bind(`DELETE FROM work_order_photos WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_materials WHERE work_order_id IN (${orders})`),
+      bind(`DELETE FROM work_order_signatures WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, photos, materials, history, workOrders] = results.map(changes);
+    const [auditEvents, photos, materials, signatures, history, workOrders] = results.map(changes);
     return {
       workOrders: workOrders ?? 0,
       changes: history ?? 0,
       photos: photos ?? 0,
       materials: materials ?? 0,
+      signatures: signatures ?? 0,
       auditEvents: auditEvents ?? 0,
     };
   }

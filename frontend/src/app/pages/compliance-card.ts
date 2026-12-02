@@ -20,8 +20,6 @@ import { Session } from '../session/session.service';
 import { ComplianceEvidence } from './compliance-evidence';
 import { CompliancePeople } from './compliance-people';
 import { groupByProject, lines, scopeFacts, type ComplianceLine } from './compliance-summary';
-import { CARD_HEAD_STYLES } from '../shared/card-styles';
-import { Icon } from '../shared/icon';
 
 /** Reasons the server gives that this page has words for (domain/compliance.ts). */
 const REASONS: readonly string[] = [
@@ -45,112 +43,131 @@ const REASONS: readonly string[] = [
 ];
 
 /**
- * The owner's obligations per project and site (BC1, ADR 0025). The server decides each one
+ * The owner's obligations per project and site (BC1, ADR 0025), on the Obligations page, whose
+ * heading (#obligations-heading) names it. The server decides each one
  * from stored facts and a recorded rule version; this card only words and arranges it. It
  * shows obligations and next actions, never a blanket compliance badge.
  */
 @Component({
   selector: 'flie-compliance-card',
-  imports: [Icon, RouterLink, ComplianceEvidence, CompliancePeople],
+  imports: [RouterLink, ComplianceEvidence, CompliancePeople],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [
-    CARD_HEAD_STYLES,
-    `
-      :host {
-        display: block;
-        min-width: 0;
-      }
-      /* One column on phones; on wider screens projects flow into as many columns as fit, so a
+  styles: `
+    :host {
+      display: block;
+      min-width: 0;
+    }
+    /* One column on phones; on wider screens projects flow into as many columns as fit, so a
        project with one site does not leave the rest of its row empty. */
-      .projects {
-        columns: 21rem;
-        column-gap: 1rem;
-        margin-top: 1rem;
-      }
-      /* A project's sites stay in one column, under its heading. */
-      .project {
-        break-inside: avoid;
-        margin-bottom: 0.5rem;
-      }
-      .project h3 {
-        margin: 0;
-        font-size: 1rem;
-        break-after: avoid;
-      }
-      .project-counts {
-        margin: 0 0 0.5rem;
-        break-after: avoid;
-      }
-      .site {
-        break-inside: avoid;
-        margin-bottom: 0.75rem;
-        display: grid;
-        gap: 0.25rem;
-        align-content: start;
-        min-width: 0;
-        padding: 0.75rem 1rem;
-        border: 1px solid var(--border);
-        border-radius: calc(var(--radius) - 4px);
-        background: var(--surface-2);
-      }
-      .site h4 {
-        margin: 0;
-        font-size: 0.9375rem;
-      }
-      /* The state sits on its own line above the obligation, so a long name does not wrap
+    .projects {
+      columns: 21rem;
+      column-gap: 1rem;
+      margin-top: 1rem;
+    }
+    /* A project's sites stay in one column, under its heading. */
+    .project {
+      break-inside: avoid;
+      margin-bottom: 0.5rem;
+    }
+    .project h3 {
+      margin: 0;
+      font-size: 1rem;
+      break-after: avoid;
+    }
+    .project-counts {
+      margin: 0 0 0.5rem;
+      break-after: avoid;
+    }
+    .site {
+      break-inside: avoid;
+      margin-bottom: 0.75rem;
+      display: grid;
+      gap: 0.25rem;
+      align-content: start;
+      min-width: 0;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 4px);
+      background: var(--surface-2);
+    }
+    .site h4 {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+    /* The state sits on its own line above the obligation, so a long name does not wrap
        around it. */
-      .site .attention li {
-        display: grid;
-        gap: 0.125rem;
-        justify-items: start;
+    .site .attention li {
+      display: grid;
+      gap: 0.125rem;
+      justify-items: start;
+    }
+    .site strong {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .facts {
+      margin: 0.125rem 0 0;
+    }
+    .site ul {
+      margin: 0.25rem 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .site li {
+      margin-bottom: 0.375rem;
+    }
+    /* Each obligation of a line on its own row, so a shared reason does not read as one title. */
+    .site ul.obligations {
+      margin: 0.25rem 0;
+    }
+    .site ul.obligations li {
+      margin-bottom: 0.125rem;
+    }
+    .sources li {
+      margin-bottom: 0.375rem;
+    }
+    /* Previous, today and next share one row. */
+    .day-nav {
+      flex-wrap: nowrap;
+      margin-bottom: 0.5rem;
+    }
+    .day-nav .btn {
+      min-width: 0;
+      padding-inline: 0.75rem;
+    }
+    /* On a phone with all three, previous and next become arrows, so Today keeps room in
+       every language; their words stay as the buttons' names for screen readers. */
+    @media (max-width: 767px) {
+      .day-nav .btn {
+        flex: 1 1 auto;
       }
-      .site strong {
-        font-size: 0.9375rem;
-        font-weight: 600;
-        line-height: 1.35;
-        overflow-wrap: anywhere;
+      .day-nav:has(> :nth-child(3)) .step {
+        flex: 0 0 48px;
+        padding: 0;
       }
-      .facts {
-        margin: 0.125rem 0 0;
+      .day-nav:has(> :nth-child(3)) .step-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
       }
-      .site ul {
-        margin: 0.25rem 0;
-        padding-left: 0;
-        list-style: none;
-      }
-      .site li {
-        margin-bottom: 0.375rem;
-      }
-      /* Each obligation of a line on its own row, so a shared reason does not read as one title. */
-      .site ul.obligations {
-        margin: 0.25rem 0;
-      }
-      .site ul.obligations li {
-        margin-bottom: 0.125rem;
-      }
-      .sources li {
-        margin-bottom: 0.375rem;
-      }
-      .day-nav {
-        margin-bottom: 0.5rem;
-      }
-      .instruments {
-        list-style: none;
-        padding-left: 0;
-      }
-      .instruments a {
-        display: inline-block;
-        min-height: 1.5rem;
-        line-height: 1.5rem;
-      }
-    `,
-  ],
+    }
+    .instruments {
+      list-style: none;
+      padding-left: 0;
+    }
+    .instruments a {
+      display: inline-block;
+      min-height: 1.5rem;
+      line-height: 1.5rem;
+    }
+  `,
   template: `
-    <section class="card" aria-labelledby="compliance-heading">
-      <div class="card-head">
-        <span class="card-icon"><flie-icon name="official" /></span>
-        <h2 id="compliance-heading">{{ i18n.t('compliance.title') }}</h2>
-      </div>
+    <section class="card" aria-labelledby="obligations-heading">
       <p class="muted small">{{ i18n.t('compliance.intro') }}</p>
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
@@ -164,22 +181,24 @@ const REASONS: readonly string[] = [
           role="group"
           [attr.aria-label]="i18n.t('compliance.dayNav')"
         >
-          <button type="button" class="btn btn-secondary" (click)="move(-1)">
-            {{ i18n.t('compliance.previousDay') }}
-          </button>
-          <button
-            type="button"
-            class="btn btn-secondary"
-            [disabled]="!beforeToday(o.date)"
-            (click)="move(1)"
-          >
-            {{ i18n.t('compliance.nextDay') }}
+          <button type="button" class="btn btn-secondary step" (click)="move(-1)">
+            <span aria-hidden="true">←</span>
+            <span class="step-label">{{ i18n.t('compliance.previousDay') }}</span>
           </button>
           @if (today() !== null && o.date !== today()) {
             <button type="button" class="btn btn-secondary" (click)="showToday()">
               {{ i18n.t('compliance.today') }}
             </button>
           }
+          <button
+            type="button"
+            class="btn btn-secondary step"
+            [disabled]="!beforeToday(o.date)"
+            (click)="move(1)"
+          >
+            <span class="step-label">{{ i18n.t('compliance.nextDay') }}</span>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
         <div class="projects">
           @for (project of projects(); track project.projectId) {

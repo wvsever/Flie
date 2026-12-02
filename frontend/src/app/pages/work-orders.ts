@@ -30,6 +30,7 @@ import { localToday } from '../shared/today';
 import { WorkOrderPhotos } from './work-order-photos';
 import { WorkOrderMaterials } from './work-order-materials';
 import { CARD_HEAD_STYLES } from '../shared/card-styles';
+import { WorkOrderSignature } from './work-order-signature';
 
 interface Notice {
   readonly text: string;
@@ -295,7 +296,14 @@ export class WorkOrderNote {
  */
 @Component({
   selector: 'flie-my-work-orders',
-  imports: [Icon, WorkOrderMaterials, WorkOrderNote, WorkOrderPhotos, WorkOrderSummary],
+  imports: [
+    Icon,
+    WorkOrderMaterials,
+    WorkOrderNote,
+    WorkOrderPhotos,
+    WorkOrderSignature,
+    WorkOrderSummary,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [CARD_HEAD_STYLES, STYLES, MY_STYLES],
   template: `
@@ -348,6 +356,9 @@ export class WorkOrderNote {
             }
             @if (order.state === 'in-progress' || order.state === 'completed') {
               <flie-work-order-materials [order]="order" [canBook]="true" />
+            }
+            @if (order.state === 'completed') {
+              <flie-work-order-signature [order]="order" />
             }
             @if (isPending(order, 'complete')) {
               <flie-work-order-note
@@ -559,7 +570,13 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
 /** Work orders on the site page: administrators create and assign; reviewers accept or send back. */
 @Component({
   selector: 'flie-site-work-orders',
-  imports: [WorkOrderMaterials, WorkOrderNote, WorkOrderPhotos, WorkOrderSummary],
+  imports: [
+    WorkOrderMaterials,
+    WorkOrderNote,
+    WorkOrderPhotos,
+    WorkOrderSignature,
+    WorkOrderSummary,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: STYLES,
   template: `
@@ -589,6 +606,9 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
                 [reviewer]="true"
                 [canBook]="order.state !== 'accepted'"
               />
+              @if (order.state === 'completed' || order.state === 'accepted') {
+                <flie-work-order-signature [order]="order" [reviewer]="true" />
+              }
             }
             <p class="small">
               {{

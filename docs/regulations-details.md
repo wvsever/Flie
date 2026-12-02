@@ -67,3 +67,9 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 **Privacy and retention**
 
 **Scope:** GDPR, employment privacy, purpose limitation, minimisation and lawful retention. Company establishes applicable basis, access and retention by record class, including litigation/inspection holds. Location remains user-initiated on-device suggestion for internal time; statutory channel data only where required. **Evidence:** policy/version, audit trail, rights requests and retention/hold approvals. **Sources:** [Belgian Data Protection Authority](https://www.dataprotectionauthority.be/), [Flie security](../SECURITY.md). **Tests:** scope, exported documents, erasure with mandatory retention, shared device logout and restore. **Status:** extend existing privacy inventory before new stores.
+
+## REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d
+
+**Customer signatures on completed work**
+
+**Scope:** the evidential value of a customer's name and finger-drawn signature on a phone, bound to a digest of a completed work order ([ADR 0027](adr/0027-customer-signatures.md)). Research candidates, not validated: the eIDAS Regulation (EU) No 910/2014, under which a simple electronic signature is not denied legal effect or admissibility solely because it is electronic, and Belgian evidence law for private agreements; how such a confirmation relates to provisional or final acceptance of works ([REG-600e2dda-9c52-4d23-9743-554e20fddcca](#reg-600e2dda-9c52-4d23-9743-554e20fddcca)). **Status:** unknown. Flie records who signed, when and what was shown, and claims no legal effect; whether it serves as acceptance, proof of delivery or anything else is for the company and its adviser. **Evidence:** none recorded yet; record the instrument, its effective date and an adviser's reading before Flie describes any legal effect.

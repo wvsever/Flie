@@ -9,7 +9,7 @@ export const CARD_HEAD_STYLES = `
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 0.875rem;
+  margin-bottom: 0.75rem;
 }
 
 .card-head > h2 {
@@ -31,9 +31,9 @@ export const CARD_HEAD_STYLES = `
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -87,14 +87,17 @@ export const AGENDA_STYLES = `
 .agenda {
   container-type: inline-size;
   display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Each day shares the list's columns, so the day column is as wide as its longest label. */
 .agenda > li {
   display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   gap: 0.125rem 0.75rem;
   align-items: baseline;
   padding: 0.5rem 0.625rem;

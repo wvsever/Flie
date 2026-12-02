@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { collectProblems, expectNoAxeViolations, signInAs } from './support';
 
 test('a signed-out visitor is sent to sign-in without console errors', async ({ page }) => {
@@ -42,6 +42,7 @@ test('an administrator reaches every destination from the tab bar and its More m
   const more = nav.getByRole('button', { name: 'More' });
   await more.click();
   for (const name of [
+    'Obligations',
     'Workers',
     'People',
     'Payroll export',
@@ -60,6 +61,27 @@ test('an administrator reaches every destination from the tab bar and its More m
   await more.click();
   await page.keyboard.press('Escape');
   await expect(nav.getByRole('link', { name: 'Settings', exact: true })).toBeHidden();
+});
+
+test('a supervisor finds Obligations in the tab bar, a worker does not', async ({ browser }) => {
+  const supervisorContext = await browser.newContext();
+  const supervisor = await supervisorContext.newPage();
+  await signInAs(supervisor, /Sam Supervisor/);
+  const nav = supervisor.getByRole('navigation', { name: 'Main' });
+  for (const name of ['Today', 'Hours', 'Sites', 'Obligations']) {
+    await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  }
+  await expect(nav.getByRole('button', { name: 'More' })).toHaveCount(0);
+  await nav.getByRole('link', { name: 'Obligations', exact: true }).click();
+  await expect(supervisor.getByRole('heading', { level: 1, name: 'Obligations' })).toBeVisible();
+  await supervisorContext.close();
+
+  const workerContext = await browser.newContext();
+  const worker = await workerContext.newPage();
+  await signInAs(worker, /Robin Worker/);
+  await worker.goto('/obligations');
+  await expect(worker.getByRole('heading', { level: 1, name: 'Obligations' })).toHaveCount(0);
+  await workerContext.close();
 });
 
 test('signing out lands on sign-in even when the server cannot end the session', async ({
@@ -144,7 +166,7 @@ test("a worker's Today on a laptop shows the day in three columns side by side",
   const page = await context.newPage();
   await signInAs(page, /Robin Worker/);
   await page.waitForLoadState('networkidle');
-  const columns = page.locator('.today-grid > .col');
+  const columns = page.locator('.today-own > .col');
   await expect(columns).toHaveCount(3);
   const boxes = await columns.evaluateAll((elements) =>
     elements.map((element) => element.getBoundingClientRect().toJSON() as DOMRect),
@@ -165,12 +187,18 @@ test("a worker's Today on a laptop shows the day in three columns side by side",
   ).toBeVisible();
   // The page ends with its tallest column and the footer line: nothing else is stacked below
   // (the other tests share Robin's data, so the height itself depends on what they recorded).
-  const tallest = Math.max(now.bottom, work.bottom, plan.bottom);
-  const [height, screen] = await page.evaluate(() => [
-    document.documentElement.scrollHeight,
-    window.innerHeight,
-  ]);
-  expect(height).toBeLessThanOrEqual(Math.max(tallest + 112, screen));
+  // Measured together and retried, since a card that finishes loading late grows its column.
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const bottoms = [...document.querySelectorAll('.today-own > .col')].map(
+          (column) => column.getBoundingClientRect().bottom + window.scrollY,
+        );
+        const allowed = Math.max(Math.max(...bottoms) + 112, window.innerHeight);
+        return document.documentElement.scrollHeight - allowed;
+      }),
+    )
+    .toBeLessThanOrEqual(0);
   await context.close();
 });
 

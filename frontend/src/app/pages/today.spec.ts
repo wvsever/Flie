@@ -72,7 +72,7 @@ describe('Today', () => {
     expect(root.textContent.match(/not linked to a worker record/g)).toHaveLength(1);
   });
 
-  it('gives a supervisor the obligations in their own card, reloaded by the overview', async () => {
+  it('gives a supervisor today’s obligations per site in the overview, reloaded with it', async () => {
     TestBed.configureTestingModule({
       imports: [Today],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
@@ -85,14 +85,25 @@ describe('Today', () => {
     const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(Today);
     fixture.detectChanges();
+    const evaluation = (state: string) => ({ obligation: 'ciaw', state, reason: 'x' });
     const compliance = {
       date: '2026-06-10',
       evaluatedAt: '2026-06-10T08:15:00.000Z',
       rules: [],
-      sites: [],
+      sites: [
+        {
+          worksiteId: 's2',
+          worksiteLabel: 'Yard (demo)',
+          evaluations: [evaluation('unknown'), evaluation('not-applicable')],
+        },
+        {
+          worksiteId: 's1',
+          worksiteLabel: 'Harbour Lane (demo)',
+          evaluations: [evaluation('required'), evaluation('unknown'), evaluation('unknown')],
+        },
+      ],
     };
     http.expectOne('/api/v1/me/day').flush({ date: '2026-06-10', worker: null, assignments: [] });
-    http.expectOne('/api/v1/compliance').flush(compliance);
     http.expectOne('/api/v1/dashboard').flush({
       asOf: '2026-06-10T08:15:00.000Z',
       workingNow: [],
@@ -104,12 +115,21 @@ describe('Today', () => {
       request.flush({ status: 'ok' });
     });
     await settle(fixture);
+    // The section appears with the figures and then reads today's obligations.
+    http.expectOne('/api/v1/compliance').flush(compliance);
+    await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;
-    const obligations = root.querySelector('[aria-labelledby="compliance-heading"]');
-    expect(obligations).not.toBeNull();
-    // Not inside the narrow side column: a sibling of both columns, spanning the page.
-    expect(obligations?.closest('.col')).toBeNull();
-    expect(obligations?.closest('[aria-labelledby="overview-heading"]')).toBeNull();
+    const summary = root.querySelector('[aria-labelledby="obligations-today-heading"]');
+    // A section of the overview, one line per site in name order, never the whole card.
+    expect(summary?.closest('[aria-labelledby="overview-heading"]')).not.toBeNull();
+    expect([...(summary?.querySelectorAll('li') ?? [])].map((li) => li.textContent.trim())).toEqual(
+      [
+        'Harbour Lane (demo) · 1 required, 2 not decided yet',
+        'Yard (demo) · 0 required, 1 not decided yet',
+      ],
+    );
+    expect(root.querySelector('flie-compliance-card')).toBeNull();
+    expect(root.querySelector('a[href="/obligations"]')).not.toBeNull();
 
     // Refreshing the overview reloads the obligations too.
     [...root.querySelectorAll<HTMLButtonElement>('button')]
@@ -160,7 +180,7 @@ describe('Today', () => {
       assignments: [],
     });
     expect(root.querySelector('.today-header [aria-labelledby="health-heading"]')).not.toBeNull();
-    const groups = [...root.querySelectorAll('.today-grid > .col')].map((col) => col.className);
+    const groups = [...root.querySelectorAll('.today-own > .col')].map((col) => col.className);
     expect(groups.map((name) => name.split(' ').find((c) => c.startsWith('today-')))).toEqual([
       'today-now',
       'today-work',
@@ -172,5 +192,33 @@ describe('Today', () => {
     const root = await render({ date: '2026-11-30', worker: null, assignments: [] });
     expect(root.querySelector('.today-work')).toBeNull();
     expect(root.querySelector('flie-my-schedule')).toBeNull();
+  });
+
+  it('asks for the working time only once the day is known, and never without a worker record', async () => {
+    async function requestsFor(day: MyDay): Promise<number> {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        imports: [Today],
+        providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      });
+      TestBed.inject(Session).user.set({ id: 'u', displayName: 'Robin', role: 'employee' });
+      const http = TestBed.inject(HttpTestingController);
+      const fixture = TestBed.createComponent(Today);
+      fixture.detectChanges();
+      await settle(fixture);
+      // Before today's plan is answered, the card does not ask for the day's time.
+      expect(http.match('/api/v1/me/time')).toHaveLength(0);
+      http.expectOne('/api/v1/me/day').flush(day);
+      await settle(fixture);
+      return http.match('/api/v1/me/time').length;
+    }
+    expect(await requestsFor({ date: '2026-11-30', worker: null, assignments: [] })).toBe(0);
+    expect(
+      await requestsFor({
+        date: '2026-11-30',
+        worker: { id: 'w', displayName: 'Robin' },
+        assignments: [],
+      }),
+    ).toBe(1);
   });
 });

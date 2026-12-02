@@ -47,7 +47,7 @@ interface Schedule {
         margin-bottom: 0.75rem;
       }
       .revision {
-        margin: -0.5rem 0 0.75rem 3rem;
+        margin: -0.5rem 0 0.75rem 2.75rem;
       }
       .more {
         min-height: 44px;

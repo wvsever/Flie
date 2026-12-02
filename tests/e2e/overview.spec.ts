@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -59,12 +59,16 @@ test('the overview lists obligations per site, keeps a missing declaration unkno
   const adminContext = await browser.newContext();
   const admin = await adminContext.newPage();
   await signInAs(admin, /Alex Admin/);
-  const obligations = admin.getByRole('region', { name: 'Obligations' });
+  // Today counts them per site inside the overview; the whole card has its own page.
+  const today = admin
+    .getByRole('region', { name: 'Overview' })
+    .getByRole('region', { name: 'Obligations today' });
+  await expect(today).toContainText('Harbour Lane yard (demo) ·');
+  await expect(today).toContainText('not decided yet');
+  await admin.getByRole('link', { name: 'Reasons, next steps and evidence' }).click();
+  await expect(admin).toHaveURL(/\/obligations$/);
+  const obligations = admin.getByRole('region', { name: 'Obligations', exact: true });
   await expect(obligations).toContainText('Harbour Lane renovation (demo)');
-  // Its own full-width card below both columns, not squeezed inside the overview.
-  await expect(
-    admin.getByRole('region', { name: 'Overview' }).getByRole('region', { name: 'Obligations' }),
-  ).toHaveCount(0);
   // The yard has no declaration of works: every attendance rule stays not decided, under one reason.
   const yard = obligations.locator('.site').filter({ hasText: 'Harbour Lane yard (demo)' });
   const missing = yard.getByRole('listitem').filter({
@@ -97,7 +101,8 @@ test('the overview lists obligations per site, keeps a missing declaration unkno
   const supervisorContext = await browser.newContext();
   const supervisor = await supervisorContext.newPage();
   await signInAs(supervisor, /Sam Supervisor/);
-  const theirs = supervisor.getByRole('region', { name: 'Obligations' });
+  await supervisor.goto('/obligations');
+  const theirs = supervisor.getByRole('region', { name: 'Obligations', exact: true });
   await expect(theirs).toContainText('Harbour Lane 12 (demo)');
   await expect(theirs).not.toContainText('Harbour Lane yard (demo)');
   await supervisorContext.close();
@@ -124,8 +129,9 @@ test('each person on site sees only their own duties; the office sees everyone o
   const adminContext = await browser.newContext();
   const admin = await adminContext.newPage();
   await signInAs(admin, /Alex Admin/);
+  await admin.goto('/obligations');
   const harbour = admin
-    .getByRole('region', { name: 'Obligations' })
+    .getByRole('region', { name: 'Obligations', exact: true })
     .locator('.site')
     .filter({ hasText: 'Harbour Lane 12 (demo)' });
   await harbour.getByText(/People on site \(\d+\)/).click();
@@ -136,4 +142,37 @@ test('each person on site sees only their own duties; the office sees everyone o
   await expect(people).toContainText('Listed from assignments');
   await expectNoAxeViolations(admin);
   await adminContext.close();
+});
+
+test('previous day, today and next day share one row on a narrow phone, in French', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
+  const page = await context.newPage();
+  await signInAs(page, /Sam Supervisor/);
+  await page.evaluate(() => {
+    localStorage.setItem('flie.language', 'fr');
+  });
+  await page.goto('/obligations');
+  const days = page.getByRole('group', { name: /jour|day/i });
+  await days.getByRole('button', { name: 'Jour précédent' }).click();
+  // Away from today, all three buttons show.
+  const buttons = days.getByRole('button');
+  await expect(buttons).toHaveCount(3);
+  const tops = await buttons.evaluateAll((all) =>
+    all.map((button) => Math.round(button.getBoundingClientRect().top)),
+  );
+  expect(new Set(tops).size, `buttons at ${tops.join(', ')}`).toBe(1);
+  await expect(buttons.nth(1)).toHaveText('Aujourd’hui');
+  // The arrows keep their words as names.
+  await expect(days.getByRole('button', { name: 'Jour suivant' })).toBeVisible();
+  const widths = await buttons.evaluateAll((all) =>
+    all.map((button) => button.scrollWidth - button.clientWidth),
+  );
+  expect(widths, 'a label is wider than its button').toEqual([0, 0, 0]);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  await context.close();
 });

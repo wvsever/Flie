@@ -325,7 +325,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       count(
         `work_orders WHERE state <> 'accepted' AND (assignee_worker_id = ?2
            OR id IN (SELECT work_order_id FROM work_order_photos WHERE uploader_user_id = ?1)
-           OR id IN (SELECT work_order_id FROM work_order_materials WHERE booked_by = ?1))`,
+           OR id IN (SELECT work_order_id FROM work_order_materials WHERE booked_by = ?1)
+           OR id IN (SELECT work_order_id FROM work_order_signatures WHERE captured_by = ?1))`,
         u,
         w,
       ),

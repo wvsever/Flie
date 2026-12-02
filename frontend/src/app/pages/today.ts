@@ -4,10 +4,9 @@ import {
   computed,
   inject,
   signal,
-  viewChild,
   type OnInit,
 } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Api } from '../api/api';
 import type { MyDay } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
@@ -15,8 +14,7 @@ import { HealthStatus } from '../health/health-status';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Session } from '../session/session.service';
-import { AdminShortcuts } from './admin-shortcuts';
-import { ComplianceCard } from './compliance-card';
+import { AdminCard } from './admin-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
 import { MySchedule } from './my-schedule';
@@ -30,14 +28,14 @@ import { MyWorkOrders } from './work-orders';
 /**
  * The home page. Everyone sees their own day in three groups, in reading order on a phone:
  * now (sites, working time and today's duties), the work (work orders and mileage) and what
- * comes next (plan and time off). Supervisors and administrators also see what needs their
- * attention, at the top of the third group, and the obligations per site below everything.
+ * comes next (plan and time off). A supervisor's duties cover several sites, so theirs go with
+ * the work and their mileage with the plan, keeping the columns even. Supervisors and administrators also see what needs their
+ * attention after their own day; the obligations per site have their own page.
  */
 @Component({
   selector: 'flie-today',
   imports: [
-    AdminShortcuts,
-    ComplianceCard,
+    AdminCard,
     HealthStatus,
     MyAbsences,
     MyDuties,
@@ -45,7 +43,6 @@ import { MyWorkOrders } from './work-orders';
     MyWorkOrders,
     OfficialRegistration,
     Overview,
-    RouterLink,
     TimeCard,
     TodaySites,
     TripCard,
@@ -74,9 +71,11 @@ import { MyWorkOrders } from './work-orders';
       margin: 0.125rem 0 0;
     }
 
-    .today-grid {
+    .today-layout,
+    .today-own {
       display: grid;
       gap: 1rem;
+      min-width: 0;
     }
 
     .today-footer {
@@ -84,13 +83,6 @@ import { MyWorkOrders } from './work-orders';
       text-align: center;
     }
 
-    .team-link {
-      margin: 0;
-      padding-inline: 0.25rem;
-    }
-
-    /* Laptops: today's own day on the left, what comes next (and, for supervisors and
-       administrators, what needs attention) on the right. */
     @media (min-width: 1024px) {
       .today {
         max-width: 76rem;
@@ -105,7 +97,8 @@ import { MyWorkOrders } from './work-orders';
         gap: 0 1rem;
       }
 
-      .today-grid {
+      /* A worker: working time and the work on the left, the plan and time off on the right. */
+      .today-worker .today-own {
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
         grid-template-rows: auto 1fr;
         grid-template-areas:
@@ -125,6 +118,17 @@ import { MyWorkOrders } from './work-orders';
       .today-plan {
         grid-area: plan;
       }
+
+      /* A supervisor or administrator: their own day in one column, what needs attention
+         beside it. */
+      .today-review .today-layout {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: start;
+      }
+
+      .today-review .today-own > * {
+        grid-area: auto;
+      }
     }
 
     /* Wide screens, a worker: the three groups side by side, so the whole day fits on one
@@ -134,15 +138,32 @@ import { MyWorkOrders } from './work-orders';
         max-width: 86rem;
       }
 
-      .today-worker .today-grid {
+      .today-worker .today-own {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         grid-template-rows: auto;
         grid-template-areas: 'now work plan';
       }
     }
+
+    /* Wide screens, a supervisor or administrator: their own day in three columns, with what
+       needs attention in a fourth. */
+    @media (min-width: 1440px) {
+      .today-review {
+        max-width: 120rem;
+      }
+
+      .today-review .today-layout {
+        grid-template-columns: minmax(0, 3.4fr) minmax(0, 1fr);
+      }
+
+      .today-review .today-own {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+      }
+    }
   `,
   template: `
-    <div class="page today" [class.today-worker]="!reviewer()">
+    <div class="page today" [class.today-worker]="!reviewer()" [class.today-review]="reviewer()">
       <header class="today-header">
         <div class="today-greeting">
           <h1>{{ i18n.t('today.greeting', { name: firstName() }) }}</h1>
@@ -151,44 +172,59 @@ import { MyWorkOrders } from './work-orders';
         <flie-health-status />
       </header>
 
-      <div class="today-grid">
-        <div class="col today-now">
-          <flie-today-sites [day]="day()" />
-          <flie-time-card [day]="day()" [scannedSiteId]="scannedSiteId" />
+      <div class="today-layout">
+        <div class="today-own">
+          <div class="col today-now">
+            <flie-today-sites [day]="day()" />
+            <flie-time-card [day]="day()" [dayKnown]="dayKnown()" [scannedSiteId]="scannedSiteId" />
+            @if (hasWorker()) {
+              <flie-official-registration [day]="day()" />
+              <!-- A supervisor's duties cover several sites; they go with the work instead. -->
+              @if (!reviewer()) {
+                <flie-my-duties />
+              }
+            }
+          </div>
+
+          @if (hasWorker() || adminWithoutWorker()) {
+            <div class="col today-work">
+              @if (hasWorker()) {
+                @if (reviewer()) {
+                  <flie-my-duties />
+                }
+                <flie-my-work-orders />
+                <!-- A supervisor's duties make this group long; their mileage goes with the plan. -->
+                @if (!reviewer()) {
+                  <flie-trip-card [day]="day()" />
+                }
+              } @else {
+                <!-- An administrator without a worker record has no day of their own here. -->
+                <flie-admin-card />
+              }
+            </div>
+          }
+
           @if (hasWorker()) {
-            <flie-official-registration [day]="day()" />
-            <flie-my-duties />
+            <div class="col today-plan">
+              <flie-my-schedule />
+              <flie-my-absences />
+              @if (reviewer()) {
+                <flie-trip-card [day]="day()" />
+              }
+            </div>
           }
         </div>
 
-        @if (hasWorker()) {
-          <div class="col today-work">
-            <flie-my-work-orders />
-            <flie-trip-card [day]="day()" />
+        <!-- Supervisors and administrators also see what needs attention, beside their own day. -->
+        @if (reviewer()) {
+          <div class="col today-team">
+            <flie-overview />
+            @if (session.isAdmin() && hasWorker()) {
+              <flie-admin-card />
+            }
           </div>
         }
-
-        <div class="col today-plan">
-          @if (reviewer()) {
-            <flie-overview (refreshed)="compliance()?.load()" />
-            @if (session.isAdmin()) {
-              <flie-admin-shortcuts />
-            }
-            <p class="small team-link">
-              <a routerLink="/trips">{{ i18n.t('trips.reviewLink') }}</a>
-            </p>
-          }
-          @if (hasWorker()) {
-            <flie-my-schedule />
-            <flie-my-absences />
-          }
-        </div>
       </div>
-
-      <!-- Obligations per site are long; they take the full width below the groups. -->
-      @if (reviewer()) {
-        <flie-compliance-card />
-      }
 
       <p class="muted small today-footer">{{ i18n.t('app.devBuild') }}</p>
     </div>
@@ -201,14 +237,18 @@ export class Today implements OnInit {
   private readonly api = inject(Api);
   private readonly cache = inject(AccountCache);
   private readonly router = inject(Router);
-  private readonly compliance = viewChild(ComplianceCard);
 
   /** Site id from a scanned QR code; read once, then removed from the address bar. */
   protected readonly scannedSiteId: string | null =
     inject(ActivatedRoute).snapshot.queryParamMap.get('site');
 
   protected readonly day = signal<MyDay | null>(null);
+  /** True once today's plan is answered, from the server or this device's copy, or not at all. */
+  protected readonly dayKnown = signal(false);
   protected readonly hasWorker = computed(() => (this.day()?.worker ?? null) !== null);
+  protected readonly adminWithoutWorker = computed(
+    () => this.session.isAdmin() && this.day() !== null && !this.hasWorker(),
+  );
 
   /** Supervisors and administrators get the overview of what needs attention. */
   protected readonly reviewer = computed(() => {
@@ -238,6 +278,8 @@ export class Today implements OnInit {
     } catch {
       const cached = await this.cache.get<MyDay>('day');
       if (cached !== undefined) this.day.set(cached);
+    } finally {
+      this.dayKnown.set(true);
     }
   }
 }
