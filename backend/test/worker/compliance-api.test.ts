@@ -82,6 +82,7 @@ describe('compliance overview', () => {
       state: 'required',
       ruleVersion: 1,
       nextAction: 'register-ciaw-before-work',
+      timing: 'before-work-each-day',
     });
     expect(body.sites.find((s) => s.worksiteId === HARBOUR)?.inputs).toMatchObject({
       activity: 'construction',

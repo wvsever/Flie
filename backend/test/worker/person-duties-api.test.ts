@@ -154,6 +154,7 @@ describe('duties per person on site', () => {
       party: 'person-on-site',
       state: 'required',
       nextAction: 'register-arrival-departure',
+      timing: 'in-real-time',
     });
     // No other person, and none of the site's facts.
     for (const hidden of [SAM, KIM, YARD_WORKER, 'Kim Roofer', 'SYNTH0000001A', 'amountExclVat'])
