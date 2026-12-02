@@ -5,6 +5,7 @@ import {
   inject,
   signal,
   type OnInit,
+  ViewEncapsulation,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { Api, ApiError } from '../api/api';
@@ -15,6 +16,7 @@ import type { MessageKey } from '../i18n/messages';
 import { Outbox } from '../offline/outbox';
 import { Session } from '../session/session.service';
 import { PersonaList } from '../shared/persona-list';
+import { AuthHero } from '../shared/auth-hero';
 import { LanguagePicker } from '../shell/language-picker';
 
 interface PersonasResponse {
@@ -37,8 +39,12 @@ const SEARCH_ABOVE = 8;
  */
 @Component({
   selector: 'flie-persona',
-  imports: [PersonaList, LanguagePicker],
+  imports: [PersonaList, AuthHero, LanguagePicker],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Unscoped, as the frame's styles must be; every selector here is persona-page only.
+  encapsulation: ViewEncapsulation.None,
+  // The frame shared with the other page before the app; unscoped like this page's own styles.
+  styleUrls: ['../shared/auth-layout.css'],
   styles: `
     /* Role tabs: one role at a time keeps the list short on a phone. */
     .persona-tabs {
@@ -97,7 +103,7 @@ const SEARCH_ABOVE = 8;
       min-height: 44px;
     }
 
-    .show-all {
+    .persona-show-all {
       margin-top: 0.625rem;
       min-height: 44px;
     }
@@ -122,15 +128,6 @@ const SEARCH_ABOVE = 8;
       cursor: pointer;
     }
 
-    .persona-header .muted {
-      margin: 0.25rem 0 0;
-      font-size: 0.9375rem;
-    }
-
-    .persona-header {
-      margin-bottom: 0.875rem;
-    }
-
     .persona-pending .btn {
       min-height: 44px;
     }
@@ -141,125 +138,144 @@ const SEARCH_ABOVE = 8;
       gap: 0.5rem;
       margin-top: 0.5rem;
     }
-
-    .persona-footer {
-      margin-top: 1rem;
-      padding-top: 0.25rem;
-      border-top: 1px solid var(--border);
-    }
   `,
   template: `
-    <main id="main" class="center-page">
-      <div class="auth-card">
-        <header class="persona-header">
-          <h1 id="persona-heading">{{ i18n.t('persona.title') }}</h1>
-          <p class="muted">{{ i18n.t('persona.intro', { company: company.name() }) }}</p>
-        </header>
+    <main id="main" class="sign-in-page">
+      <flie-auth-hero />
+      <div class="sign-in-panel">
+        <div class="sign-in-lang">
+          <!-- A globe, so the control is recognisable in a language the visitor cannot read. -->
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path
+              d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"
+            />
+          </svg>
+          <flie-language-picker />
+        </div>
 
-        @if (notice(); as notice) {
-          <p class="notice notice-error" role="alert">{{ notice }}</p>
-        }
+        <div class="sign-in-main">
+          <div class="auth-card sign-in-card">
+            <header class="auth-header">
+              <!-- On a phone the card names the company; on a wide screen the brand panel does. -->
+              <p class="auth-brand">
+                <img src="icons/flie-icon-192.png" alt="" width="40" height="40" />
+                <span>{{ company.name() }}</span>
+              </p>
+              <h1 id="persona-heading">{{ i18n.t('persona.title') }}</h1>
+              <p class="muted">{{ i18n.t('persona.intro', { company: company.name() }) }}</p>
+            </header>
 
-        @if (waiting() > 0) {
-          <div class="notice persona-pending" role="status">
-            <p>
-              {{ i18n.t('persona.pending', { count: waiting(), name: currentName() }) }}
-            </p>
-            <div class="persona-pending-actions">
-              <button
-                type="button"
-                class="btn btn-primary"
-                (click)="sendWaiting()"
-                [disabled]="busy()"
-              >
-                {{ i18n.t('persona.sendNow') }}
-              </button>
-              <button
-                type="button"
-                class="btn btn-secondary"
-                (click)="discardWaiting()"
-                [disabled]="busy()"
-              >
-                {{ i18n.t('persona.discard') }}
+            @if (notice(); as notice) {
+              <p class="notice notice-error" role="alert">{{ notice }}</p>
+            }
+
+            @if (waiting() > 0) {
+              <div class="notice persona-pending" role="status">
+                <p>
+                  {{ i18n.t('persona.pending', { count: waiting(), name: currentName() }) }}
+                </p>
+                <div class="persona-pending-actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    (click)="sendWaiting()"
+                    [disabled]="busy()"
+                  >
+                    {{ i18n.t('persona.sendNow') }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    (click)="discardWaiting()"
+                    [disabled]="busy()"
+                  >
+                    {{ i18n.t('persona.discard') }}
+                  </button>
+                </div>
+              </div>
+            }
+
+            <fieldset class="persona-tabs">
+              <legend class="visually-hidden">{{ i18n.t('persona.filter') }}</legend>
+              @for (option of roles; track option) {
+                <label>
+                  <input
+                    type="radio"
+                    name="persona-role"
+                    [value]="option"
+                    [checked]="role() === option"
+                    (change)="pickRole(option)"
+                  />
+                  {{ i18n.role(option) }}
+                </label>
+              }
+            </fieldset>
+            <p class="muted persona-role-hint">{{ i18n.t(roleHint()) }}</p>
+
+            @if (inRole().length > searchAbove) {
+              <label class="field persona-search">
+                <span class="visually-hidden">{{ i18n.t('persona.search') }}</span>
+                <input
+                  type="search"
+                  autocomplete="off"
+                  [attr.placeholder]="i18n.t('persona.search')"
+                  [attr.aria-label]="i18n.t('persona.search')"
+                  [value]="query()"
+                  (input)="query.set($any($event.target).value)"
+                />
+              </label>
+            }
+
+            @if (loaded() && matching().length === 0) {
+              <p class="muted">{{ i18n.t('persona.none') }}</p>
+            }
+
+            <section aria-labelledby="persona-heading">
+              <flie-persona-list
+                [members]="shown()"
+                [roleTitles]="false"
+                [busy]="busy() || waiting() > 0"
+                [pendingId]="pendingId()"
+                [currentId]="currentId()"
+                (choose)="choose($event)"
+              />
+              @if (hidden() > 0) {
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-block persona-show-all"
+                  (click)="showAll.set(true)"
+                >
+                  {{ i18n.t('signIn.showEveryone', { n: matching().length }) }}
+                </button>
+              }
+            </section>
+
+            <div class="persona-actions">
+              @if (session.user(); as user) {
+                <button
+                  type="button"
+                  class="btn-link"
+                  (click)="continueAsCurrent()"
+                  [disabled]="busy()"
+                >
+                  {{ i18n.t('persona.back', { name: user.displayName }) }}
+                </button>
+              }
+              <button type="button" class="btn-link" (click)="signOut()" [disabled]="busy()">
+                {{ i18n.t('persona.signOut') }}
               </button>
             </div>
           </div>
-        }
-
-        <fieldset class="persona-tabs">
-          <legend class="visually-hidden">{{ i18n.t('persona.filter') }}</legend>
-          @for (option of roles; track option) {
-            <label>
-              <input
-                type="radio"
-                name="persona-role"
-                [value]="option"
-                [checked]="role() === option"
-                (change)="pickRole(option)"
-              />
-              {{ i18n.role(option) }}
-            </label>
-          }
-        </fieldset>
-        <p class="muted persona-role-hint">{{ i18n.t(roleHint()) }}</p>
-
-        @if (inRole().length > searchAbove) {
-          <label class="field persona-search">
-            <span class="visually-hidden">{{ i18n.t('persona.search') }}</span>
-            <input
-              type="search"
-              autocomplete="off"
-              [attr.placeholder]="i18n.t('persona.search')"
-              [attr.aria-label]="i18n.t('persona.search')"
-              [value]="query()"
-              (input)="query.set($any($event.target).value)"
-            />
-          </label>
-        }
-
-        @if (loaded() && matching().length === 0) {
-          <p class="muted">{{ i18n.t('persona.none') }}</p>
-        }
-
-        <section aria-labelledby="persona-heading">
-          <flie-persona-list
-            [members]="shown()"
-            [roleTitles]="false"
-            [busy]="busy() || waiting() > 0"
-            [pendingId]="pendingId()"
-            [currentId]="currentId()"
-            (choose)="choose($event)"
-          />
-          @if (hidden() > 0) {
-            <button
-              type="button"
-              class="btn btn-secondary btn-block show-all"
-              (click)="showAll.set(true)"
-            >
-              {{ i18n.t('signIn.showEveryone', { n: matching().length }) }}
-            </button>
-          }
-        </section>
-
-        <div class="persona-actions">
-          @if (session.user(); as user) {
-            <button
-              type="button"
-              class="btn-link"
-              (click)="continueAsCurrent()"
-              [disabled]="busy()"
-            >
-              {{ i18n.t('persona.back', { name: user.displayName }) }}
-            </button>
-          }
-          <button type="button" class="btn-link" (click)="signOut()" [disabled]="busy()">
-            {{ i18n.t('persona.signOut') }}
-          </button>
         </div>
-
-        <footer class="persona-footer">
-          <flie-language-picker />
-        </footer>
       </div>
     </main>
   `,
