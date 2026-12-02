@@ -507,6 +507,23 @@ export class D1SiteStore implements SiteStore {
     return this.update(actorId, 'assignments', id, { endsOn }, version, now);
   }
 
+  async listAssignmentsOn(date: LocalDate, workerId?: string): Promise<AssignmentView[]> {
+    // The same people worksiteIdsForUser counts as on a site: an active worker, engaged that day.
+    const rows = await this.many<AssignmentRow & { worker_name: string }>(
+      `SELECT a.*, w.display_name AS worker_name FROM assignments a
+       JOIN workers w ON w.id = a.worker_id
+       WHERE w.active = 1 AND (?2 IS NULL OR a.worker_id = ?2)
+         AND a.starts_on <= ?1 AND (a.ends_on IS NULL OR a.ends_on >= ?1)
+         AND EXISTS (SELECT 1 FROM engagements e WHERE e.worker_id = w.id
+           AND e.starts_on <= ?1 AND (e.ends_on IS NULL OR e.ends_on >= ?1))
+       ORDER BY a.site_role DESC, w.display_name COLLATE NOCASE, a.id LIMIT ?3`,
+      date,
+      workerId ?? null,
+      MAX_LIST,
+    );
+    return rows.map((row) => ({ ...toAssignment(row), workerName: row.worker_name }));
+  }
+
   async worksiteIdsForUser(userId: string, date: LocalDate, role?: SiteRole): Promise<string[]> {
     const rows = await this.many<{ worksite_id: string }>(
       `SELECT DISTINCT a.worksite_id FROM assignments a

@@ -44,6 +44,7 @@ const kept = (overrides: Partial<KeptEvaluation> = {}): KeptEvaluation => ({
 const site = (rows: KeptEvaluation[]): SiteCompliance => ({
   worksiteId: 's1',
   worksiteLabel: 'Harbour Lane 12',
+  people: [],
   projectId: null,
   projectLabel: null,
   inputs,

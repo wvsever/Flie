@@ -59,6 +59,7 @@ import * as workOrders from '../application/work-orders';
 import { dashboard } from '../application/dashboard';
 import {
   complianceOverview,
+  myDuties,
   getCompliancePolicy,
   keepEvaluation,
   recordEvidenceStatus,
@@ -678,6 +679,10 @@ const SITE_HANDLERS = {
   'compliance.get': siteRead(
     (c) => complianceOverview(complianceDeps(c), c.actor, c.url.searchParams.get('date')),
     (overview) => overview,
+  ),
+  'me.compliance': siteRead(
+    (c) => myDuties(complianceDeps(c), c.actor),
+    (duties) => duties,
   ),
   'complianceEvidence.create': (c) =>
     withJson(c, async (body) => {

@@ -1120,6 +1120,29 @@ The first `npm run check` stopped at lint on 3 errors in the new code: a redunda
 | Export | By default the administrator's export had no `complianceEvidence` section. With the choice on, it listed the one record they kept and confirmed, with its reference and the time it was kept. Another person's export had an empty section. |
 | Screen | Angular tests cover both switches off at first, a save with the version read, and a 409 that reloads what is stored. The card says the value is not shown, not that it is not recorded. Axe passes on Settings in three languages. |
 
+**Results: duties per person on site (BC1), 2 December 2026** — [ADR 0025 fourth amendment](adr/0025-compliance-engine.md#amendment-duties-per-person-on-site-2-december-2026), accepted. Local only, synthetic data, no migration, nothing stored or sent to any authority.
+
+`npm run check` passed with exit 0 on the first run, in 13 minutes 12 seconds:
+
+- backend: 767 tests in workerd, and 21 on Node.js;
+- Angular: 265 tests;
+- workload: 2;
+- first download: 299.98 kB raw, 80.86 kB with Brotli (an `@let` template block had raised it to 300.36 kB and was replaced by a computed signal);
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 45 tables;
+- bootstrap checks: 10/10;
+- Node host: 15/15;
+- demo browser tests: 10;
+- Playwright: 128.
+
+| Check | Actual result |
+|---|---|
+| Administrator | With CIaO from 1 June 2026 and a €750,000 construction declaration, the overview of 1 December 2026 listed the supervisor first, then the worker without a login and the worker, each with CIaO arrival and departure required and the declaration of works unknown. The undeclared yard's person was unknown (`activity-unknown`). Nobody was listed before the assignments started, nor an inactive worker or one whose engagement had ended. |
+| Supervisor | Saw only their own site and its three people; the yard's worker's id and name appeared nowhere in the response. |
+| Worker | `GET /me/compliance` listed only their own site with their own duty, and no other person's id or name, declaration reference or amount. A query naming another day, worker or site returned the same answer. A member without a worker got no sites; no session got 401. The overview stayed 403. |
+| Parties | A validated rule that gives a party no duty is not applicable to it whatever the facts: CIAW at an undeclared site is unknown for the company and not applicable to the person; the declaration of works, unvalidated, stays unknown for both. |
+| Screens | Angular tests cover the people list with an unknown kept visible, an empty site, the worker's card per site, "nothing asked" wording, no stale copy offline, and Dutch and French. The browser test checks Robin sees only his own duties and no other name, the administrator sees all three people at Harbour Lane, and axe passes on both. |
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**

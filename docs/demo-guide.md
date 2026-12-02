@@ -33,6 +33,7 @@ Sign in as **Dries Aerts**, who works at Rijwoning Brugge and has a work order i
 5. When stopped, **Hand in this week** sends the week for review.
 6. **Mileage / Kilometers / Kilométrage**: Dries drives Bestelwagen 1 (demo) and logged last week's trips from its odometer. Record a trip with the readings at departure and arrival and the site. His latest trip was typed with an extra digit; the administrator corrected it with a reason, and the recorded readings stay visible.
 7. **Time off / Verlof / Congés**: ask for a holiday or another kind of leave. An administrator answers; approved days go on the plan. Sickness is not asked for in Flie.
+8. **My duties today / Mijn plichten vandaag / Mes obligations aujourd’hui**, on Today: what the recorded rules ask of Dries personally at each of his sites today. At Appartementen Gent, registering arrival and departure in CIaO is **not known yet**, because the installation has no CIaO start date, and the declaration of works is not known anywhere; he is told to ask his supervisor. Nothing about anyone else is shown. A worker at Basisschool Leuven is told instead to register their own start, end and breaks in CIaO.
 
 On a local demo during working hours, sign in as **Wim Hermans** at Appartementen Mechelen, who started without choosing a site. Today shows **Site not chosen yet**; choose the site afterwards.
 
@@ -46,7 +47,7 @@ Sign in as **Tom Wouters**, who supervises Rijwoning Brugge, Appartementen Meche
 4. **Correct / Corrigeren / Corriger** a week: add a missing entry for one of the roofers, with a reason.
 5. **Sites / Werven / Chantiers**, Rijwoning Brugge: the gutter work order is complete (with a photo on a local demo). **Accept / Aanvaarden / Accepter** it, or **Send back / Terugsturen / Renvoyer** it with a reason. At Mechelen, one order was already sent back.
 
-6. **Today**, in its own card below the overview, **Obligations / Verplichtingen / Obligations**: for each of Tom's sites, which official obligations apply today and why. Appartementen Mechelen has no declaration of works, so its attendance rules show as **Unknown** with the next step. Appartementen Gent waits for the installation's CIaO start date. Rijwoning Brugge is below the threshold, so attendance is under **Not applicable**. **Rules and sources** names the law behind each rule.
+6. **Today**, in its own card below the overview, **Obligations / Verplichtingen / Obligations**: for each of Tom's sites, which official obligations apply today and why. Appartementen Mechelen has no declaration of works, so its attendance rules show as **Unknown** with the next step. Appartementen Gent waits for the installation's CIaO start date. Rijwoning Brugge is below the threshold, so attendance is under **Not applicable**. **Rules and sources** names the law behind each rule. Under each site, **People on site / Mensen op de werf / Personnes sur le chantier** lists who is assigned that day, with each person's own duties: at Gent, CIaO arrival and departure is not known yet for every one of them.
 
 A supervisor sees only the sites they supervise. Sign in as **Jan Renard**, who supervises Basisschool Leuven and Kantoren Namen, to compare (on a public demo, after **Show all**).
 

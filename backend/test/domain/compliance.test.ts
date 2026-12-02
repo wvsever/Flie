@@ -108,6 +108,33 @@ describe('official attendance obligations', () => {
     });
   });
 
+  it('gives a party no duty under a validated rule whatever the facts, but keeps an unvalidated rule unknown', () => {
+    const undeclared: SiteFacts = {
+      ...construction,
+      activity: null,
+      declarationReference: null,
+      amountExclVatEur: null,
+    };
+    // CIAW is the company's duty: a missing declaration leaves it unknown for the company only.
+    expect(evaluate(RULES, 'attendance-ciaw', undeclared, 'company')).toMatchObject({
+      state: 'unknown',
+      reason: 'activity-unknown',
+    });
+    expect(evaluate(RULES, 'attendance-ciaw', undeclared, 'person-on-site')).toMatchObject({
+      state: 'not-applicable',
+      reason: 'no-duty-for-party',
+    });
+    // The person's own CIaO duty stays unknown until the declaration is recorded.
+    expect(
+      evaluate(RULES, 'attendance-ciao-construction', undeclared, 'person-on-site'),
+    ).toMatchObject({ state: 'unknown', reason: 'activity-unknown' });
+    // Without its instrument, the declaration of works is unknown for every party.
+    expect(evaluate(RULES, 'declaration-of-works', undeclared, 'person-on-site')).toMatchObject({
+      state: 'unknown',
+      reason: 'rule-not-validated',
+    });
+  });
+
   it('is not applicable below the €500,000 threshold and at it is required', () => {
     expect(
       state({ ...construction, amountExclVatEur: 499_999.99 }, 'attendance-ciaw'),

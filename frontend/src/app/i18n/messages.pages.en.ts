@@ -467,6 +467,26 @@ export const pagesEn = {
   'compliance.action.configure-ciao-start':
     'ask whoever runs the installation to set the CIaO start date',
   'compliance.action.ask-adviser': 'check with your adviser or social secretariat',
+  'personDuties.title': 'People on site ({count})',
+  'personDuties.none': 'No one is assigned to this site on this day.',
+  'personDuties.fromAssignments':
+    'Listed from assignments: someone working here without an assignment is not shown.',
+  'personDuties.unknown': 'not known yet: {obligations}',
+  'personDuties.noDuty': 'No personal registration under the recorded rules.',
+  'personDuties.action.register-arrival-departure':
+    'registers every arrival and departure personally (CIaO)',
+  'personDuties.action.register-start-end-breaks':
+    'registers start, end and breaks personally (CIaO)',
+  'myDuties.title': 'My duties today',
+  'myDuties.action.register-arrival-departure':
+    'Register every arrival and departure yourself in Check In and Out at Work (CIaO), when it happens.',
+  'myDuties.action.register-start-end-breaks':
+    'Register your start, end and breaks yourself in Check In and Out at Work (CIaO).',
+  'myDuties.unknown': 'Not known yet: {obligations}. Ask your supervisor.',
+  'myDuties.none': 'The recorded rules ask no registration of you here today.',
+  'myDuties.notAdvice':
+    'From the rules and facts Flie has recorded. Flie does not register for you.',
+  'myDuties.offline': 'Your duties for today are shown when you are online.',
   'compliance.keep': 'Keep as evidence',
   'compliance.kept': 'Kept. It will not change when the rules or facts change.',
   'compliance.offline': 'Keeping evidence and recording a status need a connection.',

@@ -201,3 +201,24 @@ export function changedFactKeys(kept: Inputs, current: Inputs): MessageKey[] {
     .map((key) => FACT_KEYS[key]);
   return [...new Set(keys)];
 }
+
+/**
+ * One person's duties at one site, as the page words them (ADR 0025 fourth amendment): what the
+ * rules ask them to do, and the obligations that cannot be settled yet. Not applicable is left
+ * out; unknown is never folded into "nothing to do".
+ */
+export interface PersonDuties {
+  readonly actions: readonly ComplianceNextAction[];
+  readonly unknown: readonly ObligationId[];
+}
+
+export function personDuties(evaluations: readonly ComplianceEvaluation[]): PersonDuties {
+  const actions: ComplianceNextAction[] = [];
+  const unknown: ObligationId[] = [];
+  for (const row of evaluations) {
+    if (row.state === 'required' && row.nextAction !== null && !actions.includes(row.nextAction))
+      actions.push(row.nextAction);
+    if (row.state === 'unknown') unknown.push(row.obligation);
+  }
+  return { actions, unknown };
+}

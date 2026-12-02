@@ -65,6 +65,7 @@ export type RouteId =
   | 'me.workOrders'
   | 'dashboard.get'
   | 'compliance.get'
+  | 'me.compliance'
   | 'complianceEvidence.create'
   | 'complianceEvidence.status'
   | 'compliancePolicy.get'
@@ -228,6 +229,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/me/work-orders', methods: { GET: 'me.workOrders' } },
   { path: '/dashboard', methods: { GET: 'dashboard.get' } },
   { path: '/compliance', methods: { GET: 'compliance.get' } },
+  { path: '/me/compliance', methods: { GET: 'me.compliance' } },
   { path: '/compliance/evidence', methods: { POST: 'complianceEvidence.create' } },
   { path: '/compliance/evidence/:id/status', methods: { POST: 'complianceEvidence.status' } },
   {
