@@ -720,6 +720,16 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
+**Results: a copy of the signed work for the customer (E1), 2 December 2026** — [ADR 0027 amendment](adr/0027-customer-signatures.md#amendment-a-copy-for-the-customer-2-december-2026), proposed, awaiting the owner's acceptance. Local only, synthetic data, nothing stored or sent.
+
+`npm run check` passed with exit 0 in 6 minutes 29 seconds (the check now runs its stages in parallel): 783 backend tests in workerd and 21 on Node.js, 285 Angular tests, workload 2, a first download of 299.61 kB raw and 80.91 kB with Brotli, smoke 14/14, backup 18/18 over 47 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 140 Playwright tests. Merging main before it, two tests failed once under the parallel load: the signature spec now waits for its asynchronous digest, and a signature waiting on the phone is now sent again a few times after reconnecting, as material bookings are; the signing browser test then passed three runs in a row.
+
+| Check | Actual result |
+|---|---|
+| Copy | For the signature that covers the current work, **Copy for the customer** shows the company, site, title, completion note, material in its booked spelling, the signer and time, the version, the digest and that Flie makes no claim about legal effect. An earlier version offers no copy. |
+| Print | **Print or save as PDF** marks the page so only the copy prints, calls the browser's print dialog, and removes the mark after printing. |
+| Browser | The supervisor opens the copy of the order the customer signed offline; axe passes. |
+
 **Results: deadlines on required duties (BC1), 2 December 2026** — [ADR 0025 deadlines amendment](adr/0025-compliance-engine.md#amendment-deadlines-2-december-2026), proposed, awaiting the owner's acceptance. Local only, synthetic data, no migration.
 
 `npm run check` passed with exit 0 in 14 minutes 33 seconds on the first run: 783 backend tests in workerd and 21 on Node.js, 274 + 7 = 281 Angular tests, workload 2, a first download of 299.82 kB raw and 80.90 kB with Brotli, smoke 14/14, backup 18/18 over 47 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 136 Playwright tests.

@@ -601,4 +601,6 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — E1.
 
+**Progress** — 2 December 2026: a [copy for the customer](adr/0027-customer-signatures.md#amendment-a-copy-for-the-customer-2-december-2026), proposed and awaiting the owner's acceptance, shows the current signed work as a page the phone prints or saves as a PDF, made in the browser with nothing stored or sent.
+
 **Owning detail** — [ADR 0027](adr/0027-customer-signatures.md)
