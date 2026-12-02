@@ -405,6 +405,7 @@ describe('REL1 capacity', () => {
     }>();
     let nights = 0;
     let timeNights = 0;
+    let worstNightWritten = 0;
     let recordNights = 0;
     for (;;) {
       const meter = newMeter();
@@ -426,6 +427,7 @@ describe('REL1 capacity', () => {
       tally.maxRead = Math.max(tally.maxRead, meter.rowsRead);
       tally.maxCalls = Math.max(tally.maxCalls, meter.calls);
       scenarios.set('nightly run, all periods set', tally);
+      worstNightWritten = Math.max(worstNightWritten, meter.rowsWritten);
       nights += 1;
       const last = await env.DB.prepare(
         "SELECT metadata FROM audit_events WHERE action = 'retention.sweep' ORDER BY rowid DESC LIMIT 1",
@@ -520,6 +522,12 @@ describe('REL1 capacity', () => {
     );
     console.log(`\n${report.join('\n')}\n`);
 
+    // The nightly run must never use up the free daily allowance and leave the crew unable to
+    // work the next day: a full working day plus the heaviest night stays under 10 % of it.
+    const worstNight = scenarios.get('nightly run, all periods set');
+    expect(total.rowsRead + (worstNight?.maxRead ?? 0)).toBeLessThan(FREE.rowsReadPerDay / 10);
+    expect(total.rowsWritten + worstNightWritten).toBeLessThan(FREE.rowsWrittenPerDay / 10);
+    expect(total.requests + 1).toBeLessThan(FREE.requestsPerDay / 10);
     for (const [name, tally] of scenarios) {
       expect(tally.maxRead, name).toBeLessThan(MAX_ROWS_READ_PER_REQUEST);
       expect(tally.maxCalls, name).toBeLessThan(MAX_D1_CALLS_PER_REQUEST);

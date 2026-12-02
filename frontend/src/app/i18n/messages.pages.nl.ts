@@ -517,7 +517,8 @@ export const pagesNl: PageMessages = {
   'materials.offline': 'Ongedaan maken vraagt een verbinding. Probeer opnieuw als je online bent.',
   'materials.refused.not-bookable':
     'Materiaal boek je alleen op werk dat bezig of klaar is, niet voor de start of na aanvaarding.',
-  'materials.refused.too-many-materials': 'Deze opdracht heeft haar 40 boekingen bereikt.',
+  'materials.refused.too-many-materials':
+    'Deze opdracht heeft het aantal boekingen bereikt dat deze installatie toelaat.',
   'materials.refused.worker-inactive': 'Je medewerkersfiche is niet meer actief.',
   'materials.refused.already-reversed': 'Die boeking is al ongedaan gemaakt.',
   'materials.refused.not-reversible':

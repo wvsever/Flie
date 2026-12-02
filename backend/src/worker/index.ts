@@ -86,6 +86,7 @@ import { D1PlanningStore } from './adapters/d1-planning-store';
 import type { PhotoDeps } from '../application/photos';
 import { bookMaterial, listMaterials, type MaterialDeps } from '../application/materials';
 import { D1MaterialStore } from './adapters/d1-material-store';
+import { countSetting, MATERIAL_ROWS_PER_ORDER } from '../domain/materials';
 import { PHOTO_MAX_BYTES } from '../domain/photos';
 import { D1PhotoStore } from './adapters/d1-photo-store';
 import { R2ObjectStore } from './adapters/r2-object-store';
@@ -1331,6 +1332,11 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     workOrders: new D1WorkOrderStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
+    materialRowsPerOrder: countSetting(env.MATERIAL_ROWS_PER_ORDER, MATERIAL_ROWS_PER_ORDER),
+    materialRowsPerNight: countSetting(
+      env.MATERIAL_ROWS_PER_NIGHT,
+      retention.MATERIAL_ROWS_PER_SWEEP,
+    ),
     planning: new D1PlanningStore(env.DB),
     absenceRequests: new D1AbsenceRequestStore(env.DB),
     payroll: new D1PayrollStore(env.DB),

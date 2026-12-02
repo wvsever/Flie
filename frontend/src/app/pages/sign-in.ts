@@ -64,18 +64,9 @@ const KNOWN_ERRORS = new Set([
       flex: none;
     }
 
-    .btn-brand:not(:disabled):hover {
-      box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
-    }
-
     .btn-brand:disabled {
       cursor: not-allowed;
       opacity: 0.6;
-    }
-
-    .btn-brand:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
     }
 
     .btn-brand-google {
@@ -158,8 +149,8 @@ const KNOWN_ERRORS = new Set([
           <!-- A globe, so the control is recognisable in a language the visitor cannot read. -->
           <svg
             viewBox="0 0 24 24"
-            width="18"
-            height="18"
+            width="16"
+            height="16"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
@@ -170,7 +161,7 @@ const KNOWN_ERRORS = new Set([
               d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"
             />
           </svg>
-          <flie-language-picker />
+          <flie-language-picker [hideLabel]="true" />
         </div>
 
         <div class="sign-in-main">

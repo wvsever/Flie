@@ -29,6 +29,8 @@ export interface MaterialStore {
 
 export interface MaterialDeps extends WorkOrderDeps {
   readonly materials: MaterialStore;
+  /** Rows per order, from the installation's settings (MATERIAL_ROWS_PER_ORDER). */
+  readonly materialRowsPerOrder?: number;
 }
 
 /** A row as the page reads it. */
@@ -148,7 +150,7 @@ export async function bookMaterial(
   if (replayed !== null) return replayed;
 
   if (!acceptsMaterial(order.state)) return fail({ kind: 'conflict', reason: 'not-bookable' });
-  if (rows.length >= MATERIAL_ROWS_PER_ORDER)
+  if (rows.length >= (deps.materialRowsPerOrder ?? MATERIAL_ROWS_PER_ORDER))
     return fail({ kind: 'conflict', reason: 'too-many-materials' });
   if (booking.kind === 'reversal') {
     const target = rows.find((row) => row.id === wanted.reversesId);
