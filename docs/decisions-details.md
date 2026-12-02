@@ -565,7 +565,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Email-code sign-in for the authenticated demo through an OIDC provider**
 
-**Status** — Proposed, 2 December 2026; awaiting the project owner's acceptance. Implemented locally behind configuration.
+**Status** — Accepted by the project owner, 2 December 2026, with the rule that Flie never stores passwords or other sign-in credentials. Implemented; enabled on the hosted demo by configuration.
 
 **Decision and reason** — Reviewers without a Google or Microsoft account may sign in to the authenticated demo with a one-time code sent by email. The code is sent and checked by a third OIDC provider, Auth0 on its Free plan for the hosted demo, never by Flie, which keeps implementing no authentication cryptography and receives only a verified issuer and subject, as for Google and Microsoft. A provider entry may set `"kind": "email-code"` so the sign-in page names the method in its own words in English, Dutch and French.
 
@@ -573,5 +573,5 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — DEMO-AUTH.
 
-**Owning detail** — [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-email-code-sign-in-for-the-demo-proposed-2-december-2026)
+**Owning detail** — [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-email-code-sign-in-for-the-demo-accepted-2-december-2026)
 
