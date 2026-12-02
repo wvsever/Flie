@@ -1098,6 +1098,28 @@ The first `npm run check` stopped at lint on 3 errors in the new code: a redunda
 
 - **Not shown:** any regional or declaration-of-works rule, the chain's parties (BC2), deadlines and evaluation per worker.
 
+**Results: company choices for compliance records (BC1), 2 December 2026** — [ADR 0025 company choices](adr/0025-compliance-engine.md#amendment-company-choices-2-december-2026), migration `0032`. Local only, synthetic data.
+
+`npm run check` passed with exit 0 on the first run:
+
+- backend: 752 tests in workerd, and 21 on Node.js;
+- Angular: 259 tests;
+- workload: 2;
+- first download: 299.95 kB raw, 80.85 kB with Brotli, unchanged;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18, now over 45 tables;
+- bootstrap checks: 10/10;
+- Node host: 15/15;
+- demo browser tests: 10;
+- Playwright: 126.
+
+| Check | Actual result |
+|---|---|
+| Policy | Off by default (both false, version 0). Saving with version 0 gave version 1. The same version again was 409, and the stored choice stayed. Missing or non-boolean choices and a negative version were 422. Supervisors and workers got 403 on reading and saving, and anonymous callers 401. |
+| Contract value | The administrator saw 90,000,000 cents. By default the supervisor's overview had `contractValueShown: false` and no contract value in today's or the kept inputs, and the value appeared nowhere in the response. After the value changed, the supervisor still saw the kept record stale. With the choice on, the supervisor saw today's value and the kept one. The demo browser test shows Tom Wouters "contractwaarde niet zichtbaar voor ploegleiders" at Gent, and the amount appears nowhere on his card. |
+| Export | By default the administrator's export had no `complianceEvidence` section. With the choice on, it listed the one record they kept and confirmed, with its reference and the time it was kept. Another person's export had an empty section. |
+| Screen | Angular tests cover both switches off at first, a save with the version read, and a 409 that reloads what is stored. The card says the value is not shown, not that it is not recorded. Axe passes on Settings in three languages. |
+
 ## EV-e4020727-48dc-4cb4-938e-42cc3b842c82
 
 **Cost and capacity**
