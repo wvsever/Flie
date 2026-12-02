@@ -4,6 +4,7 @@ import {
   computed,
   inject,
   signal,
+  viewChild,
   type OnInit,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -17,6 +18,7 @@ import { TripCard } from './trip-card';
 import { OfficialRegistration } from './official-registration';
 import { MyWorkOrders } from './work-orders';
 import { Overview } from './overview';
+import { ComplianceCard } from './compliance-card';
 import { MySchedule } from './my-schedule';
 import { MyAbsences } from './my-absences';
 import { I18n } from '../i18n/i18n.service';
@@ -25,6 +27,7 @@ import { Session } from '../session/session.service';
 @Component({
   selector: 'flie-today',
   imports: [
+    ComplianceCard,
     HealthStatus,
     MyAbsences,
     MySchedule,
@@ -91,7 +94,7 @@ import { Session } from '../session/session.service';
       <!-- Supervisors and administrators also see what needs attention, beside their own day. -->
       @if (reviewer()) {
         <div class="col col-side">
-          <flie-overview />
+          <flie-overview (refreshed)="compliance()?.load()" />
 
           @if (session.isAdmin()) {
             <section class="card" aria-labelledby="admin-heading">
@@ -114,6 +117,9 @@ import { Session } from '../session/session.service';
             <a routerLink="/trips">{{ i18n.t('trips.reviewLink') }}</a>
           </p>
         </div>
+
+        <!-- Obligations per site are long; they take the full width below both columns. -->
+        <flie-compliance-card />
       }
     </div>
   `,
@@ -126,6 +132,7 @@ export class Today implements OnInit {
     const role = this.session.user()?.role;
     return role === 'admin' || role === 'supervisor';
   });
+  private readonly compliance = viewChild(ComplianceCard);
   private readonly company = inject(CompanyProfile);
   private readonly api = inject(Api);
   private readonly cache = inject(AccountCache);

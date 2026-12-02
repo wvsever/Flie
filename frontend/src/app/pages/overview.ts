@@ -2,8 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  output,
   signal,
-  viewChild,
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -12,12 +12,11 @@ import type { Dashboard, RateLimitAlerts } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
-import { ComplianceCard } from './compliance-card';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
 @Component({
   selector: 'flie-overview',
-  imports: [RouterLink, ComplianceCard],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .overview-grid {
@@ -145,7 +144,6 @@ import { ComplianceCard } from './compliance-card';
           </div>
         </div>
       }
-      <flie-compliance-card />
     </section>
   `,
 })
@@ -158,16 +156,17 @@ export class Overview implements OnInit {
   /** Shown only when a limit was hit in the last day; administrators only. */
   protected readonly refusals = signal<RateLimitAlerts | null>(null);
   protected readonly error = signal<string | null>(null);
-  private readonly compliance = viewChild(ComplianceCard);
+  /** Emitted when the reader asks for fresh figures, so the page can reload its other cards. */
+  readonly refreshed = output();
 
   ngOnInit(): void {
     void this.load();
   }
 
-  /** Reloads every figure, the obligations card included, which otherwise loads itself. */
+  /** Reloads every figure; the page reloads the obligations card beside it on `refreshed`. */
   protected refresh(): void {
     void this.load();
-    void this.compliance()?.load();
+    this.refreshed.emit();
   }
 
   protected async load(): Promise<void> {

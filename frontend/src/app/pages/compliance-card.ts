@@ -51,25 +51,60 @@ const REASONS: readonly string[] = [
   imports: [RouterLink, ComplianceEvidence],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    .project {
-      display: grid;
-      gap: 0.5rem;
+    :host {
+      display: block;
+      min-width: 0;
+    }
+    /* One column on phones; on wider screens projects flow into as many columns as fit, so a
+       project with one site does not leave the rest of its row empty. */
+    .projects {
+      columns: 21rem;
+      column-gap: 1rem;
       margin-top: 1rem;
     }
-    .project h4,
-    .site h5 {
+    /* A project's sites stay in one column, under its heading. */
+    .project {
+      break-inside: avoid;
+      margin-bottom: 0.5rem;
+    }
+    .project h3 {
       margin: 0;
       font-size: 1rem;
+      break-after: avoid;
     }
-    .site h5 {
+    .project-counts {
+      margin: 0 0 0.5rem;
+      break-after: avoid;
+    }
+    .site {
+      break-inside: avoid;
+      margin-bottom: 0.75rem;
+      display: grid;
+      gap: 0.25rem;
+      align-content: start;
+      min-width: 0;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 4px);
+      background: var(--surface-2);
+    }
+    .site h4 {
+      margin: 0;
       font-size: 0.9375rem;
+    }
+    .site .badge {
+      margin-right: 0.375rem;
+    }
+    .site strong {
+      overflow-wrap: anywhere;
     }
     .facts {
       margin: 0.125rem 0 0;
     }
     .site ul {
-      margin: 0.25rem 0 0;
-      padding-left: 1.1rem;
+      margin: 0.25rem 0;
+      padding-left: 0;
+      list-style: none;
     }
     .site li {
       margin-bottom: 0.375rem;
@@ -91,8 +126,8 @@ const REASONS: readonly string[] = [
     }
   `,
   template: `
-    <section aria-labelledby="compliance-heading">
-      <h3 id="compliance-heading">{{ i18n.t('compliance.title') }}</h3>
+    <section class="card" aria-labelledby="compliance-heading">
+      <h2 id="compliance-heading">{{ i18n.t('compliance.title') }}</h2>
       <p class="muted small">{{ i18n.t('compliance.intro') }}</p>
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
@@ -123,68 +158,72 @@ const REASONS: readonly string[] = [
             </button>
           }
         </div>
-        @for (project of projects(); track project.projectId) {
-          <div class="project">
-            <h4>
-              {{ project.projectLabel ?? i18n.t('compliance.noProject') }}
-            </h4>
-            <p class="small">
-              {{
-                i18n.t('compliance.counts', {
-                  required: project.counts.required,
-                  unknown: project.counts.unknown,
-                })
-              }}
-            </p>
-            @for (site of project.sites; track site.worksiteId) {
-              <div class="site">
-                <h5>{{ site.worksiteLabel }}</h5>
-                <p class="small muted facts">{{ facts(site) }}</p>
-                <ul>
-                  @for (
-                    line of attention(site);
-                    track line.state + line.reason + (line.nextAction ?? '')
-                  ) {
-                    <li>
-                      <strong>{{ names(line) }}</strong>
-                      <span class="badge" [attr.data-compliance]="line.state">{{
-                        i18n.t(stateKey(line))
-                      }}</span>
-                      <br />
-                      <span class="small">{{ reasonText(line) }}</span>
-                      @if (line.nextAction; as action) {
-                        <br />
-                        <span class="small">
-                          {{ i18n.t('compliance.next') }}
-                          @if (linkFor(action, site); as link) {
-                            <a [routerLink]="link">{{ i18n.t(actionKey(action)) }}</a>
-                          } @else {
-                            {{ i18n.t(actionKey(action)) }}
-                          }
-                        </span>
-                      }
-                    </li>
-                  }
-                </ul>
-                @if (quiet(site).length > 0) {
-                  <details>
-                    <summary class="small">
-                      {{ i18n.t('compliance.notApplicable', { count: quiet(site).length }) }}
-                    </summary>
+        <div class="projects">
+          @for (project of projects(); track project.projectId) {
+            <div class="project">
+              <h3>
+                {{ project.projectLabel ?? i18n.t('compliance.noProject') }}
+              </h3>
+              <p class="small muted project-counts">
+                {{
+                  i18n.t('compliance.counts', {
+                    required: project.counts.required,
+                    unknown: project.counts.unknown,
+                  })
+                }}
+              </p>
+              <div>
+                @for (site of project.sites; track site.worksiteId) {
+                  <div class="site">
+                    <h4>{{ site.worksiteLabel }}</h4>
+                    <p class="small muted facts">{{ facts(site) }}</p>
                     <ul>
-                      @for (line of quietLines(site); track line.reason) {
-                        <li class="small">{{ names(line) }}: {{ reasonText(line) }}</li>
+                      @for (
+                        line of attention(site);
+                        track line.state + line.reason + (line.nextAction ?? '')
+                      ) {
+                        <li>
+                          <span class="badge" [attr.data-compliance]="line.state">{{
+                            i18n.t(stateKey(line))
+                          }}</span>
+                          <strong>{{ names(line) }}</strong>
+                          <br />
+                          <span class="small">{{ reasonText(line) }}</span>
+                          @if (line.nextAction; as action) {
+                            <br />
+                            <span class="small">
+                              {{ i18n.t('compliance.next') }}
+                              @if (linkFor(action, site); as link) {
+                                <a [routerLink]="link">{{ i18n.t(actionKey(action)) }}</a>
+                              } @else {
+                                {{ i18n.t(actionKey(action)) }}
+                              }
+                            </span>
+                          }
+                        </li>
                       }
                     </ul>
-                  </details>
+                    @if (quiet(site).length > 0) {
+                      <details>
+                        <summary class="small">
+                          {{ i18n.t('compliance.notApplicable', { count: quiet(site).length }) }}
+                        </summary>
+                        <ul>
+                          @for (line of quietLines(site); track line.reason) {
+                            <li class="small">{{ names(line) }}: {{ reasonText(line) }}</li>
+                          }
+                        </ul>
+                      </details>
+                    }
+                    <flie-compliance-evidence [site]="site" [date]="o.date" (changed)="load()" />
+                  </div>
                 }
-                <flie-compliance-evidence [site]="site" [date]="o.date" (changed)="load()" />
               </div>
-            }
-          </div>
-        } @empty {
-          <p class="muted">{{ i18n.t('compliance.noSites') }}</p>
-        }
+            </div>
+          } @empty {
+            <p class="muted">{{ i18n.t('compliance.noSites') }}</p>
+          }
+        </div>
         <details class="sources">
           <summary class="small">{{ i18n.t('compliance.sources') }}</summary>
           <ul>

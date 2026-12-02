@@ -67,4 +67,51 @@ describe('Today', () => {
     const root = await render({ date: '2026-11-30', worker: null, assignments: [] });
     expect(root.textContent).toContain('not linked to a worker record');
   });
+
+  it('gives a supervisor the obligations in their own card, reloaded by the overview', async () => {
+    TestBed.configureTestingModule({
+      imports: [Today],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    TestBed.inject(Session).user.set({
+      id: 'u',
+      displayName: 'Sam Supervisor',
+      role: 'supervisor',
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(Today);
+    fixture.detectChanges();
+    const compliance = {
+      date: '2026-06-10',
+      evaluatedAt: '2026-06-10T08:15:00.000Z',
+      rules: [],
+      sites: [],
+    };
+    http.expectOne('/api/v1/me/day').flush({ date: '2026-06-10', worker: null, assignments: [] });
+    http.expectOne('/api/v1/compliance').flush(compliance);
+    http.expectOne('/api/v1/dashboard').flush({
+      asOf: '2026-06-10T08:15:00.000Z',
+      workingNow: [],
+      pendingSites: [],
+      awaitingApproval: [],
+      awaitingAcceptance: [],
+    });
+    http.match('/api/v1/health').forEach((request) => {
+      request.flush({ status: 'ok' });
+    });
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    const obligations = root.querySelector('[aria-labelledby="compliance-heading"]');
+    expect(obligations).not.toBeNull();
+    // Not inside the narrow side column: a sibling of both columns, spanning the page.
+    expect(obligations?.closest('.col')).toBeNull();
+    expect(obligations?.closest('[aria-labelledby="overview-heading"]')).toBeNull();
+
+    // Refreshing the overview reloads the obligations too.
+    [...root.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent.trim() === 'Refresh')
+      ?.click();
+    http.expectOne('/api/v1/dashboard');
+    http.expectOne('/api/v1/compliance').flush(compliance);
+  });
 });
