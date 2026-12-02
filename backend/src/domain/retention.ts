@@ -169,6 +169,7 @@ export const AUDIT_RECORD_TYPES = [
   'absence-request',
   'schedule',
   'work-order',
+  'work-order-material',
   'time-event',
   'declaration',
   'official-submission',

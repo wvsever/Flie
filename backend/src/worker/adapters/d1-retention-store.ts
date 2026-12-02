@@ -37,6 +37,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'absence-request': 'SELECT 1 FROM absence_requests r WHERE r.id = a.resource_id',
   schedule: 'SELECT 1 FROM schedule_revisions r WHERE r.number = CAST(a.resource_id AS INTEGER)',
   'work-order': 'SELECT 1 FROM work_orders r WHERE r.id = a.resource_id',
+  'work-order-material': 'SELECT 1 FROM work_order_materials r WHERE r.id = a.resource_id',
   'time-event': 'SELECT 1 FROM time_events r WHERE r.id = a.resource_id',
   declaration: 'SELECT 1 FROM site_declarations r WHERE r.id = a.resource_id',
   'official-submission': 'SELECT 1 FROM official_submissions r WHERE r.id = a.resource_id',
@@ -498,14 +499,16 @@ export class D1RetentionStore implements RetentionStore {
     const rows = await this.db
       .prepare(
         `SELECT w.id,
-           (SELECT json_group_array(p.object_key) FROM work_order_photos p WHERE p.work_order_id = w.id) AS keys
+           (SELECT json_group_array(p.object_key) FROM work_order_photos p WHERE p.work_order_id = w.id) AS keys,
+           EXISTS (SELECT 1 FROM work_order_materials m WHERE m.work_order_id = w.id) AS materials
          FROM work_orders w WHERE w.state = 'accepted' AND w.updated_at < ? ORDER BY w.updated_at LIMIT ?`,
       )
       .bind(beforeIso, limit)
-      .all<{ id: string; keys: string }>();
+      .all<{ id: string; keys: string; materials: number }>();
     return rows.results.map((row) => ({
       id: row.id,
       objectKeys: JSON.parse(row.keys) as string[],
+      materials: row.materials,
     }));
   }
 
@@ -520,16 +523,54 @@ export class D1RetentionStore implements RetentionStore {
         `DELETE FROM audit_events WHERE resource_type = 'work-order' AND resource_id IN (${orders})`,
       ),
       bind(`DELETE FROM work_order_photos WHERE work_order_id IN (${orders})`),
+      bind(`DELETE FROM work_order_materials WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, photos, history, workOrders] = results.map(changes);
+    const [auditEvents, photos, materials, history, workOrders] = results.map(changes);
     return {
       workOrders: workOrders ?? 0,
       changes: history ?? 0,
       photos: photos ?? 0,
+      materials: materials ?? 0,
       auditEvents: auditEvents ?? 0,
     };
+  }
+
+  async deleteMaterialsOf(
+    orderIds: readonly string[],
+    beforeIso: string,
+    limit: number,
+  ): Promise<{ rows: number; auditEvents: number }> {
+    // One order at a time, found by its index; reversals first, so a row is deleted only once
+    // nothing refers to it any more.
+    const [order] = orderIds;
+    if (order === undefined) return { rows: 0, auditEvents: 0 };
+    const chosen = await this.db
+      .prepare(
+        `SELECT id FROM work_order_materials WHERE work_order_id = ?1
+         ORDER BY reverses_id IS NULL, id LIMIT ?2`,
+      )
+      .bind(order, limit)
+      .all<{ id: string }>();
+    if (chosen.results.length === 0) return { rows: 0, auditEvents: 0 };
+    const ids = JSON.stringify(chosen.results.map((row) => row.id));
+    // Checked again here: an order changed since it was read keeps its rows for another night.
+    const still = `EXISTS (SELECT 1 FROM work_orders WHERE id = ?2 AND state = 'accepted' AND updated_at < ?3)`;
+    const [audit, rows] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'work-order-material'
+             AND resource_id IN (SELECT value FROM json_each(?1)) AND ${still}`,
+        )
+        .bind(ids, order, beforeIso),
+      this.db
+        .prepare(
+          `DELETE FROM work_order_materials WHERE id IN (SELECT value FROM json_each(?1)) AND ${still}`,
+        )
+        .bind(ids, order, beforeIso),
+    ]);
+    return { rows: changes(rows), auditEvents: changes(audit) };
   }
 
   async sweepAudit(

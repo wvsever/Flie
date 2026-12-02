@@ -7,6 +7,7 @@
  * 5,000-row guard and the free daily allowances.
  * Edge CPU and latency are not measured here.
  */
+import { MATERIAL_ROWS_PER_ORDER } from '../../src/domain/materials';
 import { env } from 'cloudflare:workers';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { addDays } from '../../src/domain/timesheets';
@@ -163,6 +164,22 @@ async function seedOldRecords(crew: readonly { userId: string; workerId: string 
       ).bind(crypto.randomUUID(), id, DEMO.supervisor, at),
       audit('work-order.accept', 'work-order', id, at),
     );
+    // The worst case for materials: orders holding the most rows one may, each with its audit
+    // event, half of them reversals (E1, ADR 0026).
+    if (index >= 50 && index < 55) {
+      let booked = '';
+      for (let row = 0; row < MATERIAL_ROWS_PER_ORDER; row += 1) {
+        const rowId = crypto.randomUUID();
+        const reversal = row % 2 === 1;
+        rows.push(
+          env.DB.prepare(
+            "INSERT INTO work_order_materials (id, work_order_id, item, quantity_thousandths, unit, reverses_id, booked_by, booked_at) VALUES (?, ?, 'Tile adhesive (synthetic)', ?, 'bag', ?, ?, ?)",
+          ).bind(rowId, id, reversal ? -2000 : 2000, reversal ? booked : null, DEMO.employee, at),
+          audit('work-order.material', 'work-order-material', rowId, at),
+        );
+        booked = rowId;
+      }
+    }
     if (index < 50) {
       const key = `photos/${crypto.randomUUID()}`;
       await env.FILES.put(key, new Uint8Array([0xff, 0xd8, 0xff]));
@@ -418,7 +435,7 @@ describe('REL1 capacity', () => {
       ).first<{ metadata: string }>();
       const swept = JSON.parse(records?.metadata ?? '{}') as {
         plans?: { shifts: number };
-        workOrders?: { workOrders: number };
+        workOrders?: { workOrders: number; materials?: number };
         audit?: { deleted: number; passComplete: boolean };
         ended?: Record<string, number>;
       };
@@ -426,6 +443,7 @@ describe('REL1 capacity', () => {
         Object.values(swept.ended ?? {}).some((deleted) => deleted > 0) ||
         (swept.plans?.shifts ?? 0) > 0 ||
         (swept.workOrders?.workOrders ?? 0) > 0 ||
+        (swept.workOrders?.materials ?? 0) > 0 ||
         (swept.audit?.deleted ?? 0) > 0 ||
         swept.audit?.passComplete !== true;
       if (recordsLeft) recordNights = nights;
