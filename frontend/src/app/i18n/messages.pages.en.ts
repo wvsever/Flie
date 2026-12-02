@@ -402,6 +402,8 @@ export const pagesEn = {
   'overview.week': 'week of {date}',
   'overview.none': 'Nothing to do.',
   'compliance.title': 'Obligations',
+  'compliance.todayTitle': 'Obligations today',
+  'compliance.openPage': 'Reasons, next steps and evidence',
   'compliance.intro':
     'What the recorded rules say for each site. “Not decided yet” means a fact or a checked rule is missing, so Flie cannot say whether the obligation applies. Treat it as possibly required until it is settled.',
   'compliance.date': 'For {date}, for the company.',

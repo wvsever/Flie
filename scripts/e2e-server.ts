@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { repoRoot } from './lib.ts';
 
-const port = process.argv[2] ?? '8790';
+const port = process.argv[2] ?? '8810';
 const authenticatedDemo = process.argv[3] === 'authenticated-demo';
 const backend = join(repoRoot, 'backend');
 const wrangler = join(repoRoot, 'node_modules', '.bin', 'wrangler');

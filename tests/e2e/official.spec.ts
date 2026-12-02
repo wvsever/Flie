@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
 // BE2: a declaration of works per site, and an explicit official registration through the

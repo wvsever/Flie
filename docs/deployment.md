@@ -13,6 +13,8 @@ npm ci                          # install exactly the locked dependency tree
 npm run check                   # format, lint, type checks, repository checks, both unit suites, workloads, builds, smoke, rehearsals and browser tests
 ```
 
+`npm run check` (`scripts/check.ts`) runs these steps side by side where they do not depend on each other: the static checks with the build, then the unit suites, workloads, smoke test, rehearsals and demo walk, then the browser tests on their own. Each step's output is printed in one piece when it ends, followed by a summary with each step's time. After a failure no new step starts. `CHECK_JOBS=n` limits how many steps run at once (default: the number of CPU cores); `CHECK_JOBS=1` runs them one at a time. Times printed during a parallel run include waiting for the CPU; run a step on its own to measure it.
+
 | Command | What it does |
 |---|---|
 | `npm test` | Backend suite (Vitest in workerd with local D1/R2), the [Node.js host](node-host.md) suite (Vitest in plain Node with SQLite and a test S3 server, including the same API conformance checks), then the Angular suite (Vitest with jsdom). Each fails if it finds zero tests. |
@@ -33,7 +35,7 @@ npm run check                   # format, lint, type checks, repository checks, 
 | `npm run rehearse:demo` | Builds the demo company in a throwaway database and checks the dashboard has work waiting, so a schema change cannot quietly break the demo. Takes about 20 seconds. |
 | `npm run e2e:demo` | Builds the demo company in a throwaway database, serves it, and walks the [demo guide](demo-guide.md) in Chromium: every person it names, the plan revision, the reopened week's history, work to accept, a supervisor's site scope, the CSV, and each site's obligations with yesterday's kept evidence. Part of `npm run check`; takes about 30 seconds after the build. |
 | `npm run bootstrap:admin` | Creates the first administrator invitation and prints its one-time link. See [sign-in configuration](#sign-in-configuration). |
-| `npm run e2e` | Playwright browser tests (mobile and desktop Chromium) against a fresh local database. Needs `npm run build -w frontend`. |
+| `npm run e2e` | Playwright browser tests (mobile and desktop Chromium). Test files run in parallel on several workers, each with its own `wrangler dev` server and freshly seeded local database on ports 8810 and up; tests within a file run in order. `E2E_WORKERS` sets the number of workers (default: one fewer than the CPU cores, at most 4) and `E2E_PORT` the first port. Needs `npm run build -w frontend`. |
 | `npm run dev:web` | Angular dev server on http://localhost:4200 with `/api` proxied to `npm run dev -w backend`. |
 | `npm run db:migrate:local` / `npm run db:seed:local` | Apply migrations from `database/migrations` and the synthetic seed to the local D1 database in `backend/.wrangler/`. |
 

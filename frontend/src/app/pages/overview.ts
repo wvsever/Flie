@@ -2,7 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
-  output,
+  viewChild,
   signal,
   type OnInit,
 } from '@angular/core';
@@ -12,16 +12,17 @@ import type { Dashboard, RateLimitAlerts } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
+import { ObligationsSummary } from './obligations-summary';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
 @Component({
   selector: 'flie-overview',
-  imports: [RouterLink],
+  imports: [ObligationsSummary, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .overview-grid {
       display: grid;
-      gap: 1rem;
+      gap: 0.75rem;
     }
     .overview-grid h3 {
       margin: 0 0 0.25rem;
@@ -33,6 +34,12 @@ import { Session } from '../session/session.service';
     }
     .count {
       font-weight: 700;
+    }
+    .overview-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      margin: 0;
     }
   `,
   template: `
@@ -142,6 +149,11 @@ import { Session } from '../session/session.service';
               }
             </ul>
           </div>
+          <flie-obligations-summary />
+          <p class="small overview-links">
+            <a routerLink="/obligations">{{ i18n.t('compliance.openPage') }}</a>
+            <a routerLink="/trips">{{ i18n.t('trips.reviewLink') }}</a>
+          </p>
         </div>
       }
     </section>
@@ -156,17 +168,16 @@ export class Overview implements OnInit {
   /** Shown only when a limit was hit in the last day; administrators only. */
   protected readonly refusals = signal<RateLimitAlerts | null>(null);
   protected readonly error = signal<string | null>(null);
-  /** Emitted when the reader asks for fresh figures, so the page can reload its other cards. */
-  readonly refreshed = output();
+  private readonly obligations = viewChild(ObligationsSummary);
 
   ngOnInit(): void {
     void this.load();
   }
 
-  /** Reloads every figure; the page reloads the obligations card beside it on `refreshed`. */
+  /** Reloads every figure, today's obligations included. */
   protected refresh(): void {
     void this.load();
-    this.refreshed.emit();
+    void this.obligations()?.load();
   }
 
   protected async load(): Promise<void> {

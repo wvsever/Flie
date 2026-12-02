@@ -44,7 +44,8 @@ const REASONS: readonly string[] = [
 ];
 
 /**
- * The owner's obligations per project and site (BC1, ADR 0025). The server decides each one
+ * The owner's obligations per project and site (BC1, ADR 0025), on the Obligations page, whose
+ * heading (#obligations-heading) names it. The server decides each one
  * from stored facts and a recorded rule version; this card only words and arranges it. It
  * shows obligations and next actions, never a blanket compliance badge.
  */
@@ -128,8 +129,33 @@ const REASONS: readonly string[] = [
     .sources li {
       margin-bottom: 0.375rem;
     }
+    /* Previous, today and next share one row. */
     .day-nav {
+      flex-wrap: nowrap;
       margin-bottom: 0.5rem;
+    }
+    .day-nav .btn {
+      min-width: 0;
+      padding-inline: 0.75rem;
+    }
+    /* On a phone with all three, previous and next become arrows, so Today keeps room in
+       every language; their words stay as the buttons' names for screen readers. */
+    @media (max-width: 767px) {
+      .day-nav .btn {
+        flex: 1 1 auto;
+      }
+      .day-nav:has(> :nth-child(3)) .step {
+        flex: 0 0 48px;
+        padding: 0;
+      }
+      .day-nav:has(> :nth-child(3)) .step-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
     }
     .instruments {
       list-style: none;
@@ -142,8 +168,7 @@ const REASONS: readonly string[] = [
     }
   `,
   template: `
-    <section class="card" aria-labelledby="compliance-heading">
-      <h2 id="compliance-heading">{{ i18n.t('compliance.title') }}</h2>
+    <section class="card" aria-labelledby="obligations-heading">
       <p class="muted small">{{ i18n.t('compliance.intro') }}</p>
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
@@ -157,22 +182,24 @@ const REASONS: readonly string[] = [
           role="group"
           [attr.aria-label]="i18n.t('compliance.dayNav')"
         >
-          <button type="button" class="btn btn-secondary" (click)="move(-1)">
-            {{ i18n.t('compliance.previousDay') }}
-          </button>
-          <button
-            type="button"
-            class="btn btn-secondary"
-            [disabled]="!beforeToday(o.date)"
-            (click)="move(1)"
-          >
-            {{ i18n.t('compliance.nextDay') }}
+          <button type="button" class="btn btn-secondary step" (click)="move(-1)">
+            <span aria-hidden="true">←</span>
+            <span class="step-label">{{ i18n.t('compliance.previousDay') }}</span>
           </button>
           @if (today() !== null && o.date !== today()) {
             <button type="button" class="btn btn-secondary" (click)="showToday()">
               {{ i18n.t('compliance.today') }}
             </button>
           }
+          <button
+            type="button"
+            class="btn btn-secondary step"
+            [disabled]="!beforeToday(o.date)"
+            (click)="move(1)"
+          >
+            <span class="step-label">{{ i18n.t('compliance.nextDay') }}</span>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
         <div class="projects">
           @for (project of projects(); track project.projectId) {
