@@ -73,6 +73,8 @@ export type RouteId =
   | 'workOrder.photos.list'
   | 'workOrder.materials.list'
   | 'workOrder.materials.book'
+  | 'workOrder.signatures.list'
+  | 'workOrder.signatures.sign'
   | 'workOrder.photo.get'
   | 'workOrder.photo.put'
   | 'plan.get'
@@ -242,6 +244,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/work-orders/:id/materials',
     methods: { GET: 'workOrder.materials.list', POST: 'workOrder.materials.book' },
+  },
+  {
+    path: '/work-orders/:id/signatures',
+    methods: { GET: 'workOrder.signatures.list', POST: 'workOrder.signatures.sign' },
   },
   { path: '/plan', methods: { GET: 'plan.get' } },
   { path: '/plan/shifts', methods: { POST: 'plan.shifts.create' } },

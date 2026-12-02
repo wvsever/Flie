@@ -39,6 +39,8 @@ For each run record date, commit or tag, environment type, scenario, command, ex
 
 **Results: demo photos and guide, 30 November 2026** — `npm run rehearse:demo`: 4 of 4 checks passed in 20.4 s, with 10 generated PNG photos (388 to 597 kB, 640 × 480) uploaded through the photo route while their orders were in progress. In Chromium, the supervisor sees the photos on Rijwoning Brugge, and the worker who started without a site sees **Kies de werf** on Today. A start without a site from last week could not be resolved from the app: the worker's Today lists only today, the supervisor's void answered 404 and the administrator's 409 inconsistent-timeline; the worker's API call succeeded. Added to [T4](implementation-plan.md#ticket-t4); the demo now leaves only today's start without a site.
 
+**Results: local smoke reliability, 2 December 2026** — Linux cloud container, Node 22.23.5, wrangler 4.169.1, 33 migrations. `npm run smoke` failed intermittently after the seed step with `TypeError: fetch failed`, cause `SocketError: other side closed` (`UND_ERR_SOCKET`), on `main` as well: 1 of 3 runs, then 0 of 4. Cause: the script ran `wrangler d1 migrations apply` and the seed with `spawnSync`, which blocks Node's event loop. Applying migrations and seeding took 13.9, 14.2 and 15.7 s in three timed runs. While the loop was blocked, undici's 4-second keep-alive timer could not retire the socket left over from the pre-migration health request, and the local dev server closes an idle connection after about 15 s. The next `fetch` therefore reused a socket the server had already closed. A probe against `wrangler dev` reproduced this without any migration: with the loop blocked by a synchronous `sleep`, the second request succeeded after 12.0 to 14.5 s and failed after 15 s, within 2 ms. With an asynchronous 15 or 20 s wait it succeeded, as did idle gaps of 0.5 to 8 s. The local state was not mismatched: the two `no such table: company_settings` log lines are the start-up wait and the pre-migration check, and after migration the same dev server reports 200. Fix: `scripts/smoke-local.ts` runs wrangler commands as asynchronous child processes, and the retry-once workaround added during E1 is removed. Results with the fix: `npm run smoke` 14 of 14 in five consecutive runs (21–22 s each). `npm run check` passed with exit 0 in 869 s: backend 773 and 21 tests, Angular 274, workloads 2, Worker bundle 520.95 KiB (108.53 KiB gzip), bundle check 299.82 of 300.00 kB, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node host rehearsal 15/15, demo guide 10 and browser 134. `scripts/demo-data.ts` and `scripts/node-host-rehearsal.ts` also use `spawnSync`, but neither sends another request to a running server over a kept-alive connection after a blocking call, so they were left unchanged.
+
 **Not yet evidenced** — A CI run triggered by a pull request, including one from a fork. Edge CPU, remote D1 behaviour and quota consumption (A3): local timings are not edge measurements. WebKit and physical devices.
 
 ## EV-449ea9d1-658a-4d35-9621-c6fdee141de0
@@ -716,9 +718,33 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
+**Results: customer signatures (E1), 2 December 2026** — [ADR 0027](adr/0027-customer-signatures.md), accepted with offline signing, migration `0034`. Local only, synthetic data, no legal effect claimed.
+
+`npm run check` passed with exit 0 in 15 minutes 41 seconds, on the second run. The first failed the capacity workload: deleting signatures with their orders raised the heaviest night to 5,198 rows read. The work-order sweep's lookup of the orders to delete scanned every old accepted order once per statement; it now finds the given ids by key, and the heaviest night reads 3,607 rows, down from 4,940 before this change.
+
+- backend: 782 tests in workerd, and 21 on Node.js;
+- Angular: 281 tests;
+- workload: 2;
+- first download: 299.82 kB raw, 80.93 kB with Brotli;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 47 tables;
+- bootstrap checks: 10/10;
+- Node host: 15/15;
+- demo browser tests: 10;
+- Playwright: 136.
+
+| Check | Actual result |
+|---|---|
+| Binding | A completed order took the customer's signature for its version (201) with a 64-character digest of the stored snapshot; the same request again was 200, another body under the id 409 `mutation-reused`, and a second signature for that version 409 `already-signed`. Accepting the order left it current. |
+| What was shown | A previous version was 409 `stale-version`; material booked after the summary was shown made the digest differ, 409 `changed-since-shown`, and a digest of the new summary was taken; an open order was 409 `not-signable`. The phone's and the server's digest agree on a fixed example in both test suites. |
+| New revision | After the supervisor sent the order back and the worker completed it again, the first signature showed as not current and a second one was taken. |
+| Access and input | Another site's worker got 404 on signing and listing; no session 401. A blank name, a point off the grid, a malformed digest, version 0 and a malformed id were 422; a name with no drawing was accepted. |
+| Screens | Angular tests cover the summary the customer reads, the digest sent, the name check, waiting offline, an earlier signature drawn back with the current work unsigned, and Dutch. The browser test has the customer sign while the phone is offline, sees it sent on reconnect, and the supervisor sees the drawing; axe passes. |
+| Demo | The snapshot has the gutter at Bruges signed by an invented homeowner; the self-check passes. |
+
 **Results: materials booked on work orders (E1, first slice), 2 December 2026** — [ADR 0026](adr/0026-materials-ledger.md), accepted, migration `0033`. Local only, synthetic data.
 
-`npm run check` passed with exit 0 in 15 minutes 38 seconds, on the third run. The first failed in `npm run smoke`, also on unchanged main: the local dev server closed an idle kept-alive connection during the 13-second migration step and the script reused it, so `scripts/smoke-local.ts` now retries a GET once on a closed connection. The second failed one browser check: the **All bookings** summary was under 24 px at 320 CSS pixels with the French labels, and now has a 24 px minimum height.
+`npm run check` passed with exit 0 in 15 minutes 38 seconds, on the third run. The first failed in `npm run smoke`, also on unchanged main: the local dev server closed an idle kept-alive connection during the 13-second migration step and the script reused it, so `scripts/smoke-local.ts` then retried a GET once on a closed connection. The retry was replaced on 2 December 2026 by a fix for the cause; see [local smoke reliability](#ev-41b8f7cb-dff3-413e-a2d6-f4b6822d9aa8). The second failed one browser check: the **All bookings** summary was under 24 px at 320 CSS pixels with the French labels, and now has a 24 px minimum height.
 
 - backend: 773 tests in workerd, and 21 on Node.js;
 - Angular: 274 tests;
@@ -1302,7 +1328,7 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Microsoft, personal account** (Entra app for *any Entra ID tenant + personal Microsoft accounts*, issuer `https://login.microsoftonline.com/common/v2.0` with `tenantIssuer`): signed in on the first attempt, selected a supervisor, then switched to an administrator without signing in again.
 - **Code by email** (Auth0 Free, EU region, *Regular Web Application* with *Client Secret (Post)*, only the Passwordless email connection enabled, Identifier First): signed in on the first attempt once the password database was switched off for the application, selected an employee, then switched to a supervisor. Auth0 first asked for a password while its *Username-Password-Authentication* connection was enabled for the application; no Flie change was needed. Flie receives no email address ([ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-email-code-sign-in-for-the-demo-accepted-2-december-2026)).
 - **Each sign-in** produced a distinct pseudonymous reviewer, and the post-deploy health check (`scripts/verify-health.ts --demo reviewer`) passed against the deployed demo. Operator log lines added the same day (`sign-in providers not configured`, `sign-in provider secrets do not match`, `sign-in callback refused`, `oidc sign-in failed`) named every failure without secrets, codes or tokens.
-- **Checks:** format, lint, type checks, repository checks, backend 755 and 21 tests, the Angular suite, build, bundle (299.98 of 300.00 kB), the demo guide browser tests (10) and the main browser suite (126) passed on the email-code change. `npm run smoke` failed in this container before the HTTP checks, with the local server closing the connection (`other side closed`), on `main` without these changes as well; it passed in the same container earlier the same day.
+- **Checks:** format, lint, type checks, repository checks, backend 755 and 21 tests, the Angular suite, build, bundle (299.98 of 300.00 kB), the demo guide browser tests (10) and the main browser suite (126) passed on the email-code change. `npm run smoke` failed in this container before the HTTP checks, with the local server closing the connection (`other side closed`), on `main` without these changes as well; it passed in the same container earlier the same day. The cause was found and fixed the same day; see [local smoke reliability](#ev-41b8f7cb-dff3-413e-a2d6-f4b6822d9aa8).
 - **Not yet proven:** a work or school Microsoft account from another organisation; the reviewer privacy notice with the operator's identity, published and linked from the three providers; a free-tier workload measured on the hosted demo.
 
 ## EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4

@@ -5,7 +5,7 @@
  *
  * Usage: node scripts/smoke-local.ts
  */
-import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -31,27 +31,27 @@ function record(name: string, ok: boolean, detail = ''): void {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail === '' ? '' : `  (${detail})`}`);
 }
 
-function wrangler(args: readonly string[]): { status: number | null; output: string } {
-  const run = spawnSync(wranglerBin, [...args, '--persist-to', persistDir], {
-    cwd: backend,
-    env,
-    encoding: 'utf8',
-  });
-  return { status: run.status, output: `${run.stdout}${run.stderr}` };
-}
-
 /**
- * A GET that is tried once more when the server closed an idle kept-alive connection: the
- * migration step takes longer than wrangler keeps one open, and Node reuses it without asking.
+ * Runs a wrangler command without blocking the event loop. A synchronous child process
+ * would freeze undici's 4 s keep-alive timer while migrations run (about 15 s here); the
+ * idle socket from the previous request would then stay pooled although the local dev
+ * server had already closed it, and the next fetch would fail with "other side closed".
  */
-async function getUrl(url: string): Promise<Response> {
-  try {
-    return await fetch(url);
-  } catch (error: unknown) {
-    const code = (error as { cause?: { code?: string } }).cause?.code;
-    if (code !== 'UND_ERR_SOCKET') throw error;
-    return fetch(url);
-  }
+function wrangler(args: readonly string[]): Promise<{ status: number | null; output: string }> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(wranglerBin, [...args, '--persist-to', persistDir], {
+      cwd: backend,
+      env,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let output = '';
+    child.stdout.on('data', (chunk: Buffer) => (output += chunk.toString()));
+    child.stderr.on('data', (chunk: Buffer) => (output += chunk.toString()));
+    child.once('error', reject);
+    child.once('close', (status: number | null) => {
+      resolve({ status, output });
+    });
+  });
 }
 
 async function waitForServer(child: ChildProcess): Promise<void> {
@@ -100,7 +100,7 @@ async function main(): Promise<void> {
     await waitForServer(dev);
 
     // 1. Before migration the health endpoint must report the database unavailable.
-    const before = await getUrl(`${base}/api/v1/health`);
+    const before = await fetch(`${base}/api/v1/health`);
     const beforeBody = (await before.json()) as { status?: string };
     record(
       'health reports 503 before migration',
@@ -109,14 +109,14 @@ async function main(): Promise<void> {
     );
 
     // 2. Apply migrations to the emulated D1 database.
-    const migrate = wrangler(['d1', 'migrations', 'apply', 'DB', '--local']);
+    const migrate = await wrangler(['d1', 'migrations', 'apply', 'DB', '--local']);
     record(
       'local D1 migration applies',
       migrate.status === 0,
       migrate.status === 0 ? '' : migrate.output.trim(),
     );
 
-    const seed = wrangler([
+    const seed = await wrangler([
       'd1',
       'execute',
       'DB',
@@ -132,7 +132,7 @@ async function main(): Promise<void> {
 
     // 3. Health is ok once migrated.
     const started = performance.now();
-    const health = await getUrl(`${base}/api/v1/health`);
+    const health = await fetch(`${base}/api/v1/health`);
     const elapsed = performance.now() - started;
     const healthBody = (await health.json()) as Record<string, unknown>;
     record(
@@ -144,7 +144,7 @@ async function main(): Promise<void> {
 
     // 4. Unknown API routes return JSON, never the SPA shell.
     for (const path of ['/api/v1/does-not-exist', '/api', '/api/v2/health']) {
-      const response = await getUrl(`${base}${path}`);
+      const response = await fetch(`${base}${path}`);
       const text = await response.text();
       record(
         `unknown API path ${path} returns a JSON 404`,
@@ -156,7 +156,7 @@ async function main(): Promise<void> {
     }
 
     // 5. Application routes fall back to the SPA shell with security headers.
-    const deepLink = await getUrl(`${base}/today`);
+    const deepLink = await fetch(`${base}/today`);
     const deepText = await deepLink.text();
     record(
       'SPA deep link serves the shell',
@@ -168,9 +168,9 @@ async function main(): Promise<void> {
       'static assets carry a Content-Security-Policy',
       csp.includes("default-src 'self'") && csp.includes("frame-ancestors 'none'"),
     );
-    const manifest = await getUrl(`${base}/manifest.webmanifest`);
+    const manifest = await fetch(`${base}/manifest.webmanifest`);
     record('web app manifest is served', manifest.status === 200);
-    const icon = await getUrl(`${base}/icons/flie-icon-192.png`);
+    const icon = await fetch(`${base}/icons/flie-icon-192.png`);
     record(
       'app icon is served',
       icon.status === 200 && icon.headers.get('content-type') === 'image/png',
@@ -182,7 +182,7 @@ async function main(): Promise<void> {
     const inFile = join(persistDir, 'smoke-in.txt');
     const outFile = join(persistDir, 'smoke-out.txt');
     writeFileSync(inFile, payload);
-    const put = wrangler([
+    const put = await wrangler([
       'r2',
       'object',
       'put',
@@ -193,7 +193,7 @@ async function main(): Promise<void> {
       '--content-type',
       'text/plain',
     ]);
-    const get = wrangler([
+    const get = await wrangler([
       'r2',
       'object',
       'get',
@@ -212,7 +212,7 @@ async function main(): Promise<void> {
       roundTrip,
       roundTrip ? '' : `${put.output}\n${get.output}`.trim(),
     );
-    const del = wrangler(['r2', 'object', 'delete', `flie-files-local/${key}`, '--local']);
+    const del = await wrangler(['r2', 'object', 'delete', `flie-files-local/${key}`, '--local']);
     record('local R2 delete', del.status === 0);
   } catch (error: unknown) {
     console.log('\nwrangler dev log:\n' + devLog);
