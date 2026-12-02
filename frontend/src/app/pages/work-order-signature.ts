@@ -270,11 +270,26 @@ export class WorkOrderSignature implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     window.removeEventListener('online', this.onOnline);
+    clearTimeout(this.retryTimer);
   }
 
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  /** The connection often returns in steps, so a failed send is tried again a few times. */
   private readonly onOnline = (): void => {
-    if (this.waiting().some((action) => action.state === 'pending')) void this.outbox.sync();
+    void this.sendWaiting(3);
   };
+
+  private async sendWaiting(attemptsLeft: number): Promise<void> {
+    if (!this.waiting().some((action) => action.state === 'pending')) return;
+    const outcome = await this.outbox.sync();
+    if (outcome === 'offline' && attemptsLeft > 0) {
+      clearTimeout(this.retryTimer);
+      this.retryTimer = setTimeout(
+        () => void this.sendWaiting(attemptsLeft - 1),
+        (4 - attemptsLeft) * 3000,
+      );
+    }
+  }
 
   async load(): Promise<void> {
     try {
