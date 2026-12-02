@@ -46,6 +46,13 @@ interface Overlay {
   selector: 'flie-time-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    .chooser-group {
+      margin: 0.75rem 0 0.25rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
     .time-address {
       margin: -0.5rem 0 0.75rem;
     }
@@ -54,8 +61,8 @@ interface Overlay {
       padding-inline: 0.5rem;
       white-space: nowrap;
     }
-    .hand-in {
-      margin-bottom: 0.75rem;
+    .internal-note {
+      margin: 0.75rem 0 0;
     }
     .official {
       margin-top: 0.75rem;
@@ -356,7 +363,7 @@ interface Overlay {
           {{ i18n.t('time.handIn') }}
         </button>
       }
-      <p class="muted small">{{ i18n.t('time.internalNote') }}</p>
+      <p class="muted small internal-note">{{ i18n.t('time.internalNote') }}</p>
     </section>
   `,
 })

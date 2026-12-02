@@ -48,7 +48,7 @@ interface Schedule {
       color: var(--muted);
     }
     .more {
-      min-height: 40px;
+      min-height: 44px;
       margin-top: 0.5rem;
     }
   `,

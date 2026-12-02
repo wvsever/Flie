@@ -38,6 +38,18 @@ async function checkScreen(page: Page, path: string, label: string): Promise<voi
     () => document.documentElement.scrollWidth - window.innerWidth,
   );
   expect(overflow, `${label} scrolls sideways`).toBeLessThanOrEqual(0);
+  // A field that sticks out of its own box (an iOS-style date field, a select wider than its
+  // column) does not always widen the page, so check each one against its field.
+  const sticksOut = await page.evaluate(() =>
+    [...document.querySelectorAll('.field > :is(input, select, textarea)')]
+      .filter((control) => {
+        const box = control.getBoundingClientRect();
+        const field = control.parentElement?.getBoundingClientRect();
+        return box.width > 0 && field !== undefined && box.right > field.right + 1;
+      })
+      .map((control) => control.id || control.tagName.toLowerCase()),
+  );
+  expect(sticksOut, `${label} has fields wider than their box`).toEqual([]);
   await expectNoAxeViolations(page);
 }
 

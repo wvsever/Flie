@@ -119,7 +119,7 @@ const KNOWN_ERRORS = new Set([
     }
 
     .auth-footer select {
-      min-height: 40px;
+      min-height: 44px;
     }
 
     .auth-brand {
