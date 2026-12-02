@@ -94,7 +94,7 @@ const SEARCH_ABOVE = 8;
     }
 
     .persona-search input {
-      min-height: 40px;
+      min-height: 44px;
     }
 
     .show-all {
@@ -132,7 +132,7 @@ const SEARCH_ABOVE = 8;
     }
 
     .persona-pending .btn {
-      min-height: 40px;
+      min-height: 44px;
     }
 
     .persona-pending-actions {

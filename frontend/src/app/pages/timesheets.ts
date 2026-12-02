@@ -133,7 +133,7 @@ import { WeekCorrections } from './week-corrections';
         justify-content: flex-end;
       }
       .sheet-actions .btn {
-        min-height: 40px;
+        min-height: 44px;
         padding: 0 0.875rem;
       }
       .sheet-days {

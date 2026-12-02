@@ -547,6 +547,12 @@ main:focus {
   margin: 0;
 }
 
+/* A form's buttons size to their label, as they do in action rows; Start work and others that
+   should span the card say so with btn-block. */
+.form > .btn:not(.btn-block) {
+  justify-self: start;
+}
+
 /* Grid gaps already space a form; a heading's own margins would double them. */
 .form > :is(h2, h3, h4) {
   margin: 0;
@@ -998,5 +1004,5 @@ flie-erase-worker {
 }
 
 .update-bar .btn {
-  min-height: 40px;
+  min-height: 44px;
 }
