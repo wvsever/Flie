@@ -45,12 +45,26 @@ const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
       margin-top: 1rem;
     }
     .ask .form-row .field {
-      flex: 1 1 9rem;
+      flex: 1 1 8rem;
       min-width: 0;
     }
-    .ask input,
+    .ask input:not([type='radio']),
     .ask select {
       width: 100%;
+    }
+    /* iOS Safari sizes date and time inputs to their content and ignores width
+       unless the native appearance is reset; without this they stick out of the card. */
+    .ask input[type='date'],
+    .ask input[type='time'] {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      min-width: 0;
+      max-width: 100%;
+      text-align: start;
+    }
+    .ask input::-webkit-date-and-time-value {
+      text-align: start;
     }
     .length {
       margin: 0;
