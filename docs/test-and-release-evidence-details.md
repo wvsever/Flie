@@ -733,6 +733,8 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 After merging main's phone layout changes, `npm run check` passed again with exit 0 in 15 minutes 48 seconds: the same backend, Angular, workload, smoke and rehearsal counts, a first download of 299.73 kB raw and 80.91 kB with Brotli, 10 demo browser tests and 132 Playwright tests.
 
+At the owner's request the two material limits became installation settings, `MATERIAL_ROWS_PER_ORDER` (default 40) and `MATERIAL_ROWS_PER_NIGHT` (default 12), and the capacity workload now also checks that a full working day plus the heaviest night stays under a tenth of the free daily rows read, rows written and requests. `npm run check` then passed every stage (775 backend tests in workerd, 21 on Node.js, 274 Angular, workload 2, first download 299.73 kB, smoke 14/14, backup 18/18, bootstrap 10/10, Node host 15/15, demo browser tests 10) except one Playwright test of 132: the desktop vehicles test got a 409 while the phone run shared its data, the known flaky case. Run alone it passed on both, and `npm run e2e` again passed 132 of 132. A configured limit of 3 refused the fourth booking, `0` fell back to 40, and a configured 5 then 7 rows a night deleted exactly that many.
+
 | Check | Actual result |
 |---|---|
 | Ledger | The assigned worker booked 2.5 bags on an order in progress (201); the same request again was 200 with the same row, and another body under that id was 409 `mutation-reused`. Booking did not change the order's version, so the completion that followed was version + 1. A draft and an accepted order were 409 `not-bookable`; a completed order took the supervisor's booking. |

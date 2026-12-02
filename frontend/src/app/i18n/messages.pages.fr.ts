@@ -527,7 +527,8 @@ export const pagesFr: PageMessages = {
   'materials.offline': 'L’annulation demande une connexion. Réessayez une fois en ligne.',
   'materials.refused.not-bookable':
     'Le matériel se comptabilise seulement sur un travail en cours ou terminé, pas avant le début ni après acceptation.',
-  'materials.refused.too-many-materials': 'Cet ordre a atteint ses 40 écritures.',
+  'materials.refused.too-many-materials':
+    'Cet ordre a atteint le nombre d’écritures que cette installation permet.',
   'materials.refused.worker-inactive': 'Votre fiche d’ouvrier n’est plus active.',
   'materials.refused.already-reversed': 'Cette écriture a déjà été annulée.',
   'materials.refused.not-reversible':
