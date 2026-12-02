@@ -74,7 +74,6 @@ const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
   template: `
     <section class="card" aria-labelledby="absence-heading">
       <h2 id="absence-heading">{{ i18n.t('absence.title') }}</h2>
-      <p class="muted small">{{ i18n.t('absence.intro') }}</p>
 
       @if (notice(); as notice) {
         <p
@@ -131,6 +130,7 @@ const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
       } @else {
         <form id="absence-form" class="form ask" (submit)="$event.preventDefault(); send()">
           <h3 class="small">{{ i18n.t('absence.ask') }}</h3>
+          <p class="muted small">{{ i18n.t('absence.intro') }}</p>
           <div class="field">
             <label class="field-label" for="absence-category">{{
               i18n.t('absence.category')

@@ -15,3 +15,4 @@ Research and proposed scope, 30 November 2026. Select an ID for details. No impl
 | [REG-600e2dda-9c52-4d23-9743-554e20fddcca](regulations-details.md#reg-600e2dda-9c52-4d23-9743-554e20fddcca) | Contracts, insurance and handover |
 | [REG-21d350fa-36ce-433c-9ee8-9e67afa27362](regulations-details.md#reg-21d350fa-36ce-433c-9ee8-9e67afa27362) | Regional permits, environment and utilities |
 | [REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd](regulations-details.md#reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd) | Privacy and retention |
+| [REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d](regulations-details.md#reg-50f8ba6a-1828-4cd3-b829-393a2fc28e1d) | Customer signatures on completed work |

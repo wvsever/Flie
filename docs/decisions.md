@@ -47,3 +47,4 @@
 | [D-6425421c-77c4-4b00-869a-be533bc2854e](decisions-details.md#d-6425421c-77c4-4b00-869a-be533bc2854e) | Compliance engine with versioned rules and kept evaluations |
 | [D-37b57347-eaf2-4818-bcbb-54f3466608a2](decisions-details.md#d-37b57347-eaf2-4818-bcbb-54f3466608a2) | Email-code sign-in for the authenticated demo through an OIDC provider |
 | [D-2a4f1c7d-ec4b-464e-bbfd-004e6cd0f106](decisions-details.md#d-2a4f1c7d-ec4b-464e-bbfd-004e6cd0f106) | Materials booked on work orders as an append-only ledger with reversals |
+| [D-857bd205-5803-4488-9da4-bd3058fee313](decisions-details.md#d-857bd205-5803-4488-9da4-bd3058fee313) | Customer signatures bound to the work-order version and summary they were shown |

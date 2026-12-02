@@ -1,0 +1,33 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { Session } from '../session/session.service';
+import { settle } from '../testing/settle';
+import { Obligations } from './obligations';
+
+describe('Obligations', () => {
+  it('shows the whole obligations card under the page heading that names it', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    TestBed.inject(Session).user.set({ id: 'u', displayName: 'Sam', role: 'supervisor' });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(Obligations);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/compliance').flush({
+      date: '2026-06-10',
+      evaluatedAt: '2026-06-10T08:15:00.000Z',
+      rules: [],
+      sites: [],
+      contractValueShown: false,
+    });
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    const heading = root.querySelector('h1');
+    expect(heading?.textContent.trim()).toBe('Obligations');
+    const card = root.querySelector('section[aria-labelledby]');
+    expect(card?.getAttribute('aria-labelledby')).toBe(heading?.id);
+    expect(root.textContent).toContain('No active sites to check.');
+  });
+});
