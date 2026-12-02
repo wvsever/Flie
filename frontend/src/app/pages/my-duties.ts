@@ -92,6 +92,9 @@ import { CARD_HEAD_STYLES } from '../shared/card-styles';
                       <li>{{ i18n.t(actionKey(action, 'myDuties')) }}</li>
                     }
                   </ul>
+                  @if (site.realTime) {
+                    <p class="small">{{ i18n.t('myDuties.realTime') }}</p>
+                  }
                 }
                 @if (mine.unknown.length > 0) {
                   <p class="small unknown">
@@ -142,6 +145,9 @@ export class MyDuties implements OnInit {
       worksiteId: site.worksiteId,
       worksiteLabel: site.worksiteLabel,
       mine: personDuties(site.evaluations),
+      realTime: site.evaluations.some(
+        (row) => row.state === 'required' && row.timing === 'in-real-time',
+      ),
     })),
   );
 

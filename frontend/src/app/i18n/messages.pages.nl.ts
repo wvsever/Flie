@@ -562,6 +562,20 @@ export const pagesNl: PageMessages = {
     'Het werk is gewijzigd nadat de klant het zag. Laat opnieuw tekenen.',
   'signature.refused.already-signed': 'Deze versie van het werk is al getekend.',
   'signature.refused.other': 'De handtekening is geweigerd.',
+  'compliance.timing.before-work-each-day': 'Uiterlijk: elke werkdag, voor het werk begint.',
+  'compliance.timing.in-real-time':
+    'Uiterlijk: op het moment zelf; de dienst weigert een registratie die meer dan 10 minuten te laat is.',
+  'myDuties.realTime':
+    'Registreer op het moment zelf: een registratie die meer dan 10 minuten te laat is, wordt geweigerd en kan niet meer verbeterd worden.',
+  'copy.show': 'Kopie voor de klant',
+  'copy.hide': 'Kopie verbergen',
+  'copy.title': 'Afgewerkt werk, getekend door de klant',
+  'copy.signed': 'Getekend door {name} op {time}.',
+  'copy.version': 'Versie {version} van de werkopdracht.',
+  'copy.digest': 'Vingerafdruk van wat getekend is (SHA-256): {digest}',
+  'copy.noLegal':
+    'Een bewijs van de bevestiging door de klant, bewaard bij de werkopdracht. Flie zegt niets over de juridische waarde.',
+  'copy.print': 'Afdrukken of als pdf bewaren',
   'compliance.keep': 'Bewaren als bewijs',
   'compliance.kept': 'Bewaard. Het verandert niet als de regels of gegevens veranderen.',
   'compliance.offline': 'Bewijs bewaren en een status vastleggen vragen een verbinding.',

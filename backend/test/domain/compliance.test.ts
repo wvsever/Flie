@@ -80,6 +80,7 @@ describe('official attendance obligations', () => {
       state: 'required',
       reason: 'threshold-reached',
       nextAction: 'register-ciaw-before-work',
+      timing: 'before-work-each-day',
     });
     expect(state(construction, 'attendance-ciao-construction')).toMatchObject({
       state: 'not-applicable',
@@ -98,6 +99,24 @@ describe('official attendance obligations', () => {
       state: 'required',
       nextAction: 'register-arrival-departure',
     });
+  });
+
+  it('gives a required duty its recorded deadline, and nothing else a deadline', () => {
+    const later = { ...construction, date: '2027-04-01' };
+    expect(evaluate(RULES, 'attendance-ciao-construction', later, 'person-on-site').timing).toBe(
+      'in-real-time',
+    );
+    // The company's duty to provide the means has no recorded deadline.
+    expect(
+      evaluate(RULES, 'attendance-ciao-construction', later, 'company').timing,
+    ).toBeUndefined();
+    // Not applicable and unknown carry none, even for a rule that records one.
+    expect(evaluate(RULES, 'attendance-ciaw', later, 'company')).not.toHaveProperty('timing');
+    const undeclared: SiteFacts = { ...construction, activity: null, amountExclVatEur: null };
+    expect(evaluate(RULES, 'attendance-ciaw', undeclared, 'company')).not.toHaveProperty('timing');
+    expect(evaluate(RULES, 'declaration-of-works', construction, 'company')).not.toHaveProperty(
+      'timing',
+    );
   });
 
   it('gives each party only its own duty', () => {

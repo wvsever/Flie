@@ -310,7 +310,11 @@ export interface ComplianceEvaluation {
   readonly state: ComplianceState;
   readonly reason: string;
   readonly nextAction: ComplianceNextAction | null;
+  /** When the duty is due; only on a required evaluation whose rule records it. */
+  readonly timing?: ComplianceTiming;
 }
+
+export type ComplianceTiming = 'before-work-each-day' | 'in-real-time';
 
 export interface ComplianceRule {
   readonly obligation: ObligationId;

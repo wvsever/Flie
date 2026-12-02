@@ -720,6 +720,16 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
+**Results: deadlines on required duties (BC1), 2 December 2026** — [ADR 0025 deadlines amendment](adr/0025-compliance-engine.md#amendment-deadlines-2-december-2026), proposed, awaiting the owner's acceptance. Local only, synthetic data, no migration.
+
+`npm run check` passed with exit 0 in 14 minutes 33 seconds on the first run: 783 backend tests in workerd and 21 on Node.js, 274 + 7 = 281 Angular tests, workload 2, a first download of 299.82 kB raw and 80.90 kB with Brotli, smoke 14/14, backup 18/18 over 47 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 136 Playwright tests.
+
+| Check | Actual result |
+|---|---|
+| Rules | A required CIAW evaluation for the company carries `before-work-each-day`; a required CIaO duty for the person carries `in-real-time`. The company's duty to provide the means, a not applicable or unknown evaluation and the unvalidated declaration of works carry none. |
+| API | The overview's required CIAW evaluation and a worker's own CIaO duty on `GET /me/compliance` carry their deadline. |
+| Screens | The Obligations card reads "Due: each working day, before work begins." under a required CIAW line, and My duties today says a registration more than 10 minutes late is refused. |
+
 **Results: customer signatures (E1), 2 December 2026** — [ADR 0027](adr/0027-customer-signatures.md), accepted with offline signing, migration `0034`. Local only, synthetic data, no legal effect claimed.
 
 `npm run check` passed with exit 0 in 15 minutes 41 seconds, on the second run. The first failed the capacity workload: deleting signatures with their orders raised the heaviest night to 5,198 rows read. The work-order sweep's lookup of the orders to delete scanned every old accepted order once per statement; it now finds the given ids by key, and the heaviest night reads 3,607 rows, down from 4,940 before this change.
