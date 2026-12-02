@@ -358,7 +358,7 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Status** — Proposed, not owner-approved. **Decision and reason** — Put country/regional applicability in versioned deterministic rules; frontend previews and server verifies authoritative record mutations, credentials and receipts. Keep historical rule and evidence versions. AI research/drafting only. **Alternatives** — Static checklist (insufficient for changes), LLM legal decisions (not auditable). **Affected tickets** — BC1–BC10. **Owning detail** — [Expansion plan](belgian-construction-plan.md).
 
-**Progress** — 30 November 2026: BC1's first slice applies this locally, proposed in [ADR 0025](adr/0025-compliance-engine.md). Rule versions in code record their instruments and the days they decide, and the server evaluates them from stored facts. Kept evaluations followed the same day in its [amendment](adr/0025-compliance-engine.md#amendment-kept-evaluations-30-november-2026). They record the rule version and facts, never change, and are marked stale when that day evaluates differently.
+**Progress** — 30 November 2026: BC1's first slice applies this locally in [ADR 0025](adr/0025-compliance-engine.md), accepted by the project owner on 2 December 2026 ([D-6425421c-77c4-4b00-869a-be533bc2854e](#d-6425421c-77c4-4b00-869a-be533bc2854e)). Rule versions in code record their instruments and the days they decide, and the server evaluates them from stored facts. Kept evaluations followed the same day in its [amendment](adr/0025-compliance-engine.md#amendment-kept-evaluations-30-november-2026). They record the rule version and facts, never change, and are marked stale when that day evaluates differently.
 
 ## D-1b6afc88-11fe-4da5-87e9-9cbb5e391da0
 
@@ -544,3 +544,18 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — REL2.
 
 **Owning detail** — [ADR 0022](adr/0022-node-host.md)
+
+## D-6425421c-77c4-4b00-869a-be533bc2854e
+
+**Compliance engine with versioned rules and kept evaluations**
+
+**Status** — Accepted by the project owner, 2 December 2026; implemented locally for BC1's first two slices
+
+**Decision and reason** — Each rule version records its legal instruments, jurisdiction, register entry and the days it decides. An obligation for a site, day and party is required, not applicable or unknown, with a reason and a next action. Unknown is never treated as not required, and only obligations whose instrument and effective date are recorded are evaluated. The server evaluates from stored facts only; the browser words, groups and sorts. An administrator keeps an evaluation as evidence with the facts and rule version it used. It never changes and is marked stale when that day now evaluates differently. On a required one, a person records confirmed, remarks or refused with an optional reference, never an authority's answer. This keeps every result traceable to its law and its inputs, and keeps a later rule from rewriting what was decided before.
+
+**Alternatives considered** — A static checklist, which cannot follow a change in the law; guessing applicability when a fact is missing, which hides gaps; rewriting kept results when rules change, which loses what was known at the time; AI legal decisions, which cannot be audited.
+
+**Affected tickets** — BC1, and the later BC tickets whose rules it will evaluate.
+
+**Owning detail** — [ADR 0025](adr/0025-compliance-engine.md)
+

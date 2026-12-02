@@ -497,7 +497,7 @@ describe('development sign-in gate', () => {
     { id: 'second', name: 'Second ID', issuer: 'https://second.example.invalid', clientId: 'b' },
   ]);
 
-  it('lists several configured providers by id and name only', async () => {
+  it('lists several configured providers by id, name and brand only', async () => {
     const methods = await json(
       await call('/api/v1/auth/methods', {
         env: { OIDC_PROVIDERS: TWO_PROVIDERS, OIDC_CLIENT_SECRETS: '{"first":"synthetic"}' },
@@ -506,8 +506,8 @@ describe('development sign-in gate', () => {
     expect(methods).toEqual({
       oidc: true,
       providers: [
-        { id: 'first', name: 'First ID' },
-        { id: 'second', name: 'Second ID' },
+        { id: 'first', name: 'First ID', brand: null },
+        { id: 'second', name: 'Second ID', brand: null },
       ],
       development: true,
       demo: false,
@@ -523,6 +523,28 @@ describe('development sign-in gate', () => {
       }),
     );
     expect(methods).toMatchObject({ oidc: true, providers: [{ id: 'default', name: null }] });
+  });
+
+  it('names a Google or Microsoft brand from the issuer, never from the configured name', async () => {
+    const providers = JSON.stringify([
+      { id: 'google', name: 'Google', issuer: 'https://accounts.google.com', clientId: 'g' },
+      {
+        id: 'microsoft',
+        name: 'Microsoft',
+        issuer: 'https://login.microsoftonline.com/common/v2.0',
+        clientId: 'm',
+        tenantIssuer: true,
+      },
+      { id: 'other', name: 'Google', issuer: 'https://id.example.invalid', clientId: 'o' },
+    ]);
+    const methods = await json<{ providers: unknown[] }>(
+      await call('/api/v1/auth/methods', { env: { OIDC_PROVIDERS: providers } }),
+    );
+    expect(methods.providers).toEqual([
+      { id: 'google', name: 'Google', brand: 'google' },
+      { id: 'microsoft', name: 'Microsoft', brand: 'microsoft' },
+      { id: 'other', name: 'Google', brand: null },
+    ]);
   });
 
   it('asks for a choice when several providers are offered, and refuses an unknown one', async () => {

@@ -183,3 +183,25 @@ export function parseSignInProviders(
 ): readonly SignInProviderConfig[] {
   return readSignInProviders(settings).providers;
 }
+
+/** A provider whose own sign-in button the app may show, under that provider's brand rules. */
+export type ProviderBrand = 'google' | 'microsoft';
+
+/**
+ * The brand of a provider, from its issuer only, never from its configured name: Google's
+ * single issuer, or Microsoft Entra ID's login host (any tenant or the multi-tenant endpoints).
+ * Any other issuer has no brand and gets the app's own button.
+ */
+export function providerBrand(issuer: string): ProviderBrand | null {
+  let url: URL;
+  try {
+    url = new URL(issuer);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:') return null;
+  if (url.host === 'accounts.google.com' && (url.pathname === '/' || url.pathname === ''))
+    return 'google';
+  if (url.host === 'login.microsoftonline.com') return 'microsoft';
+  return null;
+}

@@ -38,6 +38,11 @@ export interface SignInProvider {
   readonly id: string;
   /** Null for a single provider configured without a name. */
   readonly name: string | null;
+  /**
+   * Set by the server from the provider's issuer: show that provider's own sign-in button,
+   * following its brand guidelines. Null for any other identity provider.
+   */
+  readonly brand: 'google' | 'microsoft' | null;
 }
 
 export interface SignInMethods {
