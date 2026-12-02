@@ -47,6 +47,31 @@ const OVERVIEW: ComplianceOverview = {
     {
       worksiteId: 's1',
       worksiteLabel: 'Harbour Lane 12',
+      people: [
+        {
+          workerId: 'w1',
+          workerName: 'Robin Worker',
+          siteRole: 'crew',
+          evaluations: [
+            {
+              obligation: 'attendance-ciao-construction',
+              ruleVersion: 1,
+              party: 'person-on-site',
+              state: 'required',
+              reason: 'threshold-reached',
+              nextAction: 'register-arrival-departure',
+            },
+            {
+              obligation: 'declaration-of-works',
+              ruleVersion: 1,
+              party: 'person-on-site',
+              state: 'unknown',
+              reason: 'rule-not-validated',
+              nextAction: 'ask-adviser',
+            },
+          ],
+        },
+      ],
       projectId: 'p1',
       projectLabel: 'Harbour Lane renovation',
       inputs: {
@@ -82,6 +107,7 @@ const OVERVIEW: ComplianceOverview = {
     {
       worksiteId: 's2',
       worksiteLabel: 'Harbour Lane yard',
+      people: [],
       projectId: 'p1',
       projectLabel: 'Harbour Lane renovation',
       inputs,
@@ -115,6 +141,7 @@ const REGIONAL: ComplianceOverview = {
     {
       worksiteId: 's3',
       worksiteLabel: 'Canal depot',
+      people: [],
       projectId: 'p2',
       projectLabel: 'Canal works',
       inputs: { ...inputs, region: null, projectId: 'p2' },
@@ -169,6 +196,19 @@ describe('ComplianceCard', () => {
     // Not decided comes before required on a site.
     const yard = root.querySelectorAll('.site')[1];
     expect(yard?.querySelector('.badge')?.textContent.trim()).toBe('Not decided yet');
+  });
+
+  it('lists the people on each site with their own duties, unknown kept visible', async () => {
+    const { root } = await render('admin');
+    const [harbour, yard] = [...root.querySelectorAll('flie-compliance-people')].map((el) =>
+      el.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(harbour).toContain('People on site (1)');
+    expect(harbour).toContain('Robin Worker');
+    expect(harbour).toContain('registers every arrival and departure personally (CIaO)');
+    expect(harbour).toContain('not known yet: Declaration of works');
+    expect(yard).toContain('People on site (0)');
+    expect(yard).toContain('No one is assigned to this site on this day.');
   });
 
   it('links an administrator to where the gap is closed', async () => {

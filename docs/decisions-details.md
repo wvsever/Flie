@@ -559,7 +559,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [ADR 0025](adr/0025-compliance-engine.md)
 
-**Progress** — 2 December 2026: a [second amendment](adr/0025-compliance-engine.md#amendment-site-region-and-project-scope-2-december-2026), accepted by the project owner the same day, records each site's region and each project's contract value, place in the chain and subcontracting levels. It adds no rule. The facts are evaluation inputs, so a kept evaluation names them and becomes stale when they change; regional rules stay unknown while a site has no region. Implemented locally with synthetic data. The same day, at the owner's request, two [company choices](adr/0025-compliance-engine.md#amendment-company-choices-2-december-2026) were added, both off until an administrator sets them: whether supervisors see a project's contract value, and whether a person's data export lists the kept evaluations they kept or recorded a status on.
+**Progress** — 2 December 2026: a [second amendment](adr/0025-compliance-engine.md#amendment-site-region-and-project-scope-2-december-2026), accepted by the project owner the same day, records each site's region and each project's contract value, place in the chain and subcontracting levels. It adds no rule. The facts are evaluation inputs, so a kept evaluation names them and becomes stale when they change; regional rules stay unknown while a site has no region. Implemented locally with synthetic data. The same day, at the owner's request, two [company choices](adr/0025-compliance-engine.md#amendment-company-choices-2-december-2026) were added, both off until an administrator sets them: whether supervisors see a project's contract value, and whether a person's data export lists the kept evaluations they kept or recorded a status on. A [fourth amendment](adr/0025-compliance-engine.md#amendment-duties-per-person-on-site-2-december-2026), accepted by the owner the same day, evaluates each person assigned to a site for the duties the rules give the person on site. Administrators see everyone, supervisors the people of their own sites, and each person only their own duties today. Nothing is stored, and a validated rule that gives a person no duty is not applicable to them whatever the facts.
 
 ## D-37b57347-eaf2-4818-bcbb-54f3466608a2
 
@@ -575,3 +575,16 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-email-code-sign-in-for-the-demo-accepted-2-december-2026)
 
+## D-2a4f1c7d-ec4b-464e-bbfd-004e6cd0f106
+
+**Materials booked on work orders as an append-only ledger with reversals**
+
+**Status** — Accepted by the project owner, 2 December 2026. Implemented locally with synthetic data.
+
+**Decision and reason** — Material used on a work order is booked as rows of item, quantity in thousandths and a unit from a fixed list, while the order is in progress or completed. A row is never edited or deleted by a person; a mistake is undone by a reversal row with the opposite quantity, once, and a reversal is never reversed. The assigned worker books, also offline through the outbox, and undoes their own rows; the site's supervisor and administrators book and undo any. Booking does not change the order's version, so queued work-order actions still apply. The ledger stays auditable and simple to bill from later, without prices, stock or suppliers.
+
+**Alternatives considered** — Editable lines with a change history, which make totals depend on the history being read correctly; quantities as decimals, which bring floating-point rounding into a ledger; booking on accepted orders, which needs the signed revision model first.
+
+**Affected tickets** — E1, C5.
+
+**Owning detail** — [ADR 0026](adr/0026-materials-ledger.md)

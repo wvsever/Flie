@@ -23,7 +23,41 @@ import { WeekCorrections } from './week-corrections';
   selector: 'flie-timesheets',
   imports: [ApprovalHistory, RouterLink, WeekCorrections],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrls: ['../shared/week-nav.css'],
   styles: `
+    .sheet-days {
+      width: 100%;
+      margin: 0.75rem 0;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    .sheet-days th {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .sheet-days abbr {
+      text-decoration: none;
+    }
+
+    .sheet-days td,
+    .sheet-days th {
+      padding: 0.25rem 0.125rem;
+    }
+
+    /* At 320 CSS pixels (a phone at 200 % zoom) the eight columns still fit. */
+    @media (max-width: 360px) {
+      .sheet-days td,
+      .sheet-days th {
+        padding-left: 0.125rem;
+        padding-right: 0.125rem;
+        font-size: 0.8125rem;
+      }
+    }
+
     .page.page-wide {
       max-width: 80rem;
     }
@@ -99,7 +133,7 @@ import { WeekCorrections } from './week-corrections';
         justify-content: flex-end;
       }
       .sheet-actions .btn {
-        min-height: 40px;
+        min-height: 44px;
         padding: 0 0.875rem;
       }
       .sheet-days {

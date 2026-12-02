@@ -51,3 +51,31 @@ test('a worker asks for time off, an administrator approves it, and the worker s
   await adminContext.close();
   await workerContext.close();
 });
+
+test('the time-off form fits a narrow phone: date and time boxes stay inside the card and radios keep their size', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
+  const page = await context.newPage();
+  await signInAs(page, /Robin Worker/);
+  const timeOff = page.getByRole('region', { name: 'Time off' });
+  await timeOff.getByRole('radio', { name: 'Part of each day' }).check();
+  const card = await timeOff.boundingBox();
+  if (card === null) throw new Error('The time-off card is not visible.');
+  for (const label of ['First day', 'Last day', 'From', 'Until']) {
+    const box = await timeOff.getByLabel(label, { exact: true }).boundingBox();
+    if (box === null) throw new Error(`${label} is not visible.`);
+    expect(box.x + box.width, `${label} sticks out of the card`).toBeLessThanOrEqual(
+      card.x + card.width,
+    );
+  }
+  for (const name of ['Whole days', 'Part of each day']) {
+    const radio = await timeOff.getByRole('radio', { name }).boundingBox();
+    expect(radio?.width ?? Infinity, `${name} radio is stretched`).toBeLessThan(40);
+  }
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  await context.close();
+});

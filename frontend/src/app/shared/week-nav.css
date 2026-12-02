@@ -1,0 +1,33 @@
+/* The week switcher of the Hours and Payroll pages. */
+.week-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* On a phone the week goes on top and both buttons share the line below; on wider screens the
+   week sits between them. */
+.week-nav > .btn {
+  flex: 1;
+  padding-inline: 0.5rem;
+}
+
+.week-label {
+  order: -1;
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .week-nav > .btn {
+    flex: none;
+  }
+
+  .week-label {
+    order: 0;
+    flex: 1;
+  }
+}

@@ -28,6 +28,7 @@ const site = (
 ): SiteCompliance => ({
   worksiteId: id,
   worksiteLabel: label,
+  people: [],
   projectId,
   projectLabel: projectId === null ? null : `Project ${projectId}`,
   inputs: {

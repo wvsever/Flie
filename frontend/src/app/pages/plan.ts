@@ -83,7 +83,7 @@ interface Plan {
       flex-wrap: nowrap;
     }
     .week-head .btn {
-      min-height: 40px;
+      min-height: 44px;
       padding: 0 0.75rem;
     }
     .grid-scroll {

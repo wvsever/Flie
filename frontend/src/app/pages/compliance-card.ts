@@ -18,6 +18,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { ComplianceEvidence } from './compliance-evidence';
+import { CompliancePeople } from './compliance-people';
 import { groupByProject, lines, scopeFacts, type ComplianceLine } from './compliance-summary';
 
 /** Reasons the server gives that this page has words for (domain/compliance.ts). */
@@ -48,7 +49,7 @@ const REASONS: readonly string[] = [
  */
 @Component({
   selector: 'flie-compliance-card',
-  imports: [RouterLink, ComplianceEvidence],
+  imports: [RouterLink, ComplianceEvidence, CompliancePeople],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -92,10 +93,17 @@ const REASONS: readonly string[] = [
       margin: 0;
       font-size: 0.9375rem;
     }
-    .site .badge {
-      margin-right: 0.375rem;
+    /* The state sits on its own line above the obligation, so a long name does not wrap
+       around it. */
+    .site .attention li {
+      display: grid;
+      gap: 0.125rem;
+      justify-items: start;
     }
     .site strong {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.35;
       overflow-wrap: anywhere;
     }
     .facts {
@@ -184,7 +192,7 @@ const REASONS: readonly string[] = [
                   <div class="site">
                     <h4>{{ site.worksiteLabel }}</h4>
                     <p class="small muted facts">{{ facts(site) }}</p>
-                    <ul>
+                    <ul class="attention">
                       @for (
                         line of attention(site);
                         track line.state + line.reason + (line.nextAction ?? '')
@@ -204,7 +212,6 @@ const REASONS: readonly string[] = [
                             >{{ i18n.t('compliance.why') }} {{ reasonText(line) }}</span
                           >
                           @if (line.nextAction; as action) {
-                            <br />
                             <span class="small">
                               {{
                                 i18n.t(
@@ -235,6 +242,7 @@ const REASONS: readonly string[] = [
                         </ul>
                       </details>
                     }
+                    <flie-compliance-people [people]="site.people" />
                     <flie-compliance-evidence [site]="site" [date]="o.date" (changed)="load()" />
                   </div>
                 }

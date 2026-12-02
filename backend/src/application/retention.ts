@@ -165,6 +165,11 @@ export async function sweepOldTime(
 export const PLANS_PER_SWEEP = 100;
 /** Work orders deleted per run; each can still hold up to 20 photo objects. */
 export const WORK_ORDERS_PER_SWEEP = 8;
+/**
+ * Material rows deleted per run, with their audit events (E1, ADR 0026). An order is deleted only
+ * once its material is gone, so a full order drains over a few nights within the row guard.
+ */
+export const MATERIAL_ROWS_PER_SWEEP = 12;
 /** Old audit events looked at per run, after the stored cursor. */
 export const AUDIT_WINDOW = 200;
 /** Old sign-in and sweep records deleted per run, found directly by action. */
@@ -212,7 +217,14 @@ export async function sweepOldRecords(
   let workOrders: RecordsSweepRecord['workOrders'] = null;
   if (cutoffs.workOrders !== null) {
     const beforeIso = startOfLocalDay(cutoffs.workOrders, timeZone);
-    const old = await deps.retention.oldAcceptedWorkOrders(beforeIso, WORK_ORDERS_PER_SWEEP);
+    const oldest = await deps.retention.oldAcceptedWorkOrders(beforeIso, WORK_ORDERS_PER_SWEEP);
+    // Orders that still hold material lose some of it tonight and go on a later night.
+    const draining = oldest.filter((order) => order.materials > 0).map((order) => order.id);
+    const material =
+      draining.length === 0
+        ? { rows: 0, auditEvents: 0 }
+        : await deps.retention.deleteMaterialsOf(draining, beforeIso, MATERIAL_ROWS_PER_SWEEP);
+    const old = oldest.filter((order) => order.materials === 0);
     // Objects first: a failure here leaves the rows, so the next run tries the same orders again,
     // and deleting an object that is already gone is not an error.
     let objects = 0;
@@ -223,12 +235,17 @@ export async function sweepOldRecords(
       }
     const deleted =
       old.length === 0
-        ? { workOrders: 0, changes: 0, photos: 0, auditEvents: 0 }
+        ? { workOrders: 0, changes: 0, photos: 0, materials: 0, auditEvents: 0 }
         : await deps.retention.deleteWorkOrders(
             old.map((order) => order.id),
             beforeIso,
           );
-    workOrders = { ...deleted, objects };
+    workOrders = {
+      ...deleted,
+      materials: deleted.materials + material.rows,
+      auditEvents: deleted.auditEvents + material.auditEvents,
+      objects,
+    };
   }
 
   // Settled official submissions only; an unknown outcome is kept until it is settled.
@@ -255,6 +272,7 @@ export async function sweepOldRecords(
       (plans?.absenceRequests ?? 0) >
       0 ||
     (workOrders?.workOrders ?? 0) > 0 ||
+    (workOrders?.materials ?? 0) > 0 ||
     (officialSubmissions?.submissions ?? 0) > 0 ||
     (officialSubmissions?.complianceEvidence ?? 0) > 0 ||
     (mileage?.trips ?? 0) > 0;

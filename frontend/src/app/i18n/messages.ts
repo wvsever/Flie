@@ -60,6 +60,8 @@ const en = {
   'signIn.devHint': 'Only on this computer. Choose a synthetic account to explore Flie.',
   'signIn.continueAs': 'Continue as {name}',
   'signIn.showEveryone': 'Show all {n} people',
+  'signIn.or': 'or',
+  'signIn.heroTitle': 'Your working day, in one place',
   'signIn.demoTitle': 'Try Flie',
   'signIn.roleHint.employee': 'Clock in, log work and add photos.',
   'signIn.roleHint.supervisor': 'Plan crews and approve hours.',

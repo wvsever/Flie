@@ -45,12 +45,15 @@ const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
       margin-top: 1rem;
     }
     .ask .form-row .field {
-      flex: 1 1 9rem;
+      flex: 1 1 8rem;
       min-width: 0;
     }
-    .ask input,
+    .ask input:not([type='radio']),
     .ask select {
       width: 100%;
+    }
+    .ask input[type='date'] {
+      min-width: 0;
     }
     .length {
       margin: 0;

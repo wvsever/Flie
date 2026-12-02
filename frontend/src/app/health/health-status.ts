@@ -27,7 +27,7 @@ type ViewState = 'checking' | 'available' | 'unavailable';
     }
 
     .health-card .btn {
-      min-height: 40px;
+      min-height: 44px;
       padding-inline: 1rem;
     }
   `,

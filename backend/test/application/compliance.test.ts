@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   complianceOverview,
   keepEvaluation,
+  myDuties,
   type ComplianceDeps,
   type EvidenceStore,
   type KeptEvaluation,
@@ -9,7 +10,8 @@ import {
 import type { Actor } from '../../src/application/identity-ports';
 import { RULES, type RuleVersion } from '../../src/domain/compliance';
 import type { SiteDeclaration } from '../../src/domain/declarations';
-import type { Project, Worksite } from '../../src/domain/sites';
+import type { AssignmentView } from '../../src/application/site-ports';
+import type { Project, Worker, Worksite } from '../../src/domain/sites';
 
 // BC1 acceptance: a new rule version changes what a later day evaluates to, but never an
 // evaluation already kept as evidence. In memory, with an injected catalogue.
@@ -72,6 +74,8 @@ function deps(rules: readonly RuleVersion[], evidence: MemoryEvidence): Complian
       listProjects: () => Promise.resolve([]),
       getProject: () => Promise.resolve(null),
       worksiteIdsForUser: () => Promise.resolve([]),
+      findWorkerByUser: () => Promise.resolve(null),
+      listAssignmentsOn: () => Promise.resolve([]),
     },
     clock: { now: () => '2027-02-01T09:00:00.000Z' },
     companyTimeZone: () => Promise.resolve('Europe/Brussels'),
@@ -152,6 +156,7 @@ describe('site region and project scope (second amendment)', () => {
     return {
       ...base,
       store: {
+        ...base.store,
         listWorksites: () => Promise.resolve([current.site]),
         listProjects: () => Promise.resolve([current.project]),
         getProject: (id: string) =>
@@ -238,5 +243,149 @@ describe('site region and project scope (second amendment)', () => {
     expect(evidence.rows.get('2b7c4e1a-9d3f-4a6b-8c5e-1f2a3b4c5d6e')?.inputs.region).toBe(
       'flanders',
     );
+  });
+});
+
+describe('duties per person on site (fourth amendment)', () => {
+  // CIaO applies to construction from 1 January 2027 at this synthetic installation.
+  const big: SiteDeclaration = { ...declaration, amountExclVatCents: 60_000_000 };
+  const other: Worksite = { ...site, id: 's2', label: 'Other synthetic site' };
+  const archived: Worksite = { ...site, id: 's3', label: 'Archived site', state: 'archived' };
+  const worker = (id: string, userId: string | null): Worker => ({
+    id,
+    displayName: `Synthetic ${id}`,
+    userId,
+    active: true,
+    erased: false,
+    version: 1,
+  });
+  const assignment = (
+    id: string,
+    workerId: string,
+    worksiteId: string,
+    siteRole: 'crew' | 'supervisor',
+  ): AssignmentView => ({
+    id,
+    workerId,
+    worksiteId,
+    siteRole,
+    startsOn: '2027-01-01',
+    endsOn: null,
+    version: 1,
+    workerName: `Synthetic ${workerId}`,
+  });
+  const assignments = [
+    assignment('a1', 'w-sup', 's1', 'supervisor'),
+    assignment('a2', 'w1', 's1', 'crew'),
+    assignment('a3', 'w2', 's2', 'crew'),
+    assignment('a4', 'w1', 's3', 'crew'),
+  ];
+  const workers = [worker('w-sup', 'u-sup'), worker('w1', 'u-w1'), worker('w2', 'u-w2')];
+
+  function crew(): ComplianceDeps {
+    const base = deps(RULES, new MemoryEvidence());
+    return {
+      ...base,
+      ciaoStartDate: '2027-01-01',
+      declarations: { listOn: () => Promise.resolve([big]) },
+      store: {
+        ...base.store,
+        listWorksites: (ids?: readonly string[]) =>
+          Promise.resolve(
+            [site, other, archived].filter((row) => ids === undefined || ids.includes(row.id)),
+          ),
+        worksiteIdsForUser: (userId: string) => Promise.resolve(userId === 'u-sup' ? ['s1'] : []),
+        findWorkerByUser: (userId: string) =>
+          Promise.resolve(workers.find((row) => row.userId === userId) ?? null),
+        listAssignmentsOn: (_date: string, workerId?: string) =>
+          Promise.resolve(
+            assignments.filter((row) => workerId === undefined || row.workerId === workerId),
+          ),
+      },
+    };
+  }
+  const member = (userId: string, role: Actor['role']): Actor => ({
+    userId,
+    displayName: userId,
+    role,
+    sessionHash: 'h',
+  });
+
+  it('gives each person on a site their own duties from the site facts', async () => {
+    const read = await complianceOverview(crew(), admin, '2027-02-01');
+    if (!read.ok) throw new Error('overview refused');
+    const first = read.value.sites.find((row) => row.worksiteId === 's1');
+    expect(first?.people.map((person) => [person.workerId, person.siteRole])).toEqual([
+      ['w-sup', 'supervisor'],
+      ['w1', 'crew'],
+    ]);
+    const duties = first?.people[1]?.evaluations ?? [];
+    expect(duties.every((row) => row.party === 'person-on-site')).toBe(true);
+    expect(duties.find((row) => row.obligation === 'attendance-ciao-construction')).toMatchObject({
+      state: 'required',
+      nextAction: 'register-arrival-departure',
+    });
+    // CIAW gives the person no duty; the declaration of works stays unknown, not clear.
+    expect(duties.find((row) => row.obligation === 'attendance-ciaw')).toMatchObject({
+      state: 'not-applicable',
+    });
+    expect(duties.find((row) => row.obligation === 'declaration-of-works')).toMatchObject({
+      state: 'unknown',
+      reason: 'rule-not-validated',
+    });
+    // The company's duty on the same site is to provide the means.
+    expect(
+      first?.evaluations.find((row) => row.obligation === 'attendance-ciao-construction'),
+    ).toMatchObject({ party: 'company', nextAction: 'provide-registration-means' });
+    // An archived site is not evaluated, so its assignment lists no one.
+    expect(read.value.sites.some((row) => row.worksiteId === 's3')).toBe(false);
+  });
+
+  it('keeps a person unknown where the site is unknown', async () => {
+    const base = crew();
+    const read = await complianceOverview(
+      { ...base, declarations: { listOn: () => Promise.resolve([]) } },
+      admin,
+      '2027-02-01',
+    );
+    if (!read.ok) throw new Error('overview refused');
+    const person = read.value.sites[0]?.people[0];
+    expect(
+      person?.evaluations.find((row) => row.obligation === 'attendance-ciao-construction'),
+    ).toMatchObject({ state: 'unknown', reason: 'activity-unknown' });
+  });
+
+  it('shows a supervisor only the people of the sites they supervise', async () => {
+    const read = await complianceOverview(crew(), member('u-sup', 'supervisor'), '2027-02-01');
+    if (!read.ok) throw new Error('overview refused');
+    expect(read.value.sites.map((row) => row.worksiteId)).toEqual(['s1']);
+    expect(read.value.sites.flatMap((row) => row.people.map((person) => person.workerId))).toEqual([
+      'w-sup',
+      'w1',
+    ]);
+  });
+
+  it('gives a worker only their own active sites today, without facts or other people', async () => {
+    const read = await myDuties(crew(), member('u-w1', 'employee'));
+    if (!read.ok) throw new Error('my duties refused');
+    expect(read.value.date).toBe('2027-02-01');
+    expect(read.value.sites.map((row) => row.worksiteId)).toEqual(['s1']);
+    const json = JSON.stringify(read.value);
+    expect(json).not.toContain('w2');
+    expect(json).not.toContain('w-sup');
+    expect(json).not.toContain('amountExclVatCents');
+    expect(json).not.toContain('SYNTH0000001A');
+    expect(
+      read.value.sites[0]?.evaluations.find(
+        (row) => row.obligation === 'attendance-ciao-construction',
+      ),
+    ).toMatchObject({ party: 'person-on-site', nextAction: 'register-arrival-departure' });
+  });
+
+  it('gives a member without a worker, or no member, nothing', async () => {
+    const none = await myDuties(crew(), admin);
+    expect(none.ok && none.value.sites).toEqual([]);
+    const anonymous = await myDuties(crew(), null);
+    expect(anonymous.ok).toBe(false);
   });
 });

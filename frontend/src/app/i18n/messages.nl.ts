@@ -54,6 +54,8 @@ export const nl: CoreMessages = {
   'signIn.devHint': 'Alleen op deze computer. Kies een fictief account om Flie te verkennen.',
   'signIn.continueAs': 'Verdergaan als {name}',
   'signIn.showEveryone': 'Alle {n} personen tonen',
+  'signIn.or': 'of',
+  'signIn.heroTitle': 'Je werkdag op één plek',
   'signIn.demoTitle': 'Probeer Flie',
   'signIn.roleHint.employee': 'Inklokken, werk registreren en foto’s toevoegen.',
   'signIn.roleHint.supervisor': 'De ploeg plannen en hun uren goedkeuren.',

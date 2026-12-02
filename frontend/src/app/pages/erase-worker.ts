@@ -30,6 +30,14 @@ const BLOCKERS = new Set([
 @Component({
   selector: 'flie-erase-worker',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .erase-panel {
+      flex-basis: 100%;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+  `,
   template: `
     <button
       #toggleButton
