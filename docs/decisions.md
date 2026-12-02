@@ -45,3 +45,4 @@
 | [D-2d58b076-55fc-42a1-8415-ed35886d6a42](decisions-details.md#d-2d58b076-55fc-42a1-8415-ed35886d6a42) | Versioned payroll mappings and a payroll file reconciled in the browser |
 | [D-4e513975-f36e-4d9e-ac0d-cd4c7fe41750](decisions-details.md#d-4e513975-f36e-4d9e-ac0d-cd4c7fe41750) | An experimental Node.js host with SQLite and S3-compatible storage |
 | [D-6425421c-77c4-4b00-869a-be533bc2854e](decisions-details.md#d-6425421c-77c4-4b00-869a-be533bc2854e) | Compliance engine with versioned rules and kept evaluations |
+| [D-37b57347-eaf2-4818-bcbb-54f3466608a2](decisions-details.md#d-37b57347-eaf2-4818-bcbb-54f3466608a2) | Email-code sign-in for the authenticated demo through an OIDC provider |

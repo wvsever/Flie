@@ -43,6 +43,11 @@ export interface SignInProvider {
    * following its brand guidelines. Null for any other identity provider.
    */
   readonly brand: 'google' | 'microsoft' | null;
+  /**
+   * How the provider signs people in, when the page names it in its own words: `email-code` for a
+   * one-time code sent by email. Null when the provider's name is shown.
+   */
+  readonly kind: 'email-code' | null;
 }
 
 export interface SignInMethods {

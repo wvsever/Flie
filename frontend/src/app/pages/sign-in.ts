@@ -260,9 +260,11 @@ const KNOWN_ERRORS = new Set([
                     [disabled]="busy()"
                   >
                     {{
-                      provider.name === null
-                        ? i18n.t('signIn.button')
-                        : i18n.t('signIn.with', { name: provider.name })
+                      provider.kind === 'email-code'
+                        ? i18n.t('signIn.withEmailCode')
+                        : provider.name === null
+                          ? i18n.t('signIn.button')
+                          : i18n.t('signIn.with', { name: provider.name })
                     }}
                   </button>
                 }

@@ -191,3 +191,15 @@ describe('why sign-in provider configuration offers nothing', () => {
     });
   });
 });
+
+describe('an email-code provider', () => {
+  it('keeps the email-code kind and refuses any other kind', () => {
+    const code = { ...first, kind: 'email-code' };
+    expect(parseSignInProviders({ providersJson: JSON.stringify([code]) })).toEqual([
+      { ...first, clientSecret: undefined, kind: 'email-code' },
+    ]);
+    expect(
+      readSignInProviders({ providersJson: JSON.stringify([first, { ...second, kind: 'sms' }]) }),
+    ).toMatchObject({ providers: [], problem: 'provider-kind', entry: 1 });
+  });
+});

@@ -145,7 +145,7 @@ paths:
                     description: The configured OIDC providers, in display order.
                     items:
                       type: object
-                      required: [id, name, brand]
+                      required: [id, name, brand, kind]
                       properties:
                         id: { type: string }
                         name:
@@ -157,6 +157,12 @@ paths:
                           description: >-
                             Derived from the issuer, never from the name: the app shows that
                             provider's own branded button. Null for any other provider.
+                        kind:
+                          type: [string, 'null']
+                          enum: [email-code, null]
+                          description: >-
+                            From the configuration: how the provider signs people in, when the page
+                            names it in its own words (email-code: a one-time code sent by email).
                   development: { type: boolean, description: Local development only. }
                   demo:
                     type: boolean

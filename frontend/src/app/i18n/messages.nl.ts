@@ -47,6 +47,7 @@ export const nl: CoreMessages = {
   'signIn.intro': 'Meld je aan om je werk te registreren en je dag te bekijken.',
   'signIn.button': 'Aanmelden',
   'signIn.with': 'Aanmelden met {name}',
+  'signIn.withEmailCode': 'Aanmelden met een code per e-mail',
   'signIn.notConfigured':
     'Aanmelden is nog niet ingesteld voor deze installatie. Vraag het aan je beheerder.',
   'signIn.devTitle': 'Lokale demo-accounts',
@@ -91,7 +92,7 @@ export const nl: CoreMessages = {
   'demo.actingAs': 'Je handelt als {name}, {role}',
   'demo.switch': 'Andere persoon',
   'signIn.reviewerHint':
-    'Meld je aan met Google of Microsoft en kies daarna een verzonnen persoon. Andere bezoekers zien nooit wie je bent.',
+    'Meld je aan en kies daarna een verzonnen persoon. Andere bezoekers zien nooit wie je bent.',
   'signIn.error.session-ended': 'Je demosessie is afgelopen. Meld je opnieuw aan.',
   'persona.current': 'Huidig',
   'account.signedInAs': 'Aangemeld als {name}',

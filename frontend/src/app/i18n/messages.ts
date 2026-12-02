@@ -53,6 +53,7 @@ const en = {
   'signIn.intro': 'Sign in to record your work and see your day.',
   'signIn.button': 'Sign in',
   'signIn.with': 'Sign in with {name}',
+  'signIn.withEmailCode': 'Sign in with a code by email',
   'signIn.notConfigured':
     'Sign-in is not set up for this installation yet. Ask your administrator.',
   'signIn.devTitle': 'Local demo accounts',
@@ -92,7 +93,7 @@ const en = {
   'demo.actingAs': 'Acting as {name}, {role}',
   'demo.switch': 'Switch person',
   'signIn.reviewerHint':
-    'Sign in with Google or Microsoft, then choose an invented person. Other reviewers never see who you are.',
+    'Sign in, then choose an invented person. Other reviewers never see who you are.',
   'signIn.error.session-ended': 'Your demo session has ended. Please sign in again.',
   'persona.current': 'Current',
   'account.signedInAs': 'Signed in as {name}',

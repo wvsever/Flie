@@ -561,3 +561,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Progress** — 2 December 2026: a [second amendment](adr/0025-compliance-engine.md#amendment-site-region-and-project-scope-2-december-2026), accepted by the project owner the same day, records each site's region and each project's contract value, place in the chain and subcontracting levels. It adds no rule. The facts are evaluation inputs, so a kept evaluation names them and becomes stale when they change; regional rules stay unknown while a site has no region. Implemented locally with synthetic data. The same day, at the owner's request, two [company choices](adr/0025-compliance-engine.md#amendment-company-choices-2-december-2026) were added, both off until an administrator sets them: whether supervisors see a project's contract value, and whether a person's data export lists the kept evaluations they kept or recorded a status on.
 
+## D-37b57347-eaf2-4818-bcbb-54f3466608a2
+
+**Email-code sign-in for the authenticated demo through an OIDC provider**
+
+**Status** — Proposed, 2 December 2026; awaiting the project owner's acceptance. Implemented locally behind configuration.
+
+**Decision and reason** — Reviewers without a Google or Microsoft account may sign in to the authenticated demo with a one-time code sent by email. The code is sent and checked by a third OIDC provider, Auth0 on its Free plan for the hosted demo, never by Flie, which keeps implementing no authentication cryptography and receives only a verified issuer and subject, as for Google and Microsoft. A provider entry may set `"kind": "email-code"` so the sign-in page names the method in its own words in English, Dutch and French.
+
+**Alternatives considered** — Codes generated, stored and emailed by Flie, which would mean writing authentication code and paying for email delivery; Microsoft Entra External ID, which needs an Azure subscription and bills past its free allowance; Cloudflare Access one-time PIN, whose free plan stops at 50 users.
+
+**Affected tickets** — DEMO-AUTH.
+
+**Owning detail** — [ADR 0016 amendment](adr/0016-public-demo-mode.md#amendment-email-code-sign-in-for-the-demo-proposed-2-december-2026)
+

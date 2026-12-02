@@ -28,7 +28,7 @@ describe('SignIn', () => {
   it('shows one plain button for a single unnamed provider', async () => {
     const { buttons } = await render({
       oidc: true,
-      providers: [{ id: 'default', name: null, brand: null }],
+      providers: [{ id: 'default', name: null, brand: null, kind: null }],
       development: false,
       demo: false,
       demoSignIn: null,
@@ -41,8 +41,8 @@ describe('SignIn', () => {
     const { http, fixture, buttons } = await render({
       oidc: true,
       providers: [
-        { id: 'first', name: 'First ID', brand: null },
-        { id: 'second', name: 'Second ID', brand: null },
+        { id: 'first', name: 'First ID', brand: null, kind: null },
+        { id: 'second', name: 'Second ID', brand: null, kind: null },
       ],
       development: false,
       demo: false,
@@ -153,9 +153,10 @@ describe('SignIn', () => {
     const { http, fixture, buttons } = await render({
       oidc: true,
       providers: [
-        { id: 'google', name: 'Google', brand: 'google' },
-        { id: 'microsoft', name: 'Microsoft', brand: 'microsoft' },
-        { id: 'other', name: 'Example ID', brand: null },
+        { id: 'google', name: 'Google', brand: 'google', kind: null },
+        { id: 'microsoft', name: 'Microsoft', brand: 'microsoft', kind: null },
+        { id: 'other', name: 'Example ID', brand: null, kind: null },
+        { id: 'code', name: 'Example code', brand: null, kind: 'email-code' },
       ],
       development: false,
       demo: true,
@@ -179,8 +180,10 @@ describe('SignIn', () => {
     expect(branded[1]?.classList.contains('btn-brand-microsoft')).toBe(true);
     for (const button of branded)
       expect(button.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    // An email-code provider is named by how it signs people in, in the page's own language.
     expect(buttons().map((button) => button.textContent.trim())).toEqual([
       'Sign in with Example ID',
+      'Sign in with a code by email',
     ]);
   });
 

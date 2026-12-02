@@ -18,10 +18,23 @@ export interface SignInProviderConfig {
    * template filled with the token's own `tid`. Only from the JSON list, never implied.
    */
   readonly tenantIssuer?: boolean;
+  /**
+   * How the provider asks people to prove who they are, when the sign-in page should say so in
+   * its own words instead of the provider's name: `email-code` for a one-time code sent by email.
+   * The provider sends the code; Flie only receives the verified identity, as for any provider.
+   */
+  readonly kind?: SignInProviderKind;
+}
+
+export const SIGN_IN_PROVIDER_KINDS = ['email-code'] as const;
+export type SignInProviderKind = (typeof SIGN_IN_PROVIDER_KINDS)[number];
+
+function isProviderKind(value: unknown): value is SignInProviderKind {
+  return SIGN_IN_PROVIDER_KINDS.some((kind) => kind === value);
 }
 
 export interface SignInProviderSettings {
-  /** JSON array of `{ id, name, issuer, clientId }`. Takes precedence when set. */
+  /** JSON array of `{ id, name, issuer, clientId, tenantIssuer?, kind? }`. Takes precedence. */
   readonly providersJson?: string | undefined;
   /** JSON object mapping a provider id to its client secret. */
   readonly secretsJson?: string | undefined;
@@ -63,7 +76,8 @@ export type SignInProviderProblem =
   | 'provider-name'
   | 'provider-issuer'
   | 'provider-client-id'
-  | 'provider-tenant-issuer';
+  | 'provider-tenant-issuer'
+  | 'provider-kind';
 
 export interface SignInProviderReading {
   readonly providers: readonly SignInProviderConfig[];
@@ -124,7 +138,7 @@ function readList(
   const issuers = new Set<string>();
   for (const [index, entry] of (parsed as unknown[]).entries()) {
     if (typeof entry !== 'object' || entry === null) return refused('provider-not-object', index);
-    const { id, name, issuer, clientId, tenantIssuer } = entry as Record<string, unknown>;
+    const { id, name, issuer, clientId, tenantIssuer, kind } = entry as Record<string, unknown>;
     if (typeof id !== 'string' || !ID_PATTERN.test(id) || ids.has(id))
       return refused('provider-id', index);
     if (typeof name !== 'string' || name.trim() === '' || name.length > 40)
@@ -135,6 +149,7 @@ function readList(
       return refused('provider-client-id', index);
     if (tenantIssuer !== undefined && typeof tenantIssuer !== 'boolean')
       return refused('provider-tenant-issuer', index);
+    if (kind !== undefined && !isProviderKind(kind)) return refused('provider-kind', index);
     ids.add(id);
     issuers.add(issuer);
     providers.push({
@@ -144,6 +159,7 @@ function readList(
       clientId,
       clientSecret: secrets.get(id),
       ...(tenantIssuer === true ? { tenantIssuer: true } : {}),
+      ...(kind === undefined ? {} : { kind }),
     });
   }
   return {

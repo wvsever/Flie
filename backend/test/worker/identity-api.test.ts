@@ -506,8 +506,8 @@ describe('development sign-in gate', () => {
     expect(methods).toEqual({
       oidc: true,
       providers: [
-        { id: 'first', name: 'First ID', brand: null },
-        { id: 'second', name: 'Second ID', brand: null },
+        { id: 'first', name: 'First ID', brand: null, kind: null },
+        { id: 'second', name: 'Second ID', brand: null, kind: null },
       ],
       development: true,
       demo: false,
@@ -525,7 +525,7 @@ describe('development sign-in gate', () => {
     expect(methods).toMatchObject({ oidc: true, providers: [{ id: 'default', name: null }] });
   });
 
-  it('names a Google or Microsoft brand from the issuer, never from the configured name', async () => {
+  it('names a Google or Microsoft brand from the issuer, and an email-code kind from the list', async () => {
     const providers = JSON.stringify([
       { id: 'google', name: 'Google', issuer: 'https://accounts.google.com', clientId: 'g' },
       {
@@ -536,14 +536,22 @@ describe('development sign-in gate', () => {
         tenantIssuer: true,
       },
       { id: 'other', name: 'Google', issuer: 'https://id.example.invalid', clientId: 'o' },
+      {
+        id: 'code',
+        name: 'Email code',
+        issuer: 'https://code.example.invalid/',
+        clientId: 'c',
+        kind: 'email-code',
+      },
     ]);
     const methods = await json<{ providers: unknown[] }>(
       await call('/api/v1/auth/methods', { env: { OIDC_PROVIDERS: providers } }),
     );
     expect(methods.providers).toEqual([
-      { id: 'google', name: 'Google', brand: 'google' },
-      { id: 'microsoft', name: 'Microsoft', brand: 'microsoft' },
-      { id: 'other', name: 'Google', brand: null },
+      { id: 'google', name: 'Google', brand: 'google', kind: null },
+      { id: 'microsoft', name: 'Microsoft', brand: 'microsoft', kind: null },
+      { id: 'other', name: 'Google', brand: null, kind: null },
+      { id: 'code', name: 'Email code', brand: null, kind: 'email-code' },
     ]);
   });
 

@@ -100,6 +100,7 @@ import {
   providerBrand,
   readSignInProviders,
   type ProviderBrand,
+  type SignInProviderKind,
   type SignInProviderReading,
 } from '../domain/sign-in-providers';
 import demoSeedSql from '../../../database/seed/demo.sql';
@@ -192,6 +193,8 @@ interface SignInProviders {
     readonly name: string | null;
     /** From the issuer: the app may show that provider's own branded button. */
     readonly brand: ProviderBrand | null;
+    /** From the configuration: the page names the sign-in method in its own words. */
+    readonly kind: SignInProviderKind | null;
   }[];
   readonly find: OidcProviders;
 }
@@ -269,10 +272,11 @@ function signInProviders(env: Env): SignInProviders {
     cachedProviders = {
       key,
       providers: {
-        offered: configs.map(({ id, name, issuer }) => ({
+        offered: configs.map(({ id, name, issuer, kind }) => ({
           id,
           name,
           brand: providerBrand(issuer),
+          kind: kind ?? null,
         })),
         find: (providerId) => adapters.get(providerId) ?? null,
       },

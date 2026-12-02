@@ -47,6 +47,7 @@ export const fr: CoreMessages = {
   'signIn.intro': 'Connectez-vous pour enregistrer votre travail et voir votre journée.',
   'signIn.button': 'Se connecter',
   'signIn.with': 'Se connecter avec {name}',
+  'signIn.withEmailCode': 'Se connecter avec un code par e-mail',
   'signIn.notConfigured':
     "La connexion n'est pas encore configurée pour cette installation. Demandez à votre administrateur.",
   'signIn.devTitle': 'Comptes de démonstration locaux',
@@ -93,7 +94,7 @@ export const fr: CoreMessages = {
   'demo.actingAs': 'Vous agissez en tant que {name}, {role}',
   'demo.switch': 'Changer de personne',
   'signIn.reviewerHint':
-    'Connectez-vous avec Google ou Microsoft, puis choisissez une personne inventée. Les autres visiteurs ne voient jamais qui vous êtes.',
+    'Connectez-vous, puis choisissez une personne inventée. Les autres visiteurs ne voient jamais qui vous êtes.',
   'signIn.error.session-ended': 'Votre session de démo est terminée. Veuillez vous reconnecter.',
   'persona.current': 'Actuel',
   'account.signedInAs': 'Connecté en tant que {name}',
