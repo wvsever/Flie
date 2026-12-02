@@ -413,22 +413,24 @@ export const pagesFr: PageMessages = {
   'overview.none': 'Rien à faire.',
   'compliance.title': 'Obligations',
   'compliance.intro':
-    'Ce que les règles enregistrées disent aujourd’hui pour chaque chantier. Inconnu signifie que Flie ne peut pas le déduire de ce qui est enregistré ; ce n’est jamais traité comme non obligatoire.',
+    'Ce que les règles enregistrées disent pour chaque chantier. « Pas encore déterminé » signifie qu’il manque une donnée ou une règle vérifiée, si bien que Flie ne peut pas dire si l’obligation s’applique. Considérez-la comme peut-être obligatoire tant que ce n’est pas réglé.',
   'compliance.date': 'Pour le {date}, pour l’entreprise.',
   'compliance.dayNav': 'Jour affiché',
   'compliance.previousDay': 'Jour précédent',
   'compliance.nextDay': 'Jour suivant',
   'compliance.today': 'Aujourd’hui',
   'compliance.noProject': 'Chantiers sans projet',
-  'compliance.counts': '{required} obligatoires, {unknown} inconnues',
+  'compliance.counts': '{required} obligatoires, {unknown} pas encore déterminées',
   'compliance.noSites': 'Aucun chantier actif à vérifier.',
   'compliance.next': 'Étape suivante :',
+  'compliance.toDecide': 'Pour décider :',
+  'compliance.why': 'Pourquoi :',
   'compliance.notApplicable': 'Non applicables ({count})',
   'compliance.sources': 'Règles et sources',
   'compliance.version': 'version {version}',
   'compliance.validFrom': 'décide à partir du {date}',
   'compliance.noInstrument':
-    'Aucune source juridique n’est encore enregistrée ; cette règle n’apparaît donc que comme inconnue.',
+    'La loi derrière cette règle n’est pas encore enregistrée ; elle apparaît donc toujours comme pas encore déterminée.',
   'compliance.notAdvice':
     'Ceci est une lecture des sources enregistrées, pas un avis juridique. Vérifiez auprès de votre conseiller ou secrétariat social.',
   'compliance.obligation.attendance-ciaw': 'Présence quotidienne dans Checkinatwork (CIAW)',
@@ -439,7 +441,7 @@ export const pagesFr: PageMessages = {
   'compliance.obligation.declaration-of-works': 'Déclaration de travaux',
   'compliance.state.required': 'Obligatoire',
   'compliance.state.not-applicable': 'Non applicable',
-  'compliance.state.unknown': 'Inconnu',
+  'compliance.state.unknown': 'Pas encore déterminé',
   'compliance.reason.threshold-reached':
     'La déclaration enregistrée entre dans le champ et atteint le seuil.',
   'compliance.reason.activity-not-covered':
@@ -454,19 +456,20 @@ export const pagesFr: PageMessages = {
   'compliance.reason.no-duty-for-party':
     'Cette règle n’impose ici aucune obligation à l’entreprise.',
   'compliance.reason.activity-unknown':
-    'Aucune déclaration de travaux n’est enregistrée pour ce chantier ce jour-là.',
+    'Aucune déclaration de travaux n’est enregistrée pour ce chantier ce jour-là, et l’activité et le montant déclarés décident lesquelles s’appliquent.',
   'compliance.reason.activity-not-modelled': 'Flie ne modélise pas cette activité.',
   'compliance.reason.declaration-unknown':
-    'Il manque à la déclaration sa référence, son montant ou son niveau de sous-traitance.',
+    'Il manque à la déclaration de travaux sa référence, son montant ou son niveau de sous-traitance.',
   'compliance.reason.start-date-unknown':
-    'La date de début de CIaO pour la construction n’est pas configurée dans cette installation.',
+    'La date de début de CIaO pour la construction n’est pas configurée dans cette installation, donc Flie ne peut pas dire si CIAW ou CIaO s’applique.',
   'compliance.reason.concrete-before-ciao-start':
     'Il n’est pas établi si CIAW couvre cette livraison de béton avant le début de CIaO.',
-  'compliance.reason.region-unknown': 'Aucune région n’est enregistrée pour ce chantier.',
+  'compliance.reason.region-unknown':
+    'Aucune région n’est enregistrée pour ce chantier, et ces règles dépendent de la région.',
   'compliance.reason.rule-not-validated':
-    'La source juridique et la date d’entrée en vigueur de cette règle ne sont pas encore enregistrées.',
+    'Flie n’a pas encore enregistré la loi derrière cette règle ni sa date d’entrée en vigueur, donc il ne peut pas dire si elle s’applique.',
   'compliance.reason.period-not-validated':
-    'Aucune version de la règle n’a été vérifiée pour ce jour.',
+    'Aucune version de cette règle n’a été vérifiée pour ce jour.',
   'compliance.reason.other': 'Aucune explication n’est disponible pour ce résultat.',
   'compliance.action.register-ciaw-before-work':
     'enregistrez chaque travailleur dans Checkinatwork chaque jour de travail avant le début du travail',
@@ -480,7 +483,8 @@ export const pagesFr: PageMessages = {
   'compliance.action.record-region': 'enregistrez la région de ce chantier',
   'compliance.action.configure-ciao-start':
     'demandez à la personne qui gère l’installation de configurer la date de début de CIaO',
-  'compliance.action.ask-adviser': 'vérifiez auprès de votre conseiller ou secrétariat social',
+  'compliance.action.ask-adviser':
+    'demandez à votre conseiller ou secrétariat social si elle s’applique',
   'compliance.keep': 'Conserver comme preuve',
   'compliance.kept': 'Conservé. Cela ne change pas si les règles ou les données changent.',
   'compliance.offline': 'Conserver une preuve et enregistrer un statut nécessitent une connexion.',

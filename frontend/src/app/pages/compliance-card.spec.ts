@@ -160,15 +160,15 @@ describe('ComplianceCard', () => {
     const { root } = await render('admin');
     const text = root.textContent;
     expect(text).toContain('Harbour Lane renovation');
-    expect(text).toContain('1 required, 2 unknown');
+    expect(text).toContain('1 required, 2 not decided yet');
     expect(text).toContain('Daily presence in Checkinatwork (CIAW)');
-    expect(text).toContain('No declaration of works is recorded for this site on this day.');
+    expect(text).toContain('Why: This site has no declaration of works for this day');
     expect(text).toContain('No explanation is available for this result.');
     expect(text).toContain('Not applicable (1)');
     expect(text).not.toMatch(/compliant/i);
-    // Unknown comes before required on a site.
+    // Not decided comes before required on a site.
     const yard = root.querySelectorAll('.site')[1];
-    expect(yard?.querySelector('.badge')?.textContent.trim()).toBe('Unknown');
+    expect(yard?.querySelector('.badge')?.textContent.trim()).toBe('Not decided yet');
   });
 
   it('links an administrator to where the gap is closed', async () => {
@@ -188,17 +188,17 @@ describe('ComplianceCard', () => {
     const source = root.querySelector<HTMLAnchorElement>('.sources a');
     expect(source?.getAttribute('href')).toBe('https://example.invalid/act');
     expect(source?.getAttribute('rel')).toContain('noopener');
-    expect(root.textContent).toContain('No legal instrument recorded yet');
+    expect(root.textContent).toContain('The law behind this rule is not recorded yet');
   });
 
   it('speaks Dutch and French', async () => {
     let { root } = await render('admin', 'nl');
     expect(root.textContent).toContain('Verplichtingen');
-    expect(root.textContent).toContain('1 verplicht, 2 onbekend');
+    expect(root.textContent).toContain('1 verplicht, 2 nog niet bepaald');
     TestBed.resetTestingModule();
     ({ root } = await render('admin', 'fr'));
     expect(root.textContent).toContain('Déclaration de travaux');
-    expect(root.textContent).toContain('1 obligatoires, 2 inconnues');
+    expect(root.textContent).toContain('1 obligatoires, 2 pas encore déterminées');
   });
 
   it('moves to an earlier day and back, never past today', async () => {

@@ -109,6 +109,13 @@ const REASONS: readonly string[] = [
     .site li {
       margin-bottom: 0.375rem;
     }
+    /* Each obligation of a line on its own row, so a shared reason does not read as one title. */
+    .site ul.obligations {
+      margin: 0.25rem 0;
+    }
+    .site ul.obligations li {
+      margin-bottom: 0.125rem;
+    }
     .sources li {
       margin-bottom: 0.375rem;
     }
@@ -186,13 +193,26 @@ const REASONS: readonly string[] = [
                           <span class="badge" [attr.data-compliance]="line.state">{{
                             i18n.t(stateKey(line))
                           }}</span>
-                          <strong>{{ names(line) }}</strong>
-                          <br />
-                          <span class="small">{{ reasonText(line) }}</span>
+                          <ul class="obligations">
+                            @for (obligation of line.obligations; track obligation) {
+                              <li>
+                                <strong>{{ i18n.t(obligationKey({ obligation })) }}</strong>
+                              </li>
+                            }
+                          </ul>
+                          <span class="small"
+                            >{{ i18n.t('compliance.why') }} {{ reasonText(line) }}</span
+                          >
                           @if (line.nextAction; as action) {
                             <br />
                             <span class="small">
-                              {{ i18n.t('compliance.next') }}
+                              {{
+                                i18n.t(
+                                  line.state === 'unknown'
+                                    ? 'compliance.toDecide'
+                                    : 'compliance.next'
+                                )
+                              }}
                               @if (linkFor(action, site); as link) {
                                 <a [routerLink]="link">{{ i18n.t(actionKey(action)) }}</a>
                               } @else {
