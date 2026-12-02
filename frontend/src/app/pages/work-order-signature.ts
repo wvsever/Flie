@@ -18,6 +18,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { CompanyProfile } from '../company/company.service';
 import { Outbox, type OutboxAction } from '../offline/outbox';
+import { CustomerCopy } from './customer-copy';
 import {
   canonicalSummary,
   encodeStrokes,
@@ -38,6 +39,7 @@ const REFUSALS = ['stale-version', 'not-signable', 'changed-since-shown', 'alrea
  */
 @Component({
   selector: 'flie-work-order-signature',
+  imports: [CustomerCopy],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -111,6 +113,14 @@ const REFUSALS = ['stale-version', 'not-signable', 'changed-since-shown', 'alrea
               stroke-linejoin="round"
             />
           </svg>
+        }
+        @if (signature.current) {
+          <button type="button" class="btn btn-secondary" (click)="copyShown.set(!copyShown())">
+            {{ i18n.t(copyShown() ? 'copy.hide' : 'copy.show') }}
+          </button>
+          @if (copyShown()) {
+            <flie-customer-copy [order]="order()" [signature]="signature" [materials]="rows()" />
+          }
         }
       }
       @for (action of waiting(); track action.id) {
@@ -217,6 +227,9 @@ export class WorkOrderSignature implements OnInit, OnDestroy {
   protected readonly signed = signal<Signature[]>([]);
   private readonly materials = signal<Material[]>([]);
   protected readonly open = signal(false);
+  protected readonly copyShown = signal(false);
+  /** The order's material rows, for the customer's copy. */
+  protected readonly rows = computed(() => this.materials());
   protected readonly busy = signal(false);
   protected readonly name = signal('');
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
