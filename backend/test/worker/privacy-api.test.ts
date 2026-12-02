@@ -38,6 +38,9 @@ async function fixture(): Promise<void> {
       "INSERT INTO work_orders (id, worksite_id, title, planned_on, assignee_worker_id, state, created_by, created_at, updated_at) VALUES (?, ?, 'Gutter (demo)', '2026-06-01', ?, 'accepted', ?, ?, ?)",
     ).bind(order, HARBOUR, ROBIN, DEMO.admin, at, at),
     env.DB.prepare(
+      "INSERT INTO work_order_materials (id, work_order_id, item, quantity_thousandths, unit, reverses_id, booked_by, booked_at) VALUES (?, ?, 'Gutter bracket (demo)', 6000, 'piece', NULL, ?, ?)",
+    ).bind(crypto.randomUUID(), order, DEMO.employee, at),
+    env.DB.prepare(
       "INSERT INTO work_order_photos (id, work_order_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, ?, ?, ?, 'image/jpeg', 100, ?, 'stored', ?, ?)",
     ).bind(
       crypto.randomUUID(),
@@ -125,6 +128,7 @@ describe('personal data export', () => {
         'assignments',
         'auditEvents',
         'engagements',
+        'materials',
         'member',
         'officialIdentifiers',
         'officialSubmissions',

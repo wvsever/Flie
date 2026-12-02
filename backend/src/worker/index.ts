@@ -84,6 +84,8 @@ import { D1PrivacyStore } from './adapters/d1-privacy-store';
 import type { PlanningDeps } from '../application/planning';
 import { D1PlanningStore } from './adapters/d1-planning-store';
 import type { PhotoDeps } from '../application/photos';
+import { bookMaterial, listMaterials, type MaterialDeps } from '../application/materials';
+import { D1MaterialStore } from './adapters/d1-material-store';
 import { PHOTO_MAX_BYTES } from '../domain/photos';
 import { D1PhotoStore } from './adapters/d1-photo-store';
 import { R2ObjectStore } from './adapters/r2-object-store';
@@ -137,6 +139,7 @@ interface Context {
   readonly sites: TimesheetDeps &
     WorkOrderDeps &
     PhotoDeps &
+    MaterialDeps &
     PlanningDeps &
     RetentionDeps &
     AbsenceRequestDeps &
@@ -553,6 +556,16 @@ const SITE_HANDLERS = {
   'retentionPolicy.update': siteMutation((c, b) =>
     retention.updateRetentionPolicy(c.sites, c.actor, b),
   ),
+  'workOrder.materials.list': siteRead(
+    (c) => listMaterials(c.sites, c.actor, id(c)),
+    (list) => ({ materials: list }),
+  ),
+  'workOrder.materials.book': (c) =>
+    withJson(c, async (body) => {
+      const result = await bookMaterial(c.sites, c.actor, id(c), body);
+      // A replay answers 200 with the stored row, so a resent booking is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
   'workOrder.photos.list': siteRead(
     (c) => photos.listPhotos(c.sites, c.actor, id(c)),
     (list) => ({ photos: list }),
@@ -1317,6 +1330,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     timesheets: new D1TimesheetStore(env.DB),
     workOrders: new D1WorkOrderStore(env.DB),
     photos: new D1PhotoStore(env.DB),
+    materials: new D1MaterialStore(env.DB),
     planning: new D1PlanningStore(env.DB),
     absenceRequests: new D1AbsenceRequestStore(env.DB),
     payroll: new D1PayrollStore(env.DB),

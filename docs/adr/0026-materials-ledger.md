@@ -1,0 +1,26 @@
+# ADR 0026 — Materials booked on work orders
+
+Status: accepted by the project owner on 2 December 2026, implemented locally with synthetic data for the first slice of ticket [E1](../implementation-plan.md#ticket-e1). Register entry: [D-2a4f1c7d-ec4b-464e-bbfd-004e6cd0f106](../decisions-details.md#d-2a4f1c7d-ec4b-464e-bbfd-004e6cd0f106).
+
+## Context
+
+A crew uses material on a job: tiles, adhesive, cable, a few bags of mortar. Today that is written on paper or forgotten, so the office cannot bill it or reorder. The [material consumption](../feature-details.md#feat-7dcd139a-7ff5-4eef-9b77-67100766aada) feature asks for quantities and units booked against a work order with auditable reversals, and E1 asks for reversal rather than destructive edits. Work orders already have versions, replay-safe changes and an offline outbox for the worker's own actions ([ADR 0009](0009-work-orders.md)). Customer signatures, the other half of E1, need a snapshot, digest and retention decision of their own and are left to a later amendment.
+
+## Decision
+
+- **A ledger, not a list.** Each booking is one row in `work_order_materials`: the work order, an item name (1 to 80 characters, free text), a quantity and a unit, who booked it and when. A row is never edited or deleted by anyone. A mistake is undone by a **reversal**: a new row that names the row it reverses and carries the same item and unit with the opposite quantity. A row can be reversed once. A reversal cannot be reversed (`not-reversible`); to book the material again, a person books a new row. Totals are the sum of the rows, so a reversed booking nets to zero and both rows stay visible.
+- **Quantities and units.** A quantity is stored as a whole number of thousandths (0.001 to 1,000,000 units), so no floating point enters the ledger. The unit comes from a fixed list: piece, metre, square metre, cubic metre, kilogram, tonne, litre, bag, roll, box and pack. There are no prices, stock locations, suppliers or article codes in this slice; those belong to C5 and the commercial tickets.
+- **When.** Material is booked while an order is in progress or completed, never on a draft, an assigned order not yet started or an accepted one. Accepted stays final ([ADR 0009](0009-work-orders.md)), so a correction after acceptance waits for the revision model that signatures bring.
+- **Who.** The assigned worker books on their own order while their worker record is active. An administrator, or the site's supervisor that day, books on any order they may see. Reversing follows the same rule: the assigned worker may reverse only rows they booked themselves; a supervisor or administrator may reverse any row. Everyone else gets 404, as for the order itself, so another order's id reveals nothing.
+- **Not an order change.** Booking or reversing does not change the work order's version or state. The offline outbox can then keep sending a start and a completion with the versions it computed, and material never turns a screen stale.
+- **Replays.** The browser chooses each row's id. The same request again returns the stored row with `replayed: true`. Another request under the same id is refused as `mutation-reused`. Reversing a row that is already reversed is refused as `already-reversed`. Each row writes an audit event in the same batch.
+- **Offline.** On Today the worker books from the order's card. Bookings go into the same outbox as time taps and work-order actions, in capture order, so a booking made after an offline start waits for the start. A refused booking stays on its order with **Try again** and **Discard**, as for work-order actions. Reversing needs a connection in this slice.
+- **The page arranges, the server decides.** Totals per item and unit, sorting, and the wording in three languages belong to the browser. The server checks the order's state, the person, the site scope, the unit, the quantity and the reversal rules again on every request.
+- **Limits.** At most 40 rows per order, bookings and reversals together (`too-many-materials`), so the nightly retention run stays within its row guard.
+- **Retention and erasure.** Rows go with their work order under accepted-work-order retention ([ADR 0012](0012-record-retention.md)). Each night the sweep deletes at most 12 rows, reversals first, with their audit events, from the oldest accepted orders that still hold material; an order itself is deleted on a later night, once nothing is booked on it. Each row's audit event names the row (`work-order-material`), so it goes with it. Rows hold member ids only, so after erasure the booker shows as the neutral label; a person with material on an order not yet accepted is not erased. A person's data export lists the rows they booked.
+
+## Consequences
+
+One new table and migration, one list read per order, and one write per booking with its audit event. A site page and Today show what was used on each order, net of reversals, in three languages. Billing, stock and supplier matching can later read the ledger without changing it.
+
+Not in this slice: customer signatures and the work-order snapshot they sign; prices, stock and transfers (C5); booking on accepted orders; offline reversals; and material requests to suppliers.

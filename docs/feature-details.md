@@ -96,7 +96,7 @@ Assigned task, status, notes and completion evidence; signatures deferred pendin
 
 **Acceptance scenario** — Complete an assigned order and verify a stale edit raises a conflict.
 
-**Status** — Partly implemented (F1 first slice, [ADR 0009](adr/0009-work-orders.md)). Assigned task, status and a completion note work: an administrator creates and assigns orders on the site page, the worker starts and completes them on Today, also offline, and the site's supervisor accepts them or sends them back with a reason. A change from an outdated screen is refused and the latest version is shown, as the browser test checks. Photos are added as completion evidence ([FEAT-c8d62f85-f522-4a7f-9bee-233af0d11cc4](#feat-c8d62f85-f522-4a7f-9bee-233af0d11cc4)). Not yet done: customer signatures and materials.
+**Status** — Partly implemented (F1 first slice, [ADR 0009](adr/0009-work-orders.md)). Assigned task, status and a completion note work: an administrator creates and assigns orders on the site page, the worker starts and completes them on Today, also offline, and the site's supervisor accepts them or sends them back with a reason. A change from an outdated screen is refused and the latest version is shown, as the browser test checks. Photos are added as completion evidence ([FEAT-c8d62f85-f522-4a7f-9bee-233af0d11cc4](#feat-c8d62f85-f522-4a7f-9bee-233af0d11cc4)), and material used is booked on the order ([FEAT-7dcd139a-7ff5-4eef-9b77-67100766aada](#feat-7dcd139a-7ff5-4eef-9b77-67100766aada)). Not yet done: customer signatures.
 
 ## FEAT-fc47d50a-4bbc-4a39-9753-2585efcdd424
 
@@ -205,6 +205,8 @@ Book quantities and units against a work order with auditable reversals.
 **Delivery tickets** [E1](implementation-plan.md#ticket-e1), [C5](crew-and-site-operations.md#ticket-c5). [Specification](implementation-plan.md).
 
 **Acceptance scenario** — Reverse a duplicate booking and reconcile the remaining quantity.
+
+**Status** — Partly implemented in E1's first slice ([ADR 0026](adr/0026-materials-ledger.md)), locally with synthetic data. Workers book an item, a quantity and a unit on their work order from Today while it is in progress or completed, also offline through the outbox; supervisors and administrators book on the site page. A mistake is undone by a reversal row with the opposite quantity, never by editing, and the totals per item and unit are net of reversals, as the browser test checks with a duplicate booking undone. Not yet: receipts, transfers, stock adjustments, prices and booking after acceptance (C5).
 
 ## FEAT-5a594b16-e9cc-470b-9356-3538277c7440
 

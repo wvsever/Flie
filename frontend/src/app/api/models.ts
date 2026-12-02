@@ -349,6 +349,35 @@ export interface SiteCompliance {
   readonly kept: readonly KeptEvaluation[];
 }
 
+/** Units material is booked in (E1, ADR 0026). */
+export type MaterialUnit =
+  | 'piece'
+  | 'metre'
+  | 'square-metre'
+  | 'cubic-metre'
+  | 'kilogram'
+  | 'tonne'
+  | 'litre'
+  | 'bag'
+  | 'roll'
+  | 'box'
+  | 'pack';
+
+/** One row of a work order's material ledger; a reversal has a negative quantity. */
+export interface Material {
+  readonly id: string;
+  readonly workOrderId: string;
+  readonly item: string;
+  readonly quantityThousandths: number;
+  readonly unit: MaterialUnit;
+  readonly reversesId: string | null;
+  readonly reversedById: string | null;
+  readonly bookedByName: string;
+  readonly bookedAt: string;
+  /** Booked by the reader. */
+  readonly mine: boolean;
+}
+
 /** A person assigned to a site on the day and the duties the rules give them there (BC1). */
 export interface PersonOnSite {
   readonly workerId: string;

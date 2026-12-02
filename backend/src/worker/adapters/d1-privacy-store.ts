@@ -125,6 +125,16 @@ const SECTIONS: readonly {
           FROM work_order_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
   {
+    // Materials the person booked or reversed on work orders (E1, ADR 0026).
+    name: 'materials',
+    by: 'user',
+    sql: `SELECT m.id, m.work_order_id AS workOrderId, o.title AS workOrder, m.item,
+            m.quantity_thousandths AS quantityThousandths, m.unit, m.reverses_id AS reversesId,
+            m.booked_at AS bookedAt
+          FROM work_order_materials m JOIN work_orders o ON o.id = m.work_order_id
+          WHERE m.booked_by = ?1 ORDER BY m.booked_at`,
+  },
+  {
     name: 'shifts',
     by: 'worker',
     sql: `SELECT h.id, s.label AS worksite, h.shift_date AS date, h.starts_at AS startsAt, h.ends_at AS endsAt, h.note
@@ -314,7 +324,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
 
       count(
         `work_orders WHERE state <> 'accepted' AND (assignee_worker_id = ?2
-           OR id IN (SELECT work_order_id FROM work_order_photos WHERE uploader_user_id = ?1))`,
+           OR id IN (SELECT work_order_id FROM work_order_photos WHERE uploader_user_id = ?1)
+           OR id IN (SELECT work_order_id FROM work_order_materials WHERE booked_by = ?1))`,
         u,
         w,
       ),

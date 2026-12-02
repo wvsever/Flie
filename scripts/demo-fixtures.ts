@@ -181,7 +181,12 @@ export const SITES: readonly SiteFixture[] = [
   },
 ];
 
+/** Material booked on demo work orders (E1, ADR 0026). */
+export type MaterialKey =
+  'rubbleBags' | 'gutterBracket' | 'zincGutter' | 'insulationBoard' | 'screed';
+
 export interface DemoText {
+  readonly materials: Record<MaterialKey, string>;
   readonly company: string;
   readonly roofer: string;
   readonly electrician: string;
@@ -312,6 +317,13 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       screed: 'Chape gegoten, niet betreden tot maandag.',
     },
     returnNote: 'Wachtbuis voor de kookplaat ontbreekt. Graag nog aanvullen.',
+    materials: {
+      rubbleBags: 'Puinzakken',
+      gutterBracket: 'Goothaak zink',
+      zincGutter: 'Zinken bakgoot',
+      insulationBoard: 'PIR-isolatieplaat 120 mm',
+      screed: 'Zandcementchape',
+    },
     paperSheet: 'Ingevoerd van het papieren weekblad van de onderaannemer.',
     noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
     reopenReason: 'Middagpauze op vrijdag ontbreekt.',
@@ -410,6 +422,13 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       screed: 'Chape coulée, ne pas marcher dessus avant lundi.',
     },
     returnNote: 'Il manque la gaine pour la plaque de cuisson. Merci de compléter.',
+    materials: {
+      rubbleBags: 'Sacs à gravats',
+      gutterBracket: 'Crochet de gouttière zinc',
+      zincGutter: 'Gouttière en zinc',
+      insulationBoard: 'Panneau isolant PIR 120 mm',
+      screed: 'Chape sable-ciment',
+    },
     paperSheet: 'Encodé depuis la feuille de semaine papier du sous-traitant.',
     noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',
     reopenReason: 'La pause de midi du vendredi manque.',

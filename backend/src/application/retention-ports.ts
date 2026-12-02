@@ -14,6 +14,8 @@ export type RetentionYears = Omit<RetentionPolicy, 'version'>;
 export interface OldWorkOrder {
   readonly id: string;
   readonly objectKeys: readonly string[];
+  /** Material rows still booked on it (E1, ADR 0026); it is deleted once they are gone. */
+  readonly materials: number;
 }
 
 export interface DeletedPlans {
@@ -29,6 +31,8 @@ export interface DeletedWorkOrders {
   readonly workOrders: number;
   readonly changes: number;
   readonly photos: number;
+  /** Material rows booked on them (E1, ADR 0026), deleted before their orders in small steps. */
+  readonly materials: number;
   readonly auditEvents: number;
 }
 
@@ -146,6 +150,15 @@ export interface RetentionStore {
   oldAcceptedWorkOrders(beforeIso: string, limit: number): Promise<OldWorkOrder[]>;
   /** Deletes the work orders, still accepted and old, with photos, history and audit events. */
   deleteWorkOrders(ids: readonly string[], beforeIso: string): Promise<DeletedWorkOrders>;
+  /**
+   * Deletes up to `limit` material rows of these orders, if still accepted and last changed
+   * before the instant, with their audit events, reversals before what they reverse.
+   */
+  deleteMaterialsOf(
+    orderIds: readonly string[],
+    beforeIso: string,
+    limit: number,
+  ): Promise<{ rows: number; auditEvents: number }>;
   /**
    * Deletes audit events before `beforeIso` that record an occurrence, or describe a record
    * that no longer exists, reading at most `window` old events after the stored cursor.

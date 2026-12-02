@@ -15,7 +15,7 @@ Flie is a free, open-source app for small construction and field-service compani
 - **One tap to start the day.** Workers open Today, see the site they are planned on and tap start, break, resume or stop. **Use my location** suggests the nearest site without storing their position, and a printed code on site picks it for them.
 - **Works without signal.** Basements, new builds and rural sites are fine: taps wait on the phone and are sent exactly once when the connection returns.
 - **Their plan for the next two weeks**, with what changed since they last looked.
-- **Work orders with photos.** Workers start and complete the jobs assigned to them and add photos, resized on the phone and uploaded when there is signal.
+- **Work orders with photos and material.** Workers start and complete the jobs assigned to them, add photos, resized on the phone and uploaded when there is signal, and book the material they used, also offline. A wrong booking is undone, never edited, so the list stays trustworthy for reordering and billing.
 - **In their language.** English, Dutch and French, on any phone or desktop browser. No app store needed.
 
 ## What the office and supervisors get
