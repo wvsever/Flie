@@ -46,7 +46,7 @@ Sign in as **Tom Wouters**, who supervises Rijwoning Brugge, Appartementen Meche
 4. **Correct / Corrigeren / Corriger** a week: add a missing entry for one of the roofers, with a reason.
 5. **Sites / Werven / Chantiers**, Rijwoning Brugge: the gutter work order is complete (with a photo on a local demo). **Accept / Aanvaarden / Accepter** it, or **Send back / Terugsturen / Renvoyer** it with a reason. At Mechelen, one order was already sent back.
 
-6. **Today**, under the overview, **Obligations / Verplichtingen / Obligations**: for each of Tom's sites, which official obligations apply today and why. Appartementen Mechelen has no declaration of works, so its attendance rules show as **Unknown** with the next step. Appartementen Gent waits for the installation's CIaO start date. Rijwoning Brugge is below the threshold, so attendance is under **Not applicable**. **Rules and sources** names the law behind each rule.
+6. **Today**, in its own card below the overview, **Obligations / Verplichtingen / Obligations**: for each of Tom's sites, which official obligations apply today and why. Appartementen Mechelen has no declaration of works, so its attendance rules show as **Unknown** with the next step. Appartementen Gent waits for the installation's CIaO start date. Rijwoning Brugge is below the threshold, so attendance is under **Not applicable**. **Rules and sources** names the law behind each rule.
 
 A supervisor sees only the sites they supervise. Sign in as **Jan Renard**, who supervises Basisschool Leuven and Kantoren Namen, to compare (on a public demo, after **Show all**).
 

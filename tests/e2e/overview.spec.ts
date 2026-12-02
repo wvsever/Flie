@@ -61,6 +61,10 @@ test('the overview lists obligations per site, keeps a missing declaration unkno
   await signInAs(admin, /Alex Admin/);
   const obligations = admin.getByRole('region', { name: 'Obligations' });
   await expect(obligations).toContainText('Harbour Lane renovation (demo)');
+  // Its own full-width card below both columns, not squeezed inside the overview.
+  await expect(
+    admin.getByRole('region', { name: 'Overview' }).getByRole('region', { name: 'Obligations' }),
+  ).toHaveCount(0);
   // The yard has no declaration of works: every attendance rule stays unknown, on one line.
   const yard = obligations.locator('.site').filter({ hasText: 'Harbour Lane yard (demo)' });
   const missing = yard.getByRole('listitem').filter({
