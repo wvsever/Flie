@@ -65,13 +65,13 @@ test('the overview lists obligations per site, keeps a missing declaration unkno
   await expect(
     admin.getByRole('region', { name: 'Overview' }).getByRole('region', { name: 'Obligations' }),
   ).toHaveCount(0);
-  // The yard has no declaration of works: every attendance rule stays unknown, on one line.
+  // The yard has no declaration of works: every attendance rule stays not decided, under one reason.
   const yard = obligations.locator('.site').filter({ hasText: 'Harbour Lane yard (demo)' });
   const missing = yard.getByRole('listitem').filter({
-    hasText: 'No declaration of works is recorded for this site on this day.',
+    hasText: 'This site has no declaration of works for this day',
   });
   await expect(missing).toContainText('Daily presence in Checkinatwork (CIAW)');
-  await expect(missing).toContainText('Unknown');
+  await expect(missing).toContainText('Not decided yet');
   await missing
     .getByRole('link', { name: 'record the declaration of works for this site' })
     .click();
@@ -88,7 +88,7 @@ test('the overview lists obligations per site, keeps a missing declaration unkno
   await expect(
     obligations.getByRole('link', { name: /Welfare Act of 4 August 1996/ }).first(),
   ).toBeVisible();
-  await expect(obligations).toContainText('No legal instrument recorded yet');
+  await expect(obligations).toContainText('The law behind this rule is not recorded yet');
   await expect(obligations).not.toContainText(/compliant/i);
   await expectNoAxeViolations(admin);
   await adminContext.close();
