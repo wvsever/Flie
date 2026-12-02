@@ -187,6 +187,8 @@ export type MaterialKey =
 
 export interface DemoText {
   readonly materials: Record<MaterialKey, string>;
+  /** The customer who signs a completed order (E1, ADR 0027); invented. */
+  readonly customer: string;
   readonly company: string;
   readonly roofer: string;
   readonly electrician: string;
@@ -324,6 +326,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       insulationBoard: 'PIR-isolatieplaat 120 mm',
       screed: 'Zandcementchape',
     },
+    customer: 'Els Maes (klant, demo)',
     paperSheet: 'Ingevoerd van het papieren weekblad van de onderaannemer.',
     noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
     reopenReason: 'Middagpauze op vrijdag ontbreekt.',
@@ -429,6 +432,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       insulationBoard: 'Panneau isolant PIR 120 mm',
       screed: 'Chape sable-ciment',
     },
+    customer: 'Claire Dubois (cliente, démo)',
     paperSheet: 'Encodé depuis la feuille de semaine papier du sous-traitant.',
     noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',
     reopenReason: 'La pause de midi du vendredi manque.',

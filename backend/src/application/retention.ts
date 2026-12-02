@@ -27,6 +27,8 @@ export interface RetentionDeps {
   readonly objects: ObjectStore;
   readonly clock: Clock;
   readonly companyTimeZone: () => Promise<string>;
+  /** Material rows deleted per night, from the installation's settings (MATERIAL_ROWS_PER_NIGHT). */
+  readonly materialRowsPerNight?: number;
 }
 
 export async function getRetentionPolicy(
@@ -166,8 +168,9 @@ export const PLANS_PER_SWEEP = 100;
 /** Work orders deleted per run; each can still hold up to 20 photo objects. */
 export const WORK_ORDERS_PER_SWEEP = 8;
 /**
- * Material rows deleted per run, with their audit events (E1, ADR 0026). An order is deleted only
- * once its material is gone, so a full order drains over a few nights within the row guard.
+ * Material rows deleted per run, with their audit events (E1, ADR 0026), unless the installation
+ * sets MATERIAL_ROWS_PER_NIGHT. An order is deleted only once its material is gone, so a full
+ * order drains over a few nights within the free tier's row guard.
  */
 export const MATERIAL_ROWS_PER_SWEEP = 12;
 /** Old audit events looked at per run, after the stored cursor. */
@@ -223,7 +226,11 @@ export async function sweepOldRecords(
     const material =
       draining.length === 0
         ? { rows: 0, auditEvents: 0 }
-        : await deps.retention.deleteMaterialsOf(draining, beforeIso, MATERIAL_ROWS_PER_SWEEP);
+        : await deps.retention.deleteMaterialsOf(
+            draining,
+            beforeIso,
+            deps.materialRowsPerNight ?? MATERIAL_ROWS_PER_SWEEP,
+          );
     const old = oldest.filter((order) => order.materials === 0);
     // Objects first: a failure here leaves the rows, so the next run tries the same orders again,
     // and deleting an object that is already gone is not an error.
@@ -235,7 +242,7 @@ export async function sweepOldRecords(
       }
     const deleted =
       old.length === 0
-        ? { workOrders: 0, changes: 0, photos: 0, materials: 0, auditEvents: 0 }
+        ? { workOrders: 0, changes: 0, photos: 0, materials: 0, signatures: 0, auditEvents: 0 }
         : await deps.retention.deleteWorkOrders(
             old.map((order) => order.id),
             beforeIso,

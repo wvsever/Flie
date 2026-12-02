@@ -588,3 +588,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — E1, C5.
 
 **Owning detail** — [ADR 0026](adr/0026-materials-ledger.md)
+
+## D-857bd205-5803-4488-9da4-bd3058fee313
+
+**Customer signatures bound to the work-order version and summary they were shown**
+
+**Status** — Accepted by the project owner, 2 December 2026, with offline signing. Implemented locally with synthetic data.
+
+**Decision and reason** — On a completed work order, the customer types their name and may draw a signature on the worker's phone. The phone sends the order version and a SHA-256 digest of the summary it showed; the server refuses the signature if the order moved on or its summary differs, and otherwise stores a snapshot of the order with its digest. A later completion needs a new signature. The drawing is stored as stroke points in D1, so no object storage or paid service is needed, and the signature waits in the outbox when offline. Flie claims no legal effect ([REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d](regulations-details.md#reg-50f8ba6a-1828-4cd3-b829-393a2fc28e1d)).
+
+**Alternatives considered** — An image in R2, which a free demo does not have; signing online only, which fails where sites have no signal; storing the signature against the order without a digest of what was shown, which cannot prove what the customer saw.
+
+**Affected tickets** — E1.
+
+**Owning detail** — [ADR 0027](adr/0027-customer-signatures.md)

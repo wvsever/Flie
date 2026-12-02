@@ -165,3 +165,73 @@ test('the worker books material on their order, also offline, and the supervisor
   await expectNoAxeViolations(supervisor);
   await supervisorContext.close();
 });
+
+test('the customer signs completed work on the worker’s phone, also offline, and the supervisor sees it', async ({
+  browser,
+}) => {
+  const title = `Paint the hall ${String(Date.now())} (demo)`;
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto(`/sites/${HARBOUR}`);
+  const adminOrders = admin.getByRole('region', { name: 'Work orders' });
+  await adminOrders.getByLabel('Title').fill(title);
+  await adminOrders.getByRole('button', { name: 'Create' }).click();
+  const row = adminOrders.getByRole('listitem').filter({ hasText: title });
+  await row.getByLabel('Assign to').selectOption({ label: 'Robin Worker (demo)' });
+  await row.getByRole('button', { name: 'Assign' }).click();
+  await expect(row).toContainText('For Robin Worker (demo)');
+  await adminContext.close();
+
+  const workerContext = await browser.newContext();
+  const worker = await workerContext.newPage();
+  await signInAs(worker, /Robin Worker/);
+  const mine = worker
+    .getByRole('region', { name: 'Work orders' })
+    .getByRole('listitem')
+    .filter({ hasText: title });
+  await mine.getByRole('button', { name: 'Start' }).click();
+  await mine.getByRole('button', { name: 'Mark complete' }).click();
+  await mine.getByLabel('Note for the supervisor (optional)').fill('Two coats');
+  await mine.getByRole('button', { name: 'Send' }).click();
+  await expect(mine).toContainText('Completed');
+  const signature = mine.getByRole('region', { name: 'Customer signature' });
+  await workerContext.setOffline(true);
+  await signature.getByRole('button', { name: 'Ask the customer to sign' }).click();
+  await expect(signature).toContainText('I confirm this work was completed as described.');
+  await expect(signature).toContainText('Note: Two coats');
+  await signature.getByLabel('Your name').fill('Ann Peeters (demo customer)');
+  const pad = signature.getByRole('img', { name: 'Signature area' });
+  await pad.scrollIntoViewIfNeeded();
+  const box = await pad.boundingBox();
+  if (box === null) throw new Error('no signature area');
+  await worker.mouse.move(box.x + 20, box.y + box.height / 2);
+  await worker.mouse.down();
+  await worker.mouse.move(box.x + box.width / 2, box.y + 10, { steps: 5 });
+  await worker.mouse.move(box.x + box.width - 20, box.y + box.height - 10, { steps: 5 });
+  await worker.mouse.up();
+  await expectNoAxeViolations(worker);
+  await signature.getByRole('button', { name: 'Sign', exact: true }).click();
+  await expect(signature).toContainText('Waiting to send');
+  await workerContext.setOffline(false);
+  await worker.evaluate(() => window.dispatchEvent(new Event('online')));
+  await expect(signature).not.toContainText('Waiting to send');
+  await expect(signature).toContainText('Signed by Ann Peeters (demo customer)');
+  await workerContext.close();
+
+  const supervisorContext = await browser.newContext();
+  const supervisor = await supervisorContext.newPage();
+  await signInAs(supervisor, /Sam Supervisor/);
+  await supervisor.goto(`/sites/${HARBOUR}`);
+  const review = supervisor
+    .getByRole('region', { name: 'Work orders' })
+    .getByRole('listitem')
+    .filter({ hasText: title });
+  const seen = review.getByRole('region', { name: 'Customer signature' });
+  await expect(seen).toContainText('Signed by Ann Peeters (demo customer)');
+  await expect(
+    seen.getByRole('img', { name: 'Signature of Ann Peeters (demo customer)' }),
+  ).toBeVisible();
+  await expect(seen.getByRole('button', { name: 'Ask the customer to sign' })).toHaveCount(0);
+  await supervisorContext.close();
+});

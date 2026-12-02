@@ -378,6 +378,20 @@ export interface Material {
   readonly mine: boolean;
 }
 
+/** A customer's signature on a completed work order (E1, ADR 0027). */
+export interface Signature {
+  readonly id: string;
+  readonly orderVersion: number;
+  readonly signerName: string;
+  /** Points "x,y" on a 1000 by 400 grid; strokes separated by ";". Empty when signed by name. */
+  readonly strokes: string;
+  readonly digest: string;
+  readonly signedAt: string;
+  readonly capturedByName: string;
+  /** The signed version is the order's last completion. */
+  readonly current: boolean;
+}
+
 /** A person assigned to a site on the day and the duties the rules give them there (BC1). */
 export interface PersonOnSite {
   readonly workerId: string;

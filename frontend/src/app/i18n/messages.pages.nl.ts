@@ -519,7 +519,8 @@ export const pagesNl: PageMessages = {
   'materials.offline': 'Ongedaan maken vraagt een verbinding. Probeer opnieuw als je online bent.',
   'materials.refused.not-bookable':
     'Materiaal boek je alleen op werk dat bezig of klaar is, niet voor de start of na aanvaarding.',
-  'materials.refused.too-many-materials': 'Deze opdracht heeft haar 40 boekingen bereikt.',
+  'materials.refused.too-many-materials':
+    'Deze opdracht heeft het aantal boekingen bereikt dat deze installatie toelaat.',
   'materials.refused.worker-inactive': 'Je medewerkersfiche is niet meer actief.',
   'materials.refused.already-reversed': 'Die boeking is al ongedaan gemaakt.',
   'materials.refused.not-reversible':
@@ -536,6 +537,33 @@ export const pagesNl: PageMessages = {
   'materials.unit.roll': 'rollen',
   'materials.unit.box': 'dozen',
   'materials.unit.pack': 'pakken',
+  'signature.title': 'Handtekening van de klant',
+  'signature.ask': 'Laat de klant tekenen',
+  'signature.signedBy': 'Getekend door {name}',
+  'signature.earlierVersion': 'Voor een eerdere versie: het huidige werk is niet getekend',
+  'signature.drawingOf': 'Handtekening van {name}',
+  'signature.waiting': 'Wacht om te versturen',
+  'signature.discard': 'Weggooien',
+  'signature.note': 'Opmerking: {note}',
+  'signature.today': 'Datum: {date}',
+  'signature.purpose': 'Ik bevestig dat dit werk is uitgevoerd zoals beschreven.',
+  'signature.name': 'Uw naam',
+  'signature.draw': 'Teken hieronder met uw vinger (niet verplicht)',
+  'signature.pad': 'Tekenvak voor de handtekening',
+  'signature.privacy':
+    'Het bedrijf bewaart uw naam en handtekening bij deze werkopdracht, zolang het de opdracht bewaart.',
+  'signature.sign': 'Tekenen',
+  'signature.clear': 'Wissen',
+  'signature.cancel': 'Annuleren',
+  'signature.nameMissing': 'Vul de naam van de klant in.',
+  'signature.thanks': 'Getekend. Dank u.',
+  'signature.refused.stale-version':
+    'De opdracht is gewijzigd nadat de klant ze zag. Laat opnieuw tekenen.',
+  'signature.refused.not-signable': 'Alleen afgewerkt werk kan getekend worden.',
+  'signature.refused.changed-since-shown':
+    'Het werk is gewijzigd nadat de klant het zag. Laat opnieuw tekenen.',
+  'signature.refused.already-signed': 'Deze versie van het werk is al getekend.',
+  'signature.refused.other': 'De handtekening is geweigerd.',
   'compliance.keep': 'Bewaren als bewijs',
   'compliance.kept': 'Bewaard. Het verandert niet als de regels of gegevens veranderen.',
   'compliance.offline': 'Bewijs bewaren en een status vastleggen vragen een verbinding.',

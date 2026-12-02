@@ -533,7 +533,8 @@ export const pagesFr: PageMessages = {
   'materials.offline': 'L’annulation demande une connexion. Réessayez une fois en ligne.',
   'materials.refused.not-bookable':
     'Le matériel se comptabilise seulement sur un travail en cours ou terminé, pas avant le début ni après acceptation.',
-  'materials.refused.too-many-materials': 'Cet ordre a atteint ses 40 écritures.',
+  'materials.refused.too-many-materials':
+    'Cet ordre a atteint le nombre d’écritures que cette installation permet.',
   'materials.refused.worker-inactive': 'Votre fiche d’ouvrier n’est plus active.',
   'materials.refused.already-reversed': 'Cette écriture a déjà été annulée.',
   'materials.refused.not-reversible':
@@ -550,6 +551,33 @@ export const pagesFr: PageMessages = {
   'materials.unit.roll': 'rouleaux',
   'materials.unit.box': 'boîtes',
   'materials.unit.pack': 'paquets',
+  'signature.title': 'Signature du client',
+  'signature.ask': 'Faire signer le client',
+  'signature.signedBy': 'Signé par {name}',
+  'signature.earlierVersion': 'Pour une version antérieure : le travail actuel n’est pas signé',
+  'signature.drawingOf': 'Signature de {name}',
+  'signature.waiting': 'En attente d’envoi',
+  'signature.discard': 'Abandonner',
+  'signature.note': 'Remarque : {note}',
+  'signature.today': 'Date : {date}',
+  'signature.purpose': 'Je confirme que ce travail a été réalisé comme décrit.',
+  'signature.name': 'Votre nom',
+  'signature.draw': 'Signez ci-dessous avec le doigt (facultatif)',
+  'signature.pad': 'Zone de signature',
+  'signature.privacy':
+    'L’entreprise conserve votre nom et votre signature avec cet ordre de travail, aussi longtemps qu’elle conserve l’ordre.',
+  'signature.sign': 'Signer',
+  'signature.clear': 'Effacer',
+  'signature.cancel': 'Annuler',
+  'signature.nameMissing': 'Indiquez le nom du client.',
+  'signature.thanks': 'Signé. Merci.',
+  'signature.refused.stale-version':
+    'L’ordre a changé après que le client l’a vu. Faites signer à nouveau.',
+  'signature.refused.not-signable': 'Seul un travail terminé peut être signé.',
+  'signature.refused.changed-since-shown':
+    'Le travail a changé après que le client l’a vu. Faites signer à nouveau.',
+  'signature.refused.already-signed': 'Cette version du travail est déjà signée.',
+  'signature.refused.other': 'La signature a été refusée.',
   'compliance.keep': 'Conserver comme preuve',
   'compliance.kept': 'Conservé. Cela ne change pas si les règles ou les données changent.',
   'compliance.offline': 'Conserver une preuve et enregistrer un statut nécessitent une connexion.',

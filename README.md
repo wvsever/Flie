@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/flie-logo.png" alt="Flie" width="360"></p>
 
-> **Planned demo improvement:** Google and Microsoft authentication followed by choosing a fictional employee, supervisor or administrator in one shared demo company. Existing one-click demonstration remains until verified cutover. [Implementation plan](docs/implementation-plan.md#ticket-demo-auth).
+> **Shared demo:** sign in with Google, Microsoft or a code by email, then choose a fictional employee, supervisor or administrator in one shared demo company. The demo keeps no password and no email address, and everything is reset every night. [Implementation plan](docs/implementation-plan.md#ticket-demo-auth).
 
 # Flie
 
@@ -15,7 +15,7 @@ Flie is a free, open-source app for small construction and field-service compani
 - **One tap to start the day.** Workers open Today, see the site they are planned on and tap start, break, resume or stop. **Use my location** suggests the nearest site without storing their position, and a printed code on site picks it for them.
 - **Works without signal.** Basements, new builds and rural sites are fine: taps wait on the phone and are sent exactly once when the connection returns.
 - **Their plan for the next two weeks**, with what changed since they last looked.
-- **Work orders with photos and material.** Workers start and complete the jobs assigned to them, add photos, resized on the phone and uploaded when there is signal, and book the material they used, also offline. A wrong booking is undone, never edited, so the list stays trustworthy for reordering and billing.
+- **Work orders with photos and material.** Workers start and complete the jobs assigned to them, add photos, resized on the phone and uploaded when there is signal, and book the material they used, also offline. A wrong booking is undone, never edited, so the list stays trustworthy for reordering and billing. The customer can sign the finished job on the worker's phone, even without signal.
 - **In their language.** English, Dutch and French, on any phone or desktop browser. No app store needed.
 
 ## What the office and supervisors get
