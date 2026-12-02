@@ -75,6 +75,12 @@ describe('MyAbsences', () => {
     field.dispatchEvent(new Event(field instanceof HTMLSelectElement ? 'change' : 'input'));
   }
 
+  /** The request form is closed until the worker asks for it. */
+  async function open(): Promise<void> {
+    button('Ask for time off')?.click();
+    await settle(fixture);
+  }
+
   beforeEach(() => {
     online = true;
     vi.spyOn(navigator, 'onLine', 'get').mockImplementation(() => online);
@@ -116,6 +122,8 @@ describe('MyAbsences', () => {
   it('asks for whole days over a range, with a reason from the list only', async () => {
     await render([]);
     expect(root.textContent).toContain('You have not asked for time off yet.');
+    expect(root.querySelector('form')).toBeNull();
+    await open();
     const options = [...root.querySelectorAll('#absence-category option')].map((o) =>
       o.getAttribute('value'),
     );
@@ -147,10 +155,13 @@ describe('MyAbsences', () => {
     http.expectOne('/api/v1/me/absence-requests').flush({ requests: [PENDING] });
     await settle(fixture);
     expect(root.textContent).toContain('Request sent.');
+    // The form closes once the request is sent.
+    expect(root.querySelector('form')).toBeNull();
   });
 
   it('asks for part of a day and explains a time that does not exist', async () => {
     await render([]);
+    await open();
     type('absence-from', '2027-03-28');
     type('absence-to', '2027-03-28');
     root.querySelector<HTMLInputElement>('input[value="part"]')?.click();
@@ -176,6 +187,7 @@ describe('MyAbsences', () => {
   it('says asking needs a connection, and sends nothing offline', async () => {
     online = false;
     await render([PENDING]);
+    await open();
     expect(root.textContent).toContain('needs a connection');
     expect(button('Send request')?.disabled).toBe(true);
     expect(button('Cancel request')?.disabled).toBe(true);
@@ -184,10 +196,16 @@ describe('MyAbsences', () => {
 
   it('refuses a backwards range before sending', async () => {
     await render([]);
+    await open();
     type('absence-from', shiftDays(today, 5));
     type('absence-to', shiftDays(today, 3));
     await settle(fixture);
     expect(root.textContent).toContain('at most 31 days in all');
     expect(button('Send request')?.disabled).toBe(true);
+    // Cancel closes the form again; nothing is sent.
+    button('Cancel')?.click();
+    await settle(fixture);
+    expect(root.querySelector('form')).toBeNull();
+    http.expectNone({ method: 'POST' });
   });
 });

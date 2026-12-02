@@ -17,6 +17,7 @@ test('a worker asks for time off, an administrator approves it, and the worker s
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
   const timeOff = worker.getByRole('region', { name: 'Time off' });
+  await timeOff.getByRole('button', { name: 'Ask for time off' }).click();
   await timeOff.getByLabel('Reason').selectOption({ label: 'Compensatory rest day' });
   await timeOff.getByLabel('First day').fill(first);
   await timeOff.getByLabel('Last day').fill(last);
@@ -59,6 +60,7 @@ test('the time-off form fits a narrow phone: date and time boxes stay inside the
   const page = await context.newPage();
   await signInAs(page, /Robin Worker/);
   const timeOff = page.getByRole('region', { name: 'Time off' });
+  await timeOff.getByRole('button', { name: 'Ask for time off' }).click();
   await timeOff.getByRole('radio', { name: 'Part of each day' }).check();
   const card = await timeOff.boundingBox();
   if (card === null) throw new Error('The time-off card is not visible.');

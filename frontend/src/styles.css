@@ -381,6 +381,11 @@ main:focus {
   min-width: 0;
 }
 
+/* A card that has nothing to show leaves only Angular's comments; it takes no gap. */
+.col > :empty {
+  display: none;
+}
+
 /* Two columns on laptops; one column, in reading order, on phones and tablets. The main
    column holds what people come for; the side column holds summaries or the add form. */
 @media (min-width: 1024px) {

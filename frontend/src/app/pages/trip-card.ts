@@ -12,7 +12,7 @@ import { Api, ApiError } from '../api/api';
 import { TRIP_PURPOSES, type MyDay, type MyVehicles, type TripPurpose } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
-import { holdFocus } from '../shared/focus';
+import { afterPaint, holdFocus } from '../shared/focus';
 import { tripErrorKey } from '../shared/trip-errors';
 
 /**
@@ -30,19 +30,8 @@ import { tripErrorKey } from '../shared/trip-errors';
       @if (mine.vehicles.length > 0) {
         <section class="card" aria-labelledby="trip-heading">
           <h2 id="trip-heading">{{ i18n.t('trips.cardTitle') }}</h2>
-          <form class="form" (submit)="record($event)">
-            @if (mine.vehicles.length > 1) {
-              <div class="field">
-                <label class="field-label" for="trip-vehicle">{{ i18n.t('trips.vehicle') }}</label>
-                <select id="trip-vehicle" (change)="chooseVehicle($any($event.target).value)">
-                  @for (vehicle of mine.vehicles; track vehicle.id) {
-                    <option [value]="vehicle.id" [selected]="vehicle.id === vehicleId()">
-                      {{ vehicle.label }}
-                    </option>
-                  }
-                </select>
-              </div>
-            } @else {
+          @if (!entering()) {
+            @if (mine.vehicles.length === 1) {
               <p class="site-name">
                 {{ vehicle()?.label }}
                 @if (vehicle()?.plate; as plate) {
@@ -50,90 +39,132 @@ import { tripErrorKey } from '../shared/trip-errors';
                 }
               </p>
             }
-            <div class="form-row">
-              <div class="field grow">
-                <label class="field-label" for="trip-start">{{
-                  i18n.t('trips.startReadingUnit', { unit: vehicle()?.unit ?? '' })
-                }}</label>
-                <input
-                  id="trip-start"
-                  type="number"
-                  inputmode="numeric"
-                  min="0"
-                  step="1"
-                  required
-                  [value]="start()"
-                  (input)="start.set($any($event.target).value)"
-                />
-              </div>
-              <div class="field grow">
-                <label class="field-label" for="trip-end">{{
-                  i18n.t('trips.endReadingUnit', { unit: vehicle()?.unit ?? '' })
-                }}</label>
-                <input
-                  id="trip-end"
-                  type="number"
-                  inputmode="numeric"
-                  min="0"
-                  step="1"
-                  required
-                  [value]="end()"
-                  (input)="end.set($any($event.target).value)"
-                />
-              </div>
-            </div>
-            @if (distanceText(); as text) {
-              <p class="muted small" aria-live="polite">{{ text }}</p>
-            }
-            <div class="form-row">
-              <div class="field grow">
-                <label class="field-label" for="trip-date">{{ i18n.t('trips.date') }}</label>
-                <input
-                  id="trip-date"
-                  type="date"
-                  required
-                  [min]="mine.earliestDate"
-                  [max]="mine.date"
-                  [value]="date()"
-                  (input)="date.set($any($event.target).value)"
-                />
-              </div>
-              <div class="field grow">
-                <label class="field-label" for="trip-purpose">{{ i18n.t('trips.purpose') }}</label>
-                <select id="trip-purpose" (change)="purpose.set($any($event.target).value)">
-                  <option value="" [selected]="purpose() === ''">
-                    {{ i18n.t('common.none') }}
-                  </option>
-                  @for (option of purposes; track option) {
-                    <option [value]="option" [selected]="option === purpose()">
-                      {{ i18n.t(purposeKey(option)) }}
-                    </option>
-                  }
-                </select>
-              </div>
-            </div>
-            @if (sites().length > 0 && date() === mine.date) {
-              <div class="field">
-                <label class="field-label" for="trip-site">{{ i18n.t('trips.site') }}</label>
-                <select id="trip-site" (change)="siteId.set($any($event.target).value)">
-                  <option value="" [selected]="siteId() === ''">{{ i18n.t('common.none') }}</option>
-                  @for (site of sites(); track site.id) {
-                    <option [value]="site.id" [selected]="site.id === siteId()">
-                      {{ site.label }}
-                    </option>
-                  }
-                </select>
-              </div>
-            }
             <div class="row-actions">
-              <button type="submit" class="btn btn-primary" [disabled]="busy() || !complete()">
-                {{ i18n.t('trips.record') }}
+              <button id="trip-open" type="button" class="btn btn-secondary" (click)="open()">
+                {{ i18n.t('trips.open') }}
               </button>
               <a class="btn btn-secondary" routerLink="/trips">{{ i18n.t('trips.myTrips') }}</a>
             </div>
-          </form>
+          } @else {
+            <form class="form" (submit)="record($event)">
+              @if (mine.vehicles.length > 1) {
+                <div class="field">
+                  <label class="field-label" for="trip-vehicle">{{
+                    i18n.t('trips.vehicle')
+                  }}</label>
+                  <select id="trip-vehicle" (change)="chooseVehicle($any($event.target).value)">
+                    @for (vehicle of mine.vehicles; track vehicle.id) {
+                      <option [value]="vehicle.id" [selected]="vehicle.id === vehicleId()">
+                        {{ vehicle.label }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              } @else {
+                <p class="site-name">
+                  {{ vehicle()?.label }}
+                  @if (vehicle()?.plate; as plate) {
+                    ({{ plate }})
+                  }
+                </p>
+              }
+              <div class="form-row">
+                <div class="field grow">
+                  <label class="field-label" for="trip-start">{{
+                    i18n.t('trips.startReadingUnit', { unit: vehicle()?.unit ?? '' })
+                  }}</label>
+                  <input
+                    id="trip-start"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="1"
+                    required
+                    [value]="start()"
+                    (input)="start.set($any($event.target).value)"
+                  />
+                </div>
+                <div class="field grow">
+                  <label class="field-label" for="trip-end">{{
+                    i18n.t('trips.endReadingUnit', { unit: vehicle()?.unit ?? '' })
+                  }}</label>
+                  <input
+                    id="trip-end"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="1"
+                    required
+                    [value]="end()"
+                    (input)="end.set($any($event.target).value)"
+                  />
+                </div>
+              </div>
+              @if (distanceText(); as text) {
+                <p class="muted small" aria-live="polite">{{ text }}</p>
+              }
+              <div class="form-row">
+                <div class="field grow">
+                  <label class="field-label" for="trip-date">{{ i18n.t('trips.date') }}</label>
+                  <input
+                    id="trip-date"
+                    type="date"
+                    required
+                    [min]="mine.earliestDate"
+                    [max]="mine.date"
+                    [value]="date()"
+                    (input)="date.set($any($event.target).value)"
+                  />
+                </div>
+                <div class="field grow">
+                  <label class="field-label" for="trip-purpose">{{
+                    i18n.t('trips.purpose')
+                  }}</label>
+                  <select id="trip-purpose" (change)="purpose.set($any($event.target).value)">
+                    <option value="" [selected]="purpose() === ''">
+                      {{ i18n.t('common.none') }}
+                    </option>
+                    @for (option of purposes; track option) {
+                      <option [value]="option" [selected]="option === purpose()">
+                        {{ i18n.t(purposeKey(option)) }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              </div>
+              @if (sites().length > 0 && date() === mine.date) {
+                <div class="field">
+                  <label class="field-label" for="trip-site">{{ i18n.t('trips.site') }}</label>
+                  <select id="trip-site" (change)="siteId.set($any($event.target).value)">
+                    <option value="" [selected]="siteId() === ''">
+                      {{ i18n.t('common.none') }}
+                    </option>
+                    @for (site of sites(); track site.id) {
+                      <option [value]="site.id" [selected]="site.id === siteId()">
+                        {{ site.label }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              }
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary" [disabled]="busy() || !complete()">
+                  {{ i18n.t('trips.record') }}
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="close()">
+                  {{ i18n.t('common.cancel') }}
+                </button>
+              </div>
+            </form>
+          }
           @if (message(); as message) {
-            <p class="notice" [class.notice-error]="message.error" role="status">
+            <p
+              id="trip-notice"
+              tabindex="-1"
+              class="notice"
+              [class.notice-error]="message.error"
+              role="status"
+            >
               {{ message.text }}
             </p>
           }
@@ -157,6 +188,8 @@ export class TripCard implements OnInit {
   protected readonly purpose = signal<TripPurpose | ''>('');
   protected readonly siteId = signal('');
   protected readonly busy = signal(false);
+  /** The form stays closed until the worker asks for it; most days have no trip to enter. */
+  protected readonly entering = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   /** One id per trip being recorded, so a retried send is recognised as the same trip. */
   private mutationId = crypto.randomUUID();
@@ -216,6 +249,21 @@ export class TripCard implements OnInit {
     }
   }
 
+  /** Opens the form and moves to the end reading: the start is filled from the last trip. */
+  protected open(): void {
+    this.entering.set(true);
+    this.message.set(null);
+    afterPaint(() => {
+      const first = this.start() === '' ? 'trip-start' : 'trip-end';
+      document.getElementById(this.mine()?.vehicles.length === 1 ? first : 'trip-vehicle')?.focus();
+    });
+  }
+
+  protected close(): void {
+    this.entering.set(false);
+    afterPaint(() => document.getElementById('trip-open')?.focus());
+  }
+
   protected chooseVehicle(id: string): void {
     this.vehicleId.set(id);
     const last = this.mine()?.vehicles.find((vehicle) => vehicle.id === id)?.lastReading ?? null;
@@ -232,7 +280,7 @@ export class TripCard implements OnInit {
     const readings = this.readings();
     const vehicle = this.vehicle();
     if (readings === null || vehicle === null) return;
-    const restore = holdFocus();
+    const restore = holdFocus(() => document.getElementById('trip-notice'));
     this.busy.set(true);
     this.message.set(null);
     try {
@@ -256,6 +304,7 @@ export class TripCard implements OnInit {
       });
       this.purpose.set('');
       this.siteId.set('');
+      this.entering.set(false);
       await this.load();
       this.chooseVehicle(vehicle.id);
     } catch (error: unknown) {

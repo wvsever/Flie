@@ -860,6 +860,7 @@ export const pagesFr: PageMessages = {
   'trips.date': 'Date',
   'trips.purpose': 'Motif du trajet',
   'trips.site': 'Chantier',
+  'trips.open': 'Saisir un trajet',
   'trips.record': 'Enregistrer le trajet',
   'trips.myTrips': 'Mes trajets',
   'trips.recordedDone': 'Trajet enregistré : {distance} {unit}.',

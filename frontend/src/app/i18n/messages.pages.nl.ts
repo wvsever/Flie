@@ -845,6 +845,7 @@ export const pagesNl: PageMessages = {
   'trips.date': 'Datum',
   'trips.purpose': 'Doel',
   'trips.site': 'Werf',
+  'trips.open': 'Rit invoeren',
   'trips.record': 'Rit registreren',
   'trips.myTrips': 'Mijn ritten',
   'trips.recordedDone': 'Rit geregistreerd: {distance} {unit}.',
