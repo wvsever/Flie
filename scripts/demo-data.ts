@@ -1270,12 +1270,15 @@ async function timeOffRequests(): Promise<number> {
     { key: 'e6', category: 'training', from: 18, days: 1, half: true },
   ];
   for (const request of asked) {
-    const days: { date: string; startsAt?: string; endsAt?: string }[] = [];
-    let date = workdayFrom(addDays(today, request.from));
-    while (days.length < request.days) {
-      days.push(request.half === true ? { date, startsAt: '08:00', endsAt: '12:00' } : { date });
-      date = workdayFrom(addDays(date, 1));
-    }
+    // One request covers consecutive days, so start where that many days in a row are all
+    // workdays: a weekend or a public holiday (Christmas, three weeks before it) must not split it.
+    let start = workdayFrom(addDays(today, request.from));
+    const run = (from: string): string[] =>
+      Array.from({ length: request.days }, (_, n) => addDays(from, n));
+    while (!run(start).every(isWorkday)) start = workdayFrom(addDays(start, 1));
+    const days = run(start).map((date) =>
+      request.half === true ? { date, startsAt: '08:00', endsAt: '12:00' } : { date },
+    );
     const created = await api<{ request: { id: string; version: number } }>(
       request.key,
       'POST',
