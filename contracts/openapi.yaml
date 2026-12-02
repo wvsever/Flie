@@ -1885,6 +1885,65 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/signatures:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listWorkOrderSignatures
+      summary: Customer signatures of a work order, oldest first (E1, ADR 0027).
+      description: Same access as the work order; anyone else gets 404.
+      responses:
+        '200':
+          description: The signatures, each saying whether it covers the order's last completion.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [signatures]
+                properties:
+                  signatures:
+                    type: array
+                    items: { $ref: '#/components/schemas/Signature' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: signWorkOrder
+      summary: Stores a customer's signature for the completed version they were shown (E1, ADR 0027).
+      description: >-
+        The assigned worker, the site's supervisor that day or an administrator. The order must be completed (409
+        not-signable) at the given version (409 stale-version), and shownDigest, the SHA-256 of the canonical summary
+        the customer saw, must match the server's (409 changed-since-shown). The id is chosen by the client: the same
+        request again answers 200, another under the same id is 409 mutation-reused. One signature per version (409
+        already-signed). Flie claims no legal effect.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, version, signerName, shownDigest]
+              properties:
+                id: { type: string, format: uuid }
+                version: { type: integer, minimum: 1 }
+                signerName: { type: string, minLength: 1, maxLength: 80 }
+                strokes:
+                  type: string
+                  maxLength: 16384
+                  description: 'Points "x,y" on a 1000 by 400 grid, spaces between points, ";" between strokes; empty to confirm by name only.'
+                shownDigest: { type: string, pattern: '^[0-9a-f]{64}$' }
+      responses:
+        '200':
+          description: A replay; the stored signature.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SignatureResult' }
+        '201':
+          description: Signed.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SignatureResult' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/photos/{photoId}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -3179,6 +3238,25 @@ components:
               evaluations:
                 type: array
                 items: { $ref: '#/components/schemas/ComplianceEvaluation' }
+    Signature:
+      type: object
+      required: [id, orderVersion, signerName, strokes, digest, signedAt, capturedByName, current]
+      properties:
+        id: { type: string, format: uuid }
+        orderVersion: { type: integer, minimum: 1 }
+        signerName: { type: string }
+        strokes: { type: string }
+        digest: { type: string, description: 'SHA-256 of the stored snapshot of the order.' }
+        signedAt: { type: string, format: date-time }
+        capturedByName: { type: string }
+        current:
+          { type: boolean, description: "The signed version is the order's last completion." }
+    SignatureResult:
+      type: object
+      required: [signature, replayed]
+      properties:
+        signature: { $ref: '#/components/schemas/Signature' }
+        replayed: { type: boolean }
     MaterialUnit:
       type: string
       enum: [piece, metre, square-metre, cubic-metre, kilogram, tonne, litre, bag, roll, box, pack]

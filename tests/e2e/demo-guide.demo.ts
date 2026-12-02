@@ -98,7 +98,11 @@ test('Tom Wouters reviews weeks, the approval history and work to accept', async
 
 test('Tom Wouters sees his sites’ facts without the contract value', async ({ page }) => {
   await signInAs(page, 'Tom Wouters');
-  const obligations = page.getByRole('region', { name: 'Verplichtingen' });
+  await page
+    .getByRole('navigation', { name: 'Hoofdmenu' })
+    .getByRole('link', { name: 'Verplichtingen' })
+    .click();
+  const obligations = page.getByRole('region', { name: 'Verplichtingen', exact: true });
   await expect(
     obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }).locator('.facts'),
   ).toHaveText(
@@ -139,9 +143,13 @@ test('Kevin Vermeulen sees next week’s plan, people and an exportable week', a
   expect(csv).toContain('"Tom Wouters"');
 });
 
-test('Kevin Vermeulen sees the obligations per site on Today', async ({ page }) => {
+test('Kevin Vermeulen sees the obligations per site on their own page', async ({ page }) => {
   await signInAs(page, 'Kevin Vermeulen');
-  const obligations = page.getByRole('region', { name: 'Verplichtingen' });
+  await expect(page.getByRole('region', { name: 'Verplichtingen vandaag' })).toContainText(
+    'Basisschool Leuven · 1 verplicht',
+  );
+  await page.goto('/obligations');
+  const obligations = page.getByRole('region', { name: 'Verplichtingen', exact: true });
   // Covered cleaning at the school: CIaO is required.
   const school = obligations.locator('.site').filter({ hasText: 'Basisschool Leuven' });
   await expect(

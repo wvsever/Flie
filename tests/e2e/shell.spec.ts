@@ -42,6 +42,7 @@ test('an administrator reaches every destination from the tab bar and its More m
   const more = nav.getByRole('button', { name: 'More' });
   await more.click();
   for (const name of [
+    'Obligations',
     'Workers',
     'People',
     'Payroll export',
@@ -60,6 +61,27 @@ test('an administrator reaches every destination from the tab bar and its More m
   await more.click();
   await page.keyboard.press('Escape');
   await expect(nav.getByRole('link', { name: 'Settings', exact: true })).toBeHidden();
+});
+
+test('a supervisor finds Obligations in the tab bar, a worker does not', async ({ browser }) => {
+  const supervisorContext = await browser.newContext();
+  const supervisor = await supervisorContext.newPage();
+  await signInAs(supervisor, /Sam Supervisor/);
+  const nav = supervisor.getByRole('navigation', { name: 'Main' });
+  for (const name of ['Today', 'Hours', 'Sites', 'Obligations']) {
+    await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  }
+  await expect(nav.getByRole('button', { name: 'More' })).toHaveCount(0);
+  await nav.getByRole('link', { name: 'Obligations', exact: true }).click();
+  await expect(supervisor.getByRole('heading', { level: 1, name: 'Obligations' })).toBeVisible();
+  await supervisorContext.close();
+
+  const workerContext = await browser.newContext();
+  const worker = await workerContext.newPage();
+  await signInAs(worker, /Robin Worker/);
+  await worker.goto('/obligations');
+  await expect(worker.getByRole('heading', { level: 1, name: 'Obligations' })).toHaveCount(0);
+  await workerContext.close();
 });
 
 test('signing out lands on sign-in even when the server cannot end the session', async ({

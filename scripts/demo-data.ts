@@ -21,7 +21,7 @@
  *                                          (the public demo's company: no photos, no live clock-ins)
  */
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -909,6 +909,9 @@ interface WorkOrder {
   readonly id: string;
   readonly version: number;
   readonly state: string;
+  readonly title: string;
+  readonly description: string;
+  readonly completionNote: string | null;
 }
 
 /** Photos the assigned worker took while the work was in progress. */
@@ -950,6 +953,43 @@ const MATERIALS: Partial<Record<keyof DemoText['workOrders'], [MaterialKey, numb
   screed: [['screed', 1_800, 'cubic-metre']],
 };
 let materialRows = 0;
+let signatures = 0;
+
+/** What the customer is shown, digested as the phone does (ADR 0027). */
+async function signAsCustomer(as: PersonKey, order: WorkOrder): Promise<void> {
+  const current = await api<WorkOrder>(as, 'GET', `/work-orders/${order.id}`);
+  const { materials } = await api<{
+    materials: { item: string; unit: string; quantityThousandths: number }[];
+  }>(as, 'GET', `/work-orders/${order.id}/materials`);
+  const totals = new Map<string, { item: string; unit: string; quantityThousandths: number }>();
+  for (const row of materials) {
+    const item = row.item.toLowerCase();
+    const key = `${item}\u0000${row.unit}`;
+    totals.set(key, {
+      item,
+      unit: row.unit,
+      quantityThousandths: (totals.get(key)?.quantityThousandths ?? 0) + row.quantityThousandths,
+    });
+  }
+  const list = [...totals.values()]
+    .filter((t) => t.quantityThousandths !== 0)
+    .sort((a, b) =>
+      a.item < b.item ? -1 : a.item > b.item ? 1 : a.unit < b.unit ? -1 : a.unit > b.unit ? 1 : 0,
+    );
+  const shown = JSON.stringify({
+    title: current.title,
+    description: current.description,
+    completionNote: current.completionNote,
+    materials: list,
+  });
+  await api(as, 'POST', `/work-orders/${order.id}/signatures`, {
+    id: randomUUID(),
+    version: current.version,
+    signerName: text.customer,
+    strokes: '60,260 120,140 180,250 240,150 300,240 360,170;420,220 520,200 640,230 760,190',
+    shownDigest: createHash('sha256').update(shown).digest('hex'),
+  });
+}
 
 async function workOrders(): Promise<number> {
   const plannedOn = (days: number): string => {
@@ -1080,6 +1120,11 @@ async function workOrders(): Promise<number> {
       'complete',
       step.note === undefined ? {} : { note: text.completionNotes[step.note] },
     );
+    if (step.key === 'gutter') {
+      // The homeowner signs the finished gutter on the worker's phone (E1, ADR 0027).
+      await signAsCustomer(step.assignee, order);
+      signatures += 1;
+    }
     if (step.until === 'completed') continue;
     const reviewer = supervisorOf[step.site] ?? 'admin';
     if (step.until === 'returned') {
@@ -1760,6 +1805,7 @@ async function main(): Promise<void> {
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
+      ['a completed order signed by the customer', signatures >= 1],
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,

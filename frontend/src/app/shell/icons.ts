@@ -1,6 +1,7 @@
 /** Inline SVG paths (24×24, stroke) so icons work offline and need no font. */
 export const ICONS = {
   plan: 'M9 3h6v3H9ZM7 4.5H5V21h14V4.5h-2M8 11h8M8 15h8M8 19h5',
+  obligations: 'M9 12l2 2 4-4M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6Z',
   today: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
   hours:
     'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 14h3M8 18h6',
@@ -16,6 +17,10 @@ export const ICONS = {
     'M3 16V8h11v8M14 11h4l3 3v2h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
   more: 'M5 12h.01M12 12h.01M19 12h.01',
   official: 'M9 12l2 2 4-4M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z',
+  switchPerson: 'M16 3l4 4-4 4M20 7H8M8 21l-4-4 4-4M4 17h12',
+  language:
+    'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z',
+  signOut: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
 } as const;
 
 export type IconName = keyof typeof ICONS;

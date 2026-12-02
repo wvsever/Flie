@@ -127,13 +127,17 @@ flie-root:has(.sign-in-page) > :has(.sign-in-page) {
 .sign-in-lang {
   position: relative;
   align-self: flex-end;
+  display: flex;
+  align-items: center;
   color: var(--muted);
 }
 
+/* Centred on the control, whose height differs per browser (iOS Safari draws its own). */
 .sign-in-lang svg {
   position: absolute;
-  top: 0.75rem;
+  top: 50%;
   left: 0.75rem;
+  transform: translateY(-50%);
   pointer-events: none;
 }
 
