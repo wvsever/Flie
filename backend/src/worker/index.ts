@@ -86,6 +86,8 @@ import { D1PlanningStore } from './adapters/d1-planning-store';
 import type { PhotoDeps } from '../application/photos';
 import { bookMaterial, listMaterials, type MaterialDeps } from '../application/materials';
 import { D1MaterialStore } from './adapters/d1-material-store';
+import { listSignatures, signWorkOrder, type SignatureDeps } from '../application/signatures';
+import { D1SignatureStore } from './adapters/d1-signature-store';
 import { countSetting, MATERIAL_ROWS_PER_ORDER } from '../domain/materials';
 import { PHOTO_MAX_BYTES } from '../domain/photos';
 import { D1PhotoStore } from './adapters/d1-photo-store';
@@ -141,6 +143,7 @@ interface Context {
     WorkOrderDeps &
     PhotoDeps &
     MaterialDeps &
+    SignatureDeps &
     PlanningDeps &
     RetentionDeps &
     AbsenceRequestDeps &
@@ -565,6 +568,15 @@ const SITE_HANDLERS = {
     withJson(c, async (body) => {
       const result = await bookMaterial(c.sites, c.actor, id(c), body);
       // A replay answers 200 with the stored row, so a resent booking is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'workOrder.signatures.list': siteRead(
+    (c) => listSignatures(c.sites, c.actor, id(c)),
+    (list) => ({ signatures: list }),
+  ),
+  'workOrder.signatures.sign': (c) =>
+    withJson(c, async (body) => {
+      const result = await signWorkOrder(c.sites, c.actor, id(c), body);
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
   'workOrder.photos.list': siteRead(
@@ -1332,6 +1344,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     workOrders: new D1WorkOrderStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
+    signatures: new D1SignatureStore(env.DB),
     materialRowsPerOrder: countSetting(env.MATERIAL_ROWS_PER_ORDER, MATERIAL_ROWS_PER_ORDER),
     materialRowsPerNight: countSetting(
       env.MATERIAL_ROWS_PER_NIGHT,

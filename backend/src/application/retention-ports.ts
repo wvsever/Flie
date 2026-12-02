@@ -33,6 +33,8 @@ export interface DeletedWorkOrders {
   readonly photos: number;
   /** Material rows booked on them (E1, ADR 0026), deleted before their orders in small steps. */
   readonly materials: number;
+  /** Customer signatures on them (E1, ADR 0027). */
+  readonly signatures: number;
   readonly auditEvents: number;
 }
 
