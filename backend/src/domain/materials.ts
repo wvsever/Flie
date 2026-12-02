@@ -21,10 +21,18 @@ export type MaterialUnit = (typeof MATERIAL_UNITS)[number];
 
 export const ITEM_MAX = 80;
 /**
- * Rows per order, bookings and reversals together. It keeps the nightly retention sweep,
- * which deletes whole orders with their rows and audit events, within its row guard.
+ * Rows per order, bookings and reversals together, unless the installation sets
+ * MATERIAL_ROWS_PER_ORDER. The default keeps the nightly retention run within the free tier's
+ * row guard; a company on a paid plan may raise it.
  */
 export const MATERIAL_ROWS_PER_ORDER = 40;
+
+/** A whole-number setting from the installation, within bounds; the default otherwise. */
+export function countSetting(raw: string | undefined, fallback: number, max = 1000): number {
+  if (raw === undefined || !/^\d{1,4}$/.test(raw.trim())) return fallback;
+  const value = Number(raw.trim());
+  return value >= 1 && value <= max ? value : fallback;
+}
 /** 1,000,000 units, in thousandths. */
 export const QUANTITY_MAX_THOUSANDTHS = 1_000_000_000;
 

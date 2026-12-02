@@ -44,6 +44,13 @@ export interface Env {
    */
   readonly CIAO_START_DATE?: string;
   /**
+   * Material bookings allowed per work order (E1, ADR 0026), 1 to 1000; 40 when unset. The
+   * default keeps the nightly retention run within Cloudflare's free tier; raise it on a paid plan.
+   */
+  readonly MATERIAL_ROWS_PER_ORDER?: string;
+  /** Material rows the nightly retention run deletes, 1 to 1000; 12 when unset. */
+  readonly MATERIAL_ROWS_PER_NIGHT?: string;
+  /**
    * The CIaO adapter (ADR 0018): off unless "enabled", with CIAO_ENVIRONMENT ("simulation" or
    * "production"), CIAO_CLIENT_ID (the Chaman client id), CIAO_KEY_ALGORITHM ("RS256" or
    * "ES384") and the secret CIAO_PRIVATE_KEY (PKCS #8 PEM), and OFFICIAL_ID_KEY for the

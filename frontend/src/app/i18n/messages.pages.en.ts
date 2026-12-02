@@ -515,7 +515,8 @@ export const pagesEn = {
   'materials.offline': 'Undo needs a connection. Try again when you are online.',
   'materials.refused.not-bookable':
     'Material is booked only on work in progress or completed, not before it starts or once accepted.',
-  'materials.refused.too-many-materials': 'This order has reached its 40 bookings.',
+  'materials.refused.too-many-materials':
+    'This order has reached the number of bookings this installation allows.',
   'materials.refused.worker-inactive': 'Your worker record is no longer active.',
   'materials.refused.already-reversed': 'That booking was already undone.',
   'materials.refused.not-reversible':
