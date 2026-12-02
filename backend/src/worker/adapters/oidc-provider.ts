@@ -71,6 +71,30 @@ async function unverifiedIdTokenClaims(response: Response): Promise<Record<strin
 }
 
 /**
+ * What an operator log may say about a failed sign-in: the error's class, the library's code and
+ * message, and the provider's OAuth error. Never its cause, which can hold the token response.
+ */
+export function signInFailureDetails(error: unknown): Record<string, string | number> {
+  if (!(error instanceof Error)) return { error: typeof error };
+  const details: Record<string, string | number> = {
+    error: error.name,
+    reason: error.message.slice(0, 300),
+  };
+  if (
+    error instanceof oauth.ResponseBodyError ||
+    error instanceof oauth.AuthorizationResponseError
+  ) {
+    details['oauthError'] = error.error.slice(0, 100);
+    if (error.error_description !== undefined)
+      details['oauthErrorDescription'] = error.error_description.slice(0, 300);
+  }
+  if (error instanceof oauth.ResponseBodyError) details['status'] = error.status;
+  const code = (error as { code?: unknown }).code;
+  if (typeof code === 'string') details['code'] = code;
+  return details;
+}
+
+/**
  * OIDC authorization code flow with PKCE (S256), state and nonce, built on
  * oauth4webapi (OpenID Certified). The library validates the ID token's
  * issuer, audience, expiry, issued-at and nonce. The token comes directly
@@ -147,6 +171,29 @@ export class OauthOidcProvider implements OidcProvider {
   }
 
   async completeSignIn(input: {
+    callbackUrl: URL;
+    redirectUri: string;
+    state: string;
+    nonce: string;
+    codeVerifier: string;
+  }): Promise<{ issuer: string; subject: string }> {
+    try {
+      return await this.exchange(input);
+    } catch (error) {
+      // The person only sees that sign-in could not be verified; the operator needs to know why.
+      console.warn(
+        JSON.stringify({
+          level: 'warn',
+          message: 'oidc sign-in failed',
+          issuer: this.config.issuer,
+          ...signInFailureDetails(error),
+        }),
+      );
+      throw error;
+    }
+  }
+
+  private async exchange(input: {
     callbackUrl: URL;
     redirectUri: string;
     state: string;

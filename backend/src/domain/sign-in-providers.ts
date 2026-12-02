@@ -47,46 +47,94 @@ function isHttpsUrl(value: string): boolean {
   }
 }
 
-function readSecrets(secretsJson: string | undefined): ReadonlyMap<string, string> | null {
-  if (isBlank(secretsJson)) return new Map();
+/**
+ * Why configuration offers no provider, for the operator log. It names the setting and the
+ * rule that failed, never a value: the secrets may be in the text that could not be read.
+ */
+export type SignInProviderProblem =
+  | 'secrets-not-json'
+  | 'secrets-not-object'
+  | 'secret-not-string'
+  | 'providers-not-json'
+  | 'providers-not-list'
+  | 'providers-count'
+  | 'provider-not-object'
+  | 'provider-id'
+  | 'provider-name'
+  | 'provider-issuer'
+  | 'provider-client-id'
+  | 'provider-tenant-issuer';
+
+export interface SignInProviderReading {
+  readonly providers: readonly SignInProviderConfig[];
+  /** Set when providers were configured but none could be offered. */
+  readonly problem: SignInProviderProblem | null;
+  /** Index of the list entry the problem is in, when it is about one entry. */
+  readonly entry?: number;
+  /** Secret keys with no provider of that id: a likely typing mistake, worth a warning only. */
+  readonly unmatchedSecretIds: readonly string[];
+}
+
+type Secrets =
+  | { readonly ok: true; readonly secrets: ReadonlyMap<string, string> }
+  | { readonly ok: false; readonly problem: SignInProviderProblem };
+
+function readSecrets(secretsJson: string | undefined): Secrets {
+  if (isBlank(secretsJson)) return { ok: true, secrets: new Map() };
   let parsed: unknown;
   try {
     parsed = JSON.parse(secretsJson);
   } catch {
-    return null;
+    return { ok: false, problem: 'secrets-not-json' };
   }
-  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return null;
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed))
+    return { ok: false, problem: 'secrets-not-object' };
   const secrets = new Map<string, string>();
   for (const [id, secret] of Object.entries(parsed)) {
-    if (typeof secret !== 'string') return null;
+    if (typeof secret !== 'string') return { ok: false, problem: 'secret-not-string' };
     secrets.set(id, secret);
   }
-  return secrets;
+  return { ok: true, secrets };
+}
+
+function refused(problem: SignInProviderProblem, entry?: number): SignInProviderReading {
+  return {
+    providers: [],
+    problem,
+    ...(entry === undefined ? {} : { entry }),
+    unmatchedSecretIds: [],
+  };
 }
 
 function readList(
   providersJson: string,
   secrets: ReadonlyMap<string, string>,
-): readonly SignInProviderConfig[] {
+): SignInProviderReading {
   let parsed: unknown;
   try {
     parsed = JSON.parse(providersJson);
   } catch {
-    return [];
+    return refused('providers-not-json');
   }
-  if (!Array.isArray(parsed) || parsed.length === 0 || parsed.length > MAX_SIGN_IN_PROVIDERS)
-    return [];
+  if (!Array.isArray(parsed)) return refused('providers-not-list');
+  if (parsed.length === 0 || parsed.length > MAX_SIGN_IN_PROVIDERS)
+    return refused('providers-count');
   const providers: SignInProviderConfig[] = [];
   const ids = new Set<string>();
   const issuers = new Set<string>();
-  for (const entry of parsed as unknown[]) {
-    if (typeof entry !== 'object' || entry === null) return [];
+  for (const [index, entry] of (parsed as unknown[]).entries()) {
+    if (typeof entry !== 'object' || entry === null) return refused('provider-not-object', index);
     const { id, name, issuer, clientId, tenantIssuer } = entry as Record<string, unknown>;
-    if (typeof id !== 'string' || !ID_PATTERN.test(id) || ids.has(id)) return [];
-    if (typeof name !== 'string' || name.trim() === '' || name.length > 40) return [];
-    if (typeof issuer !== 'string' || !isHttpsUrl(issuer) || issuers.has(issuer)) return [];
-    if (typeof clientId !== 'string' || clientId.trim() === '' || clientId.length > 200) return [];
-    if (tenantIssuer !== undefined && typeof tenantIssuer !== 'boolean') return [];
+    if (typeof id !== 'string' || !ID_PATTERN.test(id) || ids.has(id))
+      return refused('provider-id', index);
+    if (typeof name !== 'string' || name.trim() === '' || name.length > 40)
+      return refused('provider-name', index);
+    if (typeof issuer !== 'string' || !isHttpsUrl(issuer) || issuers.has(issuer))
+      return refused('provider-issuer', index);
+    if (typeof clientId !== 'string' || clientId.trim() === '' || clientId.length > 200)
+      return refused('provider-client-id', index);
+    if (tenantIssuer !== undefined && typeof tenantIssuer !== 'boolean')
+      return refused('provider-tenant-issuer', index);
     ids.add(id);
     issuers.add(issuer);
     providers.push({
@@ -98,26 +146,42 @@ function readList(
       ...(tenantIssuer === true ? { tenantIssuer: true } : {}),
     });
   }
-  return providers;
+  return {
+    providers,
+    problem: null,
+    unmatchedSecretIds: [...secrets.keys()].filter((id) => !ids.has(id)).slice(0, 8),
+  };
+}
+
+/** Reads the providers and, when configuration offers none or looks mistyped, says why. */
+export function readSignInProviders(settings: SignInProviderSettings): SignInProviderReading {
+  if (!isBlank(settings.providersJson)) {
+    const secrets = readSecrets(settings.secretsJson);
+    return secrets.ok
+      ? readList(settings.providersJson, secrets.secrets)
+      : refused(secrets.problem);
+  }
+  if (isBlank(settings.issuer) || isBlank(settings.clientId))
+    return { providers: [], problem: null, unmatchedSecretIds: [] };
+  return {
+    providers: [
+      {
+        id: DEFAULT_PROVIDER_ID,
+        name: null,
+        issuer: settings.issuer,
+        clientId: settings.clientId,
+        clientSecret: settings.clientSecret,
+      },
+    ],
+    problem: null,
+    unmatchedSecretIds: [],
+  };
 }
 
 export function parseSignInProviders(
   settings: SignInProviderSettings,
 ): readonly SignInProviderConfig[] {
-  if (!isBlank(settings.providersJson)) {
-    const secrets = readSecrets(settings.secretsJson);
-    return secrets === null ? [] : readList(settings.providersJson, secrets);
-  }
-  if (isBlank(settings.issuer) || isBlank(settings.clientId)) return [];
-  return [
-    {
-      id: DEFAULT_PROVIDER_ID,
-      name: null,
-      issuer: settings.issuer,
-      clientId: settings.clientId,
-      clientSecret: settings.clientSecret,
-    },
-  ];
+  return readSignInProviders(settings).providers;
 }
 
 /** A provider whose own sign-in button the app may show, under that provider's brand rules. */

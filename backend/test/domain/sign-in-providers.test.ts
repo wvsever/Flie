@@ -4,6 +4,7 @@ import {
   MAX_SIGN_IN_PROVIDERS,
   parseSignInProviders,
   providerBrand,
+  readSignInProviders,
 } from '../../src/domain/sign-in-providers';
 
 const first = {
@@ -133,5 +134,60 @@ describe('sign-in provider configuration', () => {
       'not a url',
     ])
       expect(providerBrand(issuer)).toBeNull();
+  });
+});
+
+describe('why sign-in provider configuration offers nothing', () => {
+  const providersJson = JSON.stringify([first, second]);
+
+  it('names a secrets setting that is not JSON, such as one typed with curly quotes', () => {
+    const reading = readSignInProviders({
+      providersJson,
+      secretsJson: '{\u201cfirst\u201d:\u201csynthetic-secret\u201d}',
+    });
+    expect(reading).toEqual({ providers: [], problem: 'secrets-not-json', unmatchedSecretIds: [] });
+  });
+
+  it('names secrets that are not an object of strings', () => {
+    expect(readSignInProviders({ providersJson, secretsJson: '"synthetic"' }).problem).toBe(
+      'secrets-not-object',
+    );
+    expect(readSignInProviders({ providersJson, secretsJson: '{"first":1}' }).problem).toBe(
+      'secret-not-string',
+    );
+  });
+
+  it('names the list entry and rule that failed', () => {
+    const reading = readSignInProviders({
+      providersJson: JSON.stringify([
+        first,
+        { ...second, issuer: 'http://second.example.invalid' },
+      ]),
+    });
+    expect(reading).toMatchObject({ providers: [], problem: 'provider-issuer', entry: 1 });
+    expect(readSignInProviders({ providersJson: '{' }).problem).toBe('providers-not-json');
+    expect(readSignInProviders({ providersJson: '{}' }).problem).toBe('providers-not-list');
+    expect(readSignInProviders({ providersJson: '[]' }).problem).toBe('providers-count');
+  });
+
+  it('lists secret keys that match no provider, such as a capitalised id', () => {
+    const reading = readSignInProviders({
+      providersJson,
+      secretsJson: JSON.stringify({ First: 'synthetic-secret', second: 'synthetic-secret' }),
+    });
+    expect(reading.problem).toBeNull();
+    expect(reading.unmatchedSecretIds).toEqual(['First']);
+    expect(reading.providers.map((provider) => provider.clientSecret)).toEqual([
+      undefined,
+      'synthetic-secret',
+    ]);
+  });
+
+  it('reports no problem when nothing is configured', () => {
+    expect(readSignInProviders({})).toEqual({
+      providers: [],
+      problem: null,
+      unmatchedSecretIds: [],
+    });
   });
 });

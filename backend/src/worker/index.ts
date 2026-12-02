@@ -94,9 +94,10 @@ import { D1TimeStore } from './adapters/d1-time-store';
 import { D1TimesheetStore } from './adapters/d1-timesheet-store';
 import { D1WorkOrderStore } from './adapters/d1-work-order-store';
 import {
-  parseSignInProviders,
   providerBrand,
+  readSignInProviders,
   type ProviderBrand,
+  type SignInProviderReading,
 } from '../domain/sign-in-providers';
 import demoSeedSql from '../../../database/seed/demo.sql';
 import {
@@ -192,6 +193,54 @@ interface SignInProviders {
   readonly find: OidcProviders;
 }
 
+/**
+ * Once per configuration an isolate reads: why sign-in is off, or which providers lack a secret.
+ * Names settings, ids and rules only, never a secret or the text that held one.
+ */
+function logSignInProviderReading(reading: SignInProviderReading): void {
+  if (reading.problem !== null) {
+    console.error(
+      JSON.stringify({
+        level: 'error',
+        message: 'sign-in providers not configured',
+        problem: reading.problem,
+        setting: reading.problem.startsWith('secret') ? 'OIDC_CLIENT_SECRETS' : 'OIDC_PROVIDERS',
+        ...(reading.entry === undefined ? {} : { entry: reading.entry }),
+      }),
+    );
+    return;
+  }
+  const withoutSecret = reading.providers
+    .filter((provider) => provider.clientSecret === undefined || provider.clientSecret === '')
+    .map((provider) => provider.id);
+  if (withoutSecret.length > 0 || reading.unmatchedSecretIds.length > 0)
+    console.warn(
+      JSON.stringify({
+        level: 'warn',
+        message: 'sign-in provider secrets do not match',
+        providersWithoutSecret: withoutSecret,
+        secretIdsWithoutProvider: reading.unmatchedSecretIds,
+      }),
+    );
+}
+
+/**
+ * Why a provider callback ended on the sign-in page. Never the code, state or anything the
+ * provider sent back except its standard OAuth error code, which names no person.
+ */
+function logCallbackRefused(context: Context, reason: string): void {
+  const providerError = context.url.searchParams.get('error');
+  console.warn(
+    JSON.stringify({
+      level: 'warn',
+      requestId: context.requestId,
+      message: 'sign-in callback refused',
+      reason,
+      ...(providerError !== null && /^[a-z_]{1,64}$/.test(providerError) ? { providerError } : {}),
+    }),
+  );
+}
+
 let cachedProviders: { key: string; providers: SignInProviders } | null = null;
 function signInProviders(env: Env): SignInProviders {
   const key = JSON.stringify([
@@ -202,13 +251,15 @@ function signInProviders(env: Env): SignInProviders {
     env.OIDC_CLIENT_SECRET,
   ]);
   if (cachedProviders?.key !== key) {
-    const configs = parseSignInProviders({
+    const reading = readSignInProviders({
       providersJson: env.OIDC_PROVIDERS,
       secretsJson: env.OIDC_CLIENT_SECRETS,
       issuer: env.OIDC_ISSUER,
       clientId: env.OIDC_CLIENT_ID,
       clientSecret: env.OIDC_CLIENT_SECRET,
     });
+    logSignInProviderReading(reading);
+    const configs = reading.providers;
     const adapters = new Map<string, OidcProvider>(
       configs.map((config) => [config.id, new OauthOidcProvider(config)]),
     );
@@ -948,8 +999,10 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     }),
 
   'auth.callback': async (context) => {
-    if (providersOffered(context).length === 0)
+    if (providersOffered(context).length === 0) {
+      logCallbackRefused(context, 'not-configured');
       return redirect('/sign-in?error=not-configured', context.requestId);
+    }
     if (context.demo === 'authenticated') {
       // A reviewer, never a company member: they choose a synthetic person next.
       const reviewer = await completeReviewerSignIn(
@@ -961,6 +1014,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       if (!reviewer.ok) {
         const reason =
           reviewer.failure.kind === 'conflict' ? reviewer.failure.reason : reviewer.failure.kind;
+        logCallbackRefused(context, reason);
         return redirect(`/sign-in?error=${encodeURIComponent(reason)}`, context.requestId);
       }
       return redirect(
@@ -978,6 +1032,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     if (!result.ok) {
       const reason =
         result.failure.kind === 'conflict' ? result.failure.reason : result.failure.kind;
+      logCallbackRefused(context, reason);
       return redirect(`/sign-in?error=${encodeURIComponent(reason)}`, context.requestId);
     }
     return redirect(
