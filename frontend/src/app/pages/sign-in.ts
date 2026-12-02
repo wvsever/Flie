@@ -80,6 +80,13 @@ const KNOWN_ERRORS = new Set([
       font-family: 'Segoe UI', var(--font, system-ui), sans-serif;
     }
 
+    /* A one-time code by email: the app's own outlined button, so it sits with the two above. */
+    .btn-email {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--muted);
+    }
+
     @media (prefers-color-scheme: dark) {
       .btn-brand-google {
         background: #131314;
@@ -253,20 +260,43 @@ const KNOWN_ERRORS = new Set([
                   </button>
                 }
                 @default {
-                  <button
-                    type="button"
-                    class="btn btn-primary btn-block btn-large"
-                    (click)="signInWithProvider(provider)"
-                    [disabled]="busy()"
-                  >
-                    {{
-                      provider.kind === 'email-code'
-                        ? i18n.t('signIn.withEmailCode')
-                        : provider.name === null
+                  @if (provider.kind === 'email-code') {
+                    <button
+                      type="button"
+                      class="btn-brand btn-email"
+                      (click)="signInWithProvider(provider)"
+                      [disabled]="busy()"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="m3 7 9 6 9-6" />
+                      </svg>
+                      <span>{{ i18n.t('signIn.withEmailCode') }}</span>
+                    </button>
+                  } @else {
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-block btn-large"
+                      (click)="signInWithProvider(provider)"
+                      [disabled]="busy()"
+                    >
+                      {{
+                        provider.name === null
                           ? i18n.t('signIn.button')
                           : i18n.t('signIn.with', { name: provider.name })
-                    }}
-                  </button>
+                      }}
+                    </button>
+                  }
                 }
               }
             }

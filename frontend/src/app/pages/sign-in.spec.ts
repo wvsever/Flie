@@ -175,7 +175,10 @@ describe('SignIn', () => {
     expect(branded.map((button) => button.textContent.trim())).toEqual([
       'Sign in with Google',
       'Sign in with Microsoft',
+      'Sign in with a code by email',
     ]);
+    // The email code gets the same outlined button with an envelope, not a different style.
+    expect(branded[2]?.classList.contains('btn-email')).toBe(true);
     expect(branded[0]?.classList.contains('btn-brand-google')).toBe(true);
     expect(branded[1]?.classList.contains('btn-brand-microsoft')).toBe(true);
     for (const button of branded)
@@ -183,7 +186,6 @@ describe('SignIn', () => {
     // An email-code provider is named by how it signs people in, in the page's own language.
     expect(buttons().map((button) => button.textContent.trim())).toEqual([
       'Sign in with Example ID',
-      'Sign in with a code by email',
     ]);
   });
 
