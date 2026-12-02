@@ -120,7 +120,6 @@ const KNOWN_ERRORS = new Set([
       font-size: clamp(1.75rem, 2.6vw, 2.375rem);
       font-weight: 700;
       line-height: 1.15;
-      letter-spacing: -0.01em;
       text-wrap: balance;
     }
 
@@ -157,31 +156,40 @@ const KNOWN_ERRORS = new Set([
       padding: 1rem;
     }
 
+    /* A small pill: globe, language name and the browser's own chevron. */
     .sign-in-lang {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 0.5rem;
+      position: relative;
+      align-self: flex-end;
       color: var(--muted);
+    }
+
+    .sign-in-lang svg {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      pointer-events: none;
     }
 
     .sign-in-lang .field {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
       margin: 0;
-    }
-
-    .sign-in-lang .field-label {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.875rem;
     }
 
     .sign-in-lang select {
       width: auto;
-      min-height: 44px;
-      padding-block: 0.25rem;
+      min-width: 0;
+      min-height: 40px;
+      padding: 0 0.5rem 0 2.25rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      background: transparent;
+      border-color: transparent;
+      border-radius: 999px;
+    }
+
+    .sign-in-lang select:hover {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
     }
 
     .sign-in-main {
@@ -275,18 +283,9 @@ const KNOWN_ERRORS = new Set([
       flex: none;
     }
 
-    .btn-brand:not(:disabled):hover {
-      box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
-    }
-
     .btn-brand:disabled {
       cursor: not-allowed;
       opacity: 0.6;
-    }
-
-    .btn-brand:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
     }
 
     .btn-brand-google {
@@ -425,8 +424,8 @@ const KNOWN_ERRORS = new Set([
           <!-- A globe, so the control is recognisable in a language the visitor cannot read. -->
           <svg
             viewBox="0 0 24 24"
-            width="18"
-            height="18"
+            width="16"
+            height="16"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
@@ -437,7 +436,7 @@ const KNOWN_ERRORS = new Set([
               d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"
             />
           </svg>
-          <flie-language-picker />
+          <flie-language-picker [hideLabel]="true" />
         </div>
 
         <div class="sign-in-main">

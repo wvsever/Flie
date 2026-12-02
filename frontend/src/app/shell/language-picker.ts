@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { I18n, isLanguage } from '../i18n/i18n.service';
 import { LANGUAGES, LANGUAGE_NAMES } from '../i18n/messages';
 
@@ -9,7 +9,9 @@ let nextId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="field">
-      <label class="field-label" [for]="id">{{ i18n.t('language.label') }}</label>
+      <label class="field-label" [class.visually-hidden]="hideLabel()" [for]="id">{{
+        i18n.t('language.label')
+      }}</label>
       <select [id]="id" (change)="choose($event)">
         @for (language of languages; track language) {
           <option [value]="language" [lang]="language" [selected]="language === i18n.language()">
@@ -22,6 +24,8 @@ let nextId = 0;
 })
 export class LanguagePicker {
   protected readonly i18n = inject(I18n);
+  /** Keep the name for screen readers only, where an icon beside the control says it. */
+  readonly hideLabel = input(false);
   protected readonly languages = LANGUAGES;
   protected readonly names = LANGUAGE_NAMES;
   protected readonly id = `language-${String(nextId++)}`;
