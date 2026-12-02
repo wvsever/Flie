@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { collectProblems, expectNoAxeViolations, signInAs } from './support';
 
 test('a signed-out visitor is sent to sign-in without console errors', async ({ page }) => {
@@ -160,11 +160,17 @@ test("a worker's Today on a laptop shows the day in three columns side by side",
   await expect(columns.nth(2).getByRole('region', { name: 'Time off' })).toBeVisible();
   // The page ends with its tallest column: nothing is stacked below (the other tests share
   // Robin's data, so the height itself depends on what they recorded today).
-  const tallest = Math.max(now.bottom, work.bottom, more.bottom);
-  const [height, screen] = await page.evaluate(() => [
-    document.documentElement.scrollHeight,
-    window.innerHeight,
-  ]);
-  expect(height).toBeLessThanOrEqual(Math.max(tallest + 64, screen));
+  // Measured together and retried, since a card that finishes loading late grows its column.
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const bottoms = [...document.querySelectorAll('.today-groups > .col')].map(
+          (column) => column.getBoundingClientRect().bottom + window.scrollY,
+        );
+        const allowed = Math.max(Math.max(...bottoms) + 64, window.innerHeight);
+        return document.documentElement.scrollHeight - allowed;
+      }),
+    )
+    .toBeLessThanOrEqual(0);
   await context.close();
 });

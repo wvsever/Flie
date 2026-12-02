@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
 /** Days well ahead, different per browser project, since the projects share one database. */

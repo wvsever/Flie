@@ -1,9 +1,9 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { openFromMore, expectNoAxeViolations, signInAs } from './support';
 
 test.describe.configure({ mode: 'serial' });
 
-/** Both browser projects share one local database, so names carry the project. */
+/** Both browser projects may share one local database, so names carry the project. */
 function unique(name: string): string {
   return `${name} ${test.info().project.name} (demo)`;
 }

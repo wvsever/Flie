@@ -98,6 +98,39 @@ describe('SiteDeclarations', () => {
     expect(root.textContent).toContain('1Y1SYNTHETXC0');
   });
 
+  it('keeps the answer after a save when the first load answers late', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(SiteDeclarations);
+    fixture.componentRef.setInput('siteId', 's1');
+    fixture.detectChanges();
+    root = fixture.nativeElement as HTMLElement;
+    // The first load is still unanswered when the administrator saves.
+    const first = http.expectOne('/api/v1/worksites/s1/official');
+    type('#declaration-activity', 'cleaning');
+    await settle(fixture);
+    type('#declaration-levels', '0');
+    type('#declaration-reference', '1Y1SYNTHETXC0');
+    type('#declaration-amount', '40000');
+    type('#declaration-start', '2024-09-01');
+    await settle(fixture);
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    http
+      .expectOne({ method: 'POST', url: '/api/v1/worksites/s1/declarations' })
+      .flush(CLEANING.declarations[0] ?? null);
+    await settle(fixture);
+    http.expectOne('/api/v1/worksites/s1/official').flush(CLEANING);
+    await settle(fixture);
+    first.flush(EMPTY);
+    await settle(fixture);
+    expect(root.querySelector('.declaration-today')?.textContent).toContain(
+      'Check In and Out at Work (CIaO)',
+    );
+    expect(root.textContent).toContain('1Y1SYNTHETXC0');
+  });
+
   it('points to Checkinatwork where CIAW applies today and no provider is enabled', async () => {
     await render({
       ...CLEANING,
