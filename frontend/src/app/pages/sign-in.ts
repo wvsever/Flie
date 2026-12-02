@@ -15,6 +15,7 @@ import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { Session } from '../session/session.service';
 import { SignInMethodsService } from '../session/sign-in-methods.service';
+import { AuthHero } from '../shared/auth-hero';
 import { LanguagePicker } from '../shell/language-picker';
 import { PersonaList, hiddenCount } from '../shared/persona-list';
 
@@ -32,225 +33,13 @@ const KNOWN_ERRORS = new Set([
 
 @Component({
   selector: 'flie-sign-in',
-  imports: [LanguagePicker, PersonaList],
+  imports: [AuthHero, LanguagePicker, PersonaList],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  // Unscoped so the footer can lay out the shared language picker; every selector is sign-in only.
+  // Unscoped like the layout it fills; every selector is sign-in only.
   encapsulation: ViewEncapsulation.None,
+  // The frame shared with the other page before the app; unscoped like this page's own styles.
+  styleUrls: ['../shared/auth-layout.css'],
   styles: `
-    /* The page fills the viewport below the demo banner without scrolling on its own account. */
-    flie-root:has(.sign-in-page) {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      min-height: 100dvh;
-    }
-
-    flie-root:has(.sign-in-page) > flie-sign-in {
-      display: flex;
-      flex: 1;
-    }
-
-    .sign-in-page {
-      flex: 1;
-      display: grid;
-      /* No tab bar here, so none of the space other pages keep free for it. */
-      padding: 0;
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    /* A brand panel beside the form on wide screens; on a phone the card says it all. */
-    .sign-in-hero {
-      display: none;
-    }
-
-    @media (min-width: 960px) {
-      .sign-in-page {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      }
-
-      .sign-in-hero {
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-        padding: 3rem clamp(2rem, 5vw, 4.5rem);
-        color: #fff;
-        background:
-          radial-gradient(circle at 15% 10%, rgb(255 255 255 / 12%), transparent 45%),
-          radial-gradient(circle at 90% 95%, rgb(76 195 138 / 35%), transparent 50%),
-          linear-gradient(160deg, #13724c 0%, #0f5e3f 45%, #0a3f2a 100%);
-      }
-
-      .sign-in-card .auth-brand {
-        display: none;
-      }
-
-      /* The brand moved to the side panel, so the demo's heading is shown again. */
-      .sign-in-card h1.visually-hidden {
-        position: static;
-        width: auto;
-        height: auto;
-        clip: auto;
-        white-space: normal;
-      }
-    }
-
-    .hero-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.875rem;
-      margin: 0;
-      font-weight: 700;
-      font-size: 1.25rem;
-      overflow-wrap: anywhere;
-    }
-
-    .hero-brand img {
-      flex: none;
-      border-radius: 12px;
-      box-shadow: 0 0 0 1px rgb(255 255 255 / 25%);
-    }
-
-    .hero-body {
-      max-width: 30rem;
-      margin-block: auto;
-    }
-
-    .hero-title {
-      margin: 0 0 1.75rem;
-      font-size: clamp(1.75rem, 2.6vw, 2.375rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      text-wrap: balance;
-    }
-
-    .hero-points {
-      display: grid;
-      gap: 1rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .hero-points li {
-      display: grid;
-      grid-template-columns: 2.25rem 1fr;
-      align-items: center;
-      gap: 0.875rem;
-      font-size: 1.0625rem;
-      line-height: 1.4;
-    }
-
-    .hero-points svg {
-      width: 2.25rem;
-      height: 2.25rem;
-      padding: 0.5rem;
-      border-radius: 10px;
-      background: rgb(255 255 255 / 14%);
-    }
-
-    /* The form side: language in the corner, the card centred in the space that is left. */
-    .sign-in-panel {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 1rem;
-    }
-
-    .sign-in-lang {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--muted);
-    }
-
-    .sign-in-lang .field {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin: 0;
-    }
-
-    .sign-in-lang .field-label {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    .sign-in-lang select {
-      width: auto;
-      min-height: 44px;
-      padding-block: 0.25rem;
-    }
-
-    .sign-in-main {
-      flex: 1;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem 0 2rem;
-    }
-
-    .sign-in-card {
-      width: min(100%, 26rem);
-      padding: 2rem 1.75rem;
-    }
-
-    @media (min-width: 960px) {
-      .sign-in-panel {
-        padding: 1.25rem 2rem;
-      }
-
-      /* Next to the brand panel the form needs no box of its own. */
-      .sign-in-card {
-        padding: 0;
-        background: none;
-        border: 0;
-        box-shadow: none;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .sign-in-main {
-        place-items: start center;
-        padding-top: 0.5rem;
-      }
-
-      .sign-in-card {
-        padding: 1.5rem 1.25rem;
-      }
-    }
-
-    .auth-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin: 0 0 1.5rem;
-      font-weight: 700;
-      font-size: 1.0625rem;
-      overflow-wrap: anywhere;
-    }
-
-    .auth-brand img {
-      flex: none;
-      border-radius: 10px;
-    }
-
-    .auth-header {
-      margin-bottom: 1.75rem;
-    }
-
-    .auth-header h1 {
-      margin: 0;
-      font-size: 1.75rem;
-      line-height: 1.2;
-    }
-
-    .auth-header .muted {
-      margin: 0.5rem 0 0;
-      line-height: 1.5;
-    }
-
     .sign-in-methods {
       display: grid;
       gap: 0.75rem;
@@ -275,18 +64,9 @@ const KNOWN_ERRORS = new Set([
       flex: none;
     }
 
-    .btn-brand:not(:disabled):hover {
-      box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
-    }
-
     .btn-brand:disabled {
       cursor: not-allowed;
       opacity: 0.6;
-    }
-
-    .btn-brand:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
     }
 
     .btn-brand-google {
@@ -363,70 +143,14 @@ const KNOWN_ERRORS = new Set([
   `,
   template: `
     <main id="main" class="sign-in-page">
-      <!-- Decoration for wide screens: the card below repeats the name, so readers skip it. -->
-      <div class="sign-in-hero" aria-hidden="true">
-        <p class="hero-brand">
-          <img src="icons/flie-icon-192.png" alt="" width="44" height="44" />
-          <span>{{ company.name() }}</span>
-        </p>
-        <div class="hero-body">
-          <p class="hero-title">{{ i18n.t('signIn.heroTitle') }}</p>
-          <ul class="hero-points">
-            <li>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="12" cy="13" r="8" />
-                <path d="M12 9v4l2.5 2.5M9 2h6" />
-              </svg>
-              <span>{{ i18n.t('signIn.roleHint.employee') }}</span>
-            </li>
-            <li>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="3" y="5" width="18" height="16" rx="2" />
-                <path d="M3 10h18M8 3v4M16 3v4m-7 8 2 2 4-4" />
-              </svg>
-              <span>{{ i18n.t('signIn.roleHint.supervisor') }}</span>
-            </li>
-            <li>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12" />
-                <circle cx="16" cy="6" r="2" />
-                <circle cx="10" cy="12" r="2" />
-                <circle cx="18" cy="18" r="2" />
-              </svg>
-              <span>{{ i18n.t('signIn.roleHint.admin') }}</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
+      <flie-auth-hero />
       <div class="sign-in-panel">
         <div class="sign-in-lang">
           <!-- A globe, so the control is recognisable in a language the visitor cannot read. -->
           <svg
             viewBox="0 0 24 24"
-            width="18"
-            height="18"
+            width="16"
+            height="16"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
@@ -437,7 +161,7 @@ const KNOWN_ERRORS = new Set([
               d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"
             />
           </svg>
-          <flie-language-picker />
+          <flie-language-picker [hideLabel]="true" />
         </div>
 
         <div class="sign-in-main">
