@@ -56,6 +56,8 @@ export class Outbox {
 
   private readonly items = signal<OutboxAction[]>([]);
   private running: Promise<SyncOutcome> | null = null;
+  /** A second run asked for while one is sending; see sync(). */
+  private again: Promise<SyncOutcome> | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
 
   /** Only the signed-in member's actions; other accounts' drafts stay hidden. */
@@ -139,12 +141,23 @@ export class Outbox {
     this.items.update((items) => items.filter((item) => item.id !== id));
   }
 
-  /** Sends pending actions; concurrent calls share one run. */
+  /**
+   * Sends pending actions; concurrent calls share one run. A call made while a run is sending,
+   * such as the reconnect that follows a send which failed offline, can come after that run
+   * found the network down: it gets one more run then, or the reconnect would be lost.
+   */
   sync(): Promise<SyncOutcome> {
-    this.running ??= this.run().finally(() => {
-      this.running = null;
+    if (this.running === null) {
+      this.running = this.run().finally(() => {
+        this.running = null;
+      });
+      return this.running;
+    }
+    this.again ??= this.running.then((outcome) => {
+      this.again = null;
+      return outcome === 'offline' ? this.sync() : outcome;
     });
-    return this.running;
+    return this.again;
   }
 
   private async run(): Promise<SyncOutcome> {

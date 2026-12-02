@@ -69,6 +69,24 @@ describe('Outbox', () => {
     expect(outbox.confirmed().map((action) => action.id)).toEqual(['a1', 'a2']);
   });
 
+  it('sends again on a reconnect that arrives while a failing send is still on its way', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
+    const offlineRun = outbox.sync();
+    await flushMicrotasks();
+    const lost = http.expectOne('/api/v1/me/time-events');
+    // The phone is back online before the failed send has finished.
+    const reconnect = outbox.sync();
+    lost.error(new ProgressEvent('error'));
+    expect(await offlineRun).toBe('offline');
+    await flushMicrotasks();
+    http
+      .expectOne('/api/v1/me/time-events')
+      .flush({ replayed: false }, { status: 201, statusText: 'Created' });
+    expect(await reconnect).toBe('synced');
+    expect(outbox.pending()).toEqual([]);
+  });
+
   it('keeps an action waiting, not refused, on too many requests, and resends it after Retry-After', async () => {
     const outbox = setup();
     await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
