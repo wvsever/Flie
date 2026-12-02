@@ -95,6 +95,24 @@ export function signInFailureDetails(error: unknown): Record<string, string | nu
 }
 
 /**
+ * How the client proves itself at the token endpoint. A public client relies on PKCE alone. A
+ * confidential client sends its credentials in the form body (client_secret_post) whenever the
+ * provider advertises it, and in a Basic header otherwise, the default of RFC 6749 and OIDC.
+ * The body is preferred because RFC 6749 form-encodes the header's id and secret, turning `-`
+ * and `.` into `%2D` and `%2E`, and Google does not decode them: it then answers that the
+ * OAuth client was not found.
+ */
+export function clientAuthentication(
+  as: Pick<oauth.AuthorizationServer, 'token_endpoint_auth_methods_supported'>,
+  clientSecret: string | undefined,
+): oauth.ClientAuth {
+  if (clientSecret === undefined || clientSecret === '') return oauth.None();
+  return as.token_endpoint_auth_methods_supported?.includes('client_secret_post') === true
+    ? oauth.ClientSecretPost(clientSecret)
+    : oauth.ClientSecretBasic(clientSecret);
+}
+
+/**
  * OIDC authorization code flow with PKCE (S256), state and nonce, built on
  * oauth4webapi (OpenID Certified). The library validates the ID token's
  * issuer, audience, expiry, issued-at and nonce. The token comes directly
@@ -104,14 +122,9 @@ export function signInFailureDetails(error: unknown): Record<string, string | nu
 export class OauthOidcProvider implements OidcProvider {
   private metadata: Promise<oauth.AuthorizationServer> | null = null;
   private readonly client: oauth.Client;
-  private readonly clientAuth: oauth.ClientAuth;
 
   constructor(private readonly config: OidcConfig) {
     this.client = { client_id: config.clientId };
-    this.clientAuth =
-      config.clientSecret === undefined || config.clientSecret === ''
-        ? oauth.None()
-        : oauth.ClientSecretBasic(config.clientSecret);
   }
 
   private options(): { [oauth.customFetch]?: OidcFetch } {
@@ -205,7 +218,7 @@ export class OauthOidcProvider implements OidcProvider {
     const response = await oauth.authorizationCodeGrantRequest(
       as,
       this.client,
-      this.clientAuth,
+      clientAuthentication(as, this.config.clientSecret),
       params,
       input.redirectUri,
       input.codeVerifier,
