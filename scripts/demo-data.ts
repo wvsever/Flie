@@ -33,6 +33,7 @@ import {
   TEXT,
   type DemoLanguage,
   type DemoText,
+  type MaterialKey,
   type SiteKey,
 } from './demo-fixtures.ts';
 import { sitePhoto, type PhotoScene } from './demo-photos.ts';
@@ -938,6 +939,18 @@ async function uploadPhoto(as: PersonKey, orderId: string, bytes: Uint8Array): P
   }
 }
 
+/** Material each demo order used: the item, thousandths of the unit and the unit. */
+const MATERIALS: Partial<Record<keyof DemoText['workOrders'], [MaterialKey, number, string][]>> = {
+  tiles: [['rubbleBags', 14_000, 'bag']],
+  gutter: [
+    ['zincGutter', 6_500, 'metre'],
+    ['gutterBracket', 8_000, 'piece'],
+  ],
+  insulation: [['insulationBoard', 24_500, 'square-metre']],
+  screed: [['screed', 1_800, 'cubic-metre']],
+};
+let materialRows = 0;
+
 async function workOrders(): Promise<number> {
   const plannedOn = (days: number): string => {
     let date = today;
@@ -1027,6 +1040,35 @@ async function workOrders(): Promise<number> {
     await act('admin', 'assign', { workerId: workerOf(step.assignee) });
     if (step.until === 'assigned') continue;
     await act(step.assignee, 'start');
+    // Material used, booked by the worker on the job (E1, ADR 0026).
+    for (const [material, thousandths, unit] of MATERIALS[step.key] ?? []) {
+      await api(step.assignee, 'POST', `/work-orders/${order.id}/materials`, {
+        id: randomUUID(),
+        item: text.materials[material],
+        quantityThousandths: thousandths,
+        unit,
+      });
+      materialRows += 1;
+    }
+    if (step.key === 'gutter') {
+      // Booked twice by mistake, then undone by the worker; both rows stay in the ledger.
+      const duplicate = await api<{ material: { id: string } }>(
+        step.assignee,
+        'POST',
+        `/work-orders/${order.id}/materials`,
+        {
+          id: randomUUID(),
+          item: text.materials.gutterBracket,
+          quantityThousandths: 8000,
+          unit: 'piece',
+        },
+      );
+      await api(step.assignee, 'POST', `/work-orders/${order.id}/materials`, {
+        id: randomUUID(),
+        reverses: duplicate.material.id,
+      });
+      materialRows += 2;
+    }
     // A public demo has no photo storage, so its snapshot has no photos.
     for (const scene of snapshotFile === undefined ? (PHOTOS[step.key] ?? []) : []) {
       await uploadPhoto(step.assignee, order.id, sitePhoto(scene, photoSeed++));
@@ -1717,6 +1759,7 @@ async function main(): Promise<void> {
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
+      ['material booked, with one booking undone', materialRows >= 7],
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,
@@ -1743,7 +1786,7 @@ async function main(): Promise<void> {
       `\nDemo company "${text.company}" ready in ${seconds} s (${language}, today ${today}).`,
     );
     console.log(
-      `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
+      `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos and ${String(materialRows)} material rows, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     console.log(
       `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations.`,

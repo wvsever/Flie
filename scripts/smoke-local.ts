@@ -40,6 +40,20 @@ function wrangler(args: readonly string[]): { status: number | null; output: str
   return { status: run.status, output: `${run.stdout}${run.stderr}` };
 }
 
+/**
+ * A GET that is tried once more when the server closed an idle kept-alive connection: the
+ * migration step takes longer than wrangler keeps one open, and Node reuses it without asking.
+ */
+async function getUrl(url: string): Promise<Response> {
+  try {
+    return await fetch(url);
+  } catch (error: unknown) {
+    const code = (error as { cause?: { code?: string } }).cause?.code;
+    if (code !== 'UND_ERR_SOCKET') throw error;
+    return fetch(url);
+  }
+}
+
 async function waitForServer(child: ChildProcess): Promise<void> {
   const deadline = Date.now() + 60_000;
   while (Date.now() < deadline) {
@@ -86,7 +100,7 @@ async function main(): Promise<void> {
     await waitForServer(dev);
 
     // 1. Before migration the health endpoint must report the database unavailable.
-    const before = await fetch(`${base}/api/v1/health`);
+    const before = await getUrl(`${base}/api/v1/health`);
     const beforeBody = (await before.json()) as { status?: string };
     record(
       'health reports 503 before migration',
@@ -118,7 +132,7 @@ async function main(): Promise<void> {
 
     // 3. Health is ok once migrated.
     const started = performance.now();
-    const health = await fetch(`${base}/api/v1/health`);
+    const health = await getUrl(`${base}/api/v1/health`);
     const elapsed = performance.now() - started;
     const healthBody = (await health.json()) as Record<string, unknown>;
     record(
@@ -130,7 +144,7 @@ async function main(): Promise<void> {
 
     // 4. Unknown API routes return JSON, never the SPA shell.
     for (const path of ['/api/v1/does-not-exist', '/api', '/api/v2/health']) {
-      const response = await fetch(`${base}${path}`);
+      const response = await getUrl(`${base}${path}`);
       const text = await response.text();
       record(
         `unknown API path ${path} returns a JSON 404`,
@@ -142,7 +156,7 @@ async function main(): Promise<void> {
     }
 
     // 5. Application routes fall back to the SPA shell with security headers.
-    const deepLink = await fetch(`${base}/today`);
+    const deepLink = await getUrl(`${base}/today`);
     const deepText = await deepLink.text();
     record(
       'SPA deep link serves the shell',
@@ -154,9 +168,9 @@ async function main(): Promise<void> {
       'static assets carry a Content-Security-Policy',
       csp.includes("default-src 'self'") && csp.includes("frame-ancestors 'none'"),
     );
-    const manifest = await fetch(`${base}/manifest.webmanifest`);
+    const manifest = await getUrl(`${base}/manifest.webmanifest`);
     record('web app manifest is served', manifest.status === 200);
-    const icon = await fetch(`${base}/icons/flie-icon-192.png`);
+    const icon = await getUrl(`${base}/icons/flie-icon-192.png`);
     record(
       'app icon is served',
       icon.status === 200 && icon.headers.get('content-type') === 'image/png',

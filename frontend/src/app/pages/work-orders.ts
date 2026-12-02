@@ -27,6 +27,7 @@ import {
 import { afterPaint } from '../shared/focus';
 import { localToday } from '../shared/today';
 import { WorkOrderPhotos } from './work-order-photos';
+import { WorkOrderMaterials } from './work-order-materials';
 
 interface Notice {
   readonly text: string;
@@ -256,7 +257,7 @@ export class WorkOrderNote {
  */
 @Component({
   selector: 'flie-my-work-orders',
-  imports: [WorkOrderNote, WorkOrderPhotos, WorkOrderSummary],
+  imports: [WorkOrderMaterials, WorkOrderNote, WorkOrderPhotos, WorkOrderSummary],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: STYLES,
   template: `
@@ -303,6 +304,9 @@ export class WorkOrderNote {
             }
             @if (order.state !== 'draft') {
               <flie-work-order-photos [order]="order" [canAdd]="order.state === 'in-progress'" />
+            }
+            @if (order.state === 'in-progress' || order.state === 'completed') {
+              <flie-work-order-materials [order]="order" [canBook]="true" />
             }
             @if (isPending(order, 'complete')) {
               <flie-work-order-note
@@ -514,7 +518,7 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
 /** Work orders on the site page: administrators create and assign; reviewers accept or send back. */
 @Component({
   selector: 'flie-site-work-orders',
-  imports: [WorkOrderNote, WorkOrderPhotos, WorkOrderSummary],
+  imports: [WorkOrderMaterials, WorkOrderNote, WorkOrderPhotos, WorkOrderSummary],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: STYLES,
   template: `
@@ -539,6 +543,11 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
               order.state === 'accepted'
             ) {
               <flie-work-order-photos [order]="order" />
+              <flie-work-order-materials
+                [order]="order"
+                [reviewer]="true"
+                [canBook]="order.state !== 'accepted'"
+              />
             }
             <p class="small">
               {{

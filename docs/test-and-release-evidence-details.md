@@ -716,6 +716,34 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
+**Results: materials booked on work orders (E1, first slice), 2 December 2026** — [ADR 0026](adr/0026-materials-ledger.md), accepted, migration `0033`. Local only, synthetic data.
+
+`npm run check` passed with exit 0 in 15 minutes 38 seconds, on the third run. The first failed in `npm run smoke`, also on unchanged main: the local dev server closed an idle kept-alive connection during the 13-second migration step and the script reused it, so `scripts/smoke-local.ts` now retries a GET once on a closed connection. The second failed one browser check: the **All bookings** summary was under 24 px at 320 CSS pixels with the French labels, and now has a 24 px minimum height.
+
+- backend: 773 tests in workerd, and 21 on Node.js;
+- Angular: 274 tests;
+- workload: 2;
+- first download: 299.98 kB raw, 80.89 kB with Brotli;
+- smoke checks: 14/14;
+- backup rehearsal: 18/18 over 46 tables;
+- bootstrap checks: 10/10;
+- Node host: 15/15;
+- demo browser tests: 10;
+- Playwright: 130.
+
+After merging main's phone layout changes, `npm run check` passed again with exit 0 in 15 minutes 48 seconds: the same backend, Angular, workload, smoke and rehearsal counts, a first download of 299.73 kB raw and 80.91 kB with Brotli, 10 demo browser tests and 132 Playwright tests.
+
+| Check | Actual result |
+|---|---|
+| Ledger | The assigned worker booked 2.5 bags on an order in progress (201); the same request again was 200 with the same row, and another body under that id was 409 `mutation-reused`. Booking did not change the order's version, so the completion that followed was version + 1. A draft and an accepted order were 409 `not-bookable`; a completed order took the supervisor's booking. |
+| Reversals | A reversal carried the item and unit with −2,500 thousandths; reversing it again was 409 `already-reversed`, reversing the reversal 409 `not-reversible`, and the worker undoing the supervisor's row 403. The supervisor undid it; the rows summed to zero. An unknown row was 422. |
+| Access | A worker on another site got 404 on listing, booking and reversing; a supervisor got 404 for an order at a site they do not supervise; no session got 401. |
+| Validation | A blank or 81-character item, quantity 0, 1.5 or above 1,000,000,000 thousandths, an unknown unit and a malformed id were 422. Inner spaces in an item were collapsed. The 41st row was 409 `too-many-materials`. |
+| Retention | An old accepted order with 26 rows lost 12 a night, reversals first, then the last 2, and was deleted on the following night with every row's audit event; an old order not accepted kept all 26. With the worst case seeded (5 orders of 40 rows with audit events), the nightly run peaked at 4,940 rows read of the 5,000 guard (4,839 without material), in 95 nights. |
+| Privacy | A person's export has a `materials` section; erasure is refused while they have material on an order not yet accepted. |
+| Screens | Angular tests cover totals net of reversals, the worker's booking waiting offline in the outbox, a refusal with **Discard**, input checks before sending, a reviewer booking and undoing online, and Dutch and French. The browser test books 2,5 bags, books 1 more offline, sees it sent on reconnect (3.5 bags), and has the supervisor undo one; axe passes on both. |
+| Demo | The snapshot has 7 material rows on 4 orders, one of them a duplicate booking undone by the worker; the self-check passes. |
+
 **Results: phone layout audit (U1, REL1), 2 December 2026** — Local only, synthetic data. A one-off audit visited every screen of each role at 320 and 390 CSS pixels in English and French, with every disclosure open, and listed elements outside the viewport or their card, stretched radio buttons and fields wider than their box; the screenshots were then reviewed by eye. **Found and fixed:** date and time fields could stick out of their card on iOS Safari, which ignores their width until the native appearance is reset (reported on the time-off form); the time-off radio buttons were stretched to full width; a field's grid column could not shrink below a date field's content, and fields in a wrapped row on a phone shrank to their content instead of filling the line; the account menu's controls touched; a notice after a field touched it; form headings had doubled spacing; the week switcher of Hours and Payroll took three lines on a phone; and an obligation's state badge wrapped into its long title. Rules used by one page (`.sheet-days`, `.erase-panel`, `.chooser-group`, the week switcher) moved from the global stylesheet into their lazily loaded pages, so the first download went from 299.98 kB to 299.68 kB. **Gate:** the accessibility suite now also fails when a field is wider than its box on any screen; reverting the column fix made it fail on `/plan`. `tests/e2e/absences.spec.ts` checks the time-off form at 320 pixels. **Results:** format, lint, type checks, repository checks, backend 755 and 21 tests, Angular 260, bundle check and browser 128/128 pass. **Not proven:** a real iPhone; Chromium does not reproduce Safari's date field sizing. **Follow-up, same day:** buttons placed directly in a form now size to their label like those in action rows (Start work and other `btn-block` buttons still span the card), and the compact 40-pixel buttons and fields (connection check, update bar, plan week, hours rows, schedule, persona and sign-in) are now 44 pixels; the first download is 299.73 kB.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.

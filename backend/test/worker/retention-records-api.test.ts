@@ -289,6 +289,54 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     });
   });
 
+  it("drains an old order's material a few rows a night, reversals first, before deleting the order", async () => {
+    const old = await workOrder('accepted', addDays(cutoff(), -1));
+    const open = await workOrder('completed', addDays(cutoff(), -400));
+    const at = on(addDays(cutoff(), -1));
+    // 13 bookings, each reversed, with their audit events: 26 rows, more than one night's 12.
+    for (const order of [old.id, open.id]) {
+      for (let index = 0; index < 13; index += 1) {
+        const booked = crypto.randomUUID();
+        const reversal = crypto.randomUUID();
+        await env.DB.batch([
+          env.DB.prepare(
+            "INSERT INTO work_order_materials (id, work_order_id, item, quantity_thousandths, unit, reverses_id, booked_by, booked_at) VALUES (?, ?, 'Tile adhesive (demo)', 2000, 'bag', NULL, ?, ?)",
+          ).bind(booked, order, DEMO.employee, at),
+          env.DB.prepare(
+            "INSERT INTO work_order_materials (id, work_order_id, item, quantity_thousandths, unit, reverses_id, booked_by, booked_at) VALUES (?, ?, 'Tile adhesive (demo)', -2000, 'bag', ?, ?, ?)",
+          ).bind(reversal, order, booked, DEMO.employee, at),
+        ]);
+        await audit('work-order.material', 'work-order-material', booked, at);
+        await audit('work-order.material-reversal', 'work-order-material', reversal, at);
+      }
+    }
+    await setPeriods(admin, { workOrderYears: 1 });
+
+    await runMaintenance();
+    expect(await count('work_order_materials', 'work_order_id = ?', old.id)).toBe(14);
+    // Only reversals went first, so nothing left refers to a deleted row.
+    expect(
+      await count('work_order_materials', 'work_order_id = ? AND reverses_id IS NULL', old.id),
+    ).toBe(13);
+    expect(await count('work_orders', 'id = ?', old.id)).toBe(1);
+    expect(await lastSweep()).toMatchObject({
+      workOrders: { workOrders: 0, materials: 12, auditEvents: 12 },
+    });
+
+    await runMaintenance();
+    expect(await count('work_order_materials', 'work_order_id = ?', old.id)).toBe(2);
+    await runMaintenance();
+    // The last rows go; the order itself waits for the next night, once nothing is booked on it.
+    expect(await count('work_order_materials', 'work_order_id = ?', old.id)).toBe(0);
+    expect(await count('work_orders', 'id = ?', old.id)).toBe(1);
+    await runMaintenance();
+    expect(await count('work_orders', 'id = ?', old.id)).toBe(0);
+    expect(await count('work_order_materials', 'work_order_id = ?', old.id)).toBe(0);
+    expect(await count('audit_events', "resource_type = 'work-order-material'")).toBe(26);
+    // The open order keeps every row.
+    expect(await count('work_order_materials', 'work_order_id = ?', open.id)).toBe(26);
+  });
+
   it('deletes old sign-ins, sweep records and events about deleted records, and keeps events about kept records', async () => {
     const before = on(addDays(cutoff(), -1));
     const recent = on(addDays(today(), -1));

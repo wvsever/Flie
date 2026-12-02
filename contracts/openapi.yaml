@@ -1821,6 +1821,70 @@ paths:
                     type: array
                     items: { $ref: '#/components/schemas/Photo' }
         '404': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/materials:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listWorkOrderMaterials
+      summary: Material booked on a work order, oldest first, with reversals (E1, ADR 0026).
+      description: Same access as the work order; anyone else gets 404. Totals are the page's work.
+      responses:
+        '200':
+          description: The ledger rows.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [materials]
+                properties:
+                  materials:
+                    type: array
+                    items: { $ref: '#/components/schemas/Material' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: bookWorkOrderMaterial
+      summary: Books material on a work order, or reverses one row (E1, ADR 0026).
+      description: >-
+        The ledger is append-only. A booking names an item, a quantity in thousandths of the unit and a unit; a
+        reversal names only the row it reverses and carries its item and unit with the opposite quantity. Only while
+        the order is in progress or completed. The assigned worker books and reverses their own rows; the site's
+        supervisor that day and administrators book and reverse any row. The id is chosen by the client: the same
+        request again answers 200 with the stored row, another under the same id is 409 mutation-reused. A row is
+        reversed once (409 already-reversed); a reversal is never reversed (409 not-reversible). At most 40 rows per
+        order (409 too-many-materials). Booking does not change the order's version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: { type: string, format: uuid }
+                item: { type: string, minLength: 1, maxLength: 80 }
+                quantityThousandths: { type: integer, minimum: 1, maximum: 1000000000 }
+                unit: { $ref: '#/components/schemas/MaterialUnit' }
+                reverses:
+                  {
+                    type: string,
+                    format: uuid,
+                    description: 'The row to reverse; then nothing else is read.',
+                  }
+      responses:
+        '200':
+          description: A replay; the stored row.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MaterialResult' }
+        '201':
+          description: Booked.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MaterialResult' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/photos/{photoId}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -3115,6 +3179,43 @@ components:
               evaluations:
                 type: array
                 items: { $ref: '#/components/schemas/ComplianceEvaluation' }
+    MaterialUnit:
+      type: string
+      enum: [piece, metre, square-metre, cubic-metre, kilogram, tonne, litre, bag, roll, box, pack]
+    Material:
+      type: object
+      required:
+        [
+          id,
+          workOrderId,
+          item,
+          quantityThousandths,
+          unit,
+          reversesId,
+          reversedById,
+          bookedByName,
+          bookedAt,
+          mine,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        workOrderId: { type: string, format: uuid }
+        item: { type: string }
+        quantityThousandths:
+          type: integer
+          description: Thousandths of the unit; negative for a reversal.
+        unit: { $ref: '#/components/schemas/MaterialUnit' }
+        reversesId: { type: [string, 'null'], format: uuid }
+        reversedById: { type: [string, 'null'], format: uuid }
+        bookedByName: { type: string }
+        bookedAt: { type: string, format: date-time }
+        mine: { type: boolean, description: 'Booked by the reader.' }
+    MaterialResult:
+      type: object
+      required: [material, replayed]
+      properties:
+        material: { $ref: '#/components/schemas/Material' }
+        replayed: { type: boolean }
     ComplianceEvaluation:
       type: object
       required: [obligation, ruleVersion, party, state, reason, nextAction]

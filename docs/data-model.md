@@ -21,6 +21,7 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | timesheets | worker_id, period_start/end, state, version, approver_id, approved revision |
 | work_orders | id, worksite_id, title, description, planned_on, assignee_worker_id, state, completion_note, version. A draft has no assignee. |
 | work_order_changes | id (client mutation ID), work_order_id, action, actor, version_after, note |
+| work_order_materials | id (client), work_order_id, item, quantity_thousandths (positive booking, negative reversal), unit (fixed list), reverses_id (unique; the row a reversal undoes), booked_by, booked_at. Append-only; implemented in E1, migration 0033; see ADR 0026. |
 | work_order_photos | id (client), work_order_id, uploader_user_id, object_key (random), content_type, size_bytes, sha256, state (reserved or stored). Implemented in F2; see ADR 0010. Other attachments are planned. |
 | attendance_submissions | id, provider, rule_version, worker_id, site_declaration_id, action, state, external_ref, captured_at, submitted_at, acknowledged_at |
 | idempotency_records | actor_id, operation, key, request_hash, response_ref, expiry |

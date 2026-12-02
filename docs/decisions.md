@@ -46,3 +46,4 @@
 | [D-4e513975-f36e-4d9e-ac0d-cd4c7fe41750](decisions-details.md#d-4e513975-f36e-4d9e-ac0d-cd4c7fe41750) | An experimental Node.js host with SQLite and S3-compatible storage |
 | [D-6425421c-77c4-4b00-869a-be533bc2854e](decisions-details.md#d-6425421c-77c4-4b00-869a-be533bc2854e) | Compliance engine with versioned rules and kept evaluations |
 | [D-37b57347-eaf2-4818-bcbb-54f3466608a2](decisions-details.md#d-37b57347-eaf2-4818-bcbb-54f3466608a2) | Email-code sign-in for the authenticated demo through an OIDC provider |
+| [D-2a4f1c7d-ec4b-464e-bbfd-004e6cd0f106](decisions-details.md#d-2a4f1c7d-ec4b-464e-bbfd-004e6cd0f106) | Materials booked on work orders as an append-only ledger with reversals |
