@@ -43,7 +43,8 @@ const REASONS: readonly string[] = [
 ];
 
 /**
- * The owner's obligations per project and site (BC1, ADR 0025). The server decides each one
+ * The owner's obligations per project and site (BC1, ADR 0025), on the Obligations page, whose
+ * heading (#obligations-heading) names it. The server decides each one
  * from stored facts and a recorded rule version; this card only words and arranges it. It
  * shows obligations and next actions, never a blanket compliance badge.
  */
@@ -141,8 +142,7 @@ const REASONS: readonly string[] = [
     }
   `,
   template: `
-    <section class="card" aria-labelledby="compliance-heading">
-      <h2 id="compliance-heading">{{ i18n.t('compliance.title') }}</h2>
+    <section class="card" aria-labelledby="obligations-heading">
       <p class="muted small">{{ i18n.t('compliance.intro') }}</p>
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>

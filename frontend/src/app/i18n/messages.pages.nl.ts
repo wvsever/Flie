@@ -405,6 +405,8 @@ export const pagesNl: PageMessages = {
   'overview.week': 'week van {date}',
   'overview.none': 'Niets te doen.',
   'compliance.title': 'Verplichtingen',
+  'compliance.todayTitle': 'Verplichtingen vandaag',
+  'compliance.openPage': 'Redenen, volgende stappen en bewijs',
   'compliance.intro':
     'Wat de vastgelegde regels per werf zeggen. “Nog niet bepaald” betekent dat er een gegeven of een nagekeken regel ontbreekt, zodat Flie niet kan zeggen of de verplichting geldt. Ga ervan uit dat ze mogelijk verplicht is tot het is uitgeklaard.',
   'compliance.date': 'Voor {date}, voor het bedrijf.',

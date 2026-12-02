@@ -13,6 +13,7 @@ const SCREENS: Readonly<
       '/timesheets',
       '/sites',
       `/sites/${HARBOUR}`,
+      '/obligations',
       '/workers',
       '/people',
       '/settings',
@@ -25,7 +26,7 @@ const SCREENS: Readonly<
   },
   supervisor: {
     who: /Sam Supervisor/,
-    paths: ['/', '/timesheets', '/sites', `/sites/${HARBOUR}`, '/trips'],
+    paths: ['/', '/timesheets', '/sites', `/sites/${HARBOUR}`, '/obligations', '/trips'],
   },
   worker: { who: /Robin Worker/, paths: ['/', '/trips'] },
 };

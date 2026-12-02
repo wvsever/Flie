@@ -67,7 +67,8 @@ describe('Overview', () => {
     expect(root.textContent).toContain('on a break since 07:30');
     expect(root.textContent).toMatch(/Starts without a site\s*1/);
     const links = [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
-    expect(links).toEqual(['/timesheets?week=2026-06-01', '/sites/s1']);
+    // Each figure's link, then today's obligations and the trips.
+    expect(links).toEqual(['/timesheets?week=2026-06-01', '/sites/s1', '/obligations', '/trips']);
   });
 
   it('says when there is nothing to do', async () => {
@@ -159,8 +160,8 @@ describe('Overview', () => {
     it('does not ask for it as a supervisor', async () => {
       const { http } = await renderAs('supervisor', null);
       http.expectNone('/api/v1/rate-limit-alerts');
-      // The obligations card sits beside the overview on Today and loads itself there.
-      http.expectNone('/api/v1/compliance');
+      // Today's obligations per site are a section of the overview and load once.
+      http.expectOne('/api/v1/compliance');
       http.verify();
     });
   });

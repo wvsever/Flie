@@ -59,12 +59,16 @@ test('the overview lists obligations per site, keeps a missing declaration unkno
   const adminContext = await browser.newContext();
   const admin = await adminContext.newPage();
   await signInAs(admin, /Alex Admin/);
-  const obligations = admin.getByRole('region', { name: 'Obligations' });
+  // Today counts them per site inside the overview; the whole card has its own page.
+  const today = admin
+    .getByRole('region', { name: 'Overview' })
+    .getByRole('region', { name: 'Obligations today' });
+  await expect(today).toContainText('Harbour Lane yard (demo) ·');
+  await expect(today).toContainText('not decided yet');
+  await admin.getByRole('link', { name: 'Reasons, next steps and evidence' }).click();
+  await expect(admin).toHaveURL(/\/obligations$/);
+  const obligations = admin.getByRole('region', { name: 'Obligations', exact: true });
   await expect(obligations).toContainText('Harbour Lane renovation (demo)');
-  // Its own full-width card below both columns, not squeezed inside the overview.
-  await expect(
-    admin.getByRole('region', { name: 'Overview' }).getByRole('region', { name: 'Obligations' }),
-  ).toHaveCount(0);
   // The yard has no declaration of works: every attendance rule stays not decided, under one reason.
   const yard = obligations.locator('.site').filter({ hasText: 'Harbour Lane yard (demo)' });
   const missing = yard.getByRole('listitem').filter({
@@ -97,7 +101,8 @@ test('the overview lists obligations per site, keeps a missing declaration unkno
   const supervisorContext = await browser.newContext();
   const supervisor = await supervisorContext.newPage();
   await signInAs(supervisor, /Sam Supervisor/);
-  const theirs = supervisor.getByRole('region', { name: 'Obligations' });
+  await supervisor.goto('/obligations');
+  const theirs = supervisor.getByRole('region', { name: 'Obligations', exact: true });
   await expect(theirs).toContainText('Harbour Lane 12 (demo)');
   await expect(theirs).not.toContainText('Harbour Lane yard (demo)');
   await supervisorContext.close();
@@ -124,8 +129,9 @@ test('each person on site sees only their own duties; the office sees everyone o
   const adminContext = await browser.newContext();
   const admin = await adminContext.newPage();
   await signInAs(admin, /Alex Admin/);
+  await admin.goto('/obligations');
   const harbour = admin
-    .getByRole('region', { name: 'Obligations' })
+    .getByRole('region', { name: 'Obligations', exact: true })
     .locator('.site')
     .filter({ hasText: 'Harbour Lane 12 (demo)' });
   await harbour.getByText(/People on site \(\d+\)/).click();

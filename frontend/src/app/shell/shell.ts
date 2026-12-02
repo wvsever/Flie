@@ -176,6 +176,7 @@ export class Shell {
     if (role === 'admin' || role === 'supervisor') {
       items.push({ path: '/timesheets', label: 'nav.timesheets', icon: 'hours' });
       items.push({ path: '/sites', label: 'nav.sites', icon: 'sites' });
+      items.push({ path: '/obligations', label: 'compliance.title', icon: 'obligations' });
     }
     if (role === 'admin') {
       items.push({ path: '/workers', label: 'nav.workers', icon: 'workers' });

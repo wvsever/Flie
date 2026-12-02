@@ -412,6 +412,8 @@ export const pagesFr: PageMessages = {
   'overview.week': 'semaine du {date}',
   'overview.none': 'Rien à faire.',
   'compliance.title': 'Obligations',
+  'compliance.todayTitle': 'Obligations aujourd’hui',
+  'compliance.openPage': 'Raisons, prochaines étapes et preuves',
   'compliance.intro':
     'Ce que les règles enregistrées disent pour chaque chantier. « Pas encore déterminé » signifie qu’il manque une donnée ou une règle vérifiée, si bien que Flie ne peut pas dire si l’obligation s’applique. Considérez-la comme peut-être obligatoire tant que ce n’est pas réglé.',
   'compliance.date': 'Pour le {date}, pour l’entreprise.',

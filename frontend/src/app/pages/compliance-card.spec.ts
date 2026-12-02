@@ -233,7 +233,7 @@ describe('ComplianceCard', () => {
 
   it('speaks Dutch and French', async () => {
     let { root } = await render('admin', 'nl');
-    expect(root.textContent).toContain('Verplichtingen');
+    expect(root.textContent).toContain('Wat de vastgelegde regels per werf zeggen.');
     expect(root.textContent).toContain('1 verplicht, 2 nog niet bepaald');
     TestBed.resetTestingModule();
     ({ root } = await render('admin', 'fr'));
