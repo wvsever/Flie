@@ -62,7 +62,7 @@ import { ObligationsSummary } from './obligations-summary';
       border-radius: 10px;
       background: var(--surface-2);
     }
-    .tile h3 {
+    .tile .label {
       margin: 0;
       font-size: 0.875rem;
       font-weight: 600;
@@ -80,7 +80,7 @@ import { ObligationsSummary } from './obligations-summary';
     .tile[data-attention] {
       background: var(--accent-soft);
     }
-    .tile[data-attention] h3,
+    .tile[data-attention] .label,
     .tile[data-attention] .count {
       color: var(--accent);
     }
@@ -183,19 +183,19 @@ import { ObligationsSummary } from './obligations-summary';
       @if (figures(); as f) {
         <ul class="tiles">
           <li class="tile">
-            <h3>{{ i18n.t('overview.working') }}</h3>
+            <span class="label">{{ i18n.t('overview.working') }}</span>
             <span class="count">{{ f.workingNow.length }}</span>
           </li>
           <li class="tile" [attr.data-attention]="f.pendingSites.length > 0 ? '' : null">
-            <h3>{{ i18n.t('overview.pendingSites') }}</h3>
+            <span class="label">{{ i18n.t('overview.pendingSites') }}</span>
             <span class="count">{{ f.pendingSites.length }}</span>
           </li>
           <li class="tile" [attr.data-attention]="f.awaitingApproval.length > 0 ? '' : null">
-            <h3>{{ i18n.t('overview.approvals') }}</h3>
+            <span class="label">{{ i18n.t('overview.approvals') }}</span>
             <span class="count">{{ f.awaitingApproval.length }}</span>
           </li>
           <li class="tile" [attr.data-attention]="f.awaitingAcceptance.length > 0 ? '' : null">
-            <h3>{{ i18n.t('overview.toAccept') }}</h3>
+            <span class="label">{{ i18n.t('overview.toAccept') }}</span>
             <span class="count">{{ f.awaitingAcceptance.length }}</span>
           </li>
         </ul>
