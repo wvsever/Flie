@@ -306,8 +306,6 @@ export const pagesFr: PageMessages = {
   'today.sitesTitle': "Vos chantiers aujourd'hui",
   'today.noSite':
     "Aucun chantier n'est prévu pour vous aujourd'hui. Vous pourrez choisir vous-même le chantier en commençant.",
-  'today.noWorker':
-    "Votre compte n'est pas encore lié à une fiche d'ouvrier : aucun chantier n'est prévu.",
   'today.supervising': "Vous êtes chef d'équipe sur ce chantier",
   'sites.title': 'Chantiers',
   'sites.projects': 'Projets',

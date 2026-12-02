@@ -111,4 +111,20 @@ describe('MySchedule', () => {
     );
     expect(days[2]).toContain(weekday);
   });
+
+  it("marks only today's shift, and reads each as time, then site", async () => {
+    const today = localToday('Europe/Brussels');
+    const shifts = [0, 1].map((n) => ({
+      ...SHIFT,
+      id: `t${String(n)}`,
+      date: shiftDays(today, n),
+    }));
+    const root = await render(null, { ...REVISION_1, shifts });
+    const rows = [...root.querySelectorAll('li.shift')];
+    expect(rows.map((row) => row.hasAttribute('data-today'))).toEqual([true, false]);
+    // The separator is hidden on screen but keeps the line readable as one phrase.
+    expect(rows[0]?.querySelector('.agenda-slot')?.textContent.replace(/\s+/g, ' ').trim()).toBe(
+      '07:00–15:00 · Harbour Lane 12',
+    );
+  });
 });

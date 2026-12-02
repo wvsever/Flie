@@ -16,6 +16,7 @@
   --warn: #9a3412;
   --danger: #b42318;
   --danger-soft: #fdecea;
+  --warn-soft: #fdf0e6;
   --radius: 12px;
   --tabbar-height: 64px;
   --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 2px 8px rgb(0 0 0 / 4%);
@@ -37,6 +38,7 @@
     --warn: #f0a868;
     --danger: #ff8a80;
     --danger-soft: #3a1a18;
+    --warn-soft: #33220f;
     --shadow: none;
   }
 }
@@ -769,52 +771,6 @@ input::-webkit-date-and-time-value {
 
 a.row-title {
   color: var(--text);
-}
-
-.btn-huge {
-  min-height: 64px;
-  font-size: 1.25rem;
-}
-
-.time-status {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
-.dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-}
-
-.dot-working {
-  background: var(--ok);
-}
-
-.dot-break {
-  background: var(--warn);
-}
-
-.time-site {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-}
-
-.time-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.time-total {
-  margin: 1rem 0 0.25rem;
-  font-weight: 600;
 }
 
 .link-button {

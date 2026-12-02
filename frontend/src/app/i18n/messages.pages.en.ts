@@ -298,8 +298,6 @@ export const pagesEn = {
   'today.sitesTitle': 'Your sites today',
   'today.noSite':
     'No site is planned for you today. You will be able to start work and choose the site yourself.',
-  'today.noWorker':
-    'Your account is not linked to a worker record yet, so no sites are planned for you.',
   'today.supervising': 'You supervise this site',
   'sites.title': 'Sites',
   'sites.projects': 'Projects',

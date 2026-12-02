@@ -11,33 +11,83 @@ import { Api, ApiError } from '../api/api';
 import type { Dashboard, RateLimitAlerts } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { Icon } from '../shared/icon';
 import { Session } from '../session/session.service';
+import { CARD_HEAD_STYLES } from '../shared/card-styles';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
 @Component({
   selector: 'flie-overview',
-  imports: [RouterLink],
+  imports: [Icon, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: `
-    .overview-grid {
-      display: grid;
-      gap: 1rem;
-    }
-    .overview-grid h3 {
-      margin: 0 0 0.25rem;
-      font-size: 1rem;
-    }
-    .overview-grid ul {
-      margin: 0;
-      padding-left: 1.1rem;
-    }
-    .count {
-      font-weight: 700;
-    }
-  `,
+  styles: [
+    CARD_HEAD_STYLES,
+    `
+      .overview-grid {
+        display: grid;
+        gap: 0;
+      }
+      .overview-grid > div {
+        padding-block: 0.75rem;
+      }
+      .overview-grid > div + div {
+        border-top: 1px solid var(--border);
+      }
+      .overview-grid > div:first-child {
+        padding-top: 0;
+      }
+      .overview-grid > div:last-child {
+        padding-bottom: 0;
+      }
+      .overview-grid h3 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin: 0 0 0.375rem;
+        font-size: 0.9375rem;
+      }
+      .overview-grid ul {
+        display: grid;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.9375rem;
+      }
+      .count {
+        min-width: 1.75rem;
+        padding: 0.0625rem 0.5rem;
+        border-radius: 999px;
+        background: var(--surface-2);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        text-align: center;
+      }
+      .count:not([data-zero]) {
+        background: var(--accent-soft);
+        color: var(--ok);
+      }
+      .card-meta .link-button {
+        min-height: 32px;
+        font-size: inherit;
+      }
+    `,
+  ],
   template: `
     <section class="card" aria-labelledby="overview-heading">
-      <h2 id="overview-heading">{{ i18n.t('overview.title') }}</h2>
+      <div class="card-head">
+        <span class="card-icon"><flie-icon name="overview" /></span>
+        <h2 id="overview-heading">{{ i18n.t('overview.title') }}</h2>
+        @if (figures(); as f) {
+          <p class="card-meta">
+            {{ i18n.t('overview.asOf', { time: clock(f.asOf) }) }}
+            <button type="button" class="link-button" (click)="refresh()">
+              {{ i18n.t('overview.refresh') }}
+            </button>
+          </p>
+        }
+      </div>
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
       }
@@ -64,16 +114,13 @@ import { Session } from '../session/session.service';
         </div>
       }
       @if (figures(); as f) {
-        <p class="muted small">
-          {{ i18n.t('overview.asOf', { time: clock(f.asOf) }) }}
-          <button type="button" class="link-button" (click)="refresh()">
-            {{ i18n.t('overview.refresh') }}
-          </button>
-        </p>
         <div class="overview-grid">
           <div>
             <h3>
-              {{ i18n.t('overview.working') }} <span class="count">{{ f.workingNow.length }}</span>
+              {{ i18n.t('overview.working') }}
+              <span class="count" [attr.data-zero]="f.workingNow.length === 0 ? '' : null">{{
+                f.workingNow.length
+              }}</span>
             </h3>
             <ul>
               @for (row of f.workingNow; track row.workerId) {
@@ -93,7 +140,9 @@ import { Session } from '../session/session.service';
           <div>
             <h3>
               {{ i18n.t('overview.pendingSites') }}
-              <span class="count">{{ f.pendingSites.length }}</span>
+              <span class="count" [attr.data-zero]="f.pendingSites.length === 0 ? '' : null">{{
+                f.pendingSites.length
+              }}</span>
             </h3>
             <ul>
               @for (row of f.pendingSites; track row.workerId + row.startedAt) {
@@ -110,7 +159,9 @@ import { Session } from '../session/session.service';
           <div>
             <h3>
               {{ i18n.t('overview.approvals') }}
-              <span class="count">{{ f.awaitingApproval.length }}</span>
+              <span class="count" [attr.data-zero]="f.awaitingApproval.length === 0 ? '' : null">{{
+                f.awaitingApproval.length
+              }}</span>
             </h3>
             <ul>
               @for (row of f.awaitingApproval; track row.workerId + row.week) {
@@ -128,7 +179,11 @@ import { Session } from '../session/session.service';
           <div>
             <h3>
               {{ i18n.t('overview.toAccept') }}
-              <span class="count">{{ f.awaitingAcceptance.length }}</span>
+              <span
+                class="count"
+                [attr.data-zero]="f.awaitingAcceptance.length === 0 ? '' : null"
+                >{{ f.awaitingAcceptance.length }}</span
+              >
             </h3>
             <ul>
               @for (row of f.awaitingAcceptance; track row.id) {

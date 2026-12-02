@@ -300,8 +300,6 @@ export const pagesNl: PageMessages = {
   'today.sitesTitle': 'Je werven vandaag',
   'today.noSite':
     'Er is vandaag geen werf voor je gepland. Je kunt straks zelf je werf kiezen bij het starten.',
-  'today.noWorker':
-    'Je account is nog niet gekoppeld aan een medewerker, dus er zijn geen werven gepland.',
   'today.supervising': 'Je bent ploegleider op deze werf',
   'sites.title': 'Werven',
   'sites.projects': 'Projecten',

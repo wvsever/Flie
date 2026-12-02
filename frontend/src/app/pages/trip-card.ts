@@ -12,8 +12,10 @@ import { Api, ApiError } from '../api/api';
 import { TRIP_PURPOSES, type MyDay, type MyVehicles, type TripPurpose } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { Icon } from '../shared/icon';
 import { afterPaint, holdFocus } from '../shared/focus';
 import { tripErrorKey } from '../shared/trip-errors';
+import { CARD_HEAD_STYLES } from '../shared/card-styles';
 
 /**
  * Today's mileage card (E3, ADR 0021): shown only to a worker who holds a vehicle today. They
@@ -23,16 +25,28 @@ import { tripErrorKey } from '../shared/trip-errors';
  */
 @Component({
   selector: 'flie-trip-card',
-  imports: [RouterLink],
+  imports: [Icon, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: [
+    CARD_HEAD_STYLES,
+    `
+      .vehicle {
+        margin: 0 0 0.75rem;
+        font-weight: 700;
+      }
+    `,
+  ],
   template: `
     @if (mine(); as mine) {
       @if (mine.vehicles.length > 0) {
         <section class="card" aria-labelledby="trip-heading">
-          <h2 id="trip-heading">{{ i18n.t('trips.cardTitle') }}</h2>
+          <div class="card-head">
+            <span class="card-icon"><flie-icon name="vehicles" /></span>
+            <h2 id="trip-heading">{{ i18n.t('trips.cardTitle') }}</h2>
+          </div>
           @if (!entering()) {
             @if (mine.vehicles.length === 1) {
-              <p class="site-name">
+              <p class="vehicle">
                 {{ vehicle()?.label }}
                 @if (vehicle()?.plate; as plate) {
                   ({{ plate }})
@@ -61,7 +75,7 @@ import { tripErrorKey } from '../shared/trip-errors';
                   </select>
                 </div>
               } @else {
-                <p class="site-name">
+                <p class="vehicle">
                   {{ vehicle()?.label }}
                   @if (vehicle()?.plate; as plate) {
                     ({{ plate }})

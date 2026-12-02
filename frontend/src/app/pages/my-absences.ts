@@ -10,6 +10,7 @@ import {
 import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { Icon } from '../shared/icon';
 import type { MessageKey } from '../i18n/messages';
 import { AccountCache } from '../offline/account-cache';
 import {
@@ -24,6 +25,7 @@ import {
 } from '../shared/absences';
 import { afterPaint, holdFocus } from '../shared/focus';
 import { localToday, shiftDays } from '../shared/today';
+import { CARD_HEAD_STYLES } from '../shared/card-styles';
 
 /** Reasons the server gives for days it cannot accept, with their own wording. */
 const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
@@ -39,41 +41,48 @@ const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-my-absences',
+  imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: `
-    .ask {
-      margin-top: 0.5rem;
-    }
-    .ask .form-row .field {
-      flex: 1 1 8rem;
-      min-width: 0;
-    }
-    .ask input:not([type='radio']),
-    .ask select {
-      width: 100%;
-    }
-    .ask input[type='date'] {
-      min-width: 0;
-    }
-    .length {
-      margin: 0;
-      padding: 0;
-      border: 0;
-    }
-    .length legend {
-      padding: 0;
-      font-weight: 600;
-      font-size: 0.9375rem;
-    }
-    .choices {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 1.25rem;
-    }
-  `,
+  styles: [
+    CARD_HEAD_STYLES,
+    `
+      .ask {
+        margin-top: 0.5rem;
+      }
+      .ask .form-row .field {
+        flex: 1 1 8rem;
+        min-width: 0;
+      }
+      .ask input:not([type='radio']),
+      .ask select {
+        width: 100%;
+      }
+      .ask input[type='date'] {
+        min-width: 0;
+      }
+      .length {
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      .length legend {
+        padding: 0;
+        font-weight: 600;
+        font-size: 0.9375rem;
+      }
+      .choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.25rem;
+      }
+    `,
+  ],
   template: `
     <section class="card" aria-labelledby="absence-heading">
-      <h2 id="absence-heading">{{ i18n.t('absence.title') }}</h2>
+      <div class="card-head">
+        <span class="card-icon"><flie-icon name="leave" /></span>
+        <h2 id="absence-heading">{{ i18n.t('absence.title') }}</h2>
+      </div>
       <p class="muted small">{{ i18n.t('absence.intro') }}</p>
 
       @if (notice(); as notice) {

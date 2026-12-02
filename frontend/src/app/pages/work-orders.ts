@@ -15,6 +15,7 @@ import { Api, ApiError } from '../api/api';
 import type { Assignment, WorkOrder, WorkOrderAction, WorkOrderOutcome } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { Icon } from '../shared/icon';
 import { AccountCache } from '../offline/account-cache';
 import { Outbox, type OutboxAction } from '../offline/outbox';
 import {
@@ -28,6 +29,7 @@ import { afterPaint } from '../shared/focus';
 import { localToday } from '../shared/today';
 import { WorkOrderPhotos } from './work-order-photos';
 import { WorkOrderMaterials } from './work-order-materials';
+import { CARD_HEAD_STYLES } from '../shared/card-styles';
 
 interface Notice {
   readonly text: string;
@@ -175,6 +177,42 @@ const STYLES = `
   }
 `;
 
+/** A worker's own orders on Today: each one a tile, its parts separated by thin lines. */
+const MY_STYLES = `
+  .wo-tiles {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .wo-tile {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  .wo-tile:first-child {
+    border-top: 1px solid var(--border);
+  }
+  .wo-tile[data-state='in-progress'] {
+    border-left: 4px solid var(--accent);
+  }
+  .wo-tile > flie-work-order-photos,
+  .wo-tile > flie-work-order-materials {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+  .wo-tile .row-title {
+    font-size: 1.0625rem;
+  }
+  .wo-tile > .row-actions .btn {
+    flex: 1 1 auto;
+  }
+  .wo-tile > p {
+    margin: 0;
+  }
+`;
+
 /** Title, state, site, date, description and note of one order. */
 @Component({
   selector: 'flie-work-order-summary',
@@ -257,12 +295,15 @@ export class WorkOrderNote {
  */
 @Component({
   selector: 'flie-my-work-orders',
-  imports: [WorkOrderMaterials, WorkOrderNote, WorkOrderPhotos, WorkOrderSummary],
+  imports: [Icon, WorkOrderMaterials, WorkOrderNote, WorkOrderPhotos, WorkOrderSummary],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: STYLES,
+  styles: [CARD_HEAD_STYLES, STYLES, MY_STYLES],
   template: `
     <section class="card" aria-labelledby="my-wo-heading">
-      <h2 id="my-wo-heading">{{ i18n.t('workOrders.title') }}</h2>
+      <div class="card-head">
+        <span class="card-icon"><flie-icon name="workOrders" /></span>
+        <h2 id="my-wo-heading">{{ i18n.t('workOrders.title') }}</h2>
+      </div>
       @if (notice(); as notice) {
         <p class="notice" [class.notice-error]="notice.error" role="alert">{{ notice.text }}</p>
       }
@@ -277,9 +318,9 @@ export class WorkOrderNote {
           </button>
         </div>
       }
-      <ul class="rows">
+      <ul class="rows wo-tiles">
         @for (order of view(); track order.id) {
-          <li class="row wo-row">
+          <li class="row wo-row wo-tile" [attr.data-state]="order.state">
             <flie-work-order-summary [order]="order" [today]="today()" />
             @if (waiting().has(order.id)) {
               <p class="small muted wo-note" role="status">{{ i18n.t('workOrders.waiting') }}</p>

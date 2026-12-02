@@ -63,9 +63,13 @@ describe('Today', () => {
     expect(root.textContent).toContain('No site is planned for you today');
   });
 
-  it('explains a member without a worker record', async () => {
+  it('explains a member without a worker record once, in the working-time card', async () => {
     const root = await render({ date: '2026-11-30', worker: null, assignments: [] });
-    expect(root.textContent).toContain('not linked to a worker record');
+    expect(root.querySelector('.time-card')?.textContent).toContain(
+      'not linked to a worker record',
+    );
+    expect(root.querySelector('#site-heading')).toBeNull();
+    expect(root.textContent.match(/not linked to a worker record/g)).toHaveLength(1);
   });
 
   it('gives a supervisor the obligations in their own card, reloaded by the overview', async () => {
@@ -113,5 +117,60 @@ describe('Today', () => {
       ?.click();
     http.expectOne('/api/v1/dashboard');
     http.expectOne('/api/v1/compliance').flush(compliance);
+  });
+
+  it('lists each site with its role when someone supervises, beside the working-time card', async () => {
+    const root = await render({
+      date: '2026-11-30',
+      worker: { id: 'w', displayName: 'Robin Worker' },
+      assignments: [
+        {
+          assignmentId: 'a',
+          siteRole: 'supervisor',
+          worksite: {
+            id: 's',
+            label: 'Harbour Lane 12',
+            address: '',
+            timezone: 'Europe/Brussels',
+          },
+        },
+        {
+          assignmentId: 'b',
+          siteRole: 'crew',
+          worksite: {
+            id: 't',
+            label: 'Mill Road 3',
+            address: '3 Mill Road',
+            timezone: 'Europe/Brussels',
+          },
+        },
+      ],
+    });
+    const sites = root.querySelector('[aria-labelledby="site-heading"]');
+    expect(sites?.querySelector('h2')?.textContent).toContain('Your sites today');
+    expect(sites?.querySelectorAll('li')).toHaveLength(2);
+    expect(sites?.textContent).toContain('You supervise this site');
+    expect(sites?.textContent).toContain('3 Mill Road');
+  });
+
+  it('shows the connection in the page header and the work groups in reading order', async () => {
+    const root = await render({
+      date: '2026-11-30',
+      worker: { id: 'w', displayName: 'Robin' },
+      assignments: [],
+    });
+    expect(root.querySelector('.today-header [aria-labelledby="health-heading"]')).not.toBeNull();
+    const groups = [...root.querySelectorAll('.today-grid > .col')].map((col) => col.className);
+    expect(groups.map((name) => name.split(' ').find((c) => c.startsWith('today-')))).toEqual([
+      'today-now',
+      'today-work',
+      'today-plan',
+    ]);
+  });
+
+  it('shows a member without a worker record only their status, not the work groups', async () => {
+    const root = await render({ date: '2026-11-30', worker: null, assignments: [] });
+    expect(root.querySelector('.today-work')).toBeNull();
+    expect(root.querySelector('flie-my-schedule')).toBeNull();
   });
 });
