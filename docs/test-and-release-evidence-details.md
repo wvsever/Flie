@@ -1072,7 +1072,7 @@ The first `npm run check` stopped at lint on 3 errors in the new code: a redunda
   - After the fix, every stage passed: backend 722 tests in workerd and 21 on Node.js; Angular 240; first download 299.95 kB (80.88 kB with Brotli); smoke 14/14; backup 18/18 over 44 tables; bootstrap 10/10; Node host 15/15; demo browser tests 8.
   - Playwright then had 1 failure out of 126: the desktop vehicles test saw a 409. It passed alone on both projects, and a second `npm run e2e` passed 126 of 126. It looks like a clash between the mobile and desktop runs in the shared test database, not related to this change.
 
-**Results: site regions and project scope (BC1), 2 December 2026** — [ADR 0025 second amendment](adr/0025-compliance-engine.md#amendment-site-region-and-project-scope-2-december-2026), proposed, migration `0031`. Local only, synthetic data, no new rule, nothing sent to any authority.
+**Results: site regions and project scope (BC1), 2 December 2026** — [ADR 0025 second amendment](adr/0025-compliance-engine.md#amendment-site-region-and-project-scope-2-december-2026), accepted, migration `0031`. Local only, synthetic data, no new rule, nothing sent to any authority.
 
 `npm run check` passed with exit 0 on the first run:
 

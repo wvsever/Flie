@@ -62,7 +62,7 @@ Accepted with the decision above on 2 December 2026. Implemented locally with sy
 
 ## Amendment: site region and project scope (2 December 2026)
 
-Proposed on 2 December 2026 for the third slice of BC1; **not yet accepted** by the project owner. Implemented locally with synthetic data. It records facts only: it adds no rule and no obligation.
+Proposed and accepted by the project owner on 2 December 2026, for the third slice of BC1. Implemented locally with synthetic data. It records facts only: it adds no rule and no obligation.
 
 - **The facts.** The next rules need facts Flie did not store. This amendment records them, each empty until an administrator sets it:
   - a worksite's **region**: Flanders, Brussels or Wallonia (`worksites.region`);

@@ -559,5 +559,5 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [ADR 0025](adr/0025-compliance-engine.md)
 
-**Progress** — 2 December 2026: a [second amendment](adr/0025-compliance-engine.md#amendment-site-region-and-project-scope-2-december-2026), proposed and awaiting the owner's acceptance, records each site's region and each project's contract value, place in the chain and subcontracting levels. It adds no rule. The facts are evaluation inputs, so a kept evaluation names them and becomes stale when they change; regional rules stay unknown while a site has no region. Implemented locally with synthetic data.
+**Progress** — 2 December 2026: a [second amendment](adr/0025-compliance-engine.md#amendment-site-region-and-project-scope-2-december-2026), accepted by the project owner the same day, records each site's region and each project's contract value, place in the chain and subcontracting levels. It adds no rule. The facts are evaluation inputs, so a kept evaluation names them and becomes stale when they change; regional rules stay unknown while a site has no region. Implemented locally with synthetic data.
 
