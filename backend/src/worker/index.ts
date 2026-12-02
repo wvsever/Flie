@@ -93,7 +93,11 @@ import { D1SiteStore } from './adapters/d1-site-store';
 import { D1TimeStore } from './adapters/d1-time-store';
 import { D1TimesheetStore } from './adapters/d1-timesheet-store';
 import { D1WorkOrderStore } from './adapters/d1-work-order-store';
-import { parseSignInProviders } from '../domain/sign-in-providers';
+import {
+  parseSignInProviders,
+  providerBrand,
+  type ProviderBrand,
+} from '../domain/sign-in-providers';
 import demoSeedSql from '../../../database/seed/demo.sql';
 import {
   DEMO_DISABLED,
@@ -179,7 +183,12 @@ function demoDisabled(context: Context): Response {
 
 interface SignInProviders {
   /** What the sign-in page may show: never issuers, client ids or secrets. */
-  readonly offered: readonly { readonly id: string; readonly name: string | null }[];
+  readonly offered: readonly {
+    readonly id: string;
+    readonly name: string | null;
+    /** From the issuer: the app may show that provider's own branded button. */
+    readonly brand: ProviderBrand | null;
+  }[];
   readonly find: OidcProviders;
 }
 
@@ -206,7 +215,11 @@ function signInProviders(env: Env): SignInProviders {
     cachedProviders = {
       key,
       providers: {
-        offered: configs.map(({ id, name }) => ({ id, name })),
+        offered: configs.map(({ id, name, issuer }) => ({
+          id,
+          name,
+          brand: providerBrand(issuer),
+        })),
         find: (providerId) => adapters.get(providerId) ?? null,
       },
     };

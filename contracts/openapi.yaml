@@ -145,12 +145,18 @@ paths:
                     description: The configured OIDC providers, in display order.
                     items:
                       type: object
-                      required: [id, name]
+                      required: [id, name, brand]
                       properties:
                         id: { type: string }
                         name:
                           type: [string, 'null']
                           description: Shown on the sign-in button. Null for a single unnamed provider.
+                        brand:
+                          type: [string, 'null']
+                          enum: [google, microsoft, null]
+                          description: >-
+                            Derived from the issuer, never from the name: the app shows that
+                            provider's own branded button. Null for any other provider.
                   development: { type: boolean, description: Local development only. }
                   demo:
                     type: boolean

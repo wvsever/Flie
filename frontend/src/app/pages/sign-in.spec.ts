@@ -28,7 +28,7 @@ describe('SignIn', () => {
   it('shows one plain button for a single unnamed provider', async () => {
     const { buttons } = await render({
       oidc: true,
-      providers: [{ id: 'default', name: null }],
+      providers: [{ id: 'default', name: null, brand: null }],
       development: false,
       demo: false,
       demoSignIn: null,
@@ -41,8 +41,8 @@ describe('SignIn', () => {
     const { http, fixture, buttons } = await render({
       oidc: true,
       providers: [
-        { id: 'first', name: 'First ID' },
-        { id: 'second', name: 'Second ID' },
+        { id: 'first', name: 'First ID', brand: null },
+        { id: 'second', name: 'Second ID', brand: null },
       ],
       development: false,
       demo: false,
@@ -153,8 +153,9 @@ describe('SignIn', () => {
     const { http, fixture, buttons } = await render({
       oidc: true,
       providers: [
-        { id: 'google', name: 'Google' },
-        { id: 'microsoft', name: 'Microsoft' },
+        { id: 'google', name: 'Google', brand: 'google' },
+        { id: 'microsoft', name: 'Microsoft', brand: 'microsoft' },
+        { id: 'other', name: 'Example ID', brand: null },
       ],
       development: false,
       demo: true,
@@ -167,9 +168,19 @@ describe('SignIn', () => {
     expect(page.querySelector('h1')?.textContent.trim()).toBe('Try Flie');
     expect(page.textContent).toContain('Other reviewers never see who you are');
     expect(page.querySelector('flie-persona-list')).toBeNull();
-    expect(buttons().map((button) => button.textContent.trim())).toEqual([
+    // Google and Microsoft get their own branded buttons with their logos; any other provider
+    // keeps the app's button.
+    const branded = [...page.querySelectorAll<HTMLButtonElement>('button.btn-brand')];
+    expect(branded.map((button) => button.textContent.trim())).toEqual([
       'Sign in with Google',
       'Sign in with Microsoft',
+    ]);
+    expect(branded[0]?.classList.contains('btn-brand-google')).toBe(true);
+    expect(branded[1]?.classList.contains('btn-brand-microsoft')).toBe(true);
+    for (const button of branded)
+      expect(button.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    expect(buttons().map((button) => button.textContent.trim())).toEqual([
+      'Sign in with Example ID',
     ]);
   });
 
