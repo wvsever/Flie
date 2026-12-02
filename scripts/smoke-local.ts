@@ -48,7 +48,9 @@ function wrangler(args: readonly string[]): Promise<{ status: number | null; out
     child.stdout.on('data', (chunk: Buffer) => (output += chunk.toString()));
     child.stderr.on('data', (chunk: Buffer) => (output += chunk.toString()));
     child.once('error', reject);
-    child.once('close', (status) => resolve({ status, output }));
+    child.once('close', (status: number | null) => {
+      resolve({ status, output });
+    });
   });
 }
 
