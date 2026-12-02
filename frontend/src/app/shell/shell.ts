@@ -6,6 +6,7 @@ import {
   inject,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -31,6 +32,121 @@ const MAX_TABS = 5;
   imports: [RouterOutlet, RouterLink, RouterLinkActive, LanguagePicker],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown.escape)': 'closeAccountMenu()' },
+  // Unscoped so the menu can lay out the shared language picker; every selector is account-menu only.
+  encapsulation: ViewEncapsulation.None,
+  styles: `
+    .account-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.5rem);
+      z-index: 20;
+      display: grid;
+      gap: 0.125rem;
+      width: min(19rem, calc(100vw - 2rem));
+      padding: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+    }
+
+    .account-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.375rem;
+      padding: 0.5rem 0.5rem 0.875rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* The top bar pushes its avatar right on laptops; this one stays beside the name. */
+    .account-head .avatar {
+      flex: none;
+      margin: 0;
+    }
+
+    .account-head p {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .account-name {
+      font-weight: 700;
+    }
+
+    .account-role {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    /* Menu rows: quiet until pointed at, each at least a finger high. */
+    .account-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0 0.625rem;
+      border: 0;
+      border-radius: 8px;
+      background: none;
+      color: var(--text);
+      font: inherit;
+      font-weight: 500;
+      text-align: start;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    a.account-item:hover,
+    button.account-item:hover {
+      background: var(--surface-2);
+    }
+
+    .account-item svg {
+      flex: none;
+      fill: none;
+      stroke: var(--muted);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .account-language {
+      cursor: auto;
+    }
+
+    .account-language flie-language-picker {
+      flex: 1;
+    }
+
+    .account-language .field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0;
+    }
+
+    .account-language select {
+      width: auto;
+      min-width: 0;
+      min-height: 36px;
+      padding: 0 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .account-panel hr {
+      width: 100%;
+      margin: 0.25rem 0;
+      border: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .account-panel .notice {
+      margin: 0.25rem 0 0;
+    }
+  `,
   template: `
     <a class="skip-link" href="#main">{{ i18n.t('app.skip') }}</a>
     <header class="topbar">
@@ -94,31 +210,49 @@ const MAX_TABS = 5;
           <span class="avatar" aria-hidden="true">{{ initials() }}</span>
         </summary>
         <div class="account-panel">
-          <p class="account-name">
-            {{
-              i18n.t(session.demo() === null ? 'account.signedInAs' : 'account.actingAs', {
-                name: session.user()?.displayName ?? '',
-              })
-            }}
-          </p>
-          <p class="muted">{{ roleLabel() }}</p>
+          <div class="account-head">
+            <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+            <div>
+              <!-- The name alone on screen; readers also hear whether this is a demo persona. -->
+              <p class="account-name">
+                <span class="visually-hidden">{{
+                  i18n.t(session.demo() === null ? 'account.signedInAs' : 'account.actingAs', {
+                    name: session.user()?.displayName ?? '',
+                  })
+                }}</span>
+                <span aria-hidden="true">{{ session.user()?.displayName }}</span>
+              </p>
+              <p class="account-role">{{ roleLabel() }}</p>
+            </div>
+          </div>
           @if (session.demo() !== null) {
             <!-- Authenticated demo: switch person without signing in again. -->
-            <a class="btn btn-primary btn-block" routerLink="/persona" (click)="closeAccountMenu()">
+            <a class="account-item" routerLink="/persona" (click)="closeAccountMenu()">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path [attr.d]="icons.switchPerson" />
+              </svg>
               {{ i18n.t('demo.switch') }}
             </a>
           }
-          <flie-language-picker />
           @if (session.isAdmin()) {
-            <a
-              class="btn btn-secondary btn-block"
-              routerLink="/settings"
-              (click)="closeAccountMenu()"
-            >
+            <a class="account-item" routerLink="/settings" (click)="closeAccountMenu()">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path [attr.d]="icons.settings" />
+              </svg>
               {{ i18n.t('nav.settings') }}
             </a>
           }
-          <button type="button" class="btn btn-secondary btn-block" (click)="signOut()">
+          <div class="account-item account-language">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path [attr.d]="icons.language" />
+            </svg>
+            <flie-language-picker />
+          </div>
+          <hr />
+          <button type="button" class="account-item" (click)="signOut()">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path [attr.d]="icons.signOut" />
+            </svg>
             {{ i18n.t(session.demo() === null ? 'account.signOut' : 'persona.signOut') }}
           </button>
           @if (signOutOffline()) {
