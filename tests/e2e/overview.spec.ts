@@ -143,3 +143,36 @@ test('each person on site sees only their own duties; the office sees everyone o
   await expectNoAxeViolations(admin);
   await adminContext.close();
 });
+
+test('previous day, today and next day share one row on a narrow phone, in French', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
+  const page = await context.newPage();
+  await signInAs(page, /Sam Supervisor/);
+  await page.evaluate(() => {
+    localStorage.setItem('flie.language', 'fr');
+  });
+  await page.goto('/obligations');
+  const days = page.getByRole('group', { name: /jour|day/i });
+  await days.getByRole('button', { name: 'Jour précédent' }).click();
+  // Away from today, all three buttons show.
+  const buttons = days.getByRole('button');
+  await expect(buttons).toHaveCount(3);
+  const tops = await buttons.evaluateAll((all) =>
+    all.map((button) => Math.round(button.getBoundingClientRect().top)),
+  );
+  expect(new Set(tops).size, `buttons at ${tops.join(', ')}`).toBe(1);
+  await expect(buttons.nth(1)).toHaveText('Aujourd’hui');
+  // The arrows keep their words as names.
+  await expect(days.getByRole('button', { name: 'Jour suivant' })).toBeVisible();
+  const widths = await buttons.evaluateAll((all) =>
+    all.map((button) => button.scrollWidth - button.clientWidth),
+  );
+  expect(widths, 'a label is wider than its button').toEqual([0, 0, 0]);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  await context.close();
+});
