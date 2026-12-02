@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { openFromMore, expectNoAxeViolations, signInAs } from './support';
 
 const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';

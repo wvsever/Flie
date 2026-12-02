@@ -204,6 +204,8 @@ export class SiteDeclarations implements OnInit {
 
   protected readonly activities = DECLARED_ACTIVITIES;
   protected readonly status = signal<SiteOfficialStatus | null>(null);
+  /** Counts loads, so an older answer arriving late cannot replace a newer one. */
+  private loads = 0;
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   protected readonly activity = signal<DeclaredActivity>('construction');
@@ -236,12 +238,12 @@ export class SiteDeclarations implements OnInit {
   }
 
   private async load(): Promise<void> {
+    const load = ++this.loads;
     try {
-      this.status.set(
-        await this.api.get<SiteOfficialStatus>(`/worksites/${this.siteId()}/official`),
-      );
+      const status = await this.api.get<SiteOfficialStatus>(`/worksites/${this.siteId()}/official`);
+      if (load === this.loads) this.status.set(status);
     } catch (error: unknown) {
-      this.fail(error);
+      if (load === this.loads) this.fail(error);
     }
   }
 

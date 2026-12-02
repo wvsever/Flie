@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
 /** A day well ahead, different per browser project and from the time-off test's days. */
@@ -42,8 +42,14 @@ test('an administrator maps payroll codes, and approved leave exports as a recon
     .getByRole('navigation', { name: 'Main' })
     .getByRole('link', { name: 'Hours' })
     .click();
+  // The form starts after the latest saved version, but keeps what was typed once it was edited:
+  // wait for the versions, or a slow answer would leave a date the other project already used.
+  const versions = admin.waitForResponse(
+    (response) => response.url().endsWith('/api/v1/payroll/mappings') && response.ok(),
+  );
   await admin.getByRole('link', { name: 'Payroll export' }).click();
   await expect(admin.getByRole('heading', { level: 1, name: 'Payroll export' })).toBeVisible();
+  await versions;
   const mapping = admin.getByRole('region', { name: 'Payroll mapping' });
   await mapping.getByLabel('Name of the payroll format').fill('Example payroll CSV');
   await mapping.getByLabel('Hours worked', { exact: true }).fill('EX-100');

@@ -20,7 +20,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run check:repo && npm test && npm run workload && npm run build && npm run check:bundle && npm run smoke && npm run rehearse:backup && npm run rehearse:bootstrap && npm run rehearse:node-host && npm run e2e:demo && npm run e2e",
+    "check": "node scripts/check.ts",
     "db:migrate:local": "npm run db:migrate:local -w backend",
     "db:seed:local": "npm run db:seed:local -w backend",
     "dev": "npm run build -w frontend && npm run db:migrate:local && npm run dev -w backend",
