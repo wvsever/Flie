@@ -103,8 +103,16 @@ describe('WorkOrderSignature', () => {
     input.value = ' Ann  Peeters ';
     input.dispatchEvent(new Event('input'));
     button('Sign')?.click();
-    await settle(fixture);
-    const sent = http.expectOne('/api/v1/work-orders/o1/signatures');
+    // The digest is computed asynchronously; wait for the request rather than for one settle.
+    let found = http.match('/api/v1/work-orders/o1/signatures');
+    for (let tries = 0; tries < 50 && found.length === 0; tries += 1) {
+      await settle(fixture);
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      found = http.match('/api/v1/work-orders/o1/signatures');
+    }
+    expect(found).toHaveLength(1);
+    const [sent] = found;
+    if (sent === undefined) throw new Error('no signature sent');
     expect(sent.request.method).toBe('POST');
     const expected = await sha256Hex(canonicalSummary(ORDER, summaryMaterials([BRACKETS])));
     expect(sent.request.body).toMatchObject({
