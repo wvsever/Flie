@@ -179,6 +179,10 @@ describe('SignIn', () => {
     ]);
     // The email code gets the same outlined button with an envelope, not a different style.
     expect(branded[2]?.classList.contains('btn-email')).toBe(true);
+    // An "or" sets the email code apart from the account providers, once.
+    const or = [...page.querySelectorAll('.sign-in-or')];
+    expect(or.map((line) => line.textContent.trim())).toEqual(['or']);
+    expect(or[0]?.nextElementSibling?.classList.contains('btn-email')).toBe(true);
     expect(branded[0]?.classList.contains('btn-brand-google')).toBe(true);
     expect(branded[1]?.classList.contains('btn-brand-microsoft')).toBe(true);
     for (const button of branded)
