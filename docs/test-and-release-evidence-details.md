@@ -731,6 +731,8 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 - demo browser tests: 10;
 - Playwright: 130.
 
+After merging main's phone layout changes, `npm run check` passed again with exit 0 in 15 minutes 48 seconds: the same backend, Angular, workload, smoke and rehearsal counts, a first download of 299.73 kB raw and 80.91 kB with Brotli, 10 demo browser tests and 132 Playwright tests.
+
 | Check | Actual result |
 |---|---|
 | Ledger | The assigned worker booked 2.5 bags on an order in progress (201); the same request again was 200 with the same row, and another body under that id was 409 `mutation-reused`. Booking did not change the order's version, so the completion that followed was version + 1. A draft and an accepted order were 409 `not-bookable`; a completed order took the supervisor's booking. |
