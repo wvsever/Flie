@@ -21,6 +21,7 @@ import { Overview } from './overview';
 import { ComplianceCard } from './compliance-card';
 import { MySchedule } from './my-schedule';
 import { MyAbsences } from './my-absences';
+import { MyDuties } from './my-duties';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 
@@ -30,6 +31,7 @@ import { Session } from '../session/session.service';
     ComplianceCard,
     HealthStatus,
     MyAbsences,
+    MyDuties,
     MySchedule,
     MyWorkOrders,
     OfficialRegistration,
@@ -81,6 +83,7 @@ import { Session } from '../session/session.service';
 
         @if (day()?.worker) {
           <flie-official-registration [day]="day()" />
+          <flie-my-duties />
           <flie-my-work-orders />
           <flie-my-schedule />
           <flie-my-absences />

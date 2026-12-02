@@ -294,6 +294,10 @@ export function evaluate(
       : result(null, unknown('period-not-validated'), 'ask-adviser');
   }
   if (!rule.validated) return result(rule.version, unknown('rule-not-validated'), 'ask-adviser');
+  // A validated version that gives the party no duty gives it none whatever the facts, so a
+  // person is not told that CIAW, a company's duty, is unknown where a declaration is missing.
+  const duty = rule.duties[party];
+  if (duty === undefined) return result(rule.version, notApplicable('no-duty-for-party'), null);
   if (rule.jurisdiction !== 'federal') {
     if (facts.region === null)
       return result(rule.version, unknown('region-unknown'), 'record-region');
@@ -304,10 +308,7 @@ export function evaluate(
   if (decision.state === 'unknown')
     return result(rule.version, decision, nextForUnknown(decision.reason));
   if (decision.state === 'not-applicable') return result(rule.version, decision, null);
-  const duty = rule.duties[party];
-  return duty === undefined
-    ? result(rule.version, notApplicable('no-duty-for-party'), null)
-    : result(rule.version, decision, duty);
+  return result(rule.version, decision, duty);
 }
 
 /** Every obligation for one site, day and party, in catalogue order. */

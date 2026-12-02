@@ -481,6 +481,27 @@ export const pagesFr: PageMessages = {
   'compliance.action.configure-ciao-start':
     'demandez à la personne qui gère l’installation de configurer la date de début de CIaO',
   'compliance.action.ask-adviser': 'vérifiez auprès de votre conseiller ou secrétariat social',
+  'personDuties.title': 'Personnes sur le chantier ({count})',
+  'personDuties.none': 'Personne n’est affecté à ce chantier ce jour-là.',
+  'personDuties.fromAssignments':
+    'D’après les affectations : une personne qui travaille ici sans affectation n’apparaît pas.',
+  'personDuties.unknown': 'pas encore connu : {obligations}',
+  'personDuties.noDuty': 'Aucun enregistrement personnel selon les règles enregistrées.',
+  'personDuties.action.register-arrival-departure':
+    'enregistre elle-même chaque arrivée et chaque départ (CIaO)',
+  'personDuties.action.register-start-end-breaks':
+    'enregistre elle-même le début, la fin et les pauses (CIaO)',
+  'myDuties.title': 'Mes obligations aujourd’hui',
+  'myDuties.action.register-arrival-departure':
+    'Enregistrez vous-même chaque arrivée et chaque départ dans Check In and Out at Work (CIaO), au moment même.',
+  'myDuties.action.register-start-end-breaks':
+    'Enregistrez vous-même votre début, votre fin et vos pauses dans Check In and Out at Work (CIaO).',
+  'myDuties.unknown': 'Pas encore connu : {obligations}. Demandez à votre responsable de chantier.',
+  'myDuties.none':
+    'Les règles enregistrées ne vous demandent aucun enregistrement ici aujourd’hui.',
+  'myDuties.notAdvice':
+    'D’après les règles et les faits enregistrés dans Flie. Flie n’enregistre pas à votre place.',
+  'myDuties.offline': 'Vos obligations du jour s’affichent lorsque vous êtes en ligne.',
   'compliance.keep': 'Conserver comme preuve',
   'compliance.kept': 'Conservé. Cela ne change pas si les règles ou les données changent.',
   'compliance.offline': 'Conserver une preuve et enregistrer un statut nécessitent une connexion.',

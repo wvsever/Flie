@@ -18,6 +18,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { ComplianceEvidence } from './compliance-evidence';
+import { CompliancePeople } from './compliance-people';
 import { groupByProject, lines, scopeFacts, type ComplianceLine } from './compliance-summary';
 
 /** Reasons the server gives that this page has words for (domain/compliance.ts). */
@@ -48,7 +49,7 @@ const REASONS: readonly string[] = [
  */
 @Component({
   selector: 'flie-compliance-card',
-  imports: [RouterLink, ComplianceEvidence],
+  imports: [RouterLink, ComplianceEvidence, CompliancePeople],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -220,6 +221,7 @@ const REASONS: readonly string[] = [
                         </ul>
                       </details>
                     }
+                    <flie-compliance-people [people]="site.people" />
                     <flie-compliance-evidence [site]="site" [date]="o.date" (changed)="load()" />
                   </div>
                 }

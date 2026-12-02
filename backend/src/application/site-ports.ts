@@ -118,6 +118,12 @@ export interface SiteStore {
     now: string,
   ): Promise<boolean>;
 
+  /**
+   * Assignments that cover the date, of active workers with an engagement covering it, with the
+   * worker's name; only the given worker's when one is named (ADR 0025 fourth amendment).
+   */
+  listAssignmentsOn(date: LocalDate, workerId?: string): Promise<AssignmentView[]>;
+
   /** Worksites where the member's worker has an assignment with the given role on the date. */
   worksiteIdsForUser(userId: string, date: LocalDate, role?: SiteRole): Promise<string[]>;
 }

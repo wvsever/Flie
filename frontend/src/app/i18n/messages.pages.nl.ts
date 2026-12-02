@@ -470,6 +470,25 @@ export const pagesNl: PageMessages = {
   'compliance.action.configure-ciao-start':
     'vraag wie de installatie beheert om de startdatum van CIaO in te stellen',
   'compliance.action.ask-adviser': 'kijk het na met je adviseur of sociaal secretariaat',
+  'personDuties.title': 'Mensen op de werf ({count})',
+  'personDuties.none': 'Niemand is op deze dag aan deze werf toegewezen.',
+  'personDuties.fromAssignments':
+    'Volgens de toewijzingen: wie hier zonder toewijzing werkt, staat er niet bij.',
+  'personDuties.unknown': 'nog niet bekend: {obligations}',
+  'personDuties.noDuty': 'Geen persoonlijke registratie volgens de vastgelegde regels.',
+  'personDuties.action.register-arrival-departure':
+    'registreert zelf elke aankomst en elk vertrek (CIaO)',
+  'personDuties.action.register-start-end-breaks': 'registreert zelf begin, einde en pauzes (CIaO)',
+  'myDuties.title': 'Mijn plichten vandaag',
+  'myDuties.action.register-arrival-departure':
+    'Registreer zelf elke aankomst en elk vertrek in Check In and Out at Work (CIaO), op het moment zelf.',
+  'myDuties.action.register-start-end-breaks':
+    'Registreer zelf je begin, einde en pauzes in Check In and Out at Work (CIaO).',
+  'myDuties.unknown': 'Nog niet bekend: {obligations}. Vraag het aan je ploegbaas.',
+  'myDuties.none': 'De vastgelegde regels vragen hier vandaag geen registratie van jou.',
+  'myDuties.notAdvice':
+    'Volgens de regels en feiten die Flie heeft vastgelegd. Flie registreert niet voor jou.',
+  'myDuties.offline': 'Je plichten voor vandaag verschijnen als je online bent.',
   'compliance.keep': 'Bewaren als bewijs',
   'compliance.kept': 'Bewaard. Het verandert niet als de regels of gegevens veranderen.',
   'compliance.offline': 'Bewijs bewaren en een status vastleggen vragen een verbinding.',

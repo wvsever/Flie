@@ -31,7 +31,7 @@ import {
 } from '../domain/compliance';
 import { declarationOn, type SiteDeclaration } from '../domain/declarations';
 import { hasPermission } from '../domain/roles';
-import type { Project, Worksite } from '../domain/sites';
+import type { Project, SiteRole, Worksite } from '../domain/sites';
 import type { Actor, Clock } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { SiteStore } from './site-ports';
@@ -99,7 +99,12 @@ export interface ComplianceDeps {
   readonly evidence: EvidenceStore;
   readonly store: Pick<
     SiteStore,
-    'listWorksites' | 'listProjects' | 'getProject' | 'worksiteIdsForUser'
+    | 'listWorksites'
+    | 'listProjects'
+    | 'getProject'
+    | 'worksiteIdsForUser'
+    | 'findWorkerByUser'
+    | 'listAssignmentsOn'
   >;
   readonly clock: Clock;
   readonly companyTimeZone: () => Promise<string>;
@@ -123,6 +128,17 @@ export interface RuleSummary {
 /** The stored facts an evaluation read, so it can be checked against the declaration. */
 export type ComplianceInputs = EvaluationInputs;
 
+/**
+ * A person assigned to a site on the day, with the duties the rules give the person on site
+ * (ADR 0025 fourth amendment). Read from the site's facts; no fact about the person yet.
+ */
+export interface PersonOnSite {
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly siteRole: SiteRole;
+  readonly evaluations: readonly Evaluation[];
+}
+
 export interface SiteCompliance {
   readonly worksiteId: string;
   readonly worksiteLabel: string;
@@ -130,6 +146,8 @@ export interface SiteCompliance {
   readonly projectLabel: string | null;
   readonly inputs: ComplianceInputs;
   readonly evaluations: readonly Evaluation[];
+  /** The people assigned to the site that day, supervisors first, and their own duties. */
+  readonly people: readonly PersonOnSite[];
   /** Evaluations of this day kept as evidence, newest first. */
   readonly kept: readonly KeptEvaluationView[];
 }
@@ -239,16 +257,18 @@ export async function complianceOverview(
   if (!isLocalDate(date)) return fail({ kind: 'invalid', field: 'date', reason: 'date' });
   const rules = deps.rules ?? RULES;
 
-  const [worksites, projects, declarations, kept, supervised, policy] = await Promise.all([
-    deps.store.listWorksites(),
-    deps.store.listProjects(),
-    deps.declarations.listOn(date),
-    deps.evidence.listOn(date),
-    admin
-      ? Promise.resolve(null)
-      : deps.store.worksiteIdsForUser(allowed.value.actor.userId, date, 'supervisor'),
-    admin ? Promise.resolve(null) : deps.policy.getPolicy(),
-  ]);
+  const [worksites, projects, declarations, kept, assignments, supervised, policy] =
+    await Promise.all([
+      deps.store.listWorksites(),
+      deps.store.listProjects(),
+      deps.declarations.listOn(date),
+      deps.evidence.listOn(date),
+      deps.store.listAssignmentsOn(date),
+      admin
+        ? Promise.resolve(null)
+        : deps.store.worksiteIdsForUser(allowed.value.actor.userId, date, 'supervisor'),
+      admin ? Promise.resolve(null) : deps.policy.getPolicy(),
+    ]);
   // Staleness is decided on the full facts; only what is shown is trimmed afterwards.
   const contractValueShown =
     admin || (policy ?? DEFAULT_COMPLIANCE_POLICY).supervisorsSeeContractValue;
@@ -265,6 +285,14 @@ export async function complianceOverview(
       const project = projectOf(site);
       const { facts, inputs } = siteFacts(deps, declarations, site, project, date);
       const evaluations = evaluateAll(rules, facts, 'company');
+      const people = assignments
+        .filter((assignment) => assignment.worksiteId === site.id)
+        .map((assignment) => ({
+          workerId: assignment.workerId,
+          workerName: assignment.workerName,
+          siteRole: assignment.siteRole,
+          evaluations: evaluateAll(rules, facts, 'person-on-site'),
+        }));
       const current = new Map(evaluations.map((evaluation) => [evaluation.obligation, evaluation]));
       return {
         worksiteId: site.id,
@@ -273,6 +301,7 @@ export async function complianceOverview(
         projectLabel: project?.label ?? null,
         inputs: shown(inputs),
         evaluations,
+        people,
         kept: kept
           .filter((row) => row.worksiteId === site.id)
           .sort((a, b) => (a.recordedAt < b.recordedAt ? 1 : a.recordedAt > b.recordedAt ? -1 : 0))
@@ -297,6 +326,75 @@ export async function complianceOverview(
     sites,
     contractValueShown,
   });
+}
+
+/** One site the caller is assigned to today, with only their own duties there. */
+export interface MyDutiesSite {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly siteRole: SiteRole;
+  readonly evaluations: readonly Evaluation[];
+}
+
+export interface MyDuties {
+  readonly date: LocalDate;
+  readonly evaluatedAt: string;
+  /** The versions that decided today, with their sources. */
+  readonly rules: readonly RuleSummary[];
+  readonly sites: readonly MyDutiesSite[];
+}
+
+/**
+ * The caller's own duties as a person on site, today in the company's time zone and no other
+ * day (ADR 0025 fourth amendment). Any signed-in member may ask; only their own worker's
+ * assignments are read, and the answer holds no site facts, kept record or other person. A
+ * member without a worker, or an inactive one, gets no sites.
+ */
+export async function myDuties(
+  deps: ComplianceDeps,
+  actor: Actor | null,
+): Promise<Result<MyDuties>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const now = new Date(deps.clock.now());
+  const date = await todayIn(deps);
+  const rules = deps.rules ?? RULES;
+  const deciding = rules
+    .filter(
+      (rule) => rule.validFrom <= date && (rule.validUntil === null || date < rule.validUntil),
+    )
+    .map(summary);
+  const worker = await deps.store.findWorkerByUser(actor.userId);
+  if (worker === null || !worker.active)
+    return ok({ date, evaluatedAt: now.toISOString(), rules: deciding, sites: [] });
+
+  const assignments = await deps.store.listAssignmentsOn(date, worker.id);
+  const ids = [...new Set(assignments.map((assignment) => assignment.worksiteId))];
+  const [worksites, projects, declarations] =
+    ids.length === 0
+      ? [[], [], []]
+      : await Promise.all([
+          deps.store.listWorksites(ids),
+          deps.store.listProjects(),
+          deps.declarations.listOn(date),
+        ]);
+  const siteById = new Map(worksites.map((site) => [site.id, site]));
+  const projectById = new Map(projects.map((project) => [project.id, project]));
+  const sites: MyDutiesSite[] = [];
+  for (const assignment of assignments) {
+    const site = siteById.get(assignment.worksiteId);
+    // Defence in depth: the query already names only this worker.
+    if (site === undefined || site.state !== 'active' || assignment.workerId !== worker.id)
+      continue;
+    const project = site.projectId === null ? null : (projectById.get(site.projectId) ?? null);
+    const { facts } = siteFacts(deps, declarations, site, project, date);
+    sites.push({
+      worksiteId: site.id,
+      worksiteLabel: site.label,
+      siteRole: assignment.siteRole,
+      evaluations: evaluateAll(rules, facts, 'person-on-site'),
+    });
+  }
+  return ok({ date, evaluatedAt: now.toISOString(), rules: deciding, sites });
 }
 
 type Body = Readonly<Record<string, unknown>>;

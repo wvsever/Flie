@@ -343,8 +343,31 @@ export interface SiteCompliance {
     readonly projectSubcontractingLevels?: number | null;
   };
   readonly evaluations: readonly ComplianceEvaluation[];
+  /** The people assigned to the site that day, supervisors first, with their own duties. */
+  readonly people: readonly PersonOnSite[];
   /** Evaluations of this day kept as evidence, newest first. */
   readonly kept: readonly KeptEvaluation[];
+}
+
+/** A person assigned to a site on the day and the duties the rules give them there (BC1). */
+export interface PersonOnSite {
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly siteRole: 'crew' | 'supervisor';
+  readonly evaluations: readonly ComplianceEvaluation[];
+}
+
+/** The caller's own duties today at each site they are assigned to (GET /me/compliance). */
+export interface MyComplianceDuties {
+  readonly date: string;
+  readonly evaluatedAt: string;
+  readonly rules: readonly ComplianceRule[];
+  readonly sites: readonly {
+    readonly worksiteId: string;
+    readonly worksiteLabel: string;
+    readonly siteRole: 'crew' | 'supervisor';
+    readonly evaluations: readonly ComplianceEvaluation[];
+  }[];
 }
 
 /** A person's record about a kept, required obligation; never an authority's answer. */

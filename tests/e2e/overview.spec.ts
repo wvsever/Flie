@@ -102,3 +102,38 @@ test('the overview lists obligations per site, keeps a missing declaration unkno
   await expect(theirs).not.toContainText('Harbour Lane yard (demo)');
   await supervisorContext.close();
 });
+
+test('each person on site sees only their own duties; the office sees everyone on each site', async ({
+  browser,
+}) => {
+  const workerContext = await browser.newContext();
+  const worker = await workerContext.newPage();
+  await signInAs(worker, /Robin Worker/);
+  const mine = worker.getByRole('region', { name: 'My duties today' });
+  await expect(mine).toContainText('Flie does not register for you.');
+  // The declaration of works has no recorded instrument, so it is never shown as nothing to do.
+  await expect(mine).toContainText('Not known yet:');
+  await expect(mine).toContainText('Declaration of works');
+  // A company's duty such as CIAW is not the worker's, and no one else is named.
+  await expect(mine).not.toContainText('Checkinatwork');
+  await expect(mine).not.toContainText('Kim Roofer');
+  await expect(mine).not.toContainText('Sam Supervisor');
+  await expectNoAxeViolations(worker);
+  await workerContext.close();
+
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await signInAs(admin, /Alex Admin/);
+  const harbour = admin
+    .getByRole('region', { name: 'Obligations' })
+    .locator('.site')
+    .filter({ hasText: 'Harbour Lane 12 (demo)' });
+  await harbour.getByText(/People on site \(\d+\)/).click();
+  const people = harbour.locator('flie-compliance-people');
+  await expect(people).toContainText('Robin Worker (demo)');
+  await expect(people).toContainText('Kim Roofer (demo, no login)');
+  await expect(people).toContainText('Sam Supervisor (demo)');
+  await expect(people).toContainText('Listed from assignments');
+  await expectNoAxeViolations(admin);
+  await adminContext.close();
+});
