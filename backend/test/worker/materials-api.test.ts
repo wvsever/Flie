@@ -128,10 +128,12 @@ async function book(
   cookie: string,
   fields: Record<string, unknown> = {},
   id: string = crypto.randomUUID(),
+  env: Record<string, string> = {},
 ): Promise<Response> {
   return call(`/api/v1/work-orders/${order.id}/materials`, {
     method: 'POST',
     cookie,
+    env,
     body: { id, item: 'Tile adhesive (demo)', quantityThousandths: 2500, unit: 'bag', ...fields },
   });
 }
@@ -264,5 +266,18 @@ describe('materials on a work order', () => {
     const full = await book(order, robin);
     expect(full.status).toBe(409);
     expect(await reason(full)).toBe('too-many-materials');
+  });
+
+  it('takes the limit per order from the installation, within bounds', async () => {
+    const order = await started();
+    const three = { MATERIAL_ROWS_PER_ORDER: '3' };
+    for (let index = 0; index < 3; index += 1)
+      await booked(await book(order, robin, {}, crypto.randomUUID(), three));
+    const full = await book(order, robin, {}, crypto.randomUUID(), three);
+    expect(await reason(full)).toBe('too-many-materials');
+    // A value out of bounds falls back to the default of 40.
+    await booked(
+      await book(order, robin, {}, crypto.randomUUID(), { MATERIAL_ROWS_PER_ORDER: '0' }),
+    );
   });
 });

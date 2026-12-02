@@ -5,7 +5,15 @@ import { AUDIT_WINDOW } from '../../src/application/retention';
 import { yearsBefore } from '../../src/domain/retention';
 import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
-import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
+import {
+  call,
+  DEMO,
+  json,
+  resetDatabase,
+  signIn,
+  workerEnv,
+  type EnvOverrides,
+} from '../support/api';
 
 const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -19,10 +27,10 @@ const cutoff = (): string => yearsBefore(today(), 1);
 const on = (date: string, hours = 10): string =>
   new Date(Date.parse(startOfLocalDay(date, ZONE)) + hours * 3_600_000).toISOString();
 
-async function runMaintenance(): Promise<void> {
+async function runMaintenance(overrides: EnvOverrides = {}): Promise<void> {
   await worker.scheduled(
     { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
-    workerEnv(),
+    workerEnv(overrides),
   );
 }
 
@@ -312,7 +320,10 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     }
     await setPeriods(admin, { workOrderYears: 1 });
 
-    await runMaintenance();
+    // An installation may set its own nightly amount: 5 rows here.
+    await runMaintenance({ MATERIAL_ROWS_PER_NIGHT: '5' });
+    expect(await count('work_order_materials', 'work_order_id = ?', old.id)).toBe(21);
+    await runMaintenance({ MATERIAL_ROWS_PER_NIGHT: '7' });
     expect(await count('work_order_materials', 'work_order_id = ?', old.id)).toBe(14);
     // Only reversals went first, so nothing left refers to a deleted row.
     expect(
@@ -320,7 +331,7 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     ).toBe(13);
     expect(await count('work_orders', 'id = ?', old.id)).toBe(1);
     expect(await lastSweep()).toMatchObject({
-      workOrders: { workOrders: 0, materials: 12, auditEvents: 12 },
+      workOrders: { workOrders: 0, materials: 7, auditEvents: 7 },
     });
 
     await runMaintenance();

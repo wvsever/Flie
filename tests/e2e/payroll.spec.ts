@@ -18,6 +18,7 @@ test('an administrator maps payroll codes, and approved leave exports as a recon
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
   const timeOff = worker.getByRole('region', { name: 'Time off' });
+  await timeOff.getByRole('button', { name: 'Ask for time off' }).click();
   await timeOff.getByLabel('Reason').selectOption({ label: 'Holiday' });
   await timeOff.getByLabel('First day').fill(day);
   await timeOff.getByLabel('Last day').fill(day);

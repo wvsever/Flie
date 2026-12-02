@@ -403,22 +403,24 @@ export const pagesEn = {
   'overview.none': 'Nothing to do.',
   'compliance.title': 'Obligations',
   'compliance.intro':
-    'What the recorded rules say for each site today. Unknown means Flie cannot tell from what is recorded; it is never treated as not required.',
+    'What the recorded rules say for each site. “Not decided yet” means a fact or a checked rule is missing, so Flie cannot say whether the obligation applies. Treat it as possibly required until it is settled.',
   'compliance.date': 'For {date}, for the company.',
   'compliance.dayNav': 'Day shown',
   'compliance.previousDay': 'Previous day',
   'compliance.nextDay': 'Next day',
   'compliance.today': 'Today',
   'compliance.noProject': 'Sites without a project',
-  'compliance.counts': '{required} required, {unknown} unknown',
+  'compliance.counts': '{required} required, {unknown} not decided yet',
   'compliance.noSites': 'No active sites to check.',
   'compliance.next': 'Next:',
+  'compliance.toDecide': 'To decide:',
+  'compliance.why': 'Why:',
   'compliance.notApplicable': 'Not applicable ({count})',
   'compliance.sources': 'Rules and sources',
   'compliance.version': 'version {version}',
   'compliance.validFrom': 'decides from {date}',
   'compliance.noInstrument':
-    'No legal instrument recorded yet, so this rule is shown only as unknown.',
+    'The law behind this rule is not recorded yet, so it always shows as not decided yet.',
   'compliance.notAdvice':
     'This is a reading of the recorded sources, not legal advice. Check with your adviser or social secretariat.',
   'compliance.obligation.attendance-ciaw': 'Daily presence in Checkinatwork (CIAW)',
@@ -429,7 +431,7 @@ export const pagesEn = {
   'compliance.obligation.declaration-of-works': 'Declaration of works',
   'compliance.state.required': 'Required',
   'compliance.state.not-applicable': 'Not applicable',
-  'compliance.state.unknown': 'Unknown',
+  'compliance.state.unknown': 'Not decided yet',
   'compliance.reason.threshold-reached':
     'The recorded declaration is in scope and reaches the threshold.',
   'compliance.reason.activity-not-covered': 'The declared activity is not covered by this rule.',
@@ -441,18 +443,20 @@ export const pagesEn = {
   'compliance.reason.other-region': 'This rule belongs to another region.',
   'compliance.reason.no-duty-for-party': 'This rule gives the company no duty here.',
   'compliance.reason.activity-unknown':
-    'No declaration of works is recorded for this site on this day.',
+    'This site has no declaration of works for this day, and the declared activity and amount decide which of these apply.',
   'compliance.reason.activity-not-modelled': 'Flie does not model this activity.',
   'compliance.reason.declaration-unknown':
-    'The declaration is missing its reference, amount or subcontracting level.',
+    'The declaration of works is missing its reference, amount or subcontracting level.',
   'compliance.reason.start-date-unknown':
-    'The CIaO start date for construction is not configured in this installation.',
+    'The date CIaO starts for construction is not set in this installation, so Flie cannot tell whether CIAW or CIaO applies.',
   'compliance.reason.concrete-before-ciao-start':
     'Whether CIAW covers this concrete delivery before the CIaO start is not settled.',
-  'compliance.reason.region-unknown': 'The site has no region recorded.',
+  'compliance.reason.region-unknown':
+    'The site has no region recorded, and these rules depend on the region.',
   'compliance.reason.rule-not-validated':
-    'The legal instrument and effective date of this rule are not recorded yet.',
-  'compliance.reason.period-not-validated': 'No rule version has been checked for this day.',
+    'Flie has not yet recorded the law behind this rule and the date it takes effect, so it cannot say whether it applies.',
+  'compliance.reason.period-not-validated':
+    'No version of this rule has been checked for this day.',
   'compliance.reason.other': 'No explanation is available for this result.',
   'compliance.action.register-ciaw-before-work':
     'register each worker in Checkinatwork every working day before work begins',
@@ -466,7 +470,7 @@ export const pagesEn = {
   'compliance.action.record-region': 'record the region of this site',
   'compliance.action.configure-ciao-start':
     'ask whoever runs the installation to set the CIaO start date',
-  'compliance.action.ask-adviser': 'check with your adviser or social secretariat',
+  'compliance.action.ask-adviser': 'ask your adviser or social secretariat whether it applies',
   'personDuties.title': 'People on site ({count})',
   'personDuties.none': 'No one is assigned to this site on this day.',
   'personDuties.fromAssignments':
@@ -511,7 +515,8 @@ export const pagesEn = {
   'materials.offline': 'Undo needs a connection. Try again when you are online.',
   'materials.refused.not-bookable':
     'Material is booked only on work in progress or completed, not before it starts or once accepted.',
-  'materials.refused.too-many-materials': 'This order has reached its 40 bookings.',
+  'materials.refused.too-many-materials':
+    'This order has reached the number of bookings this installation allows.',
   'materials.refused.worker-inactive': 'Your worker record is no longer active.',
   'materials.refused.already-reversed': 'That booking was already undone.',
   'materials.refused.not-reversible':
@@ -875,6 +880,7 @@ export const pagesEn = {
   'trips.date': 'Date',
   'trips.purpose': 'Purpose',
   'trips.site': 'Site',
+  'trips.open': 'Enter a trip',
   'trips.record': 'Record trip',
   'trips.myTrips': 'My trips',
   'trips.recordedDone': 'Trip recorded: {distance} {unit}.',
