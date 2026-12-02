@@ -192,6 +192,12 @@ input[type='datetime-local']:focus-within {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.account-panel > p {
+  margin: 0;
 }
 
 .account-name {
@@ -531,6 +537,7 @@ main:focus {
 
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   margin: 1rem 0 0;
 }
@@ -538,6 +545,25 @@ main:focus {
 .form .field,
 .form-row .field {
   margin: 0;
+}
+
+/* Grid gaps already space a form; a heading's own margins would double them. */
+.form > :is(h2, h3, h4) {
+  margin: 0;
+}
+
+/* A notice right after a field would otherwise touch it: paragraphs have no top margin. */
+.card > .field + .notice {
+  margin-top: 0.75rem;
+}
+
+/* On a phone a row of fields wraps; let each field fill its line instead of shrinking to its
+   content, so dates and short selects line up with the full-width fields around them. */
+@media (max-width: 767px) {
+  .form-row .field {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
 }
 
 .field-label {
@@ -710,8 +736,24 @@ select {
   gap: 0.25rem;
 }
 
-input[type='date'] {
-  min-width: 10rem;
+@media (min-width: 768px) {
+  input[type='date'] {
+    min-width: 10rem;
+  }
+}
+
+/* iOS Safari sizes date and time fields to their content and ignores width until the native
+   appearance is reset; without this they stick out of narrow cards and rows. */
+input[type='date'],
+input[type='time'],
+input[type='datetime-local'] {
+  -webkit-appearance: none;
+  appearance: none;
+  max-width: 100%;
+}
+
+input::-webkit-date-and-time-value {
+  text-align: start;
 }
 
 a.row-title {
@@ -788,13 +830,6 @@ a.row-title {
   font-weight: 700;
 }
 
-.chooser-group {
-  margin: 0.75rem 0 0.25rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
 .choice {
   display: flex;
   align-items: center;
@@ -829,19 +864,6 @@ a.row-title {
   white-space: nowrap;
 }
 
-.week-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.week-label {
-  margin: 0;
-  font-weight: 700;
-}
-
 .sheet-list {
   display: grid;
   gap: 0.75rem;
@@ -855,29 +877,6 @@ a.row-title {
   font-size: 1.0625rem;
   /* A long name, or one with a long number in it, wraps instead of widening the card. */
   overflow-wrap: anywhere;
-}
-
-.sheet-days {
-  width: 100%;
-  margin: 0.75rem 0;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-
-.sheet-days th {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.sheet-days abbr {
-  text-decoration: none;
-}
-
-.sheet-days td,
-.sheet-days th {
-  padding: 0.25rem 0.125rem;
 }
 
 .sheet-total {
@@ -914,16 +913,6 @@ a.row-title {
   overflow-x: auto;
 }
 
-/* At 320 CSS pixels (a phone at 200 % zoom) the eight columns still fit. */
-@media (max-width: 360px) {
-  .sheet-days td,
-  .sheet-days th {
-    padding-left: 0.125rem;
-    padding-right: 0.125rem;
-    font-size: 0.8125rem;
-  }
-}
-
 /* Six tabs at 320 CSS pixels (200 % zoom): items may shrink, and a long label is clipped
    visually with an ellipsis while its full text stays the link's accessible name. */
 .tabbar a {
@@ -958,13 +947,6 @@ a.row-title {
 /* The erase confirmation opens below a worker's actions, across their full width. */
 flie-erase-worker {
   display: contents;
-}
-
-.erase-panel {
-  flex-basis: 100%;
-  margin-top: 0.5rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--border);
 }
 
 /* Public demo installations only (ADR 0016): a permanent reminder that the data is shared. */

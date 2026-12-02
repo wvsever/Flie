@@ -179,6 +179,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
       <flie-payroll-mapping [mappings]="mappings()" (changed)="reloadAll()" />
     </div>
   `,
+  styleUrls: ['../shared/week-nav.css'],
   styles: `
     .payroll-scroll {
       overflow-x: auto;
