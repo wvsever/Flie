@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   viewChild,
   signal,
@@ -20,31 +21,140 @@ import { ObligationsSummary } from './obligations-summary';
   imports: [ObligationsSummary, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    .overview-grid {
-      display: grid;
-      gap: 0.75rem;
+    .overview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0 0.75rem;
     }
-    .overview-grid h3 {
+    .overview-head h2 {
+      margin: 0;
+    }
+    .overview-head p {
+      margin: 0;
+    }
+    .overview-head .link-button {
+      min-height: 36px;
+    }
+    /* Four counts at a glance: two by two on a phone, one row when there is room. The label
+       comes first for screen readers ("Working now 2"); the number is drawn above it. */
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    @container overview (min-width: 34rem) {
+      .tiles {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .tile {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      gap: 0.125rem;
+      min-height: 4.75rem;
+      padding: 0.625rem 0.75rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+    .tile h3 {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+    .tile .count {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .tile[data-attention] {
+      background: var(--accent-soft);
+    }
+    .tile[data-attention] h3,
+    .tile[data-attention] .count {
+      color: var(--accent);
+    }
+    .details {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @container overview (min-width: 40rem) {
+      .details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .details h3 {
       margin: 0 0 0.25rem;
       font-size: 1rem;
     }
-    .overview-grid ul {
+    /* Rows divided by a line rather than bullets, so long names wrap cleanly. */
+    .rows {
       margin: 0;
-      padding-left: 1.1rem;
+      padding: 0;
+      list-style: none;
     }
-    .count {
-      font-weight: 700;
+    .rows li {
+      overflow-wrap: anywhere;
+      padding: 0.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .rows li:last-child {
+      padding-bottom: 0;
+    }
+    .rows .who {
+      font-weight: 600;
+    }
+    .rows .muted {
+      display: block;
+      font-size: 0.875rem;
+    }
+    .rows a {
+      display: block;
+      font-weight: 600;
+    }
+    .all-clear {
+      margin: 1rem 0 0;
+    }
+    .overview-foot {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
     }
     .overview-links {
       display: flex;
       flex-wrap: wrap;
       gap: 0.25rem 1rem;
-      margin: 0;
+      margin: 0.75rem 0 0;
+    }
+    :host {
+      display: block;
+      container: overview / inline-size;
     }
   `,
   template: `
     <section class="card" aria-labelledby="overview-heading">
-      <h2 id="overview-heading">{{ i18n.t('overview.title') }}</h2>
+      <div class="overview-head">
+        <h2 id="overview-heading">{{ i18n.t('overview.title') }}</h2>
+        @if (figures(); as f) {
+          <p class="muted small">
+            {{ i18n.t('overview.asOf', { time: clock(f.asOf) }) }}
+            <button type="button" class="link-button" (click)="refresh()">
+              {{ i18n.t('overview.refresh') }}
+            </button>
+          </p>
+        }
+      </div>
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
       }
@@ -71,84 +181,102 @@ import { ObligationsSummary } from './obligations-summary';
         </div>
       }
       @if (figures(); as f) {
-        <p class="muted small">
-          {{ i18n.t('overview.asOf', { time: clock(f.asOf) }) }}
-          <button type="button" class="link-button" (click)="refresh()">
-            {{ i18n.t('overview.refresh') }}
-          </button>
-        </p>
-        <div class="overview-grid">
-          <div>
-            <h3>
-              {{ i18n.t('overview.working') }} <span class="count">{{ f.workingNow.length }}</span>
-            </h3>
-            <ul>
-              @for (row of f.workingNow; track row.workerId) {
-                <li>
-                  {{ row.workerName }} · {{ row.worksiteLabel ?? i18n.t('overview.sitePending') }} ·
-                  {{
-                    row.state === 'on-break'
-                      ? i18n.t('overview.onBreakSince', { time: clock(row.since) })
-                      : i18n.t('overview.since', { time: clock(row.since) })
-                  }}
-                </li>
-              } @empty {
-                <li class="muted">{{ i18n.t('overview.nobody') }}</li>
-              }
-            </ul>
+        <ul class="tiles">
+          <li class="tile">
+            <h3>{{ i18n.t('overview.working') }}</h3>
+            <span class="count">{{ f.workingNow.length }}</span>
+          </li>
+          <li class="tile" [attr.data-attention]="f.pendingSites.length > 0 ? '' : null">
+            <h3>{{ i18n.t('overview.pendingSites') }}</h3>
+            <span class="count">{{ f.pendingSites.length }}</span>
+          </li>
+          <li class="tile" [attr.data-attention]="f.awaitingApproval.length > 0 ? '' : null">
+            <h3>{{ i18n.t('overview.approvals') }}</h3>
+            <span class="count">{{ f.awaitingApproval.length }}</span>
+          </li>
+          <li class="tile" [attr.data-attention]="f.awaitingAcceptance.length > 0 ? '' : null">
+            <h3>{{ i18n.t('overview.toAccept') }}</h3>
+            <span class="count">{{ f.awaitingAcceptance.length }}</span>
+          </li>
+        </ul>
+
+        <!-- Only the figures with something in them get a list; a zero says enough. -->
+        @if (allClear()) {
+          <p class="all-clear muted">{{ i18n.t('overview.allClear') }}</p>
+        } @else {
+          <div class="details">
+            @if (f.workingNow.length > 0) {
+              <section aria-labelledby="overview-working-heading">
+                <h3 id="overview-working-heading">{{ i18n.t('overview.working') }}</h3>
+                <ul class="rows">
+                  @for (row of f.workingNow; track row.workerId) {
+                    <li>
+                      <span class="who">{{ row.workerName }}</span>&ngsp;
+                      <span class="muted"
+                        >{{ row.worksiteLabel ?? i18n.t('overview.sitePending') }} ·
+                        {{
+                          row.state === 'on-break'
+                            ? i18n.t('overview.onBreakSince', { time: clock(row.since) })
+                            : i18n.t('overview.since', { time: clock(row.since) })
+                        }}</span
+                      >
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
+            @if (f.pendingSites.length > 0) {
+              <section aria-labelledby="overview-pending-heading">
+                <h3 id="overview-pending-heading">{{ i18n.t('overview.pendingSites') }}</h3>
+                <ul class="rows">
+                  @for (row of f.pendingSites; track row.workerId + row.startedAt) {
+                    <li>
+                      <span class="who">{{ row.workerName }}</span>&ngsp;
+                      <span class="muted"
+                        >{{ i18n.formatDate(row.startedAt, company.timeZone(), 'short') }}
+                        {{ clock(row.startedAt) }}</span
+                      >
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
+            @if (f.awaitingApproval.length > 0) {
+              <section aria-labelledby="overview-approvals-heading">
+                <h3 id="overview-approvals-heading">{{ i18n.t('overview.approvals') }}</h3>
+                <ul class="rows">
+                  @for (row of f.awaitingApproval; track row.workerId + row.week) {
+                    <li>
+                      <a routerLink="/timesheets" [queryParams]="{ week: row.week }">
+                        {{ row.workerName }}&ngsp;
+                        <span class="muted">{{
+                          i18n.t('overview.week', { date: i18n.formatLocalDate(row.week) })
+                        }}</span>
+                      </a>
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
+            @if (f.awaitingAcceptance.length > 0) {
+              <section aria-labelledby="overview-accept-heading">
+                <h3 id="overview-accept-heading">{{ i18n.t('overview.toAccept') }}</h3>
+                <ul class="rows">
+                  @for (row of f.awaitingAcceptance; track row.id) {
+                    <li>
+                      <a [routerLink]="['/sites', row.worksiteId]">
+                        {{ row.title }}&ngsp;
+                        <span class="muted">{{ row.worksiteLabel }}</span>
+                      </a>
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
           </div>
-          <div>
-            <h3>
-              {{ i18n.t('overview.pendingSites') }}
-              <span class="count">{{ f.pendingSites.length }}</span>
-            </h3>
-            <ul>
-              @for (row of f.pendingSites; track row.workerId + row.startedAt) {
-                <li>
-                  {{ row.workerName }} ·
-                  {{ i18n.formatDate(row.startedAt, company.timeZone(), 'short') }}
-                  {{ clock(row.startedAt) }}
-                </li>
-              } @empty {
-                <li class="muted">{{ i18n.t('overview.none') }}</li>
-              }
-            </ul>
-          </div>
-          <div>
-            <h3>
-              {{ i18n.t('overview.approvals') }}
-              <span class="count">{{ f.awaitingApproval.length }}</span>
-            </h3>
-            <ul>
-              @for (row of f.awaitingApproval; track row.workerId + row.week) {
-                <li>
-                  <a routerLink="/timesheets" [queryParams]="{ week: row.week }">
-                    {{ row.workerName }} ·
-                    {{ i18n.t('overview.week', { date: i18n.formatLocalDate(row.week) }) }}
-                  </a>
-                </li>
-              } @empty {
-                <li class="muted">{{ i18n.t('overview.none') }}</li>
-              }
-            </ul>
-          </div>
-          <div>
-            <h3>
-              {{ i18n.t('overview.toAccept') }}
-              <span class="count">{{ f.awaitingAcceptance.length }}</span>
-            </h3>
-            <ul>
-              @for (row of f.awaitingAcceptance; track row.id) {
-                <li>
-                  <a [routerLink]="['/sites', row.worksiteId]"
-                    >{{ row.title }} · {{ row.worksiteLabel }}</a
-                  >
-                </li>
-              } @empty {
-                <li class="muted">{{ i18n.t('overview.none') }}</li>
-              }
-            </ul>
-          </div>
+        }
+
+        <div class="overview-foot">
           <flie-obligations-summary />
           <p class="small overview-links">
             <a routerLink="/obligations">{{ i18n.t('compliance.openPage') }}</a>
@@ -169,6 +297,17 @@ export class Overview implements OnInit {
   protected readonly refusals = signal<RateLimitAlerts | null>(null);
   protected readonly error = signal<string | null>(null);
   private readonly obligations = viewChild(ObligationsSummary);
+  /** Nobody working and nothing waiting: one sentence instead of four empty lists. */
+  protected readonly allClear = computed(() => {
+    const f = this.figures();
+    return (
+      f !== null &&
+      f.workingNow.length === 0 &&
+      f.pendingSites.length === 0 &&
+      f.awaitingApproval.length === 0 &&
+      f.awaitingAcceptance.length === 0
+    );
+  });
 
   ngOnInit(): void {
     void this.load();

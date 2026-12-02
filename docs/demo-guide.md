@@ -55,6 +55,8 @@ A supervisor sees only the sites they supervise. Sign in as **Jan Renard**, who 
 
 Sign in as **Kevin Vermeulen**. The tab bar shows Today, Plan, Hours and Sites; everything else, including payroll export, vehicles and official attendance, is under **More / Meer / Plus**.
 
+Kevin has no worker record, so **Today** has no working-time card. It shows the **Overview** as four counts (working now, starts without a site, weeks to approve, work orders to accept) with a list only under the counts that are not zero, and **Your company / Je bedrijf / Votre entreprise**: one tile each for people, workers, payroll export, vehicles, official attendance and settings. On a laptop the two sit side by side.
+
 1. **Plan / Planning**: each site keeps its own hours, supervisors move between their sites and the roofers come from Tuesday to Thursday. Next week has a doctor's appointment, a day of leave, a safety training afternoon, an early start for a concrete pour in Mechelen, and a later start on Thursday in Gent (revision 2). Move a shift and **Publish / Publiceren / Publier**; the worker sees what changed on Today.
 2. **Plan**, **Time-off requests / Verlofaanvragen / Demandes de congé**: two requests are waiting, a compensatory rest day and a training morning. **Approve / Goedkeuren / Approuver** one or refuse it with a reason from the list. A holiday and a family event are already approved, and an unpaid day was refused for lack of staff.
 3. **Sites**: create a work order or assign the draft scaffolding order at Mechelen.

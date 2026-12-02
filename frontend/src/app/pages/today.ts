@@ -72,6 +72,20 @@ import { Session } from '../session/session.service';
         align-items: start;
       }
     }
+    .page-header flie-health-status {
+      flex-basis: 100%;
+      margin-top: 0.25rem;
+    }
+    .page-header .build-note {
+      flex-basis: 100%;
+    }
+    /* An administrator without a day of their own: figures beside the company shortcuts. */
+    @media (min-width: 1024px) {
+      .page-split.page-admin {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        max-width: 84rem;
+      }
+    }
     /* A supervisor's or administrator's Today on a wide laptop: their own day in three
        columns, with what needs attention in a fourth. Narrower screens keep two columns. */
     @media (min-width: 1440px) {
@@ -97,94 +111,99 @@ import { Session } from '../session/session.service';
     <div
       class="page page-split"
       [class.page-today]="!reviewer()"
-      [class.page-today-review]="reviewer()"
+      [class.page-today-review]="reviewer() && ownDay()"
+      [class.page-admin]="!ownDay()"
     >
       <header class="page-header">
         <h1>{{ i18n.t('today.greeting', { name: firstName() }) }}</h1>
         <p class="muted">{{ i18n.t('today.date', { date: today() }) }}</p>
+        <flie-health-status />
+        <p class="muted small build-note">{{ i18n.t('app.devBuild') }}</p>
       </header>
 
       <!-- Phones read the groups in order. On a laptop they sit side by side: the day now,
            today's work, then the plan and requests, so the whole day fits on one screen. A
            supervisor's duties cover several sites, so theirs move to the second group, keeping
            the columns even. -->
-      <div class="col col-main today-groups">
-        <div class="col">
-          <!-- A worker with one site sees it, with its address, in the working-time card below. -->
-          @if (day(); as day) {
-            @if (!singleCrewSite()) {
-              <section class="card card-accent" aria-labelledby="site-heading">
-                <h2 id="site-heading">
-                  {{
-                    day.assignments.length > 1
-                      ? i18n.t('today.sitesTitle')
-                      : i18n.t('today.siteTitle')
-                  }}
-                </h2>
-                @for (assignment of day.assignments; track assignment.assignmentId) {
-                  <div class="site-today" [class.site-compact]="day.assignments.length > 1">
-                    <p class="site-name">
-                      {{ assignment.worksite.label }}
-                      @if (assignment.siteRole === 'supervisor') {
-                        <span class="badge">{{ i18n.t('today.supervising') }}</span>
+      @if (ownDay()) {
+        <div class="col col-main today-groups">
+          <div class="col">
+            <!-- A worker with one site sees it, with its address, in the working-time card below. -->
+            @if (day(); as day) {
+              @if (!singleCrewSite()) {
+                <section class="card card-accent" aria-labelledby="site-heading">
+                  <h2 id="site-heading">
+                    {{
+                      day.assignments.length > 1
+                        ? i18n.t('today.sitesTitle')
+                        : i18n.t('today.siteTitle')
+                    }}
+                  </h2>
+                  @for (assignment of day.assignments; track assignment.assignmentId) {
+                    <div class="site-today" [class.site-compact]="day.assignments.length > 1">
+                      <p class="site-name">
+                        {{ assignment.worksite.label }}
+                        @if (assignment.siteRole === 'supervisor') {
+                          <span class="badge">{{ i18n.t('today.supervising') }}</span>
+                        }
+                      </p>
+                      @if (assignment.worksite.address) {
+                        <p class="muted">{{ assignment.worksite.address }}</p>
                       }
+                    </div>
+                  } @empty {
+                    <p>
+                      {{ day.worker === null ? i18n.t('today.noWorker') : i18n.t('today.noSite') }}
                     </p>
-                    @if (assignment.worksite.address) {
-                      <p class="muted">{{ assignment.worksite.address }}</p>
-                    }
-                  </div>
-                } @empty {
-                  <p>
-                    {{ day.worker === null ? i18n.t('today.noWorker') : i18n.t('today.noSite') }}
-                  </p>
-                }
-              </section>
+                  }
+                </section>
+              }
             }
-          }
 
-          <flie-time-card [day]="day()" [scannedSiteId]="scannedSiteId" />
+            <flie-time-card [day]="day()" [scannedSiteId]="scannedSiteId" />
+
+            @if (day()?.worker) {
+              <flie-official-registration [day]="day()" />
+              @if (!reviewer()) {
+                <flie-my-duties />
+              }
+            }
+          </div>
+
+          <div class="col">
+            @if (day()?.worker) {
+              @if (reviewer()) {
+                <flie-my-duties />
+              }
+              <flie-my-work-orders />
+            }
+          </div>
 
           @if (day()?.worker) {
-            <flie-official-registration [day]="day()" />
-            @if (!reviewer()) {
-              <flie-my-duties />
-            }
+            <div class="col">
+              <flie-my-schedule />
+              <flie-my-absences />
+              <flie-trip-card [day]="day()" />
+            </div>
           }
         </div>
+      }
 
-        <div class="col">
-          @if (day()?.worker) {
-            @if (reviewer()) {
-              <flie-my-duties />
-            }
-            <flie-my-work-orders />
-          }
-          <flie-health-status />
-          <p class="muted small">{{ i18n.t('app.devBuild') }}</p>
-          <!-- An administrator without a worker record has no day of their own here. -->
-          @if (session.isAdmin() && day() !== null && !day()?.worker) {
+      <!-- Supervisors and administrators also see what needs attention, beside their own day.
+           An administrator without a worker record has no day of their own: the company's
+           figures and shortcuts are the whole page. -->
+      @if (reviewer()) {
+        <div class="col" [class.col-side]="ownDay()" [class.col-main]="!ownDay()">
+          <flie-overview />
+          @if (session.isAdmin() && ownDay()) {
             <flie-admin-card />
           }
         </div>
-
-        @if (day()?.worker) {
-          <div class="col">
-            <flie-my-schedule />
-            <flie-my-absences />
-            <flie-trip-card [day]="day()" />
+        @if (session.isAdmin() && !ownDay()) {
+          <div class="col col-side">
+            <flie-admin-card [noWorker]="true" />
           </div>
         }
-      </div>
-
-      <!-- Supervisors and administrators also see what needs attention, beside their own day. -->
-      @if (reviewer()) {
-        <div class="col col-side">
-          <flie-overview />
-
-          @if (session.isAdmin() && day()?.worker) {
-            <flie-admin-card />
-          }
-        </div>
       }
     </div>
   `,
@@ -201,6 +220,14 @@ export class Today implements OnInit {
   private readonly api = inject(Api);
   private readonly cache = inject(AccountCache);
   protected readonly day = signal<MyDay | null>(null);
+  /**
+   * Whether this member has a working day of their own to show. An administrator whose day is
+   * known to have no worker record does not: the time card would only say it cannot start. Until
+   * the day is known (or offline without a copy) the card shows, so nobody loses Start work.
+   */
+  protected readonly ownDay = computed(
+    () => !(this.session.isAdmin() && this.day() !== null && this.day()?.worker === null),
+  );
   /** One site, as crew: the working-time card already names it, so no separate card. */
   protected readonly singleCrewSite = computed(() => {
     const day = this.day();

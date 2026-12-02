@@ -63,8 +63,13 @@ describe('Overview', () => {
     const { root } = await render(FIGURES);
     expect(root.textContent).toContain('As of 10:15');
     expect(root.textContent).toMatch(/Working now\s*2/);
-    expect(root.textContent).toContain('Kim · site not chosen yet · since 08:00');
-    expect(root.textContent).toContain('on a break since 07:30');
+    const rows = [...root.querySelectorAll('[aria-labelledby="overview-working-heading"] li')].map(
+      (li) => li.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(rows).toEqual([
+      'Kim site not chosen yet · since 08:00',
+      'Robin Harbour Lane 12 · on a break since 07:30',
+    ]);
     expect(root.textContent).toMatch(/Starts without a site\s*1/);
     const links = [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     // Each figure's link, then today's obligations and the trips.
@@ -79,8 +84,15 @@ describe('Overview', () => {
       awaitingApproval: [],
       awaitingAcceptance: [],
     });
-    expect(root.textContent).toContain('Nobody is working right now.');
-    expect(root.querySelectorAll('li.muted')).toHaveLength(4);
+    expect(root.textContent).toContain('Nobody is working right now and nothing is waiting.');
+    // The four counts still show, each at zero, without an empty list under them.
+    expect([...root.querySelectorAll('.tile .count')].map((n) => n.textContent)).toEqual([
+      '0',
+      '0',
+      '0',
+      '0',
+    ]);
+    expect(root.querySelector('.rows')).toBeNull();
   });
 
   it('reports a refusal instead of empty figures', async () => {

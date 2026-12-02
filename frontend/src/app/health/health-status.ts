@@ -8,53 +8,75 @@ type ViewState = 'checking' | 'available' | 'unavailable';
   selector: 'flie-health-status',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    :host .health-card {
+    :host {
+      display: block;
+    }
+    /* A quiet line under the greeting: the state with a dot, and "Check again" beside it. It
+       stays a named region so readers can find it, without taking a card's room on a phone. */
+    .health {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.25rem 1rem;
-      padding-block: 0.625rem;
+      gap: 0 0.5rem;
+      font-size: 0.875rem;
     }
-
-    .health-card h2 {
+    .health h2 {
       margin: 0;
-      font-size: 1rem;
+      font-size: inherit;
+      font-weight: 600;
+      color: var(--muted);
     }
-
-    .health-card .status {
-      flex: 1 1 auto;
+    .health .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
       margin: 0;
+      font-weight: 600;
     }
-
-    .health-card .btn {
-      min-height: 44px;
-      padding-inline: 1rem;
+    .dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .status[data-state='available'] {
+      color: var(--ok);
+    }
+    .status[data-state='available'] .dot {
+      background: var(--ok);
+    }
+    .status[data-state='unavailable'] {
+      color: var(--danger);
+    }
+    .status[data-state='unavailable'] .dot {
+      background: var(--danger);
+    }
+    .health .link-button {
+      font-size: inherit;
     }
   `,
   template: `
-    <section class="card health-card" aria-labelledby="health-heading">
+    <section class="health" aria-labelledby="health-heading">
       <h2 id="health-heading">{{ i18n.t('health.title') }}</h2>
       <p class="status" [attr.data-state]="state()" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
         @switch (state()) {
           @case ('checking') {
-            <span aria-hidden="true">…</span> {{ i18n.t('health.checking') }}
+            {{ i18n.t('health.checking') }}
           }
           @case ('available') {
-            <span aria-hidden="true">✓</span> {{ i18n.t('health.available') }}
+            {{ i18n.t('health.available') }}
           }
           @case ('unavailable') {
-            <span aria-hidden="true">!</span> {{ i18n.t('health.unavailable') }}
+            {{ i18n.t('health.unavailable') }}
           }
         }
       </p>
-      <button
-        type="button"
-        class="btn btn-secondary"
-        (click)="refresh()"
-        [disabled]="state() === 'checking'"
-      >
-        {{ i18n.t('health.recheck') }}
-      </button>
+      @if (state() !== 'checking') {
+        <button type="button" class="link-button" (click)="refresh()">
+          {{ i18n.t('health.recheck') }}
+        </button>
+      }
     </section>
   `,
 })
