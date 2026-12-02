@@ -1,6 +1,6 @@
 # ADR 0025 — Compliance engine, first slice
 
-Status: proposed on 30 November 2026 for ticket [BC1](../belgian-construction-plan.md#ticket-bc1). The first slice is implemented locally with synthetic data, waiting for the project owner's review. Nothing in it files, sends or certifies anything.
+Status: accepted by the project owner on 2 December 2026, with its amendment, for ticket [BC1](../belgian-construction-plan.md#ticket-bc1). Implemented locally with synthetic data. Register entry: [D-6425421c-77c4-4b00-869a-be533bc2854e](../decisions-details.md#d-6425421c-77c4-4b00-869a-be533bc2854e). Nothing in it files, sends or certifies anything.
 
 ## Context
 
@@ -46,7 +46,7 @@ Each needs its instrument recorded first, where it is a rule, and its own slice.
 
 ## Amendment: kept evaluations (30 November 2026)
 
-Proposed with the second slice of BC1, implemented locally with synthetic data.
+Accepted with the decision above on 2 December 2026. Implemented locally with synthetic data for the second slice of BC1.
 
 - **Keeping.** An administrator keeps an obligation's evaluation of one site and day as evidence (`POST /compliance/evidence`). The day may be today or earlier, never later. The body names only the site, day and obligation. The server evaluates again from stored facts and stores the result: rule version, state, reason and next action. It also stores the facts it read (declaration id and version, activity, amount, subcontracting level, CIaO start), who kept it and when. The id is chosen by the browser, so a retried request returns the stored record (200). Another request under the same id is `mutation-reused`. A kept evaluation is never changed by a rule or a fact. Keeping again makes a new record.
 - **Stale.** When the overview evaluates the same day again, it marks a kept record *stale* if the facts, the rule version or the result differ. The record itself stays as kept. A new rule version therefore changes later days and makes affected records stale, but never rewrites them. An application test proves this with a synthetic version 2.

@@ -44,3 +44,4 @@
 | [D-127da0a2-919a-4f84-937e-93c003683040](decisions-details.md#d-127da0a2-919a-4f84-937e-93c003683040) | Mileage from typed odometer readings, never from location |
 | [D-2d58b076-55fc-42a1-8415-ed35886d6a42](decisions-details.md#d-2d58b076-55fc-42a1-8415-ed35886d6a42) | Versioned payroll mappings and a payroll file reconciled in the browser |
 | [D-4e513975-f36e-4d9e-ac0d-cd4c7fe41750](decisions-details.md#d-4e513975-f36e-4d9e-ac0d-cd4c7fe41750) | An experimental Node.js host with SQLite and S3-compatible storage |
+| [D-6425421c-77c4-4b00-869a-be533bc2854e](decisions-details.md#d-6425421c-77c4-4b00-869a-be533bc2854e) | Compliance engine with versioned rules and kept evaluations |
