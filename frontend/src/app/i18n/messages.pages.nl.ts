@@ -406,22 +406,24 @@ export const pagesNl: PageMessages = {
   'overview.none': 'Niets te doen.',
   'compliance.title': 'Verplichtingen',
   'compliance.intro':
-    'Wat de vastgelegde regels vandaag per werf zeggen. Onbekend betekent dat Flie het niet kan afleiden uit wat is vastgelegd; het wordt nooit als niet verplicht behandeld.',
+    'Wat de vastgelegde regels per werf zeggen. “Nog niet bepaald” betekent dat er een gegeven of een nagekeken regel ontbreekt, zodat Flie niet kan zeggen of de verplichting geldt. Ga ervan uit dat ze mogelijk verplicht is tot het is uitgeklaard.',
   'compliance.date': 'Voor {date}, voor het bedrijf.',
   'compliance.dayNav': 'Getoonde dag',
   'compliance.previousDay': 'Vorige dag',
   'compliance.nextDay': 'Volgende dag',
   'compliance.today': 'Vandaag',
   'compliance.noProject': 'Werven zonder project',
-  'compliance.counts': '{required} verplicht, {unknown} onbekend',
+  'compliance.counts': '{required} verplicht, {unknown} nog niet bepaald',
   'compliance.noSites': 'Geen actieve werven om na te kijken.',
   'compliance.next': 'Volgende stap:',
+  'compliance.toDecide': 'Om te bepalen:',
+  'compliance.why': 'Waarom:',
   'compliance.notApplicable': 'Niet van toepassing ({count})',
   'compliance.sources': 'Regels en bronnen',
   'compliance.version': 'versie {version}',
   'compliance.validFrom': 'beslist vanaf {date}',
   'compliance.noInstrument':
-    'Nog geen rechtsbron vastgelegd, dus deze regel staat alleen als onbekend.',
+    'De wet achter deze regel is nog niet vastgelegd, dus ze staat altijd als nog niet bepaald.',
   'compliance.notAdvice':
     'Dit is een lezing van de vastgelegde bronnen, geen juridisch advies. Kijk het na met je adviseur of sociaal secretariaat.',
   'compliance.obligation.attendance-ciaw': 'Dagelijkse aanwezigheid in Checkinatwork (CIAW)',
@@ -432,7 +434,7 @@ export const pagesNl: PageMessages = {
   'compliance.obligation.declaration-of-works': 'Aangifte van werken',
   'compliance.state.required': 'Verplicht',
   'compliance.state.not-applicable': 'Niet van toepassing',
-  'compliance.state.unknown': 'Onbekend',
+  'compliance.state.unknown': 'Nog niet bepaald',
   'compliance.reason.threshold-reached':
     'De vastgelegde aangifte valt onder de regel en bereikt de drempel.',
   'compliance.reason.activity-not-covered': 'De aangegeven activiteit valt niet onder deze regel.',
@@ -444,18 +446,20 @@ export const pagesNl: PageMessages = {
   'compliance.reason.other-region': 'Deze regel hoort bij een ander gewest.',
   'compliance.reason.no-duty-for-party': 'Deze regel legt het bedrijf hier geen plicht op.',
   'compliance.reason.activity-unknown':
-    'Voor deze werf is op deze dag geen aangifte van werken vastgelegd.',
+    'Voor deze werf is op deze dag geen aangifte van werken vastgelegd, en de aangegeven activiteit en het bedrag bepalen welke hiervan gelden.',
   'compliance.reason.activity-not-modelled': 'Flie modelleert deze activiteit niet.',
   'compliance.reason.declaration-unknown':
-    'Bij de aangifte ontbreekt het nummer, het bedrag of het niveau van onderaanneming.',
+    'Bij de aangifte van werken ontbreekt het nummer, het bedrag of het niveau van onderaanneming.',
   'compliance.reason.start-date-unknown':
-    'De startdatum van CIaO voor de bouw is in deze installatie niet ingesteld.',
+    'De startdatum van CIaO voor de bouw is in deze installatie niet ingesteld, dus Flie kan niet zeggen of CIAW of CIaO geldt.',
   'compliance.reason.concrete-before-ciao-start':
     'Of CIAW deze betonlevering vóór de start van CIaO dekt, is niet uitgeklaard.',
-  'compliance.reason.region-unknown': 'Voor de werf is geen gewest vastgelegd.',
+  'compliance.reason.region-unknown':
+    'Voor de werf is geen gewest vastgelegd, en deze regels hangen af van het gewest.',
   'compliance.reason.rule-not-validated':
-    'De rechtsbron en de datum van inwerkingtreding van deze regel zijn nog niet vastgelegd.',
-  'compliance.reason.period-not-validated': 'Voor deze dag is geen versie van de regel nagekeken.',
+    'Flie heeft de wet achter deze regel en de datum van inwerkingtreding nog niet vastgelegd, dus kan het niet zeggen of ze geldt.',
+  'compliance.reason.period-not-validated':
+    'Voor deze dag is geen versie van deze regel nagekeken.',
   'compliance.reason.other': 'Er is geen uitleg beschikbaar voor dit resultaat.',
   'compliance.action.register-ciaw-before-work':
     'registreer elke werknemer elke werkdag in Checkinatwork voordat het werk begint',
@@ -469,7 +473,7 @@ export const pagesNl: PageMessages = {
   'compliance.action.record-region': 'leg het gewest van deze werf vast',
   'compliance.action.configure-ciao-start':
     'vraag wie de installatie beheert om de startdatum van CIaO in te stellen',
-  'compliance.action.ask-adviser': 'kijk het na met je adviseur of sociaal secretariaat',
+  'compliance.action.ask-adviser': 'vraag je adviseur of sociaal secretariaat of ze geldt',
   'personDuties.title': 'Mensen op de werf ({count})',
   'personDuties.none': 'Niemand is op deze dag aan deze werf toegewezen.',
   'personDuties.fromAssignments':
@@ -886,6 +890,7 @@ export const pagesNl: PageMessages = {
   'trips.date': 'Datum',
   'trips.purpose': 'Doel',
   'trips.site': 'Werf',
+  'trips.open': 'Rit invoeren',
   'trips.record': 'Rit registreren',
   'trips.myTrips': 'Mijn ritten',
   'trips.recordedDone': 'Rit geregistreerd: {distance} {unit}.',

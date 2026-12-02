@@ -41,57 +41,93 @@ import { Session } from '../session/session.service';
     TripCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    /* A worker's Today on a laptop: the day now, today's work, and requests side by side,
+       so the whole day fits on one screen. Phones and tablets read the groups in order. */
+    @media (min-width: 1024px) {
+      .page-split.page-today {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 84rem;
+        padding-bottom: 0;
+      }
+      .page-today > .page-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 1rem;
+      }
+      .page-today > .today-groups {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+      }
+    }
+  `,
   template: `
-    <div class="page page-split">
+    <div class="page page-split" [class.page-today]="!reviewer()">
       <header class="page-header">
         <h1>{{ i18n.t('today.greeting', { name: firstName() }) }}</h1>
         <p class="muted">{{ i18n.t('today.date', { date: today() }) }}</p>
       </header>
 
-      <div class="col col-main">
-        <!-- A worker with one site sees it, with its address, in the working-time card below. -->
-        @if (day(); as day) {
-          @if (!singleCrewSite()) {
-            <section class="card card-accent" aria-labelledby="site-heading">
-              <h2 id="site-heading">
-                {{
-                  day.assignments.length > 1
-                    ? i18n.t('today.sitesTitle')
-                    : i18n.t('today.siteTitle')
-                }}
-              </h2>
-              @for (assignment of day.assignments; track assignment.assignmentId) {
-                <div class="site-today">
-                  <p class="site-name">{{ assignment.worksite.label }}</p>
-                  @if (assignment.worksite.address) {
-                    <p class="muted">{{ assignment.worksite.address }}</p>
-                  }
-                  @if (assignment.siteRole === 'supervisor') {
-                    <p class="small">
-                      <span class="badge">{{ i18n.t('today.supervising') }}</span>
-                    </p>
-                  }
-                </div>
-              } @empty {
-                <p>{{ day.worker === null ? i18n.t('today.noWorker') : i18n.t('today.noSite') }}</p>
-              }
-            </section>
+      <!-- Phones read the groups in order. On a laptop a worker sees them side by side: the day
+           now, today's work, then requests and the rest, so the whole day fits on one screen. -->
+      <div class="col col-main today-groups">
+        <div class="col">
+          <!-- A worker with one site sees it, with its address, in the working-time card below. -->
+          @if (day(); as day) {
+            @if (!singleCrewSite()) {
+              <section class="card card-accent" aria-labelledby="site-heading">
+                <h2 id="site-heading">
+                  {{
+                    day.assignments.length > 1
+                      ? i18n.t('today.sitesTitle')
+                      : i18n.t('today.siteTitle')
+                  }}
+                </h2>
+                @for (assignment of day.assignments; track assignment.assignmentId) {
+                  <div class="site-today">
+                    <p class="site-name">{{ assignment.worksite.label }}</p>
+                    @if (assignment.worksite.address) {
+                      <p class="muted">{{ assignment.worksite.address }}</p>
+                    }
+                    @if (assignment.siteRole === 'supervisor') {
+                      <p class="small">
+                        <span class="badge">{{ i18n.t('today.supervising') }}</span>
+                      </p>
+                    }
+                  </div>
+                } @empty {
+                  <p>
+                    {{ day.worker === null ? i18n.t('today.noWorker') : i18n.t('today.noSite') }}
+                  </p>
+                }
+              </section>
+            }
           }
-        }
 
-        <flie-time-card [day]="day()" [scannedSiteId]="scannedSiteId" />
+          <flie-time-card [day]="day()" [scannedSiteId]="scannedSiteId" />
+
+          @if (day()?.worker) {
+            <flie-official-registration [day]="day()" />
+            <flie-my-duties />
+          }
+        </div>
 
         @if (day()?.worker) {
-          <flie-official-registration [day]="day()" />
-          <flie-my-duties />
-          <flie-my-work-orders />
-          <flie-my-schedule />
-          <flie-my-absences />
-          <flie-trip-card [day]="day()" />
+          <div class="col">
+            <flie-my-work-orders />
+            <flie-my-schedule />
+          </div>
         }
 
-        <flie-health-status />
-        <p class="muted small">{{ i18n.t('app.devBuild') }}</p>
+        <div class="col">
+          @if (day()?.worker) {
+            <flie-my-absences />
+            <flie-trip-card [day]="day()" />
+          }
+          <flie-health-status />
+          <p class="muted small">{{ i18n.t('app.devBuild') }}</p>
+        </div>
       </div>
 
       <!-- Supervisors and administrators also see what needs attention, beside their own day. -->

@@ -1,5 +1,5 @@
 # Project status
-> **Implemented locally, not deployed:** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) replaces hosted anonymous sign-in with Google and Microsoft authentication followed by selecting and switching existing fictional personas across all three roles; `npm run demo:reviewer` runs it on this computer. One shared company and nightly reset remain. Microsoft multi-tenant sign-in is validated and the demo's deployment now expects Google and Microsoft clients (`OIDC_PROVIDERS`); registering them and checking real sign-in in the deployed demo are still open.
+> **Deployed, final checks open:** [DEMO-AUTH](docs/implementation-plan.md#ticket-demo-auth) replaces hosted anonymous sign-in with Google, Microsoft or a code by email (through Auth0), followed by selecting and switching existing fictional personas across all three roles; `npm run demo:reviewer` runs it on this computer. One shared company and nightly reset remain. Google, a personal Microsoft account and the email code signed in on the hosted demo on 2 December 2026 ([evidence](docs/test-and-release-evidence-details.md#ev-c6322b48-19aa-4e89-ad15-395f5e37f8f7)); a work or school account, the published privacy notice and the hosted workload are still open.
 
 
 [Back to the README](README.md) · [Documentation index](docs/README.md)
