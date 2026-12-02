@@ -879,6 +879,7 @@ export const pagesEn = {
   'trips.date': 'Date',
   'trips.purpose': 'Purpose',
   'trips.site': 'Site',
+  'trips.open': 'Enter a trip',
   'trips.record': 'Record trip',
   'trips.myTrips': 'My trips',
   'trips.recordedDone': 'Trip recorded: {distance} {unit}.',

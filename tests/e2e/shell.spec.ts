@@ -136,3 +136,35 @@ test('offline without a remembered member: the sign-in page says it is offline',
   await expect(page.getByRole('alert')).toContainText('You are offline');
   await context.setOffline(false);
 });
+
+test("a worker's Today on a laptop shows the day in three columns side by side", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  await signInAs(page, /Robin Worker/);
+  await page.waitForLoadState('networkidle');
+  const columns = page.locator('.today-groups > .col');
+  await expect(columns).toHaveCount(3);
+  const boxes = await columns.evaluateAll((elements) =>
+    elements.map((element) => element.getBoundingClientRect().toJSON() as DOMRect),
+  );
+  // Side by side, left to right: working time, work orders and planning, requests.
+  const [now, work, more] = boxes;
+  if (now === undefined || work === undefined || more === undefined) throw new Error('No columns.');
+  expect(Math.round(work.top)).toBe(Math.round(now.top));
+  expect(Math.round(more.top)).toBe(Math.round(now.top));
+  expect(now.right).toBeLessThan(work.left);
+  expect(work.right).toBeLessThan(more.left);
+  await expect(columns.nth(0).getByRole('region', { name: 'Working time' })).toBeVisible();
+  await expect(columns.nth(2).getByRole('region', { name: 'Time off' })).toBeVisible();
+  // The page ends with its tallest column: nothing is stacked below (the other tests share
+  // Robin's data, so the height itself depends on what they recorded today).
+  const tallest = Math.max(now.bottom, work.bottom, more.bottom);
+  const [height, screen] = await page.evaluate(() => [
+    document.documentElement.scrollHeight,
+    window.innerHeight,
+  ]);
+  expect(height).toBeLessThanOrEqual(Math.max(tallest + 64, screen));
+  await context.close();
+});

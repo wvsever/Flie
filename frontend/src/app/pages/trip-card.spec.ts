@@ -56,6 +56,14 @@ describe('TripCard', () => {
     field.dispatchEvent(new Event(field instanceof HTMLSelectElement ? 'change' : 'input'));
   }
 
+  /** The form is closed until the worker asks for it. */
+  async function open(): Promise<void> {
+    [...root.querySelectorAll<HTMLButtonElement>('button')]
+      .find((b) => b.textContent.includes('Enter a trip'))
+      ?.click();
+    await settle(fixture);
+  }
+
   afterEach(() => {
     fixture.destroy();
   });
@@ -68,6 +76,9 @@ describe('TripCard', () => {
   it('starts from the last reading, shows the distance and records the trip with its own id', async () => {
     await render(VAN);
     expect(root.textContent).toContain('Van 1 (demo)');
+    expect(root.querySelector('form')).toBeNull();
+    expect(root.querySelector('a[href="/trips"]')).not.toBeNull();
+    await open();
     expect(root.querySelector<HTMLInputElement>('#trip-start')?.value).toBe('1042');
     type('#trip-end', '1080');
     type('#trip-purpose', 'site');
@@ -93,11 +104,15 @@ describe('TripCard', () => {
     });
     await settle(fixture);
     expect(root.textContent).toContain('Trip recorded: 38 km.');
+    // The form closes after a trip and opens again from the new reading.
+    expect(root.querySelector('form')).toBeNull();
+    await open();
     expect(root.querySelector<HTMLInputElement>('#trip-start')?.value).toBe('1080');
   });
 
   it('warns before sending when the end is below the start, and explains a refusal', async () => {
     await render(VAN);
+    await open();
     type('#trip-end', '1000');
     await settle(fixture);
     expect(root.textContent).toContain('The end reading is below the start reading.');
@@ -116,6 +131,7 @@ describe('TripCard', () => {
 
   it('keeps nothing offline and says so', async () => {
     await render(VAN);
+    await open();
     type('#trip-end', '1100');
     await settle(fixture);
     root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
