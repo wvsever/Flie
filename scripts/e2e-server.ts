@@ -7,11 +7,12 @@
  * With `authenticated-demo`, it serves the demo Worker entry as the authenticated shared demo
  * (ADR 0016), where a loopback development reviewer replaces Google and Microsoft.
  */
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { repoRoot } from './lib.ts';
+import { freshLocalDatabase } from './local-d1.ts';
 
 const port = process.argv[2] ?? '8810';
 const authenticatedDemo = process.argv[3] === 'authenticated-demo';
@@ -20,20 +21,7 @@ const wrangler = join(repoRoot, 'node_modules', '.bin', 'wrangler');
 const persistDir = mkdtempSync(join(tmpdir(), 'flie-e2e-'));
 const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', NO_COLOR: '1' };
 
-for (const args of [
-  ['d1', 'migrations', 'apply', 'DB', '--local'],
-  ['d1', 'execute', 'DB', '--local', '--file', '../database/seed/demo.sql'],
-]) {
-  const run = spawnSync(wrangler, [...args, '--persist-to', persistDir], {
-    cwd: backend,
-    env,
-    encoding: 'utf8',
-  });
-  if (run.status !== 0) {
-    console.error(run.stdout, run.stderr);
-    process.exit(1);
-  }
-}
+freshLocalDatabase(persistDir, true);
 
 const dev = spawn(
   wrangler,

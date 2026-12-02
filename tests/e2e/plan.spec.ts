@@ -1,6 +1,9 @@
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
+// Goes offline: the app must come from the service worker, as on a phone.
+test.use({ serviceWorkers: 'allow' });
+
 /** A date a few days ahead, different per browser project, since the projects share one database. */
 function plannedDate(project: string): { iso: string } {
   const offset = project === 'mobile-chromium' ? 2 : 3;

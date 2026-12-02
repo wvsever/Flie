@@ -37,6 +37,7 @@ import {
   type SiteKey,
 } from './demo-fixtures.ts';
 import { sitePhoto, type PhotoScene } from './demo-photos.ts';
+import { freshLocalDatabase } from './local-d1.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
@@ -1768,7 +1769,10 @@ async function main(): Promise<void> {
       throw new Error('The local database already has data. Run again with --reset to replace it.');
     }
   }
-  wrangler(['d1', 'migrations', 'apply', 'DB']);
+  // A throwaway database starts as a copy of the cached migrated one; the developer's own
+  // database gets only the migrations it lacks.
+  if (throwaway) freshLocalDatabase(persistDir, false);
+  else wrangler(['d1', 'migrations', 'apply', 'DB']);
   executeSql('base', baseStatements());
   executeSql('history', historyStatements());
 

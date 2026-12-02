@@ -10,6 +10,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { repoRoot } from './lib.ts';
+import { freshLocalDatabase } from './local-d1.ts';
 
 const backend = join(repoRoot, 'backend');
 const work = mkdtempSync(join(tmpdir(), 'flie-bootstrap-rehearsal-'));
@@ -73,7 +74,7 @@ function main(): void {
       JSON.stringify(join(repoRoot, 'frontend/dist/frontend/browser')),
     );
   writeFileSync(join(project, 'wrangler.jsonc'), config);
-  wrangler(['d1', 'migrations', 'apply', 'DB']);
+  freshLocalDatabase(join(project, '.wrangler', 'state'), false);
 
   // 1. Empty database: one administrator invitation, stored as a hash of the printed token.
   const first = bootstrap('Dana Owner (synthetic)');
