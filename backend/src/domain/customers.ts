@@ -16,6 +16,8 @@ export interface Customer {
   readonly state: CustomerState;
   /** True once an invitation was accepted and a provider identity is bound. */
   readonly signedIn: boolean;
+  /** Erased: the name is a neutral label, and the email address and identity are gone. */
+  readonly erased: boolean;
   readonly version: number;
 }
 
@@ -95,3 +97,52 @@ export function accessCovers(
 ): boolean {
   return access.startsOn <= today && (access.endsOn === null || access.endsOn >= today);
 }
+
+/**
+ * A customer who was just added is left active this long without any project access, so the
+ * office can invite them and grant access later: the lifetime of an invitation (7 days).
+ */
+export const NEW_CUSTOMER_GRACE_MS = 7 * 86_400_000;
+
+/** One access row as the nightly check reads it: its dates and whether its project is active. */
+export interface AccessFact {
+  readonly startsOn: LocalDate;
+  readonly endsOn: LocalDate | null;
+  readonly projectActive: boolean;
+}
+
+/** Whether any access row lets the customer see a project today or on a later date. */
+export function hasAccessLeft(access: readonly AccessFact[], today: LocalDate): boolean {
+  return access.some((row) => row.projectActive && (row.endsOn === null || row.endsOn >= today));
+}
+
+/**
+ * Whether the nightly run deactivates an active customer (ADR 0029, "Ending access"): no access
+ * row covers today or a later date on an active project, and the customer either had access
+ * once or was added longer ago than the grace period.
+ */
+export function accessHasEnded(
+  customer: { readonly createdAt: string; readonly access: readonly AccessFact[] },
+  today: LocalDate,
+  now: string,
+): boolean {
+  if (hasAccessLeft(customer.access, today)) return false;
+  return (
+    customer.access.length > 0 ||
+    Date.parse(customer.createdAt) <= Date.parse(now) - NEW_CUSTOMER_GRACE_MS
+  );
+}
+
+/** The start of an erased customer's label, before its number. */
+export const ERASED_CUSTOMER_PREFIX = 'Former customer ';
+
+/** The neutral label that replaces an erased customer's name; the number keeps them apart. */
+export function erasedCustomerLabel(number: number): string {
+  return `${ERASED_CUSTOMER_PREFIX}${String(number)}`;
+}
+
+/**
+ * Stored in place of an erased customer's email address: the column stays NOT NULL with its
+ * length check. Never shown; an erased customer's address reads as empty.
+ */
+export const ERASED_EMAIL = '(erased)';

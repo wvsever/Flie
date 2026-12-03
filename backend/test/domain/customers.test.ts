@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   accessCovers,
+  accessHasEnded,
   accessRangeProblem,
   customerInvitationUsable,
+  erasedCustomerLabel,
+  hasAccessLeft,
+  NEW_CUSTOMER_GRACE_MS,
   validCustomerEmail,
   validCustomerName,
   type CustomerInvitation,
@@ -73,5 +77,55 @@ describe('project access dates', () => {
     expect(accessRangeProblem('2026-02-30', null)).toBe('startsOn');
     expect(accessRangeProblem(undefined, null)).toBe('startsOn');
     expect(accessRangeProblem('2026-12-01', '31/12/2026')).toBe('endsOn');
+  });
+});
+
+describe('ending access (ADR 0029 amendment)', () => {
+  const today = '2026-12-03';
+  const now = '2026-12-03T02:00:00.000Z';
+  const longAgo = '2026-11-01T09:00:00.000Z';
+  const active = (startsOn: string, endsOn: string | null) => ({
+    startsOn,
+    endsOn,
+    projectActive: true,
+  });
+
+  it('counts access that covers today or a later day on an active project', () => {
+    expect(hasAccessLeft([active('2026-11-01', null)], today)).toBe(true);
+    expect(hasAccessLeft([active('2026-11-01', today)], today)).toBe(true);
+    expect(hasAccessLeft([active('2027-01-04', '2027-02-01')], today)).toBe(true);
+    expect(hasAccessLeft([active('2026-11-01', '2026-12-02')], today)).toBe(false);
+    expect(hasAccessLeft([{ ...active('2026-11-01', null), projectActive: false }], today)).toBe(
+      false,
+    );
+    expect(hasAccessLeft([], today)).toBe(false);
+  });
+
+  it('deactivates once access has ended, or a customer added long ago never got any', () => {
+    expect(
+      accessHasEnded(
+        { createdAt: longAgo, access: [active('2026-11-01', '2026-12-02')] },
+        today,
+        now,
+      ),
+    ).toBe(true);
+    expect(
+      accessHasEnded({ createdAt: now, access: [active('2026-11-01', '2026-12-02')] }, today, now),
+    ).toBe(true);
+    expect(accessHasEnded({ createdAt: longAgo, access: [] }, today, now)).toBe(true);
+    expect(
+      accessHasEnded({ createdAt: longAgo, access: [active('2026-11-01', null)] }, today, now),
+    ).toBe(false);
+  });
+
+  it('leaves a new customer without access alone for the grace period', () => {
+    const justInside = new Date(Date.parse(now) - NEW_CUSTOMER_GRACE_MS + 1).toISOString();
+    const justOutside = new Date(Date.parse(now) - NEW_CUSTOMER_GRACE_MS).toISOString();
+    expect(accessHasEnded({ createdAt: justInside, access: [] }, today, now)).toBe(false);
+    expect(accessHasEnded({ createdAt: justOutside, access: [] }, today, now)).toBe(true);
+  });
+
+  it('labels erased customers by number', () => {
+    expect(erasedCustomerLabel(3)).toBe('Former customer 3');
   });
 });

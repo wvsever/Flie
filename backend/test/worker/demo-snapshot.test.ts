@@ -128,10 +128,13 @@ describe('the public demo snapshot', () => {
     ).toEqual([0]);
     const admin = await signInAs('admin');
     const { customers } = await json<{
-      customers: { projects: { projectId: string }[] }[];
+      customers: { state: string; erased: boolean; projects: { projectId: string }[] }[];
     }>(await call('/api/v1/customers', { cookie: admin }));
-    expect(customers).toHaveLength(1);
-    const projectId = customers[0]?.projects[0]?.projectId ?? '';
+    // The homeowner, and a former customer whose access ended, to export or erase.
+    expect(customers.map((customer) => customer.state).sort()).toEqual(['active', 'deactivated']);
+    expect(customers.every((customer) => !customer.erased)).toBe(true);
+    const active = customers.find((customer) => customer.state === 'active');
+    const projectId = active?.projects[0]?.projectId ?? '';
     const { visits } = await json<{
       visits: {
         state: string;

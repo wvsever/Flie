@@ -78,11 +78,17 @@ import { D1AbsenceRequestStore } from './adapters/d1-absence-request-store';
 import * as payroll from '../application/payroll';
 import type { PayrollDeps } from '../application/payroll';
 import { D1PayrollStore } from './adapters/d1-payroll-store';
-import { erasePerson, exportPersonalData } from '../application/privacy';
+import {
+  eraseCustomer,
+  erasePerson,
+  exportCustomerData,
+  exportPersonalData,
+} from '../application/privacy';
 import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
 import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
+import { D1CustomerPrivacyStore } from './adapters/d1-customer-privacy-store';
 import type { PlanningDeps } from '../application/planning';
 import { D1PlanningStore } from './adapters/d1-planning-store';
 import type { PhotoDeps } from '../application/photos';
@@ -393,6 +399,7 @@ function customerJson(customer: CustomerView): unknown {
     state: customer.state,
     version: customer.version,
     signedIn: customer.signedIn,
+    erased: customer.erased,
     pendingInvitation: customer.pendingInvitation,
     projects: customer.projects.map(customerAccessJson),
   };
@@ -1292,6 +1299,30 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         customerJson,
       ),
     ),
+  'customers.export': async (c) => {
+    const result = await exportCustomerData(
+      { customerPrivacy: new D1CustomerPrivacyStore(c.env.DB), clock: c.deps.clock },
+      c.actor,
+      id(c),
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    return jsonResponse(result.value, 200, c.requestId, {
+      'content-disposition': `attachment; filename="flie-customer-data-${result.value.subject.customerId}.json"`,
+    });
+  },
+  'customers.erase': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await eraseCustomer(
+          { customerPrivacy: new D1CustomerPrivacyStore(c.env.DB), clock: c.deps.clock },
+          c.actor,
+          id(c),
+          body,
+        ),
+        (outcome) => outcome,
+      ),
+    ),
   'customers.invitations.create': async (c) =>
     demoRestricted(c.demo)
       ? demoDisabled(c)
@@ -1784,12 +1815,17 @@ export default {
       refusals: new D1RefusalStore(env.DB),
       clock: deps.clock,
     });
+    // Customers whose access has ended are deactivated before retention looks at them (BC18).
+    const customersDeactivated = await customers.deactivateCustomersWithoutAccess(
+      customerDeps(env.DB, deps),
+    );
     const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
     console.log(
       JSON.stringify({
         level: 'info',
         message: 'retention maintenance',
         sessions: kept.sessions,
+        customersDeactivated,
         rateLimitRefusals: refusals,
         invitations: kept.invitations,
         timeEvents: kept.time?.events ?? null,

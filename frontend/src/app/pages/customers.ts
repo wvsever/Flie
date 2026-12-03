@@ -70,6 +70,13 @@ interface CreatedInvitation {
     .customer-actions {
       margin-top: 0.75rem;
     }
+
+    .erase-panel {
+      flex-basis: 100%;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
   `,
   template: `
     <div class="page page-split page-split-form">
@@ -80,6 +87,9 @@ interface CreatedInvitation {
 
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+      @if (notice(); as notice) {
+        <p class="notice" role="status">{{ notice }}</p>
       }
 
       <div class="col col-side col-sticky">
@@ -141,11 +151,19 @@ interface CreatedInvitation {
             >
               <div class="customer-head">
                 <h3 [id]="'customer-' + customer.id">{{ customer.displayName }}</h3>
-                <span class="badge" [attr.data-status]="customer.state">{{
-                  i18n.memberStatus(customer.state)
-                }}</span>
+                @if (customer.erased) {
+                  <span class="badge" data-status="deactivated">{{
+                    i18n.t('customers.erased')
+                  }}</span>
+                } @else {
+                  <span class="badge" [attr.data-status]="customer.state">{{
+                    i18n.memberStatus(customer.state)
+                  }}</span>
+                }
               </div>
-              <p class="customer-email muted">{{ customer.email }}</p>
+              @if (!customer.erased) {
+                <p class="customer-email muted">{{ customer.email }}</p>
+              }
               <ul class="customer-facts">
                 <li>
                   {{ i18n.t(customer.signedIn ? 'customers.signedIn' : 'customers.notSignedIn') }}
@@ -255,72 +273,76 @@ interface CreatedInvitation {
                 </ul>
               }
 
-              @if (customer.state === 'active') {
-                @if (granting() === customer.id) {
-                  <form
-                    class="form"
-                    (submit)="grant($event, customer)"
-                    [attr.aria-label]="i18n.t('customers.grantFor', { name: customer.displayName })"
-                  >
-                    <div class="field">
-                      <label class="field-label" [for]="'grant-project-' + customer.id">{{
-                        i18n.t('customers.project')
-                      }}</label>
-                      <select
-                        [id]="'grant-project-' + customer.id"
-                        required
-                        (change)="grantProject.set($any($event.target).value)"
-                      >
-                        <option value="" disabled [selected]="grantProject() === ''">—</option>
-                        @for (project of activeProjects(); track project.id) {
-                          <option [value]="project.id" [selected]="project.id === grantProject()">
-                            {{ project.label }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                    <div class="form-row">
-                      <div class="field grow">
-                        <label class="field-label" [for]="'grant-start-' + customer.id">{{
-                          i18n.t('customers.startsOn')
-                        }}</label>
-                        <input
-                          [id]="'grant-start-' + customer.id"
-                          type="date"
-                          required
-                          [value]="grantStart()"
-                          (input)="grantStart.set($any($event.target).value)"
-                        />
-                      </div>
-                      <div class="field grow">
-                        <label class="field-label" [for]="'grant-end-' + customer.id">{{
-                          i18n.t('customers.endsOn')
-                        }}</label>
-                        <input
-                          [id]="'grant-end-' + customer.id"
-                          type="date"
-                          [min]="grantStart()"
-                          [value]="grantEnd()"
-                          (input)="grantEnd.set($any($event.target).value)"
-                        />
-                      </div>
-                    </div>
-                    <div class="form-row">
-                      <button
-                        type="submit"
-                        class="btn btn-primary"
-                        [disabled]="busy() || grantProject() === '' || grantStart() === ''"
-                      >
-                        {{ i18n.t('customers.grantButton') }}
-                      </button>
-                      <button type="button" class="btn btn-secondary" (click)="granting.set(null)">
-                        {{ i18n.t('common.cancel') }}
-                      </button>
-                    </div>
-                  </form>
-                }
+              @if (customer.state === 'deactivated' && !customer.erased) {
+                <p class="muted small">{{ i18n.t('customers.reactivateHint') }}</p>
+              }
 
-                <div class="row-actions customer-actions">
+              @if (!customer.erased && granting() === customer.id) {
+                <form
+                  class="form"
+                  (submit)="grant($event, customer)"
+                  [attr.aria-label]="i18n.t('customers.grantFor', { name: customer.displayName })"
+                >
+                  <div class="field">
+                    <label class="field-label" [for]="'grant-project-' + customer.id">{{
+                      i18n.t('customers.project')
+                    }}</label>
+                    <select
+                      [id]="'grant-project-' + customer.id"
+                      required
+                      (change)="grantProject.set($any($event.target).value)"
+                    >
+                      <option value="" disabled [selected]="grantProject() === ''">—</option>
+                      @for (project of activeProjects(); track project.id) {
+                        <option [value]="project.id" [selected]="project.id === grantProject()">
+                          {{ project.label }}
+                        </option>
+                      }
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <div class="field grow">
+                      <label class="field-label" [for]="'grant-start-' + customer.id">{{
+                        i18n.t('customers.startsOn')
+                      }}</label>
+                      <input
+                        [id]="'grant-start-' + customer.id"
+                        type="date"
+                        required
+                        [value]="grantStart()"
+                        (input)="grantStart.set($any($event.target).value)"
+                      />
+                    </div>
+                    <div class="field grow">
+                      <label class="field-label" [for]="'grant-end-' + customer.id">{{
+                        i18n.t('customers.endsOn')
+                      }}</label>
+                      <input
+                        [id]="'grant-end-' + customer.id"
+                        type="date"
+                        [min]="grantStart()"
+                        [value]="grantEnd()"
+                        (input)="grantEnd.set($any($event.target).value)"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <button
+                      type="submit"
+                      class="btn btn-primary"
+                      [disabled]="busy() || grantProject() === '' || grantStart() === ''"
+                    >
+                      {{ i18n.t('customers.grantButton') }}
+                    </button>
+                    <button type="button" class="btn btn-secondary" (click)="granting.set(null)">
+                      {{ i18n.t('common.cancel') }}
+                    </button>
+                  </div>
+                </form>
+              }
+
+              <div class="row-actions customer-actions">
+                @if (customer.state === 'active') {
                   @if (granting() !== customer.id) {
                     <button
                       type="button"
@@ -376,8 +398,85 @@ interface CreatedInvitation {
                   >
                     {{ i18n.t('customers.deactivate') }}
                   </button>
-                </div>
-              }
+                } @else if (!customer.erased) {
+                  @if (granting() !== customer.id) {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      (click)="startGrant(customer)"
+                    >
+                      {{ i18n.t('customers.grantAgain') }}
+                    </button>
+                  }
+                }
+                <a
+                  class="btn btn-secondary"
+                  [href]="'/api/v1/customers/' + customer.id + '/export'"
+                  download
+                  [attr.aria-label]="
+                    i18n.t('customers.exportDataFor', { name: customer.displayName })
+                  "
+                >
+                  {{ i18n.t('customers.exportData') }}
+                </a>
+                @if (customer.state === 'deactivated' && !customer.erased) {
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [attr.aria-expanded]="erasing() === customer.id"
+                    [attr.aria-controls]="'erase-' + customer.id"
+                    [attr.aria-label]="i18n.t('customers.eraseFor', { name: customer.displayName })"
+                    (click)="toggleErase(customer)"
+                  >
+                    {{ i18n.t('customers.erase') }}
+                  </button>
+                  @if (erasing() === customer.id) {
+                    <form
+                      class="erase-panel form"
+                      [id]="'erase-' + customer.id"
+                      [attr.aria-label]="
+                        i18n.t('customers.eraseFor', { name: customer.displayName })
+                      "
+                      (keydown.escape)="toggleErase(customer)"
+                      (submit)="$event.preventDefault(); erase(customer)"
+                    >
+                      <p class="small">{{ i18n.t('customers.eraseExplain') }}</p>
+                      <div class="field">
+                        <label class="field-label" [for]="'erase-name-' + customer.id">{{
+                          i18n.t('customers.eraseConfirmLabel', { name: customer.displayName })
+                        }}</label>
+                        <input
+                          [id]="'erase-name-' + customer.id"
+                          autocomplete="off"
+                          required
+                          [value]="eraseTyped()"
+                          (input)="eraseTyped.set($any($event.target).value)"
+                        />
+                      </div>
+                      @if (eraseError(); as eraseError) {
+                        <p class="notice notice-error" role="alert">{{ eraseError }}</p>
+                      }
+                      <div class="row-actions">
+                        <button
+                          type="submit"
+                          class="btn btn-danger"
+                          [disabled]="busy() || eraseTyped().trim() === ''"
+                        >
+                          {{ i18n.t('customers.eraseConfirm') }}
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-secondary"
+                          (click)="toggleErase(customer)"
+                        >
+                          {{ i18n.t('common.cancel') }}
+                        </button>
+                      </div>
+                    </form>
+                  }
+                }
+              </div>
             </article>
           }
         </section>
@@ -421,6 +520,11 @@ export class Customers implements OnInit {
 
   protected readonly created = signal<CreatedInvitation | null>(null);
   protected readonly copied = signal(false);
+
+  protected readonly notice = signal<string | null>(null);
+  protected readonly erasing = signal<string | null>(null);
+  protected readonly eraseTyped = signal('');
+  protected readonly eraseError = signal<string | null>(null);
 
   ngOnInit(): void {
     void this.run(() => this.load());
@@ -565,9 +669,43 @@ export class Customers implements OnInit {
     });
   }
 
+  protected toggleErase(customer: Customer): void {
+    this.erasing.update((open) => (open === customer.id ? null : customer.id));
+    this.eraseTyped.set('');
+    this.eraseError.set(null);
+  }
+
+  /** Erases a deactivated customer after the administrator typed the name (ADR 0029). */
+  protected async erase(customer: Customer): Promise<void> {
+    this.eraseError.set(null);
+    this.notice.set(null);
+    this.busy.set(true);
+    try {
+      const outcome = await this.customerApi.eraseCustomer(customer.id, this.eraseTyped());
+      this.erasing.set(null);
+      this.notice.set(this.i18n.t('customers.eraseDone', { label: outcome.customerLabel }));
+      if (this.created()?.customerId === customer.id) this.created.set(null);
+      await this.load();
+    } catch (error: unknown) {
+      if (error instanceof ApiError && error.field === 'confirmName')
+        this.eraseError.set(this.i18n.t('customers.eraseMismatch'));
+      else if (error instanceof ApiError && error.reason === 'erasure-blocked')
+        this.eraseError.set(this.i18n.t('customers.eraseActive'));
+      else
+        this.eraseError.set(
+          this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+        );
+      if (error instanceof ApiError && error.status === 409)
+        await this.load().catch(() => undefined);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
   private async run(action: () => Promise<void>): Promise<void> {
     this.busy.set(true);
     this.error.set(null);
+    this.notice.set(null);
     try {
       await action();
     } catch (error: unknown) {
