@@ -7,7 +7,7 @@ import { I18n } from '../i18n/i18n.service';
 import { LanguagePicker } from '../shell/language-picker';
 
 /**
- * A customer's invitation (ADR 0028). As for members, the token is read from the URL fragment,
+ * A customer's invitation (ADR 0029). As for members, the token is read from the URL fragment,
  * which browsers never send to servers, and removed from the address bar straight away. The
  * customer signs in with any provider the company offers; the server binds that identity.
  */

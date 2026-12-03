@@ -1,5 +1,5 @@
 /**
- * Customers who follow their own projects (BC18, ADR 0028): the office's records, invitations
+ * Customers who follow their own projects (BC18, ADR 0029): the office's records, invitations
  * and project access, and the customer's own sign-in and session. A customer is never a member:
  * staff use cases never see a customer session, and customer use cases take the customer from
  * the session only, never from a request body.

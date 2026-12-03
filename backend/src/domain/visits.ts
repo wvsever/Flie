@@ -1,5 +1,5 @@
 /**
- * Visits the office confirms to a customer (BC18, ADR 0028). A visit is a date, a window and a
+ * Visits the office confirms to a customer (BC18, ADR 0029). A visit is a date, a window and a
  * state on one of the project's sites, kept apart from the published plan. Pure rules only.
  */
 import { isLocalDate, type LocalDate } from './dates';

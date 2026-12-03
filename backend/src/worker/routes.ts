@@ -75,6 +75,7 @@ export type RouteId =
   | 'workOrder.materials.book'
   | 'workOrder.signatures.list'
   | 'workOrder.signatures.sign'
+  | 'workOrder.signature.email'
   | 'workOrder.photo.get'
   | 'workOrder.photo.put'
   | 'plan.get'
@@ -146,7 +147,7 @@ export type RouteId =
   | 'customer.project.visits'
   | 'customer.visit.flag';
 
-/** A route served to customers, never to members (ADR 0028). */
+/** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
   return route.startsWith('customer.');
 }
@@ -296,6 +297,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/work-orders/:id/signatures',
     methods: { GET: 'workOrder.signatures.list', POST: 'workOrder.signatures.sign' },
+  },
+  {
+    path: '/work-orders/:id/signatures/:signatureId/emails',
+    methods: { POST: 'workOrder.signature.email' },
   },
   { path: '/plan', methods: { GET: 'plan.get' } },
   { path: '/plan/shifts', methods: { POST: 'plan.shifts.create' } },

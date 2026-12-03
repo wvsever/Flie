@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { env } from 'cloudflare:workers';
 import { DEMO, call, json, resetDatabase, signIn } from '../support/api';
 
-/** The customer's own visit routes (BC18, ADR 0028), wired through a customer session. */
+/** The customer's own visit routes (BC18, ADR 0029), wired through a customer session. */
 
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';

@@ -83,7 +83,7 @@ function concretePath(path: string, fixture: Fixture): string {
     .replace(':photoId', crypto.randomUUID())}`;
 }
 
-describe('the customer boundary (BC18, ADR 0028)', () => {
+describe('the customer boundary (BC18, ADR 0029)', () => {
   it('gives a customer session nothing on any staff route that an anonymous request lacks', async () => {
     const fixture = await customerFixture();
     const staff = ROUTE_TABLE.filter((entry) => !isCustomerRoute(entry.route));

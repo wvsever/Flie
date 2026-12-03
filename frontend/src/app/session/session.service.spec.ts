@@ -6,7 +6,6 @@ import { adminOnly, demoReviewer, signedIn, signedOut } from './guards';
 import type { ApiError } from '../api/api';
 import { Api } from '../api/api';
 import { Session } from './session.service';
-import { soon } from '../testing/soon';
 import { customerHint } from './customer-hint';
 
 describe('Session and guards', () => {
@@ -32,35 +31,22 @@ describe('Session and guards', () => {
     http.expectNone('/api/v1/customer/session');
   });
 
-  it('forgets the customer hint when the customer session has ended', async () => {
+  it('sends a device that held a customer session to the customer area without asking the server', async () => {
     customerHint(true);
     const result = guard(signedIn);
     http.expectOne('/api/v1/session').flush({ user: null });
-    (await soon(http, '/api/v1/customer/session')).flush(
-      { status: 401, reason: 'unauthenticated' },
-      { status: 401, statusText: 'Unauthorized' },
-    );
-    expect(TestBed.inject(Router).serializeUrl((await result) as never)).toBe('/sign-in');
-    expect(customerHint()).toBe(false);
-  });
-
-  it('sends a signed-in customer from staff pages and the sign-in page to the customer area', async () => {
-    customerHint(true);
-    const result = guard(signedIn);
-    http.expectOne('/api/v1/session').flush({ user: null });
-    (await soon(http, '/api/v1/customer/session')).flush({
-      customerId: 'c1',
-      displayName: 'Dana Homeowner',
-    });
     const router = TestBed.inject(Router);
     expect(router.serializeUrl((await result) as never)).toBe('/customer');
-    const fromSignIn = guard(signedOut);
-    (await soon(http, '/api/v1/customer/session')).flush({
-      customerId: 'c1',
-      displayName: 'Dana Homeowner',
-    });
-    expect(router.serializeUrl((await fromSignIn) as never)).toBe('/customer');
+    expect(router.serializeUrl((await guard(signedOut)) as never)).toBe('/customer');
+    http.expectNone('/api/v1/customer/session');
     http.verify();
+  });
+
+  it('sends a visitor without the hint to sign in and asks nothing about customers', async () => {
+    const result = guard(signedIn);
+    http.expectOne('/api/v1/session').flush({ user: null });
+    expect(TestBed.inject(Router).serializeUrl((await result) as never)).toBe('/sign-in');
+    http.expectNone('/api/v1/customer/session');
   });
 
   it('does not ask about a customer while the device is offline', async () => {

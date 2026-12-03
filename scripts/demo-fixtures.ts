@@ -190,7 +190,7 @@ export interface DemoText {
   /** The customer who signs a completed order (E1, ADR 0027); invented. */
   readonly customer: string;
   /**
-   * The same homeowner as a customer who follows the house renovation (BC18, ADR 0028): an
+   * The same homeowner as a customer who follows the house renovation (BC18, ADR 0029): an
    * example.invalid address, and the notes on her visits. No note names a date.
    */
   readonly homeowner: {

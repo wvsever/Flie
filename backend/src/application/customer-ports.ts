@@ -1,5 +1,5 @@
 /**
- * Shared types for customers who follow their own projects (BC18, ADR 0028).
+ * Shared types for customers who follow their own projects (BC18, ADR 0029).
  * A customer is a separate kind of principal, never a member: it has no role and is never
  * accepted by a staff endpoint. Customer handlers take the customer from the session only.
  */

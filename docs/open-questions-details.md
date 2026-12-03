@@ -228,7 +228,7 @@ Still needs portal access or a person:
 
 **Email-code sign-in for customers in production**
 
-**Question** — Customers without a Google or Microsoft account sign in with a code by email from an OIDC provider ([ADR 0028](adr/0028-customer-access.md)). Can a company's provider send those codes to its customers in production within its free tier, or does it need its own mail service, and with what sending limits, deliverability and cost? Does the provider restrict sign-up by outside people?
+**Question** — Customers without a Google or Microsoft account sign in with a code by email from an OIDC provider ([ADR 0029](adr/0029-customer-access.md)). Can a company's provider send those codes to its customers in production within its free tier, or does it need its own mail service, and with what sending limits, deliverability and cost? Does the provider restrict sign-up by outside people?
 
 **Status** — Open. **Owner** — Identity/deployment maintainer. **Milestone** — Before BC18's first slice is released.
 

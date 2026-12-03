@@ -548,11 +548,13 @@ export class D1RetentionStore implements RetentionStore {
       ),
       bind(`DELETE FROM work_order_photos WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_materials WHERE work_order_id IN (${orders})`),
+      bind(`DELETE FROM signature_emails WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_signatures WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, photos, materials, signatures, history, workOrders] = results.map(changes);
+    const [auditEvents, photos, materials, , signatures, history, workOrders] =
+      results.map(changes);
     return {
       workOrders: workOrders ?? 0,
       changes: history ?? 0,

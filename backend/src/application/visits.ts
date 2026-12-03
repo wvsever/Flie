@@ -1,5 +1,5 @@
 /**
- * Visits on a project's sites and customers' "I can't be there" (BC18, ADR 0028).
+ * Visits on a project's sites and customers' "I can't be there" (BC18, ADR 0029).
  *
  * Staff: administrators manage visits; a supervisor reads the visits at the sites of the
  * project they supervise today. Everyone else is refused. Visits are versioned and changed with

@@ -12,7 +12,7 @@ import { D1VisitStore } from '../../src/worker/adapters/d1-visit-store';
 import { DEMO, resetDatabase } from '../support/api';
 
 // Customer use cases over the D1 store, with an in-memory access check in place of the customer
-// session work (ADR 0028): the functions must answer not-found for any project the port refuses.
+// session work (ADR 0029): the functions must answer not-found for any project the port refuses.
 
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';

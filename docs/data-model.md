@@ -21,7 +21,8 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | timesheets | worker_id, period_start/end, state, version, approver_id, approved revision |
 | work_orders | id, worksite_id, title, description, planned_on, assignee_worker_id, state, completion_note, version. A draft has no assignee. |
 | work_order_changes | id (client mutation ID), work_order_id, action, actor, version_after, note |
-| work_order_signatures | id (client), work_order_id, order_version (unique per order), signer_name, strokes (at most 16 KB of points), snapshot (JSON of what was shown), digest (SHA-256 of the snapshot), captured_by, signed_at. Insert only; implemented in E1, migration 0034; see ADR 0027. |
+| signature_emails | id (client), signature_id, work_order_id, recipient, state (sent or failed), provider, provider_message_id, error, requested_by, requested_at. Implemented in E1, migration 0035; see ADR 0028. |
+| work_order_signatures | id (client), work_order_id, order_version (unique per order), signer_name, signer_email (optional, migration 0035), strokes (at most 16 KB of points), snapshot (JSON of what was shown), digest (SHA-256 of the snapshot), captured_by, signed_at. Insert only; implemented in E1, migration 0034; see ADR 0027. |
 | work_order_materials | id (client), work_order_id, item, quantity_thousandths (positive booking, negative reversal), unit (fixed list), reverses_id (unique; the row a reversal undoes), booked_by, booked_at. Append-only; implemented in E1, migration 0033; see ADR 0026. |
 | work_order_photos | id (client), work_order_id, uploader_user_id, object_key (random), content_type, size_bytes, sha256, state (reserved or stored). Implemented in F2; see ADR 0010. Other attachments are planned. |
 | attendance_submissions | id, provider, rule_version, worker_id, site_declaration_id, action, state, external_ref, captured_at, submitted_at, acknowledged_at |
@@ -30,10 +31,10 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | vehicle_assignments | id, vehicle_id, worker_id, starts_on, ends_on, version. One worker per vehicle per day. |
 | vehicle_trips | id (client mutation ID), vehicle_id, worker_id, trip_date, recorded and current start/end readings, purpose (category), worksite_id (optional), recorded_by, version. No location. |
 | vehicle_trip_corrections | id (client mutation ID), trip_id, readings before and after, reason, corrected_by |
-| customers | id, display_name, email (contact data, never used to sign in), state, optional oidc_issuer/subject, version. A separate principal, not a member (BC18, ADR 0028, migration 0035). |
+| customers | id, display_name, email (contact data, never used to sign in), state, optional oidc_issuer/subject, version. A separate principal, not a member (BC18, ADR 0029, migration 0036). |
 | customer_invitations, customer_sessions | Token **hashes** only; one-use invitations expiring after 7 days; sessions as for members, in their own table. |
 | customer_project_access | customer_id, project_id, starts_on, ends_on, granted_by, version. Which projects a customer may see on a date. |
-| visits | id, project_id, worksite_id, visit_date, time_window (morning, afternoon, day), state (planned, confirmed, done, cancelled), prepare_note, moved_from date and window, version. With visit_changes as history (migration 0036). |
+| visits | id, project_id, worksite_id, visit_date, time_window (morning, afternoon, day), state (planned, confirmed, done, cancelled), prepare_note, moved_from date and window, version. With visit_changes as history (migration 0037). |
 | visit_flags | id, visit_id, customer_id, note, created_at, resolved_at, resolved_by. "I can't be there"; at most one open flag per customer and visit. |
 | audit_events | actor_id, action, resource_type/id, timestamp, minimal metadata |
 

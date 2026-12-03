@@ -21,7 +21,7 @@ interface CreatedInvitation {
 }
 
 /**
- * Administrators manage customers (ADR 0028): who they are, their invitation, and which projects
+ * Administrators manage customers (ADR 0029): who they are, their invitation, and which projects
  * they may follow. Customers are not members and never appear among the people.
  */
 @Component({

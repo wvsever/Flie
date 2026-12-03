@@ -547,7 +547,7 @@ paths:
     get:
       operationId: listCustomerVisits
       summary: >-
-        The visits on one of the customer's projects (ADR 0028): confirmed, done or cancelled,
+        The visits on one of the customer's projects (ADR 0029): confirmed, done or cancelled,
         from 30 days ago, by date then window. Planned visits, worker names, times, hours, costs
         and the street address are never included. A project the customer may not see today
         answers 404.
@@ -974,7 +974,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: listProjectVisits
-      summary: A project's visits for the office (BC18, ADR 0028).
+      summary: A project's visits for the office (BC18, ADR 0029).
       description: >-
         Administrators see every visit of the project; a supervisor sees the visits at the project's sites they supervise
         today, and gets 404 for a project where they supervise no site. Workers get 403. Ordered by date, then morning,
@@ -2335,11 +2335,17 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [signatures]
+                required: [signatures, suggestedEmail, serverMail]
                 properties:
                   signatures:
                     type: array
                     items: { $ref: '#/components/schemas/Signature' }
+                  suggestedEmail:
+                    type: [string, 'null']
+                    description: The last customer address given at this site, to suggest (ADR 0028).
+                  serverMail:
+                    type: boolean
+                    description: Whether the installation can e-mail copies from the server.
         '404': { $ref: '#/components/responses/Problem' }
     post:
       operationId: signWorkOrder
@@ -2366,6 +2372,10 @@ paths:
                   maxLength: 16384
                   description: 'Points "x,y" on a 1000 by 400 grid, spaces between points, ";" between strokes; empty to confirm by name only.'
                 shownDigest: { type: string, pattern: '^[0-9a-f]{64}$' }
+                signerEmail:
+                  type: string
+                  maxLength: 254
+                  description: Optional; the customer's address for their copy, kept with the signature (ADR 0028).
       responses:
         '200':
           description: A replay; the stored signature.
@@ -2377,6 +2387,47 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/SignatureResult' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/signatures/{signatureId}/emails:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: signatureId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: emailSignatureCopy
+      summary: E-mails the customer's copy of the current signature from the company's address (ADR 0028).
+      description: >-
+        Whoever sees the order. Needs a configured mail provider (409 mail-not-configured), an address given by the
+        customer (409 no-email) and the signature covering the order's last completion (409 not-current). Always 403
+        demo-disabled in a demo. The id is chosen by the client and is the provider's idempotency key: the same request
+        again answers 200 with the recorded outcome and sends nothing. A refusal by the provider is recorded as
+        failed, with its reason.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: { type: string, format: uuid }
+                language: { type: string, enum: [en, nl, fr] }
+      responses:
+        '200':
+          description: A replay; the recorded outcome.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SignatureEmailResult' }
+        '201':
+          description: Sent, or recorded as failed.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SignatureEmailResult' }
+        '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -3713,7 +3764,19 @@ components:
                 items: { $ref: '#/components/schemas/ComplianceEvaluation' }
     Signature:
       type: object
-      required: [id, orderVersion, signerName, strokes, digest, signedAt, capturedByName, current]
+      required:
+        [
+          id,
+          orderVersion,
+          signerName,
+          strokes,
+          digest,
+          signedAt,
+          capturedByName,
+          current,
+          signerEmail,
+          emails,
+        ]
       properties:
         id: { type: string, format: uuid }
         orderVersion: { type: integer, minimum: 1 }
@@ -3724,6 +3787,29 @@ components:
         capturedByName: { type: string }
         current:
           { type: boolean, description: "The signed version is the order's last completion." }
+        signerEmail: { type: [string, 'null'] }
+        emails:
+          type: array
+          items: { $ref: '#/components/schemas/SignatureEmail' }
+    SignatureEmail:
+      type: object
+      required: [id, recipient, state, error, requestedAt]
+      properties:
+        id: { type: string, format: uuid }
+        recipient: { type: string }
+        state: { type: string, enum: [sent, failed] }
+        error:
+          {
+            type: [string, 'null'],
+            enum: [unauthorized, rejected, rate-limited, unavailable, null],
+          }
+        requestedAt: { type: string, format: date-time }
+    SignatureEmailResult:
+      type: object
+      required: [email, replayed]
+      properties:
+        email: { $ref: '#/components/schemas/SignatureEmail' }
+        replayed: { type: boolean }
     SignatureResult:
       type: object
       required: [signature, replayed]

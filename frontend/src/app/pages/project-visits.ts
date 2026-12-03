@@ -27,7 +27,7 @@ import { formatVisitDate } from '../shared/visit-format';
 type Panel = { readonly visitId: string; readonly kind: 'move' | 'note' } | null;
 
 /**
- * Customer visits of a project (ADR 0028): what a customer sees once the office confirms them.
+ * Customer visits of a project (ADR 0029): what a customer sees once the office confirms them.
  * Administrators manage them; a supervisor of the project's site reads them.
  */
 @Component({

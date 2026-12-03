@@ -6,7 +6,7 @@ import { CustomerSession } from '../session/customer-session';
 import { LanguagePicker } from '../shell/language-picker';
 
 /**
- * The customer's own small shell (ADR 0028): the company, the customer's name and signing out.
+ * The customer's own small shell (ADR 0029): the company, the customer's name and signing out.
  * It has none of the staff shell's menus, roles or offline features.
  */
 @Component({

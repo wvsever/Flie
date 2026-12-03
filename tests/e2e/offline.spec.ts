@@ -1,6 +1,9 @@
 import { expect, test, type Page } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
+// Goes offline: the app must come from the service worker, as on a phone.
+test.use({ serviceWorkers: 'allow' });
+
 test.describe.configure({ mode: 'serial' });
 
 const card = (page: Page) => page.getByRole('region', { name: 'Working time' });

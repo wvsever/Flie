@@ -15,7 +15,7 @@ import type {
 } from './models';
 
 /**
- * Customer access (BC18, ADR 0028). Staff endpoints manage customers and visits; customer
+ * Customer access (BC18, ADR 0029). Staff endpoints manage customers and visits; customer
  * endpoints sit under their own path and only answer a customer session. Client-chosen ids and
  * mutation ids make a repeated request return the same result.
  */

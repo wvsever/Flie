@@ -1,4 +1,4 @@
--- Migration 0035: customers who follow their own projects (BC18, ADR 0028).
+-- Migration 0036: customers who follow their own projects (BC18, ADR 0029).
 -- A customer is not a member: separate records, invitations and sessions, and no role.
 -- The email address is the office's contact data; it is never used to sign in. Access comes
 -- from accepting an invitation, which binds the provider's issuer and subject.

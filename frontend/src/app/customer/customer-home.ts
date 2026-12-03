@@ -25,7 +25,7 @@ interface ProjectVisits {
 }
 
 /**
- * What a customer sees (ADR 0028): their projects and, for each, the visits the office confirmed,
+ * What a customer sees (ADR 0029): their projects and, for each, the visits the office confirmed,
  * with what to prepare. Only what the server sends a customer is shown: never workers, hours,
  * costs or addresses.
  */

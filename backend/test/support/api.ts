@@ -54,6 +54,7 @@ export async function resetDatabase(): Promise<void> {
       'absence_request_days',
       'absence_requests',
       'shifts',
+      'signature_emails',
       'work_order_signatures',
       'work_order_materials',
       'work_order_photos',

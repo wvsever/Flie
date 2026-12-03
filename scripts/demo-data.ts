@@ -37,6 +37,7 @@ import {
   type SiteKey,
 } from './demo-fixtures.ts';
 import { sitePhoto, type PhotoScene } from './demo-photos.ts';
+import { freshLocalDatabase } from './local-d1.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
@@ -986,6 +987,7 @@ async function signAsCustomer(as: PersonKey, order: WorkOrder): Promise<void> {
     id: randomUUID(),
     version: current.version,
     signerName: text.customer,
+    signerEmail: 'klant.demo@example.invalid',
     strokes: '60,260 120,140 180,250 240,150 300,240 360,170;420,220 520,200 640,230 760,190',
     shownDigest: createHash('sha256').update(shown).digest('hex'),
   });
@@ -1542,7 +1544,7 @@ async function keptEvidence(
 }
 
 /**
- * The homeowner of the house renovation follows it as a customer (BC18, ADR 0028): a visit
+ * The homeowner of the house renovation follows it as a customer (BC18, ADR 0029): a visit
  * done last week, a confirmed visit with what to prepare that the office moved, and a planned
  * visit she does not see yet. She said she can't be there on the moved day, and the office has
  * not handled it. No invitation is created, so a snapshot carries no token that could be used.
@@ -1850,7 +1852,10 @@ async function main(): Promise<void> {
       throw new Error('The local database already has data. Run again with --reset to replace it.');
     }
   }
-  wrangler(['d1', 'migrations', 'apply', 'DB']);
+  // A throwaway database starts as a copy of the cached migrated one; the developer's own
+  // database gets only the migrations it lacks.
+  if (throwaway) freshLocalDatabase(persistDir, false);
+  else wrangler(['d1', 'migrations', 'apply', 'DB']);
   executeSql('base', baseStatements());
   executeSql('history', historyStatements());
 

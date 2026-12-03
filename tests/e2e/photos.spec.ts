@@ -1,6 +1,9 @@
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
+// Goes offline: the app must come from the service worker, as on a phone.
+test.use({ serviceWorkers: 'allow' });
+
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 /** A real 1×1 PNG, so the browser decodes and re-encodes it like a camera photo. */
 const PNG = Buffer.from(

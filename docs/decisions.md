@@ -48,4 +48,5 @@
 | [D-37b57347-eaf2-4818-bcbb-54f3466608a2](decisions-details.md#d-37b57347-eaf2-4818-bcbb-54f3466608a2) | Email-code sign-in for the authenticated demo through an OIDC provider |
 | [D-2a4f1c7d-ec4b-464e-bbfd-004e6cd0f106](decisions-details.md#d-2a4f1c7d-ec4b-464e-bbfd-004e6cd0f106) | Materials booked on work orders as an append-only ledger with reversals |
 | [D-857bd205-5803-4488-9da4-bd3058fee313](decisions-details.md#d-857bd205-5803-4488-9da4-bd3058fee313) | Customer signatures bound to the work-order version and summary they were shown |
+| [D-c01b36af-f2e2-4735-a410-19ef1659f877](decisions-details.md#d-c01b36af-f2e2-4735-a410-19ef1659f877) | Sending the customer's copy by e-mail, from the phone or through a configured provider |
 | [D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe](decisions-details.md#d-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe) | Customer accounts by invitation, with a read-only project link for small jobs |

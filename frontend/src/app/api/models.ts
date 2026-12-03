@@ -394,6 +394,26 @@ export interface Signature {
   readonly capturedByName: string;
   /** The signed version is the order's last completion. */
   readonly current: boolean;
+  /** The customer's address for their copy (ADR 0028); null when none was given. */
+  readonly signerEmail: string | null;
+  /** Copies e-mailed from the server. */
+  readonly emails: readonly SignatureEmail[];
+}
+
+export interface SignatureEmail {
+  readonly id: string;
+  readonly recipient: string;
+  readonly state: 'sent' | 'failed';
+  readonly error: 'unauthorized' | 'rejected' | 'rate-limited' | 'unavailable' | null;
+  readonly requestedAt: string;
+}
+
+export interface SignatureList {
+  readonly signatures: readonly Signature[];
+  /** The last customer address given at this site, to suggest. */
+  readonly suggestedEmail: string | null;
+  /** Whether the installation can e-mail copies from the server. */
+  readonly serverMail: boolean;
 }
 
 /** A person assigned to a site on the day and the duties the rules give them there (BC1). */
@@ -642,7 +662,7 @@ export interface OfficialIdentifiers {
   readonly canStoreNationalNumbers: boolean;
 }
 
-/* ---- Customer access (BC18, ADR 0028) ----------------------------------- */
+/* ---- Customer access (BC18, ADR 0029) ----------------------------------- */
 
 export type CustomerState = 'active' | 'deactivated';
 

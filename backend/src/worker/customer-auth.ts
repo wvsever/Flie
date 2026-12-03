@@ -1,5 +1,5 @@
 /**
- * Customer sessions in the Worker (BC18, ADR 0028). A customer is resolved only for routes whose
+ * Customer sessions in the Worker (BC18, ADR 0029). A customer is resolved only for routes whose
  * id starts with `customer.`; every other route resolves members only, so a customer session
  * is anonymous there and refused before any other check. Customer routes, in turn, never
  * resolve a member, so a member session is anonymous on them.

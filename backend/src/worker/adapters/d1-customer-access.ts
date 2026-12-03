@@ -1,7 +1,7 @@
 import type { CustomerAccessPort } from '../../application/customer-ports';
 
 /**
- * Whether a customer may see a project today (BC18, ADR 0028): the customer is active, an access
+ * Whether a customer may see a project today (BC18, ADR 0029): the customer is active, an access
  * row covers the date, and the project is not archived. One indexed query; customer endpoints
  * answer "not found" when this is false.
  */

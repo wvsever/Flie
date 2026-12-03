@@ -5,7 +5,7 @@ import type { CustomerSessionInfo } from '../api/models';
 import { customerHint } from './customer-hint';
 
 /**
- * A signed-in customer (ADR 0028). Customers are not members: the server keeps their session
+ * A signed-in customer (ADR 0029). Customers are not members: the server keeps their session
  * separate, and the app gives them their own small area under /customer. Nothing is remembered
  * on the device; a customer needs a connection.
  */

@@ -19,7 +19,7 @@ export const routes: Routes = [
     canActivate: [pageMessages],
     loadComponent: () => import('./pages/customer-invite').then((m) => m.CustomerInvite),
   },
-  // Customers have their own small area and shell, never the staff menus (ADR 0028).
+  // Customers have their own small area and shell, never the staff menus (ADR 0029).
   {
     path: 'customer',
     loadChildren: () => import('./customer/customer.routes').then((m) => m.CUSTOMER_ROUTES),

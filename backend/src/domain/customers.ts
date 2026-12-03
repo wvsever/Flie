@@ -1,5 +1,5 @@
 /**
- * Customers who follow their own projects (BC18, ADR 0028). A customer is a separate kind of
+ * Customers who follow their own projects (BC18, ADR 0029). A customer is a separate kind of
  * principal, never a member: no role, no member list, no time records. Access comes from an
  * accepted invitation that binds the provider's issuer and subject; the email address is the
  * office's contact data and is never used to sign in.

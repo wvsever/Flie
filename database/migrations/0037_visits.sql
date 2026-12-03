@@ -1,4 +1,4 @@
--- Migration 0036: visits the office confirms to a customer, and "I can't be there" (BC18, ADR 0028).
+-- Migration 0037: visits the office confirms to a customer, and "I can't be there" (BC18, ADR 0029).
 -- A visit is not derived from the published plan, so internal reshuffles never reach the customer.
 -- The date is a local date (YYYY-MM-DD) in the worksite's time zone; the window is part of a day.
 CREATE TABLE visits (
