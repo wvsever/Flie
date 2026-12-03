@@ -80,12 +80,20 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '38de7092d48a2e3c9ebd746128c3bbdfc6ff8f470125bf5c14407d846f1a200b',
   },
   {
+    id: 'royal-decree-2007-12-27-gazette',
+    title:
+      'Belgian Official Gazette of 31 December 2007, fourth edition, with the royal decree of 27 December 2007 as first published',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2007/12/31_4.pdf',
+    how: 'browser',
+    sha256: '026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890',
+  },
+  {
     id: 'royal-decree-2007-12-27',
     title:
-      'Royal decree of 27 December 2007 executing arts. 12, 30bis and 30ter of the Act of 27 June 1969',
+      'Royal decree of 27 December 2007 executing arts. 400, 401, 403, 404 and 406 of the Income Tax Code 1992 and art. 30bis of the Act of 27 June 1969, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/12/27',
     how: 'browser',
-    find: 'the list of decrees of 27 December 2007: pick the one executing articles 30bis and 30ter',
+    find: 'item 2 in the list of decrees of 27 December 2007, its Justel link (the consolidated text, not the Gazette)',
   },
   {
     id: 'income-tax-code-1992',
