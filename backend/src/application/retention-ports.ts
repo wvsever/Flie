@@ -117,9 +117,9 @@ export interface RetentionStore {
     actorId: string,
     at: string,
   ): Promise<boolean>;
-  /** Deletes expired or revoked sessions, and expired sign-in flows; returns how many sessions. */
+  /** Deletes expired or revoked sessions (members' and customers'), and expired sign-in flows. */
   deleteSpentSessions(now: string, limit: number): Promise<number>;
-  /** Deletes invitations accepted, revoked or expired before `before`. */
+  /** Deletes member and customer invitations accepted, revoked or expired before `before`. */
   deleteSpentInvitations(before: string, limit: number): Promise<number>;
   /** Workers with any time record before the first kept week, in random order. */
   workersWithOldTime(beforeIso: string, firstKeptWeek: LocalDate, limit: number): Promise<string[]>;

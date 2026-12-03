@@ -67,8 +67,8 @@ export async function completeReviewerSignIn(
 ): Promise<Result<IssuedSession>> {
   const verified = await verifyOidcCallback(deps, providers, callbackUrl, redirectUri);
   if (!verified.ok) return verified;
-  const { issuer, subject, invitationId } = verified.value;
-  if (invitationId !== null) return fail({ kind: 'forbidden' });
+  const { issuer, subject, invitationId, customerInvitationId } = verified.value;
+  if (invitationId !== null || customerInvitationId !== null) return fail({ kind: 'forbidden' });
   // A NUL cannot occur in a URL or a subject, so the pair cannot be confused with another.
   return ok(await issueReviewerSession(deps, await deps.hash(`${issuer}\u0000${subject}`)));
 }
