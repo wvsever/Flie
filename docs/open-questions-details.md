@@ -106,6 +106,8 @@ Still needs portal access or a person:
 
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#shared-device-pilot)): the Royal Decree of 11 February 2014 (Gazette of 21 February 2014) was read in FOD WASO's copy. Article 3 lists the registration means: the Belgian electronic identity card, the electronic residence card, another means set by the Crossroads Bank for Social Security, a Limosa L1 receipt, or another document accepted by RSZ; they must identify the holder and be secured against forgery. Article 2 lets the device and the means be one where mobile telephony is used. Unknown: whether a company's own NFC or QR badge is a means under article 3, 3°, or part of the "other automatic registration method" of article 31ter § 1 of the Welfare Act, and whether the decree changes for 2027; this is a question for RSZ. The field observation is still to do.
 
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#shared-device-pilot)'s recommendation, recorded as [D-89f53bfd-19fa-4ede-9ef3-90b832c1f25f](decisions-details.md#d-89f53bfd-19fa-4ede-9ef3-90b832c1f25f). The question stays open until its own evidence is in.
+
 ## Q-168d1eee-c3fe-4fb7-b61e-937ed725be24
 
 **Worker sign-in without company email**
@@ -218,6 +220,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)): for withholding, RSZ's questions and answers, its notice to contractors and the BillRetainment v2.1 contract and test scenarios (13 March 2026) were read. Fiscal part 15%; social part 35% for RSZ or the sector fund and 15% for RSVZ; at most 50% of the invoice excluding VAT for both parts together, with the RSVZ part hidden ("neutralised") when the cap would be exceeded. The check is due at the contract and before each payment; the status is published monthly; an attestation can limit the social withholding where the invoice is €7,143 or more and is valid for 20 days; payment goes at the same time as the invoice, with the structured message. Not read: the statute's wording on joint liability and its caps, FOD Financiën's pages (CAPTCHA), and anything on partial payments or credit notes. Nothing was retrieved for payroll: binding sector agreements, mobility rates and an approved export example still have to come from a social secretariat. An accountant's validation is still required by this question.
 
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)'s recommendation, recorded as [D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00](decisions-details.md#d-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00). The question stays open until its own evidence is in.
+
 ## Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d
 
 **Regional scope, permits and inspection evidence**
@@ -226,6 +230,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence)): one Flemish obligation was read from its decree in the Vlaamse Codex: article 8 of the KLIP decree of 14 March 2008 (Gazette of 6 May 2008; version in force from 1 January 2016) requires a plan request through KLIP before ground works, with exceptions for force majeure, manual ground works and unchanged own ground. The GIPOD decree, the environmental permit decree, the materials decree and VLAREMA were identified with their Gazette dates only. Brussels and Walloon instruments were not reached. Validation by specialists and the owner's decision on scope are still needed; the analysis recommends records without rules for now.
 
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence)'s recommendation, recorded as [D-659ee5a9-aba1-4633-b78f-e4f390e8a727](decisions-details.md#d-659ee5a9-aba1-4633-b78f-e4f390e8a727). The question stays open until its own evidence is in.
+
 ## Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879
 
 **Pilot demand and integration economics**
@@ -233,6 +239,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 **Status** — Open. **Owner** — Product lead. **Resolution** — Obtain anonymised field feedback and measure effort; compare third-party fees, onboarding, authentication and support. Confirm owner priorities before expansion.
 
 **Progress** — 30 November 2026: the owner confirmed the priority ([D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8)): Flie should cover as much of a Belgian construction company's work as it can. Still open: anonymised field feedback, measured effort and the comparison of third-party fees and onboarding, which decide the order of the tickets.
+
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#pilot-demand-and-integration-economics)'s recommendation, recorded as [D-bd2c548b-633c-4fbb-8a52-5f7404b153ac](decisions-details.md#d-bd2c548b-633c-4fbb-8a52-5f7404b153ac). The question stays open until its own evidence is in.
 
 ## Q-25cbe11b-9196-4fe0-9682-7219160e7f52
 
@@ -246,6 +254,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#google-and-microsoft-demo-registration-and-issuer-compatibility)): the hosted demo signed in with Google and a personal Microsoft account on 2 December 2026 ([EV-c6322b48-19aa-4e89-ad15-395f5e37f8f7](test-and-release-evidence-details.md#ev-c6322b48-19aa-4e89-ad15-395f5e37f8f7)). Microsoft's guidance on validating the issuer for multi-tenant applications, read through a fetch tool, describes the check the `tenantIssuer` setting makes. Still to show before closing: a work or school account, a refused case in staging, free-tier eligibility as registered, and the privacy notice and audit retention.
 
+**Owner direction** — 3 December 2026: following the [analysis](open-questions-analysis-2026-12-03.md#google-and-microsoft-demo-registration-and-issuer-compatibility), the operator tries one work or school account and one refused sign-in in staging, records both in the evidence entry and confirms the privacy notice and audit retention; the question then closes. If no work or school account is available, it closes with that limit stated and the sign-in page's wording adjusted.
+
 ## Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1
 
 **Email-code sign-in for customers in production**
@@ -257,6 +267,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 **Evidence that closes it** — The provider's current terms and limits for its built-in email sender versus a custom mail provider, a staging run that sends a code to a synthetic customer address, and the recorded cost at an expected number of customers. The hosted demo's Auth0 set-up ([D-37b57347-eaf2-4818-bcbb-54f3466608a2](decisions-details.md#d-37b57347-eaf2-4818-bcbb-54f3466608a2)) shows the flow works, not that it suits production.
 
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#email-code-sign-in-for-customers-in-production)): Auth0's documentation, read through a fetch tool, says its built-in email provider does not support production use, allows 10 emails a minute and no custom templates, and that production needs an external SMTP provider. So with Auth0 a company needs its own mail service. The staging run to a synthetic customer address, the cost at an expected number of customers and the provider's rules on sign-up by outsiders are still missing.
+
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#email-code-sign-in-for-customers-in-production)'s recommendation, recorded as [D-17374edc-ec2e-496e-ad5b-818fef495b34](decisions-details.md#d-17374edc-ec2e-496e-ad5b-818fef495b34). The question stays open until its own evidence is in.
 
 ## Q-98da0e39-f7df-4816-8979-129e392d5f4f
 
@@ -277,6 +289,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 The simulation run should therefore register a synthetic agency worker twice, with and without the agency declared as a subcontractor, and record validity and remarks. A posted agency worker is still unknown.
 
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#the-agencys-company-number-on-an-agency-workers-official-registrations)'s recommendation, recorded as [D-856f7767-81bf-4225-8484-2f40d524307c](decisions-details.md#d-856f7767-81bf-4225-8484-2f40d524307c). The question stays open until its own evidence is in.
+
 ## Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d
 
 **Agency workers in the payroll file**
@@ -286,6 +300,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 **Status** — Open. **Owner** — Product lead. **Milestone** — Before BC15 is released.
 
 **Evidence that closes it** — A payroll office's or pilot company's answer on whether agency workers' hours belong in their import, and the owner's decision recorded in the decisions register.
+
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#agency-workers-in-the-payroll-file)'s recommendation, recorded as [D-2c7cdeae-f0df-4b54-be57-f22be8c64ba7](decisions-details.md#d-2c7cdeae-f0df-4b54-be57-f22be8c64ba7). The question stays open until its own evidence is in.
 
 ## Q-d19990ae-18a6-4a67-94b8-1743ee9b496e
 

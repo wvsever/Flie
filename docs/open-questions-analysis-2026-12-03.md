@@ -2,7 +2,7 @@
 
 [Back to the documentation index](README.md) · [Open question index](open-questions.md) · [Open question details](open-questions-details.md)
 
-This page analyses the ten questions that were open in the [open question register](open-questions.md) on 3 December 2026. It closes none of them. It records what each one needs, what official sources say today, and a next step. Where a section gives a recommendation, it is a recommendation for the project owner and not a decision.
+This page analyses the ten questions that were open in the [open question register](open-questions.md) on 3 December 2026. It closes none of them. It records what each one needs, what official sources say today, and a next step. Where a section gives a recommendation, it is a recommendation for the project owner and not a decision. On 3 December 2026 the project owner followed every recommendation on this page; each is recorded in the [decisions register](decisions.md) and noted under its question, and every question stays open until its own evidence is in.
 
 It is a desk review, not legal advice. Nothing was sent to a simulation or production service of any authority, and no login was used.
 

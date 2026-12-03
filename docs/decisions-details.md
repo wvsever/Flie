@@ -774,3 +774,101 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC19; later BC4 and BC13 if the role is reconsidered.
 
 **Owning detail** — [ADR 0037 amendment](adr/0037-snag-list.md#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026)
+
+## D-2c7cdeae-f0df-4b54-be57-f22be8c64ba7
+
+**Agency workers left out of the payroll file and listed as paid by the agency**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#agency-workers-in-the-payroll-file), answering [Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d](open-questions-details.md#q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d).
+
+**Decision and reason** — Workers whose engagement that week is with an employer marked as a temporary work agency are left out of the weekly payroll file and listed on the payroll week as paid by the agency. Their approved hours stay available for the agency invoice comparison. It fails safe: an omitted line is noticed and asked about, while an extra line can be paid by mistake. Before BC15 is released, one payroll office or pilot company confirms that agency workers do not belong in its import.
+
+**Alternatives considered** — Keeping them in the file unmarked, which risks paying hours the agency already invoices; marking them in the file, which depends on every payroll import honouring a marker.
+
+**Affected tickets** — BC15, E2.
+
+**Owning detail** — [ADR 0038](adr/0038-agency-workers.md)
+
+## D-17374edc-ec2e-496e-ad5b-818fef495b34
+
+**Customer sign-in defaults to Google or Microsoft and the read-only link; email codes are an optional recipe**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#email-code-sign-in-for-customers-in-production), answering [Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1).
+
+**Decision and reason** — For a company's first release of customer access, the documented default is a customer account through Google or Microsoft sign-in, plus the read-only link for small jobs, which costs nothing. Sign-in with a code by email, for example through Auth0 with the company's own mail service, is documented as an optional recipe once one staging run has sent a code to a synthetic address and the cost at an expected number of customers is written down. Auth0's built-in sender is not for production.
+
+**Alternatives considered** — Email codes as the default, which needs a paid or self-run mail service for every company; dropping email codes, which leaves customers without a Google or Microsoft account only the read-only link.
+
+**Affected tickets** — BC18.
+
+**Owning detail** — [ADR 0029](adr/0029-customer-access.md)
+
+## D-89f53bfd-19fa-4ede-9ef3-90b832c1f25f
+
+**A shared-device pilot in two steps, with no claim that a badge meets the official duty**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#shared-device-pilot), answering [Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8](open-questions-details.md#q-601ecc56-8305-4b13-9de9-fe1332ca4bd8).
+
+**Decision and reason** — The pilot first observes foreman entry for internal hours, then one shared device with printed QR badges, which needs no purchase and tests the screen flow NFC would reuse. NFC is decided only after that. Flie states nowhere that a company badge fulfils the official attendance duty until RSZ has answered which means a company badge is under the Royal Decree of 11 February 2014.
+
+**Alternatives considered** — Starting with NFC readers, which costs hardware before the flow is known; letting a foreman register the crew officially, which the law does not allow.
+
+**Affected tickets** — C1, C2, BE2.
+
+**Owning detail** — [belgium.md](belgium.md#crews-without-personal-phones-what-the-law-allows)
+
+## D-659ee5a9-aba1-4633-b78f-e4f390e8a727
+
+**Regional obligations stay company-filled records without rules for now**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence), answering [Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d](open-questions-details.md#q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d).
+
+**Decision and reason** — Regional and municipal obligations (BC9, BC16) stay records a company fills in, with no rule that decides a duty. A single validated rule, the KLIP plan request first, is added only when a pilot company asks for it and a specialist has validated it; full regional coverage is not pursued now. No medical or identity documents are collected for either.
+
+**Alternatives considered** — Full regional coverage across three legal systems and municipal rules, with no pilot demand measured.
+
+**Affected tickets** — BC9, BC16, BC1.
+
+**Owning detail** — [analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence)
+
+## D-bd2c548b-633c-4fbb-8a52-5f7404b153ac
+
+**Recruit two or three pilot companies before building more Belgian tickets**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#pilot-demand-and-integration-economics), answering [Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879](open-questions-details.md#q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879).
+
+**Decision and reason** — Two or three pilot companies of different size are recruited before more Belgian tickets are built. Each is measured on the indicators the construction plan's gates list and asked which three tickets would save it the most office time. The remaining tickets are ordered by that answer and by whether an official link already covers the need at no cost.
+
+**Alternatives considered** — Continuing ticket by ticket in plan order without field evidence.
+
+**Affected tickets** — BC1–BC21.
+
+**Owning detail** — [construction plan gates](belgian-construction-plan.md#implementation-gates)
+
+## D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00
+
+**Withholding and payroll rules qualified as two separate pieces of work**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification), answering [Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2](open-questions-details.md#q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2).
+
+**Decision and reason** — Withholding and payroll are qualified separately, because their evidence comes from different people. For withholding, BC3's first slice may record a person's manual check from the official service without any rule, and an accountant reviews the analysis's table before any percentage is shown as a rule. For payroll, a pilot company's social secretariat is asked for the binding agreement texts and one approved export sample.
+
+**Alternatives considered** — Qualifying both together, which waits for whichever specialist answers last.
+
+**Affected tickets** — BC3, BC5.
+
+**Owning detail** — [analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)
+
+## D-856f7767-81bf-4225-8484-2f40d524307c
+
+**Guidance that RSZ treats a temporary work agency as a subcontractor in the declaration of works**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#the-agencys-company-number-on-an-agency-workers-official-registrations), answering [Q-98da0e39-f7df-4816-8979-129e392d5f4f](open-questions-details.md#q-98da0e39-f7df-4816-8979-129e392d5f4f).
+
+**Decision and reason** — Until a BE3 simulation run settles the agency's number, the project chain page and the agency invoices page tell the administrator in words, with the RSZ source, that RSZ treats the agency as a subcontractor of the user company for the declaration of works, and that registrations under the agency's number are not validated yet. It is guidance text, not a rule: nothing is checked or blocked.
+
+**Alternatives considered** — A warning computed from the chain, which would be a rule built before the official answer is known.
+
+**Affected tickets** — BC15, BC2, BE3.
+
+**Owning detail** — [ADR 0038](adr/0038-agency-workers.md)
