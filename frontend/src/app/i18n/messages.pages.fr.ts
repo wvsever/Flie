@@ -1818,6 +1818,14 @@ export const pagesFr: PageMessages = {
   'ready.openSite': 'Ouvrir le chantier',
   'ready.openWorkers': 'Ouvrir Ouvriers',
   'ready.openDossier': 'Ouvrir le dossier',
+  // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
+  'ready.published':
+    "Cette vérification lit le planning publié, pour les chantiers dont vous êtes chef d'équipe ce jour-là.",
+  'ready.askOffice':
+    'Le bureau enregistre les engagements et le dossier : demandez-lui de combler une lacune concernant une personne.',
+  'ready.overview': 'Pas encore prêt à commencer :',
+  'ready.overviewToday': "Aujourd'hui : {gaps} lacunes et {unknowns} questions ouvertes",
+  'ready.overviewTomorrow': 'Demain : {gaps} lacunes et {unknowns} questions ouvertes',
   'ready.code.no-engagement':
     'aucun engagement ce jour-là, ou désactivé. Prolongez l’engagement ou déplacez le service.',
   'ready.code.posting-unknown':
@@ -2023,4 +2031,54 @@ export const pagesFr: PageMessages = {
   'crewMessages.checkSuggestedFirst':
     'Relisez les versions proposées et confirmez qu’elles disent ce que vous voulez dire.',
   'crewMessages.suggestedShown': 'Traduction proposée par un traducteur et vérifiée par {name}.',
+  // Contrôles de l’obligation de retenue (BC3, ADR 0041).
+  'withholding.title': 'Contrôles de retenue',
+  'withholding.hint':
+    'Enregistrez ce que le service officiel de l’obligation de retenue a indiqué pour une entreprise que vous payez, avec la preuve. Un contrôle n’est jamais modifié : enregistrez-en un nouveau pour corriger une erreur.',
+  'withholding.never':
+    'Flie ne consulte pas le service, ne calcule aucun montant à retenir et ne dit pas qu’un paiement peut être fait. Il montre ce qui a été enregistré ici et depuis quand.',
+  'withholding.service': 'Ouvrir le service officiel de l’obligation de retenue',
+  'withholding.counterparties': 'Entreprises que vous payez',
+  'withholding.staleRule':
+    'Un contrôle de plus de {days} jours est périmé. C’est un réglage de votre entreprise, pas un délai légal.',
+  'withholding.companyNumber': 'Numéro d’entreprise {number}',
+  'withholding.freshness.unknown': 'Inconnu',
+  'withholding.freshness.fresh': 'Contrôlé',
+  'withholding.freshness.stale': 'Périmé',
+  'withholding.outcome.obligation': 'Indiqué : obligation de retenue',
+  'withholding.outcome.no-obligation': 'Indiqué : pas d’obligation de retenue',
+  'withholding.outcome.unavailable': 'Service indisponible, pas de réponse',
+  'withholding.checkedWhen': 'contrôlé le {when} ({age}) par {name}',
+  'withholding.age.today': 'il y a moins d’un jour',
+  'withholding.age.one': 'il y a 1 jour',
+  'withholding.age.many': 'il y a {count} jours',
+  'withholding.evidenceShown': 'Preuve : {evidence}',
+  'withholding.noneRecorded': 'Aucun contrôle enregistré : on ne sait pas s’il faut retenir.',
+  'withholding.noCounterparties':
+    'Aucune entreprise pour l’instant. Les entreprises engagées dans la chaîne d’un projet apparaissent ici, comme toute entreprise pour laquelle vous enregistrez un contrôle.',
+  'withholding.record': 'Enregistrer un contrôle',
+  'withholding.recordFor': 'Enregistrer un contrôle pour {name}',
+  'withholding.history': 'Contrôles précédents',
+  'withholding.historyOf': 'Contrôles précédents de {name}',
+  'withholding.recordedAt': 'enregistré le {when}',
+  'withholding.recordTitle': 'Enregistrer un contrôle',
+  'withholding.recordHint':
+    'Saisissez ce que le service officiel affichait quand vous l’avez consulté, tel qu’il l’affichait. Vous êtes enregistré comme la personne qui a contrôlé.',
+  'withholding.numberField': 'Numéro d’entreprise',
+  'withholding.nameField': 'Nom de l’entreprise (facultatif)',
+  'withholding.checkedAt': 'Contrôlé le',
+  'withholding.outcome': 'Ce que le service a indiqué',
+  'withholding.evidence': 'Preuve officielle',
+  'withholding.evidenceHint':
+    'La référence ou le texte donné par le service. Obligatoire, sauf si le service était indisponible.',
+  'withholding.save': 'Enregistrer le contrôle',
+  'withholding.saved': 'Contrôle enregistré.',
+  'withholding.badCompanyNumber': 'Ce n’est pas un numéro d’entreprise belge valide.',
+  'withholding.future': 'Un contrôle ne peut pas être dans le futur.',
+  'withholding.evidenceNeeded': 'Recopiez la preuve donnée par le service.',
+  'withholding.settingTitle': 'Quand un contrôle est périmé',
+  'withholding.staleDays': 'Périmé après (jours)',
+  'withholding.staleHint':
+    'De 1 à 365 jours. Un choix pour votre bureau : Flie ne sait pas de quand doit dater un contrôle selon la loi.',
+  'withholding.settingSaved': 'Enregistré.',
 };

@@ -1,0 +1,144 @@
+/**
+ * Counterparty withholding-obligation checks, recorded by hand (BC3, ADR 0041): which company
+ * was checked, when, by whom, what the official service reported and the evidence it gave.
+ * Flie calls no service, computes no amount and never says a payment is cleared: the outcome is
+ * stored as the person read it, and no rule reads it. Pure functions, no I/O.
+ */
+import { readCompanyNumber } from './chain';
+
+/**
+ * What the official service reported, as the person read it: an obligation to withhold, no
+ * obligation, or no answer (the service was unavailable or gave none).
+ */
+export const CHECK_OUTCOMES = ['obligation', 'no-obligation', 'unavailable'] as const;
+export type CheckOutcome = (typeof CHECK_OUTCOMES)[number];
+
+/** A check counts as stale after this many days until the company sets its own period. */
+export const DEFAULT_STALE_AFTER_DAYS = 7;
+export const STALE_AFTER_DAYS_RANGE = [1, 365] as const;
+/** Clocks differ a little between a phone and the server; a check up to this far ahead is now. */
+export const CLOCK_SKEW_MS = 5 * 60_000;
+/** The earliest check a person can record: the withholding regime long predates it. */
+export const EARLIEST_CHECK = '2000-01-01T00:00:00.000Z';
+
+export interface WithholdingCheck {
+  readonly id: string;
+  /** A Belgian company number, 10 digits. */
+  readonly companyNumber: string;
+  /** The counterparty's name as the person typed it; null when not given. */
+  readonly counterpartyName: string | null;
+  /** When the person consulted the official service, as an ISO instant. */
+  readonly checkedAt: string;
+  readonly outcome: CheckOutcome;
+  /** The official evidence: the reference or text the service gave, as copied. */
+  readonly evidenceReference: string | null;
+  /** The member who recorded the check and vouches for it; set by the server. */
+  readonly checkedBy: string;
+  readonly checkedByName: string;
+  /** When Flie stored the record; set by the server, so a late entry shows as late. */
+  readonly recordedAt: string;
+}
+
+export type CheckFields = Pick<
+  WithholdingCheck,
+  'companyNumber' | 'counterpartyName' | 'checkedAt' | 'outcome' | 'evidenceReference'
+>;
+export type CheckProblem = { readonly field: string; readonly reason: string };
+
+/** One line of text: trimmed, inner whitespace collapsed; undefined when not a string or too long. */
+const line = (raw: unknown, max: number): string | null | undefined => {
+  if (raw === undefined || raw === null || raw === '') return null;
+  if (typeof raw !== 'string') return undefined;
+  const value = raw.trim().replace(/\s+/g, ' ');
+  return value === '' ? null : value.length <= max ? value : undefined;
+};
+
+/** An ISO 8601 instant with a zone ("Z" or an offset), as stored: always UTC with milliseconds. */
+export function readInstant(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const match =
+    /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(:(\d{2})(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/.exec(raw);
+  if (match === null) return null;
+  const [year, month, day, hour, minute] = [1, 2, 3, 4, 5].map((i) => Number(match[i]));
+  const second = Number(match[7] ?? 0);
+  // Date.parse rolls 30 February over to March; a calendar day must exist as written.
+  const calendar = new Date(Date.UTC(year ?? 0, (month ?? 1) - 1, day ?? 0));
+  if (
+    calendar.getUTCMonth() !== (month ?? 0) - 1 ||
+    calendar.getUTCDate() !== day ||
+    (hour ?? 24) > 23 ||
+    (minute ?? 60) > 59 ||
+    second > 59
+  )
+    return null;
+  const time = Date.parse(raw);
+  return Number.isNaN(time) ? null : new Date(time).toISOString();
+}
+
+/**
+ * Reads a check as the browser sent it. `now` is the server's clock: a check cannot have been
+ * made in the future. Evidence is required whenever the service answered; for an unavailable
+ * service it is optional, since there may be nothing to copy.
+ */
+export function readCheck(
+  body: Readonly<Record<string, unknown>>,
+  now: string,
+): { readonly ok: true; readonly fields: CheckFields } | ({ readonly ok: false } & CheckProblem) {
+  const bad = (field: string, reason: string): { ok: false } & CheckProblem => ({
+    ok: false,
+    field,
+    reason,
+  });
+  const rawNumber = body['companyNumber'];
+  if (typeof rawNumber !== 'string' || rawNumber.trim() === '')
+    return bad('companyNumber', 'required');
+  const companyNumber = readCompanyNumber(rawNumber);
+  if (companyNumber === null) return bad('companyNumber', 'company-number');
+
+  const counterpartyName = line(body['counterpartyName'], 120);
+  if (counterpartyName === undefined) return bad('counterpartyName', 'length');
+
+  if (body['checkedAt'] === undefined || body['checkedAt'] === null)
+    return bad('checkedAt', 'required');
+  const checkedAt = readInstant(body['checkedAt']);
+  if (checkedAt === null) return bad('checkedAt', 'instant');
+  if (Date.parse(checkedAt) > Date.parse(now) + CLOCK_SKEW_MS) return bad('checkedAt', 'future');
+  if (checkedAt < EARLIEST_CHECK) return bad('checkedAt', 'range');
+
+  const outcome = body['outcome'];
+  if (typeof outcome !== 'string' || !(CHECK_OUTCOMES as readonly string[]).includes(outcome))
+    return bad('outcome', 'unknown-outcome');
+
+  const evidenceReference = line(body['evidenceReference'], 200);
+  if (evidenceReference === undefined) return bad('evidenceReference', 'length');
+  if (evidenceReference === null && outcome !== 'unavailable')
+    return bad('evidenceReference', 'required');
+
+  return {
+    ok: true,
+    fields: {
+      companyNumber,
+      counterpartyName,
+      checkedAt,
+      outcome: outcome as CheckOutcome,
+      evidenceReference,
+    },
+  };
+}
+
+/** The stale period in days, or null when it is not a whole number in range. */
+export function readStaleAfterDays(raw: unknown): number | null {
+  const [min, max] = STALE_AFTER_DAYS_RANGE;
+  return typeof raw === 'number' && Number.isInteger(raw) && raw >= min && raw <= max ? raw : null;
+}
+
+/** Whether two requests with the same id describe the same check, so the second is a replay. */
+export function sameCheck(stored: CheckFields, fields: CheckFields): boolean {
+  return (
+    stored.companyNumber === fields.companyNumber &&
+    stored.checkedAt === fields.checkedAt &&
+    stored.outcome === fields.outcome &&
+    stored.evidenceReference === fields.evidenceReference &&
+    stored.counterpartyName === fields.counterpartyName
+  );
+}

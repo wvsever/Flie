@@ -6,6 +6,7 @@ import {
   signal,
   type OnInit,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type {
   DossierAnswer,
@@ -61,7 +62,7 @@ interface EmployerSection {
  */
 @Component({
   selector: 'flie-dossier',
-  imports: [DossierDocuments, SafetyQualifications],
+  imports: [DossierDocuments, SafetyQualifications, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .worker {
@@ -85,6 +86,9 @@ interface EmployerSection {
       <header class="page-header">
         <h1>{{ i18n.t('dossier.title') }}</h1>
         <p class="muted">{{ i18n.t('dossier.hint') }}</p>
+        <p>
+          <a routerLink="/withholding-checks">{{ i18n.t('withholding.title') }}</a>
+        </p>
       </header>
 
       @if (error(); as error) {

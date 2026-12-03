@@ -4,6 +4,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { Dashboard } from '../api/models';
 import { Session } from '../session/session.service';
+import { localToday, shiftDays } from '../shared/today';
+import { compliance, readyAnswer, shift, site, worker, worksite } from '../testing/ready-check';
 import { settle } from '../testing/settle';
 import { Overview } from './overview';
 
@@ -180,7 +182,63 @@ describe('Overview', () => {
       http.expectNone('/api/v1/rate-limit-alerts');
       // Today's obligations per site are a section of the overview and load once.
       http.expectOne('/api/v1/compliance');
+      // The ready-to-start count reads today and tomorrow (BC11).
+      expect(http.match((r) => r.url.startsWith('/api/v1/ready-check?date='))).toHaveLength(2);
+      expect(http.match((r) => r.url.startsWith('/api/v1/compliance?date='))).toHaveLength(2);
       http.verify();
+    });
+  });
+
+  describe('ready-to-start count', () => {
+    async function renderAs(role: 'admin' | 'supervisor', gapsToday: boolean) {
+      TestBed.configureTestingModule({
+        imports: [Overview],
+        providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      });
+      TestBed.inject(Session).user.set({ id: 'u', displayName: 'Alex', role });
+      const http = TestBed.inject(HttpTestingController);
+      const fixture = TestBed.createComponent(Overview);
+      fixture.detectChanges();
+      await settle(fixture);
+      const today = localToday('Europe/Brussels');
+      for (const date of [today, shiftDays(today, 1)]) {
+        const planned = gapsToday && date === today;
+        http.expectOne(`/api/v1/ready-check?date=${date}`).flush(
+          readyAnswer({
+            date,
+            plan: role === 'admin' ? 'draft' : 'published',
+            shifts: planned ? [shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane', date)] : [],
+            workers: planned ? [worker('w1', 'Ana (synthetic)', 'unknown')] : [],
+            worksites: planned ? [worksite('s1', 'Harbour Lane')] : [],
+          }),
+        );
+        http
+          .expectOne(`/api/v1/compliance?date=${date}`)
+          .flush(compliance(planned ? [site('s1', 'Harbour Lane', null)] : []));
+      }
+      await settle(fixture);
+      return fixture.nativeElement as HTMLElement;
+    }
+
+    it('counts what is not ready today and tomorrow, linking a supervisor to Obligations', async () => {
+      const root = await renderAs('supervisor', true);
+      expect(root.textContent).toContain('Not ready to start yet:');
+      const links = [...root.querySelectorAll('a[href*="#ready"]')].map((a) => [
+        a.getAttribute('href'),
+        a.textContent.trim(),
+      ]);
+      expect(links).toEqual([
+        ['/obligations#ready-today', 'Today: 1 gaps and 1 open questions'],
+        ['/obligations#ready', 'Tomorrow: 0 gaps and 0 open questions'],
+      ]);
+    });
+
+    it('links an administrator to the Plan page, and says nothing when all is ready', async () => {
+      const root = await renderAs('admin', true);
+      expect(root.querySelector('a[href="/plan#ready-today"]')).not.toBeNull();
+      TestBed.resetTestingModule();
+      const clear = await renderAs('admin', false);
+      expect(clear.textContent).not.toContain('Not ready to start yet');
     });
   });
 });

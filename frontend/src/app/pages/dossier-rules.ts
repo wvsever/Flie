@@ -75,10 +75,10 @@ export function validity(
 }
 
 /** The engagement that covers today, if any. */
-export function currentEngagement(
-  engagements: readonly Engagement[],
+export function currentEngagement<E extends Pick<Engagement, 'startsOn' | 'endsOn'>>(
+  engagements: readonly E[],
   today: string,
-): Engagement | null {
+): E | null {
   return (
     engagements.find(
       (engagement) =>
@@ -93,7 +93,7 @@ export function currentEngagement(
  */
 export function adviserQuestions(
   posting: PostingStatus,
-  documents: readonly DossierDocument[],
+  documents: readonly Pick<DossierDocument, 'kind' | 'validFrom' | 'validUntil'>[],
   today: string,
 ): DossierKind[] {
   if (posting !== 'posted') return [];

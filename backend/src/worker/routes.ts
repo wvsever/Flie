@@ -212,6 +212,11 @@ export type RouteId =
   | 'sitePermit.remove'
   | 'sitePermitSettings.get'
   | 'sitePermitSettings.update'
+  // Counterparty withholding checks (BC3, ADR 0041).
+  | 'withholdingChecks.list'
+  | 'withholdingChecks.record'
+  | 'withholdingCheckSettings.get'
+  | 'withholdingCheckSettings.update'
   // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
@@ -219,7 +224,9 @@ export type RouteId =
   | 'expenseReceipts.sites'
   | 'expenseReceipt.resubmit'
   | 'expenseReceipt.image'
-  | 'expenseReceipt.decide';
+  | 'expenseReceipt.decide'
+  // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
+  | 'readyCheck.get';
 
 /** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
@@ -495,6 +502,15 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/site-permit-settings',
     methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },
   },
+  // Counterparty withholding checks (BC3, ADR 0041): append-only, so no PATCH or DELETE.
+  {
+    path: '/withholding-checks',
+    methods: { GET: 'withholdingChecks.list', POST: 'withholdingChecks.record' },
+  },
+  {
+    path: '/withholding-check-settings',
+    methods: { GET: 'withholdingCheckSettings.get', PUT: 'withholdingCheckSettings.update' },
+  },
   // Expense receipts by photo (BC14, ADR 0037).
   {
     path: '/expense-receipts',
@@ -508,6 +524,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/expense-receipts/:id/resubmission',
     methods: { POST: 'expenseReceipt.resubmit' },
   },
+  // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
+  { path: '/ready-check', methods: { GET: 'readyCheck.get' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

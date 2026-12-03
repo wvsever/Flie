@@ -12,6 +12,11 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'workers', loadComponent: () => import('./workers').then((m) => m.Workers) },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
+  // Counterparty withholding checks (BC3, ADR 0041), linked from the dossier.
+  {
+    path: 'withholding-checks',
+    loadComponent: () => import('./withholding-checks').then((m) => m.WithholdingChecks),
+  },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   { path: 'settings', loadComponent: () => import('./settings').then((m) => m.Settings) },
   // The payroll export and agency invoices (BC15, ADR 0038).

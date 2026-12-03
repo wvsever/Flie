@@ -1769,6 +1769,14 @@ export const pagesEn = {
   'ready.openSite': 'Open the site',
   'ready.openWorkers': 'Open Workers',
   'ready.openDossier': 'Open the dossier',
+  // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
+  'ready.published':
+    'This check reads the published plan, for the sites you supervise on this day.',
+  'ready.askOffice':
+    'The office records engagements and the dossier: ask them to fill a gap about a person.',
+  'ready.overview': 'Not ready to start yet:',
+  'ready.overviewToday': 'Today: {gaps} gaps and {unknowns} open questions',
+  'ready.overviewTomorrow': 'Tomorrow: {gaps} gaps and {unknowns} open questions',
   'ready.code.no-engagement':
     'no engagement on this day, or deactivated. Extend the engagement, or move the shift.',
   'ready.code.posting-unknown':
@@ -1968,4 +1976,54 @@ export const pagesEn = {
   'crewMessages.checkSuggestedFirst':
     'Read the suggested versions and confirm that they say what you mean.',
   'crewMessages.suggestedShown': 'Translation suggested by a translator and checked by {name}.',
+  // Counterparty withholding checks (BC3, ADR 0041).
+  'withholding.title': 'Withholding checks',
+  'withholding.hint':
+    'Record what the official withholding-obligation service reported for a company you pay, with its evidence. Checks are never changed: record a new one to correct a mistake.',
+  'withholding.never':
+    'Flie does not consult the service, compute an amount to withhold or say that a payment may be made. It shows what was recorded here and how old it is.',
+  'withholding.service': 'Open the official withholding service',
+  'withholding.counterparties': 'Companies you pay',
+  'withholding.staleRule':
+    'A check older than {days} days shows as stale. This is your company’s own setting, not a legal period.',
+  'withholding.companyNumber': 'Company number {number}',
+  'withholding.freshness.unknown': 'Unknown',
+  'withholding.freshness.fresh': 'Checked',
+  'withholding.freshness.stale': 'Stale',
+  'withholding.outcome.obligation': 'Reported: obligation to withhold',
+  'withholding.outcome.no-obligation': 'Reported: no obligation to withhold',
+  'withholding.outcome.unavailable': 'Service unavailable, no answer',
+  'withholding.checkedWhen': 'checked {when} ({age}) by {name}',
+  'withholding.age.today': 'less than a day ago',
+  'withholding.age.one': '1 day ago',
+  'withholding.age.many': '{count} days ago',
+  'withholding.evidenceShown': 'Evidence: {evidence}',
+  'withholding.noneRecorded': 'No check recorded: whether you must withhold is unknown.',
+  'withholding.noCounterparties':
+    'No company yet. Companies you hired in a project’s chain appear here, and so does any company you record a check for.',
+  'withholding.record': 'Record a check',
+  'withholding.recordFor': 'Record a check for {name}',
+  'withholding.history': 'Earlier checks',
+  'withholding.historyOf': 'Earlier checks of {name}',
+  'withholding.recordedAt': 'recorded {when}',
+  'withholding.recordTitle': 'Record a check',
+  'withholding.recordHint':
+    'Enter what the official service showed when you consulted it, as it showed it. You are recorded as the person who checked.',
+  'withholding.numberField': 'Company number',
+  'withholding.nameField': 'Company name (optional)',
+  'withholding.checkedAt': 'Checked at',
+  'withholding.outcome': 'What the service reported',
+  'withholding.evidence': 'Official evidence',
+  'withholding.evidenceHint':
+    'The reference or text the service gave. Required unless the service was unavailable.',
+  'withholding.save': 'Save the check',
+  'withholding.saved': 'Check recorded.',
+  'withholding.badCompanyNumber': 'This is not a valid Belgian company number.',
+  'withholding.future': 'A check cannot be in the future.',
+  'withholding.evidenceNeeded': 'Copy the evidence the service gave.',
+  'withholding.settingTitle': 'When a check is stale',
+  'withholding.staleDays': 'Stale after (days)',
+  'withholding.staleHint':
+    'From 1 to 365 days. An operating choice for your office: Flie does not know how recent a check the law requires.',
+  'withholding.settingSaved': 'Saved.',
 } as const;
