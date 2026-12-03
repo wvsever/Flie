@@ -111,7 +111,22 @@ Later on 3 December 2026 the project owner opened the Justel page of the Program
 | Articles 129 and 131 | "op de door de Koning te bepalen datum en uiterlijk op 1 januari 2027" |
 | Justel's list of changes to the Act | "INWERKINGTREDING DOOR Koninklijk Besluit van 16-09-2026 gepubliceerd op 25-09-2026", for articles 124 to 131, with the Gazette image at https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf#Page37 |
 
-The copy is a rendering of the page, not the bytes of a download, so no hash is recorded. The royal decree of 16 September 2026 itself was **not read**: a plain download of the Gazette PDF of 25 September 2026, and of the consolidated PDF of the Programme Act, returned the site's challenge page, which was not bypassed. A person must read the decree for the date it sets.
+The copy is a rendering of the page, not the bytes of a download, so no hash is recorded. A plain download of the Gazette PDF of 25 September 2026 returned the site's challenge page, which was not bypassed; the project owner then downloaded the PDF in a browser and supplied it:
+
+| Title | Issuer | Version | URL | SHA-256 of the file supplied |
+|---|---|---|---|---|
+| Belgisch Staatsblad of 25 September 2026, first edition, with the Koninklijk besluit van 16 september 2026 tot wijziging van het koninklijk besluit van 11 februari 2014 (pp. 51471–51472, ref. 2026/201998) | FOD Sociale Zekerheid (publisher: FOD Justitie) | as published, 230 pages | https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf | `d76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2` |
+
+What the decree says, read directly (Dutch and French columns):
+
+- **Article 8:** "Treden in werking op 1 januari 2027: 1° Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026; 2° dit besluit." Articles 124 to 131 of the Programme Act therefore take effect on **1 January 2027**, not 1 April 2027.
+- **Articles 2, 5 and 6:** remove anticipatory registration from the Royal Decree of 11 February 2014 (article 4 loses "tegelijk" and the anticipatory registration; article 9 keeps only "onmiddellijk"; article 10 is repealed).
+- **Article 4:** the time of registration is "het tijdstip waarop de verzonden gegevens in de gegevensbank worden geregistreerd", timestamped by RSZ on receipt.
+- **Article 1:** security standards set by the Data Protection Authority become "passende technische en organisatorische maatregelen" under article 32 GDPR.
+- **Articles 3 and 7:** repeal the last sentence of article 7, 4° and article 11, 5° of the 2014 decree; the wording they repeal was not compared.
+- Article 3 of the 2014 decree, the list of registration means, is not changed.
+
+The Gazette PDF is not copied into the repository.
 
 Not reached on 3 December 2026: the Act of 27 June 1969 on Justel (the address was not found and two attempts returned an error), FOD Financiën's withholding pages (CAPTCHA page), and Brussels and Walloon legislation.
 
