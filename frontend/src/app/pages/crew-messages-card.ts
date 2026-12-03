@@ -29,7 +29,7 @@ import { Icon } from '../shared/icon';
 import { formatVisitDate } from '../shared/visit-format';
 
 /**
- * Messages sent to the signed-in person's crew (BC20, ADR 0033), each shown in the person's
+ * Messages sent to the signed-in person's crew (BC20, ADR 0034), each shown in the person's
  * message language when the sender wrote a version in it, otherwise in the original, marked.
  * The last list seen is kept on the phone to read offline; confirming needs a connection, so
  * the time recorded is the one Flie received it.

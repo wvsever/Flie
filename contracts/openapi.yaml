@@ -1686,7 +1686,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: listCrewMessages
-      summary: A site's crew messages from the last 14 days, newest first (BC20, ADR 0033).
+      summary: A site's crew messages from the last 14 days, newest first (BC20, ADR 0034).
       description: >-
         Administrators see every site's messages; a supervisor those of a site they supervise today, and 404 for any
         other site. Workers get 403. Each message lists every recipient, whether they can read it in Flie, and when
@@ -3108,7 +3108,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [shifts, absences, latestRevision, unpublished]
+                required: [shifts, absences, latestRevision, unpublished, calendar]
                 properties:
                   shifts: { type: array, items: { $ref: '#/components/schemas/Shift' } }
                   absences: { type: array, items: { $ref: '#/components/schemas/Absence' } }
@@ -3119,6 +3119,10 @@ paths:
                       type: boolean,
                       description: The draft from today on differs from the latest revision.,
                     }
+                  calendar:
+                    type: array
+                    description: The company's days off that touch the range (BC12, ADR 0033).
+                    items: { $ref: '#/components/schemas/CalendarEntry' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /plan/shifts:
@@ -3127,7 +3131,9 @@ paths:
       summary: Plan a shift (administrators).
       description: >-
         The worker must be active, engaged and assigned to the site on that date. 409 reasons are overlapping-shift,
-        worker-absent, no-engagement, worker-inactive, site-archived and mutation-reused; the same id and fields replay.
+        worker-absent, no-engagement, worker-inactive, site-archived, company-day-off and mutation-reused; the same id
+        and fields replay. On a day of the company calendar (BC12, ADR 0033) a dayOffReason is required and kept with
+        the shift; on any other day it is ignored.
       requestBody:
         required: true
         content:
@@ -3143,6 +3149,7 @@ paths:
                 startsAt: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
                 endsAt: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
                 note: { type: string, maxLength: 500 }
+                dayOffReason: { type: string, maxLength: 200 }
       responses:
         '201': { description: Planned, or a replay of the same request. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -3210,10 +3217,82 @@ paths:
         '201': { description: Published, or a replay. }
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+  /calendar:
+    get:
+      operationId: listCalendar
+      summary: The company's days off that touch a date range (administrators, BC12).
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - {
+            name: to,
+            in: query,
+            required: true,
+            description: At most 400 days after from.,
+            schema: { type: string, format: date },
+          }
+      responses:
+        '200':
+          description: The entries, by start date.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [entries]
+                properties:
+                  entries: { type: array, items: { $ref: '#/components/schemas/CalendarEntry' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /calendar/entries:
+    post:
+      operationId: addCalendarEntries
+      summary: Add days off by hand or from a file, all or none (administrators, BC12).
+      description: >-
+        Between 1 and 30 entries (the browser sends a longer file in parts), each at most 42 days long, with where its dates come from. The browser chooses each
+        id; the same ids and fields replay, and an id reused for other content is 409 mutation-reused. Planned and
+        published shifts do not change.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [entries]
+              properties:
+                entries:
+                  type: array
+                  minItems: 1
+                  maxItems: 30
+                  items:
+                    type: object
+                    required: [id, kind, name, startsOn, origin]
+                    properties:
+                      id: { type: string, format: uuid }
+                      kind: { type: string, enum: [public-holiday, rest-day, building-holiday] }
+                      name: { type: string, minLength: 1, maxLength: 80 }
+                      startsOn: { type: string, format: date }
+                      endsOn:
+                        { type: string, format: date, description: Inclusive; absent for one day. }
+                      origin: { type: string, minLength: 1, maxLength: 200 }
+      responses:
+        '201': { description: Added, or a replay. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /calendar/entries/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeCalendarEntry
+      summary: Remove a day off (administrators). Shifts planned on it keep their reason.
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /me/schedule:
     get:
       operationId: mySchedule
       summary: The signed-in worker's published shifts for the next 14 days, and their changes since the previous revision.
+      description: daysOff lists the company's days off of the next 60 days, without their origin (BC12).
       responses:
         '200':
           description: The schedule.
@@ -3221,8 +3300,19 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [revision, shifts, changes]
+                required: [revision, shifts, changes, daysOff]
                 properties:
+                  daysOff:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, kind, name, startsOn, endsOn]
+                      properties:
+                        id: { type: string, format: uuid }
+                        kind: { type: string, enum: [public-holiday, rest-day, building-holiday] }
+                        name: { type: string }
+                        startsOn: { type: string, format: date }
+                        endsOn: { type: string, format: date }
                   revision:
                     { oneOf: [{ $ref: '#/components/schemas/RevisionSummary' }, { type: 'null' }] }
                   shifts: { type: array, items: { $ref: '#/components/schemas/Shift' } }
@@ -3241,7 +3331,7 @@ paths:
       operationId: myCrewMessages
       summary: >-
         The crew messages sent to the signed-in person in the last 14 days, newest first, with every version and their
-        own confirmation only (BC20, ADR 0033). Empty for a member without a worker record.
+        own confirmation only (BC20, ADR 0034). Empty for a member without a worker record.
       responses:
         '200':
           description: The messages.
@@ -4786,8 +4876,21 @@ components:
         startsAt: { type: string }
         endsAt: { type: string }
         note: { type: string }
+        dayOffReason:
+          type: [string, 'null']
+          description: Why the shift is on a company day off; null when the day was not off when planned.
         workerName: { type: string }
         worksiteLabel: { type: string }
+    CalendarEntry:
+      type: object
+      required: [id, kind, name, startsOn, endsOn, origin]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [public-holiday, rest-day, building-holiday] }
+        name: { type: string }
+        startsOn: { type: string, format: date }
+        endsOn: { type: string, format: date }
+        origin: { type: string, description: Where the dates come from. }
     Absence:
       type: object
       required: [id, workerId, date, startsAt, endsAt, reason]

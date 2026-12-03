@@ -1,5 +1,5 @@
 /**
- * Crew messages in each worker's language (BC20, ADR 0033). A message goes to the workers
+ * Crew messages in each worker's language (BC20, ADR 0034). A message goes to the workers
  * assigned to one site on one day, in an original language with optional versions in others,
  * each typed by a person. Pure rules only; nothing here translates.
  */

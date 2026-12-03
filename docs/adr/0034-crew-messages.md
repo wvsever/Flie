@@ -1,4 +1,4 @@
-# ADR 0033 — Crew messages in each worker's language
+# ADR 0034 — Crew messages in each worker's language
 
 Status: accepted by the project owner on 3 December 2026 and implemented locally as the first slice of ticket [BC20](../belgian-construction-plan.md#ticket-bc20), with synthetic data only. Register entry: [D-4fc4dd04-82c1-4e47-b323-3c33938d6d67](../decisions-details.md#d-4fc4dd04-82c1-4e47-b323-3c33938d6d67).
 

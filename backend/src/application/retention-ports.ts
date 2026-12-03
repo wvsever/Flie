@@ -24,7 +24,7 @@ export interface DeletedPlans {
   readonly revisions: number;
   /** Absence requests whose last day is before the cutoff, with their days and history (ADR 0024). */
   readonly absenceRequests: number;
-  /** Crew messages dated before the cutoff, with their versions and recipients (ADR 0033). */
+  /** Crew messages dated before the cutoff, with their versions and recipients (ADR 0034). */
   readonly crewMessages: number;
   readonly auditEvents: number;
 }

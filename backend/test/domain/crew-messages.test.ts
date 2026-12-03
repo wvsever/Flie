@@ -7,7 +7,7 @@ import {
   sameContent,
 } from '../../src/domain/crew-messages';
 
-// BC20 (ADR 0033): what a crew message may hold, and which days it may go to.
+// BC20 (ADR 0034): what a crew message may hold, and which days it may go to.
 
 const BASE = {
   kind: 'instruction',

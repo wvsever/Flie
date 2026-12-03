@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
-// BC20 crew messages (ADR 0033): administrators send to any site's crew, a supervisor to the
+// BC20 crew messages (ADR 0034): administrators send to any site's crew, a supervisor to the
 // crew of a site they supervise today; recipients are fixed when sent; each recipient reads
 // and confirms only their own; everyone else gets 404.
 

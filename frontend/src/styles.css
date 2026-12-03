@@ -380,7 +380,7 @@ main:focus {
   }
 
   .page-split.page-split-form {
-    grid-template-columns: minmax(19rem, 2fr) minmax(0, 3fr);
+    grid-template-columns: minmax(19rem, 1fr) minmax(0, 2fr);
   }
 
   /* Without a side column (for example a supervisor on Sites), keep one readable column. */
@@ -817,25 +817,6 @@ a.row-title {
   white-space: nowrap;
 }
 
-.sheet-list {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sheet-name {
-  margin: 0;
-  font-size: 1.0625rem;
-  /* A long name, or one with a long number in it, wraps instead of widening the card. */
-  overflow-wrap: anywhere;
-}
-
-.sheet-total {
-  font-weight: 700;
-}
-
 .badge[data-status='submitted'] {
   background: var(--surface-2);
   color: var(--text);
@@ -862,10 +843,6 @@ a.row-title {
   font-size: 1rem;
 }
 
-.sheet-scroll {
-  overflow-x: auto;
-}
-
 /* Six tabs at 320 CSS pixels (200 % zoom): items may shrink, and a long label is clipped
    visually with an ellipsis while its full text stays the link's accessible name. */
 .tabbar a {
@@ -883,18 +860,6 @@ a.row-title {
   .tabbar a {
     font-size: 0.6875rem;
   }
-}
-
-/* Let a timesheet card shrink to the screen; its table then scrolls inside .sheet-scroll. */
-.sheet-list > *,
-.sheet,
-.sheet-scroll {
-  min-width: 0;
-}
-
-.sheet-scroll:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
 }
 
 /* The erase confirmation opens below a worker's actions, across their full width. */
@@ -952,4 +917,30 @@ flie-erase-worker {
 
 .update-bar .btn {
   min-height: 44px;
+}
+
+/* Laptops with a mouse: denser controls, a row's actions beside its text rather than under it,
+   and wider two-column pages. */
+@media (min-width: 1024px) and (pointer: fine) {
+  input,
+  select,
+  .btn {
+    min-height: 40px;
+  }
+
+  .row .btn {
+    min-height: 36px;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .row :is(input, select) {
+    min-height: 36px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page-split {
+    max-width: 88rem;
+  }
 }

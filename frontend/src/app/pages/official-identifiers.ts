@@ -52,8 +52,33 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   selector: 'flie-official-identifiers',
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .ids-cards {
+      display: grid;
+      gap: 1rem;
+      align-items: start;
+    }
+    /* Laptops: the three kinds of identifier side by side, each list one line per entry. */
+    @media (min-width: 1024px) {
+      .page.ids-page {
+        max-width: 96rem;
+      }
+      .ids-cards {
+        grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+      }
+      .ids-cards .row {
+        padding: 0.5rem 0;
+      }
+      .ids-cards .row-main {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0 1rem;
+      }
+    }
+  `,
   template: `
-    <div class="page">
+    <div class="page ids-page">
       <a class="back-link" routerLink="/official-attendance">← {{ i18n.t('officialDay.title') }}</a>
       <header class="page-header">
         <h1>{{ i18n.t('officialIds.title') }}</h1>
@@ -63,283 +88,290 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
         <p class="notice" [class.notice-error]="message.error" role="status">{{ message.text }}</p>
       }
 
-      <section class="card" aria-labelledby="ids-workers-heading">
-        <h2 id="ids-workers-heading">{{ i18n.t('officialIds.workersTitle') }}</h2>
-        <p class="muted small">{{ i18n.t('officialIds.workersHint') }}</p>
-        @if (summary()?.canStoreNationalNumbers === false) {
-          <p class="notice notice-error">{{ i18n.t('officialIds.noKey') }}</p>
-        }
-        <ul class="rows">
-          @for (worker of activeWorkers(); track worker.id) {
-            <li class="row">
-              <div class="row-main">
-                <span class="row-title">{{ worker.displayName }}</span>
-                <span class="row-meta" [attr.data-set]="lastFour(worker.id) !== null">
-                  {{
-                    lastFour(worker.id) === null
-                      ? i18n.t('officialIds.notSet')
-                      : i18n.t('officialIds.setEnding', { last4: lastFour(worker.id) ?? '' })
-                  }}
-                </span>
-              </div>
-              @if (lastFour(worker.id) !== null) {
-                <div class="row-actions">
-                  <button
-                    type="button"
-                    class="btn btn-secondary"
-                    [disabled]="busy()"
-                    [attr.aria-label]="
-                      i18n.t('officialIds.removeNumberOf', { name: worker.displayName })
-                    "
-                    (click)="removeNationalNumber(worker.id)"
-                  >
-                    {{ i18n.t('officialIds.remove') }}
-                  </button>
+      <div class="ids-cards">
+        <section class="card" aria-labelledby="ids-workers-heading">
+          <h2 id="ids-workers-heading">{{ i18n.t('officialIds.workersTitle') }}</h2>
+          <p class="muted small">{{ i18n.t('officialIds.workersHint') }}</p>
+          @if (summary()?.canStoreNationalNumbers === false) {
+            <p class="notice notice-error">{{ i18n.t('officialIds.noKey') }}</p>
+          }
+          <ul class="rows">
+            @for (worker of activeWorkers(); track worker.id) {
+              <li class="row">
+                <div class="row-main">
+                  <span class="row-title">{{ worker.displayName }}</span>
+                  <span class="row-meta" [attr.data-set]="lastFour(worker.id) !== null">
+                    {{
+                      lastFour(worker.id) === null
+                        ? i18n.t('officialIds.notSet')
+                        : i18n.t('officialIds.setEnding', { last4: lastFour(worker.id) ?? '' })
+                    }}
+                  </span>
                 </div>
-              }
-            </li>
-          }
-        </ul>
-        <form class="form" (submit)="saveNationalNumber($event)">
-          <div class="form-row">
-            <div class="field grow">
-              <label class="field-label" for="ids-worker">{{ i18n.t('sites.worker') }}</label>
-              <select id="ids-worker" (change)="workerId.set($any($event.target).value)">
-                <option value="" [selected]="workerId() === ''" disabled>—</option>
-                @for (worker of activeWorkers(); track worker.id) {
-                  <option [value]="worker.id" [selected]="worker.id === workerId()">
-                    {{ worker.displayName }}
-                  </option>
+                @if (lastFour(worker.id) !== null) {
+                  <div class="row-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      [attr.aria-label]="
+                        i18n.t('officialIds.removeNumberOf', { name: worker.displayName })
+                      "
+                      (click)="removeNationalNumber(worker.id)"
+                    >
+                      {{ i18n.t('officialIds.remove') }}
+                    </button>
+                  </div>
                 }
-              </select>
-            </div>
-            <div class="field grow">
-              <label class="field-label" for="ids-national">{{
-                i18n.t('officialIds.nationalNumber')
-              }}</label>
-              <input
-                id="ids-national"
-                inputmode="numeric"
-                autocomplete="off"
-                spellcheck="false"
-                maxlength="20"
-                aria-describedby="ids-national-hint"
-                [value]="nationalNumber()"
-                (input)="nationalNumber.set($any($event.target).value)"
-              />
-              <span id="ids-national-hint" class="muted small">{{
-                i18n.t('officialIds.nationalHint')
-              }}</span>
-            </div>
-          </div>
-          <button
-            type="submit"
-            class="btn btn-primary"
-            [disabled]="busy() || workerId() === '' || nationalNumber().trim() === ''"
-          >
-            {{ i18n.t('common.save') }}
-          </button>
-        </form>
-      </section>
-
-      <section class="card" aria-labelledby="ids-employers-heading">
-        <h2 id="ids-employers-heading">{{ i18n.t('officialIds.employersTitle') }}</h2>
-        <ul class="rows">
-          @for (employer of activeEmployers(); track employer.id) {
-            <li class="row">
-              <div class="row-main">
-                <span class="row-title">{{ employer.displayName }}</span>
-                <span class="row-meta">{{ employerNumber(employer.id) }}</span>
-              </div>
-            </li>
-          }
-        </ul>
-        <form class="form" (submit)="saveEmployerNumber($event)">
-          <div class="form-row">
-            <div class="field grow">
-              <label class="field-label" for="ids-employer">{{ i18n.t('workers.employer') }}</label>
-              <select id="ids-employer" (change)="employerId.set($any($event.target).value)">
-                <option value="" [selected]="employerId() === ''" disabled>—</option>
-                @for (employer of activeEmployers(); track employer.id) {
-                  <option [value]="employer.id" [selected]="employer.id === employerId()">
-                    {{ employer.displayName }}
-                  </option>
-                }
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-label" for="ids-employer-kind">{{
-                i18n.t('officialIds.numberKind')
-              }}</label>
-              <select id="ids-employer-kind" (change)="employerKind.set($any($event.target).value)">
-                <option value="enterprise" [selected]="employerKind() === 'enterprise'">
-                  {{ i18n.t('officialIds.enterprise') }}
-                </option>
-                <option value="foreign-vat" [selected]="employerKind() === 'foreign-vat'">
-                  {{ i18n.t('officialIds.foreignVat') }}
-                </option>
-              </select>
-            </div>
-            <div class="field grow">
-              <label class="field-label" for="ids-employer-number">{{
-                i18n.t('officialIds.number')
-              }}</label>
-              <input
-                id="ids-employer-number"
-                autocomplete="off"
-                spellcheck="false"
-                maxlength="30"
-                [value]="employerNumberText()"
-                (input)="employerNumberText.set($any($event.target).value)"
-              />
-            </div>
-          </div>
-          <button
-            type="submit"
-            class="btn btn-primary"
-            [disabled]="busy() || employerId() === '' || employerNumberText().trim() === ''"
-          >
-            {{ i18n.t('common.save') }}
-          </button>
-        </form>
-      </section>
-
-      <section class="card" aria-labelledby="ids-sites-heading">
-        <h2 id="ids-sites-heading">{{ i18n.t('officialIds.sitesTitle') }}</h2>
-        <p class="muted small">{{ i18n.t('officialIds.sitesHint') }}</p>
-        <ul class="rows">
-          @for (site of activeSites(); track site.id) {
-            <li class="row">
-              <div class="row-main">
-                <span class="row-title">{{ site.label }}</span>
-                <span class="row-meta">{{ placeText(site.id) }}</span>
-              </div>
-            </li>
-          }
-        </ul>
-        <form class="form" (submit)="savePlace($event)">
-          <div class="form-row">
-            <div class="field grow">
-              <label class="field-label" for="ids-site">{{ i18n.t('officialIds.site') }}</label>
-              <select id="ids-site" (change)="siteId.set($any($event.target).value)">
-                <option value="" [selected]="siteId() === ''" disabled>—</option>
-                @for (site of activeSites(); track site.id) {
-                  <option [value]="site.id" [selected]="site.id === siteId()">
-                    {{ site.label }}
-                  </option>
-                }
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-label" for="ids-place-kind">{{
-                i18n.t('officialIds.placeKind')
-              }}</label>
-              <select id="ids-place-kind" (change)="placeKind.set($any($event.target).value)">
-                <option value="address" [selected]="placeKind() === 'address'">
-                  {{ i18n.t('officialIds.address') }}
-                </option>
-                <option value="coordinates" [selected]="placeKind() === 'coordinates'">
-                  {{ i18n.t('officialIds.coordinates') }}
-                </option>
-              </select>
-            </div>
-          </div>
-          @if (placeKind() === 'address') {
+              </li>
+            }
+          </ul>
+          <form class="form" (submit)="saveNationalNumber($event)">
             <div class="form-row">
-              <div class="field">
-                <label class="field-label" for="ids-post">{{
-                  i18n.t('officialIds.postCode')
+              <div class="field grow">
+                <label class="field-label" for="ids-worker">{{ i18n.t('sites.worker') }}</label>
+                <select id="ids-worker" (change)="workerId.set($any($event.target).value)">
+                  <option value="" [selected]="workerId() === ''" disabled>—</option>
+                  @for (worker of activeWorkers(); track worker.id) {
+                    <option [value]="worker.id" [selected]="worker.id === workerId()">
+                      {{ worker.displayName }}
+                    </option>
+                  }
+                </select>
+              </div>
+              <div class="field grow">
+                <label class="field-label" for="ids-national">{{
+                  i18n.t('officialIds.nationalNumber')
                 }}</label>
                 <input
-                  id="ids-post"
+                  id="ids-national"
                   inputmode="numeric"
-                  maxlength="4"
-                  [value]="postCode()"
-                  (input)="postCode.set($any($event.target).value)"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="20"
+                  aria-describedby="ids-national-hint"
+                  [value]="nationalNumber()"
+                  (input)="nationalNumber.set($any($event.target).value)"
                 />
-              </div>
-              <div class="field grow">
-                <label class="field-label" for="ids-municipality">{{
-                  i18n.t('officialIds.municipality')
-                }}</label>
-                <input
-                  id="ids-municipality"
-                  maxlength="100"
-                  [value]="municipality()"
-                  (input)="municipality.set($any($event.target).value)"
-                />
+                <span id="ids-national-hint" class="muted small">{{
+                  i18n.t('officialIds.nationalHint')
+                }}</span>
               </div>
             </div>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="busy() || workerId() === '' || nationalNumber().trim() === ''"
+            >
+              {{ i18n.t('common.save') }}
+            </button>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="ids-employers-heading">
+          <h2 id="ids-employers-heading">{{ i18n.t('officialIds.employersTitle') }}</h2>
+          <ul class="rows">
+            @for (employer of activeEmployers(); track employer.id) {
+              <li class="row">
+                <div class="row-main">
+                  <span class="row-title">{{ employer.displayName }}</span>
+                  <span class="row-meta">{{ employerNumber(employer.id) }}</span>
+                </div>
+              </li>
+            }
+          </ul>
+          <form class="form" (submit)="saveEmployerNumber($event)">
             <div class="form-row">
               <div class="field grow">
-                <label class="field-label" for="ids-street">{{
-                  i18n.t('officialIds.street')
+                <label class="field-label" for="ids-employer">{{
+                  i18n.t('workers.employer')
                 }}</label>
-                <input
-                  id="ids-street"
-                  maxlength="150"
-                  [value]="street()"
-                  (input)="street.set($any($event.target).value)"
-                />
+                <select id="ids-employer" (change)="employerId.set($any($event.target).value)">
+                  <option value="" [selected]="employerId() === ''" disabled>—</option>
+                  @for (employer of activeEmployers(); track employer.id) {
+                    <option [value]="employer.id" [selected]="employer.id === employerId()">
+                      {{ employer.displayName }}
+                    </option>
+                  }
+                </select>
               </div>
               <div class="field">
-                <label class="field-label" for="ids-house">{{
-                  i18n.t('officialIds.houseNumber')
+                <label class="field-label" for="ids-employer-kind">{{
+                  i18n.t('officialIds.numberKind')
                 }}</label>
-                <input
-                  id="ids-house"
-                  maxlength="20"
-                  [value]="houseNumber()"
-                  (input)="houseNumber.set($any($event.target).value)"
-                />
+                <select
+                  id="ids-employer-kind"
+                  (change)="employerKind.set($any($event.target).value)"
+                >
+                  <option value="enterprise" [selected]="employerKind() === 'enterprise'">
+                    {{ i18n.t('officialIds.enterprise') }}
+                  </option>
+                  <option value="foreign-vat" [selected]="employerKind() === 'foreign-vat'">
+                    {{ i18n.t('officialIds.foreignVat') }}
+                  </option>
+                </select>
               </div>
-              <div class="field">
-                <label class="field-label" for="ids-box">{{
-                  i18n.t('officialIds.boxNumber')
+              <div class="field grow">
+                <label class="field-label" for="ids-employer-number">{{
+                  i18n.t('officialIds.number')
                 }}</label>
                 <input
-                  id="ids-box"
-                  maxlength="20"
-                  [value]="boxNumber()"
-                  (input)="boxNumber.set($any($event.target).value)"
+                  id="ids-employer-number"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="30"
+                  [value]="employerNumberText()"
+                  (input)="employerNumberText.set($any($event.target).value)"
                 />
               </div>
             </div>
-          } @else {
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="busy() || employerId() === '' || employerNumberText().trim() === ''"
+            >
+              {{ i18n.t('common.save') }}
+            </button>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="ids-sites-heading">
+          <h2 id="ids-sites-heading">{{ i18n.t('officialIds.sitesTitle') }}</h2>
+          <p class="muted small">{{ i18n.t('officialIds.sitesHint') }}</p>
+          <ul class="rows">
+            @for (site of activeSites(); track site.id) {
+              <li class="row">
+                <div class="row-main">
+                  <span class="row-title">{{ site.label }}</span>
+                  <span class="row-meta">{{ placeText(site.id) }}</span>
+                </div>
+              </li>
+            }
+          </ul>
+          <form class="form" (submit)="savePlace($event)">
             <div class="form-row">
               <div class="field grow">
-                <label class="field-label" for="ids-lat">{{
-                  i18n.t('officialIds.latitude')
-                }}</label>
-                <input
-                  id="ids-lat"
-                  type="number"
-                  step="any"
-                  inputmode="decimal"
-                  [value]="latitude()"
-                  (input)="latitude.set($any($event.target).value)"
-                />
+                <label class="field-label" for="ids-site">{{ i18n.t('officialIds.site') }}</label>
+                <select id="ids-site" (change)="siteId.set($any($event.target).value)">
+                  <option value="" [selected]="siteId() === ''" disabled>—</option>
+                  @for (site of activeSites(); track site.id) {
+                    <option [value]="site.id" [selected]="site.id === siteId()">
+                      {{ site.label }}
+                    </option>
+                  }
+                </select>
               </div>
-              <div class="field grow">
-                <label class="field-label" for="ids-lon">{{
-                  i18n.t('officialIds.longitude')
+              <div class="field">
+                <label class="field-label" for="ids-place-kind">{{
+                  i18n.t('officialIds.placeKind')
                 }}</label>
-                <input
-                  id="ids-lon"
-                  type="number"
-                  step="any"
-                  inputmode="decimal"
-                  [value]="longitude()"
-                  (input)="longitude.set($any($event.target).value)"
-                />
+                <select id="ids-place-kind" (change)="placeKind.set($any($event.target).value)">
+                  <option value="address" [selected]="placeKind() === 'address'">
+                    {{ i18n.t('officialIds.address') }}
+                  </option>
+                  <option value="coordinates" [selected]="placeKind() === 'coordinates'">
+                    {{ i18n.t('officialIds.coordinates') }}
+                  </option>
+                </select>
               </div>
             </div>
-          }
-          <button type="submit" class="btn btn-primary" [disabled]="busy() || siteId() === ''">
-            {{ i18n.t('common.save') }}
-          </button>
-        </form>
-      </section>
+            @if (placeKind() === 'address') {
+              <div class="form-row">
+                <div class="field">
+                  <label class="field-label" for="ids-post">{{
+                    i18n.t('officialIds.postCode')
+                  }}</label>
+                  <input
+                    id="ids-post"
+                    inputmode="numeric"
+                    maxlength="4"
+                    [value]="postCode()"
+                    (input)="postCode.set($any($event.target).value)"
+                  />
+                </div>
+                <div class="field grow">
+                  <label class="field-label" for="ids-municipality">{{
+                    i18n.t('officialIds.municipality')
+                  }}</label>
+                  <input
+                    id="ids-municipality"
+                    maxlength="100"
+                    [value]="municipality()"
+                    (input)="municipality.set($any($event.target).value)"
+                  />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field grow">
+                  <label class="field-label" for="ids-street">{{
+                    i18n.t('officialIds.street')
+                  }}</label>
+                  <input
+                    id="ids-street"
+                    maxlength="150"
+                    [value]="street()"
+                    (input)="street.set($any($event.target).value)"
+                  />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ids-house">{{
+                    i18n.t('officialIds.houseNumber')
+                  }}</label>
+                  <input
+                    id="ids-house"
+                    maxlength="20"
+                    [value]="houseNumber()"
+                    (input)="houseNumber.set($any($event.target).value)"
+                  />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ids-box">{{
+                    i18n.t('officialIds.boxNumber')
+                  }}</label>
+                  <input
+                    id="ids-box"
+                    maxlength="20"
+                    [value]="boxNumber()"
+                    (input)="boxNumber.set($any($event.target).value)"
+                  />
+                </div>
+              </div>
+            } @else {
+              <div class="form-row">
+                <div class="field grow">
+                  <label class="field-label" for="ids-lat">{{
+                    i18n.t('officialIds.latitude')
+                  }}</label>
+                  <input
+                    id="ids-lat"
+                    type="number"
+                    step="any"
+                    inputmode="decimal"
+                    [value]="latitude()"
+                    (input)="latitude.set($any($event.target).value)"
+                  />
+                </div>
+                <div class="field grow">
+                  <label class="field-label" for="ids-lon">{{
+                    i18n.t('officialIds.longitude')
+                  }}</label>
+                  <input
+                    id="ids-lon"
+                    type="number"
+                    step="any"
+                    inputmode="decimal"
+                    [value]="longitude()"
+                    (input)="longitude.set($any($event.target).value)"
+                  />
+                </div>
+              </div>
+            }
+            <button type="submit" class="btn btn-primary" [disabled]="busy() || siteId() === ''">
+              {{ i18n.t('common.save') }}
+            </button>
+          </form>
+        </section>
+      </div>
     </div>
   `,
 })

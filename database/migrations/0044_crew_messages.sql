@@ -1,4 +1,4 @@
--- Migration 0043: crew messages in each worker's language (BC20, ADR 0033).
+-- Migration 0044: crew messages in each worker's language (BC20, ADR 0034).
 -- A message is sent once and never edited. Its recipients are fixed when it is sent: the workers
 -- assigned to the site on the message's day. Every version of the text is entered by a person.
 CREATE TABLE crew_messages (

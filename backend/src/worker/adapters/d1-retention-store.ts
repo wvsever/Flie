@@ -51,6 +51,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   visit: 'SELECT 1 FROM visits r WHERE r.id = a.resource_id',
   'visit-flag': 'SELECT 1 FROM visit_flags r WHERE r.id = a.resource_id',
   'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
+  'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -657,7 +658,7 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM absence_requests WHERE id IN (${requests('?1', '?2')})`)
         .bind(beforeDate, limit),
-      // Crew messages (ADR 0033), a quarter as many: each holds its versions and recipients.
+      // Crew messages (ADR 0034), a quarter as many: each holds its versions and recipients.
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'crew-message'

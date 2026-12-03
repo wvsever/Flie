@@ -255,6 +255,13 @@ export interface DemoText {
   readonly training: string;
   readonly concreteNote: string;
   readonly helpNote: string;
+  /** The company's days off (BC12): invented, never a real sector calendar. */
+  readonly calendar: {
+    readonly origin: string;
+    readonly restDay: string;
+    readonly closure: string;
+    readonly dayOffReason: string;
+  };
   readonly vehicles: { readonly van1: string; readonly van2: string; readonly pickup: string };
   readonly tripTypo: string;
   readonly payrollFormat: string;
@@ -373,6 +380,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     training: 'Opleiding veiligheid (VCA)',
     concreteNote: 'Betonlevering om 10 uur.',
     helpNote: 'Later starten: levering isolatieplaten om 9 uur.',
+    calendar: {
+      origin: 'Verzonnen voor de demo, geen echte sectorkalender',
+      restDay: 'Collectieve rustdag (demo)',
+      closure: 'Bouwverlof (demo)',
+      dayOffReason: 'Dringende herstelling van een dak na storm',
+    },
     vehicles: {
       van1: 'Bestelwagen 1 (demo)',
       van2: 'Bestelwagen 2 (demo)',
@@ -493,6 +506,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     training: 'Formation sécurité (VCA)',
     concreteNote: 'Livraison de béton à 10 h.',
     helpNote: 'Début plus tard : livraison des panneaux isolants à 9 h.',
+    calendar: {
+      origin: 'Inventé pour la démo, pas un vrai calendrier sectoriel',
+      restDay: 'Jour de repos collectif (démo)',
+      closure: 'Congés du bâtiment (démo)',
+      dayOffReason: 'Réparation urgente d’une toiture après une tempête',
+    },
     vehicles: {
       van1: 'Camionnette 1 (démo)',
       van2: 'Camionnette 2 (démo)',
@@ -504,7 +523,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
 };
 
 /**
- * A safety note a supervisor sends to the school site's crew (BC20, ADR 0033), in each demo
+ * A safety note a supervisor sends to the school site's crew (BC20, ADR 0034), in each demo
  * language. The demo sends it in its own language with a version in the other one, as a person
  * would type it; Flie translates nothing. Invented.
  */

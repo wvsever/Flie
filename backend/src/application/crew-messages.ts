@@ -1,5 +1,5 @@
 /**
- * Crew messages in each worker's language (BC20, ADR 0033).
+ * Crew messages in each worker's language (BC20, ADR 0034).
  *
  * Senders: an administrator sends to the crew of any active site; a supervisor to the crew of a
  * site they supervise today. Both read the site's messages with every recipient's confirmation.

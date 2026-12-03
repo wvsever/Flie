@@ -150,7 +150,8 @@ const SECTIONS: readonly {
   {
     name: 'shifts',
     by: 'worker',
-    sql: `SELECT h.id, s.label AS worksite, h.shift_date AS date, h.starts_at AS startsAt, h.ends_at AS endsAt, h.note
+    sql: `SELECT h.id, s.label AS worksite, h.shift_date AS date, h.starts_at AS startsAt, h.ends_at AS endsAt, h.note,
+            h.day_off_reason AS dayOffReason
           FROM shifts h JOIN worksites s ON s.id = h.worksite_id WHERE h.worker_id = ?1 ORDER BY h.shift_date, h.starts_at`,
   },
   {
@@ -173,7 +174,7 @@ const SECTIONS: readonly {
           WHERE r.worker_id = ?1 ORDER BY r.first_date`,
   },
   {
-    // Crew messages sent to the person (BC20, ADR 0033), every version and their confirmation.
+    // Crew messages sent to the person (BC20, ADR 0034), every version and their confirmation.
     name: 'crewMessagesReceived',
     by: 'worker',
     sql: `SELECT m.id, s.label AS worksite, m.message_date AS date, m.kind,
@@ -490,7 +491,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         'DELETE FROM absence_requests WHERE worker_id = ?1',
       ].map((sql) => this.db.prepare(sql).bind(w)),
       this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
-      // Crew messages sent to them and their confirmations (ADR 0033); what they sent stays.
+      // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
     ]);

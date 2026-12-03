@@ -869,7 +869,7 @@ export type VisitAction =
   | { readonly type: 'done' }
   | { readonly type: 'cancel' };
 
-/** Crew messages (BC20, ADR 0033). Codes from a fixed list, as the server checks them. */
+/** Crew messages (BC20, ADR 0034). Codes from a fixed list, as the server checks them. */
 export type CrewMessageKind = 'instruction' | 'safety';
 
 export interface CrewMessageVersion {

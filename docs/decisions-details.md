@@ -647,6 +647,20 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [ADR 0031](adr/0031-subcontractor-dossier.md)
 
+## D-651b038f-534c-4a7f-9411-3d4cd458559d
+
+**A ready-to-start check, worked out in the browser**
+
+**Status** — Accepted by the project owner, 3 December 2026, as the first slice of [BC11](belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data.
+
+**Decision and reason** — A **Ready to start** section on the Plan page shows administrators, for today or tomorrow, each planned worker and site as a gap (no engagement that day, no declaration recorded for the site, CIaO required without an official registration link, an ended qualification), as unknown (posting not recorded, a posted worker with no current Limosa or A1 recorded, an obligation the catalogue cannot decide) or as ready, with the next action. It is worked out in the browser from five existing administrator requests, with no new endpoint, table or route, because every fact is already readable and the first download has no room for a new route. It never says that a government declaration exists.
+
+**Alternatives considered** — A server endpoint that computes the items, against the frontend-first rule; a separate page with its own menu entry, which the first-download budget cannot hold; treating a posted worker without Limosa as a breach, which the register cannot support.
+
+**Affected tickets** — BC11, BC4.
+
+**Owning detail** — [ADR 0032](adr/0032-ready-to-start-check.md)
+
 ## D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe
 
 **Customer accounts by invitation, with a read-only project link for small jobs**
@@ -675,4 +689,18 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC20.
 
-**Owning detail** — [ADR 0033](adr/0033-crew-messages.md)
+**Owning detail** — [ADR 0034](adr/0034-crew-messages.md)
+
+## D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05
+
+**The company's days off in planning, entered by the company with their origin**
+
+**Status** — Accepted by the project owner, 3 December 2026; implemented locally with synthetic data.
+
+**Decision and reason** — BC12's first slice. Administrators enter public holidays, collective rest days and the building holiday by hand or from a CSV file read in the browser, each with where its dates come from; Flie ships no dates and decides no day off. The plan marks these days and warns about shifts on them; a shift is planned on one only with a reason, which the server requires and keeps with the shift. Changing the calendar changes no shift, published plan or time record. Workers see the next 60 days' days off on Today.
+
+**Alternatives considered** — Shipping each year's Belgian public holidays and sector days, which the project cannot keep current or vouch for; a warning only, with no reason kept, which leaves no record of why a crew worked on a closure day; blocking shifts on days off, which stops urgent work the company may decide to do.
+
+**Affected tickets** — BC12, and later E2 and BC5 for counting days off.
+
+**Owning detail** — [ADR 0033](adr/0033-company-calendar.md)

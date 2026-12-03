@@ -158,9 +158,9 @@ import { ProjectScope } from './project-scope';
               @for (project of projects(); track project.id) {
                 <li class="row" [class.row-inactive]="project.state === 'archived'">
                   <div class="row-main">
-                    <span class="row-title">{{ project.label }}</span>
-                    <span class="row-meta"
-                      ><span class="badge" [attr.data-status]="project.state">{{
+                    <span class="row-title"
+                      >{{ project.label }}
+                      <span class="badge" [attr.data-status]="project.state">{{
                         i18n.recordState(project.state)
                       }}</span></span
                     >

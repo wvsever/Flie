@@ -1,5 +1,5 @@
 /**
- * Crew messages on the phone (BC20, ADR 0033). The server sends every version; the phone picks
+ * Crew messages on the phone (BC20, ADR 0034). The server sends every version; the phone picks
  * the one in the reader's message language, a choice kept only on this device.
  */
 import type { CrewMessageVersion, ReceivedCrewMessage } from '../api/models';

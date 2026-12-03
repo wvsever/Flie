@@ -39,7 +39,7 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
 };
 
 /**
- * Crew messages on the site page (BC20, ADR 0033): administrators and the site's supervisors
+ * Crew messages on the site page (BC20, ADR 0034): administrators and the site's supervisors
  * send an instruction or safety note to the crew of today or tomorrow, with versions in other
  * languages they type themselves, and see who confirmed in which language. Hidden from anyone
  * the server refuses.

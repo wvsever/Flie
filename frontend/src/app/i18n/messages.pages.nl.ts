@@ -720,6 +720,61 @@ export const pagesNl: PageMessages = {
   'plan.shiftAdded': 'Shift toegevoegd. Publiceer om ze aan de werknemer te tonen.',
   'plan.absenceAdded': 'Afwezigheid toegevoegd.',
   'plan.removed': 'Verwijderd. Publiceer om bij te werken wat werknemers zien.',
+  'plan.calendarLink': 'Vrije dagen: feestdagen, rustdagen en bouwverlof',
+  'plan.off': 'Vrij',
+  'plan.dayOffWarnings':
+    'Shifts deze week op een vrije dag van het bedrijf zonder reden: {n}. Verwijder ze, of plan ze opnieuw met een reden.',
+  'plan.dayOffWarning':
+    '{date} is een vrije dag van het bedrijf ({names}). Je kunt toch een shift plannen; zeg waarom.',
+  'plan.dayOffReason': 'Reden om op de vrije dag te werken',
+  'plan.dayOffShift': 'Vrije dag: {reason}',
+  'plan.dayOffNoReason': 'Op een vrije dag ({names}), geen reden gegeven',
+  'plan.dayOffRequired':
+    'Die dag is een vrije dag van het bedrijf. Geef een reden om er een shift op te plannen.',
+  'calendar.back': 'Planning',
+  'calendar.title': 'Vrije dagen',
+  'calendar.intro':
+    'Feestdagen, de collectieve rustdagen van de sector en het bouwverlof. Flie bevat geen datums: voer de dagen van elk jaar in uit je eigen kalender of een gepubliceerde bron, en zeg waar ze vandaan komen. De planning toont deze dagen en vraagt een reden voor je er een shift op plant.',
+  'calendar.year': 'Vrije dagen in {year}',
+  'calendar.none': 'Geen vrije dagen ingevoerd voor {year}.',
+  'calendar.originShown': 'Bron: {origin}',
+  'calendar.remove': 'Verwijderen',
+  'calendar.removeOne': '{name} verwijderen, {period}',
+  'calendar.removed': '{name} verwijderd. Shifts die er al op gepland zijn, behouden hun reden.',
+  'calendar.add': 'Een dag of periode toevoegen',
+  'calendar.kind': 'Soort',
+  'calendar.kind.public-holiday': 'Feestdag',
+  'calendar.kind.rest-day': 'Collectieve rustdag',
+  'calendar.kind.building-holiday': 'Bouwverlof',
+  'calendar.name': 'Naam',
+  'calendar.from': 'Van',
+  'calendar.until': 'Tot (optioneel)',
+  'calendar.untilHint': 'Leeg laten voor één dag. Hoogstens {days} dagen.',
+  'calendar.origin': 'Waar de datums vandaan komen',
+  'calendar.originHint':
+    'Bijvoorbeeld een beslissing van het bedrijf zelf, of de titel en datum van de gepubliceerde sectorkalender.',
+  'calendar.addButton': 'Toevoegen',
+  'calendar.added':
+    'Vrije dag toegevoegd. De planning toont hem nu; al geplande shifts veranderen niet.',
+  'calendar.file': 'Toevoegen uit een bestand',
+  'calendar.fileIntro':
+    'Een CSV-bestand bewaard vanuit een rekenblad, met een eerste regel die de kolommen start, end, kind en name noemt. Kind is public-holiday, rest-day of building-holiday. Datums als 2031-05-02 of 02/05/2031; laat end leeg voor één dag. Er wordt niets verstuurd voor je toevoegt.',
+  'calendar.fileExample': 'Voorbeeldbestand met verzonnen datums',
+  'calendar.fileChoose': 'Kalenderbestand',
+  'calendar.fileNoHeader': 'De eerste regel moet de kolommen start, kind en name noemen.',
+  'calendar.fileReady': 'Dagen of periodes gelezen uit het bestand: {n}.',
+  'calendar.fileProblems':
+    'Regels die niet toegevoegd kunnen worden: {n}. Verbeter het bestand en kies het opnieuw.',
+  'calendar.fileLine': 'Regel {line}: {problem}',
+  'calendar.fileOriginHint': 'Geldt voor elke regel van het bestand.',
+  'calendar.fileAdd': 'Toevoegen uit het bestand ({n})',
+  'calendar.fileAdded': 'Toegevoegd uit het bestand: {n}.',
+  'calendar.problem.date': 'Een datum is niet leesbaar.',
+  'calendar.problem.end-before-start': 'Het einde ligt voor het begin.',
+  'calendar.problem.too-long': 'Een vrije dag duurt hoogstens 42 dagen.',
+  'calendar.problem.kind': 'De soort is niet public-holiday, rest-day of building-holiday.',
+  'calendar.problem.name': 'De naam ontbreekt of is langer dan 80 tekens.',
+  'schedule.daysOff': 'Vrije dagen van het bedrijf',
   'schedule.title': 'Jouw planning',
   'schedule.revision': 'Planningsversie {n}, gepubliceerd {time}',
   'schedule.offline': 'offline, laatst geziene planning',
@@ -1391,4 +1446,38 @@ export const pagesNl: PageMessages = {
   'overview.dossier':
     'Dossier: {ending} documenten lopen binnen 30 dagen af en {ended} zijn afgelopen.',
   'overview.dossierLink': 'Het dossier openen',
+  'ready.title': 'Klaar om te starten',
+  'ready.hint':
+    'Wie en wat er gepland is, en wat nog niet klaar is: hiaten in wat in Flie is ingevuld, en vragen die Flie niet kan beslissen omdat de wet erachter niet is vastgelegd.',
+  'ready.day': 'Te controleren dag',
+  'ready.today': 'Vandaag',
+  'ready.tomorrow': 'Morgen',
+  'ready.summary': '{date}: {gaps} hiaten en {unknowns} open vragen.',
+  'ready.unpublished':
+    'De planning heeft wijzigingen die nog niet gepubliceerd zijn; deze controle leest het ontwerp.',
+  'ready.nothingPlanned': 'Niemand is op deze dag gepland.',
+  'ready.gap': 'Hiaat',
+  'ready.unknown': 'Niet beslist',
+  'ready.next': 'Volgende stap: {action}.',
+  'ready.readyWorkers': 'Klaar: {names}.',
+  'ready.readySites': 'Werven klaar: {names}.',
+  'ready.noClaim':
+    'Flie controleert alleen wat hier is ingevuld. Het controleert niets bij een overheidsdienst en zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat. Of een aangifte van werken nodig is, is nog niet beslist, omdat de wet erachter niet is vastgelegd.',
+  'ready.openSite': 'De werf openen',
+  'ready.openWorkers': 'Medewerkers openen',
+  'ready.openDossier': 'Het dossier openen',
+  'ready.code.no-engagement':
+    'geen tewerkstelling op deze dag, of gedeactiveerd. Verleng de tewerkstelling of verplaats de shift.',
+  'ready.code.posting-unknown':
+    'hoe deze persoon tewerkgesteld is, is niet ingevuld. Vul het in het dossier in.',
+  'ready.code.posted-without':
+    'gedetacheerd naar België, zonder geldige {kinds} ingevuld. Vraag je adviseur of die nodig is, en vul de referentie in het dossier in.',
+  'ready.code.qualification-ended':
+    'de kwalificatie {label} liep af op {date}. Vul de nieuwe in, of vraag het na bij de werknemer.',
+  'ready.code.site-closed':
+    'deze werf is niet open voor werk. Verplaats de shift of heropen de werf.',
+  'ready.code.no-declaration':
+    'geen aangifte van werken ingevuld voor deze dag, dus de verplichtingen kunnen niet beslist worden. Vul de aangifte in op de werfpagina.',
+  'ready.code.no-ciao-link':
+    'CIaO-registratie is hier verplicht en de werf heeft geen officiële registratielink. Voeg de link toe op de werfpagina.',
 };

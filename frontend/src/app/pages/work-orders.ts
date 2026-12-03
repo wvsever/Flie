@@ -476,12 +476,19 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
     }
   }
 
+  private reloads = 0;
+
   protected async reload(): Promise<void> {
+    // Only the newest request counts: an older answer arriving late, for example one asked for
+    // before a completion was confirmed, would put the order back as it was before that action.
+    const request = ++this.reloads;
     try {
       const { workOrders } = await this.api.get<{ workOrders: WorkOrder[] }>('/me/work-orders');
+      if (request !== this.reloads) return;
       this.orders.set(workOrders);
       await this.cache.put('work-orders', workOrders);
     } catch {
+      if (request !== this.reloads) return;
       // Offline: keep the list on screen, or on first load show the last list this device saw.
       if (this.orders().length === 0)
         this.orders.set((await this.cache.get<WorkOrder[]>('work-orders')) ?? []);

@@ -737,6 +737,61 @@ export const pagesFr: PageMessages = {
   'plan.shiftAdded': 'Poste ajouté. Publiez pour le montrer au travailleur.',
   'plan.absenceAdded': 'Absence ajoutée.',
   'plan.removed': 'Supprimé. Publiez pour mettre à jour ce que voient les travailleurs.',
+  'plan.calendarLink': 'Jours de congé : jours fériés, jours de repos et congés du bâtiment',
+  'plan.off': 'Congé',
+  'plan.dayOffWarnings':
+    "Postes de cette semaine sur un jour de congé de l'entreprise sans motif : {n}. Supprimez-les, ou planifiez-les à nouveau avec un motif.",
+  'plan.dayOffWarning':
+    "Le {date} est un jour de congé de l'entreprise ({names}). Vous pouvez quand même planifier un poste ; dites pourquoi.",
+  'plan.dayOffReason': 'Motif pour travailler le jour de congé',
+  'plan.dayOffShift': 'Jour de congé : {reason}',
+  'plan.dayOffNoReason': 'Un jour de congé ({names}), sans motif',
+  'plan.dayOffRequired':
+    "Ce jour est un jour de congé de l'entreprise. Donnez un motif pour y planifier un poste.",
+  'calendar.back': 'Planning',
+  'calendar.title': 'Jours de congé',
+  'calendar.intro':
+    "Les jours fériés, les jours de repos collectifs du secteur et les congés du bâtiment. Flie ne contient aucune date : saisissez les jours de chaque année depuis votre propre calendrier ou une source publiée, et indiquez d'où ils viennent. Le planning marque ces jours et demande un motif avant d'y planifier un poste.",
+  'calendar.year': 'Jours de congé en {year}',
+  'calendar.none': 'Aucun jour de congé saisi pour {year}.',
+  'calendar.originShown': 'Source : {origin}',
+  'calendar.remove': 'Supprimer',
+  'calendar.removeOne': 'Supprimer {name}, {period}',
+  'calendar.removed': '{name} supprimé. Les postes déjà planifiés ce jour-là gardent leur motif.',
+  'calendar.add': 'Ajouter un jour ou une période',
+  'calendar.kind': 'Type',
+  'calendar.kind.public-holiday': 'Jour férié',
+  'calendar.kind.rest-day': 'Jour de repos collectif',
+  'calendar.kind.building-holiday': 'Congés du bâtiment',
+  'calendar.name': 'Nom',
+  'calendar.from': 'Du',
+  'calendar.until': 'Au (facultatif)',
+  'calendar.untilHint': 'Laissez vide pour un seul jour. Au plus {days} jours.',
+  'calendar.origin': "D'où viennent les dates",
+  'calendar.originHint':
+    "Par exemple une décision de l'entreprise elle-même, ou le titre et la date du calendrier sectoriel publié.",
+  'calendar.addButton': 'Ajouter',
+  'calendar.added':
+    'Jour de congé ajouté. Le planning le montre maintenant ; les postes déjà planifiés ne changent pas.',
+  'calendar.file': 'Ajouter depuis un fichier',
+  'calendar.fileIntro':
+    "Un fichier CSV enregistré depuis un tableur, dont la première ligne nomme les colonnes start, end, kind et name. Kind vaut public-holiday, rest-day ou building-holiday. Dates au format 2031-05-02 ou 02/05/2031 ; laissez end vide pour un seul jour. Rien n'est envoyé avant que vous n'ajoutiez.",
+  'calendar.fileExample': 'Exemple de fichier avec des dates inventées',
+  'calendar.fileChoose': 'Fichier de calendrier',
+  'calendar.fileNoHeader': 'La première ligne doit nommer les colonnes start, kind et name.',
+  'calendar.fileReady': 'Jours ou périodes lus dans le fichier : {n}.',
+  'calendar.fileProblems':
+    'Lignes qui ne peuvent pas être ajoutées : {n}. Corrigez le fichier et choisissez-le à nouveau.',
+  'calendar.fileLine': 'Ligne {line} : {problem}',
+  'calendar.fileOriginHint': 'Vaut pour chaque ligne du fichier.',
+  'calendar.fileAdd': 'Ajouter depuis le fichier ({n})',
+  'calendar.fileAdded': 'Ajoutés depuis le fichier : {n}.',
+  'calendar.problem.date': 'Une date est illisible.',
+  'calendar.problem.end-before-start': 'La fin est avant le début.',
+  'calendar.problem.too-long': 'Un congé dure au plus 42 jours.',
+  'calendar.problem.kind': "Le type n'est pas public-holiday, rest-day ou building-holiday.",
+  'calendar.problem.name': 'Le nom manque ou dépasse 80 caractères.',
+  'schedule.daysOff': "Jours de congé de l'entreprise",
   'schedule.title': 'Votre planning',
   'schedule.revision': 'Version {n} du planning, publiée le {time}',
   'schedule.offline': 'hors ligne, dernier planning vu',
@@ -1412,4 +1467,38 @@ export const pagesFr: PageMessages = {
   'overview.dossier':
     'Dossier : {ending} documents expirent dans les 30 jours et {ended} ont expiré.',
   'overview.dossierLink': 'Ouvrir le dossier',
+  'ready.title': 'Prêt à commencer',
+  'ready.hint':
+    'Qui et quoi est planifié, et ce qui n’est pas prêt : les lacunes dans ce qui est renseigné dans Flie, et les questions que Flie ne peut pas trancher parce que la loi correspondante n’est pas enregistrée.',
+  'ready.day': 'Jour à vérifier',
+  'ready.today': 'Aujourd’hui',
+  'ready.tomorrow': 'Demain',
+  'ready.summary': '{date} : {gaps} lacunes et {unknowns} questions ouvertes.',
+  'ready.unpublished':
+    'Le planning a des modifications non publiées ; cette vérification lit le brouillon.',
+  'ready.nothingPlanned': 'Personne n’est planifié ce jour-là.',
+  'ready.gap': 'Lacune',
+  'ready.unknown': 'Non tranché',
+  'ready.next': 'Étape suivante : {action}.',
+  'ready.readyWorkers': 'Prêts : {names}.',
+  'ready.readySites': 'Chantiers prêts : {names}.',
+  'ready.noClaim':
+    'Flie vérifie uniquement ce qui est renseigné ici. Il ne vérifie rien auprès d’un service public et ne dit jamais qu’une déclaration, une déclaration Limosa ou une Dimona existe. La nécessité d’une déclaration de travaux n’est pas encore tranchée, car sa loi n’est pas enregistrée.',
+  'ready.openSite': 'Ouvrir le chantier',
+  'ready.openWorkers': 'Ouvrir Ouvriers',
+  'ready.openDossier': 'Ouvrir le dossier',
+  'ready.code.no-engagement':
+    'aucun engagement ce jour-là, ou désactivé. Prolongez l’engagement ou déplacez le service.',
+  'ready.code.posting-unknown':
+    'la façon dont cette personne est occupée n’est pas renseignée. Renseignez-la dans le dossier.',
+  'ready.code.posted-without':
+    'détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un, et renseignez la référence dans le dossier.',
+  'ready.code.qualification-ended':
+    'la qualification {label} a expiré le {date}. Renseignez la nouvelle, ou vérifiez avec le travailleur.',
+  'ready.code.site-closed':
+    'ce chantier n’est pas ouvert au travail. Déplacez le service ou rouvrez le chantier.',
+  'ready.code.no-declaration':
+    'aucune déclaration de travaux renseignée pour ce jour, donc ses obligations ne peuvent pas être tranchées. Renseignez la déclaration sur la page du chantier.',
+  'ready.code.no-ciao-link':
+    'l’enregistrement CIaO est obligatoire ici et le chantier n’a pas de lien d’enregistrement officiel. Ajoutez le lien sur la page du chantier.',
 };
