@@ -108,6 +108,8 @@ import {
   type DossierDeps,
 } from '../application/dossier';
 import { D1DossierStore } from './adapters/d1-dossier-store';
+import * as sitePermits from '../application/site-permits';
+import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import {
   emailSignature,
   listSignatures,
@@ -1052,6 +1054,37 @@ const SITE_HANDLERS = {
     }),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Site permits (BC16, ADR 0035). */
+function sitePermitDeps(c: Context): sitePermits.SitePermitDeps {
+  return { ...c.sites, permits: new D1SitePermitStore(c.env.DB) };
+}
+
+const SITE_PERMIT_HANDLERS = {
+  'sitePermits.list': siteRead(
+    (c) =>
+      sitePermits.listSitePermits(sitePermitDeps(c), c.actor, c.url.searchParams.get('worksiteId')),
+    (value) => value,
+  ),
+  'sitePermits.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await sitePermits.addSitePermit(sitePermitDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'sitePermit.update': siteMutation((c, b) =>
+    sitePermits.updateSitePermit(sitePermitDeps(c), c.actor, id(c), b),
+  ),
+  'sitePermit.remove': siteMutation((c, b) =>
+    sitePermits.removeSitePermit(sitePermitDeps(c), c.actor, id(c), b),
+  ),
+  'sitePermitSettings.get': siteRead(
+    (c) => sitePermits.getSitePermitSettings(sitePermitDeps(c), c.actor),
+    (value) => value,
+  ),
+  'sitePermitSettings.update': siteMutation((c, b) =>
+    sitePermits.updateSitePermitSettings(sitePermitDeps(c), c.actor, b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Vehicles and trips (E3, ADR 0021). */
 function vehicleDeps(c: Context): vehicles.VehicleDeps {
   return {
@@ -1759,6 +1792,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   },
 
   ...SITE_HANDLERS,
+  ...SITE_PERMIT_HANDLERS,
 };
 
 function logError(requestId: string, message: string, error: unknown): void {

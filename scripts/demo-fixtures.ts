@@ -265,6 +265,12 @@ export interface DemoText {
   readonly vehicles: { readonly van1: string; readonly van2: string; readonly pickup: string };
   readonly tripTypo: string;
   readonly payrollFormat: string;
+  /** Site permits (BC16): an invented road authority and conditions, never a real permit. */
+  readonly sitePermits: {
+    readonly authority: string;
+    readonly containerConditions: string;
+    readonly scaffoldConditions: string;
+  };
 }
 
 export const TEXT: Record<DemoLanguage, DemoText> = {
@@ -393,6 +399,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     tripTypo: 'Eindstand met een cijfer te veel ingetikt.',
     payrollFormat: 'Voorbeeld loonbestand (demo)',
+    sitePermits: {
+      authority: 'Wegbeheerder van de gemeente (demo)',
+      containerConditions: 'Alleen op werkdagen. Voetpad vrijhouden en signalisatie plaatsen.',
+      scaffoldConditions: 'Doorgang van 1,5 m voor voetgangers. Verlichting bij duisternis.',
+    },
   },
   fr: {
     company: 'Flie Demo',
@@ -519,5 +530,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     tripTypo: 'Relevé de fin tapé avec un chiffre de trop.',
     payrollFormat: 'Fichier de paie exemple (démo)',
+    sitePermits: {
+      authority: 'Gestionnaire de voirie de la commune (démo)',
+      containerConditions:
+        'Uniquement en semaine. Laisser le trottoir libre et placer la signalisation.',
+      scaffoldConditions: 'Passage de 1,5 m pour les piétons. Éclairage la nuit.',
+    },
   },
 };

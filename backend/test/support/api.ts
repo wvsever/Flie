@@ -41,6 +41,8 @@ export async function resetDatabase(): Promise<void> {
       'compliance_evidence',
       'official_submissions',
       'site_declarations',
+      'site_permits',
+      'site_permit_settings',
       'worker_official_ids',
       'employer_official_ids',
       'site_official_places',

@@ -1,0 +1,160 @@
+import { expect, test, type Page } from './fixtures';
+import { expectNoAxeViolations, signInAs } from './support';
+
+// BC16, ADR 0035: municipal and road-authority permits per site, recorded by hand. The office
+// records them on the site page, the site's supervisor reads them, workers see nothing, and the
+// Plan shows shifts planned after a permit ended with no later one recorded.
+
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+
+test.describe.configure({ mode: 'serial' });
+
+// Remove the permits these tests recorded, so later tests see the seeded sites.
+test.afterAll(async ({ browser }) => {
+  const page = await browser.newPage();
+  await signInAs(page, /Alex Admin/);
+  await page.evaluate(async (site) => {
+    const answer = (await (await fetch(`/api/v1/site-permits?worksiteId=${site}`)).json()) as {
+      permits: { id: string; version: number }[];
+    };
+    for (const permit of answer.permits)
+      await fetch(`/api/v1/site-permits/${permit.id}`, {
+        method: 'DELETE',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ version: permit.version }),
+      });
+  }, HARBOUR);
+  await page.close();
+});
+
+/** This week's Friday and next week's Monday, in the company's zone. */
+function fridayAndMonday(): { friday: string; monday: string } {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+    new Date(),
+  );
+  const date = new Date(`${today}T12:00:00Z`);
+  const monday = new Date(date);
+  monday.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+  const day = (offset: number): string =>
+    new Date(monday.getTime() + offset * 86_400_000).toISOString().slice(0, 10);
+  return { friday: day(4), monday: day(7) };
+}
+
+async function send(page: Page, method: string, url: string, body: unknown): Promise<number> {
+  return page.evaluate(
+    async ({ method, url, body }) =>
+      (
+        await fetch(url, {
+          method,
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        })
+      ).status,
+    { method, url, body },
+  );
+}
+
+test('the office records a permit, the plan shows the Monday after it ended, and extending it clears the gap', async ({
+  page,
+}) => {
+  const { friday, monday } = fridayAndMonday();
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/sites/${HARBOUR}`);
+  const permits = page.getByRole('region', { name: 'Permits' });
+  await expect(permits).toContainText('No permit recorded for this site.');
+  await permits
+    .getByLabel('Kind of permit')
+    .selectOption({ label: 'Container on the public road' });
+  await permits.getByLabel('Issued by', { exact: true }).fill('Exampletown road authority (demo)');
+  await permits.getByLabel('Reference').fill('SYNTH-PERMIT-E2E');
+  await permits.getByLabel('First day').fill('2026-01-05');
+  await permits.getByLabel('Last day', { exact: true }).fill(friday);
+  await permits.getByLabel('Conditions').fill('Weekdays only.');
+  await permits.getByRole('button', { name: 'Save permit' }).click();
+  await expect(permits.getByRole('status')).toContainText('Permit recorded.');
+  await expect(permits).toContainText('reference SYNTH-PERMIT-E2E');
+  await expectNoAxeViolations(page);
+
+  // A shift on the following Monday, planned through the API as the Plan page would.
+  const shiftId = crypto.randomUUID();
+  expect(
+    await send(page, 'POST', '/api/v1/plan/shifts', {
+      id: shiftId,
+      workerId: ROBIN,
+      worksiteId: HARBOUR,
+      date: monday,
+      startsAt: '07:00',
+      endsAt: '15:30',
+    }),
+  ).toBe(201);
+  await page.goto('/plan');
+  await page.getByRole('button', { name: 'Next week' }).click();
+  const gaps = page.getByRole('region', { name: 'Shifts after a permit ended' });
+  await expect(gaps).toContainText(
+    'Harbour Lane 12 (demo): the permit “Container on the public road” recorded for this site ended on',
+  );
+  await expectNoAxeViolations(page);
+
+  // Extending the permit on the site page clears it.
+  await gaps.getByRole('link', { name: 'Open the site' }).click();
+  await permits.getByRole('button', { name: 'Extend “Container on the public road”' }).click();
+  const save = permits.getByRole('button', { name: 'Save the new last day' });
+  await expect(save).toBeVisible();
+  await permits
+    .locator('input[type="date"]')
+    .and(permits.getByLabel('New last day of “Container on the public road”'))
+    .fill(new Date(Date.parse(`${monday}T12:00:00Z`) + 4 * 86_400_000).toISOString().slice(0, 10));
+  await save.click();
+  await expect(permits.getByRole('status')).toContainText('Last day changed.');
+  await page.goto('/plan');
+  const nextWeek = page.waitForResponse((response) =>
+    response.url().includes(`/api/v1/plan?from=${monday}`),
+  );
+  await page.getByRole('button', { name: 'Next week' }).click();
+  await nextWeek;
+  await expect(page.getByRole('heading', { name: /^Week of/ })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Shifts after a permit ended' })).toHaveCount(0);
+
+  // Clean up the shift, so the plan of later tests is as seeded.
+  await page.evaluate(async (id) => {
+    await fetch(`/api/v1/plan/shifts/${id}`, { method: 'DELETE' });
+  }, shiftId);
+});
+
+test("the site's supervisor reads its permits; another site's are refused; a worker sees none", async ({
+  page,
+  browser,
+}) => {
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto(`/sites/${HARBOUR}`);
+  const permits = page.getByRole('region', { name: 'Permits' });
+  await expect(permits).toContainText('Container on the public road');
+  await expect(permits).toContainText('Weekdays only.');
+  await expect(permits.getByRole('button')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Save permit' })).toHaveCount(0);
+  const statuses = await page.evaluate(
+    async (yard) =>
+      Promise.all(
+        [`/api/v1/site-permits?worksiteId=${yard}`, '/api/v1/site-permit-settings'].map(
+          async (url) => (await fetch(url)).status,
+        ),
+      ),
+    YARD,
+  );
+  expect(statuses).toEqual([404, 403]);
+
+  const context = await browser.newContext();
+  const worker = await context.newPage();
+  await signInAs(worker, /Robin Worker/);
+  expect(
+    await worker.evaluate(
+      async (site) => (await fetch(`/api/v1/site-permits?worksiteId=${site}`)).status,
+      HARBOUR,
+    ),
+  ).toBe(403);
+  await worker.goto(`/sites/${HARBOUR}`);
+  await expect(worker.getByText('Container on the public road')).toHaveCount(0);
+  await context.close();
+});

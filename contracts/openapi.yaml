@@ -3654,6 +3654,154 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /site-permits:
+    get:
+      operationId: listSitePermits
+      summary: Municipal and road-authority permits per site, with the reminder setting (BC16, ADR 0035).
+      description: >-
+        Administrators read the permits of every active site; a supervisor those of the sites they supervise today;
+        workers get 403. With worksiteId, one site's permits; a site the member may not see answers 404 like an unknown
+        one. References and dates only, never a copy of the document. Flie requests no permit and decides no permit duty.
+      parameters:
+        - { name: worksiteId, in: query, required: false, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: The permits, by site and last day, and how many days before a last day the Overview reminds.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [permits, reminderDays]
+                properties:
+                  permits: { type: array, items: { $ref: '#/components/schemas/SitePermit' } }
+                  reminderDays: { type: integer, minimum: 1, maximum: 90 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addSitePermit
+      summary: Record a permit for an active site (administrators).
+      description: >-
+        The browser chooses the id; the same id for the same site and kind answers 200 with the stored permit, and an id
+        reused for another permit is 409 mutation-reused. An unknown site is 404, an archived one 409 site-archived, and
+        more than 50 permits on one site 409 too-many-permits. Audited without the reference, authority or conditions.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, worksiteId, kind, authority, validFrom, validUntil]
+              properties:
+                id: { type: string, format: uuid }
+                worksiteId: { type: string, format: uuid }
+                kind: { $ref: '#/components/schemas/SitePermitKind' }
+                label:
+                  {
+                    type: [string, 'null'],
+                    maxLength: 60,
+                    description: Required for other,
+                    refused otherwise.,
+                  }
+                authority: { type: string, minLength: 1, maxLength: 80 }
+                reference: { type: [string, 'null'], maxLength: 40 }
+                validFrom: { type: string, format: date }
+                validUntil:
+                  { type: string, format: date, description: Inclusive; not before validFrom. }
+                conditions: { type: [string, 'null'], maxLength: 500 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SitePermitAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SitePermitAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /site-permits/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateSitePermit
+      summary: Correct or extend a permit against its version (administrators).
+      description: >-
+        Fields left out keep their value. A later validUntil is audited as an extension. The site and kind cannot change;
+        another kind is another permit.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer }
+                label: { type: [string, 'null'], maxLength: 60 }
+                authority: { type: string, minLength: 1, maxLength: 80 }
+                reference: { type: [string, 'null'], maxLength: 40 }
+                validFrom: { type: string, format: date }
+                validUntil: { type: string, format: date }
+                conditions: { type: [string, 'null'], maxLength: 500 }
+      responses:
+        '200':
+          description: The permit as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SitePermit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeSitePermit
+      summary: Remove a permit against its version (administrators). The audit trail keeps that it existed.
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /site-permit-settings:
+    get:
+      operationId: getSitePermitSettings
+      summary: How many days before a permit's last day the Overview reminds the office (administrators).
+      responses:
+        '200':
+          description: The setting; version 0 and 14 days until first saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SitePermitSettings' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: updateSitePermitSettings
+      summary: Change the reminder period against its version (administrators). Audited.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reminderDays, version]
+              properties:
+                reminderDays: { type: integer, minimum: 1, maximum: 90 }
+                version: { type: integer }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SitePermitSettings' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:
@@ -5537,6 +5685,48 @@ components:
         requestId:
           type: string
           format: uuid
+    SitePermitKind:
+      type: string
+      enum: [container, scaffold, crane, parking-ban, road-closure, other]
+    SitePermit:
+      type: object
+      required:
+        [
+          id,
+          worksiteId,
+          kind,
+          label,
+          authority,
+          reference,
+          validFrom,
+          validUntil,
+          conditions,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/SitePermitKind' }
+        label: { type: [string, 'null'], description: The name of another kind of permit. }
+        authority: { type: string, description: The municipality or road authority that issued it. }
+        reference: { type: [string, 'null'] }
+        validFrom: { type: string, format: date }
+        validUntil:
+          { type: string, format: date, description: The last day it is valid, inclusive. }
+        conditions: { type: [string, 'null'] }
+        version: { type: integer }
+    SitePermitAnswer:
+      type: object
+      required: [permit, replayed]
+      properties:
+        permit: { $ref: '#/components/schemas/SitePermit' }
+        replayed: { type: boolean }
+    SitePermitSettings:
+      type: object
+      required: [reminderDays, version]
+      properties:
+        reminderDays: { type: integer, minimum: 1, maximum: 90 }
+        version: { type: integer, description: 0 until first saved. }
   responses:
     Removed:
       description: removed is false when nothing was stored.
