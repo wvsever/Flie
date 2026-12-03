@@ -1,8 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
+import { checkPort } from './scripts/ports.ts';
 
-const port = Number(process.env['DEMO_E2E_PORT'] ?? 8791);
+const port = checkPort('DEMO_E2E_PORT', 8791);
 /** The authenticated shared demo (DEMO-AUTH) on the small seed, for demo-reviewer.demo.ts. */
-export const reviewerPort = Number(process.env['DEMO_REVIEWER_E2E_PORT'] ?? 8792);
+export const reviewerPort = checkPort('DEMO_REVIEWER_E2E_PORT', 8792);
 
 /**
  * Walks the demo guide (docs/demo-guide.md) against a freshly generated demo company, so the

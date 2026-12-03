@@ -1,0 +1,16 @@
+import type { Routes } from '@angular/router';
+
+/**
+ * Pages only supervisors and administrators open, loaded together on first use so their routes
+ * stay out of the first download. The parent route in app.routes.ts checks the role for each of
+ * them, as it does for the administrator pages (admin.routes.ts).
+ */
+export const SUPERVISOR_ROUTES: Routes = [
+  { path: 'timesheets', loadComponent: () => import('./timesheets').then((m) => m.Timesheets) },
+  { path: 'sites', loadComponent: () => import('./sites').then((m) => m.Sites) },
+  { path: 'sites/:id', loadComponent: () => import('./site-detail').then((m) => m.SiteDetail) },
+  {
+    path: 'obligations',
+    loadComponent: () => import('./obligations').then((m) => m.Obligations),
+  },
+];

@@ -4,6 +4,7 @@
  * (backend/test/e2e-front) lets the tests put the seeded data back between files.
  *
  * Usage: node scripts/e2e-server.ts [port] [authenticated-demo]
+ * (the port defaults to the first browser test port: E2E_PORT, or 8810 plus CHECK_PORT_OFFSET)
  *
  * With `authenticated-demo`, it serves the demo Worker entry as the authenticated shared demo
  * (ADR 0016), where a loopback development reviewer replaces Google and Microsoft.
@@ -12,11 +13,11 @@ import { spawn } from 'node:child_process';
 import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { e2eStateDir, seededCopyFile } from '../tests/e2e/servers.ts';
+import { e2eStateDir, firstPort, seededCopyFile } from '../tests/e2e/servers.ts';
 import { repoRoot } from './lib.ts';
 import { freshLocalDatabase } from './local-d1.ts';
 
-const port = process.argv[2] ?? '8810';
+const port = process.argv[2] ?? String(firstPort);
 const authenticatedDemo = process.argv[3] === 'authenticated-demo';
 const backend = join(repoRoot, 'backend');
 const wrangler = join(repoRoot, 'node_modules', '.bin', 'wrangler');

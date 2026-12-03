@@ -1,13 +1,15 @@
 import { availableParallelism, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { checkPort } from '../../scripts/ports.ts';
 
 /**
  * Browser tests run on several Playwright workers, each against its own `wrangler dev` server
  * with its own throwaway database (scripts/e2e-server.ts), so tests that change data never see
- * another worker's changes. Worker n uses port `firstPort + n`.
+ * another worker's changes. Worker n uses port `firstPort + n`; the first is E2E_PORT, or 8810
+ * plus CHECK_PORT_OFFSET (scripts/ports.ts).
  */
-export const firstPort = Number(process.env['E2E_PORT'] ?? 8810);
+export const firstPort = checkPort('E2E_PORT', 8810);
 
 /** One worker per core, at most 4: more did not make a 4-core machine faster. */
 export const workerCount = Number(

@@ -14,4 +14,10 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   { path: 'settings', loadComponent: () => import('./settings').then((m) => m.Settings) },
+  { path: 'payroll', loadComponent: () => import('./payroll').then((m) => m.Payroll) },
+  {
+    path: 'official-attendance',
+    loadComponent: () => import('./official-attendance').then((m) => m.OfficialAttendance),
+  },
+  { path: 'vehicles', loadComponent: () => import('./vehicles').then((m) => m.Vehicles) },
 ];

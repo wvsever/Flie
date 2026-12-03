@@ -39,41 +39,11 @@ export const routes: Routes = [
         canActivate: [adminOnly],
         loadChildren: () => import('./pages/plan.routes').then((m) => m.PLAN_ROUTES),
       },
+      // Supervisor and administrator pages, loaded together on first use like the ones below.
       {
-        path: 'timesheets',
-        canActivate: [supervisorOrAdmin],
-        loadComponent: () => import('./pages/timesheets').then((m) => m.Timesheets),
-      },
-      {
-        path: 'payroll',
-        canActivate: [adminOnly],
-        loadComponent: () => import('./pages/payroll').then((m) => m.Payroll),
-      },
-      {
-        path: 'sites',
-        canActivate: [supervisorOrAdmin],
-        loadComponent: () => import('./pages/sites').then((m) => m.Sites),
-      },
-      {
-        path: 'sites/:id',
-        canActivate: [supervisorOrAdmin],
-        loadComponent: () => import('./pages/site-detail').then((m) => m.SiteDetail),
-      },
-      {
-        path: 'obligations',
-        canActivate: [supervisorOrAdmin],
-        loadComponent: () => import('./pages/obligations').then((m) => m.Obligations),
-      },
-      {
-        path: 'official-attendance',
-        canActivate: [adminOnly],
-        loadComponent: () =>
-          import('./pages/official-attendance').then((m) => m.OfficialAttendance),
-      },
-      {
-        path: 'vehicles',
-        canActivate: [adminOnly],
-        loadComponent: () => import('./pages/vehicles').then((m) => m.Vehicles),
+        path: '',
+        canActivateChild: [supervisorOrAdmin],
+        loadChildren: () => import('./pages/supervisor.routes').then((m) => m.SUPERVISOR_ROUTES),
       },
       {
         path: 'trips',
