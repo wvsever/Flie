@@ -1,6 +1,6 @@
 # ADR 0039 — Safety qualifications, and what the company requires on a site
 
-Status: proposed, 3 December 2026, and implemented locally as the first slice of ticket [BC8](../belgian-construction-plan.md#ticket-bc8), with synthetic data only. Awaiting the project owner's acceptance. Register entry: [D-6e09472f-9290-49a9-b070-bdc1341b5ff8](../decisions-details.md#d-6e09472f-9290-49a9-b070-bdc1341b5ff8).
+Status: accepted by the project owner on 3 December 2026, and implemented locally as the first slice of ticket [BC8](../belgian-construction-plan.md#ticket-bc8), with synthetic data only. Register entry: [D-6e09472f-9290-49a9-b070-bdc1341b5ff8](../decisions-details.md#d-6e09472f-9290-49a9-b070-bdc1341b5ff8).
 
 ## Context
 

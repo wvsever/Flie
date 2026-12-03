@@ -1,6 +1,6 @@
 # ADR 0038 — Temporary agency workers and agency invoices
 
-Status: proposed, awaiting the project owner's acceptance, and implemented locally as the first slice of ticket [BC15](../belgian-construction-plan.md#ticket-bc15), with synthetic data only. Register entry: [D-3540182e-6265-4dde-b043-b42c17a073f1](../decisions-details.md#d-3540182e-6265-4dde-b043-b42c17a073f1).
+Status: accepted by the project owner on 3 December 2026, and implemented locally as the first slice of ticket [BC15](../belgian-construction-plan.md#ticket-bc15), with synthetic data only. Register entry: [D-3540182e-6265-4dde-b043-b42c17a073f1](../decisions-details.md#d-3540182e-6265-4dde-b043-b42c17a073f1).
 
 ## Context
 
@@ -28,7 +28,7 @@ BE2 already records an official attendance registration under the employer of th
 
 ## Payroll
 
-In the first slice, agency workers' approved weeks remained in the payroll week and the payroll file. The [amendment of 3 December 2026](#amendment-agency-workers-in-the-payroll-file-and-guidance-on-the-chain-proposed-3-december-2026) makes this a company choice that leaves them out by default. A disputed line changes no time record, approval or payroll figure.
+In the first slice, agency workers' approved weeks remained in the payroll week and the payroll file. The [amendment of 3 December 2026](#amendment-agency-workers-in-the-payroll-file-and-guidance-on-the-chain-accepted-3-december-2026) makes this a company choice that leaves them out by default. A disputed line changes no time record, approval or payroll figure.
 
 ## Consequences
 
@@ -38,9 +38,9 @@ The page is lazy-loaded with the payroll page, whose route now loads its own rou
 
 Not in this slice: receiving invoices over Peppol or reading a PDF, amounts and rates, several invoices per agency per week, supervisors confirming lines, and reminders. Leaving agency workers out of the payroll file came with the amendment below.
 
-## Amendment: agency workers in the payroll file, and guidance on the chain (proposed, 3 December 2026)
+## Amendment: agency workers in the payroll file, and guidance on the chain (accepted, 3 December 2026)
 
-Status: proposed. The project owner decided both points on 3 December 2026, first as a fixed rule and later that day as a company choice; implemented locally with synthetic data. It answers the payroll half of [Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d](../open-questions-details.md#q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d) for Flie's side; the evidence and the options are in [the analysis of 3 December 2026](../open-questions-analysis-2026-12-03.md#agency-workers-in-the-payroll-file). It replaces the **Payroll** section above, where agency workers stayed in the file.
+Status: accepted by the project owner on 3 December 2026. The project owner decided both points on 3 December 2026, first as a fixed rule and later that day as a company choice; implemented locally with synthetic data. It answers the payroll half of [Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d](../open-questions-details.md#q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d) for Flie's side; the evidence and the options are in [the analysis of 3 December 2026](../open-questions-analysis-2026-12-03.md#agency-workers-in-the-payroll-file). It replaces the **Payroll** section above, where agency workers stayed in the file.
 
 ### A company choice, with leaving out as the default
 
