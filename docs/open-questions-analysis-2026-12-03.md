@@ -205,6 +205,8 @@ Register entry: [Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879](open-questions-details.
 
 **Assessment.** Needs pilot evidence. Nothing in public sources can close it.
 
+**Owner decision.** 3 December 2026: the owner chose to keep building the Belgian tickets while pilot feedback is gathered, and did not follow this recommendation.
+
 ## Google and Microsoft demo registration and issuer compatibility
 
 Register entry: [Q-25cbe11b-9196-4fe0-9682-7219160e7f52](open-questions-details.md#q-25cbe11b-9196-4fe0-9682-7219160e7f52).

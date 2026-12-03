@@ -833,19 +833,6 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence)
 
-## D-bd2c548b-633c-4fbb-8a52-5f7404b153ac
-
-**Recruit two or three pilot companies before building more Belgian tickets**
-
-**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#pilot-demand-and-integration-economics), answering [Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879](open-questions-details.md#q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879).
-
-**Decision and reason** — Two or three pilot companies of different size are recruited before more Belgian tickets are built. Each is measured on the indicators the construction plan's gates list and asked which three tickets would save it the most office time. The remaining tickets are ordered by that answer and by whether an official link already covers the need at no cost.
-
-**Alternatives considered** — Continuing ticket by ticket in plan order without field evidence.
-
-**Affected tickets** — BC1–BC21.
-
-**Owning detail** — [construction plan gates](belgian-construction-plan.md#implementation-gates)
 
 ## D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00
 

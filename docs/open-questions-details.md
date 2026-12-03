@@ -248,7 +248,7 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Progress** — 30 November 2026: the owner confirmed the priority ([D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8)): Flie should cover as much of a Belgian construction company's work as it can. Still open: anonymised field feedback, measured effort and the comparison of third-party fees and onboarding, which decide the order of the tickets.
 
-**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#pilot-demand-and-integration-economics)'s recommendation, recorded as [D-bd2c548b-633c-4fbb-8a52-5f7404b153ac](decisions-details.md#d-bd2c548b-633c-4fbb-8a52-5f7404b153ac). The question stays open until its own evidence is in.
+**Owner direction** — 3 December 2026: the project owner chose to keep building the Belgian tickets while pilot feedback is gathered, rather than wait for pilot companies as the [analysis](open-questions-analysis-2026-12-03.md#pilot-demand-and-integration-economics) recommended. The question stays open until its own evidence is in.
 
 ## Q-25cbe11b-9196-4fe0-9682-7219160e7f52
 
