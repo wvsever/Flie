@@ -1365,7 +1365,74 @@ const RECEIPT_FORM_MAX_BYTES = PHOTO_MAX_BYTES + 32 * 1024;
  * receipt and its photo arrive together and a resend is a replay: a part named `receipt` holds the
  * JSON details with the client's id, a part named `image` the photo resized on the device.
  */
+/**
+ * Reads a receipt's form: the JSON details in a part named `receipt` and the photo, if any, in a
+ * part named `image`. A resubmission without a new photo may also come as plain JSON, as the
+ * outbox sends an action without a file. A Response is a refusal to send back as it is.
+ */
+async function readReceiptForm(
+  c: Context,
+  allowJson: boolean,
+): Promise<
+  { fields: Record<string, unknown>; image: expenseReceipts.ReceiptImage | null } | Response
+> {
+  const type = (c.request.headers.get('content-type') ?? '').toLowerCase();
+  const invalid = (field: string): Response =>
+    failureResponse({ kind: 'invalid', field, reason: 'format' }, c.requestId);
+  const asFields = (body: unknown): Record<string, unknown> =>
+    (typeof body === 'object' && body !== null && !Array.isArray(body) ? body : {}) as Record<
+      string,
+      unknown
+    >;
+  if (allowJson && type.startsWith('application/json')) {
+    const body = await readJson(c.request);
+    if (!body.ok) return problemResponse(body.response, c.requestId);
+    return { fields: asFields(body.value), image: null };
+  }
+  if (!type.startsWith('multipart/form-data'))
+    return problemResponse(
+      {
+        status: 415,
+        title: 'Unsupported Media Type',
+        detail: 'Send multipart/form-data.',
+      },
+      c.requestId,
+    );
+  const tooLarge = (): Response =>
+    problemResponse(
+      { status: 413, title: 'Content Too Large', extensions: { field: 'image', reason: 'size' } },
+      c.requestId,
+    );
+  if (Number(c.request.headers.get('content-length') ?? '0') > RECEIPT_FORM_MAX_BYTES)
+    return tooLarge();
+  let form: FormData;
+  try {
+    form = await c.request.formData();
+  } catch {
+    return invalid('body');
+  }
+  const details = form.get('receipt');
+  if (typeof details !== 'string' || details.length > 16 * 1024) return invalid('receipt');
+  let body: unknown;
+  try {
+    body = JSON.parse(details) as unknown;
+  } catch {
+    return invalid('receipt');
+  }
+  const part = form.get('image');
+  let image: expenseReceipts.ReceiptImage | null = null;
+  if (part !== null && typeof part !== 'string') {
+    if (part.size > PHOTO_MAX_BYTES) return tooLarge();
+    image = { declaredType: part.type || null, bytes: new Uint8Array(await part.arrayBuffer()) };
+  }
+  return { fields: asFields(body), image };
+}
+
 const EXPENSE_RECEIPT_HANDLERS = {
+  'expenseReceipts.sites': siteRead(
+    (c) => expenseReceipts.receiptSites(c.sites, c.actor),
+    (sites) => sites,
+  ),
   'expenseReceipts.mine': siteRead(
     (c) => expenseReceipts.myReceipts(c.sites, c.actor),
     (list) => ({ receipts: list }),
@@ -1385,57 +1452,38 @@ const EXPENSE_RECEIPT_HANDLERS = {
     // Uploads are unavailable on a demo and without photo storage, as photos are (ADR 0016).
     if (demoRestricted(c.demo)) return demoDisabled(c);
     if (c.env.FILES === undefined) return noPhotoStorage(c);
-    const type = (c.request.headers.get('content-type') ?? '').toLowerCase();
-    if (!type.startsWith('multipart/form-data'))
-      return problemResponse(
-        {
-          status: 415,
-          title: 'Unsupported Media Type',
-          detail: 'Send multipart/form-data.',
-        },
-        c.requestId,
-      );
-    const tooLarge = (): Response =>
-      problemResponse(
-        { status: 413, title: 'Content Too Large', extensions: { field: 'image', reason: 'size' } },
-        c.requestId,
-      );
-    if (Number(c.request.headers.get('content-length') ?? '0') > RECEIPT_FORM_MAX_BYTES)
-      return tooLarge();
-    const invalid = (field: string): Response =>
-      failureResponse({ kind: 'invalid', field, reason: 'format' }, c.requestId);
-    let form: FormData;
-    try {
-      form = await c.request.formData();
-    } catch {
-      return invalid('body');
-    }
-    const details = form.get('receipt');
-    if (typeof details !== 'string' || details.length > 16 * 1024) return invalid('receipt');
-    let body: unknown;
-    try {
-      body = JSON.parse(details) as unknown;
-    } catch {
-      return invalid('receipt');
-    }
-    const part = form.get('image');
-    let image: expenseReceipts.ReceiptImage | null = null;
-    if (part !== null && typeof part !== 'string') {
-      if (part.size > PHOTO_MAX_BYTES) return tooLarge();
-      image = { declaredType: part.type || null, bytes: new Uint8Array(await part.arrayBuffer()) };
-    }
-    const fields = (typeof body === 'object' && body !== null ? body : {}) as Record<
-      string,
-      unknown
-    >;
+    const read = await readReceiptForm(c, false);
+    if (read instanceof Response) return read;
     const result = await expenseReceipts.submitReceipt(
       c.sites,
       c.actor,
-      fields['id'],
-      fields,
-      image,
+      read.fields['id'],
+      read.fields,
+      read.image,
     );
     return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  /**
+   * Resubmitting a rejected receipt (ADR 0037 amendment). With a new photo it is a multipart form
+   * like a submission, refused on a demo and without photo storage; without one it may be JSON,
+   * which uploads nothing and so is allowed on a demo too.
+   */
+  'expenseReceipt.resubmit': async (c: Context): Promise<Response> => {
+    if (c.actor === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const read = await readReceiptForm(c, true);
+    if (read instanceof Response) return read;
+    if (read.image !== null) {
+      if (demoRestricted(c.demo)) return demoDisabled(c);
+      if (c.env.FILES === undefined) return noPhotoStorage(c);
+    }
+    const result = await expenseReceipts.resubmitReceipt(
+      c.sites,
+      c.actor,
+      id(c),
+      read.fields,
+      read.image,
+    );
+    return respond(c, result, (value) => value);
   },
   'expenseReceipt.image': async (c: Context): Promise<Response> => {
     const result = await expenseReceipts.readReceiptImage(c.sites, c.actor, id(c));

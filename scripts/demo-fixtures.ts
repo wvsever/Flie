@@ -296,6 +296,9 @@ export interface DemoText {
     readonly toll: string;
     readonly ticket: string;
     readonly rejected: string;
+    /** A receipt rejected for its amount and sent again corrected (ADR 0037 amendment). */
+    readonly meal: string;
+    readonly wrongAmount: string;
   };
 }
 
@@ -452,6 +455,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       toll: 'Tunneltol op weg naar de werf (demo)',
       ticket: 'Trein naar de werf (demo)',
       rejected: 'Tanken met de eigen wagen wordt via de kilometervergoeding betaald.',
+      meal: 'Broodjes voor de ploeg tijdens de stortdag (demo)',
+      wrongAmount: 'Het bedrag klopt niet met het bonnetje op de foto.',
     },
   },
   fr: {
@@ -607,6 +612,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       toll: 'Péage du tunnel vers le chantier (démo)',
       ticket: 'Train vers le chantier (démo)',
       rejected: 'Le carburant de la voiture personnelle passe par l’indemnité kilométrique.',
+      meal: 'Sandwichs pour l’équipe le jour du coulage (démo)',
+      wrongAmount: 'Le montant ne correspond pas au ticket sur la photo.',
     },
   },
 };

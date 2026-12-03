@@ -833,19 +833,6 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence)
 
-## D-bd2c548b-633c-4fbb-8a52-5f7404b153ac
-
-**Recruit two or three pilot companies before building more Belgian tickets**
-
-**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#pilot-demand-and-integration-economics), answering [Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879](open-questions-details.md#q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879).
-
-**Decision and reason** — Two or three pilot companies of different size are recruited before more Belgian tickets are built. Each is measured on the indicators the construction plan's gates list and asked which three tickets would save it the most office time. The remaining tickets are ordered by that answer and by whether an official link already covers the need at no cost.
-
-**Alternatives considered** — Continuing ticket by ticket in plan order without field evidence.
-
-**Affected tickets** — BC1–BC21.
-
-**Owning detail** — [construction plan gates](belgian-construction-plan.md#implementation-gates)
 
 ## D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00
 
@@ -898,6 +885,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Decision and reason** — BC14's first slice. A worker records a receipt's photo, amount in euro cents, day, a category from a fixed list and a site (or a work order on it) they were assigned to that day. The receipt and its photo go as one multipart request through the existing outbox with an id chosen on the phone, so a resend is a replay and the receipt never exists without its photo. The photo is a private object under the photo pipeline's rules: resized on the phone, type checked from the bytes, served only after authorisation, counted in the photo storage budget and deleted with the decided receipt after the photo retention period. A supervisor of the site or an administrator approves or rejects it on its version; a rejection keeps its reason. Costs per project and the accountant's CSV of approved receipts are made in the browser. Flie makes no VAT or reimbursement decision.
 
 **Alternatives considered** — Sending the details first and the photo later, which leaves receipts without photos when the second request is lost; a separate storage budget for receipts, which a company would have to size twice; letting the server total costs and build the file, which the phone can do from the list it already reads; editing a decided receipt, which loses what the reviewer saw.
+
+**Amendment (proposed, 3 December 2026)** — The person who submitted a rejected receipt may correct it and send it again under the same id at its next version, with each rejection, its reason and what was rejected kept in a history table (migration 0054), at most five times; an approved receipt is still never edited. The phone offers any day of the past year with the sites the person worked on that day, from their own assignment periods, and the server checks the day again. Awaiting the owner's acceptance; built locally. Alternatives considered: a new receipt for the same purchase, which leaves the reviewer two records and the accountant a duplicate; overwriting the rejected receipt, which loses what was rejected and why. Detail in the [ADR 0037 amendment](adr/0037-expense-receipts.md#amendment-correcting-a-rejected-receipt-and-other-days-on-the-phone-3-december-2026).
 
 **Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
 

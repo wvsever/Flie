@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  assignedPeriods,
   decidable,
   readDecision,
   readReceiptDetails,
+  readResubmission,
+  resubmissionFingerprint,
+  resubmittable,
   sameDetails,
   stateAfter,
 } from '../../src/domain/expense-receipts';
@@ -101,5 +105,93 @@ describe('decisions', () => {
       expect(decidable(state)).toBe(false);
     expect(stateAfter('approve')).toBe('approved');
     expect(stateAfter('reject')).toBe('rejected');
+  });
+});
+
+describe('resubmitting a rejected receipt (ADR 0037 amendment)', () => {
+  const MUTATION = '0f1e2d3c-4b5a-4968-8776-655443322110';
+
+  it('reads the mutation id, the version seen and the corrected details', () => {
+    expect(readResubmission({ ...valid, mutationId: MUTATION, version: 2 }, TODAY)).toEqual({
+      mutationId: MUTATION,
+      version: 2,
+      details: {
+        worksiteId: SITE,
+        workOrderId: null,
+        spentOn: '2026-12-02',
+        amountCents: 1250,
+        category: 'parking',
+        note: null,
+      },
+    });
+    expect(readResubmission({ ...valid, version: 2 }, TODAY)).toEqual({
+      field: 'mutationId',
+      reason: 'uuid',
+    });
+    expect(readResubmission({ ...valid, mutationId: MUTATION, version: 0 }, TODAY)).toEqual({
+      field: 'version',
+      reason: 'integer',
+    });
+    expect(
+      readResubmission(
+        { ...valid, mutationId: MUTATION, version: 2, spentOn: '2026-12-04' },
+        TODAY,
+      ),
+    ).toEqual({ field: 'spentOn', reason: 'future' });
+  });
+
+  it('only a rejected receipt is sent again', () => {
+    expect(resubmittable('rejected')).toBe(true);
+    for (const state of ['reserved', 'submitted', 'approved'] as const)
+      expect(resubmittable(state)).toBe(false);
+  });
+
+  it('tells a resend from a different request', () => {
+    const details = readReceiptDetails(valid, TODAY);
+    if (!('amountCents' in details)) throw new Error('valid details');
+    const same = resubmissionFingerprint(details, 'a'.repeat(64));
+    expect(resubmissionFingerprint({ ...details }, 'a'.repeat(64))).toBe(same);
+    expect(resubmissionFingerprint({ ...details, amountCents: 1251 }, 'a'.repeat(64))).not.toBe(
+      same,
+    );
+    expect(resubmissionFingerprint(details, null)).not.toBe(same);
+  });
+});
+
+describe('the days a receipt may be for', () => {
+  const OTHER = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+
+  it('keeps the days on which both an assignment and an engagement ran, within the window', () => {
+    expect(
+      assignedPeriods(
+        [
+          { worksiteId: SITE, startsOn: '2025-06-01', endsOn: null },
+          { worksiteId: OTHER, startsOn: '2026-11-01', endsOn: '2026-11-20' },
+          { worksiteId: OTHER, startsOn: '2024-01-01', endsOn: '2024-12-31' },
+        ],
+        [
+          { startsOn: '2026-01-05', endsOn: '2026-11-10' },
+          { startsOn: '2026-11-15', endsOn: null },
+        ],
+        '2025-12-02',
+        TODAY,
+      ),
+    ).toEqual([
+      { worksiteId: SITE, from: '2026-11-15', to: TODAY },
+      { worksiteId: OTHER, from: '2026-11-15', to: '2026-11-20' },
+      { worksiteId: SITE, from: '2026-01-05', to: '2026-11-10' },
+      { worksiteId: OTHER, from: '2026-11-01', to: '2026-11-10' },
+    ]);
+  });
+
+  it('is empty without an engagement', () => {
+    expect(
+      assignedPeriods(
+        [{ worksiteId: SITE, startsOn: '2026-01-01', endsOn: null }],
+        [],
+        '2025-12-02',
+        TODAY,
+      ),
+    ).toEqual([]);
   });
 });

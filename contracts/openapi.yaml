@@ -4001,6 +4001,37 @@ paths:
                     type: array
                     items: { $ref: '#/components/schemas/ExpenseReceipt' }
         '401': { $ref: '#/components/responses/Problem' }
+  /expense-receipts/sites:
+    get:
+      operationId: listMyExpenseReceiptSites
+      summary: The days on which the reader worked on each site, for a receipt (BC14, ADR 0037 amendment).
+      description: >-
+        The reader's own assignment periods within the days a receipt may cover (from today minus 366 days to
+        today), each cut to the days an engagement also ran, so the phone offers the sites of the day the person
+        paid, also offline. Empty without an active worker record. The server checks the chosen day again when the
+        receipt arrives.
+      responses:
+        '200':
+          description: The periods, latest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [from, to, periods]
+                properties:
+                  from: { type: string, format: date }
+                  to: { type: string, format: date }
+                  periods:
+                    type: array
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, from, to]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        from: { type: string, format: date }
+                        to: { type: string, format: date }
+        '401': { $ref: '#/components/responses/Problem' }
   /expense-receipts/{id}/image:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -4053,6 +4084,50 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /expense-receipts/{id}/resubmission:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: resubmitExpenseReceipt
+      summary: Send a rejected receipt again with corrected details (its submitter; BC14, ADR 0037 amendment).
+      description: >-
+        Only the person who submitted the receipt (a reviewer who sees it gets 403, anyone else 404), only while it is
+        rejected (409 not-rejected) and at the version they saw (409 version-mismatch). The corrected details are
+        checked as on a first submission: a site the person was assigned to on spentOn and their own work order there
+        (404 otherwise). The receipt waits for a decision again at the next version, its submittedAt is the time of
+        the resubmission and its rejection stays in rejections. With a new photo, send multipart/form-data as for a
+        submission; it replaces the old photo, counts in the photo storage budget and is refused on a demo (403
+        demo-disabled). Without one, JSON is accepted and the photo is kept. The same mutationId with the same request
+        answers 200 with replayed true; with anything else, or for another receipt, 409 mutation-reused. At most five
+        resubmissions per receipt (409 too-many-resubmissions). Audited (expense-receipt.resubmitted).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExpenseReceiptResubmission' }
+          multipart/form-data:
+            schema:
+              type: object
+              required: [receipt]
+              properties:
+                receipt:
+                  type: string
+                  description: The ExpenseReceiptResubmission as JSON.
+                image: { type: string, format: binary }
+      responses:
+        '200':
+          description: The receipt waiting for a decision again, or the stored receipt for a replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExpenseReceiptResult' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '415': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /plan:
     get:
       operationId: getPlan
@@ -7370,6 +7445,7 @@ components:
           submitterName,
           workerId,
           mine,
+          rejections,
         ]
       properties:
         id: { type: string, format: uuid }
@@ -7398,6 +7474,53 @@ components:
           format: uuid
           description: The submitter's worker record, the worker reference in the accountant's file.
         mine: { type: boolean }
+        rejections:
+          type: array
+          description: Earlier rejections the submitter corrected and sent again, oldest first (ADR 0037 amendment).
+          items:
+            type: object
+            required:
+              [
+                round,
+                worksiteLabel,
+                spentOn,
+                amountCents,
+                category,
+                reason,
+                decidedByName,
+                decidedAt,
+                resubmittedAt,
+              ]
+            properties:
+              round: { type: integer, minimum: 1, maximum: 5 }
+              worksiteLabel: { type: string }
+              spentOn: { type: string, format: date }
+              amountCents: { type: integer }
+              category: { type: string }
+              reason: { type: string }
+              decidedByName: { type: [string, 'null'] }
+              decidedAt: { type: string, format: date-time }
+              resubmittedAt: { type: string, format: date-time }
+    ExpenseReceiptResubmission:
+      type: object
+      required: [mutationId, version, worksiteId, spentOn, amountCents, category]
+      properties:
+        mutationId:
+          { type: string, format: uuid, description: Chosen by the client; a resend is a replay. }
+        version:
+          {
+            type: integer,
+            minimum: 1,
+            description: The rejected receipt's version as the worker saw it.,
+          }
+        worksiteId: { type: string, format: uuid }
+        workOrderId: { type: [string, 'null'], format: uuid }
+        spentOn: { type: string, format: date }
+        amountCents: { type: integer, minimum: 1, maximum: 10000000 }
+        category:
+          type: string
+          enum: [parking, fuel, toll, public-transport, small-material, tools, meal, other]
+        note: { type: [string, 'null'], maxLength: 200 }
     ExpenseReceiptResult:
       type: object
       required: [receipt, replayed]

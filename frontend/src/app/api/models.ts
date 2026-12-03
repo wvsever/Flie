@@ -1036,6 +1036,34 @@ export interface ExpenseReceipt {
   /** The submitter's worker record: the worker reference in the accountant's file. */
   readonly workerId: string | null;
   readonly mine: boolean;
+  /** Earlier rejections its submitter corrected and sent again, oldest first (ADR 0037 amendment). */
+  readonly rejections: readonly ReceiptRejection[];
+}
+
+export interface ReceiptRejection {
+  readonly round: number;
+  readonly worksiteLabel: string;
+  readonly spentOn: string;
+  readonly amountCents: number;
+  readonly category: ExpenseCategory;
+  readonly reason: string;
+  readonly decidedByName: string | null;
+  readonly decidedAt: string;
+  readonly resubmittedAt: string;
+}
+
+/** The days on which the reader worked on each site, for a receipt (ADR 0037 amendment). */
+export interface ReceiptSitePeriod {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly from: string;
+  readonly to: string;
+}
+
+export interface ReceiptSites {
+  readonly from: string;
+  readonly to: string;
+  readonly periods: readonly ReceiptSitePeriod[];
 }
 
 export interface ExpenseReceiptReview {

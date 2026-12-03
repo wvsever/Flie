@@ -1,4 +1,4 @@
-import type { ExpenseReceipt } from '../api/models';
+import type { ExpenseReceipt, ReceiptSitePeriod } from '../api/models';
 import { csvField } from './trip-csv';
 
 /**
@@ -6,6 +6,26 @@ import { csvField } from './trip-csv';
  * and the accountant's file are made here from what the server let this reader see. The server
  * checks every amount again; Flie decides nothing about VAT or deductibility.
  */
+
+/**
+ * The sites a person worked on during one day, from their assignment periods, each once, in the
+ * order the server gave (latest period first). The server checks the day again on arrival.
+ */
+export function sitesOn(
+  periods: readonly ReceiptSitePeriod[],
+  day: string,
+): { id: string; label: string }[] {
+  const sites = new Map<string, string>();
+  for (const period of periods)
+    if (period.from <= day && day <= period.to && !sites.has(period.worksiteId))
+      sites.set(period.worksiteId, period.worksiteLabel);
+  return [...sites].map(([id, label]) => ({ id, label }));
+}
+
+/** Where a correction of a rejected receipt waits in the outbox (ADR 0037 amendment). */
+export function resubmissionPath(receiptId: string): string {
+  return `/expense-receipts/${receiptId}/resubmission`;
+}
 
 /** Euro typed with a comma or a point, at most two decimals, as whole cents; null otherwise. */
 export function parseEuroCents(text: string): number | null {

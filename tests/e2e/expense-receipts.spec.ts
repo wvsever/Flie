@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
-// BC14 first slice, ADR 0037. Goes offline: the app must come from the service worker.
+// BC14, ADR 0037 and its amendment. Goes offline: the app must come from the service worker.
 test.use({ serviceWorkers: 'allow' });
 
 /** A real 1×1 PNG, so the browser decodes and re-encodes it like a camera photo. */
@@ -10,7 +10,7 @@ const PNG = Buffer.from(
   'base64',
 );
 
-test('a worker submits a receipt offline, it arrives once on reconnect, and a rejection keeps its reason', async ({
+test('a worker submits a receipt offline, it arrives once on reconnect, a rejection keeps its reason and the corrected receipt is sent again', async ({
   browser,
 }) => {
   const note = `Quay car park ${String(Date.now())} (demo)`;
@@ -63,5 +63,48 @@ test('a worker submits a receipt offline, it arrives once on reconnect, and a re
     .filter({ hasText: note });
   await expect(decided).toContainText('Rejected');
   await expect(decided).toContainText('Reason: Private trip (demo)');
+
+  // ADR 0037 amendment: the worker corrects it offline, for the day before, and sends it again.
+  await decided.getByRole('button', { name: 'Correct and send again' }).click();
+  const form = worker.getByRole('region', { name: 'Correct a rejected receipt' });
+  await expect(form).toContainText('It was rejected because: Private trip (demo).');
+  await expect(form.getByLabel('Amount in euro')).toHaveValue('12,50');
+  const yesterday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+    new Date(Date.now() - 86_400_000),
+  );
+  await form.getByLabel('Paid on').fill(yesterday);
+  await expect(form.getByLabel('Site')).toContainText('Harbour Lane 12 (demo)');
+  await form.getByLabel('Amount in euro').fill('12,80');
+  await workerContext.setOffline(true);
+  await form.getByRole('button', { name: 'Send again' }).click();
+  await expect(phone).toContainText('Correction');
+  await expect(phone).toContainText('Waiting to send');
+  await expectNoAxeViolations(worker);
+  await workerContext.setOffline(false);
+  await expect(phone).toBeHidden({ timeout: 20_000 });
+  const corrected = worker
+    .getByRole('region', { name: 'My receipts' })
+    .getByRole('listitem')
+    .filter({ hasText: note });
+  await expect(corrected).toContainText('Waiting for a decision');
+  await expect(corrected).toContainText('Rejected before (1): €12.50');
+  await expect(corrected.getByRole('button', { name: 'Correct and send again' })).toHaveCount(0);
+
+  const again = await browser.newContext();
+  const reviewer = await again.newPage();
+  await signInAs(reviewer, /Sam Supervisor/);
+  await reviewer.getByRole('link', { name: 'Expense receipts to review' }).click();
+  const resent = reviewer
+    .getByRole('region', { name: 'Receipts of your sites' })
+    .getByRole('listitem')
+    .filter({ hasText: note });
+  await expect(resent).toContainText('Sent again');
+  await expect(resent).toContainText('€12.80');
+  await expect(resent).toContainText('Private trip (demo)');
+  await resent.getByRole('button', { name: 'Approve' }).click();
+  await expect(reviewer.getByRole('region', { name: 'Receipts of your sites' })).toContainText(
+    'Approved the receipt of Robin Worker (demo)',
+  );
+  await again.close();
   await workerContext.close();
 });

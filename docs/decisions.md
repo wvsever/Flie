@@ -65,7 +65,6 @@
 | [D-17374edc-ec2e-496e-ad5b-818fef495b34](decisions-details.md#d-17374edc-ec2e-496e-ad5b-818fef495b34) | Customer sign-in defaults to Google or Microsoft and the read-only link; email codes are an optional recipe |
 | [D-89f53bfd-19fa-4ede-9ef3-90b832c1f25f](decisions-details.md#d-89f53bfd-19fa-4ede-9ef3-90b832c1f25f) | A shared-device pilot in two steps, with no claim that a badge meets the official duty |
 | [D-659ee5a9-aba1-4633-b78f-e4f390e8a727](decisions-details.md#d-659ee5a9-aba1-4633-b78f-e4f390e8a727) | Regional obligations stay company-filled records without rules for now |
-| [D-bd2c548b-633c-4fbb-8a52-5f7404b153ac](decisions-details.md#d-bd2c548b-633c-4fbb-8a52-5f7404b153ac) | Recruit two or three pilot companies before building more Belgian tickets |
 | [D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00](decisions-details.md#d-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00) | Withholding and payroll rules qualified as two separate pieces of work |
 | [D-856f7767-81bf-4225-8484-2f40d524307c](decisions-details.md#d-856f7767-81bf-4225-8484-2f40d524307c) | Guidance that RSZ treats a temporary work agency as a subcontractor in the declaration of works |
 | [D-195faa81-57c5-45b9-8b27-71767d7feb0f](decisions-details.md#d-195faa81-57c5-45b9-8b27-71767d7feb0f) | Municipal and road-authority permits per site, recorded by hand |

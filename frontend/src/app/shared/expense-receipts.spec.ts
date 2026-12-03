@@ -6,6 +6,8 @@ import {
   plainEuro,
   RECEIPT_CSV_COLUMNS,
   receiptsCsv,
+  resubmissionPath,
+  sitesOn,
 } from './expense-receipts';
 
 const BASE: ExpenseReceipt = {
@@ -30,7 +32,42 @@ const BASE: ExpenseReceipt = {
   submitterName: 'Robin Worker (demo)',
   workerId: 'w1',
   mine: false,
+  rejections: [],
 };
+
+describe('the sites of the day a receipt is for (ADR 0037 amendment)', () => {
+  const periods = [
+    {
+      worksiteId: 's1',
+      worksiteLabel: 'Harbour Lane 12 (demo)',
+      from: '2026-11-15',
+      to: '2026-12-03',
+    },
+    { worksiteId: 's2', worksiteLabel: 'Depot (demo)', from: '2026-11-15', to: '2026-11-20' },
+    {
+      worksiteId: 's1',
+      worksiteLabel: 'Harbour Lane 12 (demo)',
+      from: '2026-01-05',
+      to: '2026-11-10',
+    },
+  ];
+
+  it('offers each site the person worked on that day once, and none on a day without', () => {
+    expect(sitesOn(periods, '2026-11-18')).toEqual([
+      { id: 's1', label: 'Harbour Lane 12 (demo)' },
+      { id: 's2', label: 'Depot (demo)' },
+    ]);
+    expect(sitesOn(periods, '2026-11-20')).toHaveLength(2);
+    expect(sitesOn(periods, '2026-11-21')).toEqual([{ id: 's1', label: 'Harbour Lane 12 (demo)' }]);
+    expect(sitesOn(periods, '2026-11-12')).toEqual([]);
+    expect(sitesOn(periods, '2026-01-05')).toEqual([{ id: 's1', label: 'Harbour Lane 12 (demo)' }]);
+    expect(sitesOn([], '2026-12-03')).toEqual([]);
+  });
+
+  it('sends a correction to the receipt it corrects', () => {
+    expect(resubmissionPath('r1')).toBe('/expense-receipts/r1/resubmission');
+  });
+});
 
 describe('expense receipts on the device', () => {
   it('reads euro typed with a comma or a point', () => {

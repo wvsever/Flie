@@ -1890,7 +1890,7 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.note': 'Opmerking (optioneel)',
   'expenseReceipts.submit': 'Bonnetje indienen',
   'expenseReceipts.noSite':
-    'Je staat vandaag op geen werf, dus je kunt hier geen bonnetje toevoegen. Vraag het je werfleider.',
+    'Je stond het voorbije jaar op geen werf, dus je kunt hier geen bonnetje toevoegen. Vraag het je werfleider.',
   'expenseReceipts.waitingTitle': 'Op deze telefoon',
   'expenseReceipts.refused': 'Geweigerd',
   'expenseReceipts.waiting': 'Wacht om te versturen. Het gaat zodra er bereik is.',
@@ -1962,6 +1962,25 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.approved': 'Het bonnetje van {name} is goedgekeurd.',
   'expenseReceipts.rejected': 'Het bonnetje van {name} is afgewezen. Hij of zij ziet je reden.',
   'expenseReceipts.downloaded': 'Het bestand bevat de goedgekeurde bonnetjes van deze periode.',
+  // Correcting a rejected receipt and other days (BC14, ADR 0037 amendment).
+  'expenseReceipts.noSiteThatDay': 'Je stond die dag op geen werf. Kies de dag waarop je betaalde.',
+  'expenseReceipts.correct': 'Verbeteren en opnieuw indienen',
+  'expenseReceipts.correctTitle': 'Een afgewezen bonnetje verbeteren',
+  'expenseReceipts.correctHint':
+    'Het werd afgewezen omdat: {reason}. Pas aan wat fout was. Zonder nieuwe foto blijft de foto die je stuurde bij het bonnetje.',
+  'expenseReceipts.resubmit': 'Opnieuw indienen',
+  'expenseReceipts.cancel': 'Annuleren',
+  'expenseReceipts.correctSaved':
+    'Bewaard op deze telefoon. Het wordt opnieuw verstuurd zodra er bereik is; de afwijzing blijft in de geschiedenis.',
+  'expenseReceipts.correction': 'Verbetering',
+  'expenseReceipts.sentAt': 'Verstuurd {date}',
+  'expenseReceipts.history':
+    'Eerder afgewezen ({round}): {amount}, {date}, {site}. {name}: {reason}',
+  'expenseReceipts.resubmitted': 'Opnieuw ingediend',
+  'expenseReceipts.refused.not-rejected':
+    'Dit bonnetje is niet meer afgewezen en kan dus niet verbeterd worden. Verwijder de verbetering.',
+  'expenseReceipts.refused.too-many-resubmissions':
+    'Dit bonnetje werd al vijf keer opnieuw ingediend. Spreek je werfleider aan.',
   // Suggestions from the browser's built-in translator (BC20, ADR 0034 amendment).
   'crewMessages.suggest': 'Vertaling voorstellen',
   'crewMessages.suggesting': 'Vertalen op dit toestel…',

@@ -1485,19 +1485,21 @@ async function lowEmissionZone(): Promise<number> {
 }
 
 /**
- * Expense receipts (BC14, ADR 0037): approved, rejected with a reason and waiting. Built with
- * a generated photo; a snapshot holds the receipts without photos, since the public demo has
- * no storage.
+ * Expense receipts (BC14, ADR 0037): approved, rejected with a reason and waiting, and one
+ * rejected for its amount and sent again corrected, waiting with its history (ADR 0037
+ * amendment). Built with a generated photo; a snapshot holds the receipts without photos, since
+ * the public demo has no storage.
  */
 async function expenseReceipts(): Promise<number> {
-  const planned: [PersonKey, number, number, string, keyof DemoText['receipts'], string | null][] =
-    [
-      ['e1', 6, 650, 'parking', 'parking', 'approve'],
-      ['e2', 5, 4_120, 'fuel', 'fuel', 'reject'],
-      ['e6', 4, 1_895, 'small-material', 'material', 'approve'],
-      ['e1', 2, 1_200, 'toll', 'toll', null],
-      ['e6', 1, 480, 'public-transport', 'ticket', null],
-    ];
+  type Decision = 'approve' | 'reject' | 'correct' | null;
+  const planned: [PersonKey, number, number, string, keyof DemoText['receipts'], Decision][] = [
+    ['e1', 6, 650, 'parking', 'parking', 'approve'],
+    ['e2', 5, 4_120, 'fuel', 'fuel', 'reject'],
+    ['e6', 4, 1_895, 'small-material', 'material', 'approve'],
+    ['e1', 2, 1_200, 'toll', 'toll', null],
+    ['e6', 1, 480, 'public-transport', 'ticket', null],
+    ['e1', 3, 3_850, 'meal', 'meal', 'correct'],
+  ];
   let receipts = 0;
   for (const [key, back, amountCents, category, note, decision] of planned) {
     // The latest workday at least `back` days ago on which the person works on a site.
@@ -1538,9 +1540,20 @@ async function expenseReceipts(): Promise<number> {
     }
     if (decision !== null) {
       await api(supervisorOf[site] ?? 'admin', 'POST', `/expense-receipts/${id}/decision`, {
-        decision,
+        decision: decision === 'approve' ? 'approve' : 'reject',
         version: 1,
-        ...(decision === 'reject' ? { reason: text.receipts.rejected } : {}),
+        ...(decision === 'approve'
+          ? {}
+          : { reason: decision === 'reject' ? text.receipts.rejected : text.receipts.wrongAmount }),
+      });
+    }
+    if (decision === 'correct') {
+      // The worker typed 38,50 for a receipt of 35,80; corrected, it waits for a decision again.
+      await api(key, 'POST', `/expense-receipts/${id}/resubmission`, {
+        ...details,
+        mutationId: randomUUID(),
+        version: 2,
+        amountCents: amountCents - 270,
       });
     }
     receipts += 1;
@@ -2554,11 +2567,9 @@ async function main(): Promise<void> {
     }>('admin', 'GET', `/compliance?date=${addDays(today, -1)}`);
     const keptRows = yesterdays.sites.flatMap((site) => site.kept);
     const receiptStates = (
-      await api<{ receipts: { state: string; decisionReason: string | null }[] }>(
-        'admin',
-        'GET',
-        `/expense-receipts?from=${addDays(today, -30)}&to=${today}`,
-      )
+      await api<{
+        receipts: { state: string; decisionReason: string | null; rejections: unknown[] }[];
+      }>('admin', 'GET', `/expense-receipts?from=${addDays(today, -30)}&to=${today}`)
     ).receipts;
     const houseVisits = (
       await api<{
@@ -2667,11 +2678,12 @@ async function main(): Promise<void> {
           ),
       ],
       [
-        'expense receipts: approved, rejected with a reason, and waiting',
-        receipts === 5 &&
+        'expense receipts: approved, rejected with a reason, waiting, and one sent again corrected',
+        receipts === 6 &&
           receiptStates.some((r) => r.state === 'approved') &&
           receiptStates.some((r) => r.state === 'rejected' && r.decisionReason !== null) &&
-          receiptStates.some((r) => r.state === 'submitted'),
+          receiptStates.some((r) => r.state === 'submitted') &&
+          receiptStates.some((r) => r.state === 'submitted' && r.rejections.length === 1),
       ],
       [
         'customer visits: done, planned, and moved with a note and an open flag',

@@ -146,7 +146,8 @@ async function fixture(): Promise<void> {
       at,
       at,
     ),
-    // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason.
+    // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason, after an
+    // earlier rejection Robin corrected (ADR 0037 amendment).
     env.DB.prepare(
       "INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category, object_key, content_type, size_bytes, sha256, state, decision_reason, decided_by, decided_at, created_at, submitted_at) VALUES (?, ?, ?, '2026-06-01', 1250, 'parking', ?, 'image/jpeg', 100, ?, 'rejected', 'Private trip (demo)', ?, ?, ?, ?)",
     ).bind(
@@ -160,6 +161,9 @@ async function fixture(): Promise<void> {
       at,
       at,
     ),
+    env.DB.prepare(
+      "INSERT INTO expense_receipt_rejections (receipt_id, round, worksite_id, spent_on, amount_cents, category, decision_reason, decided_by, decided_at, mutation_id, request_sha256, resubmitted_at) SELECT id, 1, worksite_id, spent_on, 1520, category, 'Wrong amount (demo)', ?, ?, ?, ?, ? FROM expense_receipts WHERE submitted_by = ?",
+    ).bind(DEMO.supervisor, at, crypto.randomUUID(), 'f'.repeat(64), at, DEMO.employee),
     // Kim's records, which must not appear in Robin's export.
     env.DB.prepare(
       "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 1, 'start', ?, ?, ?, ?)",
@@ -222,6 +226,7 @@ describe('personal data export', () => {
         'trips',
         'tripCorrections',
         'expenseReceipts',
+        'expenseReceiptRejections',
       ].sort(),
     );
     expect(data.sections['vehicleAssignments']).toHaveLength(1);
