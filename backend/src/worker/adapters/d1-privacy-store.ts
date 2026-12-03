@@ -138,6 +138,32 @@ const SECTIONS: readonly {
           FROM work_order_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
   {
+    // Snags the person recorded (BC19, ADR 0037), with their state now and who must fix them.
+    name: 'snagsRecorded',
+    by: 'user',
+    sql: `SELECT n.id, s.label AS worksite, n.location, n.description, e.display_name AS responsible,
+            n.state, n.recorded_at AS recordedAt, n.updated_at AS updatedAt
+          FROM snags n JOIN worksites s ON s.id = n.worksite_id
+          LEFT JOIN employers e ON e.id = n.responsible_employer_id
+          WHERE n.recorded_by = ?1 ORDER BY n.recorded_at`,
+  },
+  {
+    // Changes the person made to snags: named who fixes it, fixed, accepted or reopened.
+    name: 'snagChanges',
+    by: 'user',
+    sql: `SELECT c.id, c.snag_id AS snagId, c.action, c.state_after AS stateAfter, c.occurred_at AS occurredAt
+          FROM snag_changes c WHERE c.actor_user_id = ?1 AND c.action <> 'record' ORDER BY c.occurred_at`,
+  },
+  {
+    // Photos of snags the person took (BC19); they are erased with the person.
+    name: 'snagPhotos',
+    by: 'user',
+    sql: `SELECT id, snag_id AS snagId, content_type AS contentType, size_bytes AS sizeBytes, sha256,
+            state, created_at AS createdAt,
+            '/api/v1/snags/' || snag_id || '/photos/' || id AS download
+          FROM snag_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
+  },
+  {
     // Materials the person booked or reversed on work orders (E1, ADR 0026).
     name: 'materials',
     by: 'user',
@@ -418,7 +444,10 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
 
   async uploadedPhotos(userId: string | null): Promise<{ id: string; objectKey: string }[]> {
     const rows = await this.db
-      .prepare('SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1')
+      .prepare(
+        `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
+         UNION ALL SELECT id, object_key FROM snag_photos WHERE uploader_user_id = ?1`,
+      )
       .bind(userId ?? NONE)
       .all<{ id: string; object_key: string }>();
     return rows.results.map((row) => ({ id: row.id, objectKey: row.object_key }));
@@ -508,13 +537,15 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
+      // Photos of snags they took (BC19, ADR 0037); the snags themselves stay, signed by the label.
+      this.db.prepare('DELETE FROM snag_photos WHERE uploader_user_id = ?1').bind(u),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;
     return {
       workerLabel: name(13),
       memberLabel: name(14),
-      photosDeleted: results[9]?.meta.changes ?? 0,
+      photosDeleted: (results[9]?.meta.changes ?? 0) + (results.at(-1)?.meta.changes ?? 0),
     };
   }
 }

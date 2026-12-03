@@ -117,6 +117,23 @@ test('Tom Wouters sees his sites’ facts without the contract value', async ({ 
   await expect(obligations).not.toContainText('1.650.000');
 });
 
+test('Tom Wouters finds the handover snags at Rijwoning Brugge, one to accept', async ({
+  page,
+}) => {
+  await signInAs(page, 'Tom Wouters');
+  await page.goto('/sites');
+  await page.getByRole('link', { name: /Rijwoning Brugge/ }).click();
+  const snags = page.getByRole('region', { name: 'Opleverpunten' });
+  await expect(snags).toContainText('1 open');
+  await expect(snags).toContainText('1 hersteld, te aanvaarden');
+  await expect(snags).toContainText('1 aanvaard');
+  const roof = snags.getByRole('listitem').filter({ hasText: 'Loodslab' });
+  await expect(roof.getByLabel('Te herstellen door')).toHaveValue(/.+/);
+  const bathroom = snags.getByRole('listitem').filter({ hasText: 'Silicone voeg' });
+  await expect(bathroom.getByRole('button', { name: 'Aanvaarden' })).toBeVisible();
+  await expect(snags.locator('.snag-handover tbody tr')).toHaveCount(3);
+});
+
 test('Lien Martin reads the safety note in French, and Polish falls back to the original', async ({
   page,
 }) => {

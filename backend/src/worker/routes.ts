@@ -156,6 +156,12 @@ export type RouteId =
   | 'worksite.crewMessages.create'
   | 'me.crewMessages'
   | 'me.crewMessage.confirm'
+  | 'worksite.snags.list'
+  | 'worksite.snags.create'
+  | 'project.snags.list'
+  | 'snag.act'
+  | 'snag.photo.get'
+  | 'snag.photo.put'
   | 'project.links.list'
   | 'project.links.create'
   | 'projectLink.revoke'
@@ -287,6 +293,16 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/worksites/:id/crew-messages',
     methods: { GET: 'worksite.crewMessages.list', POST: 'worksite.crewMessages.create' },
+  },
+  {
+    path: '/worksites/:id/snags',
+    methods: { GET: 'worksite.snags.list', POST: 'worksite.snags.create' },
+  },
+  { path: '/projects/:id/snags', methods: { GET: 'project.snags.list' } },
+  { path: '/snags/:id/actions', methods: { POST: 'snag.act' } },
+  {
+    path: '/snags/:id/photos/:photoId',
+    methods: { GET: 'snag.photo.get', PUT: 'snag.photo.put' },
   },
   { path: '/me/crew-messages', methods: { GET: 'me.crewMessages' } },
   { path: '/me/crew-messages/:id/confirm', methods: { POST: 'me.crewMessage.confirm' } },

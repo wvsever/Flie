@@ -155,6 +155,18 @@ describe('erasing a person', () => {
     )
       .bind(crypto.randomUUID(), person.workerId)
       .run();
+    // A snag they recorded and photographed (BC19): the photo goes, the snag stays.
+    const snagId = crypto.randomUUID();
+    const snagKey = `photos/${crypto.randomUUID()}`;
+    await env.FILES.put(snagKey, new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 4, 5, 6]));
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO snags (id, worksite_id, location, description, state, recorded_by, recorded_at, updated_at) VALUES (?, ?, 'Hall (demo)', 'Paint chipped (demo)', 'open', ?, '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
+      ).bind(snagId, HARBOUR, person.userId),
+      env.DB.prepare(
+        "INSERT INTO snag_photos (id, snag_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, ?, ?, ?, 'image/jpeg', 7, ?, 'stored', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
+      ).bind(crypto.randomUUID(), snagId, person.userId, snagKey, 'd'.repeat(64)),
+    ]);
     const response = await erase(admin, {
       workerId: person.workerId,
       confirmName: ` ${NAME.toUpperCase()} `,
@@ -163,8 +175,11 @@ describe('erasing a person', () => {
     expect(await json(response)).toEqual({
       workerLabel: 'Former worker 1',
       memberLabel: 'Former member 1',
-      photosDeleted: 1,
+      photosDeleted: 2,
     });
+    expect(await count('snag_photos WHERE uploader_user_id = ?', person.userId)).toBe(0);
+    expect(await count('snags WHERE id = ?', snagId)).toBe(1);
+    expect(await env.FILES.get(snagKey)).toBeNull();
 
     expect(await mentions(NAME)).toBe(0);
     expect(await mentions('Jordan')).toBe(0);

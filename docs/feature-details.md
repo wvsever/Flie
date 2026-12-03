@@ -654,7 +654,7 @@ A customer of the company signs in, after an invitation, to follow their own pro
 
 **Snag list at handover**
 
-**Status** — Planned.
+**Status** — Partly done. The first slice works locally with synthetic data ([ADR 0037](adr/0037-snag-list.md), proposed, awaiting acceptance): workers on the sites they are assigned to today, the site's supervisors and administrators record snags with where, what is wrong, who fixes it and photos, offline through the outbox; they go from open to fixed to accepted, and only managers accept or reopen. The site page and Today count open snags, administrators see the project's open count, and the browser prints the handover list for a site or a project. A subcontractor's own view is not built ([open question](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e)).
 
 At handover, record each defect with a photo, location, description and the responsible party, on site and offline. Track each item until it is fixed and accepted, and include the list in the handover file.
 

@@ -732,3 +732,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC15.
 
 **Owning detail** — [ADR 0038](adr/0038-agency-workers.md)
+
+## D-7817a339-65d9-44a6-857f-48b6c46ad4d4
+
+**A snag list per site, tracked to acceptance and printed in the browser**
+
+**Status** — Proposed, 3 December 2026, as the first slice of [BC19](belgian-construction-plan.md#ticket-bc19); implemented locally with synthetic data and awaiting the project owner's acceptance.
+
+**Decision and reason** — Snags are recorded per site, with where, what is wrong, an optional work order and the party to fix them: the company itself or an employer already recorded, such as a subcontractor. They go from open to fixed to accepted, and a manager can reopen them; every change carries the version it was made against and a mutation id, so offline changes from the outbox are applied once and a change against an old version is refused. Workers record and report fixed on the sites they are assigned to today; only administrators and the site's supervisor today accept or reopen. Photos reuse the work-order photo pipeline, budget and retention. Counts and the printable handover list are worked out in the browser, which keeps the server to authorisation, state rules, storage and retention. Accepted snags follow the work-order retention period.
+
+**Alternatives considered** — Snags as a kind of work order, which would mix a customer's defect list with planned work and its acceptance; a free-text responsible company, which would duplicate the employers Flie already records; a server-built PDF, which adds a dependency and server work for what a browser prints; a login for a subcontractor's supervisor, which the single-company model does not have (see [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e)).
+
+**Affected tickets** — BC19, and later BC18 for sharing the list with the customer.
+
+**Owning detail** — [ADR 0037](adr/0037-snag-list.md)

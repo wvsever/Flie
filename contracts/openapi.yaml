@@ -1900,6 +1900,196 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/snags:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteSnags
+      summary: A site's snag list (BC19, ADR 0037), oldest first, with who can be named responsible.
+      description: >-
+        Administrators see every site's snags; a supervisor those of a site they supervise today; anyone assigned to the
+        site today sees its snags too. Everyone else gets 404. canManage is true for administrators and the site's
+        supervisor today, who accept and reopen. workOrders lists the site's open work orders for managers only, and a
+        snag's workOrderTitle is null for anyone else.
+      responses:
+        '200':
+          description: The site's snags.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [snags, parties, canManage, workOrders]
+                properties:
+                  snags: { type: array, items: { $ref: '#/components/schemas/Snag' } }
+                  parties:
+                    type: array
+                    description: Active employers, the company itself first.
+                    items:
+                      type: object
+                      required: [id, displayName, ownCompany]
+                      properties:
+                        id: { type: string, format: uuid }
+                        displayName: { type: string }
+                        ownCompany: { type: boolean }
+                  canManage: { type: boolean }
+                  workOrders:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, title]
+                      properties:
+                        id: { type: string, format: uuid }
+                        title: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: recordSnag
+      summary: Record a snag on the site; sent from the phone's outbox, so it may arrive after an offline visit.
+      description: >-
+        Anyone who may see the site's snags records one. The id is chosen by the browser and is the mutation id: the
+        same snag again answers 200, a different one under the same id is 409 mutation-reused. The time recorded is
+        when the server received it. Only a manager may link a work order of the same site. 409 site-archived or
+        too-many-snags (500 per site); 422 for an empty or too long location or description, an unknown party or work
+        order.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, location, description]
+              properties:
+                id: { type: string, format: uuid }
+                location: { type: string, minLength: 1, maxLength: 200 }
+                description: { type: string, minLength: 1, maxLength: 1000 }
+                responsibleEmployerId: { type: [string, 'null'], format: uuid }
+                workOrderId: { type: [string, 'null'], format: uuid }
+      responses:
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Snag' }
+        '200':
+          description: A replay of the same snag.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Snag' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/snags:
+    get:
+      operationId: listProjectSnags
+      summary: Every snag on a project's sites, for an administrator's handover list (BC19).
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: The project's snags by site.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [snags]
+                properties:
+                  snags: { type: array, items: { $ref: '#/components/schemas/Snag' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /snags/{id}/actions:
+    post:
+      operationId: actOnSnag
+      summary: Name who must fix a snag, report it fixed, accept it or reopen it, from the version the person saw.
+      description: >-
+        assign (open or fixed) and fix (open) are for anyone who may see the snag; accept (fixed) and reopen (fixed or
+        accepted) for managers, 403 for others. A repeated mutation id with the same action answers 200 with the snag
+        as it is; the id reused for another action is 409 mutation-reused. 409 stale-version or invalid-transition;
+        404 for anyone who may not see the snag.
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [mutationId, action, version]
+              properties:
+                mutationId: { type: string, format: uuid }
+                action: { type: string, enum: [assign, fix, accept, reopen] }
+                version: { type: integer, minimum: 1 }
+                responsibleEmployerId:
+                  type: [string, 'null']
+                  format: uuid
+                  description: For assign; null names nobody.
+      responses:
+        '200':
+          description: The snag after the change.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Snag' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /snags/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getSnagPhoto
+      summary: A snag photo's bytes, with the access of its snag.
+      description: Served with Cache-Control private, no-store and nosniff. Anyone who may not see the snag gets 404.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putSnagPhoto
+      summary: Upload a photo of a snag that is not accepted yet, under the work-order photo rules (ADR 0010).
+      description: >-
+        The body is the image, at most 2 MiB, WebP, JPEG or PNG matching the Content-Type header (422 otherwise; 413
+        when the declared length is too large). A repeat returns 200 with replayed true; the same id with other bytes is
+        409 mutation-reused. Other 409 reasons are snag-accepted, too-many-photos (6 per snag) and storage-budget, which
+        snag photos share with work-order photos. A demo installation answers 403 demo-disabled; one without photo
+        storage 503.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SnagPhotoOutcome' }
+        '200':
+          description: A replay of the same upload.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SnagPhotoOutcome' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/official:
     get:
       operationId: getSiteOfficialStatus
@@ -6041,6 +6231,67 @@ components:
           oneOf:
             - { $ref: '#/components/schemas/CrewMessageLanguage' }
             - { type: 'null' }
+    Snag:
+      type: object
+      description: One defect on a site at handover (BC19, ADR 0037).
+      required:
+        - id
+        - worksiteId
+        - siteLabel
+        - projectId
+        - workOrderId
+        - workOrderTitle
+        - location
+        - description
+        - responsibleEmployerId
+        - responsibleName
+        - state
+        - version
+        - recordedByName
+        - recordedAt
+        - stateSince
+        - updatedAt
+        - photos
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        siteLabel: { type: string }
+        projectId: { type: [string, 'null'], format: uuid }
+        workOrderId: { type: [string, 'null'], format: uuid }
+        workOrderTitle: { type: [string, 'null'], description: Null for anyone but a manager. }
+        location: { type: string }
+        description: { type: string }
+        responsibleEmployerId: { type: [string, 'null'], format: uuid }
+        responsibleName: { type: [string, 'null'] }
+        state: { type: string, enum: [open, fixed, accepted] }
+        version: { type: integer }
+        recordedBy: { type: string, format: uuid }
+        recordedByName: { type: string }
+        recordedAt: { type: string, format: date-time, description: When the server received it. }
+        stateSince: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        photos:
+          type: array
+          items:
+            type: object
+            required: [id, createdAt]
+            properties:
+              id: { type: string, format: uuid }
+              createdAt: { type: string, format: date-time }
+    SnagPhotoOutcome:
+      type: object
+      required: [photo, replayed]
+      properties:
+        photo:
+          type: object
+          required: [id, snagId, contentType, sizeBytes, createdAt]
+          properties:
+            id: { type: string, format: uuid }
+            snagId: { type: string, format: uuid }
+            contentType: { type: string }
+            sizeBytes: { type: integer }
+            createdAt: { type: string, format: date-time }
+        replayed: { type: boolean }
     SentCrewMessage:
       type: object
       required:

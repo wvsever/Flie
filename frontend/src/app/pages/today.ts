@@ -20,6 +20,7 @@ import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
 import { MySchedule } from './my-schedule';
 import { OfficialRegistration } from './official-registration';
+import { SnagsCard } from './snags-card';
 import { Overview } from './overview';
 import { TimeCard } from './time-card';
 import { TodaySites } from './today-sites';
@@ -45,6 +46,7 @@ import { MyWorkOrders } from './work-orders';
     MyWorkOrders,
     OfficialRegistration,
     Overview,
+    SnagsCard,
     TimeCard,
     TodaySites,
     TripCard,
@@ -230,6 +232,8 @@ import { MyWorkOrders } from './work-orders';
                   <flie-my-duties />
                 }
                 <flie-my-work-orders />
+                <!-- Snag lists of today's sites (BC19); each opens on request. -->
+                <flie-snags-card [day]="day()" />
                 <!-- A supervisor's duties make this group long; their mileage goes with the plan. -->
                 @if (!reviewer()) {
                   <flie-trip-card [day]="day()" />
