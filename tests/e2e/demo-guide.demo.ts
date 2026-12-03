@@ -318,3 +318,24 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
       section.getByRole('listitem').filter({ hasText: 'gedetacheerd naar België' }),
     ).toContainText('Niet beslist');
 });
+
+test('Kevin Vermeulen finds an agency invoice two hours over the approved week', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/payroll');
+  await page.getByRole('link', { name: /^Facturen van uitzendkantoren/ }).click();
+  // The page opens on the payroll page's week, this week; last week the agency invoiced two
+  // hours over the approved 38.
+  await page.getByRole('button', { name: /Vorige week/ }).click();
+  const agency = page.getByRole('region', {
+    name: 'Interim Voorbeeld (demo, uitzendkantoor)',
+    exact: true,
+  });
+  const row = agency.getByRole('row', { name: 'Arne Verhaegen' });
+  await expect(row).toContainText('+2:00');
+  await expect(row).toContainText('Te beslissen');
+  // The week before matched and was accepted.
+  await page.getByRole('button', { name: /Vorige week/ }).click();
+  await expect(agency.getByRole('row', { name: 'Arne Verhaegen' })).toContainText('Aanvaard');
+});

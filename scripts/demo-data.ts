@@ -731,6 +731,64 @@ function historyStatements(): string[] {
   ];
 }
 
+/*
+ * A temporary agency worker (BC15, ADR 0038): a temporary work agency placed one worker without a
+ * phone at Mechelen for the two weeks before this one, and the engagement ended last Friday. His
+ * paper week sheets are entered like the roofers'. Outside the core cast, so their names stay.
+ */
+const agencyIds = { employer: randomUUID(), worker: randomUUID() };
+const agencyFrom = twoWeeksAgo;
+const agencyUntil = addDays(lastWeek, 4);
+/** Minutes on his week sheets, per week start, as the approved weeks will hold them. */
+const agencyMinutes = new Map<string, number>();
+
+function agencyStatements(): string[] {
+  const adjustments: string[] = [];
+  const audits: string[] = [];
+  const actor = userOf('sup1');
+  for (let date = agencyFrom; date <= agencyUntil; date = addDays(date, 1)) {
+    if (!isWorkday(date)) continue;
+    // 07:30 to 16:00 with half an hour's break, and to 14:00 on Fridays: 38 hours a week.
+    const stop = isoWeekday(date) === 5 ? 14 * 60 : 16 * 60;
+    const week = mondayOf(date);
+    agencyMinutes.set(week, (agencyMinutes.get(week) ?? 0) + stop - (7 * 60 + 30) - 30);
+    const entered = instant(addDays(date, 1), 7 * 60 + 50);
+    for (const [type, minutes] of [
+      ['start', 7 * 60 + 30],
+      ['break', 12 * 60],
+      ['resume', 12 * 60 + 30],
+      ['stop', stop],
+    ] as const) {
+      const at = instant(date, minutes);
+      adjustments.push(
+        row(
+          randomUUID(),
+          agencyIds.worker,
+          'add',
+          type,
+          at,
+          type === 'start' ? siteIds.mechelen : null,
+          null,
+          text.agency.sheet,
+          actor,
+          entered,
+        ),
+      );
+      audits.push(
+        `(${q(randomUUID())}, ${q(actor)}, 'time.added', 'worker-time', ${q(agencyIds.worker)}, ${q(entered)}, json_object('reason', ${q(text.agency.sheet)}, 'occurredAt', ${q(at)}))`,
+      );
+    }
+  }
+  return [
+    `INSERT INTO employers (id, display_name, own_company, temporary_agency, created_at, updated_at) VALUES ${row(agencyIds.employer, text.agency.name, 0, 1, setupAt, setupAt)};`,
+    `INSERT INTO workers (id, display_name, user_id, active, created_at, updated_at) VALUES ${row(agencyIds.worker, text.agency.worker, null, 1, setupAt, setupAt)};`,
+    `INSERT INTO engagements (id, worker_id, employer_id, starts_on, ends_on, posting_status, created_at, updated_at) VALUES ${row(randomUUID(), agencyIds.worker, agencyIds.employer, agencyFrom, agencyUntil, 'domestic', setupAt, setupAt)};`,
+    `INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES ${row(randomUUID(), agencyIds.worker, siteIds.mechelen, 'crew', agencyFrom, agencyUntil, setupAt, setupAt)};`,
+    `INSERT INTO time_adjustments (id, worker_id, kind, event_type, occurred_at, worksite_id, target_event_id, reason, actor_user_id, created_at) VALUES ${adjustments.join(',\n')};`,
+    `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES ${audits.join(',\n')};`,
+  ];
+}
+
 // ---------------------------------------------------------------------------
 // 3. The running Worker.
 
@@ -1636,6 +1694,54 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
   return { documents: 6, domestic: own };
 }
 
+/**
+ * Agency invoices (BC15, ADR 0038): the office approves both of the agency worker's weeks, types
+ * the agency's invoice lines and accepts the one that matches. Last week's invoice lists two
+ * hours more than were approved and waits for a decision, for the visitor to accept or dispute.
+ */
+async function agencyInvoices(): Promise<{ readonly lines: number; readonly open: number }> {
+  let open = 0;
+  for (const week of [twoWeeksAgo, lastWeek]) {
+    const { timesheets } = await api<{ timesheets: TimesheetRow[] }>(
+      'admin',
+      'GET',
+      `/timesheets?week=${week}`,
+    );
+    const found = timesheets.find((t) => t.workerId === agencyIds.worker);
+    if (found === undefined) throw new Error(`no agency week ${week}`);
+    await api('admin', 'POST', '/timesheets/approve', {
+      workerId: agencyIds.worker,
+      week,
+      revision: found.revision,
+    });
+    const approved = agencyMinutes.get(week) ?? 0;
+    const { line } = await api<{ line: { id: string; version: number } }>(
+      'admin',
+      'POST',
+      '/agency-invoice-lines',
+      {
+        id: randomUUID(),
+        employerId: agencyIds.employer,
+        week,
+        workerId: agencyIds.worker,
+        invoiceReference: `${text.agency.reference}-${week === lastWeek ? '0002' : '0001'}`,
+        invoicedMinutes: week === lastWeek ? approved + 120 : approved,
+      },
+    );
+    if (week === lastWeek) {
+      open += 1;
+      continue;
+    }
+    await api('admin', 'PUT', `/agency-invoice-lines/${line.id}/decision`, {
+      version: line.version,
+      decision: 'accepted',
+      note: null,
+      approvedMinutes: approved,
+    });
+  }
+  return { lines: 2, open };
+}
+
 async function regionsAndScope(): Promise<number> {
   let recorded = 0;
   for (const [site, region] of Object.entries(SITE_REGION) as [SiteKey, string][]) {
@@ -2084,6 +2190,7 @@ async function main(): Promise<void> {
   else wrangler(['d1', 'migrations', 'apply', 'DB']);
   executeSql('base', baseStatements());
   executeSql('history', historyStatements());
+  executeSql('agency', agencyStatements());
 
   const dev = await startServer();
   try {
@@ -2098,6 +2205,7 @@ async function main(): Promise<void> {
     const scoped = await regionsAndScope();
     const chained = await projectChain();
     const { documents: dossierDocuments, domestic } = await dossier();
+    const agency = await agencyInvoices();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -2138,6 +2246,18 @@ async function main(): Promise<void> {
       }>('admin', 'GET', `/worksites/${siteIds.leuven}/crew-messages`)
     ).messages;
 
+    const agencyOpen = (
+      await api<{ lines: { decision: string; invoicedMinutes: number }[] }>(
+        'admin',
+        'GET',
+        `/agency-invoices?week=${lastWeek}`,
+      )
+    ).lines.filter(
+      (line) =>
+        line.decision === 'open' &&
+        line.invoicedMinutes === (agencyMinutes.get(lastWeek) ?? 0) + 120,
+    );
+
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
@@ -2145,6 +2265,10 @@ async function main(): Promise<void> {
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
       ['a dossier with an A1 ending next week', dossierDocuments === 6],
+      [
+        'an agency invoice two hours over the approved week, to decide',
+        agency.lines === 2 && agency.open === 1 && agencyOpen.length === 1,
+      ],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
       [
         'the own crew employed in Belgium, for the ready-to-start check',

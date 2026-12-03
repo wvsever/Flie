@@ -265,6 +265,16 @@ export interface DemoText {
   readonly vehicles: { readonly van1: string; readonly van2: string; readonly pickup: string };
   readonly tripTypo: string;
   readonly payrollFormat: string;
+  /**
+   * A temporary work agency, the worker it placed for two weeks and the reference its invoices
+   * carry (BC15, ADR 0038). Invented; the worker's name is outside the name lists above.
+   */
+  readonly agency: {
+    readonly name: string;
+    readonly worker: string;
+    readonly reference: string;
+    readonly sheet: string;
+  };
 }
 
 export const TEXT: Record<DemoLanguage, DemoText> = {
@@ -393,6 +403,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     tripTypo: 'Eindstand met een cijfer te veel ingetikt.',
     payrollFormat: 'Voorbeeld loonbestand (demo)',
+    agency: {
+      name: 'Interim Voorbeeld (demo, uitzendkantoor)',
+      worker: 'Arne Verhaegen',
+      reference: 'DEMO-UITZ',
+      sheet: 'Ingevoerd van het papieren weekblad van het uitzendkantoor.',
+    },
   },
   fr: {
     company: 'Flie Demo',
@@ -519,6 +535,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     tripTypo: 'Relevé de fin tapé avec un chiffre de trop.',
     payrollFormat: 'Fichier de paie exemple (démo)',
+    agency: {
+      name: 'Intérim Exemple (démo, agence d’intérim)',
+      worker: 'Yannick Delvaux',
+      reference: 'DEMO-INTERIM',
+      sheet: 'Encodé depuis la feuille de semaine papier de l’agence d’intérim.',
+    },
   },
 };
 

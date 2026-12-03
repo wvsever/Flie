@@ -94,6 +94,7 @@ const employer: Employer = {
   id: 'x',
   displayName: 'Employer',
   ownCompany: false,
+  temporaryAgency: false,
   state: 'active',
   version: 1,
 };

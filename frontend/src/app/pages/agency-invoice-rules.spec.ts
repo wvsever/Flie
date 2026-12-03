@@ -1,0 +1,128 @@
+import type { AgencyInvoiceLine, Employer, Worker } from '../api/models';
+import type { PayrollWeek } from '../shared/payroll';
+import { agencySections, openDifferences, parseHours } from './agency-invoice-rules';
+
+const WEEK = '2026-06-08';
+const HOUR = 3_600_000;
+const employer = (id: string, over: Partial<Employer> = {}): Employer => ({
+  id,
+  displayName: `Employer ${id} (synthetic)`,
+  ownCompany: false,
+  temporaryAgency: false,
+  state: 'active',
+  version: 1,
+  ...over,
+});
+const AGENCY = employer('a', { displayName: 'Example Temp (synthetic)', temporaryAgency: true });
+
+const worker = (
+  id: string,
+  employerId: string,
+  startsOn: string,
+  endsOn: string | null,
+): Worker => ({
+  id,
+  displayName: `Worker ${id} (synthetic)`,
+  userId: null,
+  active: true,
+  erased: false,
+  version: 1,
+  engagements: [
+    {
+      id: `g-${id}`,
+      workerId: id,
+      employerId,
+      startsOn,
+      endsOn,
+      postingStatus: 'unknown',
+      postingNote: null,
+      version: 1,
+    },
+  ],
+});
+
+const line = (over: Partial<AgencyInvoiceLine>): AgencyInvoiceLine => ({
+  id: crypto.randomUUID(),
+  employerId: 'a',
+  weekStart: WEEK,
+  workerId: 'w1',
+  invoiceReference: 'SYNTH-INV-1',
+  invoicedMinutes: 40 * 60,
+  decision: 'open',
+  decisionNote: null,
+  decidedApprovedMinutes: null,
+  decidedAt: null,
+  decidedByName: null,
+  version: 1,
+  ...over,
+});
+
+const payroll = (workers: PayrollWeek['workers']): PayrollWeek => ({
+  week: WEEK,
+  timeZone: 'Europe/Brussels',
+  mapping: null,
+  workers,
+});
+const approved = (workerId: string, hours: number): PayrollWeek['workers'][number] => ({
+  workerId,
+  workerName: workerId,
+  timesheet: 'approved',
+  revision: 'r1',
+  approvedAt: `${WEEK}T17:00:00Z`,
+  dailyMs: [hours * HOUR, 0, 0, 0, 0, 0, 0],
+  totalMs: hours * HOUR,
+  absences: [],
+});
+
+describe('agency invoice rules (BC15)', () => {
+  it('shows a two-hour difference for 38 approved and 40 invoiced', () => {
+    const [section] = agencySections(
+      WEEK,
+      [AGENCY, employer('own', { ownCompany: true })],
+      [worker('w1', 'a', '2026-01-01', null), worker('w2', 'own', '2026-01-01', null)],
+      [line({})],
+      payroll([approved('w1', 38)]),
+    );
+    expect(section?.rows).toHaveLength(1);
+    expect(section?.rows[0]).toMatchObject({
+      approval: 'approved',
+      approvedMinutes: 2280,
+      difference: 120,
+      decidedOnOther: false,
+    });
+    expect(openDifferences(section === undefined ? [] : [section])).toBe(1);
+  });
+
+  it('keeps an ended engagement in the weeks it covered, and only those', () => {
+    const ended = worker('w1', 'a', '2026-01-01', '2026-06-09');
+    expect(agencySections(WEEK, [AGENCY], [ended], [], null)[0]?.rows).toHaveLength(1);
+    expect(agencySections('2026-06-15', [AGENCY], [ended], [], null)[0]?.rows).toHaveLength(0);
+  });
+
+  it('counts a whole invoice against a week with nothing approved, and flags a stale decision', () => {
+    const [section] = agencySections(
+      WEEK,
+      [AGENCY],
+      [worker('w1', 'a', '2026-01-01', null)],
+      [line({ decision: 'accepted', decidedApprovedMinutes: 2400, invoicedMinutes: 2400 })],
+      payroll([{ ...approved('w1', 0), timesheet: 'not-approved', totalMs: null, dailyMs: null }]),
+    );
+    expect(section?.rows[0]).toMatchObject({
+      approval: 'not-approved',
+      approvedMinutes: null,
+      difference: 2400,
+      decidedOnOther: true,
+    });
+    // A decided line is not counted as open.
+    expect(openDifferences(section === undefined ? [] : [section])).toBe(0);
+  });
+
+  it('reads hours as invoices print them', () => {
+    expect(parseHours('40')).toBe(2400);
+    expect(parseHours('38,5')).toBe(2310);
+    expect(parseHours('38.25')).toBe(2295);
+    expect(parseHours(' 37:30 ')).toBe(2250);
+    for (const wrong of ['', 'forty', '-2', '38,555', '169', '1:75'])
+      expect(parseHours(wrong)).toBeNull();
+  });
+});

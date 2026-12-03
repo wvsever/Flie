@@ -76,6 +76,7 @@ export async function resetDatabase(): Promise<void> {
       'worksites',
       'project_chain_parties',
       'dossier_documents',
+      'agency_invoice_lines',
       'projects',
       'workers',
       'employers',

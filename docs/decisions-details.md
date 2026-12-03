@@ -704,3 +704,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC12, and later E2 and BC5 for counting days off.
 
 **Owning detail** — [ADR 0033](adr/0033-company-calendar.md)
+
+## D-3540182e-6265-4dde-b043-b42c17a073f1
+
+**Temporary agency workers under the agency as employer, with invoice hours checked against approved weeks**
+
+**Status** — Proposed, awaiting the project owner's acceptance; implemented locally with synthetic data as the first slice of [BC15](belgian-construction-plan.md#ticket-bc15).
+
+**Decision and reason** — An employer can be marked as a temporary work agency; an agency worker is a worker whose dated engagement is with that employer, so the agency stays the legal employer and BE2 already names its number on the worker's official registrations. Administrators type, per agency and ISO week, the invoice reference and the hours per worker on the invoice; Flie keeps no copy of the invoice and receives nothing over Peppol yet. The browser compares the hours with the approved week from the payroll week; the office accepts or disputes each line, a dispute needs a note, and the server records the approved minutes the decision was made against and refuses it when the approval has changed. Lines are versioned and replay-safe, follow time-record retention, survive the end of the engagement and are seen by administrators only.
+
+**Alternatives considered** — A user-company or agency column on each engagement, which would make a second source for the official employer; storing the invoice as a file, which keeps more than the comparison needs; computing the comparison on the server, which the browser can do from data it already reads; receiving invoices over Peppol now, which needs a provider and its own decision.
+
+**Affected tickets** — BC15.
+
+**Owning detail** — [ADR 0038](adr/0038-agency-workers.md)

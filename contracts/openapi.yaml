@@ -1275,6 +1275,153 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /agency-invoices:
+    get:
+      operationId: getAgencyInvoiceWeek
+      summary: The hours typed from agency invoices for one ISO week (BC15, ADR 0038).
+      description: >-
+        Administrators only; anyone else gets 404. The lines not withdrawn, for every temporary work agency.
+        The approved hours to compare with come from GET /payroll/week; the browser computes the differences.
+      parameters:
+        - {
+            name: week,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: The week's lines.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [week, lines]
+                properties:
+                  week: { $ref: '#/components/schemas/LocalDate' }
+                  lines:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/AgencyInvoiceLine'
+                        - type: object
+                          required: [decidedByName]
+                          properties:
+                            decidedByName: { type: [string, 'null'] }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agency-invoice-lines:
+    post:
+      operationId: addAgencyInvoiceLine
+      summary: Records the hours an agency's invoice lists for one worker and week (BC15, ADR 0038).
+      description: >-
+        Administrators only; anyone else gets 404, as does an unknown employer or worker. The employer must be a
+        temporary work agency (409 not-an-agency) that engaged the worker on a day of the week, also if the
+        engagement has since ended (409 no-agency-engagement). One current line per agency, week and worker (409
+        line-exists). The id is chosen by the client: the same request again answers 200, another body 409
+        mutation-reused. An invoice reference, never a copy of the invoice.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, employerId, week, workerId, invoiceReference, invoicedMinutes]
+              properties:
+                id: { type: string, format: uuid }
+                employerId: { type: string, format: uuid }
+                week: { $ref: '#/components/schemas/LocalDate' }
+                workerId: { type: string, format: uuid }
+                invoiceReference: { type: string, minLength: 1, maxLength: 40 }
+                invoicedMinutes: { type: integer, minimum: 0, maximum: 10080 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [line, replayed]
+                properties:
+                  line: { $ref: '#/components/schemas/AgencyInvoiceLine' }
+                  replayed: { type: boolean }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [line, replayed]
+                properties:
+                  line: { $ref: '#/components/schemas/AgencyInvoiceLine' }
+                  replayed: { type: boolean }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agency-invoice-lines/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: changeAgencyInvoiceLine
+      summary: Corrects or withdraws an agency invoice line (BC15, ADR 0038).
+      description: >-
+        Administrators only, against the version read (409 stale-version); the same request again answers 200.
+        New hours or a new reference open the decision again (409 no-change when nothing changes). withdrawn
+        true withdraws the line for good (409 withdrawn afterwards).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+                invoiceReference: { type: string, minLength: 1, maxLength: 40 }
+                invoicedMinutes: { type: integer, minimum: 0, maximum: 10080 }
+                withdrawn: { type: boolean, enum: [true] }
+      responses:
+        '200':
+          description: The line as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgencyInvoiceLine' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agency-invoice-lines/{id}/decision:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: decideAgencyInvoiceLine
+      summary: Accepts or disputes an agency invoice line, with a note (BC15, ADR 0038).
+      description: >-
+        Administrators only, against the version read (409 stale-version); the same request again answers 200. A
+        dispute needs a note of at least 3 characters (422). approvedMinutes is the approved total the office
+        compared with, or null when the week has no approved time; if it no longer matches the approval, 409
+        stale-approval.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, decision, approvedMinutes]
+              properties:
+                version: { type: integer, minimum: 1 }
+                decision: { type: string, enum: [accepted, disputed] }
+                note: { type: [string, 'null'], maxLength: 300 }
+                approvedMinutes: { type: [integer, 'null'], minimum: 0 }
+      responses:
+        '200':
+          description: The line as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgencyInvoiceLine' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /engagements/{id}/posting:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -3929,11 +4076,14 @@ components:
       enum: [active, archived]
     Employer:
       type: object
-      required: [id, displayName, ownCompany, state, version]
+      required: [id, displayName, ownCompany, temporaryAgency, state, version]
       properties:
         id: { type: string, format: uuid }
         displayName: { type: string }
         ownCompany: { type: boolean }
+        temporaryAgency:
+          description: A temporary work agency, the legal employer of the workers it places (BC15, ADR 0038).
+          type: boolean
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     EmployerCreate:
@@ -3941,12 +4091,50 @@ components:
       required: [displayName]
       properties:
         displayName: { type: string, minLength: 1, maxLength: 120 }
+        temporaryAgency: { type: boolean, default: false }
     EmployerPatch:
       type: object
       required: [version]
       properties:
         displayName: { type: string, minLength: 1, maxLength: 120 }
         state: { $ref: '#/components/schemas/RecordState' }
+        temporaryAgency:
+          description: Never true for the company itself (409 own-company).
+          type: boolean
+        version: { type: integer }
+    AgencyInvoiceLine:
+      type: object
+      required:
+        [
+          id,
+          employerId,
+          weekStart,
+          workerId,
+          invoiceReference,
+          invoicedMinutes,
+          decision,
+          decisionNote,
+          decidedApprovedMinutes,
+          decidedBy,
+          decidedAt,
+          withdrawnAt,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        employerId: { type: string, format: uuid }
+        weekStart: { $ref: '#/components/schemas/LocalDate' }
+        workerId: { type: string, format: uuid }
+        invoiceReference: { type: string }
+        invoicedMinutes: { type: integer }
+        decision: { type: string, enum: [open, accepted, disputed] }
+        decisionNote: { type: [string, 'null'] }
+        decidedApprovedMinutes:
+          description: The approved minutes the decision was made against, from the approval snapshot.
+          type: [integer, 'null']
+        decidedBy: { type: [string, 'null'] }
+        decidedAt: { type: [string, 'null'], format: date-time }
+        withdrawnAt: { type: [string, 'null'], format: date-time }
         version: { type: integer }
     Worker:
       type: object

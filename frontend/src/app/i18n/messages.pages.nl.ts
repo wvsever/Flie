@@ -1107,6 +1107,63 @@ export const pagesNl: PageMessages = {
   'payroll.download': 'Loonbestand downloaden',
   'payroll.downloadHint':
     'Eén regel per persoon, dag en soort uren, in exacte uren en minuten, met de versie van de koppeling op elke regel.',
+  'payroll.agencyLink': 'Facturen van uitzendkantoren: de gefactureerde uren naast de goedgekeurde',
+  'agency.title': 'Facturen van uitzendkantoren',
+  'agency.hint':
+    'Typ de uren die de factuur van een uitzendkantoor per werknemer vermeldt, vergelijk ze met de uren die in Flie goedgekeurd zijn en aanvaard of betwist elk verschil met een opmerking.',
+  'agency.backToPayroll': 'Terug naar de loonexport',
+  'agency.openDifferences': 'Lijnen met een verschil waarover nog niet beslist is: {count}.',
+  'agency.noWorkers': 'Dit uitzendkantoor had deze week niemand bij het bedrijf.',
+  'agency.reference': 'Factuurnummer of referentie',
+  'agency.tableOf': 'Uren van {agency}',
+  'agency.worker': 'Werknemer',
+  'agency.approved': 'Goedgekeurd in Flie',
+  'agency.invoiced': 'Op de factuur',
+  'agency.difference': 'Verschil',
+  'agency.decision': 'Beslissing',
+  'agency.decision.open': 'Te beslissen',
+  'agency.decision.accepted': 'Aanvaard',
+  'agency.decision.disputed': 'Betwist',
+  'agency.ended': 'tewerkstelling beëindigd op {date}',
+  'agency.hoursFor': 'Uren op de factuur voor {name}',
+  'agency.saveLines': 'Uren van de factuur opslaan',
+  'agency.decidedBy': '{name} op {date}',
+  'agency.decidedOnOther':
+    'Beslist toen {hours} goedgekeurd was; de goedgekeurde uren zijn sindsdien veranderd. Beslis opnieuw.',
+  'agency.nothingApproved': 'niets',
+  'agency.decideFor': 'Beslissing over de uren van {name}',
+  'agency.note': 'Opmerking (nodig om te betwisten)',
+  'agency.noteNeeded': 'Om te betwisten schrijf je waarom, in minstens 3 tekens.',
+  'agency.accept': 'Aanvaarden',
+  'agency.dispute': 'Betwisten',
+  'agency.decideAgain': 'Opnieuw beslissen',
+  'agency.withdraw': 'Lijn intrekken',
+  'agency.withdrawFor': 'De factuurlijn van {name} intrekken',
+  'agency.noAgencies': 'Nog geen werkgever is als uitzendkantoor aangeduid.',
+  'agency.which': 'Uitzendkantoren',
+  'agency.whichHint':
+    'Vink elke werkgever aan die een uitzendkantoor is. Zijn werknemers staan onder Medewerkers met het uitzendkantoor als werkgever en de gedateerde tewerkstelling.',
+  'agency.noEmployers':
+    'Er zijn nog geen andere werkgevers. Voeg het uitzendkantoor toe onder Medewerkers.',
+  'agency.notes':
+    'Flie bewaart de referentie van de factuur en de uren die je typt, nooit een kopie van de factuur. Facturen ontvangen via Peppol komt later. Officiële aanwezigheidsregistraties voor een uitzendkracht gebruiken het nummer dat onder Officiële nummers voor het uitzendkantoor staat; vraag je adviseur of de jouwe het uitzendkantoor moeten vermelden.',
+  'agency.noTime': 'Geen tijd geregistreerd',
+  'agency.notApproved': 'Nog niet goedgekeurd',
+  'agency.matches': 'Klopt',
+  'agency.referenceNeeded': 'Typ eerst het nummer of de referentie van de factuur.',
+  'agency.hoursWrong': 'De uren voor {name} zijn geen aantal uren, zoals 38, 38,5 of 37:30.',
+  'agency.nothingTyped': 'Typ de uren van minstens één werknemer.',
+  'agency.refused.not-an-agency': 'Deze werkgever is niet als uitzendkantoor aangeduid.',
+  'agency.refused.no-agency-engagement':
+    'Deze werknemer was deze week niet via het uitzendkantoor tewerkgesteld.',
+  'agency.refused.line-exists':
+    'Deze werknemer heeft al een lijn voor dit uitzendkantoor en deze week. Trek ze eerst in om ze opnieuw te typen.',
+  'agency.refused.stale-approval':
+    'De goedgekeurde uren veranderden terwijl je keek. Bekijk de lijn opnieuw en beslis.',
+  'agency.refused.stale-version':
+    'Iemand heeft deze lijn intussen gewijzigd. Ze toont nu wat bewaard is.',
+  'agency.refused.withdrawn': 'Deze lijn is ingetrokken.',
+  'agency.refused.own-company': 'Je eigen bedrijf kan geen uitzendkantoor zijn.',
   'payroll.kind.worked': 'Gewerkte uren',
   'payroll.mappingTitle': 'Loonkoppeling',
   'payroll.mappingIntro':

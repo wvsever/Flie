@@ -1128,6 +1128,65 @@ export const pagesFr: PageMessages = {
   'payroll.download': 'Télécharger le fichier de paie',
   'payroll.downloadHint':
     'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne.',
+  'payroll.agencyLink':
+    'Factures des agences d’intérim : les heures facturées à côté des heures approuvées',
+  'agency.title': 'Factures des agences d’intérim',
+  'agency.hint':
+    'Saisissez les heures que la facture d’une agence d’intérim indique pour chaque travailleur, comparez-les aux heures approuvées dans Flie et acceptez ou contestez chaque écart avec une note.',
+  'agency.backToPayroll': 'Retour à l’export de paie',
+  'agency.openDifferences': 'Lignes avec un écart pas encore tranché : {count}.',
+  'agency.noWorkers': 'Cette agence n’a placé personne dans l’entreprise cette semaine.',
+  'agency.reference': 'Numéro ou référence de la facture',
+  'agency.tableOf': 'Heures de {agency}',
+  'agency.worker': 'Travailleur',
+  'agency.approved': 'Approuvé dans Flie',
+  'agency.invoiced': 'Sur la facture',
+  'agency.difference': 'Écart',
+  'agency.decision': 'Décision',
+  'agency.decision.open': 'À décider',
+  'agency.decision.accepted': 'Acceptée',
+  'agency.decision.disputed': 'Contestée',
+  'agency.ended': 'occupation terminée le {date}',
+  'agency.hoursFor': 'Heures sur la facture pour {name}',
+  'agency.saveLines': 'Enregistrer les heures de la facture',
+  'agency.decidedBy': '{name} le {date}',
+  'agency.decidedOnOther':
+    'Décidé quand {hours} était approuvé ; les heures approuvées ont changé depuis. Décidez à nouveau.',
+  'agency.nothingApproved': 'rien',
+  'agency.decideFor': 'Décision sur les heures de {name}',
+  'agency.note': 'Note (nécessaire pour contester)',
+  'agency.noteNeeded': 'Pour contester, écrivez pourquoi, en au moins 3 caractères.',
+  'agency.accept': 'Accepter',
+  'agency.dispute': 'Contester',
+  'agency.decideAgain': 'Décider à nouveau',
+  'agency.withdraw': 'Retirer la ligne',
+  'agency.withdrawFor': 'Retirer la ligne de facture de {name}',
+  'agency.noAgencies': 'Aucun employeur n’est encore indiqué comme agence d’intérim.',
+  'agency.which': 'Agences d’intérim',
+  'agency.whichHint':
+    'Cochez chaque employeur qui est une agence d’intérim. Ses travailleurs sont enregistrés sous Travailleurs avec l’agence comme employeur et l’occupation datée.',
+  'agency.noEmployers':
+    'Il n’y a pas encore d’autre employeur. Ajoutez l’agence sous Travailleurs.',
+  'agency.notes':
+    'Flie garde la référence de la facture et les heures que vous saisissez, jamais une copie de la facture. La réception des factures via Peppol viendra plus tard. Les enregistrements officiels de présence d’un intérimaire utilisent le numéro enregistré pour l’agence sous Numéros officiels ; demandez à votre conseiller si les vôtres doivent mentionner l’agence.',
+  'agency.noTime': 'Aucun temps enregistré',
+  'agency.notApproved': 'Pas encore approuvé',
+  'agency.matches': 'Concorde',
+  'agency.referenceNeeded': 'Saisissez d’abord le numéro ou la référence de la facture.',
+  'agency.hoursWrong':
+    'Les heures de {name} ne sont pas un nombre d’heures, comme 38, 38,5 ou 37:30.',
+  'agency.nothingTyped': 'Saisissez les heures d’au moins un travailleur.',
+  'agency.refused.not-an-agency': 'Cet employeur n’est pas indiqué comme agence d’intérim.',
+  'agency.refused.no-agency-engagement':
+    'Ce travailleur n’était pas occupé par l’agence cette semaine.',
+  'agency.refused.line-exists':
+    'Ce travailleur a déjà une ligne pour cette agence et cette semaine. Retirez-la d’abord pour la saisir à nouveau.',
+  'agency.refused.stale-approval':
+    'Les heures approuvées ont changé pendant que vous regardiez. Vérifiez la ligne et décidez à nouveau.',
+  'agency.refused.stale-version':
+    'Quelqu’un a modifié cette ligne entre-temps. Elle montre maintenant ce qui est enregistré.',
+  'agency.refused.withdrawn': 'Cette ligne a été retirée.',
+  'agency.refused.own-company': 'Votre propre entreprise ne peut pas être une agence d’intérim.',
   'payroll.kind.worked': 'Heures travaillées',
   'payroll.mappingTitle': 'Correspondance de paie',
   'payroll.mappingIntro':
