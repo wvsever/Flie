@@ -14,6 +14,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Quotations, cost versus budget, invoices, payments and hosting options | [docs/commercial-and-hosting-options.md](commercial-and-hosting-options.md) |
 | Belgian government attendance adapters | [docs/belgium.md](belgium.md) |
 | Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
+| Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
 | Photo capture and private uploads | [docs/photos.md](photos.md) |
 | What works today and what is next | [STATUS.md](../STATUS.md) |
 | Release scope and sequencing | [ROADMAP.md](../ROADMAP.md) |

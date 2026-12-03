@@ -1,0 +1,243 @@
+/**
+ * Local copies of the Belgian legal sources behind the top complaints
+ * (docs/legal-sources.md). Files go to legal-sources/, which git ignores:
+ * the repository keeps only the list, the addresses and the SHA-256 of each
+ * copy, never the texts themselves, so a stale copy cannot pass for the law.
+ *
+ * Justel and the Belgian Official Gazette answer automated requests with a
+ * CAPTCHA page. This script does not get around it: those sources are saved
+ * by a person in a browser and then added with `add`.
+ *
+ * Usage:
+ *   node scripts/legal-sources.ts list             what to get and from where
+ *   node scripts/legal-sources.ts fetch            download the sources a script may fetch
+ *   node scripts/legal-sources.ts add <id> <file>  copy a file saved in a browser
+ *   node scripts/legal-sources.ts verify           compare local copies with recorded hashes
+ */
+import { createHash } from 'node:crypto';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs';
+import { extname, join } from 'node:path';
+import { repoRoot } from './lib.ts';
+
+interface LegalSource {
+  readonly id: string;
+  readonly title: string;
+  /** The address to open, or for `fetch` the file to download. */
+  readonly url: string;
+  /** `fetch`: an official file a script may download. `browser`: a person saves it. */
+  readonly how: 'fetch' | 'browser';
+  /** SHA-256 of the copy recorded in docs/legal-sources.md, if one was taken. */
+  readonly sha256?: string;
+  /** What to look for once the page is open, when the address is not the text itself. */
+  readonly find?: string;
+}
+
+const JUSTEL = 'https://www.ejustice.just.fgov.be/';
+const CODEX = 'https://codex.vlaanderen.be/';
+
+const SOURCES: readonly LegalSource[] = [
+  {
+    id: 'welfare-act-1996',
+    title: 'Act of 4 August 1996 on well-being at work, consolidated (arts. 31bis to 31octies)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1996/08/04/1996012650/justel',
+    how: 'browser',
+  },
+  {
+    id: 'programme-act-2026',
+    title: 'Programme Act of 30 May 2026, title 6, chapter 1 (arts. 124 to 131)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel',
+    how: 'browser',
+  },
+  {
+    id: 'royal-decree-2026-09-16',
+    title: 'Royal decree of 16 September 2026 amending the royal decree of 11 February 2014',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf#Page37',
+    how: 'browser',
+  },
+  {
+    id: 'royal-decree-2014-02-11',
+    title: 'Royal decree of 11 February 2014 on registering presence on worksites',
+    url: JUSTEL,
+    how: 'browser',
+    find: 'Koninklijk besluit, 11 February 2014, Gazette of 21 February 2014',
+  },
+  {
+    id: 'social-security-act-1969',
+    title: 'Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis)',
+    url: JUSTEL,
+    how: 'browser',
+    find: 'Wet, 27 June 1969, Gazette of 25 July 1969',
+  },
+  {
+    id: 'income-tax-code-1992',
+    title: 'Income Tax Code 1992 (arts. 400 to 408, withholding and joint liability for tax debts)',
+    url: JUSTEL,
+    how: 'browser',
+    find: 'Wetboek van de inkomstenbelastingen 1992',
+  },
+  {
+    id: 'social-penal-code-2010',
+    title: 'Social Penal Code (Book II, chapter 5/3, ban on financial subcontracting)',
+    url: JUSTEL,
+    how: 'browser',
+    find: 'Wet, 6 June 2010, Gazette of 1 July 2010, consolidated',
+  },
+  {
+    id: 'subcontracting-act-2024-05-15',
+    title: 'Act of 15 May 2024 that added the ban on financial subcontracting',
+    url: JUSTEL,
+    how: 'browser',
+    find: 'Wet, 15 May 2024, Gazette of 21 June 2024',
+  },
+  {
+    id: 'programme-act-2006-limosa',
+    title: 'Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract',
+    url: 'https://www.workinginbelgium.fgov.be/de/documents/act_mb_28122006.pdf',
+    how: 'fetch',
+    sha256: 'd5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378',
+  },
+  {
+    id: 'siod-checklist-2026',
+    title: 'SIOD construction checklist, version 31 March 2026',
+    url: 'https://www.siod.belgie.be/sites/default/files/2026-04/20260331%20checklist%20bouw.pdf',
+    how: 'fetch',
+    sha256: 'a2aa44291e06acc1debeea88888b56a31ac396630d68d0dd081aac1c8a3e2d2c',
+  },
+  {
+    id: 'e-invoicing-act-2024-02-06',
+    title: 'Act of 6 February 2024 introducing structured e-invoicing',
+    url: JUSTEL,
+    how: 'browser',
+    find: 'Wet, 6 February 2024, Gazette of 20 February 2024; amended by the Act of 10 February 2026',
+  },
+  {
+    id: 'late-payment-act-2002',
+    title: 'Act of 2 August 2002 on late payment in commercial transactions',
+    url: JUSTEL,
+    how: 'browser',
+    find: 'Wet, 2 August 2002, Gazette of 7 August 2002, consolidated',
+  },
+  {
+    id: 'flemish-permit-decree-2014',
+    title: 'Flemish decree of 25 April 2014 on the environmental permit',
+    url: CODEX,
+    how: 'browser',
+    find: 'Decreet, 25 April 2014, Gazette of 23 October 2014',
+  },
+  {
+    id: 'flemish-gipod-decree-2014',
+    title: 'Flemish decree of 4 April 2014 on coordinating works on the public domain (GIPOD)',
+    url: CODEX,
+    how: 'browser',
+    find: 'Decreet, 4 April 2014, Gazette of 7 July 2014',
+  },
+];
+
+const folder = join(repoRoot, 'legal-sources');
+
+function sha256(bytes: Uint8Array): string {
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
+function localCopy(id: string): string | undefined {
+  if (!existsSync(folder)) return undefined;
+  const name = readdirSync(folder).find((file) => file.replace(/\.[^.]+$/, '') === id);
+  return name === undefined ? undefined : join(folder, name);
+}
+
+function list(): void {
+  for (const source of SOURCES) {
+    const copy = localCopy(source.id);
+    console.log(`${source.id}  [${source.how}]${copy === undefined ? '' : '  (local copy)'}`);
+    console.log(`  ${source.title}`);
+    console.log(`  ${source.url}`);
+    if (source.find !== undefined) console.log(`  look for: ${source.find}`);
+  }
+}
+
+async function fetchAll(): Promise<number> {
+  mkdirSync(folder, { recursive: true });
+  let problems = 0;
+  for (const source of SOURCES.filter((s) => s.how === 'fetch')) {
+    const response = await fetch(source.url, { redirect: 'follow' });
+    const type = response.headers.get('content-type') ?? '';
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (!response.ok || !type.includes('pdf')) {
+      console.error(`${source.id}: expected a PDF, got ${response.status} ${type}; not saved`);
+      problems += 1;
+      continue;
+    }
+    writeFileSync(join(folder, `${source.id}.pdf`), bytes);
+    const hash = sha256(bytes);
+    const state =
+      source.sha256 === undefined
+        ? 'no hash recorded'
+        : hash === source.sha256
+          ? 'unchanged'
+          : 'CHANGED since recorded';
+    if (state.startsWith('CHANGED')) problems += 1;
+    console.log(`${source.id}: saved, ${state}, sha256 ${hash}`);
+  }
+  return problems;
+}
+
+function add(id: string | undefined, file: string | undefined): number {
+  const source = SOURCES.find((s) => s.id === id);
+  if (source === undefined || file === undefined || !existsSync(file)) {
+    console.error(
+      'Usage: node scripts/legal-sources.ts add <id> <file>  (ids: node scripts/legal-sources.ts list)',
+    );
+    return 2;
+  }
+  const bytes = readFileSync(file);
+  const text = bytes.toString('latin1');
+  if (/captcha/i.test(text) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(text)) {
+    console.error(
+      `${file} looks like a CAPTCHA page, not the text; open the address in a browser and save the page itself`,
+    );
+    return 1;
+  }
+  mkdirSync(folder, { recursive: true });
+  const target = join(folder, `${source.id}${extname(file).toLowerCase() || '.html'}`);
+  copyFileSync(file, target);
+  console.log(`${source.id}: copied to ${target}`);
+  console.log(
+    `sha256 ${sha256(bytes)}  record it with the retrieval date in docs/legal-sources.md`,
+  );
+  return 0;
+}
+
+function verify(): number {
+  let problems = 0;
+  for (const source of SOURCES) {
+    const copy = localCopy(source.id);
+    if (copy === undefined) continue;
+    const hash = sha256(readFileSync(copy));
+    if (source.sha256 !== undefined && hash !== source.sha256) {
+      console.error(`${source.id}: local copy differs from the recorded hash`);
+      problems += 1;
+    } else {
+      console.log(
+        `${source.id}: ${source.sha256 === undefined ? 'no hash recorded' : 'matches'}, sha256 ${hash}`,
+      );
+    }
+  }
+  return problems;
+}
+
+const [command, ...rest] = process.argv.slice(2);
+if (command === 'list') list();
+else if (command === 'fetch') process.exitCode = (await fetchAll()) === 0 ? 0 : 1;
+else if (command === 'add') process.exitCode = add(rest[0], rest[1]);
+else if (command === 'verify') process.exitCode = verify() === 0 ? 0 : 1;
+else {
+  console.error('Usage: node scripts/legal-sources.ts list | fetch | add <id> <file> | verify');
+  process.exitCode = 2;
+}
