@@ -37,7 +37,7 @@ export const routes: Routes = [
       {
         path: 'plan',
         canActivate: [adminOnly],
-        loadComponent: () => import('./pages/plan').then((m) => m.PlanPage),
+        loadChildren: () => import('./pages/plan.routes').then((m) => m.PLAN_ROUTES),
       },
       {
         path: 'timesheets',

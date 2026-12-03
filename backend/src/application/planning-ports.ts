@@ -1,4 +1,5 @@
 import type { AbsenceCategory } from '../domain/absence-requests';
+import type { CalendarEntry } from '../domain/calendar';
 import type { PlannedShift, TimeRange } from '../domain/planning';
 
 export interface Absence extends TimeRange {
@@ -38,4 +39,14 @@ export interface PlanningStore {
   revisionByMutation(mutationId: string): Promise<ScheduleRevision | null>;
   /** Inserts revision `number`; 'taken' when another publish took that number first. */
   publish(revision: ScheduleRevision): Promise<'published' | 'taken'>;
+  /** Calendar entries that touch the inclusive range (BC12, ADR 0032). */
+  calendarBetween(from: string, to: string): Promise<CalendarEntry[]>;
+  calendarEntries(ids: readonly string[]): Promise<CalendarEntry[]>;
+  /** All or none; 'duplicate-id' when one of the ids exists. Writes an audit event per entry. */
+  addCalendarEntries(
+    entries: readonly CalendarEntry[],
+    actorId: string,
+    at: string,
+  ): Promise<'added' | 'duplicate-id'>;
+  deleteCalendarEntry(id: string, actorId: string, at: string): Promise<boolean>;
 }

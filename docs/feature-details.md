@@ -570,7 +570,7 @@ The evening before and on the day, show the office every planned worker and site
 
 **Sector calendar in planning**
 
-**Status** — Planned.
+**Status** — Partly implemented: a first slice done locally with synthetic data ([ADR 0032](adr/0032-company-calendar.md), accepted). An administrator enters each day or period off (public holiday, collective rest day or building holiday, at most 42 days) by hand or from a CSV file the browser reads and checks line by line, always with where its dates come from; adjusting one means removing it and adding it again. The plan stripes days off with their name and counts the week's shifts on a day off without a reason. Planning a shift on one asks why first; the server refuses it without a reason and keeps the reason with the shift. Changing the calendar changes no shift, published plan or time record, as the API test shows. Workers see the company's days off of the next 60 days under their plan on Today, also offline. Not yet: an iCalendar import, regional or per-site calendars, and counting days off in holiday balances or payroll.
 
 An administrator loads the year's public holidays, the sector's collective rest days and the building holiday for the company's region into planning, from a file or by hand, and can adjust them. The planning board marks those days and warns when a shift is planned on one. The project ships no dates as law: each year's dates come from the company or from a published sector source recorded with its origin.
 

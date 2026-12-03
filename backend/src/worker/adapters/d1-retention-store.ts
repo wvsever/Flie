@@ -50,6 +50,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'customer-access': 'SELECT 1 FROM customer_project_access r WHERE r.id = a.resource_id',
   visit: 'SELECT 1 FROM visits r WHERE r.id = a.resource_id',
   'visit-flag': 'SELECT 1 FROM visit_flags r WHERE r.id = a.resource_id',
+  'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */

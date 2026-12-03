@@ -1213,6 +1213,24 @@ function planDay(key: PersonKey, date: string): PlannedDay {
   return normal;
 }
 
+/**
+ * The company's days off (BC12, ADR 0032), invented for the demo: a collective rest day on the
+ * Friday after next week and a two-week building holiday five weeks ahead, both from one source.
+ */
+const restDay = addDays(thisMonday, 18);
+const closure = { startsOn: addDays(thisMonday, 35), endsOn: addDays(thisMonday, 46) };
+
+async function companyCalendar(): Promise<number> {
+  const { origin, restDay: restName, closure: closureName } = text.calendar;
+  const { entries } = await api<{ entries: unknown[] }>('admin', 'POST', '/calendar/entries', {
+    entries: [
+      { id: randomUUID(), kind: 'rest-day', name: restName, startsOn: restDay, origin },
+      { id: randomUUID(), kind: 'building-holiday', name: closureName, ...closure, origin },
+    ],
+  });
+  return entries.length;
+}
+
 async function plan(): Promise<number> {
   const days: string[] = [];
   for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
@@ -1250,6 +1268,20 @@ async function plan(): Promise<number> {
         shifts += 1;
       }
     }
+  }
+  // One worker is planned on the rest day, for a reason the plan shows (BC12).
+  const repairSite = siteFor('e1', restDay);
+  if (repairSite !== null) {
+    await api('admin', 'POST', '/plan/shifts', {
+      id: randomUUID(),
+      workerId: workerOf('e1'),
+      worksiteId: siteIds[repairSite],
+      date: restDay,
+      startsAt: '08:00',
+      endsAt: '12:00',
+      dayOffReason: text.calendar.dayOffReason,
+    });
+    shifts += 1;
   }
   await api('admin', 'POST', '/plan/publish', { mutationId: randomUUID(), basedOn: null });
   // A change after publishing: next Thursday one worker starts later, for a delivery.
@@ -1999,6 +2031,7 @@ async function main(): Promise<void> {
   try {
     const approvedWeeks = await timesheets();
     const orders = await workOrders();
+    const daysOff = await companyCalendar();
     const shifts = await plan();
     const trips = await vehicles();
     const requests = await timeOffRequests();
@@ -2043,6 +2076,7 @@ async function main(): Promise<void> {
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
       ['a dossier with an A1 ending next week', dossierDocuments === 6],
+      ['a rest day and a building holiday in the company calendar', daysOff === 2],
       ['a completed order signed by the customer', signatures >= 1],
       [
         'people working now (on a working day during working hours)',

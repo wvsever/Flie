@@ -93,6 +93,9 @@ export type RouteId =
   | 'plan.absences.create'
   | 'plan.absence.delete'
   | 'plan.publish'
+  | 'calendar.list'
+  | 'calendar.entries.add'
+  | 'calendar.entry.delete'
   | 'me.schedule'
   | 'photoPolicy.get'
   | 'photoPolicy.update'
@@ -351,6 +354,9 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/plan/absences', methods: { POST: 'plan.absences.create' } },
   { path: '/plan/absences/:id', methods: { DELETE: 'plan.absence.delete' } },
   { path: '/plan/publish', methods: { POST: 'plan.publish' } },
+  { path: '/calendar', methods: { GET: 'calendar.list' } },
+  { path: '/calendar/entries', methods: { POST: 'calendar.entries.add' } },
+  { path: '/calendar/entries/:id', methods: { DELETE: 'calendar.entry.delete' } },
   { path: '/me/schedule', methods: { GET: 'me.schedule' } },
   {
     path: '/me/absence-requests',

@@ -49,6 +49,7 @@ interface ShiftRow {
   starts_at: string;
   ends_at: string;
   note: string;
+  day_off_reason: string | null;
 }
 
 /** Every read carries the days, in date order, so a request is one row and one query. */
@@ -148,6 +149,7 @@ export class D1AbsenceRequestStore implements AbsenceRequestStore {
       startsAt: r.starts_at,
       endsAt: r.ends_at,
       note: r.note,
+      dayOffReason: r.day_off_reason,
     }));
   }
 

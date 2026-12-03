@@ -75,6 +75,7 @@ import { D1EvidenceStore } from './adapters/d1-evidence-store';
 import * as photos from '../application/photos';
 import * as sharedPhotos from '../application/shared-photos';
 import * as planning from '../application/planning';
+import * as calendar from '../application/calendar';
 import * as absenceRequests from '../application/absence-requests';
 import type { AbsenceRequestDeps } from '../application/absence-requests';
 import { D1AbsenceRequestStore } from './adapters/d1-absence-request-store';
@@ -837,6 +838,24 @@ const SITE_HANDLERS = {
     (value) => value,
   ),
   'plan.publish': siteMutation((c, b) => planning.publishPlan(c.sites, c.actor, b), 201),
+  'calendar.list': siteRead(
+    (c) =>
+      calendar.listCalendar(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (entries) => ({ entries }),
+  ),
+  'calendar.entries.add': siteMutation(
+    (c, b) => calendar.addCalendarEntries(c.sites, c.actor, b),
+    201,
+  ),
+  'calendar.entry.delete': siteRead(
+    (c) => calendar.removeCalendarEntry(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
   'me.schedule': siteRead(
     (c) => planning.mySchedule(c.sites, c.actor),
     (schedule) => schedule,
