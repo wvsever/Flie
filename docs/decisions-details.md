@@ -647,6 +647,20 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [ADR 0031](adr/0031-subcontractor-dossier.md)
 
+## D-651b038f-534c-4a7f-9411-3d4cd458559d
+
+**A ready-to-start check, worked out in the browser**
+
+**Status** — Proposed, 3 December 2026, as the first slice of [BC11](belgian-construction-plan.md#ticket-bc11). Awaiting the project owner's acceptance; not implemented.
+
+**Decision and reason** — A **Ready to start** section on the Plan page shows administrators, for today or tomorrow, each planned worker and site as a gap (no engagement that day, no declaration recorded for the site, CIaO required without an official registration link, an ended qualification), as unknown (posting not recorded, a posted worker with no current Limosa or A1 recorded, an obligation the catalogue cannot decide) or as ready, with the next action. It is worked out in the browser from five existing administrator requests, with no new endpoint, table or route, because every fact is already readable and the first download has no room for a new route. It never says that a government declaration exists.
+
+**Alternatives considered** — A server endpoint that computes the items, against the frontend-first rule; a separate page with its own menu entry, which the first-download budget cannot hold; treating a posted worker without Limosa as a breach, which the register cannot support.
+
+**Affected tickets** — BC11, BC4.
+
+**Owning detail** — [ADR 0032](adr/0032-ready-to-start-check.md)
+
 ## D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe
 
 **Customer accounts by invitation, with a read-only project link for small jobs**
