@@ -86,3 +86,22 @@ export function readStrokes(raw: unknown): string | null {
   }
   return raw;
 }
+
+/** The customer's e-mail address for their copy (ADR 0028), at most 254 characters. */
+export const EMAIL_MAX = 254;
+
+/**
+ * The address trimmed and in lower case; null when none was given. Not valid when it does not
+ * look like an address: one "@", no spaces, a dot in the domain.
+ */
+export function readEmail(
+  raw: unknown,
+): { readonly valid: true; readonly email: string | null } | { readonly valid: false } {
+  if (raw === undefined || raw === null) return { valid: true, email: null };
+  if (typeof raw !== 'string') return { valid: false };
+  const email = raw.trim().toLowerCase();
+  if (email === '') return { valid: true, email: null };
+  return email.length <= EMAIL_MAX && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ? { valid: true, email }
+    : { valid: false };
+}
