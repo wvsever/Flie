@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { chainProblem, readCompanyNumber, readParty } from '../../src/domain/chain';
 
-// BC2, ADR 0029: the chain of companies on a project. Synthetic numbers only.
+// BC2, ADR 0030: the chain of companies on a project. Synthetic numbers only.
 describe('the chain of companies on a project', () => {
   it('reads a Belgian company number with its check digits, as typed', () => {
     expect(readCompanyNumber('0123.456.749')).toBe('0123456749');

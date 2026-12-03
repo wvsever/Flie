@@ -189,8 +189,19 @@ export interface DemoText {
   readonly materials: Record<MaterialKey, string>;
   /** The customer who signs a completed order (E1, ADR 0027); invented. */
   readonly customer: string;
-  /** The client of the flats project, at the head of its chain (BC2, ADR 0029); invented. */
+  /** The client of the flats project, at the head of its chain (BC2, ADR 0030); invented. */
   readonly flatsClient: string;
+  /**
+   * The same homeowner as a customer who follows the house renovation (BC18, ADR 0029): an
+   * example.invalid address, and the notes on her visits. No note names a date.
+   */
+  readonly homeowner: {
+    readonly email: string;
+    readonly prepare: string;
+    readonly planned: string;
+    readonly done: string;
+    readonly cantBeThere: string;
+  };
   readonly company: string;
   readonly roofer: string;
   readonly electrician: string;
@@ -330,6 +341,13 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     customer: 'Els Maes (klant, demo)',
     flatsClient: 'Woonproject Voorbeeld nv (demo, opdrachtgever)',
+    homeowner: {
+      email: 'els.maes@example.invalid',
+      prepare: 'Oprit vrijhouden voor de containerwagen en de keuken leegmaken.',
+      planned: 'Plaatsing badkamermeubel.',
+      done: 'Keuze van de vloertegels ter plaatse.',
+      cantBeThere: 'Ik moet die namiddag werken. Kan het een dag later?',
+    },
     paperSheet: 'Ingevoerd van het papieren weekblad van de onderaannemer.',
     noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
     reopenReason: 'Middagpauze op vrijdag ontbreekt.',
@@ -437,6 +455,13 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     customer: 'Claire Dubois (cliente, démo)',
     flatsClient: 'Projet Résidentiel Exemple sa (démo, maître d’ouvrage)',
+    homeowner: {
+      email: 'claire.dubois@example.invalid',
+      prepare: 'Libérer l’allée pour le camion conteneur et vider la cuisine.',
+      planned: 'Pose du meuble de salle de bain.',
+      done: 'Choix du carrelage sur place.',
+      cantBeThere: 'Je travaille cet après-midi-là. Un jour plus tard, est-ce possible ?',
+    },
     paperSheet: 'Encodé depuis la feuille de semaine papier du sous-traitant.',
     noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',
     reopenReason: 'La pause de midi du vendredi manque.',

@@ -58,7 +58,7 @@ test('an administrator creates a site, assigns a worker and the worker sees it t
   await page.getByRole('link', { name: label }).click();
 
   await page.getByLabel('Worker', { exact: true }).selectOption({ label: 'Robin Worker (demo)' });
-  await page.getByRole('button', { name: 'Add' }).click();
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Crew' })).toContainText('Robin Worker (demo)');
   await expectNoAxeViolations(page);
 

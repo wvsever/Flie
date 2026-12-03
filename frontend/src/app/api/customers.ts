@@ -1,0 +1,178 @@
+import { Injectable, inject } from '@angular/core';
+import { Api } from './api';
+import type {
+  Customer,
+  CustomerInvitationCreated,
+  CustomerInvitationPreview,
+  CustomerProjectAccess,
+  CustomerSessionInfo,
+  CustomerVisit,
+  CustomerVisitFlag,
+  StaffVisit,
+  StaffVisitFlag,
+  VisitAction,
+  VisitWindow,
+} from './models';
+
+/**
+ * Customer access (BC18, ADR 0029). Staff endpoints manage customers and visits; customer
+ * endpoints sit under their own path and only answer a customer session. Client-chosen ids and
+ * mutation ids make a repeated request return the same result.
+ */
+@Injectable({ providedIn: 'root' })
+export class CustomerApi {
+  private readonly api = inject(Api);
+
+  // ---- Administrators: customers --------------------------------------------------------
+
+  async listCustomers(): Promise<Customer[]> {
+    return (await this.api.get<{ customers: Customer[] }>('/customers')).customers;
+  }
+
+  createCustomer(input: { id: string; displayName: string; email: string }): Promise<Customer> {
+    return this.api.send<Customer>('POST', '/customers', input);
+  }
+
+  updateCustomer(
+    id: string,
+    input: { expectedVersion: number; displayName?: string; email?: string },
+  ): Promise<Customer> {
+    return this.api.send<Customer>('PATCH', `/customers/${encodeURIComponent(id)}`, input);
+  }
+
+  deactivateCustomer(id: string, expectedVersion: number): Promise<Customer> {
+    return this.api.send<Customer>('POST', `/customers/${encodeURIComponent(id)}/deactivate`, {
+      expectedVersion,
+    });
+  }
+
+  createInvitation(customerId: string): Promise<CustomerInvitationCreated> {
+    return this.api.send<CustomerInvitationCreated>(
+      'POST',
+      `/customers/${encodeURIComponent(customerId)}/invitations`,
+      {},
+    );
+  }
+
+  async revokeInvitation(invitationId: string): Promise<void> {
+    await this.api.send('DELETE', `/customer-invitations/${encodeURIComponent(invitationId)}`);
+  }
+
+  grantProject(
+    customerId: string,
+    input: { id: string; projectId: string; startsOn: string; endsOn: string | null },
+  ): Promise<CustomerProjectAccess> {
+    return this.api.send<CustomerProjectAccess>(
+      'POST',
+      `/customers/${encodeURIComponent(customerId)}/projects`,
+      input,
+    );
+  }
+
+  setAccessEnd(
+    accessId: string,
+    input: { expectedVersion: number; endsOn: string | null },
+  ): Promise<CustomerProjectAccess> {
+    return this.api.send<CustomerProjectAccess>(
+      'PATCH',
+      `/customer-project-access/${encodeURIComponent(accessId)}`,
+      input,
+    );
+  }
+
+  // ---- Public: invitation acceptance ----------------------------------------------------
+
+  previewInvitation(token: string): Promise<CustomerInvitationPreview> {
+    return this.api.send<CustomerInvitationPreview>('POST', '/customer-invitations/preview', {
+      token,
+    });
+  }
+
+  /** Starts sign-in with a provider; the server binds the identity to the invited customer. */
+  async startSignIn(customerInvitationToken: string, provider: string): Promise<string> {
+    const { authorizationUrl } = await this.api.send<{ authorizationUrl: string }>(
+      'POST',
+      '/auth/login',
+      { customerInvitationToken, provider },
+    );
+    return authorizationUrl;
+  }
+
+  // ---- Customers --------------------------------------------------------------------------
+
+  customerSession(): Promise<CustomerSessionInfo> {
+    return this.api.get<CustomerSessionInfo>('/customer/session');
+  }
+
+  async endCustomerSession(): Promise<void> {
+    await this.api.send('DELETE', '/customer/session');
+  }
+
+  async customerProjects(): Promise<{ id: string; label: string }[]> {
+    return (await this.api.get<{ projects: { id: string; label: string }[] }>('/customer/projects'))
+      .projects;
+  }
+
+  async customerVisits(projectId: string): Promise<CustomerVisit[]> {
+    return (
+      await this.api.get<{ visits: CustomerVisit[] }>(
+        `/customer/projects/${encodeURIComponent(projectId)}/visits`,
+      )
+    ).visits;
+  }
+
+  flagVisit(visitId: string, input: { id: string; note: string }): Promise<CustomerVisitFlag> {
+    return this.api.send<CustomerVisitFlag>(
+      'POST',
+      `/customer/visits/${encodeURIComponent(visitId)}/flags`,
+      input,
+    );
+  }
+
+  // ---- Staff: visits ----------------------------------------------------------------------
+
+  async projectVisits(projectId: string): Promise<StaffVisit[]> {
+    return (
+      await this.api.get<{ visits: StaffVisit[] }>(
+        `/projects/${encodeURIComponent(projectId)}/visits`,
+      )
+    ).visits;
+  }
+
+  createVisit(
+    projectId: string,
+    input: {
+      id: string;
+      worksiteId: string;
+      date: string;
+      window: VisitWindow;
+      prepareNote: string | null;
+      state: 'planned' | 'confirmed';
+    },
+  ): Promise<StaffVisit> {
+    return this.api.send<StaffVisit>(
+      'POST',
+      `/projects/${encodeURIComponent(projectId)}/visits`,
+      input,
+    );
+  }
+
+  visitAction(
+    visitId: string,
+    input: { mutationId: string; expectedVersion: number; action: VisitAction },
+  ): Promise<StaffVisit> {
+    return this.api.send<StaffVisit>(
+      'POST',
+      `/visits/${encodeURIComponent(visitId)}/actions`,
+      input,
+    );
+  }
+
+  resolveFlag(flagId: string, mutationId: string): Promise<StaffVisitFlag> {
+    return this.api.send<StaffVisitFlag>(
+      'POST',
+      `/visit-flags/${encodeURIComponent(flagId)}/resolve`,
+      { mutationId },
+    );
+  }
+}

@@ -120,6 +120,7 @@ const en = {
   'common.date': 'Date',
   'error.invalid': 'Please check the highlighted value.',
   'nav.plan': 'Plan',
+  'nav.customers': 'Customers',
 } as const;
 
 export type CoreKey = keyof typeof en;

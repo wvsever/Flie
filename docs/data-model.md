@@ -11,7 +11,7 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | employers | id, display_name. An employing organisation such as a subcontractor. Conveys no access. |
 | workers | id, optional user_id, display_name, active. A subcontractor's worker can exist without a login. |
 | engagements | worker_id, employer_id, start/end. Ending one removes access without rewriting time history. |
-| project_chain_parties | id (client), project_id, parent_id (who hired this party; null for the client), role (client, main contractor, subcontractor), name, company_number (10 digits, mod-97 checked), own_company, contract value excluding VAT (cents), starts_on, ends_on, declaration_status (not declared, declared, not required; null for the client), declaration_reference, declared_on, declaration_note, version. Implemented in BC2, migration 0036; see ADR 0029. |
+| project_chain_parties | id (client), project_id, parent_id (who hired this party; null for the client), role (client, main contractor, subcontractor), name, company_number (10 digits, mod-97 checked), own_company, contract value excluding VAT (cents), starts_on, ends_on, declaration_status (not declared, declared, not required; null for the client), declaration_reference, declared_on, declaration_note, version. Implemented in BC2, migration 0038; see ADR 0030. |
 | projects | id, label, contract value excluding VAT (cents), contract role (main contractor or subcontractor), subcontracting levels below the company, state. The three scope facts are null until recorded (migration 0031). |
 | worksites | id, project_id, label, address, optional coordinates, timezone, region (Flanders, Brussels or Wallonia, null until recorded; migration 0031), active. The physical site. |
 | site_declarations | worksite_id, activity, authority declaration reference, valid_from/to |
@@ -32,6 +32,11 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | vehicle_assignments | id, vehicle_id, worker_id, starts_on, ends_on, version. One worker per vehicle per day. |
 | vehicle_trips | id (client mutation ID), vehicle_id, worker_id, trip_date, recorded and current start/end readings, purpose (category), worksite_id (optional), recorded_by, version. No location. |
 | vehicle_trip_corrections | id (client mutation ID), trip_id, readings before and after, reason, corrected_by |
+| customers | id, display_name, email (contact data, never used to sign in), state, optional oidc_issuer/subject, version. A separate principal, not a member (BC18, ADR 0029, migration 0036). |
+| customer_invitations, customer_sessions | Token **hashes** only; one-use invitations expiring after 7 days; sessions as for members, in their own table. |
+| customer_project_access | customer_id, project_id, starts_on, ends_on, granted_by, version. Which projects a customer may see on a date. |
+| visits | id, project_id, worksite_id, visit_date, time_window (morning, afternoon, day), state (planned, confirmed, done, cancelled), prepare_note, moved_from date and window, version. With visit_changes as history (migration 0037). |
+| visit_flags | id, visit_id, customer_id, note, created_at, resolved_at, resolved_by. "I can't be there"; at most one open flag per customer and visit. |
 | audit_events | actor_id, action, resource_type/id, timestamp, minimal metadata |
 
 The implementation plan's architecture decisions own the rules behind employers, engagements, declarations and versioned statutory policy. Entities for extension tickets, such as badges and materials, are added with their tickets; vehicles and trips arrived with E3 (migration `0027`).

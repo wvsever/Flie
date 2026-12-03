@@ -127,7 +127,33 @@ export type RouteId =
   | 'employer.officialNumber.set'
   | 'employer.officialNumber.remove'
   | 'worksite.officialPlace.set'
-  | 'worksite.officialPlace.remove';
+  | 'worksite.officialPlace.remove'
+  | 'project.visits.list'
+  | 'project.visits.create'
+  | 'visit.act'
+  | 'visitFlag.resolve'
+  | 'customers.list'
+  | 'customers.create'
+  | 'customers.update'
+  | 'customers.deactivate'
+  | 'customers.invitations.create'
+  | 'customerInvitation.revoke'
+  | 'customerInvitations.preview'
+  | 'customers.projects.create'
+  | 'customerProjectAccess.update'
+  | 'dev.customerSignIn'
+  // Customer routes (BC18): only these ids start with `customer.`, and only these resolve a
+  // customer session. Staff route ids must never start with it.
+  | 'customer.session.get'
+  | 'customer.session.delete'
+  | 'customer.projects.list'
+  | 'customer.project.visits'
+  | 'customer.visit.flag';
+
+/** A route served to customers, never to members (ADR 0029). */
+export function isCustomerRoute(route: RouteId): boolean {
+  return route.startsWith('customer.');
+}
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -157,6 +183,22 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/dev/members', methods: { GET: 'dev.members' } },
   { path: '/dev/sign-in', methods: { POST: 'dev.signIn' } },
   { path: '/dev/reviewer', methods: { POST: 'dev.reviewer' } },
+  { path: '/dev/customer-sign-in', methods: { POST: 'dev.customerSignIn' } },
+  { path: '/customers', methods: { GET: 'customers.list', POST: 'customers.create' } },
+  { path: '/customers/:id', methods: { PATCH: 'customers.update' } },
+  { path: '/customers/:id/deactivate', methods: { POST: 'customers.deactivate' } },
+  { path: '/customers/:id/invitations', methods: { POST: 'customers.invitations.create' } },
+  { path: '/customers/:id/projects', methods: { POST: 'customers.projects.create' } },
+  { path: '/customer-invitations/preview', methods: { POST: 'customerInvitations.preview' } },
+  { path: '/customer-invitations/:id', methods: { DELETE: 'customerInvitation.revoke' } },
+  { path: '/customer-project-access/:id', methods: { PATCH: 'customerProjectAccess.update' } },
+  {
+    path: '/customer/session',
+    methods: { GET: 'customer.session.get', DELETE: 'customer.session.delete' },
+  },
+  { path: '/customer/projects', methods: { GET: 'customer.projects.list' } },
+  { path: '/customer/projects/:id/visits', methods: { GET: 'customer.project.visits' } },
+  { path: '/customer/visits/:id/flags', methods: { POST: 'customer.visit.flag' } },
   { path: '/demo/personas', methods: { GET: 'demo.personas' } },
   { path: '/demo/persona', methods: { POST: 'demo.persona' } },
   { path: '/members', methods: { GET: 'members.list' } },
@@ -179,6 +221,12 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'project.chain.list', POST: 'project.chain.add' },
   },
   { path: '/chain-parties/:id', methods: { PATCH: 'chainParty.update' } },
+  {
+    path: '/projects/:id/visits',
+    methods: { GET: 'project.visits.list', POST: 'project.visits.create' },
+  },
+  { path: '/visits/:id/actions', methods: { POST: 'visit.act' } },
+  { path: '/visit-flags/:id/resolve', methods: { POST: 'visitFlag.resolve' } },
   { path: '/worksites', methods: { GET: 'worksites.list', POST: 'worksites.create' } },
   { path: '/worksites/:id', methods: { GET: 'worksite.get', PATCH: 'worksite.update' } },
   {
@@ -299,6 +347,19 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /** Paths with at least one method, for contract drift checks (OpenAPI style). */
 export const ROUTE_PATHS: readonly string[] = ROUTES.map(
   (route) => `${PREFIX}${route.path.replace(/:(\w+)/g, '{$1}')}`,
+);
+
+/** Every route with its method and path under /api/v1, for tests that must cover them all. */
+export const ROUTE_TABLE: readonly {
+  readonly route: RouteId;
+  readonly method: HttpMethod;
+  readonly path: string;
+}[] = ROUTES.flatMap((definition) =>
+  (Object.entries(definition.methods) as [HttpMethod, RouteId][]).map(([method, route]) => ({
+    route,
+    method,
+    path: definition.path,
+  })),
 );
 
 export function isApiPath(pathname: string): boolean {

@@ -13,7 +13,7 @@ export const DECLARATION_SERVICE =
 const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared', 'not-required'];
 
 /**
- * A project's chain of companies, recorded by hand by administrators (BC2, ADR 0029): who hired
+ * A project's chain of companies, recorded by hand by administrators (BC2, ADR 0030): who hired
  * whom, and what is known of each contract's declaration of works. Nothing is sent anywhere, and
  * the declaration of works stays unknown in the obligations until its law is recorded.
  */

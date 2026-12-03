@@ -66,7 +66,7 @@ const values = (p: ChainParty): unknown[] => [
   p.declarationNote,
 ];
 
-/** The chain of companies on a project (BC2, ADR 0029); every change writes an audit event. */
+/** The chain of companies on a project (BC2, ADR 0030); every change writes an audit event. */
 export class D1ChainStore implements ChainStore {
   constructor(
     private readonly db: D1Database,

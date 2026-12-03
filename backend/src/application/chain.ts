@@ -1,5 +1,5 @@
 /**
- * The chain of companies on a project (BC2, ADR 0029), for administrators only. Recorded by hand:
+ * The chain of companies on a project (BC2, ADR 0030), for administrators only. Recorded by hand:
  * nothing here is sent to an authority, and no rule reads it yet. Every change is audited.
  */
 import { chainProblem, PARTIES_PER_PROJECT, readParty, type ChainParty } from '../domain/chain';

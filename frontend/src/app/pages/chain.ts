@@ -1,5 +1,5 @@
 /**
- * Reading a project's chain of companies (BC2, ADR 0029) on the page: the parties in tree order
+ * Reading a project's chain of companies (BC2, ADR 0030) on the page: the parties in tree order
  * with their depth, and how many subcontracting levels sit below the company itself. The server
  * keeps the chain and checks it; this only arranges it.
  */

@@ -1,5 +1,5 @@
 /**
- * The chain of companies on a project, recorded by hand (BC2, ADR 0029): the client, the main
+ * The chain of companies on a project, recorded by hand (BC2, ADR 0030): the client, the main
  * contractor and the subcontractors, who hired whom, and what a person recorded about each
  * contract's declaration of works. No rule reads it yet. Pure functions, no I/O.
  */

@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
-// BC2, ADR 0029: the chain of companies on a project, administrators only. Nothing is sent.
+// BC2, ADR 0030: the chain of companies on a project, administrators only. Nothing is sent.
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 
 interface Party {

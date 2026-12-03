@@ -12,6 +12,7 @@ export type Permission =
   | 'members:list'
   | 'members:manage'
   | 'invitations:manage'
+  | 'customers:manage'
   | 'sites:manage'
   | 'sites:read-supervised'
   | 'workers:manage'
@@ -27,6 +28,7 @@ const GRANTS: Readonly<Record<Role, readonly Permission[]>> = {
     'members:list',
     'members:manage',
     'invitations:manage',
+    'customers:manage',
     'sites:manage',
     'workers:manage',
   ],

@@ -19,7 +19,6 @@ import {
   authenticate,
   beginOidcSignIn,
   changeMemberRole,
-  completeOidcSignIn,
   createInvitation,
   developmentSignIn,
   getCompany,
@@ -56,6 +55,9 @@ import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
+import * as visits from '../application/visits';
+import type { VisitDeps } from '../application/visits';
+import { D1VisitStore } from './adapters/d1-visit-store';
 import { dashboard } from '../application/dashboard';
 import {
   complianceOverview,
@@ -154,7 +156,15 @@ import {
 } from './cookies';
 import type { Env } from './env';
 import { jsonResponse, problemResponse, readJson, type ProblemDetails } from './http';
-import { API_VERSION, classifyRoute, type RouteId } from './routes';
+import { API_VERSION, classifyRoute, isCustomerRoute, type RouteId } from './routes';
+import * as customers from '../application/customers';
+import type { CustomerDeps } from '../application/customers';
+import type {
+  CustomerAccessView,
+  CustomerActor,
+  CustomerView,
+} from '../application/customer-ports';
+import { customerAccess, customerDeps, resolveCustomerActor } from './customer-auth';
 import { sha256Hex, sha256OfBytes, webRandom } from './tokens';
 
 interface Context {
@@ -166,6 +176,7 @@ interface Context {
   readonly deps: IdentityDeps;
   readonly sites: TimesheetDeps &
     WorkOrderDeps &
+    VisitDeps &
     PhotoDeps &
     MaterialDeps &
     ChainDeps &
@@ -180,6 +191,9 @@ interface Context {
   /** The reviewer behind an authenticated demo request; always null elsewhere. */
   readonly reviewer: ReviewerSession | null;
   readonly reviewerDeps: ReviewerDeps;
+  /** The customer behind a request to a customer route (BC18); always null on staff routes. */
+  readonly customer: CustomerActor | null;
+  readonly customers: CustomerDeps;
 }
 
 type Handler = (context: Context) => Promise<Response>;
@@ -361,6 +375,41 @@ function memberJson(member: Member): unknown {
     status: member.status,
     version: member.version,
   };
+}
+
+function customerAccessJson(access: CustomerAccessView): unknown {
+  return {
+    accessId: access.id,
+    projectId: access.projectId,
+    projectLabel: access.projectLabel,
+    startsOn: access.startsOn,
+    endsOn: access.endsOn,
+    version: access.version,
+  };
+}
+
+function customerJson(customer: CustomerView): unknown {
+  return {
+    id: customer.id,
+    displayName: customer.displayName,
+    email: customer.email,
+    state: customer.state,
+    version: customer.version,
+    signedIn: customer.signedIn,
+    pendingInvitation: customer.pendingInvitation,
+    projects: customer.projects.map(customerAccessJson),
+  };
+}
+
+const noContent = (context: Context): Response =>
+  new Response(null, {
+    status: 204,
+    headers: { 'cache-control': 'no-store', 'x-request-id': context.requestId },
+  });
+
+/** What the customer's visit routes need: the visit store, the access check and the zone. */
+function customerVisitDeps(c: Context): visits.CustomerVisitDeps {
+  return { ...c.sites, customerAccess: customerAccess(c.env.DB) };
 }
 
 async function withJson(
@@ -579,6 +628,16 @@ const SITE_HANDLERS = {
   ),
   'workOrder.update': siteMutation((c, b) => workOrders.editWorkOrder(c.sites, c.actor, id(c), b)),
   'workOrder.act': siteMutation((c, b) => workOrders.actOnWorkOrder(c.sites, c.actor, id(c), b)),
+  'project.visits.list': siteRead(
+    (c) => visits.listProjectVisits(c.sites, c.actor, id(c)),
+    (list) => ({ visits: list }),
+  ),
+  'project.visits.create': siteMutation(
+    (c, b) => visits.createVisit(c.sites, c.actor, id(c), b),
+    201,
+  ),
+  'visit.act': siteMutation((c, b) => visits.actOnVisit(c.sites, c.actor, id(c), b)),
+  'visitFlag.resolve': siteMutation((c, b) => visits.resolveVisitFlag(c.sites, c.actor, id(c), b)),
   'photoPolicy.get': siteRead(
     (c) => photos.getPhotoPolicy(c.sites, c.actor),
     (policy) => policy,
@@ -1077,11 +1136,35 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
           { kind: 'unavailable', reason: 'sign-in-not-configured' },
           context.requestId,
         );
-      const input = body as { invitationToken?: unknown; provider?: unknown } | null;
+      const input = body as {
+        invitationToken?: unknown;
+        customerInvitationToken?: unknown;
+        provider?: unknown;
+      } | null;
       const invitationToken =
         typeof input?.invitationToken === 'string' ? input.invitationToken : null;
+      const customerInvitationToken =
+        typeof input?.customerInvitationToken === 'string' ? input.customerInvitationToken : null;
       // A demo has no invitations; reviewers sign in without one.
-      if (invitationToken !== null && demoRestricted(context.demo)) return demoDisabled(context);
+      if (
+        (invitationToken !== null || customerInvitationToken !== null) &&
+        demoRestricted(context.demo)
+      )
+        return demoDisabled(context);
+      if (invitationToken !== null && customerInvitationToken !== null)
+        return failureResponse(
+          { kind: 'invalid', field: 'customerInvitationToken', reason: 'one-invitation' },
+          context.requestId,
+        );
+      let customerInvitationId: string | null = null;
+      if (customerInvitationToken !== null) {
+        const usable = await customers.customerInvitationForSignIn(
+          context.customers,
+          customerInvitationToken,
+        );
+        if (!usable.ok) return failureResponse(usable.failure, context.requestId);
+        customerInvitationId = usable.value;
+      }
       // With one provider the choice is implied; with several the person must choose.
       const providerId =
         typeof input?.provider === 'string'
@@ -1095,6 +1178,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         providerId,
         callbackUrl(context),
         invitationToken,
+        customerInvitationId,
       );
       return respond(context, result, (url) => ({ authorizationUrl: url.toString() }));
     }),
@@ -1124,8 +1208,9 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         sessionCookie(reviewer.value.token, reviewer.value.expiresAt),
       );
     }
-    const result = await completeOidcSignIn(
-      context.deps,
+    // Members and customers (BC18) sign in through the same flow; each gets its own session.
+    const result = await customers.completeSignIn(
+      context.customers,
       context.signIn.find,
       context.url,
       callbackUrl(context),
@@ -1136,10 +1221,11 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       logCallbackRefused(context, reason);
       return redirect(`/sign-in?error=${encodeURIComponent(reason)}`, context.requestId);
     }
+    const { principal, session } = result.value;
     return redirect(
-      '/',
+      principal === 'customer' ? '/customer' : '/',
       context.requestId,
-      sessionCookie(result.value.token, result.value.expiresAt),
+      sessionCookie(session.token, session.expiresAt),
     );
   },
 
@@ -1178,6 +1264,160 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         ? sessionResponse(context, result.value)
         : failureResponse(result.failure, context.requestId);
     });
+  },
+
+  'dev.customerSignIn': (context) => {
+    // The same gate as a member's one-click sign-in: local development or a public demo.
+    if (!memberSignInEnabled(context))
+      return Promise.resolve(failureResponse({ kind: 'not-found' }, context.requestId));
+    return withJson(context, async (body) => {
+      const customerId = (body as { customerId?: unknown } | null)?.customerId;
+      if (typeof customerId !== 'string')
+        return failureResponse(
+          { kind: 'invalid', field: 'customerId', reason: 'required' },
+          context.requestId,
+        );
+      const result = await customers.developmentCustomerSignIn(context.customers, customerId);
+      return result.ok
+        ? sessionResponse(context, result.value)
+        : failureResponse(result.failure, context.requestId);
+    });
+  },
+
+  // ---- Customers (BC18): the office's records, administrators only ----
+  'customers.list': async (c) =>
+    respond(c, await customers.listCustomers(c.customers, c.actor), (list) => ({
+      customers: list.map(customerJson),
+    })),
+  'customers.create': (c) =>
+    withJson(c, async (body) =>
+      respond(c, await customers.createCustomer(c.customers, c.actor, body), customerJson, 201),
+    ),
+  'customers.update': (c) =>
+    withJson(c, async (body) =>
+      respond(c, await customers.updateCustomer(c.customers, c.actor, id(c), body), customerJson),
+    ),
+  'customers.deactivate': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await customers.deactivateCustomer(c.customers, c.actor, id(c), body),
+        customerJson,
+      ),
+    ),
+  'customers.invitations.create': async (c) =>
+    demoRestricted(c.demo)
+      ? demoDisabled(c)
+      : respond(
+          c,
+          await customers.inviteCustomer(c.customers, c.actor, id(c)),
+          // The token is returned once; the office sends the link, Flie sends no email.
+          (invitation) => invitation,
+          201,
+        ),
+  'customerInvitation.revoke': async (c) => {
+    const result = await customers.revokeCustomerInvitation(c.customers, c.actor, id(c));
+    return result.ok ? noContent(c) : failureResponse(result.failure, c.requestId);
+  },
+  'customerInvitations.preview': (c) =>
+    withJson(c, async (body) => {
+      const token = (body as { token?: unknown } | null)?.token;
+      if (typeof token !== 'string')
+        return failureResponse(
+          { kind: 'invalid', field: 'token', reason: 'required' },
+          c.requestId,
+        );
+      return respond(
+        c,
+        await customers.previewCustomerInvitation(c.customers, token),
+        (preview) => preview,
+      );
+    }),
+  'customers.projects.create': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await customers.grantProjectAccess(c.customers, c.actor, id(c), body),
+        customerAccessJson,
+        201,
+      ),
+    ),
+  'customerProjectAccess.update': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await customers.changeAccessEnd(c.customers, c.actor, id(c), body),
+        customerAccessJson,
+      ),
+    ),
+
+  // ---- The customer's own routes: a customer session only, never a member's ----
+  'customer.session.get': (c) =>
+    Promise.resolve(
+      c.customer === null
+        ? failureResponse({ kind: 'unauthenticated' }, c.requestId)
+        : jsonResponse(
+            { customerId: c.customer.customerId, displayName: c.customer.displayName },
+            200,
+            c.requestId,
+          ),
+    ),
+  'customer.session.delete': async (c) => {
+    if (c.customer === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const headers = { 'set-cookie': clearedSessionCookie(), 'cache-control': 'no-store' };
+    try {
+      await customers.customerSignOut(c.customers, c.customer);
+    } catch (error: unknown) {
+      logError(c.requestId, 'could not end a customer session', error);
+      return problemResponse(
+        {
+          status: 503,
+          title: 'Service Unavailable',
+          detail: 'Signed out on this device, but the session could not be ended on the server.',
+          extensions: { reason: 'session-not-ended' },
+        },
+        c.requestId,
+        headers,
+      );
+    }
+    return new Response(null, {
+      status: 204,
+      headers: { ...headers, 'x-request-id': c.requestId },
+    });
+  },
+  'customer.projects.list': async (c) =>
+    respond(c, await customers.myProjects(c.customers, c.customer), (projects) => ({ projects })),
+  'customer.project.visits': async (c) => {
+    if (c.customer === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    return respond(
+      c,
+      await visits.listCustomerVisits(
+        customerVisitDeps(c),
+        c.customer,
+        id(c),
+        await c.customers.today(),
+      ),
+      (list) => ({ visits: list }),
+    );
+  },
+  'customer.visit.flag': (c) => {
+    const customer = c.customer;
+    if (customer === null)
+      return Promise.resolve(failureResponse({ kind: 'unauthenticated' }, c.requestId));
+    return withJson(c, async (body) =>
+      respond(
+        c,
+        await visits.flagVisit(
+          customerVisitDeps(c),
+          customer,
+          id(c),
+          body,
+          c.customers.clock.now(),
+        ),
+        (flag) => flag,
+        201,
+      ),
+    );
   },
 
   'dev.reviewer': async (context) => {
@@ -1391,6 +1631,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     time: new D1TimeStore(env.DB),
     timesheets: new D1TimesheetStore(env.DB),
     workOrders: new D1WorkOrderStore(env.DB),
+    visits: new D1VisitStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     chain: new D1ChainStore(env.DB),
@@ -1450,22 +1691,42 @@ export default {
           // persona the reviewer chose. A misconfigured demo honours no session at all.
           const reviewer =
             demo === 'authenticated' ? await authenticateReviewer(reviewerDeps, token) : null;
+          // A customer route never resolves a member, and a staff route never a customer
+          // (BC18, ADR 0029): each kind of session is anonymous on the other's routes.
+          const customerRoute = isCustomerRoute(match.route);
           const actor =
-            demo === 'authenticated'
-              ? (reviewer?.persona ?? null)
-              : demo === 'misconfigured'
-                ? null
+            customerRoute || demo === 'misconfigured'
+              ? null
+              : demo === 'authenticated'
+                ? (reviewer?.persona ?? null)
                 : await authenticate(deps, token);
+          const customersDeps = customerDeps(env.DB, deps);
+          // Customers exist only where members sign in with their own sessions too.
+          const customer =
+            demo === 'none' || demo === 'public'
+              ? await resolveCustomerActor(match.route, request, customersDeps)
+              : null;
           const limit = limitFor(
             match.route,
             request.method,
             actor?.userId ?? null,
             request.headers.get('cf-connecting-ip'),
             reviewer?.reviewerId ?? null,
+            customer?.customerId ?? null,
           );
           // Counted before the handler runs, so a refused request changes nothing.
           if (limit !== null && !(await rateLimiter(env).allow(limit.kind, limit.key))) {
-            await noteRefusal(env, requestId, limit.kind, actor?.userId ?? null);
+            if (customer !== null)
+              // Logged only: the administrator's alert lists members' limits, not customers'.
+              console.warn(
+                JSON.stringify({
+                  level: 'warn',
+                  requestId,
+                  message: 'rate limit hit',
+                  kind: 'customer',
+                }),
+              );
+            else await noteRefusal(env, requestId, limit.kind, actor?.userId ?? null);
             return problemResponse(
               {
                 status: 429,
@@ -1492,6 +1753,8 @@ export default {
             demo,
             reviewer,
             reviewerDeps,
+            customer,
+            customers: customersDeps,
           };
           return await HANDLERS[match.route](context);
         }

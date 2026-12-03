@@ -119,4 +119,5 @@ export const nl: CoreMessages = {
   'common.date': 'Datum',
   'error.invalid': 'Controleer de aangeduide waarde.',
   'nav.plan': 'Planning',
+  'nav.customers': 'Klanten',
 };

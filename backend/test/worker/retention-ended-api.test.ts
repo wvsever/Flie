@@ -337,6 +337,28 @@ describe('retention of ended and archived records', () => {
     expect(await exists('projects', old.project)).toBe(true);
   });
 
+  it('keeps an archived site that has a customer visit, and still runs to the end', async () => {
+    await setEndedYears(admin, 1);
+    const old = await former(addDays(cutoff(), -10));
+    await env.DB.prepare(
+      "INSERT INTO visits (id, project_id, worksite_id, visit_date, time_window, state, version, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, 'morning', 'done', 1, ?, ?, ?)",
+    )
+      .bind(
+        crypto.randomUUID(),
+        old.project,
+        old.site,
+        addDays(cutoff(), -40),
+        DEMO.admin,
+        on(addDays(cutoff(), -40)),
+        on(addDays(cutoff(), -40)),
+      )
+      .run();
+    await runMaintenance();
+    expect(await exists('workers', old.worker)).toBe(false);
+    expect(await exists('worksites', old.site)).toBe(true);
+    expect(await exists('projects', old.project)).toBe(true);
+  });
+
   it('is safe to repeat: a second run finds nothing more', async () => {
     await setEndedYears(admin, 1);
     await former(addDays(cutoff(), -5));

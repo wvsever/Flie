@@ -1476,7 +1476,7 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
 };
 
 /**
- * The chain of the flats project (BC2, ADR 0029): the client, the company as main contractor
+ * The chain of the flats project (BC2, ADR 0030): the client, the company as main contractor
  * and its two subcontractors, one declaration recorded and one not yet. Synthetic company
  * numbers and references only; nothing is sent anywhere.
  */
@@ -1582,6 +1582,78 @@ async function keptEvidence(
   return 2;
 }
 
+/**
+ * The homeowner of the house renovation follows it as a customer (BC18, ADR 0029): a visit
+ * done last week, a confirmed visit with what to prepare that the office moved, and a planned
+ * visit she does not see yet. She said she can't be there on the moved day, and the office has
+ * not handled it. No invitation is created, so a snapshot carries no token that could be used.
+ */
+async function customerVisits(): Promise<number> {
+  const customerId = randomUUID();
+  await api('admin', 'POST', '/customers', {
+    id: customerId,
+    displayName: text.customer,
+    email: text.homeowner.email,
+  });
+  await api('admin', 'POST', `/customers/${customerId}/projects`, {
+    id: randomUUID(),
+    projectId: projectIds.house,
+    startsOn: weeks[0],
+    endsOn: null,
+  });
+  interface Visit {
+    readonly id: string;
+    readonly version: number;
+  }
+  const add = (
+    date: string,
+    window: string,
+    prepareNote: string,
+    state: 'planned' | 'confirmed',
+  ): Promise<Visit> =>
+    api<Visit>('admin', 'POST', `/projects/${projectIds.house}/visits`, {
+      id: randomUUID(),
+      worksiteId: siteIds.bruges,
+      date,
+      window,
+      prepareNote,
+      state,
+    });
+  const act = (visit: Visit, action: Record<string, unknown>): Promise<Visit> =>
+    api<Visit>('admin', 'POST', `/visits/${visit.id}/actions`, {
+      mutationId: randomUUID(),
+      expectedVersion: visit.version,
+      action,
+    });
+
+  const past = await add(addDays(lastWeek, 1), 'morning', text.homeowner.done, 'confirmed');
+  await act(past, { type: 'done' });
+  const first = workdayFrom(addDays(today, 7));
+  const moved = await add(first, 'morning', text.homeowner.prepare, 'confirmed');
+  await act(moved, { type: 'move', date: workdayFrom(addDays(first, 1)), window: 'afternoon' });
+  await add(workdayFrom(addDays(today, 14)), 'day', text.homeowner.planned, 'planned');
+
+  // The customer's own session, as after accepting an invitation; never part of a snapshot.
+  const signedIn = await fetch(`${base}/api/v1/dev/customer-sign-in`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'sec-fetch-site': 'same-origin' },
+    body: JSON.stringify({ customerId }),
+  });
+  if (signedIn.status !== 204)
+    throw new Error(`customer sign-in answered ${String(signedIn.status)}`);
+  const flagged = await fetch(`${base}/api/v1/customer/visits/${moved.id}/flags`, {
+    method: 'POST',
+    headers: {
+      cookie: (signedIn.headers.get('set-cookie') ?? '').split(';')[0] ?? '',
+      'content-type': 'application/json',
+      'sec-fetch-site': 'same-origin',
+    },
+    body: JSON.stringify({ id: randomUUID(), note: text.homeowner.cantBeThere }),
+  });
+  if (flagged.status !== 201) throw new Error(`the flag answered ${String(flagged.status)}`);
+  return 3;
+}
+
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
   let clockedIn = 0;
@@ -1637,6 +1709,8 @@ const NOT_IN_SNAPSHOT = new Set([
   'sqlite_sequence',
   'sessions',
   'auth_flows',
+  // Customers' sessions (BC18): sign-ins, like members'.
+  'customer_sessions',
   // Demo reviewers and their sessions (ADR 0016 amendment): never part of the company.
   'demo_reviewers',
   'demo_sessions',
@@ -1658,6 +1732,11 @@ const DATE_COLUMNS = new Set([
   'effective_from',
   'evaluation_date',
   'declared_on',
+  // Customer visits (BC18) and their history.
+  'visit_date',
+  'moved_from_date',
+  'date_before',
+  'date_after',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -1716,6 +1795,9 @@ function writeSnapshot(file: string): string {
     const records = parts[index * 2 + 1]?.results ?? [];
     if (table === 'work_order_photos' && records.length > 0) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
+    }
+    if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
+      throw new Error('A demo snapshot must not contain an invitation a customer could accept.');
     }
     const timestamp = (expr: string): string =>
       `strftime('%Y-%m-%dT%H:%M:%fZ', ${expr}, (SELECT m FROM demo_shift WHERE d = substr(${expr}, 1, 10)))`;
@@ -1829,6 +1911,7 @@ async function main(): Promise<void> {
     const scoped = await regionsAndScope();
     const chained = await projectChain();
     const kept = await keptEvidence(declared);
+    const visits = await customerVisits();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -1845,6 +1928,16 @@ async function main(): Promise<void> {
       sites: { kept: { status: string; stale: boolean }[] }[];
     }>('admin', 'GET', `/compliance?date=${addDays(today, -1)}`);
     const keptRows = yesterdays.sites.flatMap((site) => site.kept);
+    const houseVisits = (
+      await api<{
+        visits: {
+          state: string;
+          movedFrom: unknown;
+          prepareNote: string | null;
+          flags: { resolvedAt: string | null }[];
+        }[];
+      }>('admin', 'GET', `/projects/${projectIds.house}/visits`)
+    ).visits;
 
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
@@ -1873,6 +1966,18 @@ async function main(): Promise<void> {
         keptRows.some((row) => row.status === 'confirmed' && !row.stale) &&
           keptRows.some((row) => row.stale),
       ],
+      [
+        'customer visits: done, planned, and moved with a note and an open flag',
+        houseVisits.some((v) => v.state === 'done') &&
+          houseVisits.some((v) => v.state === 'planned') &&
+          houseVisits.some(
+            (v) =>
+              v.state === 'confirmed' &&
+              v.movedFrom !== null &&
+              v.prepareNote !== null &&
+              v.flags.some((flag) => flag.resolvedAt === null),
+          ),
+      ],
     ];
     const seconds = ((performance.now() - started) / 1000).toFixed(1);
     console.log(
@@ -1882,7 +1987,7 @@ async function main(): Promise<void> {
       `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos and ${String(materialRows)} material rows, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     console.log(
-      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations.`,
+      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;

@@ -25,6 +25,8 @@ export interface AuthFlow {
   readonly codeVerifier: string;
   readonly nonce: string;
   readonly invitationId: string | null;
+  /** A customer invitation this attempt accepts (BC18); never set together with `invitationId`. */
+  readonly customerInvitationId: string | null;
   readonly expiresAt: string;
 }
 

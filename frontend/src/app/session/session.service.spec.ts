@@ -6,6 +6,7 @@ import { adminOnly, demoReviewer, signedIn, signedOut } from './guards';
 import type { ApiError } from '../api/api';
 import { Api } from '../api/api';
 import { Session } from './session.service';
+import { customerHint } from './customer-hint';
 
 describe('Session and guards', () => {
   let http: HttpTestingController;
@@ -15,16 +16,44 @@ describe('Session and guards', () => {
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
+    customerHint(false);
   });
 
   async function guard(fn: typeof signedIn): Promise<unknown> {
     return TestBed.runInInjectionContext(() => fn({} as never, {} as never));
   }
 
-  it('sends a signed-out visitor to the sign-in page', async () => {
+  it('sends a signed-out visitor to the sign-in page without asking about a customer', async () => {
     const result = guard(signedIn);
     http.expectOne('/api/v1/session').flush({ user: null });
     expect(TestBed.inject(Router).serializeUrl((await result) as never)).toBe('/sign-in');
+    // A device that never held a customer session makes no request that can only answer 401.
+    http.expectNone('/api/v1/customer/session');
+  });
+
+  it('sends a device that held a customer session to the customer area without asking the server', async () => {
+    customerHint(true);
+    const result = guard(signedIn);
+    http.expectOne('/api/v1/session').flush({ user: null });
+    const router = TestBed.inject(Router);
+    expect(router.serializeUrl((await result) as never)).toBe('/customer');
+    expect(router.serializeUrl((await guard(signedOut)) as never)).toBe('/customer');
+    http.expectNone('/api/v1/customer/session');
+    http.verify();
+  });
+
+  it('sends a visitor without the hint to sign in and asks nothing about customers', async () => {
+    const result = guard(signedIn);
+    http.expectOne('/api/v1/session').flush({ user: null });
+    expect(TestBed.inject(Router).serializeUrl((await result) as never)).toBe('/sign-in');
+    http.expectNone('/api/v1/customer/session');
+  });
+
+  it('does not ask about a customer while the device is offline', async () => {
+    const result = guard(signedIn);
+    http.expectOne('/api/v1/session').error(new ProgressEvent('error'));
+    expect(TestBed.inject(Router).serializeUrl((await result) as never)).toBe('/sign-in');
+    http.expectNone('/api/v1/customer/session');
   });
 
   it('lets a worker in but keeps administration pages for administrators', async () => {

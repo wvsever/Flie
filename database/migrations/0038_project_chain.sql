@@ -1,4 +1,4 @@
--- Migration 0036: the chain of companies on a project, recorded by hand (BC2, ADR 0029).
+-- Migration 0038: the chain of companies on a project, recorded by hand (BC2, ADR 0030).
 -- Each row is a party and, for every party but the client, its contract with the party that
 -- hired it and what a person recorded about that contract's declaration of works. Flie sets no
 -- declaration status itself and claims no authority's answer. Parties go with their project.

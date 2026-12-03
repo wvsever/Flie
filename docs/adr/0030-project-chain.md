@@ -1,4 +1,4 @@
-# ADR 0029 — The chain of companies on a project, recorded by hand
+# ADR 0030 — The chain of companies on a project, recorded by hand
 
 Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC2](../belgian-construction-plan.md#ticket-bc2). Implemented locally with synthetic data. Register entry: [D-9687796e-9dfa-4ce2-beaf-a88a3fe5ac41](../decisions-details.md#d-9687796e-9dfa-4ce2-beaf-a88a3fe5ac41).
 
@@ -17,4 +17,4 @@ BC2 asks Flie to follow the declaration of works (aangifte van werken, art. 30bi
 
 ## Consequences
 
-One new table (`project_chain_parties`, migration 0036), where each party's row also holds its contract with the party above it and what is known of that contract's declaration, and a **Chain of companies** section in each active project's row on the Sites page, read only when opened. At most 100 parties per project. The declaration of works can later be evaluated per contract from these facts. Not in this slice: any rule, a Catena or 30bis adapter, deadlines for declarations, the posted-worker dossier (BC4), and withholding checks (BC3).
+One new table (`project_chain_parties`, migration 0038), where each party's row also holds its contract with the party above it and what is known of that contract's declaration, and a **Chain of companies** section in each active project's row on the Sites page, read only when opened. At most 100 parties per project. The declaration of works can later be evaluated per contract from these facts. Not in this slice: any rule, a Catena or 30bis adapter, deadlines for declarations, the posted-worker dossier (BC4), and withholding checks (BC3).
