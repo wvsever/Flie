@@ -37,6 +37,30 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   selector: 'flie-vehicles',
   imports: [EndDate, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    /* Who has the vehicle, one line each, with its End button beside the name. */
+    .vehicle-assignments {
+      display: grid;
+      gap: 0.25rem;
+      margin: 0.25rem 0 0.5rem;
+      padding: 0;
+      list-style: none;
+    }
+    .vehicle-row {
+      align-items: flex-start;
+    }
+    /* The worker list keeps its prompt readable; the date and button wrap below when needed. */
+    .vehicle-row .grow {
+      min-width: min(100%, 13.5rem);
+    }
+    .vehicle-assignments > li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem 0.75rem;
+    }
+  `,
   template: `
     <div class="page page-split page-split-form">
       <header class="page-header">

@@ -136,6 +136,18 @@ function refusalError(reason: string | null): ApiError {
 }
 
 const STYLES = `
+  textarea {
+    width: 100%;
+    min-height: 6rem;
+    padding: 0.75rem;
+    font: inherit;
+    line-height: 1.4;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    resize: vertical;
+  }
   .wo-row {
     flex-wrap: wrap;
   }
