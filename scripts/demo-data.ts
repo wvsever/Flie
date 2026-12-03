@@ -987,6 +987,7 @@ async function signAsCustomer(as: PersonKey, order: WorkOrder): Promise<void> {
     id: randomUUID(),
     version: current.version,
     signerName: text.customer,
+    signerEmail: 'klant.demo@example.invalid',
     strokes: '60,260 120,140 180,250 240,150 300,240 360,170;420,220 520,200 640,230 760,190',
     shownDigest: createHash('sha256').update(shown).digest('hex'),
   });

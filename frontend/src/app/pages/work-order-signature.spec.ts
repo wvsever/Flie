@@ -47,10 +47,18 @@ const SIGNED: Signature = {
   signedAt: '2026-12-01T15:00:00.000Z',
   capturedByName: 'Robin',
   current: false,
+  signerEmail: null,
+  emails: [],
 };
 
 async function render(
-  options: { reviewer?: boolean; signatures?: Signature[]; language?: 'nl' } = {},
+  options: {
+    reviewer?: boolean;
+    signatures?: Signature[];
+    language?: 'nl';
+    suggestedEmail?: string | null;
+    serverMail?: boolean;
+  } = {},
 ) {
   TestBed.configureTestingModule({
     providers: [
@@ -73,9 +81,11 @@ async function render(
   fixture.componentRef.setInput('reviewer', options.reviewer ?? false);
   fixture.detectChanges();
   await settle(fixture);
-  http
-    .expectOne('/api/v1/work-orders/o1/signatures')
-    .flush({ signatures: options.signatures ?? [] });
+  http.expectOne('/api/v1/work-orders/o1/signatures').flush({
+    signatures: options.signatures ?? [],
+    suggestedEmail: options.suggestedEmail ?? null,
+    serverMail: options.serverMail ?? false,
+  });
   http.expectOne('/api/v1/work-orders/o1/materials').flush({ materials: [BRACKETS] });
   await settle(fixture);
   const root = fixture.nativeElement as HTMLElement;
@@ -93,7 +103,9 @@ describe('WorkOrderSignature', () => {
     expect(text()).toContain('Replace gutter · Harbour Lane 12');
     expect(text()).toContain('8 pieces · gutter bracket');
     expect(text()).toContain('I confirm this work was completed as described.');
-    expect(text()).toContain('The company keeps your name and signature');
+    expect(text()).toContain(
+      'The company keeps your name, signature and, if you give it, your e-mail address',
+    );
     // A name is needed; the drawing is not.
     button('Sign')?.click();
     await settle(fixture);
@@ -168,6 +180,79 @@ describe('WorkOrderSignature', () => {
     window.dispatchEvent(new Event('afterprint'));
     expect(document.body.classList.contains('printing-copy')).toBe(false);
     expect(text()).toContain('Hide the copy');
+  });
+
+  it('suggests the last address at the site and sends what the customer leaves there', async () => {
+    const { fixture, http, root, button } = await render({ suggestedEmail: 'ann@example.invalid' });
+    button('Ask the customer to sign')?.click();
+    await settle(fixture);
+    const email = root.querySelector<HTMLInputElement>('input[name=signerEmail]');
+    const name = root.querySelector<HTMLInputElement>('input[name=signerName]');
+    if (email === null || name === null) throw new Error('fields');
+    expect(email.value).toBe('ann@example.invalid');
+    email.value = 'Bad address';
+    email.dispatchEvent(new Event('input'));
+    name.value = 'Ann';
+    name.dispatchEvent(new Event('input'));
+    button('Sign')?.click();
+    await settle(fixture);
+    expect(root.textContent).toContain('This does not look like an e-mail address.');
+    email.value = ' Ann@Example.Invalid ';
+    email.dispatchEvent(new Event('input'));
+    button('Sign')?.click();
+    let found = http.match('/api/v1/work-orders/o1/signatures');
+    for (let tries = 0; tries < 50 && found.length === 0; tries += 1) {
+      await settle(fixture);
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      found = http.match('/api/v1/work-orders/o1/signatures');
+    }
+    expect(found[0]?.request.body).toMatchObject({ signerEmail: 'ann@example.invalid' });
+  });
+
+  it('e-mails the copy from the phone, and from the company when it is set up', async () => {
+    const current: Signature = {
+      ...SIGNED,
+      orderVersion: 4,
+      current: true,
+      signerEmail: 'ann@example.invalid',
+      emails: [
+        {
+          id: 'e1',
+          recipient: 'ann@example.invalid',
+          state: 'failed',
+          error: 'rate-limited',
+          requestedAt: '2026-12-02T16:00:00.000Z',
+        },
+      ],
+    };
+    const { fixture, http, root, button, text } = await render({
+      signatures: [current],
+      serverMail: true,
+    });
+    button('Copy for the customer')?.click();
+    await settle(fixture);
+    const mail = [...root.querySelectorAll('a')].find(
+      (a) => a.textContent.trim() === 'E-mail from my phone',
+    );
+    expect(mail?.getAttribute('href')).toMatch(/^mailto:ann%40example\.invalid\?subject=/);
+    expect(decodeURIComponent(mail?.getAttribute('href') ?? '')).toContain('Replace gutter');
+    expect(text()).toContain('Not sent to ann@example.invalid');
+    expect(text()).toContain('The mail service’s limit is reached');
+    button('E-mail from the company')?.click();
+    await settle(fixture);
+    const sent = http.expectOne('/api/v1/work-orders/o1/signatures/s1/emails');
+    expect(sent.request.body).toMatchObject({ language: 'en' });
+    sent.flush({ email: { state: 'sent', recipient: 'ann@example.invalid' }, replayed: false });
+    await settle(fixture);
+    expect(text()).toContain('E-mailed to ann@example.invalid.');
+  });
+
+  it('offers no company e-mail without a provider or an address', async () => {
+    const current: Signature = { ...SIGNED, orderVersion: 4, current: true };
+    const { fixture, button } = await render({ signatures: [current], serverMail: true });
+    button('Copy for the customer')?.click();
+    await settle(fixture);
+    expect(button('E-mail from the company')).toBeUndefined();
   });
 
   it('offers no copy of an earlier version', async () => {

@@ -204,6 +204,7 @@ test('the customer signs completed work on the worker’s phone, also offline, a
   await expect(signature).toContainText('I confirm this work was completed as described.');
   await expect(signature).toContainText('Note: Two coats');
   await signature.getByLabel('Your name').fill('Ann Peeters (demo customer)');
+  await signature.getByLabel('E-mail address for your copy (optional)').fill('ann@example.invalid');
   const pad = signature.getByRole('img', { name: 'Signature area' });
   await pad.scrollIntoViewIfNeeded();
   const box = await pad.boundingBox();
@@ -243,6 +244,12 @@ test('the customer signs completed work on the worker’s phone, also offline, a
   await expect(copy).toContainText('Note: Two coats');
   await expect(copy).toContainText('Signed by Ann Peeters (demo customer) on');
   await expect(copy.getByRole('button', { name: 'Print or save as PDF' })).toBeVisible();
+  // From the phone: the mail app opens with the customer's address; no server mail is set up.
+  await expect(copy.getByRole('link', { name: 'E-mail from my phone' })).toHaveAttribute(
+    'href',
+    /^mailto:ann%40example\.invalid\?subject=/,
+  );
+  await expect(copy.getByRole('button', { name: 'E-mail from the company' })).toHaveCount(0);
   await expectNoAxeViolations(supervisor);
   await supervisorContext.close();
 });

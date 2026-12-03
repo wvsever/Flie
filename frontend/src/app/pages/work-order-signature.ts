@@ -13,7 +13,7 @@ import {
   type OnInit,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
-import type { Material, MaterialUnit, Signature, WorkOrder } from '../api/models';
+import type { Material, MaterialUnit, Signature, SignatureList, WorkOrder } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { CompanyProfile } from '../company/company.service';
@@ -119,7 +119,13 @@ const REFUSALS = ['stale-version', 'not-signable', 'changed-since-shown', 'alrea
             {{ i18n.t(copyShown() ? 'copy.hide' : 'copy.show') }}
           </button>
           @if (copyShown()) {
-            <flie-customer-copy [order]="order()" [signature]="signature" [materials]="rows()" />
+            <flie-customer-copy
+              [order]="order()"
+              [signature]="signature"
+              [materials]="rows()"
+              [serverMail]="serverMail()"
+              (emailed)="load()"
+            />
           }
         }
       }
@@ -145,7 +151,7 @@ const REFUSALS = ['stale-version', 'not-signable', 'changed-since-shown', 'alrea
       }
       @if (canSign()) {
         @if (open()) {
-          <form class="panel" (submit)="submit($event)">
+          <form class="panel" novalidate (submit)="submit($event)">
             <p>
               <strong>{{ order().title }}</strong> · {{ order().worksiteLabel }}
             </p>
@@ -175,6 +181,18 @@ const REFUSALS = ['stale-version', 'not-signable', 'changed-since-shown', 'alrea
                 autocomplete="off"
                 [value]="name()"
                 (input)="name.set(value($event))"
+              />
+            </label>
+            <label>
+              <span class="small">{{ i18n.t('signature.email') }}</span>
+              <input
+                type="email"
+                name="signerEmail"
+                maxlength="254"
+                autocomplete="off"
+                inputmode="email"
+                [value]="email()"
+                (input)="email.set(value($event))"
               />
             </label>
             <span class="small">{{ i18n.t('signature.draw') }}</span>
@@ -228,6 +246,9 @@ export class WorkOrderSignature implements OnInit, OnDestroy {
   private readonly materials = signal<Material[]>([]);
   protected readonly open = signal(false);
   protected readonly copyShown = signal(false);
+  protected readonly email = signal('');
+  private readonly suggestedEmail = signal<string | null>(null);
+  protected readonly serverMail = signal(false);
   /** The order's material rows, for the customer's copy. */
   protected readonly rows = computed(() => this.materials());
   protected readonly busy = signal(false);
@@ -307,10 +328,12 @@ export class WorkOrderSignature implements OnInit, OnDestroy {
   async load(): Promise<void> {
     try {
       const [signatures, materials] = await Promise.all([
-        this.api.get<{ signatures: Signature[] }>(this.path_()),
+        this.api.get<SignatureList>(this.path_()),
         this.api.get<{ materials: Material[] }>(this.materialsPath()),
       ]);
-      this.signed.set(signatures.signatures);
+      this.signed.set([...signatures.signatures]);
+      this.suggestedEmail.set(signatures.suggestedEmail);
+      this.serverMail.set(signatures.serverMail);
       this.materials.set(materials.materials);
     } catch {
       // Offline: keep what was shown; the summary uses the material last seen.
@@ -356,6 +379,8 @@ export class WorkOrderSignature implements OnInit, OnDestroy {
   protected start(): void {
     this.message.set(null);
     this.name.set('');
+    // The last address given at this site, which the customer may change or clear.
+    this.email.set(this.suggestedEmail() ?? '');
     this.strokes = [];
     this.open.set(true);
   }
@@ -424,12 +449,18 @@ export class WorkOrderSignature implements OnInit, OnDestroy {
       this.message.set({ text: this.i18n.t('signature.nameMissing'), error: true });
       return;
     }
+    const signerEmail = this.email().trim().toLowerCase();
+    if (signerEmail !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(signerEmail)) {
+      this.message.set({ text: this.i18n.t('signature.emailInvalid'), error: true });
+      return;
+    }
     const order = this.order();
     const body = {
       id: crypto.randomUUID(),
       version: order.version,
       signerName,
       strokes: encodeStrokes(this.strokes),
+      ...(signerEmail === '' ? {} : { signerEmail }),
       shownDigest: await sha256Hex(canonicalSummary(order, this.shownMaterials())),
     };
     this.busy.set(true);
