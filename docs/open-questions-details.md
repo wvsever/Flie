@@ -336,3 +336,14 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 **Evidence that closes it** — Pilot companies' answer to how subcontractors receive and close snags today, and a decision recorded in an ADR that keeps one company per installation ([ADR 0002](adr/0002-single-company-installation.md)) and derives access from the authenticated person, never from a request body.
 
 **Answer** — Closed 3 December 2026 by the project owner's choice, recorded as [D-e4a7700a-f366-4336-88dd-3e92f306e139](decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139) and the [ADR 0040 amendment](adr/0040-snag-list.md#amendment-a-read-only-link-per-subcontractor-accepted-3-december-2026). There is no subcontractor role for now. BC19's second slice is a read-only link per subcontractor and site, made by an administrator, which shows that company's snags there and allows no action. A "subcontractor lead" role, tied explicitly to one employer by an administrator, is reconsidered only if pilots show that subcontractors must act in Flie across features (marking their snags fixed, BC4 references, BC13 deliveries), and then with its own ADR because it changes the access model. A person's company is never derived from their engagement, which would be wrong for temporary agency workers (BC15). Pilot evidence on how subcontractors close snags today is still welcome and would reopen this through that ADR.
+
+## Q-411eada9-d388-4d58-9c13-15f98b6c0d40
+
+**What "one single subcontractor" counts in the declaration-of-works exemption**
+
+**Question** — Art. 31 of the royal decree of 27 December 2007, as amended from 1 January 2014, exempts a contractor "die een beroep doet op één enkel onderaannemer" for works below €5,000 excluding VAT ([legal sources](legal-sources.md#the-declaration-threshold)). When the contractor hires one subcontractor, and that subcontractor hires another, is that one subcontractor (the contractor's direct one) or two (every subcontractor in the chain)? The texts read do not say; RSZ's table counts subcontractors on the contract.
+
+**Status** — Open. **Owner** — Product lead. **Milestone** — Before the declaration-of-works rule ([ADR 0042](adr/0042-declaration-of-works-rule.md)) is released.
+
+**Evidence that closes it** — RSZ's written answer to [question 14](questions-for-rsz.md#declaration-of-works), or a social secretariat's or labour lawyer's reading with its source. Until then the case stays unknown below €30,000.
+

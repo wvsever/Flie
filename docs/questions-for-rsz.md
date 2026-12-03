@@ -62,3 +62,12 @@ Serves [Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2](open-questions-details.md#q-2ffb
 | # | Question | What is known today | Asked | Answer |
 |---|---|---|---|---|
 | 13 | How does the check and the withholding apply to a partial payment, an advance and a credit note on the same contract? | The check is due at the contract and before each payment; the sources read do not address partial payments, advances or credit notes ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)). | — | — |
+
+## Declaration of works
+
+Serves [Q-411eada9-d388-4d58-9c13-15f98b6c0d40](open-questions-details.md#q-411eada9-d388-4d58-9c13-15f98b6c0d40) (what "one single subcontractor" counts).
+
+| # | Question | What is known today | Asked | Answer |
+|---|---|---|---|---|
+| 14 | For the exemption of art. 31 of the royal decree of 27 December 2007 below €5,000 with "één enkel onderaannemer": when the contractor's only subcontractor hires a subcontractor of its own, does the exemption still apply? | Art. 31 as amended by the royal decree of 21 December 2013 from 1 January 2014; art. 30bis, § 9, allows no exemption with more subcontractors ([legal sources](legal-sources.md#the-declaration-threshold)). | — | — |
+

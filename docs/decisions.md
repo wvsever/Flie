@@ -70,3 +70,4 @@
 | [D-195faa81-57c5-45b9-8b27-71767d7feb0f](decisions-details.md#d-195faa81-57c5-45b9-8b27-71767d7feb0f) | Municipal and road-authority permits per site, recorded by hand |
 | [D-dd90e146-65c5-4933-921b-3cad7fed7574](decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574) | Expense receipts by photo, sent with the photo through the outbox and decided on their version |
 | [D-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad](decisions-details.md#d-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad) | Counterparty withholding checks recorded by hand, append-only, with no clearance |
+| [D-74173963-02d4-4a0b-adfe-f83b3eda837c](decisions-details.md#d-74173963-02d4-4a0b-adfe-f83b3eda837c) | Declaration of works as a validated rule from art. 30bis and art. 31 of the royal decree of 27 December 2007 (proposed) |
