@@ -63,9 +63,10 @@ describe('reading a crew message', () => {
       { language: 'nl', body: 'Helm op.', suggested: false },
       { language: 'fr', body: 'Casque.', suggested: true },
     ]);
-    expect(read({ texts: [{ language: 'nl', body: 'Helm op.', suggested: true }] })).toMatchObject(
-      { ok: false, problem: { field: 'texts.nl', reason: 'original-suggested' } },
-    );
+    expect(read({ texts: [{ language: 'nl', body: 'Helm op.', suggested: true }] })).toMatchObject({
+      ok: false,
+      problem: { field: 'texts.nl', reason: 'original-suggested' },
+    });
     expect(
       read({
         texts: [
