@@ -343,8 +343,10 @@ export async function uploadSnagPhoto(
     return fail({ kind: 'invalid', field: 'contentType', reason: 'type' });
 
   const sha256 = await deps.sha256Hex(bytes);
-  const existing = await deps.snags.getPhoto(photoId);
-  if (existing !== null) {
+  /** The same photo sent again, also while the first request is still running, is a replay. */
+  const replay = async (
+    existing: SnagPhoto,
+  ): Promise<Result<{ photo: SnagPhotoView; replayed: boolean }>> => {
     const same =
       existing.snagId === snag.id &&
       existing.uploaderUserId === scope.actor.userId &&
@@ -352,7 +354,9 @@ export async function uploadSnagPhoto(
     if (!same) return fail({ kind: 'conflict', reason: 'mutation-reused' });
     if (existing.state === 'stored') return ok({ photo: photoView(existing), replayed: true });
     return storePhoto(deps, scope.actor, existing, bytes, true);
-  }
+  };
+  const existing = await deps.snags.getPhoto(photoId);
+  if (existing !== null) return replay(existing);
 
   if (snag.state === 'accepted') return fail({ kind: 'conflict', reason: 'snag-accepted' });
   if ((await deps.snags.countPhotos(snag.id)) >= PHOTOS_PER_SNAG)
@@ -375,8 +379,11 @@ export async function uploadSnagPhoto(
     state: 'reserved',
     createdAt: now,
   };
-  if ((await deps.snags.reservePhoto(photo)) === 'duplicate-id')
-    return fail({ kind: 'conflict', reason: 'mutation-reused' });
+  if ((await deps.snags.reservePhoto(photo)) === 'duplicate-id') {
+    // Another request with this id reserved it between the read above and this write.
+    const raced = await deps.snags.getPhoto(photoId);
+    return raced === null ? fail({ kind: 'conflict', reason: 'mutation-reused' }) : replay(raced);
+  }
   return storePhoto(deps, scope.actor, photo, bytes, false);
 }
 

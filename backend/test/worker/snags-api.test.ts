@@ -324,6 +324,20 @@ describe('snag photos', () => {
     expect(policy).toMatchObject({ photoCount: 1, storedBytes: JPEG.byteLength });
   });
 
+  it('treats the same photo sent twice at once as one upload', async () => {
+    const snag = await json<Snag>(await record());
+    const photoId = crypto.randomUUID();
+    const answers = await Promise.all([
+      putPhoto(robin, snag.id, photoId),
+      putPhoto(robin, snag.id, photoId),
+    ]);
+    expect(answers.map((answer) => answer.status).sort()).toEqual([200, 201]);
+    const policy = await json<{ photoCount: number }>(
+      await call('/api/v1/photo-policy', { cookie: admin }),
+    );
+    expect(policy.photoCount).toBe(1);
+  });
+
   it('refuses a photo once the snag is accepted', async () => {
     let snag = await json<Snag>(await record());
     snag = await json<Snag>(await act(snag, 'fix', robin));
