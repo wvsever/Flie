@@ -640,15 +640,15 @@ For a private customer who applies for a regional renovation premium, produce th
 
 ## FEAT-6edc9ca9-935b-4c26-a1c9-6a2398e33d13
 
-**Customer link per project**
+**Customer access per project**
 
-**Status** — Planned.
+**Status** — Planned. Design accepted in [ADR 0028](adr/0028-customer-access.md).
 
-Give a customer a private link, without an account, to follow one project: selected progress photos, the list of extra works to approve, and handover sign-off. The office chooses what is shared. A link can be revoked and expires.
+A customer of the company signs in, after an invitation, to follow their own projects: when the company is coming (a date and a morning, afternoon or whole-day window, what to prepare, and any move), and later selected progress photos, extra works to approve and the handover sign-off. The customer can say they cannot be there; the office decides. For small jobs the office may share a read-only link instead, which shows the visits and selected photos, expires and can be revoked. Customers never see worker names, hours, costs or other projects.
 
 **Delivery tickets** [BC18](belgian-construction-plan.md#ticket-bc18).
 
-**Acceptance scenario** — Share two photos and one extra-work proposal. The customer approves it from the link and the approval is recorded with time and the link used. A revoked or expired link shows nothing. The link exposes no worker names, hours, costs or other projects.
+**Acceptance scenario** — Invite a customer to one project and confirm a visit for Tuesday morning, then move it to Thursday: the customer sees "moved from Tuesday morning to Thursday morning", flags that they cannot be there, and the office sees the flag. The customer cannot open another project. A read-only link shows the visit and two selected photos; once revoked it shows nothing.
 
 ## FEAT-10962736-98ef-49d7-98f7-f708036e137d
 

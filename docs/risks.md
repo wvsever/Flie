@@ -19,3 +19,4 @@
 | [K-6c27952c-8ef3-4318-947e-53e8f28f392d](risks-details.md#k-6c27952c-8ef3-4318-947e-53e8f28f392d) | Integration fees, availability and scope creep |
 | [K-b9cef924-482f-4c0c-9726-51a1c4f445c2](risks-details.md#k-b9cef924-482f-4c0c-9726-51a1c4f445c2) | Abuse of a public demo installation |
 | [K-cc5c665d-721a-4af9-b9e8-45c47d9b789a](risks-details.md#k-cc5c665d-721a-4af9-b9e8-45c47d9b789a) | Reviewer/persona confusion, provider validation and shared demo abuse |
+| [K-2a62bbd6-1245-4272-ad1e-4dd706e4092e](risks-details.md#k-2a62bbd6-1245-4272-ad1e-4dd706e4092e) | Customer sessions or project links reaching staff or other customers' data |

@@ -604,3 +604,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Progress** — 2 December 2026: a [copy for the customer](adr/0027-customer-signatures.md#amendment-a-copy-for-the-customer-2-december-2026), proposed and awaiting the owner's acceptance, shows the current signed work as a page the phone prints or saves as a PDF, made in the browser with nothing stored or sent.
 
 **Owning detail** — [ADR 0027](adr/0027-customer-signatures.md)
+
+## D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe
+
+**Customer accounts by invitation, with a read-only project link for small jobs**
+
+**Status** — Accepted by the project owner, 3 December 2026, as the design of [BC18](belgian-construction-plan.md#ticket-bc18). Planned; not implemented.
+
+**Decision and reason** — A customer of the company can follow their own projects in Flie: the visits the office confirmed (date and morning, afternoon or whole-day window), selected photos, and later extra works to approve and the handover sign-off. An administrator invites the customer by name and email address; the customer signs in with any provider the installation offers, including a code by email through an OIDC provider, and Flie binds the provider's issuer and subject, never the email address. Customers are a separate kind of principal with their own sessions and endpoints, not a member role, and never see worker names, shift times, hours or costs. For small jobs the office may instead share a read-only link per project that expires and can be revoked; it shows visits and selected photos only, and every action needs an account. An account proves who approved, and a forwarded link exposes little.
+
+**Alternatives considered** — A link only (the first BC18 plan), whose approvals cannot show who gave them; a customer role among members, where one forgotten check leaks staff data; signing in by email address, which allows takeover through an unverified claim; showing the published plan, which exposes workers and every reshuffle.
+
+**Affected tickets** — BC18, and BC9, BC10 and BC19 for approvals.
+
+**Owning detail** — [ADR 0028](adr/0028-customer-access.md)
