@@ -7,6 +7,7 @@
  * what was recorded.
  */
 import { isActiveOn, isValidRange, overlaps, type DateRange, type LocalDate } from './dates';
+import type { EmissionFacts } from './low-emission-zones';
 import type { RecordState } from './sites';
 
 export const ODOMETER_UNITS = ['km', 'mi'] as const;
@@ -29,7 +30,8 @@ export const VEHICLE_LABEL_MAX = 80;
 export const PLATE_MAX = 20;
 export const CORRECTION_REASON_RANGE = [3, 500] as const;
 
-export interface Vehicle {
+/** A company vehicle; its emission facts are what a low-emission zone check reads (ADR 0034). */
+export interface Vehicle extends EmissionFacts {
   readonly id: string;
   readonly label: string;
   /** Optional registration plate, as the company writes it; never validated against a register. */

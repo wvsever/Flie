@@ -722,6 +722,24 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
+**Results: low-emission zones checked against planned vehicles (BC21, first slice), 3 December 2026** — [ADR 0034](adr/0034-low-emission-zones.md), proposed and awaiting the owner's acceptance, migration `0044`. Local only, an invented zone and source on `example.invalid`; no city's rule is shipped or claimed.
+
+`npm run check` passed with exit 0 in 5 minutes 50 seconds, after two earlier runs failed: the first on the backup rehearsal, because a column on `worksites` referring to the new zones table could not be restored in table order (now a table of its own), and the second on a demo-guide browser test that found Dries's address twice when the demo had clocked him in (the assertion now looks in the sites card). The passing run: 934 backend tests in workerd and 21 on Node.js, 390 Angular tests, workload 2, a first download of 299.85 kB raw and 80.98 kB with Brotli (unchanged from main), smoke 14/14, backup 18/18 over 61 tables, bootstrap 10/10, Node host 15/15, 11 demo browser tests and 156 Playwright tests.
+
+| Check | Actual result |
+|---|---|
+| Rule versions | Criteria are allowed, not allowed or from a minimum Euro standard per fuel and category; a fuel and category covered twice is 422 `overlapping-criteria`, a minimum without `minimum` access (or the reverse) 422, an `http` source 422 `https`, a source read in the future 422. On equal days the version recorded last is in force. |
+| Zones and sites | A zone is archived only once no active site lies in it (409 `zone-in-use`); an archived zone takes no site or version (409 `zone-archived`). An unknown site is 404, an unknown zone 422. |
+| Vehicle facts | Fuel, category and Euro standard are recorded on creation, changed with the version and cleared with null; an unknown category is 422 with its field. |
+| Kept plans | A plan kept with a reason is 201; the same request 200 `replayed`; the same id with another reason 409 `mutation-reused`. A newer version from an earlier day makes the old one 409 `stale-rule`, while a day before it still keeps. A site outside the version's zone is 409 `site-not-in-zone`. The audit event names the records, never the reason. |
+| Access | Supervisors and workers get 403 on all seven routes; no session 401. In the browser a supervisor's site page shows no zone card. |
+| Retention | A kept plan dated before the ended-record cutoff is deleted, and then its archived site and vehicle go too. |
+| Check in the browser | Angular tests: an older diesel van is not allowed below the minimum and a newer one is; a banned fuel is never allowed; a missing fact, an uncovered fuel and category, a site without a zone and a day before any version are *not checked*, never allowed; a kept plan counts only for its version. |
+| Screens | The Plan card stays hidden and reads nothing more when no zone is recorded; it words the reason with the source link, keeps a plan with a reason and lists what was not checked. The browser test records a zone and version, an old van with its facts, puts a site in the zone, plans the van there, sees the warning and keeps it with a reason; axe passes, and the accessibility gate passes in three languages at 320 CSS pixels. |
+| Demo | An invented zone whose name and source say so lies around the Brugge site; Bestelwagen 1 (diesel, Euro 5) warns on Dries's days there with the first one kept, Bestelwagen 2 (Euro 6d) does not; the self-check passes. |
+
+- **Not proven:** that any recorded criteria match a city's real rules (Flie records what the company read); exemptions and day permits as records; the screens on physical phones.
+
 **Results: the chain of companies on a project (BC2, first slice), 3 December 2026** — [ADR 0030](adr/0030-project-chain.md), accepted, migration `0038`. Local only, synthetic company numbers and references; nothing sent.
 
 `npm run check` passed with exit 0 in 5 minutes 54 seconds on the first run: 798 backend tests in workerd and 21 on Node.js, 304 Angular tests, workload 2, a first download of 299.36 kB raw and 80.92 kB with Brotli, smoke 14/14, backup 18/18 over 49 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 144 Playwright tests.

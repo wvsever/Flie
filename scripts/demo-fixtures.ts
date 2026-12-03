@@ -253,6 +253,8 @@ export interface DemoText {
   readonly concreteNote: string;
   readonly helpNote: string;
   readonly vehicles: { readonly van1: string; readonly van2: string; readonly pickup: string };
+  /** An invented low-emission zone and rule (BC21): never a real city's rule. */
+  readonly zone: { readonly name: string; readonly source: string; readonly kept: string };
   readonly tripTypo: string;
   readonly payrollFormat: string;
 }
@@ -373,6 +375,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       van2: 'Bestelwagen 2 (demo)',
       pickup: 'Pick-up met laadbak (demo)',
     },
+    zone: {
+      name: 'Voorbeeldzone (demo, verzonnen regel)',
+      source: 'Verzonnen regel voor de demo, niet de regel van een stad',
+      kept: 'Dagpas aangevraagd voor de levering (demo).',
+    },
     tripTypo: 'Eindstand met een cijfer te veel ingetikt.',
     payrollFormat: 'Voorbeeld loonbestand (demo)',
   },
@@ -490,6 +497,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       van1: 'Camionnette 1 (démo)',
       van2: 'Camionnette 2 (démo)',
       pickup: 'Pick-up à benne (démo)',
+    },
+    zone: {
+      name: 'Zone exemple (démo, règle inventée)',
+      source: 'Règle inventée pour la démo, pas la règle d’une ville',
+      kept: 'Pass journalier demandé pour la livraison (démo).',
     },
     tripTypo: 'Relevé de fin tapé avec un chiffre de trop.',
     payrollFormat: 'Fichier de paie exemple (démo)',

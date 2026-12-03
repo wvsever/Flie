@@ -44,6 +44,8 @@ import {
 import { D1DeclarationStore } from './adapters/d1-declaration-store';
 import * as vehicles from '../application/vehicles';
 import { D1VehicleStore } from './adapters/d1-vehicle-store';
+import * as zones from '../application/low-emission-zones';
+import { D1LowEmissionStore } from './adapters/d1-low-emission-store';
 import { D1SubmissionStore } from './adapters/d1-submission-store';
 import { ciaoStartDate, officialProviders } from './official-providers';
 import * as officialIds from '../application/official-identifiers';
@@ -973,7 +975,48 @@ const SITE_HANDLERS = {
       const result = await vehicles.correctTrip(vehicleDeps(c), c.actor, id(c), body);
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
+  'lowEmissionZones.list': siteRead(
+    (c) => zones.listZones(zoneDeps(c), c.actor),
+    (list) => ({ zones: list }),
+  ),
+  'lowEmissionZones.create': siteMutation((c, b) => zones.createZone(zoneDeps(c), c.actor, b), 201),
+  'lowEmissionZone.update': siteMutation((c, b) =>
+    zones.updateZone(zoneDeps(c), c.actor, id(c), b),
+  ),
+  'lowEmissionZone.rules.create': siteMutation(
+    (c, b) => zones.addRule(zoneDeps(c), c.actor, id(c), b),
+    201,
+  ),
+  'worksite.lowEmissionZone.set': siteMutation((c, b) =>
+    zones.setSiteZone(zoneDeps(c), c.actor, id(c), b),
+  ),
+  'lowEmissionExceptions.list': siteRead(
+    (c) =>
+      zones.listExceptions(
+        zoneDeps(c),
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (list) => ({ exceptions: list }),
+  ),
+  'lowEmissionExceptions.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await zones.keepPlan(zoneDeps(c), c.actor, body);
+      // A replay answers 200 with the stored exception, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
 } satisfies Partial<Record<RouteId, Handler>>;
+
+/** Low-emission zones (BC21, ADR 0034). */
+function zoneDeps(c: Context): zones.ZoneDeps {
+  return {
+    zones: new D1LowEmissionStore(c.env.DB),
+    clock: c.sites.clock,
+    random: c.sites.random,
+    companyTimeZone: c.sites.companyTimeZone,
+  };
+}
 
 /** Vehicles and trips (E3, ADR 0021). */
 function vehicleDeps(c: Context): vehicles.VehicleDeps {

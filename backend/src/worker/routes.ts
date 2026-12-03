@@ -118,6 +118,13 @@ export type RouteId =
   | 'trips.list'
   | 'trip.get'
   | 'trip.corrections.create'
+  | 'lowEmissionZones.list'
+  | 'lowEmissionZones.create'
+  | 'lowEmissionZone.update'
+  | 'lowEmissionZone.rules.create'
+  | 'worksite.lowEmissionZone.set'
+  | 'lowEmissionExceptions.list'
+  | 'lowEmissionExceptions.create'
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
@@ -281,6 +288,17 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/trips', methods: { GET: 'trips.list' } },
   { path: '/trips/:id', methods: { GET: 'trip.get' } },
   { path: '/trips/:id/corrections', methods: { POST: 'trip.corrections.create' } },
+  {
+    path: '/low-emission-zones',
+    methods: { GET: 'lowEmissionZones.list', POST: 'lowEmissionZones.create' },
+  },
+  { path: '/low-emission-zones/:id', methods: { PATCH: 'lowEmissionZone.update' } },
+  { path: '/low-emission-zones/:id/rules', methods: { POST: 'lowEmissionZone.rules.create' } },
+  { path: '/worksites/:id/low-emission-zone', methods: { PUT: 'worksite.lowEmissionZone.set' } },
+  {
+    path: '/low-emission-exceptions',
+    methods: { GET: 'lowEmissionExceptions.list', POST: 'lowEmissionExceptions.create' },
+  },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },

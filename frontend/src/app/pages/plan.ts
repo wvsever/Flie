@@ -14,12 +14,14 @@ import { I18n } from '../i18n/i18n.service';
 import type { AbsenceCategory } from '../shared/absences';
 import { holdFocus } from '../shared/focus';
 import { AbsenceReview } from './absence-review';
+import { PlanZones } from './plan-zones';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 
 interface PlanShift {
   readonly id: string;
   readonly workerId: string;
   readonly workerName: string;
+  readonly worksiteId: string;
   readonly worksiteLabel: string;
   readonly date: string;
   readonly startsAt: string;
@@ -48,7 +50,7 @@ interface Plan {
 /** Administrators plan shifts per worker and site, then publish a revision workers see. */
 @Component({
   selector: 'flie-plan',
-  imports: [AbsenceReview],
+  imports: [AbsenceReview, PlanZones],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .page.plan-page {
@@ -321,6 +323,8 @@ interface Plan {
       </section>
 
       <flie-absence-review (changed)="reload()" />
+
+      <flie-plan-zones [shifts]="plan()?.shifts ?? []" [from]="week()" [to]="days()[6] ?? week()" />
 
       <section class="card" aria-labelledby="week-heading">
         <div class="week-head">

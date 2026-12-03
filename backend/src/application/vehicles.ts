@@ -6,6 +6,13 @@
  * own. Names, sorting, totals and the CSV file are the page's work.
  */
 import { isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
+import {
+  isEuroStandard,
+  isFuel,
+  isVehicleCategory,
+  readFact,
+  type EmissionFacts,
+} from '../domain/low-emission-zones';
 import { hasPermission } from '../domain/roles';
 import { isEffectiveOn, type Worker } from '../domain/sites';
 import { addDays } from '../domain/timesheets';
@@ -76,7 +83,33 @@ export type VehiclePatch = {
   readonly label?: string;
   readonly plate?: string | null;
   readonly state?: Vehicle['state'];
+  readonly fuel?: EmissionFacts['fuel'];
+  readonly category?: EmissionFacts['category'];
+  readonly euroStandard?: EmissionFacts['euroStandard'];
 };
+
+type Mutable<T> = { -readonly [K in keyof T]: T[K] };
+
+/**
+ * The emission facts in a body (BC21, ADR 0034): each absent is left as it is, null clears it.
+ * Returns the facts given, or the first field that is not acceptable.
+ */
+function readEmissionFacts(
+  body: Body,
+):
+  { readonly facts: Partial<EmissionFacts> } | { readonly field: string; readonly reason: string } {
+  const facts: Partial<Mutable<EmissionFacts>> = {};
+  const fuel = readFact(body['fuel'], isFuel, 'fuel');
+  if (!('value' in fuel)) return fuel;
+  if (fuel.value !== undefined) facts.fuel = fuel.value;
+  const category = readFact(body['category'], isVehicleCategory, 'category');
+  if (!('value' in category)) return category;
+  if (category.value !== undefined) facts.category = category.value;
+  const euro = readFact(body['euroStandard'], isEuroStandard, 'euroStandard');
+  if (!('value' in euro)) return euro;
+  if (euro.value !== undefined) facts.euroStandard = euro.value;
+  return { facts };
+}
 
 /** Persistence for vehicles and trips. Every change writes an audit event by identifiers only. */
 export interface VehicleStore {
@@ -234,6 +267,8 @@ export async function createVehicle(
   const plate = readPlate(body['plate']);
   if (plate === undefined) return invalid('plate', 'length');
   if (!isOdometerUnit(body['unit'])) return invalid('unit', 'unknown-unit');
+  const emission = readEmissionFacts(body);
+  if (!('facts' in emission)) return invalid(emission.field, emission.reason);
   const vehicle: Vehicle = {
     id: deps.random.uuid(),
     label,
@@ -241,12 +276,18 @@ export async function createVehicle(
     unit: body['unit'],
     state: 'active',
     version: 1,
+    fuel: emission.facts.fuel ?? null,
+    category: emission.facts.category ?? null,
+    euroStandard: emission.facts.euroStandard ?? null,
   };
   await deps.vehicles.createVehicle(vehicle, allowed.value.userId, nowIso(deps));
   return ok(vehicle);
 }
 
-/** Renames, changes the plate, archives or restores; the unit never changes. */
+/**
+ * Renames, changes the plate or the emission facts, archives or restores; the unit never
+ * changes.
+ */
 export async function updateVehicle(
   deps: VehicleDeps,
   actor: Actor | null,
@@ -260,7 +301,9 @@ export async function updateVehicle(
   if (typeof version !== 'number' || !Number.isSafeInteger(version))
     return invalid('version', 'required');
   if ('unit' in body) return invalid('unit', 'fixed');
-  const patch: { label?: string; plate?: string | null; state?: Vehicle['state'] } = {};
+  const emission = readEmissionFacts(body);
+  if (!('facts' in emission)) return invalid(emission.field, emission.reason);
+  const patch: Mutable<VehiclePatch> = { ...emission.facts };
   if (body['label'] !== undefined) {
     const label = readText(body['label'], VEHICLE_LABEL_MAX);
     if (label === null) return invalid('label', 'length');

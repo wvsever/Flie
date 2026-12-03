@@ -1737,6 +1737,11 @@ paths:
                 label: { type: string, minLength: 1, maxLength: 80 }
                 plate: { type: [string, 'null'], maxLength: 20 }
                 unit: { $ref: '#/components/schemas/OdometerUnit' }
+                fuel: { oneOf: [{ $ref: '#/components/schemas/Fuel' }, { type: 'null' }] }
+                category:
+                  { oneOf: [{ $ref: '#/components/schemas/VehicleCategory' }, { type: 'null' }] }
+                euroStandard:
+                  { oneOf: [{ $ref: '#/components/schemas/EuroStandard' }, { type: 'null' }] }
       responses:
         '201':
           description: Created
@@ -1748,7 +1753,7 @@ paths:
   /vehicles/{id}:
     patch:
       operationId: updateVehicle
-      summary: Rename a vehicle, change its plate, archive or restore it (administrators).
+      summary: Rename a vehicle, change its plate or emission facts, archive or restore it (administrators).
       description: >-
         The unit cannot change (422 unit fixed). Archiving is refused with 409 vehicle-assigned while an assignment runs
         today or later; a stale version is 409 version-mismatch.
@@ -1764,6 +1769,11 @@ paths:
                 label: { type: string, minLength: 1, maxLength: 80 }
                 plate: { type: [string, 'null'], maxLength: 20 }
                 state: { type: string, enum: [active, archived] }
+                fuel: { oneOf: [{ $ref: '#/components/schemas/Fuel' }, { type: 'null' }] }
+                category:
+                  { oneOf: [{ $ref: '#/components/schemas/VehicleCategory' }, { type: 'null' }] }
+                euroStandard:
+                  { oneOf: [{ $ref: '#/components/schemas/EuroStandard' }, { type: 'null' }] }
                 version: { type: integer }
       responses:
         '200':
@@ -1819,6 +1829,219 @@ paths:
               schema: { $ref: '#/components/schemas/VehicleAssignment' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /low-emission-zones:
+    get:
+      operationId: listLowEmissionZones
+      summary: Every low-emission zone the company recorded, with its rule versions and the sites in it (administrators).
+      description: >-
+        Flie ships no zone rule (ADR 0034). The browser checks planned vehicles against the version in force on a day:
+        the latest effectiveFrom on or before it, and on equal days the one recorded last.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [zones]
+                properties:
+                  zones:
+                    type: array
+                    items:
+                      allOf:
+                        - { $ref: '#/components/schemas/LowEmissionZone' }
+                        - type: object
+                          required: [rules, worksiteIds]
+                          properties:
+                            rules: { type: array, items: { $ref: '#/components/schemas/ZoneRule' } }
+                            worksiteIds: { type: array, items: { type: string, format: uuid } }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createLowEmissionZone
+      summary: Record a low-emission zone the company works in (administrators).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string, minLength: 1, maxLength: 80 }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LowEmissionZone' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /low-emission-zones/{id}:
+    patch:
+      operationId: updateLowEmissionZone
+      summary: Rename, archive or restore a zone (administrators).
+      description: Archiving is refused with 409 zone-in-use while an active site lies in the zone; a stale version is 409 version-mismatch.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                name: { type: string, minLength: 1, maxLength: 80 }
+                state: { type: string, enum: [active, archived] }
+                version: { type: integer }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LowEmissionZone' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /low-emission-zones/{id}/rules:
+    post:
+      operationId: addLowEmissionZoneRule
+      summary: Record a version of a zone's criteria from a day, with the published source read (administrators).
+      description: >-
+        Versions are never edited or deleted; a mistake is corrected by a new version from the same day. Two criteria
+        covering the same fuel and category are 422 overlapping-criteria; an archived zone is 409 zone-archived.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [effectiveFrom, sourceTitle, sourceUrl, sourceCheckedOn, criteria]
+              properties:
+                effectiveFrom: { $ref: '#/components/schemas/LocalDate' }
+                sourceTitle: { type: string, minLength: 3, maxLength: 200 }
+                sourceUrl: { type: string, format: uri, maxLength: 500, description: https only }
+                sourceCheckedOn: { $ref: '#/components/schemas/LocalDate' }
+                criteria:
+                  type: array
+                  minItems: 1
+                  maxItems: 40
+                  items: { $ref: '#/components/schemas/ZoneCriterion' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ZoneRule' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/low-emission-zone:
+    put:
+      operationId: setWorksiteLowEmissionZone
+      summary: Put a site in an active low-emission zone, or take it out with null (administrators).
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [zoneId]
+              properties:
+                zoneId: { type: [string, 'null'], format: uuid }
+      responses:
+        '200':
+          description: Set
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [worksiteId, zoneId]
+                properties:
+                  worksiteId: { type: string, format: uuid }
+                  zoneId: { type: [string, 'null'], format: uuid }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /low-emission-exceptions:
+    get:
+      operationId: listLowEmissionExceptions
+      summary: Plans kept against a low-emission warning, dated in a period of at most 366 days (administrators).
+      parameters:
+        - {
+            name: from,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+        - {
+            name: to,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [exceptions]
+                properties:
+                  exceptions: { type: array, items: { $ref: '#/components/schemas/ZoneException' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: keepPlanAgainstLowEmissionWarning
+      summary: Keep a vehicle planned for a site in a zone on a day, with a reason (administrators).
+      description: >-
+        Accepted only for a site that lies in the rule version's zone (409 site-not-in-zone) and while that version is
+        still the one in force on the day (409 stale-rule). The client chooses the id: the same request again answers 200,
+        the same id with other content 409 mutation-reused. Whether the vehicle is allowed is the browser's reading.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, vehicleId, worksiteId, date, ruleId, reason]
+              properties:
+                id: { type: string, format: uuid }
+                vehicleId: { type: string, format: uuid }
+                worksiteId: { type: string, format: uuid }
+                date: { $ref: '#/components/schemas/LocalDate' }
+                ruleId: { type: string, format: uuid }
+                reason: { type: string, minLength: 3, maxLength: 500 }
+      responses:
+        '200':
+          description: A replay of a stored exception.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [exception, replayed]
+                properties:
+                  exception: { $ref: '#/components/schemas/ZoneException' }
+                  replayed: { type: boolean }
+        '201':
+          description: Kept
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [exception, replayed]
+                properties:
+                  exception: { $ref: '#/components/schemas/ZoneException' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /me/vehicles:
@@ -4727,7 +4950,7 @@ components:
       enum: [site, supplies, client, other]
     Vehicle:
       type: object
-      required: [id, label, plate, unit, state, version]
+      required: [id, label, plate, unit, state, version, fuel, category, euroStandard]
       properties:
         id: { type: string, format: uuid }
         label: { type: string }
@@ -4735,6 +4958,72 @@ components:
         unit: { $ref: '#/components/schemas/OdometerUnit' }
         state: { type: string, enum: [active, archived] }
         version: { type: integer }
+        fuel: { oneOf: [{ $ref: '#/components/schemas/Fuel' }, { type: 'null' }] }
+        category: { oneOf: [{ $ref: '#/components/schemas/VehicleCategory' }, { type: 'null' }] }
+        euroStandard: { oneOf: [{ $ref: '#/components/schemas/EuroStandard' }, { type: 'null' }] }
+    Fuel:
+      type: string
+      description: The vehicle's fuel from its papers; a hybrid by its combustion fuel (ADR 0034).
+      enum: [diesel, petrol, gas, electric, hydrogen]
+    VehicleCategory:
+      type: string
+      description: M1 car, N1 van, N2 or N3 lorry.
+      enum: [m1, n1, n2, n3]
+    EuroStandard:
+      type: string
+      description: In order from least to most clean.
+      enum: [euro-0, euro-1, euro-2, euro-3, euro-4, euro-5, euro-6, euro-6d-temp, euro-6d, euro-7]
+    LowEmissionZone:
+      type: object
+      required: [id, name, state, version]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string, minLength: 1, maxLength: 80 }
+        state: { type: string, enum: [active, archived] }
+        version: { type: integer }
+    ZoneCriterion:
+      type: object
+      required: [fuel, categories, access, minimumEuro]
+      properties:
+        fuel: { $ref: '#/components/schemas/Fuel' }
+        categories:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/VehicleCategory' }
+        access: { type: string, enum: [allowed, banned, minimum] }
+        minimumEuro:
+          description: Set exactly when access is minimum.
+          oneOf: [{ $ref: '#/components/schemas/EuroStandard' }, { type: 'null' }]
+    ZoneRule:
+      type: object
+      description: One version of a zone's criteria as the company recorded it, with the published source it read.
+      required:
+        [id, zoneId, effectiveFrom, sourceTitle, sourceUrl, sourceCheckedOn, criteria, recordedAt]
+      properties:
+        id: { type: string, format: uuid }
+        zoneId: { type: string, format: uuid }
+        effectiveFrom: { $ref: '#/components/schemas/LocalDate' }
+        sourceTitle: { type: string, minLength: 3, maxLength: 200 }
+        sourceUrl: { type: string, format: uri, maxLength: 500 }
+        sourceCheckedOn: { $ref: '#/components/schemas/LocalDate' }
+        criteria:
+          type: array
+          minItems: 1
+          maxItems: 40
+          items: { $ref: '#/components/schemas/ZoneCriterion' }
+        recordedAt: { type: string, format: date-time }
+    ZoneException:
+      type: object
+      description: A plan kept against a "not allowed" warning, with the rule version it answered.
+      required: [id, vehicleId, worksiteId, date, ruleId, reason, recordedAt]
+      properties:
+        id: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        date: { $ref: '#/components/schemas/LocalDate' }
+        ruleId: { type: string, format: uuid }
+        reason: { type: string, minLength: 3, maxLength: 500 }
+        recordedAt: { type: string, format: date-time }
     VehicleAssignment:
       type: object
       required: [id, vehicleId, workerId, startsOn, endsOn, version]

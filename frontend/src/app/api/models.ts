@@ -572,13 +572,79 @@ export type OdometerUnit = 'km' | 'mi';
 export const TRIP_PURPOSES = ['site', 'supplies', 'client', 'other'] as const;
 export type TripPurpose = (typeof TRIP_PURPOSES)[number];
 
-export interface Vehicle {
+export interface Vehicle extends EmissionFacts {
   readonly id: string;
   readonly label: string;
   readonly plate: string | null;
   readonly unit: OdometerUnit;
   readonly state: RecordState;
   readonly version: number;
+}
+
+/**
+ * Low-emission zones (BC21, ADR 0034). Flie ships no zone rule: the company records each zone
+ * and versions of its criteria with their published source. Types only here; the lists and the
+ * check live in shared/low-emission.ts, which loads with the pages that use them.
+ */
+export type Fuel = 'diesel' | 'petrol' | 'gas' | 'electric' | 'hydrogen';
+/** M1 car, N1 van, N2 and N3 lorries. */
+export type VehicleCategory = 'm1' | 'n1' | 'n2' | 'n3';
+export type EuroStandard =
+  | 'euro-0'
+  | 'euro-1'
+  | 'euro-2'
+  | 'euro-3'
+  | 'euro-4'
+  | 'euro-5'
+  | 'euro-6'
+  | 'euro-6d-temp'
+  | 'euro-6d'
+  | 'euro-7';
+export type ZoneAccess = 'allowed' | 'banned' | 'minimum';
+
+/** What a vehicle's papers say; each null until an administrator records it. */
+export interface EmissionFacts {
+  readonly fuel: Fuel | null;
+  readonly category: VehicleCategory | null;
+  readonly euroStandard: EuroStandard | null;
+}
+
+export interface ZoneCriterion {
+  readonly fuel: Fuel;
+  readonly categories: readonly VehicleCategory[];
+  readonly access: ZoneAccess;
+  readonly minimumEuro: EuroStandard | null;
+}
+
+export interface ZoneRule {
+  readonly id: string;
+  readonly zoneId: string;
+  readonly effectiveFrom: string;
+  readonly sourceTitle: string;
+  readonly sourceUrl: string;
+  readonly sourceCheckedOn: string;
+  readonly criteria: readonly ZoneCriterion[];
+  readonly recordedAt: string;
+}
+
+export interface LowEmissionZone {
+  readonly id: string;
+  readonly name: string;
+  readonly state: RecordState;
+  readonly version: number;
+  readonly rules: readonly ZoneRule[];
+  readonly worksiteIds: readonly string[];
+}
+
+/** A plan kept against a "not allowed" warning, with the rule version it answered. */
+export interface ZoneException {
+  readonly id: string;
+  readonly vehicleId: string;
+  readonly worksiteId: string;
+  readonly date: string;
+  readonly ruleId: string;
+  readonly reason: string;
+  readonly recordedAt: string;
 }
 
 export interface VehicleAssignment {

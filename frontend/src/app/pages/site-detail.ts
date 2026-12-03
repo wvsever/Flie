@@ -25,6 +25,7 @@ import { OfficialLink } from './official-link';
 import { ProjectVisits } from './project-visits';
 import { SiteDeclarations } from './site-declarations';
 import { SiteRegionCard } from './site-region';
+import { SiteZoneCard } from './site-zone';
 import { SiteWorkOrders } from './work-orders';
 import { localToday } from '../shared/today';
 
@@ -38,6 +39,7 @@ import { localToday } from '../shared/today';
     SiteDeclarations,
     SiteQr,
     SiteRegionCard,
+    SiteZoneCard,
     SiteWorkOrders,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -164,6 +166,7 @@ import { localToday } from '../shared/today';
 
         @if (admin() && site.state === 'active') {
           <flie-site-region [site]="site" (saved)="replaceSite($event)" />
+          <flie-site-zone [site]="site" />
           <flie-site-declarations [siteId]="site.id" />
           <flie-official-link [site]="site" (saved)="replaceSite($event)" />
           <flie-site-qr [siteId]="site.id" [siteLabel]="site.label" />

@@ -1277,15 +1277,25 @@ interface TripOutcome {
   readonly trip: { readonly id: string; readonly version: number };
 }
 
-/** Three vehicles: two vans with drivers who logged last week's trips, and one in the pool. */
+/**
+ * Three vehicles: two vans with drivers who logged last week's trips, and one in the pool. The
+ * vans' emission facts are recorded (BC21): an older diesel and a newer one; the pick-up's are
+ * not, so the zone check says it was not checked.
+ */
 async function vehicles(): Promise<number> {
-  const drivers: [PersonKey, string, number][] = [
-    ['e1', text.vehicles.van1, 48_210],
-    ['sup1', text.vehicles.van2, 112_840],
+  const drivers: [PersonKey, string, number, string][] = [
+    ['e1', text.vehicles.van1, 48_210, 'euro-5'],
+    ['sup1', text.vehicles.van2, 112_840, 'euro-6d'],
   ];
   let trips = 0;
-  for (const [key, label, odometer] of drivers) {
-    const { id } = await api<{ id: string }>('admin', 'POST', '/vehicles', { label, unit: 'km' });
+  for (const [key, label, odometer, euroStandard] of drivers) {
+    const { id } = await api<{ id: string }>('admin', 'POST', '/vehicles', {
+      label,
+      unit: 'km',
+      fuel: 'diesel',
+      category: 'n1',
+      euroStandard,
+    });
     await api('admin', 'POST', `/vehicles/${id}/assignments`, {
       workerId: workerOf(key),
       startsOn: setupDate,
@@ -1326,6 +1336,49 @@ async function vehicles(): Promise<number> {
   }
   await api('admin', 'POST', '/vehicles', { label: text.vehicles.pickup, unit: 'km' });
   return trips;
+}
+
+/**
+ * An invented low-emission zone (BC21, ADR 0034) around the Brugge site, with a rule that keeps
+ * diesel cars and vans below Euro 6 out. Its name and source say it is made up: the demo claims
+ * nothing about a real city. Van 1's driver works there, so the Plan page warns; the first of
+ * those days is kept with a reason.
+ */
+async function lowEmissionZone(): Promise<number> {
+  const zone = await api<{ id: string }>('admin', 'POST', '/low-emission-zones', {
+    name: text.zone.name,
+  });
+  const rule = await api<{ id: string }>('admin', 'POST', `/low-emission-zones/${zone.id}/rules`, {
+    effectiveFrom: setupDate,
+    sourceTitle: text.zone.source,
+    sourceUrl: 'https://low-emission-zone.example.invalid/demo-rule',
+    sourceCheckedOn: setupDate,
+    criteria: [
+      { fuel: 'diesel', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-6' },
+      { fuel: 'petrol', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-2' },
+      { fuel: 'electric', categories: ['m1', 'n1', 'n2', 'n3'], access: 'allowed' },
+    ],
+  });
+  await api('admin', 'PUT', `/worksites/${siteIds.bruges}/low-emission-zone`, { zoneId: zone.id });
+  const { vehicles: list } = await api<{ vehicles: { id: string; label: string }[] }>(
+    'admin',
+    'GET',
+    '/vehicles',
+  );
+  const van = list.find((vehicle) => vehicle.label === text.vehicles.van1);
+  if (van === undefined) throw new Error('Van 1 is missing.');
+  let day = workdayFrom(today);
+  while (siteFor('e1', day) !== 'bruges' || isoWeekday(day) === 4)
+    day = workdayFrom(addDays(day, 1));
+  await api('admin', 'POST', '/low-emission-exceptions', {
+    id: randomUUID(),
+    vehicleId: van.id,
+    worksiteId: siteIds.bruges,
+    date: day,
+    ruleId: rule.id,
+    reason: text.zone.kept,
+  });
+  return 1;
 }
 
 /** The first workday on or after a date. */
@@ -1749,6 +1802,9 @@ const DATE_COLUMNS = new Set([
   'day_date',
   'effective_from',
   'evaluation_date',
+  // Low-emission zones (BC21): when a rule's source was read, and a kept plan's day.
+  'source_checked_on',
+  'day',
   'declared_on',
   // Customer visits (BC18) and their history.
   'visit_date',
@@ -1928,6 +1984,7 @@ async function main(): Promise<void> {
     const orders = await workOrders();
     const shifts = await plan();
     const trips = await vehicles();
+    const zones = await lowEmissionZone();
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
     const declared = await declarations();
@@ -1968,6 +2025,7 @@ async function main(): Promise<void> {
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
+      ['an invented low-emission zone with a kept plan', zones === 1],
       ['a completed order signed by the customer', signatures >= 1],
       [
         'people working now (on a working day during working hours)',
@@ -2010,7 +2068,7 @@ async function main(): Promise<void> {
       `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos and ${String(materialRows)} material rows, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     console.log(
-      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits.`,
+      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits, ${String(zones)} invented low-emission zone.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;

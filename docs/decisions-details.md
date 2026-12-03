@@ -662,3 +662,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Progress** — 3 December 2026: the first slice works locally with synthetic data: customer accounts by invitation, confirmed visits and "I can't be there" ([ADR 0029](adr/0029-customer-access.md#first-slice-3-december-2026)). The link, photos, approvals, and customers in export, erasure and record retention remain. Later that day: the read-only link ([second slice](adr/0029-customer-access.md#second-slice-the-read-only-link-3-december-2026)), and deactivation when access ends, export, erasure and retention of customers and visits ([amendment](adr/0029-customer-access.md#amendment-ending-access-export-and-erasure-accepted-3-december-2026), accepted by the owner on 3 December 2026). Photos and approvals remain.
 
 **Owning detail** — [ADR 0029](adr/0029-customer-access.md)
+
+## D-dbb2d08a-d0ad-4634-85b0-1f17fde30a50
+
+**Low-emission zones checked against planned vehicles, from rules the company records**
+
+**Status** — Proposed, 3 December 2026, as the first slice of [BC21](belgian-construction-plan.md#ticket-bc21), and implemented locally with synthetic data at the project owner's request. Awaiting the owner's acceptance.
+
+**Decision and reason** — Flie ships no zone rule. Administrators record each zone the company works in and versions of its criteria from a day (per fuel and vehicle category: allowed, not allowed, or from a minimum Euro standard), each with the title and https address of the published source and the day it was read. Each vehicle gets its fuel, category and Euro standard from its papers, and a site may lie in one zone. The Plan page works out in the browser, for each planned shift whose worker holds a vehicle that day, whether the version in force lets it in; unknown is never allowed. A planner who keeps a plan against a warning gives a reason, stored with the rule version it answered, so a newer version warns again. The cities' instruments, criteria and dates are not recorded in the [regulatory register](regulations-details.md#reg-a369e077-a654-4e3f-b307-d2831aaaa87f) and change over time, so the project cannot vouch for them in every release.
+
+**Alternatives considered** — Shipping criteria for the Belgian zones in the code, which needs each instrument and date recorded and a release for every change; reading a vehicle register by plate, which needs an authorised service and personal data; refusing to plan a vehicle that may not enter, which would block a legitimate day permit; evaluating on the server, which the frontend-first rule leaves to the browser because nothing is decided that the server must trust.
+
+**Affected tickets** — BC21, E3, F1.
+
+**Owning detail** — [ADR 0034](adr/0034-low-emission-zones.md)

@@ -50,6 +50,8 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'customer-access': 'SELECT 1 FROM customer_project_access r WHERE r.id = a.resource_id',
   visit: 'SELECT 1 FROM visits r WHERE r.id = a.resource_id',
   'visit-flag': 'SELECT 1 FROM visit_flags r WHERE r.id = a.resource_id',
+  'low-emission-zone': 'SELECT 1 FROM low_emission_zones r WHERE r.id = a.resource_id',
+  'low-emission-exception': 'SELECT 1 FROM low_emission_exceptions r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -114,6 +116,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM compliance_evidence t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worksite_id = s.id)
+  -- Plans kept against a low-emission warning (BC21) go first, below, once their day is past.
+  OR EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.worksite_id = s.id)
   -- Customer visits (BC18) dated before the cutoff go first, below; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM visits t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
@@ -143,6 +147,12 @@ interface EndedDelete {
 }
 
 const ENDED_DELETES: readonly EndedDelete[] = [
+  // Plans kept against a low-emission warning (BC21, ADR 0034) dated before the cutoff day, so
+  // they no longer keep their vehicle or site.
+  {
+    sql: `DELETE FROM low_emission_exceptions WHERE id IN (
+     SELECT id FROM low_emission_exceptions WHERE day < ?1 ORDER BY day LIMIT ?3 * 5)`,
+  },
   {
     count: 'assignments',
     sql: `DELETE FROM assignments WHERE id IN (
@@ -197,6 +207,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
   },
+  // Which low-emission zone the site lies in (BC21) goes with it.
+  {
+    sql: `DELETE FROM low_emission_zone_sites WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  },
   {
     count: 'worksites',
     sql: `DELETE FROM worksites WHERE id IN (
@@ -204,6 +221,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
        AND NOT EXISTS (SELECT 1 FROM site_declarations t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_official_places t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_zone_sites t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   },
   // A customer deactivated before the cutoff goes with everything held about them: their
@@ -278,6 +296,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE v.state = 'archived' AND v.updated_at < ?2
        AND NOT EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
   },
 ];

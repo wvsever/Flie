@@ -184,6 +184,10 @@ export const AUDIT_RECORD_TYPES = [
   'customer-access',
   'visit',
   'visit-flag',
+  // Low-emission zones (BC21): a zone is never deleted, so its events stay; a kept exception's
+  // events go once the exception does.
+  'low-emission-zone',
+  'low-emission-exception',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];
