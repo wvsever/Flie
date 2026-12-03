@@ -1,6 +1,6 @@
 # ADR 0031 — A subcontractor and posted-worker dossier, recorded by hand
 
-Status: proposed on 3 December 2026 for the first slice of ticket [BC4](../belgian-construction-plan.md#ticket-bc4); not accepted, not implemented. Register entry: [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](../decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd).
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC4](../belgian-construction-plan.md#ticket-bc4). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](../decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd).
 
 ## Context
 
@@ -24,6 +24,16 @@ The [regulatory register](../regulations-details.md#reg-780d9ef1-f339-41fe-8732-
 
 ## Consequences
 
-One new table for documents and one new column on engagements (migration 0042; BC18 took 0041 for shared photos), a **Dossier** page with screens in English, Dutch and French, a line on the administrator's Overview card, demo data with a domestic subcontractor, a posted worker with an A1 that ends next week and an exempt engagement, and API tests for another role, an unknown worker or employer, a stale version and a replayed create. The navigation entry adds a few bytes to the first download, which has about 100 bytes left; the page and its messages load lazily.
+One new table for documents and one new column on engagements (migration 0041), a **Dossier** page with screens in English, Dutch and French, a line on the administrator's Overview card, demo data with a domestic subcontractor, a posted worker with an A1 that ends next week and an exempt engagement, and API tests for another role, an unknown worker or employer, a stale version and a replayed create. The navigation entry adds a few bytes to the first download, which has about 100 bytes left; the page and its messages load lazily.
 
 Not in this slice: uploading copies, reminders by e-mail, a supervisor or worker view, KBO working partners and helpers, Dimona references, any rule or adapter, and checking a reference against a government service.
+
+## Implementation notes (3 December 2026)
+
+Where the build differs in detail from the decision above, as accepted:
+
+- **Migration 0041** adds two columns to engagements, the posting status and its note, and the `dossier_documents` table. The database itself refuses a worker's kind on an employer and the reverse, a missing name on a qualification or other document, and a country on anything but an A1.
+- **The Overview count is worked out in the browser**, like the rest of the page: the Overview reads `GET /dossier` for administrators and counts the documents that end within 30 days or have ended. The list holds the current documents of active workers and active employers, rather than of current engagements; no extra index was needed.
+- **The page lists every current document per kind**, in the order they start, so an old and a new A1 can stand side by side until the old one is withdrawn. Corrections on the page cover the reference, the last day and whether the original was seen; the API also takes a note, which the page does not offer yet.
+- **Employers are never deleted** ([ADR 0005](0005-worksite-access-and-effective-dates.md)), so an employer's documents stay while it exists; once it is archived they no longer show. A worker's documents go with the worker under ended-record retention and on erasure, and are in their personal data export.
+- **The first download** grew by about 110 bytes for the menu entry and the route, to 299.96 of 300.00 kB. An `@defer` block for the Overview line was tried and dropped: it pulled Angular's defer runtime, about 8 kB, into the main chunk.

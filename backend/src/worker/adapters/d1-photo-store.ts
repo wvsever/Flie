@@ -181,7 +181,7 @@ export class D1PhotoStore implements PhotoStore {
              FROM work_order_photos WHERE id = ? AND state = 'stored'`,
           )
           .bind(this.newId(), at, id),
-        // A share row goes with its photo, so the photo's row can go (BC18, migration 0041).
+        // A share row goes with its photo, so the photo's row can go (BC18, migration 0042).
         this.db.prepare('DELETE FROM shared_photos WHERE photo_id = ?').bind(id),
         this.db.prepare("DELETE FROM work_order_photos WHERE id = ? AND state = 'stored'").bind(id),
       ]),

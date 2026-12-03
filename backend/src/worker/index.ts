@@ -100,6 +100,14 @@ import { D1MaterialStore } from './adapters/d1-material-store';
 import { addChainParty, listChain, updateChainParty, type ChainDeps } from '../application/chain';
 import { D1ChainStore } from './adapters/d1-chain-store';
 import {
+  addDocument,
+  readDossier,
+  setPosting,
+  updateDocument,
+  type DossierDeps,
+} from '../application/dossier';
+import { D1DossierStore } from './adapters/d1-dossier-store';
+import {
   emailSignature,
   listSignatures,
   signWorkOrder,
@@ -189,6 +197,7 @@ interface Context {
     PhotoDeps &
     MaterialDeps &
     ChainDeps &
+    DossierDeps &
     SignatureDeps &
     PlanningDeps &
     RetentionDeps &
@@ -556,6 +565,17 @@ const SITE_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
   'chainParty.update': siteMutation((c, b) => updateChainParty(c.sites, c.actor, id(c), b)),
+  'dossier.get': siteRead(
+    (c) => readDossier(c.sites, c.actor),
+    (value) => value,
+  ),
+  'dossierDocuments.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await addDocument(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'dossierDocument.update': siteMutation((c, b) => updateDocument(c.sites, c.actor, id(c), b)),
+  'engagement.posting.set': siteMutation((c, b) => setPosting(c.sites, c.actor, id(c), b)),
   'worksites.list': siteRead(
     (c) => sites.listWorksites(c.sites, c.actor),
     (worksites) => ({ worksites }),
@@ -1814,6 +1834,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     chain: new D1ChainStore(env.DB),
+    dossier: new D1DossierStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
     mail: mailSender(env),
     companyName: async () => (await deps.store.getCompany())?.displayName ?? 'Flie',

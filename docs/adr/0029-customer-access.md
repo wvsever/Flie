@@ -80,7 +80,7 @@ Status: accepted by the project owner on 3 December 2026. Implemented locally wi
 
 ## Third slice: progress photos
 
-Status: implemented locally with synthetic data, 3 December 2026 (migration 0041, `shared_photos`).
+Status: implemented locally with synthetic data, 3 December 2026 (migration 0042, `shared_photos`).
 
 On a site's page, under **Work orders**, an administrator opens a work order's photos and ticks **Show photo N to the customer** under a stored photo; unticking it stops sharing at once. Customers with access to the project see the photo under **Photos** in their area, and anyone holding a working read-only link sees it on the link's page. Choices made while building it:
 

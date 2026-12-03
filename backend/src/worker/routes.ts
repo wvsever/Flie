@@ -40,6 +40,10 @@ export type RouteId =
   | 'project.chain.list'
   | 'project.chain.add'
   | 'chainParty.update'
+  | 'dossier.get'
+  | 'dossierDocuments.create'
+  | 'dossierDocument.update'
+  | 'engagement.posting.set'
   | 'project.update'
   | 'worksites.list'
   | 'worksites.create'
@@ -234,6 +238,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/workers/:id', methods: { PATCH: 'worker.update' } },
   { path: '/workers/:id/engagements', methods: { POST: 'worker.engagements.create' } },
   { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
+  { path: '/engagements/:id/posting', methods: { PUT: 'engagement.posting.set' } },
+  { path: '/dossier', methods: { GET: 'dossier.get' } },
+  { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
+  { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
   { path: '/projects/:id', methods: { PATCH: 'project.update' } },
   {

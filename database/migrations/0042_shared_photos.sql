@@ -1,4 +1,4 @@
--- Migration 0041: progress photos the office shares with a project's customers (BC18 slice 3,
+-- Migration 0042: progress photos the office shares with a project's customers (BC18 slice 3,
 -- ADR 0029). An administrator marks a stored work-order photo as shared; customers with access
 -- to the project, and holders of a working read-only link, see it. One row per shared photo.
 -- The project is recorded when the photo is shared, and a customer sees the photo only while

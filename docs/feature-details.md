@@ -462,7 +462,7 @@ Counterparty checks with timestamp and official evidence; fresh check before app
 
 **Subcontractor and posted-worker compliance dossier**
 
-**Status** — Planned (P1); no implementation evidence.
+**Status** — Partly implemented (BC4 first slice, P1, 3 December 2026, [ADR 0031](adr/0031-subcontractor-dossier.md), accepted): documents per worker and employer recorded by hand as a reference and validity, a posting status per engagement, expiry and adviser questions worked out in the browser, and an Overview count; administrators only, no copies, nothing sent. Evidence: [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd). Reminders by e-mail, KBO working partners and Dimona references remain.
 
 Record company and engagement, contract scope and actual work, necessary Limosa/A1/permit/insurance/qualification evidence, expiry, review and reminders. Add KBO working partners/helpers and Dimona references where applicable. Optional worker languages after pilot discovery.
 

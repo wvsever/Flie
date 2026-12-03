@@ -1166,6 +1166,144 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /dossier:
+    get:
+      operationId: getDossier
+      summary: The subcontractor and posted-worker dossier, recorded by hand (BC4, ADR 0031).
+      description: >-
+        Administrators only. The current documents of active workers and active employers, and each active
+        employer whose company number is a party that hired further subcontractors on an active project. No
+        copies of documents; nothing is sent and no rule reads it.
+      responses:
+        '200':
+          description: The dossier.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [documents, onwardSubcontracting]
+                properties:
+                  documents:
+                    type: array
+                    items: { $ref: '#/components/schemas/DossierDocument' }
+                  onwardSubcontracting:
+                    type: array
+                    items:
+                      type: object
+                      required: [employerId, projectId, projectLabel]
+                      properties:
+                        employerId: { type: string, format: uuid }
+                        projectId: { type: string, format: uuid }
+                        projectLabel: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /dossier-documents:
+    post:
+      operationId: addDossierDocument
+      summary: Records a document for a worker or an employer (BC4, ADR 0031).
+      description: >-
+        Administrators only. Exactly one of workerId and employerId (422 one-subject); an unknown one answers 404.
+        A worker's kinds are limosa, a1, work-permit and qualification; an employer's liability-insurance,
+        accident-insurance and other (422). A qualification and another document need a label; only an A1 has an
+        issuing country. At most 20 current documents per worker or employer (409 too-many-documents). The id is
+        chosen by the client: the same request again answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DossierDocumentInput'
+                - type: object
+                  required: [id, kind, validFrom]
+                  properties:
+                    id: { type: string, format: uuid }
+                    workerId: { type: string, format: uuid }
+                    employerId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [document, replayed]
+                properties:
+                  document: { $ref: '#/components/schemas/DossierDocument' }
+                  replayed: { type: boolean }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [document, replayed]
+                properties:
+                  document: { $ref: '#/components/schemas/DossierDocument' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /dossier-documents/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateDossierDocument
+      summary: Corrects or withdraws a dossier document (BC4, ADR 0031).
+      description: >-
+        Administrators only, against the version read (409 stale-version). Fields left out keep their value.
+        Setting withdrawnOn withdraws the document for good (409 withdrawn afterwards).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DossierDocumentInput'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The document as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DossierDocument' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /engagements/{id}/posting:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setEngagementPosting
+      summary: Records how a worker is engaged, for the dossier (BC4, ADR 0031).
+      description: >-
+        Administrators only, against the version read (409 stale-version). An exemption needs a note (422).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, postingStatus]
+              properties:
+                version: { type: integer, minimum: 1 }
+                postingStatus: { type: string, enum: [unknown, domestic, posted, exempt] }
+                postingNote: { type: [string, 'null'], maxLength: 160 }
+      responses:
+        '200':
+          description: The engagement as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Engagement' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /projects/{id}/visits:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -3647,13 +3785,20 @@ components:
         version: { type: integer }
     Engagement:
       type: object
-      required: [id, workerId, employerId, startsOn, endsOn, version]
+      required: [id, workerId, employerId, startsOn, endsOn, postingStatus, postingNote, version]
       properties:
         id: { type: string, format: uuid }
         workerId: { type: string, format: uuid }
         employerId: { type: string, format: uuid }
         startsOn: { $ref: '#/components/schemas/LocalDate' }
         endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        postingStatus:
+          description: Recorded by a person for the dossier (BC4, ADR 0031); Flie infers none.
+          type: string
+          enum: [unknown, domestic, posted, exempt]
+        postingNote:
+          description: Why the engagement is exempt, according to the adviser; null otherwise.
+          type: [string, 'null']
         version: { type: integer }
     EngagementCreate:
       type: object
@@ -4238,6 +4383,63 @@ components:
         declarationReference: { type: [string, 'null'], maxLength: 40 }
         declaredOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         declarationNote: { type: [string, 'null'], maxLength: 160 }
+    DossierDocumentInput:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum:
+            [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+        label: { type: [string, 'null'], maxLength: 60 }
+        reference: { type: [string, 'null'], maxLength: 40 }
+        issuingCountry:
+          description: Only for an A1 certificate, from the EU, EEA, Switzerland and the United Kingdom.
+          type: [string, 'null']
+          pattern: '^[A-Z]{2}$'
+        validFrom: { $ref: '#/components/schemas/LocalDate' }
+        validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        note: { type: [string, 'null'], maxLength: 160 }
+        checkedOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    DossierDocument:
+      type: object
+      required:
+        [
+          id,
+          workerId,
+          employerId,
+          kind,
+          label,
+          reference,
+          issuingCountry,
+          validFrom,
+          validUntil,
+          note,
+          checkedOn,
+          checkedBy,
+          withdrawnOn,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: [string, 'null'], format: uuid }
+        employerId: { type: [string, 'null'], format: uuid }
+        kind:
+          type: string
+          enum:
+            [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+        label: { type: [string, 'null'] }
+        reference: { type: [string, 'null'] }
+        issuingCountry: { type: [string, 'null'] }
+        validFrom: { $ref: '#/components/schemas/LocalDate' }
+        validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        note: { type: [string, 'null'] }
+        checkedOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        checkedBy:
+          description: The member who recorded that the original was seen.
+          type: [string, 'null']
+        withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        version: { type: integer }
     ChainParty:
       type: object
       required:

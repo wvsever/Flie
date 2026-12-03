@@ -15,6 +15,7 @@ const en = {
   'app.reload': 'Reload',
   'nav.today': 'Today',
   'nav.people': 'People',
+  'nav.dossier': 'Dossier',
   'nav.settings': 'Settings',
   'nav.more': 'More',
   'nav.official': 'Official attendance',
