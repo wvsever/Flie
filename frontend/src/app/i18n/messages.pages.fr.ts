@@ -130,7 +130,7 @@ export const pagesFr: PageMessages = {
   'officialDay.presence': 'Présence journalière',
   'officialDay.line': '{name} · {action} · {site} · {date}',
   'officialDay.dateNotAllowed':
-    'Une présence journalière ne peut être enregistrée que pour aujourd’hui ou demain. Rien n’a été enregistré.',
+    'Une présence journalière ne peut être enregistrée que pour aujourd’hui. Rien n’a été enregistré.',
   'officialDay.unsettledTitle': 'À vérifier',
   'officialDay.unsettledHint':
     'On ne sait pas si le service les a reçus. Vérifiez auprès du service : Flie le lui demande et ne les renvoie jamais.',

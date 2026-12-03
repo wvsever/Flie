@@ -130,7 +130,7 @@ export const pagesEn = {
   'officialDay.presence': 'Daily presence',
   'officialDay.line': '{name} · {action} · {site} · {date}',
   'officialDay.dateNotAllowed':
-    'A daily presence can be registered for today or tomorrow only. Nothing was registered.',
+    'A daily presence can be registered for today only. Nothing was registered.',
   'officialDay.unsettledTitle': 'Needs checking',
   'officialDay.unsettledHint':
     'Not known whether the service received these. Check with the service: Flie asks it and never sends them again.',
