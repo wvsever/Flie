@@ -633,6 +633,20 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [ADR 0030](adr/0030-project-chain.md)
 
+## D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd
+
+**A subcontractor and posted-worker dossier, recorded by hand**
+
+**Status** — Proposed, 3 December 2026, as the first slice of [BC4](belgian-construction-plan.md#ticket-bc4). Awaiting the project owner's acceptance; not implemented.
+
+**Decision and reason** — Administrators record, per worker and per employer, the documents that back up their presence on site: a reference, the days it is valid, who checked it and when, for a fixed list of kinds (Limosa declaration, A1 certificate, work permit, qualification; liability and workplace accident insurance). Each engagement gets a posting status a person sets: unknown, domestic, posted to Belgium or exempt according to the adviser. The browser shows what ends soon or has ended and what is not recorded, and the Overview counts it. Flie stores no copies of documents, says *not recorded* rather than *required*, and no rule reads these facts, because the regulatory register does not yet record which document the law requires ([REG-780d9ef1-f339-41fe-8732-1c158757b304](regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304)).
+
+**Alternatives considered** — Uploading scans of the documents, which stores identity papers and needs R2; a Limosa or KBO adapter, which needs a recorded contract and authorisation; marking documents as required, which the register cannot support; e-mail reminders, left for a later slice.
+
+**Affected tickets** — BC4, BC8, BC11.
+
+**Owning detail** — [ADR 0031](adr/0031-subcontractor-dossier.md)
+
 ## D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe
 
 **Customer accounts by invitation, with a read-only project link for small jobs**
