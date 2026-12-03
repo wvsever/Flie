@@ -137,7 +137,8 @@ const SECTIONS: readonly {
   {
     name: 'shifts',
     by: 'worker',
-    sql: `SELECT h.id, s.label AS worksite, h.shift_date AS date, h.starts_at AS startsAt, h.ends_at AS endsAt, h.note
+    sql: `SELECT h.id, s.label AS worksite, h.shift_date AS date, h.starts_at AS startsAt, h.ends_at AS endsAt, h.note,
+            h.day_off_reason AS dayOffReason
           FROM shifts h JOIN worksites s ON s.id = h.worksite_id WHERE h.worker_id = ?1 ORDER BY h.shift_date, h.starts_at`,
   },
   {
@@ -203,6 +204,15 @@ const SECTIONS: readonly {
     by: 'worker',
     sql: `SELECT '•••••••' || national_number_last4 AS nationalNumber, updated_at AS updatedAt
           FROM worker_official_ids WHERE worker_id = ?1`,
+  },
+  {
+    // The dossier (BC4, ADR 0031): the documents recorded for this person, withdrawn ones too.
+    name: 'dossierDocuments',
+    by: 'worker',
+    sql: `SELECT id, kind, label, reference, issuing_country AS issuingCountry,
+            valid_from AS validFrom, valid_until AS validUntil, note, checked_on AS checkedOn,
+            withdrawn_on AS withdrawnOn
+          FROM dossier_documents WHERE worker_id = ?1 ORDER BY valid_from`,
   },
   {
     name: 'auditEvents',
@@ -412,6 +422,12 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         .bind(u),
       this.db.prepare('DELETE FROM invitations WHERE accepted_user_id = ?1').bind(u),
       this.db.prepare('DELETE FROM absences WHERE worker_id = ?1').bind(w),
+      // A photo shared with customers (BC18) stops being shown with it.
+      this.db
+        .prepare(
+          'DELETE FROM shared_photos WHERE photo_id IN (SELECT id FROM work_order_photos WHERE uploader_user_id = ?1)',
+        )
+        .bind(u),
       this.db.prepare('DELETE FROM work_order_photos WHERE uploader_user_id = ?1').bind(u),
       // Approval snapshots carry the name shown in exports: replace it with the label.
       this.db
@@ -448,13 +464,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         'DELETE FROM absence_requests WHERE worker_id = ?1',
       ].map((sql) => this.db.prepare(sql).bind(w)),
       this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;
     return {
-      workerLabel: name(12),
-      memberLabel: name(13),
-      photosDeleted: results[8]?.meta.changes ?? 0,
+      workerLabel: name(13),
+      memberLabel: name(14),
+      photosDeleted: results[9]?.meta.changes ?? 0,
     };
   }
 }

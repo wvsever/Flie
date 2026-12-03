@@ -13,6 +13,7 @@ import {
 import { Api, ApiError } from '../api/api';
 import type { WorkOrder } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
 import { Outbox } from '../offline/outbox';
 import { PhotoQueue } from '../offline/photo-queue';
 import { workOrderIdOf } from '../offline/work-order-queue';
@@ -21,12 +22,15 @@ import { resizeForUpload } from '../shared/photo-resize';
 interface PhotoView {
   readonly id: string;
   readonly createdAt: string;
+  /** When an administrator shared it with the project's customers (BC18); null when not. */
+  readonly sharedAt: string | null;
 }
 
 /**
  * Photos of one work order. The assigned worker adds them while the work is in
  * progress; they wait on the device until uploaded. Everyone who may see the
- * order can open them; the server checks that on every image request.
+ * order can open them; the server checks that on every image request. On a site's page an
+ * administrator chooses which photos the project's customers see (BC18 slice 3).
  */
 @Component({
   selector: 'flie-work-order-photos',
@@ -59,6 +63,16 @@ interface PhotoView {
       list-style: none;
       padding: 0;
       margin: 0.5rem 0 0;
+    }
+    .thumbs li {
+      display: grid;
+      gap: 0.25rem;
+      max-width: 9rem;
+    }
+    .share {
+      display: flex;
+      gap: 0.375rem;
+      align-items: flex-start;
     }
     .thumbs img {
       width: 96px;
@@ -122,6 +136,17 @@ interface PhotoView {
                 height="96"
               />
             </a>
+            @if (canShare()) {
+              <label class="share small">
+                <input
+                  type="checkbox"
+                  [checked]="photo.sharedAt !== null"
+                  [disabled]="sharing() === photo.id"
+                  (change)="toggleShare(photo, $any($event.target).checked)"
+                />
+                {{ i18n.t('photos.shareFor', { n: index + 1 }) }}
+              </label>
+            }
           </li>
         } @empty {
           <li class="muted small">{{ i18n.t('photos.none') }}</li>
@@ -138,6 +163,10 @@ export class WorkOrderPhotos implements OnInit, OnDestroy {
   readonly order = input.required<WorkOrder>();
   /** True for the assigned worker on Today; the server enforces it regardless. */
   readonly canAdd = input(false);
+  /** True for administrators on a site of a project; the server enforces it regardless. */
+  readonly canShare = input(false);
+  /** The photo whose share is being changed. */
+  protected readonly sharing = signal<string | null>(null);
   protected readonly shown = signal(false);
   protected readonly photos = signal<PhotoView[]>([]);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -244,6 +273,32 @@ export class WorkOrderPhotos implements OnInit, OnDestroy {
     }
   }
 
+  /** Shares the photo with the project's customers, or stops sharing it, at once. */
+  protected async toggleShare(photo: PhotoView, share: boolean): Promise<void> {
+    this.sharing.set(photo.id);
+    this.message.set(null);
+    try {
+      const updated = await this.api.send<PhotoView>(
+        share ? 'PUT' : 'DELETE',
+        `/work-orders/${this.order().id}/photos/${photo.id}/share`,
+      );
+      this.photos.update((photos) =>
+        photos.map((item) =>
+          item.id === photo.id ? { ...item, sharedAt: updated.sharedAt } : item,
+        ),
+      );
+      this.message.set({
+        text: this.i18n.t(share ? 'photos.sharedNow' : 'photos.unsharedNow'),
+        error: false,
+      });
+    } catch (error: unknown) {
+      this.message.set({ text: this.i18n.t(shareErrorKey(error)), error: true });
+      await this.loadPhotos();
+    } finally {
+      this.sharing.set(null);
+    }
+  }
+
   private async loadPhotos(): Promise<void> {
     try {
       const { photos } = await this.api.get<{ photos: PhotoView[] }>(
@@ -257,4 +312,11 @@ export class WorkOrderPhotos implements OnInit, OnDestroy {
       });
     }
   }
+}
+
+function shareErrorKey(error: unknown): MessageKey {
+  if (!(error instanceof ApiError)) return 'error.generic';
+  if (error.reason === 'no-project') return 'photos.noProject';
+  if (error.reason === 'project-archived') return 'photos.projectArchived';
+  return error.messageKey();
 }

@@ -24,7 +24,7 @@ One new table and migration, one write per signature. A completed order shows **
 
 ## Amendment: a copy for the customer (2 December 2026)
 
-Proposed on 2 December 2026, awaiting the project owner's acceptance. Implemented locally with synthetic data.
+Proposed on 2 December 2026 and accepted by the project owner on 3 December 2026. Implemented locally with synthetic data.
 
 - **A page the phone prints.** Once the current work is signed, **Copy for the customer** shows the copy in the page: the company's name, the site, the order's title and description, the completion note, the material used, the signer's name and drawing, when it was signed, the order version and the digest of what was kept. **Print or save as PDF** opens the browser's own print dialog, where the customer's copy can be printed or saved as a PDF and shared with the phone's usual means.
 - **Nothing new on the server.** The copy is made in the browser from what the server already returns for the order, its material and its signatures. Flie sends no e-mail, stores no file and adds no service, so it stays free on a demo.

@@ -31,3 +31,16 @@
     flex: 1;
   }
 }
+
+/* Laptops: the switcher is one compact group at the start of the line, leaving room for the
+   page's own actions beside it. */
+@media (min-width: 1024px) {
+  .week-nav {
+    flex-wrap: nowrap;
+  }
+
+  .week-label {
+    flex: none;
+    min-width: 13rem;
+  }
+}

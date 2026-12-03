@@ -607,7 +607,7 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
               order.state === 'completed' ||
               order.state === 'accepted'
             ) {
-              <flie-work-order-photos [order]="order" />
+              <flie-work-order-photos [order]="order" [canShare]="photosShareable()" />
               <flie-work-order-materials
                 [order]="order"
                 [reviewer]="true"
@@ -747,6 +747,8 @@ export class SiteWorkOrders extends WorkOrderList implements OnInit {
   readonly assignments = input<readonly Assignment[]>([]);
   readonly canManage = input(false);
   readonly siteActive = input(true);
+  /** Administrators on a site of a project may show its photos to the project's customers. */
+  readonly photosShareable = input(false);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly title = signal('');
   protected readonly description = signal('');

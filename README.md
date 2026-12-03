@@ -22,8 +22,10 @@ Flie is a free, open-source app for small construction and field-service compani
 
 - **Who is working where, right now**: starts without a site, weeks waiting for approval and work waiting to be accepted, on one screen.
 - **Weekly timesheets** to review, correct with a reason and approve, then download as a payroll CSV. Every approval and reopening is kept.
-- **Planning** of shifts and work orders per site, published to the crew's phones.
+- **Planning** of shifts and work orders per site, published to the crew's phones. Enter your public holidays, the sector's rest days and the building holiday: the plan marks them, asks why before anyone is planned on one, and the crew sees them on Today. Flie ships no dates; you enter them with their source.
 - **Your people, subcontractors, projects and sites** with dated assignments, so each worker only sees the sites they work on.
+- **Subcontractor papers in one place.** Keep each subcontractor's insurance and each worker's Limosa, A1, work permit and qualifications as a reference with the days they are valid, and see what ends within 30 days. Flie keeps no copies, checks nothing with the government and does not tell you which papers the law requires: that stays with your adviser.
+- **Your customers know when you are coming.** Invite a customer to their project: they sign in and see the visits you confirmed, with what to prepare and any change of date, and can tell you they cannot be there. They never see your workers' names, hours or costs.
 - **Vans and mileage.** Assign company vehicles to people by date and hand a shared van over. Drivers type the odometer at the start and end of a trip, with no location tracking; overlapping or backward readings are refused, corrections keep the original, and each role exports the trips it may see.
 
 ## Why Flie

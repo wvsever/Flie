@@ -1,0 +1,209 @@
+/**
+ * The chain of companies on a project, recorded by hand (BC2, ADR 0030): the client, the main
+ * contractor and the subcontractors, who hired whom, and what a person recorded about each
+ * contract's declaration of works. No rule reads it yet. Pure functions, no I/O.
+ */
+import { isLocalDate, type LocalDate } from './dates';
+
+export const CHAIN_ROLES = ['client', 'main-contractor', 'subcontractor'] as const;
+export type ChainRole = (typeof CHAIN_ROLES)[number];
+export const DECLARATION_STATUSES = ['not-declared', 'declared', 'not-required'] as const;
+export type DeclarationStatus = (typeof DECLARATION_STATUSES)[number];
+/** Parties per project; a chain longer than this is not a construction site's. */
+export const PARTIES_PER_PROJECT = 100;
+const CENTS_MAX = 1_000_000_000_000;
+
+export interface ChainParty {
+  readonly id: string;
+  readonly projectId: string;
+  readonly parentId: string | null;
+  readonly role: ChainRole;
+  readonly name: string;
+  readonly companyNumber: string | null;
+  readonly ownCompany: boolean;
+  readonly contractValueExclVatCents: number | null;
+  readonly startsOn: LocalDate | null;
+  readonly endsOn: LocalDate | null;
+  /** Null for the client, which has no contract above it. */
+  readonly declarationStatus: DeclarationStatus | null;
+  readonly declarationReference: string | null;
+  readonly declaredOn: LocalDate | null;
+  readonly declarationNote: string | null;
+  readonly version: number;
+}
+
+/**
+ * A Belgian company number as typed ("0123.456.749", "BE 0123456749"), as its 10 digits; null
+ * when it is not one. The last two digits are 97 minus the first eight modulo 97.
+ */
+export function readCompanyNumber(raw: string): string | null {
+  const digits = raw.replace(/^\s*BE/i, '').replace(/[\s.]/g, '');
+  if (!/^[01]\d{9}$/.test(digits)) return null;
+  const check = 97 - (Number(digits.slice(0, 8)) % 97);
+  return check === Number(digits.slice(8)) ? digits : null;
+}
+
+export type Problem = { readonly field: string; readonly reason: string };
+type Fields = Omit<ChainParty, 'id' | 'projectId' | 'version'>;
+
+const text = (raw: unknown, max: number): string | null | undefined => {
+  if (raw === undefined) return undefined;
+  if (raw === null) return null;
+  if (typeof raw !== 'string') return undefined;
+  const value = raw.trim().replace(/\s+/g, ' ');
+  return value === '' ? null : value.length <= max ? value : undefined;
+};
+
+/**
+ * Reads a party's fields over what is stored (`current`, absent for a new party). A field left
+ * out keeps its value; null clears an optional one. The server checks the chain separately.
+ */
+export function readParty(
+  body: Readonly<Record<string, unknown>>,
+  current?: Fields,
+): { readonly ok: true; readonly fields: Fields } | ({ readonly ok: false } & Problem) {
+  const bad = (field: string, reason: string): { ok: false } & Problem => ({
+    ok: false,
+    field,
+    reason,
+  });
+  const role = body['role'] ?? current?.role;
+  if (typeof role !== 'string' || !(CHAIN_ROLES as readonly string[]).includes(role))
+    return bad('role', 'unknown-role');
+  const name = body['name'] === undefined ? current?.name : text(body['name'], 120);
+  if (typeof name !== 'string') return bad('name', 'required');
+
+  let companyNumber = current?.companyNumber ?? null;
+  if (body['companyNumber'] !== undefined) {
+    if (body['companyNumber'] === null || body['companyNumber'] === '') companyNumber = null;
+    else if (typeof body['companyNumber'] !== 'string')
+      return bad('companyNumber', 'company-number');
+    else {
+      companyNumber = readCompanyNumber(body['companyNumber']);
+      if (companyNumber === null) return bad('companyNumber', 'company-number');
+    }
+  }
+  const ownCompany = body['ownCompany'] ?? current?.ownCompany ?? false;
+  if (typeof ownCompany !== 'boolean') return bad('ownCompany', 'boolean');
+
+  let contractValueExclVatCents = current?.contractValueExclVatCents ?? null;
+  if (body['contractValueExclVatCents'] !== undefined) {
+    const cents = body['contractValueExclVatCents'];
+    if (cents === null) contractValueExclVatCents = null;
+    else if (
+      typeof cents === 'number' &&
+      Number.isSafeInteger(cents) &&
+      cents >= 0 &&
+      cents <= CENTS_MAX
+    )
+      contractValueExclVatCents = cents;
+    else return bad('contractValueExclVatCents', 'range');
+  }
+  const date = (
+    key: string,
+    fallback: LocalDate | null,
+  ): { readonly valid: true; readonly value: LocalDate | null } | { readonly valid: false } => {
+    const raw = body[key];
+    if (raw === undefined) return { valid: true, value: fallback };
+    if (raw === null || raw === '') return { valid: true, value: null };
+    return isLocalDate(raw) ? { valid: true, value: raw } : { valid: false };
+  };
+  const starts = date('startsOn', current?.startsOn ?? null);
+  if (!starts.valid) return bad('startsOn', 'date');
+  const ends = date('endsOn', current?.endsOn ?? null);
+  if (!ends.valid) return bad('endsOn', 'date');
+  const startsOn = starts.value;
+  const endsOn = ends.value;
+  if (startsOn !== null && endsOn !== null && endsOn < startsOn)
+    return bad('endsOn', 'before-start');
+
+  // The declaration belongs to a contract, so the client has none.
+  if (role === 'client')
+    return {
+      ok: true,
+      fields: {
+        parentId: null,
+        role,
+        name,
+        companyNumber,
+        ownCompany,
+        contractValueExclVatCents,
+        startsOn,
+        endsOn,
+        declarationStatus: null,
+        declarationReference: null,
+        declaredOn: null,
+        declarationNote: null,
+      },
+    };
+  const status = body['declarationStatus'] ?? current?.declarationStatus ?? 'not-declared';
+  if (typeof status !== 'string' || !(DECLARATION_STATUSES as readonly string[]).includes(status))
+    return bad('declarationStatus', 'unknown-status');
+  const declarationStatus = status as DeclarationStatus;
+  const reference =
+    body['declarationReference'] === undefined
+      ? (current?.declarationReference ?? null)
+      : text(body['declarationReference'], 40);
+  if (reference === undefined) return bad('declarationReference', 'length');
+  const declared = date('declaredOn', current?.declaredOn ?? null);
+  if (!declared.valid) return bad('declaredOn', 'date');
+  const declaredOn = declared.value;
+  const note =
+    body['declarationNote'] === undefined
+      ? (current?.declarationNote ?? null)
+      : text(body['declarationNote'], 160);
+  if (note === undefined) return bad('declarationNote', 'length');
+  // What each status needs, and nothing it does not.
+  if (declarationStatus === 'declared' && (reference === null || declaredOn === null))
+    return bad(reference === null ? 'declarationReference' : 'declaredOn', 'required');
+  if (declarationStatus === 'not-required' && note === null)
+    return bad('declarationNote', 'required');
+  const parentId = body['parentId'] ?? current?.parentId;
+  if (typeof parentId !== 'string') return bad('parentId', 'required');
+  return {
+    ok: true,
+    fields: {
+      parentId,
+      role: role as ChainRole,
+      name,
+      companyNumber,
+      ownCompany,
+      contractValueExclVatCents,
+      startsOn,
+      endsOn,
+      declarationStatus,
+      declarationReference: declarationStatus === 'declared' ? reference : null,
+      declaredOn: declarationStatus === 'declared' ? declaredOn : null,
+      declarationNote: declarationStatus === 'not-required' ? note : null,
+    },
+  };
+}
+
+/**
+ * Why a party cannot sit where it is placed in the project's chain, or null. The client heads
+ * the chain, once; a contractor's parent is another party of the same project; no party is its
+ * own ancestor; only one party is the company itself.
+ */
+export function chainProblem(
+  party: Pick<ChainParty, 'id' | 'parentId' | 'role' | 'ownCompany'>,
+  others: readonly Pick<ChainParty, 'id' | 'parentId' | 'role' | 'ownCompany'>[],
+): string | null {
+  const rest = others.filter((other) => other.id !== party.id);
+  if (party.role === 'client') {
+    if (rest.some((other) => other.role === 'client')) return 'client-exists';
+  } else {
+    // The party at its new place, so walking up from its parent finds it again in a cycle.
+    const byId = new Map([...rest, party].map((other) => [other.id, other]));
+    let cursor = party.parentId === null ? undefined : byId.get(party.parentId);
+    if (cursor === undefined || cursor.id === party.id)
+      return cursor === undefined ? 'unknown-parent' : 'cycle';
+    if (party.role === 'main-contractor' && cursor.role !== 'client') return 'main-under-client';
+    if (party.role === 'subcontractor' && cursor.role === 'client') return 'sub-under-contractor';
+    for (let steps = 0; cursor !== undefined; steps += 1) {
+      if (cursor.id === party.id || steps > PARTIES_PER_PROJECT) return 'cycle';
+      cursor = cursor.parentId === null ? undefined : byId.get(cursor.parentId);
+    }
+  }
+  if (party.ownCompany && rest.some((other) => other.ownCompany)) return 'own-company-exists';
+  return null;
+}

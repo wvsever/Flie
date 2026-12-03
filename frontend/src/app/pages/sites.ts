@@ -11,12 +11,13 @@ import { Api, ApiError } from '../api/api';
 import type { Project, RecordState, Worksite } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
+import { ProjectChain } from './project-chain';
 import { ProjectScope } from './project-scope';
 
 /** Administrators manage projects and sites; supervisors see the sites they supervise today. */
 @Component({
   selector: 'flie-sites',
-  imports: [RouterLink, ProjectScope],
+  imports: [RouterLink, ProjectChain, ProjectScope],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split page-split-form">
@@ -157,14 +158,15 @@ import { ProjectScope } from './project-scope';
               @for (project of projects(); track project.id) {
                 <li class="row" [class.row-inactive]="project.state === 'archived'">
                   <div class="row-main">
-                    <span class="row-title">{{ project.label }}</span>
-                    <span class="row-meta"
-                      ><span class="badge" [attr.data-status]="project.state">{{
+                    <span class="row-title"
+                      >{{ project.label }}
+                      <span class="badge" [attr.data-status]="project.state">{{
                         i18n.recordState(project.state)
                       }}</span></span
                     >
                     @if (project.state === 'active') {
                       <flie-project-scope [project]="project" (saved)="replaceProject($event)" />
+                      <flie-project-chain [project]="project" />
                     }
                   </div>
                   <div class="row-actions">

@@ -58,7 +58,7 @@ test('an administrator creates a site, assigns a worker and the worker sees it t
   await page.getByRole('link', { name: label }).click();
 
   await page.getByLabel('Worker', { exact: true }).selectOption({ label: 'Robin Worker (demo)' });
-  await page.getByRole('button', { name: 'Add' }).click();
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Crew' })).toContainText('Robin Worker (demo)');
   await expectNoAxeViolations(page);
 
@@ -149,4 +149,53 @@ test('an administrator stores the official attendance link, and the worker opens
   await card.getByRole('button', { name: 'Remove link' }).click();
   await expect(card).toContainText('Official link removed.');
   await adminContext.close();
+});
+
+test('an administrator records the chain of companies on a project and a declaration', async ({
+  page,
+}, testInfo) => {
+  // Each browser project makes its own project, since they share one database.
+  const label = `Chain check ${testInfo.project.name} ${String(Date.now())} (demo)`;
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/sites');
+  const projects = page.locator('section[aria-labelledby="projects-heading"]');
+  await projects.locator('#project-label').fill(label);
+  await projects.locator('form.form-row button[type=submit]').click();
+  const row = projects.getByRole('listitem').filter({ hasText: label });
+  await row.getByText(/Chain of companies \(\d+\)/).click();
+  await expect(row).toContainText('No companies recorded yet');
+
+  const add = row.getByRole('form', { name: 'Add a company' });
+  await add.getByLabel('Name').fill('Owner (synthetic)');
+  await add.getByRole('button', { name: 'Add a company' }).click();
+  await expect(row).toContainText('Owner (synthetic) · Client');
+
+  await add.getByLabel('Role').selectOption('main-contractor');
+  await add.getByLabel('Hired by').selectOption({ label: 'Owner (synthetic)' });
+  await add.getByLabel('Name').fill('Synthetic Builders');
+  await add.getByLabel('Company number (optional)').fill('0123.456.748');
+  await add.getByLabel('This is our company').check();
+  await add.getByRole('button', { name: 'Add a company' }).click();
+  await expect(row).toContainText('This is not a valid Belgian company number.');
+  await add.getByLabel('Company number (optional)').fill('0123.456.749');
+  await add.getByRole('button', { name: 'Add a company' }).click();
+  await expect(row).toContainText(
+    'Synthetic Builders · Main contractor · our company · 0123.456.749',
+  );
+
+  await add.getByLabel('Role').selectOption('subcontractor');
+  await add.getByLabel('Hired by').selectOption({ label: 'Synthetic Builders' });
+  await add.getByLabel('Name').fill('Roofing (synthetic)');
+  await add.getByRole('button', { name: 'Add a company' }).click();
+  const roofer = row.getByRole('listitem').filter({ hasText: 'Roofing (synthetic)' });
+  await roofer.getByRole('button', { name: 'Record the declaration' }).click();
+  await roofer.getByLabel('Declaration of works').selectOption('declared');
+  await roofer.getByLabel('Declaration reference').fill('SYNTH-30BIS-1');
+  await roofer.getByLabel('Declared on').fill('2026-11-02');
+  await roofer.getByRole('button', { name: 'Save' }).click();
+  await expect(roofer).toContainText('Declared: reference SYNTH-30BIS-1');
+  await expect(
+    row.getByRole('link', { name: 'Open the official declaration service' }),
+  ).toBeVisible();
+  await expectNoAxeViolations(page);
 });

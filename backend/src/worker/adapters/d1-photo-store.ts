@@ -1,4 +1,4 @@
-import type { Photo, PhotoStore } from '../../application/photo-ports';
+import type { Photo, PhotoStore, SharedPhoto } from '../../application/photo-ports';
 import type { PhotoPolicy, PhotoType } from '../../domain/photos';
 
 interface Row {
@@ -26,6 +26,36 @@ const toPhoto = (r: Row): Photo => ({
   createdAt: r.created_at,
   storedAt: r.stored_at,
 });
+
+interface SharedRow {
+  photo_id: string;
+  site_label: string;
+  created_at: string;
+  content_type: PhotoType;
+  size_bytes: number;
+  object_key: string;
+}
+
+const toShared = (r: SharedRow): SharedPhoto => ({
+  photoId: r.photo_id,
+  siteLabel: r.site_label,
+  uploadedAt: r.created_at,
+  contentType: r.content_type,
+  sizeBytes: r.size_bytes,
+  objectKey: r.object_key,
+});
+
+/**
+ * Shared photos a customer may see: stored, shared with the project, and on a site that still
+ * belongs to it, so a site moved to another project takes no shared photo along.
+ */
+const SHARED = `SELECT p.id AS photo_id, s.label AS site_label, p.created_at, p.content_type,
+    p.size_bytes, p.object_key
+  FROM shared_photos sp
+  JOIN work_order_photos p ON p.id = sp.photo_id
+  JOIN work_orders o ON o.id = p.work_order_id
+  JOIN worksites s ON s.id = o.worksite_id
+  WHERE sp.project_id = ?1 AND s.project_id = ?1 AND p.state = 'stored'`;
 
 export class D1PhotoStore implements PhotoStore {
   constructor(
@@ -151,9 +181,89 @@ export class D1PhotoStore implements PhotoStore {
              FROM work_order_photos WHERE id = ? AND state = 'stored'`,
           )
           .bind(this.newId(), at, id),
+        // A share row goes with its photo, so the photo's row can go (BC18, migration 0042).
+        this.db.prepare('DELETE FROM shared_photos WHERE photo_id = ?').bind(id),
         this.db.prepare("DELETE FROM work_order_photos WHERE id = ? AND state = 'stored'").bind(id),
       ]),
     );
+  }
+
+  async sharedAt(workOrderId: string): Promise<ReadonlyMap<string, string>> {
+    const rows = await this.db
+      .prepare(
+        `SELECT sp.photo_id, sp.shared_at FROM shared_photos sp
+         JOIN work_order_photos p ON p.id = sp.photo_id WHERE p.work_order_id = ?`,
+      )
+      .bind(workOrderId)
+      .all<{ photo_id: string; shared_at: string }>();
+    return new Map(rows.results.map((row) => [row.photo_id, row.shared_at]));
+  }
+
+  async share(
+    photoId: string,
+    projectId: string,
+    actorId: string,
+    at: string,
+  ): Promise<'shared' | 'already' | 'refused'> {
+    const [inserted] = await this.db.batch([
+      this.db
+        .prepare(
+          `INSERT INTO shared_photos (photo_id, project_id, shared_by, shared_at)
+           SELECT p.id, ?2, ?3, ?4 FROM work_order_photos p
+           JOIN work_orders o ON o.id = p.work_order_id
+           JOIN worksites s ON s.id = o.worksite_id
+           JOIN projects pr ON pr.id = s.project_id
+           WHERE p.id = ?1 AND p.state = 'stored' AND s.project_id = ?2 AND pr.state = 'active'
+           ON CONFLICT (photo_id) DO NOTHING`,
+        )
+        .bind(photoId, projectId, actorId, at),
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?5, ?3, 'work-order.photo-shared', 'work-order', work_order_id, ?4,
+             json_object('photo', id, 'project', ?2)
+           FROM work_order_photos WHERE id = ?1 AND changes() = 1`,
+        )
+        .bind(photoId, projectId, actorId, at, this.newId()),
+    ]);
+    if ((inserted?.meta.changes ?? 0) === 1) return 'shared';
+    const existing = await this.db
+      .prepare('SELECT 1 AS found FROM shared_photos WHERE photo_id = ? AND project_id = ?')
+      .bind(photoId, projectId)
+      .first<{ found: number }>();
+    return existing === null ? 'refused' : 'already';
+  }
+
+  async unshare(photoId: string, actorId: string, at: string): Promise<boolean> {
+    const [, deleted] = await this.db.batch([
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?4, ?2, 'work-order.photo-unshared', 'work-order', p.work_order_id, ?3,
+             json_object('photo', p.id, 'project', sp.project_id)
+           FROM shared_photos sp JOIN work_order_photos p ON p.id = sp.photo_id
+           WHERE sp.photo_id = ?1`,
+        )
+        .bind(photoId, actorId, at, this.newId()),
+      this.db.prepare('DELETE FROM shared_photos WHERE photo_id = ?').bind(photoId),
+    ]);
+    return (deleted?.meta.changes ?? 0) === 1;
+  }
+
+  async listShared(projectId: string, limit: number): Promise<SharedPhoto[]> {
+    const rows = await this.db
+      .prepare(`${SHARED} ORDER BY p.created_at DESC, p.id LIMIT ?2`)
+      .bind(projectId, limit)
+      .all<SharedRow>();
+    return rows.results.map(toShared);
+  }
+
+  async getShared(projectId: string, photoId: string): Promise<SharedPhoto | null> {
+    const row = await this.db
+      .prepare(`${SHARED} AND sp.photo_id = ?2`)
+      .bind(projectId, photoId)
+      .first<SharedRow>();
+    return row === null ? null : toShared(row);
   }
 
   async getPolicy(): Promise<PhotoPolicy | null> {

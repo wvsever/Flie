@@ -36,6 +36,10 @@ const REFERENCE = /^[\p{L}\p{N}][\p{L}\p{N} ./:#_-]{0,63}$/u;
   selector: 'flie-compliance-evidence',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    .badge[data-compliance='stale'] {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
     .kept {
       list-style: none;
       padding-left: 0;

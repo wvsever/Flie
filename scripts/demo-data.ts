@@ -37,6 +37,7 @@ import {
   type SiteKey,
 } from './demo-fixtures.ts';
 import { sitePhoto, type PhotoScene } from './demo-photos.ts';
+import { freshLocalDatabase } from './local-d1.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
@@ -1212,6 +1213,24 @@ function planDay(key: PersonKey, date: string): PlannedDay {
   return normal;
 }
 
+/**
+ * The company's days off (BC12, ADR 0033), invented for the demo: a collective rest day on the
+ * Friday after next week and a two-week building holiday five weeks ahead, both from one source.
+ */
+const restDay = addDays(thisMonday, 18);
+const closure = { startsOn: addDays(thisMonday, 35), endsOn: addDays(thisMonday, 46) };
+
+async function companyCalendar(): Promise<number> {
+  const { origin, restDay: restName, closure: closureName } = text.calendar;
+  const { entries } = await api<{ entries: unknown[] }>('admin', 'POST', '/calendar/entries', {
+    entries: [
+      { id: randomUUID(), kind: 'rest-day', name: restName, startsOn: restDay, origin },
+      { id: randomUUID(), kind: 'building-holiday', name: closureName, ...closure, origin },
+    ],
+  });
+  return entries.length;
+}
+
 async function plan(): Promise<number> {
   const days: string[] = [];
   for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
@@ -1249,6 +1268,20 @@ async function plan(): Promise<number> {
         shifts += 1;
       }
     }
+  }
+  // One worker is planned on the rest day, for a reason the plan shows (BC12).
+  const repairSite = siteFor('e1', restDay);
+  if (repairSite !== null) {
+    await api('admin', 'POST', '/plan/shifts', {
+      id: randomUUID(),
+      workerId: workerOf('e1'),
+      worksiteId: siteIds[repairSite],
+      date: restDay,
+      startsAt: '08:00',
+      endsAt: '12:00',
+      dayOffReason: text.calendar.dayOffReason,
+    });
+    shifts += 1;
   }
   await api('admin', 'POST', '/plan/publish', { mutationId: randomUUID(), basedOn: null });
   // A change after publishing: next Thursday one worker starts later, for a delivery.
@@ -1474,6 +1507,114 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
   },
 };
 
+/**
+ * The chain of the flats project (BC2, ADR 0030): the client, the company as main contractor
+ * and its two subcontractors, one declaration recorded and one not yet. Synthetic company
+ * numbers and references only; nothing is sent anywhere.
+ */
+async function projectChain(): Promise<number> {
+  const path = `/projects/${projectIds.flats}/chain`;
+  const add = async (body: Record<string, unknown>): Promise<string> =>
+    (await api<{ party: { id: string } }>('admin', 'POST', path, { id: randomUUID(), ...body }))
+      .party.id;
+  const client = await add({ role: 'client', name: text.flatsClient });
+  const main = await add({
+    role: 'main-contractor',
+    parentId: client,
+    name: text.company,
+    companyNumber: '0123456749',
+    ownCompany: true,
+    contractValueExclVatCents: 165_000_000,
+  });
+  await add({
+    role: 'subcontractor',
+    parentId: main,
+    name: text.roofer,
+    companyNumber: '0876543270',
+    contractValueExclVatCents: 18_500_000,
+    declarationStatus: 'declared',
+    declarationReference: 'SYNTH-30BIS-0001',
+    declaredOn: weeks[0],
+  });
+  await add({
+    role: 'subcontractor',
+    parentId: main,
+    name: text.electrician,
+    companyNumber: '0102030439',
+    contractValueExclVatCents: 9_200_000,
+  });
+  return 4;
+}
+
+/**
+ * The dossier (BC4, ADR 0031): the roofer's insurance ending soon, one roofer posted to Belgium
+ * with an A1 that ends next week and no Limosa recorded, the other exempt on the adviser's word,
+ * the electrician's worker employed in Belgium with a qualification, and the electrician's
+ * insurance ended. Synthetic references only; nothing is checked with any service.
+ */
+async function dossier(): Promise<number> {
+  const add = async (body: Record<string, unknown>): Promise<void> => {
+    await api('admin', 'POST', '/dossier-documents', { id: randomUUID(), ...body });
+  };
+  const { workers } = await api<{
+    workers: {
+      id: string;
+      engagements: { id: string; endsOn: string | null; version: number }[];
+    }[];
+  }>('admin', 'GET', '/workers');
+  const posting = async (key: PersonKey, body: Record<string, unknown>): Promise<void> => {
+    const engagement = workers
+      .find((worker) => worker.id === workerOf(key))
+      ?.engagements.find((candidate) => candidate.endsOn === null);
+    if (engagement === undefined) throw new Error(`${key} has no open engagement`);
+    await api('admin', 'PUT', `/engagements/${engagement.id}/posting`, {
+      version: engagement.version,
+      ...body,
+    });
+  };
+  await add({
+    employerId: employerIds.roofer,
+    kind: 'liability-insurance',
+    reference: 'SYNTH-POLICY-0001',
+    validFrom: setupDate,
+    validUntil: addDays(today, 20),
+    checkedOn: setupDate,
+  });
+  await add({
+    employerId: employerIds.roofer,
+    kind: 'accident-insurance',
+    reference: 'SYNTH-POLICY-0002',
+    validFrom: setupDate,
+  });
+  await add({
+    employerId: employerIds.electrician,
+    kind: 'liability-insurance',
+    reference: 'SYNTH-POLICY-0003',
+    validFrom: setupDate,
+    validUntil: addDays(today, -3),
+  });
+  await posting('r1', { postingStatus: 'posted' });
+  await add({
+    workerId: workerOf('r1'),
+    kind: 'a1',
+    reference: 'SYNTH-A1-0001',
+    issuingCountry: 'PL',
+    validFrom: setupDate,
+    validUntil: addDays(today, 6),
+    checkedOn: setupDate,
+  });
+  await posting('r2', { postingStatus: 'exempt', postingNote: text.exemptNote });
+  await posting('el1', { postingStatus: 'domestic' });
+  await add({
+    workerId: workerOf('el1'),
+    kind: 'qualification',
+    label: text.qualification,
+    validFrom: setupDate,
+    validUntil: addDays(today, 700),
+  });
+  return 6;
+}
+
 async function regionsAndScope(): Promise<number> {
   let recorded = 0;
   for (const [site, region] of Object.entries(SITE_REGION) as [SiteKey, string][]) {
@@ -1542,6 +1683,96 @@ async function keptEvidence(
   return 2;
 }
 
+/**
+ * The homeowner of the house renovation follows it as a customer (BC18, ADR 0029): a visit
+ * done last week, a confirmed visit with what to prepare that the office moved, and a planned
+ * visit she does not see yet. She said she can't be there on the moved day, and the office has
+ * not handled it. No invitation is created, so a snapshot carries no token that could be used.
+ */
+async function customerVisits(): Promise<number> {
+  const customerId = randomUUID();
+  await api('admin', 'POST', '/customers', {
+    id: customerId,
+    displayName: text.customer,
+    email: text.homeowner.email,
+  });
+  await api('admin', 'POST', `/customers/${customerId}/projects`, {
+    id: randomUUID(),
+    projectId: projectIds.house,
+    startsOn: weeks[0],
+    endsOn: null,
+  });
+  interface Visit {
+    readonly id: string;
+    readonly version: number;
+  }
+  const add = (
+    date: string,
+    window: string,
+    prepareNote: string,
+    state: 'planned' | 'confirmed',
+  ): Promise<Visit> =>
+    api<Visit>('admin', 'POST', `/projects/${projectIds.house}/visits`, {
+      id: randomUUID(),
+      worksiteId: siteIds.bruges,
+      date,
+      window,
+      prepareNote,
+      state,
+    });
+  const act = (visit: Visit, action: Record<string, unknown>): Promise<Visit> =>
+    api<Visit>('admin', 'POST', `/visits/${visit.id}/actions`, {
+      mutationId: randomUUID(),
+      expectedVersion: visit.version,
+      action,
+    });
+
+  const past = await add(addDays(lastWeek, 1), 'morning', text.homeowner.done, 'confirmed');
+  await act(past, { type: 'done' });
+  const first = workdayFrom(addDays(today, 7));
+  const moved = await add(first, 'morning', text.homeowner.prepare, 'confirmed');
+  await act(moved, { type: 'move', date: workdayFrom(addDays(first, 1)), window: 'afternoon' });
+  await add(workdayFrom(addDays(today, 14)), 'day', text.homeowner.planned, 'planned');
+
+  // The customer's own session, as after accepting an invitation; never part of a snapshot.
+  const signedIn = await fetch(`${base}/api/v1/dev/customer-sign-in`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'sec-fetch-site': 'same-origin' },
+    body: JSON.stringify({ customerId }),
+  });
+  if (signedIn.status !== 204)
+    throw new Error(`customer sign-in answered ${String(signedIn.status)}`);
+  const flagged = await fetch(`${base}/api/v1/customer/visits/${moved.id}/flags`, {
+    method: 'POST',
+    headers: {
+      cookie: (signedIn.headers.get('set-cookie') ?? '').split(';')[0] ?? '',
+      'content-type': 'application/json',
+      'sec-fetch-site': 'same-origin',
+    },
+    body: JSON.stringify({ id: randomUUID(), note: text.homeowner.cantBeThere }),
+  });
+  if (flagged.status !== 201) throw new Error(`the flag answered ${String(flagged.status)}`);
+
+  // A former customer whose access ended last week. The nightly run deactivates such a customer;
+  // the script does it directly, so an administrator can try Export data and Erase on them.
+  const formerId = randomUUID();
+  const former = await api<{ version: number }>('admin', 'POST', '/customers', {
+    id: formerId,
+    displayName: text.formerCustomer.name,
+    email: text.formerCustomer.email,
+  });
+  await api('admin', 'POST', `/customers/${formerId}/projects`, {
+    id: randomUUID(),
+    projectId: projectIds.house,
+    startsOn: weeks[0],
+    endsOn: addDays(lastWeek, 4),
+  });
+  await api('admin', 'POST', `/customers/${formerId}/deactivate`, {
+    expectedVersion: former.version,
+  });
+  return 3;
+}
+
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
   let clockedIn = 0;
@@ -1597,6 +1828,8 @@ const NOT_IN_SNAPSHOT = new Set([
   'sqlite_sequence',
   'sessions',
   'auth_flows',
+  // Customers' sessions (BC18): sign-ins, like members'.
+  'customer_sessions',
   // Demo reviewers and their sessions (ADR 0016 amendment): never part of the company.
   'demo_reviewers',
   'demo_sessions',
@@ -1617,6 +1850,16 @@ const DATE_COLUMNS = new Set([
   'day_date',
   'effective_from',
   'evaluation_date',
+  'declared_on',
+  'valid_from',
+  'valid_until',
+  'checked_on',
+  'withdrawn_on',
+  // Customer visits (BC18) and their history.
+  'visit_date',
+  'moved_from_date',
+  'date_before',
+  'date_after',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -1673,8 +1916,16 @@ function writeSnapshot(file: string): string {
       String(parts[index * 2]?.results[0]?.['columns'] ?? '[]'),
     ) as string[];
     const records = parts[index * 2 + 1]?.results ?? [];
-    if (table === 'work_order_photos' && records.length > 0) {
+    if ((table === 'work_order_photos' || table === 'shared_photos') && records.length > 0) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
+    }
+    if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
+      throw new Error('A demo snapshot must not contain an invitation a customer could accept.');
+    }
+    if (table === 'project_links' && records.some((r) => r['revoked_at'] === null)) {
+      throw new Error(
+        'A demo snapshot must not contain a read-only project link that still works.',
+      );
     }
     const timestamp = (expr: string): string =>
       `strftime('%Y-%m-%dT%H:%M:%fZ', ${expr}, (SELECT m FROM demo_shift WHERE d = substr(${expr}, 1, 10)))`;
@@ -1769,7 +2020,10 @@ async function main(): Promise<void> {
       throw new Error('The local database already has data. Run again with --reset to replace it.');
     }
   }
-  wrangler(['d1', 'migrations', 'apply', 'DB']);
+  // A throwaway database starts as a copy of the cached migrated one; the developer's own
+  // database gets only the migrations it lacks.
+  if (throwaway) freshLocalDatabase(persistDir, false);
+  else wrangler(['d1', 'migrations', 'apply', 'DB']);
   executeSql('base', baseStatements());
   executeSql('history', historyStatements());
 
@@ -1777,13 +2031,17 @@ async function main(): Promise<void> {
   try {
     const approvedWeeks = await timesheets();
     const orders = await workOrders();
+    const daysOff = await companyCalendar();
     const shifts = await plan();
     const trips = await vehicles();
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
     const declared = await declarations();
     const scoped = await regionsAndScope();
+    const chained = await projectChain();
+    const dossierDocuments = await dossier();
     const kept = await keptEvidence(declared);
+    const visits = await customerVisits();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -1800,12 +2058,25 @@ async function main(): Promise<void> {
       sites: { kept: { status: string; stale: boolean }[] }[];
     }>('admin', 'GET', `/compliance?date=${addDays(today, -1)}`);
     const keptRows = yesterdays.sites.flatMap((site) => site.kept);
+    const houseVisits = (
+      await api<{
+        visits: {
+          state: string;
+          movedFrom: unknown;
+          prepareNote: string | null;
+          flags: { resolvedAt: string | null }[];
+        }[];
+      }>('admin', 'GET', `/projects/${projectIds.house}/visits`)
+    ).visits;
 
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
+      ['a project chain with a declaration recorded', chained === 4],
+      ['a dossier with an A1 ending next week', dossierDocuments === 6],
+      ['a rest day and a building holiday in the company calendar', daysOff === 2],
       ['a completed order signed by the customer', signatures >= 1],
       [
         'people working now (on a working day during working hours)',
@@ -1827,6 +2098,18 @@ async function main(): Promise<void> {
         keptRows.some((row) => row.status === 'confirmed' && !row.stale) &&
           keptRows.some((row) => row.stale),
       ],
+      [
+        'customer visits: done, planned, and moved with a note and an open flag',
+        houseVisits.some((v) => v.state === 'done') &&
+          houseVisits.some((v) => v.state === 'planned') &&
+          houseVisits.some(
+            (v) =>
+              v.state === 'confirmed' &&
+              v.movedFrom !== null &&
+              v.prepareNote !== null &&
+              v.flags.some((flag) => flag.resolvedAt === null),
+          ),
+      ],
     ];
     const seconds = ((performance.now() - started) / 1000).toFixed(1);
     console.log(
@@ -1836,7 +2119,7 @@ async function main(): Promise<void> {
       `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos and ${String(materialRows)} material rows, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     console.log(
-      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations.`,
+      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;

@@ -55,6 +55,12 @@ export interface DeletedEndedRecords {
   readonly projects: number;
   readonly vehicleAssignments: number;
   readonly vehicles: number;
+  /** Customer visits on sites or projects archived before the cutoff (BC18). */
+  readonly visits: number;
+  /** Customers deactivated before the cutoff, with everything held about them (BC18). */
+  readonly customers: number;
+  /** Customer access rows of those customers, ended before the cutoff, or to archived projects. */
+  readonly customerAccess: number;
 }
 
 /** Trips past the mileage period, with their corrections and audit events. */
@@ -117,10 +123,15 @@ export interface RetentionStore {
     actorId: string,
     at: string,
   ): Promise<boolean>;
-  /** Deletes expired or revoked sessions, and expired sign-in flows; returns how many sessions. */
+  /** Deletes expired or revoked sessions (members' and customers'), and expired sign-in flows. */
   deleteSpentSessions(now: string, limit: number): Promise<number>;
-  /** Deletes invitations accepted, revoked or expired before `before`. */
+  /** Deletes member and customer invitations accepted, revoked or expired before `before`. */
   deleteSpentInvitations(before: string, limit: number): Promise<number>;
+  /**
+   * Deletes read-only project links (BC18) revoked before `beforeIso`, expired before
+   * `beforeDate`, or of a project archived before `beforeIso`.
+   */
+  deleteSpentProjectLinks(beforeIso: string, beforeDate: LocalDate, limit: number): Promise<number>;
   /** Workers with any time record before the first kept week, in random order. */
   workersWithOldTime(beforeIso: string, firstKeptWeek: LocalDate, limit: number): Promise<string[]>;
   oldTime(

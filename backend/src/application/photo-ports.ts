@@ -14,6 +14,20 @@ export interface Photo {
   readonly storedAt: string | null;
 }
 
+/**
+ * A photo the office shared with a project's customers (BC18 slice 3, ADR 0029), as customers and
+ * the read-only link may see it: never the uploader, the work order or its text.
+ */
+export interface SharedPhoto {
+  readonly photoId: string;
+  readonly siteLabel: string;
+  /** When the photo reached the server: the closest Flie has to when it was taken. */
+  readonly uploadedAt: string;
+  readonly contentType: PhotoType;
+  readonly sizeBytes: number;
+  readonly objectKey: string;
+}
+
 /** Photo records; the bytes live in the object store. */
 export interface PhotoStore {
   get(id: string): Promise<Photo | null>;
@@ -33,8 +47,33 @@ export interface PhotoStore {
   usage(): Promise<{ bytes: number; count: number }>;
   /** Stored photos created before the instant whose work order is accepted, oldest first. */
   expired(before: string, limit: number): Promise<Photo[]>;
-  /** Deletes stored photos' records, each with an audit event, in one call (the objects are deleted first by the caller). */
+  /**
+   * Deletes stored photos' records, each with an audit event and its share row, in one call (the
+   * objects are deleted first by the caller).
+   */
   deleteExpired(ids: readonly string[], at: string): Promise<void>;
+  /** When each stored photo of an order was shared with customers; unshared photos are absent. */
+  sharedAt(workOrderId: string): Promise<ReadonlyMap<string, string>>;
+  /**
+   * Shares a stored photo with a project's customers, with its audit event, in one batch. The
+   * row is written only while the photo is stored, its site belongs to the project and the
+   * project is active. 'already' when it was shared before; 'refused' when a condition failed.
+   */
+  share(
+    photoId: string,
+    projectId: string,
+    actorId: string,
+    at: string,
+  ): Promise<'shared' | 'already' | 'refused'>;
+  /** Stops sharing at once, with its audit event; false when the photo was not shared. */
+  unshare(photoId: string, actorId: string, at: string): Promise<boolean>;
+  /**
+   * The project's shared photos, newest first, at most `limit`: stored photos whose site still
+   * belongs to the project.
+   */
+  listShared(projectId: string, limit: number): Promise<SharedPhoto[]>;
+  /** One shared photo of the project, under the same conditions as listShared. */
+  getShared(projectId: string, photoId: string): Promise<SharedPhoto | null>;
   /** The saved policy, or null for the defaults. */
   getPolicy(): Promise<PhotoPolicy | null>;
   /** Saves when the stored version is still `expectedVersion` (0 for none yet). */

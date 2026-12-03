@@ -21,6 +21,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "node scripts/check.ts",
+    "local-d1": "node scripts/local-d1.ts",
     "db:migrate:local": "npm run db:migrate:local -w backend",
     "db:seed:local": "npm run db:seed:local -w backend",
     "dev": "npm run build -w frontend && npm run db:migrate:local && npm run dev -w backend",
