@@ -38,6 +38,9 @@ const AUTH_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
   'projectLink.view',
   // Each photo on a link's page carries the token again, so it is checked and counted alike.
   'projectLink.photo',
+  // A read-only snag link (BC19) and its photos, counted alike.
+  'snagLink.view',
+  'snagLink.photo',
 ]);
 
 /**

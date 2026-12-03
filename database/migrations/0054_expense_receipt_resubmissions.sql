@@ -1,4 +1,4 @@
--- Migration 0049: resubmitting a rejected expense receipt (BC14, ADR 0037 amendment of
+-- Migration 0054: resubmitting a rejected expense receipt (BC14, ADR 0037 amendment of
 -- 3 December 2026). The worker who submitted a rejected receipt corrects its amount, day,
 -- category, site, work order, note or photo and sends it again; it waits for a decision again
 -- under the same id with the next version. Each rejection it had stays here, with what was

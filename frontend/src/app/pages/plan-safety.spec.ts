@@ -1,0 +1,97 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import type { SafetyAnswer } from '../api/models';
+import { settle } from '../testing/settle';
+import { PlanSafety } from './plan-safety';
+import type { PlannedVisit } from './safety-rules';
+
+// BC8 acceptance, ADR 0039: a missing or expired qualification the company requires on a site
+// raises a warning on the plan; nothing here blocks the plan or the hours.
+
+const SHIFTS: PlannedVisit[] = [
+  {
+    workerId: 'robin',
+    workerName: 'Robin (demo)',
+    worksiteId: 'harbour',
+    worksiteLabel: 'Harbour Lane 12 (demo)',
+    date: '2026-12-08',
+  },
+  {
+    workerId: 'kim',
+    workerName: 'Kim (demo)',
+    worksiteId: 'harbour',
+    worksiteLabel: 'Harbour Lane 12 (demo)',
+    date: '2026-12-08',
+  },
+  {
+    workerId: 'sam',
+    workerName: 'Sam (demo)',
+    worksiteId: 'harbour',
+    worksiteLabel: 'Harbour Lane 12 (demo)',
+    date: '2026-12-08',
+  },
+];
+
+const record = (workerId: string, validUntil: string | null) => ({
+  id: `q-${workerId}`,
+  workerId,
+  kind: 'work-at-height' as const,
+  label: null,
+  issuer: null,
+  reference: 'SYNTH-1',
+  obtainedOn: '2024-01-01',
+  validUntil,
+  exemptionReason: null,
+  withdrawnOn: null,
+  version: 1,
+});
+
+describe('PlanSafety', () => {
+  let fixture: ComponentFixture<PlanSafety>;
+  let http: HttpTestingController;
+  let root: HTMLElement;
+
+  async function render(answer: SafetyAnswer): Promise<void> {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(PlanSafety);
+    fixture.componentRef.setInput('shifts', SHIFTS);
+    fixture.detectChanges();
+    await settle(fixture);
+    http.expectOne('/api/v1/safety').flush(answer);
+    await settle(fixture);
+    root = fixture.nativeElement as HTMLElement;
+  }
+
+  afterEach(() => {
+    http.verify();
+    fixture.destroy();
+  });
+
+  it('shows nothing while the company requires nothing on any site', async () => {
+    await render({ requirements: [], qualifications: [record('robin', '2020-01-01')] });
+    expect(root.textContent.trim()).toBe('');
+  });
+
+  it('warns for a missing and an expired qualification, not for a valid one', async () => {
+    await render({
+      requirements: [{ worksiteId: 'harbour', kinds: ['work-at-height'], version: 1 }],
+      qualifications: [record('robin', '2026-06-30'), record('sam', null)],
+    });
+    const warnings = [...root.querySelectorAll('.warning')].map((li) => li.textContent);
+    expect(warnings).toHaveLength(2);
+    expect(warnings.join()).toContain('Robin (demo) at Harbour Lane 12 (demo)');
+    expect(warnings.join()).toContain('Working at height: ended on');
+    expect(warnings.join()).toContain('Kim (demo) at Harbour Lane 12 (demo)');
+    expect(warnings.join()).toContain('Working at height: not recorded');
+    expect(warnings.join()).not.toContain('Sam');
+    expect(root.textContent).toContain('A warning never blocks the plan or the hours worked.');
+    // Nothing is written: a warning offers the dossier, never a block.
+    expect(root.querySelector('button')).toBeNull();
+    expect(root.querySelector('a[href="/dossier"]')).not.toBeNull();
+  });
+});

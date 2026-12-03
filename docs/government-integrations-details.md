@@ -8,6 +8,8 @@
 
 **Priority P0; planned.** [RSZ Catena transition](https://www.socialsecurity.be/site_nl/employer/infos/catena.htm) and [REST contract](https://www.socialsecurity.be/site_nl/employer/applics/ddt/introduction/webservice.htm). Published REST v1; check simulation onboarding, contract version, authorisation, employer/mandate, rate limits, IDs, chain amendments, retention and migration. Start with official link and recorded evidence; implement server-held credentials and simulation only when authorised. Test uncertain submission reconciliation, concurrent edits and transition. No guessed payload or silent conversion. Delivery BC2. **Progress** — 3 December 2026: BC2's first slice records each project's chain and, per contract, what a person knows of its declaration, with a link to the official service; no adapter, nothing sent ([ADR 0030](adr/0030-project-chain.md)).
 
+**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#catena-legal-transition-and-migration)): the published contract was read: REST `enterpriseWorkContractChain` v1, OpenAPI 1.2.0 and manual 1.1 of 27 August 2026, in simulation since 8 September 2026 and in production on 1 April 2027, with declarations, contracts, subcontracting relationships, remarks and reference data, the scope `scope:rsz-onss:management:catena:enterprise` and a token from production also for simulation. Only the declaring contractor writes. Hashes are in the [source manifest](belgium-sources.md#sources-added-on-3-december-2026). Nothing was sent; no adapter exists.
+
 ## INT-e5219857-d0bf-443b-bdf0-2e45158c27b1
 
 **CIAW and CIaO**
@@ -21,6 +23,8 @@
 **BillRetainment**
 
 **Priority P0; planned.** [RSZ withholding guidance](https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm) and [BillRetainment REST](https://www.socialsecurity.be/site_nl/employer/applics/30bis/introduction/webservice.htm). REST available; verify endpoints, credentials, response semantics, freshness and payment preparation independently. Begin read-only checks, then reviewer-approved payment instructions; no bank transfers. Test invalid credentials, timeouts, partial withholding and combined limits. Delivery BC3.
+
+**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)): the published contract was read: BillRetainment REST v2.1 with `retainmentObligations/search` (1 to 200 companies; `noObligation`, `obligation` or `notInDomain` per part, with the percentage) and `paymentPreparations` for the social part only. Access is requested from RSZ by e-mail, and RSZ's test scenarios say end-to-end tests in simulation are validated before production use is allowed. RSZ limits consultation to the legal purpose. Nothing was sent; no adapter exists.
 
 ## INT-ec582f58-5223-4656-b33d-9484a743a6b5
 

@@ -4,7 +4,14 @@ import type {
   PayrollStore,
 } from '../../application/payroll-ports';
 import type { AbsenceCategory } from '../../domain/absence-requests';
-import { PAYROLL_KINDS, type PayrollCodes, type PayrollMappingInput } from '../../domain/payroll';
+import {
+  isAgencyPayrollChoice,
+  PAYROLL_KINDS,
+  type AgencyPayrollChoice,
+  type PayrollCodes,
+  type PayrollMappingInput,
+  type PayrollPolicy,
+} from '../../domain/payroll';
 
 interface MappingRow {
   version: number;
@@ -151,5 +158,52 @@ export class D1PayrollStore implements PayrollStore {
       endsAt: r.ends_at,
       minutes: r.minutes,
     }));
+  }
+
+  async getPolicy(): Promise<PayrollPolicy | null> {
+    const row = await this.db
+      .prepare('SELECT agency_workers, version FROM payroll_policy WHERE id = 1')
+      .first<{ agency_workers: string; version: number }>();
+    if (row === null) return null;
+    // The table's check allows only the three values; anything else reads as the default.
+    return {
+      agencyWorkers: isAgencyPayrollChoice(row.agency_workers) ? row.agency_workers : 'leave-out',
+      version: row.version,
+    };
+  }
+
+  async savePolicy(
+    agencyWorkers: AgencyPayrollChoice,
+    expectedVersion: number,
+    actorUserId: string,
+    now: string,
+  ): Promise<boolean> {
+    const write =
+      expectedVersion === 0
+        ? this.db
+            .prepare(
+              `INSERT INTO payroll_policy (id, agency_workers, version, updated_by, updated_at)
+               VALUES (1, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+            )
+            .bind(agencyWorkers, actorUserId, now)
+        : this.db
+            .prepare(
+              `UPDATE payroll_policy SET agency_workers = ?, version = version + 1, updated_by = ?,
+                 updated_at = ?
+               WHERE id = 1 AND version = ?`,
+            )
+            .bind(agencyWorkers, actorUserId, now, expectedVersion);
+    const [result] = await this.db.batch([
+      write,
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?, ?, 'payroll-policy.update', 'payroll-policy', '1', ?,
+             json_object('agencyWorkers', ?, 'version', ?)
+           WHERE changes() = 1`,
+        )
+        .bind(this.newId(), actorUserId, now, agencyWorkers, expectedVersion + 1),
+    ]);
+    return (result?.meta.changes ?? 0) === 1;
   }
 }

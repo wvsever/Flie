@@ -1275,6 +1275,248 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /agency-invoices:
+    get:
+      operationId: getAgencyInvoiceWeek
+      summary: The hours typed from agency invoices for one ISO week (BC15, ADR 0038).
+      description: >-
+        Administrators only; anyone else gets 404. The lines not withdrawn, for every temporary work agency.
+        The approved hours to compare with come from GET /payroll/week; the browser computes the differences.
+      parameters:
+        - {
+            name: week,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: The week's lines.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [week, lines]
+                properties:
+                  week: { $ref: '#/components/schemas/LocalDate' }
+                  lines:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/AgencyInvoiceLine'
+                        - type: object
+                          required: [decidedByName]
+                          properties:
+                            decidedByName: { type: [string, 'null'] }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agency-invoice-lines:
+    post:
+      operationId: addAgencyInvoiceLine
+      summary: Records the hours an agency's invoice lists for one worker and week (BC15, ADR 0038).
+      description: >-
+        Administrators only; anyone else gets 404, as does an unknown employer or worker. The employer must be a
+        temporary work agency (409 not-an-agency) that engaged the worker on a day of the week, also if the
+        engagement has since ended (409 no-agency-engagement). One current line per agency, week and worker (409
+        line-exists). The id is chosen by the client: the same request again answers 200, another body 409
+        mutation-reused. An invoice reference, never a copy of the invoice.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, employerId, week, workerId, invoiceReference, invoicedMinutes]
+              properties:
+                id: { type: string, format: uuid }
+                employerId: { type: string, format: uuid }
+                week: { $ref: '#/components/schemas/LocalDate' }
+                workerId: { type: string, format: uuid }
+                invoiceReference: { type: string, minLength: 1, maxLength: 40 }
+                invoicedMinutes: { type: integer, minimum: 0, maximum: 10080 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [line, replayed]
+                properties:
+                  line: { $ref: '#/components/schemas/AgencyInvoiceLine' }
+                  replayed: { type: boolean }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [line, replayed]
+                properties:
+                  line: { $ref: '#/components/schemas/AgencyInvoiceLine' }
+                  replayed: { type: boolean }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agency-invoice-lines/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: changeAgencyInvoiceLine
+      summary: Corrects or withdraws an agency invoice line (BC15, ADR 0038).
+      description: >-
+        Administrators only, against the version read (409 stale-version); the same request again answers 200.
+        New hours or a new reference open the decision again (409 no-change when nothing changes). withdrawn
+        true withdraws the line for good (409 withdrawn afterwards).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+                invoiceReference: { type: string, minLength: 1, maxLength: 40 }
+                invoicedMinutes: { type: integer, minimum: 0, maximum: 10080 }
+                withdrawn: { type: boolean, enum: [true] }
+      responses:
+        '200':
+          description: The line as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgencyInvoiceLine' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agency-invoice-lines/{id}/decision:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: decideAgencyInvoiceLine
+      summary: Accepts or disputes an agency invoice line, with a note (BC15, ADR 0038).
+      description: >-
+        Administrators only, against the version read (409 stale-version); the same request again answers 200. A
+        dispute needs a note of at least 3 characters (422). approvedMinutes is the approved total the office
+        compared with, or null when the week has no approved time; if it no longer matches the approval, 409
+        stale-approval.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, decision, approvedMinutes]
+              properties:
+                version: { type: integer, minimum: 1 }
+                decision: { type: string, enum: [accepted, disputed] }
+                note: { type: [string, 'null'], maxLength: 300 }
+                approvedMinutes: { type: [integer, 'null'], minimum: 0 }
+      responses:
+        '200':
+          description: The line as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgencyInvoiceLine' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /safety:
+    get:
+      operationId: getSafety
+      summary: Every current safety qualification of active workers, and each active site's required kinds (BC8, ADR 0039).
+      description: >-
+        Administrators only. Validity is worked out by the client; nothing here says what the law requires.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [qualifications, requirements]
+                properties:
+                  qualifications:
+                    { type: array, items: { $ref: '#/components/schemas/SafetyQualification' } }
+                  requirements:
+                    { type: array, items: { $ref: '#/components/schemas/SafetyRequirements' } }
+        '403': { $ref: '#/components/responses/Problem' }
+  /safety-qualifications:
+    post:
+      operationId: addSafetyQualification
+      summary: Records a worker's safety qualification or exemption (BC8, ADR 0039).
+      description: >-
+        Administrators only; an unknown worker answers 404. 'other' needs a label; an exemption carries
+        exemptionReason and no issuer or reference (422). At most 30 current records per worker (409
+        too-many-qualifications). The id is chosen by the client: the same request again answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SafetyQualificationInput'
+                - type: object
+                  required: [id, workerId, kind, obtainedOn]
+                  properties:
+                    id: { type: string, format: uuid }
+                    workerId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [qualification, replayed]
+                properties:
+                  qualification: { $ref: '#/components/schemas/SafetyQualification' }
+                  replayed: { type: boolean }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [qualification, replayed]
+                properties:
+                  qualification: { $ref: '#/components/schemas/SafetyQualification' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /safety-qualifications/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateSafetyQualification
+      summary: Corrects or withdraws a safety qualification (BC8, ADR 0039).
+      description: >-
+        Administrators only, against the version read (409 stale-version). Fields left out keep their value.
+        Setting withdrawnOn withdraws the record for good (409 withdrawn afterwards).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SafetyQualificationInput'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The record as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SafetyQualification' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /engagements/{id}/posting:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -1508,6 +1750,172 @@ paths:
           description: >-
             reason link-unusable: an unknown, revoked or expired link, an archived project, or a photo not shared with
             the link's project, all alike.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/snag-links:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSnagLinks
+      summary: A site's read-only snag links per subcontractor (BC19 second slice, ADR 0040 amendment). Administrators only.
+      description: >-
+        Newest first, at most 200. Never the token or its hash. employers lists the companies other than the
+        installation's own that are named to fix at least one of the site's snags: whom a new link can be for.
+        Supervisors and employees get 404, as for a site they cannot see.
+      responses:
+        '200':
+          description: The site's links and the companies a link can be for.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [links, employers]
+                properties:
+                  links:
+                    type: array
+                    items: { $ref: '#/components/schemas/SnagLink' }
+                  employers:
+                    type: array
+                    items: { $ref: '#/components/schemas/SnagLinkEmployer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createSnagLink
+      summary: Share a read-only link to one subcontractor's snags on this site. Administrators only.
+      description: >-
+        employerId must be a company other than the installation's own that is named on at least one of the site's
+        snags (422 no-snags otherwise). expiresOn is a local date in the company's time zone, from today through today +
+        90 days (422 past, too-far or date). 409 site-archived on an archived site. The 256-bit token is returned only in
+        this answer; only its SHA-256 hash is stored, and the app puts it in the link's fragment. The id is chosen by the
+        client: repeating the same request returns the link with token null, so the token is never shown twice; the id
+        with other values is 409 mutation-reused. Audited. 403 demo-disabled on a demo installation. Supervisors and
+        employees get 404.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, employerId, label, expiresOn]
+              properties:
+                id: { type: string, format: uuid }
+                employerId: { type: string, format: uuid }
+                label: { type: string, minLength: 1, maxLength: 80 }
+                expiresOn: { type: string, format: date }
+      responses:
+        '201':
+          description: Created, or a replay of the same request (token null).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [link, token]
+                properties:
+                  link: { $ref: '#/components/schemas/SnagLink' }
+                  token: { type: [string, 'null'] }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /snag-links/{id}/revoke:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: revokeSnagLink
+      summary: End a read-only snag link at once. Administrators only; revoking a revoked link returns it unchanged.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The revoked link.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SnagLink' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /snag-link/view:
+    post:
+      operationId: viewSnagLink
+      summary: What anyone holding a read-only snag link sees. The token travels in the body, never the URL.
+      description: >-
+        No session is needed or used. The snags on the link's site that its company is named to fix, oldest first, with
+        where, what is wrong, the state, when it was recorded and since when it is in its state, and the ids of their
+        stored photos (fetch each with POST /snag-link/photos/{photoId}). Never other companies' snags, names of people,
+        the work order, hours, costs or the street address. Each successful view is counted. Rate-limited per client
+        address like a sign-in step (429). The link allows no action.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: The company, the site, the subcontractor and its snags.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [companyName, siteLabel, employerName, snags]
+                properties:
+                  companyName: { type: string }
+                  siteLabel: { type: string }
+                  employerName: { type: string }
+                  snags:
+                    type: array
+                    items: { $ref: '#/components/schemas/LinkedSnag' }
+        '404':
+          description: >-
+            reason link-unusable: an unknown, revoked or expired link (expired once the company's date is after
+            expiresOn), or an archived site, all alike.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /snag-link/photos/{photoId}:
+    parameters:
+      - { name: photoId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      operationId: getSnagLinkPhoto
+      summary: The bytes of a photo of a snag a read-only snag link shows. The token travels in the body, never the URL.
+      description: >-
+        No session is needed or used. The token is checked as for the view on every request, so a revoked or expired
+        link stops serving photos at once. Not counted as an opening. Rate-limited per client address like a sign-in step
+        (429). Served with Cache-Control private, no-store, nosniff and Cross-Origin-Resource-Policy same-origin.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '404':
+          description: >-
+            reason link-unusable: an unknown, revoked or expired link, an archived site, or a photo of a snag of another
+            company or site, all alike.
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
@@ -1753,6 +2161,196 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/snags:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteSnags
+      summary: A site's snag list (BC19, ADR 0040), oldest first, with who can be named responsible.
+      description: >-
+        Administrators see every site's snags; a supervisor those of a site they supervise today; anyone assigned to the
+        site today sees its snags too. Everyone else gets 404. canManage is true for administrators and the site's
+        supervisor today, who accept and reopen. workOrders lists the site's open work orders for managers only, and a
+        snag's workOrderTitle is null for anyone else.
+      responses:
+        '200':
+          description: The site's snags.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [snags, parties, canManage, workOrders]
+                properties:
+                  snags: { type: array, items: { $ref: '#/components/schemas/Snag' } }
+                  parties:
+                    type: array
+                    description: Active employers, the company itself first.
+                    items:
+                      type: object
+                      required: [id, displayName, ownCompany]
+                      properties:
+                        id: { type: string, format: uuid }
+                        displayName: { type: string }
+                        ownCompany: { type: boolean }
+                  canManage: { type: boolean }
+                  workOrders:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, title]
+                      properties:
+                        id: { type: string, format: uuid }
+                        title: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: recordSnag
+      summary: Record a snag on the site; sent from the phone's outbox, so it may arrive after an offline visit.
+      description: >-
+        Anyone who may see the site's snags records one. The id is chosen by the browser and is the mutation id: the
+        same snag again answers 200, a different one under the same id is 409 mutation-reused. The time recorded is
+        when the server received it. Only a manager may link a work order of the same site. 409 site-archived or
+        too-many-snags (500 per site); 422 for an empty or too long location or description, an unknown party or work
+        order.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, location, description]
+              properties:
+                id: { type: string, format: uuid }
+                location: { type: string, minLength: 1, maxLength: 200 }
+                description: { type: string, minLength: 1, maxLength: 1000 }
+                responsibleEmployerId: { type: [string, 'null'], format: uuid }
+                workOrderId: { type: [string, 'null'], format: uuid }
+      responses:
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Snag' }
+        '200':
+          description: A replay of the same snag.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Snag' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/snags:
+    get:
+      operationId: listProjectSnags
+      summary: Every snag on a project's sites, for an administrator's handover list (BC19).
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: The project's snags by site.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [snags]
+                properties:
+                  snags: { type: array, items: { $ref: '#/components/schemas/Snag' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /snags/{id}/actions:
+    post:
+      operationId: actOnSnag
+      summary: Name who must fix a snag, report it fixed, accept it or reopen it, from the version the person saw.
+      description: >-
+        assign (open or fixed) and fix (open) are for anyone who may see the snag; accept (fixed) and reopen (fixed or
+        accepted) for managers, 403 for others. A repeated mutation id with the same action answers 200 with the snag
+        as it is; the id reused for another action is 409 mutation-reused. 409 stale-version or invalid-transition;
+        404 for anyone who may not see the snag.
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [mutationId, action, version]
+              properties:
+                mutationId: { type: string, format: uuid }
+                action: { type: string, enum: [assign, fix, accept, reopen] }
+                version: { type: integer, minimum: 1 }
+                responsibleEmployerId:
+                  type: [string, 'null']
+                  format: uuid
+                  description: For assign; null names nobody.
+      responses:
+        '200':
+          description: The snag after the change.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Snag' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /snags/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getSnagPhoto
+      summary: A snag photo's bytes, with the access of its snag.
+      description: Served with Cache-Control private, no-store and nosniff. Anyone who may not see the snag gets 404.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putSnagPhoto
+      summary: Upload a photo of a snag that is not accepted yet, under the work-order photo rules (ADR 0010).
+      description: >-
+        The body is the image, at most 2 MiB, WebP, JPEG or PNG matching the Content-Type header (422 otherwise; 413
+        when the declared length is too large). A repeat returns 200 with replayed true; the same id with other bytes is
+        409 mutation-reused. Other 409 reasons are snag-accepted, too-many-photos (6 per snag) and storage-budget, which
+        snag photos share with work-order photos. A demo installation answers 403 demo-disabled; one without photo
+        storage 503.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SnagPhotoOutcome' }
+        '200':
+          description: A replay of the same upload.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SnagPhotoOutcome' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/official:
     get:
       operationId: getSiteOfficialStatus
@@ -3768,6 +4366,95 @@ paths:
                         shift: { $ref: '#/components/schemas/Shift' }
                         before: { $ref: '#/components/schemas/Shift' }
                         worksiteLabel: { type: string }
+  /worksites/{id}/safety:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getWorksiteSafety
+      summary: A site's required safety kinds and how its crew stands (BC8, ADR 0039).
+      description: >-
+        Administrators, or a supervisor of the site today; another site answers 404 and a worker 403. The crew is
+        everyone with an assignment there that has not ended. Each record shows its kind, days and whether it is
+        an exemption, never its label, issuer, reference or reason.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SafetyRequirements'
+                  - type: object
+                    required: [crew]
+                    properties:
+                      crew:
+                        type: array
+                        items:
+                          type: object
+                          required: [workerId, workerName, qualifications]
+                          properties:
+                            workerId: { type: string, format: uuid }
+                            workerName: { type: string }
+                            qualifications:
+                              type: array
+                              items:
+                                type: object
+                                required: [kind, obtainedOn, validUntil, exempt]
+                                properties:
+                                  kind: { $ref: '#/components/schemas/SafetyKind' }
+                                  obtainedOn: { $ref: '#/components/schemas/LocalDate' }
+                                  validUntil:
+                                    oneOf:
+                                      [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+                                  exempt: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/safety-requirements:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setWorksiteSafetyRequirements
+      summary: Sets which safety kinds the company requires on a site, a company choice (BC8, ADR 0039).
+      description: >-
+        Administrators only, against the version read, 0 while none is recorded (409 stale-version). Kinds are
+        known, without repeats and never 'other' (422). Sending the stored kinds again answers them unchanged.
+        An archived site answers 409 site-archived.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, kinds]
+              properties:
+                version: { type: integer, minimum: 0 }
+                kinds: { type: array, items: { $ref: '#/components/schemas/SafetyKind' } }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SafetyRequirements' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/safety-qualifications:
+    get:
+      operationId: getMySafetyQualifications
+      summary: The signed-in member's own current safety qualifications, in full (BC8, ADR 0039).
+      responses:
+        '200':
+          description: OK; empty without a worker record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [qualifications]
+                properties:
+                  qualifications:
+                    { type: array, items: { $ref: '#/components/schemas/SafetyQualification' } }
+        '401': { $ref: '#/components/responses/Problem' }
   /me/crew-messages:
     get:
       operationId: myCrewMessages
@@ -4042,6 +4729,40 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/CompliancePolicy' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /payroll-policy:
+    get:
+      operationId: getPayrollPolicy
+      summary: The company's payroll choices (administrators, ADR 0038 amendment of 3 December 2026).
+      responses:
+        '200':
+          description: The choices; agencyWorkers leave-out, version 0, until an administrator saves them.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayrollPolicy' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: updatePayrollPolicy
+      summary: Change the company's payroll choices (administrators).
+      description: version is the one read (0 before the first save); otherwise 409 stale-version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [agencyWorkers, version]
+              properties:
+                agencyWorkers: { $ref: '#/components/schemas/AgencyPayrollChoice' }
+                version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayrollPolicy' }
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -4519,11 +5240,14 @@ components:
       enum: [active, archived]
     Employer:
       type: object
-      required: [id, displayName, ownCompany, state, version]
+      required: [id, displayName, ownCompany, temporaryAgency, state, version]
       properties:
         id: { type: string, format: uuid }
         displayName: { type: string }
         ownCompany: { type: boolean }
+        temporaryAgency:
+          description: A temporary work agency, the legal employer of the workers it places (BC15, ADR 0038).
+          type: boolean
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     EmployerCreate:
@@ -4531,12 +5255,50 @@ components:
       required: [displayName]
       properties:
         displayName: { type: string, minLength: 1, maxLength: 120 }
+        temporaryAgency: { type: boolean, default: false }
     EmployerPatch:
       type: object
       required: [version]
       properties:
         displayName: { type: string, minLength: 1, maxLength: 120 }
         state: { $ref: '#/components/schemas/RecordState' }
+        temporaryAgency:
+          description: Never true for the company itself (409 own-company).
+          type: boolean
+        version: { type: integer }
+    AgencyInvoiceLine:
+      type: object
+      required:
+        [
+          id,
+          employerId,
+          weekStart,
+          workerId,
+          invoiceReference,
+          invoicedMinutes,
+          decision,
+          decisionNote,
+          decidedApprovedMinutes,
+          decidedBy,
+          decidedAt,
+          withdrawnAt,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        employerId: { type: string, format: uuid }
+        weekStart: { $ref: '#/components/schemas/LocalDate' }
+        workerId: { type: string, format: uuid }
+        invoiceReference: { type: string }
+        invoicedMinutes: { type: integer }
+        decision: { type: string, enum: [open, accepted, disputed] }
+        decisionNote: { type: [string, 'null'] }
+        decidedApprovedMinutes:
+          description: The approved minutes the decision was made against, from the approval snapshot.
+          type: [integer, 'null']
+        decidedBy: { type: [string, 'null'] }
+        decidedAt: { type: [string, 'null'], format: date-time }
+        withdrawnAt: { type: [string, 'null'], format: date-time }
         version: { type: integer }
     Worker:
       type: object
@@ -5200,6 +5962,55 @@ components:
         note: { type: [string, 'null'], maxLength: 160 }
         checkedOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    SafetyKind:
+      type: string
+      enum: [basic-safety, work-at-height, scaffolding, forklift, crane, first-aid, other]
+    SafetyQualificationInput:
+      type: object
+      properties:
+        kind: { $ref: '#/components/schemas/SafetyKind' }
+        label: { type: [string, 'null'], maxLength: 60 }
+        issuer: { type: [string, 'null'], maxLength: 60 }
+        reference: { type: [string, 'null'], maxLength: 40 }
+        obtainedOn: { $ref: '#/components/schemas/LocalDate' }
+        validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        exemptionReason: { type: [string, 'null'], maxLength: 160 }
+        withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    SafetyQualification:
+      type: object
+      required:
+        [
+          id,
+          workerId,
+          kind,
+          label,
+          issuer,
+          reference,
+          obtainedOn,
+          validUntil,
+          exemptionReason,
+          withdrawnOn,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/SafetyKind' }
+        label: { type: [string, 'null'] }
+        issuer: { type: [string, 'null'] }
+        reference: { type: [string, 'null'] }
+        obtainedOn: { $ref: '#/components/schemas/LocalDate' }
+        validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        exemptionReason: { type: [string, 'null'] }
+        withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        version: { type: integer }
+    SafetyRequirements:
+      type: object
+      required: [worksiteId, kinds, version]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        kinds: { type: array, items: { $ref: '#/components/schemas/SafetyKind' } }
+        version: { type: integer, description: 0 while none is recorded. }
     DossierDocument:
       type: object
       required:
@@ -5329,6 +6140,19 @@ components:
           type: string
           enum: [before-work-each-day, in-real-time]
           description: When the duty is due, only on a required evaluation whose rule records it (ADR 0025 deadlines amendment).
+    AgencyPayrollChoice:
+      type: string
+      enum: [leave-out, mark, include]
+      description: >-
+        What the payroll file does with a day whose engagement is with a temporary work agency: leave-out (the
+        default) leaves it out and lists it as paid by the agency, mark includes it with the agency named in an
+        extra agency column and lists it, include includes it like any other day.
+    PayrollPolicy:
+      type: object
+      required: [agencyWorkers, version]
+      properties:
+        agencyWorkers: { $ref: '#/components/schemas/AgencyPayrollChoice' }
+        version: { type: integer, minimum: 0 }
     CompliancePolicy:
       type: object
       required: [supervisorsSeeContractValue, exportIncludesEvidence, version]
@@ -5607,18 +6431,30 @@ components:
         replayed: { type: boolean }
     PayrollWeek:
       type: object
-      required: [week, timeZone, mapping, workers]
+      required: [week, timeZone, mapping, agencyWorkers, workers]
       properties:
         week: { type: string, format: date }
         timeZone: { type: string }
         mapping:
           oneOf: [{ $ref: '#/components/schemas/PayrollMapping' }, { type: 'null' }]
+        agencyWorkers:
+          $ref: '#/components/schemas/AgencyPayrollChoice'
         workers:
           type: array
           items:
             type: object
             required:
-              [workerId, workerName, timesheet, revision, approvedAt, dailyMs, totalMs, absences]
+              [
+                workerId,
+                workerName,
+                timesheet,
+                revision,
+                approvedAt,
+                dailyMs,
+                totalMs,
+                absences,
+                engagements,
+              ]
             properties:
               workerId: { type: string, format: uuid }
               workerName: { type: string }
@@ -5642,6 +6478,21 @@ components:
                     startsAt: { type: string }
                     endsAt: { type: string }
                     minutes: { type: integer }
+              engagements:
+                type: array
+                description: >-
+                  The worker's engagements that cover a day of the week, ended ones included,
+                  oldest first. The browser leaves the days of an engagement with a temporary
+                  work agency out of the payroll file (ADR 0038, amendment of 3 December 2026).
+                items:
+                  type: object
+                  required: [employerId, employerName, temporaryAgency, startsOn, endsOn]
+                  properties:
+                    employerId: { type: string, format: uuid }
+                    employerName: { type: string }
+                    temporaryAgency: { type: boolean }
+                    startsOn: { type: string, format: date }
+                    endsOn: { type: [string, 'null'], format: date }
     RevisionSummary:
       type: object
       required: [number, publishedAt]
@@ -6122,6 +6973,67 @@ components:
       properties:
         date: { type: string, format: date, description: A local date in the worksite's time zone. }
         window: { type: string, enum: [morning, afternoon, day] }
+    SnagLink:
+      type: object
+      required:
+        [
+          id,
+          worksiteId,
+          employerId,
+          employerName,
+          label,
+          expiresOn,
+          state,
+          createdAt,
+          createdByName,
+          revokedAt,
+          openCount,
+          lastOpenedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        employerId: { type: string, format: uuid }
+        employerName: { type: string }
+        label:
+          {
+            type: string,
+            maxLength: 80,
+            description: "The office's own note, such as who it was sent to.",
+          }
+        expiresOn: { type: string, format: date, description: The last local date the link works. }
+        state: { type: string, enum: [active, expired, revoked] }
+        createdAt: { type: string, format: date-time }
+        createdByName: { type: string }
+        revokedAt: { type: [string, 'null'], format: date-time }
+        openCount: { type: integer, minimum: 0 }
+        lastOpenedAt: { type: [string, 'null'], format: date-time }
+    SnagLinkEmployer:
+      type: object
+      required: [id, displayName, snagCount]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string }
+        snagCount: { type: integer, minimum: 1 }
+    LinkedSnag:
+      type: object
+      description: A snag as a subcontractor's read-only link shows it. No names of people and no work order.
+      required: [id, location, description, state, recordedAt, stateSince, photos]
+      properties:
+        id: { type: string, format: uuid }
+        location: { type: string, maxLength: 200 }
+        description: { type: string, maxLength: 1000 }
+        state: { type: string, enum: [open, fixed, accepted] }
+        recordedAt: { type: string, format: date-time }
+        stateSince: { type: string, format: date-time }
+        photos:
+          type: array
+          items:
+            type: object
+            required: [id, createdAt]
+            properties:
+              id: { type: string, format: uuid }
+              createdAt: { type: string, format: date-time }
     ProjectLink:
       type: object
       required:
@@ -6227,6 +7139,67 @@ components:
           oneOf:
             - { $ref: '#/components/schemas/CrewMessageLanguage' }
             - { type: 'null' }
+    Snag:
+      type: object
+      description: One defect on a site at handover (BC19, ADR 0040).
+      required:
+        - id
+        - worksiteId
+        - siteLabel
+        - projectId
+        - workOrderId
+        - workOrderTitle
+        - location
+        - description
+        - responsibleEmployerId
+        - responsibleName
+        - state
+        - version
+        - recordedByName
+        - recordedAt
+        - stateSince
+        - updatedAt
+        - photos
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        siteLabel: { type: string }
+        projectId: { type: [string, 'null'], format: uuid }
+        workOrderId: { type: [string, 'null'], format: uuid }
+        workOrderTitle: { type: [string, 'null'], description: Null for anyone but a manager. }
+        location: { type: string }
+        description: { type: string }
+        responsibleEmployerId: { type: [string, 'null'], format: uuid }
+        responsibleName: { type: [string, 'null'] }
+        state: { type: string, enum: [open, fixed, accepted] }
+        version: { type: integer }
+        recordedBy: { type: string, format: uuid }
+        recordedByName: { type: string }
+        recordedAt: { type: string, format: date-time, description: When the server received it. }
+        stateSince: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        photos:
+          type: array
+          items:
+            type: object
+            required: [id, createdAt]
+            properties:
+              id: { type: string, format: uuid }
+              createdAt: { type: string, format: date-time }
+    SnagPhotoOutcome:
+      type: object
+      required: [photo, replayed]
+      properties:
+        photo:
+          type: object
+          required: [id, snagId, contentType, sizeBytes, createdAt]
+          properties:
+            id: { type: string, format: uuid }
+            snagId: { type: string, format: uuid }
+            contentType: { type: string }
+            sizeBytes: { type: integer }
+            createdAt: { type: string, format: date-time }
+        replayed: { type: boolean }
     SentCrewMessage:
       type: object
       required:

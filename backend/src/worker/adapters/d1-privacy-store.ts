@@ -139,6 +139,32 @@ const SECTIONS: readonly {
           FROM work_order_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
   {
+    // Snags the person recorded (BC19, ADR 0040), with their state now and who must fix them.
+    name: 'snagsRecorded',
+    by: 'user',
+    sql: `SELECT n.id, s.label AS worksite, n.location, n.description, e.display_name AS responsible,
+            n.state, n.recorded_at AS recordedAt, n.updated_at AS updatedAt
+          FROM snags n JOIN worksites s ON s.id = n.worksite_id
+          LEFT JOIN employers e ON e.id = n.responsible_employer_id
+          WHERE n.recorded_by = ?1 ORDER BY n.recorded_at`,
+  },
+  {
+    // Changes the person made to snags: named who fixes it, fixed, accepted or reopened.
+    name: 'snagChanges',
+    by: 'user',
+    sql: `SELECT c.id, c.snag_id AS snagId, c.action, c.state_after AS stateAfter, c.occurred_at AS occurredAt
+          FROM snag_changes c WHERE c.actor_user_id = ?1 AND c.action <> 'record' ORDER BY c.occurred_at`,
+  },
+  {
+    // Photos of snags the person took (BC19); they are erased with the person.
+    name: 'snagPhotos',
+    by: 'user',
+    sql: `SELECT id, snag_id AS snagId, content_type AS contentType, size_bytes AS sizeBytes, sha256,
+            state, created_at AS createdAt,
+            '/api/v1/snags/' || snag_id || '/photos/' || id AS download
+          FROM snag_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
+  },
+  {
     // Materials the person booked or reversed on work orders (E1, ADR 0026).
     name: 'materials',
     by: 'user',
@@ -235,6 +261,20 @@ const SECTIONS: readonly {
           FROM worker_official_ids WHERE worker_id = ?1`,
   },
   {
+    // Agency invoices (BC15, ADR 0038): the hours an agency invoiced for this person, and what
+    // the office decided about them, withdrawn lines too.
+    name: 'agencyInvoiceLines',
+    by: 'worker',
+    sql: `SELECT l.id, e.display_name AS agency, l.week_start AS weekStart,
+            l.invoice_reference AS invoiceReference, l.invoiced_minutes AS invoicedMinutes,
+            l.decision, l.decision_note AS decisionNote,
+            l.decided_approved_minutes AS decidedApprovedMinutes, u.display_name AS decidedBy,
+            l.decided_at AS decidedAt, l.withdrawn_at AS withdrawnAt
+          FROM agency_invoice_lines l JOIN employers e ON e.id = l.employer_id
+            LEFT JOIN users u ON u.id = l.decided_by
+          WHERE l.worker_id = ?1 ORDER BY l.week_start, l.created_at`,
+  },
+  {
     // The dossier (BC4, ADR 0031): the documents recorded for this person, withdrawn ones too.
     name: 'dossierDocuments',
     by: 'worker',
@@ -242,6 +282,14 @@ const SECTIONS: readonly {
             valid_from AS validFrom, valid_until AS validUntil, note, checked_on AS checkedOn,
             withdrawn_on AS withdrawnOn
           FROM dossier_documents WHERE worker_id = ?1 ORDER BY valid_from`,
+  },
+  {
+    // Safety qualifications (BC8, ADR 0039): references and days, withdrawn ones too.
+    name: 'safetyQualifications',
+    by: 'worker',
+    sql: `SELECT id, kind, label, issuer, reference, obtained_on AS obtainedOn,
+            valid_until AS validUntil, exemption_reason AS exemptionReason, withdrawn_on AS withdrawnOn
+          FROM safety_qualifications WHERE worker_id = ?1 ORDER BY obtained_on`,
   },
   {
     name: 'auditEvents',
@@ -435,6 +483,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
     const rows = await this.db
       .prepare(
         `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
+         UNION ALL SELECT id, object_key FROM snag_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM expense_receipts
            WHERE submitted_by = ?1 AND object_key IS NOT NULL`,
       )
@@ -457,7 +506,10 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            ON CONFLICT (kind) DO UPDATE SET last_number = last_number + 1`,
         )
         .bind(id, kind);
-    const results = await this.db.batch([
+    const snagPhotos = this.db
+      .prepare('DELETE FROM snag_photos WHERE uploader_user_id = ?1')
+      .bind(u);
+    const statements = [
       bump('worker', 'workers', w),
       bump('member', 'users', u),
       this.db
@@ -527,6 +579,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
+      // Photos of snags they took (BC19, ADR 0040); the snags themselves stay, signed by the label.
+      snagPhotos,
+      this.db.prepare('DELETE FROM safety_qualifications WHERE worker_id = ?1').bind(w),
       // Expense receipts (BC14, ADR 0037): an approved one stays a project cost under the label,
       // without its photo or note; the others go, with their audit events. Earlier rejections
       // of any of them go too: they say what the person once claimed and why it was refused.
@@ -552,13 +607,16 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE submitted_by = ?1`,
         )
         .bind(u),
-    ]);
+    ];
+    const results = await this.db.batch(statements);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;
     return {
       workerLabel: name(13),
       memberLabel: name(14),
-      photosDeleted: results[9]?.meta.changes ?? 0,
+      photosDeleted:
+        (results[9]?.meta.changes ?? 0) +
+        (results[statements.indexOf(snagPhotos)]?.meta.changes ?? 0),
     };
   }
 }

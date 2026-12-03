@@ -29,6 +29,8 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   CREW_MESSAGES,
+  SNAG_LINK_LABEL,
+  SNAGS,
   FIRST_NAMES,
   SITES,
   SURNAMES,
@@ -730,6 +732,64 @@ function historyStatements(): string[] {
       audits,
       'INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES',
     ),
+  ];
+}
+
+/*
+ * A temporary agency worker (BC15, ADR 0038): a temporary work agency placed one worker without a
+ * phone at Mechelen for the two weeks before this one, and the engagement ended last Friday. His
+ * paper week sheets are entered like the roofers'. Outside the core cast, so their names stay.
+ */
+const agencyIds = { employer: randomUUID(), worker: randomUUID() };
+const agencyFrom = twoWeeksAgo;
+const agencyUntil = addDays(lastWeek, 4);
+/** Minutes on his week sheets, per week start, as the approved weeks will hold them. */
+const agencyMinutes = new Map<string, number>();
+
+function agencyStatements(): string[] {
+  const adjustments: string[] = [];
+  const audits: string[] = [];
+  const actor = userOf('sup1');
+  for (let date = agencyFrom; date <= agencyUntil; date = addDays(date, 1)) {
+    if (!isWorkday(date)) continue;
+    // 07:30 to 16:00 with half an hour's break, and to 14:00 on Fridays: 38 hours a week.
+    const stop = isoWeekday(date) === 5 ? 14 * 60 : 16 * 60;
+    const week = mondayOf(date);
+    agencyMinutes.set(week, (agencyMinutes.get(week) ?? 0) + stop - (7 * 60 + 30) - 30);
+    const entered = instant(addDays(date, 1), 7 * 60 + 50);
+    for (const [type, minutes] of [
+      ['start', 7 * 60 + 30],
+      ['break', 12 * 60],
+      ['resume', 12 * 60 + 30],
+      ['stop', stop],
+    ] as const) {
+      const at = instant(date, minutes);
+      adjustments.push(
+        row(
+          randomUUID(),
+          agencyIds.worker,
+          'add',
+          type,
+          at,
+          type === 'start' ? siteIds.mechelen : null,
+          null,
+          text.agency.sheet,
+          actor,
+          entered,
+        ),
+      );
+      audits.push(
+        `(${q(randomUUID())}, ${q(actor)}, 'time.added', 'worker-time', ${q(agencyIds.worker)}, ${q(entered)}, json_object('reason', ${q(text.agency.sheet)}, 'occurredAt', ${q(at)}))`,
+      );
+    }
+  }
+  return [
+    `INSERT INTO employers (id, display_name, own_company, temporary_agency, created_at, updated_at) VALUES ${row(agencyIds.employer, text.agency.name, 0, 1, setupAt, setupAt)};`,
+    `INSERT INTO workers (id, display_name, user_id, active, created_at, updated_at) VALUES ${row(agencyIds.worker, text.agency.worker, null, 1, setupAt, setupAt)};`,
+    `INSERT INTO engagements (id, worker_id, employer_id, starts_on, ends_on, posting_status, created_at, updated_at) VALUES ${row(randomUUID(), agencyIds.worker, agencyIds.employer, agencyFrom, agencyUntil, 'domestic', setupAt, setupAt)};`,
+    `INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES ${row(randomUUID(), agencyIds.worker, siteIds.mechelen, 'crew', agencyFrom, agencyUntil, setupAt, setupAt)};`,
+    `INSERT INTO time_adjustments (id, worker_id, kind, event_type, occurred_at, worksite_id, target_event_id, reason, actor_user_id, created_at) VALUES ${adjustments.join(',\n')};`,
+    `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES ${audits.join(',\n')};`,
   ];
 }
 
@@ -1777,6 +1837,126 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
 }
 
 /**
+ * Agency invoices (BC15, ADR 0038): the office approves both of the agency worker's weeks, types
+ * the agency's invoice lines and accepts the one that matches. Last week's invoice lists two
+ * hours more than were approved and waits for a decision, for the visitor to accept or dispute.
+ */
+async function agencyInvoices(): Promise<{ readonly lines: number; readonly open: number }> {
+  let open = 0;
+  for (const week of [twoWeeksAgo, lastWeek]) {
+    const { timesheets } = await api<{ timesheets: TimesheetRow[] }>(
+      'admin',
+      'GET',
+      `/timesheets?week=${week}`,
+    );
+    const found = timesheets.find((t) => t.workerId === agencyIds.worker);
+    if (found === undefined) throw new Error(`no agency week ${week}`);
+    await api('admin', 'POST', '/timesheets/approve', {
+      workerId: agencyIds.worker,
+      week,
+      revision: found.revision,
+    });
+    const approved = agencyMinutes.get(week) ?? 0;
+    const { line } = await api<{ line: { id: string; version: number } }>(
+      'admin',
+      'POST',
+      '/agency-invoice-lines',
+      {
+        id: randomUUID(),
+        employerId: agencyIds.employer,
+        week,
+        workerId: agencyIds.worker,
+        invoiceReference: `${text.agency.reference}-${week === lastWeek ? '0002' : '0001'}`,
+        invoicedMinutes: week === lastWeek ? approved + 120 : approved,
+      },
+    );
+    if (week === lastWeek) {
+      open += 1;
+      continue;
+    }
+    await api('admin', 'PUT', `/agency-invoice-lines/${line.id}/decision`, {
+      version: line.version,
+      decision: 'accepted',
+      note: null,
+      approvedMinutes: approved,
+    });
+  }
+  return { lines: 2, open };
+}
+
+/**
+ * Safety qualifications (BC8, ADR 0039): Rijwoning Brugge requires basic safety training and
+ * working at height, as the company's own choice. Dries holds both, his height training ending
+ * in three weeks; one roofer's height training ended last month; the other roofer is exempt from
+ * basic safety training on the adviser's word and has no height training recorded, so the plan
+ * warns for both roofers. The electrician holds first aid. Synthetic references only.
+ */
+async function safety(): Promise<{ records: number; warned: number }> {
+  let records = 0;
+  const add = async (key: PersonKey, body: Record<string, unknown>): Promise<void> => {
+    await api('admin', 'POST', '/safety-qualifications', {
+      id: randomUUID(),
+      workerId: workerOf(key),
+      ...body,
+    });
+    records += 1;
+  };
+  await api('admin', 'PUT', `/worksites/${siteIds.bruges}/safety-requirements`, {
+    version: 0,
+    kinds: ['basic-safety', 'work-at-height'],
+  });
+  const issuer = text.safety.issuer;
+  for (const key of ['e1', 'e2', 'r1'] as const)
+    await add(key, {
+      kind: 'basic-safety',
+      label: 'VCA (demo)',
+      issuer,
+      reference: `SYNTH-VCA-${key.toUpperCase()}`,
+      obtainedOn: setupDate,
+      validUntil: addDays(today, 900),
+    });
+  await add('e1', {
+    kind: 'work-at-height',
+    issuer,
+    reference: 'SYNTH-H-E1',
+    obtainedOn: setupDate,
+    validUntil: addDays(today, 21),
+  });
+  await add('e2', {
+    kind: 'work-at-height',
+    issuer,
+    reference: 'SYNTH-H-E2',
+    obtainedOn: setupDate,
+    validUntil: addDays(today, 600),
+  });
+  await add('r1', {
+    kind: 'work-at-height',
+    issuer,
+    reference: 'SYNTH-H-R1',
+    obtainedOn: addDays(setupDate, -1000),
+    validUntil: addDays(today, -30),
+  });
+  await add('r2', {
+    kind: 'basic-safety',
+    obtainedOn: setupDate,
+    exemptionReason: text.safety.exemption,
+  });
+  await add('el1', {
+    kind: 'first-aid',
+    issuer,
+    reference: 'SYNTH-FA-EL1',
+    obtainedOn: setupDate,
+    validUntil: addDays(today, 400),
+  });
+  const site = await api<{ crew: { qualifications: unknown[] }[]; kinds: string[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.bruges}/safety`,
+  );
+  return { records, warned: site.kinds.length === 2 ? site.crew.length : 0 };
+}
+
+/**
  * Site permits (BC16, ADR 0036): a container on the road at the Mechelen flats that ends this
  * Friday while work is planned there next week, so the Plan shows the gap and the Overview
  * reminds the office; a scaffold in Ghent valid for weeks; a parking ban in Leuven, which the
@@ -2008,6 +2188,68 @@ async function crewMessages(): Promise<number> {
   return note.recipients.length;
 }
 
+/**
+ * Snags at the Bruges house's handover (BC19): one open for the roofer, one fixed and waiting
+ * for acceptance, one accepted. Recorded by the administrator, who may act on every site, so the
+ * list does not depend on who works there today. No photos: the public demo has no storage.
+ */
+async function snags(): Promise<number> {
+  interface Recorded {
+    readonly id: string;
+    readonly version: number;
+  }
+  const site = siteIds.bruges;
+  const recorded: Recorded[] = [];
+  for (const [index, item] of SNAGS[language].entries()) {
+    const body = {
+      id: randomUUID(),
+      location: item.location,
+      description: item.description,
+      responsibleEmployerId: index === 0 ? employerIds.roofer : employerIds.own,
+    };
+    recorded.push(await api<Recorded>('admin', 'POST', `/worksites/${site}/snags`, body));
+  }
+  const act = (id: string, action: string, version: number): Promise<unknown> =>
+    api('admin', 'POST', `/snags/${id}/actions`, { mutationId: randomUUID(), action, version });
+  const [, fixed, accepted] = recorded;
+  if (fixed === undefined || accepted === undefined) throw new Error('Three demo snags expected.');
+  await act(fixed.id, 'fix', fixed.version);
+  await act(accepted.id, 'fix', accepted.version);
+  await act(accepted.id, 'accept', accepted.version + 1);
+  return recorded.length;
+}
+
+/**
+ * A read-only snag link for the roofer at the Bruges house (BC19 second slice), opened twice and
+ * then revoked: the office's list shows how it was used. A snapshot holds no working link, as it
+ * holds no working project link; a link made locally works until it expires.
+ */
+async function snagLink(): Promise<number> {
+  interface Created {
+    readonly link: { readonly id: string };
+    readonly token: string | null;
+  }
+  const created = await api<Created>('admin', 'POST', `/worksites/${siteIds.bruges}/snag-links`, {
+    id: randomUUID(),
+    employerId: employerIds.roofer,
+    label: SNAG_LINK_LABEL[language],
+    expiresOn: addDays(today, 30),
+  });
+  if (created.token === null) throw new Error('A new snag link returns its token.');
+  let snags = 0;
+  for (let opening = 0; opening < 2; opening += 1) {
+    const response = await fetch(`${base}/api/v1/snag-link/view`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'sec-fetch-site': 'same-origin' },
+      body: JSON.stringify({ token: created.token }),
+    });
+    if (!response.ok) throw new Error(`Opening the snag link answered ${String(response.status)}.`);
+    snags = ((await response.json()) as { snags: unknown[] }).snags.length;
+  }
+  await api('admin', 'POST', `/snag-links/${created.link.id}/revoke`, {});
+  return snags;
+}
+
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
   let clockedIn = 0;
@@ -2097,8 +2339,12 @@ const DATE_COLUMNS = new Set([
   'valid_until',
   'checked_on',
   'withdrawn_on',
+  // Safety qualifications (BC8).
+  'obtained_on',
   // Customer visits (BC18) and their history.
   'visit_date',
+  // Read-only snag links (BC19): the last day a link works.
+  'expires_on',
   'moved_from_date',
   'date_before',
   'date_after',
@@ -2158,7 +2404,10 @@ function writeSnapshot(file: string): string {
       String(parts[index * 2]?.results[0]?.['columns'] ?? '[]'),
     ) as string[];
     const records = parts[index * 2 + 1]?.results ?? [];
-    if ((table === 'work_order_photos' || table === 'shared_photos') && records.length > 0) {
+    if (
+      (table === 'work_order_photos' || table === 'shared_photos' || table === 'snag_photos') &&
+      records.length > 0
+    ) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
     }
     if (table === 'expense_receipts' && records.some((r) => r['object_key'] !== null)) {
@@ -2168,6 +2417,9 @@ function writeSnapshot(file: string): string {
     }
     if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
       throw new Error('A demo snapshot must not contain an invitation a customer could accept.');
+    }
+    if (table === 'snag_links' && records.some((r) => r['revoked_at'] === null)) {
+      throw new Error('A demo snapshot must not contain a read-only snag link that still works.');
     }
     if (table === 'project_links' && records.some((r) => r['revoked_at'] === null)) {
       throw new Error(
@@ -2273,6 +2525,7 @@ async function main(): Promise<void> {
   else wrangler(['d1', 'migrations', 'apply', 'DB']);
   executeSql('base', baseStatements());
   executeSql('history', historyStatements());
+  executeSql('agency', agencyStatements());
 
   const dev = await startServer();
   try {
@@ -2289,10 +2542,14 @@ async function main(): Promise<void> {
     const scoped = await regionsAndScope();
     const chained = await projectChain();
     const { documents: dossierDocuments, domestic } = await dossier();
+    const agency = await agencyInvoices();
+    const safe = await safety();
     const permits = await sitePermits();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
+    const snagged = await snags();
+    const linkedSnags = await snagLink();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -2335,6 +2592,32 @@ async function main(): Promise<void> {
       }>('admin', 'GET', `/worksites/${siteIds.leuven}/crew-messages`)
     ).messages;
 
+    const agencyOpen = (
+      await api<{ lines: { decision: string; invoicedMinutes: number }[] }>(
+        'admin',
+        'GET',
+        `/agency-invoices?week=${lastWeek}`,
+      )
+    ).lines.filter(
+      (line) =>
+        line.decision === 'open' &&
+        line.invoicedMinutes === (agencyMinutes.get(lastWeek) ?? 0) + 120,
+    );
+
+    // Last week's payroll file leaves the agency worker out by default and lists him as paid by
+    // the agency (ADR 0038, amendment of 3 December 2026); the browser applies the choice.
+    const payrollWeek = await api<{
+      agencyWorkers: string;
+      workers: { workerId: string; engagements: { temporaryAgency: boolean }[] }[];
+    }>('admin', 'GET', `/payroll/week?week=${lastWeek}`);
+    const agencyPaid =
+      payrollWeek.agencyWorkers === 'leave-out' &&
+      payrollWeek.workers.some(
+        (worker) =>
+          worker.workerId === agencyIds.worker &&
+          worker.engagements.every((engagement) => engagement.temporaryAgency),
+      );
+
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
@@ -2343,6 +2626,15 @@ async function main(): Promise<void> {
       ['a project chain with a declaration recorded', chained === 4],
       ['an invented low-emission zone with a kept plan', zones === 1],
       ['a dossier with an A1 ending next week', dossierDocuments === 6],
+      [
+        'an agency invoice two hours over the approved week, to decide',
+        agency.lines === 2 && agency.open === 1 && agencyOpen.length === 1,
+      ],
+      ['an agency worker left out of last week’s payroll file', agencyPaid],
+      [
+        'safety qualifications, with a site that requires two kinds and its crew',
+        safe.records === 8 && safe.warned > 0,
+      ],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
       ['site permits, one ending this Friday before planned work', permits === 3],
       [
@@ -2353,6 +2645,8 @@ async function main(): Promise<void> {
           ).length,
       ],
       ['a completed order signed by the customer', signatures >= 1],
+      ['three snags at the Bruges house, open, fixed and accepted', snagged === 3],
+      ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,

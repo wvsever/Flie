@@ -5,6 +5,7 @@ import type {
   ComplianceOverview,
   DossierAnswer,
   DossierKind,
+  SafetyAnswer,
   Worker,
   Worksite,
 } from '../api/models';
@@ -12,6 +13,7 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday, shiftDays } from '../shared/today';
+import { lacksText } from './safety-text';
 import type { SitePermitAnswer } from './site-permit-rules';
 import { permitName } from './site-permits';
 import {
@@ -103,6 +105,7 @@ import {
                 item.code +
                 (item.reason ?? '') +
                 (item.label ?? '') +
+                (item.site ?? '') +
                 (item.permitKind ?? '')
             ) {
               <li class="small">
@@ -164,7 +167,7 @@ export class ReadyCheckSection {
     const today = localToday(this.company.timeZone());
     const date = this.tomorrow() ? shiftDays(today, 1) : today;
     try {
-      const [plan, workers, dossier, worksites, compliance, permits] = await Promise.all([
+      const [plan, workers, dossier, worksites, compliance, safety, permits] = await Promise.all([
         this.api.get<{ shifts: PlannedShift[]; unpublished: boolean }>(
           `/plan?from=${date}&to=${date}`,
         ),
@@ -172,6 +175,7 @@ export class ReadyCheckSection {
         this.api.get<DossierAnswer>('/dossier'),
         this.api.get<{ worksites: Worksite[] }>('/worksites'),
         this.api.get<ComplianceOverview>(`/compliance?date=${date}`),
+        this.api.get<SafetyAnswer>('/safety'),
         this.api.get<SitePermitAnswer>('/site-permits'),
       ]);
       this.check.set(
@@ -182,6 +186,7 @@ export class ReadyCheckSection {
           documents: dossier.documents,
           worksites: worksites.worksites,
           compliance,
+          safety,
           permits: permits.permits,
         }),
       );
@@ -201,6 +206,11 @@ export class ReadyCheckSection {
         return this.i18n.t('ready.code.qualification-ended', {
           label: item.label ?? '',
           date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
+        });
+      case 'safety-missing':
+        return this.i18n.t('ready.code.safety-missing', {
+          site: item.site ?? '',
+          lacks: lacksText(this.i18n, item.lacks ?? []),
         });
       case 'obligation-unknown': {
         const reason = this.i18n.t(`compliance.reason.${item.reason ?? 'other'}` as MessageKey);

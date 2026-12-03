@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import type { DossierDocument } from '../api/models';
+import type { DossierDocument, SafetyAnswer } from '../api/models';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { compliance, document, shift, site, worker, worksite } from '../testing/ready-check';
@@ -22,10 +22,11 @@ async function render() {
   await settle(fixture);
   const root = fixture.nativeElement as HTMLElement;
   const text = (): string => root.textContent.replace(/\s+/g, ' ');
-  /** Answers the six reads for a day, with the given dossier and site permits. */
+  /** Answers the seven reads for a day, with the given dossier, safety records and site permits. */
   const answer = (
     date: string,
     documents: readonly DossierDocument[],
+    safety: SafetyAnswer = { qualifications: [], requirements: [] },
     permits: readonly SitePermit[] = [],
   ) => {
     http.expectOne(`/api/v1/plan?from=${date}&to=${date}`).flush({
@@ -50,6 +51,7 @@ async function render() {
     http
       .expectOne(`/api/v1/compliance?date=${date}`)
       .flush(compliance([site('s1', 'Harbour Lane', 'd1'), site('s2', 'Mill Road', null)]));
+    http.expectOne('/api/v1/safety').flush(safety);
     http.expectOne('/api/v1/site-permits').flush({ permits, reminderDays: 14 });
   };
   const open = async () => {
@@ -109,6 +111,39 @@ describe('ReadyCheckSection', () => {
     http.verify();
   });
 
+  it('lists a qualification the company requires on the site as a gap (BC8, ADR 0039)', async () => {
+    const { fixture, http, root, text, answer, open } = await render();
+    await open();
+    answer(TOMORROW, [a1], {
+      requirements: [{ worksiteId: 's1', kinds: ['work-at-height'], version: 1 }],
+      qualifications: [
+        {
+          id: 'q1',
+          workerId: 'w2',
+          kind: 'work-at-height',
+          label: null,
+          issuer: null,
+          reference: null,
+          obtainedOn: '2020-01-01',
+          validUntil: null,
+          exemptionReason: null,
+          withdrawnOn: null,
+          version: 1,
+        },
+      ],
+    });
+    await settle(fixture);
+    expect(text()).toContain('2 gaps and 1 open questions.');
+    const items = [...root.querySelectorAll('.items li')].map((item) =>
+      item.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(items).toContain(
+      'Gap Ana (synthetic): lacks what your company requires at Harbour Lane: Working at height: not recorded. Record it in the dossier, or plan someone else. Open the dossier',
+    );
+    expect(text()).toContain('Ready: Ben (synthetic).');
+    http.verify();
+  });
+
   it('names a site whose permit ended before the day, and clears it once the permit is extended (BC16)', async () => {
     const { fixture, http, root, text, answer, open } = await render();
     await open();
@@ -124,7 +159,7 @@ describe('ReadyCheckSection', () => {
       conditions: null,
       version: 1,
     };
-    answer(TOMORROW, [a1], [container]);
+    answer(TOMORROW, [a1], undefined, [container]);
     await settle(fixture);
     const items = [...root.querySelectorAll('.items li')].map((item) =>
       item.textContent.replace(/\s+/g, ' ').trim(),
@@ -136,7 +171,9 @@ describe('ReadyCheckSection', () => {
     // Tomorrow again, after the permit was extended on the site page.
     [...root.querySelectorAll<HTMLButtonElement>('.days button')][1]?.click();
     await settle(fixture);
-    answer(TOMORROW, [a1], [{ ...container, validUntil: shiftDays(TOMORROW, 4), version: 2 }]);
+    answer(TOMORROW, [a1], undefined, [
+      { ...container, validUntil: shiftDays(TOMORROW, 4), version: 2 },
+    ]);
     await settle(fixture);
     expect(text()).not.toContain('Container on the public road');
     expect(text()).toContain('Sites ready: Harbour Lane.');
@@ -157,6 +194,7 @@ describe('ReadyCheckSection', () => {
     ])
       http.expectOne(url).flush({});
     http.expectOne(`/api/v1/compliance?date=${TOMORROW}`).flush({});
+    http.expectOne('/api/v1/safety').flush({});
     await settle(fixture);
     expect(root.querySelector('[role=alert]')).not.toBeNull();
     expect(root.querySelector('.items')).toBeNull();
