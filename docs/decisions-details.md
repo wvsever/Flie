@@ -718,3 +718,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC12, and later E2 and BC5 for counting days off.
 
 **Owning detail** — [ADR 0033](adr/0033-company-calendar.md)
+
+## D-6e09472f-9290-49a9-b070-bdc1341b5ff8
+
+**Safety qualifications by reference, and site requirements as the company's own choice**
+
+**Status** — Proposed, 3 December 2026, as the first slice of [BC8](belgian-construction-plan.md#ticket-bc8); implemented locally with synthetic data and awaiting the project owner's acceptance.
+
+**Decision and reason** — Administrators record each worker's safety training and qualifications from a fixed list of kinds (basic safety training, working at height, scaffolding, forklift, crane, first aid, other), with issuer, certificate number and dates, or an exemption with a reason, never a copy and never medical data. Per site the company ticks which kinds it requires there; Flie ships no list, because the [regulatory register](regulations-details.md#reg-1f24a830-60a9-4314-9290-4bfaa728e3d2) records no instrument saying which training a task needs. The browser works out validity and warns on the Plan page, the site page and the ready-to-start check when a planned worker lacks a required kind; nothing blocks planning or time recording. Supervisors read validity only for their own sites; workers read their own records on Today.
+
+**Alternatives considered** — Reusing the dossier's free-named qualification documents, which have no fixed kind to compare with a site and no reader but the administrator; shipping a list of training required per activity, which would present unvalidated research as law; blocking a shift or time recording when a qualification is missing, which BC8 forbids and which would push hours off the record; storing scans of certificates, which keeps identity papers in the installation for no check Flie makes.
+
+**Affected tickets** — BC8, BC11, BC4.
+
+**Owning detail** — [ADR 0039](adr/0039-safety-qualifications.md)

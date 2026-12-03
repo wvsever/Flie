@@ -195,6 +195,11 @@ export interface DemoText {
   readonly qualification: string;
   readonly exemptNote: string;
   /**
+   * Safety qualifications (BC8, ADR 0039): who issued the demo's training and why one roofer is
+   * exempt from basic safety training; invented, like the references.
+   */
+  readonly safety: { readonly issuer: string; readonly exemption: string };
+  /**
    * The same homeowner as a customer who follows the house renovation (BC18, ADR 0029): an
    * example.invalid address, and the notes on her visits. No note names a date.
    */
@@ -360,6 +365,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     flatsClient: 'Woonproject Voorbeeld nv (demo, opdrachtgever)',
     qualification: 'Basisveiligheid (demo)',
     exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
+    safety: {
+      issuer: 'Opleidingscentrum Voorbeeld (demo)',
+      exemption: 'Gelijkwaardige opleiding in het buitenland, volgens de adviseur (demo)',
+    },
     homeowner: {
       email: 'els.maes@example.invalid',
       prepare: 'Oprit vrijhouden voor de containerwagen en de keuken leegmaken.',
@@ -491,6 +500,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     flatsClient: 'Projet Résidentiel Exemple sa (démo, maître d’ouvrage)',
     qualification: 'Sécurité de base (démo)',
     exemptNote: 'Conseiller : montage court, voir dossier (démo)',
+    safety: {
+      issuer: 'Centre de formation Exemple (démo)',
+      exemption: 'Formation équivalente à l’étranger, selon le conseiller (démo)',
+    },
     homeowner: {
       email: 'claire.dubois@example.invalid',
       prepare: 'Libérer l’allée pour le camion conteneur et vider la cuisine.',

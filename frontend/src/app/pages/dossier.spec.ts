@@ -81,6 +81,7 @@ async function render(dossier: DossierAnswer) {
       ],
     });
     http.expectOne('/api/v1/dossier').flush(dossier);
+    http.expectOne('/api/v1/safety').flush({ qualifications: [], requirements: [] });
   };
   answer();
   await settle(fixture);
@@ -189,6 +190,49 @@ describe('Dossier', () => {
     sent.flush({ reason: 'too-many-documents' }, { status: 409, statusText: 'Conflict' });
     await settle(fixture);
     expect(root.textContent).toContain('At most 20 documents per worker or company.');
+    http.verify();
+  });
+
+  it('adds an exemption from basic safety training, with its reason and no reference (BC8)', async () => {
+    const { fixture, http, root } = await render({ documents: [], onwardSubcontracting: [] });
+    const form = root.querySelector<HTMLFormElement>(
+      'form[aria-label="Add a safety qualification for Piotr (synthetic)"]',
+    );
+    if (form === null) throw new Error('no form');
+    const exempt = form.querySelector<HTMLInputElement>('input[name=exempt]');
+    if (exempt === null) throw new Error('no checkbox');
+    exempt.checked = true;
+    exempt.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    // Without a reason nothing is sent.
+    form.querySelector<HTMLButtonElement>('button[type=submit]')?.click();
+    await settle(fixture);
+    expect(root.textContent).toContain('Give the reason for the exemption.');
+    expect(form.querySelector('input[name=reference]')).toBeNull();
+    const reason = form.querySelector<HTMLInputElement>('input[name=exemptionReason]');
+    if (reason === null) throw new Error('no reason');
+    reason.value = 'Adviser: equivalent training abroad (synthetic)';
+    reason.dispatchEvent(new Event('input'));
+    const obtained = form.querySelector<HTMLInputElement>('input[name=obtainedOn]');
+    if (obtained === null) throw new Error('no date');
+    obtained.value = '2026-01-05';
+    obtained.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    form.querySelector<HTMLButtonElement>('button[type=submit]')?.click();
+    await settle(fixture);
+    const sent = http.expectOne('/api/v1/safety-qualifications');
+    expect(sent.request.body).toMatchObject({
+      workerId: 'w1',
+      kind: 'basic-safety',
+      issuer: null,
+      reference: null,
+      exemptionReason: 'Adviser: equivalent training abroad (synthetic)',
+      obtainedOn: '2026-01-05',
+    });
+    sent.flush({ qualification: {}, replayed: false }, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    for (const url of ['/api/v1/employers', '/api/v1/workers', '/api/v1/dossier', '/api/v1/safety'])
+      http.expectOne(url).flush({});
     http.verify();
   });
 });

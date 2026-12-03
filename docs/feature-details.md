@@ -510,7 +510,7 @@ Daily worksite summary of hours, crew, work, weather, quantities/deliveries and 
 
 **Safety qualifications and site safety**
 
-**Status** — Planned (P1); no implementation evidence.
+**Status** — Partly implemented (BC8 first slice, P1, 3 December 2026, [ADR 0039](adr/0039-safety-qualifications.md), proposed and awaiting the owner's acceptance): administrators record each worker's safety qualifications and exemptions on the Dossier page (basic safety training, working at height, scaffolding, forklift, crane, first aid, other) as a reference and dates, never a copy; the company ticks per site which kinds it requires there, a company choice and not a rule Flie ships. The Plan page, the site page and the ready-to-start check warn when a planned worker lacks a required kind that day, and nothing blocks planning or hours. A site's supervisor reads validity only; each worker sees their own records on Today. Toolbox talks, risk assessments, safety coordination, incidents with restricted details, equipment inspections and fitness status remain.
 
 Record applicable basic safety training, exemptions, qualifications, toolbox talks, risk assessments, safety coordination, incident and equipment inspection records. Minimal fitness status only when necessary.
 

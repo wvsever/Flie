@@ -56,3 +56,4 @@
 | [D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe](decisions-details.md#d-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe) | Customer accounts by invitation, with a read-only project link for small jobs |
 | [D-4fc4dd04-82c1-4e47-b323-3c33938d6d67](decisions-details.md#d-4fc4dd04-82c1-4e47-b323-3c33938d6d67) | Crew messages in each worker's language, translated by people |
 | [D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05](decisions-details.md#d-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05) | The company's days off in planning, entered by the company with their origin |
+| [D-6e09472f-9290-49a9-b070-bdc1341b5ff8](decisions-details.md#d-6e09472f-9290-49a9-b070-bdc1341b5ff8) | Safety qualifications by reference, and site requirements as the company's own choice |

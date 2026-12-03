@@ -44,6 +44,12 @@ export type RouteId =
   | 'dossierDocuments.create'
   | 'dossierDocument.update'
   | 'engagement.posting.set'
+  | 'safety.get'
+  | 'safetyQualifications.create'
+  | 'safetyQualification.update'
+  | 'worksite.safety.get'
+  | 'worksite.safetyRequirements.set'
+  | 'me.safety'
   | 'project.update'
   | 'worksites.list'
   | 'worksites.create'
@@ -256,6 +262,15 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/dossier', methods: { GET: 'dossier.get' } },
   { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
   { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },
+  { path: '/safety', methods: { GET: 'safety.get' } },
+  { path: '/safety-qualifications', methods: { POST: 'safetyQualifications.create' } },
+  { path: '/safety-qualifications/:id', methods: { PATCH: 'safetyQualification.update' } },
+  { path: '/worksites/:id/safety', methods: { GET: 'worksite.safety.get' } },
+  {
+    path: '/worksites/:id/safety-requirements',
+    methods: { PUT: 'worksite.safetyRequirements.set' },
+  },
+  { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
   { path: '/projects/:id', methods: { PATCH: 'project.update' } },
   {

@@ -18,6 +18,7 @@ import { AdminCard } from './admin-card';
 import { CrewMessagesCard } from './crew-messages-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
+import { MySafety } from './my-safety';
 import { MySchedule } from './my-schedule';
 import { OfficialRegistration } from './official-registration';
 import { Overview } from './overview';
@@ -40,6 +41,7 @@ import { MyWorkOrders } from './work-orders';
     CrewMessagesCard,
     HealthStatus,
     MyAbsences,
+    MySafety,
     MyDuties,
     MySchedule,
     MyWorkOrders,
@@ -245,6 +247,7 @@ import { MyWorkOrders } from './work-orders';
             <div class="col today-plan">
               <flie-my-schedule />
               <flie-my-absences />
+              <flie-my-safety />
               @if (reviewer()) {
                 <flie-trip-card [day]="day()" />
               }

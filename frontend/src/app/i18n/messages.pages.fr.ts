@@ -1569,6 +1569,63 @@ export const pagesFr: PageMessages = {
   'dossier.refused.validUntil': 'Le dernier jour ne peut pas précéder le premier.',
   'dossier.refused.field': 'Vérifiez les champs et réessayez.',
   'dossier.refused.postingNote': 'Indiquez la raison de la dispense donnée par le conseiller.',
+  'safety.title': 'Qualifications de sécurité',
+  'safety.none': 'Aucune qualification de sécurité enregistrée.',
+  'safety.add': 'Ajouter une qualification de sécurité',
+  'safety.addFor': 'Ajouter une qualification de sécurité pour {name}',
+  'safety.kind': 'Qualification',
+  'safety.kind.basic-safety': 'Formation de base à la sécurité (comme VCA ou BeSaCC)',
+  'safety.kind.work-at-height': 'Travail en hauteur',
+  'safety.kind.scaffolding': 'Échafaudages',
+  'safety.kind.forklift': 'Chariot élévateur',
+  'safety.kind.crane': 'Grue',
+  'safety.kind.first-aid': 'Premiers secours',
+  'safety.kind.other': 'Autre',
+  'safety.label': 'Nom de la formation (facultatif)',
+  'safety.labelRequired': 'Nom de la formation',
+  'safety.exemption': 'Il s’agit d’une dispense',
+  'safety.exemptionReason': 'Motif de la dispense',
+  'safety.exempt': 'Dispensé',
+  'safety.exemptBecause': 'dispensé : {reason}',
+  'safety.issuer': 'Délivré par (facultatif)',
+  'safety.reference': 'Numéro du certificat (facultatif)',
+  'safety.obtainedOn': 'Obtenu le',
+  'safety.exemptFrom': 'Dispensé à partir du',
+  'safety.validUntil': 'Valable jusqu’au (facultatif)',
+  'safety.lack.none': '{kind} : non enregistré',
+  'safety.lack.ended': '{kind} : expiré le {date}',
+  'safety.lack.future': '{kind} : valable seulement à partir du {date}',
+  'safety.refused.too-many':
+    'Ce travailleur a déjà 30 enregistrements de sécurité en cours. Retirez-en un d’abord.',
+  'safety.refused.label': 'Donnez un nom à la formation.',
+  'safety.refused.obtainedOn': 'Indiquez le jour où elle a été obtenue.',
+  'safety.refused.exemptionReason': 'Indiquez le motif de la dispense.',
+  'siteSafety.title': 'Qualifications de sécurité sur ce chantier',
+  'siteSafety.hint':
+    'Choisissez les qualifications que votre entreprise exige ici. C’est le choix de votre entreprise : Flie ne sait pas quelle formation la loi exige pour ce travail. Le planning avertit quand un travailleur planifié n’en a pas ; les heures peuvent toujours être enregistrées.',
+  'siteSafety.readHint':
+    'Ce que votre entreprise exige sur ce chantier, et où en est l’équipe aujourd’hui. Demandez au bureau d’enregistrer ce qui manque.',
+  'siteSafety.required': 'Exigé ici par votre entreprise',
+  'siteSafety.requiredList': 'Exigé ici : {kinds}.',
+  'siteSafety.noneRequired':
+    'Votre entreprise n’exige aucune qualification de sécurité sur ce chantier.',
+  'siteSafety.save': 'Enregistrer',
+  'siteSafety.saved': 'Enregistré.',
+  'siteSafety.crew': 'Équipe le {date}',
+  'siteSafety.allHeld': 'A ce qui est exigé',
+  'siteSafety.lacks': 'Manque',
+  'siteSafety.noCrew': 'Personne n’est affecté à ce chantier.',
+  'siteSafety.record': 'Enregistrer les qualifications dans le dossier',
+  'planSafety.title': 'Qualifications de sécurité',
+  'planSafety.hint':
+    'Travailleurs planifiés à qui il manque une qualification que votre entreprise exige ce jour-là sur ce chantier. Un avertissement ne bloque jamais le planning ni les heures prestées.',
+  'planSafety.allClear':
+    'Toutes les personnes planifiées cette semaine ont ce que votre entreprise exige sur leurs chantiers.',
+  'planSafety.item': '{name} à {site} le {date}',
+  'planSafety.record': 'Enregistrez-la dans le dossier',
+  'mySafety.title': 'Mes qualifications de sécurité',
+  'mySafety.hint':
+    'Telles que votre entreprise les a enregistrées. Demandez au bureau si quelque chose est faux ou manque.',
   'overview.dossier':
     'Dossier : {ending} documents expirent dans les 30 jours et {ended} ont expiré.',
   'overview.dossierLink': 'Ouvrir le dossier',
@@ -1600,6 +1657,8 @@ export const pagesFr: PageMessages = {
     'détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un, et renseignez la référence dans le dossier.',
   'ready.code.qualification-ended':
     'la qualification {label} a expiré le {date}. Renseignez la nouvelle, ou vérifiez avec le travailleur.',
+  'ready.code.safety-missing':
+    'n’a pas ce que votre entreprise exige à {site} : {lacks}. Enregistrez-le dans le dossier, ou planifiez quelqu’un d’autre.',
   'ready.code.site-closed':
     'ce chantier n’est pas ouvert au travail. Déplacez le service ou rouvrez le chantier.',
   'ready.code.no-declaration':

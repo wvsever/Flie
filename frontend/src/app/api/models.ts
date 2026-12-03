@@ -141,6 +141,49 @@ export interface DossierAnswer {
   }[];
 }
 
+/** Safety qualifications (BC8, ADR 0039). */
+export type SafetyKind =
+  'basic-safety' | 'work-at-height' | 'scaffolding' | 'forklift' | 'crane' | 'first-aid' | 'other';
+
+/** What anyone who may see a record's validity sees: its kind and days. */
+export interface SafetyValidity {
+  readonly kind: SafetyKind;
+  readonly obtainedOn: string;
+  readonly validUntil: string | null;
+}
+
+export interface SafetyQualification extends SafetyValidity {
+  readonly id: string;
+  readonly workerId: string;
+  readonly label: string | null;
+  readonly issuer: string | null;
+  readonly reference: string | null;
+  readonly exemptionReason: string | null;
+  readonly withdrawnOn: string | null;
+  readonly version: number;
+}
+
+export interface SafetyRequirements {
+  readonly worksiteId: string;
+  readonly kinds: readonly SafetyKind[];
+  /** 0 while none is recorded. */
+  readonly version: number;
+}
+
+export interface SafetyAnswer {
+  readonly qualifications: readonly SafetyQualification[];
+  readonly requirements: readonly SafetyRequirements[];
+}
+
+/** A site's requirements and its crew's validity, for administrators and its supervisors. */
+export interface SiteSafety extends SafetyRequirements {
+  readonly crew: readonly {
+    readonly workerId: string;
+    readonly workerName: string;
+    readonly qualifications: readonly (SafetyValidity & { readonly exempt: boolean })[];
+  }[];
+}
+
 export interface Worker {
   readonly id: string;
   readonly displayName: string;

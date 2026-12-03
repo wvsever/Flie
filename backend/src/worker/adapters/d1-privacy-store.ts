@@ -242,6 +242,14 @@ const SECTIONS: readonly {
           FROM dossier_documents WHERE worker_id = ?1 ORDER BY valid_from`,
   },
   {
+    // Safety qualifications (BC8, ADR 0039): references and days, withdrawn ones too.
+    name: 'safetyQualifications',
+    by: 'worker',
+    sql: `SELECT id, kind, label, issuer, reference, obtained_on AS obtainedOn,
+            valid_until AS validUntil, exemption_reason AS exemptionReason, withdrawn_on AS withdrawnOn
+          FROM safety_qualifications WHERE worker_id = ?1 ORDER BY obtained_on`,
+  },
+  {
     name: 'auditEvents',
     by: 'both',
     sql: `SELECT id, CASE WHEN actor_user_id = ?1 THEN 'by this person' ELSE 'about this person' END AS relation,
@@ -494,6 +502,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM safety_qualifications WHERE worker_id = ?1').bind(w),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;
