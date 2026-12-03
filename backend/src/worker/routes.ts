@@ -132,10 +132,17 @@ export type RouteId =
   | 'project.visits.create'
   | 'visit.act'
   | 'visitFlag.resolve'
+  | 'project.links.list'
+  | 'project.links.create'
+  | 'projectLink.revoke'
+  // Public: anyone holding a read-only project link (BC18 slice 2); no session is resolved.
+  | 'projectLink.view'
   | 'customers.list'
   | 'customers.create'
   | 'customers.update'
   | 'customers.deactivate'
+  | 'customers.export'
+  | 'customers.erase'
   | 'customers.invitations.create'
   | 'customerInvitation.revoke'
   | 'customerInvitations.preview'
@@ -187,6 +194,8 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/customers', methods: { GET: 'customers.list', POST: 'customers.create' } },
   { path: '/customers/:id', methods: { PATCH: 'customers.update' } },
   { path: '/customers/:id/deactivate', methods: { POST: 'customers.deactivate' } },
+  { path: '/customers/:id/export', methods: { GET: 'customers.export' } },
+  { path: '/customers/:id/erase', methods: { POST: 'customers.erase' } },
   { path: '/customers/:id/invitations', methods: { POST: 'customers.invitations.create' } },
   { path: '/customers/:id/projects', methods: { POST: 'customers.projects.create' } },
   { path: '/customer-invitations/preview', methods: { POST: 'customerInvitations.preview' } },
@@ -226,6 +235,12 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'project.visits.list', POST: 'project.visits.create' },
   },
   { path: '/visits/:id/actions', methods: { POST: 'visit.act' } },
+  {
+    path: '/projects/:id/links',
+    methods: { GET: 'project.links.list', POST: 'project.links.create' },
+  },
+  { path: '/project-links/:id/revoke', methods: { POST: 'projectLink.revoke' } },
+  { path: '/project-link/view', methods: { POST: 'projectLink.view' } },
   { path: '/visit-flags/:id/resolve', methods: { POST: 'visitFlag.resolve' } },
   { path: '/worksites', methods: { GET: 'worksites.list', POST: 'worksites.create' } },
   { path: '/worksites/:id', methods: { GET: 'worksite.get', PATCH: 'worksite.update' } },

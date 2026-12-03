@@ -1651,6 +1651,24 @@ async function customerVisits(): Promise<number> {
     body: JSON.stringify({ id: randomUUID(), note: text.homeowner.cantBeThere }),
   });
   if (flagged.status !== 201) throw new Error(`the flag answered ${String(flagged.status)}`);
+
+  // A former customer whose access ended last week. The nightly run deactivates such a customer;
+  // the script does it directly, so an administrator can try Export data and Erase on them.
+  const formerId = randomUUID();
+  const former = await api<{ version: number }>('admin', 'POST', '/customers', {
+    id: formerId,
+    displayName: text.formerCustomer.name,
+    email: text.formerCustomer.email,
+  });
+  await api('admin', 'POST', `/customers/${formerId}/projects`, {
+    id: randomUUID(),
+    projectId: projectIds.house,
+    startsOn: weeks[0],
+    endsOn: addDays(lastWeek, 4),
+  });
+  await api('admin', 'POST', `/customers/${formerId}/deactivate`, {
+    expectedVersion: former.version,
+  });
   return 3;
 }
 
@@ -1798,6 +1816,11 @@ function writeSnapshot(file: string): string {
     }
     if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
       throw new Error('A demo snapshot must not contain an invitation a customer could accept.');
+    }
+    if (table === 'project_links' && records.some((r) => r['revoked_at'] === null)) {
+      throw new Error(
+        'A demo snapshot must not contain a read-only project link that still works.',
+      );
     }
     const timestamp = (expr: string): string =>
       `strftime('%Y-%m-%dT%H:%M:%fZ', ${expr}, (SELECT m FROM demo_shift WHERE d = substr(${expr}, 1, 10)))`;

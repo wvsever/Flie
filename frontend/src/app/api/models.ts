@@ -708,6 +708,8 @@ export interface Customer {
   readonly version: number;
   /** True once a sign-in identity is bound to the customer. */
   readonly signedIn: boolean;
+  /** Erased: the name is a neutral label and the email address is empty. */
+  readonly erased: boolean;
   readonly pendingInvitation: { readonly id: string; readonly expiresAt: string } | null;
   readonly projects: readonly CustomerProjectAccess[];
 }
@@ -749,6 +751,37 @@ export interface CustomerVisit {
   readonly prepareNote: string | null;
   readonly movedFrom: VisitSlot | null;
   readonly myFlag: { readonly note: string; readonly createdAt: string } | null;
+}
+
+/** A read-only project link as the office sees it (BC18 slice 2). Never its token. */
+export interface ProjectLink {
+  readonly id: string;
+  readonly projectId: string;
+  readonly label: string;
+  /** The last local date the link works. */
+  readonly expiresOn: string;
+  readonly state: 'active' | 'expired' | 'revoked';
+  readonly createdAt: string;
+  readonly createdByName: string;
+  readonly revokedAt: string | null;
+  readonly openCount: number;
+  readonly lastOpenedAt: string | null;
+}
+
+export interface ProjectLinkCreated {
+  readonly link: ProjectLink;
+  /** Only in the first answer; a repeated request gets null. */
+  readonly token: string | null;
+}
+
+/** A visit as a read-only link shows it: a customer's view without flags. */
+export type LinkVisit = Omit<CustomerVisit, 'myFlag'>;
+
+/** What anyone holding a working link sees. */
+export interface ProjectLinkView {
+  readonly projectLabel: string;
+  readonly companyName: string;
+  readonly visits: readonly LinkVisit[];
 }
 
 export interface CustomerVisitFlag {

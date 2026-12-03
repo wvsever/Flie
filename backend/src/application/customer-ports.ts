@@ -3,7 +3,12 @@
  * A customer is a separate kind of principal, never a member: it has no role and is never
  * accepted by a staff endpoint. Customer handlers take the customer from the session only.
  */
-import type { Customer, CustomerInvitation, CustomerProjectAccess } from '../domain/customers';
+import type {
+  AccessFact,
+  Customer,
+  CustomerInvitation,
+  CustomerProjectAccess,
+} from '../domain/customers';
 import type { LocalDate } from '../domain/dates';
 
 /** The signed-in customer behind a request, resolved on the server from a customer session. */
@@ -109,11 +114,17 @@ export interface CustomerStore {
 
   getProjectState(id: string): Promise<'active' | 'archived' | null>;
   getAccess(id: string): Promise<CustomerAccessView | null>;
+  /**
+   * Inserts the row only while the customer is active, or, with `reactivate`, makes a
+   * deactivated customer that is not erased active again in the same batch (audited).
+   * 'customer-inactive' when the customer is not, or no longer, in that state.
+   */
   grantAccess(
     actorId: string,
     access: CustomerProjectAccess,
     now: string,
-  ): Promise<'created' | 'duplicate-id'>;
+    reactivate: boolean,
+  ): Promise<'created' | 'duplicate-id' | 'customer-inactive'>;
   changeAccessEnd(
     actorId: string,
     id: string,
@@ -123,4 +134,19 @@ export interface CustomerStore {
   ): Promise<boolean>;
   /** Projects the customer may see on `today`, by label. */
   listVisibleProjects(customerId: string, today: LocalDate): Promise<CustomerProject[]>;
+
+  /**
+   * Active customers with no access row covering `today` or later on an active project, oldest
+   * first, at most `limit`, with every access row they still have.
+   */
+  customersWithoutAccess(
+    today: LocalDate,
+    limit: number,
+  ): Promise<{ id: string; createdAt: string; access: AccessFact[] }[]>;
+  /**
+   * Deactivates the customer as a system action, only while it is active and still has no
+   * access covering `today` or later; revokes its sessions and pending invitations in the same
+   * batch. False when anything changed meanwhile.
+   */
+  deactivateWithoutAccess(id: string, today: LocalDate, now: string): Promise<boolean>;
 }

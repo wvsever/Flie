@@ -58,6 +58,8 @@ import * as workOrders from '../application/work-orders';
 import * as visits from '../application/visits';
 import type { VisitDeps } from '../application/visits';
 import { D1VisitStore } from './adapters/d1-visit-store';
+import * as projectLinks from '../application/project-links';
+import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
 import { dashboard } from '../application/dashboard';
 import {
   complianceOverview,
@@ -78,11 +80,17 @@ import { D1AbsenceRequestStore } from './adapters/d1-absence-request-store';
 import * as payroll from '../application/payroll';
 import type { PayrollDeps } from '../application/payroll';
 import { D1PayrollStore } from './adapters/d1-payroll-store';
-import { erasePerson, exportPersonalData } from '../application/privacy';
+import {
+  eraseCustomer,
+  erasePerson,
+  exportCustomerData,
+  exportPersonalData,
+} from '../application/privacy';
 import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
 import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
+import { D1CustomerPrivacyStore } from './adapters/d1-customer-privacy-store';
 import type { PlanningDeps } from '../application/planning';
 import { D1PlanningStore } from './adapters/d1-planning-store';
 import type { PhotoDeps } from '../application/photos';
@@ -396,6 +404,7 @@ function customerJson(customer: CustomerView): unknown {
     state: customer.state,
     version: customer.version,
     signedIn: customer.signedIn,
+    erased: customer.erased,
     pendingInvitation: customer.pendingInvitation,
     projects: customer.projects.map(customerAccessJson),
   };
@@ -410,6 +419,15 @@ const noContent = (context: Context): Response =>
 /** What the customer's visit routes need: the visit store, the access check and the zone. */
 function customerVisitDeps(c: Context): visits.CustomerVisitDeps {
   return { ...c.sites, customerAccess: customerAccess(c.env.DB) };
+}
+
+/** What the read-only project link routes need (BC18 slice 2). */
+function projectLinkDeps(c: Context): projectLinks.ProjectLinkDeps {
+  return {
+    ...c.sites,
+    links: new D1ProjectLinkStore(c.env.DB),
+    hash: c.deps.hash,
+  };
 }
 
 async function withJson(
@@ -1305,6 +1323,30 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         customerJson,
       ),
     ),
+  'customers.export': async (c) => {
+    const result = await exportCustomerData(
+      { customerPrivacy: new D1CustomerPrivacyStore(c.env.DB), clock: c.deps.clock },
+      c.actor,
+      id(c),
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    return jsonResponse(result.value, 200, c.requestId, {
+      'content-disposition': `attachment; filename="flie-customer-data-${result.value.subject.customerId}.json"`,
+    });
+  },
+  'customers.erase': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await eraseCustomer(
+          { customerPrivacy: new D1CustomerPrivacyStore(c.env.DB), clock: c.deps.clock },
+          c.actor,
+          id(c),
+          body,
+        ),
+        (outcome) => outcome,
+      ),
+    ),
   'customers.invitations.create': async (c) =>
     demoRestricted(c.demo)
       ? demoDisabled(c)
@@ -1350,6 +1392,52 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         customerAccessJson,
       ),
     ),
+
+  // ---- Read-only project links (BC18 slice 2): administrators share, anyone with one reads ----
+  'project.links.list': async (c) =>
+    respond(
+      c,
+      await projectLinks.listProjectLinks(projectLinkDeps(c), c.actor, id(c)),
+      (links) => ({
+        links,
+      }),
+    ),
+  'project.links.create': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : withJson(c, async (body) =>
+          respond(
+            c,
+            await projectLinks.createProjectLink(projectLinkDeps(c), c.actor, id(c), body),
+            // The token is returned once; the app puts it in the link's fragment.
+            (created) => created,
+            201,
+          ),
+        ),
+  'projectLink.revoke': (c) =>
+    withJson(c, async () =>
+      respond(
+        c,
+        await projectLinks.revokeProjectLink(projectLinkDeps(c), c.actor, id(c)),
+        (link) => link,
+      ),
+    ),
+  'projectLink.view': (c) =>
+    withJson(c, async (body) => {
+      const result = await projectLinks.viewProjectLink(projectLinkDeps(c), body);
+      // One answer for unknown, revoked and expired links and archived projects alike.
+      if (!result.ok && result.failure.kind === 'not-found')
+        return problemResponse(
+          {
+            status: 404,
+            title: 'Not Found',
+            detail: 'This link no longer works.',
+            extensions: { reason: 'link-unusable' },
+          },
+          c.requestId,
+        );
+      return respond(c, result, (view) => view);
+    }),
 
   // ---- The customer's own routes: a customer session only, never a member's ----
   'customer.session.get': (c) =>
@@ -1798,14 +1886,20 @@ export default {
       refusals: new D1RefusalStore(env.DB),
       clock: deps.clock,
     });
+    // Customers whose access has ended are deactivated before retention looks at them (BC18).
+    const customersDeactivated = await customers.deactivateCustomersWithoutAccess(
+      customerDeps(env.DB, deps),
+    );
     const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
     console.log(
       JSON.stringify({
         level: 'info',
         message: 'retention maintenance',
         sessions: kept.sessions,
+        customersDeactivated,
         rateLimitRefusals: refusals,
         invitations: kept.invitations,
+        projectLinks: kept.projectLinks,
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,

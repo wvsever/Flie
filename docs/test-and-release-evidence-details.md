@@ -846,6 +846,20 @@ At the owner's request the two material limits became installation settings, `MA
 
 **Not yet evidenced** — Sign-in through a real provider, including a code by email ([Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1)); the Worker's own callback route for customers is covered at the application level against the synthetic provider, not over HTTP. Native review of the Dutch and French texts. A screen-reader test of the customer area.
 
+**Results: customer access, read-only link and customer privacy (BC18), 3 December 2026** — Local only, synthetic data. The [second slice](adr/0029-customer-access.md#second-slice-the-read-only-link-3-december-2026) (migration 0039) and the [amendment on ending access, export and erasure](adr/0029-customer-access.md#amendment-ending-access-export-and-erasure-accepted-3-december-2026) (migration 0040, accepted by the owner on 3 December 2026). `npm run check` on both merged: pass in 366.9 s, with 905 backend tests in the Workers pool and 21 on the Node.js host, 365 frontend tests, 150 browser tests, 11 demo browser tests, and the first download at 299.80 kB of the 300 kB budget.
+
+| Check | Actual result |
+|---|---|
+| Making, listing and revoking a link as a supervisor or employee | Pass: 403 |
+| Opening a link with an unknown, revoked or expired token, or for an archived project | Pass: 404 `link-unusable`, not counted |
+| A link's answer | Pass: the project's confirmed, done and cancelled visits only; no flags, address or worker data; never another project's visits |
+| The token in the audit trail or a repeated answer | Pass: never; shown once |
+| Browser: a link opened in a fresh context, then revoked; axe on the three pages | Pass |
+| Nightly deactivation of a customer with no access left, twice; a grant made meanwhile | Pass: deactivated once, sessions and invitations revoked; the grant wins |
+| Export and erasure of a customer by a supervisor, employee, anonymous visitor or a customer | Pass: refused |
+| After erasure, the name, email, note and identity subject in any column of any table; another customer's rows | Pass: none; unchanged |
+| Retention of old customers, access rows, visits and links over archived sites and projects, run twice | Pass: deleted in order; the foreign-key check is empty |
+
 **Results: an action sent after reconnecting (T2, F1), 2 December 2026** — Local only, synthetic data. The browser test in which a customer signs completed work offline failed in about one run of three, on `main` as on this branch (2 of 6 each, both devices): after reconnecting, the signature stayed **Waiting to send**. The outbox let a sync asked for while a run was sending join that run; when the run had begun offline (the **Sign** tap itself) and had already tried the signature, the reconnect's sync ended with it, offline, and nothing tried again until the next tap. Now a call made while a run is sending gets one more run after it, shared by every call made meanwhile, and reports the first run's outcome when the second finds nothing left. **Tests:** Angular tests for a reconnect during a failing send (it fails on the old outbox) and for a burst of calls costing at most one more run; the signature test then passed 10 of 10 (5 per device). With the Today redesign merged on top of `main`, `npm run check` passed (exit 0): backend 782 and 21 tests, Angular 292, 2 workloads, bundle check (299.19 kB), smoke 14/14, backup 18/18, bootstrap 10/10, Node host 15/15, demo walk-through 10/10 and browser 142/142.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.

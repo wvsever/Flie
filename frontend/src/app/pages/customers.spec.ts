@@ -35,6 +35,7 @@ const DANA: Customer = {
   state: 'active',
   version: 2,
   signedIn: false,
+  erased: false,
   pendingInvitation: { id: 'i1', expiresAt: '2026-12-10T10:00:00Z' },
   projects: [
     {
@@ -55,6 +56,7 @@ const LEE: Customer = {
   state: 'deactivated',
   version: 5,
   signedIn: true,
+  erased: false,
   pendingInvitation: null,
   projects: [],
 };
@@ -115,8 +117,12 @@ describe('Customers', () => {
     const lee = card('Lee Former');
     expect(lee.textContent).toContain('Deactivated');
     expect(lee.textContent).toContain('Has signed in');
-    // A deactivated customer has no actions left.
-    expect(lee.querySelectorAll('button').length).toBe(0);
+    // A deactivated customer can be given access again, exported or erased; nothing else.
+    expect([...lee.querySelectorAll('button')].map((b) => b.textContent.trim())).toEqual([
+      'Give access again',
+      'Erase',
+    ]);
+    expect(lee.textContent).toContain('makes them active again');
     expect(root.querySelector('h1')?.textContent).toContain('Customers');
   });
 
@@ -293,5 +299,94 @@ describe('Customers', () => {
     await settle(fixture);
     answerLoad([DANA, LEE]);
     await settle(fixture);
+  });
+
+  it('offers a download of all data held about each customer', async () => {
+    await render();
+    for (const [name, id] of [
+      ['Dana Homeowner', 'c1'],
+      ['Lee Former', 'c2'],
+    ] as const) {
+      const link = must(card(name).querySelector<HTMLAnchorElement>('a[download]'));
+      expect(link.getAttribute('href')).toBe(`/api/v1/customers/${id}/export`);
+      expect(link.textContent.trim()).toBe('Export data');
+      expect(link.getAttribute('aria-label')).toBe(`Export all data held about ${name}`);
+    }
+  });
+
+  it('erases a deactivated customer once the name is typed, and shows the new label', async () => {
+    await render();
+    const toggle = must(
+      card('Lee Former').querySelector<HTMLButtonElement>('button[aria-label="Erase Lee Former"]'),
+    );
+    toggle.click();
+    await settle(fixture);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    const panel = must(root.querySelector<HTMLFormElement>('#erase-c2'));
+    expect(panel.textContent).toContain('cannot be undone');
+    expect(button(panel, 'Erase permanently').disabled).toBe(true);
+    type(must(root.querySelector<HTMLInputElement>('#erase-name-c2')), 'Lee Former');
+    fixture.detectChanges();
+    panel.requestSubmit();
+    const erase = http.expectOne({ method: 'POST', url: '/api/v1/customers/c2/erase' });
+    expect(erase.request.body).toEqual({ confirmName: 'Lee Former' });
+    erase.flush({ customerLabel: 'Former customer 4' });
+    await settle(fixture);
+    answerLoad([
+      DANA,
+      { ...LEE, displayName: 'Former customer 4', email: '', erased: true, version: 6 },
+    ]);
+    await settle(fixture);
+    expect(root.querySelector('[role="status"]')?.textContent).toContain(
+      'The record is now Former customer 4',
+    );
+    const erased = card('Former customer 4');
+    expect(erased.textContent).toContain('Erased');
+    expect(erased.textContent).not.toContain('lee@example.invalid');
+    expect(erased.querySelectorAll('button').length).toBe(0);
+    expect(erased.querySelector('a[download]')).not.toBeNull();
+  });
+
+  it('says so when the typed name does not match, and keeps the panel open', async () => {
+    await render();
+    button(card('Lee Former'), 'Erase').click();
+    await settle(fixture);
+    type(must(root.querySelector<HTMLInputElement>('#erase-name-c2')), 'Someone');
+    fixture.detectChanges();
+    must(root.querySelector<HTMLFormElement>('#erase-c2')).requestSubmit();
+    http
+      .expectOne('/api/v1/customers/c2/erase')
+      .flush(
+        { status: 422, field: 'confirmName', reason: 'mismatch' },
+        { status: 422, statusText: 'Unprocessable Entity' },
+      );
+    await settle(fixture);
+    expect(root.querySelector('#erase-c2 [role="alert"]')?.textContent).toContain('does not match');
+  });
+
+  it('closes the erase panel on Cancel without asking the server', async () => {
+    await render();
+    button(card('Lee Former'), 'Erase').click();
+    await settle(fixture);
+    button(must(root.querySelector<HTMLElement>('#erase-c2')), 'Cancel').click();
+    await settle(fixture);
+    expect(root.querySelector('#erase-c2')).toBeNull();
+    http.expectNone('/api/v1/customers/c2/erase');
+  });
+
+  it('gives a deactivated customer access again', async () => {
+    await render();
+    button(card('Lee Former'), 'Give access again').click();
+    await settle(fixture);
+    type(must(root.querySelector<HTMLSelectElement>('#grant-project-c2')), 'p1');
+    fixture.detectChanges();
+    button(card('Lee Former'), 'Give access').click();
+    const grant = http.expectOne({ method: 'POST', url: '/api/v1/customers/c2/projects' });
+    expect(grant.request.body).toMatchObject({ projectId: 'p1', endsOn: null });
+    grant.flush({}, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    answerLoad([DANA, { ...LEE, state: 'active', version: 6 }]);
+    await settle(fixture);
+    expect(card('Lee Former').textContent).toContain('Active');
   });
 });

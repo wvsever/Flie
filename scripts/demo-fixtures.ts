@@ -202,6 +202,11 @@ export interface DemoText {
     readonly done: string;
     readonly cantBeThere: string;
   };
+  /**
+   * A former customer whose access to the house renovation ended (BC18, ADR 0029 amendment):
+   * deactivated, so an administrator can try the export and erasure. Invented.
+   */
+  readonly formerCustomer: { readonly name: string; readonly email: string };
   readonly company: string;
   readonly roofer: string;
   readonly electrician: string;
@@ -348,6 +353,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       done: 'Keuze van de vloertegels ter plaatse.',
       cantBeThere: 'Ik moet die namiddag werken. Kan het een dag later?',
     },
+    formerCustomer: {
+      name: 'Jan Peeters (vroegere klant, demo)',
+      email: 'jan.peeters@example.invalid',
+    },
     paperSheet: 'Ingevoerd van het papieren weekblad van de onderaannemer.',
     noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
     reopenReason: 'Middagpauze op vrijdag ontbreekt.',
@@ -461,6 +470,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       planned: 'Pose du meuble de salle de bain.',
       done: 'Choix du carrelage sur place.',
       cantBeThere: 'Je travaille cet après-midi-là. Un jour plus tard, est-ce possible ?',
+    },
+    formerCustomer: {
+      name: 'Luc Lambert (ancien client, démo)',
+      email: 'luc.lambert@example.invalid',
     },
     paperSheet: 'Encodé depuis la feuille de semaine papier du sous-traitant.',
     noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',

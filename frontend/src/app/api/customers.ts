@@ -8,6 +8,9 @@ import type {
   CustomerSessionInfo,
   CustomerVisit,
   CustomerVisitFlag,
+  ProjectLink,
+  ProjectLinkCreated,
+  ProjectLinkView,
   StaffVisit,
   StaffVisitFlag,
   VisitAction,
@@ -44,6 +47,15 @@ export class CustomerApi {
     return this.api.send<Customer>('POST', `/customers/${encodeURIComponent(id)}/deactivate`, {
       expectedVersion,
     });
+  }
+
+  /** Erases a deactivated customer; the name typed must match theirs. */
+  eraseCustomer(id: string, confirmName: string): Promise<{ customerLabel: string }> {
+    return this.api.send<{ customerLabel: string }>(
+      'POST',
+      `/customers/${encodeURIComponent(id)}/erase`,
+      { confirmName },
+    );
   }
 
   createInvitation(customerId: string): Promise<CustomerInvitationCreated> {
@@ -127,6 +139,40 @@ export class CustomerApi {
       `/customer/visits/${encodeURIComponent(visitId)}/flags`,
       input,
     );
+  }
+
+  // ---- Read-only project links (slice 2) -------------------------------------------------
+
+  async projectLinks(projectId: string): Promise<ProjectLink[]> {
+    return (
+      await this.api.get<{ links: ProjectLink[] }>(
+        `/projects/${encodeURIComponent(projectId)}/links`,
+      )
+    ).links;
+  }
+
+  createProjectLink(
+    projectId: string,
+    input: { id: string; label: string; expiresOn: string },
+  ): Promise<ProjectLinkCreated> {
+    return this.api.send<ProjectLinkCreated>(
+      'POST',
+      `/projects/${encodeURIComponent(projectId)}/links`,
+      input,
+    );
+  }
+
+  revokeProjectLink(linkId: string): Promise<ProjectLink> {
+    return this.api.send<ProjectLink>(
+      'POST',
+      `/project-links/${encodeURIComponent(linkId)}/revoke`,
+      {},
+    );
+  }
+
+  /** Public: the token travels in the body, never in a URL the server sees. */
+  viewProjectLink(token: string): Promise<ProjectLinkView> {
+    return this.api.send<ProjectLinkView>('POST', '/project-link/view', { token });
   }
 
   // ---- Staff: visits ----------------------------------------------------------------------

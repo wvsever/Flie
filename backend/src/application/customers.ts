@@ -5,6 +5,7 @@
  * the session only, never from a request body.
  */
 import {
+  accessHasEnded,
   accessRangeProblem,
   customerInvitationUsable,
   validCustomerEmail,
@@ -105,6 +106,7 @@ export async function createCustomer(
     email,
     state: 'active',
     signedIn: false,
+    erased: false,
     version: 1,
   };
   const created = await deps.customers.createCustomer(
@@ -300,7 +302,11 @@ export async function grantProjectAccess(
       existing.endsOn === range.endsOn;
     return same ? ok(existing) : fail({ kind: 'conflict', reason: 'mutation-reused' });
   }
-  if (customer.state !== 'active')
+  if (customer.erased) return fail({ kind: 'conflict', reason: 'already-erased' });
+  // Giving a deactivated customer access that runs today or later makes them active again: the
+  // office's way back after access ended (ADR 0029 amendment). Access only in the past does not.
+  const reactivate = customer.state !== 'active';
+  if (reactivate && range.endsOn !== null && range.endsOn < (await deps.today()))
     return fail({ kind: 'conflict', reason: 'customer-deactivated' });
   const projectState = await deps.customers.getProjectState(projectId);
   if (projectState === null) return invalid('projectId', 'unknown');
@@ -310,8 +316,11 @@ export async function grantProjectAccess(
     allowed.value.userId,
     { id, customerId, projectId, ...range, version: 1 },
     deps.clock.now(),
+    reactivate,
   );
   if (created === 'duplicate-id') return fail({ kind: 'conflict', reason: 'mutation-reused' });
+  if (created === 'customer-inactive')
+    return fail({ kind: 'conflict', reason: 'customer-deactivated' });
   const stored = await deps.customers.getAccess(id);
   return stored === null ? fail({ kind: 'not-found' }) : ok(stored);
 }
@@ -444,4 +453,29 @@ export async function myProjects(
 ): Promise<Result<CustomerProject[]>> {
   if (customer === null) return fail({ kind: 'unauthenticated' });
   return ok(await deps.customers.listVisibleProjects(customer.customerId, await deps.today()));
+}
+
+// ---- The nightly run ---------------------------------------------------------------------
+
+/** Customers looked at per night; a larger backlog is worked through over several nights. */
+export const CUSTOMERS_PER_NIGHT = 50;
+
+/**
+ * Deactivates every active customer whose access has ended (ADR 0029, "Ending access"): no
+ * access covering today or later on an active project, after having had access or after the
+ * grace period for a new customer. Each is a system action, audited without a member, with its
+ * sessions and pending invitations revoked in the same batch. Safe to repeat.
+ */
+export async function deactivateCustomersWithoutAccess(
+  deps: Pick<CustomerDeps, 'customers' | 'clock' | 'today'>,
+  limit = CUSTOMERS_PER_NIGHT,
+): Promise<number> {
+  const today = await deps.today();
+  const now = deps.clock.now();
+  let deactivated = 0;
+  for (const candidate of await deps.customers.customersWithoutAccess(today, limit)) {
+    if (!accessHasEnded(candidate, today, now)) continue;
+    if (await deps.customers.deactivateWithoutAccess(candidate.id, today, now)) deactivated += 1;
+  }
+  return deactivated;
 }
