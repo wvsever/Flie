@@ -60,7 +60,7 @@
 | [D-7817a339-65d9-44a6-857f-48b6c46ad4d4](decisions-details.md#d-7817a339-65d9-44a6-857f-48b6c46ad4d4) | A snag list per site, tracked to acceptance and printed in the browser |
 | [D-6e09472f-9290-49a9-b070-bdc1341b5ff8](decisions-details.md#d-6e09472f-9290-49a9-b070-bdc1341b5ff8) | Safety qualifications by reference, and site requirements as the company's own choice |
 | [D-e4a7700a-f366-4336-88dd-3e92f306e139](decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139) | No subcontractor role; a read-only snag link per subcontractor instead |
-| [D-2c7cdeae-f0df-4b54-be57-f22be8c64ba7](decisions-details.md#d-2c7cdeae-f0df-4b54-be57-f22be8c64ba7) | Agency workers left out of the payroll file and listed as paid by the agency |
+| [D-2c7cdeae-f0df-4b54-be57-f22be8c64ba7](decisions-details.md#d-2c7cdeae-f0df-4b54-be57-f22be8c64ba7) | Agency workers in the payroll file as a company choice, left out by default |
 | [D-17374edc-ec2e-496e-ad5b-818fef495b34](decisions-details.md#d-17374edc-ec2e-496e-ad5b-818fef495b34) | Customer sign-in defaults to Google or Microsoft and the read-only link; email codes are an optional recipe |
 | [D-89f53bfd-19fa-4ede-9ef3-90b832c1f25f](decisions-details.md#d-89f53bfd-19fa-4ede-9ef3-90b832c1f25f) | A shared-device pilot in two steps, with no claim that a badge meets the official duty |
 | [D-659ee5a9-aba1-4633-b78f-e4f390e8a727](decisions-details.md#d-659ee5a9-aba1-4633-b78f-e4f390e8a727) | Regional obligations stay company-filled records without rules for now |
