@@ -132,6 +132,10 @@ export type RouteId =
   | 'project.visits.create'
   | 'visit.act'
   | 'visitFlag.resolve'
+  | 'worksite.crewMessages.list'
+  | 'worksite.crewMessages.create'
+  | 'me.crewMessages'
+  | 'me.crewMessage.confirm'
   | 'project.links.list'
   | 'project.links.create'
   | 'projectLink.revoke'
@@ -242,6 +246,12 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/project-links/:id/revoke', methods: { POST: 'projectLink.revoke' } },
   { path: '/project-link/view', methods: { POST: 'projectLink.view' } },
   { path: '/visit-flags/:id/resolve', methods: { POST: 'visitFlag.resolve' } },
+  {
+    path: '/worksites/:id/crew-messages',
+    methods: { GET: 'worksite.crewMessages.list', POST: 'worksite.crewMessages.create' },
+  },
+  { path: '/me/crew-messages', methods: { GET: 'me.crewMessages' } },
+  { path: '/me/crew-messages/:id/confirm', methods: { POST: 'me.crewMessage.confirm' } },
   { path: '/worksites', methods: { GET: 'worksites.list', POST: 'worksites.create' } },
   { path: '/worksites/:id', methods: { GET: 'worksite.get', PATCH: 'worksite.update' } },
   {

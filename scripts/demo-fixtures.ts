@@ -495,3 +495,24 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     payrollFormat: 'Fichier de paie exemple (démo)',
   },
 };
+
+/**
+ * A safety note a supervisor sends to the school site's crew (BC20, ADR 0033), in each demo
+ * language. The demo sends it in its own language with a version in the other one, as a person
+ * would type it; Flie translates nothing. Invented.
+ */
+export const CREW_MESSAGES: Record<
+  DemoLanguage,
+  { readonly safety: string; readonly instruction: string }
+> = {
+  nl: {
+    safety:
+      'Vanaf vandaag staat de stelling aan de oostgevel tot op niveau 4. Draag boven niveau 2 altijd je harnas en haak aan.',
+    instruction: 'De kraan komt morgen om 10 uur. Houd de toegang aan de oostpoort vrij.',
+  },
+  fr: {
+    safety:
+      'À partir d’aujourd’hui, l’échafaudage de la façade côté est monte jusqu’au niveau 4. Au-dessus du niveau 2, portez toujours votre harnais et accrochez-vous.',
+    instruction: 'La grue arrive demain à 10 heures. Laissez l’accès de la porte est dégagé.',
+  },
+};

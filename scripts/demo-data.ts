@@ -27,6 +27,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
+  CREW_MESSAGES,
   FIRST_NAMES,
   SITES,
   SURNAMES,
@@ -1672,6 +1673,41 @@ async function customerVisits(): Promise<number> {
   return 3;
 }
 
+/**
+ * Crew messages (BC20, ADR 0033): the school site's supervisor sends today's crew a safety note
+ * in the demo's language with a version in the other one, typed as a person would, and asks
+ * them to confirm; one worker has confirmed in the other language. The administrator sends the
+ * house's crew an instruction for tomorrow without a translation. Returns the recipients of the
+ * safety note.
+ */
+async function crewMessages(): Promise<number> {
+  const other: DemoLanguage = language === 'nl' ? 'fr' : 'nl';
+  interface Sent {
+    readonly id: string;
+    readonly recipients: readonly { readonly workerId: string }[];
+  }
+  const note = await api<Sent>('sup2', 'POST', `/worksites/${siteIds.leuven}/crew-messages`, {
+    id: randomUUID(),
+    date: today,
+    kind: 'safety',
+    originalLanguage: language,
+    body: CREW_MESSAGES[language].safety,
+    requiresConfirmation: true,
+    translations: [{ language: other, body: CREW_MESSAGES[other].safety }],
+  });
+  await api('e6', 'POST', `/me/crew-messages/${note.id}/confirm`, { language: other });
+  await api('admin', 'POST', `/worksites/${siteIds.bruges}/crew-messages`, {
+    id: randomUUID(),
+    date: addDays(today, 1),
+    kind: 'instruction',
+    originalLanguage: language,
+    body: CREW_MESSAGES[language].instruction,
+    requiresConfirmation: false,
+    translations: [],
+  });
+  return note.recipients.length;
+}
+
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
   let clockedIn = 0;
@@ -1750,6 +1786,8 @@ const DATE_COLUMNS = new Set([
   'effective_from',
   'evaluation_date',
   'declared_on',
+  // Crew messages (BC20).
+  'message_date',
   // Customer visits (BC18) and their history.
   'visit_date',
   'moved_from_date',
@@ -1935,6 +1973,7 @@ async function main(): Promise<void> {
     const chained = await projectChain();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
+    const messaged = await crewMessages();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -1961,6 +2000,16 @@ async function main(): Promise<void> {
         }[];
       }>('admin', 'GET', `/projects/${projectIds.house}/visits`)
     ).visits;
+
+    const leuvenMessages = (
+      await api<{
+        messages: {
+          kind: string;
+          versions: unknown[];
+          recipients: { confirmedAt: string | null }[];
+        }[];
+      }>('admin', 'GET', `/worksites/${siteIds.leuven}/crew-messages`)
+    ).messages;
 
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
@@ -1990,6 +2039,16 @@ async function main(): Promise<void> {
           keptRows.some((row) => row.stale),
       ],
       [
+        'a translated safety note to the crew, confirmed by one of them',
+        messaged >= 2 &&
+          leuvenMessages.some(
+            (m) =>
+              m.kind === 'safety' &&
+              m.versions.length === 2 &&
+              m.recipients.filter((r) => r.confirmedAt !== null).length === 1,
+          ),
+      ],
+      [
         'customer visits: done, planned, and moved with a note and an open flag',
         houseVisits.some((v) => v.state === 'done') &&
           houseVisits.some((v) => v.state === 'planned') &&
@@ -2010,7 +2069,7 @@ async function main(): Promise<void> {
       `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos and ${String(materialRows)} material rows, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     console.log(
-      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits.`,
+      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits, a crew message to ${String(messaged)} people.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;

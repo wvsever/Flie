@@ -1459,6 +1459,78 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Assignment' }
         '409': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/crew-messages:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listCrewMessages
+      summary: A site's crew messages from the last 14 days, newest first (BC20, ADR 0033).
+      description: >-
+        Administrators see every site's messages; a supervisor those of a site they supervise today, and 404 for any
+        other site. Workers get 403. Each message lists every recipient, whether they can read it in Flie, and when
+        Flie received their confirmation, with the language of the version they were shown.
+      responses:
+        '200':
+          description: The site's messages.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [messages]
+                properties:
+                  messages: { type: array, items: { $ref: '#/components/schemas/SentCrewMessage' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: sendCrewMessage
+      summary: Send an instruction or safety note to the site's crew today or tomorrow. Needs a connection.
+      description: >-
+        The recipients are fixed now: every worker assigned to the site that day, except the sender. Every version is
+        typed by a person; Flie translates nothing. The id is the mutation id: the same message again answers 200, a
+        different one under the same id is 409 mutation-reused. 409 site-archived, no-crew or too-many-messages (20 per
+        site per day); 422 for a day other than today or tomorrow, an unknown kind or language, an empty or too long
+        text, more than five translations or a language given twice.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, date, kind, originalLanguage, body, requiresConfirmation]
+              properties:
+                id: { type: string, format: uuid }
+                date:
+                  {
+                    type: string,
+                    format: date,
+                    description: Today or tomorrow in the company's time zone.,
+                  }
+                kind: { $ref: '#/components/schemas/CrewMessageKind' }
+                originalLanguage: { $ref: '#/components/schemas/CrewMessageLanguage' }
+                body: { type: string, minLength: 1, maxLength: 1000 }
+                requiresConfirmation: { type: boolean }
+                translations:
+                  type: array
+                  maxItems: 5
+                  items: { $ref: '#/components/schemas/CrewMessageVersion' }
+      responses:
+        '201':
+          description: Sent.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SentCrewMessage' }
+        '200':
+          description: A replay of the same message.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SentCrewMessage' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/official:
     get:
       operationId: getSiteOfficialStatus
@@ -2905,6 +2977,53 @@ paths:
                         shift: { $ref: '#/components/schemas/Shift' }
                         before: { $ref: '#/components/schemas/Shift' }
                         worksiteLabel: { type: string }
+  /me/crew-messages:
+    get:
+      operationId: myCrewMessages
+      summary: >-
+        The crew messages sent to the signed-in person in the last 14 days, newest first, with every version and their
+        own confirmation only (BC20, ADR 0033). Empty for a member without a worker record.
+      responses:
+        '200':
+          description: The messages.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [messages]
+                properties:
+                  messages:
+                    { type: array, items: { $ref: '#/components/schemas/ReceivedCrewMessage' } }
+        '401': { $ref: '#/components/responses/Problem' }
+  /me/crew-messages/{id}/confirm:
+    post:
+      operationId: confirmCrewMessage
+      summary: >-
+        Confirm having read a message, in the language of the version shown. Needs a connection: the time recorded is
+        when Flie received it. A second confirmation returns the first unchanged. 404 for a message not sent to the
+        signed-in person; 409 not-requested when the message asks for no confirmation; 422 for a language the message
+        has no version in.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [language]
+              properties:
+                language: { $ref: '#/components/schemas/CrewMessageLanguage' }
+      responses:
+        '200':
+          description: Confirmed, or confirmed before.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReceivedCrewMessage' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /me/absence-requests:
     get:
       operationId: myAbsenceRequests
@@ -4977,6 +5096,91 @@ components:
               properties:
                 note: { type: string }
                 createdAt: { type: string, format: date-time }
+            - { type: 'null' }
+    CrewMessageKind: { type: string, enum: [instruction, safety] }
+    CrewMessageLanguage:
+      type: string
+      description: An ISO 639-1 code from a fixed list.
+      enum: [nl, fr, de, en, pl, ro, pt, es, it, bg, tr, uk]
+    CrewMessageVersion:
+      type: object
+      required: [language, body]
+      properties:
+        language: { $ref: '#/components/schemas/CrewMessageLanguage' }
+        body: { type: string, minLength: 1, maxLength: 1000 }
+    CrewMessageRecipient:
+      type: object
+      required: [workerId, workerName, canRead, confirmedAt, confirmedLanguage]
+      properties:
+        workerId: { type: string, format: uuid }
+        workerName: { type: string }
+        canRead: { type: boolean, description: False for a worker without an active login. }
+        confirmedAt: { type: [string, 'null'], format: date-time }
+        confirmedLanguage:
+          oneOf:
+            - { $ref: '#/components/schemas/CrewMessageLanguage' }
+            - { type: 'null' }
+    SentCrewMessage:
+      type: object
+      required:
+        [
+          id,
+          worksiteId,
+          siteLabel,
+          date,
+          kind,
+          originalLanguage,
+          requiresConfirmation,
+          versions,
+          senderName,
+          sentAt,
+          recipients,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        siteLabel: { type: string }
+        date: { type: string, format: date }
+        kind: { $ref: '#/components/schemas/CrewMessageKind' }
+        originalLanguage: { $ref: '#/components/schemas/CrewMessageLanguage' }
+        requiresConfirmation: { type: boolean }
+        versions:
+          description: The original first, then the translations in the order given.
+          type: array
+          items: { $ref: '#/components/schemas/CrewMessageVersion' }
+        senderName: { type: string }
+        sentAt: { type: string, format: date-time }
+        recipients: { type: array, items: { $ref: '#/components/schemas/CrewMessageRecipient' } }
+    ReceivedCrewMessage:
+      type: object
+      required:
+        [
+          id,
+          siteLabel,
+          date,
+          kind,
+          originalLanguage,
+          requiresConfirmation,
+          versions,
+          senderName,
+          sentAt,
+          confirmedAt,
+          confirmedLanguage,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        siteLabel: { type: string }
+        date: { type: string, format: date }
+        kind: { $ref: '#/components/schemas/CrewMessageKind' }
+        originalLanguage: { $ref: '#/components/schemas/CrewMessageLanguage' }
+        requiresConfirmation: { type: boolean }
+        versions: { type: array, items: { $ref: '#/components/schemas/CrewMessageVersion' } }
+        senderName: { type: string }
+        sentAt: { type: string, format: date-time }
+        confirmedAt: { type: [string, 'null'], format: date-time }
+        confirmedLanguage:
+          oneOf:
+            - { $ref: '#/components/schemas/CrewMessageLanguage' }
             - { type: 'null' }
     StaffVisitFlag:
       type: object

@@ -52,3 +52,4 @@
 | [D-9687796e-9dfa-4ce2-beaf-a88a3fe5ac41](decisions-details.md#d-9687796e-9dfa-4ce2-beaf-a88a3fe5ac41) | The chain of companies on a project, recorded by hand |
 | [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd) | A subcontractor and posted-worker dossier, recorded by hand |
 | [D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe](decisions-details.md#d-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe) | Customer accounts by invitation, with a read-only project link for small jobs |
+| [D-4fc4dd04-82c1-4e47-b323-3c33938d6d67](decisions-details.md#d-4fc4dd04-82c1-4e47-b323-3c33938d6d67) | Crew messages in each worker's language, translated by people |

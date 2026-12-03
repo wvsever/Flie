@@ -184,6 +184,8 @@ export const AUDIT_RECORD_TYPES = [
   'customer-access',
   'visit',
   'visit-flag',
+  // Crew messages (BC20): their events go with the message under plan retention.
+  'crew-message',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

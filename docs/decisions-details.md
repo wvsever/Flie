@@ -662,3 +662,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Progress** — 3 December 2026: the first slice works locally with synthetic data: customer accounts by invitation, confirmed visits and "I can't be there" ([ADR 0029](adr/0029-customer-access.md#first-slice-3-december-2026)). The link, photos, approvals, and customers in export, erasure and record retention remain. Later that day: the read-only link ([second slice](adr/0029-customer-access.md#second-slice-the-read-only-link-3-december-2026)), and deactivation when access ends, export, erasure and retention of customers and visits ([amendment](adr/0029-customer-access.md#amendment-ending-access-export-and-erasure-accepted-3-december-2026), accepted by the owner on 3 December 2026). Photos and approvals remain.
 
 **Owning detail** — [ADR 0029](adr/0029-customer-access.md)
+
+## D-4fc4dd04-82c1-4e47-b323-3c33938d6d67
+
+**Crew messages in each worker's language, translated by people**
+
+**Status** — Accepted by the project owner, 3 December 2026, as the first slice of [BC20](belgian-construction-plan.md#ticket-bc20); implemented locally with synthetic data.
+
+**Decision and reason** — Administrators, and supervisors for the sites they supervise today, send an instruction or safety note to the workers assigned to a site today or tomorrow. The recipients are fixed when it is sent. The sender writes the original and may add up to five versions in other languages from a fixed list; Flie translates nothing, so no machine-made wording reaches a crew as if a person had checked it. The server returns every version and stores no language preference, because a language can hint at nationality; each phone picks the version in the message language chosen on that device, or shows the original marked as not translated. A recipient confirms having read it online only, so the recorded time is when Flie received it, with the language of the version shown. Sent messages are never edited; they follow plan retention, and erasure removes a person's recipient rows.
+
+**Alternatives considered** — Machine translation, which would put unreviewed wording into safety notes; a language preference stored per worker, which records more about the person than the message needs; confirming offline with the phone's time, which would let a confirmation be backdated; editing sent messages, which would change what someone already confirmed.
+
+**Affected tickets** — BC20.
+
+**Owning detail** — [ADR 0033](adr/0033-crew-messages.md)

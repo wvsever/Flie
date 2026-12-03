@@ -15,6 +15,7 @@ import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Session } from '../session/session.service';
 import { AdminCard } from './admin-card';
+import { CrewMessagesCard } from './crew-messages-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
 import { MySchedule } from './my-schedule';
@@ -36,6 +37,7 @@ import { MyWorkOrders } from './work-orders';
   selector: 'flie-today',
   imports: [
     AdminCard,
+    CrewMessagesCard,
     HealthStatus,
     MyAbsences,
     MyDuties,
@@ -210,6 +212,8 @@ import { MyWorkOrders } from './work-orders';
                 [scannedSiteId]="scannedSiteId"
               />
               @if (hasWorker()) {
+                <!-- Messages to the person's crew; the card stays hidden while there are none. -->
+                <flie-crew-messages />
                 <flie-official-registration [day]="day()" />
                 <!-- A supervisor's duties cover several sites; they go with the work instead. -->
                 @if (!reviewer()) {

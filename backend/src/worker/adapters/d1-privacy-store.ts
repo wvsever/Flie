@@ -50,6 +50,19 @@ const SECTIONS: readonly {
           FROM sessions WHERE user_id = ?1 ORDER BY created_at`,
   },
   {
+    // Crew messages the person sent (BC20): the text and how many were asked to read it, no names.
+    name: 'crewMessagesSent',
+    by: 'user',
+    sql: `SELECT m.id, s.label AS worksite, m.message_date AS date, m.kind,
+            m.original_language AS originalLanguage,
+            (SELECT json_group_array(json_object('language', v.language, 'body', v.body))
+               FROM (SELECT * FROM crew_message_versions WHERE message_id = m.id ORDER BY position) v) AS versions,
+            m.sent_at AS sentAt,
+            (SELECT count(*) FROM crew_message_recipients r WHERE r.message_id = m.id) AS recipients
+          FROM crew_messages m JOIN worksites s ON s.id = m.worksite_id
+          WHERE m.sent_by = ?1 ORDER BY m.message_date, m.sent_at`,
+  },
+  {
     name: 'rateLimitRefusals',
     by: 'user',
     sql: `SELECT minute FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1 ORDER BY minute`,
@@ -158,6 +171,20 @@ const SECTIONS: readonly {
             r.decided_at AS decidedAt, r.created_at AS createdAt, r.updated_at AS updatedAt
           FROM absence_requests r LEFT JOIN users u ON u.id = r.decided_by
           WHERE r.worker_id = ?1 ORDER BY r.first_date`,
+  },
+  {
+    // Crew messages sent to the person (BC20, ADR 0033), every version and their confirmation.
+    name: 'crewMessagesReceived',
+    by: 'worker',
+    sql: `SELECT m.id, s.label AS worksite, m.message_date AS date, m.kind,
+            m.original_language AS originalLanguage,
+            (SELECT json_group_array(json_object('language', v.language, 'body', v.body))
+               FROM (SELECT * FROM crew_message_versions WHERE message_id = m.id ORDER BY position) v) AS versions,
+            u.display_name AS sentBy, m.sent_at AS sentAt,
+            r.confirmed_at AS confirmedAt, r.confirmed_language AS confirmedLanguage
+          FROM crew_message_recipients r JOIN crew_messages m ON m.id = r.message_id
+          JOIN worksites s ON s.id = m.worksite_id JOIN users u ON u.id = m.sent_by
+          WHERE r.worker_id = ?1 ORDER BY m.message_date, m.sent_at`,
   },
   {
     // Official attendance submissions (BE2): provider, action, times and the provider's receipt.
@@ -448,6 +475,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         'DELETE FROM absence_requests WHERE worker_id = ?1',
       ].map((sql) => this.db.prepare(sql).bind(w)),
       this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
+      // Crew messages sent to them and their confirmations (ADR 0033); what they sent stays.
+      this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;
