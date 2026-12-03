@@ -168,7 +168,12 @@ export type RouteId =
   | 'customer.project.visits'
   | 'customer.project.photos'
   | 'customer.project.photo'
-  | 'customer.visit.flag';
+  | 'customer.visit.flag'
+  // Crew messages (BC20, ADR 0034).
+  | 'crewMessages.site.list'
+  | 'crewMessages.site.send'
+  | 'crewMessages.mine'
+  | 'crewMessages.confirm';
 
 /** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
@@ -384,6 +389,12 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/work-orders/:id/photos/:photoId/share',
     methods: { PUT: 'workOrder.photo.share', DELETE: 'workOrder.photo.unshare' },
   },
+  {
+    path: '/worksites/:id/crew-messages',
+    methods: { GET: 'crewMessages.site.list', POST: 'crewMessages.site.send' },
+  },
+  { path: '/me/crew-messages', methods: { GET: 'crewMessages.mine' } },
+  { path: '/crew-messages/:id/confirmations', methods: { POST: 'crewMessages.confirm' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

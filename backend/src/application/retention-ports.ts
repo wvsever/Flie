@@ -25,6 +25,8 @@ export interface DeletedPlans {
   /** Absence requests whose last day is before the cutoff, with their days and history (ADR 0024). */
   readonly absenceRequests: number;
   readonly auditEvents: number;
+  /** Crew messages dated before the cutoff, with their texts and recipients (BC20, ADR 0034). */
+  readonly crewMessages: number;
 }
 
 export interface DeletedWorkOrders {
@@ -149,7 +151,8 @@ export interface RetentionStore {
   ): Promise<DeletedTime>;
   recordSweep(record: SweepRecord, at: string): Promise<void>;
   /**
-   * Deletes, in one batch, shifts, absences and absence requests dated before `beforeDate`, schedule revisions
+   * Deletes, in one batch, shifts, absences, absence requests and crew messages dated before
+   * `beforeDate`, schedule revisions
    * published before `beforeIso` except the newest `keptRevisions`, and their audit events.
    * At most `limit` of each.
    */

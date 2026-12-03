@@ -185,6 +185,8 @@ export const AUDIT_RECORD_TYPES = [
   'visit',
   'visit-flag',
   'calendar-entry',
+  // Crew messages (BC20): their events go once the message itself is deleted.
+  'crew-message',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

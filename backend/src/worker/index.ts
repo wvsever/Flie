@@ -115,6 +115,8 @@ import {
   type SignatureDeps,
 } from '../application/signatures';
 import { D1SignatureStore } from './adapters/d1-signature-store';
+import * as crewMessages from '../application/crew-messages';
+import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
 import { ResendSender } from '../integrations/mail/resend';
 import { MockMailSender } from '../integrations/mail/mock';
 import type { MailSender } from '../application/mail-ports';
@@ -1063,6 +1065,44 @@ function vehicleDeps(c: Context): vehicles.VehicleDeps {
   };
 }
 
+/** Crew messages (BC20, ADR 0034). */
+function crewMessageDeps(c: Context): crewMessages.CrewMessageDeps {
+  return {
+    crewMessages: new D1CrewMessageStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    random: c.sites.random,
+    companyTimeZone: c.sites.companyTimeZone,
+  };
+}
+
+const CREW_MESSAGE_HANDLERS = {
+  'crewMessages.site.list': siteRead(
+    (c) => crewMessages.listSiteCrewMessages(crewMessageDeps(c), c.actor, id(c)),
+    (messages) => ({ messages }),
+  ),
+  'crewMessages.site.send': (c) =>
+    withJson(c, async (body) => {
+      const result = await crewMessages.sendCrewMessage(crewMessageDeps(c), c.actor, id(c), body);
+      // A replay answers 200, so a message sent again after a lost answer is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'crewMessages.mine': siteRead(
+    (c) => crewMessages.myCrewMessages(crewMessageDeps(c), c.actor),
+    (messages) => ({ messages }),
+  ),
+  'crewMessages.confirm': (c) =>
+    withJson(c, async (body) => {
+      const result = await crewMessages.confirmCrewMessage(
+        crewMessageDeps(c),
+        c.actor,
+        id(c),
+        body,
+      );
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Restricted identifiers (ADR 0019): national numbers are sealed only when OFFICIAL_ID_KEY is set. */
 async function idDeps(c: Context): Promise<officialIds.OfficialIdentifierDeps> {
   return {
@@ -1759,6 +1799,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   },
 
   ...SITE_HANDLERS,
+  ...CREW_MESSAGE_HANDLERS,
 };
 
 function logError(requestId: string, message: string, error: unknown): void {

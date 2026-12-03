@@ -3654,6 +3654,154 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/crew-messages:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteCrewMessages
+      summary: A site's crew messages of the last 30 days and those ahead, with who confirmed (BC20).
+      description: >-
+        Administrators for any site, supervisors for the sites they supervise today; any other site is 404, a worker 403.
+        Newest day first, at most 50. Each recipient says whether they have a sign-in, since Flie cannot show a message
+        to a worker without one.
+      responses:
+        '200':
+          description: The messages.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [messages]
+                properties:
+                  messages:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/CrewMessage'
+                        - type: object
+                          required: [recipients]
+                          properties:
+                            recipients:
+                              type: array
+                              items:
+                                type: object
+                                required: [workerId, workerName, hasSignIn, confirmedAt]
+                                properties:
+                                  workerId: { type: string, format: uuid }
+                                  workerName: { type: string }
+                                  hasSignIn: { type: boolean }
+                                  confirmedAt: { type: [string, 'null'], format: date-time }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: sendCrewMessage
+      summary: Send a site instruction or safety note to the site's crew for a day (BC20, ADR 0034).
+      description: >-
+        Administrators for any active site; supervisors only for a site they supervise on the message's day (otherwise
+        404). The crew is fixed now: the workers assigned to the site that day, without the sender; none is 409
+        no-crew, an archived site 409 site-archived. The date is today or up to 14 days ahead. The texts hold the
+        original and, optionally, versions in other languages that a person wrote or checked; Flie translates nothing.
+        The browser chooses the id: the same request again is a 200 replay, an id reused for other content 409
+        mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, date, kind, originalLanguage, askConfirmation, texts]
+              properties:
+                id: { type: string, format: uuid }
+                date: { type: string, format: date }
+                kind: { type: string, enum: [instruction, safety] }
+                originalLanguage: { type: string, enum: [en, nl, fr] }
+                askConfirmation: { type: boolean }
+                texts:
+                  type: array
+                  minItems: 1
+                  maxItems: 3
+                  items:
+                    type: object
+                    required: [language, body]
+                    properties:
+                      language: { type: string, enum: [en, nl, fr] }
+                      body: { type: string, minLength: 1, maxLength: 1000 }
+      responses:
+        '201':
+          description: Sent.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, recipients, replayed]
+                properties:
+                  id: { type: string, format: uuid }
+                  recipients: { type: integer, description: How many workers it went to. }
+                  replayed: { type: boolean }
+        '200': { description: A replay of a message already sent; the same body. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/crew-messages:
+    get:
+      operationId: myCrewMessages
+      summary: The signed-in worker's crew messages of the past six days and the next 14, with their own confirmation (BC20).
+      description: >-
+        Every version is included, so the phone shows the one in the language it uses and keeps them for offline reading.
+        Never who else received a message or confirmed it. A member without a worker record gets an empty list.
+      responses:
+        '200':
+          description: The messages, newest day first, at most 30.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [messages]
+                properties:
+                  messages:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/CrewMessage'
+                        - type: object
+                          required: [confirmedAt]
+                          properties:
+                            confirmedAt: { type: [string, 'null'], format: date-time }
+  /crew-messages/{id}/confirmations:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: confirmCrewMessage
+      summary: The signed-in worker confirms reading a message sent to them (BC20).
+      description: >-
+        The phone chooses the mutation id, so a confirmation sent again from the outbox is a 200 replay; a second
+        confirmation keeps the first time. A message not sent to this worker is 404; one that asks for no confirmation
+        409 no-confirmation-asked; a mutation id already used for another confirmation 409 mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mutationId]
+              properties:
+                mutationId: { type: string, format: uuid }
+      responses:
+        '201':
+          description: Confirmed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [confirmedAt, replayed]
+                properties:
+                  confirmedAt: { type: string, format: date-time }
+                  replayed: { type: boolean }
+        '200': { description: Already confirmed; the first confirmation's time. }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:
@@ -5537,6 +5685,40 @@ components:
         requestId:
           type: string
           format: uuid
+    CrewMessage:
+      type: object
+      description: A crew message as its readers see it (BC20, ADR 0034). texts holds the original first.
+      required:
+        [
+          id,
+          worksiteId,
+          worksiteLabel,
+          date,
+          kind,
+          originalLanguage,
+          texts,
+          askConfirmation,
+          sentByName,
+          sentAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        worksiteLabel: { type: string }
+        date: { type: string, format: date }
+        kind: { type: string, enum: [instruction, safety] }
+        originalLanguage: { type: string, enum: [en, nl, fr] }
+        texts:
+          type: array
+          items:
+            type: object
+            required: [language, body]
+            properties:
+              language: { type: string, enum: [en, nl, fr] }
+              body: { type: string }
+        askConfirmation: { type: boolean }
+        sentByName: { type: string }
+        sentAt: { type: string, format: date-time }
   responses:
     Removed:
       description: removed is false when nothing was stored.

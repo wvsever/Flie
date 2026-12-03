@@ -54,3 +54,4 @@
 | [D-651b038f-534c-4a7f-9411-3d4cd458559d](decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d) | A ready-to-start check, worked out in the browser |
 | [D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe](decisions-details.md#d-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe) | Customer accounts by invitation, with a read-only project link for small jobs |
 | [D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05](decisions-details.md#d-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05) | The company's days off in planning, entered by the company with their origin |
+| [D-7d34a7c4-dd33-4f68-abe4-afeedd63a4c2](decisions-details.md#d-7d34a7c4-dd33-4f68-abe4-afeedd63a4c2) | Crew messages in the languages a person wrote, with a replay-safe read confirmation |

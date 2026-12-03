@@ -292,3 +292,28 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
       section.getByRole('listitem').filter({ hasText: 'gedetacheerd naar België' }),
     ).toContainText('Niet beslist');
 });
+
+test('Jan Renard sees who confirmed the crew message, and Lien Martin reads it on Today', async ({
+  page,
+  browser,
+}) => {
+  await signInAs(page, 'Jan Renard');
+  await page.goto('/sites');
+  await page.getByRole('link', { name: 'Basisschool Leuven' }).click();
+  const sent = page
+    .getByRole('region', { name: 'Werfberichten' })
+    .getByRole('listitem')
+    .filter({ hasText: 'trapkoker' })
+    .first();
+  await expect(sent).toContainText('Wout Mertens: bevestigd op');
+  await expect(sent).toContainText('Lien Martin: nog niet bevestigd');
+
+  const lien = await (await browser.newContext()).newPage();
+  await signInAs(lien, 'Lien Martin');
+  const note = lien
+    .getByRole('region', { name: 'Berichten van je werf' })
+    .getByRole('listitem')
+    .filter({ hasText: 'trapkoker' });
+  await expect(note).toContainText('Veiligheidsbericht');
+  await expect(note.getByRole('button', { name: 'Ik heb dit gelezen' })).toBeVisible();
+});

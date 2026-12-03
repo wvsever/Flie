@@ -1415,4 +1415,53 @@ export const pagesEn = {
     'no declaration of works recorded for this day, so its obligations cannot be decided. Record the declaration on the site page.',
   'ready.code.no-ciao-link':
     'CIaO registration is required here and the site has no official registration link. Add the link on the site page.',
+  // Crew messages (BC20, ADR 0034).
+  'crewMessages.title': 'Messages from your site',
+  'crewMessages.offline': 'Saved on this phone; there may be newer messages.',
+  'crewMessages.from': 'from {name}',
+  'crewMessages.untranslated':
+    'Not available in your language. Shown in {language}, the language it was written in.',
+  'crewMessages.showOriginal': 'Show the original in {language}',
+  'crewMessages.confirmedAt': 'You confirmed reading this on {time}.',
+  'crewMessages.confirmRefused':
+    'Your confirmation was refused. Discard it and ask your supervisor.',
+  'crewMessages.discard': 'Discard',
+  'crewMessages.confirmWaiting':
+    'Confirmed on this phone. It is sent as soon as there is a connection.',
+  'crewMessages.confirmSent': 'Confirmed.',
+  'crewMessages.confirm': 'I have read this',
+  'crewMessages.kind': 'Kind',
+  'crewMessages.kind.instruction': 'Site instruction',
+  'crewMessages.kind.safety': 'Safety note',
+  'crewMessages.language.en': 'English',
+  'crewMessages.language.nl': 'Dutch',
+  'crewMessages.language.fr': 'French',
+  'crewMessages.siteTitle': 'Site messages',
+  'crewMessages.siteIntro':
+    'A note for everyone assigned to this site on a day, shown on their Today in their own language.',
+  'crewMessages.versions': 'Written in: {languages}.',
+  'crewMessages.confirmedCount': '{confirmed} of {total} confirmed reading it',
+  'crewMessages.noSignIn': 'has no sign-in, so Flie cannot show it. Tell them yourself.',
+  'crewMessages.recipientConfirmed': 'confirmed on {time}',
+  'crewMessages.recipientWaiting': 'not confirmed yet',
+  'crewMessages.recipientSent': 'sent',
+  'crewMessages.none': 'No messages in the last 30 days.',
+  'crewMessages.write': 'Write to the crew',
+  'crewMessages.date': 'For the crew of',
+  'crewMessages.originalLanguage': 'Written in',
+  'crewMessages.originalText': 'Message in {language}',
+  'crewMessages.versionsLegend': 'Other languages (optional)',
+  'crewMessages.versionsHint':
+    'Write or check each version yourself; Flie does not translate. A worker whose language has no version sees your original, marked as not translated.',
+  'crewMessages.versionText': 'Version in {language}',
+  'crewMessages.ask': 'Ask each worker to confirm they read it',
+  'crewMessages.recipientsHint':
+    'It goes to the people assigned to this site on that day, except you.',
+  'crewMessages.send': 'Send to the crew',
+  'crewMessages.sent': 'Sent to {count} people.',
+  'crewMessages.error.noCrew': 'Nobody is assigned to this site on that day.',
+  'crewMessages.error.siteArchived': 'This site is archived; its crew gets no new messages.',
+  'crewMessages.error.date': 'Choose today or a day in the next two weeks.',
+  'crewMessages.error.original':
+    'Write the message in the language you chose, and leave no version with only spaces.',
 } as const;
