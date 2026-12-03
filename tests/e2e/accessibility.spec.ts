@@ -28,6 +28,7 @@ const SCREENS: Readonly<
       '/vehicles',
       '/trips',
       '/payroll',
+      '/payroll/agency-invoices',
       '/official-identifiers',
     ],
   },

@@ -16,6 +16,7 @@ import { entriesOn, type CalendarEntry, type CalendarKind } from '../shared/cale
 import { holdFocus } from '../shared/focus';
 import { RouterLink } from '@angular/router';
 import { AbsenceReview } from './absence-review';
+import { PlanSafety } from './plan-safety';
 import { PlanZones } from './plan-zones';
 import { ReadyCheckSection } from './ready-check';
 import { SitePermitGaps } from './site-permit-gaps';
@@ -58,7 +59,7 @@ interface Plan {
 /** Administrators plan shifts per worker and site, then publish a revision workers see. */
 @Component({
   selector: 'flie-plan',
-  imports: [AbsenceReview, PlanZones, ReadyCheckSection, RouterLink, SitePermitGaps],
+  imports: [AbsenceReview, PlanSafety, PlanZones, ReadyCheckSection, RouterLink, SitePermitGaps],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .page.plan-page {
@@ -395,6 +396,7 @@ interface Plan {
           <flie-ready-check />
           <flie-site-permit-gaps [shifts]="plan()?.shifts ?? []" />
           <flie-absence-review (changed)="reload()" />
+          <flie-plan-safety [shifts]="plan()?.shifts ?? []" />
           <flie-plan-zones
             [shifts]="plan()?.shifts ?? []"
             [from]="week()"

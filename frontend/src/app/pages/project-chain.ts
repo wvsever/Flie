@@ -3,7 +3,12 @@ import { Api, ApiError } from '../api/api';
 import type { ChainDeclarationStatus, ChainParty, ChainRole, Project } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
-import { formatCompanyNumber, levelsBelowOwn, treeOrder } from './chain';
+import {
+  AGENCY_SUBCONTRACTOR_SOURCE,
+  formatCompanyNumber,
+  levelsBelowOwn,
+  treeOrder,
+} from './chain';
 import { readEuro } from './project-scope';
 
 /** The official online service for declarations of works (art. 30bis), as the register records. */
@@ -214,6 +219,13 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
           i18n.t('chain.service')
         }}</a>
       </p>
+      <!-- Guidance, not a rule (ADR 0038, amendment of 3 December 2026). -->
+      <p class="small muted">
+        {{ i18n.t('chain.agencyGuidance') }}
+        <a [href]="agencySource" rel="noopener noreferrer" target="_blank" lang="nl">{{
+          i18n.t('chain.agencySource')
+        }}</a>
+      </p>
     </details>
   `,
 })
@@ -223,6 +235,7 @@ export class ProjectChain {
   readonly project = input.required<Project>();
 
   protected readonly service = DECLARATION_SERVICE;
+  protected readonly agencySource = AGENCY_SUBCONTRACTOR_SOURCE;
   protected readonly statuses = STATUSES;
   protected readonly parties = signal<ChainParty[]>([]);
   protected readonly lines = computed(() => treeOrder(this.parties()));

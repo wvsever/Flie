@@ -1,5 +1,5 @@
 import type { AbsenceCategory } from '../domain/absence-requests';
-import type { PayrollMappingInput } from '../domain/payroll';
+import type { AgencyPayrollChoice, PayrollMappingInput, PayrollPolicy } from '../domain/payroll';
 
 /** One stored, immutable mapping version. */
 export interface PayrollMapping extends PayrollMappingInput {
@@ -39,4 +39,16 @@ export interface PayrollStore {
   ): Promise<'created' | 'stale' | 'duplicate'>;
   /** Days of approved absence requests between the dates, inclusive, at most 5000. */
   approvedAbsenceDays(from: string, to: string): Promise<ApprovedAbsenceDay[]>;
+  /** The company's payroll choices, or null before the first save. */
+  getPolicy(): Promise<PayrollPolicy | null>;
+  /**
+   * Saves the choice as `expectedVersion + 1` with its audit event in one batch; false when
+   * another save came in between.
+   */
+  savePolicy(
+    agencyWorkers: AgencyPayrollChoice,
+    expectedVersion: number,
+    actorUserId: string,
+    now: string,
+  ): Promise<boolean>;
 }

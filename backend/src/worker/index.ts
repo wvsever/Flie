@@ -63,8 +63,13 @@ import { D1VisitStore } from './adapters/d1-visit-store';
 import * as crewMessages from '../application/crew-messages';
 import type { CrewMessageDeps } from '../application/crew-messages';
 import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
+import * as snags from '../application/snags';
+import type { SnagDeps } from '../application/snags';
+import { D1SnagStore } from './adapters/d1-snag-store';
 import * as projectLinks from '../application/project-links';
 import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
+import * as snagLinks from '../application/snag-links';
+import { D1SnagLinkStore } from './adapters/d1-snag-link-store';
 import { dashboard } from '../application/dashboard';
 import {
   complianceOverview,
@@ -115,6 +120,16 @@ import {
   type DossierDeps,
 } from '../application/dossier';
 import { D1DossierStore } from './adapters/d1-dossier-store';
+import * as safety from '../application/safety';
+import { D1SafetyStore } from './adapters/d1-safety-store';
+import {
+  addInvoiceLine,
+  changeInvoiceLine,
+  decideInvoiceLine,
+  readAgencyWeek,
+  type AgencyInvoiceDeps,
+} from '../application/agency-invoices';
+import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import * as withholdingChecks from '../application/withholding-checks';
@@ -207,10 +222,13 @@ interface Context {
     WorkOrderDeps &
     VisitDeps &
     CrewMessageDeps &
+    SnagDeps &
     PhotoDeps &
     MaterialDeps &
     ChainDeps &
     DossierDeps &
+    AgencyInvoiceDeps &
+    safety.SafetyDeps &
     SignatureDeps &
     PlanningDeps &
     RetentionDeps &
@@ -491,6 +509,28 @@ function projectLinkDeps(c: Context): projectLinks.ProjectLinkDeps {
   };
 }
 
+/** What the read-only snag link routes need (BC19 second slice). */
+function snagLinkDeps(c: Context): snagLinks.SnagLinkDeps {
+  return {
+    ...c.sites,
+    snagLinks: new D1SnagLinkStore(c.env.DB),
+    hash: c.deps.hash,
+  };
+}
+
+/** One answer for every unusable link and for a photo the link does not show, alike. */
+function linkUnusable(c: Context, detail?: string): Response {
+  return problemResponse(
+    {
+      status: 404,
+      title: 'Not Found',
+      ...(detail === undefined ? {} : { detail }),
+      extensions: { reason: 'link-unusable' },
+    },
+    c.requestId,
+  );
+}
+
 async function withJson(
   context: Context,
   use: (body: unknown) => Promise<Response>,
@@ -590,6 +630,40 @@ const SITE_HANDLERS = {
     }),
   'dossierDocument.update': siteMutation((c, b) => updateDocument(c.sites, c.actor, id(c), b)),
   'engagement.posting.set': siteMutation((c, b) => setPosting(c.sites, c.actor, id(c), b)),
+  'agencyInvoices.get': siteRead(
+    (c) => readAgencyWeek(c.sites, c.actor, c.url.searchParams.get('week')),
+    (value) => value,
+  ),
+  'agencyInvoiceLines.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await addInvoiceLine(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'agencyInvoiceLine.update': siteMutation((c, b) => changeInvoiceLine(c.sites, c.actor, id(c), b)),
+  'agencyInvoiceLine.decide': siteMutation((c, b) => decideInvoiceLine(c.sites, c.actor, id(c), b)),
+  'safety.get': siteRead(
+    (c) => safety.readSafety(c.sites, c.actor),
+    (value) => value,
+  ),
+  'safetyQualifications.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await safety.addQualification(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'safetyQualification.update': siteMutation((c, b) =>
+    safety.updateQualification(c.sites, c.actor, id(c), b),
+  ),
+  'worksite.safety.get': siteRead(
+    (c) => safety.readSiteSafety(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.safetyRequirements.set': siteMutation((c, b) =>
+    safety.setSiteRequirements(c.sites, c.actor, id(c), b),
+  ),
+  'me.safety': siteRead(
+    (c) => safety.readMySafety(c.sites, c.actor),
+    (qualifications) => ({ qualifications }),
+  ),
   'worksites.list': siteRead(
     (c) => sites.listWorksites(c.sites, c.actor),
     (worksites) => ({ worksites }),
@@ -750,6 +824,61 @@ const SITE_HANDLERS = {
   'me.crewMessage.confirm': siteMutation((c, b) =>
     crewMessages.confirmMessage(c.sites, c.actor, id(c), b),
   ),
+  'worksite.snags.list': siteRead(
+    (c) => snags.listSiteSnags(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.snags.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await snags.recordSnag(c.sites, c.actor, id(c), body);
+      // A replay answers 200 with the stored snag, so a resend from the outbox is safe.
+      return respond(
+        c,
+        result,
+        (value) => value.snag,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'project.snags.list': siteRead(
+    (c) => snags.listProjectSnags(c.sites, c.actor, id(c)),
+    (list) => ({ snags: list }),
+  ),
+  'snag.act': siteMutation(async (c, b) => {
+    const result = await snags.actOnSnag(c.sites, c.actor, id(c), b);
+    return result.ok ? { ok: true, value: result.value.snag } : result;
+  }),
+  'snag.photo.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const tooLarge = (): Response =>
+      problemResponse(
+        { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
+        c.requestId,
+      );
+    if (Number(c.request.headers.get('content-length') ?? '0') > PHOTO_MAX_BYTES) return tooLarge();
+    const bytes = new Uint8Array(await c.request.arrayBuffer());
+    if (bytes.byteLength > PHOTO_MAX_BYTES) return tooLarge();
+    const contentType = (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null;
+    const result = await snags.uploadSnagPhoto(
+      c.sites,
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+      contentType,
+      bytes,
+    );
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'snag.photo.get': async (c) => {
+    const result = await snags.readSnagPhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? '');
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.photo.contentType,
+      result.value.photo.sizeBytes,
+      result.value.object.body,
+    );
+  },
   'photoPolicy.get': siteRead(
     (c) => photos.getPhotoPolicy(c.sites, c.actor),
     (policy) => policy,
@@ -936,6 +1065,11 @@ const SITE_HANDLERS = {
       ),
     (week) => week,
   ),
+  'payrollPolicy.get': siteRead(
+    (c) => payroll.getPayrollPolicy(c.sites, c.actor),
+    (policy) => policy,
+  ),
+  'payrollPolicy.update': siteMutation((c, b) => payroll.updatePayrollPolicy(c.sites, c.actor, b)),
   'dashboard.get': siteRead(
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
@@ -1267,7 +1401,74 @@ const RECEIPT_FORM_MAX_BYTES = PHOTO_MAX_BYTES + 32 * 1024;
  * receipt and its photo arrive together and a resend is a replay: a part named `receipt` holds the
  * JSON details with the client's id, a part named `image` the photo resized on the device.
  */
+/**
+ * Reads a receipt's form: the JSON details in a part named `receipt` and the photo, if any, in a
+ * part named `image`. A resubmission without a new photo may also come as plain JSON, as the
+ * outbox sends an action without a file. A Response is a refusal to send back as it is.
+ */
+async function readReceiptForm(
+  c: Context,
+  allowJson: boolean,
+): Promise<
+  { fields: Record<string, unknown>; image: expenseReceipts.ReceiptImage | null } | Response
+> {
+  const type = (c.request.headers.get('content-type') ?? '').toLowerCase();
+  const invalid = (field: string): Response =>
+    failureResponse({ kind: 'invalid', field, reason: 'format' }, c.requestId);
+  const asFields = (body: unknown): Record<string, unknown> =>
+    (typeof body === 'object' && body !== null && !Array.isArray(body) ? body : {}) as Record<
+      string,
+      unknown
+    >;
+  if (allowJson && type.startsWith('application/json')) {
+    const body = await readJson(c.request);
+    if (!body.ok) return problemResponse(body.response, c.requestId);
+    return { fields: asFields(body.value), image: null };
+  }
+  if (!type.startsWith('multipart/form-data'))
+    return problemResponse(
+      {
+        status: 415,
+        title: 'Unsupported Media Type',
+        detail: 'Send multipart/form-data.',
+      },
+      c.requestId,
+    );
+  const tooLarge = (): Response =>
+    problemResponse(
+      { status: 413, title: 'Content Too Large', extensions: { field: 'image', reason: 'size' } },
+      c.requestId,
+    );
+  if (Number(c.request.headers.get('content-length') ?? '0') > RECEIPT_FORM_MAX_BYTES)
+    return tooLarge();
+  let form: FormData;
+  try {
+    form = await c.request.formData();
+  } catch {
+    return invalid('body');
+  }
+  const details = form.get('receipt');
+  if (typeof details !== 'string' || details.length > 16 * 1024) return invalid('receipt');
+  let body: unknown;
+  try {
+    body = JSON.parse(details) as unknown;
+  } catch {
+    return invalid('receipt');
+  }
+  const part = form.get('image');
+  let image: expenseReceipts.ReceiptImage | null = null;
+  if (part !== null && typeof part !== 'string') {
+    if (part.size > PHOTO_MAX_BYTES) return tooLarge();
+    image = { declaredType: part.type || null, bytes: new Uint8Array(await part.arrayBuffer()) };
+  }
+  return { fields: asFields(body), image };
+}
+
 const EXPENSE_RECEIPT_HANDLERS = {
+  'expenseReceipts.sites': siteRead(
+    (c) => expenseReceipts.receiptSites(c.sites, c.actor),
+    (sites) => sites,
+  ),
   'expenseReceipts.mine': siteRead(
     (c) => expenseReceipts.myReceipts(c.sites, c.actor),
     (list) => ({ receipts: list }),
@@ -1287,57 +1488,38 @@ const EXPENSE_RECEIPT_HANDLERS = {
     // Uploads are unavailable on a demo and without photo storage, as photos are (ADR 0016).
     if (demoRestricted(c.demo)) return demoDisabled(c);
     if (c.env.FILES === undefined) return noPhotoStorage(c);
-    const type = (c.request.headers.get('content-type') ?? '').toLowerCase();
-    if (!type.startsWith('multipart/form-data'))
-      return problemResponse(
-        {
-          status: 415,
-          title: 'Unsupported Media Type',
-          detail: 'Send multipart/form-data.',
-        },
-        c.requestId,
-      );
-    const tooLarge = (): Response =>
-      problemResponse(
-        { status: 413, title: 'Content Too Large', extensions: { field: 'image', reason: 'size' } },
-        c.requestId,
-      );
-    if (Number(c.request.headers.get('content-length') ?? '0') > RECEIPT_FORM_MAX_BYTES)
-      return tooLarge();
-    const invalid = (field: string): Response =>
-      failureResponse({ kind: 'invalid', field, reason: 'format' }, c.requestId);
-    let form: FormData;
-    try {
-      form = await c.request.formData();
-    } catch {
-      return invalid('body');
-    }
-    const details = form.get('receipt');
-    if (typeof details !== 'string' || details.length > 16 * 1024) return invalid('receipt');
-    let body: unknown;
-    try {
-      body = JSON.parse(details) as unknown;
-    } catch {
-      return invalid('receipt');
-    }
-    const part = form.get('image');
-    let image: expenseReceipts.ReceiptImage | null = null;
-    if (part !== null && typeof part !== 'string') {
-      if (part.size > PHOTO_MAX_BYTES) return tooLarge();
-      image = { declaredType: part.type || null, bytes: new Uint8Array(await part.arrayBuffer()) };
-    }
-    const fields = (typeof body === 'object' && body !== null ? body : {}) as Record<
-      string,
-      unknown
-    >;
+    const read = await readReceiptForm(c, false);
+    if (read instanceof Response) return read;
     const result = await expenseReceipts.submitReceipt(
       c.sites,
       c.actor,
-      fields['id'],
-      fields,
-      image,
+      read.fields['id'],
+      read.fields,
+      read.image,
     );
     return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  /**
+   * Resubmitting a rejected receipt (ADR 0037 amendment). With a new photo it is a multipart form
+   * like a submission, refused on a demo and without photo storage; without one it may be JSON,
+   * which uploads nothing and so is allowed on a demo too.
+   */
+  'expenseReceipt.resubmit': async (c: Context): Promise<Response> => {
+    if (c.actor === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const read = await readReceiptForm(c, true);
+    if (read instanceof Response) return read;
+    if (read.image !== null) {
+      if (demoRestricted(c.demo)) return demoDisabled(c);
+      if (c.env.FILES === undefined) return noPhotoStorage(c);
+    }
+    const result = await expenseReceipts.resubmitReceipt(
+      c.sites,
+      c.actor,
+      id(c),
+      read.fields,
+      read.image,
+    );
+    return respond(c, result, (value) => value);
   },
   'expenseReceipt.image': async (c: Context): Promise<Response> => {
     const result = await expenseReceipts.readReceiptImage(c.sites, c.actor, id(c));
@@ -1775,6 +1957,50 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       return respond(c, result, () => null);
     }),
 
+  // ---- Read-only snag links per subcontractor (BC19 second slice): administrators only ----
+  'worksite.snagLinks.list': async (c) =>
+    respond(c, await snagLinks.listSnagLinks(snagLinkDeps(c), c.actor, id(c)), (value) => value),
+  'worksite.snagLinks.create': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : withJson(c, async (body) =>
+          respond(
+            c,
+            await snagLinks.createSnagLink(snagLinkDeps(c), c.actor, id(c), body),
+            // The token is returned once; the app puts it in the link's fragment.
+            (created) => created,
+            201,
+          ),
+        ),
+  'snagLink.revoke': (c) =>
+    withJson(c, async () =>
+      respond(c, await snagLinks.revokeSnagLink(snagLinkDeps(c), c.actor, id(c)), (link) => link),
+    ),
+  'snagLink.view': (c) =>
+    withJson(c, async (body) => {
+      const result = await snagLinks.viewSnagLink(snagLinkDeps(c), body);
+      if (!result.ok && result.failure.kind === 'not-found')
+        return linkUnusable(c, 'This link no longer works.');
+      return respond(c, result, (view) => view);
+    }),
+  'snagLink.photo': (c) =>
+    withJson(c, async (body) => {
+      const result = await snagLinks.readSnagLinkPhoto(
+        snagLinkDeps(c),
+        body,
+        c.params['photoId'] ?? '',
+      );
+      if (result.ok)
+        return photoResponse(
+          c,
+          result.value.contentType,
+          result.value.sizeBytes,
+          result.value.object.body,
+        );
+      if (result.failure.kind === 'not-found') return linkUnusable(c);
+      return respond(c, result, () => null);
+    }),
+
   // ---- The customer's own routes: a customer session only, never a member's ----
   'customer.session.get': (c) =>
     Promise.resolve(
@@ -2090,11 +2316,14 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     workOrders: new D1WorkOrderStore(env.DB),
     visits: new D1VisitStore(env.DB),
     crewMessages: new D1CrewMessageStore(env.DB),
+    snags: new D1SnagStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     expenseReceipts: new D1ExpenseReceiptStore(env.DB),
     chain: new D1ChainStore(env.DB),
     dossier: new D1DossierStore(env.DB),
+    agencyInvoices: new D1AgencyInvoiceStore(env.DB),
+    safety: new D1SafetyStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
     mail: mailSender(env),
     companyName: async () => (await deps.store.getCompany())?.displayName ?? 'Flie',
@@ -2252,8 +2481,12 @@ export default {
     };
     const now = deps.clock.now();
     const result = await photos.photoMaintenance(siteDeps(env, deps), now);
+    // Snag photos (BC19) follow the same retention, on accepted snags.
+    const snagPhotos = await snags.snagPhotoMaintenance(siteDeps(env, deps), now);
     // Counts only: never photo ids, keys or personal data.
-    console.log(JSON.stringify({ level: 'info', message: 'photo maintenance', ...result }));
+    console.log(
+      JSON.stringify({ level: 'info', message: 'photo maintenance', ...result, snagPhotos }),
+    );
     // Expense receipts (BC14, ADR 0037): the photo retention period, counted from the decision.
     const receipts = await expenseReceipts.receiptMaintenance(siteDeps(env, deps), now);
     console.log(JSON.stringify({ level: 'info', message: 'receipt maintenance', ...receipts }));
@@ -2275,6 +2508,7 @@ export default {
         rateLimitRefusals: refusals,
         invitations: kept.invitations,
         projectLinks: kept.projectLinks,
+        snagLinks: kept.snagLinks,
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,

@@ -15,6 +15,8 @@ import type {
   Employer,
   Engagement,
   PostingStatus,
+  SafetyAnswer,
+  SafetyQualification,
   Worker,
 } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
@@ -22,6 +24,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import { DossierDocuments } from './dossier-documents';
+import { SafetyQualifications } from './safety-qualifications';
 import {
   adviserQuestions,
   currentEngagement,
@@ -40,6 +43,8 @@ interface WorkerLine {
   readonly engagement: Engagement;
   readonly documents: readonly DossierDocument[];
   readonly questions: readonly DossierKind[];
+  /** Safety qualifications (BC8, ADR 0039). */
+  readonly safety: readonly SafetyQualification[];
 }
 
 interface EmployerSection {
@@ -57,7 +62,7 @@ interface EmployerSection {
  */
 @Component({
   selector: 'flie-dossier',
-  imports: [DossierDocuments, RouterLink],
+  imports: [DossierDocuments, SafetyQualifications, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .worker {
@@ -164,6 +169,13 @@ interface EmployerSection {
                 [today]="today()"
                 (changed)="reload()"
               />
+              <flie-safety-qualifications
+                [records]="line.safety"
+                [workerId]="line.worker.id"
+                [workerName]="line.worker.displayName"
+                [today]="today()"
+                (changed)="reload()"
+              />
             </div>
           } @empty {
             <p class="small muted">{{ i18n.t('dossier.noWorkers') }}</p>
@@ -199,6 +211,7 @@ export class Dossier implements OnInit {
   private readonly employers = signal<Employer[]>([]);
   private readonly workers = signal<Worker[]>([]);
   private readonly dossier = signal<DossierAnswer>({ documents: [], onwardSubcontracting: [] });
+  private readonly safety = signal<SafetyAnswer>({ qualifications: [], requirements: [] });
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   /** Posting choices not yet saved, by engagement. */
@@ -232,6 +245,7 @@ export class Dossier implements OnInit {
             engagement,
             documents: own,
             questions: adviserQuestions(engagement.postingStatus, own, today),
+            safety: this.safety().qualifications.filter((record) => record.workerId === worker.id),
           },
         ];
       }),
@@ -244,14 +258,16 @@ export class Dossier implements OnInit {
 
   async reload(): Promise<void> {
     try {
-      const [employers, workers, dossier] = await Promise.all([
+      const [employers, workers, dossier, safety] = await Promise.all([
         this.api.get<{ employers: Employer[] }>('/employers'),
         this.api.get<{ workers: Worker[] }>('/workers'),
         this.api.get<DossierAnswer>('/dossier'),
+        this.api.get<SafetyAnswer>('/safety'),
       ]);
       this.employers.set(employers.employers);
       this.workers.set(workers.workers);
       this.dossier.set(dossier);
+      this.safety.set(safety);
       this.error.set(null);
     } catch (error: unknown) {
       this.fail(error);

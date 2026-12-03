@@ -19,7 +19,8 @@ export const ADMIN_ROUTES: Routes = [
   },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   { path: 'settings', loadComponent: () => import('./settings').then((m) => m.Settings) },
-  { path: 'payroll', loadComponent: () => import('./payroll').then((m) => m.Payroll) },
+  // The payroll export and agency invoices (BC15, ADR 0038).
+  { path: 'payroll', loadChildren: () => import('./payroll.routes') },
   {
     path: 'official-attendance',
     loadComponent: () => import('./official-attendance').then((m) => m.OfficialAttendance),

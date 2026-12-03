@@ -26,6 +26,7 @@ interface EmployerRow {
   id: string;
   display_name: string;
   own_company: number;
+  temporary_agency: number;
   state: RecordState;
   version: number;
 }
@@ -84,6 +85,7 @@ const toEmployer = (r: EmployerRow): Employer => ({
   id: r.id,
   displayName: r.display_name,
   ownCompany: r.own_company === 1,
+  temporaryAgency: r.temporary_agency === 1,
   state: r.state,
   version: r.version,
 });
@@ -141,7 +143,7 @@ type Table = 'employers' | 'workers' | 'engagements' | 'projects' | 'worksites' 
 
 /** camelCase patch field -> snake_case column, per table. Only these columns can ever be updated. */
 const COLUMNS: Readonly<Record<Table, Readonly<Record<string, string>>>> = {
-  employers: { displayName: 'display_name', state: 'state' },
+  employers: { displayName: 'display_name', state: 'state', temporaryAgency: 'temporary_agency' },
   workers: { displayName: 'display_name', userId: 'user_id', active: 'active' },
   engagements: { endsOn: 'ends_on', postingStatus: 'posting_status', postingNote: 'posting_note' },
   projects: {
@@ -270,7 +272,13 @@ export class D1SiteStore implements SiteStore {
     return this.insert(
       actorId,
       'employers',
-      { id: e.id, display_name: e.displayName, own_company: e.ownCompany ? 1 : 0, state: e.state },
+      {
+        id: e.id,
+        display_name: e.displayName,
+        own_company: e.ownCompany ? 1 : 0,
+        temporary_agency: e.temporaryAgency ? 1 : 0,
+        state: e.state,
+      },
       now,
     );
   }

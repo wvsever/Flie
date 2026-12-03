@@ -107,6 +107,115 @@ describe('Payroll', () => {
     await settle(fixture);
     expect(root.textContent).toContain('Mapping version 2');
   });
+
+  describe('with an agency worker (ADR 0038, amendment of 3 December 2026)', () => {
+    const AGENCY = {
+      employerId: '00000000-0000-4000-8000-0000000000e2',
+      employerName: 'Example Interim',
+      temporaryAgency: true,
+    };
+    const OWN = {
+      ...AGENCY,
+      employerId: '00000000-0000-4000-8000-0000000000e1',
+      employerName: 'Example Builders',
+      temporaryAgency: false,
+    };
+    const eight = 8 * 3_600_000;
+    const pat = {
+      workerId: '00000000-0000-4000-8000-00000000000e',
+      workerName: 'Pat Example',
+      timesheet: 'approved' as const,
+      revision: '3.1.0',
+      approvedAt: '2026-06-08T07:00:00.000Z',
+      dailyMs: [eight, eight, eight, eight, eight, 0, 0],
+      totalMs: 5 * eight,
+      absences: [],
+      engagements: [{ ...AGENCY, startsOn: '2026-05-04', endsOn: null }],
+    };
+    // Engaged by the agency Monday and Tuesday, then by the company.
+    const lou = {
+      ...pat,
+      workerId: '00000000-0000-4000-8000-00000000000f',
+      workerName: 'Lou Example',
+      engagements: [
+        { ...AGENCY, startsOn: '2026-05-04', endsOn: '2026-06-02' },
+        { ...OWN, startsOn: '2026-06-03', endsOn: null },
+      ],
+    };
+    const withAgency = (choice: PayrollWeek['agencyWorkers']): PayrollWeek => ({
+      ...REFERENCE_WEEK,
+      agencyWorkers: choice,
+      workers: [...REFERENCE_WEEK.workers, pat, lou],
+    });
+
+    const agencyRows = (): string[] =>
+      [...root.querySelectorAll('.payroll-agency tbody tr')].map((row) => row.textContent);
+
+    it('leaves the agency days out, lists them as paid by the agency and still matches', async () => {
+      await render(withAgency('leave-out'));
+      expect(root.textContent).toContain(
+        'Agency workers: days paid by a temporary work agency are left out of this file and listed below.',
+      );
+      expect(root.textContent).toContain('Paid by a temporary work agency');
+      expect(root.textContent).toContain('so these hours are not in the payroll file');
+      const rows = agencyRows();
+      expect(rows).toHaveLength(2);
+      expect(rows[0]).toContain('Pat Example');
+      expect(rows[0]).toContain('Example Interim');
+      expect(rows[0]).toContain('only with the agency this week');
+      expect(rows[0]).toContain('40:00');
+      expect(rows[1]).toContain('Lou Example');
+      expect(rows[1]).toContain('16:00');
+      expect(root.textContent).toContain(
+        'The file matches the approved hours and leave to the minute.',
+      );
+      const reconciled = [
+        ...root.querySelectorAll('.payroll-table:not(.payroll-agency) tbody tr'),
+      ].map((row) => row.textContent);
+      expect(reconciled.some((row) => row.includes('Pat Example'))).toBe(false);
+      expect(reconciled.find((row) => row.includes('Lou Example'))).toContain('24:00');
+
+      let written: Blob | null = null;
+      vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+        written = blob as Blob;
+        return 'blob:payroll';
+      });
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+      download()?.click();
+      const csv = (await (written as Blob | null)?.text()) ?? '';
+      expect(csv).not.toContain('Pat Example');
+      expect(csv).not.toContain('"Lou Example","2026-06-01"');
+      expect(csv).toContain('"Lou Example","2026-06-03"');
+      expect(csv.split('\r\n')[0]).not.toContain('agency');
+    });
+
+    it('marks the agency days in an extra column when the company chose so', async () => {
+      await render(withAgency('mark'));
+      expect(root.textContent).toContain('with the agency in an extra “agency” column');
+      expect(agencyRows()).toHaveLength(2);
+      expect(root.textContent).toContain('These hours are in the file, marked with the agency');
+      let written: Blob | null = null;
+      vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+        written = blob as Blob;
+        return 'blob:payroll';
+      });
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+      download()?.click();
+      const csv = (await (written as Blob | null)?.text()) ?? '';
+      expect(csv.split('\r\n')[0]).toContain('"agency"');
+      expect(csv).toContain('"Pat Example","2026-06-01","worked","EX-100","480"');
+      expect(csv).toContain('"Example Interim"');
+    });
+
+    it('includes them like anyone else, with no listing, when the company chose so', async () => {
+      await render(withAgency('include'));
+      expect(root.textContent).toContain('are in this file like any other day');
+      expect(agencyRows()).toHaveLength(0);
+      expect(root.textContent).toContain(
+        'The file matches the approved hours and leave to the minute.',
+      );
+    });
+  });
 });
 
 describe('PayrollMappingEditor through the page', () => {

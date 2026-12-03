@@ -18,8 +18,10 @@ import { AdminCard } from './admin-card';
 import { CrewMessagesCard } from './crew-messages-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
+import { MySafety } from './my-safety';
 import { MySchedule } from './my-schedule';
 import { OfficialRegistration } from './official-registration';
+import { SnagsCard } from './snags-card';
 import { Overview } from './overview';
 import { TimeCard } from './time-card';
 import { TodaySites } from './today-sites';
@@ -41,11 +43,13 @@ import { MyWorkOrders } from './work-orders';
     CrewMessagesCard,
     HealthStatus,
     MyAbsences,
+    MySafety,
     MyDuties,
     MySchedule,
     MyWorkOrders,
     OfficialRegistration,
     Overview,
+    SnagsCard,
     TimeCard,
     TodaySites,
     TripCard,
@@ -232,6 +236,8 @@ import { MyWorkOrders } from './work-orders';
                   <flie-my-duties />
                 }
                 <flie-my-work-orders />
+                <!-- Snag lists of today's sites (BC19); each opens on request. -->
+                <flie-snags-card [day]="day()" />
                 <!-- A supervisor's duties make this group long; their mileage goes with the plan. -->
                 @if (!reviewer()) {
                   <flie-trip-card [day]="day()" />
@@ -249,6 +255,7 @@ import { MyWorkOrders } from './work-orders';
             <div class="col today-plan">
               <flie-my-schedule />
               <flie-my-absences />
+              <flie-my-safety />
               @if (reviewer()) {
                 <flie-trip-card [day]="day()" />
               }

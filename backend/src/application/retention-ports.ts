@@ -18,6 +18,20 @@ export interface OldWorkOrder {
   readonly materials: number;
 }
 
+/** An accepted snag past the work-order period (BC19, ADR 0040), with its photo objects. */
+export interface OldSnag {
+  readonly id: string;
+  readonly objectKeys: readonly string[];
+}
+
+export interface DeletedSnags {
+  readonly snags: number;
+  readonly changes: number;
+  readonly photos: number;
+  readonly auditEvents: number;
+  readonly objects: number;
+}
+
 export interface DeletedPlans {
   readonly shifts: number;
   readonly absences: number;
@@ -88,6 +102,8 @@ export interface RecordsSweepRecord {
   readonly mileage: DeletedTrips | null;
   readonly plans: DeletedPlans | null;
   readonly workOrders: (DeletedWorkOrders & { readonly objects: number }) | null;
+  /** Accepted snags, under the work-order period (BC19, ADR 0040). */
+  readonly snags: DeletedSnags | null;
   readonly audit: AuditSweep | null;
   readonly years: RecordYears;
 }
@@ -107,6 +123,8 @@ export interface DeletedTime {
   readonly adjustments: number;
   readonly timesheets: number;
   readonly approvals: number;
+  /** Agency invoice lines of the weeks that went (BC15, ADR 0038). */
+  readonly agencyInvoiceLines: number;
   readonly auditEvents: number;
 }
 
@@ -136,6 +154,11 @@ export interface RetentionStore {
    * `beforeDate`, or of a project archived before `beforeIso`.
    */
   deleteSpentProjectLinks(beforeIso: string, beforeDate: LocalDate, limit: number): Promise<number>;
+  /**
+   * Deletes read-only snag links (BC19) revoked before `beforeIso`, expired before `beforeDate`,
+   * or of a site archived before `beforeIso`.
+   */
+  deleteSpentSnagLinks(beforeIso: string, beforeDate: LocalDate, limit: number): Promise<number>;
   /** Workers with any time record before the first kept week, in random order. */
   workersWithOldTime(beforeIso: string, firstKeptWeek: LocalDate, limit: number): Promise<string[]>;
   oldTime(
@@ -164,7 +187,14 @@ export interface RetentionStore {
     keptRevisions: number,
     limit: number,
   ): Promise<DeletedPlans>;
-  /** Accepted work orders whose last change was before `beforeIso`, oldest first. */
+  /** Accepted snags whose last change was before `beforeIso`, oldest first (BC19). */
+  oldAcceptedSnags(beforeIso: string, limit: number): Promise<OldSnag[]>;
+  /** Deletes the snags, still accepted and old, with photos, history and audit events. */
+  deleteSnags(ids: readonly string[], beforeIso: string): Promise<Omit<DeletedSnags, 'objects'>>;
+  /**
+   * Accepted work orders whose last change was before `beforeIso`, oldest first; an order a
+   * snag still refers to waits for that snag.
+   */
   oldAcceptedWorkOrders(beforeIso: string, limit: number): Promise<OldWorkOrder[]>;
   /** Deletes the work orders, still accepted and old, with photos, history and audit events. */
   deleteWorkOrders(ids: readonly string[], beforeIso: string): Promise<DeletedWorkOrders>;

@@ -1,0 +1,152 @@
+/**
+ * Safety qualifications and the qualifications a company requires on a site (BC8, ADR 0039).
+ *
+ * An administrator records each worker's safety training and qualifications as a reference and
+ * the days it is valid, or an exemption with a reason, never a copy of a certificate. Per site,
+ * the company chooses which kinds it requires there: a company choice, not a legal rule, since
+ * the regulatory register records no instrument that says which training a task needs. Whether a
+ * record is valid on a day is worked out in the browser; the server only keeps the records valid.
+ * Pure functions, no I/O.
+ */
+import { isLocalDate, type LocalDate } from './dates';
+
+export const SAFETY_KINDS = [
+  'basic-safety',
+  'work-at-height',
+  'scaffolding',
+  'forklift',
+  'crane',
+  'first-aid',
+  'other',
+] as const;
+export type SafetyKind = (typeof SAFETY_KINDS)[number];
+
+/** Current (not withdrawn) records per worker. */
+export const QUALIFICATIONS_PER_WORKER = 30;
+
+export interface SafetyQualification {
+  readonly id: string;
+  readonly workerId: string;
+  readonly kind: SafetyKind;
+  /** A name of the course or certificate; required for 'other'. */
+  readonly label: string | null;
+  readonly issuer: string | null;
+  readonly reference: string | null;
+  /** The day it was obtained, or from which the exemption applies. */
+  readonly obtainedOn: LocalDate;
+  readonly validUntil: LocalDate | null;
+  /** Set for an exemption: why the worker is exempt, as the company recorded it. */
+  readonly exemptionReason: string | null;
+  readonly withdrawnOn: LocalDate | null;
+  readonly version: number;
+}
+
+export type QualificationFields = Pick<
+  SafetyQualification,
+  | 'kind'
+  | 'label'
+  | 'issuer'
+  | 'reference'
+  | 'obtainedOn'
+  | 'validUntil'
+  | 'exemptionReason'
+  | 'withdrawnOn'
+>;
+
+export type Problem = { readonly field: string; readonly reason: string };
+
+export const isSafetyKind = (value: unknown): value is SafetyKind =>
+  typeof value === 'string' && (SAFETY_KINDS as readonly string[]).includes(value);
+
+const text = (raw: unknown, max: number): string | null | undefined => {
+  if (raw === null || raw === '') return null;
+  if (typeof raw !== 'string') return undefined;
+  const value = raw.trim().replace(/\s+/g, ' ');
+  return value === '' ? null : value.length <= max ? value : undefined;
+};
+
+/**
+ * Reads a record's fields over what is stored (`current`, absent for a new record). A field left
+ * out keeps its value; null clears an optional one. An exemption carries a reason and no issuer
+ * or reference: it is not a certificate.
+ */
+export function readQualification(
+  body: Readonly<Record<string, unknown>>,
+  current?: QualificationFields,
+):
+  { readonly ok: true; readonly fields: QualificationFields } | ({ readonly ok: false } & Problem) {
+  const bad = (field: string, reason: string): { ok: false } & Problem => ({
+    ok: false,
+    field,
+    reason,
+  });
+  const kind = body['kind'] ?? current?.kind;
+  if (!isSafetyKind(kind)) return bad('kind', 'unknown-kind');
+
+  const optional = (
+    key: 'label' | 'issuer' | 'reference' | 'exemptionReason',
+    max: number,
+  ): { readonly valid: true; readonly value: string | null } | { readonly valid: false } => {
+    if (body[key] === undefined) return { valid: true, value: current?.[key] ?? null };
+    const value = text(body[key], max);
+    return value === undefined ? { valid: false } : { valid: true, value };
+  };
+  const date = (
+    key: 'obtainedOn' | 'validUntil' | 'withdrawnOn',
+  ): { readonly valid: true; readonly value: LocalDate | null } | { readonly valid: false } => {
+    const raw = body[key];
+    if (raw === undefined) return { valid: true, value: current?.[key] ?? null };
+    if (raw === null || raw === '') return { valid: true, value: null };
+    return isLocalDate(raw) ? { valid: true, value: raw } : { valid: false };
+  };
+
+  const label = optional('label', 60);
+  if (!label.valid) return bad('label', 'length');
+  if (kind === 'other' && label.value === null) return bad('label', 'required');
+  const issuer = optional('issuer', 60);
+  if (!issuer.valid) return bad('issuer', 'length');
+  const reference = optional('reference', 40);
+  if (!reference.valid) return bad('reference', 'length');
+  const exemption = optional('exemptionReason', 160);
+  if (!exemption.valid) return bad('exemptionReason', 'length');
+  if (exemption.value !== null && (issuer.value !== null || reference.value !== null))
+    return bad(issuer.value !== null ? 'issuer' : 'reference', 'not-allowed');
+
+  const obtained = date('obtainedOn');
+  if (!obtained.valid || obtained.value === null) return bad('obtainedOn', 'date');
+  const until = date('validUntil');
+  if (!until.valid) return bad('validUntil', 'date');
+  if (until.value !== null && until.value < obtained.value)
+    return bad('validUntil', 'before-start');
+  const withdrawn = date('withdrawnOn');
+  if (!withdrawn.valid) return bad('withdrawnOn', 'date');
+  return {
+    ok: true,
+    fields: {
+      kind,
+      label: label.value,
+      issuer: issuer.value,
+      reference: reference.value,
+      obtainedOn: obtained.value,
+      validUntil: until.value,
+      exemptionReason: exemption.value,
+      withdrawnOn: withdrawn.value,
+    },
+  };
+}
+
+/**
+ * Reads the kinds a company requires on a site: a list of known kinds without repeats, returned
+ * in the fixed order. 'other' cannot be required: it has no meaning the plan could check.
+ */
+export function readRequiredKinds(
+  raw: unknown,
+): { readonly ok: true; readonly kinds: SafetyKind[] } | ({ readonly ok: false } & Problem) {
+  if (!Array.isArray(raw)) return { ok: false, field: 'kinds', reason: 'list' };
+  const values: unknown[] = raw;
+  if (values.some((value) => !isSafetyKind(value) || value === 'other'))
+    return { ok: false, field: 'kinds', reason: 'unknown-kind' };
+  if (new Set(values).size !== values.length)
+    return { ok: false, field: 'kinds', reason: 'repeated' };
+  return { ok: true, kinds: SAFETY_KINDS.filter((kind) => values.includes(kind)) };
+}

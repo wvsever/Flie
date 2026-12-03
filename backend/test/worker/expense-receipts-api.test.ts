@@ -24,6 +24,8 @@ const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, ...new Array<number>(60).fi
 const DAY = 86_400_000;
 
 const today = (): string => localDateIn(new Date(), 'Europe/Brussels');
+const shift = (date: string, days: number): string =>
+  new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY).toISOString().slice(0, 10);
 
 async function addPerson(
   person: { user: string; worker: string },
@@ -422,6 +424,290 @@ describe('deciding', () => {
   });
 });
 
+describe('resubmitting a rejected receipt (ADR 0037 amendment)', () => {
+  interface Rejection {
+    round: number;
+    worksiteLabel: string;
+    spentOn: string;
+    amountCents: number;
+    category: string;
+    reason: string;
+    decidedByName: string | null;
+    decidedAt: string;
+    resubmittedAt: string;
+  }
+  type WithHistory = Receipt & { rejections: Rejection[]; submittedAt: string };
+
+  const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 5, 6, 7, 8]);
+
+  function resubmit(
+    cookie: string,
+    receipt: Pick<Receipt, 'id' | 'version'>,
+    fields: Record<string, unknown> = {},
+    image: Uint8Array | null = null,
+    envOverrides = {},
+  ): Promise<Response> {
+    const details = {
+      mutationId: crypto.randomUUID(),
+      version: receipt.version,
+      worksiteId: HARBOUR,
+      spentOn: today(),
+      amountCents: 1250,
+      category: 'parking',
+      note: null,
+      ...fields,
+    };
+    if (image === null)
+      return call(`/api/v1/expense-receipts/${receipt.id}/resubmission`, {
+        method: 'POST',
+        cookie,
+        env: envOverrides,
+        body: details,
+      });
+    const data = new FormData();
+    data.set('receipt', JSON.stringify(details));
+    data.set('image', new Blob([image], { type: 'image/png' }), 'receipt.png');
+    return call(`/api/v1/expense-receipts/${receipt.id}/resubmission`, {
+      method: 'POST',
+      cookie,
+      env: envOverrides,
+      body: data,
+    });
+  }
+
+  async function rejectedReceipt(): Promise<Receipt> {
+    const receipt = await created(await submit(robin, { amountCents: 4120, category: 'fuel' }));
+    const response = await decide(sam, receipt, 'reject', 'Amount does not match (demo)');
+    return (await json<Outcome>(response)).receipt;
+  }
+
+  it('lets the submitter correct it, keeps the rejection and waits for a decision again', async () => {
+    const rejected = await rejectedReceipt();
+    const mutationId = crypto.randomUUID();
+    const response = await resubmit(robin, rejected, { mutationId, amountCents: 4210 });
+    expect(response.status, await response.clone().text()).toBe(200);
+    const outcome = await json<{ receipt: WithHistory; replayed: boolean }>(response);
+    expect(outcome.replayed).toBe(false);
+    expect(outcome.receipt).toMatchObject({
+      id: rejected.id,
+      state: 'submitted',
+      amountCents: 4210,
+      category: 'parking',
+      decisionReason: null,
+      decidedByName: null,
+      hasImage: true,
+      version: 3,
+    });
+    expect(outcome.receipt.rejections).toEqual([
+      expect.objectContaining({
+        round: 1,
+        amountCents: 4120,
+        category: 'fuel',
+        reason: 'Amount does not match (demo)',
+        decidedByName: 'Sam Supervisor (demo)',
+        worksiteLabel: 'Harbour Lane 12 (demo)',
+      }),
+    ]);
+
+    // The reviewer sees it waiting again, with its history, and decides it on its new version.
+    const list = await json<{ receipts: WithHistory[] }>(await review(sam));
+    expect(list.receipts.find((item) => item.id === rejected.id)?.rejections).toHaveLength(1);
+    expect((await decide(sam, { id: rejected.id, version: 2 }, 'approve')).status).toBe(409);
+    expect((await decide(sam, outcome.receipt, 'approve')).status).toBe(200);
+    const audit = await env.DB.prepare(
+      "SELECT action FROM audit_events WHERE resource_id = ? AND action = 'expense-receipt.resubmitted'",
+    )
+      .bind(rejected.id)
+      .all();
+    expect(audit.results).toHaveLength(1);
+  });
+
+  it('a resend is a replay; the same mutation with other details or for another receipt is refused', async () => {
+    const rejected = await rejectedReceipt();
+    const mutationId = crypto.randomUUID();
+    const first = await resubmit(robin, rejected, { mutationId, amountCents: 4210 });
+    expect(first.status).toBe(200);
+    const again = await resubmit(robin, rejected, { mutationId, amountCents: 4210 });
+    expect(again.status).toBe(200);
+    expect((await json<Outcome>(again)).replayed).toBe(true);
+    const other = await resubmit(robin, rejected, { mutationId, amountCents: 999 });
+    expect(other.status).toBe(409);
+    expect(await reason(other)).toBe('mutation-reused');
+    const second = await rejectedReceipt();
+    const elsewhere = await resubmit(robin, second, { mutationId, amountCents: 4210 });
+    expect(await reason(elsewhere)).toBe('mutation-reused');
+
+    // Rejected again: replaying the first resubmission changes nothing and adds no round.
+    const current = await json<{ receipts: WithHistory[] }>(
+      await call('/api/v1/expense-receipts/mine', { cookie: robin }),
+    );
+    const waiting = current.receipts.find((item) => item.id === rejected.id);
+    await decide(sam, waiting ?? rejected, 'reject', 'Still no ticket (demo)');
+    const replayed = await resubmit(robin, rejected, { mutationId, amountCents: 4210 });
+    expect(replayed.status).toBe(200);
+    const after = (await json<{ receipt: WithHistory; replayed: boolean }>(replayed)).receipt;
+    expect(after.state).toBe('rejected');
+    expect(after.rejections).toHaveLength(1);
+    const rounds = await env.DB.prepare(
+      'SELECT count(*) AS n FROM expense_receipt_rejections WHERE receipt_id = ?',
+    )
+      .bind(rejected.id)
+      .first('n');
+    expect(rounds).toBe(1);
+  });
+
+  it('only the submitter, only from rejected and only on the version they saw', async () => {
+    const rejected = await rejectedReceipt();
+    // Another worker cannot see it; a reviewer who sees it may not change it.
+    expect((await resubmit(lee, rejected)).status).toBe(404);
+    expect((await resubmit(alex, rejected)).status).toBe(404);
+    expect((await resubmit(sam, rejected)).status).toBe(403);
+    expect((await resubmit(admin, rejected)).status).toBe(403);
+    expect((await resubmit('', rejected)).status).toBe(401);
+    expect(await reason(await resubmit(robin, { id: rejected.id, version: 1 }))).toBe(
+      'version-mismatch',
+    );
+
+    const waiting = await created(await submit(robin));
+    expect(await reason(await resubmit(robin, waiting))).toBe('not-rejected');
+    const approved = await created(await submit(robin));
+    const decided = (await json<Outcome>(await decide(sam, approved, 'approve'))).receipt;
+    expect(await reason(await resubmit(robin, decided))).toBe('not-rejected');
+
+    // Nothing changed on the rejected receipt.
+    const row = await env.DB.prepare('SELECT state, version FROM expense_receipts WHERE id = ?')
+      .bind(rejected.id)
+      .first();
+    expect(row).toEqual({ state: 'rejected', version: 2 });
+  });
+
+  it('checks the corrected day and site against the assignments, never a later day', async () => {
+    const rejected = await rejectedReceipt();
+    expect((await resubmit(robin, rejected, { worksiteId: YARD })).status).toBe(404);
+    expect((await resubmit(robin, rejected, { spentOn: '2099-01-01' })).status).toBe(422);
+    expect((await resubmit(robin, rejected, { amountCents: 0 })).status).toBe(422);
+    expect((await resubmit(robin, rejected, { mutationId: 'x' })).status).toBe(422);
+  });
+
+  it('replaces the photo when a new one is sent, and keeps it otherwise', async () => {
+    const rejected = await rejectedReceipt();
+    const keyOf = async (): Promise<string | null> =>
+      (
+        await env.DB.prepare('SELECT object_key FROM expense_receipts WHERE id = ?')
+          .bind(rejected.id)
+          .first<{ object_key: string }>()
+      )?.object_key ?? null;
+    const oldKey = await keyOf();
+    const response = await resubmit(robin, rejected, {}, PNG);
+    expect(response.status, await response.clone().text()).toBe(200);
+    const newKey = await keyOf();
+    expect(newKey).not.toBe(oldKey);
+    expect(await env.FILES.get(oldKey ?? '')).toBeNull();
+    expect(await env.FILES.get(newKey ?? '')).not.toBeNull();
+    const image = await call(`/api/v1/expense-receipts/${rejected.id}/image`, { cookie: sam });
+    expect(image.headers.get('content-type')).toBe('image/png');
+
+    const svg = await resubmit(robin, rejected, {}, new TextEncoder().encode('<svg></svg>'));
+    expect(svg.status).toBe(422);
+  });
+
+  it('a new photo is refused on a demo; corrected details alone are not an upload', async () => {
+    const rejected = await rejectedReceipt();
+    const demo = { DEMO_MODE: 'public-demo', DEV_SIGN_IN: undefined };
+    const photo = await resubmit(robin, rejected, {}, PNG, demo);
+    expect(photo.status).toBe(403);
+    expect(await reason(photo)).toBe('demo-disabled');
+    expect((await resubmit(robin, rejected, { amountCents: 4210 }, null, demo)).status).toBe(200);
+  });
+
+  it('stops after five resubmissions', async () => {
+    let receipt = await rejectedReceipt();
+    for (let round = 1; round <= 5; round += 1) {
+      const sent = (await json<Outcome>(await resubmit(robin, receipt))).receipt;
+      receipt = (await json<Outcome>(await decide(sam, sent, 'reject', `Round ${String(round)}`)))
+        .receipt;
+    }
+    expect(await reason(await resubmit(robin, receipt))).toBe('too-many-resubmissions');
+  });
+
+  it('history goes with the receipt under retention, and is in the export', async () => {
+    const rejected = await rejectedReceipt();
+    const sent = (await json<Outcome>(await resubmit(robin, rejected))).receipt;
+    const exported = await json<{ sections: Record<string, Record<string, unknown>[]> }>(
+      await call(`/api/v1/privacy/export?workerId=${ROBIN}`, { cookie: admin }),
+    );
+    expect(exported.sections['expenseReceiptRejections']).toEqual([
+      expect.objectContaining({ receiptId: rejected.id, round: 1, amountCents: 4120 }),
+    ]);
+
+    await decide(sam, sent, 'approve');
+    await env.DB.prepare('UPDATE expense_receipts SET decided_at = ? WHERE id = ?')
+      .bind(new Date(Date.now() - 731 * DAY).toISOString(), rejected.id)
+      .run();
+    await worker.scheduled(
+      { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+      workerEnv(),
+    );
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM expense_receipt_rejections').first('n'),
+    ).toBe(0);
+    expect(
+      await env.DB.prepare('SELECT id FROM expense_receipts WHERE id = ?')
+        .bind(rejected.id)
+        .first(),
+    ).toBeNull();
+  });
+});
+
+describe('the days a receipt may be for', () => {
+  it("lists the person's own assignment periods, and a past day on a site is accepted", async () => {
+    const from = shift(today(), -10);
+    const to = shift(today(), -5);
+    const at = '2026-01-05T08:00:00Z';
+    await env.DB.prepare(
+      "INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, ?, 'crew', ?, ?, ?, ?)",
+    )
+      .bind(crypto.randomUUID(), ROBIN, YARD, from, to, at, at)
+      .run();
+    const response = await call('/api/v1/expense-receipts/sites', { cookie: robin });
+    expect(response.status).toBe(200);
+    const sites = await json<{
+      to: string;
+      periods: { worksiteId: string; worksiteLabel: string; from: string; to: string }[];
+    }>(response);
+    expect(sites.to).toBe(today());
+    expect(sites.periods).toContainEqual({
+      worksiteId: YARD,
+      worksiteLabel: expect.any(String) as string,
+      from,
+      to,
+    });
+    expect(sites.periods).toContainEqual(
+      expect.objectContaining({ worksiteId: HARBOUR, to: today() }),
+    );
+    // Lee sees only Lee's own periods.
+    const lees = await json<{ periods: { worksiteId: string }[] }>(
+      await call('/api/v1/expense-receipts/sites', { cookie: lee }),
+    );
+    expect(lees.periods.map((period) => period.worksiteId)).toEqual([YARD]);
+
+    // A day inside the period is accepted, and the submission time is recorded separately.
+    const past = await created(
+      await submit(robin, { worksiteId: YARD, spentOn: shift(today(), -7) }),
+    );
+    expect(past.spentOn).toBe(shift(today(), -7));
+    const row = await env.DB.prepare('SELECT submitted_at FROM expense_receipts WHERE id = ?')
+      .bind(past.id)
+      .first<{ submitted_at: string }>();
+    expect(Date.now() - Date.parse(row?.submitted_at ?? '')).toBeLessThan(60_000);
+    // A day after the period ended is not.
+    expect((await submit(robin, { worksiteId: YARD, spentOn: shift(today(), -2) })).status).toBe(
+      404,
+    );
+    expect((await call('/api/v1/expense-receipts/sites', { cookie: '' })).status).toBe(401);
+  });
+});
+
 describe('retention and erasure', () => {
   async function runMaintenance(): Promise<void> {
     const controller: ScheduledController = {
@@ -545,6 +831,12 @@ describe('retention and erasure', () => {
         )
         .run();
     }
+    // An earlier rejection of the approved one (ADR 0037 amendment) says what they once claimed.
+    await env.DB.prepare(
+      "INSERT INTO expense_receipt_rejections (receipt_id, round, worksite_id, spent_on, amount_cents, category, decision_reason, decided_by, decided_at, mutation_id, request_sha256, resubmitted_at) SELECT id, 1, worksite_id, spent_on, 990, category, 'Wrong amount (synthetic)', ?, ?, ?, ?, ? FROM expense_receipts WHERE submitted_by = ? AND state = 'approved'",
+    )
+      .bind(DEMO.supervisor, at, crypto.randomUUID(), 'b'.repeat(64), at, userId)
+      .run();
     const response = await call('/api/v1/privacy/erase', {
       method: 'POST',
       cookie: admin,
@@ -560,5 +852,8 @@ describe('retention and erasure', () => {
       { state: 'approved', object_key: null, note: null, amount_cents: 900 },
     ]);
     for (const key of keys) expect(await env.FILES.get(key)).toBeNull();
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM expense_receipt_rejections').first('n'),
+    ).toBe(0);
   });
 });

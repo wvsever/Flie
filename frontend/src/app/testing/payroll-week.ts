@@ -27,6 +27,7 @@ export const REFERENCE_WEEK: PayrollWeek = {
   week: '2026-06-01',
   timeZone: 'Europe/Brussels',
   mapping: REFERENCE_MAPPING,
+  agencyWorkers: 'leave-out',
   workers: [
     {
       // Seconds on the clock: rounding each day alone would give 1701 minutes, not the approved 1700.
@@ -47,6 +48,7 @@ export const REFERENCE_WEEK: PayrollWeek = {
           minutes: 1440,
         },
       ],
+      engagements: [],
     },
     {
       workerId: '00000000-0000-4000-8000-00000000000b',
@@ -66,6 +68,7 @@ export const REFERENCE_WEEK: PayrollWeek = {
           minutes: 240,
         },
       ],
+      engagements: [],
     },
     {
       // No time recorded this week, only approved leave.
@@ -94,6 +97,7 @@ export const REFERENCE_WEEK: PayrollWeek = {
           minutes: 240,
         },
       ],
+      engagements: [],
     },
     {
       // Time that waits for approval: held back whole, so not in the reference file.
@@ -114,6 +118,7 @@ export const REFERENCE_WEEK: PayrollWeek = {
           minutes: 1440,
         },
       ],
+      engagements: [],
     },
   ],
 };

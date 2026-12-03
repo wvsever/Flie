@@ -69,6 +69,41 @@ The UDDI link on the English CIAW page (`/portal/web7/registrysocsec/uddi/...pre
 | CIaO citizen page, same notice | NL | page | https://www.socialsecurity.be/citizen/nl/static/applics/check-in-and-out-at-work/index.htm | `67fd5f1cf576bd71f6759005e8c2b16d79b7b5c43696a3369dc145beb6f118ed` |
 | Programme Act of 30 May 2026 (Justel) | NL | as published | https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel | not retrieved: the site answered automated requests with a CAPTCHA page, which was not bypassed |
 
+## Sources added on 3 December 2026
+
+Retrieved on 3 December 2026 for the [open questions analysis](open-questions-analysis-2026-12-03.md), from public pages only, without login, and with nothing sent to any simulation or production service. As above, this is a manifest: no official document is copied into the repository.
+
+| Title | Issuer | Version | URL | SHA-256 of the download |
+|---|---|---|---|---|
+| Catena vervangt Aangifte van werken | RSZ | page of 3 December 2026 | https://www.socialsecurity.be/site_nl/employer/infos/catena.htm | `e4050e064ec7d68ddaad2c54316cc80c9f5bd9424dd999a2b0fc7cf53d6b8209` |
+| Ketenaangifte via webservice | RSZ | version 1, production 1 April 2027, simulation 8 September 2026 | https://www.socialsecurity.be/site_nl/employer/applics/ddt/introduction/webservice.htm | `c37bc2511ea5e13f9ba0cf5c4e8be6b2fcfd5a022ca6b4a790d61da924730026` |
+| OpenAPI archive `catena-openapi.zip` | RSZ | `info.version` 1.2.0 | https://www.socialsecurity.be/site_nl/employer/applics/ddt/documents/yaml/catena-openapi.zip | `d70c72e2a5d2d638f8888ca69c3504c53ff50edac7e8d17beeb3d7c186b6fcde` |
+| ↳ `catena-openapi.yaml` | RSZ | 1.2.0 | inside the archive | `c9ca58916504d7408cf09f86bfb9f3e42ba2a9c93b68392e587ea9cd16985e33` |
+| Catena Webservice (enterpriseWorkContractChain), user manual | RSZ | 1.1 of 27 August 2026 | https://www.socialsecurity.be/site_nl/employer/applics/ddt/documents/pdf/webservice-catena-cookbook-enterprise.pdf | `ebc6bb933d03de3843907b369c04574ba6401f124052f1b781fc78f4fada7983` |
+| Over de Aangifte van werken 30bis | RSZ | page | https://www.socialsecurity.be/site_nl/employer/applics/ddt/general/declaration_bis.htm | `dda06619661173cd29108100868d67c030a77459d75f63cd7d28b1fd8fe19512` |
+| Bericht aan de aannemers en opdrachtgevers (article 30bis § 7 of the Act of 27 June 1969) | RSZ | undated; cites the Act of 15 May 2024 | https://www.socialsecurity.be/site_nl/employer/applics/ddt/documents/pdf/Bericht_aan_de_aannemers_en_opdrachtgevers_N.pdf?v=6 | `75b4597bdebde3106f3ed150b87b139732ac42b1ae53ae79791c8c1a3755ac3b` |
+| Inhoudingsplicht via webservice (BillRetainment) | RSZ | version 2.1, notice of 27 January 2026 | https://www.socialsecurity.be/site_nl/employer/applics/30bis/introduction/webservice.htm | `789d77432490ae26d63583eef6adb722e5b0b49fec38bab7cdee12c199f77fb1` |
+| OpenAPI archive `billretainment_v2.zip` | RSZ | file `info.version` "2.0", published as 2.1 | https://www.socialsecurity.be/site_nl/employer/applics/30bis/documents/yaml/billretainment_v2.zip | `18210e158d1acf9d1405b5c875c75345ea9201f5a5d18e961761f05f7c3ee4bf` |
+| ↳ `billretainmentV2.1 extern.yaml` | RSZ | 2.0 | inside the archive | `3993212edaf2b7449d946f6ad9c65c8bd91d1fe452ed587f720bd09176372f6e` |
+| Web service REST billRetainment v2.1, testscenario's | RSZ | 2.1 of 13 March 2026 | https://www.socialsecurity.be/site_nl/employer/applics/30bis/documents/pdf/testscenario_billRetainment_v2.1_sim_N.pdf | `1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530` |
+| FAQ: consultatie, voorbereiding en betaling van de inhouding op factuur | RSZ | page | https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm | `57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849` |
+| Checkinatwork: voor wie (temporary agency workers) | RSZ | page | https://www.socialsecurity.be/site_nl/employer/applics/checkinatwork/general/who.htm | `90db7a39644ed7fceb7978830b4f02e19b2939b47ffef1428bf1b030c92d8bc8` |
+| Aanwezigheidsregistratie: vraag en antwoord (Checkinatwork) | RSZ | last changed 18 April 2025 | https://www.socialsecurity.be/site_nl/employer/applics/checkinatwork/documents/pdf/vragen_aanwezigheidsregistratie_NL.pdf | `9b050cd60a227d8b8d88878e4ee2255cd0eff8effbea044ec373e2adc9574294` |
+| Wet van 4 augustus 1996 betreffende het welzijn van de werknemers, coordinated text | FOD WASO | coordinated to the Act of 16 March 2026 (Gazette of 1 April 2026); the Programme Act of 30 May 2026 is not yet in it | https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Regelgeving/Wet_Welzijn.pdf | `5b9fec0c61197c7be291f6e11e1b613cd94cc91cfacc2ae9d8910258de4762ae` |
+| Koninklijk besluit van 11 februari 2014 tot uitvoering van de artikelen 31ter, 31quinquies, 31sexies en 31septies | FOD WASO | Gazette of 21 February 2014; the copy carries no coordination date | https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Regelgeving/KB_11_2_2014_2.pdf | `8305a39bb3115248f605028d2bcbdbbfaee78d6ed63a1d8489979db35b28dafd` |
+| KLIP-decreet van 14 maart 2008, full document | Vlaamse overheid (Vlaamse Codex open data) | texts updated to 2 December 2026; Gazette of 6 May 2008 | https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1016754/VolledigDocument | `c66b5af426278b53fcf1d0edc4baabcc76dec062c3f283a8ff065c26a9f4cb22` |
+
+Unchanged since 30 November 2026, by hash: the CIaO employer page, the CIaO OpenAPI 1.4.1 archive, the CIaO manual 1.4, the cleaning questions and answers and the procedures v5.0.
+
+Read through a fetch tool only, because a plain download still gets a CAPTCHA page, which was not bypassed; no hash exists and a person must confirm the wording:
+
+| Title | URL | What was read |
+|---|---|---|
+| Programme Act of 30 May 2026 (Justel) | https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel | Publication on 1 June 2026, an erratum of 19 June 2026, and the entry-into-force wording of articles 129 and 131 |
+| Welfare Act of 4 August 1996 (Justel, consolidated) | https://www.ejustice.just.fgov.be/eli/wet/1996/08/04/1996012650/justel | The footnotes on articles 31ter to 31septies and the items of article 31ter § 2 as amended |
+
+Not reached on 3 December 2026: the Act of 27 June 1969 on Justel (the address was not found and two attempts returned an error), FOD Financiën's withholding pages (CAPTCHA page), and Brussels and Walloon legislation.
+
 ## Adapter served
 
 | Source group | Serves |

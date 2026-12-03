@@ -16,6 +16,11 @@ export interface Employer {
   readonly displayName: string;
   /** True for the company that runs this installation; others are subcontractors. */
   readonly ownCompany: boolean;
+  /**
+   * A temporary work agency (BC15, ADR 0038): the legal employer of the workers it places here.
+   * Never the company's own employer record.
+   */
+  readonly temporaryAgency: boolean;
   readonly state: RecordState;
   readonly version: number;
 }

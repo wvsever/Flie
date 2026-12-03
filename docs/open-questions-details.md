@@ -78,6 +78,10 @@ Still needs portal access or a person:
 - permitted simulation identities (INSZ, company and declaration numbers) for both services;
 - the instrument behind 1 April 2027, since Justel refuses automated reading.
 
+**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#belgian-adapter-onboarding)): the instrument behind 1 April 2027 is still unknown. Justel still answers a plain download with a CAPTCHA, which was not bypassed; a fetch tool that returns a model's reading of the page reached it, so a person must confirm the wording. That reading gives articles 129 and 131 of the Programme Act of 30 May 2026 (Gazette of 1 June 2026) as "op de door de Koning te bepalen datum en uiterlijk op 1 januari 2027", and the consolidated Welfare Act marks the changes as entering into force on 1 January 2027. RSZ's notice of 30 July 2026 is the only official text that names 1 April 2027. The CIaO contract is unchanged: the OpenAPI 1.4.1 archive and the manual 1.4 have the same hashes as on 30 November, and no 2.0.0 contract is published. The manual describes `activitySector` as the activity sector of the Catena declaration, and the Catena contract, now published, has a reference list for it behind a token. Still open: every item that needs a registered company in simulation.
+
+**Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as questions 1 to 5 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
+
 ## Q-03a6f092-d9fd-4839-86f5-ff32343595e3
 
 **Recovery time and recovery point**
@@ -101,6 +105,12 @@ Still needs portal access or a person:
 **Evidence that closes it** — Observe a synthetic crew using foreman entry and shared-device identification, including offline corrections.
 
 **Progress** — 30 November 2026: the legal part is answered in [belgium.md](belgium.md#crews-without-personal-phones-what-the-law-allows). For official registration the law allows a shared reader with a personal badge and the worker's own tap, and does not allow a foreman to register the crew or a shared phone on the government's online service. Foreman entry stays internal. Still open: which badge type (NFC or QR) and which screen flow a crew handles best, to be observed in the field, and the royal decree's technical conditions for a badge.
+
+**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#shared-device-pilot)): the Royal Decree of 11 February 2014 (Gazette of 21 February 2014) was read in FOD WASO's copy. Article 3 lists the registration means: the Belgian electronic identity card, the electronic residence card, another means set by the Crossroads Bank for Social Security, a Limosa L1 receipt, or another document accepted by RSZ; they must identify the holder and be secured against forgery. Article 2 lets the device and the means be one where mobile telephony is used. Unknown: whether a company's own NFC or QR badge is a means under article 3, 3°, or part of the "other automatic registration method" of article 31ter § 1 of the Welfare Act, and whether the decree changes for 2027; this is a question for RSZ. The field observation is still to do.
+
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#shared-device-pilot)'s recommendation, recorded as [D-89f53bfd-19fa-4ede-9ef3-90b832c1f25f](decisions-details.md#d-89f53bfd-19fa-4ede-9ef3-90b832c1f25f). The question stays open until its own evidence is in.
+
+**Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as questions 6 and 7 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
 
 ## Q-168d1eee-c3fe-4fb7-b61e-937ed725be24
 
@@ -194,17 +204,41 @@ Still needs portal access or a person:
 
 **Status** — Open. **Owner** — Belgian integration lead. **Resolution** — Identify binding instrument, precise transition date, legacy/new thresholds, identifiers, subcontracting semantics, simulation access, credentials/costs, and mapping to CIaO. Attach source versions and simulation evidence. No production activation before resolution.
 
+**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#catena-legal-transition-and-migration), [sources](belgium-sources.md#sources-added-on-3-december-2026)): RSZ's own pages and the published contract answer most of the desk part.
+
+- **Instrument:** RSZ states that Catena is "louter een aanpassing van de onlinedienst" and that the legal conditions do not change, so the duty stays that of articles 30bis and 30ter of the Act of 27 June 1969. The Act itself was not read: Justel could not be downloaded.
+- **Date:** production on 1 April 2027; simulation since 8 September 2026.
+- **Thresholds:** unchanged by the transition; today €30,000 excluding VAT, or €5,000 with at least one subcontractor, and RSZ's table shows a €3,000 contract with two subcontractors as to be declared.
+- **Identifiers:** a declaration reference of 13 characters without I and O, and a contract reference of that reference, a slash and an index. CIaO's `contractualRelationshipReference` has the same pattern and the CIaO manual calls it the Catena declaration reference.
+- **Subcontracting:** only the declaring contractor creates and changes a chain declaration; other companies read their own level and below. A subcontractor's estimated start date becomes mandatory and a contract can have several workplaces.
+- **Migration:** declarations that ended less than ten years ago are migrated without action by the company. Whether they keep their number is not stated.
+- **Access:** existing secured access stays valid. The REST service `enterpriseWorkContractChain` v1 (OpenAPI 1.2.0, manual 1.1 of 27 August 2026) uses a REST channel in Chaman and a token from production, also in simulation. No fee is stated.
+
+Still open: the statute's wording, simulation evidence for each operation, remark codes and reference data. No production activation.
+
+**Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as questions 11 and 12 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
+
 ## Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2
 
 **Withholding and payroll rule qualification**
 
 **Status** — Open. **Owner** — Compliance/payroll lead with accountant/social secretariat. **Resolution** — Validate combined caps/order, attestations, partial payments, joint liability, CBA effective dates and mobility rates, non-PC124 scope, tax/rounding and approved export examples.
 
+**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)): for withholding, RSZ's questions and answers, its notice to contractors and the BillRetainment v2.1 contract and test scenarios (13 March 2026) were read. Fiscal part 15%; social part 35% for RSZ or the sector fund and 15% for RSVZ; at most 50% of the invoice excluding VAT for both parts together, with the RSVZ part hidden ("neutralised") when the cap would be exceeded. The check is due at the contract and before each payment; the status is published monthly; an attestation can limit the social withholding where the invoice is €7,143 or more and is valid for 20 days; payment goes at the same time as the invoice, with the structured message. Not read: the statute's wording on joint liability and its caps, FOD Financiën's pages (CAPTCHA), and anything on partial payments or credit notes. Nothing was retrieved for payroll: binding sector agreements, mobility rates and an approved export example still have to come from a social secretariat. An accountant's validation is still required by this question.
+
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)'s recommendation, recorded as [D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00](decisions-details.md#d-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00). The question stays open until its own evidence is in.
+
+**Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as question 13 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
+
 ## Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d
 
 **Regional scope, permits and inspection evidence**
 
 **Status** — Open. **Owner** — Product/compliance lead. **Resolution** — Validate each regional obligation, safety and inspection role, access, evidence, lawful retention, and applicable exclusions with specialists. Do not collect medical or identity documents without established need.
+
+**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence)): one Flemish obligation was read from its decree in the Vlaamse Codex: article 8 of the KLIP decree of 14 March 2008 (Gazette of 6 May 2008; version in force from 1 January 2016) requires a plan request through KLIP before ground works, with exceptions for force majeure, manual ground works and unchanged own ground. The GIPOD decree, the environmental permit decree, the materials decree and VLAREMA were identified with their Gazette dates only. Brussels and Walloon instruments were not reached. Validation by specialists and the owner's decision on scope are still needed; the analysis recommends records without rules for now.
+
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence)'s recommendation, recorded as [D-659ee5a9-aba1-4633-b78f-e4f390e8a727](decisions-details.md#d-659ee5a9-aba1-4633-b78f-e4f390e8a727). The question stays open until its own evidence is in.
 
 ## Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879
 
@@ -213,6 +247,8 @@ Still needs portal access or a person:
 **Status** — Open. **Owner** — Product lead. **Resolution** — Obtain anonymised field feedback and measure effort; compare third-party fees, onboarding, authentication and support. Confirm owner priorities before expansion.
 
 **Progress** — 30 November 2026: the owner confirmed the priority ([D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8)): Flie should cover as much of a Belgian construction company's work as it can. Still open: anonymised field feedback, measured effort and the comparison of third-party fees and onboarding, which decide the order of the tickets.
+
+**Owner direction** — 3 December 2026: the project owner chose to keep building the Belgian tickets while pilot feedback is gathered, rather than wait for pilot companies as the [analysis](open-questions-analysis-2026-12-03.md#pilot-demand-and-integration-economics) recommended. The question stays open until its own evidence is in.
 
 ## Q-25cbe11b-9196-4fe0-9682-7219160e7f52
 
@@ -223,6 +259,10 @@ Still needs portal access or a person:
 **Status** — Open; provider selection is accepted by [D-9b53b3a2-c4ac-4e06-9585-0b19631090b1](decisions-details.md#d-9b53b3a2-c4ac-4e06-9585-0b19631090b1). **Owner** — Identity/deployment maintainer. **Milestone** — Before DEMO-AUTH cutover.
 
 **Evidence that closes it** — Confirm Google external app publishing, domain/consent and redirect requirements; Microsoft registration/account types, multitenant issuer and tenant validation from official guidance. Real staging success and rejection tests, free-tier eligibility, operator-owned registrations and Worker secrets. If the workers.dev hostname is unsuitable, document approved alternative before cutover. No anonymous fallback. Confirm minimal privacy notice and audit retention.
+
+**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#google-and-microsoft-demo-registration-and-issuer-compatibility)): the hosted demo signed in with Google and a personal Microsoft account on 2 December 2026 ([EV-c6322b48-19aa-4e89-ad15-395f5e37f8f7](test-and-release-evidence-details.md#ev-c6322b48-19aa-4e89-ad15-395f5e37f8f7)). Microsoft's guidance on validating the issuer for multi-tenant applications, read through a fetch tool, describes the check the `tenantIssuer` setting makes. Still to show before closing: a work or school account, a refused case in staging, free-tier eligibility as registered, and the privacy notice and audit retention.
+
+**Owner direction** — 3 December 2026: following the [analysis](open-questions-analysis-2026-12-03.md#google-and-microsoft-demo-registration-and-issuer-compatibility), the operator tries one work or school account and one refused sign-in in staging, records both in the evidence entry and confirms the privacy notice and audit retention; the question then closes. If no work or school account is available, it closes with that limit stated and the sign-in page's wording adjusted.
 
 ## Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1
 
@@ -243,3 +283,54 @@ Which legal instrument, in which version and from which effective date, sets the
 **Status** — Open. **Owner** — Compliance lead with the company's accountant or social secretariat. **Milestone** — Before any BC3 rule, payment warning or BillRetainment adapter.
 
 **Evidence that closes it** — The legal instrument and effective date recorded in [REG-d2071c64-671b-403c-ba2f-cf46b0781181](regulations-details.md#reg-d2071c64-671b-403c-ba2f-cf46b0781181), the official service's documented freshness and proof rules, the retention period with its source, and the BillRetainment contract qualified under [INT-c1bd7c53-fea6-46f4-8c5e-9f4d68f4e14a](government-integrations-details.md#int-c1bd7c53-fea6-46f4-8c5e-9f4d68f4e14a).
+
+**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#email-code-sign-in-for-customers-in-production)): Auth0's documentation, read through a fetch tool, says its built-in email provider does not support production use, allows 10 emails a minute and no custom templates, and that production needs an external SMTP provider. So with Auth0 a company needs its own mail service. The staging run to a synthetic customer address, the cost at an expected number of customers and the provider's rules on sign-up by outsiders are still missing.
+
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#email-code-sign-in-for-customers-in-production)'s recommendation, recorded as [D-17374edc-ec2e-496e-ad5b-818fef495b34](decisions-details.md#d-17374edc-ec2e-496e-ad5b-818fef495b34). The question stays open until its own evidence is in.
+
+## Q-98da0e39-f7df-4816-8979-129e392d5f4f
+
+**The agency's company number on an agency worker's official registrations**
+
+**Question** — Flie records an agency worker's official attendance registration under the employer of the engagement in force that day, which is the agency ([ADR 0038](adr/0038-agency-workers.md)), as the [Belgium research](belgium.md) reads art. 31ter § 2 and 31octies and CIaO questions 25 and 26. Do CIaO and Checkinatwork accept the agency's company number for a worker at the user company's site with no field naming the user company, and does anything change when the agency worker is also posted from abroad?
+
+**Status** — Open. **Owner** — Government integration maintainer. **Milestone** — Before an agency worker's registration is sent outside the mock (BE3).
+
+**Evidence that closes it** — The current CIaO and Checkinatwork contracts for the employer field, and a simulation run that registers a synthetic agency worker under a synthetic agency number at a synthetic user company's site, with the response recorded.
+
+**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#the-agencys-company-number-on-an-agency-workers-official-registrations)): the contract half is answered and the simulation half is sharper.
+
+- The CIaO OpenAPI 1.4.1 `Employer` object holds exactly one of `enterpriseNumber` or `foreignVatNumber`; no field names a user company.
+- Article 31octies of the Welfare Act, read in FOD WASO's coordination, puts the employer's registration duties on the user company and says nothing about which number is used. The agency's number comes from RSZ guidance: CIaO question 26, which covers cleaning.
+- RSZ's Checkinatwork guidance says that for the declaration of works the agency is a subcontractor of the user company, and that the link between worker, agency and user is taken from Dimona.
+- The CIaO manual lists remarks `CAW_1` (no relation between worker and company) and `CAW_12` (the company has no contract in Catena), either of which could be raised for an agency worker.
+
+The simulation run should therefore register a synthetic agency worker twice, with and without the agency declared as a subcontractor, and record validity and remarks. A posted agency worker is still unknown.
+
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#the-agencys-company-number-on-an-agency-workers-official-registrations)'s recommendation, recorded as [D-856f7767-81bf-4225-8484-2f40d524307c](decisions-details.md#d-856f7767-81bf-4225-8484-2f40d524307c). The question stays open until its own evidence is in.
+
+**Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as questions 8 to 10 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
+
+## Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d
+
+**Agency workers in the payroll file**
+
+**Question** — The payroll week and the payroll file ([ADR 0023](adr/0023-payroll-mappings.md)) include every approved week, including those of workers whose employer is a temporary work agency, who are paid by the agency. Should the file leave out workers whose engagement that week is not with the own company, or mark them, and what do payroll offices expect?
+
+**Status** — Open. **Owner** — Product lead. **Milestone** — Before BC15 is released.
+
+**Evidence that closes it** — A payroll office's or pilot company's answer on whether agency workers' hours belong in their import, and the owner's decision recorded in the decisions register.
+
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#agency-workers-in-the-payroll-file)'s recommendation, recorded as [D-2c7cdeae-f0df-4b54-be57-f22be8c64ba7](decisions-details.md#d-2c7cdeae-f0df-4b54-be57-f22be8c64ba7). The question stays open until its own evidence is in.
+
+## Q-d19990ae-18a6-4a67-94b8-1743ee9b496e
+
+**A subcontractor's own view of the snags assigned to its company**
+
+**Question** — BC19's acceptance scenario says a subcontractor's supervisor sees only the snags assigned to their company. A Flie installation serves one company; its supervisors are that company's members, and a subcontractor's people are workers recorded under an employer, mostly without a login. Should a subcontractor's people get a view of their company's snags, and if so, through what: a member role tied to an employer, a read-only link per employer like the customer link of [ADR 0029](adr/0029-customer-access.md), or only the printed list? Tying a person to a company through their engagement would be wrong for temporary agency workers (BC15).
+
+**Status** — Closed. **Owner** — Project owner. **Milestone** — Before BC19's second slice.
+
+**Evidence that closes it** — Pilot companies' answer to how subcontractors receive and close snags today, and a decision recorded in an ADR that keeps one company per installation ([ADR 0002](adr/0002-single-company-installation.md)) and derives access from the authenticated person, never from a request body.
+
+**Answer** — Closed 3 December 2026 by the project owner's choice, recorded as [D-e4a7700a-f366-4336-88dd-3e92f306e139](decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139) and the [ADR 0040 amendment](adr/0040-snag-list.md#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026). There is no subcontractor role for now. BC19's second slice is a read-only link per subcontractor and site, made by an administrator, which shows that company's snags there and allows no action. A "subcontractor lead" role, tied explicitly to one employer by an administrator, is reconsidered only if pilots show that subcontractors must act in Flie across features (marking their snags fixed, BC4 references, BC13 deliveries), and then with its own ADR because it changes the access model. A person's company is never derived from their engagement, which would be wrong for temporary agency workers (BC15). Pilot evidence on how subcontractors close snags today is still welcome and would reopen this through that ADR.

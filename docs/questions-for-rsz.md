@@ -1,0 +1,64 @@
+# Questions for RSZ
+
+Status, 3 December 2026: none of these questions has been sent. Each one comes from an [open question](open-questions.md) that stays open until RSZ answers it or a simulation run shows the answer. Flie builds no rule on any of them in the meantime and shows what depends on them as unknown.
+
+## How to ask
+
+- **Who asks.** A registered company's access manager, through the contact link on the [CIaO web service page](https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/index.htm) or the [Catena web service page](https://www.socialsecurity.be/site_nl/employer/applics/ddt/introduction/webservice.htm). The simulation questions (1 to 4) can only be answered for a registered company. The project maintainer may ask the general ones (5 to 13), with no company or person named.
+- **What to send.** One question per message, with the source the question rests on, so the answer can be recorded against it. Never send real workers' data, national numbers or a company's credentials.
+- **Recording the answer.** Add the date asked, the date answered and the answer to the row, link the answer's document in the [source manifest](belgium-sources.md), and add a progress note to the open question. An answer by e-mail is official guidance, not the law. Close the open question only when its own evidence criterion is met.
+
+## Simulation access and onboarding
+
+Serves [Q-a3193671-d875-40d7-b64e-74d1e3040143](open-questions-details.md#q-a3193671-d875-40d7-b64e-74d1e3040143) (Belgian adapter onboarding) and the [BE3 checklist](belgium.md#getting-simulation-access-be3-checklist).
+
+| # | Question | What is known today | Asked | Answer |
+|---|---|---|---|---|
+| 1 | Do the production Chaman account, REST channel and certificate work against simulation (`services-sim.socialsecurity.be`), or does simulation need its own registration? | The token endpoint is production's, also for simulation (CIaO manual 1.4, p. 7). | — | — |
+| 2 | Which test persons (national numbers) and test declarations of works may be used in simulation for CIaO and Catena? | Not published. The "Simulaties" page covers declarations of social risks only. | — | — |
+| 3 | What are the exact names of the Check In And Out @ Work, Catena and BillRetainment permissions in Chaman? | Not published. BillRetainment access is also requested by e-mail, and RSZ validates end-to-end tests in simulation before production use. | — | — |
+| 4 | Can the activity sector codes (`activitySector`, "Activiteitssector in de Catena aangifte") and Catena's reference data be read before a token is issued? | Catena has `GET /refData/declarationActivitySectors`, behind a token. | — | — |
+
+## The start date of Check In and Out at Work
+
+Serves [Q-a3193671-d875-40d7-b64e-74d1e3040143](open-questions-details.md#q-a3193671-d875-40d7-b64e-74d1e3040143).
+
+| # | Question | What is known today | Asked | Answer |
+|---|---|---|---|---|
+| 5 | Which instrument sets 1 April 2027 as the start of the duty for construction? | Arts. 129 and 131 of the Programme Act of 30 May 2026 say "at a date set by the King, and at the latest on 1 January 2027". Only the RSZ notice of 30 July 2026 names 1 April 2027 ([analysis](open-questions-analysis-2026-12-03.md#belgian-adapter-onboarding)). Flie keeps the date a configured value. | — | — |
+
+## Registration means on a shared device
+
+Serves [Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8](open-questions-details.md#q-601ecc56-8305-4b13-9de9-fe1332ca4bd8) (shared-device pilot).
+
+| # | Question | What is known today | Asked | Answer |
+|---|---|---|---|---|
+| 6 | Is a company's own NFC or QR badge a registration means under article 3, 3° of the Royal Decree of 11 February 2014, or part of the "other automatic registration method" of article 31ter § 1 of the Welfare Act? If so, what must it meet to be "secured against forgery"? | Article 3 lists the eID, the electronic residence card, a means set by the Crossroads Bank, a Limosa L1 receipt, and a document accepted by RSZ ([analysis](open-questions-analysis-2026-12-03.md#shared-device-pilot)). | — | — |
+| 7 | Will the Royal Decree of 11 February 2014 be amended for the 2027 regime, and when? | A search summary mentioned a draft decree submitted for advice; FOD WASO's page did not confirm it. | — | — |
+
+## Temporary agency workers
+
+Serves [Q-98da0e39-f7df-4816-8979-129e392d5f4f](open-questions-details.md#q-98da0e39-f7df-4816-8979-129e392d5f4f) (the agency's company number on official registrations).
+
+| # | Question | What is known today | Asked | Answer |
+|---|---|---|---|---|
+| 8 | In construction, does a temporary agency worker register under the agency's company number, as CIaO question 26 says for cleaning? | Article 31octies puts the employer's registration duties on the user company and does not say which number is used. The CIaO `Employer` object takes one number and has no field for the user company. | — | — |
+| 9 | Must the agency be declared in Catena as a subcontractor of the user company, so that a registration under its number gets no remark such as `CAW_1` (no relation between worker and company) or `CAW_12` (company has no contract in Catena)? | RSZ's [Checkinatwork guidance](https://www.socialsecurity.be/site_nl/employer/applics/checkinatwork/general/who.htm) treats the agency as a subcontractor of the user company and takes the link from Dimona. | — | — |
+| 10 | For an agency worker posted from abroad, is the registration made under the foreign agency's VAT number (`foreignVatNumber`), and how is the Limosa declaration linked? | The contract offers `foreignVatNumber`; the remarks mention Limosa. | — | — |
+
+## Catena
+
+Serves [Q-4fa17022-846c-4112-9c54-d8dc17ac81d1](open-questions-details.md#q-4fa17022-846c-4112-9c54-d8dc17ac81d1) (Catena transition and migration).
+
+| # | Question | What is known today | Asked | Answer |
+|---|---|---|---|---|
+| 11 | Does a declaration migrated from the declaration of works keep its number in Catena? | Declarations that ended less than ten years ago migrate automatically ([Catena page](https://www.socialsecurity.be/site_nl/employer/infos/catena.htm)). | — | — |
+| 12 | Are there fees, rate limits or mandates for Catena and BillRetainment beyond the company's own REST channel, and does a company need a mandate to let software act for it? | The web service pages state no fee. RSZ certifies no vendor solution. | — | — |
+
+## Withholding on invoices
+
+Serves [Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2](open-questions-details.md#q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2) (withholding and payroll rule qualification). The fiscal part belongs to FOD Financiën and is not asked here.
+
+| # | Question | What is known today | Asked | Answer |
+|---|---|---|---|---|
+| 13 | How does the check and the withholding apply to a partial payment, an advance and a credit note on the same contract? | The check is due at the contract and before each payment; the sources read do not address partial payments, advances or credit notes ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)). | — | — |

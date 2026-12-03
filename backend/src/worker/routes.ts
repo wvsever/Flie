@@ -43,7 +43,17 @@ export type RouteId =
   | 'dossier.get'
   | 'dossierDocuments.create'
   | 'dossierDocument.update'
+  | 'agencyInvoices.get'
+  | 'agencyInvoiceLines.create'
+  | 'agencyInvoiceLine.update'
+  | 'agencyInvoiceLine.decide'
   | 'engagement.posting.set'
+  | 'safety.get'
+  | 'safetyQualifications.create'
+  | 'safetyQualification.update'
+  | 'worksite.safety.get'
+  | 'worksite.safetyRequirements.set'
+  | 'me.safety'
   | 'project.update'
   | 'worksites.list'
   | 'worksites.create'
@@ -137,6 +147,8 @@ export type RouteId =
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
+  | 'payrollPolicy.get'
+  | 'payrollPolicy.update'
   | 'officialIdentifiers.get'
   | 'worker.nationalNumber.set'
   | 'worker.nationalNumber.remove'
@@ -152,6 +164,19 @@ export type RouteId =
   | 'worksite.crewMessages.create'
   | 'me.crewMessages'
   | 'me.crewMessage.confirm'
+  | 'worksite.snags.list'
+  | 'worksite.snags.create'
+  | 'project.snags.list'
+  | 'snag.act'
+  | 'snag.photo.get'
+  | 'snag.photo.put'
+  | 'worksite.snagLinks.list'
+  | 'worksite.snagLinks.create'
+  | 'snagLink.revoke'
+  // Public: anyone holding a read-only snag link (BC19 second slice); no session is resolved.
+  | 'snagLink.view'
+  // Public: one photo of a snag the link shows; the token is in the body.
+  | 'snagLink.photo'
   | 'project.links.list'
   | 'project.links.create'
   | 'projectLink.revoke'
@@ -196,6 +221,8 @@ export type RouteId =
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
   | 'expenseReceipts.mine'
+  | 'expenseReceipts.sites'
+  | 'expenseReceipt.resubmit'
   | 'expenseReceipt.image'
   | 'expenseReceipt.decide';
 
@@ -274,6 +301,19 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/dossier', methods: { GET: 'dossier.get' } },
   { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
   { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },
+  { path: '/agency-invoices', methods: { GET: 'agencyInvoices.get' } },
+  { path: '/agency-invoice-lines', methods: { POST: 'agencyInvoiceLines.create' } },
+  { path: '/agency-invoice-lines/:id', methods: { PATCH: 'agencyInvoiceLine.update' } },
+  { path: '/agency-invoice-lines/:id/decision', methods: { PUT: 'agencyInvoiceLine.decide' } },
+  { path: '/safety', methods: { GET: 'safety.get' } },
+  { path: '/safety-qualifications', methods: { POST: 'safetyQualifications.create' } },
+  { path: '/safety-qualifications/:id', methods: { PATCH: 'safetyQualification.update' } },
+  { path: '/worksites/:id/safety', methods: { GET: 'worksite.safety.get' } },
+  {
+    path: '/worksites/:id/safety-requirements',
+    methods: { PUT: 'worksite.safetyRequirements.set' },
+  },
+  { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
   { path: '/projects/:id', methods: { PATCH: 'project.update' } },
   {
@@ -298,6 +338,23 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/crew-messages',
     methods: { GET: 'worksite.crewMessages.list', POST: 'worksite.crewMessages.create' },
   },
+  {
+    path: '/worksites/:id/snags',
+    methods: { GET: 'worksite.snags.list', POST: 'worksite.snags.create' },
+  },
+  { path: '/projects/:id/snags', methods: { GET: 'project.snags.list' } },
+  { path: '/snags/:id/actions', methods: { POST: 'snag.act' } },
+  {
+    path: '/snags/:id/photos/:photoId',
+    methods: { GET: 'snag.photo.get', PUT: 'snag.photo.put' },
+  },
+  {
+    path: '/worksites/:id/snag-links',
+    methods: { GET: 'worksite.snagLinks.list', POST: 'worksite.snagLinks.create' },
+  },
+  { path: '/snag-links/:id/revoke', methods: { POST: 'snagLink.revoke' } },
+  { path: '/snag-link/view', methods: { POST: 'snagLink.view' } },
+  { path: '/snag-link/photos/:photoId', methods: { POST: 'snagLink.photo' } },
   { path: '/me/crew-messages', methods: { GET: 'me.crewMessages' } },
   { path: '/me/crew-messages/:id/confirm', methods: { POST: 'me.crewMessage.confirm' } },
   { path: '/worksites', methods: { GET: 'worksites.list', POST: 'worksites.create' } },
@@ -416,6 +473,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'payrollMappings.list', POST: 'payrollMappings.create' },
   },
   { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
+  {
+    path: '/payroll-policy',
+    methods: { GET: 'payrollPolicy.get', PUT: 'payrollPolicy.update' },
+  },
   { path: '/photo-policy', methods: { GET: 'photoPolicy.get', PUT: 'photoPolicy.update' } },
   { path: '/rate-limit-alerts', methods: { GET: 'rateLimitAlerts.get' } },
   {
@@ -454,8 +515,13 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'expenseReceipts.review', POST: 'expenseReceipts.submit' },
   },
   { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
+  { path: '/expense-receipts/sites', methods: { GET: 'expenseReceipts.sites' } },
   { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
   { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
+  {
+    path: '/expense-receipts/:id/resubmission',
+    methods: { POST: 'expenseReceipt.resubmit' },
+  },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

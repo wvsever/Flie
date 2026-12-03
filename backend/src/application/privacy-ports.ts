@@ -53,7 +53,10 @@ export interface ErasureStore {
     today: string,
     now: string,
   ): Promise<ErasureFacts>;
-  /** Photos the member uploaded, all on accepted work orders once nothing blocks erasure. */
+  /**
+   * Photos the member uploaded: on work orders, all accepted once nothing blocks erasure, and of
+   * snags (BC19), whatever their state.
+   */
   uploadedPhotos(userId: string | null): Promise<{ id: string; objectKey: string }[]>;
   /**
    * In one batch: neutral labels, sign-in identity and personal rows removed, names in

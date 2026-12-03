@@ -26,6 +26,15 @@ export interface PayrollAbsenceDay {
   readonly minutes: number;
 }
 
+/** An engagement covering a day of the week, with its employer's facts, as the server sends it. */
+export interface PayrollEngagement {
+  readonly employerId: string;
+  readonly employerName: string;
+  readonly temporaryAgency: boolean;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+}
+
 export interface PayrollWorker {
   readonly workerId: string;
   readonly workerName: string;
@@ -35,12 +44,26 @@ export interface PayrollWorker {
   readonly dailyMs: readonly number[] | null;
   readonly totalMs: number | null;
   readonly absences: readonly PayrollAbsenceDay[];
+  /** Engagements overlapping the week, ended ones included; never two on one day. */
+  readonly engagements: readonly PayrollEngagement[];
 }
+
+/**
+ * The company's choice for agency workers in the payroll file (ADR 0038, amendment of
+ * 3 December 2026), read by the server when the week is asked for:
+ * - `leave-out` (the default): days an agency pays stay out of the file and are listed apart;
+ * - `mark`: those days are in the file with the agency's name in an `agency` column, and listed;
+ * - `include`: those days are in the file like any other, as before the choice existed.
+ */
+export const AGENCY_PAYROLL_CHOICES = ['leave-out', 'mark', 'include'] as const;
+export type AgencyPayrollChoice = (typeof AGENCY_PAYROLL_CHOICES)[number];
 
 export interface PayrollWeek {
   readonly week: string;
   readonly timeZone: string;
   readonly mapping: PayrollMapping | null;
+  /** The company's choice in force when the week was read. */
+  readonly agencyWorkers: AgencyPayrollChoice;
   readonly workers: readonly PayrollWorker[];
 }
 
@@ -54,6 +77,8 @@ export interface PayrollLine {
   readonly minutes: number;
   /** True for an absence that covers the whole day (00:00 to 24:00). */
   readonly wholeDay: boolean;
+  /** The agency that pays the day, when the company chose to mark such lines; otherwise null. */
+  readonly agency: string | null;
 }
 
 export interface PayrollTotal {
@@ -69,11 +94,33 @@ export interface MissingKind {
   readonly workers: number;
 }
 
+/**
+ * A worker engaged by a temporary work agency on some day of the week (ADR 0038, amendment of
+ * 3 December 2026). The agency pays them for those days; under `leave-out` the file leaves the
+ * days out, under `mark` it marks them.
+ */
+export interface AgencyWorker {
+  readonly worker: PayrollWorker;
+  /** The agencies of those days, by name, in the order of their engagements. */
+  readonly agencies: readonly string[];
+  /** The days of the week the agency pays, in order. */
+  readonly days: readonly string[];
+  /** True when other days of the week are in the file. */
+  readonly partly: boolean;
+  /** Approved minutes of those days, all kinds together; null while the week is not approved. */
+  readonly minutes: number | null;
+}
+
 export interface PayrollFile {
   readonly lines: readonly PayrollLine[];
   readonly missing: readonly MissingKind[];
   /** Workers with time this week that is not approved; none of their lines are in the file. */
   readonly heldBack: readonly PayrollWorker[];
+  /**
+   * Workers with days an agency pays, listed under `leave-out` and `mark` so nothing is dropped or
+   * paid silently; empty under `include`.
+   */
+  readonly agency: readonly AgencyWorker[];
 }
 
 const DAY_MS = 60_000;
@@ -107,34 +154,65 @@ function plusDays(date: string, days: number): string {
     .slice(0, 10);
 }
 
+/**
+ * The engagement with a temporary work agency in force on the date, or null. Engagements of one
+ * worker never overlap, so a day belongs to one employer at most; a day with no engagement, or
+ * one with the own company or a subcontractor, is not an agency's.
+ */
+export function agencyOn(worker: PayrollWorker, date: string): PayrollEngagement | null {
+  const engagement = worker.engagements.find(
+    (candidate) =>
+      candidate.startsOn <= date && (candidate.endsOn === null || candidate.endsOn >= date),
+  );
+  return engagement?.temporaryAgency === true ? engagement : null;
+}
+
+/** The days of the week (Monday first) on which an agency engages the worker. */
+function agencyDays(worker: PayrollWorker, monday: string): string[] {
+  return [0, 1, 2, 3, 4, 5, 6]
+    .map((day) => plusDays(monday, day))
+    .filter((date) => agencyOn(worker, date) !== null);
+}
+
+/** Every engagement covering the week is with an agency: nothing of the week is for the file. */
+const agencyOnly = (worker: PayrollWorker): boolean =>
+  worker.engagements.length > 0 && worker.engagements.every((e) => e.temporaryAgency);
+
 const exportable = (week: PayrollWeek): PayrollWorker[] =>
   week.workers.filter((worker) => worker.timesheet !== 'not-approved');
 
-/** Every kind's minutes per worker and day, before any code is applied. */
-function minutesByDay(week: PayrollWeek): {
+/** Whether the company's choice keeps a worker's agency days out of the file. */
+const leftOut = (week: PayrollWeek): boolean => week.agencyWorkers === 'leave-out';
+
+interface DayEntry {
   worker: PayrollWorker;
   date: string;
   kind: PayrollKind;
   minutes: number;
   wholeDay: boolean;
-}[] {
-  const entries: {
-    worker: PayrollWorker;
-    date: string;
-    kind: PayrollKind;
-    minutes: number;
-    wholeDay: boolean;
-  }[] = [];
+  /** The engagement with a temporary work agency that covers the day, which pays it. */
+  agency: PayrollEngagement | null;
+}
+
+/**
+ * Every kind's minutes per worker and day, before any code is applied. The worked minutes are
+ * allocated over the whole week first, so the days left out for an agency and the days in the
+ * file add up to the approved total.
+ */
+function minutesByDay(week: PayrollWeek): DayEntry[] {
+  const entries: DayEntry[] = [];
   for (const worker of exportable(week)) {
     if (worker.dailyMs !== null && worker.totalMs !== null) {
       allocateMinutes(worker.dailyMs, worker.totalMs).forEach((minutes, day) => {
+        const date = plusDays(week.week, day);
         if (minutes > 0)
           entries.push({
             worker,
-            date: plusDays(week.week, day),
+            date,
             kind: 'worked',
             minutes,
             wholeDay: false,
+            agency: agencyOn(worker, date),
           });
       });
     }
@@ -159,7 +237,7 @@ function minutesByDay(week: PayrollWeek): {
         a.date.localeCompare(b.date) ||
         PAYROLL_KINDS.indexOf(a.kind) - PAYROLL_KINDS.indexOf(b.kind),
     ))
-      entries.push({ worker, ...entry });
+      entries.push({ worker, ...entry, agency: agencyOn(worker, entry.date) });
   }
   return entries;
 }
@@ -167,12 +245,19 @@ function minutesByDay(week: PayrollWeek): {
 /**
  * The payroll lines of a week under its mapping. A kind used this week without a code is listed
  * as missing and its minutes stay out of the lines, so the reconciliation shows them as a
- * difference: they are never silently dropped.
+ * difference: they are never silently dropped. Days a temporary work agency pays follow the
+ * company's choice: left out and listed, marked and listed, or included as before.
  */
 export function buildPayrollFile(week: PayrollWeek): PayrollFile {
   const lines: PayrollLine[] = [];
   const missing = new Map<PayrollKind, { minutes: number; workers: Set<string> }>();
+  const paidByAgency = new Map<string, number>();
   for (const entry of minutesByDay(week)) {
+    if (entry.agency !== null) {
+      const id = entry.worker.workerId;
+      paidByAgency.set(id, (paidByAgency.get(id) ?? 0) + entry.minutes);
+      if (leftOut(week)) continue;
+    }
     const code = week.mapping?.codes[entry.kind] ?? null;
     if (code === null) {
       const seen = missing.get(entry.kind) ?? { minutes: 0, workers: new Set<string>() };
@@ -189,6 +274,7 @@ export function buildPayrollFile(week: PayrollWeek): PayrollFile {
       code,
       minutes: entry.minutes,
       wholeDay: entry.wholeDay,
+      agency: week.agencyWorkers === 'mark' ? (entry.agency?.employerName ?? null) : null,
     });
   }
   return {
@@ -199,22 +285,53 @@ export function buildPayrollFile(week: PayrollWeek): PayrollFile {
         ? []
         : [{ kind, minutes: seen.minutes, workers: seen.workers.size }];
     }),
-    heldBack: week.workers.filter((worker) => worker.timesheet === 'not-approved'),
+    // Under `leave-out`, a week only an agency pays has nothing for the file to wait for.
+    heldBack: week.workers.filter(
+      (worker) => worker.timesheet === 'not-approved' && !(leftOut(week) && agencyOnly(worker)),
+    ),
+    agency: week.workers.flatMap((worker) => {
+      if (week.agencyWorkers === 'include') return [];
+      const days = agencyDays(worker, week.week);
+      if (days.length === 0) return [];
+      const agencies = [
+        ...new Set(worker.engagements.filter((e) => e.temporaryAgency).map((e) => e.employerName)),
+      ];
+      return [
+        {
+          worker,
+          agencies,
+          days,
+          partly: !agencyOnly(worker),
+          minutes:
+            worker.timesheet === 'not-approved' ? null : (paidByAgency.get(worker.workerId) ?? 0),
+        },
+      ];
+    }),
   };
 }
 
 /**
  * What the file must add up to, from the approved figures and not from the lines: each approved
  * week's total rounded to the minute (the T3 export's total) and each approved absence's minutes.
+ * Under `leave-out`, days paid by a temporary work agency are not for the file, so their minutes
+ * (as the file would have allocated them) are taken off the approved total: the file and the
+ * agency's days together must still make the approved total, and any rounding difference shows
+ * in the reconciliation as before. Under `mark` and `include` the whole approved week is expected.
  */
 export function expectedTotals(week: PayrollWeek): PayrollTotal[] {
   const totals: PayrollTotal[] = [];
+  const skip = (worker: PayrollWorker, date: string): boolean =>
+    leftOut(week) && agencyOn(worker, date) !== null;
   for (const worker of exportable(week)) {
-    const worked = Math.round((worker.totalMs ?? 0) / DAY_MS);
-    if (worked > 0) totals.push({ workerId: worker.workerId, kind: 'worked', minutes: worked });
+    let worked = Math.round((worker.totalMs ?? 0) / DAY_MS);
+    if (leftOut(week) && worker.dailyMs !== null && worker.totalMs !== null)
+      allocateMinutes(worker.dailyMs, worker.totalMs).forEach((minutes, day) => {
+        if (skip(worker, plusDays(week.week, day))) worked -= minutes;
+      });
+    if (worked !== 0) totals.push({ workerId: worker.workerId, kind: 'worked', minutes: worked });
     for (const kind of ABSENCE_CATEGORIES) {
       const minutes = worker.absences
-        .filter((day) => day.category === kind)
+        .filter((day) => day.category === kind && !skip(worker, day.date))
         .reduce((sum, day) => sum + day.minutes, 0);
       if (minutes > 0) totals.push({ workerId: worker.workerId, kind, minutes });
     }
@@ -296,13 +413,20 @@ export const PAYROLL_CSV_HEADER = [
   'format_name',
 ] as const;
 
-/** The payroll file as CSV, with the mapping version on every line so it can be built again. */
+/**
+ * The payroll file as CSV, with the mapping version on every line so it can be built again.
+ * When the company chose to mark agency days, an `agency` column at the end names the agency
+ * that pays the line's day, empty for every other line.
+ */
 export function payrollCsv(
   week: string,
   mapping: PayrollMapping,
   lines: readonly PayrollLine[],
+  choice: AgencyPayrollChoice = 'leave-out',
 ): string {
-  const rows = [PAYROLL_CSV_HEADER.map(csvField).join(',')];
+  const marked = choice === 'mark';
+  const header: readonly string[] = marked ? [...PAYROLL_CSV_HEADER, 'agency'] : PAYROLL_CSV_HEADER;
+  const rows = [header.map(csvField).join(',')];
   for (const line of lines)
     rows.push(
       [
@@ -317,6 +441,7 @@ export function payrollCsv(
         line.wholeDay ? 'yes' : 'no',
         mapping.version,
         mapping.formatName,
+        ...(marked ? [line.agency ?? ''] : []),
       ]
         .map(csvField)
         .join(','),
