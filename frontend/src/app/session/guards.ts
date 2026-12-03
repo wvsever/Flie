@@ -1,13 +1,28 @@
 import { inject } from '@angular/core';
 import { Router, type CanActivateFn } from '@angular/router';
+import { Api } from '../api/api';
 import { Session } from './session.service';
+
+/**
+ * A browser without a member session may hold a customer's (ADR 0028). Customers have their own
+ * area, so they go there instead of to the staff sign-in or staff pages.
+ */
+function customerArea(session: Session, api: Api): Promise<boolean> {
+  if (session.offline() || session.demo() !== null) return Promise.resolve(false);
+  return api.get('/customer/session').then(
+    () => true,
+    () => false,
+  );
+}
 
 /** Client-side routing only; the server authorises every request independently. */
 export const signedIn: CanActivateFn = async () => {
   const session = inject(Session);
   const router = inject(Router);
+  const api = inject(Api);
   await session.ensureLoaded();
   if (session.user()) return true;
+  if (await customerArea(session, api)) return router.parseUrl('/customer');
   // A demo reviewer without a persona chooses one first.
   return router.parseUrl(session.demo() === null ? '/sign-in' : '/persona');
 };
@@ -30,8 +45,10 @@ export const adminOnly: CanActivateFn = async () => {
 export const signedOut: CanActivateFn = async () => {
   const session = inject(Session);
   const router = inject(Router);
+  const api = inject(Api);
   await session.ensureLoaded();
   if (session.user()) return router.parseUrl('/');
+  if (await customerArea(session, api)) return router.parseUrl('/customer');
   return session.demo() === null ? true : router.parseUrl('/persona');
 };
 

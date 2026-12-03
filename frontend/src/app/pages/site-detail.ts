@@ -22,6 +22,7 @@ import { Session } from '../session/session.service';
 import { EndDate } from '../shared/end-date';
 import { SiteQr } from '../shared/site-qr';
 import { OfficialLink } from './official-link';
+import { ProjectVisits } from './project-visits';
 import { SiteDeclarations } from './site-declarations';
 import { SiteRegionCard } from './site-region';
 import { SiteWorkOrders } from './work-orders';
@@ -33,6 +34,7 @@ import { localToday } from '../shared/today';
     RouterLink,
     EndDate,
     OfficialLink,
+    ProjectVisits,
     SiteDeclarations,
     SiteQr,
     SiteRegionCard,
@@ -94,6 +96,15 @@ import { localToday } from '../shared/today';
           [canManage]="admin()"
           [siteActive]="site.state === 'active'"
         />
+
+        @if (site.projectId; as projectId) {
+          <flie-project-visits
+            [projectId]="projectId"
+            [siteId]="site.id"
+            [canManage]="admin()"
+            [siteActive]="site.state === 'active'"
+          />
+        }
 
         @if (admin() && site.state === 'active') {
           <section class="card" aria-labelledby="assign-heading">

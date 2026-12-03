@@ -15,6 +15,7 @@ export const ICONS = {
   payroll: 'M6 2h9l5 5v15H6ZM14 2v6h6M9 13h8M9 17h8M9 9h2',
   vehicles:
     'M3 16V8h11v8M14 11h4l3 3v2h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
+  customers: 'M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5',
   more: 'M5 12h.01M12 12h.01M19 12h.01',
   official: 'M9 12l2 2 4-4M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z',
   workOrders: 'M9 4h6v3H9ZM7 5.5H5V21h14V5.5h-2M9 14l2 2 4-4',
