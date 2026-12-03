@@ -52,6 +52,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'visit-flag': 'SELECT 1 FROM visit_flags r WHERE r.id = a.resource_id',
   'low-emission-zone': 'SELECT 1 FROM low_emission_zones r WHERE r.id = a.resource_id',
   'low-emission-exception': 'SELECT 1 FROM low_emission_exceptions r WHERE r.id = a.resource_id',
+  'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
@@ -106,7 +107,8 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = w.id)
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.worker_id = w.id)
-  OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worker_id = w.id))`;
+  OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM crew_message_recipients t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
@@ -121,6 +123,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.worksite_id = s.id)
   -- Customer visits (BC18) dated before the cutoff go first, below; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM visits t WHERE t.worksite_id = s.id)
+  -- Crew messages (BC20) go under plan retention first; a later one keeps the site.
+  OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -629,6 +633,9 @@ export class D1RetentionStore implements RetentionStore {
       `SELECT id FROM absence_requests r WHERE last_date < ${date}
          AND NOT EXISTS (SELECT 1 FROM absences t WHERE t.request_id = r.id)
        ORDER BY last_date, id LIMIT ${max}`;
+    const messages = (date: string, max: string): string =>
+      `SELECT id FROM crew_messages WHERE message_date < ${date} ORDER BY message_date, id LIMIT ${max}`;
+    const messageLimit = Math.max(1, Math.floor(limit / 4));
     const revisions = (iso: string, max: string, kept: string): string =>
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
@@ -670,6 +677,24 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM absence_requests WHERE id IN (${requests('?1', '?2')})`)
         .bind(beforeDate, limit),
+      // Crew messages (ADR 0034), a quarter as many: each holds its versions and recipients.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'crew-message'
+             AND resource_id IN (${messages('?1', '?2')})`,
+        )
+        .bind(beforeDate, messageLimit),
+      this.db
+        .prepare(
+          `DELETE FROM crew_message_recipients WHERE message_id IN (${messages('?1', '?2')})`,
+        )
+        .bind(beforeDate, messageLimit),
+      this.db
+        .prepare(`DELETE FROM crew_message_versions WHERE message_id IN (${messages('?1', '?2')})`)
+        .bind(beforeDate, messageLimit),
+      this.db
+        .prepare(`DELETE FROM crew_messages WHERE id IN (${messages('?1', '?2')})`)
+        .bind(beforeDate, messageLimit),
     ]);
     const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
       results.map(changes);
@@ -678,7 +703,8 @@ export class D1RetentionStore implements RetentionStore {
       absences: deletedAbsences ?? 0,
       revisions: deletedRevisions ?? 0,
       absenceRequests: changes(results[7]),
-      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0),
+      crewMessages: changes(results[11]),
+      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0) + changes(results[8]),
     };
   }
 

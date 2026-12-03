@@ -60,6 +60,9 @@ import * as workOrders from '../application/work-orders';
 import * as visits from '../application/visits';
 import type { VisitDeps } from '../application/visits';
 import { D1VisitStore } from './adapters/d1-visit-store';
+import * as crewMessages from '../application/crew-messages';
+import type { CrewMessageDeps } from '../application/crew-messages';
+import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
 import * as projectLinks from '../application/project-links';
 import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
 import { dashboard } from '../application/dashboard';
@@ -197,6 +200,7 @@ interface Context {
   readonly sites: TimesheetDeps &
     WorkOrderDeps &
     VisitDeps &
+    CrewMessageDeps &
     PhotoDeps &
     MaterialDeps &
     ChainDeps &
@@ -717,6 +721,28 @@ const SITE_HANDLERS = {
   ),
   'visit.act': siteMutation((c, b) => visits.actOnVisit(c.sites, c.actor, id(c), b)),
   'visitFlag.resolve': siteMutation((c, b) => visits.resolveVisitFlag(c.sites, c.actor, id(c), b)),
+  'worksite.crewMessages.list': siteRead(
+    (c) => crewMessages.listSiteMessages(c.sites, c.actor, id(c)),
+    (messages) => ({ messages }),
+  ),
+  'worksite.crewMessages.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await crewMessages.sendCrewMessage(c.sites, c.actor, id(c), body);
+      // A replay answers 200 with the stored message, so a retried send is safe.
+      return respond(
+        c,
+        result,
+        (value) => value.message,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'me.crewMessages': siteRead(
+    (c) => crewMessages.myMessages(c.sites, c.actor),
+    (messages) => ({ messages }),
+  ),
+  'me.crewMessage.confirm': siteMutation((c, b) =>
+    crewMessages.confirmMessage(c.sites, c.actor, id(c), b),
+  ),
   'photoPolicy.get': siteRead(
     (c) => photos.getPhotoPolicy(c.sites, c.actor),
     (policy) => policy,
@@ -1893,6 +1919,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     timesheets: new D1TimesheetStore(env.DB),
     workOrders: new D1WorkOrderStore(env.DB),
     visits: new D1VisitStore(env.DB),
+    crewMessages: new D1CrewMessageStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     chain: new D1ChainStore(env.DB),

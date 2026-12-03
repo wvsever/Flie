@@ -54,4 +54,5 @@
 | [D-651b038f-534c-4a7f-9411-3d4cd458559d](decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d) | A ready-to-start check, worked out in the browser |
 | [D-dbb2d08a-d0ad-4634-85b0-1f17fde30a50](decisions-details.md#d-dbb2d08a-d0ad-4634-85b0-1f17fde30a50) | Low-emission zones checked against planned vehicles, from rules the company records |
 | [D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe](decisions-details.md#d-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe) | Customer accounts by invitation, with a read-only project link for small jobs |
+| [D-4fc4dd04-82c1-4e47-b323-3c33938d6d67](decisions-details.md#d-4fc4dd04-82c1-4e47-b323-3c33938d6d67) | Crew messages in each worker's language, translated by people |
 | [D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05](decisions-details.md#d-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05) | The company's days off in planning, entered by the company with their origin |

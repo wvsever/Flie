@@ -46,6 +46,10 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
     .vehicle-row .row-main {
       gap: 0.5rem;
     }
+    /* The worker list keeps its prompt readable; the date and button wrap below when needed. */
+    .vehicle-row .grow {
+      min-width: min(100%, 13.5rem);
+    }
     .vehicle-assignments {
       display: grid;
       gap: 0.25rem;

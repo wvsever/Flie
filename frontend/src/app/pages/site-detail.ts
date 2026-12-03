@@ -23,6 +23,7 @@ import { EndDate } from '../shared/end-date';
 import { SiteQr } from '../shared/site-qr';
 import { OfficialLink } from './official-link';
 import { ProjectVisits } from './project-visits';
+import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteRegionCard } from './site-region';
 import { SiteZoneCard } from './site-zone';
@@ -37,6 +38,7 @@ import { localToday } from '../shared/today';
     OfficialLink,
     ProjectVisits,
     SiteDeclarations,
+    SiteCrewMessages,
     SiteQr,
     SiteRegionCard,
     SiteZoneCard,
@@ -93,6 +95,8 @@ import { localToday } from '../shared/today';
               }
             </ul>
           </section>
+
+          <flie-site-crew-messages [siteId]="site.id" [siteActive]="site.state === 'active'" />
 
           <flie-site-work-orders
             [siteId]="site.id"

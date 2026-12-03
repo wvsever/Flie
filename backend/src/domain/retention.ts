@@ -188,6 +188,8 @@ export const AUDIT_RECORD_TYPES = [
   // events go once the exception does.
   'low-emission-zone',
   'low-emission-exception',
+  // Crew messages (BC20): their events go with the message under plan retention.
+  'crew-message',
   'calendar-entry',
 ] as const;
 

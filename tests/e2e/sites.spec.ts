@@ -31,7 +31,7 @@ test('a supervisor sees only the site they supervise, with its crew from two emp
   await expectNoAxeViolations(page);
 
   await sites.getByRole('link', { name: 'Harbour Lane 12 (demo)' }).click();
-  const crew = page.getByRole('region', { name: 'Crew' });
+  const crew = page.getByRole('region', { name: 'Crew', exact: true });
   await expect(crew).toContainText('Kim Roofer (demo, no login)');
   await expect(crew).toContainText('Robin Worker (demo)');
   await expect(page.getByRole('button', { name: /End assignment/ })).toHaveCount(0);
@@ -59,7 +59,9 @@ test('an administrator creates a site, assigns a worker and the worker sees it t
 
   await page.getByLabel('Worker', { exact: true }).selectOption({ label: 'Robin Worker (demo)' });
   await page.getByRole('button', { name: 'Add', exact: true }).click();
-  await expect(page.getByRole('region', { name: 'Crew' })).toContainText('Robin Worker (demo)');
+  await expect(page.getByRole('region', { name: 'Crew', exact: true })).toContainText(
+    'Robin Worker (demo)',
+  );
   await expectNoAxeViolations(page);
 
   const worker = await browser.newPage();
@@ -69,7 +71,9 @@ test('an administrator creates a site, assigns a worker and the worker sees it t
   // Ending the assignment today keeps it visible today; it is not deleted.
   await page.getByRole('button', { name: 'End assignment for Robin Worker (demo)' }).click();
   await page.locator('.end-date').getByRole('button', { name: 'End', exact: true }).click();
-  await expect(page.getByRole('region', { name: 'Crew' })).toContainText('Robin Worker (demo)');
+  await expect(page.getByRole('region', { name: 'Crew', exact: true })).toContainText(
+    'Robin Worker (demo)',
+  );
   await worker.close();
 });
 
@@ -105,7 +109,7 @@ test('an administrator gets a printable site code that opens Today with the site
 test('a supervisor does not see site codes', async ({ page }) => {
   await signInAs(page, /Sam Supervisor/);
   await page.goto('/sites/8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01');
-  await expect(page.getByRole('region', { name: 'Crew' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Crew', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Site code' })).toHaveCount(0);
 });
 

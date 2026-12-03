@@ -19,6 +19,20 @@ import { localToday } from '../shared/today';
   selector: 'flie-workers',
   imports: [EndDate, EraseWorker],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    /* On a phone a worker's actions no longer fit beside each other: one column of equal
+       buttons instead of a ragged stack. */
+    @media (max-width: 767px) {
+      .worker-actions {
+        display: grid;
+        width: 100%;
+      }
+      .worker-actions > flie-end-date,
+      .worker-actions > flie-erase-worker {
+        display: grid;
+      }
+    }
+  `,
   template: `
     <div class="page page-split page-split-form">
       <header class="page-header">
@@ -127,7 +141,7 @@ import { localToday } from '../shared/today';
                   </span>
                 </div>
                 @if (!worker.erased) {
-                  <div class="row-actions">
+                  <div class="row-actions worker-actions">
                     <a
                       class="btn btn-secondary"
                       [href]="'/api/v1/privacy/export?workerId=' + worker.id"
