@@ -1364,7 +1364,9 @@ All four periods are set to one year, and the nightly run repeats until every sw
   - Their larger limits each read about five rows per row deleted.
   - The photo sweep, already in place, made one D1 call per expired photo: 50 old photos cost 50 calls.
 
-**Not yet evidenced** — Edge CPU time and its distribution per route, latency and cold starts, remote D1 row counting and the per-invocation query limit on a real account, the burst and backlog against staging, and photo storage and R2 operations in staging. The staged procedure is in [cost workload](deployment.md#cost-workload).
+**Results: edge CPU on the hosted demo, recorded 3 December 2026** — Read by the operator from the Cloudflare dashboard's metrics for the hosted demo Worker (`flie-demo`, deployed from `main`), over the 7 days before the reading, with demo traffic from reviewers and the daily demo refresh; no staging account and no stated workload. CPU time per invocation: median 2.1 ms, 99th percentile 14.2 ms, peak 24.5 ms, the peak during the nightly demo reset. The free plan limits CPU time per invocation to 10 ms; the median and 99th percentile are under it, the peak is above it, and whether any invocation was refused for CPU was not recorded. This is an observation of a demo, not the A3 or REL1 staging measurement.
+
+**Not yet evidenced** — Edge CPU time per route and under the stated workload (the demo's aggregate figures above are not that), latency and cold starts, remote D1 row counting and the per-invocation query limit on a real account, the burst and backlog against staging, and photo storage and R2 operations in staging. The staged procedure is in [cost workload](deployment.md#cost-workload).
 
 ## EV-74de2b71-e0ab-4230-8881-bd8419bac84b
 

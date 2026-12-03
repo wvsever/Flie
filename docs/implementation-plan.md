@@ -97,6 +97,10 @@ Give each agent the ticket ID, dependency commits, allowed paths, synthetic scen
 
 **Copy-ready next task**
 
+> Build BC4's first slice, the subcontractor and posted-worker dossier recorded by hand, once the owner has accepted [ADR 0031](adr/0031-subcontractor-dossier.md) (proposed 3 December 2026; record the answer in the ADR, [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd) and the BC4 row). Migration 0039: a documents table for workers and employers, and a posting status on engagements. An administrator-only **Dossier** page, loaded lazily, with expiry worked out in the browser and a count on the Overview card; no copies of documents, no rule, no adapter, no e-mail. Retention and erasure with the worker, the personal data export, demo data, tests (another role, unknown ids, stale version, replayed create) and three languages; run `npm run workload` and `npm run check`.
+
+The previous copy-ready task, written when BC2's first slice was done, follows for reference.
+
 > Continue BC2 or ask the owner which ticket comes next; BC2's first slice, the chain recorded by hand, is done locally ([ADR 0030](adr/0030-project-chain.md), accepted). Before any declaration-of-works rule, record its legal instrument and effective date in [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819) with sources, or keep it unknown. Candidates that need no new law: BC3's counterparty check records (manual, from the official withholding obligation service), BC4's subcontractor dossier with expiring documents, or the U1 and REL1 work still open. Write an ADR for the chosen slice and ask the owner to accept it before building. Keep every request within Cloudflare's free tier.
 
 The previous copy-ready task, for BC2's first slice (the chain), follows for reference.
