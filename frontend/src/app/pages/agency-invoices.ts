@@ -14,6 +14,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { hoursAndMinutes, type PayrollWeek } from '../shared/payroll';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
+import { AGENCY_SUBCONTRACTOR_SOURCE } from './chain';
 import {
   agencySections,
   openDifferences,
@@ -330,6 +331,13 @@ const REFUSALS = [
       </section>
 
       <p class="small muted">{{ i18n.t('agency.notes') }}</p>
+      <!-- Guidance, not a rule (ADR 0038, amendment of 3 December 2026). -->
+      <p class="small muted">
+        {{ i18n.t('agency.chainGuidance') }}
+        <a [href]="chainSource" rel="noopener noreferrer" target="_blank" lang="nl">{{
+          i18n.t('agency.chainSource')
+        }}</a>
+      </p>
     </div>
   `,
 })
@@ -337,6 +345,7 @@ export class AgencyInvoices implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
+  protected readonly chainSource = AGENCY_SUBCONTRACTOR_SOURCE;
 
   /** A link may name the week (?week=YYYY-MM-DD); any day is moved to its Monday. */
   private readonly linkedWeek = inject(ActivatedRoute).snapshot.queryParamMap.get('week');

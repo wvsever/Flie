@@ -147,6 +147,8 @@ export type RouteId =
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
+  | 'payrollPolicy.get'
+  | 'payrollPolicy.update'
   | 'officialIdentifiers.get'
   | 'worker.nationalNumber.set'
   | 'worker.nationalNumber.remove'
@@ -451,6 +453,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'payrollMappings.list', POST: 'payrollMappings.create' },
   },
   { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
+  {
+    path: '/payroll-policy',
+    methods: { GET: 'payrollPolicy.get', PUT: 'payrollPolicy.update' },
+  },
   { path: '/photo-policy', methods: { GET: 'photoPolicy.get', PUT: 'photoPolicy.update' } },
   { path: '/rate-limit-alerts', methods: { GET: 'rateLimitAlerts.get' } },
   {

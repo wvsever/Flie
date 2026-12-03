@@ -1241,6 +1241,39 @@ export const pagesNl: PageMessages = {
   'complianceSettings.exportHint':
     'Ook die waarvoor die een status vastlegde, met de werf, dag, verplichting, status en referentie.',
   'complianceSettings.saved': 'Bewaard.',
+  'payroll.agencyChoice.leave-out':
+    'Uitzendkrachten: dagen die een uitzendkantoor betaalt, staan niet in dit bestand en worden hieronder opgesomd. Dat is de keuze van het bedrijf onder Instellingen; bevestig ze met je sociaal secretariaat.',
+  'payroll.agencyChoice.mark':
+    'Uitzendkrachten: dagen die een uitzendkantoor betaalt, staan in dit bestand, met het uitzendkantoor in een extra kolom “agency”, en worden hieronder opgesomd. Dat is de keuze van het bedrijf onder Instellingen; bevestig ze met je sociaal secretariaat.',
+  'payroll.agencyChoice.include':
+    'Uitzendkrachten: dagen die een uitzendkantoor betaalt, staan in dit bestand zoals elke andere dag. Dat is de keuze van het bedrijf onder Instellingen; bevestig ze met je sociaal secretariaat.',
+  'payroll.agencyTitle': 'Betaald door een uitzendkantoor',
+  'payroll.agencyIntro.leave-out':
+    'Het uitzendkantoor is hun werkgever en betaalt hen, dus deze uren staan niet in het loonbestand. Vergelijk ze met de factuur van het uitzendkantoor.',
+  'payroll.agencyIntro.mark':
+    'Het uitzendkantoor is hun werkgever en betaalt hen. Deze uren staan in het bestand, gemarkeerd met het uitzendkantoor, zodat je sociaal secretariaat ze kan onderscheiden.',
+  'payroll.agencyName': 'Uitzendkantoor',
+  'payroll.agencyDays': 'Dagen',
+  'payroll.agencyHours': 'Uren',
+  'payroll.agencyOnly': 'deze week alleen bij het uitzendkantoor',
+  'payroll.agencyNotApproved': 'nog niet goedgekeurd',
+  'payroll.agencyLeftOut':
+    'Uren van dagen die een uitzendkantoor betaalt, staan in geen van beide kolommen.',
+  'payrollSettings.title': 'Loonbestand',
+  'payrollSettings.agencyWorkers': 'Uitzendkrachten in het loonbestand',
+  'payrollSettings.choice.leave-out':
+    'Weglaten en opsommen als betaald door het uitzendkantoor (standaard)',
+  'payrollSettings.choice.mark': 'Opnemen, met het uitzendkantoor in een extra kolom',
+  'payrollSettings.choice.include': 'Opnemen zoals elke andere werknemer',
+  'payrollSettings.hint':
+    'Een uitzendkantoor is de werkgever van de werknemers die het bij jullie plaatst, en betaalt hen. De keuze geldt voor elke dag waarop iemands tewerkstelling bij een uitzendkantoor is. Vraag je sociaal secretariaat welk bestand het verwacht voor je ze wijzigt; de loonpagina toont de keuze die geldt.',
+  'payrollSettings.saved': 'Bewaard.',
+  'chain.agencyGuidance':
+    'Uitzendkrachten: volgens de RSZ is een uitzendkantoor voor de melding van werken een onderaannemer van de onderneming die zijn uitzendkrachten inzet, dus het uitzendkantoor moet misschien in deze keten staan. Of officiële aanwezigheidsregistraties onder het ondernemingsnummer van het uitzendkantoor aanvaard worden, is nog niet getest in de officiële simulatie.',
+  'chain.agencySource': 'RSZ: wie registreert de aanwezigheid (Checkinatwork)',
+  'agency.chainGuidance':
+    'Volgens de RSZ is een uitzendkantoor voor de melding van werken een onderaannemer van de onderneming die zijn uitzendkrachten inzet, dus het uitzendkantoor moet misschien in de keten van ondernemingen van een project staan (onder Projecten). Of officiële aanwezigheidsregistraties onder het ondernemingsnummer van het uitzendkantoor aanvaard worden, is nog niet getest in de officiële simulatie.',
+  'agency.chainSource': 'RSZ: wie registreert de aanwezigheid (Checkinatwork)',
   'scope.valueHidden': 'contractwaarde niet zichtbaar voor ploegleiders',
   'customers.title': 'Klanten',
   'customers.intro':

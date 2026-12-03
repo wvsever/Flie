@@ -4513,6 +4513,40 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /payroll-policy:
+    get:
+      operationId: getPayrollPolicy
+      summary: The company's payroll choices (administrators, ADR 0038 amendment of 3 December 2026).
+      responses:
+        '200':
+          description: The choices; agencyWorkers leave-out, version 0, until an administrator saves them.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayrollPolicy' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: updatePayrollPolicy
+      summary: Change the company's payroll choices (administrators).
+      description: version is the one read (0 before the first save); otherwise 409 stale-version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [agencyWorkers, version]
+              properties:
+                agencyWorkers: { $ref: '#/components/schemas/AgencyPayrollChoice' }
+                version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayrollPolicy' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /photo-policy:
     get:
       operationId: getPhotoPolicy
@@ -5739,6 +5773,19 @@ components:
           type: string
           enum: [before-work-each-day, in-real-time]
           description: When the duty is due, only on a required evaluation whose rule records it (ADR 0025 deadlines amendment).
+    AgencyPayrollChoice:
+      type: string
+      enum: [leave-out, mark, include]
+      description: >-
+        What the payroll file does with a day whose engagement is with a temporary work agency: leave-out (the
+        default) leaves it out and lists it as paid by the agency, mark includes it with the agency named in an
+        extra agency column and lists it, include includes it like any other day.
+    PayrollPolicy:
+      type: object
+      required: [agencyWorkers, version]
+      properties:
+        agencyWorkers: { $ref: '#/components/schemas/AgencyPayrollChoice' }
+        version: { type: integer, minimum: 0 }
     CompliancePolicy:
       type: object
       required: [supervisorsSeeContractValue, exportIncludesEvidence, version]
@@ -6017,18 +6064,30 @@ components:
         replayed: { type: boolean }
     PayrollWeek:
       type: object
-      required: [week, timeZone, mapping, workers]
+      required: [week, timeZone, mapping, agencyWorkers, workers]
       properties:
         week: { type: string, format: date }
         timeZone: { type: string }
         mapping:
           oneOf: [{ $ref: '#/components/schemas/PayrollMapping' }, { type: 'null' }]
+        agencyWorkers:
+          $ref: '#/components/schemas/AgencyPayrollChoice'
         workers:
           type: array
           items:
             type: object
             required:
-              [workerId, workerName, timesheet, revision, approvedAt, dailyMs, totalMs, absences]
+              [
+                workerId,
+                workerName,
+                timesheet,
+                revision,
+                approvedAt,
+                dailyMs,
+                totalMs,
+                absences,
+                engagements,
+              ]
             properties:
               workerId: { type: string, format: uuid }
               workerName: { type: string }
@@ -6052,6 +6111,21 @@ components:
                     startsAt: { type: string }
                     endsAt: { type: string }
                     minutes: { type: integer }
+              engagements:
+                type: array
+                description: >-
+                  The worker's engagements that cover a day of the week, ended ones included,
+                  oldest first. The browser leaves the days of an engagement with a temporary
+                  work agency out of the payroll file (ADR 0038, amendment of 3 December 2026).
+                items:
+                  type: object
+                  required: [employerId, employerName, temporaryAgency, startsOn, endsOn]
+                  properties:
+                    employerId: { type: string, format: uuid }
+                    employerName: { type: string }
+                    temporaryAgency: { type: boolean }
+                    startsOn: { type: string, format: date }
+                    endsOn: { type: [string, 'null'], format: date }
     RevisionSummary:
       type: object
       required: [number, publishedAt]

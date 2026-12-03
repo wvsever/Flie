@@ -61,8 +61,14 @@ test('an administrator compares an agency invoice with approved hours and disput
     [agencyName, workerName, HARBOUR] as const,
   );
 
-  // Reached from the payroll export.
+  // The payroll export leaves the agency's worker out and lists them as paid by the agency
+  // (ADR 0038, amendment of 3 December 2026), and the agency invoices are reached from it.
   await page.goto(`/payroll?week=${monday}`);
+  await expect(
+    page.getByText(/^Agency workers: days paid by a temporary work agency are left out/),
+  ).toBeVisible();
+  const paid = page.getByRole('region', { name: 'Paid by a temporary work agency' });
+  await expect(paid.getByRole('row', { name: workerName })).toContainText('8:00');
   await page.getByRole('link', { name: /^Agency invoices/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Agency invoices' })).toBeVisible();
   const section = page.getByRole('region', { name: agencyName, exact: true });
@@ -73,6 +79,7 @@ test('an administrator compares an agency invoice with approved hours and disput
   await expect(row).toContainText('8:00');
   await expect(row).toContainText('10:00');
   await expect(row).toContainText('+2:00');
+  await expect(page.getByText(/a temporary work agency is a subcontractor/)).toBeVisible();
   await expectNoAxeViolations(page);
 
   const decision = section.getByRole('form', { name: `Decision on the hours of ${workerName}` });

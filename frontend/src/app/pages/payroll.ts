@@ -10,12 +10,15 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
 import {
   buildPayrollFile,
   expectedTotals,
   hoursAndMinutes,
   payrollCsv,
   reconcile,
+  type AgencyPayrollChoice,
+  type AgencyWorker,
   type PayrollKind,
   type PayrollMapping,
   type PayrollWeek,
@@ -96,6 +99,8 @@ import { PayrollMappingEditor } from './payroll-mapping';
             } @else {
               <p class="notice notice-error" role="alert">{{ i18n.t('payroll.noMapping') }}</p>
             }
+            <!-- The company's choice for agency workers, so the office sees which rule built the file. -->
+            <p class="small">{{ i18n.t(choiceKey(data.agencyWorkers)) }}</p>
 
             @if (file().heldBack.length > 0) {
               <p class="notice notice-pending">
@@ -162,6 +167,52 @@ import { PayrollMappingEditor } from './payroll-mapping';
                             row.difference === 0
                               ? i18n.t('payroll.rowMatches')
                               : (row.difference > 0 ? '+' : '') + hours(row.difference)
+                          }}
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+            @if (data.agencyWorkers === 'leave-out' && file().agency.length > 0) {
+              <p class="muted small">{{ i18n.t('payroll.agencyLeftOut') }}</p>
+            }
+
+            @if (file().agency.length > 0) {
+              <h3 class="small" id="payroll-agency-heading">{{ i18n.t('payroll.agencyTitle') }}</h3>
+              <p class="small">{{ i18n.t(agencyIntroKey(data.agencyWorkers)) }}</p>
+              <div
+                class="payroll-scroll"
+                tabindex="0"
+                role="region"
+                aria-labelledby="payroll-agency-heading"
+              >
+                <table class="payroll-table payroll-agency">
+                  <caption class="visually-hidden">
+                    {{
+                      i18n.t('payroll.agencyTitle')
+                    }}
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{{ i18n.t('payroll.person') }}</th>
+                      <th scope="col">{{ i18n.t('payroll.agencyName') }}</th>
+                      <th scope="col">{{ i18n.t('payroll.agencyDays') }}</th>
+                      <th scope="col">{{ i18n.t('payroll.agencyHours') }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of file().agency; track row.worker.workerId) {
+                      <tr>
+                        <th scope="row">{{ row.worker.workerName }}</th>
+                        <td>{{ row.agencies.join(', ') }}</td>
+                        <td>{{ daysText(row) }}</td>
+                        <td>
+                          {{
+                            row.minutes === null
+                              ? i18n.t('payroll.agencyNotApproved')
+                              : hours(row.minutes)
                           }}
                         </td>
                       </tr>
@@ -238,7 +289,9 @@ export class Payroll implements OnInit {
 
   protected readonly file = computed(() => {
     const data = this.data();
-    return data === null ? { lines: [], missing: [], heldBack: [] } : buildPayrollFile(data);
+    return data === null
+      ? { lines: [], missing: [], heldBack: [], agency: [] }
+      : buildPayrollFile(data);
   });
   protected readonly result = computed(() => {
     const data = this.data();
@@ -326,11 +379,26 @@ export class Payroll implements OnInit {
     return hoursAndMinutes(minutes);
   }
 
+  protected choiceKey(choice: AgencyPayrollChoice): MessageKey {
+    return `payroll.agencyChoice.${choice}`;
+  }
+
+  protected agencyIntroKey(choice: AgencyPayrollChoice): MessageKey {
+    return choice === 'mark' ? 'payroll.agencyIntro.mark' : 'payroll.agencyIntro.leave-out';
+  }
+
+  /** The days the agency pays: all of the worker's week, or the dates when the rest is ours. */
+  protected daysText(row: AgencyWorker): string {
+    return row.partly
+      ? row.days.map((day) => this.i18n.formatLocalDate(day)).join(', ')
+      : this.i18n.t('payroll.agencyOnly');
+  }
+
   /** Builds the file on this device and hands it to the browser; nothing is sent anywhere. */
   protected download(): void {
     const data = this.data();
     if (data?.mapping == null || !this.downloadable()) return;
-    const csv = payrollCsv(data.week, data.mapping, this.file().lines);
+    const csv = payrollCsv(data.week, data.mapping, this.file().lines, data.agencyWorkers);
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;

@@ -77,6 +77,7 @@ async function render(lines: AgencyInvoiceLine[]) {
         week: week.request.url.slice(-10),
         timeZone: 'Europe/Brussels',
         mapping: null,
+        agencyWorkers: 'leave-out',
         workers: [
           {
             workerId: 'w1',
@@ -87,6 +88,7 @@ async function render(lines: AgencyInvoiceLine[]) {
             dailyMs: [38 * HOUR, 0, 0, 0, 0, 0, 0],
             totalMs: 38 * HOUR,
             absences: [],
+            engagements: [],
           },
         ],
       });
