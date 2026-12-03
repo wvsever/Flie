@@ -1422,6 +1422,70 @@ async function lowEmissionZone(): Promise<number> {
   return 1;
 }
 
+/**
+ * Expense receipts (BC14, ADR 0037): approved, rejected with a reason and waiting. Built with
+ * a generated photo; a snapshot holds the receipts without photos, since the public demo has
+ * no storage.
+ */
+async function expenseReceipts(): Promise<number> {
+  const planned: [PersonKey, number, number, string, keyof DemoText['receipts'], string | null][] =
+    [
+      ['e1', 6, 650, 'parking', 'parking', 'approve'],
+      ['e2', 5, 4_120, 'fuel', 'fuel', 'reject'],
+      ['e6', 4, 1_895, 'small-material', 'material', 'approve'],
+      ['e1', 2, 1_200, 'toll', 'toll', null],
+      ['e6', 1, 480, 'public-transport', 'ticket', null],
+    ];
+  let receipts = 0;
+  for (const [key, back, amountCents, category, note, decision] of planned) {
+    // The latest workday at least `back` days ago on which the person works on a site.
+    let spentOn = addDays(today, -back);
+    while (!isWorkday(spentOn) || siteFor(key, spentOn) === null) spentOn = addDays(spentOn, -1);
+    const site = siteFor(key, spentOn) ?? 'bruges';
+    const id = randomUUID();
+    const details = {
+      id,
+      worksiteId: siteIds[site],
+      workOrderId: null,
+      spentOn,
+      amountCents,
+      category,
+      note: text.receipts[note],
+    };
+    if (snapshotFile === undefined) {
+      const form = new FormData();
+      form.set('receipt', JSON.stringify(details));
+      form.set(
+        'image',
+        new Blob([sitePhoto('tiles', photoSeed++)], { type: 'image/png' }),
+        'receipt.png',
+      );
+      const response = await fetch(`${base}/api/v1/expense-receipts`, {
+        method: 'POST',
+        headers: { cookie: await signIn(userOf(key)), 'sec-fetch-site': 'same-origin' },
+        body: form,
+      });
+      if (response.status !== 201) {
+        throw new Error(`receipt answered ${String(response.status)}: ${await response.text()}`);
+      }
+    } else {
+      const at = new Date(now - (back * 24 - 2) * 3_600_000).toISOString();
+      executeSql(`receipt-${String(receipts)}`, [
+        `INSERT INTO expense_receipts (id, submitted_by, worksite_id, work_order_id, spent_on, amount_cents, category, note, state, version, created_at, submitted_at) VALUES ${row(id, userOf(key), siteIds[site], null, spentOn, amountCents, category, text.receipts[note], 'submitted', 1, at, at)};`,
+      ]);
+    }
+    if (decision !== null) {
+      await api(supervisorOf[site] ?? 'admin', 'POST', `/expense-receipts/${id}/decision`, {
+        decision,
+        version: 1,
+        ...(decision === 'reject' ? { reason: text.receipts.rejected } : {}),
+      });
+    }
+    receipts += 1;
+  }
+  return receipts;
+}
+
 /** The first workday on or after a date. */
 function workdayFrom(date: string): string {
   let day = date;
@@ -2001,6 +2065,8 @@ const DATE_COLUMNS = new Set([
   'absence_date',
   'from_date',
   'trip_date',
+  // Expense receipts (BC14): the day of the expense.
+  'spent_on',
   'first_date',
   'last_date',
   'day_date',
@@ -2079,6 +2145,11 @@ function writeSnapshot(file: string): string {
     const records = parts[index * 2 + 1]?.results ?? [];
     if ((table === 'work_order_photos' || table === 'shared_photos') && records.length > 0) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
+    }
+    if (table === 'expense_receipts' && records.some((r) => r['object_key'] !== null)) {
+      throw new Error(
+        'A demo snapshot must not contain receipt photos: the public demo has no storage.',
+      );
     }
     if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
       throw new Error('A demo snapshot must not contain an invitation a customer could accept.');
@@ -2196,6 +2267,7 @@ async function main(): Promise<void> {
     const shifts = await plan();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
+    const receipts = await expenseReceipts();
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
     const declared = await declarations();
@@ -2222,6 +2294,13 @@ async function main(): Promise<void> {
       sites: { kept: { status: string; stale: boolean }[] }[];
     }>('admin', 'GET', `/compliance?date=${addDays(today, -1)}`);
     const keptRows = yesterdays.sites.flatMap((site) => site.kept);
+    const receiptStates = (
+      await api<{ receipts: { state: string; decisionReason: string | null }[] }>(
+        'admin',
+        'GET',
+        `/expense-receipts?from=${addDays(today, -30)}&to=${today}`,
+      )
+    ).receipts;
     const houseVisits = (
       await api<{
         visits: {
@@ -2292,6 +2371,13 @@ async function main(): Promise<void> {
           ),
       ],
       [
+        'expense receipts: approved, rejected with a reason, and waiting',
+        receipts === 5 &&
+          receiptStates.some((r) => r.state === 'approved') &&
+          receiptStates.some((r) => r.state === 'rejected' && r.decisionReason !== null) &&
+          receiptStates.some((r) => r.state === 'submitted'),
+      ],
+      [
         'customer visits: done, planned, and moved with a note and an open flag',
         houseVisits.some((v) => v.state === 'done') &&
           houseVisits.some((v) => v.state === 'planned') &&
@@ -2312,7 +2398,7 @@ async function main(): Promise<void> {
       `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos and ${String(materialRows)} material rows, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     console.log(
-      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits, a crew message to ${String(messaged)} people, ${String(zones)} invented low-emission zone.`,
+      `  ${String(trips)} trips in 3 vehicles, ${String(receipts)} expense receipts, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits, a crew message to ${String(messaged)} people, ${String(zones)} invented low-emission zone.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;

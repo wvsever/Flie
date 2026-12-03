@@ -55,6 +55,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
+  'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -126,6 +127,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM visits t WHERE t.worksite_id = s.id)
   -- Crew messages (BC20) go under plan retention first; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
+  -- Expense receipts (BC14) keep their site until the photo retention period removes them.
+  OR EXISTS (SELECT 1 FROM expense_receipts t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -756,9 +759,11 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM signature_emails WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_signatures WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
+      // An expense receipt (BC14, ADR 0037) keeps its site and amount; only the order goes.
+      bind(`UPDATE expense_receipts SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, , photos, materials, , signatures, history, workOrders] =
+    const [auditEvents, , photos, materials, , signatures, history, , workOrders] =
       results.map(changes);
     return {
       workOrders: workOrders ?? 0,

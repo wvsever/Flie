@@ -1,0 +1,17 @@
+import type { Routes } from '@angular/router';
+
+/**
+ * Pages only administrators open, loaded together on first use so their routes stay out of the
+ * first download. The parent route in app.routes.ts checks the role for each of them.
+ */
+export const ADMIN_ROUTES: Routes = [
+  {
+    path: 'official-identifiers',
+    loadComponent: () => import('./official-identifiers').then((m) => m.OfficialIdentifiers),
+  },
+  { path: 'workers', loadComponent: () => import('./workers').then((m) => m.Workers) },
+  { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
+  { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
+  { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
+  { path: 'settings', loadComponent: () => import('./settings').then((m) => m.Settings) },
+];

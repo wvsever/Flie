@@ -41,6 +41,25 @@ const MAX_RETRY_AFTER_SECONDS = 300;
 
 const PREFIX = 'outbox:';
 
+/** A form carries a photo; on a weak signal it may need longer than a tap to arrive. */
+export const FORM_TIMEOUT_MS = 60_000;
+
+/**
+ * An action whose body holds a file (an expense receipt's photo, ADR 0037) is sent as multipart
+ * form data: the file under its own name, the other fields as JSON in a part named `receipt`.
+ * Null for an ordinary JSON action.
+ */
+export function formBody(body: Readonly<Record<string, unknown>>): FormData | null {
+  const form = new FormData();
+  const fields: Record<string, unknown> = {};
+  for (const [name, value] of Object.entries(body))
+    if (value instanceof Blob) form.set(name, value);
+    else fields[name] = value;
+  if ([...form.keys()].length === 0) return null;
+  form.set('receipt', JSON.stringify(fields));
+  return form;
+}
+
 /**
  * Durable, account-scoped queue of time actions. Actions are sent one by one
  * in the order they were captured. A network failure stops the run and keeps
@@ -187,7 +206,10 @@ export class Outbox {
         }
       }
       try {
-        await this.api.send('POST', action.path, action.body, { timeoutMs: SEND_TIMEOUT_MS });
+        const form = formBody(action.body);
+        await this.api.send('POST', action.path, form ?? action.body, {
+          timeoutMs: form === null ? SEND_TIMEOUT_MS : FORM_TIMEOUT_MS,
+        });
         await this.remove(action.id);
         this.confirmed.update((done) => [...done, action]);
         if (orderId !== null) this.workOrdersSettled.update((count) => count + 1);

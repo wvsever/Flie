@@ -3311,6 +3311,150 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /expense-receipts:
+    get:
+      operationId: reviewExpenseReceipts
+      summary: Expense receipts to decide or account for (supervisors and administrators; BC14, ADR 0037).
+      description: >-
+        Every receipt waiting for a decision on the reader's sites, and the approved and rejected ones paid between
+        from and to (at most 366 days). Administrators see every site, supervisors the sites they supervise today;
+        employees get 403. Newest day first, at most 500 (complete is false when more exist). Totals per project and
+        the accountant's CSV file are made by the page from this list.
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: to, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: The receipts.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [from, to, complete, receipts]
+                properties:
+                  from: { type: string, format: date }
+                  to: { type: string, format: date }
+                  complete: { type: boolean }
+                  receipts:
+                    type: array
+                    items: { $ref: '#/components/schemas/ExpenseReceipt' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: submitExpenseReceipt
+      summary: Submit an expense receipt with its photo (workers; BC14, ADR 0037).
+      description: >-
+        One multipart request: a part named receipt holds the JSON details with the id chosen by the client, a part
+        named image the photo (WebP, JPEG or PNG, checked from its bytes, at most 2 MiB; 413 above). The member
+        needs an active worker record (403 without one, 409 worker-inactive) assigned to the site on spentOn; another
+        site, or a work order that is not theirs on that site, is 404. The same receipt sent again answers 200 with
+        the stored receipt; anything else under the same id is 409 mutation-reused. The photo counts in the photo
+        storage budget (409 storage-budget). At most 50 receipts waiting per person (409 too-many-receipts).
+        Without photo storage 503 no-photo-storage; on a demo installation 403 demo-disabled.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [receipt, image]
+              properties:
+                receipt:
+                  type: string
+                  description: >-
+                    JSON with id (uuid), worksiteId (uuid), workOrderId (uuid or null), spentOn (date, not later
+                    than today and at most 366 days ago), amountCents (1 to 10,000,000), category and an optional
+                    note (at most 200 characters).
+                image: { type: string, format: binary }
+      responses:
+        '200':
+          description: A replay; the stored receipt.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExpenseReceiptResult' }
+        '201':
+          description: Submitted, waiting for a decision.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExpenseReceiptResult' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '415': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /expense-receipts/mine:
+    get:
+      operationId: listMyExpenseReceipts
+      summary: The reader's own expense receipts, newest day first, with each decision and its reason.
+      responses:
+        '200':
+          description: The receipts.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [receipts]
+                properties:
+                  receipts:
+                    type: array
+                    items: { $ref: '#/components/schemas/ExpenseReceipt' }
+        '401': { $ref: '#/components/responses/Problem' }
+  /expense-receipts/{id}/image:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getExpenseReceiptImage
+      summary: A receipt's photo, private and not cached (BC14, ADR 0037).
+      description: >-
+        For the person who submitted it, a supervisor of its site today and administrators; anyone else gets 404.
+        Also 404 once the photo is gone (erasure) or for a receipt without one.
+      responses:
+        '200':
+          description: The image bytes.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /expense-receipts/{id}/decision:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: decideExpenseReceipt
+      summary: Approve or reject a waiting receipt against its version (BC14, ADR 0037).
+      description: >-
+        A supervisor of the receipt's site today, or an administrator. A rejection needs a reason, which the worker
+        sees; a rejected receipt adds no cost. Nobody but an administrator decides their own receipt (403). The same
+        decision sent again answers 200 with replayed true; a decided receipt is 409 already-decided, another version
+        409 version-mismatch. Anyone who may not see the receipt gets 404. Audited (expense-receipt.approved or
+        expense-receipt.rejected).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision, version]
+              properties:
+                decision: { type: string, enum: [approve, reject] }
+                reason: { type: string, maxLength: 300 }
+                version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The decided receipt.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExpenseReceiptResult' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /plan:
     get:
       operationId: getPlan
@@ -6220,6 +6364,66 @@ components:
       properties:
         reminderDays: { type: integer, minimum: 1, maximum: 90 }
         version: { type: integer, description: 0 until first saved. }
+    ExpenseReceipt:
+      type: object
+      description: An expense receipt (BC14, ADR 0037). Amounts are whole euro cents; the category is a label only.
+      required:
+        [
+          id,
+          worksiteId,
+          worksiteLabel,
+          projectId,
+          projectLabel,
+          workOrderId,
+          workOrderTitle,
+          spentOn,
+          amountCents,
+          category,
+          note,
+          hasImage,
+          state,
+          decisionReason,
+          decidedByName,
+          decidedAt,
+          version,
+          submittedAt,
+          submitterName,
+          workerId,
+          mine,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        worksiteLabel: { type: string }
+        projectId: { type: [string, 'null'], format: uuid }
+        projectLabel: { type: [string, 'null'] }
+        workOrderId: { type: [string, 'null'], format: uuid }
+        workOrderTitle: { type: [string, 'null'] }
+        spentOn: { type: string, format: date }
+        amountCents: { type: integer, minimum: 1, maximum: 10000000 }
+        category:
+          type: string
+          enum: [parking, fuel, toll, public-transport, small-material, tools, meal, other]
+        note: { type: [string, 'null'] }
+        hasImage: { type: boolean }
+        state: { type: string, enum: [submitted, approved, rejected] }
+        decisionReason: { type: [string, 'null'] }
+        decidedByName: { type: [string, 'null'] }
+        decidedAt: { type: [string, 'null'], format: date-time }
+        version: { type: integer }
+        submittedAt: { type: [string, 'null'], format: date-time }
+        submitterName: { type: string }
+        workerId:
+          type: [string, 'null']
+          format: uuid
+          description: The submitter's worker record, the worker reference in the accountant's file.
+        mine: { type: boolean }
+    ExpenseReceiptResult:
+      type: object
+      required: [receipt, replayed]
+      properties:
+        receipt: { $ref: '#/components/schemas/ExpenseReceipt' }
+        replayed: { type: boolean }
   responses:
     Removed:
       description: removed is false when nothing was stored.

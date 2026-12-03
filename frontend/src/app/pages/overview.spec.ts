@@ -72,8 +72,14 @@ describe('Overview', () => {
     ]);
     expect(root.textContent).toMatch(/Starts without a site\s*1/);
     const links = [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
-    // Each figure's link, then today's obligations and the trips.
-    expect(links).toEqual(['/timesheets?week=2026-06-01', '/sites/s1', '/obligations', '/trips']);
+    // Each figure's link, then today's obligations, the trips and the expense receipts.
+    expect(links).toEqual([
+      '/timesheets?week=2026-06-01',
+      '/sites/s1',
+      '/obligations',
+      '/trips',
+      '/expense-receipts',
+    ]);
   });
 
   it('says when there is nothing to do', async () => {

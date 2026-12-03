@@ -273,6 +273,15 @@ export interface DemoText {
     readonly containerConditions: string;
     readonly scaffoldConditions: string;
   };
+  /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
+  readonly receipts: {
+    readonly parking: string;
+    readonly fuel: string;
+    readonly material: string;
+    readonly toll: string;
+    readonly ticket: string;
+    readonly rejected: string;
+  };
 }
 
 export const TEXT: Record<DemoLanguage, DemoText> = {
@@ -411,6 +420,14 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       containerConditions: 'Alleen op werkdagen. Voetpad vrijhouden en signalisatie plaatsen.',
       scaffoldConditions: 'Doorgang van 1,5 m voor voetgangers. Verlichting bij duisternis.',
     },
+    receipts: {
+      parking: 'Parkeren bij de werf (demo)',
+      fuel: 'Tanken met de eigen wagen (demo)',
+      material: 'Siliconenkit en schroeven (demo)',
+      toll: 'Tunneltol op weg naar de werf (demo)',
+      ticket: 'Trein naar de werf (demo)',
+      rejected: 'Tanken met de eigen wagen wordt via de kilometervergoeding betaald.',
+    },
   },
   fr: {
     company: 'Flie Demo',
@@ -547,6 +564,14 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       containerConditions:
         'Uniquement en semaine. Laisser le trottoir libre et placer la signalisation.',
       scaffoldConditions: 'Passage de 1,5 m pour les piétons. Éclairage la nuit.',
+    },
+    receipts: {
+      parking: 'Parking près du chantier (démo)',
+      fuel: 'Plein avec la voiture personnelle (démo)',
+      material: 'Mastic silicone et vis (démo)',
+      toll: 'Péage du tunnel vers le chantier (démo)',
+      ticket: 'Train vers le chantier (démo)',
+      rejected: 'Le carburant de la voiture personnelle passe par l’indemnité kilométrique.',
     },
   },
 };

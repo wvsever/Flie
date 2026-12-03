@@ -594,7 +594,7 @@ A foreman requests materials for a site or work order from the phone. The office
 
 **Expense receipts by photo**
 
-**Status** — Planned.
+**Status** — Partly implemented: a first slice done locally with synthetic data ([ADR 0037](adr/0037-expense-receipts.md), proposed, awaiting the owner's acceptance). From a card on Today, a worker photographs a receipt and records the amount, the day, a category from a fixed list and one of today's sites, optionally a work order on it; offline it waits on the phone with its photo and is sent once. The photo is a private file counted in the photo storage budget and kept for the photo retention period after the decision. A supervisor of the site or an administrator approves it or rejects it with a reason from the Overview's link; workers see only their own receipts and supervisors only their sites'. The review page totals approved receipts per project and downloads a CSV of them for the accountant. Not yet: resubmitting a rejected receipt, the photo in the export, reimbursement through payroll and matching with purchases.
 
 A worker photographs a receipt for parking, fuel or a small purchase, enters the amount and picks the site or work order. A supervisor approves it. Approved expenses count as project costs and appear in an export for the accountant. Receipts are private files with the same retention controls as photos.
 

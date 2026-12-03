@@ -11,3 +11,4 @@
 | [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b) | Public demo installation |
 | [EV-c6322b48-19aa-4e89-ad15-395f5e37f8f7](test-and-release-evidence-details.md#ev-c6322b48-19aa-4e89-ad15-395f5e37f8f7) | Authenticated shared demo |
 | [EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4](test-and-release-evidence-details.md#ev-375f15d6-baf4-49d1-8a2b-e7484855f9b4) | Portable Node.js host |
+| [EV-20e03975-704c-4f7e-9bad-e65c42b498f4](test-and-release-evidence-details.md#ev-20e03975-704c-4f7e-9bad-e65c42b498f4) | Expense receipts by photo |

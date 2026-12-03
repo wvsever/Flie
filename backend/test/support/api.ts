@@ -30,6 +30,7 @@ export async function resetDatabase(): Promise<void> {
       'crew_message_recipients',
       'crew_message_versions',
       'crew_messages',
+      'expense_receipts',
       'shared_photos',
       'project_links',
       'visit_flags',
@@ -137,14 +138,21 @@ export async function call(path: string, options: CallOptions = {}): Promise<Res
   const headers: Record<string, string> = { ...options.headers };
   if (method !== 'GET' && headers['sec-fetch-site'] === undefined)
     headers['sec-fetch-site'] = 'same-origin';
-  if (options.body !== undefined) headers['content-type'] ??= 'application/json';
+  // A form (expense receipts, BC14) sets its own multipart content type with the boundary.
+  const form = options.body instanceof FormData;
+  if (options.body !== undefined && !form) headers['content-type'] ??= 'application/json';
   if (options.cookie !== undefined && options.cookie !== null) headers['cookie'] = options.cookie;
   const request = new Request(`${options.origin ?? ORIGIN}${path}`, {
     method,
     headers,
     ...(options.body === undefined
       ? {}
-      : { body: typeof options.body === 'string' ? options.body : JSON.stringify(options.body) }),
+      : {
+          body:
+            options.body instanceof FormData || typeof options.body === 'string'
+              ? options.body
+              : JSON.stringify(options.body),
+        }),
   });
   return worker.fetch(
     request as Request<unknown, IncomingRequestCfProperties>,
