@@ -33,7 +33,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
   imports: [PayrollMappingEditor],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page">
+    <div class="page page-split">
       <header class="page-header">
         <h1>{{ i18n.t('payroll.title') }}</h1>
         <p class="muted">{{ i18n.t('payroll.intro') }}</p>
@@ -49,134 +49,142 @@ import { PayrollMappingEditor } from './payroll-mapping';
         </button>
       </nav>
 
-      <section class="card" aria-labelledby="payroll-export-heading">
-        <h2 id="payroll-export-heading">{{ i18n.t('payroll.exportTitle') }}</h2>
-        <div class="field">
-          <label class="field-label" for="payroll-version">{{
-            i18n.t('payroll.versionChoice')
-          }}</label>
-          <select id="payroll-version" (change)="choose($any($event.target).value)">
-            <option value="" [selected]="chosen() === null">
-              {{ i18n.t('payroll.versionInForce') }}
-            </option>
-            @for (mapping of mappings(); track mapping.version) {
-              <option [value]="mapping.version" [selected]="chosen() === mapping.version">
+      <div class="col col-main">
+        <section class="card" aria-labelledby="payroll-export-heading">
+          <h2 id="payroll-export-heading">{{ i18n.t('payroll.exportTitle') }}</h2>
+          <div class="field">
+            <label class="field-label" for="payroll-version">{{
+              i18n.t('payroll.versionChoice')
+            }}</label>
+            <select id="payroll-version" (change)="choose($any($event.target).value)">
+              <option value="" [selected]="chosen() === null">
+                {{ i18n.t('payroll.versionInForce') }}
+              </option>
+              @for (mapping of mappings(); track mapping.version) {
+                <option [value]="mapping.version" [selected]="chosen() === mapping.version">
+                  {{
+                    i18n.t('payroll.versionOption', {
+                      version: mapping.version,
+                      date: i18n.formatLocalDate(mapping.effectiveFrom),
+                    })
+                  }}
+                </option>
+              }
+            </select>
+          </div>
+
+          @if (error(); as error) {
+            <p class="notice notice-error" role="alert">{{ error }}</p>
+          }
+
+          @if (data(); as data) {
+            @if (data.mapping; as mapping) {
+              <p>
                 {{
-                  i18n.t('payroll.versionOption', {
+                  i18n.t('payroll.inForce', {
                     version: mapping.version,
+                    format: mapping.formatName,
                     date: i18n.formatLocalDate(mapping.effectiveFrom),
                   })
                 }}
-              </option>
+              </p>
+            } @else {
+              <p class="notice notice-error" role="alert">{{ i18n.t('payroll.noMapping') }}</p>
             }
-          </select>
-        </div>
 
-        @if (error(); as error) {
-          <p class="notice notice-error" role="alert">{{ error }}</p>
-        }
+            @if (file().heldBack.length > 0) {
+              <p class="notice notice-pending">
+                {{ i18n.t('payroll.heldBack', { names: heldBackNames() }) }}
+              </p>
+            }
+            @if (data.mapping !== null && file().missing.length > 0) {
+              <p class="notice notice-error" role="alert">
+                {{
+                  i18n.t('payroll.missing', {
+                    version: data.mapping.version,
+                    kinds: missingKinds(),
+                  })
+                }}
+              </p>
+            }
 
-        @if (data(); as data) {
-          @if (data.mapping; as mapping) {
-            <p>
-              {{
-                i18n.t('payroll.inForce', {
-                  version: mapping.version,
-                  format: mapping.formatName,
-                  date: i18n.formatLocalDate(mapping.effectiveFrom),
-                })
-              }}
-            </p>
-          } @else {
-            <p class="notice notice-error" role="alert">{{ i18n.t('payroll.noMapping') }}</p>
-          }
-
-          @if (file().heldBack.length > 0) {
-            <p class="notice notice-pending">
-              {{ i18n.t('payroll.heldBack', { names: heldBackNames() }) }}
-            </p>
-          }
-          @if (data.mapping !== null && file().missing.length > 0) {
-            <p class="notice notice-error" role="alert">
-              {{
-                i18n.t('payroll.missing', { version: data.mapping.version, kinds: missingKinds() })
-              }}
-            </p>
-          }
-
-          @if (result().rows.length === 0) {
-            <p class="muted">{{ i18n.t('payroll.nothing') }}</p>
-          } @else {
-            <h3 class="small">{{ i18n.t('payroll.reconciliation') }}</h3>
-            <p
-              class="notice"
-              [class.notice-error]="!result().matches"
-              [attr.role]="result().matches ? 'status' : 'alert'"
-            >
-              {{
-                result().matches
-                  ? i18n.t('payroll.matches')
-                  : i18n.t('payroll.differs', { count: differing() })
-              }}
-            </p>
-            <!-- A wide table scrolls inside its box, never the page (WCAG 1.4.10 allows this for data tables). -->
-            <div
-              class="payroll-scroll"
-              tabindex="0"
-              role="region"
-              [attr.aria-label]="i18n.t('payroll.reconciliation')"
-            >
-              <table class="payroll-table">
-                <caption class="visually-hidden">
-                  {{
-                    i18n.t('payroll.reconciliation')
-                  }}
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{{ i18n.t('payroll.person') }}</th>
-                    <th scope="col">{{ i18n.t('payroll.kind') }}</th>
-                    <th scope="col">{{ i18n.t('payroll.approved') }}</th>
-                    <th scope="col">{{ i18n.t('payroll.inFile') }}</th>
-                    <th scope="col">{{ i18n.t('payroll.difference') }}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  @for (row of result().rows; track row.workerId + row.kind) {
-                    <tr [class.payroll-differs]="row.difference !== 0">
-                      <th scope="row">{{ names().get(row.workerId) ?? row.workerId }}</th>
-                      <td>{{ kindLabel(row.kind) }}</td>
-                      <td>{{ hours(row.expected) }}</td>
-                      <td>{{ hours(row.exported) }}</td>
-                      <td>
-                        {{
-                          row.difference === 0
-                            ? i18n.t('payroll.rowMatches')
-                            : (row.difference > 0 ? '+' : '') + hours(row.difference)
-                        }}
-                      </td>
+            @if (result().rows.length === 0) {
+              <p class="muted">{{ i18n.t('payroll.nothing') }}</p>
+            } @else {
+              <h3 class="small">{{ i18n.t('payroll.reconciliation') }}</h3>
+              <p
+                class="notice"
+                [class.notice-error]="!result().matches"
+                [attr.role]="result().matches ? 'status' : 'alert'"
+              >
+                {{
+                  result().matches
+                    ? i18n.t('payroll.matches')
+                    : i18n.t('payroll.differs', { count: differing() })
+                }}
+              </p>
+              <!-- A wide table scrolls inside its box, never the page (WCAG 1.4.10 allows this for data tables). -->
+              <div
+                class="payroll-scroll"
+                tabindex="0"
+                role="region"
+                [attr.aria-label]="i18n.t('payroll.reconciliation')"
+              >
+                <table class="payroll-table">
+                  <caption class="visually-hidden">
+                    {{
+                      i18n.t('payroll.reconciliation')
+                    }}
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{{ i18n.t('payroll.person') }}</th>
+                      <th scope="col">{{ i18n.t('payroll.kind') }}</th>
+                      <th scope="col">{{ i18n.t('payroll.approved') }}</th>
+                      <th scope="col">{{ i18n.t('payroll.inFile') }}</th>
+                      <th scope="col">{{ i18n.t('payroll.difference') }}</th>
                     </tr>
-                  }
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    @for (row of result().rows; track row.workerId + row.kind) {
+                      <tr [class.payroll-differs]="row.difference !== 0">
+                        <th scope="row">{{ names().get(row.workerId) ?? row.workerId }}</th>
+                        <td>{{ kindLabel(row.kind) }}</td>
+                        <td>{{ hours(row.expected) }}</td>
+                        <td>{{ hours(row.exported) }}</td>
+                        <td>
+                          {{
+                            row.difference === 0
+                              ? i18n.t('payroll.rowMatches')
+                              : (row.difference > 0 ? '+' : '') + hours(row.difference)
+                          }}
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+
+            <p>
+              <button
+                type="button"
+                class="btn btn-primary"
+                [disabled]="!downloadable()"
+                (click)="download()"
+              >
+                {{ i18n.t('payroll.download') }}
+              </button>
+            </p>
+            <p class="muted small">{{ i18n.t('payroll.downloadHint') }}</p>
           }
+        </section>
+      </div>
 
-          <p>
-            <button
-              type="button"
-              class="btn btn-primary"
-              [disabled]="!downloadable()"
-              (click)="download()"
-            >
-              {{ i18n.t('payroll.download') }}
-            </button>
-          </p>
-          <p class="muted small">{{ i18n.t('payroll.downloadHint') }}</p>
-        }
-      </section>
-
-      <flie-payroll-mapping [mappings]="mappings()" (changed)="reloadAll()" />
+      <!-- Laptops: the codes beside the file they produce. -->
+      <div class="col col-side">
+        <flie-payroll-mapping [mappings]="mappings()" (changed)="reloadAll()" />
+      </div>
     </div>
   `,
   styleUrls: ['../shared/week-nav.css'],

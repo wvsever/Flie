@@ -13,64 +13,71 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
   imports: [ComplianceSettings, PhotoSettings, RetentionSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page">
+    <div class="page page-split page-split-form">
       <header class="page-header">
         <h1>{{ i18n.t('settings.title') }}</h1>
       </header>
-      <form class="card form" (submit)="save($event)">
-        <div class="field">
-          <label class="field-label" for="company-name">{{ i18n.t('settings.name') }}</label>
-          <input
-            id="company-name"
-            name="displayName"
-            required
-            maxlength="120"
-            [value]="name()"
-            (input)="name.set($any($event.target).value)"
-          />
-        </div>
-        <div class="field">
-          <label class="field-label" for="company-locale">{{ i18n.t('settings.language') }}</label>
-          <select
-            id="company-locale"
-            name="locale"
-            (change)="locale.set($any($event.target).value)"
-          >
-            @for (language of languages; track language) {
-              <option [value]="language" [lang]="language" [selected]="language === locale()">
-                {{ names[language] }}
-              </option>
-            }
-          </select>
-        </div>
-        <div class="field">
-          <label class="field-label" for="company-timezone">{{
-            i18n.t('settings.timezone')
-          }}</label>
-          <select
-            id="company-timezone"
-            name="timezone"
-            (change)="timezone.set($any($event.target).value)"
-            aria-describedby="tz-hint"
-          >
-            @for (zone of zones; track zone) {
-              <option [value]="zone" [selected]="zone === timezone()">{{ zone }}</option>
-            }
-          </select>
-          <span id="tz-hint" class="muted small">{{ i18n.t('settings.timezoneHint') }}</span>
-        </div>
-        @if (message(); as message) {
-          <p class="notice" [class.notice-error]="message.error" role="status">
-            {{ message.text }}
-          </p>
-        }
-        <button type="submit" class="btn btn-primary" [disabled]="busy() || name().trim() === ''">
-          {{ busy() ? i18n.t('common.saving') : i18n.t('common.save') }}
-        </button>
-      </form>
-      <flie-photo-settings />
-      <flie-retention-settings />
-      <flie-compliance-settings />
+      <!-- Laptops: the short company settings on the left, the record periods beside them. -->
+      <div class="col col-side">
+        <form class="card form" (submit)="save($event)">
+          <div class="field">
+            <label class="field-label" for="company-name">{{ i18n.t('settings.name') }}</label>
+            <input
+              id="company-name"
+              name="displayName"
+              required
+              maxlength="120"
+              [value]="name()"
+              (input)="name.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label class="field-label" for="company-locale">{{
+              i18n.t('settings.language')
+            }}</label>
+            <select
+              id="company-locale"
+              name="locale"
+              (change)="locale.set($any($event.target).value)"
+            >
+              @for (language of languages; track language) {
+                <option [value]="language" [lang]="language" [selected]="language === locale()">
+                  {{ names[language] }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="company-timezone">{{
+              i18n.t('settings.timezone')
+            }}</label>
+            <select
+              id="company-timezone"
+              name="timezone"
+              (change)="timezone.set($any($event.target).value)"
+              aria-describedby="tz-hint"
+            >
+              @for (zone of zones; track zone) {
+                <option [value]="zone" [selected]="zone === timezone()">{{ zone }}</option>
+              }
+            </select>
+            <span id="tz-hint" class="muted small">{{ i18n.t('settings.timezoneHint') }}</span>
+          </div>
+          @if (message(); as message) {
+            <p class="notice" [class.notice-error]="message.error" role="status">
+              {{ message.text }}
+            </p>
+          }
+          <button type="submit" class="btn btn-primary" [disabled]="busy() || name().trim() === ''">
+            {{ busy() ? i18n.t('common.saving') : i18n.t('common.save') }}
+          </button>
+        </form>
+        <flie-photo-settings />
+        <flie-compliance-settings />
+      </div>
+      <div class="col col-main">
+        <flie-retention-settings />
+      </div>
     </div>
   `,
 })

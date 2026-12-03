@@ -67,6 +67,22 @@ const FIELDS: readonly PeriodField[] = [
 @Component({
   selector: 'flie-retention-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .form {
+      container-type: inline-size;
+    }
+    /* A wide card: the periods in two columns, each with its explanation. */
+    @container (min-width: 40rem) {
+      .form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1.5rem;
+        align-items: start;
+      }
+      .form > :not(.field) {
+        grid-column: 1 / -1;
+      }
+    }
+  `,
   template: `
     <form
       class="card form"

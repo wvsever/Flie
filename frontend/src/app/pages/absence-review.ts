@@ -37,6 +37,9 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
   selector: 'flie-absence-review',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    .card {
+      container-type: inline-size;
+    }
     .request {
       display: grid;
       gap: 0.5rem;
@@ -63,6 +66,24 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
     }
     .decide select {
       width: 100%;
+    }
+    /* A wide card: who and when on the left, the decision beside it on the same line. */
+    @container (min-width: 44rem) {
+      .request {
+        grid-template-columns: minmax(0, 1fr) minmax(24rem, 32rem);
+        align-items: end;
+        column-gap: 1.5rem;
+      }
+      .request > :not(.row-main, .decide) {
+        grid-column: 1 / -1;
+      }
+      .request > .row-main {
+        align-self: center;
+      }
+      .request > .decide {
+        grid-column: 2;
+        grid-row: 1;
+      }
     }
   `,
   template: `

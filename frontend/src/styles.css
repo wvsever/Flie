@@ -378,7 +378,7 @@ main:focus {
   }
 
   .page-split.page-split-form {
-    grid-template-columns: minmax(19rem, 2fr) minmax(0, 3fr);
+    grid-template-columns: minmax(19rem, 1fr) minmax(0, 2fr);
   }
 
   /* Without a side column (for example a supervisor on Sites), keep one readable column. */
@@ -943,4 +943,34 @@ flie-erase-worker {
 
 .update-bar .btn {
   min-height: 44px;
+}
+
+/* Laptops with a mouse: denser controls, a row's actions beside its text rather than under it,
+   and wider two-column pages. */
+@media (min-width: 1024px) and (pointer: fine) {
+  input,
+  select,
+  .btn {
+    min-height: 40px;
+  }
+
+  .row-main {
+    flex: 1 1 14rem;
+  }
+
+  .row .btn {
+    min-height: 36px;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .row :is(input, select) {
+    min-height: 36px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page-split {
+    max-width: 88rem;
+  }
 }

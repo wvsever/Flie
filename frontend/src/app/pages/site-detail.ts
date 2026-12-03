@@ -40,7 +40,7 @@ import { localToday } from '../shared/today';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page">
+    <div class="page page-split">
       <a class="back-link" routerLink="/sites">← {{ i18n.t('sites.back') }}</a>
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
@@ -56,106 +56,110 @@ import { localToday } from '../shared/today';
           }
         </header>
 
-        <section class="card" aria-labelledby="crew-heading">
-          <h2 id="crew-heading">{{ i18n.t('sites.crew') }}</h2>
-          @if (assignments().length === 0) {
-            <p class="muted">{{ i18n.t('sites.noCrew') }}</p>
-          }
-          <ul class="rows">
-            @for (assignment of assignments(); track assignment.id) {
-              <li class="row" [class.row-inactive]="isEnded(assignment)">
-                <div class="row-main">
-                  <span class="row-title">{{ assignment.workerName }}</span>
-                  <span class="row-meta">
-                    <span class="badge">{{ i18n.siteRole(assignment.siteRole) }}</span>
-                    · {{ period(assignment) }}
-                  </span>
-                </div>
-                @if (admin() && !isEnded(assignment)) {
-                  <div class="row-actions">
-                    <flie-end-date
-                      [label]="i18n.t('sites.endAssignment', { name: assignment.workerName })"
-                      [buttonText]="i18n.t('sites.endShort')"
-                      [min]="assignment.startsOn"
-                      [defaultDate]="today()"
-                      [disabled]="busy()"
-                      (endConfirmed)="endAssignment(assignment, $event)"
-                    />
-                  </div>
-                }
-              </li>
+        <!-- Laptops: the crew and its work in the main column, the site's settings beside it. -->
+        <div class="col col-main">
+          <section class="card" aria-labelledby="crew-heading">
+            <h2 id="crew-heading">{{ i18n.t('sites.crew') }}</h2>
+            @if (assignments().length === 0) {
+              <p class="muted">{{ i18n.t('sites.noCrew') }}</p>
             }
-          </ul>
-        </section>
+            <ul class="rows">
+              @for (assignment of assignments(); track assignment.id) {
+                <li class="row" [class.row-inactive]="isEnded(assignment)">
+                  <div class="row-main">
+                    <span class="row-title">{{ assignment.workerName }}</span>
+                    <span class="row-meta">
+                      <span class="badge">{{ i18n.siteRole(assignment.siteRole) }}</span>
+                      · {{ period(assignment) }}
+                    </span>
+                  </div>
+                  @if (admin() && !isEnded(assignment)) {
+                    <div class="row-actions">
+                      <flie-end-date
+                        [label]="i18n.t('sites.endAssignment', { name: assignment.workerName })"
+                        [buttonText]="i18n.t('sites.endShort')"
+                        [min]="assignment.startsOn"
+                        [defaultDate]="today()"
+                        [disabled]="busy()"
+                        (endConfirmed)="endAssignment(assignment, $event)"
+                      />
+                    </div>
+                  }
+                </li>
+              }
+            </ul>
+          </section>
 
-        <flie-site-work-orders
-          [siteId]="site.id"
-          [assignments]="assignments()"
-          [canManage]="admin()"
-          [siteActive]="site.state === 'active'"
-        />
+          <flie-site-work-orders
+            [siteId]="site.id"
+            [assignments]="assignments()"
+            [canManage]="admin()"
+            [siteActive]="site.state === 'active'"
+          />
+        </div>
 
         @if (admin() && site.state === 'active') {
-          <section class="card" aria-labelledby="assign-heading">
-            <h2 id="assign-heading">{{ i18n.t('sites.assign') }}</h2>
-            <form class="form" (submit)="assign($event)">
-              <div class="field">
-                <label class="field-label" for="assign-worker">{{ i18n.t('sites.worker') }}</label>
-                <select
-                  id="assign-worker"
-                  required
-                  (change)="workerId.set($any($event.target).value)"
-                >
-                  <option value="" [selected]="workerId() === ''" disabled>—</option>
-                  @for (worker of activeWorkers(); track worker.id) {
-                    <option [value]="worker.id" [selected]="worker.id === workerId()">
-                      {{ worker.displayName }}
-                    </option>
-                  }
-                </select>
-              </div>
-              <div class="form-row">
+          <div class="col col-side">
+            <section class="card" aria-labelledby="assign-heading">
+              <h2 id="assign-heading">{{ i18n.t('sites.assign') }}</h2>
+              <form class="form" (submit)="assign($event)">
                 <div class="field">
-                  <label class="field-label" for="assign-role">{{
-                    i18n.t('sites.siteRole')
+                  <label class="field-label" for="assign-worker">{{
+                    i18n.t('sites.worker')
                   }}</label>
-                  <select id="assign-role" (change)="siteRole.set($any($event.target).value)">
-                    @for (role of siteRoles; track role) {
-                      <option [value]="role" [selected]="role === siteRole()">
-                        {{ i18n.siteRole(role) }}
+                  <select
+                    id="assign-worker"
+                    required
+                    (change)="workerId.set($any($event.target).value)"
+                  >
+                    <option value="" [selected]="workerId() === ''" disabled>—</option>
+                    @for (worker of activeWorkers(); track worker.id) {
+                      <option [value]="worker.id" [selected]="worker.id === workerId()">
+                        {{ worker.displayName }}
                       </option>
                     }
                   </select>
                 </div>
-                <div class="field grow">
-                  <label class="field-label" for="assign-start">{{
-                    i18n.t('sites.startsOn')
-                  }}</label>
-                  <input
-                    id="assign-start"
-                    type="date"
-                    required
-                    [value]="startsOn()"
-                    (input)="startsOn.set($any($event.target).value)"
-                  />
+                <div class="form-row">
+                  <div class="field">
+                    <label class="field-label" for="assign-role">{{
+                      i18n.t('sites.siteRole')
+                    }}</label>
+                    <select id="assign-role" (change)="siteRole.set($any($event.target).value)">
+                      @for (role of siteRoles; track role) {
+                        <option [value]="role" [selected]="role === siteRole()">
+                          {{ i18n.siteRole(role) }}
+                        </option>
+                      }
+                    </select>
+                  </div>
+                  <div class="field grow">
+                    <label class="field-label" for="assign-start">{{
+                      i18n.t('sites.startsOn')
+                    }}</label>
+                    <input
+                      id="assign-start"
+                      type="date"
+                      required
+                      [value]="startsOn()"
+                      (input)="startsOn.set($any($event.target).value)"
+                    />
+                  </div>
                 </div>
-              </div>
-              <button
-                type="submit"
-                class="btn btn-primary"
-                [disabled]="busy() || workerId() === '' || startsOn() === ''"
-              >
-                {{ i18n.t('common.add') }}
-              </button>
-            </form>
-          </section>
-        }
-
-        @if (admin() && site.state === 'active') {
-          <flie-site-region [site]="site" (saved)="replaceSite($event)" />
-          <flie-site-declarations [siteId]="site.id" />
-          <flie-official-link [site]="site" (saved)="replaceSite($event)" />
-          <flie-site-qr [siteId]="site.id" [siteLabel]="site.label" />
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  [disabled]="busy() || workerId() === '' || startsOn() === ''"
+                >
+                  {{ i18n.t('common.add') }}
+                </button>
+              </form>
+            </section>
+            <flie-site-region [site]="site" (saved)="replaceSite($event)" />
+            <flie-site-declarations [siteId]="site.id" />
+            <flie-official-link [site]="site" (saved)="replaceSite($event)" />
+            <flie-site-qr [siteId]="site.id" [siteLabel]="site.label" />
+          </div>
         }
       }
     </div>
