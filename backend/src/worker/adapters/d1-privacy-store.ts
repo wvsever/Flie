@@ -232,6 +232,15 @@ const SECTIONS: readonly {
           FROM worker_official_ids WHERE worker_id = ?1`,
   },
   {
+    // The dossier (BC4, ADR 0031): the documents recorded for this person, withdrawn ones too.
+    name: 'dossierDocuments',
+    by: 'worker',
+    sql: `SELECT id, kind, label, reference, issuing_country AS issuingCountry,
+            valid_from AS validFrom, valid_until AS validUntil, note, checked_on AS checkedOn,
+            withdrawn_on AS withdrawnOn
+          FROM dossier_documents WHERE worker_id = ?1 ORDER BY valid_from`,
+  },
+  {
     name: 'auditEvents',
     by: 'both',
     sql: `SELECT id, CASE WHEN actor_user_id = ?1 THEN 'by this person' ELSE 'about this person' END AS relation,
@@ -439,6 +448,12 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         .bind(u),
       this.db.prepare('DELETE FROM invitations WHERE accepted_user_id = ?1').bind(u),
       this.db.prepare('DELETE FROM absences WHERE worker_id = ?1').bind(w),
+      // A photo shared with customers (BC18) stops being shown with it.
+      this.db
+        .prepare(
+          'DELETE FROM shared_photos WHERE photo_id IN (SELECT id FROM work_order_photos WHERE uploader_user_id = ?1)',
+        )
+        .bind(u),
       this.db.prepare('DELETE FROM work_order_photos WHERE uploader_user_id = ?1').bind(u),
       // Approval snapshots carry the name shown in exports: replace it with the label.
       this.db
@@ -477,13 +492,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
       // Crew messages sent to them and their confirmations (ADR 0033); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;
     return {
-      workerLabel: name(12),
-      memberLabel: name(13),
-      photosDeleted: results[8]?.meta.changes ?? 0,
+      workerLabel: name(13),
+      memberLabel: name(14),
+      photosDeleted: results[9]?.meta.changes ?? 0,
     };
   }
 }

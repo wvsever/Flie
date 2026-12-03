@@ -462,7 +462,7 @@ Counterparty checks with timestamp and official evidence; fresh check before app
 
 **Subcontractor and posted-worker compliance dossier**
 
-**Status** — Planned (P1); no implementation evidence.
+**Status** — Partly implemented (BC4 first slice, P1, 3 December 2026, [ADR 0031](adr/0031-subcontractor-dossier.md), accepted): documents per worker and employer recorded by hand as a reference and validity, a posting status per engagement, expiry and adviser questions worked out in the browser, and an Overview count; administrators only, no copies, nothing sent. Evidence: [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd). Reminders by e-mail, KBO working partners and Dimona references remain.
 
 Record company and engagement, contract scope and actual work, necessary Limosa/A1/permit/insurance/qualification evidence, expiry, review and reminders. Add KBO working partners/helpers and Dimona references where applicable. Optional worker languages after pilot discovery.
 
@@ -642,7 +642,7 @@ For a private customer who applies for a regional renovation premium, produce th
 
 **Customer access per project**
 
-**Status** — Partly done. Customer accounts by invitation, confirmed visits and "I can't be there" work locally with synthetic data ([ADR 0029](adr/0029-customer-access.md#first-slice-3-december-2026)), and so does the read-only link: it shows the visits, expires within 90 days, can be revoked and counts its openings ([second slice](adr/0029-customer-access.md#second-slice-the-read-only-link-3-december-2026)). Customers are deactivated when access ends, and administrators export and erase them; customers and visits follow ended-record retention ([amendment](adr/0029-customer-access.md#amendment-ending-access-export-and-erasure-accepted-3-december-2026), accepted by the owner on 3 December 2026). Progress photos (also on the link) and approvals are planned.
+**Status** — Partly done. Customer accounts by invitation, confirmed visits and "I can't be there" work locally with synthetic data ([ADR 0029](adr/0029-customer-access.md#first-slice-3-december-2026)), and so does the read-only link: it shows the visits, expires within 90 days, can be revoked and counts its openings ([second slice](adr/0029-customer-access.md#second-slice-the-read-only-link-3-december-2026)). Customers are deactivated when access ends, and administrators export and erase them; customers and visits follow ended-record retention ([amendment](adr/0029-customer-access.md#amendment-ending-access-export-and-erasure-accepted-3-december-2026), accepted by the owner on 3 December 2026). Progress photos the office chooses show in the customer's area and on the read-only link ([third slice](adr/0029-customer-access.md#third-slice-progress-photos)). Approvals are planned.
 
 A customer of the company signs in, after an invitation, to follow their own projects: when the company is coming (a date and a morning, afternoon or whole-day window, what to prepare, and any move), and later selected progress photos, extra works to approve and the handover sign-off. The customer can say they cannot be there; the office decides. For small jobs the office may share a read-only link instead, which shows the visits and selected photos, expires and can be revoked. Customers never see worker names, hours, costs or other projects.
 

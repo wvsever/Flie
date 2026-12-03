@@ -139,7 +139,7 @@ describe('retention of ended and archived records', () => {
     ).toBeGreaterThan(0);
   });
 
-  it("deletes a former worker's national number and an archived site's place with them", async () => {
+  it("deletes a former worker's national number, dossier and an archived site's place with them", async () => {
     await setEndedYears(admin, 1);
     const old = await former(addDays(cutoff(), -1));
     const at = on(cutoff());
@@ -148,12 +148,20 @@ describe('retention of ended and archived records', () => {
         "INSERT INTO worker_official_ids (worker_id, national_number_ciphertext, national_number_last4, updated_by, updated_at) VALUES (?, 'v1.c3ludGhldGlj.c2VhbGVk', '0172', ?, ?)",
       ).bind(old.worker, DEMO.admin, at),
       env.DB.prepare(
+        "INSERT INTO dossier_documents (id, worker_id, kind, reference, valid_from, created_at, updated_at) VALUES (?, ?, 'limosa', 'SYNTH-L1', '2025-01-06', ?, ?)",
+      ).bind(crypto.randomUUID(), old.worker, at, at),
+      env.DB.prepare(
         "INSERT INTO site_official_places (worksite_id, kind, latitude, longitude, updated_by, updated_at) VALUES (?, 'coordinates', 51.05, 3.72, ?, ?)",
       ).bind(old.site, DEMO.admin, at),
     ]);
     await runMaintenance();
     expect(
       await env.DB.prepare('SELECT count(*) AS n FROM worker_official_ids WHERE worker_id = ?')
+        .bind(old.worker)
+        .first('n'),
+    ).toBe(0);
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM dossier_documents WHERE worker_id = ?')
         .bind(old.worker)
         .first('n'),
     ).toBe(0);

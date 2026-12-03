@@ -319,3 +319,138 @@ test('an administrator shares a read-only link, anyone with it sees the visits, 
   await visitorContext.close();
   await adminContext.close();
 });
+
+/** A real 1×1 PNG, so the browser decodes and re-encodes it like a camera photo. */
+const PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+  'base64',
+);
+
+test('an administrator shows a work-order photo to the customer, who sees it in their area and on the link', async ({
+  browser,
+}) => {
+  const title = `Progress photo ${String(Date.now())} (demo)`;
+  const name = `Petra Homeowner ${String(Date.now())} (demo)`;
+  const label = `Photos for the homeowner ${String(Date.now())}`;
+
+  // A work order at the project's site with one photo from the assigned worker.
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  const adminProblems = collectProblems(admin);
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto(`/sites/${HARBOUR_SITE}`);
+  const orders = admin.getByRole('region', { name: 'Work orders' });
+  await orders.getByLabel('Title').fill(title);
+  await orders.getByRole('button', { name: 'Create' }).click();
+  const row = orders.getByRole('listitem').filter({ hasText: title });
+  await row.getByLabel('Assign to').selectOption({ label: 'Robin Worker (demo)' });
+  await row.getByRole('button', { name: 'Assign' }).click();
+  await expect(row).toContainText('For Robin Worker (demo)');
+
+  const workerContext = await browser.newContext();
+  const worker = await workerContext.newPage();
+  await signInAs(worker, /Robin Worker/);
+  const mine = worker
+    .getByRole('region', { name: 'Work orders' })
+    .getByRole('listitem')
+    .filter({ hasText: title });
+  await mine.getByRole('button', { name: 'Start' }).click();
+  await expect(mine).toContainText('In progress');
+  await mine
+    .getByLabel('Add photo')
+    .setInputFiles({ name: 'site.png', mimeType: 'image/png', buffer: PNG });
+  await expect(mine).toContainText('Photo added.', { timeout: 20_000 });
+  // The worker is not offered the choice: only administrators share photos.
+  await mine.getByRole('button', { name: 'Show photos' }).click();
+  await expect(mine.getByRole('img', { name: `Photo 1 of ${title}` })).toBeVisible();
+  await expect(mine.getByRole('checkbox')).toHaveCount(0);
+  await workerContext.close();
+
+  // The administrator shows it to the project's customers from the site's work orders.
+  await admin.reload();
+  const review = admin
+    .getByRole('region', { name: 'Work orders' })
+    .getByRole('listitem')
+    .filter({ hasText: title });
+  await review.getByRole('button', { name: 'Show photos' }).click();
+  const thumbnail = review.getByRole('img', { name: `Photo 1 of ${title}` });
+  await expect(thumbnail).toBeVisible();
+  const photoId = ((await thumbnail.getAttribute('src')) ?? '').split('/').pop() ?? '';
+  expect(photoId).toMatch(/^[0-9a-f-]{36}$/);
+  const toggle = review.getByRole('checkbox', { name: 'Show photo 1 to the customer' });
+  await toggle.check();
+  await expect(review.getByRole('status')).toContainText('The customer now sees this photo.');
+  await expectNoAxeViolations(admin);
+
+  // A customer with access sees it under Photos, with the site and the date, nothing more.
+  const customerId = await addCustomer(admin, name);
+  const card = admin.getByRole('article', { name });
+  await card.getByRole('button', { name: 'Give access to a project' }).click();
+  await card.getByLabel('Project', { exact: true }).selectOption({ label: HARBOUR_PROJECT });
+  await card.getByRole('button', { name: 'Give access' }).click();
+  await expect(card.getByRole('listitem').filter({ hasText: HARBOUR_PROJECT })).toBeVisible();
+
+  const customerContext = await browser.newContext();
+  const customer = await customerContext.newPage();
+  const customerProblems = collectProblems(customer);
+  await signInAsCustomer(customer, customerId);
+  const project = customer.getByRole('region', { name: HARBOUR_PROJECT });
+  await expect(project.getByRole('heading', { level: 3, name: 'Photos' })).toBeVisible();
+  const theirs = project.locator(`li[data-photo="${photoId}"]`);
+  await expect(theirs).toContainText('Harbour Lane 12 (demo)');
+  // Each photo is fetched only once it scrolls into view.
+  await theirs.scrollIntoViewIfNeeded();
+  const image = theirs.getByRole('img');
+  await expect(image).toHaveAttribute('src', /^blob:/);
+  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1);
+  const text = await customer.locator('main').innerText();
+  for (const hidden of ['Robin Worker', title]) expect(text).not.toContain(hidden);
+  await expectNoAxeViolations(customer);
+
+  // The read-only link shows it too, fetched with the token in the request body.
+  await admin.goto(`/sites/${HARBOUR_SITE}`);
+  const links = admin.getByRole('group', { name: 'Share a read-only link' });
+  await links.getByLabel('Note for yourself').fill(label);
+  await links.getByRole('button', { name: 'Create link' }).click();
+  const url = await links.getByLabel(`Read-only link “${label}”`).inputValue();
+  const visitorContext = await browser.newContext();
+  const visitor = await visitorContext.newPage();
+  const visitorProblems = collectProblems(visitor);
+  const imageRequests: string[] = [];
+  visitor.on('request', (request) => {
+    if (request.url().includes('/project-link/photos/')) imageRequests.push(request.url());
+  });
+  await visitor.goto(url);
+  await expect(visitor.getByRole('heading', { level: 1 })).toHaveText(HARBOUR_PROJECT);
+  await visitor.locator(`li[data-photo="${photoId}"]`).scrollIntoViewIfNeeded();
+  const shown = visitor.locator(`li[data-photo="${photoId}"]`).getByRole('img');
+  await expect.poll(() => shown.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1);
+  const token = url.split('#token=')[1] ?? '';
+  expect(imageRequests.length).toBeGreaterThan(0);
+  for (const requested of imageRequests) expect(requested).not.toContain(token);
+  await expectNoAxeViolations(visitor);
+
+  // Unsharing takes it away at once, from the customer and from the link.
+  await admin.goto(`/sites/${HARBOUR_SITE}`);
+  const again = admin
+    .getByRole('region', { name: 'Work orders' })
+    .getByRole('listitem')
+    .filter({ hasText: title });
+  await again.getByRole('button', { name: 'Show photos' }).click();
+  await again.getByRole('checkbox', { name: 'Show photo 1 to the customer' }).uncheck();
+  await expect(again.getByRole('status')).toContainText('The customer no longer sees this photo.');
+  await customer.reload();
+  await expect(customer.getByRole('heading', { level: 1, name: 'Your visits' })).toBeVisible();
+  await expect(customer.locator(`li[data-photo="${photoId}"]`)).toHaveCount(0);
+  const reopened = await visitorContext.newPage();
+  await reopened.goto(url);
+  await expect(reopened.getByRole('heading', { level: 1 })).toHaveText(HARBOUR_PROJECT);
+  await expect(reopened.locator(`li[data-photo="${photoId}"]`)).toHaveCount(0);
+
+  expect(adminProblems).toEqual([]);
+  expect(customerProblems).toEqual([]);
+  expect(visitorProblems).toEqual([]);
+  await visitorContext.close();
+  await customerContext.close();
+  await adminContext.close();
+});

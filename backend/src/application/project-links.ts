@@ -1,7 +1,8 @@
 /**
  * Read-only project links (BC18 slice 2, ADR 0029). An administrator shares a link for a small
  * job instead of inviting a customer to an account. The link shows the project's visits exactly
- * as a customer with an account sees them, minus flags, and allows no action.
+ * as a customer with an account sees them, minus flags, and the photos the office shared
+ * (slice 3), and allows no action.
  *
  * The 256-bit token is returned once when the link is made and travels in the URL fragment;
  * only its SHA-256 hash is stored. Anyone holding a working link may open it, so the public
@@ -19,8 +20,17 @@ import {
 import { hasPermission } from '../domain/roles';
 import { customerVisits, type VisitWindow } from '../domain/visits';
 import type { Actor, Clock, Random, TokenHasher } from './identity-ports';
-import type { ProjectLinkStore, StoredProjectLink } from './project-link-ports';
+import type { PhotoStore } from './photo-ports';
+import type { ObjectStore } from './ports';
+import type { LinkWithProject, ProjectLinkStore, StoredProjectLink } from './project-link-ports';
 import { fail, ok, type Result } from './result';
+import {
+  SHARED_PHOTO_LIMIT,
+  sharedPhotoBytes,
+  sharedPhotoView,
+  type CustomerPhoto,
+  type SharedPhotoBytes,
+} from './shared-photos';
 import type { SiteStore } from './site-ports';
 import type { VisitSlot, VisitStore } from './visits-ports';
 
@@ -28,6 +38,9 @@ export interface ProjectLinkDeps {
   readonly store: SiteStore;
   readonly links: ProjectLinkStore;
   readonly visits: VisitStore;
+  /** Shared progress photos (BC18 slice 3) and their bytes. */
+  readonly photos: PhotoStore;
+  readonly objects: ObjectStore;
   readonly clock: Clock;
   readonly random: Random;
   readonly hash: TokenHasher;
@@ -71,6 +84,8 @@ export interface LinkView {
   readonly projectLabel: string;
   readonly companyName: string;
   readonly visits: readonly LinkVisit[];
+  /** The photos the office shared with the project's customers, newest first. */
+  readonly photos: readonly CustomerPhoto[];
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -195,22 +210,17 @@ export async function revokeProjectLink(
 }
 
 /**
- * The public view behind a link token: the company's name, the project's label and its visits
- * as a customer sees them, without flags. Not-found for an unknown, revoked or expired token and
+ * The public view behind a link token: the company's name, the project's label, its visits as a
+ * customer sees them, without flags, and the photos the office shared. Not-found for an unknown, revoked or expired token and
  * for an archived project, all alike. Each successful view is counted.
  */
 export async function viewProjectLink(
   deps: ProjectLinkDeps,
   input: unknown,
 ): Promise<Result<LinkView>> {
-  const token = asBody(input)['token'];
-  if (typeof token !== 'string')
-    return fail({ kind: 'invalid', field: 'token', reason: 'required' });
-  if (!plausibleLinkToken(token)) return fail({ kind: 'not-found' });
-  const link = await deps.links.findByTokenHash(await deps.hash(token));
-  const today = await companyToday(deps);
-  if (link === null || link.projectState !== 'active' || linkState(link, today) !== 'active')
-    return fail({ kind: 'not-found' });
+  const found = await usableLink(deps, input);
+  if (!found.ok) return found;
+  const { link, today } = found.value;
 
   const visits = customerVisits(await deps.visits.listForProject(link.projectId), today).map(
     (visit): LinkVisit => ({
@@ -224,6 +234,48 @@ export async function viewProjectLink(
       movedFrom: visit.movedFrom,
     }),
   );
+  const photos = (await deps.photos.listShared(link.projectId, SHARED_PHOTO_LIMIT)).map(
+    sharedPhotoView,
+  );
   await deps.links.recordOpening(link.id, new Date(deps.clock.now()).toISOString());
-  return ok({ projectLabel: link.projectLabel, companyName: await deps.companyName(), visits });
+  return ok({
+    projectLabel: link.projectLabel,
+    companyName: await deps.companyName(),
+    visits,
+    photos,
+  });
+}
+
+/**
+ * The bytes of one photo shared with the link's project. The token travels in the request body,
+ * never in a URL, and is checked exactly as for the view on every request, so a revoked or
+ * expired link stops serving photos at once. Not counted as an opening.
+ */
+export async function readLinkPhoto(
+  deps: ProjectLinkDeps,
+  input: unknown,
+  photoId: string,
+): Promise<Result<SharedPhotoBytes>> {
+  const found = await usableLink(deps, input);
+  if (!found.ok) return found;
+  return sharedPhotoBytes(deps, found.value.link.projectId, photoId);
+}
+
+/**
+ * The link behind a token in a request body, while it works: not-found for an unknown, revoked
+ * or expired token and for an archived project, all alike.
+ */
+async function usableLink(
+  deps: ProjectLinkDeps,
+  input: unknown,
+): Promise<Result<{ link: LinkWithProject; today: LocalDate }>> {
+  const token = asBody(input)['token'];
+  if (typeof token !== 'string')
+    return fail({ kind: 'invalid', field: 'token', reason: 'required' });
+  if (!plausibleLinkToken(token)) return fail({ kind: 'not-found' });
+  const link = await deps.links.findByTokenHash(await deps.hash(token));
+  const today = await companyToday(deps);
+  if (link === null || link.projectState !== 'active' || linkState(link, today) !== 'active')
+    return fail({ kind: 'not-found' });
+  return ok({ link, today });
 }

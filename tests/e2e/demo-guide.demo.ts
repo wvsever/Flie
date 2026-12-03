@@ -44,7 +44,8 @@ test.describe('as a worker, on a phone', () => {
       }
     });
     await signInAs(page, 'Dries Aerts');
-    await expect(page.getByText('Kapucijnenvoer 41, 8000 Brugge')).toBeVisible();
+    // The time card repeats the address once he has started there.
+    await expect(page.getByText('Kapucijnenvoer 41, 8000 Brugge').first()).toBeVisible();
     // Today lists only today's site, not the yard or Gent he goes to on other days.
     const sites = page.getByRole('region', { name: /Je werven? vandaag/ });
     await expect(sites.getByText('Stapelplaats Kortrijk')).toHaveCount(0);

@@ -724,6 +724,15 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Results: the chain of companies on a project (BC2, first slice), 3 December 2026** — [ADR 0030](adr/0030-project-chain.md), accepted, migration `0038`. Local only, synthetic company numbers and references; nothing sent.
 
+**Results: the subcontractor and posted-worker dossier (BC4, first slice), 3 December 2026** — [ADR 0031](adr/0031-subcontractor-dossier.md), accepted, migration `0041`. Local only, synthetic references; nothing is sent to or checked with any service. Linux container with 4 CPU cores, Node 22.23.5, on top of `5e7c832`.
+
+- **API:** `backend/test/worker/dossier-api.test.ts`, 9 tests: documents for a worker and an employer recorded and listed, with the audit trail holding no reference; supervisors and workers refused with 403 on every route and a signed-out request with 401; an unknown worker, employer, document or engagement answered with 404; each kind checked against its subject and fields (a worker's kind on an employer, both subjects, an unknown country, a country on a Limosa declaration, a qualification without a name, a name on an A1, a last day before the first, a malformed date, a long reference, a withdrawn create); a replayed create answered with the same document and a reused id with 409; a correction against a stale version refused and a withdrawn document refused any change and gone from the list; the 21st current document refused; a posting status needing a reason for an exemption, refused on a stale version, and an employer whose company number is a chain party that hired a further subcontractor named with the project. The personal data export now has a `dossierDocuments` section, erasure deletes the person's documents and ended-record retention deletes a former worker's documents before the worker (existing privacy, erasure and retention tests extended). `backend/test/domain/dossier.test.ts`, 5 tests.
+- **Screens:** `dossier-rules.spec.ts` and `dossier.spec.ts`, 7 tests: valid, ending within 30 days (today included), ended and not yet valid; the adviser question only for a posted worker without a current Limosa or A1; subcontractors before the company; a posting status with the adviser's reason sent with its version; a document added with today as the day the original was seen, and a refusal worded. The browser test `tests/e2e/dossier.spec.ts` records a posted worker's A1 on mobile and desktop, sees the adviser question narrow from two documents to one, passes Axe and withdraws the A1; **Dossier** is in the administrator's **More** menu (`shell.spec.ts`) and in the automated accessibility pass of every screen.
+- **Demo:** `npm run demo:snapshot` wrote 3,685 rows in 51 tables with the check *a dossier with an A1 ending next week* passing; the demo guide has the steps.
+- **Capacity:** `npm run workload` passed; the heaviest night with every period set read 3,644 rows at most per request with 25 D1 calls, as before.
+- **First download:** 299.96 of 300.00 kB (80.92 kB with Brotli). An `@defer` block for the Overview line first took it to 307.94 kB by pulling Angular's defer runtime into the main chunk; a direct import keeps the line in the lazily loaded Today chunk.
+- **Full check:** `npm run check` passed in 379 s: format, lint, type checks, repository checks, backend 925 tests in workerd and 21 on Node.js, Angular 378, workloads 2, build, bundle, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo guide 11 and browser 154.
+
 `npm run check` passed with exit 0 in 5 minutes 54 seconds on the first run: 798 backend tests in workerd and 21 on Node.js, 304 Angular tests, workload 2, a first download of 299.36 kB raw and 80.92 kB with Brotli, smoke 14/14, backup 18/18 over 49 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 144 Playwright tests.
 
 | Check | Actual result |
@@ -860,7 +869,19 @@ At the owner's request the two material limits became installation settings, `MA
 | After erasure, the name, email, note and identity subject in any column of any table; another customer's rows | Pass: none; unchanged |
 | Retention of old customers, access rows, visits and links over archived sites and projects, run twice | Pass: deleted in order; the foreign-key check is empty |
 
-**Results: crew messages in each worker's language (BC20), 3 December 2026** — Local only, synthetic data. The [first slice](adr/0033-crew-messages.md) (migration 0041).
+**Results: progress photos for customers (BC18, third slice), 3 December 2026** — Local only, synthetic data. [Third slice](adr/0029-customer-access.md#third-slice-progress-photos), migration 0042. `backend/test/worker/shared-photos-api.test.ts` and `tests/e2e/customers.spec.ts`. `npm run check` after merging `main`: pass in 410.1 s, with 923 backend tests in the Workers pool and 21 on the Node.js host, 378 frontend tests, 154 browser tests, 11 demo browser tests, and the first download at 299.86 kB of the 300 kB budget.
+
+| Check | Actual result |
+|---|---|
+| Sharing or unsharing as a supervisor or employee | Pass: 403 |
+| Sharing a photo of another order or project, a reserved photo, on a site without a project or an archived project | Pass: 404, 404, 409, 409 |
+| A customer's photo list | Pass: only their project's shared photos, newest first, three fields; no uploader, title or description; 404 for others |
+| Link photos: token only in the body, GET refused, revoked, expired and unshared | Pass: 405 for GET; 404 `link-unusable`; not counted as openings |
+| Moving a site to another project | Pass: its shares are hidden from both projects' customers |
+| Share rows with photo retention, work-order retention and uploader erasure; an archived project | Pass: deleted in the same batch; the project goes once no share names it |
+| Browser: an administrator shares a photo; the customer and the link show it; the token is never in a request URL; axe; unsharing removes it | Pass |
+
+**Results: crew messages in each worker's language (BC20), 3 December 2026** — Local only, synthetic data. The [first slice](adr/0033-crew-messages.md) (migration 0043). `backend/test/worker/crew-messages-api.test.ts`, `tests/e2e/crew-messages.spec.ts` and the demo guide. `npm run check` after merging `main`: pass in 406.9 s, with 956 backend tests in the Workers pool, 21 on Node.js, 160 browser tests and 13 demo-guide tests.
 
 | Check | Actual result |
 |---|---|
@@ -874,9 +895,10 @@ At the owner's request the two material limits became installation settings, `MA
 | Retention of messages over the plan window, run twice | Pass: audit, recipients, versions and messages deleted in order; the foreign-key check is empty |
 | Browser: a supervisor sends in Dutch with a French version, a worker reads and confirms in French, the confirm button disabled offline, axe on Today and the site page | Pass on mobile and desktop chromium |
 | Demo guide: a worker reads in French and a Polish setting falls back to the original; the supervisor sees "1 van 2 bevestigd" | Pass |
-| First download with the new card and site section | 299.85 kB of the 300 kB budget |
+| First download with the new card and site section, after merging `main` | 299.98 kB of the 300 kB budget |
 
 **Not yet evidenced** — Review of the interface wording by native speakers; real crews using it on site.
+
 
 **Results: an action sent after reconnecting (T2, F1), 2 December 2026** — Local only, synthetic data. The browser test in which a customer signs completed work offline failed in about one run of three, on `main` as on this branch (2 of 6 each, both devices): after reconnecting, the signature stayed **Waiting to send**. The outbox let a sync asked for while a run was sending join that run; when the run had begun offline (the **Sign** tap itself) and had already tried the signature, the reconnect's sync ended with it, offline, and nothing tried again until the next tap. Now a call made while a run is sending gets one more run after it, shared by every call made meanwhile, and reports the first run's outcome when the second finds nothing left. **Tests:** Angular tests for a reconnect during a failing send (it fails on the old outbox) and for a burst of calls costing at most one more run; the signature test then passed 10 of 10 (5 per device). With the Today redesign merged on top of `main`, `npm run check` passed (exit 0): backend 782 and 21 tests, Angular 292, 2 workloads, bundle check (299.19 kB), smoke 14/14, backup 18/18, bootstrap 10/10, Node host 15/15, demo walk-through 10/10 and browser 142/142.
 

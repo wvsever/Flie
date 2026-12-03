@@ -48,6 +48,7 @@ test('an administrator reaches every destination from the tab bar and its More m
     'Obligations',
     'Workers',
     'People',
+    'Dossier',
     'Customers',
     'Payroll export',
     'Vehicles',

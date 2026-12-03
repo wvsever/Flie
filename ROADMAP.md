@@ -28,12 +28,12 @@ Pilot foreman-assisted entry after individual timekeeping. Sequence shared time 
 
 ## Belgian construction expansion (proposed)
 
-The [BC1–BC21 queue](docs/belgian-construction-plan.md) extends the existing phases; all entries are planned except BC1's slices, BC2's first slice, BC18's first two slices and BC20's first slice, done locally. The current engineering next task and pilot gates are unchanged.
+The [BC1–BC21 queue](docs/belgian-construction-plan.md) extends the existing phases; all entries are planned except BC1's slices and the first slices of BC2, BC4 and BC20, done locally. The current engineering next task and pilot gates are unchanged.
 
 | Sequence | Scope | Status |
 |---|---|---|
 | Parallel discovery / Phase 4 | BC1–BC3: effective-dated obligations, Catena, BillRetainment; coordinate BE1–BE3 | BC1's first slice and kept evaluations done locally ([ADR 0025](docs/adr/0025-compliance-engine.md), accepted); site regions and project scope done locally under its second amendment, and each person's duties on site under its fourth, both accepted; the rest planned. Verify the announced 1 April 2027 transition and legal instruments |
-| After internal pilot | BC4–BC6: subcontractor evidence, PC 124 payroll and mobility, weather and temporary unemployment | Planned |
+| After internal pilot | BC4–BC6: subcontractor evidence, PC 124 payroll and mobility, weather and temporary unemployment | BC4's first slice, the dossier recorded by hand, done locally ([ADR 0031](docs/adr/0031-subcontractor-dossier.md), accepted); BC5–BC6 planned |
 | After core evidence is available | BC7–BC8: site diary, inspection and safety | Planned |
 | Commercial extension | BC10: Belgian billing, extra works, cash-flow and Peppol extensions; B1–B4 dependencies | Planned |
 | Regional expansion | BC9: handover, permits, environmental and utility workflows | Planned |

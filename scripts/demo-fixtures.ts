@@ -191,6 +191,9 @@ export interface DemoText {
   readonly customer: string;
   /** The client of the flats project, at the head of its chain (BC2, ADR 0030); invented. */
   readonly flatsClient: string;
+  /** A qualification in the dossier and why one engagement is exempt (BC4, ADR 0031); invented. */
+  readonly qualification: string;
+  readonly exemptNote: string;
   /**
    * The same homeowner as a customer who follows the house renovation (BC18, ADR 0029): an
    * example.invalid address, and the notes on her visits. No note names a date.
@@ -346,6 +349,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     customer: 'Els Maes (klant, demo)',
     flatsClient: 'Woonproject Voorbeeld nv (demo, opdrachtgever)',
+    qualification: 'Basisveiligheid (demo)',
+    exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
     homeowner: {
       email: 'els.maes@example.invalid',
       prepare: 'Oprit vrijhouden voor de containerwagen en de keuken leegmaken.',
@@ -464,6 +469,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     customer: 'Claire Dubois (cliente, démo)',
     flatsClient: 'Projet Résidentiel Exemple sa (démo, maître d’ouvrage)',
+    qualification: 'Sécurité de base (démo)',
+    exemptNote: 'Conseiller : montage court, voir dossier (démo)',
     homeowner: {
       email: 'claire.dubois@example.invalid',
       prepare: 'Libérer l’allée pour le camion conteneur et vider la cuisine.',

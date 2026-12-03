@@ -36,6 +36,8 @@ const AUTH_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
   'dev.customerSignIn',
   // Opening a read-only project link (BC18): a guessed token costs a request like a sign-in.
   'projectLink.view',
+  // Each photo on a link's page carries the token again, so it is checked and counted alike.
+  'projectLink.photo',
 ]);
 
 /**

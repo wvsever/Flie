@@ -70,6 +70,10 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO worker_official_ids (worker_id, national_number_ciphertext, national_number_last4, updated_by, updated_at) VALUES (?, 'v1.c3ludGhldGlj.c2VhbGVk', '8901', ?, ?)",
     ).bind(ROBIN, DEMO.admin, at),
+    // A dossier document (BC4, ADR 0031): a reference and its days, never a copy.
+    env.DB.prepare(
+      "INSERT INTO dossier_documents (id, worker_id, kind, reference, issuing_country, valid_from, valid_until, created_at, updated_at) VALUES (?, ?, 'a1', 'SYNTH-A1-1', 'PL', '2026-05-01', '2026-10-31', ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
     env.DB.prepare(
       "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at) VALUES (?, ?, 'timesheet.approved', 'timesheet', ?, ?)",
     ).bind(crypto.randomUUID(), DEMO.admin, `${ROBIN}/2026-06-01`, at),
@@ -150,6 +154,7 @@ describe('personal data export', () => {
         'auditEvents',
         'crewMessagesReceived',
         'crewMessagesSent',
+        'dossierDocuments',
         'engagements',
         'materials',
         'member',

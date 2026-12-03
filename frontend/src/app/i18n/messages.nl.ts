@@ -9,6 +9,7 @@ export const nl: CoreMessages = {
   'app.reload': 'Vernieuwen',
   'nav.today': 'Vandaag',
   'nav.people': 'Mensen',
+  'nav.dossier': 'Dossier',
   'nav.settings': 'Instellingen',
   'nav.more': 'Meer',
   'nav.official': 'Officiële aanwezigheid',

@@ -47,6 +47,7 @@ interface View {
   projectLabel: string;
   companyName: string;
   visits: LinkVisit[];
+  photos: unknown[];
 }
 
 const today = (): string => localDateIn(new Date(), 'Europe/Brussels');
@@ -316,6 +317,8 @@ describe('opening a read-only project link', () => {
           movedFrom: null,
         },
       ],
+      // No photo is shared yet (slice 3, shared-photos-api.test.ts).
+      photos: [],
     });
     const text = JSON.stringify(body);
     for (const hidden of [

@@ -9,7 +9,7 @@ import {
 import { Router } from '@angular/router';
 import { ApiError } from '../api/api';
 import { CustomerApi } from '../api/customers';
-import type { CustomerVisit, VisitSlot, VisitWindow } from '../api/models';
+import type { CustomerPhoto, CustomerVisit, VisitSlot, VisitWindow } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
@@ -17,20 +17,24 @@ import { CustomerSession } from '../session/customer-session';
 import { afterPaint } from '../shared/focus';
 import { localToday } from '../shared/today';
 import { formatVisitDate } from '../shared/visit-format';
+import { SharedPhotoGrid, type PhotoLoader } from './shared-photo-grid';
 
 interface ProjectVisits {
   readonly id: string;
   readonly label: string;
   readonly visits: readonly CustomerVisit[];
+  readonly photos: readonly CustomerPhoto[];
+  readonly loadPhoto: PhotoLoader;
 }
 
 /**
  * What a customer sees (ADR 0029): their projects and, for each, the visits the office confirmed,
- * with what to prepare. Only what the server sends a customer is shown: never workers, hours,
+ * with what to prepare, and the progress photos the office shared. Only what the server sends a customer is shown: never workers, hours,
  * costs or addresses.
  */
 @Component({
   selector: 'flie-customer-home',
+  imports: [SharedPhotoGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .visit {
@@ -181,6 +185,8 @@ interface ProjectVisits {
               }
             </article>
           }
+          <h3 [id]="'photos-' + project.id">{{ i18n.t('sharedPhotos.title') }}</h3>
+          <flie-shared-photo-grid [photos]="project.photos" [load]="project.loadPhoto" />
         </section>
       }
     </div>
@@ -213,10 +219,14 @@ export class CustomerHome implements OnInit {
   private async load(): Promise<void> {
     const projects = await this.api.customerProjects();
     const withVisits = await Promise.all(
-      projects.map(async (project) => ({
-        ...project,
-        visits: await this.api.customerVisits(project.id),
-      })),
+      projects.map(async (project) => {
+        const [visits, photos] = await Promise.all([
+          this.api.customerVisits(project.id),
+          this.api.customerPhotos(project.id),
+        ]);
+        const loadPhoto: PhotoLoader = (photoId) => this.api.customerPhoto(project.id, photoId);
+        return { ...project, visits, photos, loadPhoto };
+      }),
     );
     this.projects.set(withVisits);
     this.loaded.set(true);

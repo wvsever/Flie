@@ -40,6 +40,10 @@ export type RouteId =
   | 'project.chain.list'
   | 'project.chain.add'
   | 'chainParty.update'
+  | 'dossier.get'
+  | 'dossierDocuments.create'
+  | 'dossierDocument.update'
+  | 'engagement.posting.set'
   | 'project.update'
   | 'worksites.list'
   | 'worksites.create'
@@ -81,6 +85,8 @@ export type RouteId =
   | 'workOrder.signature.email'
   | 'workOrder.photo.get'
   | 'workOrder.photo.put'
+  | 'workOrder.photo.share'
+  | 'workOrder.photo.unshare'
   | 'plan.get'
   | 'plan.shifts.create'
   | 'plan.shift.delete'
@@ -141,6 +147,8 @@ export type RouteId =
   | 'projectLink.revoke'
   // Public: anyone holding a read-only project link (BC18 slice 2); no session is resolved.
   | 'projectLink.view'
+  // Public: one photo shared with a link's project (BC18 slice 3); the token is in the body.
+  | 'projectLink.photo'
   | 'customers.list'
   | 'customers.create'
   | 'customers.update'
@@ -159,6 +167,8 @@ export type RouteId =
   | 'customer.session.delete'
   | 'customer.projects.list'
   | 'customer.project.visits'
+  | 'customer.project.photos'
+  | 'customer.project.photo'
   | 'customer.visit.flag';
 
 /** A route served to customers, never to members (ADR 0029). */
@@ -211,6 +221,11 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/customer/projects', methods: { GET: 'customer.projects.list' } },
   { path: '/customer/projects/:id/visits', methods: { GET: 'customer.project.visits' } },
+  { path: '/customer/projects/:id/photos', methods: { GET: 'customer.project.photos' } },
+  {
+    path: '/customer/projects/:id/photos/:photoId',
+    methods: { GET: 'customer.project.photo' },
+  },
   { path: '/customer/visits/:id/flags', methods: { POST: 'customer.visit.flag' } },
   { path: '/demo/personas', methods: { GET: 'demo.personas' } },
   { path: '/demo/persona', methods: { POST: 'demo.persona' } },
@@ -227,6 +242,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/workers/:id', methods: { PATCH: 'worker.update' } },
   { path: '/workers/:id/engagements', methods: { POST: 'worker.engagements.create' } },
   { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
+  { path: '/engagements/:id/posting', methods: { PUT: 'engagement.posting.set' } },
+  { path: '/dossier', methods: { GET: 'dossier.get' } },
+  { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
+  { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
   { path: '/projects/:id', methods: { PATCH: 'project.update' } },
   {
@@ -245,6 +264,7 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/project-links/:id/revoke', methods: { POST: 'projectLink.revoke' } },
   { path: '/project-link/view', methods: { POST: 'projectLink.view' } },
+  { path: '/project-link/photos/:photoId', methods: { POST: 'projectLink.photo' } },
   { path: '/visit-flags/:id/resolve', methods: { POST: 'visitFlag.resolve' } },
   {
     path: '/worksites/:id/crew-messages',
@@ -363,6 +383,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/work-orders/:id/photos/:photoId',
     methods: { GET: 'workOrder.photo.get', PUT: 'workOrder.photo.put' },
+  },
+  {
+    path: '/work-orders/:id/photos/:photoId/share',
+    methods: { PUT: 'workOrder.photo.share', DELETE: 'workOrder.photo.unshare' },
   },
 ];
 
