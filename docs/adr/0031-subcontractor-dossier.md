@@ -24,6 +24,6 @@ The [regulatory register](../regulations-details.md#reg-780d9ef1-f339-41fe-8732-
 
 ## Consequences
 
-One new table for documents and one new column on engagements (migration 0039), a **Dossier** page with screens in English, Dutch and French, a line on the administrator's Overview card, demo data with a domestic subcontractor, a posted worker with an A1 that ends next week and an exempt engagement, and API tests for another role, an unknown worker or employer, a stale version and a replayed create. The navigation entry adds a few bytes to the first download, which has about 100 bytes left; the page and its messages load lazily.
+One new table for documents and one new column on engagements (migration 0041), a **Dossier** page with screens in English, Dutch and French, a line on the administrator's Overview card, demo data with a domestic subcontractor, a posted worker with an A1 that ends next week and an exempt engagement, and API tests for another role, an unknown worker or employer, a stale version and a replayed create. The navigation entry adds a few bytes to the first download, which has about 100 bytes left; the page and its messages load lazily.
 
 Not in this slice: uploading copies, reminders by e-mail, a supervisor or worker view, KBO working partners and helpers, Dimona references, any rule or adapter, and checking a reference against a government service.
