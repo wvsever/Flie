@@ -79,6 +79,15 @@ const REASONS: readonly string[] = [
       margin: 0 0 0.5rem;
       break-after: avoid;
     }
+    /* The card behind a site is grey too; a coloured badge keeps the state from blending in. */
+    .badge[data-compliance='required'] {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .badge[data-compliance='unknown'] {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
     .site {
       break-inside: avoid;
       margin-bottom: 0.75rem;

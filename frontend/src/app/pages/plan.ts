@@ -86,6 +86,16 @@ interface Plan {
       min-height: 44px;
       padding: 0 0.75rem;
     }
+    @media (max-width: 767px) {
+      .week-head .row-actions {
+        flex-wrap: wrap;
+        width: 100%;
+      }
+      .week-head .btn {
+        flex: 1 1 auto;
+        padding-inline: 0.5rem;
+      }
+    }
     .grid-scroll {
       overflow-x: auto;
     }
