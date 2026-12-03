@@ -1,6 +1,9 @@
 import { expect, test } from './fixtures';
 import { collectProblems, expectNoAxeViolations, signInAs } from './support';
 
+// Goes offline: the app must come from the service worker, as on a phone.
+test.use({ serviceWorkers: 'allow' });
+
 test('a signed-out visitor is sent to sign-in without console errors', async ({ page }) => {
   const problems = collectProblems(page);
   await page.goto('/today-or-any-deep-link');
@@ -45,6 +48,8 @@ test('an administrator reaches every destination from the tab bar and its More m
     'Obligations',
     'Workers',
     'People',
+    'Dossier',
+    'Customers',
     'Payroll export',
     'Vehicles',
     'Official attendance',
@@ -215,5 +220,31 @@ test("a supervisor's Today on a laptop puts what needs attention beside their ow
   const [timeBox, overviewBox] = await Promise.all([time.boundingBox(), overview.boundingBox()]);
   if (timeBox === null || overviewBox === null) throw new Error('No boxes.');
   expect(overviewBox.x).toBeGreaterThan(timeBox.x + timeBox.width);
+  await context.close();
+});
+
+test('on a laptop, administration pages use the width: settings and identifiers side by side', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  await signInAs(page, /Alex Admin/);
+
+  /** The second box starts to the right of the first, on the same band of the page. */
+  async function beside(first: string, second: string): Promise<void> {
+    const a = page.getByRole('heading', { name: first, exact: true });
+    const b = page.getByRole('heading', { name: second, exact: true });
+    await expect(a).toBeVisible();
+    await expect(b).toBeVisible();
+    const [boxA, boxB] = await Promise.all([a.boundingBox(), b.boundingBox()]);
+    if (boxA === null || boxB === null) throw new Error('No boxes.');
+    expect(boxB.x).toBeGreaterThan(boxA.x + boxA.width);
+    expect(Math.abs(boxB.y - boxA.y)).toBeLessThan(600);
+  }
+
+  await page.goto('/settings');
+  await beside('Photo storage', 'Record retention');
+  await page.goto('/official-identifiers');
+  await beside('National numbers', 'Employer numbers');
   await context.close();
 });

@@ -1,3 +1,4 @@
+import { entriesOn, type CalendarEntry } from '../domain/calendar';
 import { isActiveOn, isLocalDate } from '../domain/dates';
 import {
   diffShifts,
@@ -19,6 +20,8 @@ export interface PlanningDeps extends SiteDeps {
 
 /** How far ahead a worker sees the published plan. */
 export const SCHEDULE_DAYS = 14;
+/** How far ahead a worker sees the company's days off: far enough to see the next closure coming. */
+export const DAYS_OFF_AHEAD = 60;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 type Body = Readonly<Record<string, unknown>>;
@@ -41,6 +44,8 @@ export interface Plan {
   readonly latestRevision: RevisionSummary | null;
   /** True when the draft from today on differs from the latest published revision. */
   readonly unpublished: boolean;
+  /** The company's days off that touch the range (BC12); the page warns about shifts on them. */
+  readonly calendar: CalendarEntry[];
 }
 
 function admin(actor: Actor | null): Result<Actor> {
@@ -76,12 +81,13 @@ export async function planFor(
   if (!isLocalDate(from) || !isLocalDate(to) || to < from || addDays(from, 62) < to)
     return fail({ kind: 'invalid', field: 'from', reason: 'range' });
   const date = await today(deps);
-  const [shifts, absences, [latest], upcoming, label] = await Promise.all([
+  const [shifts, absences, [latest], upcoming, label, calendar] = await Promise.all([
     deps.planning.shiftsBetween(from, to),
     deps.planning.absencesBetween(from, to),
     deps.planning.latestRevisions(1),
     deps.planning.shiftsBetween(date, '9999-12-31'),
     names(deps),
+    deps.planning.calendarBetween(from, to),
   ]);
   const published = latest?.shifts.filter((shift) => shift.date >= date) ?? [];
   return ok({
@@ -97,6 +103,7 @@ export async function planFor(
     latestRevision:
       latest === undefined ? null : { number: latest.number, publishedAt: latest.publishedAt },
     unpublished: !sameShifts(published, upcoming),
+    calendar,
   });
 }
 
@@ -135,7 +142,10 @@ function readText(body: Body, field: string, max: number): Result<string> {
   return ok(value.trim());
 }
 
-/** Plans a shift for a worker at a site where they are assigned, outside absences and other shifts. */
+/**
+ * Plans a shift for a worker at a site where they are assigned, outside absences and other shifts.
+ * On a company day off (BC12, ADR 0033) the administrator gives a reason, kept with the shift.
+ */
 export async function addShift(
   deps: PlanningDeps,
   actor: Actor | null,
@@ -151,7 +161,9 @@ export async function addShift(
     return fail({ kind: 'invalid', field: 'worksiteId', reason: 'uuid' });
   const note = readText(body, 'note', 500);
   if (!note.ok) return note;
-  const shift: PlannedShift = { ...slot.value, worksiteId, note: note.value };
+  const reason = readText(body, 'dayOffReason', 200);
+  if (!reason.ok) return reason;
+  const shift: PlannedShift = { ...slot.value, worksiteId, note: note.value, dayOffReason: null };
 
   const existing = await deps.planning.getShift(shift.id);
   if (existing !== null) {
@@ -166,11 +178,12 @@ export async function addShift(
   const site = await deps.store.getWorksite(worksiteId);
   if (site === null) return fail({ kind: 'invalid', field: 'worksiteId', reason: 'unknown' });
   if (site.state === 'archived') return fail({ kind: 'conflict', reason: 'site-archived' });
-  const [engagements, assignments, sameDay, absences] = await Promise.all([
+  const [engagements, assignments, sameDay, absences, calendar] = await Promise.all([
     deps.store.listEngagements(shift.workerId),
     deps.store.listAssignmentsForWorker(shift.workerId),
     deps.planning.shiftsOn(shift.workerId, shift.date),
     deps.planning.absencesOn(shift.workerId, shift.date),
+    deps.planning.calendarBetween(shift.date, shift.date),
   ]);
   if (!engagements.some((e) => isActiveOn(e, shift.date)))
     return fail({ kind: 'conflict', reason: 'no-engagement' });
@@ -180,11 +193,15 @@ export async function addShift(
     return fail({ kind: 'conflict', reason: 'overlapping-shift' });
   if (absences.some((absence) => rangesOverlap(absence, shift)))
     return fail({ kind: 'conflict', reason: 'worker-absent' });
+  // A shift may go on a day off, but only with a reason: the record says why it was planned.
+  const dayOff = entriesOn(calendar, shift.date).length > 0;
+  if (dayOff && reason.value === '') return fail({ kind: 'conflict', reason: 'company-day-off' });
+  const recorded: PlannedShift = { ...shift, dayOffReason: dayOff ? reason.value : null };
 
   const now = new Date(deps.clock.now()).toISOString();
-  if ((await deps.planning.addShift(shift, allowed.value.userId, now)) === 'duplicate-id')
+  if ((await deps.planning.addShift(recorded, allowed.value.userId, now)) === 'duplicate-id')
     return fail({ kind: 'conflict', reason: 'mutation-reused' });
-  return ok({ shift, replayed: false });
+  return ok({ shift: recorded, replayed: false });
 }
 
 export async function removeShift(
@@ -309,7 +326,11 @@ export interface MySchedule {
   readonly shifts: ShiftView[];
   /** The worker's own changes from the previous revision to this one, from today on. */
   readonly changes: (ShiftChange & { readonly worksiteLabel: string })[];
+  /** The company's days off from today on (BC12), with no origin: a worker needs the days. */
+  readonly daysOff: DayOff[];
 }
+
+export type DayOff = Omit<CalendarEntry, 'origin'>;
 
 /** The signed-in worker's published shifts for the coming two weeks and what last changed. */
 export async function mySchedule(
@@ -317,16 +338,27 @@ export async function mySchedule(
   actor: Actor | null,
 ): Promise<Result<MySchedule>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
-  const worker = await deps.store.findWorkerByUser(actor.userId);
-  const [latest, previous] = await deps.planning.latestRevisions(2);
+  const date = await today(deps);
+  const [worker, [latest, previous], calendar] = await Promise.all([
+    deps.store.findWorkerByUser(actor.userId),
+    deps.planning.latestRevisions(2),
+    deps.planning.calendarBetween(date, addDays(date, DAYS_OFF_AHEAD - 1)),
+  ]);
+  const daysOff = calendar.map(({ id, kind, name, startsOn, endsOn }) => ({
+    id,
+    kind,
+    name,
+    startsOn,
+    endsOn,
+  }));
   if (worker === null || latest === undefined)
     return ok({
       revision:
         latest === undefined ? null : { number: latest.number, publishedAt: latest.publishedAt },
       shifts: [],
       changes: [],
+      daysOff,
     });
-  const date = await today(deps);
   const last = addDays(date, SCHEDULE_DAYS - 1);
   const own = (shifts: readonly PlannedShift[]): PlannedShift[] =>
     shifts.filter(
@@ -348,5 +380,6 @@ export async function mySchedule(
             ...change,
             worksiteLabel: site(change.shift.worksiteId),
           })),
+    daysOff,
   });
 }

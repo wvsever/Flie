@@ -5,6 +5,8 @@ import { weekStart } from '../domain/timesheets';
 import type { Actor, Clock } from './identity-ports';
 import type { ObjectStore } from './ports';
 import type {
+  CustomerDataExport,
+  CustomerPrivacyStore,
   ErasureOutcome,
   ErasureStore,
   PersonalDataExport,
@@ -101,4 +103,67 @@ export async function erasePerson(
   for (const photo of await deps.erasure.uploadedPhotos(subject.userId))
     await deps.objects.delete(photo.objectKey);
   return ok(await deps.erasure.erase(subject, actor.userId, now));
+}
+
+// ---- Customers (BC18, ADR 0029 amendment "Ending access, export and erasure") -------------
+
+export interface CustomerPrivacyDeps {
+  readonly customerPrivacy: CustomerPrivacyStore;
+  readonly clock: Clock;
+}
+
+function customerAdmin(actor: Actor | null): Result<Actor> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'customers:manage')) return fail({ kind: 'forbidden' });
+  return ok(actor);
+}
+
+/** Everything Flie holds about one customer, for an access request. Administrators only; audited. */
+export async function exportCustomerData(
+  deps: CustomerPrivacyDeps,
+  actor: Actor | null,
+  customerId: string,
+): Promise<Result<CustomerDataExport>> {
+  const allowed = customerAdmin(actor);
+  if (!allowed.ok) return allowed;
+  if (!UUID.test(customerId)) return fail({ kind: 'not-found' });
+  if ((await deps.customerPrivacy.customerSubject(customerId)) === null)
+    return fail({ kind: 'not-found' });
+  const generatedAt = new Date(deps.clock.now()).toISOString();
+  const sections = await deps.customerPrivacy.collectCustomer(customerId);
+  await deps.customerPrivacy.recordCustomerExport(allowed.value.userId, customerId, generatedAt);
+  return ok({ generatedAt, subject: { customerId }, sections });
+}
+
+/**
+ * Erases one deactivated customer: the name becomes "Former customer N", and the email
+ * address, sign-in identity, sessions, invitations, project access and "I can't be there"
+ * notes are deleted. Administrators only, with the customer's name typed as confirmation.
+ * An active customer is deactivated first; a repeat answers already-erased.
+ */
+export async function eraseCustomer(
+  deps: CustomerPrivacyDeps,
+  actor: Actor | null,
+  customerId: string,
+  input: unknown,
+): Promise<Result<{ customerLabel: string }>> {
+  const allowed = customerAdmin(actor);
+  if (!allowed.ok) return allowed;
+  if (!UUID.test(customerId)) return fail({ kind: 'not-found' });
+  const subject = await deps.customerPrivacy.customerSubject(customerId);
+  if (subject === null) return fail({ kind: 'not-found' });
+  if (subject.erased) return fail({ kind: 'conflict', reason: 'already-erased' });
+  if (subject.state === 'active')
+    return fail({ kind: 'conflict', reason: 'erasure-blocked', details: ['active-customer'] });
+  const body = (typeof input === 'object' && input !== null ? input : {}) as Record<
+    string,
+    unknown
+  >;
+  if (!confirmsName(body['confirmName'], [subject.displayName]))
+    return fail({ kind: 'invalid', field: 'confirmName', reason: 'mismatch' });
+  const at = new Date(deps.clock.now()).toISOString();
+  const label = await deps.customerPrivacy.eraseCustomer(customerId, allowed.value.userId, at);
+  // Changed meanwhile (erased by another request, or made active again): nothing was erased.
+  if (label === null) return fail({ kind: 'conflict', reason: 'version-mismatch' });
+  return ok({ customerLabel: label });
 }

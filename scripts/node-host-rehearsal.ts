@@ -25,6 +25,7 @@ import { cpus, totalmem, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { S3TestServer } from '../backend/test/node/s3-test-server.ts';
+import { freshLocalDatabase } from './local-d1.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
@@ -70,8 +71,7 @@ function sourceInstallation(): { key: string; sha: string }[] {
     .replace('"../database/migrations"', JSON.stringify(join(root, 'database/migrations')))
     .replace('"../frontend/dist/frontend/browser"', JSON.stringify(staticDir));
   writeFileSync(join(source, 'wrangler.jsonc'), config);
-  wrangler(['d1', 'migrations', 'apply', 'DB']);
-  wrangler(['d1', 'execute', 'DB', '--file', join(root, 'database/seed/demo.sql')]);
+  freshLocalDatabase(join(source, '.wrangler', 'state'), true);
   const order = randomUUID();
   const now = new Date().toISOString();
   const photos = [0, 1, 2].map((index) => {

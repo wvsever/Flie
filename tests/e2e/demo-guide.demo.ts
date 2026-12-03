@@ -43,9 +43,10 @@ test.describe('as a worker, on a phone', () => {
       }
     });
     await signInAs(page, 'Dries Aerts');
-    await expect(page.getByText('Kapucijnenvoer 41, 8000 Brugge')).toBeVisible();
-    // Today lists only today's site, not the yard or Gent he goes to on other days.
+    // Today lists only today's site, not the yard or Gent he goes to on other days. During working
+    // hours the running time card names the address too.
     const sites = page.getByRole('region', { name: /Je werven? vandaag/ });
+    await expect(sites.getByText('Kapucijnenvoer 41, 8000 Brugge')).toBeVisible();
     await expect(sites.getByText('Stapelplaats Kortrijk')).toHaveCount(0);
     await expect(page.getByText(/Planningsversie 2/)).toBeVisible();
     // His two weeks vary: a Thursday in Gent and an early morning at the yard.
@@ -53,6 +54,10 @@ test.describe('as a worker, on a phone', () => {
     await expect(plan.getByText(/Appartementen Gent/).first()).toBeVisible();
     await plan.getByRole('button', { name: /Alle \d+ shiften tonen/ }).click();
     await expect(plan.getByText(/06:30–08:30 · Stapelplaats Kortrijk/)).toBeVisible();
+    // The company's days off (BC12), invented for the demo.
+    await expect(plan.getByRole('heading', { name: 'Vrije dagen van het bedrijf' })).toBeVisible();
+    await expect(plan.getByText('Collectieve rustdag (demo)')).toBeVisible();
+    await expect(plan.getByText('Bouwverlof (demo)')).toBeVisible();
     await expect(page.getByText('Badkamer: leidingen plaatsen')).toBeVisible();
     await expect(page.getByText('Bezig').first()).toBeVisible();
   });
@@ -69,9 +74,9 @@ test.describe('as a worker, on a phone', () => {
 
 test('Tom Wouters reviews weeks, the approval history and work to accept', async ({ page }) => {
   await signInAs(page, 'Tom Wouters');
-  await expect(page.getByText('Weken goed te keuren')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Weken goed te keuren' })).toBeVisible();
   await expect(
-    page.getByRole('link', { name: /Dakgoot achtergevel vervangen · Rijwoning Brugge/ }),
+    page.getByRole('link', { name: /Dakgoot achtergevel vervangen.*Rijwoning Brugge/ }),
   ).toBeVisible();
 
   await page.goto('/timesheets');
@@ -131,6 +136,26 @@ test('Kevin Vermeulen sees next week’s plan, people and an exportable week', a
   // Revision 2 moved one Thursday shift to a later start.
   await expect(page.getByText(/09:00–15:30/).first()).toBeVisible();
 
+  // The week after next: the rest day, with Dries Aerts planned on it for a reason (BC12).
+  await page.getByRole('button', { name: 'Volgende week' }).click();
+  await expect(
+    page.getByText('Vrije dag: Dringende herstelling van een dak na storm'),
+  ).toBeVisible();
+  await page.getByRole('link', { name: /^Vrije dagen/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vrije dagen');
+  // The rest day is on the Friday after next week, which may already fall in the next year.
+  const now = new Date();
+  const restDay = new Date(
+    Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7) + 18),
+  );
+  const year = restDay.getUTCFullYear();
+  if (year !== now.getFullYear())
+    await page.getByRole('button', { name: `${String(year)} →` }).click();
+  await expect(page.getByText('Collectieve rustdag (demo)')).toBeVisible();
+  await expect(
+    page.getByText('Bron: Verzonnen voor de demo, geen echte sectorkalender').first(),
+  ).toBeVisible();
+
   await page.goto('/people');
   await expect(page.getByText('Pieter Goossens')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Uitnodigingen' })).toBeVisible();
@@ -141,6 +166,33 @@ test('Kevin Vermeulen sees next week’s plan, people and an exportable week', a
   const href = await page.getByRole('link', { name: 'CSV downloaden' }).getAttribute('href');
   const csv = await page.evaluate(async (url) => (await fetch(url ?? '')).text(), href);
   expect(csv).toContain('"Tom Wouters"');
+});
+
+test('Kevin Vermeulen sees the homeowner, her visits and that she can’t be there', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page
+    .getByRole('navigation', { name: 'Hoofdmenu' })
+    .getByRole('button', { name: 'Meer' })
+    .click();
+  await page
+    .getByRole('navigation', { name: 'Hoofdmenu' })
+    .getByRole('link', { name: 'Klanten' })
+    .click();
+  const els = page.getByRole('article', { name: 'Els Maes (klant, demo)' });
+  await expect(els).toContainText('Renovatie rijwoning');
+  await expect(els.getByRole('button', { name: 'Uitnodiging maken' })).toBeVisible();
+
+  await page.goto('/sites');
+  await page.getByRole('link', { name: /Rijwoning Brugge/ }).click();
+  const visits = page.getByRole('region', { name: 'Klantbezoeken' });
+  await expect(visits.getByText('Gedaan', { exact: true })).toBeVisible();
+  await expect(visits.getByText('Gepland', { exact: true })).toBeVisible();
+  const moved = visits.getByRole('listitem').filter({ hasText: 'Verplaatst van' });
+  await expect(moved).toContainText('Oprit vrijhouden voor de containerwagen');
+  await expect(moved).toContainText('Els Maes (klant, demo) kan er niet zijn');
+  await expect(moved.getByRole('button', { name: 'Als afgehandeld markeren' })).toBeVisible();
 });
 
 test('Kevin Vermeulen sees the obligations per site on their own page', async ({ page }) => {
@@ -207,4 +259,36 @@ test('Kevin Vermeulen finds a project’s contract and chain and a site’s regi
   await expect(offices.getByLabel('Contractwaarde zonder btw (€)')).toHaveValue('');
   await page.getByRole('link', { name: 'Stapelplaats Kortrijk' }).click();
   await expect(page.getByLabel('Gewest van deze werf')).toHaveValue('');
+});
+
+test('Kevin Vermeulen sees who and what is not ready to start', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/plan');
+  const section = page.getByRole('region', { name: 'Klaar om te starten' });
+  await section.getByText('Klaar om te starten').click();
+  await expect(section.getByRole('status')).toContainText('hiaten en');
+  await expect(section).toContainText(
+    'zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat',
+  );
+  // The plan has working days only; check the next one of today and tomorrow.
+  const weekday = (offset: number): number =>
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(
+      new Intl.DateTimeFormat('en', { weekday: 'short', timeZone: 'Europe/Brussels' }).format(
+        new Date(Date.now() + offset * 86_400_000),
+      ),
+    ) + 1;
+  const day = weekday(1) <= 5 ? 1 : weekday(0) <= 5 ? 0 : null;
+  test.skip(day === null, 'Neither today nor tomorrow is a working day.');
+  if (day === 0) await section.getByRole('button', { name: 'Vandaag' }).click();
+  // Appartementen Mechelen has no declaration of works: a gap, with the site page to record it.
+  const mechelen = section.getByRole('listitem').filter({ hasText: 'Appartementen Mechelen' });
+  await expect(mechelen).toContainText('Hiaat');
+  await expect(mechelen).toContainText('geen aangifte van werken ingevuld');
+  await expect(section).toContainText('Klaar:');
+  // From Tuesday to Thursday the posted roofer, with no Limosa recorded, is a question.
+  const checked = weekday(day ?? 0);
+  if (checked >= 2 && checked <= 4)
+    await expect(
+      section.getByRole('listitem').filter({ hasText: 'gedetacheerd naar België' }),
+    ).toContainText('Niet beslist');
 });

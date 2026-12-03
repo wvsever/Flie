@@ -18,7 +18,10 @@ export default defineConfig({
   reporter: process.env['CI'] === undefined ? 'list' : [['list'], ['html', { open: 'never' }]],
   use: {
     trace: 'off',
-    serviceWorkers: 'allow',
+    // Installing the service worker fetches every script again in each new browser context,
+    // about a third of the suite's CPU. Files that test offline use turn it on with
+    // `test.use({ serviceWorkers: 'allow' })`.
+    serviceWorkers: 'block',
   },
   projects: [
     { name: 'mobile-chromium', use: { ...devices['Pixel 7'] } },

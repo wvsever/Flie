@@ -14,6 +14,11 @@ export interface PlannedShift extends TimeRange {
   readonly worksiteId: string;
   readonly date: string;
   readonly note: string;
+  /**
+   * Why the shift is planned on a company day off (BC12, ADR 0033); null when the day was not
+   * off when it was planned. Revisions published before BC12 hold no value and read as null.
+   */
+  readonly dayOffReason: string | null;
 }
 
 const CLOCK = /^([01]\d|2[0-3]):[0-5]\d$/;

@@ -82,6 +82,14 @@ export interface SiteStore {
     version: number,
     now: string,
   ): Promise<boolean>;
+  /** Records an engagement's posting status (BC4, ADR 0031); false on a stale version. */
+  setEngagementPosting(
+    actorId: string,
+    id: string,
+    posting: { readonly status: string; readonly note: string | null },
+    version: number,
+    now: string,
+  ): Promise<boolean>;
 
   listProjects(): Promise<Project[]>;
   getProject(id: string): Promise<Project | null>;

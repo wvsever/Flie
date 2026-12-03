@@ -196,6 +196,11 @@ paths:
               properties:
                 invitationToken:
                   { type: string, description: Token from an invitation link fragment. }
+                customerInvitationToken:
+                  type: string
+                  description: >-
+                    Token from a customer invitation link fragment (BC18). Never together with
+                    invitationToken; an unusable link answers 409 invitation-unusable.
                 provider:
                   type: string
                   description: Id of the provider to sign in with. Required when several are offered.
@@ -220,8 +225,10 @@ paths:
       responses:
         '302':
           description: >-
-            Redirect to / on success (to /persona for an authenticated demo reviewer) or
-            /sign-in?error=<reason>.
+            Redirect to / on success (to /customer for a customer, to /persona for an
+            authenticated demo reviewer) or /sign-in?error=<reason>. A customer invitation
+            binds the identity to that customer; an identity that already belongs to a member
+            or another customer is refused with identity-in-use.
   /dev/members:
     get:
       operationId: listDevelopmentMembers
@@ -262,6 +269,441 @@ paths:
       responses:
         '204': { description: Reviewer session cookie set; no persona yet. }
         '404': { $ref: '#/components/responses/Problem' }
+  /dev/customer-sign-in:
+    post:
+      operationId: developmentCustomerSignIn
+      summary: >-
+        Customer sign-in without a provider (BC18): local development (flag and loopback host)
+        or a public demo installation, as /dev/sign-in. 404 everywhere else.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerId]
+              properties:
+                customerId: { type: string, format: uuid }
+      responses:
+        '204': { description: Customer session cookie set. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customers:
+    get:
+      operationId: listCustomers
+      summary: Customers who follow their own projects (BC18, administrators).
+      responses:
+        '200':
+          description: Active customers first, by name; at most 500.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [customers]
+                properties:
+                  customers:
+                    type: array
+                    items: { $ref: '#/components/schemas/Customer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createCustomer
+      summary: >-
+        Adds a customer under a client-chosen id. The same id and body again returns the same
+        customer; the same id with another body answers 409 mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, displayName, email]
+              properties:
+                id: { type: string, format: uuid }
+                displayName: { type: string, minLength: 1, maxLength: 120 }
+                email:
+                  type: string
+                  minLength: 3
+                  maxLength: 254
+                  description: Contact data for the office; never used to sign in.
+      responses:
+        '201':
+          description: Created, or the same request repeated.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /customers/{id}:
+    patch:
+      operationId: updateCustomer
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedVersion]
+              properties:
+                expectedVersion: { type: integer, minimum: 1 }
+                displayName: { type: string, minLength: 1, maxLength: 120 }
+                email: { type: string, minLength: 3, maxLength: 254 }
+      responses:
+        '200':
+          description: Updated.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /customers/{id}/deactivate:
+    post:
+      operationId: deactivateCustomer
+      summary: Ends the account; its sessions and pending invitations are revoked in the same batch.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedVersion]
+              properties:
+                expectedVersion: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Deactivated.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /customers/{id}/export:
+    get:
+      operationId: exportCustomerData
+      summary: Everything Flie holds about one customer, as JSON, for an access request (administrators).
+      description: >-
+        The record (the email address is left out once erased), project access with project labels, invitations
+        without token hashes, session times, the customer's "I can't be there" notes with the visit's date, minutes
+        their requests hit a rate limit, and audit events about them. Each download is recorded in the audit trail.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The export, as an attachment.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [generatedAt, subject, sections]
+                properties:
+                  generatedAt: { type: string, format: date-time }
+                  subject:
+                    type: object
+                    required: [customerId]
+                    properties:
+                      customerId: { type: string, format: uuid }
+                  sections:
+                    { type: object, additionalProperties: { type: array, items: { type: object } } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customers/{id}/erase:
+    post:
+      operationId: eraseCustomer
+      summary: Erase one deactivated customer (administrators).
+      description: >-
+        Pass confirmName with the customer's current name. The name becomes a neutral label ("Former customer 3"); the
+        email address, sign-in identity, sessions, invitations, project access, "I can't be there" notes and rate-limit
+        minutes are deleted; visits and their history stay with the office's records. The erasure is audited without
+        the name. An active customer answers 409 erasure-blocked with blockers [active-customer]; a repeat answers 409
+        already-erased.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [confirmName]
+              properties:
+                confirmName: { type: string }
+      responses:
+        '200':
+          description: Erased.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [customerLabel]
+                properties:
+                  customerLabel: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /customers/{id}/invitations:
+    post:
+      operationId: inviteCustomer
+      summary: >-
+        A new invitation link for an active customer, valid for 7 days and once. An earlier
+        pending invitation stops working. The office sends the link; Flie sends no email. A demo
+        installation answers 403 demo-disabled.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '201':
+          description: The token is returned once; only its hash is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invitationId, token, expiresAt]
+                properties:
+                  invitationId: { type: string, format: uuid }
+                  token: { type: string, description: Put in the link's URL fragment. }
+                  expiresAt: { type: string, format: date-time }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /customers/{id}/projects:
+    post:
+      operationId: grantCustomerProjectAccess
+      summary: >-
+        Lets the customer see a project from a local date, under a client-chosen id. The same id
+        and body again returns the same row. Access that runs today or later makes a deactivated
+        customer active again, audited as customer.reactivated; an erased customer answers 409
+        already-erased, and access only in the past to a deactivated one 409 customer-deactivated.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, projectId, startsOn]
+              properties:
+                id: { type: string, format: uuid }
+                projectId: { type: string, format: uuid }
+                startsOn: { type: string, format: date }
+                endsOn: { type: [string, 'null'], format: date }
+      responses:
+        '201':
+          description: Granted, or the same request repeated.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerProjectAccess' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /customer-invitations/preview:
+    post:
+      operationId: previewCustomerInvitation
+      summary: What a customer sees before signing in. The token travels in the body, never the URL.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: The name the invitation was made for and its expiry.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [displayName, expiresAt]
+                properties:
+                  displayName: { type: string }
+                  expiresAt: { type: string, format: date-time }
+        '404':
+          description: Unknown, expired, used or revoked, or the customer was deactivated.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /customer-invitations/{id}:
+    delete:
+      operationId: revokeCustomerInvitation
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '204': { description: Revoked. }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /customer-project-access/{id}:
+    patch:
+      operationId: changeCustomerProjectAccess
+      summary: Sets or clears the last day the customer may see the project.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedVersion, endsOn]
+              properties:
+                expectedVersion: { type: integer, minimum: 1 }
+                endsOn: { type: [string, 'null'], format: date }
+      responses:
+        '200':
+          description: Changed.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerProjectAccess' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /customer/session:
+    get:
+      operationId: getCustomerSession
+      summary: >-
+        The signed-in customer (BC18). Customer routes accept a customer session only; a
+        member's session is anonymous here and answers 401, as a customer's does on every staff
+        route.
+      responses:
+        '200':
+          description: The customer behind the session.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [customerId, displayName]
+                properties:
+                  customerId: { type: string, format: uuid }
+                  displayName: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: endCustomerSession
+      responses:
+        '204': { description: Signed out; the cookie is cleared. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /customer/projects:
+    get:
+      operationId: listCustomerProjects
+      summary: >-
+        The projects the customer may see today: an access row covers today's local date, the
+        project is not archived and the customer is active.
+      responses:
+        '200':
+          description: By label.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [projects]
+                properties:
+                  projects:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, label]
+                      properties:
+                        id: { type: string, format: uuid }
+                        label: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/visits:
+    get:
+      operationId: listCustomerVisits
+      summary: >-
+        The visits on one of the customer's projects (ADR 0029): confirmed, done or cancelled,
+        from 30 days ago, by date then window. Planned visits, worker names, times, hours, costs
+        and the street address are never included. A project the customer may not see today
+        answers 404.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The visits.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [visits]
+                properties:
+                  visits:
+                    type: array
+                    items: { $ref: '#/components/schemas/CustomerVisit' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/photos:
+    get:
+      operationId: listCustomerPhotos
+      summary: >-
+        The progress photos the office shared with one of the customer's projects (BC18 slice 3,
+        ADR 0029), newest first, at most 100. Only the photo's id, its site's label and when it
+        was uploaded: never who took it, the work order or its text. A project the customer may
+        not see today answers 404.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The shared photos.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [photos]
+                properties:
+                  photos:
+                    type: array
+                    items: { $ref: '#/components/schemas/CustomerPhoto' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/photos/{photoId}:
+    get:
+      operationId: getCustomerPhoto
+      summary: The bytes of a photo shared with one of the customer's projects.
+      description: >-
+        The same access check as the list on every request; a photo that is not shared with this project (or no
+        longer is), or a project the customer may not see today, answers 404. Served with Cache-Control private,
+        no-store, nosniff and Cross-Origin-Resource-Policy same-origin.
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - { name: photoId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customer/visits/{id}/flags:
+    post:
+      operationId: flagCustomerVisit
+      summary: >-
+        "I can't be there": only on a confirmed visit from today on, on a project the customer may
+        see. One open flag per customer and visit; the same id repeated returns the same flag. The
+        office decides; the visit does not change.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, note]
+              properties:
+                id: { type: string, format: uuid }
+                note: { type: string, minLength: 1, maxLength: 500 }
+      responses:
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerVisitFlag' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /demo/personas:
     get:
       operationId: listDemoPersonas
@@ -636,6 +1078,497 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Project' }
         '409': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/chain:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listProjectChain
+      summary: The chain of companies on a project, recorded by hand (BC2, ADR 0030).
+      description: Administrators only. Nothing here is sent to an authority and no rule reads it yet.
+      responses:
+        '200':
+          description: The parties, in the order they were added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [parties]
+                properties:
+                  parties:
+                    type: array
+                    items: { $ref: '#/components/schemas/ChainParty' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addProjectChainParty
+      summary: Adds a party to a project's chain (BC2, ADR 0030).
+      description: >-
+        Administrators only. The client heads the chain, once (409 client-exists); a main contractor works for the
+        client and a subcontractor for a contractor (409 main-under-client, sub-under-contractor); no party is its
+        own ancestor (409 cycle); one party at most is the company itself (409 own-company-exists). A company number
+        must pass its mod-97 check (422). A declared contract needs its reference and day, one not required a reason
+        (422). The id is chosen by the client: the same request again answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ChainPartyInput' }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [party, replayed]
+                properties:
+                  party: { $ref: '#/components/schemas/ChainParty' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [party, replayed]
+                properties:
+                  party: { $ref: '#/components/schemas/ChainParty' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /chain-parties/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateChainParty
+      summary: Changes a party, its place in the chain or what is known of its declaration (BC2, ADR 0030).
+      description: Administrators only, against the version read (409 stale-version). Fields left out keep their value.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ChainPartyInput'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The party as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ChainParty' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /dossier:
+    get:
+      operationId: getDossier
+      summary: The subcontractor and posted-worker dossier, recorded by hand (BC4, ADR 0031).
+      description: >-
+        Administrators only. The current documents of active workers and active employers, and each active
+        employer whose company number is a party that hired further subcontractors on an active project. No
+        copies of documents; nothing is sent and no rule reads it.
+      responses:
+        '200':
+          description: The dossier.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [documents, onwardSubcontracting]
+                properties:
+                  documents:
+                    type: array
+                    items: { $ref: '#/components/schemas/DossierDocument' }
+                  onwardSubcontracting:
+                    type: array
+                    items:
+                      type: object
+                      required: [employerId, projectId, projectLabel]
+                      properties:
+                        employerId: { type: string, format: uuid }
+                        projectId: { type: string, format: uuid }
+                        projectLabel: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /dossier-documents:
+    post:
+      operationId: addDossierDocument
+      summary: Records a document for a worker or an employer (BC4, ADR 0031).
+      description: >-
+        Administrators only. Exactly one of workerId and employerId (422 one-subject); an unknown one answers 404.
+        A worker's kinds are limosa, a1, work-permit and qualification; an employer's liability-insurance,
+        accident-insurance and other (422). A qualification and another document need a label; only an A1 has an
+        issuing country. At most 20 current documents per worker or employer (409 too-many-documents). The id is
+        chosen by the client: the same request again answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DossierDocumentInput'
+                - type: object
+                  required: [id, kind, validFrom]
+                  properties:
+                    id: { type: string, format: uuid }
+                    workerId: { type: string, format: uuid }
+                    employerId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [document, replayed]
+                properties:
+                  document: { $ref: '#/components/schemas/DossierDocument' }
+                  replayed: { type: boolean }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [document, replayed]
+                properties:
+                  document: { $ref: '#/components/schemas/DossierDocument' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /dossier-documents/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateDossierDocument
+      summary: Corrects or withdraws a dossier document (BC4, ADR 0031).
+      description: >-
+        Administrators only, against the version read (409 stale-version). Fields left out keep their value.
+        Setting withdrawnOn withdraws the document for good (409 withdrawn afterwards).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DossierDocumentInput'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The document as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DossierDocument' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /engagements/{id}/posting:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setEngagementPosting
+      summary: Records how a worker is engaged, for the dossier (BC4, ADR 0031).
+      description: >-
+        Administrators only, against the version read (409 stale-version). An exemption needs a note (422).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, postingStatus]
+              properties:
+                version: { type: integer, minimum: 1 }
+                postingStatus: { type: string, enum: [unknown, domestic, posted, exempt] }
+                postingNote: { type: [string, 'null'], maxLength: 160 }
+      responses:
+        '200':
+          description: The engagement as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Engagement' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/visits:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listProjectVisits
+      summary: A project's visits for the office (BC18, ADR 0029).
+      description: >-
+        Administrators see every visit of the project; a supervisor sees the visits at the project's sites they supervise
+        today, and gets 404 for a project where they supervise no site. Workers get 403. Ordered by date, then morning,
+        afternoon and the whole day. Flags are customers' "I can't be there" notes, open and resolved.
+      responses:
+        '200':
+          description: The project's visits.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [visits]
+                properties:
+                  visits:
+                    type: array
+                    items: { $ref: '#/components/schemas/StaffVisit' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createVisit
+      summary: Record a planned or confirmed visit on one of the project's sites. Administrators only.
+      description: >-
+        The worksite must belong to the project (422 not-in-project). The id is chosen by the client: repeating the same
+        request returns the same visit; the id with other values is 409 mutation-reused. 409 project-archived or
+        site-archived on an archived project or site.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VisitCreate' }
+      responses:
+        '201':
+          description: Created, or a replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffVisit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/links:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listProjectLinks
+      summary: A project's read-only links (BC18 slice 2, ADR 0029). Administrators only.
+      description: Newest first. Never the token or its hash.
+      responses:
+        '200':
+          description: The project's links.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [links]
+                properties:
+                  links:
+                    type: array
+                    items: { $ref: '#/components/schemas/ProjectLink' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createProjectLink
+      summary: Share a read-only link to the project's visits. Administrators only.
+      description: >-
+        expiresOn is a local date in the company's time zone, from today through today + 90 days (422 past, too-far or
+        date). 409 project-archived on an archived project. The 256-bit token is returned only in this answer; only its
+        SHA-256 hash is stored, and the app puts it in the link's fragment. The id is chosen by the client: repeating
+        the same request returns the link with token null, so the token is never shown twice; the id with other values
+        is 409 mutation-reused. Audited. 403 on a demo installation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, label, expiresOn]
+              properties:
+                id: { type: string, format: uuid }
+                label: { type: string, minLength: 1, maxLength: 80 }
+                expiresOn: { type: string, format: date }
+      responses:
+        '201':
+          description: Created, or a replay of the same request (token null).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [link, token]
+                properties:
+                  link: { $ref: '#/components/schemas/ProjectLink' }
+                  token: { type: [string, 'null'] }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /project-links/{id}/revoke:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: revokeProjectLink
+      summary: End a read-only link at once. Administrators only; revoking a revoked link returns it unchanged.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The revoked link.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProjectLink' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /project-link/view:
+    post:
+      operationId: viewProjectLink
+      summary: What anyone holding a read-only project link sees. The token travels in the body, never the URL.
+      description: >-
+        No session is needed or used. The visits are those a customer with an account sees (confirmed, done or cancelled,
+        from 30 days ago, by date then window), without flags, street address, worker names, times, hours or costs. Each
+        successful view is counted. Rate-limited per client address like a sign-in step (429). The link allows no
+        action. photos lists the progress photos the office shared with the project's customers (BC18 slice 3),
+        newest first, at most 100; fetch each with POST /project-link/photos/{photoId}.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: The company, the project and its visits.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [projectLabel, companyName, visits, photos]
+                properties:
+                  projectLabel: { type: string }
+                  companyName: { type: string }
+                  visits:
+                    type: array
+                    items: { $ref: '#/components/schemas/LinkVisit' }
+                  photos:
+                    type: array
+                    items: { $ref: '#/components/schemas/CustomerPhoto' }
+        '404':
+          description: >-
+            reason link-unusable: an unknown, revoked or expired link (expired once the company's date is after
+            expiresOn), or an archived project, all alike.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /project-link/photos/{photoId}:
+    parameters:
+      - { name: photoId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      operationId: getProjectLinkPhoto
+      summary: The bytes of a photo shared with a read-only link's project. The token travels in the body, never the URL.
+      description: >-
+        No session is needed or used. The token is checked as for the view on every request, so a revoked or expired
+        link, or an unshared photo, stops being served at once. Not counted as an opening. Rate-limited per client
+        address like a sign-in step (429). Served with Cache-Control private, no-store, nosniff and
+        Cross-Origin-Resource-Policy same-origin; the app turns the bytes into an object URL.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '404':
+          description: >-
+            reason link-unusable: an unknown, revoked or expired link, an archived project, or a photo not shared with
+            the link's project, all alike.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /visits/{id}/actions:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: actOnVisit
+      summary: Confirm, move, edit the note of, mark done or cancel a visit. Administrators only.
+      description: >-
+        confirm from planned; move and editNote from planned or confirmed (a move keeps the state and records the earlier
+        date and window as movedFrom); done from confirmed; cancel from planned or confirmed; nothing from done or
+        cancelled (409 invalid-transition). expectedVersion is the version the person saw: 409 stale-version when it
+        changed. A repeated mutationId returns the current visit; the same id for another action is mutation-reused.
+        Every change is kept in the visit's history and audited. Supervisors get 403 on a visit they can see, 404
+        otherwise.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VisitActionRequest' }
+      responses:
+        '200':
+          description: Applied, or a replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffVisit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /visit-flags/{id}/resolve:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: resolveVisitFlag
+      summary: Mark a customer's "I can't be there" as dealt with. Administrators only.
+      description: >-
+        The visit does not change. A repeated mutationId returns the same flag; a flag already resolved by another request
+        is 409 already-resolved; a mutationId used for another flag is 409 mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mutationId]
+              properties:
+                mutationId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Resolved, or a replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffVisitFlag' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worksites:
     get:
       operationId: listWorksites
@@ -1806,7 +2739,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: listWorkOrderPhotos
-      summary: Stored photos of a work order, oldest first.
+      summary: Stored photos of a work order, oldest first, each with whether it is shared with customers.
       description: Same access as the work order; anyone else gets 404.
       responses:
         '200':
@@ -1819,7 +2752,7 @@ paths:
                 properties:
                   photos:
                     type: array
-                    items: { $ref: '#/components/schemas/Photo' }
+                    items: { $ref: '#/components/schemas/ListedPhoto' }
         '404': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/materials:
     parameters:
@@ -2046,6 +2979,43 @@ paths:
         '409': { $ref: '#/components/responses/Problem' }
         '413': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/photos/{photoId}/share:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - { name: photoId, in: path, required: true, schema: { type: string, format: uuid } }
+    put:
+      operationId: shareWorkOrderPhoto
+      summary: Share a stored photo with the customers of its site's project (administrators; BC18 slice 3).
+      description: >-
+        Customers with access to the project and holders of a working read-only link then see it. Records who shared
+        it and when, and is audited (work-order.photo-shared). Sharing a shared photo again changes nothing. 409
+        no-project when the site has no project, project-archived when the project is archived. Supervisors and
+        employees get 403; a photo that is not a stored photo of this order, 404. Without photo storage 503
+        no-photo-storage; on a demo installation 403 demo-disabled, as for uploads.
+      responses:
+        '200':
+          description: The photo with its share time.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ListedPhoto' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: unshareWorkOrderPhoto
+      summary: Stop sharing a photo with customers, at once (administrators).
+      description: Audited (work-order.photo-unshared). Unsharing a photo that is not shared changes nothing.
+      responses:
+        '200':
+          description: The photo, no longer shared.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ListedPhoto' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /plan:
     get:
       operationId: getPlan
@@ -2066,7 +3036,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [shifts, absences, latestRevision, unpublished]
+                required: [shifts, absences, latestRevision, unpublished, calendar]
                 properties:
                   shifts: { type: array, items: { $ref: '#/components/schemas/Shift' } }
                   absences: { type: array, items: { $ref: '#/components/schemas/Absence' } }
@@ -2077,6 +3047,10 @@ paths:
                       type: boolean,
                       description: The draft from today on differs from the latest revision.,
                     }
+                  calendar:
+                    type: array
+                    description: The company's days off that touch the range (BC12, ADR 0033).
+                    items: { $ref: '#/components/schemas/CalendarEntry' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /plan/shifts:
@@ -2085,7 +3059,9 @@ paths:
       summary: Plan a shift (administrators).
       description: >-
         The worker must be active, engaged and assigned to the site on that date. 409 reasons are overlapping-shift,
-        worker-absent, no-engagement, worker-inactive, site-archived and mutation-reused; the same id and fields replay.
+        worker-absent, no-engagement, worker-inactive, site-archived, company-day-off and mutation-reused; the same id
+        and fields replay. On a day of the company calendar (BC12, ADR 0033) a dayOffReason is required and kept with
+        the shift; on any other day it is ignored.
       requestBody:
         required: true
         content:
@@ -2101,6 +3077,7 @@ paths:
                 startsAt: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
                 endsAt: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
                 note: { type: string, maxLength: 500 }
+                dayOffReason: { type: string, maxLength: 200 }
       responses:
         '201': { description: Planned, or a replay of the same request. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -2168,10 +3145,82 @@ paths:
         '201': { description: Published, or a replay. }
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+  /calendar:
+    get:
+      operationId: listCalendar
+      summary: The company's days off that touch a date range (administrators, BC12).
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - {
+            name: to,
+            in: query,
+            required: true,
+            description: At most 400 days after from.,
+            schema: { type: string, format: date },
+          }
+      responses:
+        '200':
+          description: The entries, by start date.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [entries]
+                properties:
+                  entries: { type: array, items: { $ref: '#/components/schemas/CalendarEntry' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /calendar/entries:
+    post:
+      operationId: addCalendarEntries
+      summary: Add days off by hand or from a file, all or none (administrators, BC12).
+      description: >-
+        Between 1 and 30 entries (the browser sends a longer file in parts), each at most 42 days long, with where its dates come from. The browser chooses each
+        id; the same ids and fields replay, and an id reused for other content is 409 mutation-reused. Planned and
+        published shifts do not change.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [entries]
+              properties:
+                entries:
+                  type: array
+                  minItems: 1
+                  maxItems: 30
+                  items:
+                    type: object
+                    required: [id, kind, name, startsOn, origin]
+                    properties:
+                      id: { type: string, format: uuid }
+                      kind: { type: string, enum: [public-holiday, rest-day, building-holiday] }
+                      name: { type: string, minLength: 1, maxLength: 80 }
+                      startsOn: { type: string, format: date }
+                      endsOn:
+                        { type: string, format: date, description: Inclusive; absent for one day. }
+                      origin: { type: string, minLength: 1, maxLength: 200 }
+      responses:
+        '201': { description: Added, or a replay. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /calendar/entries/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeCalendarEntry
+      summary: Remove a day off (administrators). Shifts planned on it keep their reason.
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /me/schedule:
     get:
       operationId: mySchedule
       summary: The signed-in worker's published shifts for the next 14 days, and their changes since the previous revision.
+      description: daysOff lists the company's days off of the next 60 days, without their origin (BC12).
       responses:
         '200':
           description: The schedule.
@@ -2179,8 +3228,19 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [revision, shifts, changes]
+                required: [revision, shifts, changes, daysOff]
                 properties:
+                  daysOff:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, kind, name, startsOn, endsOn]
+                      properties:
+                        id: { type: string, format: uuid }
+                        kind: { type: string, enum: [public-holiday, rest-day, building-holiday] }
+                        name: { type: string }
+                        startsOn: { type: string, format: date }
+                        endsOn: { type: string, format: date }
                   revision:
                     { oneOf: [{ $ref: '#/components/schemas/RevisionSummary' }, { type: 'null' }] }
                   shifts: { type: array, items: { $ref: '#/components/schemas/Shift' } }
@@ -2686,6 +3746,45 @@ components:
         status: { $ref: '#/components/schemas/InvitationStatus' }
         expiresAt: { type: string, format: date-time }
         createdAt: { type: string, format: date-time }
+    Customer:
+      type: object
+      description: A customer who follows their own projects (BC18); never a member.
+      required:
+        [id, displayName, email, state, version, signedIn, erased, pendingInvitation, projects]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string }
+        email: { type: string }
+        state: { type: string, enum: [active, deactivated] }
+        version: { type: integer }
+        signedIn:
+          { type: boolean, description: An invitation was accepted and an identity is bound. }
+        erased:
+          type: boolean
+          description: >-
+            Erased: the name is a neutral label, the email address is empty and the identity is gone.
+            Deactivated customers are deactivated by the nightly run once no access is left.
+        pendingInvitation:
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [id, expiresAt]
+              properties:
+                id: { type: string, format: uuid }
+                expiresAt: { type: string, format: date-time }
+        projects:
+          type: array
+          items: { $ref: '#/components/schemas/CustomerProjectAccess' }
+    CustomerProjectAccess:
+      type: object
+      required: [accessId, projectId, projectLabel, startsOn, endsOn, version]
+      properties:
+        accessId: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        projectLabel: { type: string }
+        startsOn: { type: string, format: date }
+        endsOn: { type: [string, 'null'], format: date }
+        version: { type: integer }
     Company:
       type: object
       required: [displayName, locale, timezone, version]
@@ -2776,13 +3875,20 @@ components:
         version: { type: integer }
     Engagement:
       type: object
-      required: [id, workerId, employerId, startsOn, endsOn, version]
+      required: [id, workerId, employerId, startsOn, endsOn, postingStatus, postingNote, version]
       properties:
         id: { type: string, format: uuid }
         workerId: { type: string, format: uuid }
         employerId: { type: string, format: uuid }
         startsOn: { $ref: '#/components/schemas/LocalDate' }
         endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        postingStatus:
+          description: Recorded by a person for the dossier (BC4, ADR 0031); Flie infers none.
+          type: string
+          enum: [unknown, domestic, posted, exempt]
+        postingNote:
+          description: Why the engagement is exempt, according to the adviser; null otherwise.
+          type: [string, 'null']
         version: { type: integer }
     EngagementCreate:
       type: object
@@ -3347,6 +4453,122 @@ components:
       properties:
         signature: { $ref: '#/components/schemas/Signature' }
         replayed: { type: boolean }
+    ChainPartyInput:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        parentId: { type: [string, 'null'], format: uuid }
+        role: { type: string, enum: [client, main-contractor, subcontractor] }
+        name: { type: string, minLength: 1, maxLength: 120 }
+        companyNumber:
+          {
+            type: [string, 'null'],
+            description: 'Belgian company number, 10 digits with mod-97 check.',
+          }
+        ownCompany: { type: boolean }
+        contractValueExclVatCents: { type: [integer, 'null'], minimum: 0 }
+        startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        declarationStatus: { type: string, enum: [not-declared, declared, not-required] }
+        declarationReference: { type: [string, 'null'], maxLength: 40 }
+        declaredOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        declarationNote: { type: [string, 'null'], maxLength: 160 }
+    DossierDocumentInput:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum:
+            [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+        label: { type: [string, 'null'], maxLength: 60 }
+        reference: { type: [string, 'null'], maxLength: 40 }
+        issuingCountry:
+          description: Only for an A1 certificate, from the EU, EEA, Switzerland and the United Kingdom.
+          type: [string, 'null']
+          pattern: '^[A-Z]{2}$'
+        validFrom: { $ref: '#/components/schemas/LocalDate' }
+        validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        note: { type: [string, 'null'], maxLength: 160 }
+        checkedOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    DossierDocument:
+      type: object
+      required:
+        [
+          id,
+          workerId,
+          employerId,
+          kind,
+          label,
+          reference,
+          issuingCountry,
+          validFrom,
+          validUntil,
+          note,
+          checkedOn,
+          checkedBy,
+          withdrawnOn,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: [string, 'null'], format: uuid }
+        employerId: { type: [string, 'null'], format: uuid }
+        kind:
+          type: string
+          enum:
+            [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+        label: { type: [string, 'null'] }
+        reference: { type: [string, 'null'] }
+        issuingCountry: { type: [string, 'null'] }
+        validFrom: { $ref: '#/components/schemas/LocalDate' }
+        validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        note: { type: [string, 'null'] }
+        checkedOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        checkedBy:
+          description: The member who recorded that the original was seen.
+          type: [string, 'null']
+        withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        version: { type: integer }
+    ChainParty:
+      type: object
+      required:
+        [
+          id,
+          projectId,
+          parentId,
+          role,
+          name,
+          companyNumber,
+          ownCompany,
+          contractValueExclVatCents,
+          startsOn,
+          endsOn,
+          declarationStatus,
+          declarationReference,
+          declaredOn,
+          declarationNote,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        parentId: { type: [string, 'null'], format: uuid }
+        role: { type: string, enum: [client, main-contractor, subcontractor] }
+        name: { type: string }
+        companyNumber: { type: [string, 'null'] }
+        ownCompany: { type: boolean }
+        contractValueExclVatCents: { type: [integer, 'null'] }
+        startsOn: { type: [string, 'null'] }
+        endsOn: { type: [string, 'null'] }
+        declarationStatus:
+          type: [string, 'null']
+          enum: [not-declared, declared, not-required, null]
+          description: What a person recorded; null for the client. Never an authority's answer.
+        declarationReference: { type: [string, 'null'] }
+        declaredOn: { type: [string, 'null'] }
+        declarationNote: { type: [string, 'null'] }
+        version: { type: integer, minimum: 1 }
     MaterialUnit:
       type: string
       enum: [piece, metre, square-metre, cubic-metre, kilogram, tonne, litre, bag, roll, box, pack]
@@ -3500,6 +4722,24 @@ components:
         contentType: { type: string, enum: [image/webp, image/jpeg, image/png] }
         sizeBytes: { type: integer, minimum: 1, maximum: 2097152 }
         createdAt: { type: string, format: date-time }
+    ListedPhoto:
+      allOf:
+        - $ref: '#/components/schemas/Photo'
+        - type: object
+          required: [sharedAt]
+          properties:
+            sharedAt:
+              type: [string, 'null']
+              format: date-time
+              description: When the photo was shared with the project's customers; null when it is not.
+    CustomerPhoto:
+      type: object
+      description: A shared progress photo as customers and the read-only link see it, and nothing else.
+      required: [id, siteLabel, uploadedAt]
+      properties:
+        id: { type: string, format: uuid }
+        siteLabel: { type: string }
+        uploadedAt: { type: string, format: date-time }
     PhotoOutcome:
       type: object
       required: [photo, replayed]
@@ -3517,8 +4757,21 @@ components:
         startsAt: { type: string }
         endsAt: { type: string }
         note: { type: string }
+        dayOffReason:
+          type: [string, 'null']
+          description: Why the shift is on a company day off; null when the day was not off when planned.
         workerName: { type: string }
         worksiteLabel: { type: string }
+    CalendarEntry:
+      type: object
+      required: [id, kind, name, startsOn, endsOn, origin]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [public-holiday, rest-day, building-holiday] }
+        name: { type: string }
+        startsOn: { type: string, format: date }
+        endsOn: { type: string, format: date }
+        origin: { type: string, description: Where the dates come from. }
     Absence:
       type: object
       required: [id, workerId, date, startsAt, endsAt, reason]
@@ -4088,6 +5341,162 @@ components:
             maxLength: 2000,
             description: Optional for complete; required for return.,
           }
+    VisitSlot:
+      type: object
+      required: [date, window]
+      properties:
+        date: { type: string, format: date, description: A local date in the worksite's time zone. }
+        window: { type: string, enum: [morning, afternoon, day] }
+    ProjectLink:
+      type: object
+      required:
+        [
+          id,
+          projectId,
+          label,
+          expiresOn,
+          state,
+          createdAt,
+          createdByName,
+          revokedAt,
+          openCount,
+          lastOpenedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        label:
+          {
+            type: string,
+            maxLength: 80,
+            description: The office's own note,
+            such as who it was sent to.,
+          }
+        expiresOn: { type: string, format: date, description: The last local date the link works. }
+        state: { type: string, enum: [active, expired, revoked] }
+        createdAt: { type: string, format: date-time }
+        createdByName: { type: string }
+        revokedAt: { type: [string, 'null'], format: date-time }
+        openCount: { type: integer, minimum: 0 }
+        lastOpenedAt: { type: [string, 'null'], format: date-time }
+    LinkVisit:
+      type: object
+      required: [id, siteLabel, date, window, state, prepareNote, movedFrom]
+      properties:
+        id: { type: string, format: uuid }
+        siteLabel: { type: string }
+        date: { type: string, format: date }
+        window: { type: string, enum: [morning, afternoon, day] }
+        state: { type: string, enum: [confirmed, done, cancelled] }
+        prepareNote: { type: [string, 'null'], maxLength: 500 }
+        movedFrom:
+          oneOf:
+            - { $ref: '#/components/schemas/VisitSlot' }
+            - { type: 'null' }
+    CustomerVisitFlag:
+      type: object
+      required: [id, note, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        note: { type: string, maxLength: 500 }
+        createdAt: { type: string, format: date-time }
+    CustomerVisit:
+      type: object
+      required: [id, siteLabel, date, window, state, prepareNote, movedFrom, myFlag]
+      properties:
+        id: { type: string, format: uuid }
+        siteLabel: { type: string }
+        date: { type: string, format: date }
+        window: { type: string, enum: [morning, afternoon, day] }
+        state: { type: string, enum: [confirmed, done, cancelled] }
+        prepareNote: { type: [string, 'null'], maxLength: 500 }
+        movedFrom:
+          oneOf:
+            - { $ref: '#/components/schemas/VisitSlot' }
+            - { type: 'null' }
+        myFlag:
+          oneOf:
+            - type: object
+              required: [note, createdAt]
+              properties:
+                note: { type: string }
+                createdAt: { type: string, format: date-time }
+            - { type: 'null' }
+    StaffVisitFlag:
+      type: object
+      required: [id, customerName, note, createdAt, resolvedAt]
+      properties:
+        id: { type: string, format: uuid }
+        customerName: { type: string }
+        note: { type: string, maxLength: 500 }
+        createdAt: { type: string, format: date-time }
+        resolvedAt: { type: [string, 'null'], format: date-time }
+    StaffVisit:
+      type: object
+      required:
+        [
+          id,
+          projectId,
+          worksiteId,
+          siteLabel,
+          date,
+          window,
+          state,
+          prepareNote,
+          movedFrom,
+          version,
+          flags,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        siteLabel: { type: string }
+        date: { type: string, format: date }
+        window: { type: string, enum: [morning, afternoon, day] }
+        state: { type: string, enum: [planned, confirmed, done, cancelled] }
+        prepareNote: { type: [string, 'null'], maxLength: 500 }
+        movedFrom:
+          description: The date and window before the latest move.
+          oneOf:
+            - { $ref: '#/components/schemas/VisitSlot' }
+            - { type: 'null' }
+        version: { type: integer, minimum: 1 }
+        flags:
+          type: array
+          items: { $ref: '#/components/schemas/StaffVisitFlag' }
+    VisitCreate:
+      type: object
+      required: [id, worksiteId, date, window, state]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid, description: A worksite of the project. }
+        date: { type: string, format: date }
+        window: { type: string, enum: [morning, afternoon, day] }
+        prepareNote: { type: [string, 'null'], maxLength: 500 }
+        state: { type: string, enum: [planned, confirmed] }
+    VisitActionRequest:
+      type: object
+      required: [mutationId, expectedVersion, action]
+      properties:
+        mutationId: { type: string, format: uuid }
+        expectedVersion: { type: integer, minimum: 1 }
+        action:
+          oneOf:
+            - type: object
+              required: [type]
+              properties: { type: { type: string, enum: [confirm, done, cancel] } }
+            - type: object
+              required: [type, date, window]
+              properties:
+                type: { type: string, enum: [move] }
+                date: { type: string, format: date }
+                window: { type: string, enum: [morning, afternoon, day] }
+            - type: object
+              required: [type, prepareNote]
+              properties:
+                type: { type: string, enum: [editNote] }
+                prepareNote: { type: [string, 'null'], maxLength: 500 }
     CorrectionCreate:
       type: object
       required: [id, workerId, kind, reason]

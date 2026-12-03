@@ -1,0 +1,167 @@
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
+
+// BC2, ADR 0030: the chain of companies on a project, administrators only. Nothing is sent.
+const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+
+interface Party {
+  id: string;
+  parentId: string | null;
+  role: string;
+  name: string;
+  companyNumber: string | null;
+  declarationStatus: string | null;
+  declarationReference: string | null;
+  version: number;
+}
+
+let admin = '';
+let supervisor = '';
+let worker = '';
+
+beforeEach(async () => {
+  await resetDatabase();
+  [admin, supervisor, worker] = await Promise.all([
+    signIn(DEMO.admin),
+    signIn(DEMO.supervisor),
+    signIn(DEMO.employee),
+  ]);
+});
+
+async function add(body: Record<string, unknown>, cookie = admin, project = PROJECT) {
+  return call(`/api/v1/projects/${project}/chain`, {
+    method: 'POST',
+    cookie,
+    body: { id: crypto.randomUUID(), ...body },
+  });
+}
+
+async function party(response: Response, status = 201): Promise<Party> {
+  expect(response.status, await response.clone().text()).toBe(status);
+  return (await json<{ party: Party }>(response)).party;
+}
+
+async function reason(response: Response): Promise<string | undefined> {
+  return (await json<{ reason?: string }>(response)).reason;
+}
+
+describe('the chain of a project', () => {
+  it('records client, main contractor and subcontractors, with what is known of each declaration', async () => {
+    const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
+    const main = await party(
+      await add({
+        role: 'main-contractor',
+        parentId: client.id,
+        name: 'Synthetic Builders',
+        companyNumber: '0123.456.749',
+        ownCompany: true,
+        contractValueExclVatCents: 165_000_000,
+      }),
+    );
+    expect(main).toMatchObject({ companyNumber: '0123456749', declarationStatus: 'not-declared' });
+    const roofer = await party(
+      await add({
+        role: 'subcontractor',
+        parentId: main.id,
+        name: 'Roofing (synthetic)',
+        companyNumber: 'BE 0876 543 270',
+        declarationStatus: 'declared',
+        declarationReference: 'SYNTH-30BIS-1',
+        declaredOn: '2026-11-02',
+      }),
+    );
+    expect(roofer.declarationReference).toBe('SYNTH-30BIS-1');
+
+    const list = await call(`/api/v1/projects/${PROJECT}/chain`, { cookie: admin });
+    expect((await json<{ parties: Party[] }>(list)).parties.map((p) => p.role)).toEqual([
+      'client',
+      'main-contractor',
+      'subcontractor',
+    ]);
+
+    // An adviser says no declaration is needed: the reason is kept, the reference is not.
+    const changed = await call(`/api/v1/chain-parties/${roofer.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: {
+        version: roofer.version,
+        declarationStatus: 'not-required',
+        declarationNote: 'Below threshold per adviser',
+      },
+    });
+    expect(changed.status, await changed.clone().text()).toBe(200);
+    expect(await json<Party>(changed)).toMatchObject({
+      declarationStatus: 'not-required',
+      declarationReference: null,
+      version: 2,
+    });
+    const stale = await call(`/api/v1/chain-parties/${roofer.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { version: roofer.version, name: 'Again' },
+    });
+    expect(await reason(stale)).toBe('stale-version');
+    // The audit trail names the change, not the company.
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action LIKE 'project.chain-party-%'",
+    ).all<{ metadata: string }>();
+    expect(audit.results).toHaveLength(4);
+    expect(JSON.stringify(audit.results)).not.toContain('Roofing');
+  });
+
+  it('keeps the chain a tree, and refuses bad numbers and declarations without their facts', async () => {
+    const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
+    expect(await reason(await add({ role: 'client', name: 'Second owner' }))).toBe('client-exists');
+    expect(
+      await reason(await add({ role: 'subcontractor', parentId: client.id, name: 'Too high' })),
+    ).toBe('sub-under-contractor');
+    expect(
+      (
+        await add({
+          role: 'main-contractor',
+          parentId: client.id,
+          name: 'X',
+          companyNumber: '0123456748',
+        })
+      ).status,
+    ).toBe(422);
+    expect(
+      (
+        await add({
+          role: 'main-contractor',
+          parentId: client.id,
+          name: 'X',
+          declarationStatus: 'declared',
+        })
+      ).status,
+    ).toBe(422);
+    const main = await party(
+      await add({ role: 'main-contractor', parentId: client.id, name: 'Main' }),
+    );
+    const sub = await party(await add({ role: 'subcontractor', parentId: main.id, name: 'Sub' }));
+    const lower = await party(
+      await add({ role: 'subcontractor', parentId: sub.id, name: 'Lower' }),
+    );
+    const cycle = await call(`/api/v1/chain-parties/${sub.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { version: sub.version, parentId: lower.id },
+    });
+    expect(await reason(cycle)).toBe('cycle');
+    const id = crypto.randomUUID();
+    const body = { id, role: 'subcontractor', parentId: main.id, name: 'Replayed' };
+    expect((await add(body)).status).toBe(201);
+    expect((await add(body)).status).toBe(200);
+    expect(await reason(await add({ ...body, name: 'Other' }))).toBe('mutation-reused');
+  });
+
+  it('is for administrators only', async () => {
+    for (const cookie of [supervisor, worker]) {
+      expect((await call(`/api/v1/projects/${PROJECT}/chain`, { cookie })).status).toBe(403);
+      expect((await add({ role: 'client', name: 'X' }, cookie)).status).toBe(403);
+    }
+    expect((await call(`/api/v1/projects/${PROJECT}/chain`)).status).toBe(401);
+    expect((await add({ role: 'client', name: 'X' }, admin, crypto.randomUUID())).status).toBe(404);
+  });
+});

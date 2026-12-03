@@ -322,7 +322,7 @@ export class D1IdentityStore implements IdentityStore {
         .bind(new Date().toISOString()),
       this.db
         .prepare(
-          'INSERT INTO auth_flows (state_hash, provider_id, code_verifier, nonce, invitation_id, expires_at) VALUES (?, ?, ?, ?, ?, ?)',
+          'INSERT INTO auth_flows (state_hash, provider_id, code_verifier, nonce, invitation_id, customer_invitation_id, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
         )
         .bind(
           flow.stateHash,
@@ -330,6 +330,7 @@ export class D1IdentityStore implements IdentityStore {
           flow.codeVerifier,
           flow.nonce,
           flow.invitationId,
+          flow.customerInvitationId,
           flow.expiresAt,
         ),
     ]);
@@ -338,7 +339,7 @@ export class D1IdentityStore implements IdentityStore {
   async takeAuthFlow(stateHash: string): Promise<AuthFlow | null> {
     const row = await this.db
       .prepare(
-        'DELETE FROM auth_flows WHERE state_hash = ? RETURNING provider_id, code_verifier, nonce, invitation_id, expires_at',
+        'DELETE FROM auth_flows WHERE state_hash = ? RETURNING provider_id, code_verifier, nonce, invitation_id, customer_invitation_id, expires_at',
       )
       .bind(stateHash)
       .first<{
@@ -346,6 +347,7 @@ export class D1IdentityStore implements IdentityStore {
         code_verifier: string;
         nonce: string;
         invitation_id: string | null;
+        customer_invitation_id: string | null;
         expires_at: string;
       }>();
     return row === null
@@ -356,6 +358,7 @@ export class D1IdentityStore implements IdentityStore {
           codeVerifier: row.code_verifier,
           nonce: row.nonce,
           invitationId: row.invitation_id,
+          customerInvitationId: row.customer_invitation_id,
           expiresAt: row.expires_at,
         };
   }

@@ -1,6 +1,9 @@
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
+// Goes offline: the app must come from the service worker, as on a phone.
+test.use({ serviceWorkers: 'allow' });
+
 // BE2: a declaration of works per site, and an explicit official registration through the
 // mock provider, which the browser-test server enables on its loopback host only. Nothing is
 // sent to any government service.

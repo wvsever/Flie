@@ -110,8 +110,9 @@ export interface RecordYears {
   readonly workOrderYears: number | null;
   readonly auditYears: number | null;
   /**
-   * Ended engagements and assignments, archived worksites and projects, and former workers
-   * without a login: how long they are kept after they ended or were archived.
+   * Ended engagements and assignments, archived worksites and projects, former workers
+   * without a login, and deactivated customers with their customer visits (BC18): how long
+   * they are kept after they ended, were archived or deactivated.
    */
   readonly endedRecordYears: number | null;
   /** Settled official attendance submissions (received or rejected), after their last change. */
@@ -176,6 +177,14 @@ export const AUDIT_RECORD_TYPES = [
   'vehicle',
   'vehicle-assignment',
   'trip',
+  // Read-only project links (BC18): their events go once the link itself is deleted.
+  'project-link',
+  'customer',
+  'customer-invitation',
+  'customer-access',
+  'visit',
+  'visit-flag',
+  'calendar-entry',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

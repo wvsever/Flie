@@ -25,6 +25,41 @@ import { WeekCorrections } from './week-corrections';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../shared/week-nav.css'],
   styles: `
+    .sheet-list {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .sheet-name {
+      margin: 0;
+      font-size: 1.0625rem;
+      /* A long name, or one with a long number in it, wraps instead of widening the card. */
+      overflow-wrap: anywhere;
+    }
+
+    .sheet-total {
+      font-weight: 700;
+    }
+
+    .sheet-scroll {
+      overflow-x: auto;
+    }
+
+    /* Let a timesheet card shrink to the screen; its table then scrolls inside .sheet-scroll. */
+    .sheet-list > *,
+    .sheet,
+    .sheet-scroll {
+      min-width: 0;
+    }
+
+    .sheet-scroll:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .sheet-days {
       width: 100%;
       table-layout: fixed;
@@ -72,6 +107,31 @@ import { WeekCorrections } from './week-corrections';
     .page.page-wide {
       max-width: 80rem;
     }
+    .sheet-toolbar {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .sheet-exports {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .sheet-exports .muted {
+      flex-basis: 100%;
+    }
+    /* Laptops: the week on the left, the exports on the right, on one line. */
+    @media (min-width: 1024px) {
+      .sheet-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .sheet-exports .muted {
+        flex-basis: auto;
+      }
+    }
     .sheet {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -97,12 +157,6 @@ import { WeekCorrections } from './week-corrections';
     }
     .sheet-columns {
       display: none;
-    }
-    .export-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.375rem 0.75rem;
     }
     /* Laptops: one aligned row per person, so a crew of twenty fits on about two screens. */
     @media (min-width: 1100px) {
@@ -149,9 +203,13 @@ import { WeekCorrections } from './week-corrections';
         grid-row: 1;
         justify-content: flex-end;
       }
+      .sheet-actions {
+        flex-wrap: nowrap;
+      }
       .sheet-actions .btn {
-        min-height: 44px;
-        padding: 0 0.875rem;
+        min-height: 36px;
+        padding: 0 0.75rem;
+        font-size: 0.875rem;
       }
       .sheet-days {
         margin: 0;
@@ -179,35 +237,35 @@ import { WeekCorrections } from './week-corrections';
         </p>
       </header>
 
-      <nav class="week-nav" [attr.aria-label]="i18n.t('timesheets.week')">
-        <button type="button" class="btn btn-secondary" (click)="move(-7)">
-          ← {{ i18n.t('timesheets.previous') }}
-        </button>
-        <p class="week-label">{{ weekLabel() }}</p>
-        <button type="button" class="btn btn-secondary" (click)="move(7)">
-          {{ i18n.t('timesheets.next') }} →
-        </button>
-      </nav>
+      <div class="sheet-toolbar">
+        <nav class="week-nav" [attr.aria-label]="i18n.t('timesheets.week')">
+          <button type="button" class="btn btn-secondary" (click)="move(-7)">
+            ← {{ i18n.t('timesheets.previous') }}
+          </button>
+          <p class="week-label">{{ weekLabel() }}</p>
+          <button type="button" class="btn btn-secondary" (click)="move(7)">
+            {{ i18n.t('timesheets.next') }} →
+          </button>
+        </nav>
+
+        @if (admin()) {
+          <div class="sheet-exports">
+            <span class="muted small">{{ i18n.t('timesheets.exportHint') }}</span>
+            <a
+              class="btn btn-secondary"
+              [href]="'/api/v1/timesheets/export?week=' + week()"
+              download
+              >{{ i18n.t('timesheets.export') }}</a
+            >
+            <a class="btn btn-secondary" routerLink="/payroll" [queryParams]="{ week: week() }">{{
+              i18n.t('payroll.open')
+            }}</a>
+          </div>
+        }
+      </div>
 
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
-      }
-
-      @if (admin()) {
-        <p class="export-row">
-          <a
-            class="btn btn-secondary"
-            [href]="'/api/v1/timesheets/export?week=' + week()"
-            download
-            >{{ i18n.t('timesheets.export') }}</a
-          >
-          <span class="muted small">{{ i18n.t('timesheets.exportHint') }}</span>
-        </p>
-        <p>
-          <a class="btn btn-secondary" routerLink="/payroll" [queryParams]="{ week: week() }">{{
-            i18n.t('payroll.open')
-          }}</a>
-        </p>
       }
 
       @if (loaded() && rows().length === 0) {

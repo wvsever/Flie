@@ -13,6 +13,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { freshLocalDatabase } from './local-d1.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
@@ -97,8 +98,7 @@ function main(): void {
 
   // 1. A synthetic installation: migrations, the demo seed, a work order with photos and an approval.
   let at = performance.now();
-  wrangler(['d1', 'migrations', 'apply', 'DB'], source);
-  wrangler(['d1', 'execute', 'DB', '--file', join(root, 'database/seed/demo.sql')], source);
+  freshLocalDatabase(join(source, '.wrangler', 'state'), true);
   const order = randomUUID();
   const photos = seedPhotos(3);
   const now = new Date().toISOString();

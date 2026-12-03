@@ -127,4 +127,41 @@ describe('MySchedule', () => {
       '07:00–15:00 · Harbour Lane 12',
     );
   });
+
+  it('shows the company days off, one day or a closure, and says what kind they are', async () => {
+    const today = localToday('Europe/Brussels');
+    const root = await render(null, {
+      revision: null,
+      shifts: [],
+      changes: [],
+      daysOff: [
+        {
+          id: 'd1',
+          kind: 'rest-day',
+          name: 'Rest day',
+          startsOn: shiftDays(today, 1),
+          endsOn: shiftDays(today, 1),
+        },
+        {
+          id: 'd2',
+          kind: 'building-holiday',
+          name: 'Summer closure',
+          startsOn: shiftDays(today, 20),
+          endsOn: shiftDays(today, 33),
+        },
+      ],
+    });
+    expect(root.textContent).toContain('Company days off');
+    const items = [...root.querySelectorAll('[aria-labelledby="days-off-heading"] li')];
+    expect(items[0]?.textContent).toContain('Tomorrow');
+    expect(items[0]?.textContent).toContain('Collective rest day');
+    expect(items[1]?.textContent).toContain('Summer closure');
+    expect(items[1]?.textContent).toContain('–');
+  });
+
+  it('shows a plan cached before days off existed without failing', async () => {
+    const root = await render(REVISION_1, 'offline');
+    expect(root.textContent).toContain('07:00–15:00');
+    expect(root.textContent).not.toContain('Company days off');
+  });
 });

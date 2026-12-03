@@ -16,6 +16,8 @@ Crews need to show what they did, and supervisors need to see it before acceptin
 
 - **Retention and budget.** A single-row `photo_policy` holds how long photos are kept and the storage budget. Defaults apply until an administrator saves one: 730 days and 8 GiB, below the 10 GB-month R2 free storage. An upload that would pass the budget is refused (`storage-budget`), reserved uploads included. A daily scheduled Worker run (cron `17 3 * * *`) deletes photos older than the retention period, object first and then record with an audit event. It only touches photos of accepted work orders, so open work keeps its evidence. The run also sweeps abandoned reservations, deletes each photo once and is safe to repeat.
 
+- **Shown to customers.** An administrator may share a stored photo with the customers of its site's project, who then see it in their area and on the project's read-only link, served by the Worker after the customer's or the link's own check. A share goes with its photo in the same batch. See [ADR 0029, third slice](0029-customer-access.md#third-slice-progress-photos).
+
 ## Consequences
 
 The cost workload measured 10 D1 rows written and 1 R2 write per photo. For 25 workers taking two 150 KB photos a day, that is about 1.7 GB a year before backups, inside the R2 free storage for several years, if the company keeps that pace and no backup copies. Not yet built: thumbnails and derivatives, AVIF, an optional original, EXIF location stripping beyond what re-encoding removes, and photos outside work orders.

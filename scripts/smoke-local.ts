@@ -77,24 +77,34 @@ async function main(): Promise<void> {
     throw new Error('Frontend build missing: run "npm run build -w frontend" first.');
   }
 
-  const dev = spawn(
-    wranglerBin,
-    [
-      'dev',
-      '--local',
-      '--ip',
-      '127.0.0.1',
-      '--port',
-      String(port),
-      '--persist-to',
-      persistDir,
-      '--show-interactive-dev-session=false',
-    ],
-    { cwd: backend, env, stdio: ['ignore', 'pipe', 'pipe'] },
-  );
   let devLog = '';
-  dev.stdout.on('data', (chunk: Buffer) => (devLog += chunk.toString()));
-  dev.stderr.on('data', (chunk: Buffer) => (devLog += chunk.toString()));
+  const startDev = (): ChildProcess => {
+    const child = spawn(
+      wranglerBin,
+      [
+        'dev',
+        '--local',
+        '--ip',
+        '127.0.0.1',
+        '--port',
+        String(port),
+        '--persist-to',
+        persistDir,
+        '--show-interactive-dev-session=false',
+      ],
+      { cwd: backend, env, stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    child.stdout.on('data', (chunk: Buffer) => (devLog += chunk.toString()));
+    child.stderr.on('data', (chunk: Buffer) => (devLog += chunk.toString()));
+    return child;
+  };
+  const stopDev = async (child: ChildProcess): Promise<void> => {
+    if (child.exitCode !== null || child.signalCode !== null) return;
+    const exited = new Promise((resolve) => child.once('exit', resolve));
+    child.kill('SIGTERM');
+    await exited;
+  };
+  let dev = startDev();
 
   try {
     await waitForServer(dev);
@@ -108,7 +118,10 @@ async function main(): Promise<void> {
       `HTTP ${before.status}`,
     );
 
-    // 2. Apply migrations to the emulated D1 database.
+    // 2. Apply migrations to the emulated D1 database. The server is stopped meanwhile: wrangler
+    // migrates in a runtime of its own, and two runtimes writing one SQLite file can fail with
+    // SQLITE_BUSY. A deployment migrates the remote database, which has no such limit.
+    await stopDev(dev);
     const migrate = await wrangler(['d1', 'migrations', 'apply', 'DB', '--local']);
     record(
       'local D1 migration applies',
@@ -129,6 +142,9 @@ async function main(): Promise<void> {
       seed.status === 0,
       seed.status === 0 ? '' : seed.output.trim(),
     );
+
+    dev = startDev();
+    await waitForServer(dev);
 
     // 3. Health is ok once migrated.
     const started = performance.now();
@@ -218,11 +234,7 @@ async function main(): Promise<void> {
     console.log('\nwrangler dev log:\n' + devLog);
     throw error;
   } finally {
-    if (dev.exitCode === null && dev.signalCode === null) {
-      const exited = new Promise((resolve) => dev.once('exit', resolve));
-      dev.kill('SIGTERM');
-      await exited;
-    }
+    await stopDev(dev);
     rmSync(persistDir, { recursive: true, force: true });
   }
 

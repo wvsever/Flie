@@ -59,7 +59,7 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-234e6410-10d3-4b35-87c8-6e6079987692](feature-details.md#feat-234e6410-10d3-4b35-87c8-6e6079987692) | Temporary agency workers and agency invoices |
 | [FEAT-86f3ca5f-d59e-4fc4-b8a1-fc84c88ddeea](feature-details.md#feat-86f3ca5f-d59e-4fc4-b8a1-fc84c88ddeea) | Municipal permits with expiry reminders |
 | [FEAT-6d6c772f-5fce-41c3-8854-d17c84b660ab](feature-details.md#feat-6d6c772f-5fce-41c3-8854-d17c84b660ab) | Renovation premium paperwork for the customer |
-| [FEAT-6edc9ca9-935b-4c26-a1c9-6a2398e33d13](feature-details.md#feat-6edc9ca9-935b-4c26-a1c9-6a2398e33d13) | Customer link per project |
+| [FEAT-6edc9ca9-935b-4c26-a1c9-6a2398e33d13](feature-details.md#feat-6edc9ca9-935b-4c26-a1c9-6a2398e33d13) | Customer access per project |
 | [FEAT-10962736-98ef-49d7-98f7-f708036e137d](feature-details.md#feat-10962736-98ef-49d7-98f7-f708036e137d) | Snag list at handover |
 | [FEAT-ba0de658-1a49-4851-a35d-363c67174b8f](feature-details.md#feat-ba0de658-1a49-4851-a35d-363c67174b8f) | Multilingual crew messages |
 | [FEAT-0be340a2-436a-47e5-a7f8-27ea430e5779](feature-details.md#feat-0be340a2-436a-47e5-a7f8-27ea430e5779) | Low-emission zone check for vehicles |

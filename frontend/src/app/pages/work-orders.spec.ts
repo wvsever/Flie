@@ -262,6 +262,38 @@ describe('MyWorkOrders', () => {
     expect(() => button(root, 'Mark complete')).not.toThrow();
   });
 
+  it('ignores a list asked for before a completion when it answers after the newer one', async () => {
+    await render([order()]);
+    button(root, 'Start').click();
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/work-orders/o1/actions')
+      .flush({ workOrder: order({ state: 'in-progress', version: 3 }), replayed: false });
+    await settle(fixture);
+    // The reload after the start is slow to answer.
+    const beforeCompletion = http.expectOne('/api/v1/me/work-orders');
+    button(root, 'Mark complete').click();
+    await settle(fixture);
+    button(root, 'Send').click();
+    await settle(fixture);
+    http.expectOne('/api/v1/work-orders/o1/actions').flush({
+      workOrder: order({ state: 'completed', version: 4 }),
+      replayed: false,
+    });
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/me/work-orders')
+      .flush({ workOrders: [order({ state: 'completed', version: 4 })] });
+    await settle(fixture);
+    beforeCompletion.flush({ workOrders: [order({ state: 'in-progress', version: 3 })] });
+    await settle(fixture);
+    // The time card clears confirmed actions once it has refreshed, for example on reconnect.
+    TestBed.inject(Outbox).clearConfirmed();
+    await settle(fixture);
+    expect(root.textContent).toContain('Completed');
+    expect(() => button(root, 'Mark complete')).toThrow();
+  });
+
   it('says when there is nothing for today', async () => {
     await render([]);
     expect(root.textContent).toContain('No work orders for today.');

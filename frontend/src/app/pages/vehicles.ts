@@ -38,27 +38,34 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   imports: [EndDate, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    /* Who has the vehicle, one line each, with its End button beside the name. */
-    .vehicle-assignments {
-      display: grid;
-      gap: 0.25rem;
-      margin: 0.25rem 0 0.5rem;
-      padding: 0;
-      list-style: none;
-    }
     .vehicle-row {
       align-items: flex-start;
+    }
+    .vehicle-row .row-main {
+      gap: 0.5rem;
     }
     /* The worker list keeps its prompt readable; the date and button wrap below when needed. */
     .vehicle-row .grow {
       min-width: min(100%, 13.5rem);
     }
+    .vehicle-assignments {
+      display: grid;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
     .vehicle-assignments > li {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
       gap: 0.25rem 0.75rem;
+    }
+    /* Laptops: the archive button stays at the top right, beside the vehicle's name. */
+    @media (min-width: 1024px) {
+      .vehicle-row {
+        flex-wrap: nowrap;
+      }
     }
   `,
   template: `
