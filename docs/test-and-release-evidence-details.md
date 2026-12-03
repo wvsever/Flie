@@ -724,7 +724,9 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Results: the company's days off in planning (BC12, first slice), 3 December 2026** — [ADR 0033](adr/0033-company-calendar.md), accepted, migration `0043`. Local only, synthetic calendars invented for the tests and the demo; the project ships no dates as law.
 
-`npm run check` passed with exit 0 in 5 minutes 21 seconds: 880 backend tests in workerd and 21 on Node.js, 370 Angular tests, workload 2, a first download of 299.90 kB raw and 80.98 kB with Brotli, smoke 14/14, backup 18/18 over 57 tables, bootstrap 10/10, Node host 15/15, 11 demo browser tests and 152 Playwright tests. Earlier runs failed on a second `status` region in the plan form, on the file example scrolling sideways at 320 CSS pixels and on a first download of 300.17 kB; all three were fixed before this run.
+After merging into main, with BC4's dossier, BC18's later slices and U1's laptop layout, `npm run check` passed with exit 0 in 6 minutes 18 seconds: 948 backend tests in workerd and 21 on Node.js, 399 Angular tests, workload 2, a first download of 299.88 kB raw and 81.00 kB with Brotli, smoke 14/14, backup 18/18 over 60 tables, bootstrap 10/10, Node host 15/15, 11 demo browser tests and 160 Playwright tests. The merge renumbered the design from ADR 0031 to 0033 and the migration from 0039 to 0043; after that run only documentation and code comments changed, and the repository and formatting checks passed again.
+
+On the branch before the merge, `npm run check` passed with exit 0 in 5 minutes 21 seconds: 880 backend tests in workerd and 21 on Node.js, 370 Angular tests, a first download of 299.90 kB raw and 80.98 kB with Brotli, backup 18/18 over 57 tables, 11 demo browser tests and 152 Playwright tests. Earlier runs failed on a second `status` region in the plan form, on the file example scrolling sideways at 320 CSS pixels and on a first download of 300.17 kB; all three were fixed before this run.
 
 | Check | Actual result |
 |---|---|
