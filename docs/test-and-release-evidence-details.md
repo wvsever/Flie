@@ -734,7 +734,7 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 | Message | English, Dutch and French texts say what was signed, by whom and when (2 December 2026 at 15:30, Brussels time), with the fingerprint and no claim of legal effect. |
 | Screens | The signing screen suggests the last address and sends the corrected one; the copy's **E-mail from my phone** opens `mailto:` with the address, subject and summary; **E-mail from the company** shows only with a provider and an address, and shows a recorded failure in words. The browser test fills in an address and finds the `mailto:` link, with no company button on an installation without a provider. |
 
-**Results: a copy of the signed work for the customer (E1), 2 December 2026** — [ADR 0027 amendment](adr/0027-customer-signatures.md#amendment-a-copy-for-the-customer-2-december-2026), proposed, awaiting the owner's acceptance. Local only, synthetic data, nothing stored or sent.
+**Results: a copy of the signed work for the customer (E1), 2 December 2026** — [ADR 0027 amendment](adr/0027-customer-signatures.md#amendment-a-copy-for-the-customer-2-december-2026), accepted on 3 December 2026. Local only, synthetic data, nothing stored or sent.
 
 `npm run check` passed with exit 0 in 6 minutes 29 seconds (the check now runs its stages in parallel): 783 backend tests in workerd and 21 on Node.js, 285 Angular tests, workload 2, a first download of 299.61 kB raw and 80.91 kB with Brotli, smoke 14/14, backup 18/18 over 47 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 140 Playwright tests. Merging main before it, two tests failed once under the parallel load: the signature spec now waits for its asynchronous digest, and a signature waiting on the phone is now sent again a few times after reconnecting, as material bookings are; the signing browser test then passed three runs in a row.
 
@@ -744,7 +744,7 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 | Print | **Print or save as PDF** marks the page so only the copy prints, calls the browser's print dialog, and removes the mark after printing. |
 | Browser | The supervisor opens the copy of the order the customer signed offline; axe passes. |
 
-**Results: deadlines on required duties (BC1), 2 December 2026** — [ADR 0025 deadlines amendment](adr/0025-compliance-engine.md#amendment-deadlines-2-december-2026), proposed, awaiting the owner's acceptance. Local only, synthetic data, no migration.
+**Results: deadlines on required duties (BC1), 2 December 2026** — [ADR 0025 deadlines amendment](adr/0025-compliance-engine.md#amendment-deadlines-2-december-2026), accepted on 3 December 2026. Local only, synthetic data, no migration.
 
 `npm run check` passed with exit 0 in 14 minutes 33 seconds on the first run: 783 backend tests in workerd and 21 on Node.js, 274 + 7 = 281 Angular tests, workload 2, a first download of 299.82 kB raw and 80.90 kB with Brotli, smoke 14/14, backup 18/18 over 47 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 136 Playwright tests.
 
