@@ -168,7 +168,13 @@ export type RouteId =
   | 'customer.project.visits'
   | 'customer.project.photos'
   | 'customer.project.photo'
-  | 'customer.visit.flag';
+  | 'customer.visit.flag'
+  // Expense receipts by photo (BC14, ADR 0036).
+  | 'expenseReceipts.review'
+  | 'expenseReceipts.submit'
+  | 'expenseReceipts.mine'
+  | 'expenseReceipt.image'
+  | 'expenseReceipt.decide';
 
 /** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
@@ -384,6 +390,14 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/work-orders/:id/photos/:photoId/share',
     methods: { PUT: 'workOrder.photo.share', DELETE: 'workOrder.photo.unshare' },
   },
+  // Expense receipts by photo (BC14, ADR 0036).
+  {
+    path: '/expense-receipts',
+    methods: { GET: 'expenseReceipts.review', POST: 'expenseReceipts.submit' },
+  },
+  { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
+  { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
+  { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;
