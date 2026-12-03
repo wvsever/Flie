@@ -96,6 +96,14 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b',
   },
   {
+    id: 'royal-decree-2001-01-25',
+    title:
+      'Royal decree of 25 January 2001 on temporary or mobile construction sites, consolidated to amendments published by 14 April 2023 (prior notice, arts. 44 to 47)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2001/01/25/2001012050/justel',
+    how: 'browser',
+    sha256: '0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93',
+  },
+  {
     id: 'income-tax-code-1992',
     title: 'Income Tax Code 1992 (arts. 400 to 408); Justel stopped updating this text in 2002',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1992/04/10/1992041050/justel',
