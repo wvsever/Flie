@@ -208,7 +208,7 @@ Still needs portal access or a person:
 
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#catena-legal-transition-and-migration), [sources](belgium-sources.md#sources-added-on-3-december-2026)): RSZ's own pages and the published contract answer most of the desk part.
 
-- **Instrument:** RSZ states that Catena is "louter een aanpassing van de onlinedienst" and that the legal conditions do not change, so the duty stays that of articles 30bis and 30ter of the Act of 27 June 1969. The Act itself was not read: Justel could not be downloaded.
+- **Instrument:** RSZ states that Catena is "louter een aanpassing van de onlinedienst" and that the legal conditions do not change, so the duty stays that of articles 30bis and 30ter of the Act of 27 June 1969. The Act itself was not read at that point: Justel could not be downloaded. Later that day the project owner saved the Justel texts, and article 30bis and the threshold decree were read ([legal sources](legal-sources.md#the-declaration-threshold)).
 - **Date:** production on 1 April 2027; simulation since 8 September 2026.
 - **Thresholds:** unchanged by the transition; today €30,000 excluding VAT, or €5,000 with at least one subcontractor, and RSZ's table shows a €3,000 contract with two subcontractors as to be declared.
 - **Identifiers:** a declaration reference of 13 characters without I and O, and a contract reference of that reference, a slash and an index. CIaO's `contractualRelationshipReference` has the same pattern and the CIaO manual calls it the Catena declaration reference.
@@ -345,5 +345,5 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Status** — Open. **Owner** — Product lead. **Milestone** — Before the declaration-of-works rule ([ADR 0042](adr/0042-declaration-of-works-rule.md)) is released.
 
-**Evidence that closes it** — RSZ's written answer to [question 14](questions-for-rsz.md#declaration-of-works), or a social secretariat's or labour lawyer's reading with its source. Until then the case stays unknown below €30,000.
+**Evidence that closes it** — RSZ's written answer to [question 14](questions-for-rsz.md#declaration-of-works), or a social secretariat's or labour lawyer's reading with its source. Until then the case stays unknown below €5,000; from €5,000 both readings require the declaration.
 

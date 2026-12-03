@@ -1,6 +1,6 @@
 # Legal sources for the top complaints
 
-3 December 2026. This page lists the Belgian legal instruments behind the complaints in the [market research](market-research.md) that Flie can act on, where each official text is published, and which copies were taken. It identifies instruments; it does not interpret them. A rule is built only after a person has read the wording and recorded its effective date in the [regulatory register](regulations.md).
+3 December 2026. This page lists the Belgian legal instruments behind the complaints in the [market research](market-research.md) that Flie can act on, where each official text is published, and which copies were taken. It identifies instruments and records what the texts read say; it is not legal advice. A rule is built only after a person has read the wording and recorded its effective date in the [regulatory register](regulations.md).
 
 ## How to get the texts
 
@@ -88,7 +88,7 @@ Read on 3 December 2026 from the copies above. This records wording for the regi
 - **Surcharge** (§ 5): not paying the withholding costs the same amount again; RSZ may reduce it to 20% or waive it.
 - **Declaration of works** (§ 7): before the works start, the contractor engaged by the principal gives RSZ the information to assess the works and identify the principal and every subcontractor; a subcontractor who engages another must tell the contractor in writing first; start and end dates and withdrawn subcontractors are reported too. A builder-seller and a company doing such works for its own account count as contractor.
 - **Penalty** (§ 8): 5% of the undeclared works excluding VAT, for the contractor and for a subcontractor who did not inform.
-- **Thresholds** (§ 9): the King may limit §§ 7 and 8 to works above an amount without a subcontractor and above another amount with one subcontractor; never for works that need a prior notice under the Welfare Act. The amounts themselves are not in the Act.
+- **Thresholds** (§ 9): the King may limit §§ 7 and 8 to works above an amount without a subcontractor and above another amount with one subcontractor; never for the works of § 1, 1°, b), the other works that need a prior notice under the Welfare Act. The amounts themselves are not in the Act.
 - **Private customers** (§ 10): the article does not apply to a natural person who orders works only for private purposes.
 - **Future law:** Justel marks a version of art. 30bis amended by the Act of 26 December 2022, art. 49, with an entry into force still to be set.
 
@@ -108,7 +108,7 @@ Read with art. 30bis, §§ 7, 9 and 10, of the Act:
 | €5,000 to below €30,000 | not required | required | required |
 | €30,000 or more | required | required | required |
 
-"Lager is dan" means an amount of exactly €30,000 or €5,000 must be declared. The exemptions never apply to works that need a prior notice under the Welfare Act (art. 30bis, § 9, third paragraph), and art. 30bis does not apply to a private person ordering works only for private purposes (§ 10). What counts as "one subcontractor" across a whole chain, as opposed to the contractor's direct subcontractors, is not defined in these texts; RSZ's own table counts subcontractors on the contract.
+"Lager is dan" means an amount of exactly €30,000 or €5,000 must be declared. The exemptions never apply to the works of § 1, 1°, b), that need a prior notice under the Welfare Act (art. 30bis, § 9, third paragraph); whether works of § 1, 1°, a), that also need one lose them is not said. And art. 30bis does not apply to a private person ordering works only for private purposes (§ 10). What counts as "one subcontractor" across a whole chain, as opposed to the contractor's direct subcontractors, is not defined in these texts; RSZ's own table counts subcontractors on the contract.
 
 The first publication of 2007, also saved, had a single exemption below €25,000 without a subcontractor; it decides nothing after 31 December 2013.
 
@@ -124,7 +124,7 @@ Act of 15 May 2024, chapter 11:
 
 ### E-invoicing
 
-Act of 6 February 2024, art. 3, inserting art. 53, § 2bis, in the VAT Code, in force 1 January 2026 (art. 6): a taxable person established in Belgium issues a structured electronic invoice for supplies that are not exempt under art. 44 to a customer identified for VAT in Belgium, also for advance payments. Excluded as issuers: taxable persons under the small-business exemption (art. 56) and bankrupt taxpayers for the bankrupt activity. The format follows the King's standards, or another one by agreement that meets the European standard; a correcting document uses the same format as the invoice; the recipient must be able to receive it. The Act of 10 February 2026, art. 4, in force 2 March 2026, narrows the customers covered (removes the reference to identification under art. 50, § 1, 3°) and refers to the European standard and its syntaxes under Directive 2014/55/EU; art. 6 repeals the second paragraph of art. 6 of the 2024 Act.
+Act of 6 February 2024, art. 3, inserting art. 53, § 2bis, in the VAT Code, in force 1 January 2026 (art. 6): a taxable person established in Belgium issues a structured electronic invoice for supplies that are not exempt under art. 44 to a customer identified for VAT in Belgium, also for advance payments. Excluded as issuers: taxable persons under the small-business exemption (art. 56) and bankrupt taxpayers for the bankrupt activity. The format follows the King's standards, or another one by agreement that meets the European standard; a correcting document uses the same format as the invoice; the recipient must be able to receive it. The Act of 10 February 2026, art. 4, in force 2 March 2026, narrows the customers covered (removes the reference to identification under art. 50, § 1, 3°) and refers to the European standard and its syntaxes under Directive 2014/55/EU, and adds that no structured invoice is required when the recipient is technically unable to receive one, in which case an ordinary invoice under § 2 is still issued; art. 6 repeals the second paragraph of art. 6 of the 2024 Act.
 
 ### Late payment
 

@@ -237,7 +237,9 @@ export const RULES: readonly RuleVersion[] = [
     decide: attendance(['cleaning'], 'ciao'),
   },
   {
-    // The thresholds are recorded, but not the instrument or the date they apply from.
+    // Still unvalidated. The register records the instrument and effective date since
+    // 3 December 2026 (art. 30bis of the Act of 27 June 1969; art. 31 of the royal decree of
+    // 27 December 2007 as amended from 1 January 2014); a validated version awaits ADR 0042.
     obligation: 'declaration-of-works',
     version: 1,
     jurisdiction: 'federal',

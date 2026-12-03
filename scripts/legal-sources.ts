@@ -90,7 +90,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'royal-decree-2007-12-27',
     title:
-      'Royal decree of 27 December 2007 executing arts. 400, 401, 403, 404 and 406 of the Income Tax Code 1992 and art. 30bis of the Act of 27 June 1969, consolidated',
+      'Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the Act of 27 June 1969 (title since 2020), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/12/27/2007003609/justel',
     how: 'browser',
     sha256: 'f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b',

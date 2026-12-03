@@ -116,7 +116,7 @@ Register entry: [Q-4fa17022-846c-4112-9c54-d8dc17ac81d1](open-questions-details.
 
 **Still unknown.**
 
-- The text of article 30bis § 7 and of the decree that sets the thresholds. Justel could not be downloaded, and the fetch tool did not reach the 1969 Act.
+- The text of article 30bis § 7 and of the decree that sets the thresholds. Justel could not be downloaded, and the fetch tool did not reach the 1969 Act. Read later that day from copies the project owner saved: see [legal sources](legal-sources.md#the-declaration-threshold).
 - Whether a migrated declaration keeps its number.
 - Any fee, rate limit or mandate beyond the company's own REST channel.
 - Every operation's result in simulation, which the question requires.
@@ -124,7 +124,7 @@ Register entry: [Q-4fa17022-846c-4112-9c54-d8dc17ac81d1](open-questions-details.
 
 **Assessment.** The desk part is largely answered. The question asks for simulation evidence and says no production activation before resolution, so it stays open.
 
-**Next step.** In BE3, with a registered company: create a declaration with one contract and one subcontractor in simulation, amend it, add a second subcontractor, read the remarks, and try a write as a non-declaring company. Record each redacted result. A person reads article 30bis on Justel and records the instrument and date in the [regulatory register](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819). Until then the declaration-of-works rule stays unknown in the compliance engine.
+**Next step.** In BE3, with a registered company: create a declaration with one contract and one subcontractor in simulation, amend it, add a second subcontractor, read the remarks, and try a write as a non-declaring company. Record each redacted result. A person reads article 30bis on Justel and records the instrument and date in the [regulatory register](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819); this was done later that day. The declaration-of-works rule stays unknown in the compliance engine until a validated version is accepted and built ([ADR 0042](adr/0042-declaration-of-works-rule.md), proposed).
 
 ## Withholding and payroll rule qualification
 
@@ -152,7 +152,7 @@ Register entry: [Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2](open-questions-details.
 
 **Still unknown.**
 
-- The statute's own wording of article 30bis §§ 3 and 4 and of articles 400 to 408 of the Income Tax Code 1992, including the caps on joint liability. Not read.
+- The statute's own wording of article 30bis §§ 3 and 4 and of articles 400 to 408 of the Income Tax Code 1992, including the caps on joint liability. Not read in this analysis; article 30bis §§ 3 to 5 were read later that day ([legal sources](legal-sources.md#article-30bis-of-the-act-of-27-june-1969)), articles 400 to 408 still not.
 - FOD Financiën's own pages, which answered with a CAPTCHA.
 - Partial payments, credit notes and advances. The sources read do not address them.
 - Everything on payroll: no binding sector agreement, rate table or approved export example was retrieved. The register's only source for mobility is secondary.
@@ -301,7 +301,7 @@ Reached only through a fetch tool: the Justel pages of the Programme Act of 30 M
 Not reached:
 
 - Justel and the Gazette by plain download: CAPTCHA page, not bypassed.
-- The Act of 27 June 1969 on Justel: the fetch tool got an error on the two addresses tried, and the right address was not found.
+- The Act of 27 June 1969 on Justel: the fetch tool got an error on the two addresses tried, and the right address was not found. The project owner saved it in a browser later that day ([legal sources](legal-sources.md#copies-taken-on-3-december-2026)).
 - FOD Financiën's withholding pages: CAPTCHA page.
 - Brussels and Walloon legislation: the addresses tried returned errors, and no further search was made.
 - Any page behind a login, any simulation service and any reference data that needs a token.

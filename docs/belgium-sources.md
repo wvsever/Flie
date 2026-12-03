@@ -128,7 +128,7 @@ What the decree says, read directly (Dutch and French columns):
 
 The Gazette PDF is not copied into the repository.
 
-Not reached on 3 December 2026: the Act of 27 June 1969 on Justel (the address was not found and two attempts returned an error), FOD Financiën's withholding pages (CAPTCHA page), and Brussels and Walloon legislation.
+Not reached by this review on 3 December 2026: the Act of 27 June 1969 on Justel (the address was not found and two attempts returned an error), FOD Financiën's withholding pages (CAPTCHA page), and Brussels and Walloon legislation. Later that day the project owner saved the Justel page of the Act of 27 June 1969 and other texts in a browser; they are listed with their hashes in [legal sources](legal-sources.md#copies-taken-on-3-december-2026).
 
 ## Adapter served
 
