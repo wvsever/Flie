@@ -98,7 +98,47 @@ export interface Engagement {
   readonly employerId: string;
   readonly startsOn: string;
   readonly endsOn: string | null;
+  /** Recorded by a person for the dossier (BC4, ADR 0031). */
+  readonly postingStatus: PostingStatus;
+  readonly postingNote: string | null;
   readonly version: number;
+}
+
+export type PostingStatus = 'unknown' | 'domestic' | 'posted' | 'exempt';
+export type DossierKind =
+  | 'limosa'
+  | 'a1'
+  | 'work-permit'
+  | 'qualification'
+  | 'liability-insurance'
+  | 'accident-insurance'
+  | 'other';
+
+/** A document recorded by hand for a worker or an employer (BC4, ADR 0031); never a copy. */
+export interface DossierDocument {
+  readonly id: string;
+  readonly workerId: string | null;
+  readonly employerId: string | null;
+  readonly kind: DossierKind;
+  readonly label: string | null;
+  readonly reference: string | null;
+  readonly issuingCountry: string | null;
+  readonly validFrom: string;
+  readonly validUntil: string | null;
+  readonly note: string | null;
+  readonly checkedOn: string | null;
+  readonly checkedBy: string | null;
+  readonly withdrawnOn: string | null;
+  readonly version: number;
+}
+
+export interface DossierAnswer {
+  readonly documents: readonly DossierDocument[];
+  readonly onwardSubcontracting: readonly {
+    readonly employerId: string;
+    readonly projectId: string;
+    readonly projectLabel: string;
+  }[];
 }
 
 export interface Worker {
@@ -351,6 +391,29 @@ export interface SiteCompliance {
   readonly people: readonly PersonOnSite[];
   /** Evaluations of this day kept as evidence, newest first. */
   readonly kept: readonly KeptEvaluation[];
+}
+
+/** A company in a project's chain, recorded by hand (BC2, ADR 0030). */
+export type ChainRole = 'client' | 'main-contractor' | 'subcontractor';
+export type ChainDeclarationStatus = 'not-declared' | 'declared' | 'not-required';
+
+export interface ChainParty {
+  readonly id: string;
+  readonly projectId: string;
+  readonly parentId: string | null;
+  readonly role: ChainRole;
+  readonly name: string;
+  readonly companyNumber: string | null;
+  readonly ownCompany: boolean;
+  readonly contractValueExclVatCents: number | null;
+  readonly startsOn: string | null;
+  readonly endsOn: string | null;
+  /** What a person recorded; null for the client. Never an authority's answer. */
+  readonly declarationStatus: ChainDeclarationStatus | null;
+  readonly declarationReference: string | null;
+  readonly declaredOn: string | null;
+  readonly declarationNote: string | null;
+  readonly version: number;
 }
 
 /** Units material is booked in (E1, ADR 0026). */
@@ -661,3 +724,147 @@ export interface OfficialIdentifiers {
   }[];
   readonly canStoreNationalNumbers: boolean;
 }
+
+/* ---- Customer access (BC18, ADR 0029) ----------------------------------- */
+
+export type CustomerState = 'active' | 'deactivated';
+
+/** A customer's access to one project, from a date and optionally until one. */
+export interface CustomerProjectAccess {
+  readonly accessId: string;
+  readonly projectId: string;
+  readonly projectLabel: string;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+  readonly version: number;
+}
+
+/** A customer as an administrator manages them. Customers are not members. */
+export interface Customer {
+  readonly id: string;
+  readonly displayName: string;
+  readonly email: string;
+  readonly state: CustomerState;
+  readonly version: number;
+  /** True once a sign-in identity is bound to the customer. */
+  readonly signedIn: boolean;
+  /** Erased: the name is a neutral label and the email address is empty. */
+  readonly erased: boolean;
+  readonly pendingInvitation: { readonly id: string; readonly expiresAt: string } | null;
+  readonly projects: readonly CustomerProjectAccess[];
+}
+
+/** Returned once, when an invitation is created; the token is never shown again. */
+export interface CustomerInvitationCreated {
+  readonly invitationId: string;
+  readonly token: string;
+  readonly expiresAt: string;
+}
+
+export interface CustomerInvitationPreview {
+  readonly displayName: string;
+  readonly expiresAt: string;
+}
+
+export interface CustomerSessionInfo {
+  readonly customerId: string;
+  readonly displayName: string;
+}
+
+export const VISIT_WINDOWS = ['morning', 'afternoon', 'day'] as const;
+export type VisitWindow = (typeof VISIT_WINDOWS)[number];
+export type VisitState = 'planned' | 'confirmed' | 'done' | 'cancelled';
+
+/** Where a visit was before its latest move. */
+export interface VisitSlot {
+  readonly date: string;
+  readonly window: VisitWindow;
+}
+
+/** A visit as the customer sees it: never planned visits, workers, hours, costs or the address. */
+export interface CustomerVisit {
+  readonly id: string;
+  readonly siteLabel: string;
+  readonly date: string;
+  readonly window: VisitWindow;
+  readonly state: Exclude<VisitState, 'planned'>;
+  readonly prepareNote: string | null;
+  readonly movedFrom: VisitSlot | null;
+  readonly myFlag: { readonly note: string; readonly createdAt: string } | null;
+}
+
+/** A read-only project link as the office sees it (BC18 slice 2). Never its token. */
+export interface ProjectLink {
+  readonly id: string;
+  readonly projectId: string;
+  readonly label: string;
+  /** The last local date the link works. */
+  readonly expiresOn: string;
+  readonly state: 'active' | 'expired' | 'revoked';
+  readonly createdAt: string;
+  readonly createdByName: string;
+  readonly revokedAt: string | null;
+  readonly openCount: number;
+  readonly lastOpenedAt: string | null;
+}
+
+export interface ProjectLinkCreated {
+  readonly link: ProjectLink;
+  /** Only in the first answer; a repeated request gets null. */
+  readonly token: string | null;
+}
+
+/** A visit as a read-only link shows it: a customer's view without flags. */
+export type LinkVisit = Omit<CustomerVisit, 'myFlag'>;
+
+/** What anyone holding a working link sees. */
+export interface ProjectLinkView {
+  readonly projectLabel: string;
+  readonly companyName: string;
+  readonly visits: readonly LinkVisit[];
+  /** The photos the office shared with the project's customers, newest first (BC18 slice 3). */
+  readonly photos: readonly CustomerPhoto[];
+}
+
+/** A progress photo the office shared, as customers and the read-only link see it. */
+export interface CustomerPhoto {
+  readonly id: string;
+  readonly siteLabel: string;
+  readonly uploadedAt: string;
+}
+
+export interface CustomerVisitFlag {
+  readonly id: string;
+  readonly note: string;
+  readonly createdAt: string;
+}
+
+/** A customer's "I can't be there", as the office sees it. */
+export interface StaffVisitFlag {
+  readonly id: string;
+  readonly customerName: string;
+  readonly note: string;
+  readonly createdAt: string;
+  readonly resolvedAt: string | null;
+}
+
+export interface StaffVisit {
+  readonly id: string;
+  readonly projectId: string;
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  readonly date: string;
+  readonly window: VisitWindow;
+  readonly state: VisitState;
+  readonly prepareNote: string | null;
+  readonly movedFrom: VisitSlot | null;
+  readonly version: number;
+  readonly flags: readonly StaffVisitFlag[];
+}
+
+export type VisitAction =
+  | { readonly type: 'confirm' }
+  | { readonly type: 'move'; readonly date: string; readonly window: VisitWindow }
+  | { readonly type: 'editNote'; readonly prepareNote: string | null }
+  | { readonly type: 'done' }
+  | { readonly type: 'cancel' };

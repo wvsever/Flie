@@ -1,5 +1,6 @@
 import type { Absence, PlanningStore, ScheduleRevision } from '../../application/planning-ports';
 import type { AbsenceCategory } from '../../domain/absence-requests';
+import type { CalendarEntry, CalendarKind } from '../../domain/calendar';
 import type { PlannedShift } from '../../domain/planning';
 
 interface ShiftRow {
@@ -10,6 +11,7 @@ interface ShiftRow {
   starts_at: string;
   ends_at: string;
   note: string;
+  day_off_reason: string | null;
 }
 interface AbsenceRow {
   id: string;
@@ -38,6 +40,7 @@ const toShift = (r: ShiftRow): PlannedShift => ({
   startsAt: r.starts_at,
   endsAt: r.ends_at,
   note: r.note,
+  dayOffReason: r.day_off_reason,
 });
 const toAbsence = (r: AbsenceRow): Absence => ({
   id: r.id,
@@ -55,7 +58,26 @@ const toRevision = (r: RevisionRow): ScheduleRevision => ({
   publishedBy: r.published_by,
   publishedAt: r.published_at,
   fromDate: r.from_date,
-  shifts: JSON.parse(r.shifts) as PlannedShift[],
+  shifts: (
+    JSON.parse(r.shifts) as (Omit<PlannedShift, 'dayOffReason'> & Partial<PlannedShift>)[]
+  ).map((shift) => ({ ...shift, dayOffReason: shift.dayOffReason ?? null })),
+});
+
+interface CalendarRow {
+  id: string;
+  kind: CalendarKind;
+  name: string;
+  starts_on: string;
+  ends_on: string;
+  origin: string;
+}
+const toEntry = (r: CalendarRow): CalendarEntry => ({
+  id: r.id,
+  kind: r.kind,
+  name: r.name,
+  startsOn: r.starts_on,
+  endsOn: r.ends_on,
+  origin: r.origin,
 });
 
 /** Absences with the category of the request they come from, if any. */
@@ -117,9 +139,20 @@ export class D1PlanningStore implements PlanningStore {
       await this.db.batch([
         this.db
           .prepare(
-            'INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, note, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            'INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, note, day_off_reason, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
           )
-          .bind(s.id, s.workerId, s.worksiteId, s.date, s.startsAt, s.endsAt, s.note, actorId, at),
+          .bind(
+            s.id,
+            s.workerId,
+            s.worksiteId,
+            s.date,
+            s.startsAt,
+            s.endsAt,
+            s.note,
+            s.dayOffReason,
+            actorId,
+            at,
+          ),
         this.audit(actorId, 'shift.add', 'shift', s.id, at),
       ]);
       return 'added';
@@ -225,5 +258,64 @@ export class D1PlanningStore implements PlanningStore {
       if (isDuplicate(error)) return 'taken';
       throw error;
     }
+  }
+
+  async calendarBetween(from: string, to: string): Promise<CalendarEntry[]> {
+    const rows = await this.db
+      .prepare(
+        'SELECT * FROM calendar_entries WHERE starts_on <= ? AND ends_on >= ? ORDER BY starts_on, ends_on, id LIMIT 500',
+      )
+      .bind(to, from)
+      .all<CalendarRow>();
+    return rows.results.map(toEntry);
+  }
+
+  async calendarEntries(ids: readonly string[]): Promise<CalendarEntry[]> {
+    if (ids.length === 0) return [];
+    const rows = await this.db
+      .prepare('SELECT * FROM calendar_entries WHERE id IN (SELECT value FROM json_each(?))')
+      .bind(JSON.stringify(ids))
+      .all<CalendarRow>();
+    return rows.results.map(toEntry);
+  }
+
+  async addCalendarEntries(
+    entries: readonly CalendarEntry[],
+    actorId: string,
+    at: string,
+  ): Promise<'added' | 'duplicate-id'> {
+    try {
+      // Two statements whatever the number of entries: a free plan allows few queries a request.
+      const rows = entries.map((e) => ({ ...e, auditId: this.newId() }));
+      await this.db.batch([
+        this.db
+          .prepare(
+            `INSERT INTO calendar_entries (id, kind, name, starts_on, ends_on, origin, created_at)
+             SELECT json_extract(value, '$.id'), json_extract(value, '$.kind'), json_extract(value, '$.name'), json_extract(value, '$.startsOn'),
+                    json_extract(value, '$.endsOn'), json_extract(value, '$.origin'), ?2
+             FROM json_each(?1)`,
+          )
+          .bind(JSON.stringify(rows), at),
+        this.db
+          .prepare(
+            `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at)
+             SELECT json_extract(value, '$.auditId'), ?2, 'calendar.add', 'calendar-entry', json_extract(value, '$.id'), ?3
+             FROM json_each(?1)`,
+          )
+          .bind(JSON.stringify(rows), actorId, at),
+      ]);
+      return 'added';
+    } catch (error: unknown) {
+      if (isDuplicate(error)) return 'duplicate-id';
+      throw error;
+    }
+  }
+
+  async deleteCalendarEntry(id: string, actorId: string, at: string): Promise<boolean> {
+    const [result] = await this.db.batch([
+      this.db.prepare('DELETE FROM calendar_entries WHERE id = ?').bind(id),
+      this.audit(actorId, 'calendar.delete', 'calendar-entry', id, at),
+    ]);
+    return (result?.meta.changes ?? 0) === 1;
   }
 }

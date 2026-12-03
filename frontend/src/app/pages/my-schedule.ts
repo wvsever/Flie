@@ -4,6 +4,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Icon } from '../shared/icon';
+import type { CalendarKind, DayOff } from '../shared/calendar';
 import { localToday, shiftDays } from '../shared/today';
 import { AGENDA_STYLES, CARD_HEAD_STYLES } from '../shared/card-styles';
 
@@ -22,6 +23,8 @@ interface Schedule {
     readonly shift: ScheduleShift;
     readonly worksiteLabel: string;
   }[];
+  /** The company's days off of the next 60 days (BC12); absent from a plan cached before it. */
+  readonly daysOff?: DayOff[];
 }
 
 /**
@@ -52,6 +55,10 @@ interface Schedule {
       .more {
         min-height: 44px;
         margin-top: 0.75rem;
+      }
+      .days-off {
+        margin: 1rem 0 0.25rem;
+        font-size: 1rem;
       }
     `,
   ],
@@ -120,6 +127,22 @@ interface Schedule {
             {{ all() ? i18n.t('schedule.fewer') : i18n.t('schedule.all', { n: s.shifts.length }) }}
           </button>
         }
+        @if ((s.daysOff ?? []).length > 0) {
+          <h3 class="days-off" id="days-off-heading">{{ i18n.t('schedule.daysOff') }}</h3>
+          <ul class="agenda" aria-labelledby="days-off-heading">
+            @for (off of s.daysOff; track off.id) {
+              <li [attr.data-today]="off.startsOn <= todayDate() ? '' : null">
+                <span class="agenda-day">{{ period(off) }}</span>
+                <span class="agenda-slot">
+                  <span class="agenda-time">{{ off.name }}</span>
+                  <span class="agenda-what"
+                    ><span class="visually-hidden"> · </span>{{ kindLabel(off.kind) }}</span
+                  >
+                </span>
+              </li>
+            }
+          </ul>
+        }
       }
     </section>
   `,
@@ -155,12 +178,24 @@ export class MySchedule implements OnInit {
     } catch {
       // Offline: keep showing the last plan this phone saw, and say so.
       this.offline.set(cached !== undefined);
-      if (cached === undefined) this.schedule.set({ revision: null, shifts: [], changes: [] });
+      if (cached === undefined)
+        this.schedule.set({ revision: null, shifts: [], changes: [], daysOff: [] });
     }
   }
 
   protected todayDate(): string {
     return localToday(this.company.timeZone());
+  }
+
+  protected kindLabel(kind: CalendarKind): string {
+    return this.i18n.t(`calendar.kind.${kind}`);
+  }
+
+  /** One day, or the first and last day of a closure. */
+  protected period(off: DayOff): string {
+    return off.startsOn === off.endsOn
+      ? this.day(off.startsOn)
+      : `${this.day(off.startsOn)} – ${this.day(off.endsOn)}`;
   }
 
   protected changeLabel(kind: 'added' | 'removed' | 'changed'): string {

@@ -1,0 +1,331 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { Api, ApiError } from '../api/api';
+import type {
+  DossierAnswer,
+  DossierDocument,
+  DossierKind,
+  Employer,
+  Engagement,
+  PostingStatus,
+  Worker,
+} from '../api/models';
+import { CompanyProfile } from '../company/company.service';
+import type { MessageKey } from '../i18n/messages';
+import { I18n } from '../i18n/i18n.service';
+import { localToday } from '../shared/today';
+import { DossierDocuments } from './dossier-documents';
+import {
+  adviserQuestions,
+  currentEngagement,
+  EMPLOYER_KINDS,
+  POSTING_STATUSES,
+  reminderCounts,
+  WORKER_KINDS,
+} from './dossier-rules';
+
+/** Official services a person opens to check or file; Flie fetches nothing from them. */
+export const LIMOSA_SERVICE = 'https://www.workinginbelgium.be/en/limosa.html';
+export const KBO_SERVICE = 'https://kbopub.economie.fgov.be/';
+
+interface WorkerLine {
+  readonly worker: Worker;
+  readonly engagement: Engagement;
+  readonly documents: readonly DossierDocument[];
+  readonly questions: readonly DossierKind[];
+}
+
+interface EmployerSection {
+  readonly employer: Employer;
+  readonly documents: readonly DossierDocument[];
+  readonly onward: readonly string[];
+  readonly workers: readonly WorkerLine[];
+}
+
+/**
+ * The subcontractor and posted-worker dossier, recorded by hand by administrators (BC4, ADR
+ * 0031): per employer its documents and the workers it engages today, each with how they are
+ * engaged and their documents. Flie keeps references and dates, never copies, and says nothing
+ * about what is required; no rule reads it.
+ */
+@Component({
+  selector: 'flie-dossier',
+  imports: [DossierDocuments],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .worker {
+      border-left: 2px solid var(--border);
+      padding-left: 0.75rem;
+      margin-top: 1rem;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: end;
+    }
+    label {
+      display: grid;
+      gap: 0.25rem;
+    }
+  `,
+  template: `
+    <div class="page">
+      <header class="page-header">
+        <h1>{{ i18n.t('dossier.title') }}</h1>
+        <p class="muted">{{ i18n.t('dossier.hint') }}</p>
+      </header>
+
+      @if (error(); as error) {
+        <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+      @if (counts(); as counts) {
+        @if (counts.ending > 0 || counts.ended > 0) {
+          <p class="notice" role="status">{{ i18n.t('dossier.reminder', counts) }}</p>
+        }
+      }
+
+      @for (section of sections(); track section.employer.id) {
+        <section class="card" [attr.aria-labelledby]="'employer-' + section.employer.id">
+          <h2 [id]="'employer-' + section.employer.id">
+            {{ section.employer.displayName }}
+            @if (section.employer.ownCompany) {
+              <span class="badge">{{ i18n.t('dossier.own') }}</span>
+            }
+          </h2>
+          @if (section.onward.length > 0) {
+            <p class="notice small" role="note">
+              {{ i18n.t('dossier.onward', { projects: section.onward.join(', ') }) }}
+            </p>
+          }
+          <h3 class="small">{{ i18n.t('dossier.companyDocuments') }}</h3>
+          <flie-dossier-documents
+            [documents]="section.documents"
+            [kinds]="employerKinds"
+            [employerId]="section.employer.id"
+            [today]="today()"
+            (changed)="reload()"
+          />
+
+          @for (line of section.workers; track line.worker.id) {
+            <div class="worker">
+              <h3>{{ line.worker.displayName }}</h3>
+              <form
+                novalidate
+                (submit)="savePosting($event, line.engagement)"
+                [attr.aria-label]="i18n.t('dossier.postingOf', { name: line.worker.displayName })"
+              >
+                <label class="small">
+                  <span>{{ i18n.t('dossier.posting') }}</span>
+                  <select name="posting" (change)="choose(line.engagement, $event)">
+                    @for (status of statuses; track status) {
+                      <option [value]="status" [selected]="status === posting(line.engagement)">
+                        {{ i18n.t(postingKey(status)) }}
+                      </option>
+                    }
+                  </select>
+                </label>
+                @if (posting(line.engagement) === 'exempt') {
+                  <label class="small">
+                    <span>{{ i18n.t('dossier.postingNote') }}</span>
+                    <input
+                      name="postingNote"
+                      maxlength="160"
+                      [value]="postingNote(line.engagement)"
+                      (input)="note(line.engagement, $event)"
+                    />
+                  </label>
+                }
+                @if (changedPosting(line.engagement)) {
+                  <button type="submit" class="btn btn-primary" [disabled]="busy()">
+                    {{ i18n.t('dossier.save') }}
+                  </button>
+                }
+              </form>
+              @if (line.questions.length > 0) {
+                <p class="notice small" role="note">
+                  {{ i18n.t('dossier.askAdviser', { kinds: kindList(line.questions) }) }}
+                </p>
+              }
+              <flie-dossier-documents
+                [documents]="line.documents"
+                [kinds]="workerKinds"
+                [workerId]="line.worker.id"
+                [today]="today()"
+                (changed)="reload()"
+              />
+            </div>
+          } @empty {
+            <p class="small muted">{{ i18n.t('dossier.noWorkers') }}</p>
+          }
+        </section>
+      }
+
+      <p class="small muted">
+        {{ i18n.t('dossier.noRule') }}
+        <a [href]="limosa" rel="noopener noreferrer" target="_blank">{{
+          i18n.t('dossier.limosaService')
+        }}</a>
+        ·
+        <a [href]="kbo" rel="noopener noreferrer" target="_blank">{{
+          i18n.t('dossier.kboService')
+        }}</a>
+      </p>
+    </div>
+  `,
+})
+export class Dossier implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly company = inject(CompanyProfile);
+
+  protected readonly limosa = LIMOSA_SERVICE;
+  protected readonly kbo = KBO_SERVICE;
+  protected readonly statuses = POSTING_STATUSES;
+  protected readonly workerKinds = WORKER_KINDS;
+  protected readonly employerKinds = EMPLOYER_KINDS;
+  protected readonly today = computed(() => localToday(this.company.timeZone()));
+
+  private readonly employers = signal<Employer[]>([]);
+  private readonly workers = signal<Worker[]>([]);
+  private readonly dossier = signal<DossierAnswer>({ documents: [], onwardSubcontracting: [] });
+  protected readonly busy = signal(false);
+  protected readonly error = signal<string | null>(null);
+  /** Posting choices not yet saved, by engagement. */
+  private readonly drafts = signal<
+    Readonly<Record<string, { status: PostingStatus; note: string }>>
+  >({});
+
+  protected readonly counts = computed(() =>
+    reminderCounts(this.dossier().documents, this.today()),
+  );
+
+  protected readonly sections = computed<EmployerSection[]>(() => {
+    const today = this.today();
+    const { documents, onwardSubcontracting } = this.dossier();
+    const active = this.employers().filter((employer) => employer.state === 'active');
+    // Subcontractors first; the company's own workers last.
+    active.sort((a, b) => Number(a.ownCompany) - Number(b.ownCompany));
+    return active.map((employer) => ({
+      employer,
+      documents: documents.filter((document) => document.employerId === employer.id),
+      onward: onwardSubcontracting
+        .filter((link) => link.employerId === employer.id)
+        .map((link) => link.projectLabel),
+      workers: this.workers().flatMap((worker) => {
+        const engagement = worker.active ? currentEngagement(worker.engagements, today) : null;
+        if (engagement?.employerId !== employer.id) return [];
+        const own = documents.filter((document) => document.workerId === worker.id);
+        return [
+          {
+            worker,
+            engagement,
+            documents: own,
+            questions: adviserQuestions(engagement.postingStatus, own, today),
+          },
+        ];
+      }),
+    }));
+  });
+
+  ngOnInit(): void {
+    void this.reload();
+  }
+
+  async reload(): Promise<void> {
+    try {
+      const [employers, workers, dossier] = await Promise.all([
+        this.api.get<{ employers: Employer[] }>('/employers'),
+        this.api.get<{ workers: Worker[] }>('/workers'),
+        this.api.get<DossierAnswer>('/dossier'),
+      ]);
+      this.employers.set(employers.employers);
+      this.workers.set(workers.workers);
+      this.dossier.set(dossier);
+      this.error.set(null);
+    } catch (error: unknown) {
+      this.fail(error);
+    }
+  }
+
+  protected postingKey(status: PostingStatus): MessageKey {
+    return `dossier.posting.${status}` as MessageKey;
+  }
+
+  protected kindList(kinds: readonly DossierKind[]): string {
+    return new Intl.ListFormat(this.i18n.locale(), { type: 'disjunction' }).format(
+      kinds.map((kind) => this.i18n.t(`dossier.kind.${kind}` as MessageKey)),
+    );
+  }
+
+  protected posting(engagement: Engagement): PostingStatus {
+    return this.drafts()[engagement.id]?.status ?? engagement.postingStatus;
+  }
+
+  protected postingNote(engagement: Engagement): string {
+    return this.drafts()[engagement.id]?.note ?? engagement.postingNote ?? '';
+  }
+
+  protected changedPosting(engagement: Engagement): boolean {
+    const draft = this.drafts()[engagement.id];
+    return (
+      draft !== undefined &&
+      (draft.status !== engagement.postingStatus || draft.note !== (engagement.postingNote ?? ''))
+    );
+  }
+
+  protected choose(engagement: Engagement, event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    const status = POSTING_STATUSES.find((choice) => choice === value) ?? 'unknown';
+    this.drafts.update((drafts) => ({
+      ...drafts,
+      [engagement.id]: { status, note: this.postingNote(engagement) },
+    }));
+  }
+
+  protected note(engagement: Engagement, event: Event): void {
+    const note = (event.target as HTMLInputElement).value;
+    this.drafts.update((drafts) => ({
+      ...drafts,
+      [engagement.id]: { status: this.posting(engagement), note },
+    }));
+  }
+
+  protected async savePosting(event: Event, engagement: Engagement): Promise<void> {
+    event.preventDefault();
+    this.busy.set(true);
+    try {
+      await this.api.send('PUT', `/engagements/${engagement.id}/posting`, {
+        version: engagement.version,
+        postingStatus: this.posting(engagement),
+        postingNote: this.postingNote(engagement),
+      });
+      this.drafts.update((drafts) =>
+        Object.fromEntries(Object.entries(drafts).filter(([id]) => id !== engagement.id)),
+      );
+      await this.reload();
+    } catch (error: unknown) {
+      this.fail(error);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  private fail(error: unknown): void {
+    const reason = error instanceof ApiError ? error.reason : null;
+    const field = error instanceof ApiError ? error.field : null;
+    this.error.set(
+      reason === 'stale-version'
+        ? this.i18n.t('dossier.refused.stale-version')
+        : field === 'postingNote'
+          ? this.i18n.t('dossier.refused.postingNote')
+          : this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+    );
+  }
+}

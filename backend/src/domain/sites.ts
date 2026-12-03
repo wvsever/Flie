@@ -36,6 +36,10 @@ export interface Engagement extends DateRange {
   readonly id: string;
   readonly workerId: string;
   readonly employerId: string;
+  /** Recorded by a person for the dossier (BC4, ADR 0031); 'unknown' until then. */
+  readonly postingStatus?: 'unknown' | 'domestic' | 'posted' | 'exempt';
+  /** Only for an exemption: why, according to the adviser. */
+  readonly postingNote?: string | null;
   readonly version: number;
 }
 

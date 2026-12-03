@@ -5,7 +5,7 @@
  * fortnight's offline backlog, stays well under them. They stop a runaway client
  * or script from filling D1 and the free daily allowances.
  */
-import type { RouteId } from './routes';
+import { isCustomerRoute, type RouteId } from './routes';
 
 export type LimitKind = 'auth' | 'mutation';
 
@@ -22,19 +22,29 @@ export const LIMITS: Readonly<Record<LimitKind, LimitRule>> = {
   mutation: { limit: 300, periodSeconds: 60 },
 };
 
-/** Sign-in steps reachable without a session. Invitations are accepted through auth.login. */
+/**
+ * Sign-in steps reachable without a session, and link openings. Invitations are accepted through
+ * auth.login.
+ */
 const AUTH_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
   'auth.login',
   'auth.callback',
   'invitations.preview',
   'dev.signIn',
   'dev.reviewer',
+  'customerInvitations.preview',
+  'dev.customerSignIn',
+  // Opening a read-only project link (BC18): a guessed token costs a request like a sign-in.
+  'projectLink.view',
+  // Each photo on a link's page carries the token again, so it is checked and counted alike.
+  'projectLink.photo',
 ]);
 
 /**
  * Which limit applies to a request, and the key it counts under; null when none applies. On an
  * authenticated demo, changes count per reviewer, so reviewers acting as the same synthetic
- * member do not share a limit, and choosing a persona counts too.
+ * member do not share a limit, and choosing a persona counts too. Customer routes (BC18) count
+ * every request of a signed-in customer, reads included, under that customer's own key.
  */
 export function limitFor(
   route: RouteId,
@@ -42,8 +52,11 @@ export function limitFor(
   actorUserId: string | null,
   clientAddress: string | null,
   reviewerId: string | null = null,
+  customerId: string | null = null,
 ): { kind: LimitKind; key: string } | null {
   if (AUTH_ROUTES.has(route)) return { kind: 'auth', key: `auth:${clientAddress ?? 'unknown'}` };
+  if (isCustomerRoute(route))
+    return customerId === null ? null : { kind: 'mutation', key: `customer:${customerId}` };
   if (method === 'GET' || method === 'HEAD') return null;
   if (reviewerId !== null) return { kind: 'mutation', key: `reviewer:${reviewerId}` };
   if (actorUserId === null) return null;

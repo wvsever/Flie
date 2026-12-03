@@ -104,7 +104,7 @@ Proposed and accepted by the project owner on 2 December 2026, for the fourth sl
 
 ## Amendment: deadlines (2 December 2026)
 
-Proposed on 2 December 2026 for the fifth slice of BC1, awaiting the project owner's acceptance. Implemented locally with synthetic data. It adds no obligation: it records when the existing duties are due, only where the register records it.
+Proposed on 2 December 2026 and accepted by the project owner on 3 December 2026, for the fifth slice of BC1. Implemented locally with synthetic data. It adds no obligation: it records when the existing duties are due, only where the register records it.
 
 - **A deadline is part of the rule version.** Each version records, per party, when its duty is due. Only two deadlines are recorded, both in [belgium.md](../belgium.md) with their sources:
   - **CIAW daily presence** (the company): each working day, before work begins (Welfare Act of 4 August 1996, arts. 31bis to 31octies).

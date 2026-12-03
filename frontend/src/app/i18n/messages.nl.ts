@@ -9,6 +9,7 @@ export const nl: CoreMessages = {
   'app.reload': 'Vernieuwen',
   'nav.today': 'Vandaag',
   'nav.people': 'Mensen',
+  'nav.dossier': 'Dossier',
   'nav.settings': 'Instellingen',
   'nav.more': 'Meer',
   'nav.official': 'Officiële aanwezigheid',
@@ -119,4 +120,5 @@ export const nl: CoreMessages = {
   'common.date': 'Datum',
   'error.invalid': 'Controleer de aangeduide waarde.',
   'nav.plan': 'Planning',
+  'nav.customers': 'Klanten',
 };

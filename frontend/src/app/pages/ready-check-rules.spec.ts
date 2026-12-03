@@ -1,0 +1,253 @@
+import type { Worker } from '../api/models';
+import {
+  compliance,
+  DAY,
+  document,
+  evaluation,
+  shift,
+  site,
+  worker,
+  worksite,
+} from '../testing/ready-check';
+import { readyCheck, type ReadyInputs } from './ready-check-rules';
+
+const inputs = (over: Partial<ReadyInputs> = {}): ReadyInputs => ({
+  date: DAY,
+  shifts: [shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane')],
+  workers: [worker('w1', 'Ana (synthetic)', 'domestic')],
+  documents: [],
+  worksites: [worksite('s1', 'Harbour Lane')],
+  compliance: compliance([site('s1', 'Harbour Lane', 'd1')]),
+  ...over,
+});
+
+describe('readyCheck', () => {
+  it('lists a planned worker and site with nothing to report as ready', () => {
+    const check = readyCheck(inputs());
+    expect(check.items).toEqual([]);
+    expect(check.readyWorkers).toEqual(['Ana (synthetic)']);
+    expect(check.readySites).toEqual(['Harbour Lane']);
+  });
+
+  it('reads only the chosen day and names each worker and site once', () => {
+    const check = readyCheck(
+      inputs({
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane'),
+          shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane'),
+          shift('w2', 'Ben (synthetic)', 's2', 'Mill Road', '2026-12-05'),
+        ],
+      }),
+    );
+    expect(check.readyWorkers).toEqual(['Ana (synthetic)']);
+    expect(check.readySites).toEqual(['Harbour Lane']);
+  });
+
+  it('reports a worker with no engagement that day, or deactivated, as a gap and nothing else', () => {
+    const ended: Worker = worker('w1', 'Ana (synthetic)', 'unknown');
+    const check = readyCheck(
+      inputs({
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane'),
+          shift('w2', 'Ben (synthetic)', 's1', 'Harbour Lane'),
+        ],
+        workers: [
+          {
+            ...ended,
+            engagements: ended.engagements.map((engagement) => ({
+              ...engagement,
+              endsOn: '2026-12-03',
+            })),
+          },
+          worker('w2', 'Ben (synthetic)', 'domestic', { active: false }),
+        ],
+      }),
+    );
+    expect(check.items.map((item) => [item.id, item.kind, item.code])).toEqual([
+      ['w1', 'gap', 'no-engagement'],
+      ['w2', 'gap', 'no-engagement'],
+    ]);
+  });
+
+  it('treats an unknown posting as unknown, and a posted worker without Limosa or A1 as a question', () => {
+    const check = readyCheck(
+      inputs({
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane'),
+          shift('w2', 'Piotr (synthetic)', 's1', 'Harbour Lane'),
+        ],
+        workers: [
+          worker('w1', 'Ana (synthetic)', 'unknown'),
+          worker('w2', 'Piotr (synthetic)', 'posted'),
+        ],
+        documents: [document({ workerId: 'w2', kind: 'a1', validUntil: '2027-03-01' })],
+      }),
+    );
+    expect(check.items).toEqual([
+      {
+        subject: 'worker',
+        id: 'w1',
+        name: 'Ana (synthetic)',
+        kind: 'unknown',
+        code: 'posting-unknown',
+      },
+      {
+        subject: 'worker',
+        id: 'w2',
+        name: 'Piotr (synthetic)',
+        kind: 'unknown',
+        code: 'posted-without',
+        kinds: ['limosa'],
+      },
+    ]);
+    expect(check.readyWorkers).toEqual([]);
+  });
+
+  it('reports a qualification that ended before the day, unless a later one of the same name is current', () => {
+    const check = readyCheck(
+      inputs({
+        documents: [
+          document({
+            workerId: 'w1',
+            kind: 'qualification',
+            label: 'VCA',
+            validUntil: '2026-11-30',
+          }),
+          document({
+            workerId: 'w1',
+            kind: 'qualification',
+            label: 'Scaffold',
+            validUntil: '2026-06-30',
+          }),
+          document({
+            workerId: 'w1',
+            kind: 'qualification',
+            label: 'scaffold',
+            validFrom: '2026-07-01',
+          }),
+        ],
+      }),
+    );
+    expect(check.items).toEqual([
+      {
+        subject: 'worker',
+        id: 'w1',
+        name: 'Ana (synthetic)',
+        kind: 'gap',
+        code: 'qualification-ended',
+        label: 'VCA',
+        endedOn: '2026-11-30',
+      },
+    ]);
+  });
+
+  it('reports a site without a declaration, or closed, as a gap', () => {
+    const check = readyCheck(
+      inputs({
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane'),
+          shift('w1', 'Ana (synthetic)', 's2', 'Mill Road'),
+        ],
+        compliance: compliance([
+          site('s1', 'Harbour Lane', null, [
+            evaluation({
+              state: 'unknown',
+              reason: 'declaration-unknown',
+              nextAction: 'record-declaration',
+            }),
+          ]),
+        ]),
+      }),
+    );
+    expect(check.items.map((item) => [item.id, item.kind, item.code])).toEqual([
+      ['s1', 'gap', 'no-declaration'],
+      ['s2', 'gap', 'site-closed'],
+    ]);
+    expect(check.readySites).toEqual([]);
+  });
+
+  it('reports a required CIaO registration on a site without its official link as a gap', () => {
+    const ciao = [
+      evaluation({
+        obligation: 'attendance-ciao-construction',
+        state: 'required',
+        reason: 'threshold-reached',
+        nextAction: 'register-arrival-departure',
+      }),
+    ];
+    const without = readyCheck(
+      inputs({ compliance: compliance([site('s1', 'Harbour Lane', 'd1', ciao)]) }),
+    );
+    expect(without.items.map((item) => item.code)).toEqual(['no-ciao-link']);
+    const linked = readyCheck(
+      inputs({
+        worksites: [
+          worksite('s1', 'Harbour Lane', {
+            officialAttendanceUrl: 'https://ciao.example.invalid/s1',
+          }),
+        ],
+        compliance: compliance([site('s1', 'Harbour Lane', 'd1', ciao)]),
+      }),
+    );
+    expect(linked.items).toEqual([]);
+  });
+
+  it('passes the catalogue’s own unknowns on once per reason, except the declaration of works', () => {
+    const check = readyCheck(
+      inputs({
+        compliance: compliance([
+          site('s1', 'Harbour Lane', 'd1', [
+            evaluation({ state: 'unknown', reason: 'region-unknown', nextAction: 'record-region' }),
+            evaluation({
+              obligation: 'attendance-ciao-construction',
+              state: 'unknown',
+              reason: 'region-unknown',
+              nextAction: 'record-region',
+            }),
+            evaluation({
+              obligation: 'declaration-of-works',
+              state: 'unknown',
+              reason: 'rule-not-validated',
+            }),
+            evaluation({ state: 'unknown', reason: 'activity-unknown' }),
+            evaluation({ party: 'person-on-site', state: 'unknown', reason: 'start-date-unknown' }),
+          ]),
+        ]),
+      }),
+    );
+    expect(check.items).toEqual([
+      {
+        subject: 'site',
+        id: 's1',
+        name: 'Harbour Lane',
+        kind: 'unknown',
+        code: 'obligation-unknown',
+        reason: 'region-unknown',
+        action: 'record-region',
+      },
+    ]);
+  });
+
+  it('puts gaps before unknowns', () => {
+    const check = readyCheck(
+      inputs({
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane'),
+          shift('w2', 'Ben (synthetic)', 's2', 'Mill Road'),
+        ],
+        workers: [
+          worker('w1', 'Ana (synthetic)', 'unknown'),
+          worker('w2', 'Ben (synthetic)', 'domestic'),
+        ],
+        worksites: [worksite('s1', 'Harbour Lane'), worksite('s2', 'Mill Road')],
+        compliance: compliance([site('s1', 'Harbour Lane', 'd1'), site('s2', 'Mill Road', null)]),
+      }),
+    );
+    expect(check.items.map((item) => [item.kind, item.code])).toEqual([
+      ['gap', 'no-declaration'],
+      ['unknown', 'posting-unknown'],
+    ]);
+    expect(check.readyWorkers).toEqual(['Ben (synthetic)']);
+    expect(check.readySites).toEqual(['Harbour Lane']);
+  });
+});

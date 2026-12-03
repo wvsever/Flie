@@ -29,7 +29,7 @@ import { tripErrorKey } from '../shared/trip-errors';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page">
+    <div class="page page-split page-split-form">
       <header class="page-header">
         <h1>{{ i18n.t('trips.title') }}</h1>
         <p class="muted">{{ i18n.t(scopeHint()) }}</p>
@@ -40,197 +40,206 @@ import { tripErrorKey } from '../shared/trip-errors';
         }
       </header>
 
-      <section class="card" aria-labelledby="trips-period-heading">
-        <h2 id="trips-period-heading">{{ i18n.t('trips.period') }}</h2>
-        <form class="form" (submit)="load($event)">
-          <div class="form-row">
-            <div class="field grow">
-              <label class="field-label" for="trips-from">{{ i18n.t('trips.from') }}</label>
-              <input
-                id="trips-from"
-                type="date"
-                required
-                [value]="from()"
-                (input)="from.set($any($event.target).value)"
-              />
+      <!-- Laptops: the period on the left, its trips beside it. -->
+      <div class="col col-side">
+        <section class="card" aria-labelledby="trips-period-heading">
+          <h2 id="trips-period-heading">{{ i18n.t('trips.period') }}</h2>
+          <form class="form" (submit)="load($event)">
+            <div class="form-row">
+              <div class="field grow">
+                <label class="field-label" for="trips-from">{{ i18n.t('trips.from') }}</label>
+                <input
+                  id="trips-from"
+                  type="date"
+                  required
+                  [value]="from()"
+                  (input)="from.set($any($event.target).value)"
+                />
+              </div>
+              <div class="field grow">
+                <label class="field-label" for="trips-to">{{ i18n.t('trips.to') }}</label>
+                <input
+                  id="trips-to"
+                  type="date"
+                  required
+                  [min]="from()"
+                  [value]="to()"
+                  (input)="to.set($any($event.target).value)"
+                />
+              </div>
             </div>
-            <div class="field grow">
-              <label class="field-label" for="trips-to">{{ i18n.t('trips.to') }}</label>
-              <input
-                id="trips-to"
-                type="date"
-                required
-                [min]="from()"
-                [value]="to()"
-                (input)="to.set($any($event.target).value)"
-              />
+            <div class="row-actions">
+              <button type="submit" class="btn btn-primary" [disabled]="busy()">
+                {{ i18n.t('trips.show') }}
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                [disabled]="busy() || trips().length === 0"
+                (click)="download()"
+              >
+                {{ i18n.t('trips.download') }}
+              </button>
             </div>
-          </div>
-          <div class="row-actions">
-            <button type="submit" class="btn btn-primary" [disabled]="busy()">
-              {{ i18n.t('trips.show') }}
-            </button>
-            <button
-              type="button"
-              class="btn btn-secondary"
-              [disabled]="busy() || trips().length === 0"
-              (click)="download()"
-            >
-              {{ i18n.t('trips.download') }}
-            </button>
-          </div>
-        </form>
-        @if (message(); as message) {
-          <p class="notice" [class.notice-error]="message.error" role="status">
-            {{ message.text }}
-          </p>
-        }
-      </section>
+          </form>
+          @if (message(); as message) {
+            <p class="notice" [class.notice-error]="message.error" role="status">
+              {{ message.text }}
+            </p>
+          }
+        </section>
+      </div>
 
-      <section class="card" aria-labelledby="trips-list-heading">
-        <h2 id="trips-list-heading">{{ i18n.t('trips.list') }}</h2>
-        @if (totals().length > 0) {
-          <p class="trip-totals" role="status">
-            {{ i18n.t('trips.count', { count: trips().length }) }}
-            @for (total of totals(); track total.unit) {
-              · {{ distance(total.distance, total.unit) }}
-            }
-          </p>
-        }
-        <ul class="rows">
-          @for (trip of trips(); track trip.id) {
-            <li class="row">
-              <div class="row-main">
-                <span class="row-title">
-                  {{ i18n.formatLocalDate(trip.tripDate) }} · {{ trip.vehicleLabel }}
-                  @if (trip.plate) {
-                    ({{ trip.plate }})
-                  }
-                </span>
-                <span class="row-meta">
-                  {{ trip.workerName }} ·
-                  {{
-                    i18n.t('trips.readings', {
-                      start: number(trip.startReading),
-                      end: number(trip.endReading),
-                    })
-                  }}
-                  · {{ distance(trip.endReading - trip.startReading, trip.unit) }}
-                  @if (trip.purpose) {
-                    · {{ i18n.t(purposeKey(trip.purpose)) }}
-                  }
-                  @if (trip.worksiteLabel) {
-                    · {{ trip.worksiteLabel }}
-                  }
-                </span>
-                @if (trip.corrections.length > 0) {
+      <div class="col col-main">
+        <section class="card" aria-labelledby="trips-list-heading">
+          <h2 id="trips-list-heading">{{ i18n.t('trips.list') }}</h2>
+          @if (totals().length > 0) {
+            <p class="trip-totals" role="status">
+              {{ i18n.t('trips.count', { count: trips().length }) }}
+              @for (total of totals(); track total.unit) {
+                · {{ distance(total.distance, total.unit) }}
+              }
+            </p>
+          }
+          <ul class="rows">
+            @for (trip of trips(); track trip.id) {
+              <li class="row">
+                <div class="row-main">
+                  <span class="row-title">
+                    {{ i18n.formatLocalDate(trip.tripDate) }} · {{ trip.vehicleLabel }}
+                    @if (trip.plate) {
+                      ({{ trip.plate }})
+                    }
+                  </span>
                   <span class="row-meta">
-                    <span class="badge">{{ i18n.t('trips.corrected') }}</span>
+                    {{ trip.workerName }} ·
                     {{
-                      i18n.t('trips.recorded', {
-                        start: number(trip.recordedStartReading),
-                        end: number(trip.recordedEndReading),
+                      i18n.t('trips.readings', {
+                        start: number(trip.startReading),
+                        end: number(trip.endReading),
                       })
                     }}
+                    · {{ distance(trip.endReading - trip.startReading, trip.unit) }}
+                    @if (trip.purpose) {
+                      · {{ i18n.t(purposeKey(trip.purpose)) }}
+                    }
+                    @if (trip.worksiteLabel) {
+                      · {{ trip.worksiteLabel }}
+                    }
                   </span>
-                  @for (correction of trip.corrections; track correction.id) {
-                    <span class="row-meta small">
+                  @if (trip.corrections.length > 0) {
+                    <span class="row-meta">
+                      <span class="badge">{{ i18n.t('trips.corrected') }}</span>
                       {{
-                        i18n.t('trips.correctionBy', {
-                          name: correction.correctedByName ?? '—',
-                          reason: correction.reason,
+                        i18n.t('trips.recorded', {
+                          start: number(trip.recordedStartReading),
+                          end: number(trip.recordedEndReading),
                         })
                       }}
                     </span>
-                  }
-                }
-              </div>
-              @if (session.isAdmin()) {
-                <div class="row-actions">
-                  @if (editing()?.id === trip.id) {
-                    <form class="form" (submit)="correct($event, trip)">
-                      <div class="form-row">
-                        <div class="field">
-                          <label class="field-label" [for]="'fix-start-' + trip.id">{{
-                            i18n.t('trips.startReading')
-                          }}</label>
-                          <input
-                            [id]="'fix-start-' + trip.id"
-                            type="number"
-                            inputmode="numeric"
-                            min="0"
-                            step="1"
-                            required
-                            [value]="fixStart()"
-                            (input)="fixStart.set($any($event.target).value)"
-                          />
-                        </div>
-                        <div class="field">
-                          <label class="field-label" [for]="'fix-end-' + trip.id">{{
-                            i18n.t('trips.endReading')
-                          }}</label>
-                          <input
-                            [id]="'fix-end-' + trip.id"
-                            type="number"
-                            inputmode="numeric"
-                            min="0"
-                            step="1"
-                            required
-                            [value]="fixEnd()"
-                            (input)="fixEnd.set($any($event.target).value)"
-                          />
-                        </div>
-                      </div>
-                      <div class="field">
-                        <label class="field-label" [for]="'fix-reason-' + trip.id">{{
-                          i18n.t('trips.reason')
-                        }}</label>
-                        <input
-                          [id]="'fix-reason-' + trip.id"
-                          required
-                          minlength="3"
-                          maxlength="500"
-                          [value]="fixReason()"
-                          (input)="fixReason.set($any($event.target).value)"
-                        />
-                      </div>
-                      <div class="row-actions">
-                        <button
-                          type="submit"
-                          class="btn btn-primary"
-                          [disabled]="busy() || fixReason().trim().length < 3"
-                        >
-                          {{ i18n.t('trips.saveCorrection') }}
-                        </button>
-                        <button type="button" class="btn btn-secondary" (click)="editing.set(null)">
-                          {{ i18n.t('common.cancel') }}
-                        </button>
-                      </div>
-                    </form>
-                  } @else {
-                    <button
-                      type="button"
-                      class="btn btn-secondary"
-                      [disabled]="busy()"
-                      [attr.aria-label]="
-                        i18n.t('trips.correctLabel', {
-                          vehicle: trip.vehicleLabel,
-                          date: i18n.formatLocalDate(trip.tripDate),
-                        })
-                      "
-                      (click)="startCorrection(trip)"
-                    >
-                      {{ i18n.t('trips.correct') }}
-                    </button>
+                    @for (correction of trip.corrections; track correction.id) {
+                      <span class="row-meta small">
+                        {{
+                          i18n.t('trips.correctionBy', {
+                            name: correction.correctedByName ?? '—',
+                            reason: correction.reason,
+                          })
+                        }}
+                      </span>
+                    }
                   }
                 </div>
-              }
-            </li>
-          } @empty {
-            <li class="muted">{{ i18n.t('trips.none') }}</li>
-          }
-        </ul>
-      </section>
+                @if (session.isAdmin()) {
+                  <div class="row-actions">
+                    @if (editing()?.id === trip.id) {
+                      <form class="form" (submit)="correct($event, trip)">
+                        <div class="form-row">
+                          <div class="field">
+                            <label class="field-label" [for]="'fix-start-' + trip.id">{{
+                              i18n.t('trips.startReading')
+                            }}</label>
+                            <input
+                              [id]="'fix-start-' + trip.id"
+                              type="number"
+                              inputmode="numeric"
+                              min="0"
+                              step="1"
+                              required
+                              [value]="fixStart()"
+                              (input)="fixStart.set($any($event.target).value)"
+                            />
+                          </div>
+                          <div class="field">
+                            <label class="field-label" [for]="'fix-end-' + trip.id">{{
+                              i18n.t('trips.endReading')
+                            }}</label>
+                            <input
+                              [id]="'fix-end-' + trip.id"
+                              type="number"
+                              inputmode="numeric"
+                              min="0"
+                              step="1"
+                              required
+                              [value]="fixEnd()"
+                              (input)="fixEnd.set($any($event.target).value)"
+                            />
+                          </div>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" [for]="'fix-reason-' + trip.id">{{
+                            i18n.t('trips.reason')
+                          }}</label>
+                          <input
+                            [id]="'fix-reason-' + trip.id"
+                            required
+                            minlength="3"
+                            maxlength="500"
+                            [value]="fixReason()"
+                            (input)="fixReason.set($any($event.target).value)"
+                          />
+                        </div>
+                        <div class="row-actions">
+                          <button
+                            type="submit"
+                            class="btn btn-primary"
+                            [disabled]="busy() || fixReason().trim().length < 3"
+                          >
+                            {{ i18n.t('trips.saveCorrection') }}
+                          </button>
+                          <button
+                            type="button"
+                            class="btn btn-secondary"
+                            (click)="editing.set(null)"
+                          >
+                            {{ i18n.t('common.cancel') }}
+                          </button>
+                        </div>
+                      </form>
+                    } @else {
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        [disabled]="busy()"
+                        [attr.aria-label]="
+                          i18n.t('trips.correctLabel', {
+                            vehicle: trip.vehicleLabel,
+                            date: i18n.formatLocalDate(trip.tripDate),
+                          })
+                        "
+                        (click)="startCorrection(trip)"
+                      >
+                        {{ i18n.t('trips.correct') }}
+                      </button>
+                    }
+                  </div>
+                }
+              </li>
+            } @empty {
+              <li class="muted">{{ i18n.t('trips.none') }}</li>
+            }
+          </ul>
+        </section>
+      </div>
     </div>
   `,
 })
