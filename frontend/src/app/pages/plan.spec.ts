@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
 import { PlanPage } from './plan';
@@ -8,7 +9,7 @@ import { PlanPage } from './plan';
 describe('PlanPage', () => {
   it('publishes based on the revision it showed and reloads', async () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     TestBed.inject(Session).user.set({ id: 'a', displayName: 'Alex', role: 'admin' });
     const http = TestBed.inject(HttpTestingController);
@@ -24,6 +25,7 @@ describe('PlanPage', () => {
         absences: [],
         latestRevision: { number: 3, publishedAt: '2026-06-10T08:00:00.000Z' },
         unpublished: true,
+        calendar: [],
       });
     await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;
@@ -41,6 +43,7 @@ describe('PlanPage', () => {
         absences: [],
         latestRevision: { number: 4, publishedAt: '2026-06-10T09:00:00.000Z' },
         unpublished: false,
+        calendar: [],
       });
     await settle(fixture);
     expect(root.textContent).toContain('Plan published.');
@@ -49,7 +52,7 @@ describe('PlanPage', () => {
 
   it('shows the week as people by days, with planned hours, and fills the form from a cell', async () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     TestBed.inject(Session).user.set({ id: 'a', displayName: 'Alex', role: 'admin' });
     const http = TestBed.inject(HttpTestingController);
@@ -74,12 +77,14 @@ describe('PlanPage', () => {
       startsAt,
       endsAt,
       note: '',
+      dayOffReason: null,
     });
     request.flush({
       shifts: [shift('s1', '07:00', '12:00'), shift('s2', '12:30', '16:00')],
       absences: [],
       latestRevision: null,
       unpublished: true,
+      calendar: [],
     });
     await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;
@@ -97,5 +102,152 @@ describe('PlanPage', () => {
     await settle(fixture);
     expect(root.querySelector<HTMLSelectElement>('#plan-worker')?.value).toBe('w2');
     expect(root.querySelector<HTMLInputElement>('#plan-date')?.value).toBe(monday);
+  });
+
+  // BC12, ADR 0033: the company's days off in the plan. Invented names and dates.
+  const REST_DAY = (date: string) => ({
+    id: 'c1',
+    kind: 'rest-day',
+    name: 'Rest day',
+    startsOn: date,
+    endsOn: date,
+    origin: 'Synthetic calendar',
+  });
+
+  async function open() {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    TestBed.inject(Session).user.set({ id: 'a', displayName: 'Alex', role: 'admin' });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(PlanPage);
+    fixture.detectChanges();
+    await settle(fixture);
+    http.expectOne('/api/v1/workers').flush({
+      workers: [{ id: 'w1', displayName: 'Robin Worker', active: true }],
+    });
+    http.expectOne('/api/v1/worksites').flush({
+      worksites: [{ id: 'site1', label: 'Harbour Lane 12', state: 'active' }],
+    });
+    const request = http.expectOne((r) => r.url.startsWith('/api/v1/plan?from='));
+    const monday = new URL(request.request.url, 'http://x').searchParams.get('from') ?? '';
+    return { http, fixture, request, monday, root: fixture.nativeElement as HTMLElement };
+  }
+
+  it('marks a day off in the week and warns about a shift on it without a reason', async () => {
+    const { http, fixture, request, monday, root } = await open();
+    const shift = (id: string, dayOffReason: string | null) => ({
+      id,
+      workerId: 'w1',
+      workerName: 'Robin Worker',
+      worksiteLabel: 'Harbour Lane 12',
+      date: monday,
+      startsAt: id === 's1' ? '07:00' : '13:00',
+      endsAt: id === 's1' ? '12:00' : '16:00',
+      note: '',
+      dayOffReason,
+    });
+    request.flush({
+      shifts: [shift('s1', null), shift('s2', 'Urgent repair')],
+      absences: [],
+      latestRevision: null,
+      unpublished: true,
+      calendar: [REST_DAY(monday)],
+    });
+    for (const r of http.match((r) => r.url.startsWith('/api/v1/calendar?')))
+      r.flush({ entries: [] });
+    await settle(fixture);
+    expect(root.querySelector('.week-grid thead th:nth-child(2)')?.textContent).toContain(
+      'Rest day',
+    );
+    expect(root.querySelector('.week-grid tbody td')?.classList).toContain('day-off');
+    expect(root.querySelectorAll('.week-grid tbody td.day-off')).toHaveLength(1);
+    expect(root.textContent).toContain(
+      'Shifts this week on a company day off without a reason: 1.',
+    );
+    const entries = [...root.querySelectorAll('.week-grid .entry')];
+    expect(entries[0]?.classList).toContain('entry-warning');
+    expect(entries[0]?.textContent).toContain('On a day off (Rest day), no reason given');
+    expect(entries[1]?.classList).not.toContain('entry-warning');
+    expect(entries[1]?.textContent).toContain('Day off: Urgent repair');
+  });
+
+  it('asks for a reason before planning a shift on a day off and sends it', async () => {
+    const { http, fixture, request, root } = await open();
+    request.flush({
+      shifts: [],
+      absences: [],
+      latestRevision: null,
+      unpublished: false,
+      calendar: [],
+    });
+    const day = http.expectOne((r) => r.url.startsWith('/api/v1/calendar?'));
+    const date = new URL(day.request.url, 'http://x').searchParams.get('from') ?? '';
+    day.flush({ entries: [REST_DAY(date)] });
+    await settle(fixture);
+
+    const choose = (id: string, value: string) => {
+      const select = root.querySelector<HTMLSelectElement>(id);
+      if (select === null) throw new Error(id);
+      select.value = value;
+      select.dispatchEvent(new Event('change'));
+    };
+    choose('#plan-worker', 'w1');
+    choose('#plan-site', 'site1');
+    await settle(fixture);
+    expect(root.textContent).toContain('is a company day off (Rest day)');
+    const submit = root.querySelector<HTMLButtonElement>('.plan-form button[type="submit"]');
+    expect(submit?.disabled).toBe(true);
+    const reason = root.querySelector<HTMLInputElement>('#plan-day-off-reason');
+    if (reason === null) throw new Error('no reason field');
+    reason.value = 'Concrete pour cannot wait';
+    reason.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    expect(submit?.disabled).toBe(false);
+    submit?.click();
+    await settle(fixture);
+    const add = http.expectOne('/api/v1/plan/shifts');
+    expect(add.request.body).toMatchObject({
+      workerId: 'w1',
+      worksiteId: 'site1',
+      date,
+      dayOffReason: 'Concrete pour cannot wait',
+    });
+  });
+
+  it('explains a refusal when the day became a day off meanwhile', async () => {
+    const { http, fixture, request, root } = await open();
+    request.flush({
+      shifts: [],
+      absences: [],
+      latestRevision: null,
+      unpublished: false,
+      calendar: [],
+    });
+    http.expectOne((r) => r.url.startsWith('/api/v1/calendar?')).flush({ entries: [] });
+    await settle(fixture);
+    const select = (id: string, value: string) => {
+      const element = root.querySelector<HTMLSelectElement>(id);
+      if (element === null) throw new Error(id);
+      element.value = value;
+      element.dispatchEvent(new Event('change'));
+    };
+    select('#plan-worker', 'w1');
+    select('#plan-site', 'site1');
+    await settle(fixture);
+    root.querySelector<HTMLButtonElement>('.plan-form button[type="submit"]')?.click();
+    await settle(fixture);
+    http.expectOne('/api/v1/plan/shifts').flush(
+      { reason: 'company-day-off' },
+      {
+        status: 409,
+        statusText: 'Conflict',
+        headers: { 'content-type': 'application/problem+json' },
+      },
+    );
+    await settle(fixture);
+    expect(root.textContent).toContain('That day is a company day off.');
+    // The form looks again, so it can ask for the reason.
+    expect(http.match((r) => r.url.startsWith('/api/v1/calendar?')).length).toBeGreaterThan(0);
   });
 });

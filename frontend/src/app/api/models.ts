@@ -98,7 +98,47 @@ export interface Engagement {
   readonly employerId: string;
   readonly startsOn: string;
   readonly endsOn: string | null;
+  /** Recorded by a person for the dossier (BC4, ADR 0031). */
+  readonly postingStatus: PostingStatus;
+  readonly postingNote: string | null;
   readonly version: number;
+}
+
+export type PostingStatus = 'unknown' | 'domestic' | 'posted' | 'exempt';
+export type DossierKind =
+  | 'limosa'
+  | 'a1'
+  | 'work-permit'
+  | 'qualification'
+  | 'liability-insurance'
+  | 'accident-insurance'
+  | 'other';
+
+/** A document recorded by hand for a worker or an employer (BC4, ADR 0031); never a copy. */
+export interface DossierDocument {
+  readonly id: string;
+  readonly workerId: string | null;
+  readonly employerId: string | null;
+  readonly kind: DossierKind;
+  readonly label: string | null;
+  readonly reference: string | null;
+  readonly issuingCountry: string | null;
+  readonly validFrom: string;
+  readonly validUntil: string | null;
+  readonly note: string | null;
+  readonly checkedOn: string | null;
+  readonly checkedBy: string | null;
+  readonly withdrawnOn: string | null;
+  readonly version: number;
+}
+
+export interface DossierAnswer {
+  readonly documents: readonly DossierDocument[];
+  readonly onwardSubcontracting: readonly {
+    readonly employerId: string;
+    readonly projectId: string;
+    readonly projectLabel: string;
+  }[];
 }
 
 export interface Worker {
@@ -848,6 +888,15 @@ export interface ProjectLinkView {
   readonly projectLabel: string;
   readonly companyName: string;
   readonly visits: readonly LinkVisit[];
+  /** The photos the office shared with the project's customers, newest first (BC18 slice 3). */
+  readonly photos: readonly CustomerPhoto[];
+}
+
+/** A progress photo the office shared, as customers and the read-only link see it. */
+export interface CustomerPhoto {
+  readonly id: string;
+  readonly siteLabel: string;
+  readonly uploadedAt: string;
 }
 
 export interface CustomerVisitFlag {

@@ -14,6 +14,7 @@ const shift = (id: string, overrides: Partial<PlannedShift> = {}): PlannedShift 
   startsAt: '07:00',
   endsAt: '15:00',
   note: '',
+  dayOffReason: null,
   ...overrides,
 });
 

@@ -2,10 +2,20 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import type { CustomerVisit } from '../api/models';
+import type { CustomerPhoto, CustomerVisit } from '../api/models';
 import { CustomerSession } from '../session/customer-session';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
+
+/** The photo grid starts fetching after the next paint (two animation frames). */
+const painted = (): Promise<void> =>
+  new Promise((resolve) => {
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        resolve();
+      }),
+    );
+  });
 import { CustomerHome } from './customer-home';
 
 const MOVED: CustomerVisit = {
@@ -39,12 +49,21 @@ const FLAGGED: CustomerVisit = {
   myFlag: { note: 'On holiday', createdAt: '2099-03-01T09:00:00Z' },
 };
 
+const PHOTO: CustomerPhoto = {
+  id: 'ph1',
+  siteLabel: 'Harbour Lane 12',
+  uploadedAt: '2099-03-05T10:00:00Z',
+};
+
 describe('CustomerHome', () => {
   let fixture: ComponentFixture<CustomerHome>;
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  async function render(visits: CustomerVisit[] = [MOVED, DONE, PAST_CONFIRMED, FLAGGED]) {
+  async function render(
+    visits: CustomerVisit[] = [MOVED, DONE, PAST_CONFIRMED, FLAGGED],
+    photos: CustomerPhoto[] = [],
+  ) {
     TestBed.configureTestingModule({
       imports: [CustomerHome],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
@@ -61,6 +80,7 @@ describe('CustomerHome', () => {
       .flush({ projects: [{ id: 'p1', label: 'Kitchen renovation' }] });
     await settle(fixture);
     http.expectOne('/api/v1/customer/projects/p1/visits').flush({ visits });
+    http.expectOne('/api/v1/customer/projects/p1/photos').flush({ photos });
     await settle(fixture);
     root = fixture.nativeElement as HTMLElement;
   }
@@ -149,6 +169,7 @@ describe('CustomerHome', () => {
     http.expectOne('/api/v1/customer/projects/p1/visits').flush({
       visits: [{ ...MOVED, myFlag: { note: 'Away', createdAt: '2099-03-02T09:00:00Z' } }],
     });
+    http.expectOne('/api/v1/customer/projects/p1/photos').flush({ photos: [] });
     await settle(fixture);
     expect(root.querySelector('[role="alert"]')?.textContent).toContain('already told the office');
   });
@@ -186,6 +207,35 @@ describe('CustomerHome', () => {
     await settle(fixture);
     expect(navigate).toHaveBeenCalledWith(['/sign-in']);
     expect(TestBed.inject(CustomerSession).customer()).toBeNull();
+  });
+
+  it('shows the photos the office shared, fetched with the session and shown from memory', async () => {
+    const createObjectURL = vi.fn(() => 'blob:photo-1');
+    const revokeObjectURL = vi.fn();
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL }));
+    await render([MOVED], [PHOTO]);
+    const heading = [...root.querySelectorAll('h3')].find((h) => h.textContent === 'Photos');
+    expect(heading).toBeDefined();
+    const item = must(root.querySelector<HTMLElement>('li[data-photo="ph1"]'));
+    expect(item.textContent).toContain('Harbour Lane 12');
+    expect(item.textContent).toContain('5 March 2099');
+    await painted();
+    const bytes = http.expectOne('/api/v1/customer/projects/p1/photos/ph1');
+    expect(bytes.request.method).toBe('GET');
+    expect(bytes.request.responseType).toBe('blob');
+    bytes.flush(new Blob([new Uint8Array([0xff, 0xd8, 0xff])], { type: 'image/jpeg' }));
+    await settle(fixture);
+    const image = must(item.querySelector('img'));
+    expect(image.getAttribute('src')).toBe('blob:photo-1');
+    expect(image.getAttribute('alt')).toBe('Photo 1 at Harbour Lane 12');
+    fixture.destroy();
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:photo-1');
+    vi.unstubAllGlobals();
+  });
+
+  it('says when no photo is shared yet', async () => {
+    await render([MOVED], []);
+    expect(root.textContent).toContain('No photos are shared yet.');
   });
 
   it('says when there is nothing to show yet', async () => {

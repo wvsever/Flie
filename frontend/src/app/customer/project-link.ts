@@ -7,16 +7,18 @@ import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { LanguagePicker } from '../shell/language-picker';
 import { formatVisitDate } from '../shared/visit-format';
+import { SharedPhotoGrid, type PhotoLoader } from './shared-photo-grid';
 
 /**
  * A read-only project link (BC18 slice 2, ADR 0029): what anyone holding the link sees, without
  * an account. The token is read from the URL fragment, which browsers never send to servers,
  * removed from the address bar straight away and posted to the server. The page shows the
- * visits as a customer's own page does, and offers no action.
+ * visits as a customer's own page does and the photos the office shared, and offers no action.
+ * Each photo is posted for with the token in the body, never in an image address.
  */
 @Component({
   selector: 'flie-project-link',
-  imports: [LanguagePicker],
+  imports: [LanguagePicker, SharedPhotoGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .link-bar {
@@ -104,6 +106,10 @@ import { formatVisitDate } from '../shared/visit-format';
               <p class="muted">{{ i18n.t('customerArea.noVisits') }}</p>
             }
           </section>
+          <section class="stack" aria-labelledby="link-photos-heading">
+            <h2 id="link-photos-heading">{{ i18n.t('sharedPhotos.title') }}</h2>
+            <flie-shared-photo-grid [photos]="view.photos" [load]="loadPhoto" />
+          </section>
           <p class="muted small">
             {{ i18n.t('projectLink.readOnly', { company: view.companyName }) }}
           </p>
@@ -134,6 +140,7 @@ export class ProjectLinkPage implements OnInit {
   protected readonly view = signal<ProjectLinkView | null>(null);
   protected readonly unusable = signal(false);
   protected readonly error = signal<string | null>(null);
+  protected readonly loadPhoto: PhotoLoader = (photoId) => this.api.linkPhoto(this.token, photoId);
 
   ngOnInit(): void {
     this.token = new URLSearchParams(window.location.hash.slice(1)).get('token') ?? '';

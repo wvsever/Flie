@@ -188,6 +188,7 @@ export const AUDIT_RECORD_TYPES = [
   // events go once the exception does.
   'low-emission-zone',
   'low-emission-exception',
+  'calendar-entry',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

@@ -191,6 +191,9 @@ export interface DemoText {
   readonly customer: string;
   /** The client of the flats project, at the head of its chain (BC2, ADR 0030); invented. */
   readonly flatsClient: string;
+  /** A qualification in the dossier and why one engagement is exempt (BC4, ADR 0031); invented. */
+  readonly qualification: string;
+  readonly exemptNote: string;
   /**
    * The same homeowner as a customer who follows the house renovation (BC18, ADR 0029): an
    * example.invalid address, and the notes on her visits. No note names a date.
@@ -252,6 +255,13 @@ export interface DemoText {
   readonly training: string;
   readonly concreteNote: string;
   readonly helpNote: string;
+  /** The company's days off (BC12): invented, never a real sector calendar. */
+  readonly calendar: {
+    readonly origin: string;
+    readonly restDay: string;
+    readonly closure: string;
+    readonly dayOffReason: string;
+  };
   readonly vehicles: { readonly van1: string; readonly van2: string; readonly pickup: string };
   /** An invented low-emission zone and rule (BC21): never a real city's rule. */
   readonly zone: { readonly name: string; readonly source: string; readonly kept: string };
@@ -348,6 +358,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     customer: 'Els Maes (klant, demo)',
     flatsClient: 'Woonproject Voorbeeld nv (demo, opdrachtgever)',
+    qualification: 'Basisveiligheid (demo)',
+    exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
     homeowner: {
       email: 'els.maes@example.invalid',
       prepare: 'Oprit vrijhouden voor de containerwagen en de keuken leegmaken.',
@@ -370,6 +382,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     training: 'Opleiding veiligheid (VCA)',
     concreteNote: 'Betonlevering om 10 uur.',
     helpNote: 'Later starten: levering isolatieplaten om 9 uur.',
+    calendar: {
+      origin: 'Verzonnen voor de demo, geen echte sectorkalender',
+      restDay: 'Collectieve rustdag (demo)',
+      closure: 'Bouwverlof (demo)',
+      dayOffReason: 'Dringende herstelling van een dak na storm',
+    },
     vehicles: {
       van1: 'Bestelwagen 1 (demo)',
       van2: 'Bestelwagen 2 (demo)',
@@ -471,6 +489,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     customer: 'Claire Dubois (cliente, démo)',
     flatsClient: 'Projet Résidentiel Exemple sa (démo, maître d’ouvrage)',
+    qualification: 'Sécurité de base (démo)',
+    exemptNote: 'Conseiller : montage court, voir dossier (démo)',
     homeowner: {
       email: 'claire.dubois@example.invalid',
       prepare: 'Libérer l’allée pour le camion conteneur et vider la cuisine.',
@@ -493,6 +513,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     training: 'Formation sécurité (VCA)',
     concreteNote: 'Livraison de béton à 10 h.',
     helpNote: 'Début plus tard : livraison des panneaux isolants à 9 h.',
+    calendar: {
+      origin: 'Inventé pour la démo, pas un vrai calendrier sectoriel',
+      restDay: 'Jour de repos collectif (démo)',
+      closure: 'Congés du bâtiment (démo)',
+      dayOffReason: 'Réparation urgente d’une toiture après une tempête',
+    },
     vehicles: {
       van1: 'Camionnette 1 (démo)',
       van2: 'Camionnette 2 (démo)',

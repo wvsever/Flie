@@ -52,6 +52,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'visit-flag': 'SELECT 1 FROM visit_flags r WHERE r.id = a.resource_id',
   'low-emission-zone': 'SELECT 1 FROM low_emission_zones r WHERE r.id = a.resource_id',
   'low-emission-exception': 'SELECT 1 FROM low_emission_exceptions r WHERE r.id = a.resource_id',
+  'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -170,7 +171,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
   },
   // A former worker: no login, deactivated before the cutoff, and nothing left that refers to
   // them. Their name goes with the row; no snapshot or audit detail holds it (ADR 0013).
-  // A former worker's restricted national number goes with them; the worker follows once it is gone.
+  // A former worker's restricted national number and dossier documents (BC4, ADR 0031) go with
+  // them; the worker follows once they are gone.
+  {
+    sql: `DELETE FROM dossier_documents WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
   {
     sql: `DELETE FROM worker_official_ids WHERE worker_id IN (
      SELECT w.id FROM workers w
@@ -183,6 +191,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      SELECT w.id FROM workers w
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
        AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
      LIMIT ?3)`,
   },
   // Customer visits go before their site: flags and history first, then the visit.
@@ -252,6 +261,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM customer_invitations t WHERE t.customer_id = customers.id)
        AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.customer_id = customers.id)`,
   },
+  // Photos shared with an archived project's customers (BC18) stop being shared once the project
+  // was archived before the cutoff: no customer sees an archived project. Usually the photos
+  // went before with their work orders; a site moved to another project leaves rows like these.
+  {
+    sql: `DELETE FROM shared_photos WHERE project_id IN (
+     SELECT p.id FROM projects p WHERE p.state = 'archived' AND p.updated_at < ?2 LIMIT ?3)`,
+  },
   // The chain of an archived project goes with it (BC2, ADR 0030), only when the project itself
   // goes in this run: nothing else still names it.
   {
@@ -262,6 +278,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
   {
@@ -274,6 +291,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        -- Read-only links (BC18) go first, within weeks of the archive (deleteSpentProjectLinks).
        AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
        -- Its chain went just before; one not reached in this run waits for the next.
        AND NOT EXISTS (SELECT 1 FROM project_chain_parties t WHERE t.project_id = p.id)
      LIMIT ?3)`,
@@ -693,6 +711,11 @@ export class D1RetentionStore implements RetentionStore {
       bind(
         `DELETE FROM audit_events WHERE resource_type = 'work-order' AND resource_id IN (${orders})`,
       ),
+      // Share rows (BC18) go before their photos, in the same batch.
+      bind(
+        `DELETE FROM shared_photos WHERE photo_id IN (
+           SELECT id FROM work_order_photos WHERE work_order_id IN (${orders}))`,
+      ),
       bind(`DELETE FROM work_order_photos WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_materials WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM signature_emails WHERE work_order_id IN (${orders})`),
@@ -700,7 +723,7 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, photos, materials, , signatures, history, workOrders] =
+    const [auditEvents, , photos, materials, , signatures, history, workOrders] =
       results.map(changes);
     return {
       workOrders: workOrders ?? 0,

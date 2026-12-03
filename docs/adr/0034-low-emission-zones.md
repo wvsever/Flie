@@ -1,6 +1,6 @@
 # ADR 0034 — Low-emission zones checked against planned vehicles, from rules the company records
 
-Status: proposed on 3 December 2026 for the first slice of ticket [BC21](../belgian-construction-plan.md#ticket-bc21), and implemented locally with synthetic data at the project owner's request; awaiting the owner's acceptance. Register entry: [D-dbb2d08a-d0ad-4634-85b0-1f17fde30a50](../decisions-details.md#d-dbb2d08a-d0ad-4634-85b0-1f17fde30a50).
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC21](../belgian-construction-plan.md#ticket-bc21). Implemented locally with synthetic data. Register entry: [D-dbb2d08a-d0ad-4634-85b0-1f17fde30a50](../decisions-details.md#d-dbb2d08a-d0ad-4634-85b0-1f17fde30a50).
 
 ## Context
 

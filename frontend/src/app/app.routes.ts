@@ -37,7 +37,7 @@ export const routes: Routes = [
       {
         path: 'plan',
         canActivate: [adminOnly],
-        loadComponent: () => import('./pages/plan').then((m) => m.PlanPage),
+        loadChildren: () => import('./pages/plan.routes').then((m) => m.PLAN_ROUTES),
       },
       {
         path: 'timesheets',
@@ -94,6 +94,11 @@ export const routes: Routes = [
         path: 'people',
         canActivate: [adminOnly],
         loadComponent: () => import('./pages/people').then((m) => m.People),
+      },
+      {
+        path: 'dossier',
+        canActivate: [adminOnly],
+        loadComponent: () => import('./pages/dossier').then((m) => m.Dossier),
       },
       {
         path: 'customers',

@@ -39,6 +39,33 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   selector: 'flie-vehicles',
   imports: [EndDate, LowEmissionZones, RouterLink, VehicleEmissions],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .vehicle-row {
+      align-items: flex-start;
+    }
+    .vehicle-row .row-main {
+      gap: 0.5rem;
+    }
+    .vehicle-assignments {
+      display: grid;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .vehicle-assignments > li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.75rem;
+    }
+    /* Laptops: the archive button stays at the top right, beside the vehicle's name. */
+    @media (min-width: 1024px) {
+      .vehicle-row {
+        flex-wrap: nowrap;
+      }
+    }
+  `,
   template: `
     <div class="page page-split page-split-form">
       <header class="page-header">

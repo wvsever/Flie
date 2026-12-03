@@ -1213,6 +1213,24 @@ function planDay(key: PersonKey, date: string): PlannedDay {
   return normal;
 }
 
+/**
+ * The company's days off (BC12, ADR 0033), invented for the demo: a collective rest day on the
+ * Friday after next week and a two-week building holiday five weeks ahead, both from one source.
+ */
+const restDay = addDays(thisMonday, 18);
+const closure = { startsOn: addDays(thisMonday, 35), endsOn: addDays(thisMonday, 46) };
+
+async function companyCalendar(): Promise<number> {
+  const { origin, restDay: restName, closure: closureName } = text.calendar;
+  const { entries } = await api<{ entries: unknown[] }>('admin', 'POST', '/calendar/entries', {
+    entries: [
+      { id: randomUUID(), kind: 'rest-day', name: restName, startsOn: restDay, origin },
+      { id: randomUUID(), kind: 'building-holiday', name: closureName, ...closure, origin },
+    ],
+  });
+  return entries.length;
+}
+
 async function plan(): Promise<number> {
   const days: string[] = [];
   for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
@@ -1250,6 +1268,20 @@ async function plan(): Promise<number> {
         shifts += 1;
       }
     }
+  }
+  // One worker is planned on the rest day, for a reason the plan shows (BC12).
+  const repairSite = siteFor('e1', restDay);
+  if (repairSite !== null) {
+    await api('admin', 'POST', '/plan/shifts', {
+      id: randomUUID(),
+      workerId: workerOf('e1'),
+      worksiteId: siteIds[repairSite],
+      date: restDay,
+      startsAt: '08:00',
+      endsAt: '12:00',
+      dayOffReason: text.calendar.dayOffReason,
+    });
+    shifts += 1;
   }
   await api('admin', 'POST', '/plan/publish', { mutationId: randomUUID(), basedOn: null });
   // A change after publishing: next Thursday one worker starts later, for a delivery.
@@ -1367,9 +1399,17 @@ async function lowEmissionZone(): Promise<number> {
   );
   const van = list.find((vehicle) => vehicle.label === text.vehicles.van1);
   if (van === undefined) throw new Error('Van 1 is missing.');
-  let day = workdayFrom(today);
-  while (siteFor('e1', day) !== 'bruges' || isoWeekday(day) === 4)
-    day = workdayFrom(addDays(day, 1));
+  // The first day Dries is actually planned in Brugge with the van, so the Plan page shows it.
+  const planned = await api<{ shifts: { workerId: string; worksiteId: string; date: string }[] }>(
+    'admin',
+    'GET',
+    `/plan?from=${today}&to=${addDays(today, 13)}`,
+  );
+  const day = planned.shifts
+    .filter((shift) => shift.workerId === workerOf('e1') && shift.worksiteId === siteIds.bruges)
+    .map((shift) => shift.date)
+    .sort()[0];
+  if (day === undefined) throw new Error('Dries has no shift in Brugge in the next two weeks.');
   await api('admin', 'POST', '/low-emission-exceptions', {
     id: randomUUID(),
     vehicleId: van.id,
@@ -1565,6 +1605,95 @@ async function projectChain(): Promise<number> {
     contractValueExclVatCents: 9_200_000,
   });
   return 4;
+}
+
+/**
+ * The dossier (BC4, ADR 0031): the roofer's insurance ending soon, one roofer posted to Belgium
+ * with an A1 that ends next week and no Limosa recorded, the other exempt on the adviser's word,
+ * the electrician's worker employed in Belgium with a qualification, the electrician's
+ * insurance ended, and the company's own crew employed in Belgium. Synthetic references only; nothing is checked with any service.
+ */
+async function dossier(): Promise<{ documents: number; domestic: number }> {
+  const add = async (body: Record<string, unknown>): Promise<void> => {
+    await api('admin', 'POST', '/dossier-documents', { id: randomUUID(), ...body });
+  };
+  const { workers } = await api<{
+    workers: {
+      id: string;
+      active: boolean;
+      engagements: {
+        id: string;
+        employerId: string;
+        endsOn: string | null;
+        postingStatus: string;
+        version: number;
+      }[];
+    }[];
+  }>('admin', 'GET', '/workers');
+  const posting = async (key: PersonKey, body: Record<string, unknown>): Promise<void> => {
+    const engagement = workers
+      .find((worker) => worker.id === workerOf(key))
+      ?.engagements.find((candidate) => candidate.endsOn === null);
+    if (engagement === undefined) throw new Error(`${key} has no open engagement`);
+    await api('admin', 'PUT', `/engagements/${engagement.id}/posting`, {
+      version: engagement.version,
+      ...body,
+    });
+  };
+  await add({
+    employerId: employerIds.roofer,
+    kind: 'liability-insurance',
+    reference: 'SYNTH-POLICY-0001',
+    validFrom: setupDate,
+    validUntil: addDays(today, 20),
+    checkedOn: setupDate,
+  });
+  await add({
+    employerId: employerIds.roofer,
+    kind: 'accident-insurance',
+    reference: 'SYNTH-POLICY-0002',
+    validFrom: setupDate,
+  });
+  await add({
+    employerId: employerIds.electrician,
+    kind: 'liability-insurance',
+    reference: 'SYNTH-POLICY-0003',
+    validFrom: setupDate,
+    validUntil: addDays(today, -3),
+  });
+  await posting('r1', { postingStatus: 'posted' });
+  await add({
+    workerId: workerOf('r1'),
+    kind: 'a1',
+    reference: 'SYNTH-A1-0001',
+    issuingCountry: 'PL',
+    validFrom: setupDate,
+    validUntil: addDays(today, 6),
+    checkedOn: setupDate,
+  });
+  await posting('r2', { postingStatus: 'exempt', postingNote: text.exemptNote });
+  await posting('el1', { postingStatus: 'domestic' });
+  // The company's own crew is employed in Belgium, so the ready-to-start check (BC11) has
+  // nothing to ask about them.
+  let own = 0;
+  for (const worker of workers.filter((candidate) => candidate.active)) {
+    const engagement = worker.engagements.find((candidate) => candidate.endsOn === null);
+    if (engagement?.employerId !== employerIds.own || engagement.postingStatus !== 'unknown')
+      continue;
+    await api('admin', 'PUT', `/engagements/${engagement.id}/posting`, {
+      version: engagement.version,
+      postingStatus: 'domestic',
+    });
+    own += 1;
+  }
+  await add({
+    workerId: workerOf('el1'),
+    kind: 'qualification',
+    label: text.qualification,
+    validFrom: setupDate,
+    validUntil: addDays(today, 700),
+  });
+  return { documents: 6, domestic: own };
 }
 
 async function regionsAndScope(): Promise<number> {
@@ -1806,6 +1935,10 @@ const DATE_COLUMNS = new Set([
   'source_checked_on',
   'day',
   'declared_on',
+  'valid_from',
+  'valid_until',
+  'checked_on',
+  'withdrawn_on',
   // Customer visits (BC18) and their history.
   'visit_date',
   'moved_from_date',
@@ -1867,7 +2000,7 @@ function writeSnapshot(file: string): string {
       String(parts[index * 2]?.results[0]?.['columns'] ?? '[]'),
     ) as string[];
     const records = parts[index * 2 + 1]?.results ?? [];
-    if (table === 'work_order_photos' && records.length > 0) {
+    if ((table === 'work_order_photos' || table === 'shared_photos') && records.length > 0) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
     }
     if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
@@ -1982,6 +2115,7 @@ async function main(): Promise<void> {
   try {
     const approvedWeeks = await timesheets();
     const orders = await workOrders();
+    const daysOff = await companyCalendar();
     const shifts = await plan();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
@@ -1990,6 +2124,7 @@ async function main(): Promise<void> {
     const declared = await declarations();
     const scoped = await regionsAndScope();
     const chained = await projectChain();
+    const { documents: dossierDocuments, domestic } = await dossier();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
@@ -2026,6 +2161,15 @@ async function main(): Promise<void> {
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
       ['an invented low-emission zone with a kept plan', zones === 1],
+      ['a dossier with an A1 ending next week', dossierDocuments === 6],
+      ['a rest day and a building holiday in the company calendar', daysOff === 2],
+      [
+        'the own crew employed in Belgium, for the ready-to-start check',
+        domestic ===
+          [...people.values()].filter(
+            (p) => p.employer === 'own' && p.workerId !== null && !p.deactivated,
+          ).length,
+      ],
       ['a completed order signed by the customer', signatures >= 1],
       [
         'people working now (on a working day during working hours)',

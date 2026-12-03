@@ -43,6 +43,8 @@ interface EngagementRow {
   employer_id: string;
   starts_on: string;
   ends_on: string | null;
+  posting_status: 'unknown' | 'domestic' | 'posted' | 'exempt';
+  posting_note: string | null;
   version: number;
 }
 interface ProjectRow {
@@ -99,6 +101,8 @@ const toEngagement = (r: EngagementRow): Engagement => ({
   employerId: r.employer_id,
   startsOn: r.starts_on,
   endsOn: r.ends_on,
+  postingStatus: r.posting_status,
+  postingNote: r.posting_note,
   version: r.version,
 });
 const toProject = (r: ProjectRow): Project => ({
@@ -139,7 +143,7 @@ type Table = 'employers' | 'workers' | 'engagements' | 'projects' | 'worksites' 
 const COLUMNS: Readonly<Record<Table, Readonly<Record<string, string>>>> = {
   employers: { displayName: 'display_name', state: 'state' },
   workers: { displayName: 'display_name', userId: 'user_id', active: 'active' },
-  engagements: { endsOn: 'ends_on' },
+  engagements: { endsOn: 'ends_on', postingStatus: 'posting_status', postingNote: 'posting_note' },
   projects: {
     label: 'label',
     contractValueExclVatCents: 'contract_value_excl_vat_cents',
@@ -367,6 +371,22 @@ export class D1SiteStore implements SiteStore {
     now: string,
   ): Promise<boolean> {
     return this.update(actorId, 'engagements', id, { endsOn }, version, now);
+  }
+  setEngagementPosting(
+    actorId: string,
+    id: string,
+    posting: { readonly status: string; readonly note: string | null },
+    version: number,
+    now: string,
+  ): Promise<boolean> {
+    return this.update(
+      actorId,
+      'engagements',
+      id,
+      { postingStatus: posting.status, postingNote: posting.note },
+      version,
+      now,
+    );
   }
 
   // Projects

@@ -637,7 +637,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **A subcontractor and posted-worker dossier, recorded by hand**
 
-**Status** — Proposed, 3 December 2026, as the first slice of [BC4](belgian-construction-plan.md#ticket-bc4). Awaiting the project owner's acceptance; not implemented.
+**Status** — Accepted by the project owner, 3 December 2026, as the first slice of [BC4](belgian-construction-plan.md#ticket-bc4). Implemented locally with synthetic data.
 
 **Decision and reason** — Administrators record, per worker and per employer, the documents that back up their presence on site: a reference, the days it is valid, who checked it and when, for a fixed list of kinds (Limosa declaration, A1 certificate, work permit, qualification; liability and workplace accident insurance). Each engagement gets a posting status a person sets: unknown, domestic, posted to Belgium or exempt according to the adviser. The browser shows what ends soon or has ended and what is not recorded, and the Overview counts it. Flie stores no copies of documents, says *not recorded* rather than *required*, and no rule reads these facts, because the regulatory register does not yet record which document the law requires ([REG-780d9ef1-f339-41fe-8732-1c158757b304](regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304)).
 
@@ -646,6 +646,20 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC4, BC8, BC11.
 
 **Owning detail** — [ADR 0031](adr/0031-subcontractor-dossier.md)
+
+## D-651b038f-534c-4a7f-9411-3d4cd458559d
+
+**A ready-to-start check, worked out in the browser**
+
+**Status** — Accepted by the project owner, 3 December 2026, as the first slice of [BC11](belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data.
+
+**Decision and reason** — A **Ready to start** section on the Plan page shows administrators, for today or tomorrow, each planned worker and site as a gap (no engagement that day, no declaration recorded for the site, CIaO required without an official registration link, an ended qualification), as unknown (posting not recorded, a posted worker with no current Limosa or A1 recorded, an obligation the catalogue cannot decide) or as ready, with the next action. It is worked out in the browser from five existing administrator requests, with no new endpoint, table or route, because every fact is already readable and the first download has no room for a new route. It never says that a government declaration exists.
+
+**Alternatives considered** — A server endpoint that computes the items, against the frontend-first rule; a separate page with its own menu entry, which the first-download budget cannot hold; treating a posted worker without Limosa as a breach, which the register cannot support.
+
+**Affected tickets** — BC11, BC4.
+
+**Owning detail** — [ADR 0032](adr/0032-ready-to-start-check.md)
 
 ## D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe
 
@@ -667,7 +681,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Low-emission zones checked against planned vehicles, from rules the company records**
 
-**Status** — Proposed, 3 December 2026, as the first slice of [BC21](belgian-construction-plan.md#ticket-bc21), and implemented locally with synthetic data at the project owner's request. Awaiting the owner's acceptance.
+**Status** — Accepted by the project owner, 3 December 2026, as the first slice of [BC21](belgian-construction-plan.md#ticket-bc21); implemented locally with synthetic data.
 
 **Decision and reason** — Flie ships no zone rule. Administrators record each zone the company works in and versions of its criteria from a day (per fuel and vehicle category: allowed, not allowed, or from a minimum Euro standard), each with the title and https address of the published source and the day it was read. Each vehicle gets its fuel, category and Euro standard from its papers, and a site may lie in one zone. The Plan page works out in the browser, for each planned shift whose worker holds a vehicle that day, whether the version in force lets it in; unknown is never allowed. A planner who keeps a plan against a warning gives a reason, stored with the rule version it answered, so a newer version warns again. The cities' instruments, criteria and dates are not recorded in the [regulatory register](regulations-details.md#reg-a369e077-a654-4e3f-b307-d2831aaaa87f) and change over time, so the project cannot vouch for them in every release.
 
@@ -676,3 +690,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC21, E3, F1.
 
 **Owning detail** — [ADR 0034](adr/0034-low-emission-zones.md)
+
+## D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05
+
+**The company's days off in planning, entered by the company with their origin**
+
+**Status** — Accepted by the project owner, 3 December 2026; implemented locally with synthetic data.
+
+**Decision and reason** — BC12's first slice. Administrators enter public holidays, collective rest days and the building holiday by hand or from a CSV file read in the browser, each with where its dates come from; Flie ships no dates and decides no day off. The plan marks these days and warns about shifts on them; a shift is planned on one only with a reason, which the server requires and keeps with the shift. Changing the calendar changes no shift, published plan or time record. Workers see the next 60 days' days off on Today.
+
+**Alternatives considered** — Shipping each year's Belgian public holidays and sector days, which the project cannot keep current or vouch for; a warning only, with no reason kept, which leaves no record of why a crew worked on a closure day; blocking shifts on days off, which stops urgent work the company may decide to do.
+
+**Affected tickets** — BC12, and later E2 and BC5 for counting days off.
+
+**Owning detail** — [ADR 0033](adr/0033-company-calendar.md)

@@ -462,7 +462,7 @@ Counterparty checks with timestamp and official evidence; fresh check before app
 
 **Subcontractor and posted-worker compliance dossier**
 
-**Status** — Planned (P1); no implementation evidence.
+**Status** — Partly implemented (BC4 first slice, P1, 3 December 2026, [ADR 0031](adr/0031-subcontractor-dossier.md), accepted): documents per worker and employer recorded by hand as a reference and validity, a posting status per engagement, expiry and adviser questions worked out in the browser, and an Overview count; administrators only, no copies, nothing sent. Evidence: [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd). Reminders by e-mail, KBO working partners and Dimona references remain.
 
 Record company and engagement, contract scope and actual work, necessary Limosa/A1/permit/insurance/qualification evidence, expiry, review and reminders. Add KBO working partners/helpers and Dimona references where applicable. Optional worker languages after pilot discovery.
 
@@ -558,7 +558,7 @@ An operator deploys a separate installation with `DEMO_MODE=public-demo`, synthe
 
 **Ready-to-start check**
 
-**Status** — Planned.
+**Status** — Partly implemented (BC11 first slice, 3 December 2026, [ADR 0032](adr/0032-ready-to-start-check.md)): administrators open **Ready to start** on the Plan page for today or tomorrow and see each planned worker and site that is not ready, as a gap from the installation's own records or as an open question where the rule is not validated, with the next action and who is ready. Dimona references, a supervisor's view and a reminder the evening before are not built.
 
 The evening before and on the day, show the office every planned worker and site that is not ready: no Dimona or Limosa reference on file where one applies, an ended engagement, a missing declaration of works or official registration link, or an expired safety qualification. Each item names the gap and the next action. Flie checks only what is recorded in the installation and never states that a government declaration exists.
 
@@ -570,7 +570,7 @@ The evening before and on the day, show the office every planned worker and site
 
 **Sector calendar in planning**
 
-**Status** — Planned.
+**Status** — Partly implemented: a first slice done locally with synthetic data ([ADR 0033](adr/0033-company-calendar.md), accepted). An administrator enters each day or period off (public holiday, collective rest day or building holiday, at most 42 days) by hand or from a CSV file the browser reads and checks line by line, always with where its dates come from; adjusting one means removing it and adding it again. The plan stripes days off with their name and counts the week's shifts on a day off without a reason. Planning a shift on one asks why first; the server refuses it without a reason and keeps the reason with the shift. Changing the calendar changes no shift, published plan or time record, as the API test shows. Workers see the company's days off of the next 60 days under their plan on Today, also offline. Not yet: an iCalendar import, regional or per-site calendars, and counting days off in holiday balances or payroll.
 
 An administrator loads the year's public holidays, the sector's collective rest days and the building holiday for the company's region into planning, from a file or by hand, and can adjust them. The planning board marks those days and warns when a shift is planned on one. The project ships no dates as law: each year's dates come from the company or from a published sector source recorded with its origin.
 
@@ -642,7 +642,7 @@ For a private customer who applies for a regional renovation premium, produce th
 
 **Customer access per project**
 
-**Status** — Partly done. Customer accounts by invitation, confirmed visits and "I can't be there" work locally with synthetic data ([ADR 0029](adr/0029-customer-access.md#first-slice-3-december-2026)), and so does the read-only link: it shows the visits, expires within 90 days, can be revoked and counts its openings ([second slice](adr/0029-customer-access.md#second-slice-the-read-only-link-3-december-2026)). Customers are deactivated when access ends, and administrators export and erase them; customers and visits follow ended-record retention ([amendment](adr/0029-customer-access.md#amendment-ending-access-export-and-erasure-accepted-3-december-2026), accepted by the owner on 3 December 2026). Progress photos (also on the link) and approvals are planned.
+**Status** — Partly done. Customer accounts by invitation, confirmed visits and "I can't be there" work locally with synthetic data ([ADR 0029](adr/0029-customer-access.md#first-slice-3-december-2026)), and so does the read-only link: it shows the visits, expires within 90 days, can be revoked and counts its openings ([second slice](adr/0029-customer-access.md#second-slice-the-read-only-link-3-december-2026)). Customers are deactivated when access ends, and administrators export and erase them; customers and visits follow ended-record retention ([amendment](adr/0029-customer-access.md#amendment-ending-access-export-and-erasure-accepted-3-december-2026), accepted by the owner on 3 December 2026). Progress photos the office chooses show in the customer's area and on the read-only link ([third slice](adr/0029-customer-access.md#third-slice-progress-photos)). Approvals are planned.
 
 A customer of the company signs in, after an invitation, to follow their own projects: when the company is coming (a date and a morning, afternoon or whole-day window, what to prepare, and any move), and later selected progress photos, extra works to approve and the handover sign-off. The customer can say they cannot be there; the office decides. For small jobs the office may share a read-only link instead, which shows the visits and selected photos, expires and can be revoked. Customers never see worker names, hours, costs or other projects.
 
@@ -678,7 +678,7 @@ Send a site instruction or safety note to a crew and show it to each worker in t
 
 **Low-emission zone check for vehicles**
 
-**Status** — Partly implemented: the first slice works locally with synthetic data ([ADR 0034](adr/0034-low-emission-zones.md), proposed, awaiting the owner's acceptance). Flie ships no zone rule. Administrators record each vehicle's fuel, category and Euro standard, each zone and versions of its criteria from a day with the published source and the day it was read, and which site lies in which zone. The Plan page warns when the version in force keeps a planned vehicle out; the planner assigns another vehicle or keeps the plan with a reason, tied to that version, so a newer version warns again. A site with no zone, a day without a version, or a vehicle without its facts is listed as not checked, never as allowed. Administrators only. Not yet: exemptions and day permits as records, and criteria shipped with the release.
+**Status** — Partly implemented: the first slice works locally with synthetic data ([ADR 0034](adr/0034-low-emission-zones.md), accepted). Flie ships no zone rule. Administrators record each vehicle's fuel, category and Euro standard, each zone and versions of its criteria from a day with the published source and the day it was read, and which site lies in which zone. The Plan page warns when the version in force keeps a planned vehicle out; the planner assigns another vehicle or keeps the plan with a reason, tied to that version, so a newer version warns again. A site with no zone, a day without a version, or a vehicle without its facts is listed as not checked, never as allowed. Administrators only. Not yet: exemptions and day permits as records, and criteria shipped with the release.
 
 Record each vehicle's emission class and each site's low-emission zone, if any. Warn when a vehicle that may not enter a zone is planned for a site inside it. Zone rules are versioned by city and date from the city's published rules, recorded with their source.
 
