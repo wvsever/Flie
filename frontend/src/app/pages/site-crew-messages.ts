@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   signal,
@@ -19,6 +20,7 @@ import {
   type SiteCrewMessage,
 } from '../shared/crew-messages';
 import { localToday, shiftDays } from '../shared/today';
+import { browserTranslator, canSuggest, suggestTranslation } from '../shared/browser-translator';
 
 /** Refusals the server explains in words of this page; its check is the one that counts. */
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
@@ -28,6 +30,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'too-far-ahead': 'crewMessages.error.date',
   'missing-original': 'crewMessages.error.original',
   required: 'crewMessages.error.original',
+  'original-suggested': 'crewMessages.error.original',
 };
 
 /** As many days ahead as the server accepts. */
@@ -36,7 +39,9 @@ const DAYS_AHEAD = 14;
 /**
  * A site's crew messages (BC20, ADR 0034), on the site page for administrators and the site's
  * supervisor: write a note to the crew of a day in one language, with versions in other languages
- * that a person wrote or checked, and see who confirmed reading it. Flie translates nothing.
+ * that a person wrote or checked, and see who confirmed reading it. Where the browser has a
+ * built-in translator, it may suggest a version on the device, which the sender reads, corrects and
+ * confirms before sending (ADR 0034 amendment); Flie itself translates nothing.
  */
 @Component({
   selector: 'flie-site-crew-messages',
@@ -102,6 +107,11 @@ const DAYS_AHEAD = 14;
                 </p>
               }
               <p class="body" [attr.lang]="text.language">{{ text.body }}</p>
+              @if (text.suggested) {
+                <p class="small muted">
+                  {{ i18n.t('crewMessages.suggestedShown', { name: message.sentByName }) }}
+                </p>
+              }
               <p class="small muted">
                 {{ i18n.t('crewMessages.versions', { languages: versions(message) }) }}
               </p>
@@ -214,9 +224,39 @@ const DAYS_AHEAD = 14;
                   [value]="bodies()[language]"
                   (input)="setBody(language, $any($event.target).value)"
                 ></textarea>
+                @if (suggested()[language]) {
+                  <p class="small muted">{{ i18n.t('crewMessages.suggestedNote') }}</p>
+                }
+                @if (suggestable().includes(language)) {
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [disabled]="suggesting() !== null || bodies()[original()].trim() === ''"
+                    (click)="suggest(language)"
+                  >
+                    {{
+                      i18n.t(
+                        suggesting() === language
+                          ? 'crewMessages.suggesting'
+                          : 'crewMessages.suggest'
+                      )
+                    }}
+                  </button>
+                }
               </div>
             }
           </fieldset>
+          @if (hasSuggestions()) {
+            <label class="choice">
+              <input
+                type="checkbox"
+                name="checkedSuggestions"
+                [checked]="checked()"
+                (change)="edit(checked, $any($event.target).checked)"
+              />
+              <span>{{ i18n.t('crewMessages.checkSuggested') }}</span>
+            </label>
+          }
           <label class="choice">
             <input
               type="checkbox"
@@ -268,11 +308,42 @@ export class SiteCrewMessages implements OnInit {
   protected readonly others = computed(() =>
     LANGUAGES.filter((language) => language !== this.original()),
   );
+  /** Versions the browser's translator filled in, until the sender empties them. */
+  protected readonly suggested = signal<Record<Language, boolean>>({
+    en: false,
+    nl: false,
+    fr: false,
+  });
+  /** The languages this browser can suggest a version in, from the original's language. */
+  protected readonly suggestable = signal<readonly Language[]>([]);
+  protected readonly suggesting = signal<Language | null>(null);
+  /** The sender read the suggested versions; asked again whenever the text changes. */
+  protected readonly checked = signal(false);
+  protected readonly hasSuggestions = computed(() =>
+    this.others().some(
+      (language) => this.suggested()[language] && this.bodies()[language].trim() !== '',
+    ),
+  );
+  private readonly translator = browserTranslator();
   /**
    * The id of the message being sent, kept until it is sent so a retry after a lost answer is a
    * replay; any change to the message makes it a new one.
    */
   private sendingId: string | null = null;
+
+  constructor() {
+    // Ask the browser which versions it could suggest; a browser without a translator offers none.
+    effect(() => {
+      const from = this.original();
+      const others = this.others();
+      void Promise.all(
+        others.map(async (to) => ((await canSuggest(this.translator, from, to)) ? to : null)),
+      ).then((found) => {
+        if (this.original() === from)
+          this.suggestable.set(found.filter((to): to is Language => to !== null));
+      });
+    });
+  }
 
   ngOnInit(): void {
     this.date.set(this.today());
@@ -297,7 +368,29 @@ export class SiteCrewMessages implements OnInit {
 
   protected setBody(language: Language, value: string): void {
     this.bodies.update((current) => ({ ...current, [language]: value }));
+    if (value.trim() === '')
+      this.suggested.update((current) => ({ ...current, [language]: false }));
+    // A changed text, original or version, has to be checked again.
+    this.checked.set(false);
     this.sendingId = null;
+  }
+
+  /** Fills in a version suggested by the browser, on the device, from the sender's tap. */
+  protected async suggest(language: Language): Promise<void> {
+    const from = this.original();
+    this.suggesting.set(language);
+    this.notice.set(null);
+    try {
+      const text = await suggestTranslation(this.translator, this.bodies()[from], from, language);
+      if (text === null) {
+        this.notice.set({ text: this.i18n.t('crewMessages.suggestFailed'), error: true });
+        return;
+      }
+      this.setBody(language, text);
+      this.suggested.update((current) => ({ ...current, [language]: true }));
+    } finally {
+      this.suggesting.set(null);
+    }
   }
 
   protected textOf(message: SiteCrewMessage): ShownText {
@@ -336,10 +429,19 @@ export class SiteCrewMessages implements OnInit {
       this.notice.set({ text: this.i18n.t('crewMessages.error.original'), error: true });
       return;
     }
-    // Only the versions a person filled in; Flie never fills in the others.
+    if (this.hasSuggestions() && !this.checked()) {
+      this.notice.set({ text: this.i18n.t('crewMessages.error.checkSuggested'), error: true });
+      return;
+    }
+    // Only the versions a person filled in or checked; the original is always the sender's own.
+    const suggested = this.suggested();
     const texts = [original, ...this.others()]
       .filter((language) => bodies[language].trim() !== '')
-      .map((language) => ({ language, body: bodies[language] }));
+      .map((language) => ({
+        language,
+        body: bodies[language],
+        suggested: language !== original && suggested[language],
+      }));
     this.sendingId ??= crypto.randomUUID();
     this.busy.set(true);
     this.notice.set(null);
@@ -358,6 +460,8 @@ export class SiteCrewMessages implements OnInit {
       );
       this.sendingId = null;
       this.bodies.set({ en: '', nl: '', fr: '' });
+      this.suggested.set({ en: false, nl: false, fr: false });
+      this.checked.set(false);
       this.notice.set({
         text: this.i18n.t('crewMessages.sent', { count: sent.recipients }),
         error: false,

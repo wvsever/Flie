@@ -729,6 +729,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Alternatives considered** — Machine translation, which would put words in the sender's mouth on safety matters that no person checked; choosing the language on the server, which breaks an offline language change; a free list of recipients, which goes beyond a site's crew and needs its own access rules; a confirmation without a mutation id, which a lost answer would send twice or lose.
 
+**Amendment, 3 December 2026 (proposed)** — At the owner's request, the sender's browser may suggest a version with its built-in, on-device translator. The sender corrects it and confirms having checked it before sending, and the crew sees that the version was suggested by a translator and checked by the sender. Nothing is translated on the server or sent to a third party. See the [ADR 0034 amendment](adr/0034-crew-messages.md#amendment-suggestions-from-the-browsers-built-in-translator-3-december-2026-proposed).
+
 **Affected tickets** — BC20, and later BC8 for toolbox talks and safety instructions.
 
 **Owning detail** — [ADR 0034](adr/0034-crew-messages.md)

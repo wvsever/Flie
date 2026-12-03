@@ -114,6 +114,11 @@ import { localToday, shiftDays } from '../shared/today';
                   </p>
                 }
                 <p class="body" [attr.lang]="text.language">{{ text.body }}</p>
+                @if (text.suggested) {
+                  <p class="small muted">
+                    {{ i18n.t('crewMessages.suggestedShown', { name: message.sentByName }) }}
+                  </p>
+                }
                 @if (text.original; as original) {
                   <details class="original small">
                     <summary>

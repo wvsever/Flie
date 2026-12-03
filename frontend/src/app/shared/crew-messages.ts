@@ -1,7 +1,8 @@
 /**
  * Crew messages (BC20, ADR 0034): what the API sends, and which version a reader sees. The phone
  * picks the version, so switching language shows another one at once, also offline. Nothing here
- * translates: a language without a version shows the original, marked as such.
+ * translates: a language without a version shows the original, marked as such, and a version the
+ * sender's browser suggested is shown with that said.
  */
 import type { Language } from '../i18n/messages';
 
@@ -10,6 +11,11 @@ export type CrewMessageKind = 'instruction' | 'safety';
 export interface CrewMessageText {
   readonly language: Language;
   readonly body: string;
+  /**
+   * True when the sender's browser translator suggested this version and the sender checked it
+   * (ADR 0034 amendment). Absent in lists cached before the amendment.
+   */
+  readonly suggested?: boolean;
 }
 
 export interface CrewMessage {
@@ -46,6 +52,8 @@ export interface ShownText {
   readonly body: string;
   /** True when the reader's language has no version and the original is shown instead. */
   readonly untranslated: boolean;
+  /** True when this version was suggested by a translator and checked by the sender. */
+  readonly suggested: boolean;
   /** The original, when a version in the reader's language is shown instead of it. */
   readonly original: CrewMessageText | null;
 }
@@ -56,11 +64,18 @@ export function textFor(message: CrewMessage, language: Language): ShownText {
     message.texts[0] ?? { language: message.originalLanguage, body: '' };
   const own = message.texts.find((text) => text.language === language);
   if (own === undefined)
-    return { language: original.language, body: original.body, untranslated: true, original: null };
+    return {
+      language: original.language,
+      body: original.body,
+      untranslated: true,
+      suggested: false,
+      original: null,
+    };
   return {
     language: own.language,
     body: own.body,
     untranslated: false,
+    suggested: own.suggested === true && own.language !== original.language,
     original: own.language === original.language ? null : original,
   };
 }

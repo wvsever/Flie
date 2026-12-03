@@ -245,7 +245,8 @@ const SECTIONS: readonly {
     by: 'worker',
     sql: `SELECT m.id, s.label AS worksite, m.message_date AS date, m.kind,
             m.original_language AS originalLanguage,
-            (SELECT json_group_array(json_object('language', t.language, 'body', t.body))
+            (SELECT json_group_array(json_object('language', t.language, 'body', t.body,
+                 'suggested', json(CASE t.suggested WHEN 1 THEN 'true' ELSE 'false' END)))
                FROM crew_message_texts t WHERE t.message_id = m.id) AS texts,
             m.ask_confirmation AS askConfirmation, u.display_name AS sentBy, m.sent_at AS sentAt,
             r.confirmed_at AS confirmedAt
@@ -259,7 +260,8 @@ const SECTIONS: readonly {
     by: 'user',
     sql: `SELECT m.id, s.label AS worksite, m.message_date AS date, m.kind,
             m.original_language AS originalLanguage,
-            (SELECT json_group_array(json_object('language', t.language, 'body', t.body))
+            (SELECT json_group_array(json_object('language', t.language, 'body', t.body,
+                 'suggested', json(CASE t.suggested WHEN 1 THEN 'true' ELSE 'false' END)))
                FROM crew_message_texts t WHERE t.message_id = m.id) AS texts,
             m.ask_confirmation AS askConfirmation, m.sent_at AS sentAt,
             (SELECT count(*) FROM crew_message_recipients r WHERE r.message_id = m.id) AS recipients,

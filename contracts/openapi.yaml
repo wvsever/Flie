@@ -4018,6 +4018,10 @@ paths:
                     properties:
                       language: { type: string, enum: [en, nl, fr] }
                       body: { type: string, minLength: 1, maxLength: 1000 }
+                      suggested:
+                        type: boolean
+                        default: false
+                        description: The sender's browser translator suggested this version and the sender checked it (ADR 0034 amendment). Never true for the original.
       responses:
         '201':
           description: Sent.
@@ -6106,10 +6110,15 @@ components:
           type: array
           items:
             type: object
-            required: [language, body]
+            required: [language, body, suggested]
             properties:
               language: { type: string, enum: [en, nl, fr] }
               body: { type: string }
+              suggested:
+                {
+                  type: boolean,
+                  description: Suggested by the sender's browser translator and checked by the sender.,
+                }
         askConfirmation: { type: boolean }
         sentByName: { type: string }
         sentAt: { type: string, format: date-time }

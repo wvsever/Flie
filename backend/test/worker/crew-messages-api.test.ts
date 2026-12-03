@@ -33,7 +33,7 @@ interface Message {
   date: string;
   kind: string;
   originalLanguage: string;
-  texts: { language: string; body: string }[];
+  texts: { language: string; body: string; suggested?: boolean }[];
   askConfirmation: boolean;
   sentByName: string;
   confirmedAt?: string | null;
@@ -121,6 +121,7 @@ describe('sending a crew message', () => {
       sentByName: 'Alex Admin (demo)',
     });
     expect(list.messages[0]?.texts.map((text) => text.language)).toEqual(['nl', 'fr']);
+    expect(list.messages[0]?.texts.map((text) => text.suggested)).toEqual([false, false]);
     expect(list.messages[0]?.recipients).toEqual([
       {
         workerId: KIM,
@@ -143,6 +144,32 @@ describe('sending a crew message', () => {
       languages: ['nl', 'fr'],
       kind: 'safety',
     });
+  });
+
+  it('keeps a version the browser suggested, marked for the crew, and refuses a suggested original', async () => {
+    const body = note({
+      texts: [
+        { language: 'nl', body: 'Helm verplicht op de vloerplaat (demo).' },
+        { language: 'fr', body: 'Casque obligatoire sur la dalle (démo).', suggested: true },
+      ],
+    });
+    expect((await send(admin, HARBOUR, body)).status).toBe(201);
+    // The mark is part of the message: the same texts without it are another message.
+    const unmarked = note({ id: body.id });
+    expect((await send(admin, HARBOUR, unmarked)).status).toBe(409);
+    expect((await send(admin, HARBOUR, body)).status).toBe(200);
+    const robins = await mine(robin);
+    expect(robins[0]?.texts).toEqual([
+      { language: 'nl', body: 'Helm verplicht op de vloerplaat (demo).', suggested: false },
+      { language: 'fr', body: 'Casque obligatoire sur la dalle (démo).', suggested: true },
+    ]);
+
+    const original = await send(
+      admin,
+      HARBOUR,
+      note({ texts: [{ language: 'nl', body: 'Helm op (demo).', suggested: true }] }),
+    );
+    expect(original.status).toBe(422);
   });
 
   it('lets a supervisor write to their own crew only, without themselves', async () => {

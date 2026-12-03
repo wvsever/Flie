@@ -1626,7 +1626,7 @@ export const pagesNl: PageMessages = {
   'crewMessages.originalText': 'Bericht in het {language}',
   'crewMessages.versionsLegend': 'Andere talen (niet verplicht)',
   'crewMessages.versionsHint':
-    'Schrijf of controleer elke versie zelf; Flie vertaalt niet. Wie een taal zonder versie gebruikt, ziet je origineel, gemarkeerd als niet vertaald.',
+    'Schrijf of controleer elke versie zelf. Heeft deze browser een ingebouwde vertaler, dan kan die op dit toestel een versie voorstellen; lees en verbeter ze voor je verstuurt. Wie een taal zonder versie gebruikt, ziet je origineel, gemarkeerd als niet vertaald.',
   'crewMessages.versionText': 'Versie in het {language}',
   'crewMessages.ask': 'Vraag elke werknemer te bevestigen dat hij het gelezen heeft',
   'crewMessages.recipientsHint':
@@ -1639,4 +1639,17 @@ export const pagesNl: PageMessages = {
   'crewMessages.error.date': 'Kies vandaag of een dag in de komende twee weken.',
   'crewMessages.error.original':
     'Schrijf het bericht in de gekozen taal, en laat geen versie met alleen spaties.',
+  // Suggestions from the browser's built-in translator (BC20, ADR 0034 amendment).
+  'crewMessages.suggest': 'Vertaling voorstellen',
+  'crewMessages.suggesting': 'Vertalen op dit toestel…',
+  'crewMessages.suggestedNote':
+    'Voorgesteld door de vertaler van deze browser, op dit toestel. Lees en verbeter ze voor je verstuurt.',
+  'crewMessages.suggestFailed':
+    'Deze browser kon geen vertaling voorstellen. Schrijf de versie zelf.',
+  'crewMessages.checkSuggested':
+    'Ik heb de voorgestelde versies gelezen en ze zeggen wat ik bedoel.',
+  'crewMessages.error.checkSuggested':
+    'Lees de voorgestelde versies en bevestig dat ze zeggen wat je bedoelt.',
+  'crewMessages.suggestedShown':
+    'Vertaling voorgesteld door een vertaler en nagekeken door {name}.',
 };

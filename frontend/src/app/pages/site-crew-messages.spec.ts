@@ -125,6 +125,84 @@ describe('SiteCrewMessages', () => {
     expect(text()).toContain('Nobody is assigned to this site on that day.');
   });
 
+  describe("with the browser's built-in translator", () => {
+    const calls: string[] = [];
+    beforeEach(() => {
+      calls.length = 0;
+      // A fake of the browser's on-device Translator API: Dutch to French only.
+      (globalThis as { Translator?: unknown }).Translator = {
+        availability: ({ sourceLanguage, targetLanguage }: Record<string, string>) =>
+          Promise.resolve(
+            sourceLanguage === 'nl' && targetLanguage === 'fr' ? 'downloadable' : 'unavailable',
+          ),
+        create: () =>
+          Promise.resolve({
+            translate: (input: string) => {
+              calls.push(input);
+              return Promise.resolve(`[fr] ${input}`);
+            },
+            destroy: () => undefined,
+          }),
+      };
+    });
+    afterEach(() => {
+      delete (globalThis as { Translator?: unknown }).Translator;
+    });
+
+    it('suggests a version on the device, asks the sender to check it, and marks it as suggested', async () => {
+      const { fixture, http, root, set, submit, text } = await render([]);
+      await set('#crew-message-language', 'nl', 'change');
+      await settle(fixture);
+      const buttons = (): HTMLButtonElement[] =>
+        [...root.querySelectorAll<HTMLButtonElement>('button')].filter((button) =>
+          button.textContent.includes('Suggest a translation'),
+        );
+      // Only the pair the browser can translate gets a button, disabled until there is a text.
+      expect(buttons()).toHaveLength(1);
+      expect(buttons()[0]?.disabled).toBe(true);
+      await set('#crew-message-original', 'Helm verplicht.');
+      buttons()[0]?.click();
+      await settle(fixture);
+      expect(calls).toEqual(['Helm verplicht.']);
+      expect(root.querySelector<HTMLTextAreaElement>('#crew-message-fr')?.value).toBe(
+        '[fr] Helm verplicht.',
+      );
+      expect(text()).toContain("Suggested by this browser's translator, on this device.");
+
+      // Not sent before the sender says they read it.
+      await submit();
+      http.expectNone((r) => r.method === 'POST');
+      expect(text()).toContain('Read the suggested versions and confirm');
+      await set('#crew-message-fr', 'Casque obligatoire.');
+      const check = root.querySelector<HTMLInputElement>('input[name=checkedSuggestions]');
+      if (check === null) throw new Error('no check box');
+      check.checked = true;
+      check.dispatchEvent(new Event('change'));
+      await settle(fixture);
+      await submit();
+      const sent = http.expectOne((r) => r.method === 'POST' && r.url === PATH);
+      expect((sent.request.body as { texts: unknown[] }).texts).toEqual([
+        { language: 'nl', body: 'Helm verplicht.', suggested: false },
+        { language: 'fr', body: 'Casque obligatoire.', suggested: true },
+      ]);
+    });
+
+    it('shows a suggested version as suggested and checked by the sender', async () => {
+      const suggested: SiteCrewMessage = {
+        ...SENT,
+        texts: [
+          { language: 'nl', body: 'Helm verplicht op de vloerplaat.', suggested: false },
+          { language: 'en', body: 'Helmet required on the slab.', suggested: true },
+        ],
+      };
+      const { text } = await render([suggested]);
+      expect(text()).toContain('Helmet required on the slab.');
+      expect(text()).toContain(
+        'Translation suggested by a translator and checked by Sam Supervisor.',
+      );
+    });
+  });
+
   it('speaks Dutch', async () => {
     const { text } = await render([SENT], 'nl');
     expect(text()).toContain('Werfberichten');

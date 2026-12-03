@@ -1650,7 +1650,7 @@ export const pagesFr: PageMessages = {
   'crewMessages.originalText': 'Message en {language}',
   'crewMessages.versionsLegend': 'Autres langues (facultatif)',
   'crewMessages.versionsHint':
-    'Rédigez ou vérifiez vous-même chaque version ; Flie ne traduit pas. Une personne dont la langue n’a pas de version voit votre original, signalé comme non traduit.',
+    'Rédigez ou vérifiez vous-même chaque version. Si ce navigateur a un traducteur intégré, il peut proposer une version sur cet appareil ; relisez-la et corrigez-la avant l’envoi. Une personne dont la langue n’a pas de version voit votre original, signalé comme non traduit.',
   'crewMessages.versionText': 'Version en {language}',
   'crewMessages.ask': 'Demander à chacun de confirmer l’avoir lu',
   'crewMessages.recipientsHint':
@@ -1663,4 +1663,16 @@ export const pagesFr: PageMessages = {
   'crewMessages.error.date': 'Choisissez aujourd’hui ou un jour des deux prochaines semaines.',
   'crewMessages.error.original':
     'Rédigez le message dans la langue choisie, et ne laissez aucune version avec seulement des espaces.',
+  // Suggestions from the browser's built-in translator (BC20, ADR 0034 amendment).
+  'crewMessages.suggest': 'Proposer une traduction',
+  'crewMessages.suggesting': 'Traduction sur cet appareil…',
+  'crewMessages.suggestedNote':
+    'Proposée par le traducteur de ce navigateur, sur cet appareil. Relisez-la et corrigez-la avant l’envoi.',
+  'crewMessages.suggestFailed':
+    'Ce navigateur n’a pas pu proposer de traduction. Rédigez la version vous-même.',
+  'crewMessages.checkSuggested':
+    'J’ai relu les versions proposées et elles disent ce que je veux dire.',
+  'crewMessages.error.checkSuggested':
+    'Relisez les versions proposées et confirmez qu’elles disent ce que vous voulez dire.',
+  'crewMessages.suggestedShown': 'Traduction proposée par un traducteur et vérifiée par {name}.',
 };

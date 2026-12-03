@@ -38,8 +38,8 @@ describe('reading a crew message', () => {
         originalLanguage: 'nl',
         askConfirmation: true,
         texts: [
-          { language: 'nl', body: 'Helm verplicht op de vloerplaat.' },
-          { language: 'fr', body: 'Casque obligatoire sur la dalle.' },
+          { language: 'nl', body: 'Helm verplicht op de vloerplaat.', suggested: false },
+          { language: 'fr', body: 'Casque obligatoire sur la dalle.', suggested: false },
         ],
       },
     });
@@ -47,7 +47,33 @@ describe('reading a crew message', () => {
 
   it('accepts a message in its original language only', () => {
     const result = read({ texts: [{ language: 'nl', body: 'Helm op.' }] });
-    expect(result.ok && result.draft.texts).toEqual([{ language: 'nl', body: 'Helm op.' }]);
+    expect(result.ok && result.draft.texts).toEqual([
+      { language: 'nl', body: 'Helm op.', suggested: false },
+    ]);
+  });
+
+  it('keeps a version marked as suggested by the browser, never the original', () => {
+    const suggested = read({
+      texts: [
+        { language: 'nl', body: 'Helm op.' },
+        { language: 'fr', body: 'Casque.', suggested: true },
+      ],
+    });
+    expect(suggested.ok && suggested.draft.texts).toEqual([
+      { language: 'nl', body: 'Helm op.', suggested: false },
+      { language: 'fr', body: 'Casque.', suggested: true },
+    ]);
+    expect(read({ texts: [{ language: 'nl', body: 'Helm op.', suggested: true }] })).toMatchObject(
+      { ok: false, problem: { field: 'texts.nl', reason: 'original-suggested' } },
+    );
+    expect(
+      read({
+        texts: [
+          { language: 'nl', body: 'Helm op.' },
+          { language: 'fr', body: 'Casque.', suggested: 'yes' },
+        ],
+      }),
+    ).toMatchObject({ ok: false, problem: { field: 'texts.fr', reason: 'boolean' } });
   });
 
   it('refuses a day that has passed and one more than two weeks ahead', () => {
@@ -121,6 +147,9 @@ describe('a repeated message', () => {
     expect(sameMessage(stored, { ...stored, worksiteId: 'site-b' })).toBe(false);
     expect(sameMessage(stored, { ...stored, date: '2031-03-11' })).toBe(false);
     expect(sameMessage(stored, { ...stored, askConfirmation: false })).toBe(false);
+    expect(sameMessage(stored, { ...stored, texts: [first, { ...second, suggested: true }] })).toBe(
+      false,
+    );
   });
 });
 

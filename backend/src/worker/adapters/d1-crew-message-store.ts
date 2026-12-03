@@ -32,7 +32,8 @@ interface MessageRow {
 /** Every message column the views read, with its texts as one JSON array, the original first. */
 const MESSAGE_COLUMNS = `m.id, m.worksite_id, s.label AS worksite_label, m.message_date, m.kind,
   m.original_language, m.ask_confirmation, m.sent_by, u.display_name AS sent_by_name, m.sent_at,
-  (SELECT json_group_array(json_object('language', t.language, 'body', t.body))
+  (SELECT json_group_array(json_object('language', t.language, 'body', t.body,
+       'suggested', json(CASE t.suggested WHEN 1 THEN 'true' ELSE 'false' END)))
      FROM (SELECT * FROM crew_message_texts WHERE message_id = m.id
            ORDER BY language <> m.original_language, language) t) AS texts`;
 const MESSAGE_FROM = `crew_messages m JOIN worksites s ON s.id = m.worksite_id
@@ -110,8 +111,9 @@ export class D1CrewMessageStore implements CrewMessageStore {
           ),
         this.db
           .prepare(
-            `INSERT INTO crew_message_texts (message_id, language, body)
-             SELECT ?1, json_extract(value, '$.language'), json_extract(value, '$.body') FROM json_each(?2)`,
+            `INSERT INTO crew_message_texts (message_id, language, body, suggested)
+             SELECT ?1, json_extract(value, '$.language'), json_extract(value, '$.body'),
+               json_extract(value, '$.suggested') FROM json_each(?2)`,
           )
           .bind(message.id, JSON.stringify(message.texts)),
         this.db

@@ -32,12 +32,14 @@ describe('the version a reader sees', () => {
       language: 'fr',
       body: 'Casque obligatoire.',
       untranslated: false,
+      suggested: false,
       original: { language: 'nl', body: 'Helm verplicht.' },
     });
     expect(textFor(message, 'nl')).toEqual({
       language: 'nl',
       body: 'Helm verplicht.',
       untranslated: false,
+      suggested: false,
       original: null,
     });
   });
@@ -47,8 +49,24 @@ describe('the version a reader sees', () => {
       language: 'nl',
       body: 'Helm verplicht.',
       untranslated: true,
+      suggested: false,
       original: null,
     });
+  });
+});
+
+describe('a version the browser suggested', () => {
+  it('says so, but never of the original', () => {
+    const suggested = {
+      ...message,
+      texts: [
+        { language: 'nl' as const, body: 'Helm verplicht.', suggested: true },
+        { language: 'fr' as const, body: 'Casque obligatoire.', suggested: true },
+      ],
+    };
+    expect(textFor(suggested, 'fr').suggested).toBe(true);
+    expect(textFor(suggested, 'nl').suggested).toBe(false);
+    expect(textFor(suggested, 'en').suggested).toBe(false);
   });
 });
 

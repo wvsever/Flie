@@ -1,7 +1,9 @@
 /**
  * Multilingual crew messages (BC20, ADR 0034). A site instruction or safety note for the crew of
  * one site on one day, written in one language, with versions in other languages that a person
- * wrote or checked. Nothing here translates; nothing here decides anything statutory.
+ * wrote or checked. Nothing here translates; nothing here decides anything statutory. A version
+ * may be marked as suggested by the sender's browser translator and checked by the sender
+ * (ADR 0034 amendment); the server only keeps that mark.
  */
 import { isLocalDate, type LocalDate } from './dates';
 import { isLocale, type Locale } from './company';
@@ -22,6 +24,8 @@ export const SITE_HISTORY_DAYS = 30;
 export interface CrewMessageText {
   readonly language: Locale;
   readonly body: string;
+  /** True when the sender's browser suggested this version and the sender checked it. */
+  readonly suggested: boolean;
 }
 
 export interface CrewMessageDraft {
@@ -44,7 +48,10 @@ export type DraftProblem =
       readonly field: 'texts';
       readonly reason: 'list' | 'unsupported' | 'duplicate-language' | 'missing-original';
     }
-  | { readonly field: `texts.${Locale}`; readonly reason: 'required' | 'too-long' };
+  | {
+      readonly field: `texts.${Locale}`;
+      readonly reason: 'required' | 'too-long' | 'boolean' | 'original-suggested';
+    };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -98,11 +105,20 @@ export function readCrewMessage(
       return { ok: false, problem: { field: `texts.${language}`, reason: 'required' } };
     if (trimmed.length > MAX_BODY)
       return { ok: false, problem: { field: `texts.${language}`, reason: 'too-long' } };
-    texts.push({ language, body: trimmed });
+    const suggested = entry['suggested'] ?? false;
+    if (typeof suggested !== 'boolean')
+      return { ok: false, problem: { field: `texts.${language}`, reason: 'boolean' } };
+    texts.push({ language, body: trimmed, suggested });
   }
   const original = texts.find((text) => text.language === originalLanguage);
   if (original === undefined)
     return { ok: false, problem: { field: 'texts', reason: 'missing-original' } };
+  // The original is what the sender wrote; only another language can come from a translator.
+  if (original.suggested)
+    return {
+      ok: false,
+      problem: { field: `texts.${originalLanguage}`, reason: 'original-suggested' },
+    };
   const others = texts
     .filter((text) => text.language !== originalLanguage)
     .sort((a, b) => a.language.localeCompare(b.language));
@@ -126,7 +142,12 @@ export function sameMessage(
     a.askConfirmation === b.askConfirmation &&
     a.texts.length === b.texts.length &&
     a.texts.every((text) =>
-      b.texts.some((other) => other.language === text.language && other.body === text.body),
+      b.texts.some(
+        (other) =>
+          other.language === text.language &&
+          other.body === text.body &&
+          other.suggested === text.suggested,
+      ),
     )
   );
 }

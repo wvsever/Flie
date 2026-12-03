@@ -1606,7 +1606,7 @@ export const pagesEn = {
   'crewMessages.originalText': 'Message in {language}',
   'crewMessages.versionsLegend': 'Other languages (optional)',
   'crewMessages.versionsHint':
-    'Write or check each version yourself; Flie does not translate. A worker whose language has no version sees your original, marked as not translated.',
+    'Write or check each version yourself. Where this browser has a built-in translator, it can suggest a version on this device; read and correct it before sending. A worker whose language has no version sees your original, marked as not translated.',
   'crewMessages.versionText': 'Version in {language}',
   'crewMessages.ask': 'Ask each worker to confirm they read it',
   'crewMessages.recipientsHint':
@@ -1618,4 +1618,15 @@ export const pagesEn = {
   'crewMessages.error.date': 'Choose today or a day in the next two weeks.',
   'crewMessages.error.original':
     'Write the message in the language you chose, and leave no version with only spaces.',
+  // Suggestions from the browser's built-in translator (BC20, ADR 0034 amendment).
+  'crewMessages.suggest': 'Suggest a translation',
+  'crewMessages.suggesting': 'Translating on this device…',
+  'crewMessages.suggestedNote':
+    "Suggested by this browser's translator, on this device. Read it and correct it before sending.",
+  'crewMessages.suggestFailed':
+    'This browser could not suggest a translation. Write the version yourself.',
+  'crewMessages.checkSuggested': 'I read the suggested versions and they say what I mean.',
+  'crewMessages.error.checkSuggested':
+    'Read the suggested versions and confirm that they say what you mean.',
+  'crewMessages.suggestedShown': 'Translation suggested by a translator and checked by {name}.',
 } as const;
