@@ -6,7 +6,7 @@
 
 **Catena and legacy work declarations**
 
-**Priority P0; planned.** [RSZ Catena transition](https://www.socialsecurity.be/site_nl/employer/infos/catena.htm) and [REST contract](https://www.socialsecurity.be/site_nl/employer/applics/ddt/introduction/webservice.htm). Published REST v1; check simulation onboarding, contract version, authorisation, employer/mandate, rate limits, IDs, chain amendments, retention and migration. Start with official link and recorded evidence; implement server-held credentials and simulation only when authorised. Test uncertain submission reconciliation, concurrent edits and transition. No guessed payload or silent conversion. Delivery BC2.
+**Priority P0; planned.** [RSZ Catena transition](https://www.socialsecurity.be/site_nl/employer/infos/catena.htm) and [REST contract](https://www.socialsecurity.be/site_nl/employer/applics/ddt/introduction/webservice.htm). Published REST v1; check simulation onboarding, contract version, authorisation, employer/mandate, rate limits, IDs, chain amendments, retention and migration. Start with official link and recorded evidence; implement server-held credentials and simulation only when authorised. Test uncertain submission reconciliation, concurrent edits and transition. No guessed payload or silent conversion. Delivery BC2. **Progress** — 3 December 2026: BC2's first slice records each project's chain and, per contract, what a person knows of its declaration, with a link to the official service; no adapter, nothing sent ([ADR 0029](adr/0029-project-chain.md)).
 
 ## INT-e5219857-d0bf-443b-bdf0-2e45158c27b1
 

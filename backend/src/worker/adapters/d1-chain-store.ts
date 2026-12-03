@@ -1,0 +1,156 @@
+import type { ChainStore } from '../../application/chain';
+import type { ChainParty, ChainRole, DeclarationStatus } from '../../domain/chain';
+
+interface Row {
+  id: string;
+  project_id: string;
+  parent_id: string | null;
+  role: ChainRole;
+  name: string;
+  company_number: string | null;
+  own_company: number;
+  contract_value_excl_vat_cents: number | null;
+  starts_on: string | null;
+  ends_on: string | null;
+  declaration_status: DeclarationStatus | null;
+  declaration_reference: string | null;
+  declared_on: string | null;
+  declaration_note: string | null;
+  version: number;
+}
+
+const toParty = (r: Row): ChainParty => ({
+  id: r.id,
+  projectId: r.project_id,
+  parentId: r.parent_id,
+  role: r.role,
+  name: r.name,
+  companyNumber: r.company_number,
+  ownCompany: r.own_company === 1,
+  contractValueExclVatCents: r.contract_value_excl_vat_cents,
+  startsOn: r.starts_on,
+  endsOn: r.ends_on,
+  declarationStatus: r.declaration_status,
+  declarationReference: r.declaration_reference,
+  declaredOn: r.declared_on,
+  declarationNote: r.declaration_note,
+  version: r.version,
+});
+
+const COLUMNS = [
+  'parent_id',
+  'role',
+  'name',
+  'company_number',
+  'own_company',
+  'contract_value_excl_vat_cents',
+  'starts_on',
+  'ends_on',
+  'declaration_status',
+  'declaration_reference',
+  'declared_on',
+  'declaration_note',
+];
+const values = (p: ChainParty): unknown[] => [
+  p.parentId,
+  p.role,
+  p.name,
+  p.companyNumber,
+  p.ownCompany ? 1 : 0,
+  p.contractValueExclVatCents,
+  p.startsOn,
+  p.endsOn,
+  p.declarationStatus,
+  p.declarationReference,
+  p.declaredOn,
+  p.declarationNote,
+];
+
+/** The chain of companies on a project (BC2, ADR 0029); every change writes an audit event. */
+export class D1ChainStore implements ChainStore {
+  constructor(
+    private readonly db: D1Database,
+    private readonly newId: () => string = () => crypto.randomUUID(),
+  ) {}
+
+  async list(projectId: string): Promise<ChainParty[]> {
+    const rows = await this.db
+      .prepare(
+        'SELECT * FROM project_chain_parties WHERE project_id = ? ORDER BY created_at, id LIMIT 200',
+      )
+      .bind(projectId)
+      .all<Row>();
+    return rows.results.map(toParty);
+  }
+
+  async get(id: string): Promise<ChainParty | null> {
+    const row = await this.db
+      .prepare('SELECT * FROM project_chain_parties WHERE id = ?')
+      .bind(id)
+      .first<Row>();
+    return row === null ? null : toParty(row);
+  }
+
+  private audit(
+    actorId: string,
+    action: string,
+    party: ChainParty,
+    now: string,
+  ): D1PreparedStatement {
+    // No names or numbers in the audit trail: the role, the status and the version.
+    return this.db
+      .prepare(
+        `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+         SELECT ?, ?, ?, 'project', ?, ?, json_object('partyId', ?, 'role', ?, 'declarationStatus', ?, 'version', ?)
+         WHERE changes() = 1`,
+      )
+      .bind(
+        this.newId(),
+        actorId,
+        action,
+        party.projectId,
+        now,
+        party.id,
+        party.role,
+        party.declarationStatus,
+        party.version,
+      );
+  }
+
+  async create(actorId: string, party: ChainParty, now: string): Promise<'created' | 'duplicate'> {
+    try {
+      await this.db.batch([
+        this.db
+          .prepare(
+            `INSERT INTO project_chain_parties (id, project_id, ${COLUMNS.join(', ')}, version, created_at, updated_at)
+             VALUES (?, ?, ${COLUMNS.map(() => '?').join(', ')}, 1, ?, ?)`,
+          )
+          .bind(party.id, party.projectId, ...values(party), now, now),
+        this.audit(actorId, 'project.chain-party-added', party, now),
+      ]);
+      return 'created';
+    } catch (error: unknown) {
+      if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message)) return 'duplicate';
+      throw error;
+    }
+  }
+
+  async update(
+    actorId: string,
+    party: ChainParty,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean> {
+    const [updated] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE project_chain_parties SET ${COLUMNS.map((c) => `${c} = ?`).join(', ')},
+             version = version + 1, updated_at = ?
+           WHERE id = ? AND version = ?`,
+        )
+        .bind(...values(party), now, party.id, expectedVersion),
+      this.audit(actorId, 'project.chain-party-changed', party, now),
+    ]);
+    return (updated?.meta.changes ?? 0) === 1;
+  }
+}

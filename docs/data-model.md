@@ -11,6 +11,7 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | employers | id, display_name. An employing organisation such as a subcontractor. Conveys no access. |
 | workers | id, optional user_id, display_name, active. A subcontractor's worker can exist without a login. |
 | engagements | worker_id, employer_id, start/end. Ending one removes access without rewriting time history. |
+| project_chain_parties | id (client), project_id, parent_id (who hired this party; null for the client), role (client, main contractor, subcontractor), name, company_number (10 digits, mod-97 checked), own_company, contract value excluding VAT (cents), starts_on, ends_on, declaration_status (not declared, declared, not required; null for the client), declaration_reference, declared_on, declaration_note, version. Implemented in BC2, migration 0036; see ADR 0029. |
 | projects | id, label, contract value excluding VAT (cents), contract role (main contractor or subcontractor), subcontracting levels below the company, state. The three scope facts are null until recorded (migration 0031). |
 | worksites | id, project_id, label, address, optional coordinates, timezone, region (Flanders, Brussels or Wallonia, null until recorded; migration 0031), active. The physical site. |
 | site_declarations | worksite_id, activity, authority declaration reference, valid_from/to |

@@ -37,6 +37,9 @@ export type RouteId =
   | 'engagement.end'
   | 'projects.list'
   | 'projects.create'
+  | 'project.chain.list'
+  | 'project.chain.add'
+  | 'chainParty.update'
   | 'project.update'
   | 'worksites.list'
   | 'worksites.create'
@@ -171,6 +174,11 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
   { path: '/projects/:id', methods: { PATCH: 'project.update' } },
+  {
+    path: '/projects/:id/chain',
+    methods: { GET: 'project.chain.list', POST: 'project.chain.add' },
+  },
+  { path: '/chain-parties/:id', methods: { PATCH: 'chainParty.update' } },
   { path: '/worksites', methods: { GET: 'worksites.list', POST: 'worksites.create' } },
   { path: '/worksites/:id', methods: { GET: 'worksite.get', PATCH: 'worksite.update' } },
   {

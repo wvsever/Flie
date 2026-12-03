@@ -1,0 +1,403 @@
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { Api, ApiError } from '../api/api';
+import type { ChainDeclarationStatus, ChainParty, ChainRole, Project } from '../api/models';
+import type { MessageKey } from '../i18n/messages';
+import { I18n } from '../i18n/i18n.service';
+import { formatCompanyNumber, levelsBelowOwn, treeOrder } from './chain';
+import { readEuro } from './project-scope';
+
+/** The official online service for declarations of works (art. 30bis), as the register records. */
+export const DECLARATION_SERVICE =
+  'https://www.socialsecurity.be/site_nl/employer/applics/ddt/general/declaration_bis.htm';
+
+const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared', 'not-required'];
+
+/**
+ * A project's chain of companies, recorded by hand by administrators (BC2, ADR 0029): who hired
+ * whom, and what is known of each contract's declaration of works. Nothing is sent anywhere, and
+ * the declaration of works stays unknown in the obligations until its law is recorded.
+ */
+@Component({
+  selector: 'flie-project-chain',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    :host {
+      display: block;
+      flex-basis: 100%;
+    }
+    .parties {
+      list-style: none;
+      padding: 0;
+      margin: 0.25rem 0;
+    }
+    .parties li {
+      margin-bottom: 0.5rem;
+      border-left: 2px solid var(--border);
+      padding-left: 0.5rem;
+    }
+    form {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    label {
+      display: grid;
+      gap: 0.25rem;
+    }
+    .check {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+  `,
+  template: `
+    <details (toggle)="opened($event)">
+      <summary class="small">{{ i18n.t('chain.title', { count: parties().length }) }}</summary>
+      @if (error(); as error) {
+        <p class="notice notice-error small" role="alert">{{ error }}</p>
+      }
+      @if (
+        levels() !== null &&
+        project().subcontractingLevels !== null &&
+        levels() !== project().subcontractingLevels
+      ) {
+        <p class="notice small" role="status">
+          {{
+            i18n.t('chain.levelsDiffer', {
+              chain: levels() ?? 0,
+              recorded: project().subcontractingLevels ?? 0,
+            })
+          }}
+        </p>
+      }
+      <ul class="parties">
+        @for (line of lines(); track line.party.id) {
+          <li class="small" [style.margin-left.rem]="line.depth">
+            <strong>{{ line.party.name }}</strong>
+            · {{ i18n.t(roleKey(line.party.role)) }}
+            @if (line.party.ownCompany) {
+              · <span class="badge">{{ i18n.t('chain.own') }}</span>
+            }
+            @if (line.party.companyNumber; as number) {
+              · {{ format(number) }}
+            }
+            @if (line.party.contractValueExclVatCents !== null) {
+              · {{ money(line.party.contractValueExclVatCents) }}
+            }
+            @if (line.party.declarationStatus; as recorded) {
+              <br />
+              {{ statusText(line.party) }}
+              @if (editing() === line.party.id) {
+                <form (submit)="saveDeclaration($event, line.party)">
+                  <label>
+                    <span>{{ i18n.t('chain.declaration') }}</span>
+                    <select name="status" (change)="status.set(asStatus($event))">
+                      @for (choice of statuses; track choice) {
+                        <option [value]="choice" [selected]="choice === recorded">
+                          {{ i18n.t(statusKey(choice)) }}
+                        </option>
+                      }
+                    </select>
+                  </label>
+                  @if (status() === 'declared') {
+                    <label>
+                      <span>{{ i18n.t('chain.reference') }}</span>
+                      <input
+                        name="reference"
+                        maxlength="40"
+                        [value]="reference()"
+                        (input)="reference.set(value($event))"
+                      />
+                    </label>
+                    <label>
+                      <span>{{ i18n.t('chain.declaredOn') }}</span>
+                      <input
+                        type="date"
+                        name="declaredOn"
+                        [value]="declaredOn()"
+                        (input)="declaredOn.set(value($event))"
+                      />
+                    </label>
+                  }
+                  @if (status() === 'not-required') {
+                    <label>
+                      <span>{{ i18n.t('chain.note') }}</span>
+                      <input
+                        name="note"
+                        maxlength="160"
+                        [value]="note()"
+                        (input)="note.set(value($event))"
+                      />
+                    </label>
+                  }
+                  <div class="row-actions">
+                    <button type="submit" class="btn btn-primary" [disabled]="busy()">
+                      {{ i18n.t('chain.save') }}
+                    </button>
+                    <button type="button" class="btn btn-secondary" (click)="editing.set(null)">
+                      {{ i18n.t('chain.cancel') }}
+                    </button>
+                  </div>
+                </form>
+              } @else {
+                <button type="button" class="btn btn-secondary" (click)="edit(line.party)">
+                  {{ i18n.t('chain.recordDeclaration') }}
+                </button>
+              }
+            }
+          </li>
+        } @empty {
+          <li class="small muted">{{ i18n.t('chain.empty') }}</li>
+        }
+      </ul>
+      <form (submit)="add($event)" [attr.aria-label]="i18n.t('chain.add')">
+        <label>
+          <span class="small">{{ i18n.t('chain.role') }}</span>
+          <select name="role" (change)="role.set(asRole($event))">
+            @for (choice of roles(); track choice) {
+              <option [value]="choice" [selected]="choice === role()">
+                {{ i18n.t(roleKey(choice)) }}
+              </option>
+            }
+          </select>
+        </label>
+        @if (role() !== 'client') {
+          <label>
+            <span class="small">{{ i18n.t('chain.hiredBy') }}</span>
+            <select name="parent" (change)="parentId.set(value($event))">
+              <option value="">{{ i18n.t('chain.choose') }}</option>
+              @for (line of lines(); track line.party.id) {
+                <option [value]="line.party.id" [selected]="line.party.id === parentId()">
+                  {{ line.party.name }}
+                </option>
+              }
+            </select>
+          </label>
+        }
+        <label>
+          <span class="small">{{ i18n.t('chain.name') }}</span>
+          <input name="name" maxlength="120" [value]="name()" (input)="name.set(value($event))" />
+        </label>
+        <label>
+          <span class="small">{{ i18n.t('chain.companyNumber') }}</span>
+          <input
+            name="companyNumber"
+            inputmode="numeric"
+            [value]="companyNumber()"
+            (input)="companyNumber.set(value($event))"
+          />
+        </label>
+        @if (role() !== 'client') {
+          <label>
+            <span class="small">{{ i18n.t('chain.value') }}</span>
+            <input
+              name="value"
+              inputmode="decimal"
+              [value]="valueText()"
+              (input)="valueText.set(value($event))"
+            />
+          </label>
+        }
+        <label class="check small">
+          <input type="checkbox" name="own" [checked]="own()" (change)="own.set(checked($event))" />
+          {{ i18n.t('chain.isOwn') }}
+        </label>
+        <div class="row-actions">
+          <button type="submit" class="btn btn-secondary" [disabled]="busy()">
+            {{ i18n.t('chain.add') }}
+          </button>
+        </div>
+      </form>
+      <p class="small muted">
+        {{ i18n.t('chain.noRule') }}
+        <a [href]="service" rel="noopener noreferrer" target="_blank">{{
+          i18n.t('chain.service')
+        }}</a>
+      </p>
+    </details>
+  `,
+})
+export class ProjectChain {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  readonly project = input.required<Project>();
+
+  protected readonly service = DECLARATION_SERVICE;
+  protected readonly statuses = STATUSES;
+  protected readonly parties = signal<ChainParty[]>([]);
+  protected readonly lines = computed(() => treeOrder(this.parties()));
+  protected readonly levels = computed(() => levelsBelowOwn(this.parties()));
+  /** The client comes first and once; after it, contractors. */
+  protected readonly roles = computed<ChainRole[]>(() =>
+    this.parties().some((party) => party.role === 'client')
+      ? ['main-contractor', 'subcontractor']
+      : ['client', 'main-contractor', 'subcontractor'],
+  );
+  protected readonly busy = signal(false);
+  protected readonly error = signal<string | null>(null);
+  private loaded = false;
+
+  protected readonly role = signal<ChainRole>('client');
+  protected readonly parentId = signal('');
+  protected readonly name = signal('');
+  protected readonly companyNumber = signal('');
+  protected readonly valueText = signal('');
+  protected readonly own = signal(false);
+
+  protected readonly editing = signal<string | null>(null);
+  protected readonly status = signal<ChainDeclarationStatus>('not-declared');
+  protected readonly reference = signal('');
+  protected readonly declaredOn = signal('');
+  protected readonly note = signal('');
+
+  /** Read only when opened: most administrators look at a few projects' chains. */
+  protected opened(event: Event): void {
+    if (!(event.target as HTMLDetailsElement).open || this.loaded) return;
+    // Marked before the request, so a second toggle event does not read it twice.
+    this.loaded = true;
+    void this.load();
+  }
+
+  async load(): Promise<void> {
+    try {
+      const answer = await this.api.get<{ parties: ChainParty[] }>(
+        `/projects/${this.project().id}/chain`,
+      );
+      this.parties.set(answer.parties);
+      if (answer.parties.some((party) => party.role === 'client')) this.role.set('main-contractor');
+    } catch (error: unknown) {
+      this.loaded = false;
+      this.fail(error);
+    }
+  }
+
+  protected value(event: Event): string {
+    return (event.target as HTMLInputElement).value;
+  }
+
+  protected checked(event: Event): boolean {
+    return (event.target as HTMLInputElement).checked;
+  }
+
+  protected asRole(event: Event): ChainRole {
+    const value = this.value(event);
+    return value === 'client' || value === 'subcontractor' ? value : 'main-contractor';
+  }
+
+  protected asStatus(event: Event): ChainDeclarationStatus {
+    const value = this.value(event);
+    return value === 'declared' || value === 'not-required' ? value : 'not-declared';
+  }
+
+  protected roleKey(role: ChainRole): MessageKey {
+    return `chain.role.${role}` as MessageKey;
+  }
+
+  protected statusKey(status: ChainDeclarationStatus): MessageKey {
+    return `chain.status.${status}` as MessageKey;
+  }
+
+  protected format(number: string): string {
+    return formatCompanyNumber(number);
+  }
+
+  protected money(cents: number): string {
+    return new Intl.NumberFormat(this.i18n.locale(), { style: 'currency', currency: 'EUR' }).format(
+      cents / 100,
+    );
+  }
+
+  protected statusText(party: ChainParty): string {
+    if (party.declarationStatus === 'declared')
+      return this.i18n.t('chain.declaredText', {
+        reference: party.declarationReference ?? '',
+        date: party.declaredOn === null ? '' : this.i18n.formatLocalDate(party.declaredOn),
+      });
+    if (party.declarationStatus === 'not-required')
+      return this.i18n.t('chain.notRequiredText', { note: party.declarationNote ?? '' });
+    return this.i18n.t('chain.status.not-declared');
+  }
+
+  protected edit(party: ChainParty): void {
+    this.editing.set(party.id);
+    this.status.set(party.declarationStatus ?? 'not-declared');
+    this.reference.set(party.declarationReference ?? '');
+    this.declaredOn.set(party.declaredOn ?? '');
+    this.note.set(party.declarationNote ?? '');
+  }
+
+  protected async add(event: Event): Promise<void> {
+    event.preventDefault();
+    const value = this.role() === 'client' ? null : readEuro(this.valueText());
+    if (value === 'invalid') {
+      this.error.set(this.i18n.t('chain.valueInvalid'));
+      return;
+    }
+    await this.send(async () => {
+      await this.api.send('POST', `/projects/${this.project().id}/chain`, {
+        id: crypto.randomUUID(),
+        role: this.role(),
+        ...(this.role() === 'client' ? {} : { parentId: this.parentId() }),
+        name: this.name(),
+        companyNumber: this.companyNumber().trim() === '' ? null : this.companyNumber(),
+        ownCompany: this.own(),
+        contractValueExclVatCents: value,
+      });
+      this.name.set('');
+      this.companyNumber.set('');
+      this.valueText.set('');
+      this.own.set(false);
+    });
+  }
+
+  protected async saveDeclaration(event: Event, party: ChainParty): Promise<void> {
+    event.preventDefault();
+    await this.send(async () => {
+      await this.api.send('PATCH', `/chain-parties/${party.id}`, {
+        version: party.version,
+        declarationStatus: this.status(),
+        declarationReference: this.reference(),
+        declaredOn: this.declaredOn(),
+        declarationNote: this.note(),
+      });
+      this.editing.set(null);
+    });
+  }
+
+  private async send(run: () => Promise<void>): Promise<void> {
+    this.busy.set(true);
+    try {
+      await run();
+      this.error.set(null);
+      await this.load();
+    } catch (error: unknown) {
+      this.fail(error);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  private fail(error: unknown): void {
+    const reason = error instanceof ApiError ? error.reason : null;
+    const field = error instanceof ApiError ? error.field : null;
+    const known = [
+      'client-exists',
+      'unknown-parent',
+      'main-under-client',
+      'sub-under-contractor',
+      'cycle',
+      'own-company-exists',
+      'company-number',
+      'stale-version',
+    ];
+    const key =
+      reason !== null && known.includes(reason) ? reason : field === 'name' ? 'name' : null;
+    this.error.set(
+      key !== null
+        ? this.i18n.t(`chain.refused.${key}` as MessageKey)
+        : field !== null
+          ? this.i18n.t('chain.refused.field')
+          : this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+    );
+  }
+}

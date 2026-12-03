@@ -149,6 +149,12 @@ const ENDED_DELETES = [
        AND NOT EXISTS (SELECT 1 FROM site_declarations t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_official_places t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
+  // The chain of an archived project goes with it (BC2, ADR 0029).
+  `DELETE FROM project_chain_parties WHERE project_id IN (
+     SELECT p.id FROM projects p
+     WHERE p.state = 'archived' AND p.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+     LIMIT ?3)`,
   `DELETE FROM projects WHERE id IN (
      SELECT p.id FROM projects p
      WHERE p.state = 'archived' AND p.updated_at < ?2
@@ -680,6 +686,7 @@ export class D1RetentionStore implements RetentionStore {
       ,
       ,
       worksites,
+      ,
       projects,
       vehicleAssignments,
       vehicles,

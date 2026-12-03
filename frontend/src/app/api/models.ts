@@ -353,6 +353,29 @@ export interface SiteCompliance {
   readonly kept: readonly KeptEvaluation[];
 }
 
+/** A company in a project's chain, recorded by hand (BC2, ADR 0029). */
+export type ChainRole = 'client' | 'main-contractor' | 'subcontractor';
+export type ChainDeclarationStatus = 'not-declared' | 'declared' | 'not-required';
+
+export interface ChainParty {
+  readonly id: string;
+  readonly projectId: string;
+  readonly parentId: string | null;
+  readonly role: ChainRole;
+  readonly name: string;
+  readonly companyNumber: string | null;
+  readonly ownCompany: boolean;
+  readonly contractValueExclVatCents: number | null;
+  readonly startsOn: string | null;
+  readonly endsOn: string | null;
+  /** What a person recorded; null for the client. Never an authority's answer. */
+  readonly declarationStatus: ChainDeclarationStatus | null;
+  readonly declarationReference: string | null;
+  readonly declaredOn: string | null;
+  readonly declarationNote: string | null;
+  readonly version: number;
+}
+
 /** Units material is booked in (E1, ADR 0026). */
 export type MaterialUnit =
   | 'piece'

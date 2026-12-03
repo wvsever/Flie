@@ -1475,6 +1475,45 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
   },
 };
 
+/**
+ * The chain of the flats project (BC2, ADR 0029): the client, the company as main contractor
+ * and its two subcontractors, one declaration recorded and one not yet. Synthetic company
+ * numbers and references only; nothing is sent anywhere.
+ */
+async function projectChain(): Promise<number> {
+  const path = `/projects/${projectIds.flats}/chain`;
+  const add = async (body: Record<string, unknown>): Promise<string> =>
+    (await api<{ party: { id: string } }>('admin', 'POST', path, { id: randomUUID(), ...body }))
+      .party.id;
+  const client = await add({ role: 'client', name: text.flatsClient });
+  const main = await add({
+    role: 'main-contractor',
+    parentId: client,
+    name: text.company,
+    companyNumber: '0123456749',
+    ownCompany: true,
+    contractValueExclVatCents: 165_000_000,
+  });
+  await add({
+    role: 'subcontractor',
+    parentId: main,
+    name: text.roofer,
+    companyNumber: '0876543270',
+    contractValueExclVatCents: 18_500_000,
+    declarationStatus: 'declared',
+    declarationReference: 'SYNTH-30BIS-0001',
+    declaredOn: weeks[0],
+  });
+  await add({
+    role: 'subcontractor',
+    parentId: main,
+    name: text.electrician,
+    companyNumber: '0102030439',
+    contractValueExclVatCents: 9_200_000,
+  });
+  return 4;
+}
+
 async function regionsAndScope(): Promise<number> {
   let recorded = 0;
   for (const [site, region] of Object.entries(SITE_REGION) as [SiteKey, string][]) {
@@ -1618,6 +1657,7 @@ const DATE_COLUMNS = new Set([
   'day_date',
   'effective_from',
   'evaluation_date',
+  'declared_on',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -1787,6 +1827,7 @@ async function main(): Promise<void> {
     const mappings = await payrollMappings();
     const declared = await declarations();
     const scoped = await regionsAndScope();
+    const chained = await projectChain();
     const kept = await keptEvidence(declared);
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
@@ -1810,6 +1851,7 @@ async function main(): Promise<void> {
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
+      ['a project chain with a declaration recorded', chained === 4],
       ['a completed order signed by the customer', signatures >= 1],
       [
         'people working now (on a working day during working hours)',
