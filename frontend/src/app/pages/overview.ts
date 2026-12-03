@@ -279,6 +279,7 @@ import { ObligationsSummary } from './obligations-summary';
           <p class="small overview-links">
             <a routerLink="/obligations">{{ i18n.t('compliance.openPage') }}</a>
             <a routerLink="/trips">{{ i18n.t('trips.reviewLink') }}</a>
+            <a routerLink="/expense-receipts">{{ i18n.t('expenseReceipts.reviewLink') }}</a>
           </p>
         </div>
       }

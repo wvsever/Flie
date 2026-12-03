@@ -1,0 +1,128 @@
+/**
+ * Expense receipts by photo (BC14 first slice, ADR 0036). A worker records what they paid for
+ * the company, with a photo of the receipt; a supervisor of the site or an administrator approves
+ * or rejects it. Amounts are whole euro cents, so no floating point enters a cost. The category is
+ * a label for the office only: Flie decides nothing about VAT or deductibility. Pure functions.
+ */
+import { isLocalDate, type LocalDate } from './dates';
+
+export const EXPENSE_CATEGORIES = [
+  'parking',
+  'fuel',
+  'toll',
+  'public-transport',
+  'small-material',
+  'tools',
+  'meal',
+  'other',
+] as const;
+export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number];
+
+export type ExpenseReceiptState = 'reserved' | 'submitted' | 'approved' | 'rejected';
+export type ExpenseDecision = 'approve' | 'reject';
+
+/** 100,000.00 euro: far above a receipt a crew pays on site, a guard against a typing slip. */
+export const AMOUNT_MAX_CENTS = 10_000_000;
+export const NOTE_MAX = 200;
+export const REASON_MAX = 300;
+/** A receipt may be recorded up to a year after the day it was paid, never for a later day. */
+export const SPENT_ON_MAX_AGE_DAYS = 366;
+/** Receipts waiting for a decision that one person may hold at once, so a phone cannot flood the review. */
+export const OPEN_RECEIPTS_PER_PERSON = 50;
+
+export function isExpenseCategory(value: unknown): value is ExpenseCategory {
+  return typeof value === 'string' && (EXPENSE_CATEGORIES as readonly string[]).includes(value);
+}
+
+export interface ReceiptDetails {
+  readonly worksiteId: string;
+  readonly workOrderId: string | null;
+  readonly spentOn: LocalDate;
+  readonly amountCents: number;
+  readonly category: ExpenseCategory;
+  readonly note: string | null;
+}
+
+export type DetailsProblem = { readonly field: string; readonly reason: string };
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+const daysBetween = (from: LocalDate, to: LocalDate): number =>
+  Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+
+/** The receipt's details as typed, or the first field that is wrong. `today` is the company's day. */
+export function readReceiptDetails(
+  body: Readonly<Record<string, unknown>>,
+  today: LocalDate,
+): ReceiptDetails | DetailsProblem {
+  const worksiteId = body['worksiteId'];
+  if (typeof worksiteId !== 'string' || !UUID.test(worksiteId))
+    return { field: 'worksiteId', reason: 'uuid' };
+  const workOrderId = body['workOrderId'] ?? null;
+  if (workOrderId !== null && (typeof workOrderId !== 'string' || !UUID.test(workOrderId)))
+    return { field: 'workOrderId', reason: 'uuid' };
+  const spentOn = body['spentOn'];
+  if (!isLocalDate(spentOn)) return { field: 'spentOn', reason: 'date' };
+  if (spentOn > today) return { field: 'spentOn', reason: 'future' };
+  if (daysBetween(spentOn, today) > SPENT_ON_MAX_AGE_DAYS)
+    return { field: 'spentOn', reason: 'too-old' };
+  const amount = body['amountCents'];
+  if (
+    typeof amount !== 'number' ||
+    !Number.isInteger(amount) ||
+    amount < 1 ||
+    amount > AMOUNT_MAX_CENTS
+  )
+    return { field: 'amountCents', reason: 'range' };
+  const category = body['category'];
+  if (!isExpenseCategory(category)) return { field: 'category', reason: 'unknown' };
+  const rawNote = body['note'] ?? null;
+  if (rawNote !== null && typeof rawNote !== 'string') return { field: 'note', reason: 'text' };
+  const note = rawNote === null || rawNote.trim() === '' ? null : rawNote.trim();
+  if (note !== null && note.length > NOTE_MAX) return { field: 'note', reason: 'too-long' };
+  return { worksiteId, workOrderId, spentOn, amountCents: amount, category, note };
+}
+
+export function sameDetails(a: ReceiptDetails, b: ReceiptDetails): boolean {
+  return (
+    a.worksiteId === b.worksiteId &&
+    a.workOrderId === b.workOrderId &&
+    a.spentOn === b.spentOn &&
+    a.amountCents === b.amountCents &&
+    a.category === b.category &&
+    a.note === b.note
+  );
+}
+
+export interface DecisionInput {
+  readonly decision: ExpenseDecision;
+  readonly reason: string | null;
+  readonly version: number;
+}
+
+/** A decision as sent: a rejection needs a reason, an approval may carry one. */
+export function readDecision(
+  body: Readonly<Record<string, unknown>>,
+): DecisionInput | DetailsProblem {
+  const decision = body['decision'];
+  if (decision !== 'approve' && decision !== 'reject')
+    return { field: 'decision', reason: 'unknown' };
+  const version = body['version'];
+  if (typeof version !== 'number' || !Number.isInteger(version) || version < 1)
+    return { field: 'version', reason: 'integer' };
+  const raw = body['reason'] ?? null;
+  if (raw !== null && typeof raw !== 'string') return { field: 'reason', reason: 'text' };
+  const reason = raw === null || raw.trim() === '' ? null : raw.trim();
+  if (reason !== null && reason.length > REASON_MAX) return { field: 'reason', reason: 'too-long' };
+  if (decision === 'reject' && reason === null) return { field: 'reason', reason: 'required' };
+  return { decision, reason, version };
+}
+
+/** Only a receipt waiting for a decision can be decided; decisions are final in this slice. */
+export function decidable(state: ExpenseReceiptState): boolean {
+  return state === 'submitted';
+}
+
+export function stateAfter(decision: ExpenseDecision): 'approved' | 'rejected' {
+  return decision === 'approve' ? 'approved' : 'rejected';
+}

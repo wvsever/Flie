@@ -690,3 +690,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC12, and later E2 and BC5 for counting days off.
 
 **Owning detail** — [ADR 0033](adr/0033-company-calendar.md)
+
+## D-dd90e146-65c5-4933-921b-3cad7fed7574
+
+**Expense receipts by photo, sent with the photo through the outbox and decided on their version**
+
+**Status** — Proposed, 3 December 2026; implemented locally with synthetic data at the project owner's request, awaiting the owner's acceptance.
+
+**Decision and reason** — BC14's first slice. A worker records a receipt's photo, amount in euro cents, day, a category from a fixed list and a site (or a work order on it) they were assigned to that day. The receipt and its photo go as one multipart request through the existing outbox with an id chosen on the phone, so a resend is a replay and the receipt never exists without its photo. The photo is a private object under the photo pipeline's rules: resized on the phone, type checked from the bytes, served only after authorisation, counted in the photo storage budget and deleted with the decided receipt after the photo retention period. A supervisor of the site or an administrator approves or rejects it on its version; a rejection keeps its reason. Costs per project and the accountant's CSV of approved receipts are made in the browser. Flie makes no VAT or reimbursement decision.
+
+**Alternatives considered** — Sending the details first and the photo later, which leaves receipts without photos when the second request is lost; a separate storage budget for receipts, which a company would have to size twice; letting the server total costs and build the file, which the phone can do from the list it already reads; editing a decided receipt, which loses what the reviewer saw.
+
+**Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
+
+**Owning detail** — [ADR 0036](adr/0036-expense-receipts.md)

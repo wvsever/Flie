@@ -185,6 +185,9 @@ export const AUDIT_RECORD_TYPES = [
   'visit',
   'visit-flag',
   'calendar-entry',
+  // Expense receipts (BC14, ADR 0036): their events go with them, and after them once the
+  // audit period has passed.
+  'expense-receipt',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];
