@@ -594,7 +594,7 @@ A foreman requests materials for a site or work order from the phone. The office
 
 **Expense receipts by photo**
 
-**Status** — Planned.
+**Status** — Partly implemented: a first slice done locally with synthetic data ([ADR 0037](adr/0037-expense-receipts.md), accepted). From a card on Today, a worker photographs a receipt and records the amount, the day, a category from a fixed list and one of today's sites, optionally a work order on it; offline it waits on the phone with its photo and is sent once. The photo is a private file counted in the photo storage budget and kept for the photo retention period after the decision. A supervisor of the site or an administrator approves it or rejects it with a reason from the Overview's link; workers see only their own receipts and supervisors only their sites'. The review page totals approved receipts per project and downloads a CSV of them for the accountant. Not yet: resubmitting a rejected receipt, the photo in the export, reimbursement through payroll and matching with purchases.
 
 A worker photographs a receipt for parking, fuel or a small purchase, enters the amount and picks the site or work order. A supervisor approves it. Approved expenses count as project costs and appear in an export for the accountant. Receipts are private files with the same retention controls as photos.
 
@@ -618,7 +618,7 @@ Record a temporary agency worker under the agency as employer, with the dated en
 
 **Municipal permits with expiry reminders**
 
-**Status** — Planned.
+**Status** — Partly implemented: a first slice done locally with synthetic data ([ADR 0036](adr/0036-site-permits.md), accepted). On a site's page an administrator records the permits a municipality or road authority issued (container, scaffold or crane on the public road, parking ban, road closure, or another with a name), with who issued it, the reference, the first and last day and the conditions, never a copy of the document; extends one by changing its last day, which the audit trail records as an extension, or removes one recorded by mistake. The site's supervisor reads them there; workers see none, and the server refuses another site's permits. The Overview reminds administrators of permits ending within a number of days set under **Settings** (14 until changed). The Plan lists, for the week on screen, shifts planned on a site after a permit recorded for it ended with no later permit of the same kind, and the ready-to-start check shows the same gap; extending the permit clears it. A site with no permit recorded shows nothing: Flie requests no permit and decides no permit duty. Ended permits go under ended-record retention. Not yet: uploading the document, reminders by e-mail or push, the conditions on a worker's Today, and BC9's regional permit conditions.
 
 Record per site the permits a municipality or road authority issued, such as occupying the public road with a container, scaffold or crane: reference, dates, conditions and the document. Remind the office before a permit ends and show the site as uncovered when work is planned beyond its end date. Flie requests no permit and decides no permit duty.
 
@@ -666,7 +666,7 @@ At handover, record each defect with a photo, location, description and the resp
 
 **Multilingual crew messages**
 
-**Status** — Partly done. The first slice works locally with synthetic data ([ADR 0034](adr/0034-crew-messages.md), accepted 3 December 2026): administrators and a site's supervisors send an instruction or safety note to the crew of today or tomorrow with up to five versions they type themselves; each phone shows the version in its message language, chosen on the device, or the original marked as not translated; workers confirm online and the sender sees who confirmed in which language. Editing, withdrawing, several sites at once, notifications and reminders are not built.
+**Status** — Partly done. The first slice works locally with synthetic data ([ADR 0034](adr/0034-crew-messages.md), accepted 3 December 2026): administrators and a site's supervisors send an instruction or safety note to the crew of today or tomorrow with up to five versions they type themselves or, where their browser has a built-in translator, that it suggests on the device for them to check ([amendment](adr/0034-crew-messages.md#amendment-suggestions-from-the-browsers-built-in-translator-3-december-2026)); each phone shows the version in its message language, chosen on the device, or the original marked as not translated; workers confirm online and the sender sees who confirmed in which language. Editing, withdrawing, several sites at once, notifications and reminders are not built.
 
 Send a site instruction or safety note to a crew and show it to each worker in their chosen language. Translations are entered or reviewed by a person. A message can ask for confirmation that it was read.
 

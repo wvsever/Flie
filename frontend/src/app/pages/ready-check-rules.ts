@@ -15,6 +15,7 @@ import type {
 } from '../api/models';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
 import { lacking, requiredAt, type SafetyLack } from './safety-rules';
+import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 
 /** A planned shift as `GET /plan` returns it. */
 export interface PlannedShift {
@@ -34,7 +35,9 @@ export type ReadyCode =
   | 'site-closed'
   | 'no-declaration'
   | 'no-ciao-link'
-  | 'obligation-unknown';
+  | 'obligation-unknown'
+  // A permit recorded for the site ended before the day, with no later one (BC16, ADR 0036).
+  | 'permit-ended';
 
 export interface ReadyItem {
   readonly kind: 'gap' | 'unknown';
@@ -51,6 +54,8 @@ export interface ReadyItem {
   /** For safety-missing (BC8, ADR 0039): the site and the kinds the company requires there. */
   readonly site?: string;
   readonly lacks?: readonly SafetyLack[];
+  /** The kind of permit that ended; its name, for another kind, is in `label`. */
+  readonly permitKind?: SitePermitKind;
 }
 
 export interface ReadyCheck {
@@ -70,6 +75,8 @@ export interface ReadyInputs {
   readonly compliance: ComplianceOverview;
   /** Safety qualifications and site requirements (BC8, ADR 0039); none read, none checked. */
   readonly safety?: SafetyAnswer;
+  /** The permits recorded per site (BC16); absent where they could not be read. */
+  readonly permits?: readonly SitePermit[];
 }
 
 const current = (document: DossierDocument, date: string): boolean => {
@@ -143,6 +150,18 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
       action: evaluation.nextAction,
     });
   }
+  // A site with no permit recorded gives nothing: Flie does not decide whether one is needed.
+  for (const gap of permitGaps(inputs.permits ?? [], [
+    { worksiteId, worksiteLabel: name, date: inputs.date },
+  ]))
+    items.push({
+      ...base,
+      kind: 'gap',
+      code: 'permit-ended',
+      permitKind: gap.kind,
+      label: gap.label ?? '',
+      endedOn: gap.endedOn,
+    });
   return items;
 }
 

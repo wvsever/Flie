@@ -23,6 +23,7 @@ import {
   languageName,
   type MessageLanguage,
 } from '../shared/crew-messages';
+import { browserTranslator, canSuggest, suggestTranslation } from '../shared/browser-translator';
 import { localToday, shiftDays } from '../shared/today';
 import { formatVisitDate } from '../shared/visit-format';
 
@@ -30,6 +31,8 @@ interface Draft {
   readonly key: number;
   readonly language: MessageLanguage;
   readonly body: string;
+  /** Filled in by the browser's translator; the sender still reads and corrects it. */
+  readonly suggested: boolean;
 }
 
 /** Refusals this section words itself; anything else uses the shared messages. */
@@ -41,8 +44,9 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
 /**
  * Crew messages on the site page (BC20, ADR 0034): administrators and the site's supervisors
  * send an instruction or safety note to the crew of today or tomorrow, with versions in other
- * languages they type themselves, and see who confirmed in which language. Hidden from anyone
- * the server refuses.
+ * languages they type themselves or that the browser's built-in translator suggests on the device
+ * for them to check (ADR 0034 amendment), and see who confirmed in which language. Hidden from
+ * anyone the server refuses.
  */
 @Component({
   selector: 'flie-site-crew-messages',
@@ -218,7 +222,7 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
                 [attr.maxlength]="bodyMax"
                 [attr.lang]="original()"
                 [value]="body()"
-                (input)="body.set($any($event.target).value)"
+                (input)="setBody($any($event.target).value)"
               ></textarea>
             </div>
             @for (draft of translations(); track draft.key; let index = $index) {
@@ -251,8 +255,27 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
                     [value]="draft.body"
                     (input)="updateDraft(draft.key, { body: $any($event.target).value })"
                   ></textarea>
+                  @if (draft.suggested) {
+                    <p class="small muted">{{ i18n.t('crewMessages.suggestedNote') }}</p>
+                  }
                 </div>
                 <div class="row-actions">
+                  @if (suggestable().includes(draft.language)) {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="suggesting() !== null || body().trim() === ''"
+                      (click)="suggest(draft.key)"
+                    >
+                      {{
+                        i18n.t(
+                          suggesting() === draft.key
+                            ? 'crewMessages.suggesting'
+                            : 'crewMessages.suggest'
+                        )
+                      }}
+                    </button>
+                  }
                   <button
                     type="button"
                     class="btn btn-secondary"
@@ -278,6 +301,17 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
                   {{ i18n.t('crewMessages.addTranslation') }}
                 </button>
               </div>
+            }
+            @if (hasSuggestions()) {
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="checkedSuggestions"
+                  [checked]="checked()"
+                  (change)="checked.set($any($event.target).checked)"
+                />
+                {{ i18n.t('crewMessages.checkSuggested') }}
+              </label>
             }
             <label class="choice">
               <input
@@ -330,6 +364,16 @@ export class SiteCrewMessages {
   protected readonly translations = signal<Draft[]>([]);
   protected readonly requiresConfirmation = signal(true);
   private nextKey = 1;
+  private readonly translator = browserTranslator();
+  /** The languages this browser can suggest a translation into, from the original's language. */
+  protected readonly suggestable = signal<readonly MessageLanguage[]>([]);
+  /** The draft being translated on the device. */
+  protected readonly suggesting = signal<number | null>(null);
+  /** The sender read the suggested versions; asked again after any change to a text. */
+  protected readonly checked = signal(false);
+  protected readonly hasSuggestions = computed(() =>
+    this.translations().some((draft) => draft.suggested),
+  );
   private sendId: string = crypto.randomUUID();
 
   /** A language given twice, or an empty translation: shown before sending, checked again by the server. */
@@ -345,6 +389,18 @@ export class SiteCrewMessages {
     effect(() => {
       const siteId = this.siteId();
       untracked(() => void this.load(siteId));
+    });
+    // Ask the browser which translations it could suggest; one without a translator offers none.
+    effect(() => {
+      const from = this.original();
+      void Promise.all(
+        MESSAGE_LANGUAGES.map(async (to) =>
+          (await canSuggest(this.translator, from, to)) ? to : null,
+        ),
+      ).then((found) => {
+        if (this.original() === from)
+          this.suggestable.set(found.filter((to): to is MessageLanguage => to !== null));
+      });
     });
   }
 
@@ -400,17 +456,54 @@ export class SiteCrewMessages {
     if (isMessageLanguage(value)) this.original.set(value);
   }
 
+  protected setBody(value: string): void {
+    this.body.set(value);
+    this.checked.set(false);
+  }
+
+  /** Fills in a translation suggested by the browser, on the device, from the sender's tap. */
+  protected async suggest(key: number): Promise<void> {
+    const draft = this.translations().find((candidate) => candidate.key === key);
+    if (draft === undefined) return;
+    this.suggesting.set(key);
+    this.error.set(null);
+    try {
+      const text = await suggestTranslation(
+        this.translator,
+        this.body(),
+        this.original(),
+        draft.language,
+      );
+      if (text === null) this.error.set(this.i18n.t('crewMessages.suggestFailed'));
+      else this.updateDraft(key, { body: text, suggested: true });
+    } finally {
+      this.suggesting.set(null);
+    }
+  }
+
   protected addDraft(): void {
     const used = new Set([this.original(), ...this.translations().map((d) => d.language)]);
     const language = MESSAGE_LANGUAGES.find((candidate) => !used.has(candidate)) ?? 'en';
-    this.translations.update((list) => [...list, { key: this.nextKey++, language, body: '' }]);
+    this.translations.update((list) => [
+      ...list,
+      { key: this.nextKey++, language, body: '', suggested: false },
+    ]);
   }
 
-  protected updateDraft(key: number, change: Partial<Pick<Draft, 'language' | 'body'>>): void {
+  protected updateDraft(key: number, change: Partial<Omit<Draft, 'key'>>): void {
     if (change.language !== undefined && !isMessageLanguage(change.language)) return;
     this.translations.update((list) =>
-      list.map((draft) => (draft.key === key ? { ...draft, ...change } : draft)),
+      list.map((draft) => {
+        if (draft.key !== key) return draft;
+        const next = { ...draft, ...change };
+        // A suggestion stops being one when emptied, or when its language changes under it.
+        const keep =
+          change.suggested ??
+          (draft.suggested && next.body.trim() !== '' && next.language === draft.language);
+        return { ...next, suggested: keep };
+      }),
     );
+    this.checked.set(false);
   }
 
   protected removeDraft(key: number): void {
@@ -420,6 +513,10 @@ export class SiteCrewMessages {
   protected async send(event: Event): Promise<void> {
     event.preventDefault();
     if (this.problem() !== null) return;
+    if (this.hasSuggestions() && !this.checked()) {
+      this.error.set(this.i18n.t('crewMessages.checkSuggestedFirst'));
+      return;
+    }
     this.busy.set(true);
     this.error.set(null);
     this.notice.set(null);
@@ -435,12 +532,17 @@ export class SiteCrewMessages {
           originalLanguage: this.original(),
           body: this.body(),
           requiresConfirmation: this.requiresConfirmation(),
-          translations: this.translations().map(({ language, body }) => ({ language, body })),
+          translations: this.translations().map(({ language, body, suggested }) => ({
+            language,
+            body,
+            suggested,
+          })),
         },
       );
       this.sendId = crypto.randomUUID();
       this.body.set('');
       this.translations.set([]);
+      this.checked.set(false);
       this.notice.set(this.i18n.t('crewMessages.sentNotice', { count: sent.recipients.length }));
       await this.load();
     } catch (error: unknown) {

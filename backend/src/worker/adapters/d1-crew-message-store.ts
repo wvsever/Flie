@@ -36,7 +36,8 @@ interface RecipientJson {
  * list costs one query whatever its length. Names are read from workers and users, never copied.
  */
 const SELECT = `SELECT m.*, s.label AS site_label, u.display_name AS sender_name,
-  (SELECT json_group_array(json_object('language', v.language, 'body', v.body))
+  (SELECT json_group_array(json_object('language', v.language, 'body', v.body,
+       'suggested', json(CASE v.suggested WHEN 1 THEN 'true' ELSE 'false' END)))
      FROM (SELECT * FROM crew_message_versions WHERE message_id = m.id ORDER BY position) v) AS versions,
   (SELECT json_group_array(json_object('workerId', r.worker_id, 'workerName', r.display_name,
        'canRead', r.can_read, 'confirmedAt', r.confirmed_at, 'confirmedLanguage', r.confirmed_language))
@@ -157,9 +158,9 @@ export class D1CrewMessageStore implements CrewMessageStore {
         ...message.versions.map((version, position) =>
           this.db
             .prepare(
-              'INSERT INTO crew_message_versions (message_id, language, body, position) VALUES (?, ?, ?, ?)',
+              'INSERT INTO crew_message_versions (message_id, language, body, position, suggested) VALUES (?, ?, ?, ?, ?)',
             )
-            .bind(message.id, version.language, version.body, position),
+            .bind(message.id, version.language, version.body, position, version.suggested ? 1 : 0),
         ),
         ...message.recipientWorkerIds.map((workerId) =>
           this.db

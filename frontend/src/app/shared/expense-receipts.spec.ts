@@ -1,0 +1,80 @@
+import type { ExpenseReceipt } from '../api/models';
+import {
+  costByProject,
+  formatEuro,
+  parseEuroCents,
+  plainEuro,
+  RECEIPT_CSV_COLUMNS,
+  receiptsCsv,
+} from './expense-receipts';
+
+const BASE: ExpenseReceipt = {
+  id: 'r1',
+  worksiteId: 's1',
+  worksiteLabel: 'Harbour Lane 12 (demo)',
+  projectId: 'p1',
+  projectLabel: 'Harbour Lane renovation (demo)',
+  workOrderId: null,
+  workOrderTitle: null,
+  spentOn: '2026-11-30',
+  amountCents: 1250,
+  category: 'parking',
+  note: null,
+  hasImage: true,
+  state: 'approved',
+  decisionReason: null,
+  decidedByName: 'Sam Supervisor (demo)',
+  decidedAt: '2026-12-01T09:00:00.000Z',
+  version: 2,
+  submittedAt: '2026-11-30T16:00:00.000Z',
+  submitterName: 'Robin Worker (demo)',
+  workerId: 'w1',
+  mine: false,
+};
+
+describe('expense receipts on the device', () => {
+  it('reads euro typed with a comma or a point', () => {
+    expect(parseEuroCents('12,5')).toBe(1250);
+    expect(parseEuroCents(' 12.05 ')).toBe(1205);
+    expect(parseEuroCents('7')).toBe(700);
+    for (const bad of ['', '0', '0,00', '12,345', '-3', 'ten', '1.000,00', '100000,01'])
+      expect(parseEuroCents(bad), bad).toBeNull();
+    expect(parseEuroCents('100000')).toBe(10_000_000);
+  });
+
+  it('formats amounts for people and for files', () => {
+    expect(formatEuro(1250, 'en')).toBe('€12.50');
+    expect(plainEuro(1205)).toBe('12.05');
+    expect(plainEuro(5)).toBe('0.05');
+  });
+
+  it('counts only approved receipts as project costs', () => {
+    const costs = costByProject([
+      BASE,
+      { ...BASE, id: 'r2', amountCents: 250 },
+      { ...BASE, id: 'r3', state: 'rejected', amountCents: 9999 },
+      { ...BASE, id: 'r4', state: 'submitted', amountCents: 500 },
+      { ...BASE, id: 'r5', projectId: null, projectLabel: null, amountCents: 300 },
+    ]);
+    expect(costs).toEqual([
+      { projectId: 'p1', projectLabel: 'Harbour Lane renovation (demo)', cents: 1500, count: 2 },
+      { projectId: null, projectLabel: null, cents: 300, count: 1 },
+    ]);
+  });
+
+  it('lists approved receipts only in the accountant’s file, with the worker reference', () => {
+    const csv = receiptsCsv([
+      { ...BASE, id: 'r2', spentOn: '2026-12-01', note: '=SUM(A1)', category: 'fuel' },
+      BASE,
+      { ...BASE, id: 'r3', state: 'rejected', decisionReason: 'Private (demo)' },
+    ]);
+    const lines = csv.split('\r\n');
+    expect(lines[0]).toBe(RECEIPT_CSV_COLUMNS.map((column) => `"${column}"`).join(','));
+    expect(lines).toHaveLength(4);
+    expect(lines[1]).toContain('"2026-11-30","12.50","EUR","parking"');
+    expect(lines[1]).toContain('"w1","Robin Worker (demo)"');
+    // A note that looks like a formula is neutralised.
+    expect(lines[2]).toContain(`"'=SUM(A1)"`);
+    expect(csv).not.toContain('r3');
+  });
+});

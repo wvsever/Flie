@@ -26,6 +26,7 @@ import { Overview } from './overview';
 import { TimeCard } from './time-card';
 import { TodaySites } from './today-sites';
 import { TripCard } from './trip-card';
+import { ReceiptCard } from './receipt-card';
 import { MyWorkOrders } from './work-orders';
 
 /**
@@ -52,6 +53,7 @@ import { MyWorkOrders } from './work-orders';
     TimeCard,
     TodaySites,
     TripCard,
+    ReceiptCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
@@ -240,6 +242,8 @@ import { MyWorkOrders } from './work-orders';
                 @if (!reviewer()) {
                   <flie-trip-card [day]="day()" />
                 }
+                <!-- Expense receipts by photo (BC14): the page loads only when opened. -->
+                <flie-receipt-card />
               } @else {
                 <!-- An administrator without a worker record has no day of their own here. -->
                 <flie-admin-card [noWorker]="true" />

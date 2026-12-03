@@ -19,6 +19,7 @@ import { AbsenceReview } from './absence-review';
 import { PlanSafety } from './plan-safety';
 import { PlanZones } from './plan-zones';
 import { ReadyCheckSection } from './ready-check';
+import { SitePermitGaps } from './site-permit-gaps';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 
 interface PlanShift {
@@ -58,7 +59,7 @@ interface Plan {
 /** Administrators plan shifts per worker and site, then publish a revision workers see. */
 @Component({
   selector: 'flie-plan',
-  imports: [AbsenceReview, PlanSafety, PlanZones, ReadyCheckSection, RouterLink],
+  imports: [AbsenceReview, PlanSafety, PlanZones, ReadyCheckSection, RouterLink, SitePermitGaps],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .page.plan-page {
@@ -393,6 +394,7 @@ interface Plan {
           </section>
 
           <flie-ready-check />
+          <flie-site-permit-gaps [shifts]="plan()?.shifts ?? []" />
           <flie-absence-review (changed)="reload()" />
           <flie-plan-safety [shifts]="plan()?.shifts ?? []" />
           <flie-plan-zones

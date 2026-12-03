@@ -999,12 +999,63 @@ export type VisitAction =
   | { readonly type: 'done' }
   | { readonly type: 'cancel' };
 
+/** Expense receipts by photo (BC14, ADR 0037). The category is a label only, never a tax rule. */
+export const EXPENSE_CATEGORIES = [
+  'parking',
+  'fuel',
+  'toll',
+  'public-transport',
+  'small-material',
+  'tools',
+  'meal',
+  'other',
+] as const;
+export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number];
+
+export interface ExpenseReceipt {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly projectId: string | null;
+  readonly projectLabel: string | null;
+  readonly workOrderId: string | null;
+  readonly workOrderTitle: string | null;
+  readonly spentOn: string;
+  /** Whole euro cents. */
+  readonly amountCents: number;
+  readonly category: ExpenseCategory;
+  readonly note: string | null;
+  readonly hasImage: boolean;
+  readonly state: 'submitted' | 'approved' | 'rejected';
+  readonly decisionReason: string | null;
+  readonly decidedByName: string | null;
+  readonly decidedAt: string | null;
+  readonly version: number;
+  readonly submittedAt: string | null;
+  readonly submitterName: string;
+  /** The submitter's worker record: the worker reference in the accountant's file. */
+  readonly workerId: string | null;
+  readonly mine: boolean;
+}
+
+export interface ExpenseReceiptReview {
+  readonly from: string;
+  readonly to: string;
+  readonly complete: boolean;
+  readonly receipts: readonly ExpenseReceipt[];
+}
+
 /** Crew messages (BC20, ADR 0034). Codes from a fixed list, as the server checks them. */
 export type CrewMessageKind = 'instruction' | 'safety';
 
 export interface CrewMessageVersion {
   readonly language: string;
   readonly body: string;
+  /**
+   * Suggested by the sender's browser translator and checked by the sender (ADR 0034
+   * amendment). Absent in lists cached before it.
+   */
+  readonly suggested?: boolean;
 }
 
 /** Who was asked to read a message, as its sender sees them. */

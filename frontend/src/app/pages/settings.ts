@@ -2,6 +2,7 @@ import { ComplianceSettings } from './compliance-settings';
 import { PayrollSettings } from './payroll-settings';
 import { PhotoSettings } from './photo-settings';
 import { RetentionSettings } from './retention-settings';
+import { SitePermitSettings } from './site-permit-settings';
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import type { Company } from '../api/models';
@@ -11,7 +12,13 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
 
 @Component({
   selector: 'flie-settings',
-  imports: [ComplianceSettings, PayrollSettings, PhotoSettings, RetentionSettings],
+  imports: [
+    ComplianceSettings,
+    PayrollSettings,
+    PhotoSettings,
+    RetentionSettings,
+    SitePermitSettings,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split page-split-form">
@@ -76,6 +83,7 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
         <flie-photo-settings />
         <flie-compliance-settings />
         <flie-payroll-settings />
+        <flie-site-permit-settings />
       </div>
       <div class="col col-main">
         <flie-retention-settings />

@@ -701,6 +701,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Alternatives considered** — Machine translation, which would put unreviewed wording into safety notes; a language preference stored per worker, which records more about the person than the message needs; confirming offline with the phone's time, which would let a confirmation be backdated; editing sent messages, which would change what someone already confirmed.
 
+**Amendment, 3 December 2026 (accepted)** — At the owner's request, the sender's browser may suggest a translation with its built-in, on-device translator. The sender corrects it and confirms having checked it before sending, and the crew sees that the version was suggested by a translator and checked by the sender. Nothing is translated on the server or sent to a third party. See the [ADR 0034 amendment](adr/0034-crew-messages.md#amendment-suggestions-from-the-browsers-built-in-translator-3-december-2026).
+
 **Affected tickets** — BC20.
 
 **Owning detail** — [ADR 0034](adr/0034-crew-messages.md)
@@ -872,3 +874,31 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC15, BC2, BE3.
 
 **Owning detail** — [ADR 0038](adr/0038-agency-workers.md)
+
+## D-195faa81-57c5-45b9-8b27-71767d7feb0f
+
+**Municipal and road-authority permits per site, recorded by hand**
+
+**Status** — Accepted by the project owner on 3 December 2026, for BC16's first slice; implemented locally with synthetic data.
+
+**Decision and reason** — Administrators record per site the permits a municipality or road authority issued (container, scaffold or crane on the public road, parking ban, road closure, or another with a name): who issued it, the reference, the first and last day and the conditions, never a copy of the document. A permit is extended by changing its last day, audited as an extension, or removed; the audit trail holds the site, kind and version only. The site's supervisor reads them on the site page; workers see none. The Overview reminds administrators of permits ending within a company-set number of days (14 by default), and the Plan and the ready-to-start check show shifts planned after a permit ended with no later permit of the same kind, all worked out in the browser. Flie requests no permit and says nothing for a site with no permit recorded, because the register records no rule on when one is needed.
+
+**Alternatives considered** — Storing the document as a file, which needs storage and retention of copies the slice does not need to remind anyone; reminders by e-mail, which need a mail provider and a schedule; warning about any planned site without a permit, which would decide a permit duty Flie cannot know; working the gaps out on the server, which the frontend-first rule leaves to the browser.
+
+**Affected tickets** — BC16, and later BC9 for regional permit conditions and the handover file.
+
+**Owning detail** — [ADR 0036](adr/0036-site-permits.md)
+
+## D-dd90e146-65c5-4933-921b-3cad7fed7574
+
+**Expense receipts by photo, sent with the photo through the outbox and decided on their version**
+
+**Status** — Accepted by the project owner on 3 December 2026; implemented locally with synthetic data.
+
+**Decision and reason** — BC14's first slice. A worker records a receipt's photo, amount in euro cents, day, a category from a fixed list and a site (or a work order on it) they were assigned to that day. The receipt and its photo go as one multipart request through the existing outbox with an id chosen on the phone, so a resend is a replay and the receipt never exists without its photo. The photo is a private object under the photo pipeline's rules: resized on the phone, type checked from the bytes, served only after authorisation, counted in the photo storage budget and deleted with the decided receipt after the photo retention period. A supervisor of the site or an administrator approves or rejects it on its version; a rejection keeps its reason. Costs per project and the accountant's CSV of approved receipts are made in the browser. Flie makes no VAT or reimbursement decision.
+
+**Alternatives considered** — Sending the details first and the photo later, which leaves receipts without photos when the second request is lost; a separate storage budget for receipts, which a company would have to size twice; letting the server total costs and build the file, which the phone can do from the list it already reads; editing a decided receipt, which loses what the reviewer saw.
+
+**Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
+
+**Owning detail** — [ADR 0037](adr/0037-expense-receipts.md)

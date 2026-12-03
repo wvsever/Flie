@@ -55,7 +55,8 @@ const SECTIONS: readonly {
     by: 'user',
     sql: `SELECT m.id, s.label AS worksite, m.message_date AS date, m.kind,
             m.original_language AS originalLanguage,
-            (SELECT json_group_array(json_object('language', v.language, 'body', v.body))
+            (SELECT json_group_array(json_object('language', v.language, 'body', v.body,
+               'suggested', json(CASE v.suggested WHEN 1 THEN 'true' ELSE 'false' END)))
                FROM (SELECT * FROM crew_message_versions WHERE message_id = m.id ORDER BY position) v) AS versions,
             m.sent_at AS sentAt,
             (SELECT count(*) FROM crew_message_recipients r WHERE r.message_id = m.id) AS recipients
@@ -205,7 +206,8 @@ const SECTIONS: readonly {
     by: 'worker',
     sql: `SELECT m.id, s.label AS worksite, m.message_date AS date, m.kind,
             m.original_language AS originalLanguage,
-            (SELECT json_group_array(json_object('language', v.language, 'body', v.body))
+            (SELECT json_group_array(json_object('language', v.language, 'body', v.body,
+               'suggested', json(CASE v.suggested WHEN 1 THEN 'true' ELSE 'false' END)))
                FROM (SELECT * FROM crew_message_versions WHERE message_id = m.id ORDER BY position) v) AS versions,
             u.display_name AS sentBy, m.sent_at AS sentAt,
             r.confirmed_at AS confirmedAt, r.confirmed_language AS confirmedLanguage
@@ -297,6 +299,21 @@ const SECTIONS: readonly {
           FROM audit_events
           WHERE actor_user_id = ?1 OR resource_id IN (?1, ?2) OR resource_id LIKE ?2 || '/%'
           ORDER BY occurred_at LIMIT 10000`,
+  },
+  {
+    // Expense receipts the person submitted (BC14, ADR 0037), with the decision and the link to
+    // each photo while it is kept. Who decided is named, as on the person's own page.
+    name: 'expenseReceipts',
+    by: 'user',
+    sql: `SELECT e.id, s.label AS worksite, e.work_order_id AS workOrderId, e.spent_on AS spentOn,
+            e.amount_cents AS amountCents, e.category, e.note, e.state,
+            e.decision_reason AS decisionReason, d.display_name AS decidedBy, e.decided_at AS decidedAt,
+            e.submitted_at AS submittedAt,
+            CASE WHEN e.object_key IS NOT NULL
+              THEN '/api/v1/expense-receipts/' || e.id || '/image' END AS download
+          FROM expense_receipts e JOIN worksites s ON s.id = e.worksite_id
+            LEFT JOIN users d ON d.id = e.decided_by
+          WHERE e.submitted_by = ?1 AND e.state <> 'reserved' ORDER BY e.spent_on, e.created_at`,
   },
 ];
 
@@ -451,10 +468,13 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
   }
 
   async uploadedPhotos(userId: string | null): Promise<{ id: string; objectKey: string }[]> {
+    // Their expense receipt photos (BC14, ADR 0037) go with their work-order photos.
     const rows = await this.db
       .prepare(
         `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
-         UNION ALL SELECT id, object_key FROM snag_photos WHERE uploader_user_id = ?1`,
+         UNION ALL SELECT id, object_key FROM snag_photos WHERE uploader_user_id = ?1
+         UNION ALL SELECT id, object_key FROM expense_receipts
+           WHERE submitted_by = ?1 AND object_key IS NOT NULL`,
       )
       .bind(userId ?? NONE)
       .all<{ id: string; object_key: string }>();
@@ -548,6 +568,24 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Photos of snags they took (BC19, ADR 0040); the snags themselves stay, signed by the label.
       this.db.prepare('DELETE FROM snag_photos WHERE uploader_user_id = ?1').bind(u),
       this.db.prepare('DELETE FROM safety_qualifications WHERE worker_id = ?1').bind(w),
+      // Expense receipts (BC14, ADR 0037): an approved one stays a project cost under the label,
+      // without its photo or note; the others go, with their audit events.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'expense-receipt' AND resource_id IN (
+             SELECT id FROM expense_receipts WHERE submitted_by = ?1 AND state <> 'approved')`,
+        )
+        .bind(u),
+      this.db
+        .prepare("DELETE FROM expense_receipts WHERE submitted_by = ?1 AND state <> 'approved'")
+        .bind(u),
+      this.db
+        .prepare(
+          `UPDATE expense_receipts SET object_key = NULL, content_type = NULL, size_bytes = NULL,
+             sha256 = NULL, note = NULL
+           WHERE submitted_by = ?1`,
+        )
+        .bind(u),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;

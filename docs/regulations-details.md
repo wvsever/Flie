@@ -70,6 +70,8 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 
 **Progress:** 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence)). Read in the Vlaamse Codex (texts updated to 2 December 2026): the decree of 14 March 2008 on underground cables and pipes (KLIP decree, Gazette of 6 May 2008, p. 23945; chapters IV and V in force on 1 September 2009), article 8 in the version in force from 1 January 2016: whoever will carry out ground works in the Flemish Region must submit a plan request through KLIP, at the earliest forty working days in advance, except in case of force majeure, for ground works done by hand, or on own ground when nothing changed since the previous request; article 5 sets a fee of €10 per request from 1 January 2024 and article 17 makes a missing or late request punishable. Identified with Gazette dates only: the GIPOD decree of 4 April 2014 (7 July 2014), the environmental permit decree of 25 April 2014 (23 October 2014), the materials decree of 23 December 2011 (28 February 2012) and VLAREMA of 17 February 2012 (23 May 2012). Nothing was read for Brussels or Wallonia. Status unchanged: discovery only, no rule.
 
+**Progress:** 3 December 2026: BC16's first slice records, per site, the permits the company holds, with the issuing authority, reference, dates and conditions, a reminder before a permit ends and the plan's shifts after one ended ([ADR 0036](adr/0036-site-permits.md), accepted, built locally with synthetic data). It builds no rule: which works need a permit, by region or municipality, stays unknown, and a site with no permit recorded shows nothing.
+
 ## REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd
 
 **Privacy and retention**

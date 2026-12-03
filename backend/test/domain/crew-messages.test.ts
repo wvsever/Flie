@@ -29,11 +29,28 @@ describe('readMessageContent', () => {
         originalLanguage: 'nl',
         requiresConfirmation: false,
         versions: [
-          { language: 'nl', body: 'Kraan komt om 10:00.' },
-          { language: 'pl', body: 'Dźwig przyjeżdża o 10:00.' },
+          { language: 'nl', body: 'Kraan komt om 10:00.', suggested: false },
+          { language: 'pl', body: 'Dźwig przyjeżdża o 10:00.', suggested: false },
         ],
       },
     });
+  });
+
+  it('keeps a translation marked as suggested by the browser, and refuses a mark that is not a yes or no', () => {
+    const read = readMessageContent({
+      ...BASE,
+      translations: [{ language: 'fr', body: 'La grue arrive à 10 h.', suggested: true }],
+    });
+    expect(read.ok && read.content.versions.map((version) => version.suggested)).toEqual([
+      false,
+      true,
+    ]);
+    expect(
+      readMessageContent({
+        ...BASE,
+        translations: [{ language: 'fr', body: 'La grue arrive à 10 h.', suggested: 'yes' }],
+      }),
+    ).toMatchObject({ ok: false, refusal: { field: 'translations', reason: 'suggested-boolean' } });
   });
 
   it('allows no translations', () => {

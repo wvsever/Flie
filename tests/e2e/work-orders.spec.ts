@@ -6,8 +6,6 @@ test.use({ serviceWorkers: 'allow' });
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 
-test.describe.configure({ mode: 'serial' });
-
 test('an administrator plans a work order, the worker does it and the supervisor accepts it', async ({
   browser,
 }) => {

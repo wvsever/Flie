@@ -30,6 +30,7 @@ import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
 import { SiteZoneCard } from './site-zone';
 import { SiteSnags } from './site-snags';
+import { SitePermits } from './site-permits';
 import { SiteWorkOrders } from './work-orders';
 import { localToday } from '../shared/today';
 
@@ -49,6 +50,7 @@ import { localToday } from '../shared/today';
     SiteZoneCard,
     SiteSnags,
     SiteWorkOrders,
+    SitePermits,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -134,6 +136,12 @@ import { localToday } from '../shared/today';
               [siteActive]="site.state === 'active'"
             />
           }
+
+          <flie-site-permits
+            [siteId]="site.id"
+            [canManage]="admin()"
+            [siteActive]="site.state === 'active'"
+          />
         </div>
 
         @if (admin() && site.state === 'active') {

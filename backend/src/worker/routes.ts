@@ -204,7 +204,20 @@ export type RouteId =
   | 'customer.project.visits'
   | 'customer.project.photos'
   | 'customer.project.photo'
-  | 'customer.visit.flag';
+  | 'customer.visit.flag'
+  // Site permits (BC16, ADR 0036).
+  | 'sitePermits.list'
+  | 'sitePermits.create'
+  | 'sitePermit.update'
+  | 'sitePermit.remove'
+  | 'sitePermitSettings.get'
+  | 'sitePermitSettings.update'
+  // Expense receipts by photo (BC14, ADR 0037).
+  | 'expenseReceipts.review'
+  | 'expenseReceipts.submit'
+  | 'expenseReceipts.mine'
+  | 'expenseReceipt.image'
+  | 'expenseReceipt.decide';
 
 /** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
@@ -471,6 +484,23 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/work-orders/:id/photos/:photoId/share',
     methods: { PUT: 'workOrder.photo.share', DELETE: 'workOrder.photo.unshare' },
   },
+  { path: '/site-permits', methods: { GET: 'sitePermits.list', POST: 'sitePermits.create' } },
+  {
+    path: '/site-permits/:id',
+    methods: { PATCH: 'sitePermit.update', DELETE: 'sitePermit.remove' },
+  },
+  {
+    path: '/site-permit-settings',
+    methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },
+  },
+  // Expense receipts by photo (BC14, ADR 0037).
+  {
+    path: '/expense-receipts',
+    methods: { GET: 'expenseReceipts.review', POST: 'expenseReceipts.submit' },
+  },
+  { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
+  { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
+  { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;
