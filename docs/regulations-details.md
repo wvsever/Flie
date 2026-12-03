@@ -78,6 +78,8 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 
 **Progress:** 3 December 2026: BC16's first slice records, per site, the permits the company holds, with the issuing authority, reference, dates and conditions, a reminder before a permit ends and the plan's shifts after one ended ([ADR 0036](adr/0036-site-permits.md), accepted, built locally with synthetic data). It builds no rule: which works need a permit, by region or municipality, stays unknown, and a site with no permit recorded shows nothing.
 
+**Progress:** 3 December 2026 ([legal sources](legal-sources.md)). Copies of the environmental permit decree of 25 April 2014 (numac 2014036510, in force from 23 February 2017) and the GIPOD decree of 4 April 2014 (numac 2014035450, in force from 1 July 2016) were taken from Codex Vlaanderen's open data API with their hashes. Their wording was not read for this note. Status unchanged: no rule.
+
 ## REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd
 
 **Privacy and retention**

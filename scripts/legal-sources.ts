@@ -4,7 +4,7 @@
  * the repository keeps only the list, the addresses and the SHA-256 of each
  * copy, never the texts themselves, so a stale copy cannot pass for the law.
  *
- * Justel and the Belgian Official Gazette answer automated requests with a
+ * Codex Vlaanderen texts come from its open data API. Justel and the Belgian Official Gazette answer automated requests with a
  * CAPTCHA page. This script does not get around it: those sources are saved
  * by a person in a browser and then added with `add`.
  *
@@ -33,14 +33,13 @@ interface LegalSource {
   readonly url: string;
   /** `fetch`: an official file a script may download. `browser`: a person saves it. */
   readonly how: 'fetch' | 'browser';
+  /** For `fetch`: the file type the server must answer with. */
+  readonly ext?: 'pdf' | 'json';
   /** SHA-256 of the copy recorded in docs/legal-sources.md, if one was taken. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
   readonly find?: string;
 }
-
-const JUSTEL = 'https://www.ejustice.just.fgov.be/';
-const CODEX = 'https://codex.vlaanderen.be/';
 
 const SOURCES: readonly LegalSource[] = [
   {
@@ -48,59 +47,62 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Act of 4 August 1996 on well-being at work, consolidated (arts. 31bis to 31octies)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1996/08/04/1996012650/justel',
     how: 'browser',
+    sha256: 'caee05d79cdf1765a709fe16ea6fe9505abcf70b6d32e58fe0f457cb89f05a24',
   },
   {
     id: 'programme-act-2026',
     title: 'Programme Act of 30 May 2026, title 6, chapter 1 (arts. 124 to 131)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel',
     how: 'browser',
+    sha256: '9c51b934b565c9076a5bc9744e556e20d0626c088ad5561911d1e6a0533b6a86',
   },
   {
     id: 'royal-decree-2026-09-16',
-    title: 'Royal decree of 16 September 2026 amending the royal decree of 11 February 2014',
+    title:
+      'Belgian Official Gazette of 25 September 2026, first edition, with the royal decree of 16 September 2026 (p. 37)',
     url: 'https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf#Page37',
     how: 'browser',
+    sha256: 'd76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2',
   },
   {
     id: 'royal-decree-2014-02-11',
-    title: 'Royal decree of 11 February 2014 on registering presence on worksites',
-    url: JUSTEL,
+    title:
+      'Royal decree of 11 February 2014 on the electronic registration of presence on temporary or mobile worksites',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2014/02/11/2014201196/justel',
     how: 'browser',
-    find: 'Koninklijk besluit, 11 February 2014, Gazette of 21 February 2014',
   },
   {
     id: 'social-security-act-1969',
     title: 'Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis)',
-    url: JUSTEL,
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1969/06/27/1969062710/justel',
     how: 'browser',
-    find: 'Wet, 27 June 1969, Gazette of 25 July 1969',
   },
   {
     id: 'income-tax-code-1992',
     title: 'Income Tax Code 1992 (arts. 400 to 408, withholding and joint liability for tax debts)',
-    url: JUSTEL,
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1992/04/10/1992041050/justel',
     how: 'browser',
-    find: 'Wetboek van de inkomstenbelastingen 1992',
   },
   {
     id: 'social-penal-code-2010',
     title: 'Social Penal Code (Book II, chapter 5/3, ban on financial subcontracting)',
-    url: JUSTEL,
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2010/06/06',
     how: 'browser',
-    find: 'Wet, 6 June 2010, Gazette of 1 July 2010, consolidated',
+    find: 'the list of acts of 6 June 2010: pick the Social Penal Code (Sociaal Strafwetboek)',
   },
   {
     id: 'subcontracting-act-2024-05-15',
-    title: 'Act of 15 May 2024 that added the ban on financial subcontracting',
-    url: JUSTEL,
+    title:
+      'Act of 15 May 2024 amending social criminal law and various labour law provisions (ban on financial subcontracting)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2024/05/15/2024202958/justel',
     how: 'browser',
-    find: 'Wet, 15 May 2024, Gazette of 21 June 2024',
   },
   {
     id: 'programme-act-2006-limosa',
     title: 'Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract',
     url: 'https://www.workinginbelgium.fgov.be/de/documents/act_mb_28122006.pdf',
     how: 'fetch',
+    ext: 'pdf',
     sha256: 'd5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378',
   },
   {
@@ -108,35 +110,45 @@ const SOURCES: readonly LegalSource[] = [
     title: 'SIOD construction checklist, version 31 March 2026',
     url: 'https://www.siod.belgie.be/sites/default/files/2026-04/20260331%20checklist%20bouw.pdf',
     how: 'fetch',
+    ext: 'pdf',
     sha256: 'a2aa44291e06acc1debeea88888b56a31ac396630d68d0dd081aac1c8a3e2d2c',
   },
   {
     id: 'e-invoicing-act-2024-02-06',
-    title: 'Act of 6 February 2024 introducing structured e-invoicing',
-    url: JUSTEL,
+    title:
+      'Act of 6 February 2024 introducing structured e-invoicing in the VAT Code and the Income Tax Code 1992',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2024/02/06/2024001635/justel',
     how: 'browser',
-    find: 'Wet, 6 February 2024, Gazette of 20 February 2024; amended by the Act of 10 February 2026',
+  },
+  {
+    id: 'vat-act-2026-02-10',
+    title: 'Act of 10 February 2026 with various provisions on VAT (amends the e-invoicing act)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/02/10/2026001291/justel',
+    how: 'browser',
   },
   {
     id: 'late-payment-act-2002',
     title: 'Act of 2 August 2002 on late payment in commercial transactions',
-    url: JUSTEL,
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2002/08/02/2002009716/justel',
     how: 'browser',
-    find: 'Wet, 2 August 2002, Gazette of 7 August 2002, consolidated',
   },
   {
     id: 'flemish-permit-decree-2014',
-    title: 'Flemish decree of 25 April 2014 on the environmental permit',
-    url: CODEX,
-    how: 'browser',
-    find: 'Decreet, 25 April 2014, Gazette of 23 October 2014',
+    title:
+      'Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024690/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118',
   },
   {
     id: 'flemish-gipod-decree-2014',
-    title: 'Flemish decree of 4 April 2014 on coordinating works on the public domain (GIPOD)',
-    url: CODEX,
-    how: 'browser',
-    find: 'Decreet, 4 April 2014, Gazette of 7 July 2014',
+    title:
+      'Flemish GIPOD decree of 4 April 2014 on occupying the public domain (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024277/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf',
   },
 ];
 
@@ -169,12 +181,13 @@ async function fetchAll(): Promise<number> {
     const response = await fetch(source.url, { redirect: 'follow' });
     const type = response.headers.get('content-type') ?? '';
     const bytes = new Uint8Array(await response.arrayBuffer());
-    if (!response.ok || !type.includes('pdf')) {
-      console.error(`${source.id}: expected a PDF, got ${response.status} ${type}; not saved`);
+    const ext = source.ext ?? 'pdf';
+    if (!response.ok || !type.includes(ext)) {
+      console.error(`${source.id}: expected ${ext}, got ${response.status} ${type}; not saved`);
       problems += 1;
       continue;
     }
-    writeFileSync(join(folder, `${source.id}.pdf`), bytes);
+    writeFileSync(join(folder, `${source.id}.${ext}`), bytes);
     const hash = sha256(bytes);
     const state =
       source.sha256 === undefined
