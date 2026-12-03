@@ -81,6 +81,10 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO dossier_documents (id, worker_id, kind, reference, issuing_country, valid_from, valid_until, created_at, updated_at) VALUES (?, ?, 'a1', 'SYNTH-A1-1', 'PL', '2026-05-01', '2026-10-31', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
+    // A safety qualification (BC8, ADR 0039): a reference and its days, never a copy.
+    env.DB.prepare(
+      "INSERT INTO safety_qualifications (id, worker_id, kind, issuer, reference, obtained_on, valid_until, created_at, updated_at) VALUES (?, ?, 'work-at-height', 'Synthetic Training Centre', 'SYNTH-H-1', '2026-02-01', '2029-01-31', ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
     env.DB.prepare(
       "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at) VALUES (?, ?, 'timesheet.approved', 'timesheet', ?, ?)",
     ).bind(crypto.randomUUID(), DEMO.admin, `${ROBIN}/2026-06-01`, at),
@@ -187,6 +191,7 @@ describe('personal data export', () => {
         'officialSubmissions',
         'photos',
         'rateLimitRefusals',
+        'safetyQualifications',
         'sessions',
         'shifts',
         'siteLinks',

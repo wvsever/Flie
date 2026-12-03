@@ -1804,6 +1804,78 @@ async function agencyInvoices(): Promise<{ readonly lines: number; readonly open
   return { lines: 2, open };
 }
 
+/**
+ * Safety qualifications (BC8, ADR 0039): Rijwoning Brugge requires basic safety training and
+ * working at height, as the company's own choice. Dries holds both, his height training ending
+ * in three weeks; one roofer's height training ended last month; the other roofer is exempt from
+ * basic safety training on the adviser's word and has no height training recorded, so the plan
+ * warns for both roofers. The electrician holds first aid. Synthetic references only.
+ */
+async function safety(): Promise<{ records: number; warned: number }> {
+  let records = 0;
+  const add = async (key: PersonKey, body: Record<string, unknown>): Promise<void> => {
+    await api('admin', 'POST', '/safety-qualifications', {
+      id: randomUUID(),
+      workerId: workerOf(key),
+      ...body,
+    });
+    records += 1;
+  };
+  await api('admin', 'PUT', `/worksites/${siteIds.bruges}/safety-requirements`, {
+    version: 0,
+    kinds: ['basic-safety', 'work-at-height'],
+  });
+  const issuer = text.safety.issuer;
+  for (const key of ['e1', 'e2', 'r1'] as const)
+    await add(key, {
+      kind: 'basic-safety',
+      label: 'VCA (demo)',
+      issuer,
+      reference: `SYNTH-VCA-${key.toUpperCase()}`,
+      obtainedOn: setupDate,
+      validUntil: addDays(today, 900),
+    });
+  await add('e1', {
+    kind: 'work-at-height',
+    issuer,
+    reference: 'SYNTH-H-E1',
+    obtainedOn: setupDate,
+    validUntil: addDays(today, 21),
+  });
+  await add('e2', {
+    kind: 'work-at-height',
+    issuer,
+    reference: 'SYNTH-H-E2',
+    obtainedOn: setupDate,
+    validUntil: addDays(today, 600),
+  });
+  await add('r1', {
+    kind: 'work-at-height',
+    issuer,
+    reference: 'SYNTH-H-R1',
+    obtainedOn: addDays(setupDate, -1000),
+    validUntil: addDays(today, -30),
+  });
+  await add('r2', {
+    kind: 'basic-safety',
+    obtainedOn: setupDate,
+    exemptionReason: text.safety.exemption,
+  });
+  await add('el1', {
+    kind: 'first-aid',
+    issuer,
+    reference: 'SYNTH-FA-EL1',
+    obtainedOn: setupDate,
+    validUntil: addDays(today, 400),
+  });
+  const site = await api<{ crew: { qualifications: unknown[] }[]; kinds: string[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.bruges}/safety`,
+  );
+  return { records, warned: site.kinds.length === 2 ? site.crew.length : 0 };
+}
+
 async function regionsAndScope(): Promise<number> {
   let recorded = 0;
   for (const [site, region] of Object.entries(SITE_REGION) as [SiteKey, string][]) {
@@ -2115,6 +2187,8 @@ const DATE_COLUMNS = new Set([
   'valid_until',
   'checked_on',
   'withdrawn_on',
+  // Safety qualifications (BC8).
+  'obtained_on',
   // Customer visits (BC18) and their history.
   'visit_date',
   'moved_from_date',
@@ -2306,6 +2380,7 @@ async function main(): Promise<void> {
     const chained = await projectChain();
     const { documents: dossierDocuments, domestic } = await dossier();
     const agency = await agencyInvoices();
+    const safe = await safety();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -2370,6 +2445,10 @@ async function main(): Promise<void> {
       [
         'an agency invoice two hours over the approved week, to decide',
         agency.lines === 2 && agency.open === 1 && agencyOpen.length === 1,
+      ],
+      [
+        'safety qualifications, with a site that requires two kinds and its crew',
+        safe.records === 8 && safe.warned > 0,
       ],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
       [

@@ -58,3 +58,4 @@
 | [D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05](decisions-details.md#d-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05) | The company's days off in planning, entered by the company with their origin |
 | [D-3540182e-6265-4dde-b043-b42c17a073f1](decisions-details.md#d-3540182e-6265-4dde-b043-b42c17a073f1) | Temporary agency workers under the agency as employer, with invoice hours checked against approved weeks |
 | [D-7817a339-65d9-44a6-857f-48b6c46ad4d4](decisions-details.md#d-7817a339-65d9-44a6-857f-48b6c46ad4d4) | A snag list per site, tracked to acceptance and printed in the browser |
+| [D-6e09472f-9290-49a9-b070-bdc1341b5ff8](decisions-details.md#d-6e09472f-9290-49a9-b070-bdc1341b5ff8) | Safety qualifications by reference, and site requirements as the company's own choice |

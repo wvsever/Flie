@@ -1422,6 +1422,101 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /safety:
+    get:
+      operationId: getSafety
+      summary: Every current safety qualification of active workers, and each active site's required kinds (BC8, ADR 0039).
+      description: >-
+        Administrators only. Validity is worked out by the client; nothing here says what the law requires.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [qualifications, requirements]
+                properties:
+                  qualifications:
+                    { type: array, items: { $ref: '#/components/schemas/SafetyQualification' } }
+                  requirements:
+                    { type: array, items: { $ref: '#/components/schemas/SafetyRequirements' } }
+        '403': { $ref: '#/components/responses/Problem' }
+  /safety-qualifications:
+    post:
+      operationId: addSafetyQualification
+      summary: Records a worker's safety qualification or exemption (BC8, ADR 0039).
+      description: >-
+        Administrators only; an unknown worker answers 404. 'other' needs a label; an exemption carries
+        exemptionReason and no issuer or reference (422). At most 30 current records per worker (409
+        too-many-qualifications). The id is chosen by the client: the same request again answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SafetyQualificationInput'
+                - type: object
+                  required: [id, workerId, kind, obtainedOn]
+                  properties:
+                    id: { type: string, format: uuid }
+                    workerId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [qualification, replayed]
+                properties:
+                  qualification: { $ref: '#/components/schemas/SafetyQualification' }
+                  replayed: { type: boolean }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [qualification, replayed]
+                properties:
+                  qualification: { $ref: '#/components/schemas/SafetyQualification' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /safety-qualifications/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateSafetyQualification
+      summary: Corrects or withdraws a safety qualification (BC8, ADR 0039).
+      description: >-
+        Administrators only, against the version read (409 stale-version). Fields left out keep their value.
+        Setting withdrawnOn withdraws the record for good (409 withdrawn afterwards).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SafetyQualificationInput'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The record as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SafetyQualification' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /engagements/{id}/posting:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -3886,6 +3981,95 @@ paths:
                         shift: { $ref: '#/components/schemas/Shift' }
                         before: { $ref: '#/components/schemas/Shift' }
                         worksiteLabel: { type: string }
+  /worksites/{id}/safety:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getWorksiteSafety
+      summary: A site's required safety kinds and how its crew stands (BC8, ADR 0039).
+      description: >-
+        Administrators, or a supervisor of the site today; another site answers 404 and a worker 403. The crew is
+        everyone with an assignment there that has not ended. Each record shows its kind, days and whether it is
+        an exemption, never its label, issuer, reference or reason.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SafetyRequirements'
+                  - type: object
+                    required: [crew]
+                    properties:
+                      crew:
+                        type: array
+                        items:
+                          type: object
+                          required: [workerId, workerName, qualifications]
+                          properties:
+                            workerId: { type: string, format: uuid }
+                            workerName: { type: string }
+                            qualifications:
+                              type: array
+                              items:
+                                type: object
+                                required: [kind, obtainedOn, validUntil, exempt]
+                                properties:
+                                  kind: { $ref: '#/components/schemas/SafetyKind' }
+                                  obtainedOn: { $ref: '#/components/schemas/LocalDate' }
+                                  validUntil:
+                                    oneOf:
+                                      [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+                                  exempt: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/safety-requirements:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setWorksiteSafetyRequirements
+      summary: Sets which safety kinds the company requires on a site, a company choice (BC8, ADR 0039).
+      description: >-
+        Administrators only, against the version read, 0 while none is recorded (409 stale-version). Kinds are
+        known, without repeats and never 'other' (422). Sending the stored kinds again answers them unchanged.
+        An archived site answers 409 site-archived.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, kinds]
+              properties:
+                version: { type: integer, minimum: 0 }
+                kinds: { type: array, items: { $ref: '#/components/schemas/SafetyKind' } }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SafetyRequirements' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/safety-qualifications:
+    get:
+      operationId: getMySafetyQualifications
+      summary: The signed-in member's own current safety qualifications, in full (BC8, ADR 0039).
+      responses:
+        '200':
+          description: OK; empty without a worker record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [qualifications]
+                properties:
+                  qualifications:
+                    { type: array, items: { $ref: '#/components/schemas/SafetyQualification' } }
+        '401': { $ref: '#/components/responses/Problem' }
   /me/crew-messages:
     get:
       operationId: myCrewMessages
@@ -5211,6 +5395,55 @@ components:
         note: { type: [string, 'null'], maxLength: 160 }
         checkedOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    SafetyKind:
+      type: string
+      enum: [basic-safety, work-at-height, scaffolding, forklift, crane, first-aid, other]
+    SafetyQualificationInput:
+      type: object
+      properties:
+        kind: { $ref: '#/components/schemas/SafetyKind' }
+        label: { type: [string, 'null'], maxLength: 60 }
+        issuer: { type: [string, 'null'], maxLength: 60 }
+        reference: { type: [string, 'null'], maxLength: 40 }
+        obtainedOn: { $ref: '#/components/schemas/LocalDate' }
+        validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        exemptionReason: { type: [string, 'null'], maxLength: 160 }
+        withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    SafetyQualification:
+      type: object
+      required:
+        [
+          id,
+          workerId,
+          kind,
+          label,
+          issuer,
+          reference,
+          obtainedOn,
+          validUntil,
+          exemptionReason,
+          withdrawnOn,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/SafetyKind' }
+        label: { type: [string, 'null'] }
+        issuer: { type: [string, 'null'] }
+        reference: { type: [string, 'null'] }
+        obtainedOn: { $ref: '#/components/schemas/LocalDate' }
+        validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        exemptionReason: { type: [string, 'null'] }
+        withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        version: { type: integer }
+    SafetyRequirements:
+      type: object
+      required: [worksiteId, kinds, version]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        kinds: { type: array, items: { $ref: '#/components/schemas/SafetyKind' } }
+        version: { type: integer, description: 0 while none is recorded. }
     DossierDocument:
       type: object
       required:

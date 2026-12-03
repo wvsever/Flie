@@ -50,6 +50,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Payroll mappings decision | [docs/adr/0023-payroll-mappings.md](adr/0023-payroll-mappings.md) |
 | Compliance engine decision | [docs/adr/0025-compliance-engine.md](adr/0025-compliance-engine.md) |
 | Customer access decision | [docs/adr/0029-customer-access.md](adr/0029-customer-access.md) |
+| Snag list decision (proposed) | [docs/adr/0037-snag-list.md](adr/0037-snag-list.md) |
+| Agency workers decision (proposed) | [docs/adr/0038-agency-workers.md](adr/0038-agency-workers.md) |
+| Safety qualifications decision (proposed) | [docs/adr/0039-safety-qualifications.md](adr/0039-safety-qualifications.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

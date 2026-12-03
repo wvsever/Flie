@@ -116,6 +116,8 @@ import {
   type DossierDeps,
 } from '../application/dossier';
 import { D1DossierStore } from './adapters/d1-dossier-store';
+import * as safety from '../application/safety';
+import { D1SafetyStore } from './adapters/d1-safety-store';
 import {
   addInvoiceLine,
   changeInvoiceLine,
@@ -218,6 +220,7 @@ interface Context {
     ChainDeps &
     DossierDeps &
     AgencyInvoiceDeps &
+    safety.SafetyDeps &
     SignatureDeps &
     PlanningDeps &
     RetentionDeps &
@@ -607,6 +610,29 @@ const SITE_HANDLERS = {
     }),
   'agencyInvoiceLine.update': siteMutation((c, b) => changeInvoiceLine(c.sites, c.actor, id(c), b)),
   'agencyInvoiceLine.decide': siteMutation((c, b) => decideInvoiceLine(c.sites, c.actor, id(c), b)),
+  'safety.get': siteRead(
+    (c) => safety.readSafety(c.sites, c.actor),
+    (value) => value,
+  ),
+  'safetyQualifications.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await safety.addQualification(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'safetyQualification.update': siteMutation((c, b) =>
+    safety.updateQualification(c.sites, c.actor, id(c), b),
+  ),
+  'worksite.safety.get': siteRead(
+    (c) => safety.readSiteSafety(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.safetyRequirements.set': siteMutation((c, b) =>
+    safety.setSiteRequirements(c.sites, c.actor, id(c), b),
+  ),
+  'me.safety': siteRead(
+    (c) => safety.readMySafety(c.sites, c.actor),
+    (qualifications) => ({ qualifications }),
+  ),
   'worksites.list': siteRead(
     (c) => sites.listWorksites(c.sites, c.actor),
     (worksites) => ({ worksites }),
@@ -2005,6 +2031,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     chain: new D1ChainStore(env.DB),
     dossier: new D1DossierStore(env.DB),
     agencyInvoices: new D1AgencyInvoiceStore(env.DB),
+    safety: new D1SafetyStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
     mail: mailSender(env),
     companyName: async () => (await deps.store.getCompany())?.displayName ?? 'Flie',

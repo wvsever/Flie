@@ -26,6 +26,7 @@ import { ProjectVisits } from './project-visits';
 import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteRegionCard } from './site-region';
+import { SiteSafetyCard } from './site-safety';
 import { SiteZoneCard } from './site-zone';
 import { SiteSnags } from './site-snags';
 import { SiteWorkOrders } from './work-orders';
@@ -42,6 +43,7 @@ import { localToday } from '../shared/today';
     SiteCrewMessages,
     SiteQr,
     SiteRegionCard,
+    SiteSafetyCard,
     SiteZoneCard,
     SiteSnags,
     SiteWorkOrders,
@@ -99,6 +101,8 @@ import { localToday } from '../shared/today';
           </section>
 
           <flie-site-crew-messages [siteId]="site.id" [siteActive]="site.state === 'active'" />
+
+          <flie-site-safety [siteId]="site.id" [canManage]="admin() && site.state === 'active'" />
 
           <flie-site-work-orders
             [siteId]="site.id"

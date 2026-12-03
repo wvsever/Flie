@@ -167,6 +167,11 @@ describe('erasing a person', () => {
         "INSERT INTO snag_photos (id, snag_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, ?, ?, ?, 'image/jpeg', 7, ?, 'stored', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
       ).bind(crypto.randomUUID(), snagId, person.userId, snagKey, 'd'.repeat(64)),
     ]);
+    await env.DB.prepare(
+      "INSERT INTO safety_qualifications (id, worker_id, kind, reference, obtained_on, created_at, updated_at) VALUES (?, ?, 'first-aid', 'SYNTH-FA1', '2026-03-02', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
+    )
+      .bind(crypto.randomUUID(), person.workerId)
+      .run();
     const response = await erase(admin, {
       workerId: person.workerId,
       confirmName: ` ${NAME.toUpperCase()} `,
@@ -194,6 +199,7 @@ describe('erasing a person', () => {
     expect(await count('absences WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('worker_official_ids WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('dossier_documents WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('safety_qualifications WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('work_order_photos WHERE uploader_user_id = ?', person.userId)).toBe(0);
     // Minutes their changes hit a rate limit go; another member's stay.
     expect(await count('rate_limit_refusals WHERE subject = ?', person.userId)).toBe(0);

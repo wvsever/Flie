@@ -139,7 +139,7 @@ describe('retention of ended and archived records', () => {
     ).toBeGreaterThan(0);
   });
 
-  it("deletes a former worker's national number, dossier and an archived site's place with them", async () => {
+  it("deletes a former worker's national number, dossier, safety records and an archived site's place and requirements with them", async () => {
     await setEndedYears(admin, 1);
     const old = await former(addDays(cutoff(), -1));
     const at = on(cutoff());
@@ -153,6 +153,12 @@ describe('retention of ended and archived records', () => {
       env.DB.prepare(
         "INSERT INTO site_official_places (worksite_id, kind, latitude, longitude, updated_by, updated_at) VALUES (?, 'coordinates', 51.05, 3.72, ?, ?)",
       ).bind(old.site, DEMO.admin, at),
+      env.DB.prepare(
+        "INSERT INTO safety_qualifications (id, worker_id, kind, obtained_on, exemption_reason, created_at, updated_at) VALUES (?, ?, 'basic-safety', '2025-01-06', 'Synthetic exemption', ?, ?)",
+      ).bind(crypto.randomUUID(), old.worker, at, at),
+      env.DB.prepare(
+        `INSERT INTO worksite_safety_requirements (worksite_id, kinds, updated_at) VALUES (?, '["basic-safety"]', ?)`,
+      ).bind(old.site, at),
     ]);
     await runMaintenance();
     expect(
@@ -162,6 +168,11 @@ describe('retention of ended and archived records', () => {
     ).toBe(0);
     expect(
       await env.DB.prepare('SELECT count(*) AS n FROM dossier_documents WHERE worker_id = ?')
+        .bind(old.worker)
+        .first('n'),
+    ).toBe(0);
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM safety_qualifications WHERE worker_id = ?')
         .bind(old.worker)
         .first('n'),
     ).toBe(0);

@@ -48,6 +48,12 @@ export type RouteId =
   | 'agencyInvoiceLine.update'
   | 'agencyInvoiceLine.decide'
   | 'engagement.posting.set'
+  | 'safety.get'
+  | 'safetyQualifications.create'
+  | 'safetyQualification.update'
+  | 'worksite.safety.get'
+  | 'worksite.safetyRequirements.set'
+  | 'me.safety'
   | 'project.update'
   | 'worksites.list'
   | 'worksites.create'
@@ -270,6 +276,15 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/agency-invoice-lines', methods: { POST: 'agencyInvoiceLines.create' } },
   { path: '/agency-invoice-lines/:id', methods: { PATCH: 'agencyInvoiceLine.update' } },
   { path: '/agency-invoice-lines/:id/decision', methods: { PUT: 'agencyInvoiceLine.decide' } },
+  { path: '/safety', methods: { GET: 'safety.get' } },
+  { path: '/safety-qualifications', methods: { POST: 'safetyQualifications.create' } },
+  { path: '/safety-qualifications/:id', methods: { PATCH: 'safetyQualification.update' } },
+  { path: '/worksites/:id/safety', methods: { GET: 'worksite.safety.get' } },
+  {
+    path: '/worksites/:id/safety-requirements',
+    methods: { PUT: 'worksite.safetyRequirements.set' },
+  },
+  { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
   { path: '/projects/:id', methods: { PATCH: 'project.update' } },
   {

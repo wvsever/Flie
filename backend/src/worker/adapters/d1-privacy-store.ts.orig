@@ -1,0 +1,551 @@
+import type {
+  ErasureOutcome,
+  ErasureStore,
+  ErasureSubject,
+  PersonalDataExport,
+  PrivacyStore,
+} from '../../application/privacy-ports';
+import type { ErasureFacts } from '../../domain/erasure';
+
+/**
+ * Kept compliance evaluations the person kept or recorded a status on, listed only when the
+ * company chose so (ADR 0025 third amendment). Site facts only; no other person's name.
+ */
+const COMPLIANCE_EVIDENCE = {
+  name: 'complianceEvidence',
+  by: 'user',
+  sql: `SELECT e.id, w.label AS worksiteLabel, e.evaluation_date AS date, e.obligation,
+          e.rule_version AS ruleVersion, e.state, e.reason, e.status,
+          e.status_reference AS statusReference,
+          CASE WHEN e.recorded_by = ?1 THEN e.recorded_at END AS keptAt,
+          CASE WHEN e.status_by = ?1 THEN e.status_at END AS statusRecordedAt
+        FROM compliance_evidence e JOIN worksites w ON w.id = e.worksite_id
+        WHERE e.recorded_by = ?1 OR e.status_by = ?1 ORDER BY e.evaluation_date, e.recorded_at`,
+} as const;
+
+/** NULL ids never match, so a person without a login or worker record simply has empty sections. */
+const NONE = '00000000-0000-0000-0000-000000000000';
+
+/**
+ * Explicit column lists with camelCase names: the export contains exactly
+ * these columns, never a token hash or another person's details beyond the
+ * names needed to read a record.
+ */
+const SECTIONS: readonly {
+  readonly name: string;
+  readonly sql: string;
+  readonly by: 'user' | 'worker' | 'both';
+}[] = [
+  {
+    name: 'member',
+    by: 'user',
+    sql: `SELECT id, display_name AS displayName, role, status, oidc_issuer AS signInIssuer,
+            created_at AS createdAt, updated_at AS updatedAt, deactivated_at AS deactivatedAt
+          FROM users WHERE id = ?1`,
+  },
+  {
+    name: 'sessions',
+    by: 'user',
+    sql: `SELECT created_at AS createdAt, expires_at AS expiresAt, revoked_at AS revokedAt
+          FROM sessions WHERE user_id = ?1 ORDER BY created_at`,
+  },
+  {
+    // Crew messages the person sent (BC20): the text and how many were asked to read it, no names.
+    name: 'crewMessagesSent',
+    by: 'user',
+    sql: `SELECT m.id, s.label AS worksite, m.message_date AS date, m.kind,
+            m.original_language AS originalLanguage,
+            (SELECT json_group_array(json_object('language', v.language, 'body', v.body))
+               FROM (SELECT * FROM crew_message_versions WHERE message_id = m.id ORDER BY position) v) AS versions,
+            m.sent_at AS sentAt,
+            (SELECT count(*) FROM crew_message_recipients r WHERE r.message_id = m.id) AS recipients
+          FROM crew_messages m JOIN worksites s ON s.id = m.worksite_id
+          WHERE m.sent_by = ?1 ORDER BY m.message_date, m.sent_at`,
+  },
+  {
+    name: 'rateLimitRefusals',
+    by: 'user',
+    sql: `SELECT minute FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1 ORDER BY minute`,
+  },
+  {
+    name: 'worker',
+    by: 'worker',
+    sql: `SELECT id, display_name AS displayName, active, created_at AS createdAt, updated_at AS updatedAt
+          FROM workers WHERE id = ?1`,
+  },
+  {
+    name: 'engagements',
+    by: 'worker',
+    sql: `SELECT e.id, m.display_name AS employer, e.starts_on AS startsOn, e.ends_on AS endsOn
+          FROM engagements e JOIN employers m ON m.id = e.employer_id WHERE e.worker_id = ?1 ORDER BY e.starts_on`,
+  },
+  {
+    name: 'assignments',
+    by: 'worker',
+    sql: `SELECT a.id, s.label AS worksite, a.site_role AS siteRole, a.starts_on AS startsOn, a.ends_on AS endsOn
+          FROM assignments a JOIN worksites s ON s.id = a.worksite_id WHERE a.worker_id = ?1 ORDER BY a.starts_on`,
+  },
+  {
+    name: 'timeEvents',
+    by: 'worker',
+    sql: `SELECT e.id, e.sequence, e.event_type AS type, e.occurred_at AS occurredAt, e.received_at AS receivedAt,
+            s.label AS worksite, e.source
+          FROM time_events e LEFT JOIN worksites s ON s.id = e.worksite_id WHERE e.worker_id = ?1 ORDER BY e.sequence`,
+  },
+  {
+    name: 'siteLinks',
+    by: 'worker',
+    sql: `SELECT c.id, c.event_id AS eventId, s.label AS worksite, c.reason, c.created_at AS createdAt
+          FROM time_corrections c JOIN time_events e ON e.id = c.event_id LEFT JOIN worksites s ON s.id = c.worksite_id
+          WHERE e.worker_id = ?1 ORDER BY c.created_at`,
+  },
+  {
+    name: 'timeAdjustments',
+    by: 'worker',
+    sql: `SELECT a.id, a.kind, a.event_type AS type, a.occurred_at AS occurredAt, s.label AS worksite,
+            a.target_event_id AS targetEventId, a.reason, u.display_name AS madeBy, a.created_at AS createdAt
+          FROM time_adjustments a LEFT JOIN worksites s ON s.id = a.worksite_id LEFT JOIN users u ON u.id = a.actor_user_id
+          WHERE a.worker_id = ?1 ORDER BY a.created_at`,
+  },
+  {
+    name: 'timesheets',
+    by: 'worker',
+    sql: `SELECT week_start AS weekStart, state, revision, submitted_at AS submittedAt, approved_at AS approvedAt,
+            snapshot, updated_at AS updatedAt
+          FROM timesheets WHERE worker_id = ?1 ORDER BY week_start`,
+  },
+  {
+    name: 'timesheetApprovals',
+    by: 'worker',
+    sql: `SELECT a.id, a.week_start AS weekStart, a.sequence, a.revision, a.snapshot, ua.display_name AS approvedBy,
+            a.approved_at AS approvedAt, ur.display_name AS reopenedBy, a.reopened_at AS reopenedAt, a.reopen_reason AS reopenReason
+          FROM timesheet_approvals a LEFT JOIN users ua ON ua.id = a.approved_by LEFT JOIN users ur ON ur.id = a.reopened_by
+          WHERE a.worker_id = ?1 ORDER BY a.week_start, a.sequence`,
+  },
+  {
+    name: 'workOrders',
+    by: 'worker',
+    sql: `SELECT o.id, s.label AS worksite, o.title, o.description, o.planned_on AS plannedOn, o.state,
+            o.completion_note AS completionNote, o.created_at AS createdAt, o.updated_at AS updatedAt
+          FROM work_orders o JOIN worksites s ON s.id = o.worksite_id WHERE o.assignee_worker_id = ?1 ORDER BY o.planned_on`,
+  },
+  {
+    name: 'photos',
+    by: 'user',
+    sql: `SELECT id, work_order_id AS workOrderId, content_type AS contentType, size_bytes AS sizeBytes, sha256,
+            state, created_at AS createdAt,
+            '/api/v1/work-orders/' || work_order_id || '/photos/' || id AS download
+          FROM work_order_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
+  },
+  {
+    // Snags the person recorded (BC19, ADR 0037), with their state now and who must fix them.
+    name: 'snagsRecorded',
+    by: 'user',
+    sql: `SELECT n.id, s.label AS worksite, n.location, n.description, e.display_name AS responsible,
+            n.state, n.recorded_at AS recordedAt, n.updated_at AS updatedAt
+          FROM snags n JOIN worksites s ON s.id = n.worksite_id
+          LEFT JOIN employers e ON e.id = n.responsible_employer_id
+          WHERE n.recorded_by = ?1 ORDER BY n.recorded_at`,
+  },
+  {
+    // Changes the person made to snags: named who fixes it, fixed, accepted or reopened.
+    name: 'snagChanges',
+    by: 'user',
+    sql: `SELECT c.id, c.snag_id AS snagId, c.action, c.state_after AS stateAfter, c.occurred_at AS occurredAt
+          FROM snag_changes c WHERE c.actor_user_id = ?1 AND c.action <> 'record' ORDER BY c.occurred_at`,
+  },
+  {
+    // Photos of snags the person took (BC19); they are erased with the person.
+    name: 'snagPhotos',
+    by: 'user',
+    sql: `SELECT id, snag_id AS snagId, content_type AS contentType, size_bytes AS sizeBytes, sha256,
+            state, created_at AS createdAt,
+            '/api/v1/snags/' || snag_id || '/photos/' || id AS download
+          FROM snag_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
+  },
+  {
+    // Materials the person booked or reversed on work orders (E1, ADR 0026).
+    name: 'materials',
+    by: 'user',
+    sql: `SELECT m.id, m.work_order_id AS workOrderId, o.title AS workOrder, m.item,
+            m.quantity_thousandths AS quantityThousandths, m.unit, m.reverses_id AS reversesId,
+            m.booked_at AS bookedAt
+          FROM work_order_materials m JOIN work_orders o ON o.id = m.work_order_id
+          WHERE m.booked_by = ?1 ORDER BY m.booked_at`,
+  },
+  {
+    name: 'shifts',
+    by: 'worker',
+    sql: `SELECT h.id, s.label AS worksite, h.shift_date AS date, h.starts_at AS startsAt, h.ends_at AS endsAt, h.note,
+            h.day_off_reason AS dayOffReason
+          FROM shifts h JOIN worksites s ON s.id = h.worksite_id WHERE h.worker_id = ?1 ORDER BY h.shift_date, h.starts_at`,
+  },
+  {
+    name: 'absences',
+    by: 'worker',
+    sql: `SELECT id, absence_date AS date, starts_at AS startsAt, ends_at AS endsAt, reason
+          FROM absences WHERE worker_id = ?1 ORDER BY absence_date, starts_at`,
+  },
+  {
+    // Holiday and absence requests (E2, ADR 0024): reason category, days and decisions.
+    name: 'absenceRequests',
+    by: 'worker',
+    sql: `SELECT r.id, r.category, r.first_date AS firstDate, r.last_date AS lastDate, r.minutes,
+            (SELECT json_group_array(json_object('date', d.day_date, 'startsAt', d.starts_at,
+                'endsAt', d.ends_at, 'minutes', d.minutes))
+               FROM (SELECT * FROM absence_request_days WHERE request_id = r.id ORDER BY day_date) d) AS days,
+            r.state, r.decision_reason AS decisionReason, u.display_name AS decidedBy,
+            r.decided_at AS decidedAt, r.created_at AS createdAt, r.updated_at AS updatedAt
+          FROM absence_requests r LEFT JOIN users u ON u.id = r.decided_by
+          WHERE r.worker_id = ?1 ORDER BY r.first_date`,
+  },
+  {
+    // Crew messages sent to the person (BC20, ADR 0034), every version and their confirmation.
+    name: 'crewMessagesReceived',
+    by: 'worker',
+    sql: `SELECT m.id, s.label AS worksite, m.message_date AS date, m.kind,
+            m.original_language AS originalLanguage,
+            (SELECT json_group_array(json_object('language', v.language, 'body', v.body))
+               FROM (SELECT * FROM crew_message_versions WHERE message_id = m.id ORDER BY position) v) AS versions,
+            u.display_name AS sentBy, m.sent_at AS sentAt,
+            r.confirmed_at AS confirmedAt, r.confirmed_language AS confirmedLanguage
+          FROM crew_message_recipients r JOIN crew_messages m ON m.id = r.message_id
+          JOIN worksites s ON s.id = m.worksite_id JOIN users u ON u.id = m.sent_by
+          WHERE r.worker_id = ?1 ORDER BY m.message_date, m.sent_at`,
+  },
+  {
+    // Official attendance submissions (BE2): provider, action, times and the provider's receipt.
+    name: 'officialSubmissions',
+    by: 'worker',
+    sql: `SELECT o.id, o.provider, o.action, s.label AS worksite, o.declaration_reference AS declarationReference,
+            o.occurred_at AS occurredAt, o.registration_date AS registrationDate, o.state,
+            o.receipt_reference AS receiptReference, o.created_at AS createdAt
+          FROM official_submissions o JOIN worksites s ON s.id = o.worksite_id WHERE o.worker_id = ?1
+          ORDER BY o.created_at`,
+  },
+  {
+    // Vehicles and trips (E3): odometer readings only, never a location.
+    name: 'vehicleAssignments',
+    by: 'worker',
+    sql: `SELECT a.id, v.label AS vehicle, v.plate, a.starts_on AS startsOn, a.ends_on AS endsOn
+          FROM vehicle_assignments a JOIN vehicles v ON v.id = a.vehicle_id WHERE a.worker_id = ?1
+          ORDER BY a.starts_on`,
+  },
+  {
+    name: 'trips',
+    by: 'worker',
+    sql: `SELECT t.id, v.label AS vehicle, v.plate, v.odometer_unit AS unit, t.trip_date AS tripDate,
+            t.recorded_start_reading AS recordedStartReading, t.recorded_end_reading AS recordedEndReading,
+            t.start_reading AS startReading, t.end_reading AS endReading, t.purpose, s.label AS worksite,
+            t.recorded_at AS recordedAt
+          FROM vehicle_trips t JOIN vehicles v ON v.id = t.vehicle_id LEFT JOIN worksites s ON s.id = t.worksite_id
+          WHERE t.worker_id = ?1 ORDER BY t.trip_date, t.start_reading`,
+  },
+  {
+    name: 'tripCorrections',
+    by: 'worker',
+    sql: `SELECT c.id, c.trip_id AS tripId, c.previous_start_reading AS previousStartReading,
+            c.previous_end_reading AS previousEndReading, c.start_reading AS startReading,
+            c.end_reading AS endReading, c.reason, u.display_name AS madeBy, c.corrected_at AS correctedAt
+          FROM vehicle_trip_corrections c JOIN vehicle_trips t ON t.id = c.trip_id
+            LEFT JOIN users u ON u.id = c.corrected_by
+          WHERE t.worker_id = ?1 ORDER BY c.corrected_at`,
+  },
+  {
+    // Restricted identifiers (ADR 0019): whether a national number is held, never the number.
+    name: 'officialIdentifiers',
+    by: 'worker',
+    sql: `SELECT '•••••••' || national_number_last4 AS nationalNumber, updated_at AS updatedAt
+          FROM worker_official_ids WHERE worker_id = ?1`,
+  },
+  {
+    // Agency invoices (BC15, ADR 0038): the hours an agency invoiced for this person, and what
+    // the office decided about them, withdrawn lines too.
+    name: 'agencyInvoiceLines',
+    by: 'worker',
+    sql: `SELECT l.id, e.display_name AS agency, l.week_start AS weekStart,
+            l.invoice_reference AS invoiceReference, l.invoiced_minutes AS invoicedMinutes,
+            l.decision, l.decision_note AS decisionNote,
+            l.decided_approved_minutes AS decidedApprovedMinutes, u.display_name AS decidedBy,
+            l.decided_at AS decidedAt, l.withdrawn_at AS withdrawnAt
+          FROM agency_invoice_lines l JOIN employers e ON e.id = l.employer_id
+            LEFT JOIN users u ON u.id = l.decided_by
+          WHERE l.worker_id = ?1 ORDER BY l.week_start, l.created_at`,
+  },
+  {
+    // The dossier (BC4, ADR 0031): the documents recorded for this person, withdrawn ones too.
+    name: 'dossierDocuments',
+    by: 'worker',
+    sql: `SELECT id, kind, label, reference, issuing_country AS issuingCountry,
+            valid_from AS validFrom, valid_until AS validUntil, note, checked_on AS checkedOn,
+            withdrawn_on AS withdrawnOn
+          FROM dossier_documents WHERE worker_id = ?1 ORDER BY valid_from`,
+  },
+  {
+    name: 'auditEvents',
+    by: 'both',
+    sql: `SELECT id, CASE WHEN actor_user_id = ?1 THEN 'by this person' ELSE 'about this person' END AS relation,
+            action, resource_type AS resourceType, resource_id AS resourceId, occurred_at AS occurredAt
+          FROM audit_events
+          WHERE actor_user_id = ?1 OR resource_id IN (?1, ?2) OR resource_id LIKE ?2 || '/%'
+          ORDER BY occurred_at LIMIT 10000`,
+  },
+];
+
+export class D1PrivacyStore implements PrivacyStore, ErasureStore {
+  constructor(
+    private readonly db: D1Database,
+    private readonly newId: () => string = () => crypto.randomUUID(),
+  ) {}
+
+  async resolve(
+    userId: string | null,
+    workerId: string | null,
+  ): Promise<{ userId: string | null; workerId: string | null } | null> {
+    if (workerId !== null) {
+      const rows = await this.db
+        .prepare('SELECT id, user_id FROM workers WHERE id = ?')
+        .bind(workerId)
+        .all<{ id: string; user_id: string | null }>();
+      const row = rows.results[0];
+      return row === undefined ? null : { userId: row.user_id, workerId: row.id };
+    }
+    if (userId === null) return null;
+    const users = await this.db.prepare('SELECT id FROM users WHERE id = ?').bind(userId).all();
+    if (users.results.length === 0) return null;
+    const workers = await this.db
+      .prepare('SELECT id FROM workers WHERE user_id = ?')
+      .bind(userId)
+      .all<{ id: string }>();
+    return { userId, workerId: workers.results[0]?.id ?? null };
+  }
+
+  async collect(
+    userId: string | null,
+    workerId: string | null,
+    options: { readonly includeComplianceEvidence: boolean },
+  ): Promise<PersonalDataExport['sections']> {
+    const sections = options.includeComplianceEvidence
+      ? [...SECTIONS, COMPLIANCE_EVIDENCE]
+      : SECTIONS;
+    const results = await this.db.batch(
+      sections.map((section) => {
+        const statement = this.db.prepare(section.sql);
+        // D1 wants exactly the parameters a query uses: user and worker sections use ?1, the audit section both.
+        if (section.by === 'user') return statement.bind(userId ?? NONE);
+        if (section.by === 'worker') return statement.bind(workerId ?? NONE);
+        return statement.bind(userId ?? NONE, workerId ?? NONE);
+      }),
+    );
+    return Object.fromEntries(
+      sections.map((section, index) => [
+        section.name,
+        (results[index]?.results ?? []) as Record<string, unknown>[],
+      ]),
+    );
+  }
+
+  async recordExport(
+    actorId: string,
+    userId: string | null,
+    workerId: string | null,
+    at: string,
+  ): Promise<void> {
+    await this.db
+      .prepare(
+        `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+         VALUES (?, ?, 'privacy.export', 'person', ?, ?, json_object('userId', ?, 'workerId', ?))`,
+      )
+      .bind(this.newId(), actorId, workerId ?? userId ?? '', at, userId, workerId)
+      .run();
+  }
+
+  async subject(userId: string | null, workerId: string | null): Promise<ErasureSubject | null> {
+    const ids = await this.resolve(userId, workerId);
+    if (ids === null) return null;
+    const [users, workers] = await this.db.batch([
+      this.db
+        .prepare('SELECT display_name, erased_at FROM users WHERE id = ?1')
+        .bind(ids.userId ?? NONE),
+      this.db
+        .prepare('SELECT display_name, erased_at FROM workers WHERE id = ?1')
+        .bind(ids.workerId ?? NONE),
+    ]);
+    type Named = { display_name: string; erased_at: string | null };
+    const user = (users?.results as Named[] | undefined)?.[0];
+    const worker = (workers?.results as Named[] | undefined)?.[0];
+    return {
+      ...ids,
+      userName: user?.display_name ?? null,
+      workerName: worker?.display_name ?? null,
+      erased: (user?.erased_at ?? worker?.erased_at ?? null) !== null,
+    };
+  }
+
+  async facts(
+    userId: string | null,
+    workerId: string | null,
+    today: string,
+    now: string,
+  ): Promise<ErasureFacts> {
+    const u = userId ?? NONE;
+    const w = workerId ?? NONE;
+    const count = (sql: string, ...values: unknown[]): D1PreparedStatement =>
+      this.db.prepare(`SELECT count(*) AS n FROM ${sql}`).bind(...values);
+    const results = await this.db.batch([
+      count("users WHERE id = ?1 AND status = 'active'", u),
+      count('sessions WHERE user_id = ?1 AND revoked_at IS NULL AND expires_at > ?2', u, now),
+      count('engagements WHERE worker_id = ?1 AND (ends_on IS NULL OR ends_on >= ?2)', w, today),
+      count('assignments WHERE worker_id = ?1 AND (ends_on IS NULL OR ends_on >= ?2)', w, today),
+      count('shifts WHERE worker_id = ?1 AND shift_date >= ?2', w, today),
+
+      count(
+        `work_orders WHERE state <> 'accepted' AND (assignee_worker_id = ?2
+           OR id IN (SELECT work_order_id FROM work_order_photos WHERE uploader_user_id = ?1)
+           OR id IN (SELECT work_order_id FROM work_order_materials WHERE booked_by = ?1)
+           OR id IN (SELECT work_order_id FROM work_order_signatures WHERE captured_by = ?1))`,
+        u,
+        w,
+      ),
+      count("timesheets WHERE worker_id = ?1 AND state <> 'approved'", w),
+      this.db
+        .prepare(
+          `SELECT occurred_at FROM time_events WHERE worker_id = ?1 AND event_type = 'start'
+           UNION ALL SELECT occurred_at FROM time_adjustments WHERE worker_id = ?1 AND kind = 'add' AND event_type = 'start'`,
+        )
+        .bind(w),
+      this.db
+        .prepare("SELECT week_start FROM timesheets WHERE worker_id = ?1 AND state = 'approved'")
+        .bind(w),
+      // Last, so the positions above stay as they are.
+      count(
+        'vehicle_assignments WHERE worker_id = ?1 AND (ends_on IS NULL OR ends_on >= ?2)',
+        w,
+        today,
+      ),
+    ]);
+    const n = (index: number): number =>
+      (results[index]?.results[0] as { n: number } | undefined)?.n ?? 0;
+    return {
+      memberActive: n(0) > 0,
+      liveSessions: n(1),
+      activeEngagements: n(2),
+      activeAssignments: n(3),
+      activeVehicleAssignments: n(9),
+      futureShifts: n(4),
+      openWorkOrders: n(5),
+      unapprovedTimesheets: n(6),
+      starts: ((results[7]?.results ?? []) as { occurred_at: string }[]).map((r) => r.occurred_at),
+      approvedWeeks: new Set(
+        ((results[8]?.results ?? []) as { week_start: string }[]).map((r) => r.week_start),
+      ),
+    };
+  }
+
+  async uploadedPhotos(userId: string | null): Promise<{ id: string; objectKey: string }[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
+         UNION ALL SELECT id, object_key FROM snag_photos WHERE uploader_user_id = ?1`,
+      )
+      .bind(userId ?? NONE)
+      .all<{ id: string; object_key: string }>();
+    return rows.results.map((row) => ({ id: row.id, objectKey: row.object_key }));
+  }
+
+  async erase(subject: ErasureSubject, actorId: string, at: string): Promise<ErasureOutcome> {
+    const u = subject.userId ?? NONE;
+    const w = subject.workerId ?? NONE;
+    const label = '(SELECT display_name FROM workers WHERE id = ?1)';
+    // The label's number comes from a counter that never goes back: the nightly retention run can
+    // later delete an erased worker, and counting erased rows would then give a number out twice.
+    const bump = (kind: 'worker' | 'member', table: string, id: string): D1PreparedStatement =>
+      this.db
+        .prepare(
+          `INSERT INTO erasure_labels (kind, last_number)
+           SELECT ?2, 1 WHERE EXISTS (SELECT 1 FROM ${table} WHERE id = ?1 AND erased_at IS NULL)
+           ON CONFLICT (kind) DO UPDATE SET last_number = last_number + 1`,
+        )
+        .bind(id, kind);
+    const results = await this.db.batch([
+      bump('worker', 'workers', w),
+      bump('member', 'users', u),
+      this.db
+        .prepare(
+          `UPDATE workers SET display_name = 'Former worker ' || (SELECT last_number FROM erasure_labels WHERE kind = 'worker'),
+             erased_at = ?2, active = 0, version = version + 1, updated_at = ?2
+           WHERE id = ?1 AND erased_at IS NULL`,
+        )
+        .bind(w, at),
+      this.db
+        .prepare(
+          `UPDATE users SET display_name = 'Former member ' || (SELECT last_number FROM erasure_labels WHERE kind = 'member'),
+             oidc_issuer = NULL, oidc_subject = NULL, erased_at = ?2, version = version + 1, updated_at = ?2
+           WHERE id = ?1 AND erased_at IS NULL`,
+        )
+        .bind(u, at),
+      this.db.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(u),
+      this.db
+        .prepare(
+          'DELETE FROM auth_flows WHERE invitation_id IN (SELECT id FROM invitations WHERE accepted_user_id = ?1)',
+        )
+        .bind(u),
+      this.db.prepare('DELETE FROM invitations WHERE accepted_user_id = ?1').bind(u),
+      this.db.prepare('DELETE FROM absences WHERE worker_id = ?1').bind(w),
+      // A photo shared with customers (BC18) stops being shown with it.
+      this.db
+        .prepare(
+          'DELETE FROM shared_photos WHERE photo_id IN (SELECT id FROM work_order_photos WHERE uploader_user_id = ?1)',
+        )
+        .bind(u),
+      this.db.prepare('DELETE FROM work_order_photos WHERE uploader_user_id = ?1').bind(u),
+      // Approval snapshots carry the name shown in exports: replace it with the label.
+      this.db
+        .prepare(
+          `UPDATE timesheets SET snapshot = json_set(snapshot, '$.workerName', ${label})
+           WHERE worker_id = ?1 AND snapshot IS NOT NULL AND json_extract(snapshot, '$.workerName') IS NOT NULL`,
+        )
+        .bind(w),
+      this.db
+        .prepare(
+          `UPDATE timesheet_approvals SET snapshot = json_set(snapshot, '$.workerName', ${label})
+           WHERE worker_id = ?1 AND json_extract(snapshot, '$.workerName') IS NOT NULL`,
+        )
+        .bind(w),
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           VALUES (?1, ?2, 'privacy.erase', 'person', ?3, ?4,
+             json_object('userId', ?5, 'workerId', ?6,
+               'workerLabel', (SELECT display_name FROM workers WHERE id = ?6),
+               'memberLabel', (SELECT display_name FROM users WHERE id = ?5)))`,
+        )
+        .bind(this.newId(), actorId, subject.workerId ?? subject.userId ?? '', at, u, w),
+      this.db.prepare('SELECT display_name FROM workers WHERE id = ?1').bind(w),
+      this.db.prepare('SELECT display_name FROM users WHERE id = ?1').bind(u),
+      // Last, so the reads above keep their positions: minutes their changes hit a rate limit.
+      this.db
+        .prepare("DELETE FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1")
+        .bind(u),
+      // Their absence requests, with days and history; the planned days went with the absences.
+      ...[
+        'DELETE FROM absence_request_changes WHERE request_id IN (SELECT id FROM absence_requests WHERE worker_id = ?1)',
+        'DELETE FROM absence_request_days WHERE request_id IN (SELECT id FROM absence_requests WHERE worker_id = ?1)',
+        'DELETE FROM absence_requests WHERE worker_id = ?1',
+      ].map((sql) => this.db.prepare(sql).bind(w)),
+      this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
+      // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
+      this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
+      // Photos of snags they took (BC19, ADR 0037); the snags themselves stay, signed by the label.
+      this.db.prepare('DELETE FROM snag_photos WHERE uploader_user_id = ?1').bind(u),
+    ]);
+    const name = (index: number): string | null =>
+      (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;
+    return {
+      workerLabel: name(13),
+      memberLabel: name(14),
+      photosDeleted: (results[9]?.meta.changes ?? 0) + (results.at(-1)?.meta.changes ?? 0),
+    };
+  }
+}
