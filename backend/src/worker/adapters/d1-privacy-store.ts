@@ -137,7 +137,8 @@ const SECTIONS: readonly {
   {
     name: 'shifts',
     by: 'worker',
-    sql: `SELECT h.id, s.label AS worksite, h.shift_date AS date, h.starts_at AS startsAt, h.ends_at AS endsAt, h.note
+    sql: `SELECT h.id, s.label AS worksite, h.shift_date AS date, h.starts_at AS startsAt, h.ends_at AS endsAt, h.note,
+            h.day_off_reason AS dayOffReason
           FROM shifts h JOIN worksites s ON s.id = h.worksite_id WHERE h.worker_id = ?1 ORDER BY h.shift_date, h.starts_at`,
   },
   {

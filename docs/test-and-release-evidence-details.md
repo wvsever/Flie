@@ -722,6 +722,19 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
+**Results: the company's days off in planning (BC12, first slice), 3 December 2026** — [ADR 0031](adr/0031-company-calendar.md), proposed and not yet accepted, migration `0039`. Local only, synthetic calendars invented for the tests and the demo; the project ships no dates as law.
+
+`npm run check` passed with exit 0 in 5 minutes 21 seconds: 880 backend tests in workerd and 21 on Node.js, 370 Angular tests, workload 2, a first download of 299.90 kB raw and 80.98 kB with Brotli, smoke 14/14, backup 18/18 over 57 tables, bootstrap 10/10, Node host 15/15, 11 demo browser tests and 152 Playwright tests. Earlier runs failed on a second `status` region in the plan form, on the file example scrolling sideways at 320 CSS pixels and on a first download of 300.17 kB; all three were fixed before this run.
+
+| Check | Actual result |
+|---|---|
+| Calendar | An administrator adds a rest day and a two-week closure; listing a range returns what overlaps it. A replayed add is 201 with `replayed: true`; the same id with other content, or one known id among new ones, is 409 `mutation-reused` and adds nothing. An end before the start, more than 42 days, an impossible date, an unknown kind, an empty source, no entries and more than 30 entries in one request are 422. Removing twice is 404. |
+| Planning on a day off | A shift on a day off without a reason, or with only spaces, is 409 `company-day-off`; with a reason it is added and keeps the reason; an ordinary day keeps no reason. Adding or removing calendar entries leaves the published revisions unchanged. |
+| Today | `/me/schedule` lists the days off from today for 60 days, without the source; past entries and one 60 days ahead are left out. |
+| Access | Supervisors and workers get 403 on the calendar; the audit records `calendar.add` and `calendar.delete` under `calendar-entry`, kept for the audit retention period. |
+| Screens | Angular tests cover reading a spreadsheet file (`;` or `,`, a BOM, quoted cells, day-first dates, problems per line), sending 31 lines as 30 and 1, adding by hand, the striped day off in the plan with its warning, and asking for the reason. The browser test loads a file, plans on the rest day with a reason, publishes, shows the worker the days off and removes them again; axe passes and `/plan/calendar` fits at 320 CSS pixels in three languages. |
+| Demo | The demo company has a rest day and a building holiday marked as invented, with one shift planned on the rest day for an urgent repair; the self-check passes and the demo guide test finds both on Today and in planning. |
+
 **Results: the chain of companies on a project (BC2, first slice), 3 December 2026** — [ADR 0030](adr/0030-project-chain.md), accepted, migration `0038`. Local only, synthetic company numbers and references; nothing sent.
 
 `npm run check` passed with exit 0 in 5 minutes 54 seconds on the first run: 798 backend tests in workerd and 21 on Node.js, 304 Angular tests, workload 2, a first download of 299.36 kB raw and 80.92 kB with Brotli, smoke 14/14, backup 18/18 over 49 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 144 Playwright tests.

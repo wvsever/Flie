@@ -12,7 +12,9 @@ import type { Worker, Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { AbsenceCategory } from '../shared/absences';
+import { entriesOn, type CalendarEntry, type CalendarKind } from '../shared/calendar';
 import { holdFocus } from '../shared/focus';
+import { RouterLink } from '@angular/router';
 import { AbsenceReview } from './absence-review';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 
@@ -25,6 +27,8 @@ interface PlanShift {
   readonly startsAt: string;
   readonly endsAt: string;
   readonly note: string;
+  /** Why the shift is on a company day off; null when the day was not off when planned (BC12). */
+  readonly dayOffReason: string | null;
 }
 interface PlanAbsence {
   readonly id: string;
@@ -43,12 +47,14 @@ interface Plan {
   readonly absences: PlanAbsence[];
   readonly latestRevision: { readonly number: number; readonly publishedAt: string } | null;
   readonly unpublished: boolean;
+  /** The company's days off that touch the week (BC12, ADR 0031). */
+  readonly calendar: CalendarEntry[];
 }
 
 /** Administrators plan shifts per worker and site, then publish a revision workers see. */
 @Component({
   selector: 'flie-plan',
-  imports: [AbsenceReview],
+  imports: [AbsenceReview, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .page.plan-page {
@@ -169,6 +175,37 @@ interface Plan {
     .entry-absence {
       background: var(--surface-2);
       border-style: dashed;
+    }
+    /* A company day off (BC12): striped, so it reads without colour too. */
+    .week-grid td.day-off {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--surface-2),
+        var(--surface-2) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+    .day-off-name {
+      display: block;
+      color: var(--muted);
+      font-size: 0.6875rem;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+    .entry-warning {
+      border-color: var(--danger);
+    }
+    .entry-note {
+      font-size: 0.75rem;
+      overflow-wrap: anywhere;
+    }
+    .entry-warning .entry-note {
+      color: var(--danger);
+      font-weight: 600;
+    }
+    .calendar-link {
+      margin: 0.5rem 0 0;
     }
     .entry-remove {
       position: absolute;
@@ -318,6 +355,9 @@ interface Plan {
             {{ i18n.t('plan.publish') }}
           </button>
         </div>
+        <p class="small calendar-link">
+          <a routerLink="/plan/calendar">{{ i18n.t('plan.calendarLink') }}</a>
+        </p>
       </section>
 
       <flie-absence-review (changed)="reload()" />
@@ -336,6 +376,11 @@ interface Plan {
             </button>
           </div>
         </div>
+        @if (unexplained() > 0) {
+          <p class="notice notice-error" role="status">
+            {{ i18n.t('plan.dayOffWarnings', { n: unexplained() }) }}
+          </p>
+        }
 
         @if (wide()) {
           <!-- People down the side, days across: the whole week of a crew on one screen. -->
@@ -352,6 +397,9 @@ interface Plan {
                   @for (day of dayLabels(); track day.date) {
                     <th scope="col" [class.today]="day.date === today">
                       <abbr [attr.title]="day.long">{{ day.short }}</abbr>
+                      @for (off of daysOffOn(day.date); track off.id) {
+                        <span class="day-off-name">{{ off.name }}</span>
+                      }
                     </th>
                   }
                   <th scope="col" class="col-total">{{ i18n.t('timesheets.total') }}</th>
@@ -362,14 +410,17 @@ interface Plan {
                   <tr>
                     <th scope="row">{{ person.name }}</th>
                     @for (day of days(); track day) {
-                      <td [class.today]="day === today">
+                      <td [class.today]="day === today" [class.day-off]="isDayOff(day)">
                         <div class="cell">
                           @for (shift of shiftsFor(person.id, day); track shift.id) {
-                            <div class="entry">
+                            <div class="entry" [class.entry-warning]="unexplainedShift(shift)">
                               <span class="entry-time"
                                 >{{ shift.startsAt }}–{{ shift.endsAt }}</span
                               >
                               <span class="entry-site">{{ shift.worksiteLabel }}</span>
+                              @if (dayOffNote(shift); as note) {
+                                <span class="entry-note">{{ note }}</span>
+                              }
                               <button
                                 type="button"
                                 class="entry-remove"
@@ -462,13 +513,22 @@ interface Plan {
               >
                 <span>{{ day.weekday }}</span>
                 <strong>{{ day.dayOfMonth }}</strong>
-                <span class="day-count">{{ countOn(day.date) }}</span>
+                <span class="day-count"
+                  >{{ countOn(day.date)
+                  }}{{ isDayOff(day.date) ? ' · ' + i18n.t('plan.off') : '' }}</span
+                >
               </button>
             }
           </div>
           <h3 class="visually-hidden">
             {{ i18n.formatDate(selectedDay() + 'T12:00:00Z', 'UTC') }}
           </h3>
+          @for (off of daysOffOn(selectedDay()); track off.id) {
+            <p class="small">
+              <span class="badge" data-status="draft">{{ i18n.t('plan.off') }}</span>
+              {{ off.name }} · {{ kindLabel(off.kind) }}
+            </p>
+          }
           <ul class="rows day-list">
             @for (shift of shiftsOn(selectedDay()); track shift.id) {
               <li class="row">
@@ -477,6 +537,11 @@ interface Plan {
                   <span class="row-meta"
                     >{{ shift.startsAt }}–{{ shift.endsAt }} · {{ shift.worksiteLabel }}</span
                   >
+                  @if (dayOffNote(shift); as note) {
+                    <span class="row-meta" [class.entry-warning]="unexplainedShift(shift)">
+                      <span class="entry-note">{{ note }}</span>
+                    </span>
+                  }
                 </div>
                 <button
                   type="button"
@@ -579,7 +644,7 @@ interface Plan {
                   type="date"
                   required
                   [value]="date()"
-                  (input)="date.set($any($event.target).value)"
+                  (input)="setDate($any($event.target).value)"
                 />
               </div>
               <div class="field">
@@ -603,6 +668,29 @@ interface Plan {
                 />
               </div>
             </div>
+            @if (kind() === 'shift' && formDaysOff().length > 0) {
+              <p class="notice notice-error" id="plan-day-off-warning">
+                {{
+                  i18n.t('plan.dayOffWarning', {
+                    date: i18n.formatLocalDate(date()),
+                    names: dayOffNames(formDaysOff()),
+                  })
+                }}
+              </p>
+              <div class="field">
+                <label class="field-label" for="plan-day-off-reason">{{
+                  i18n.t('plan.dayOffReason')
+                }}</label>
+                <input
+                  id="plan-day-off-reason"
+                  required
+                  maxlength="200"
+                  aria-describedby="plan-day-off-warning"
+                  [value]="dayOffReason()"
+                  (input)="dayOffReason.set($any($event.target).value)"
+                />
+              </div>
+            }
             @if (kind() === 'absence') {
               <div class="field">
                 <label class="field-label" for="plan-reason">{{ i18n.t('plan.reason') }}</label>
@@ -681,12 +769,21 @@ export class PlanPage implements OnInit {
   protected readonly startsAt = signal('07:00');
   protected readonly endsAt = signal('15:30');
   protected readonly reason = signal('');
+  /** The days off on the form's date, which may lie outside the week on screen (BC12). */
+  protected readonly formDaysOff = signal<CalendarEntry[]>([]);
+  protected readonly dayOffReason = signal('');
   protected readonly canAdd = computed(
     () =>
       this.workerId() !== '' &&
       this.date() !== '' &&
       this.startsAt() < this.endsAt() &&
-      (this.kind() === 'absence' || this.siteId() !== ''),
+      (this.kind() === 'absence' ||
+        (this.siteId() !== '' &&
+          (this.formDaysOff().length === 0 || this.dayOffReason().trim() !== ''))),
+  );
+  /** Shifts this week on a day off with no reason, such as a day added after they were planned. */
+  protected readonly unexplained = computed(
+    () => (this.plan()?.shifts ?? []).filter((shift) => this.unexplainedShift(shift)).length,
   );
 
   /** Everyone who can be planned, plus anyone already planned this week, by name. */
@@ -705,6 +802,7 @@ export class PlanPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    void this.loadFormDay();
     void this.api.get<{ workers: Worker[] }>('/workers').then(({ workers }) => {
       this.workers.set(workers.filter((worker) => worker.active));
     });
@@ -729,6 +827,58 @@ export class PlanPage implements OnInit {
 
   protected absencesOn(day: string): PlanAbsence[] {
     return (this.plan()?.absences ?? []).filter((absence) => absence.date === day);
+  }
+
+  protected daysOffOn(day: string): CalendarEntry[] {
+    return entriesOn(this.plan()?.calendar ?? [], day);
+  }
+
+  protected isDayOff(day: string): boolean {
+    return this.daysOffOn(day).length > 0;
+  }
+
+  protected unexplainedShift(shift: PlanShift): boolean {
+    return shift.dayOffReason === null && this.isDayOff(shift.date);
+  }
+
+  /** What the plan says about a shift on a day off: its reason, or that it has none. */
+  protected dayOffNote(shift: PlanShift): string | null {
+    if (shift.dayOffReason !== null)
+      return this.i18n.t('plan.dayOffShift', { reason: shift.dayOffReason });
+    return this.isDayOff(shift.date)
+      ? this.i18n.t('plan.dayOffNoReason', { names: this.dayOffNames(this.daysOffOn(shift.date)) })
+      : null;
+  }
+
+  protected kindLabel(kind: CalendarKind): string {
+    return this.i18n.t(`calendar.kind.${kind}`);
+  }
+
+  protected dayOffNames(entries: readonly CalendarEntry[]): string {
+    return entries.map((entry) => entry.name).join(', ');
+  }
+
+  protected setDate(date: string): void {
+    this.date.set(date);
+    void this.loadFormDay();
+  }
+
+  /** Reads whether the form's date is a day off, so the form can ask for a reason beforehand. */
+  private async loadFormDay(): Promise<void> {
+    const date = this.date();
+    if (date === '') {
+      this.formDaysOff.set([]);
+      return;
+    }
+    try {
+      const { entries } = await this.api.get<{ entries: CalendarEntry[] }>(
+        `/calendar?from=${date}&to=${date}`,
+      );
+      if (date === this.date()) this.formDaysOff.set(entries);
+    } catch {
+      // Unknown: the server still asks for a reason if the day turns out to be off.
+      if (date === this.date()) this.formDaysOff.set([]);
+    }
   }
 
   protected shiftsFor(workerId: string, day: string): PlanShift[] {
@@ -768,7 +918,7 @@ export class PlanPage implements OnInit {
   protected prefill(workerId: string, day: string): void {
     this.kind.set('shift');
     this.workerId.set(workerId);
-    this.date.set(day);
+    this.setDate(day);
     // Focusing the field also scrolls it into view.
     document.getElementById('plan-site')?.focus();
   }
@@ -804,10 +954,18 @@ export class PlanPage implements OnInit {
           date: this.date(),
           startsAt: this.startsAt(),
           endsAt: this.endsAt(),
-          ...(shift ? { worksiteId: this.siteId() } : { reason: this.reason().trim() }),
+          ...(shift
+            ? {
+                worksiteId: this.siteId(),
+                ...(this.formDaysOff().length > 0
+                  ? { dayOffReason: this.dayOffReason().trim() }
+                  : {}),
+              }
+            : { reason: this.reason().trim() }),
         }),
       shift ? 'plan.shiftAdded' : 'plan.absenceAdded',
     );
+    if (shift) await this.loadFormDay();
   }
 
   protected async removeShift(id: string): Promise<void> {
@@ -846,8 +1004,17 @@ export class PlanPage implements OnInit {
   }
 
   private fail(error: unknown, at: 'top' | 'form' = 'top'): void {
+    // The day became a day off since the form last looked: show why, and ask for the reason.
+    const dayOff = error instanceof ApiError && error.reason === 'company-day-off';
+    if (dayOff) void this.loadFormDay();
     this.notice.set({
-      text: this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+      text: this.i18n.t(
+        dayOff
+          ? 'plan.dayOffRequired'
+          : error instanceof ApiError
+            ? error.messageKey()
+            : 'error.generic',
+      ),
       error: true,
       at,
     });

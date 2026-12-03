@@ -10,6 +10,7 @@ const SCREENS: Readonly<
     paths: [
       '/',
       '/plan',
+      '/plan/calendar',
       '/timesheets',
       '/sites',
       `/sites/${HARBOUR}`,

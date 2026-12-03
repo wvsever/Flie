@@ -648,3 +648,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Progress** — 3 December 2026: the first slice works locally with synthetic data: customer accounts by invitation, confirmed visits and "I can't be there" ([ADR 0029](adr/0029-customer-access.md#first-slice-3-december-2026)). The link, photos, approvals, and customers in export, erasure and record retention remain.
 
 **Owning detail** — [ADR 0029](adr/0029-customer-access.md)
+
+## D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05
+
+**The company's days off in planning, entered by the company with their origin**
+
+**Status** — Proposed, 3 December 2026; built locally with synthetic data for the project owner's review. Not accepted.
+
+**Decision and reason** — BC12's first slice. Administrators enter public holidays, collective rest days and the building holiday by hand or from a CSV file read in the browser, each with where its dates come from; Flie ships no dates and decides no day off. The plan marks these days and warns about shifts on them; a shift is planned on one only with a reason, which the server requires and keeps with the shift. Changing the calendar changes no shift, published plan or time record. Workers see the next 60 days' days off on Today.
+
+**Alternatives considered** — Shipping each year's Belgian public holidays and sector days, which the project cannot keep current or vouch for; a warning only, with no reason kept, which leaves no record of why a crew worked on a closure day; blocking shifts on days off, which stops urgent work the company may decide to do.
+
+**Affected tickets** — BC12, and later E2 and BC5 for counting days off.
+
+**Owning detail** — [ADR 0031](adr/0031-company-calendar.md)
