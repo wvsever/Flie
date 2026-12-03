@@ -160,7 +160,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
   },
   // A former worker: no login, deactivated before the cutoff, and nothing left that refers to
   // them. Their name goes with the row; no snapshot or audit detail holds it (ADR 0013).
-  // A former worker's restricted national number goes with them; the worker follows once it is gone.
+  // A former worker's restricted national number and dossier documents (BC4, ADR 0031) go with
+  // them; the worker follows once they are gone.
+  {
+    sql: `DELETE FROM dossier_documents WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
   {
     sql: `DELETE FROM worker_official_ids WHERE worker_id IN (
      SELECT w.id FROM workers w
@@ -173,6 +180,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      SELECT w.id FROM workers w
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
        AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
      LIMIT ?3)`,
   },
   // Customer visits go before their site: flags and history first, then the visit.

@@ -1514,6 +1514,75 @@ async function projectChain(): Promise<number> {
   return 4;
 }
 
+/**
+ * The dossier (BC4, ADR 0031): the roofer's insurance ending soon, one roofer posted to Belgium
+ * with an A1 that ends next week and no Limosa recorded, the other exempt on the adviser's word,
+ * the electrician's worker employed in Belgium with a qualification, and the electrician's
+ * insurance ended. Synthetic references only; nothing is checked with any service.
+ */
+async function dossier(): Promise<number> {
+  const add = async (body: Record<string, unknown>): Promise<void> => {
+    await api('admin', 'POST', '/dossier-documents', { id: randomUUID(), ...body });
+  };
+  const { workers } = await api<{
+    workers: {
+      id: string;
+      engagements: { id: string; endsOn: string | null; version: number }[];
+    }[];
+  }>('admin', 'GET', '/workers');
+  const posting = async (key: PersonKey, body: Record<string, unknown>): Promise<void> => {
+    const engagement = workers
+      .find((worker) => worker.id === workerOf(key))
+      ?.engagements.find((candidate) => candidate.endsOn === null);
+    if (engagement === undefined) throw new Error(`${key} has no open engagement`);
+    await api('admin', 'PUT', `/engagements/${engagement.id}/posting`, {
+      version: engagement.version,
+      ...body,
+    });
+  };
+  await add({
+    employerId: employerIds.roofer,
+    kind: 'liability-insurance',
+    reference: 'SYNTH-POLICY-0001',
+    validFrom: setupDate,
+    validUntil: addDays(today, 20),
+    checkedOn: setupDate,
+  });
+  await add({
+    employerId: employerIds.roofer,
+    kind: 'accident-insurance',
+    reference: 'SYNTH-POLICY-0002',
+    validFrom: setupDate,
+  });
+  await add({
+    employerId: employerIds.electrician,
+    kind: 'liability-insurance',
+    reference: 'SYNTH-POLICY-0003',
+    validFrom: setupDate,
+    validUntil: addDays(today, -3),
+  });
+  await posting('r1', { postingStatus: 'posted' });
+  await add({
+    workerId: workerOf('r1'),
+    kind: 'a1',
+    reference: 'SYNTH-A1-0001',
+    issuingCountry: 'PL',
+    validFrom: setupDate,
+    validUntil: addDays(today, 6),
+    checkedOn: setupDate,
+  });
+  await posting('r2', { postingStatus: 'exempt', postingNote: text.exemptNote });
+  await posting('el1', { postingStatus: 'domestic' });
+  await add({
+    workerId: workerOf('el1'),
+    kind: 'qualification',
+    label: text.qualification,
+    validFrom: setupDate,
+    validUntil: addDays(today, 700),
+  });
+  return 6;
+}
+
 async function regionsAndScope(): Promise<number> {
   let recorded = 0;
   for (const [site, region] of Object.entries(SITE_REGION) as [SiteKey, string][]) {
@@ -1750,6 +1819,10 @@ const DATE_COLUMNS = new Set([
   'effective_from',
   'evaluation_date',
   'declared_on',
+  'valid_from',
+  'valid_until',
+  'checked_on',
+  'withdrawn_on',
   // Customer visits (BC18) and their history.
   'visit_date',
   'moved_from_date',
@@ -1933,6 +2006,7 @@ async function main(): Promise<void> {
     const declared = await declarations();
     const scoped = await regionsAndScope();
     const chained = await projectChain();
+    const dossierDocuments = await dossier();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
@@ -1968,6 +2042,7 @@ async function main(): Promise<void> {
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
+      ['a dossier with an A1 ending next week', dossierDocuments === 6],
       ['a completed order signed by the customer', signatures >= 1],
       [
         'people working now (on a working day during working hours)',

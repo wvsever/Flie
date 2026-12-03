@@ -205,6 +205,15 @@ const SECTIONS: readonly {
           FROM worker_official_ids WHERE worker_id = ?1`,
   },
   {
+    // The dossier (BC4, ADR 0031): the documents recorded for this person, withdrawn ones too.
+    name: 'dossierDocuments',
+    by: 'worker',
+    sql: `SELECT id, kind, label, reference, issuing_country AS issuingCountry,
+            valid_from AS validFrom, valid_until AS validUntil, note, checked_on AS checkedOn,
+            withdrawn_on AS withdrawnOn
+          FROM dossier_documents WHERE worker_id = ?1 ORDER BY valid_from`,
+  },
+  {
     name: 'auditEvents',
     by: 'both',
     sql: `SELECT id, CASE WHEN actor_user_id = ?1 THEN 'by this person' ELSE 'about this person' END AS relation,
@@ -448,6 +457,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         'DELETE FROM absence_requests WHERE worker_id = ?1',
       ].map((sql) => this.db.prepare(sql).bind(w)),
       this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;

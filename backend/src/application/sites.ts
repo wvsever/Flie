@@ -203,6 +203,8 @@ export async function createWorker(
     employerId,
     startsOn: body['startsOn'],
     endsOn: null,
+    postingStatus: 'unknown',
+    postingNote: null,
     version: 1,
   };
   try {
@@ -284,6 +286,8 @@ export async function addEngagement(
     workerId,
     employerId,
     ...range,
+    postingStatus: 'unknown',
+    postingNote: null,
     version: 1,
   };
   await deps.store.createEngagement(allowed.value.userId, engagement, deps.clock.now());

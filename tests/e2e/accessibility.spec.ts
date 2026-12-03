@@ -16,6 +16,7 @@ const SCREENS: Readonly<
       '/obligations',
       '/workers',
       '/people',
+      '/dossier',
       '/settings',
       '/official-attendance',
       '/vehicles',

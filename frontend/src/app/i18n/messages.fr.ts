@@ -9,6 +9,7 @@ export const fr: CoreMessages = {
   'app.reload': 'Recharger',
   'nav.today': "Aujourd'hui",
   'nav.people': 'Personnes',
+  'nav.dossier': 'Dossier',
   'nav.settings': 'Paramètres',
   'nav.more': 'Plus',
   'nav.official': 'Présence officielle',

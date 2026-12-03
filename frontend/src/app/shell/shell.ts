@@ -315,6 +315,7 @@ export class Shell {
     if (role === 'admin') {
       items.push({ path: '/workers', label: 'nav.workers', icon: 'workers' });
       items.push({ path: '/people', label: 'nav.people', icon: 'people' });
+      items.push({ path: '/dossier', label: 'nav.dossier', icon: 'payroll' });
       items.push({ path: '/customers', label: 'nav.customers', icon: 'customers' });
       items.push({ path: '/payroll', label: 'nav.payroll', icon: 'payroll' });
       items.push({ path: '/vehicles', label: 'nav.vehicles', icon: 'vehicles' });

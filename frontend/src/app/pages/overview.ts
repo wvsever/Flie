@@ -15,12 +15,13 @@ import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { CARD_HEAD_STYLES } from '../shared/card-styles';
 import { Icon } from '../shared/icon';
+import { DossierReminder } from './dossier-reminder';
 import { ObligationsSummary } from './obligations-summary';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
 @Component({
   selector: 'flie-overview',
-  imports: [Icon, ObligationsSummary, RouterLink],
+  imports: [DossierReminder, Icon, ObligationsSummary, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     CARD_HEAD_STYLES,
@@ -151,6 +152,9 @@ import { ObligationsSummary } from './obligations-summary';
       </div>
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+      @if (session.isAdmin()) {
+        <flie-dossier-reminder />
       }
       @if (refusals(); as alerts) {
         <div class="notice" role="status" aria-labelledby="rate-limit-heading">
@@ -285,7 +289,7 @@ export class Overview implements OnInit {
   protected readonly i18n = inject(I18n);
   protected readonly company = inject(CompanyProfile);
   private readonly api = inject(Api);
-  private readonly session = inject(Session);
+  protected readonly session = inject(Session);
   protected readonly figures = signal<Dashboard | null>(null);
   /** Shown only when a limit was hit in the last day; administrators only. */
   protected readonly refusals = signal<RateLimitAlerts | null>(null);
