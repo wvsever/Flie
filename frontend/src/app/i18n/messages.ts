@@ -15,6 +15,7 @@ const en = {
   'app.reload': 'Reload',
   'nav.today': 'Today',
   'nav.people': 'People',
+  'nav.dossier': 'Dossier',
   'nav.settings': 'Settings',
   'nav.more': 'More',
   'nav.official': 'Official attendance',
@@ -120,6 +121,7 @@ const en = {
   'common.date': 'Date',
   'error.invalid': 'Please check the highlighted value.',
   'nav.plan': 'Plan',
+  'nav.customers': 'Customers',
 } as const;
 
 export type CoreKey = keyof typeof en;

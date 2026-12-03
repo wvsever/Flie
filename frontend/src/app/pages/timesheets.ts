@@ -25,8 +25,44 @@ import { WeekCorrections } from './week-corrections';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../shared/week-nav.css'],
   styles: `
+    .sheet-list {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .sheet-name {
+      margin: 0;
+      font-size: 1.0625rem;
+      /* A long name, or one with a long number in it, wraps instead of widening the card. */
+      overflow-wrap: anywhere;
+    }
+
+    .sheet-total {
+      font-weight: 700;
+    }
+
+    .sheet-scroll {
+      overflow-x: auto;
+    }
+
+    /* Let a timesheet card shrink to the screen; its table then scrolls inside .sheet-scroll. */
+    .sheet-list > *,
+    .sheet,
+    .sheet-scroll {
+      min-width: 0;
+    }
+
+    .sheet-scroll:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .sheet-days {
       width: 100%;
+      table-layout: fixed;
       margin: 0.75rem 0;
       border-collapse: collapse;
       font-variant-numeric: tabular-nums;
@@ -46,6 +82,16 @@ import { WeekCorrections } from './week-corrections';
     .sheet-days td,
     .sheet-days th {
       padding: 0.25rem 0.125rem;
+    }
+
+    /* Seven equal day columns and a wider total, so the days line up from person to person. */
+    @media (max-width: 1099px) {
+      .sheet-days th:last-child {
+        width: 3.5rem;
+      }
+      .sheet-days td {
+        font-size: 0.875rem;
+      }
     }
 
     /* At 320 CSS pixels (a phone at 200 % zoom) the eight columns still fit. */
@@ -166,7 +212,6 @@ import { WeekCorrections } from './week-corrections';
         font-size: 0.875rem;
       }
       .sheet-days {
-        table-layout: fixed;
         margin: 0;
       }
       /* The strip above the list names the columns; each table keeps its own header for screen readers. */

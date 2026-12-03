@@ -2,11 +2,12 @@
  * `npm run check`: every gate a change must pass before it is committed, run side by side where
  * they do not depend on each other. The steps and what each needs:
  *
- * - The static checks and the build need nothing and run first, together.
+ * - The static checks, the build and the cached migrated database (scripts/local-d1.ts) need
+ *   nothing and run first, together.
  * - The unit tests, the workload, the bundle check, the smoke test, the rehearsals and the demo
  *   walk run once the build is done; each uses its own throwaway database and port.
  * - The browser tests run last and alone: they spread over several workers of their own
- *   (tests/e2e/servers.ts), and a busy machine would only make their waits time out.
+ *   (tests/e2e/servers.ts) and already keep every core busy.
  *
  * Each step's output is printed in one piece when it ends, so steps never interleave. After a
  * failure no new step starts; the ones running finish, then the run fails with a summary.
@@ -28,16 +29,17 @@ interface Step {
 
 const STEPS: readonly Step[] = [
   { script: 'build', after: [] },
+  { script: 'local-d1', after: [] },
   { script: 'lint', after: [] },
   { script: 'typecheck', after: [] },
   { script: 'format:check', after: [] },
   { script: 'check:repo', after: [] },
   // Longest first, so the slow ones do not start last.
-  { script: 'e2e:demo', after: ['build'] },
+  { script: 'e2e:demo', after: ['build', 'local-d1'] },
   { script: 'test', after: ['build'] },
-  { script: 'rehearse:backup', after: ['build'] },
-  { script: 'rehearse:bootstrap', after: ['build'] },
-  { script: 'rehearse:node-host', after: ['build'] },
+  { script: 'rehearse:backup', after: ['build', 'local-d1'] },
+  { script: 'rehearse:bootstrap', after: ['build', 'local-d1'] },
+  { script: 'rehearse:node-host', after: ['build', 'local-d1'] },
   { script: 'smoke', after: ['build'] },
   { script: 'workload', after: ['build'] },
   { script: 'check:bundle', after: ['build'] },

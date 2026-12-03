@@ -81,3 +81,91 @@ describe('WorkOrderPhotos with an order started offline', () => {
     fixture.destroy();
   });
 });
+
+describe('WorkOrderPhotos for an administrator on a site page', () => {
+  function render(canShare: boolean) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(new MemoryDeviceStore(true)) },
+      ],
+    });
+    TestBed.inject(Session).user.set({ id: 'alex', displayName: 'Alex', role: 'admin' });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(WorkOrderPhotos);
+    fixture.componentRef.setInput('order', { ...ORDER, state: 'completed' });
+    fixture.componentRef.setInput('canShare', canShare);
+    fixture.detectChanges();
+    return { http, fixture, root: fixture.nativeElement as HTMLElement };
+  }
+
+  async function show(
+    http: HttpTestingController,
+    fixture: ReturnType<typeof render>['fixture'],
+    root: HTMLElement,
+  ): Promise<void> {
+    await settle(fixture);
+    [...root.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent.trim() === 'Show photos')
+      ?.click();
+    http.expectOne('/api/v1/work-orders/o1/photos').flush({
+      photos: [
+        { id: 'p1', createdAt: '2026-11-30T09:00:00Z', sharedAt: null },
+        { id: 'p2', createdAt: '2026-11-30T10:00:00Z', sharedAt: '2026-11-30T11:00:00Z' },
+      ],
+    });
+    await settle(fixture);
+  }
+
+  it('shares a photo with the customer and stops sharing it, saying so each time', async () => {
+    const { http, fixture, root } = render(true);
+    await show(http, fixture, root);
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+    expect(boxes.map((box) => box.checked)).toEqual([false, true]);
+    expect(boxes[0]?.closest('label')?.textContent).toContain('Show photo 1 to the customer');
+
+    boxes[0]?.click();
+    const shared = http.expectOne('/api/v1/work-orders/o1/photos/p1/share');
+    expect(shared.request.method).toBe('PUT');
+    shared.flush({ id: 'p1', createdAt: '2026-11-30T09:00:00Z', sharedAt: '2026-12-01T08:00:00Z' });
+    await settle(fixture);
+    expect(root.querySelector('[role="status"]')?.textContent).toContain(
+      'The customer now sees this photo.',
+    );
+
+    root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')[1]?.click();
+    const unshared = http.expectOne('/api/v1/work-orders/o1/photos/p2/share');
+    expect(unshared.request.method).toBe('DELETE');
+    unshared.flush({ id: 'p2', createdAt: '2026-11-30T10:00:00Z', sharedAt: null });
+    await settle(fixture);
+    expect(root.querySelector('[role="status"]')?.textContent).toContain(
+      'The customer no longer sees this photo.',
+    );
+    expect(
+      [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')].map((b) => b.checked),
+    ).toEqual([true, false]);
+    fixture.destroy();
+  });
+
+  it('explains a refusal and shows the photos as they are', async () => {
+    const { http, fixture, root } = render(true);
+    await show(http, fixture, root);
+    root.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
+    http
+      .expectOne('/api/v1/work-orders/o1/photos/p1/share')
+      .flush({ status: 409, reason: 'project-archived' }, { status: 409, statusText: 'Conflict' });
+    await settle(fixture);
+    http.expectOne('/api/v1/work-orders/o1/photos').flush({ photos: [] });
+    await settle(fixture);
+    expect(root.querySelector('.notice-error')?.textContent).toContain('This project is archived.');
+    fixture.destroy();
+  });
+
+  it('offers no share toggle to anyone else', async () => {
+    const { http, fixture, root } = render(false);
+    await show(http, fixture, root);
+    expect(root.querySelectorAll('input[type="checkbox"]').length).toBe(0);
+    fixture.destroy();
+  });
+});

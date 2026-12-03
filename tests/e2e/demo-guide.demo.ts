@@ -69,9 +69,9 @@ test.describe('as a worker, on a phone', () => {
 
 test('Tom Wouters reviews weeks, the approval history and work to accept', async ({ page }) => {
   await signInAs(page, 'Tom Wouters');
-  await expect(page.getByText('Weken goed te keuren')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Weken goed te keuren' })).toBeVisible();
   await expect(
-    page.getByRole('link', { name: /Dakgoot achtergevel vervangen · Rijwoning Brugge/ }),
+    page.getByRole('link', { name: /Dakgoot achtergevel vervangen.*Rijwoning Brugge/ }),
   ).toBeVisible();
 
   await page.goto('/timesheets');
@@ -141,6 +141,33 @@ test('Kevin Vermeulen sees next week’s plan, people and an exportable week', a
   const href = await page.getByRole('link', { name: 'CSV downloaden' }).getAttribute('href');
   const csv = await page.evaluate(async (url) => (await fetch(url ?? '')).text(), href);
   expect(csv).toContain('"Tom Wouters"');
+});
+
+test('Kevin Vermeulen sees the homeowner, her visits and that she can’t be there', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page
+    .getByRole('navigation', { name: 'Hoofdmenu' })
+    .getByRole('button', { name: 'Meer' })
+    .click();
+  await page
+    .getByRole('navigation', { name: 'Hoofdmenu' })
+    .getByRole('link', { name: 'Klanten' })
+    .click();
+  const els = page.getByRole('article', { name: 'Els Maes (klant, demo)' });
+  await expect(els).toContainText('Renovatie rijwoning');
+  await expect(els.getByRole('button', { name: 'Uitnodiging maken' })).toBeVisible();
+
+  await page.goto('/sites');
+  await page.getByRole('link', { name: /Rijwoning Brugge/ }).click();
+  const visits = page.getByRole('region', { name: 'Klantbezoeken' });
+  await expect(visits.getByText('Gedaan', { exact: true })).toBeVisible();
+  await expect(visits.getByText('Gepland', { exact: true })).toBeVisible();
+  const moved = visits.getByRole('listitem').filter({ hasText: 'Verplaatst van' });
+  await expect(moved).toContainText('Oprit vrijhouden voor de containerwagen');
+  await expect(moved).toContainText('Els Maes (klant, demo) kan er niet zijn');
+  await expect(moved.getByRole('button', { name: 'Als afgehandeld markeren' })).toBeVisible();
 });
 
 test('Kevin Vermeulen sees the obligations per site on their own page', async ({ page }) => {

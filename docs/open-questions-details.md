@@ -223,3 +223,13 @@ Still needs portal access or a person:
 **Status** — Open; provider selection is accepted by [D-9b53b3a2-c4ac-4e06-9585-0b19631090b1](decisions-details.md#d-9b53b3a2-c4ac-4e06-9585-0b19631090b1). **Owner** — Identity/deployment maintainer. **Milestone** — Before DEMO-AUTH cutover.
 
 **Evidence that closes it** — Confirm Google external app publishing, domain/consent and redirect requirements; Microsoft registration/account types, multitenant issuer and tenant validation from official guidance. Real staging success and rejection tests, free-tier eligibility, operator-owned registrations and Worker secrets. If the workers.dev hostname is unsuitable, document approved alternative before cutover. No anonymous fallback. Confirm minimal privacy notice and audit retention.
+
+## Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1
+
+**Email-code sign-in for customers in production**
+
+**Question** — Customers without a Google or Microsoft account sign in with a code by email from an OIDC provider ([ADR 0029](adr/0029-customer-access.md)). Can a company's provider send those codes to its customers in production within its free tier, or does it need its own mail service, and with what sending limits, deliverability and cost? Does the provider restrict sign-up by outside people?
+
+**Status** — Open. **Owner** — Identity/deployment maintainer. **Milestone** — Before BC18's first slice is released.
+
+**Evidence that closes it** — The provider's current terms and limits for its built-in email sender versus a custom mail provider, a staging run that sends a code to a synthetic customer address, and the recorded cost at an expected number of customers. The hosted demo's Auth0 set-up ([D-37b57347-eaf2-4818-bcbb-54f3466608a2](decisions-details.md#d-37b57347-eaf2-4818-bcbb-54f3466608a2)) shows the flow works, not that it suits production.

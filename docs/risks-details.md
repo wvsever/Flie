@@ -175,3 +175,13 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Mitigation and verification** — Explicit dedicated demo deployment, fail closed without valid OIDC, separate reviewer/effective actor, server-side active persona selection, session rotation or version checks, cache/outbox isolation and restricted operator-only reviewer audit. Validate state/nonce/PKCE/issuer/audience and tenant rules. Per-reviewer/client limits, optional Turnstile, nightly reset, no real external side effects. Existing shared-data risk K-b9cef924-482f-4c0c-9726-51a1c4f445c2 remains accepted; no workspace isolation.
 
 **Owner / gate** — Identity/demo maintainers · DEMO-AUTH real-provider and security regression evidence. [ADR](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).
+
+## K-2a62bbd6-1245-4272-ad1e-4dd706e4092e
+
+**Customer sessions or project links reaching staff or other customers' data**
+
+**Failure and consequence** — Customers are a new kind of principal next to members. A staff endpoint that forgets to refuse a customer session, a customer endpoint that trusts a project from the request without checking access, or a forwarded project link could show worker names, hours, costs, addresses or another customer's project. A link also says when work happens at a home.
+
+**Mitigation and verification** — Separate customer sessions and endpoints; staff endpoints refuse customer sessions before any other check; the project is checked against the customer's dated access on every request and an unknown or foreign project answers "not found". A test calls every staff route with a customer session, and tests cover other customers' projects, archived projects, ended access, revoked and expired links and replayed mutations. Links are read-only, expire within 90 days, omit the street address and are rate-limited. See [ADR 0029](adr/0029-customer-access.md).
+
+**Owner / gate** — Security lead · before BC18's first slice is released.

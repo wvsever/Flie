@@ -321,12 +321,19 @@ export async function retentionMaintenance(
 ): Promise<{
   sessions: number;
   invitations: number;
+  projectLinks: number;
   time: SweepRecord | null;
   records: RecordsSweepRecord | null;
 }> {
   const sessions = await deps.retention.deleteSpentSessions(now, 500);
   const graceStart = new Date(Date.parse(now) - INVITATION_GRACE_DAYS * 86_400_000).toISOString();
   const invitations = await deps.retention.deleteSpentInvitations(graceStart, 500);
+  // Read-only project links (BC18) go the same number of days after they end.
+  const projectLinks = await deps.retention.deleteSpentProjectLinks(
+    graceStart,
+    localDateIn(new Date(graceStart), await deps.companyTimeZone()),
+    500,
+  );
   const time = await sweepOldTime(deps, now);
   // A night that deleted time records has used most of its row budget; the other sweeps wait for
   // a night without, so one run never does both at full size. A worker blocked by an unapproved
@@ -335,6 +342,7 @@ export async function retentionMaintenance(
   return {
     sessions,
     invitations,
+    projectLinks,
     time,
     records: timeDeleted ? null : await sweepOldRecords(deps, now),
   };

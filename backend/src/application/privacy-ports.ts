@@ -61,3 +61,33 @@ export interface ErasureStore {
    */
   erase(subject: ErasureSubject, actorId: string, at: string): Promise<ErasureOutcome>;
 }
+
+/** Everything Flie holds about one customer (BC18, ADR 0029), grouped by table. */
+export interface CustomerDataExport {
+  readonly generatedAt: string;
+  readonly subject: { readonly customerId: string };
+  readonly sections: Readonly<Record<string, readonly Readonly<Record<string, unknown>>[]>>;
+}
+
+export interface CustomerErasureSubject {
+  readonly customerId: string;
+  readonly displayName: string;
+  readonly state: 'active' | 'deactivated';
+  readonly erased: boolean;
+}
+
+/** Persistence for a customer's export and erasure. */
+export interface CustomerPrivacyStore {
+  customerSubject(customerId: string): Promise<CustomerErasureSubject | null>;
+  /** Every section about the customer, with explicit columns and never a token hash. */
+  collectCustomer(customerId: string): Promise<CustomerDataExport['sections']>;
+  /** Records that an export was made, by whom and about which customer. */
+  recordCustomerExport(actorId: string, customerId: string, at: string): Promise<void>;
+  /**
+   * In one batch, only while the customer is deactivated and not erased: the name becomes a
+   * neutral label, the email address and sign-in identity go, sessions, invitations, access
+   * rows, "I can't be there" notes and rate-limit minutes are deleted, and the erasure is
+   * audited without the name. Returns the label, or null when nothing was erased.
+   */
+  eraseCustomer(customerId: string, actorId: string, at: string): Promise<string | null>;
+}

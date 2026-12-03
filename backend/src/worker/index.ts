@@ -19,7 +19,6 @@ import {
   authenticate,
   beginOidcSignIn,
   changeMemberRole,
-  completeOidcSignIn,
   createInvitation,
   developmentSignIn,
   getCompany,
@@ -56,6 +55,11 @@ import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
+import * as visits from '../application/visits';
+import type { VisitDeps } from '../application/visits';
+import { D1VisitStore } from './adapters/d1-visit-store';
+import * as projectLinks from '../application/project-links';
+import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
 import { dashboard } from '../application/dashboard';
 import {
   complianceOverview,
@@ -69,6 +73,7 @@ import {
 import { D1CompliancePolicyStore } from './adapters/d1-compliance-policy-store';
 import { D1EvidenceStore } from './adapters/d1-evidence-store';
 import * as photos from '../application/photos';
+import * as sharedPhotos from '../application/shared-photos';
 import * as planning from '../application/planning';
 import * as absenceRequests from '../application/absence-requests';
 import type { AbsenceRequestDeps } from '../application/absence-requests';
@@ -76,16 +81,32 @@ import { D1AbsenceRequestStore } from './adapters/d1-absence-request-store';
 import * as payroll from '../application/payroll';
 import type { PayrollDeps } from '../application/payroll';
 import { D1PayrollStore } from './adapters/d1-payroll-store';
-import { erasePerson, exportPersonalData } from '../application/privacy';
+import {
+  eraseCustomer,
+  erasePerson,
+  exportCustomerData,
+  exportPersonalData,
+} from '../application/privacy';
 import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
 import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
+import { D1CustomerPrivacyStore } from './adapters/d1-customer-privacy-store';
 import type { PlanningDeps } from '../application/planning';
 import { D1PlanningStore } from './adapters/d1-planning-store';
 import type { PhotoDeps } from '../application/photos';
 import { bookMaterial, listMaterials, type MaterialDeps } from '../application/materials';
 import { D1MaterialStore } from './adapters/d1-material-store';
+import { addChainParty, listChain, updateChainParty, type ChainDeps } from '../application/chain';
+import { D1ChainStore } from './adapters/d1-chain-store';
+import {
+  addDocument,
+  readDossier,
+  setPosting,
+  updateDocument,
+  type DossierDeps,
+} from '../application/dossier';
+import { D1DossierStore } from './adapters/d1-dossier-store';
 import {
   emailSignature,
   listSignatures,
@@ -152,7 +173,15 @@ import {
 } from './cookies';
 import type { Env } from './env';
 import { jsonResponse, problemResponse, readJson, type ProblemDetails } from './http';
-import { API_VERSION, classifyRoute, type RouteId } from './routes';
+import { API_VERSION, classifyRoute, isCustomerRoute, type RouteId } from './routes';
+import * as customers from '../application/customers';
+import type { CustomerDeps } from '../application/customers';
+import type {
+  CustomerAccessView,
+  CustomerActor,
+  CustomerView,
+} from '../application/customer-ports';
+import { customerAccess, customerDeps, resolveCustomerActor } from './customer-auth';
 import { sha256Hex, sha256OfBytes, webRandom } from './tokens';
 
 interface Context {
@@ -164,8 +193,11 @@ interface Context {
   readonly deps: IdentityDeps;
   readonly sites: TimesheetDeps &
     WorkOrderDeps &
+    VisitDeps &
     PhotoDeps &
     MaterialDeps &
+    ChainDeps &
+    DossierDeps &
     SignatureDeps &
     PlanningDeps &
     RetentionDeps &
@@ -177,6 +209,9 @@ interface Context {
   /** The reviewer behind an authenticated demo request; always null elsewhere. */
   readonly reviewer: ReviewerSession | null;
   readonly reviewerDeps: ReviewerDeps;
+  /** The customer behind a request to a customer route (BC18); always null on staff routes. */
+  readonly customer: CustomerActor | null;
+  readonly customers: CustomerDeps;
 }
 
 type Handler = (context: Context) => Promise<Response>;
@@ -339,6 +374,43 @@ function failureResponse(failure: Failure, requestId: string): Response {
   return problemResponse({ status, title, extensions }, requestId);
 }
 
+/**
+ * A private photo's bytes: never kept by shared caches or the browser cache, never sniffed as
+ * another type, and never embedded by another origin.
+ */
+function photoResponse(
+  context: Context,
+  contentType: string,
+  sizeBytes: number,
+  body: ReadableStream<Uint8Array>,
+): Response {
+  return new Response(body, {
+    headers: {
+      'content-type': contentType,
+      'content-length': String(sizeBytes),
+      'cache-control': 'private, no-store',
+      'x-content-type-options': 'nosniff',
+      'content-disposition': 'inline',
+      'cross-origin-resource-policy': 'same-origin',
+      'referrer-policy': 'no-referrer',
+      'x-request-id': context.requestId,
+    },
+  });
+}
+
+/** Photo storage is missing on an installation without a bucket (ADR 0010, ADR 0016). */
+function noPhotoStorage(context: Context): Response {
+  return problemResponse(
+    {
+      status: 503,
+      title: 'Service Unavailable',
+      detail: 'No photo storage is configured for this installation.',
+      extensions: { reason: 'no-photo-storage' },
+    },
+    context.requestId,
+  );
+}
+
 function respond<T>(
   context: Context,
   result: Result<T>,
@@ -357,6 +429,51 @@ function memberJson(member: Member): unknown {
     role: member.role,
     status: member.status,
     version: member.version,
+  };
+}
+
+function customerAccessJson(access: CustomerAccessView): unknown {
+  return {
+    accessId: access.id,
+    projectId: access.projectId,
+    projectLabel: access.projectLabel,
+    startsOn: access.startsOn,
+    endsOn: access.endsOn,
+    version: access.version,
+  };
+}
+
+function customerJson(customer: CustomerView): unknown {
+  return {
+    id: customer.id,
+    displayName: customer.displayName,
+    email: customer.email,
+    state: customer.state,
+    version: customer.version,
+    signedIn: customer.signedIn,
+    erased: customer.erased,
+    pendingInvitation: customer.pendingInvitation,
+    projects: customer.projects.map(customerAccessJson),
+  };
+}
+
+const noContent = (context: Context): Response =>
+  new Response(null, {
+    status: 204,
+    headers: { 'cache-control': 'no-store', 'x-request-id': context.requestId },
+  });
+
+/** What the customer's visit routes need: the visit store, the access check and the zone. */
+function customerVisitDeps(c: Context): visits.CustomerVisitDeps & sharedPhotos.CustomerPhotoDeps {
+  return { ...c.sites, customerAccess: customerAccess(c.env.DB) };
+}
+
+/** What the read-only project link routes need (BC18 slice 2). */
+function projectLinkDeps(c: Context): projectLinks.ProjectLinkDeps {
+  return {
+    ...c.sites,
+    links: new D1ProjectLinkStore(c.env.DB),
+    hash: c.deps.hash,
   };
 }
 
@@ -438,6 +555,27 @@ const SITE_HANDLERS = {
   ),
   'projects.create': siteMutation((c, b) => sites.createProject(c.sites, c.actor, b), 201),
   'project.update': siteMutation((c, b) => sites.updateProject(c.sites, c.actor, id(c), b)),
+  'project.chain.list': siteRead(
+    (c) => listChain(c.sites, c.actor, id(c)),
+    (parties) => ({ parties }),
+  ),
+  'project.chain.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await addChainParty(c.sites, c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'chainParty.update': siteMutation((c, b) => updateChainParty(c.sites, c.actor, id(c), b)),
+  'dossier.get': siteRead(
+    (c) => readDossier(c.sites, c.actor),
+    (value) => value,
+  ),
+  'dossierDocuments.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await addDocument(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'dossierDocument.update': siteMutation((c, b) => updateDocument(c.sites, c.actor, id(c), b)),
+  'engagement.posting.set': siteMutation((c, b) => setPosting(c.sites, c.actor, id(c), b)),
   'worksites.list': siteRead(
     (c) => sites.listWorksites(c.sites, c.actor),
     (worksites) => ({ worksites }),
@@ -566,6 +704,16 @@ const SITE_HANDLERS = {
   ),
   'workOrder.update': siteMutation((c, b) => workOrders.editWorkOrder(c.sites, c.actor, id(c), b)),
   'workOrder.act': siteMutation((c, b) => workOrders.actOnWorkOrder(c.sites, c.actor, id(c), b)),
+  'project.visits.list': siteRead(
+    (c) => visits.listProjectVisits(c.sites, c.actor, id(c)),
+    (list) => ({ visits: list }),
+  ),
+  'project.visits.create': siteMutation(
+    (c, b) => visits.createVisit(c.sites, c.actor, id(c), b),
+    201,
+  ),
+  'visit.act': siteMutation((c, b) => visits.actOnVisit(c.sites, c.actor, id(c), b)),
+  'visitFlag.resolve': siteMutation((c, b) => visits.resolveVisitFlag(c.sites, c.actor, id(c), b)),
   'photoPolicy.get': siteRead(
     (c) => photos.getPhotoPolicy(c.sites, c.actor),
     (policy) => policy,
@@ -616,21 +764,28 @@ const SITE_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
   'workOrder.photos.list': siteRead(
-    (c) => photos.listPhotos(c.sites, c.actor, id(c)),
+    (c) => sharedPhotos.listPhotosWithShares(c.sites, c.actor, id(c)),
     (list) => ({ photos: list }),
   ),
+  // Sharing with customers (BC18 slice 3) is unavailable wherever uploading is.
+  'workOrder.photo.share': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    return respond(
+      c,
+      await sharedPhotos.sharePhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? ''),
+      (photo) => photo,
+    );
+  },
+  'workOrder.photo.unshare': async (c) =>
+    respond(
+      c,
+      await sharedPhotos.unsharePhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? ''),
+      (photo) => photo,
+    ),
   'workOrder.photo.put': async (c) => {
     if (demoRestricted(c.demo)) return demoDisabled(c);
-    if (c.env.FILES === undefined)
-      return problemResponse(
-        {
-          status: 503,
-          title: 'Service Unavailable',
-          detail: 'No photo storage is configured for this installation.',
-          extensions: { reason: 'no-photo-storage' },
-        },
-        c.requestId,
-      );
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
     // Refuse an oversized body before reading it; the declared length is checked again on the bytes.
     const tooLarge = (): Response =>
       problemResponse(
@@ -654,19 +809,12 @@ const SITE_HANDLERS = {
   'workOrder.photo.get': async (c) => {
     const result = await photos.readPhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? '');
     if (!result.ok) return respond(c, result, () => null);
-    return new Response(result.value.object.body, {
-      headers: {
-        'content-type': result.value.photo.contentType,
-        'content-length': String(result.value.photo.sizeBytes),
-        // Private: never kept by shared caches or the browser cache, and never sniffed as another type.
-        'cache-control': 'private, no-store',
-        'x-content-type-options': 'nosniff',
-        'content-disposition': 'inline',
-        'cross-origin-resource-policy': 'same-origin',
-        'referrer-policy': 'no-referrer',
-        'x-request-id': c.requestId,
-      },
-    });
+    return photoResponse(
+      c,
+      result.value.photo.contentType,
+      result.value.photo.sizeBytes,
+      result.value.object.body,
+    );
   },
   'plan.get': siteRead(
     (c) =>
@@ -1064,11 +1212,35 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
           { kind: 'unavailable', reason: 'sign-in-not-configured' },
           context.requestId,
         );
-      const input = body as { invitationToken?: unknown; provider?: unknown } | null;
+      const input = body as {
+        invitationToken?: unknown;
+        customerInvitationToken?: unknown;
+        provider?: unknown;
+      } | null;
       const invitationToken =
         typeof input?.invitationToken === 'string' ? input.invitationToken : null;
+      const customerInvitationToken =
+        typeof input?.customerInvitationToken === 'string' ? input.customerInvitationToken : null;
       // A demo has no invitations; reviewers sign in without one.
-      if (invitationToken !== null && demoRestricted(context.demo)) return demoDisabled(context);
+      if (
+        (invitationToken !== null || customerInvitationToken !== null) &&
+        demoRestricted(context.demo)
+      )
+        return demoDisabled(context);
+      if (invitationToken !== null && customerInvitationToken !== null)
+        return failureResponse(
+          { kind: 'invalid', field: 'customerInvitationToken', reason: 'one-invitation' },
+          context.requestId,
+        );
+      let customerInvitationId: string | null = null;
+      if (customerInvitationToken !== null) {
+        const usable = await customers.customerInvitationForSignIn(
+          context.customers,
+          customerInvitationToken,
+        );
+        if (!usable.ok) return failureResponse(usable.failure, context.requestId);
+        customerInvitationId = usable.value;
+      }
       // With one provider the choice is implied; with several the person must choose.
       const providerId =
         typeof input?.provider === 'string'
@@ -1082,6 +1254,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         providerId,
         callbackUrl(context),
         invitationToken,
+        customerInvitationId,
       );
       return respond(context, result, (url) => ({ authorizationUrl: url.toString() }));
     }),
@@ -1111,8 +1284,9 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         sessionCookie(reviewer.value.token, reviewer.value.expiresAt),
       );
     }
-    const result = await completeOidcSignIn(
-      context.deps,
+    // Members and customers (BC18) sign in through the same flow; each gets its own session.
+    const result = await customers.completeSignIn(
+      context.customers,
       context.signIn.find,
       context.url,
       callbackUrl(context),
@@ -1123,10 +1297,11 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       logCallbackRefused(context, reason);
       return redirect(`/sign-in?error=${encodeURIComponent(reason)}`, context.requestId);
     }
+    const { principal, session } = result.value;
     return redirect(
-      '/',
+      principal === 'customer' ? '/customer' : '/',
       context.requestId,
-      sessionCookie(result.value.token, result.value.expiresAt),
+      sessionCookie(session.token, session.expiresAt),
     );
   },
 
@@ -1165,6 +1340,283 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         ? sessionResponse(context, result.value)
         : failureResponse(result.failure, context.requestId);
     });
+  },
+
+  'dev.customerSignIn': (context) => {
+    // The same gate as a member's one-click sign-in: local development or a public demo.
+    if (!memberSignInEnabled(context))
+      return Promise.resolve(failureResponse({ kind: 'not-found' }, context.requestId));
+    return withJson(context, async (body) => {
+      const customerId = (body as { customerId?: unknown } | null)?.customerId;
+      if (typeof customerId !== 'string')
+        return failureResponse(
+          { kind: 'invalid', field: 'customerId', reason: 'required' },
+          context.requestId,
+        );
+      const result = await customers.developmentCustomerSignIn(context.customers, customerId);
+      return result.ok
+        ? sessionResponse(context, result.value)
+        : failureResponse(result.failure, context.requestId);
+    });
+  },
+
+  // ---- Customers (BC18): the office's records, administrators only ----
+  'customers.list': async (c) =>
+    respond(c, await customers.listCustomers(c.customers, c.actor), (list) => ({
+      customers: list.map(customerJson),
+    })),
+  'customers.create': (c) =>
+    withJson(c, async (body) =>
+      respond(c, await customers.createCustomer(c.customers, c.actor, body), customerJson, 201),
+    ),
+  'customers.update': (c) =>
+    withJson(c, async (body) =>
+      respond(c, await customers.updateCustomer(c.customers, c.actor, id(c), body), customerJson),
+    ),
+  'customers.deactivate': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await customers.deactivateCustomer(c.customers, c.actor, id(c), body),
+        customerJson,
+      ),
+    ),
+  'customers.export': async (c) => {
+    const result = await exportCustomerData(
+      { customerPrivacy: new D1CustomerPrivacyStore(c.env.DB), clock: c.deps.clock },
+      c.actor,
+      id(c),
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    return jsonResponse(result.value, 200, c.requestId, {
+      'content-disposition': `attachment; filename="flie-customer-data-${result.value.subject.customerId}.json"`,
+    });
+  },
+  'customers.erase': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await eraseCustomer(
+          { customerPrivacy: new D1CustomerPrivacyStore(c.env.DB), clock: c.deps.clock },
+          c.actor,
+          id(c),
+          body,
+        ),
+        (outcome) => outcome,
+      ),
+    ),
+  'customers.invitations.create': async (c) =>
+    demoRestricted(c.demo)
+      ? demoDisabled(c)
+      : respond(
+          c,
+          await customers.inviteCustomer(c.customers, c.actor, id(c)),
+          // The token is returned once; the office sends the link, Flie sends no email.
+          (invitation) => invitation,
+          201,
+        ),
+  'customerInvitation.revoke': async (c) => {
+    const result = await customers.revokeCustomerInvitation(c.customers, c.actor, id(c));
+    return result.ok ? noContent(c) : failureResponse(result.failure, c.requestId);
+  },
+  'customerInvitations.preview': (c) =>
+    withJson(c, async (body) => {
+      const token = (body as { token?: unknown } | null)?.token;
+      if (typeof token !== 'string')
+        return failureResponse(
+          { kind: 'invalid', field: 'token', reason: 'required' },
+          c.requestId,
+        );
+      return respond(
+        c,
+        await customers.previewCustomerInvitation(c.customers, token),
+        (preview) => preview,
+      );
+    }),
+  'customers.projects.create': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await customers.grantProjectAccess(c.customers, c.actor, id(c), body),
+        customerAccessJson,
+        201,
+      ),
+    ),
+  'customerProjectAccess.update': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await customers.changeAccessEnd(c.customers, c.actor, id(c), body),
+        customerAccessJson,
+      ),
+    ),
+
+  // ---- Read-only project links (BC18 slice 2): administrators share, anyone with one reads ----
+  'project.links.list': async (c) =>
+    respond(
+      c,
+      await projectLinks.listProjectLinks(projectLinkDeps(c), c.actor, id(c)),
+      (links) => ({
+        links,
+      }),
+    ),
+  'project.links.create': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : withJson(c, async (body) =>
+          respond(
+            c,
+            await projectLinks.createProjectLink(projectLinkDeps(c), c.actor, id(c), body),
+            // The token is returned once; the app puts it in the link's fragment.
+            (created) => created,
+            201,
+          ),
+        ),
+  'projectLink.revoke': (c) =>
+    withJson(c, async () =>
+      respond(
+        c,
+        await projectLinks.revokeProjectLink(projectLinkDeps(c), c.actor, id(c)),
+        (link) => link,
+      ),
+    ),
+  'projectLink.view': (c) =>
+    withJson(c, async (body) => {
+      const result = await projectLinks.viewProjectLink(projectLinkDeps(c), body);
+      // One answer for unknown, revoked and expired links and archived projects alike.
+      if (!result.ok && result.failure.kind === 'not-found')
+        return problemResponse(
+          {
+            status: 404,
+            title: 'Not Found',
+            detail: 'This link no longer works.',
+            extensions: { reason: 'link-unusable' },
+          },
+          c.requestId,
+        );
+      return respond(c, result, (view) => view);
+    }),
+  // One shared photo behind a link: the token comes in the body, never in the URL.
+  'projectLink.photo': (c) =>
+    withJson(c, async (body) => {
+      const result = await projectLinks.readLinkPhoto(
+        projectLinkDeps(c),
+        body,
+        c.params['photoId'] ?? '',
+      );
+      if (result.ok)
+        return photoResponse(
+          c,
+          result.value.contentType,
+          result.value.sizeBytes,
+          result.value.object.body,
+        );
+      // One answer for an unusable link and a photo that is not shared, alike.
+      if (result.failure.kind === 'not-found')
+        return problemResponse(
+          { status: 404, title: 'Not Found', extensions: { reason: 'link-unusable' } },
+          c.requestId,
+        );
+      return respond(c, result, () => null);
+    }),
+
+  // ---- The customer's own routes: a customer session only, never a member's ----
+  'customer.session.get': (c) =>
+    Promise.resolve(
+      c.customer === null
+        ? failureResponse({ kind: 'unauthenticated' }, c.requestId)
+        : jsonResponse(
+            { customerId: c.customer.customerId, displayName: c.customer.displayName },
+            200,
+            c.requestId,
+          ),
+    ),
+  'customer.session.delete': async (c) => {
+    if (c.customer === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const headers = { 'set-cookie': clearedSessionCookie(), 'cache-control': 'no-store' };
+    try {
+      await customers.customerSignOut(c.customers, c.customer);
+    } catch (error: unknown) {
+      logError(c.requestId, 'could not end a customer session', error);
+      return problemResponse(
+        {
+          status: 503,
+          title: 'Service Unavailable',
+          detail: 'Signed out on this device, but the session could not be ended on the server.',
+          extensions: { reason: 'session-not-ended' },
+        },
+        c.requestId,
+        headers,
+      );
+    }
+    return new Response(null, {
+      status: 204,
+      headers: { ...headers, 'x-request-id': c.requestId },
+    });
+  },
+  'customer.projects.list': async (c) =>
+    respond(c, await customers.myProjects(c.customers, c.customer), (projects) => ({ projects })),
+  'customer.project.visits': async (c) => {
+    if (c.customer === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    return respond(
+      c,
+      await visits.listCustomerVisits(
+        customerVisitDeps(c),
+        c.customer,
+        id(c),
+        await c.customers.today(),
+      ),
+      (list) => ({ visits: list }),
+    );
+  },
+  'customer.project.photos': async (c) => {
+    if (c.customer === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    return respond(
+      c,
+      await sharedPhotos.listCustomerPhotos(
+        customerVisitDeps(c),
+        c.customer,
+        id(c),
+        await c.customers.today(),
+      ),
+      (list) => ({ photos: list }),
+    );
+  },
+  'customer.project.photo': async (c) => {
+    if (c.customer === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const result = await sharedPhotos.readCustomerPhoto(
+      customerVisitDeps(c),
+      c.customer,
+      id(c),
+      c.params['photoId'] ?? '',
+      await c.customers.today(),
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.contentType,
+      result.value.sizeBytes,
+      result.value.object.body,
+    );
+  },
+  'customer.visit.flag': (c) => {
+    const customer = c.customer;
+    if (customer === null)
+      return Promise.resolve(failureResponse({ kind: 'unauthenticated' }, c.requestId));
+    return withJson(c, async (body) =>
+      respond(
+        c,
+        await visits.flagVisit(
+          customerVisitDeps(c),
+          customer,
+          id(c),
+          body,
+          c.customers.clock.now(),
+        ),
+        (flag) => flag,
+        201,
+      ),
+    );
   },
 
   'dev.reviewer': async (context) => {
@@ -1378,8 +1830,11 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     time: new D1TimeStore(env.DB),
     timesheets: new D1TimesheetStore(env.DB),
     workOrders: new D1WorkOrderStore(env.DB),
+    visits: new D1VisitStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
+    chain: new D1ChainStore(env.DB),
+    dossier: new D1DossierStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
     mail: mailSender(env),
     companyName: async () => (await deps.store.getCompany())?.displayName ?? 'Flie',
@@ -1436,22 +1891,42 @@ export default {
           // persona the reviewer chose. A misconfigured demo honours no session at all.
           const reviewer =
             demo === 'authenticated' ? await authenticateReviewer(reviewerDeps, token) : null;
+          // A customer route never resolves a member, and a staff route never a customer
+          // (BC18, ADR 0029): each kind of session is anonymous on the other's routes.
+          const customerRoute = isCustomerRoute(match.route);
           const actor =
-            demo === 'authenticated'
-              ? (reviewer?.persona ?? null)
-              : demo === 'misconfigured'
-                ? null
+            customerRoute || demo === 'misconfigured'
+              ? null
+              : demo === 'authenticated'
+                ? (reviewer?.persona ?? null)
                 : await authenticate(deps, token);
+          const customersDeps = customerDeps(env.DB, deps);
+          // Customers exist only where members sign in with their own sessions too.
+          const customer =
+            demo === 'none' || demo === 'public'
+              ? await resolveCustomerActor(match.route, request, customersDeps)
+              : null;
           const limit = limitFor(
             match.route,
             request.method,
             actor?.userId ?? null,
             request.headers.get('cf-connecting-ip'),
             reviewer?.reviewerId ?? null,
+            customer?.customerId ?? null,
           );
           // Counted before the handler runs, so a refused request changes nothing.
           if (limit !== null && !(await rateLimiter(env).allow(limit.kind, limit.key))) {
-            await noteRefusal(env, requestId, limit.kind, actor?.userId ?? null);
+            if (customer !== null)
+              // Logged only: the administrator's alert lists members' limits, not customers'.
+              console.warn(
+                JSON.stringify({
+                  level: 'warn',
+                  requestId,
+                  message: 'rate limit hit',
+                  kind: 'customer',
+                }),
+              );
+            else await noteRefusal(env, requestId, limit.kind, actor?.userId ?? null);
             return problemResponse(
               {
                 status: 429,
@@ -1478,6 +1953,8 @@ export default {
             demo,
             reviewer,
             reviewerDeps,
+            customer,
+            customers: customersDeps,
           };
           return await HANDLERS[match.route](context);
         }
@@ -1521,14 +1998,20 @@ export default {
       refusals: new D1RefusalStore(env.DB),
       clock: deps.clock,
     });
+    // Customers whose access has ended are deactivated before retention looks at them (BC18).
+    const customersDeactivated = await customers.deactivateCustomersWithoutAccess(
+      customerDeps(env.DB, deps),
+    );
     const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
     console.log(
       JSON.stringify({
         level: 'info',
         message: 'retention maintenance',
         sessions: kept.sessions,
+        customersDeactivated,
         rateLimitRefusals: refusals,
         invitations: kept.invitations,
+        projectLinks: kept.projectLinks,
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,

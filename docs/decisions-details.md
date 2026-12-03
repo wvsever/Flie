@@ -559,7 +559,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [ADR 0025](adr/0025-compliance-engine.md)
 
-**Progress** — 2 December 2026: a [second amendment](adr/0025-compliance-engine.md#amendment-site-region-and-project-scope-2-december-2026), accepted by the project owner the same day, records each site's region and each project's contract value, place in the chain and subcontracting levels. It adds no rule. The facts are evaluation inputs, so a kept evaluation names them and becomes stale when they change; regional rules stay unknown while a site has no region. Implemented locally with synthetic data. The same day, at the owner's request, two [company choices](adr/0025-compliance-engine.md#amendment-company-choices-2-december-2026) were added, both off until an administrator sets them: whether supervisors see a project's contract value, and whether a person's data export lists the kept evaluations they kept or recorded a status on. A [fourth amendment](adr/0025-compliance-engine.md#amendment-duties-per-person-on-site-2-december-2026), accepted by the owner the same day, evaluates each person assigned to a site for the duties the rules give the person on site. Administrators see everyone, supervisors the people of their own sites, and each person only their own duties today. Nothing is stored, and a validated rule that gives a person no duty is not applicable to them whatever the facts. A [deadlines amendment](adr/0025-compliance-engine.md#amendment-deadlines-2-december-2026), proposed the same day and awaiting the owner's acceptance, gives a required duty the deadline its rule version records: CIAW each working day before work begins, CIaO in real time; every other duty shows none.
+**Progress** — 2 December 2026: a [second amendment](adr/0025-compliance-engine.md#amendment-site-region-and-project-scope-2-december-2026), accepted by the project owner the same day, records each site's region and each project's contract value, place in the chain and subcontracting levels. It adds no rule. The facts are evaluation inputs, so a kept evaluation names them and becomes stale when they change; regional rules stay unknown while a site has no region. Implemented locally with synthetic data. The same day, at the owner's request, two [company choices](adr/0025-compliance-engine.md#amendment-company-choices-2-december-2026) were added, both off until an administrator sets them: whether supervisors see a project's contract value, and whether a person's data export lists the kept evaluations they kept or recorded a status on. A [fourth amendment](adr/0025-compliance-engine.md#amendment-duties-per-person-on-site-2-december-2026), accepted by the owner the same day, evaluates each person assigned to a site for the duties the rules give the person on site. Administrators see everyone, supervisors the people of their own sites, and each person only their own duties today. Nothing is stored, and a validated rule that gives a person no duty is not applicable to them whatever the facts. A [deadlines amendment](adr/0025-compliance-engine.md#amendment-deadlines-2-december-2026), accepted by the owner on 3 December 2026, gives a required duty the deadline its rule version records: CIAW each working day before work begins, CIaO in real time; every other duty shows none.
 
 ## D-37b57347-eaf2-4818-bcbb-54f3466608a2
 
@@ -601,7 +601,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — E1.
 
-**Progress** — 2 December 2026: a [copy for the customer](adr/0027-customer-signatures.md#amendment-a-copy-for-the-customer-2-december-2026), proposed and awaiting the owner's acceptance, shows the current signed work as a page the phone prints or saves as a PDF, made in the browser with nothing stored or sent.
+**Progress** — 2 December 2026: a [copy for the customer](adr/0027-customer-signatures.md#amendment-a-copy-for-the-customer-2-december-2026), accepted by the owner on 3 December 2026, shows the current signed work as a page the phone prints or saves as a PDF, made in the browser with nothing stored or sent.
 
 **Owning detail** — [ADR 0027](adr/0027-customer-signatures.md)
 
@@ -618,3 +618,47 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — E1.
 
 **Owning detail** — [ADR 0028](adr/0028-customer-copy-by-email.md)
+
+## D-9687796e-9dfa-4ce2-beaf-a88a3fe5ac41
+
+**The chain of companies on a project, recorded by hand**
+
+**Status** — Accepted by the project owner, 3 December 2026. Implemented locally with synthetic data.
+
+**Decision and reason** — BC2's first slice records facts only. Administrators record each project's chain: the client, the main contractor and the subcontractors, who hired whom, a company number checked with its mod-97 digits, the contract value and dates, and for each contract what a person knows of its declaration of works: not declared yet, declared with its reference and day, or not required according to their adviser with a reason. Flie sends nothing and sets no status itself; a link opens the official service. The declaration of works stays unknown in the compliance engine until its instrument and effective date are recorded, so these facts are ready for that rule and a later Catena adapter.
+
+**Alternatives considered** — Building the declaration rule now, which the register cannot support; a Catena adapter, which needs authorisation and a recorded contract; keeping only the count of subcontracting levels, which cannot say which contract was declared.
+
+**Affected tickets** — BC2, BC4.
+
+**Owning detail** — [ADR 0030](adr/0030-project-chain.md)
+
+## D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd
+
+**A subcontractor and posted-worker dossier, recorded by hand**
+
+**Status** — Accepted by the project owner, 3 December 2026, as the first slice of [BC4](belgian-construction-plan.md#ticket-bc4). Implemented locally with synthetic data.
+
+**Decision and reason** — Administrators record, per worker and per employer, the documents that back up their presence on site: a reference, the days it is valid, who checked it and when, for a fixed list of kinds (Limosa declaration, A1 certificate, work permit, qualification; liability and workplace accident insurance). Each engagement gets a posting status a person sets: unknown, domestic, posted to Belgium or exempt according to the adviser. The browser shows what ends soon or has ended and what is not recorded, and the Overview counts it. Flie stores no copies of documents, says *not recorded* rather than *required*, and no rule reads these facts, because the regulatory register does not yet record which document the law requires ([REG-780d9ef1-f339-41fe-8732-1c158757b304](regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304)).
+
+**Alternatives considered** — Uploading scans of the documents, which stores identity papers and needs R2; a Limosa or KBO adapter, which needs a recorded contract and authorisation; marking documents as required, which the register cannot support; e-mail reminders, left for a later slice.
+
+**Affected tickets** — BC4, BC8, BC11.
+
+**Owning detail** — [ADR 0031](adr/0031-subcontractor-dossier.md)
+
+## D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe
+
+**Customer accounts by invitation, with a read-only project link for small jobs**
+
+**Status** — Accepted by the project owner, 3 December 2026, as the design of [BC18](belgian-construction-plan.md#ticket-bc18). Planned; not implemented. The amendment on ending access, export and erasure was accepted the same day.
+
+**Decision and reason** — A customer of the company can follow their own projects in Flie: the visits the office confirmed (date and morning, afternoon or whole-day window), selected photos, and later extra works to approve and the handover sign-off. An administrator invites the customer by name and email address; the customer signs in with any provider the installation offers, including a code by email through an OIDC provider, and Flie binds the provider's issuer and subject, never the email address. Customers are a separate kind of principal with their own sessions and endpoints, not a member role, and never see worker names, shift times, hours or costs. For small jobs the office may instead share a read-only link per project that expires and can be revoked; it shows visits and selected photos only, and every action needs an account. An account proves who approved, and a forwarded link exposes little.
+
+**Alternatives considered** — A link only (the first BC18 plan), whose approvals cannot show who gave them; a customer role among members, where one forgotten check leaks staff data; signing in by email address, which allows takeover through an unverified claim; showing the published plan, which exposes workers and every reshuffle.
+
+**Affected tickets** — BC18, and BC9, BC10 and BC19 for approvals.
+
+**Progress** — 3 December 2026: the first slice works locally with synthetic data: customer accounts by invitation, confirmed visits and "I can't be there" ([ADR 0029](adr/0029-customer-access.md#first-slice-3-december-2026)). The link, photos, approvals, and customers in export, erasure and record retention remain. Later that day: the read-only link ([second slice](adr/0029-customer-access.md#second-slice-the-read-only-link-3-december-2026)), and deactivation when access ends, export, erasure and retention of customers and visits ([amendment](adr/0029-customer-access.md#amendment-ending-access-export-and-erasure-accepted-3-december-2026), accepted by the owner on 3 December 2026). Photos and approvals remain.
+
+**Owning detail** — [ADR 0029](adr/0029-customer-access.md)

@@ -1,6 +1,9 @@
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
+// Goes offline: the app must come from the service worker, as on a phone.
+test.use({ serviceWorkers: 'allow' });
+
 /** A date a few days ahead, different per browser project, since the projects share one database. */
 function plannedDate(project: string): { iso: string } {
   const offset = project === 'mobile-chromium' ? 2 : 3;
@@ -74,6 +77,6 @@ test('an administrator publishes a plan, changes it, and the worker sees what ch
 test('settings moved to the account menu for administrators', async ({ page }) => {
   await signInAs(page, /Alex Admin/);
   await page.getByRole('button', { name: 'Account' }).or(page.locator('summary')).first().click();
-  await page.getByRole('link', { name: 'Settings' }).click();
+  await page.locator('.account-panel').getByRole('link', { name: 'Settings' }).click();
   await expect(page).toHaveURL(/\/settings$/);
 });

@@ -1,6 +1,9 @@
 import { expect, test } from './fixtures';
 import { collectProblems, expectNoAxeViolations, signInAs } from './support';
 
+// Goes offline: the app must come from the service worker, as on a phone.
+test.use({ serviceWorkers: 'allow' });
+
 test('a signed-out visitor is sent to sign-in without console errors', async ({ page }) => {
   const problems = collectProblems(page);
   await page.goto('/today-or-any-deep-link');
@@ -45,6 +48,8 @@ test('an administrator reaches every destination from the tab bar and its More m
     'Obligations',
     'Workers',
     'People',
+    'Dossier',
+    'Customers',
     'Payroll export',
     'Vehicles',
     'Official attendance',

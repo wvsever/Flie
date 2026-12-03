@@ -131,6 +131,26 @@ import { MyWorkOrders } from './work-orders';
       }
     }
 
+    /* An administrator without a day of their own: what needs attention first, the company
+       shortcuts after it, side by side on a laptop. */
+    .today-admin .today-team {
+      order: -1;
+    }
+
+    @media (min-width: 1024px) {
+      .today-review.today-admin {
+        max-width: 84rem;
+      }
+
+      .today-review.today-admin .today-layout {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      }
+
+      .today-review.today-admin .today-own {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     /* Wide screens, a worker: the three groups side by side, so the whole day fits on one
        screen. */
     @media (min-width: 1280px) {
@@ -163,7 +183,12 @@ import { MyWorkOrders } from './work-orders';
     }
   `,
   template: `
-    <div class="page today" [class.today-worker]="!reviewer()" [class.today-review]="reviewer()">
+    <div
+      class="page today"
+      [class.today-worker]="!reviewer()"
+      [class.today-review]="reviewer()"
+      [class.today-admin]="adminWithoutWorker()"
+    >
       <header class="today-header">
         <div class="today-greeting">
           <h1>{{ i18n.t('today.greeting', { name: firstName() }) }}</h1>
@@ -174,17 +199,25 @@ import { MyWorkOrders } from './work-orders';
 
       <div class="today-layout">
         <div class="today-own">
-          <div class="col today-now">
-            <flie-today-sites [day]="day()" />
-            <flie-time-card [day]="day()" [dayKnown]="dayKnown()" [scannedSiteId]="scannedSiteId" />
-            @if (hasWorker()) {
-              <flie-official-registration [day]="day()" />
-              <!-- A supervisor's duties cover several sites; they go with the work instead. -->
-              @if (!reviewer()) {
-                <flie-my-duties />
+          <!-- An administrator known to have no worker record has no working time of their own:
+               a time card could only say they cannot start, so the shortcuts explain it. -->
+          @if (!adminWithoutWorker()) {
+            <div class="col today-now">
+              <flie-today-sites [day]="day()" />
+              <flie-time-card
+                [day]="day()"
+                [dayKnown]="dayKnown()"
+                [scannedSiteId]="scannedSiteId"
+              />
+              @if (hasWorker()) {
+                <flie-official-registration [day]="day()" />
+                <!-- A supervisor's duties cover several sites; they go with the work instead. -->
+                @if (!reviewer()) {
+                  <flie-my-duties />
+                }
               }
-            }
-          </div>
+            </div>
+          }
 
           @if (hasWorker() || adminWithoutWorker()) {
             <div class="col today-work">
@@ -199,7 +232,7 @@ import { MyWorkOrders } from './work-orders';
                 }
               } @else {
                 <!-- An administrator without a worker record has no day of their own here. -->
-                <flie-admin-card />
+                <flie-admin-card [noWorker]="true" />
               }
             </div>
           }

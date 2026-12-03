@@ -302,7 +302,8 @@ main:focus {
     padding: 0.25rem 1rem;
   }
 
-  .tabbar a {
+  .tabbar > a,
+  .tabbar-more {
     flex: 0 0 auto;
     flex-direction: row;
     gap: 0.5rem;
@@ -311,7 +312,8 @@ main:focus {
     font-size: 0.9375rem;
   }
 
-  .tabbar a.active {
+  .tabbar > a.active,
+  .tabbar-more.active {
     background: var(--accent-soft);
   }
 
@@ -456,6 +458,7 @@ main:focus {
 
 .row-main {
   display: grid;
+  flex: 1 1 12rem;
   gap: 0.125rem;
   min-width: 0;
 }
@@ -531,6 +534,12 @@ main:focus {
   margin: 0;
 }
 
+/* When a field carries a hint below its input, line the fields up by their labels, so the
+   hint does not push its own input above the neighbouring ones. */
+.form-row:has(> .field > .small:last-child) {
+  align-items: flex-start;
+}
+
 /* A form's buttons size to their label, as they do in action rows; Start work and others that
    should span the card say so with btn-block. */
 .form > .btn:not(.btn-block) {
@@ -543,7 +552,7 @@ main:focus {
 }
 
 /* A notice right after a field would otherwise touch it: paragraphs have no top margin. */
-.card > .field + .notice {
+.card > .field + :is(.notice, p) {
   margin-top: 0.75rem;
 }
 
@@ -808,25 +817,6 @@ a.row-title {
   white-space: nowrap;
 }
 
-.sheet-list {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sheet-name {
-  margin: 0;
-  font-size: 1.0625rem;
-  /* A long name, or one with a long number in it, wraps instead of widening the card. */
-  overflow-wrap: anywhere;
-}
-
-.sheet-total {
-  font-weight: 700;
-}
-
 .badge[data-status='submitted'] {
   background: var(--surface-2);
   color: var(--text);
@@ -853,10 +843,6 @@ a.row-title {
   font-size: 1rem;
 }
 
-.sheet-scroll {
-  overflow-x: auto;
-}
-
 /* Six tabs at 320 CSS pixels (200 % zoom): items may shrink, and a long label is clipped
    visually with an ellipsis while its full text stays the link's accessible name. */
 .tabbar a {
@@ -874,18 +860,6 @@ a.row-title {
   .tabbar a {
     font-size: 0.6875rem;
   }
-}
-
-/* Let a timesheet card shrink to the screen; its table then scrolls inside .sheet-scroll. */
-.sheet-list > *,
-.sheet,
-.sheet-scroll {
-  min-width: 0;
-}
-
-.sheet-scroll:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
 }
 
 /* The erase confirmation opens below a worker's actions, across their full width. */
@@ -952,10 +926,6 @@ flie-erase-worker {
   select,
   .btn {
     min-height: 40px;
-  }
-
-  .row-main {
-    flex: 1 1 14rem;
   }
 
   .row .btn {

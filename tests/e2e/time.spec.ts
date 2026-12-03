@@ -57,12 +57,14 @@ test('a worker starts with the site pending and sets it afterwards, keeping the 
   await expect(status).toContainText('You are not working.');
 });
 
-test('an administrator without a worker record is told so instead of seeing Start work', async ({
+test('an administrator without a worker record gets no time card, and is told why', async ({
   page,
 }) => {
   await signInAs(page, /Alex Admin/);
-  await expect(card(page)).toContainText('not linked to a worker record');
-  await expect(card(page).getByRole('button', { name: 'Start work' })).toHaveCount(0);
+  const company = page.getByRole('region', { name: 'Your company' });
+  await expect(company).toContainText('You have no worker record');
+  await expect(card(page)).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Start work' })).toHaveCount(0);
 });
 
 test('Use my location ranks open sites on the device and only preselects the nearest', async ({
