@@ -10,11 +10,12 @@ import { randomUUID } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { checkPort } from './ports.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
 const wranglerBin = join(root, 'node_modules', '.bin', 'wrangler');
-const port = Number(process.env['SMOKE_PORT'] ?? 8799);
+const port = checkPort('SMOKE_PORT', 8799);
 const base = `http://127.0.0.1:${port}`;
 const persistDir = mkdtempSync(join(tmpdir(), 'flie-smoke-'));
 const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', NO_COLOR: '1' };

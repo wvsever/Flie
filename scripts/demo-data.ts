@@ -15,6 +15,7 @@
  *
  * Usage:
  *   node scripts/demo-data.ts [--reset] [--language nl|fr] [--crew 25] [--port 8790]
+ *   (the port defaults to 8790 plus CHECK_PORT_OFFSET, scripts/ports.ts)
  *   node scripts/demo-data.ts --rehearse   (throwaway database, then checks)
  *   node scripts/demo-data.ts --serve      (throwaway database, then keeps serving; for the guide's browser test)
  *   node scripts/demo-data.ts --snapshot database/seed/demo-company.sql
@@ -41,6 +42,7 @@ import {
 } from './demo-fixtures.ts';
 import { sitePhoto, type PhotoScene } from './demo-photos.ts';
 import { freshLocalDatabase } from './local-d1.ts';
+import { checkPort } from './ports.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
@@ -55,7 +57,7 @@ const { values: options } = parseArgs({
     serve: { type: 'boolean', default: false },
     snapshot: { type: 'string' },
     language: { type: 'string', default: 'nl' },
-    port: { type: 'string', default: '8790' },
+    port: { type: 'string', default: String(checkPort(undefined, 8790)) },
     crew: { type: 'string', default: '0' },
   },
 });
