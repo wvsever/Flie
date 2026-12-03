@@ -273,6 +273,8 @@ export interface DemoText {
     readonly containerConditions: string;
     readonly scaffoldConditions: string;
   };
+  /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
+  readonly withholdingFacades: string;
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
     readonly parking: string;
@@ -420,6 +422,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       containerConditions: 'Alleen op werkdagen. Voetpad vrijhouden en signalisatie plaatsen.',
       scaffoldConditions: 'Doorgang van 1,5 m voor voetgangers. Verlichting bij duisternis.',
     },
+    withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
       fuel: 'Tanken met de eigen wagen (demo)',
@@ -565,6 +568,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         'Uniquement en semaine. Laisser le trottoir libre et placer la signalisation.',
       scaffoldConditions: 'Passage de 1,5 m pour les piétons. Éclairage la nuit.',
     },
+    withholdingFacades: 'Façades Exemple (démo)',
     receipts: {
       parking: 'Parking près du chantier (démo)',
       fuel: 'Plein avec la voiture personnelle (démo)',

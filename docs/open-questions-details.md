@@ -233,3 +233,13 @@ Still needs portal access or a person:
 **Status** — Open. **Owner** — Identity/deployment maintainer. **Milestone** — Before BC18's first slice is released.
 
 **Evidence that closes it** — The provider's current terms and limits for its built-in email sender versus a custom mail provider, a staging run that sends a code to a synthetic customer address, and the recorded cost at an expected number of customers. The hosted demo's Auth0 set-up ([D-37b57347-eaf2-4818-bcbb-54f3466608a2](decisions-details.md#d-37b57347-eaf2-4818-bcbb-54f3466608a2)) shows the flow works, not that it suits production.
+
+## Q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b
+
+**Withholding checks: freshness, evidence and retention**
+
+Which legal instrument, in which version and from which effective date, sets the paying company's duty to consult the withholding-obligation service before paying a contractor or subcontractor, and for which works and roles? How recent must the consultation be at the moment of payment, and what counts as proof of it: the service's reference, a printout, or the BillRetainment REST answer? How long must the paying company keep that proof? Until these are recorded, Flie's first slice of BC3 ([ADR 0041](adr/0041-counterparty-withholding-checks.md)) keeps checks as the office read them, labels them stale after a company setting that is not law, keeps them without a retention period, and decides nothing.
+
+**Status** — Open. **Owner** — Compliance lead with the company's accountant or social secretariat. **Milestone** — Before any BC3 rule, payment warning or BillRetainment adapter.
+
+**Evidence that closes it** — The legal instrument and effective date recorded in [REG-d2071c64-671b-403c-ba2f-cf46b0781181](regulations-details.md#reg-d2071c64-671b-403c-ba2f-cf46b0781181), the official service's documented freshness and proof rules, the retention period with its source, and the BillRetainment contract qualified under [INT-c1bd7c53-fea6-46f4-8c5e-9f4d68f4e14a](government-integrations-details.md#int-c1bd7c53-fea6-46f4-8c5e-9f4d68f4e14a).

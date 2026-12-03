@@ -450,7 +450,7 @@ Extend projects with contract scope/value, chain graph, declaration IDs and dead
 
 **BillRetainment withholding checks**
 
-**Status** — Planned (P0); no implementation evidence.
+**Status** — Partly implemented: a first slice done locally with synthetic data ([ADR 0041](adr/0041-counterparty-withholding-checks.md), proposed and awaiting the owner's acceptance; evidence [EV-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e](test-and-release-evidence-details.md#ev-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e)). Administrators record, from **Withholding checks** linked on the Dossier, that they consulted the official service for a counterparty: company number, moment, what it reported (obligation, no obligation, unavailable) and the evidence, with themselves as who checked. Checks are append-only and audited. Per counterparty the page shows the latest check, its age and **Stale** after a company-set period that is not law, or **Unknown** with none; supervisors and workers are refused. Flie consults no service, computes no amount and never says a payment is cleared. Not built: the BillRetainment adapter, payments and the fresh check before one, combined rules, attestations, amounts, proposed instructions and evidence files.
 
 Counterparty checks with timestamp and official evidence; fresh check before applicable payment, review combined rules/attestations, produce proposed instructions. Never transfer funds.
 

@@ -4288,6 +4288,109 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /withholding-checks:
+    get:
+      operationId: listWithholdingChecks
+      summary: Counterparty withholding-obligation checks recorded by hand (BC3, ADR 0041; administrators).
+      description: >-
+        Without companyNumber, the latest check of every counterparty (by checkedAt, then recordedAt); with it, that
+        counterparty's checks, newest first, at most 200. Always with the companies the company itself hired in a
+        project's chain and the stale setting. Flie consults no service, computes no amount and never says a payment is
+        cleared; the browser works out each check's age and whether it is stale. Supervisors and workers get 403.
+      parameters:
+        - {
+            name: companyNumber,
+            in: query,
+            required: false,
+            schema: { type: string, pattern: '^[01][0-9]{9}$' },
+          }
+      responses:
+        '200':
+          description: The checks, the hired companies and the stale setting.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WithholdingCheckListing' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: recordWithholdingCheck
+      summary: Record what the official service reported for a counterparty (administrators). Append-only.
+      description: >-
+        The browser chooses the id; the same id with the same check answers 200 with the stored check, and an id reused
+        for another check is 409 mutation-reused. checkedAt is when the person consulted the service and may not be in
+        the server's future; who checked and recordedAt come from the session and the server's clock. Evidence is
+        required unless the outcome is unavailable. There is no route to change or remove a check: a later check
+        answers a mistake. Audited with the company number and outcome, never the evidence or the name.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, companyNumber, checkedAt, outcome]
+              properties:
+                id: { type: string, format: uuid }
+                companyNumber:
+                  {
+                    type: string,
+                    description: A Belgian company number as typed; dots,
+                    spaces and BE are ignored.,
+                  }
+                counterpartyName: { type: [string, 'null'], maxLength: 120 }
+                checkedAt: { type: string, format: date-time }
+                outcome: { $ref: '#/components/schemas/WithholdingCheckOutcome' }
+                evidenceReference: { type: [string, 'null'], maxLength: 200 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WithholdingCheckAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WithholdingCheckAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /withholding-check-settings:
+    get:
+      operationId: getWithholdingCheckSettings
+      summary: After how many days a check shows as stale (administrators). An operating choice, not a legal period.
+      responses:
+        '200':
+          description: The setting; version 0 and 7 days until first saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WithholdingCheckSettings' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: updateWithholdingCheckSettings
+      summary: Change the stale period against its version (administrators). Audited.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [staleAfterDays, version]
+              properties:
+                staleAfterDays: { type: integer, minimum: 1, maximum: 365 }
+                version: { type: integer }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WithholdingCheckSettings' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:
@@ -6370,6 +6473,62 @@ components:
       required: [reminderDays, version]
       properties:
         reminderDays: { type: integer, minimum: 1, maximum: 90 }
+        version: { type: integer, description: 0 until first saved. }
+    WithholdingCheckOutcome:
+      type: string
+      enum: [obligation, no-obligation, unavailable]
+      description: What the official service reported, as the person read it. There is no cleared status.
+    WithholdingCheck:
+      type: object
+      required:
+        [
+          id,
+          companyNumber,
+          counterpartyName,
+          checkedAt,
+          outcome,
+          evidenceReference,
+          checkedBy,
+          checkedByName,
+          recordedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        companyNumber: { type: string, pattern: '^[01][0-9]{9}$' }
+        counterpartyName: { type: [string, 'null'] }
+        checkedAt:
+          { type: string, format: date-time, description: When the person consulted the service. }
+        outcome: { $ref: '#/components/schemas/WithholdingCheckOutcome' }
+        evidenceReference: { type: [string, 'null'] }
+        checkedBy: { type: string, format: uuid, description: The member who recorded it. }
+        checkedByName: { type: string }
+        recordedAt: { type: string, format: date-time, description: When Flie stored it. }
+    WithholdingCheckAnswer:
+      type: object
+      required: [check, replayed]
+      properties:
+        check: { $ref: '#/components/schemas/WithholdingCheck' }
+        replayed: { type: boolean }
+    WithholdingCheckListing:
+      type: object
+      required: [checks, counterparties, staleAfterDays, settingsVersion]
+      properties:
+        checks: { type: array, items: { $ref: '#/components/schemas/WithholdingCheck' } }
+        counterparties:
+          type: array
+          items:
+            type: object
+            required: [companyNumber, name]
+            properties:
+              companyNumber: { type: string, pattern: '^[01][0-9]{9}$' }
+              name: { type: string }
+        staleAfterDays: { type: integer, minimum: 1, maximum: 365 }
+        settingsVersion: { type: integer, description: 0 until first saved. }
+    WithholdingCheckSettings:
+      type: object
+      required: [staleAfterDays, version]
+      properties:
+        staleAfterDays: { type: integer, minimum: 1, maximum: 365 }
         version: { type: integer, description: 0 until first saved. }
     ExpenseReceipt:
       type: object

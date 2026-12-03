@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import type { DossierAnswer, DossierDocument, Employer, Worker } from '../api/models';
 import { settle } from '../testing/settle';
 import { localToday, shiftDays } from '../shared/today';
@@ -67,7 +68,9 @@ const document = (over: Partial<DossierDocument>): DossierDocument => ({
 });
 
 async function render(dossier: DossierAnswer) {
-  TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+  TestBed.configureTestingModule({
+    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+  });
   const http = TestBed.inject(HttpTestingController);
   const fixture = TestBed.createComponent(Dossier);
   fixture.detectChanges();

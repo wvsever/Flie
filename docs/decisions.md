@@ -58,3 +58,4 @@
 | [D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05](decisions-details.md#d-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05) | The company's days off in planning, entered by the company with their origin |
 | [D-195faa81-57c5-45b9-8b27-71767d7feb0f](decisions-details.md#d-195faa81-57c5-45b9-8b27-71767d7feb0f) | Municipal and road-authority permits per site, recorded by hand |
 | [D-dd90e146-65c5-4933-921b-3cad7fed7574](decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574) | Expense receipts by photo, sent with the photo through the outbox and decided on their version |
+| [D-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad](decisions-details.md#d-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad) | Counterparty withholding checks recorded by hand, append-only, with no clearance |

@@ -748,3 +748,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
 
 **Owning detail** — [ADR 0037](adr/0037-expense-receipts.md)
+
+## D-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad
+
+**Counterparty withholding checks recorded by hand, append-only, with no clearance**
+
+**Status** — Proposed, 3 December 2026, for BC3's first slice; implemented locally with synthetic data at the project owner's request and awaiting the owner's acceptance.
+
+**Decision and reason** — Administrators record that they consulted the official withholding-obligation service for a counterparty: its company number, the moment of the check, what the service reported (obligation, no obligation, or unavailable) and the evidence as copied. The member recording it is stored as the person who checked, and the server's clock as when it was stored. Checks are never changed or removed; a later check answers a mistake, and each is audited with the company number and outcome only. A page linked from the Dossier shows per counterparty, from the companies hired in a project's chain and those with a check, the latest check, its age and whether it is older than a company-set stale period (7 days by default, said to be an operating choice and not law), or **Unknown** with none. Supervisors and workers are refused. Flie consults no service, computes no amount and has no cleared state, because the register records no legal instrument, effective date, freshness requirement or validated service contract for the regime.
+
+**Alternatives considered** — Calling the BillRetainment service, which needs its validated contract, credentials and explicit authorisation; a "may be paid" state after a fresh no-obligation answer, which would be a legal conclusion Flie cannot validate; editable checks, which would let evidence be rewritten; a stale period presented as the legal one, which nothing recorded supports; storing a screenshot with the existing photo storage, whose budget and retention are shaped around site photos.
+
+**Affected tickets** — BC3, and later BC10 for invoices and payments.
+
+**Owning detail** — [ADR 0041](adr/0041-counterparty-withholding-checks.md)

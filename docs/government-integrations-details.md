@@ -20,7 +20,7 @@
 
 **BillRetainment**
 
-**Priority P0; planned.** [RSZ withholding guidance](https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm) and [BillRetainment REST](https://www.socialsecurity.be/site_nl/employer/applics/30bis/introduction/webservice.htm). REST available; verify endpoints, credentials, response semantics, freshness and payment preparation independently. Begin read-only checks, then reviewer-approved payment instructions; no bank transfers. Test invalid credentials, timeouts, partial withholding and combined limits. Delivery BC3.
+**Priority P0; planned.** [RSZ withholding guidance](https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm) and [BillRetainment REST](https://www.socialsecurity.be/site_nl/employer/applics/30bis/introduction/webservice.htm). REST available; verify endpoints, credentials, response semantics, freshness and payment preparation independently. Begin read-only checks, then reviewer-approved payment instructions; no bank transfers. Test invalid credentials, timeouts, partial withholding and combined limits. Delivery BC3. **Progress:** 3 December 2026: BC3's first slice records checks a person made on the official service, by hand ([ADR 0041](adr/0041-counterparty-withholding-checks.md), proposed); Flie calls no endpoint and holds no credential for it.
 
 ## INT-ec582f58-5223-4656-b33d-9484a743a6b5
 

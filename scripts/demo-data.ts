@@ -1675,6 +1675,50 @@ async function projectChain(): Promise<number> {
 }
 
 /**
+ * Counterparty withholding checks (BC3, ADR 0041), recorded by hand as if the office had read
+ * them from the official service: the roofer checked two days ago with no obligation reported,
+ * after an earlier attempt when the service gave no answer; an invented facade company, paid
+ * without a project chain, checked three weeks ago with an obligation reported, so it shows as
+ * stale; the electrician never checked, so it shows as unknown. Synthetic company numbers and
+ * references only; no service is consulted and no amount is computed.
+ */
+async function withholdingChecks(): Promise<{ checks: number; counterparties: number }> {
+  const daysAgo = (days: number, hour: number): string =>
+    new Date(now - days * 86_400_000 - hour * 3_600_000).toISOString();
+  const checks: Record<string, unknown>[] = [
+    {
+      companyNumber: '0876543270',
+      counterpartyName: text.roofer,
+      checkedAt: daysAgo(12, 3),
+      outcome: 'unavailable',
+      evidenceReference: null,
+    },
+    {
+      companyNumber: '0876543270',
+      counterpartyName: text.roofer,
+      checkedAt: daysAgo(2, 2),
+      outcome: 'no-obligation',
+      evidenceReference: 'SYNTH-WITHHOLDING-0001',
+    },
+    {
+      companyNumber: '0203040596',
+      counterpartyName: text.withholdingFacades,
+      checkedAt: daysAgo(21, 4),
+      outcome: 'obligation',
+      evidenceReference: 'SYNTH-WITHHOLDING-0002',
+    },
+  ];
+  for (const check of checks)
+    await api('admin', 'POST', '/withholding-checks', { id: randomUUID(), ...check });
+  const listing = await api<{ checks: unknown[]; counterparties: unknown[] }>(
+    'admin',
+    'GET',
+    '/withholding-checks',
+  );
+  return { checks: listing.checks.length, counterparties: listing.counterparties.length };
+}
+
+/**
  * The dossier (BC4, ADR 0031): the roofer's insurance ending soon, one roofer posted to Belgium
  * with an A1 that ends next week and no Limosa recorded, the other exempt on the adviser's word,
  * the electrician's worker employed in Belgium with a qualification, the electrician's
@@ -2275,6 +2319,7 @@ async function main(): Promise<void> {
     const declared = await declarations();
     const scoped = await regionsAndScope();
     const chained = await projectChain();
+    const withholding = await withholdingChecks();
     const { documents: dossierDocuments, domestic } = await dossier();
     const permits = await sitePermits();
     const kept = await keptEvidence(declared);
@@ -2330,6 +2375,10 @@ async function main(): Promise<void> {
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
+      [
+        'withholding checks: one fresh, one stale and a hired company never checked',
+        withholding.checks === 2 && withholding.counterparties === 2,
+      ],
       ['an invented low-emission zone with a kept plan', zones === 1],
       ['a dossier with an A1 ending next week', dossierDocuments === 6],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],

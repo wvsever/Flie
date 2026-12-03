@@ -355,3 +355,29 @@ test('Kevin Vermeulen sees a permit ending before planned work, and Tom Wouters 
   await expect(tom.getByRole('button', { name: /verlengen/ })).toHaveCount(0);
   await tom.close();
 });
+
+test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom Wouters gets none', async ({
+  page,
+  browser,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/dossier');
+  await page.getByRole('link', { name: 'Controles inhoudingsplicht' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Controles inhoudingsplicht' }),
+  ).toBeVisible();
+  await expect(card(page, 'Elektro Voorbeeld')).toContainText('Onbekend');
+  await expect(card(page, 'Gevelwerken Voorbeeld')).toContainText('Verouderd');
+  await expect(card(page, 'Gevelwerken Voorbeeld')).toContainText('Gemeld: inhoudingsplicht');
+  const roofer = card(page, 'Dakwerken Voorbeeld');
+  await expect(roofer).toContainText('Gecontroleerd');
+  await expect(roofer).toContainText('Bewijs: SYNTH-WITHHOLDING-0001');
+  await roofer.getByRole('button', { name: /^Eerdere controles/ }).click();
+  await expect(roofer).toContainText('Dienst niet beschikbaar, geen antwoord');
+
+  const tom = await browser.newPage();
+  await signInAs(tom, 'Tom Wouters');
+  await tom.goto('/withholding-checks');
+  await expect(tom.getByRole('heading', { name: 'Controles inhoudingsplicht' })).toHaveCount(0);
+  await tom.close();
+});

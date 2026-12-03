@@ -50,6 +50,8 @@ export async function resetDatabase(): Promise<void> {
       'site_declarations',
       'site_permits',
       'site_permit_settings',
+      'withholding_checks',
+      'withholding_check_settings',
       'worker_official_ids',
       'employer_official_ids',
       'site_official_places',

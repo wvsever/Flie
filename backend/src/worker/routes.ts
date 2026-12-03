@@ -187,6 +187,11 @@ export type RouteId =
   | 'sitePermit.remove'
   | 'sitePermitSettings.get'
   | 'sitePermitSettings.update'
+  // Counterparty withholding checks (BC3, ADR 0041).
+  | 'withholdingChecks.list'
+  | 'withholdingChecks.record'
+  | 'withholdingCheckSettings.get'
+  | 'withholdingCheckSettings.update'
   // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
@@ -433,6 +438,15 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/site-permit-settings',
     methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },
+  },
+  // Counterparty withholding checks (BC3, ADR 0041): append-only, so no PATCH or DELETE.
+  {
+    path: '/withholding-checks',
+    methods: { GET: 'withholdingChecks.list', POST: 'withholdingChecks.record' },
+  },
+  {
+    path: '/withholding-check-settings',
+    methods: { GET: 'withholdingCheckSettings.get', PUT: 'withholdingCheckSettings.update' },
   },
   // Expense receipts by photo (BC14, ADR 0037).
   {
