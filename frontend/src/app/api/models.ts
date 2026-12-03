@@ -869,7 +869,7 @@ export type VisitAction =
   | { readonly type: 'done' }
   | { readonly type: 'cancel' };
 
-/** Expense receipts by photo (BC14, ADR 0036). The category is a label only, never a tax rule. */
+/** Expense receipts by photo (BC14, ADR 0037). The category is a label only, never a tax rule. */
 export const EXPENSE_CATEGORIES = [
   'parking',
   'fuel',

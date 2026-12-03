@@ -45,7 +45,7 @@ const PREFIX = 'outbox:';
 export const FORM_TIMEOUT_MS = 60_000;
 
 /**
- * An action whose body holds a file (an expense receipt's photo, ADR 0036) is sent as multipart
+ * An action whose body holds a file (an expense receipt's photo, ADR 0037) is sent as multipart
  * form data: the file under its own name, the other fields as JSON in a part named `receipt`.
  * Null for an ordinary JSON action.
  */

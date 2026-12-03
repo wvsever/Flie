@@ -1,5 +1,5 @@
 /**
- * Expense receipts by photo (BC14 first slice, ADR 0036). A worker records what they paid for
+ * Expense receipts by photo (BC14 first slice, ADR 0037). A worker records what they paid for
  * the company, with a photo of the receipt; a supervisor of the site or an administrator approves
  * or rejects it. Amounts are whole euro cents, so no floating point enters a cost. The category is
  * a label for the office only: Flie decides nothing about VAT or deductibility. Pure functions.

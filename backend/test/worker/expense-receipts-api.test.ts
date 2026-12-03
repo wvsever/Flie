@@ -4,7 +4,7 @@ import { localDateIn } from '../../src/domain/dates';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// BC14 first slice, ADR 0036: expense receipts by photo, decided by a site's supervisor.
+// BC14 first slice, ADR 0037: expense receipts by photo, decided by a site's supervisor.
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';

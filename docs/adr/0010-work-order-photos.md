@@ -24,4 +24,4 @@ The cost workload measured 10 D1 rows written and 1 R2 write per photo. For 25 w
 
 ## Amendment: expense receipts share the budget and retention (proposed, 3 December 2026)
 
-Expense receipt photos ([ADR 0036](0036-expense-receipts.md), proposed) are stored in the same private bucket under `receipts/`, count in this storage budget and follow this retention period, counted from the receipt's decision. This decision is otherwise unchanged.
+Expense receipt photos ([ADR 0037](0037-expense-receipts.md), proposed) are stored in the same private bucket under `receipts/`, count in this storage budget and follow this retention period, counted from the receipt's decision. This decision is otherwise unchanged.

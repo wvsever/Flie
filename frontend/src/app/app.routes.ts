@@ -110,7 +110,7 @@ export const routes: Routes = [
         canActivate: [adminOnly],
         loadComponent: () => import('./pages/settings').then((m) => m.Settings),
       },
-      // Expense receipts by photo (BC14, ADR 0036): from Today's card and the overview.
+      // Expense receipts by photo (BC14, ADR 0037): from Today's card and the overview.
       {
         path: 'expense-receipts',
         loadComponent: () => import('./pages/expense-receipts'),

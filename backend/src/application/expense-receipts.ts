@@ -1,5 +1,5 @@
 /**
- * Expense receipts by photo (BC14 first slice, ADR 0036). A worker submits a receipt with its
+ * Expense receipts by photo (BC14 first slice, ADR 0037). A worker submits a receipt with its
  * photo for a site they were assigned to on the day they paid, also offline: the browser chooses
  * the id, so a resent submission is a replay, counted once. A supervisor of the site today, or an
  * administrator, approves or rejects it against its version; a rejection keeps its reason. The

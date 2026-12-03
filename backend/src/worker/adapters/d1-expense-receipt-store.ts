@@ -84,7 +84,7 @@ const JOINED = `SELECT e.*, u.display_name AS submitter_name, w.id AS worker_id,
   LEFT JOIN work_orders o ON o.id = e.work_order_id
   LEFT JOIN users d ON d.id = e.decided_by`;
 
-/** Expense receipts (BC14, ADR 0036); each change writes its audit event in the same batch. */
+/** Expense receipts (BC14, ADR 0037); each change writes its audit event in the same batch. */
 export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
   constructor(
     private readonly db: D1Database,

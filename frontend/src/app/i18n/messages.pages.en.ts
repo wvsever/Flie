@@ -1415,7 +1415,7 @@ export const pagesEn = {
     'no declaration of works recorded for this day, so its obligations cannot be decided. Record the declaration on the site page.',
   'ready.code.no-ciao-link':
     'CIaO registration is required here and the site has no official registration link. Add the link on the site page.',
-  // Expense receipts by photo (BC14, ADR 0036).
+  // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',
   'expenseReceipts.cardHint': 'Paid for parking, fuel or a small purchase? Photograph the receipt.',

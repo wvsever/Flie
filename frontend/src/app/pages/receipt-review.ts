@@ -18,7 +18,7 @@ import { localToday, shiftDays } from '../shared/today';
 const REFUSALS = ['already-decided', 'version-mismatch'];
 
 /**
- * Receipts to decide and account for (BC14, ADR 0036), for supervisors and administrators: every
+ * Receipts to decide and account for (BC14, ADR 0037), for supervisors and administrators: every
  * receipt waiting on their sites, and the decided ones paid in the period. The photo is fetched
  * only when asked for. A rejection needs a reason, which the worker sees. The cost per project and
  * the accountant's CSV file are made here from the approved receipts the server returned.

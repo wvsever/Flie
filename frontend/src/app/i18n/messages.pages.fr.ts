@@ -1455,7 +1455,7 @@ export const pagesFr: PageMessages = {
     'aucune déclaration de travaux renseignée pour ce jour, donc ses obligations ne peuvent pas être tranchées. Renseignez la déclaration sur la page du chantier.',
   'ready.code.no-ciao-link':
     'l’enregistrement CIaO est obligatoire ici et le chantier n’a pas de lien d’enregistrement officiel. Ajoutez le lien sur la page du chantier.',
-  // Expense receipts by photo (BC14, ADR 0036).
+  // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',
   'expenseReceipts.cardHint':

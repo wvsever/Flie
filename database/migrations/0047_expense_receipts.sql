@@ -1,4 +1,4 @@
--- Migration 0046: expense receipts by photo (BC14 first slice, ADR 0036).
+-- Migration 0047: expense receipts by photo (BC14 first slice, ADR 0037).
 -- A worker photographs a receipt (parking, fuel, a small purchase) and records the amount in euro
 -- cents, the day, a category from a fixed list and a site they were assigned to, optionally one of
 -- their work orders there. A supervisor of the site or an administrator approves or rejects it

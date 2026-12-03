@@ -2,7 +2,7 @@ import type { ExpenseReceipt } from '../api/models';
 import { csvField } from './trip-csv';
 
 /**
- * Expense receipts on the device (BC14, ADR 0036): reading a typed amount, the cost per project
+ * Expense receipts on the device (BC14, ADR 0037): reading a typed amount, the cost per project
  * and the accountant's file are made here from what the server let this reader see. The server
  * checks every amount again; Flie decides nothing about VAT or deductibility.
  */

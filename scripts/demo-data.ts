@@ -1361,7 +1361,7 @@ async function vehicles(): Promise<number> {
 }
 
 /**
- * Expense receipts (BC14, ADR 0036): approved, rejected with a reason and waiting. Built with
+ * Expense receipts (BC14, ADR 0037): approved, rejected with a reason and waiting. Built with
  * a generated photo; a snapshot holds the receipts without photos, since the public demo has
  * no storage.
  */

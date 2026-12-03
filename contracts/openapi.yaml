@@ -3019,7 +3019,7 @@ paths:
   /expense-receipts:
     get:
       operationId: reviewExpenseReceipts
-      summary: Expense receipts to decide or account for (supervisors and administrators; BC14, ADR 0036).
+      summary: Expense receipts to decide or account for (supervisors and administrators; BC14, ADR 0037).
       description: >-
         Every receipt waiting for a decision on the reader's sites, and the approved and rejected ones paid between
         from and to (at most 366 days). Administrators see every site, supervisors the sites they supervise today;
@@ -3048,7 +3048,7 @@ paths:
         '422': { $ref: '#/components/responses/Problem' }
     post:
       operationId: submitExpenseReceipt
-      summary: Submit an expense receipt with its photo (workers; BC14, ADR 0036).
+      summary: Submit an expense receipt with its photo (workers; BC14, ADR 0037).
       description: >-
         One multipart request: a part named receipt holds the JSON details with the id chosen by the client, a part
         named image the photo (WebP, JPEG or PNG, checked from its bytes, at most 2 MiB; 413 above). The member
@@ -3113,7 +3113,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: getExpenseReceiptImage
-      summary: A receipt's photo, private and not cached (BC14, ADR 0036).
+      summary: A receipt's photo, private and not cached (BC14, ADR 0037).
       description: >-
         For the person who submitted it, a supervisor of its site today and administrators; anyone else gets 404.
         Also 404 once the photo is gone (erasure) or for a receipt without one.
@@ -3131,7 +3131,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     post:
       operationId: decideExpenseReceipt
-      summary: Approve or reject a waiting receipt against its version (BC14, ADR 0036).
+      summary: Approve or reject a waiting receipt against its version (BC14, ADR 0037).
       description: >-
         A supervisor of the receipt's site today, or an administrator. A rejection needs a reason, which the worker
         sees; a rejected receipt adds no cost. Nobody but an administrator decides their own receipt (403). The same
@@ -5683,7 +5683,7 @@ components:
           format: uuid
     ExpenseReceipt:
       type: object
-      description: An expense receipt (BC14, ADR 0036). Amounts are whole euro cents; the category is a label only.
+      description: An expense receipt (BC14, ADR 0037). Amounts are whole euro cents; the category is a label only.
       required:
         [
           id,

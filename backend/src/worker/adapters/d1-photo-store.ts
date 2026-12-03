@@ -152,7 +152,7 @@ export class D1PhotoStore implements PhotoStore {
 
   async usage(): Promise<{ bytes: number; count: number }> {
     const rows = await this.db
-      // Expense receipt images (BC14, ADR 0036) count in the same budget; the count is photos only.
+      // Expense receipt images (BC14, ADR 0037) count in the same budget; the count is photos only.
       .prepare(
         `SELECT COALESCE(SUM(size_bytes), 0)
            + (SELECT COALESCE(SUM(size_bytes), 0) FROM expense_receipts) AS bytes,

@@ -97,7 +97,7 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO rate_limit_refusals (minute, kind, subject) VALUES ('2026-06-02T07:01:00.000Z', 'mutation', ?), ('2026-06-02T07:01:00.000Z', 'auth', '')",
     ).bind(DEMO.employee),
-    // An expense receipt Robin submitted (BC14, ADR 0036), rejected with a reason.
+    // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason.
     env.DB.prepare(
       "INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category, object_key, content_type, size_bytes, sha256, state, decision_reason, decided_by, decided_at, created_at, submitted_at) VALUES (?, ?, ?, '2026-06-01', 1250, 'parking', ?, 'image/jpeg', 100, ?, 'rejected', 'Private trip (demo)', ?, ?, ?, ?)",
     ).bind(

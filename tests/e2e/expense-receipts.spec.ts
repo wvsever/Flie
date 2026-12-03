@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
-// BC14 first slice, ADR 0036. Goes offline: the app must come from the service worker.
+// BC14 first slice, ADR 0037. Goes offline: the app must come from the service worker.
 test.use({ serviceWorkers: 'allow' });
 
 /** A real 1×1 PNG, so the browser decodes and re-encodes it like a camera photo. */

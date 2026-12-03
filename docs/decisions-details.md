@@ -703,4 +703,4 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
 
-**Owning detail** — [ADR 0036](adr/0036-expense-receipts.md)
+**Owning detail** — [ADR 0037](adr/0037-expense-receipts.md)

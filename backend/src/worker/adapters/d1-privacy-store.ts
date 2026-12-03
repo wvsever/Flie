@@ -224,7 +224,7 @@ const SECTIONS: readonly {
           ORDER BY occurred_at LIMIT 10000`,
   },
   {
-    // Expense receipts the person submitted (BC14, ADR 0036), with the decision and the link to
+    // Expense receipts the person submitted (BC14, ADR 0037), with the decision and the link to
     // each photo while it is kept. Who decided is named, as on the person's own page.
     name: 'expenseReceipts',
     by: 'user',
@@ -391,7 +391,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
   }
 
   async uploadedPhotos(userId: string | null): Promise<{ id: string; objectKey: string }[]> {
-    // Their expense receipt photos (BC14, ADR 0036) go with their work-order photos.
+    // Their expense receipt photos (BC14, ADR 0037) go with their work-order photos.
     const rows = await this.db
       .prepare(
         `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
@@ -485,7 +485,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       ].map((sql) => this.db.prepare(sql).bind(w)),
       this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
-      // Expense receipts (BC14, ADR 0036): an approved one stays a project cost under the label,
+      // Expense receipts (BC14, ADR 0037): an approved one stays a project cost under the label,
       // without its photo or note; the others go, with their audit events.
       this.db
         .prepare(

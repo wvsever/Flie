@@ -705,7 +705,7 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM signature_emails WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_signatures WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
-      // An expense receipt (BC14, ADR 0036) keeps its site and amount; only the order goes.
+      // An expense receipt (BC14, ADR 0037) keeps its site and amount; only the order goes.
       bind(`UPDATE expense_receipts SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);

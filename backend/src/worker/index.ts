@@ -1125,7 +1125,7 @@ function officialDeps(c: Context): declarations.DeclarationDeps & OfficialAttend
 const RECEIPT_FORM_MAX_BYTES = PHOTO_MAX_BYTES + 32 * 1024;
 
 /**
- * Expense receipts by photo (BC14, ADR 0036). A submission is one multipart request, so the
+ * Expense receipts by photo (BC14, ADR 0037). A submission is one multipart request, so the
  * receipt and its photo arrive together and a resend is a replay: a part named `receipt` holds the
  * JSON details with the client's id, a part named `image` the photo resized on the device.
  */
@@ -2113,7 +2113,7 @@ export default {
     const result = await photos.photoMaintenance(siteDeps(env, deps), now);
     // Counts only: never photo ids, keys or personal data.
     console.log(JSON.stringify({ level: 'info', message: 'photo maintenance', ...result }));
-    // Expense receipts (BC14, ADR 0036): the photo retention period, counted from the decision.
+    // Expense receipts (BC14, ADR 0037): the photo retention period, counted from the decision.
     const receipts = await expenseReceipts.receiptMaintenance(siteDeps(env, deps), now);
     console.log(JSON.stringify({ level: 'info', message: 'receipt maintenance', ...receipts }));
     const refusals = await deleteOldRefusals({

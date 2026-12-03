@@ -265,7 +265,7 @@ export interface DemoText {
   readonly vehicles: { readonly van1: string; readonly van2: string; readonly pickup: string };
   readonly tripTypo: string;
   readonly payrollFormat: string;
-  /** Notes on expense receipts and a rejection's reason (BC14, ADR 0036); invented, no dates. */
+  /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
     readonly parking: string;
     readonly fuel: string;

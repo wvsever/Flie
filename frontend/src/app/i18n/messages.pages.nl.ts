@@ -1433,7 +1433,7 @@ export const pagesNl: PageMessages = {
     'geen aangifte van werken ingevuld voor deze dag, dus de verplichtingen kunnen niet beslist worden. Vul de aangifte in op de werfpagina.',
   'ready.code.no-ciao-link':
     'CIaO-registratie is hier verplicht en de werf heeft geen officiële registratielink. Voeg de link toe op de werfpagina.',
-  // Expense receipts by photo (BC14, ADR 0036).
+  // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Onkostenbonnen om na te kijken',
   'expenseReceipts.cardTitle': 'Onkosten',
   'expenseReceipts.cardHint':

@@ -1,4 +1,4 @@
-# ADR 0036 — Expense receipts by photo
+# ADR 0037 — Expense receipts by photo
 
 Status: proposed on 3 December 2026 for the first slice of ticket [BC14](../belgian-construction-plan.md#ticket-bc14). Implemented locally with synthetic data at the project owner's request; awaiting the owner's acceptance. Register entry: [D-dd90e146-65c5-4933-921b-3cad7fed7574](../decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574).
 
@@ -17,6 +17,6 @@ Crews pay small costs themselves: parking near a site, fuel, a toll, a train tic
 
 ## Consequences
 
-One new table (`expense_receipts`, migration 0046) and five routes under `/api/v1/expense-receipts`. The page `/expense-receipts` loads lazily; workers reach it from a card on Today and reviewers from a link on the Overview, so the tab bar and **More** are unchanged and the first download does not grow beyond a few bytes. The outbox learned to send a file: any later action that carries a `Blob` is sent as a form the same way.
+One new table (`expense_receipts`, migration 0047) and five routes under `/api/v1/expense-receipts`. The page `/expense-receipts` loads lazily; workers reach it from a card on Today and reviewers from a link on the Overview, so the tab bar and **More** are unchanged and the first download does not grow beyond a few bytes. The outbox learned to send a file: any later action that carries a `Blob` is sent as a form the same way.
 
 Not in this slice: resubmitting a rejected receipt, receipts for a site the worker is not assigned to today on the phone (the server accepts any assigned day; the form offers today's sites), the photo inside the accountant's file, reimbursement or payroll export of expenses (BC5), purchase matching with delivery notes and invoices (BC13), VAT, currencies other than the euro, and any rule about what a company must or may reimburse.

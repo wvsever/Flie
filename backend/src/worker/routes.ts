@@ -169,7 +169,7 @@ export type RouteId =
   | 'customer.project.photos'
   | 'customer.project.photo'
   | 'customer.visit.flag'
-  // Expense receipts by photo (BC14, ADR 0036).
+  // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
   | 'expenseReceipts.mine'
@@ -390,7 +390,7 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/work-orders/:id/photos/:photoId/share',
     methods: { PUT: 'workOrder.photo.share', DELETE: 'workOrder.photo.unshare' },
   },
-  // Expense receipts by photo (BC14, ADR 0036).
+  // Expense receipts by photo (BC14, ADR 0037).
   {
     path: '/expense-receipts',
     methods: { GET: 'expenseReceipts.review', POST: 'expenseReceipts.submit' },

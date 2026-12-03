@@ -45,7 +45,7 @@ const KNOWN_REFUSALS = [
 ];
 
 /**
- * Expense receipts (BC14, ADR 0036). A worker photographs a receipt, types the amount and picks a
+ * Expense receipts (BC14, ADR 0037). A worker photographs a receipt, types the amount and picks a
  * site they work on today, optionally one of their work orders there. The receipt waits on the
  * phone with its photo, resized here, and goes with the person's other actions when there is a
  * signal; resending it is a replay, so it is counted once. Their own receipts show each decision
