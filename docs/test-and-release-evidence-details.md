@@ -909,6 +909,25 @@ At the owner's request the two material limits became installation settings, `MA
 | Share rows with photo retention, work-order retention and uploader erasure; an archived project | Pass: deleted in the same batch; the project goes once no share names it |
 | Browser: an administrator shares a photo; the customer and the link show it; the token is never in a request URL; axe; unsharing removes it | Pass |
 
+**Results: crew messages in each worker's language (BC20), 3 December 2026** — Local only, synthetic data. The [first slice](adr/0034-crew-messages.md) (migration 0044). `backend/test/worker/crew-messages-api.test.ts`, `tests/e2e/crew-messages.spec.ts` and the demo guide. `npm run check` after merging `main`: pass in 456.1 s, with 967 backend tests in the Workers pool, 21 on Node.js, 168 browser tests and 14 demo-guide tests.
+
+| Check | Actual result |
+|---|---|
+| Sending as a worker; listing or sending for another supervisor's site | Pass: 403; 404 |
+| A replayed send with the same id and content; the same id with other content | Pass: 200 with the stored message, nothing added; 409 `mutation-reused` |
+| A body over 1,000 characters, a sixth version, a repeated or unknown language, a day other than today or tomorrow | Pass: 422 on the field |
+| A 21st message on a site and day; a site with no crew that day; an archived site | Pass: 409 `too-many-messages`, `no-crew`, `site-archived` |
+| Another worker's message id, read or confirmed | Pass: 404 |
+| A confirmation in a language with no version; a second confirmation | Pass: 422 `not-a-version`; the first is kept |
+| Export of received and sent messages; erasure of one recipient | Pass: both sections; the person's recipient rows removed, the message kept for the others |
+| Retention of messages over the plan window, run twice | Pass: audit, recipients, versions and messages deleted in order; the foreign-key check is empty |
+| Browser: a supervisor sends in Dutch with a French version, a worker reads and confirms in French, the confirm button disabled offline, axe on Today and the site page | Pass on mobile and desktop chromium |
+| Demo guide: a worker reads in French and a Polish setting falls back to the original; the supervisor sees "1 van 2 bevestigd" | Pass |
+| First download with the new card and site section, after merging `main` | 299.88 kB of the 300 kB budget |
+
+**Not yet evidenced** — Review of the interface wording by native speakers; real crews using it on site.
+
+
 **Results: an action sent after reconnecting (T2, F1), 2 December 2026** — Local only, synthetic data. The browser test in which a customer signs completed work offline failed in about one run of three, on `main` as on this branch (2 of 6 each, both devices): after reconnecting, the signature stayed **Waiting to send**. The outbox let a sync asked for while a run was sending join that run; when the run had begun offline (the **Sign** tap itself) and had already tried the signature, the reconnect's sync ended with it, offline, and nothing tried again until the next tap. Now a call made while a run is sending gets one more run after it, shared by every call made meanwhile, and reports the first run's outcome when the second finds nothing left. **Tests:** Angular tests for a reconnect during a failing send (it fails on the old outbox) and for a burst of calls costing at most one more run; the signature test then passed 10 of 10 (5 per device). With the Today redesign merged on top of `main`, `npm run check` passed (exit 0): backend 782 and 21 tests, Angular 292, 2 workloads, bundle check (299.19 kB), smoke 14/14, backup 18/18, bootstrap 10/10, Node host 15/15, demo walk-through 10/10 and browser 142/142.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.

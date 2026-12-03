@@ -25,6 +25,7 @@ test('the sign-in page offers everyone the guide names', async ({ page }) => {
     'Wim Hermans',
     'Tom Wouters',
     'Jan Renard',
+    'Lien Martin',
     'Kevin Vermeulen',
   ]) {
     await expect(page.getByRole('button', { name: new RegExp(name) })).toBeVisible();
@@ -114,6 +115,31 @@ test('Tom Wouters sees his sites’ facts without the contract value', async ({ 
     'Gewest: Vlaanderen · Project: contractwaarde niet zichtbaar voor ploegleiders, hoofdaannemer, één niveau onderaannemers',
   );
   await expect(obligations).not.toContainText('1.650.000');
+});
+
+test('Lien Martin reads the safety note in French, and Polish falls back to the original', async ({
+  page,
+}) => {
+  await signInAs(page, 'Lien Martin');
+  const messages = page.getByRole('region', { name: 'Berichten voor de ploeg' });
+  const note = messages.getByRole('article').filter({ hasText: 'Jan Renard' });
+  await expect(note).toContainText('Draag boven niveau 2 altijd je harnas');
+  await messages.getByLabel('Berichten tonen in').selectOption('fr');
+  await expect(note).toContainText('portez toujours votre harnais');
+  await messages.getByLabel('Berichten tonen in').selectOption('pl');
+  await expect(note).toContainText('Niet vertaald in het Pools');
+  await expect(note.getByRole('button', { name: 'Ik heb dit gelezen' })).toBeEnabled();
+});
+
+test('Jan Renard sees who confirmed his safety note at Basisschool Leuven', async ({ page }) => {
+  await signInAs(page, 'Jan Renard');
+  await page.goto('/sites');
+  await page.getByRole('link', { name: /Basisschool Leuven/ }).click();
+  const section = page.getByRole('region', { name: 'Berichten voor de ploeg' });
+  const note = section.getByRole('listitem').filter({ hasText: 'harnas' });
+  await expect(note).toContainText('1 van 2 bevestigd');
+  await expect(note).toContainText(/Wout Mertens —\s+gelezen op .*, in het Frans/);
+  await expect(note).toContainText(/Lien Martin —\s+nog niet bevestigd/);
 });
 
 test('Jan Renard sees only the sites he supervises', async ({ page }) => {

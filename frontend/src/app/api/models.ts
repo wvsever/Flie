@@ -868,3 +868,52 @@ export type VisitAction =
   | { readonly type: 'editNote'; readonly prepareNote: string | null }
   | { readonly type: 'done' }
   | { readonly type: 'cancel' };
+
+/** Crew messages (BC20, ADR 0034). Codes from a fixed list, as the server checks them. */
+export type CrewMessageKind = 'instruction' | 'safety';
+
+export interface CrewMessageVersion {
+  readonly language: string;
+  readonly body: string;
+}
+
+/** Who was asked to read a message, as its sender sees them. */
+export interface CrewMessageRecipient {
+  readonly workerId: string;
+  readonly workerName: string;
+  /** False for a worker without a login: tell them in person. */
+  readonly canRead: boolean;
+  readonly confirmedAt: string | null;
+  readonly confirmedLanguage: string | null;
+}
+
+/** A message as its sender and the site's supervisors and administrators see it. */
+export interface SentCrewMessage {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  readonly date: string;
+  readonly kind: CrewMessageKind;
+  readonly originalLanguage: string;
+  readonly requiresConfirmation: boolean;
+  /** The original first, then the translations. */
+  readonly versions: readonly CrewMessageVersion[];
+  readonly senderName: string;
+  readonly sentAt: string;
+  readonly recipients: readonly CrewMessageRecipient[];
+}
+
+/** A message as its recipient sees it: their own confirmation only. */
+export interface ReceivedCrewMessage {
+  readonly id: string;
+  readonly siteLabel: string;
+  readonly date: string;
+  readonly kind: CrewMessageKind;
+  readonly originalLanguage: string;
+  readonly requiresConfirmation: boolean;
+  readonly versions: readonly CrewMessageVersion[];
+  readonly senderName: string;
+  readonly sentAt: string;
+  readonly confirmedAt: string | null;
+  readonly confirmedLanguage: string | null;
+}
