@@ -91,9 +91,9 @@ const SOURCES: readonly LegalSource[] = [
     id: 'royal-decree-2007-12-27',
     title:
       'Royal decree of 27 December 2007 executing arts. 400, 401, 403, 404 and 406 of the Income Tax Code 1992 and art. 30bis of the Act of 27 June 1969, consolidated',
-    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/12/27',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/12/27/2007003609/justel',
     how: 'browser',
-    find: 'item 2 in the list of decrees of 27 December 2007, its Justel link (the consolidated text, not the Gazette)',
+    sha256: 'f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b',
   },
   {
     id: 'income-tax-code-1992',

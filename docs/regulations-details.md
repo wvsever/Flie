@@ -14,6 +14,8 @@
 
 **Progress:** 3 December 2026, later still ([legal sources](legal-sources.md#the-declaration-threshold)). The threshold decree is the royal decree of 27 December 2007 executing arts. 400, 401, 403, 404 and 406 of the Income Tax Code 1992 and art. 30bis (Gazette 31 December 2007, fourth edition, in force 1 January 2008). Read in that first publication, saved by the project owner: art. 30 sets the electronic declaration and defines the start and end of the works; art. 31 exempted contractors without a subcontractor below €25,000 excluding VAT, with no amount for one subcontractor. RSZ's current €30,000 and €5,000 from 1 January 2014 therefore come from a later amendment, still to be read in the consolidated Justel text. Status unchanged: unknown.
 
+**Progress:** 3 December 2026, last ([legal sources](legal-sources.md#the-declaration-threshold)). The instrument and effective date are now recorded: art. 31 of the royal decree of 27 December 2007, as amended by the royal decree of 21 December 2013, art. 3, in force 1 January 2014, read in the consolidated Justel text with amendments published to 12 February 2026. No declaration for a contractor without a subcontractor below €30,000 excluding VAT, nor with one single subcontractor below €5,000; no exemption with two or more, nor for works needing a prior notice under the Welfare Act (art. 30bis, § 9); none of it for a private person ordering for private purposes (§ 10). Open: whether "one subcontractor" counts the whole chain or the contractor's direct subcontractors. The rule can now be versioned; building it awaits an ADR and the owner's acceptance.
+
 ## REG-2c4bad74-a7af-4510-89b3-81d0c6065a48
 
 **CIAW and CIaO attendance**
