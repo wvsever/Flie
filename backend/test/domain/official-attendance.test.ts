@@ -133,9 +133,9 @@ describe('timing: nothing late, nothing backdated', () => {
     expect(timingProblem('ciao', at(-1), '2027-04-01', now, '2027-04-01')).toBe('in-the-future');
   });
 
-  it('takes a CIAW presence for today or tomorrow only', () => {
+  it('takes a CIAW presence for today only, with no anticipatory registration', () => {
     expect(timingProblem('ciaw', now, '2027-03-30', now, '2027-03-30')).toBeNull();
-    expect(timingProblem('ciaw', now, '2027-03-31', now, '2027-03-30')).toBeNull();
+    expect(timingProblem('ciaw', now, '2027-03-31', now, '2027-03-30')).toBe('date-not-allowed');
     expect(timingProblem('ciaw', now, '2027-03-29', now, '2027-03-30')).toBe('date-not-allowed');
     expect(timingProblem('ciaw', now, '2027-04-01', now, '2027-03-30')).toBe('date-not-allowed');
   });

@@ -13,7 +13,7 @@ BE1 showed that both Belgian services can be signed for in a Worker. Before any 
   - **Cleaning:** CIaO since 1 September 2024. The threshold is €30,000 with no subcontractor, €5,000 with one, and none with two or more.
   - **Other activities:** *none*.
   - **Meat (not modelled), an unknown activity or declaration, or an unconfigured start date:** *review*. A person decides; Flie never guesses. Since 30 November 2026 ([ADR 0025](0025-compliance-engine.md)), a declared construction or concrete amount below €500,000 is *none* even without a start date, because CIAW and CIaO share that threshold.
-- **Timing guards.** CIaO takes a registration only when it is at most 10 minutes old and not in the future. An offline tap is therefore refused, never queued. CIAW takes a presence for today or tomorrow only.
+- **Timing guards.** CIaO takes a registration only when it is at most 10 minutes old and not in the future. An offline tap is therefore refused, never queued. CIAW takes a presence for today or tomorrow only (today only since the [amendment of 3 December 2026](#amendment-no-anticipatory-ciaw-registration-3-december-2026)).
 - **Ports.** `OfficialAttendanceProvider` (register, lookup), `SubmissionStore` and `DeclarationSource` live in `backend/src/application/official-attendance-ports.ts`, so adapters stay in `src/integrations` and another country can add its own.
 - **Lifecycle.** A submission is keyed by the client's mutation id and stored as *prepared* before anything is sent. A conditional update takes the dispatch lease (*dispatching*, 30 seconds) and sends once. The outcome is one of three:
   - *received*, only with a non-empty receipt reference, which the table enforces;
@@ -47,7 +47,16 @@ BE1 showed that both Belgian services can be signed for in a Worker. Before any 
 ## Amendment: the administrator's day, CIAW presence through the mock, and retention (30 November 2026)
 
 - **One day for administrators.** `GET /official-attendance?date=` (default today, company time zone) returns, for every site with a declaration in force that day, the resolver's decision, whether that provider is enabled and the workers planned there; every submission registered for that day; and every unsettled submission of any day (prepared, being sent or of unknown outcome). Names, order and wording are the page's work: the **Official attendance** page, reached from Today's administrator card and the site's declaration card, lists unknown outcomes first.
-- **CIAW presence.** Where CIAW applies and its provider is enabled, the page offers **Register presence** for each planned worker without one, for today and tomorrow only; the server refuses any other day and an unplanned worker as before. A lost answer offers **Try again**, which resends the identical request.
+- **CIAW presence.** Where CIAW applies and its provider is enabled, the page offers **Register presence** for each planned worker without one, for today and tomorrow only (today only since the [amendment of 3 December 2026](#amendment-no-anticipatory-ciaw-registration-3-december-2026)); the server refuses any other day and an unplanned worker as before. A lost answer offers **Try again**, which resends the identical request.
 - **Checking with the service.** **Check with the service** calls the reconcile route, which looks the submission up and never sends it again; it stays *outcome-unknown* while the lookup cannot tell.
 - **Retention.** `officialSubmissionYears` (migration `0024`) is a new period in the retention policy, unset by default. The nightly run then deletes, at most 100 a night, received and rejected submissions last changed before the cutoff, with their audit events, before ended records are considered. A submission that is prepared, being sent or of unknown outcome is never deleted. Audit events about a removed declaration or submission go with the audit period, like other records that no longer exist.
 - **Not done:** the two real adapters, the restricted mapping of national register numbers, and cancelling a CIAW registration.
+
+## Amendment: no anticipatory CIAW registration (3 December 2026)
+
+**Status:** accepted on 3 December 2026 by the project owner, who directed that Flie, aiming for a release in 2027, follows the rules that apply from April 2027 ([D-b6a9d062-9586-458b-bd64-046363bdbd2a](../decisions-details.md#d-b6a9d062-9586-458b-bd64-046363bdbd2a)).
+
+- **Context.** The royal decree of 16 September 2026 (Gazette of 25 September 2026), articles 2, 5 and 6, removes anticipatory registration from the Royal Decree of 11 February 2014, from 1 January 2027 (article 8). Registration is immediate only, and its time is RSZ's receipt timestamp (article 4) ([sources](../belgium-sources.md#sources-added-on-3-december-2026)). The CIAW contract still accepts tomorrow's date.
+- **Decision.** `timingProblem` takes a CIAW presence for the company's today only; tomorrow and past days are refused with `date-not-allowed`. The official attendance page offers **Register presence** for today only. The rule applies at once rather than from 1 January 2027: registering today was always allowed, so nothing lawful is lost.
+- **Consequences.** An administrator can no longer register tomorrow's crew the evening before. Until the CIaO start date, the day's presence must be registered on the day itself, before work begins.
+

@@ -127,7 +127,7 @@ export const pagesNl: PageMessages = {
   'officialDay.presence': 'Dagelijkse aanwezigheid',
   'officialDay.line': '{name} · {action} · {site} · {date}',
   'officialDay.dateNotAllowed':
-    'Een dagelijkse aanwezigheid kan alleen voor vandaag of morgen worden geregistreerd. Er is niets geregistreerd.',
+    'Een dagelijkse aanwezigheid kan alleen voor vandaag worden geregistreerd. Er is niets geregistreerd.',
   'officialDay.unsettledTitle': 'Na te kijken',
   'officialDay.unsettledHint':
     'Niet bekend of de dienst deze ontving. Kijk het na bij de dienst: Flie vraagt het na en verstuurt ze nooit opnieuw.',
@@ -1790,6 +1790,14 @@ export const pagesNl: PageMessages = {
   'ready.openSite': 'De werf openen',
   'ready.openWorkers': 'Medewerkers openen',
   'ready.openDossier': 'Het dossier openen',
+  // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
+  'ready.published':
+    'Deze controle leest de gepubliceerde planning, voor de werven waar je die dag ploegleider bent.',
+  'ready.askOffice':
+    'Het kantoor legt de tewerkstellingen en het dossier vast: vraag hen een hiaat bij een persoon in te vullen.',
+  'ready.overview': 'Nog niet klaar om te starten:',
+  'ready.overviewToday': 'Vandaag: {gaps} hiaten en {unknowns} open vragen',
+  'ready.overviewTomorrow': 'Morgen: {gaps} hiaten en {unknowns} open vragen',
   'ready.code.no-engagement':
     'geen tewerkstelling op deze dag, of gedeactiveerd. Verleng de tewerkstelling of verplaats de shift.',
   'ready.code.posting-unknown':
@@ -1994,4 +2002,54 @@ export const pagesNl: PageMessages = {
     'Lees de voorgestelde versies en bevestig dat ze zeggen wat je bedoelt.',
   'crewMessages.suggestedShown':
     'Vertaling voorgesteld door een vertaler en nagekeken door {name}.',
+  // Controles van de inhoudingsplicht (BC3, ADR 0041).
+  'withholding.title': 'Controles inhoudingsplicht',
+  'withholding.hint':
+    'Leg vast wat de officiële dienst voor de inhoudingsplicht meldde voor een bedrijf dat je betaalt, met het bewijs. Controles worden nooit gewijzigd: leg een nieuwe vast om een fout recht te zetten.',
+  'withholding.never':
+    'Flie raadpleegt de dienst niet, berekent geen in te houden bedrag en zegt niet dat een betaling mag gebeuren. Het toont wat hier werd vastgelegd en hoe oud het is.',
+  'withholding.service': 'Open de officiële dienst voor de inhoudingsplicht',
+  'withholding.counterparties': 'Bedrijven die je betaalt',
+  'withholding.staleRule':
+    'Een controle ouder dan {days} dagen is verouderd. Dat is een instelling van je bedrijf, geen wettelijke termijn.',
+  'withholding.companyNumber': 'Ondernemingsnummer {number}',
+  'withholding.freshness.unknown': 'Onbekend',
+  'withholding.freshness.fresh': 'Gecontroleerd',
+  'withholding.freshness.stale': 'Verouderd',
+  'withholding.outcome.obligation': 'Gemeld: inhoudingsplicht',
+  'withholding.outcome.no-obligation': 'Gemeld: geen inhoudingsplicht',
+  'withholding.outcome.unavailable': 'Dienst niet beschikbaar, geen antwoord',
+  'withholding.checkedWhen': 'gecontroleerd op {when} ({age}) door {name}',
+  'withholding.age.today': 'minder dan een dag geleden',
+  'withholding.age.one': '1 dag geleden',
+  'withholding.age.many': '{count} dagen geleden',
+  'withholding.evidenceShown': 'Bewijs: {evidence}',
+  'withholding.noneRecorded': 'Geen controle vastgelegd: of je moet inhouden, is onbekend.',
+  'withholding.noCounterparties':
+    'Nog geen bedrijf. Bedrijven die je in de keten van een project inschakelde, verschijnen hier, net als elk bedrijf waarvoor je een controle vastlegt.',
+  'withholding.record': 'Controle vastleggen',
+  'withholding.recordFor': 'Controle vastleggen voor {name}',
+  'withholding.history': 'Eerdere controles',
+  'withholding.historyOf': 'Eerdere controles van {name}',
+  'withholding.recordedAt': 'vastgelegd op {when}',
+  'withholding.recordTitle': 'Controle vastleggen',
+  'withholding.recordHint':
+    'Vul in wat de officiële dienst toonde toen je hem raadpleegde, zoals hij het toonde. Jij wordt vastgelegd als wie controleerde.',
+  'withholding.numberField': 'Ondernemingsnummer',
+  'withholding.nameField': 'Naam van het bedrijf (optioneel)',
+  'withholding.checkedAt': 'Gecontroleerd op',
+  'withholding.outcome': 'Wat de dienst meldde',
+  'withholding.evidence': 'Officieel bewijs',
+  'withholding.evidenceHint':
+    'De referentie of tekst die de dienst gaf. Verplicht, tenzij de dienst niet beschikbaar was.',
+  'withholding.save': 'Controle opslaan',
+  'withholding.saved': 'Controle vastgelegd.',
+  'withholding.badCompanyNumber': 'Dit is geen geldig Belgisch ondernemingsnummer.',
+  'withholding.future': 'Een controle kan niet in de toekomst liggen.',
+  'withholding.evidenceNeeded': 'Neem het bewijs over dat de dienst gaf.',
+  'withholding.settingTitle': 'Wanneer een controle verouderd is',
+  'withholding.staleDays': 'Verouderd na (dagen)',
+  'withholding.staleHint':
+    'Van 1 tot 365 dagen. Een keuze voor je kantoor: Flie weet niet hoe recent een controle volgens de wet moet zijn.',
+  'withholding.settingSaved': 'Opgeslagen.',
 };

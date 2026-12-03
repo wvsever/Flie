@@ -131,7 +131,10 @@ import {
 } from '../application/agency-invoices';
 import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
 import * as sitePermits from '../application/site-permits';
+import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
+import * as withholdingChecks from '../application/withholding-checks';
+import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import {
   emailSignature,
   listSignatures,
@@ -1289,6 +1292,50 @@ const SITE_PERMIT_HANDLERS = {
   'sitePermitSettings.update': siteMutation((c, b) =>
     sitePermits.updateSitePermitSettings(sitePermitDeps(c), c.actor, b),
   ),
+  // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
+  'readyCheck.get': siteRead(
+    (c) =>
+      readyCheckInputs(
+        { ...c.sites, permits: new D1SitePermitStore(c.env.DB) },
+        c.actor,
+        c.url.searchParams.get('date'),
+      ),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Counterparty withholding checks (BC3, ADR 0041). */
+function withholdingCheckDeps(c: Context): withholdingChecks.WithholdingCheckDeps {
+  return { checks: new D1WithholdingCheckStore(c.env.DB), clock: c.sites.clock };
+}
+
+const WITHHOLDING_CHECK_HANDLERS = {
+  'withholdingChecks.list': siteRead(
+    (c) =>
+      withholdingChecks.listWithholdingChecks(
+        withholdingCheckDeps(c),
+        c.actor,
+        c.url.searchParams.get('companyNumber'),
+      ),
+    (value) => value,
+  ),
+  'withholdingChecks.record': (c) =>
+    withJson(c, async (body) => {
+      const result = await withholdingChecks.recordWithholdingCheck(
+        withholdingCheckDeps(c),
+        c.actor,
+        body,
+      );
+      // A replay answers 200 with the stored check, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'withholdingCheckSettings.get': siteRead(
+    (c) => withholdingChecks.getWithholdingCheckSettings(withholdingCheckDeps(c), c.actor),
+    (value) => value,
+  ),
+  'withholdingCheckSettings.update': siteMutation((c, b) =>
+    withholdingChecks.updateWithholdingCheckSettings(withholdingCheckDeps(c), c.actor, b),
+  ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 /** Vehicles and trips (E3, ADR 0021). */
@@ -2186,6 +2233,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
 
   ...SITE_HANDLERS,
   ...SITE_PERMIT_HANDLERS,
+  ...WITHHOLDING_CHECK_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,
 };
 

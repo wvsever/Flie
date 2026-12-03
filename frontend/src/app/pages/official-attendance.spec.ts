@@ -123,8 +123,8 @@ describe('OfficialAttendance', () => {
     expect(root.querySelector('flie-checkinatwork-route')).toBeNull();
   });
 
-  it('offers no presence for a day after tomorrow', async () => {
-    await render({ ...DAY, date: '2026-12-02', submissions: [] });
+  it('offers no presence for tomorrow: anticipatory registration ends in 2027', async () => {
+    await render({ ...DAY, date: '2026-12-01', submissions: [] });
     expect(button('Register the daily presence of Sam Supervisor')).toBeNull();
   });
 

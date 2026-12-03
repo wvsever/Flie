@@ -57,6 +57,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Agency workers decision | [docs/adr/0038-agency-workers.md](adr/0038-agency-workers.md) |
 | Safety qualifications decision | [docs/adr/0039-safety-qualifications.md](adr/0039-safety-qualifications.md) |
 | Expense receipts decision | [docs/adr/0037-expense-receipts.md](adr/0037-expense-receipts.md) |
+| Counterparty withholding checks decision | [docs/adr/0041-counterparty-withholding-checks.md](adr/0041-counterparty-withholding-checks.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

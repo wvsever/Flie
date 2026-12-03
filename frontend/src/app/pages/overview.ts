@@ -17,12 +17,20 @@ import { CARD_HEAD_STYLES } from '../shared/card-styles';
 import { Icon } from '../shared/icon';
 import { DossierReminder } from './dossier-reminder';
 import { ObligationsSummary } from './obligations-summary';
+import { ReadyReminder } from './ready-reminder';
 import { SitePermitReminder } from './site-permit-reminder';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
 @Component({
   selector: 'flie-overview',
-  imports: [DossierReminder, Icon, ObligationsSummary, RouterLink, SitePermitReminder],
+  imports: [
+    DossierReminder,
+    Icon,
+    ObligationsSummary,
+    ReadyReminder,
+    RouterLink,
+    SitePermitReminder,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     CARD_HEAD_STYLES,
@@ -158,6 +166,7 @@ import { SitePermitReminder } from './site-permit-reminder';
         <flie-dossier-reminder />
         <flie-site-permit-reminder />
       }
+      <flie-ready-reminder />
       @if (refusals(); as alerts) {
         <div class="notice" role="status" aria-labelledby="rate-limit-heading">
           <h3 id="rate-limit-heading">{{ i18n.t('overview.rateLimits') }}</h3>
@@ -298,6 +307,7 @@ export class Overview implements OnInit {
   protected readonly refusals = signal<RateLimitAlerts | null>(null);
   protected readonly error = signal<string | null>(null);
   private readonly obligations = viewChild(ObligationsSummary);
+  private readonly ready = viewChild(ReadyReminder);
   /** Nobody working and nothing waiting: one sentence instead of four empty lists. */
   protected readonly allClear = computed(() => {
     const f = this.figures();
@@ -318,6 +328,7 @@ export class Overview implements OnInit {
   protected refresh(): void {
     void this.load();
     void this.obligations()?.load();
+    void this.ready()?.load();
   }
 
   protected async load(): Promise<void> {

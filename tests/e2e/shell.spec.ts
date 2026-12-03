@@ -68,6 +68,18 @@ test('an administrator reaches every destination from the tab bar and its More m
   await expect(nav.getByRole('link', { name: 'Settings', exact: true })).toBeHidden();
 });
 
+test('an administrator reaches the withholding checks from the Dossier in More', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await nav.getByRole('button', { name: 'More' }).click();
+  await nav.getByRole('link', { name: 'Dossier', exact: true }).click();
+  await page.getByRole('link', { name: 'Withholding checks' }).click();
+  await expect(page).toHaveURL(/\/withholding-checks$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Withholding checks' })).toBeVisible();
+});
+
 test('a supervisor finds Obligations in the tab bar, a worker does not', async ({ browser }) => {
   const supervisorContext = await browser.newContext();
   const supervisor = await supervisorContext.newPage();

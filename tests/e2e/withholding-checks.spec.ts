@@ -1,0 +1,86 @@
+import { expect, test } from './fixtures';
+import { expectNoAxeViolations, openFromMore, signInAs } from './support';
+
+// BC3, ADR 0041: counterparty withholding checks recorded by hand. The office records what the
+// official service reported, with its evidence; supervisors and workers are refused. Flie
+// consults no service, computes no amount and never says a payment is cleared.
+
+/** A valid synthetic company number of its own, so the browser projects do not meet. */
+function companyNumber(): string {
+  const body = `0${String(Date.now() % 10_000_000).padStart(7, '0')}`;
+  return `${body}${String(97 - (Number(body) % 97)).padStart(2, '0')}`;
+}
+
+test('an administrator records a check from the dossier and sees it as checked, then corrects it with a later check', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  const number = companyNumber();
+  const name = `Facades ${test.info().project.name} ${number} (demo)`;
+
+  await openFromMore(page, 'Dossier');
+  await page.getByRole('link', { name: 'Withholding checks' }).click();
+  await expect(page).toHaveURL(/\/withholding-checks$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Withholding checks' })).toBeVisible();
+  await expect(page.getByRole('note')).toContainText(
+    'Flie does not consult the service, compute an amount to withhold or say that a payment may be made.',
+  );
+
+  const form = page.getByRole('form', { name: 'Record a check' });
+  await form.getByLabel('Company number').fill(number);
+  await form.getByLabel('Company name (optional)').fill(name);
+  await form.getByLabel('What the service reported').selectOption('obligation');
+  await form.getByLabel('Official evidence').fill('SYNTH-CHECK-E2E');
+  await form.getByRole('button', { name: 'Save the check' }).click();
+  await expect(form.getByRole('status')).toContainText('Check recorded.');
+
+  const row = page.getByRole('listitem').filter({ hasText: name });
+  await expect(row).toContainText('Checked');
+  await expect(row).toContainText('Reported: obligation to withhold');
+  await expect(row).toContainText('by Alex Admin (demo)');
+  await expect(row).toContainText('Evidence: SYNTH-CHECK-E2E');
+  await expect(page.locator('body')).not.toContainText(/cleared/i);
+  await expectNoAxeViolations(page);
+
+  // A mistake is answered by a later check; the earlier one stays in the history.
+  await row.getByRole('button', { name: `Record a check for ${name}` }).click();
+  await form.getByLabel('What the service reported').selectOption('unavailable');
+  await form.getByRole('button', { name: 'Save the check' }).click();
+  await expect(row).toContainText('Service unavailable, no answer');
+  await row.getByRole('button', { name: `Earlier checks of ${name}` }).click();
+  await expect(row.getByRole('list', { name: `Earlier checks of ${name}` })).toContainText(
+    'SYNTH-CHECK-E2E',
+  );
+});
+
+test('supervisors and workers are refused, on the page and by the server', async ({ browser }) => {
+  for (const who of [/Sam Supervisor/, /Robin Worker/]) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await signInAs(page, who);
+    const statuses = await page.evaluate(async () =>
+      Promise.all(
+        [
+          fetch('/api/v1/withholding-checks'),
+          fetch('/api/v1/withholding-check-settings'),
+          fetch('/api/v1/withholding-checks', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              id: crypto.randomUUID(),
+              companyNumber: '0876543270',
+              checkedAt: new Date().toISOString(),
+              outcome: 'no-obligation',
+              evidenceReference: 'SYNTH-REFUSED',
+            }),
+          }),
+        ].map(async (request) => (await request).status),
+      ),
+    );
+    expect(statuses).toEqual([403, 403, 403]);
+    await page.goto('/withholding-checks');
+    await expect(page).not.toHaveURL(/withholding-checks/);
+    await expect(page.getByRole('heading', { name: 'Withholding checks' })).toHaveCount(0);
+    await context.close();
+  }
+});

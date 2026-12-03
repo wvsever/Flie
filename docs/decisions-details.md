@@ -659,6 +659,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC11, BC4.
 
+**Progress, 3 December 2026** — A [proposed amendment](adr/0032-ready-to-start-check.md#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026), awaiting the owner's acceptance, changes who sees the check: supervisors see it on the Obligations page for the published plan at the sites they supervise, and the Overview counts today's and tomorrow's gaps and open questions. Both read one new endpoint, `GET /ready-check`, scoped by the server to the caller's role and assignments and returning only the dossier entries the check needs, instead of the five administrator requests; the check itself stays in the browser.
+
 **Owning detail** — [ADR 0032](adr/0032-ready-to-start-check.md)
 
 ## D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe
@@ -891,3 +893,32 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
 
 **Owning detail** — [ADR 0037](adr/0037-expense-receipts.md)
+
+## D-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad
+
+**Counterparty withholding checks recorded by hand, append-only, with no clearance**
+
+**Status** — Proposed, 3 December 2026, for BC3's first slice; implemented locally with synthetic data at the project owner's request and awaiting the owner's acceptance.
+
+**Decision and reason** — Administrators record that they consulted the official withholding-obligation service for a counterparty: its company number, the moment of the check, what the service reported (obligation, no obligation, or unavailable) and the evidence as copied. The member recording it is stored as the person who checked, and the server's clock as when it was stored. Checks are never changed or removed; a later check answers a mistake, and each is audited with the company number and outcome only. A page linked from the Dossier shows per counterparty, from the companies hired in a project's chain and those with a check, the latest check, its age and whether it is older than a company-set stale period (7 days by default, said to be an operating choice and not law), or **Unknown** with none. Supervisors and workers are refused. Flie consults no service, computes no amount and has no cleared state, because the register records no legal instrument, effective date, freshness requirement or validated service contract for the regime.
+
+**Alternatives considered** — Calling the BillRetainment service, which needs its validated contract, credentials and explicit authorisation; a "may be paid" state after a fresh no-obligation answer, which would be a legal conclusion Flie cannot validate; editable checks, which would let evidence be rewritten; a stale period presented as the legal one, which nothing recorded supports; storing a screenshot with the existing photo storage, whose budget and retention are shaped around site photos.
+
+**Affected tickets** — BC3, and later BC10 for invoices and payments.
+
+**Owning detail** — [ADR 0041](adr/0041-counterparty-withholding-checks.md)
+
+## D-b6a9d062-9586-458b-bd64-046363bdbd2a
+
+**Follow the Belgian rules that apply from April 2027**
+
+**Status** — Decided by the project owner on 3 December 2026.
+
+**Decision and reason** — Flie aims for a release in 2027, so it follows the newest Belgian rules, those in force when RSZ starts Check In and Out at Work for construction on 1 April 2027, rather than the rules of 2026. Where a 2027 rule is stricter and the stricter behaviour is also lawful today, Flie applies it now instead of switching on a date. The first case is CIAW: the royal decree of 16 September 2026 removes anticipatory registration from 1 January 2027, so Flie registers a daily presence for today only ([ADR 0017 amendment](adr/0017-official-attendance-ports.md#amendment-no-anticipatory-ciaw-registration-3-december-2026)). The CIaO start date stays a value each company configures; [deployment](deployment.md#official-attendance-settings) suggests 1 April 2027, RSZ's announced date. The legal entry into force is 1 January 2027, and what applies between the two dates is [question 5 for RSZ](questions-for-rsz.md#the-start-date-of-check-in-and-out-at-work).
+
+**Alternatives considered** — Switching each rule on its own legal date: more exact in 2026, but it adds dated branches that no 2027 installation would use.
+
+**Affected tickets** — BE2, BE3, and every BC ticket that reads Belgian rules.
+
+**Owning detail** — [ADR 0017 amendment](adr/0017-official-attendance-ports.md#amendment-no-anticipatory-ciaw-registration-3-december-2026)
+

@@ -193,6 +193,8 @@ export interface DemoText {
   readonly flatsClient: string;
   /** A qualification in the dossier and why one engagement is exempt (BC4, ADR 0031); invented. */
   readonly qualification: string;
+  /** A qualification that ended last week, for the ready-to-start check (BC11); invented. */
+  readonly endedQualification: string;
   readonly exemptNote: string;
   /**
    * Safety qualifications (BC8, ADR 0039): who issued the demo's training and why one roofer is
@@ -288,6 +290,8 @@ export interface DemoText {
     readonly containerConditions: string;
     readonly scaffoldConditions: string;
   };
+  /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
+  readonly withholdingFacades: string;
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
     readonly parking: string;
@@ -392,6 +396,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     customer: 'Els Maes (klant, demo)',
     flatsClient: 'Woonproject Voorbeeld nv (demo, opdrachtgever)',
     qualification: 'Basisveiligheid (demo)',
+    endedQualification: 'Hoogwerker (demo)',
     exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
     safety: {
       issuer: 'Opleidingscentrum Voorbeeld (demo)',
@@ -448,6 +453,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       containerConditions: 'Alleen op werkdagen. Voetpad vrijhouden en signalisatie plaatsen.',
       scaffoldConditions: 'Doorgang van 1,5 m voor voetgangers. Verlichting bij duisternis.',
     },
+    withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
       fuel: 'Tanken met de eigen wagen (demo)',
@@ -548,6 +554,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     customer: 'Claire Dubois (cliente, démo)',
     flatsClient: 'Projet Résidentiel Exemple sa (démo, maître d’ouvrage)',
     qualification: 'Sécurité de base (démo)',
+    endedQualification: 'Nacelle élévatrice (démo)',
     exemptNote: 'Conseiller : montage court, voir dossier (démo)',
     safety: {
       issuer: 'Centre de formation Exemple (démo)',
@@ -605,6 +612,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         'Uniquement en semaine. Laisser le trottoir libre et placer la signalisation.',
       scaffoldConditions: 'Passage de 1,5 m pour les piétons. Éclairage la nuit.',
     },
+    withholdingFacades: 'Façades Exemple (démo)',
     receipts: {
       parking: 'Parking près du chantier (démo)',
       fuel: 'Plein avec la voiture personnelle (démo)',
