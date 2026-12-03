@@ -8,8 +8,8 @@
     "build": "wrangler deploy --dry-run --outdir dist && npm run build:node",
     "build:node": "esbuild src/node/main.ts --bundle --platform=node --format=esm --target=node22 --loader:.sql=text --outfile=dist/node-host/flie-node.mjs --log-level=warning",
     "dev": "wrangler dev --local",
-    "test": "vitest run && vitest run --config vitest.node-host.config.ts",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p tsconfig.node-host.json",
+    "test": "vitest run --config vitest.unit.config.ts && vitest run && vitest run --config vitest.node-host.config.ts",
+    "typecheck": "tsc -p tsconfig.json --incremental --tsBuildInfoFile ../node_modules/.cache/tsc/backend.tsbuildinfo && tsc -p tsconfig.node.json --incremental --tsBuildInfoFile ../node_modules/.cache/tsc/backend-node.tsbuildinfo && tsc -p tsconfig.node-host.json --incremental --tsBuildInfoFile ../node_modules/.cache/tsc/backend-node-host.tsbuildinfo",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:seed:local": "wrangler d1 execute DB --local --file ../database/seed/demo.sql",
     "workload": "vitest run --config vitest.workload.config.ts"
