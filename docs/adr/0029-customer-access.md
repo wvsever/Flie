@@ -52,4 +52,12 @@ Implemented locally with synthetic data: customer records, invitations, sign-in,
 - **Rate limits.** Every request from a signed-in customer counts against the change limit under the customer's key. A refusal is logged but not shown to administrators yet.
 - **Retention.** Expired and revoked customer sessions and spent customer invitations are deleted nightly. Archived projects with customer access, and archived sites with visits, are kept until their own retention is decided.
 
-Not yet done: deactivating a customer when no access is left, deleting customer records and visits after a period, including customers in personal data export and erasure, the read-only link (slice 2), photos (slice 3) and approvals (slice 4).
+Not yet done in this slice: deactivating a customer when no access is left, deleting customer records and visits after a period, and including customers in personal data export and erasure (see [Amendment: ending access, export and erasure](#amendment-ending-access-export-and-erasure)); the read-only link ([Second slice](#second-slice-the-read-only-link)); photos (slice 3) and approvals (slice 4).
+
+## Second slice: the read-only link
+
+Status: in progress; not yet merged. This section will record what the second slice builds and the choices made.
+
+## Amendment: ending access, export and erasure
+
+Status: in progress, to be proposed for the owner's acceptance. This section will record how customers are deactivated when access ends, exported, erased and removed by record retention, and what happens to visits and their notes.
