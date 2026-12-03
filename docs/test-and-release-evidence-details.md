@@ -860,6 +860,18 @@ At the owner's request the two material limits became installation settings, `MA
 | After erasure, the name, email, note and identity subject in any column of any table; another customer's rows | Pass: none; unchanged |
 | Retention of old customers, access rows, visits and links over archived sites and projects, run twice | Pass: deleted in order; the foreign-key check is empty |
 
+**Results: progress photos for customers (BC18, third slice), 3 December 2026** — Local only, synthetic data. [Third slice](adr/0029-customer-access.md#third-slice-progress-photos), migration 0041. `backend/test/worker/shared-photos-api.test.ts` and `tests/e2e/customers.spec.ts`; the full check's numbers are in the merge commit's run below.
+
+| Check | Actual result |
+|---|---|
+| Sharing or unsharing as a supervisor or employee | Pass: 403 |
+| Sharing a photo of another order or project, a reserved photo, on a site without a project or an archived project | Pass: 404, 404, 409, 409 |
+| A customer's photo list | Pass: only their project's shared photos, newest first, three fields; no uploader, title or description; 404 for others |
+| Link photos: token only in the body, GET refused, revoked, expired and unshared | Pass: 405 for GET; 404 `link-unusable`; not counted as openings |
+| Moving a site to another project | Pass: its shares are hidden from both projects' customers |
+| Share rows with photo retention, work-order retention and uploader erasure; an archived project | Pass: deleted in the same batch; the project goes once no share names it |
+| Browser: an administrator shares a photo; the customer and the link show it; the token is never in a request URL; axe; unsharing removes it | Pass |
+
 **Results: an action sent after reconnecting (T2, F1), 2 December 2026** — Local only, synthetic data. The browser test in which a customer signs completed work offline failed in about one run of three, on `main` as on this branch (2 of 6 each, both devices): after reconnecting, the signature stayed **Waiting to send**. The outbox let a sync asked for while a run was sending join that run; when the run had begun offline (the **Sign** tap itself) and had already tried the signature, the reconnect's sync ended with it, offline, and nothing tried again until the next tap. Now a call made while a run is sending gets one more run after it, shared by every call made meanwhile, and reports the first run's outcome when the second finds nothing left. **Tests:** Angular tests for a reconnect during a failing send (it fails on the old outbox) and for a burst of calls costing at most one more run; the signature test then passed 10 of 10 (5 per device). With the Today redesign merged on top of `main`, `npm run check` passed (exit 0): backend 782 and 21 tests, Angular 292, 2 workloads, bundle check (299.19 kB), smoke 14/14, backup 18/18, bootstrap 10/10, Node host 15/15, demo walk-through 10/10 and browser 142/142.
 
 **Results: several sign-in providers, 29 November 2026** — The change that adds [ADR 0014](adr/0014-several-sign-in-providers.md). `npm run check`: pass after merging into `main` on 30 November 2026, with 439 backend tests, 94 frontend tests, 14 smoke checks and 84 browser tests. Local Miniflare D1 and two synthetic providers; no real provider was contacted.
