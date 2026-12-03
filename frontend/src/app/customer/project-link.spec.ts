@@ -3,6 +3,16 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import type { LinkVisit } from '../api/models';
 import { settle } from '../testing/settle';
+
+/** The photo grid starts fetching after the next paint (two animation frames). */
+const painted = (): Promise<void> =>
+  new Promise((resolve) => {
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        resolve();
+      }),
+    );
+  });
 import { ProjectLinkPage } from './project-link';
 
 const TOKEN = 'synthetic-project-link-token-that-is-long-enough';
@@ -40,6 +50,7 @@ describe('ProjectLinkPage', () => {
       projectLabel: 'Kitchen renovation',
       companyName: 'Example Builders',
       visits: [MOVED],
+      photos: [],
     });
     await settle(fixture);
     expect(root.querySelector('h1')?.textContent).toContain('Kitchen renovation');
@@ -62,9 +73,12 @@ describe('ProjectLinkPage', () => {
 
   it('says when no visit is confirmed yet', async () => {
     const { http, fixture, root } = open(`#token=${TOKEN}`);
-    http
-      .expectOne('/api/v1/project-link/view')
-      .flush({ projectLabel: 'Kitchen renovation', companyName: 'Example Builders', visits: [] });
+    http.expectOne('/api/v1/project-link/view').flush({
+      projectLabel: 'Kitchen renovation',
+      companyName: 'Example Builders',
+      visits: [],
+      photos: [],
+    });
     await settle(fixture);
     expect(root.textContent).toContain('No visits are confirmed yet.');
   });
@@ -102,8 +116,53 @@ describe('ProjectLinkPage', () => {
       projectLabel: 'Kitchen renovation',
       companyName: 'Example Builders',
       visits: [],
+      photos: [],
     });
     await settle(fixture);
     expect(root.querySelector('h1')?.textContent).toContain('Kitchen renovation');
+  });
+
+  it('posts for each shared photo with the token in the body, never in an image address', async () => {
+    const createObjectURL = vi.fn(() => 'blob:link-photo');
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }));
+    const { http, fixture, root } = open(`#token=${TOKEN}`);
+    http.expectOne('/api/v1/project-link/view').flush({
+      projectLabel: 'Kitchen renovation',
+      companyName: 'Example Builders',
+      visits: [],
+      photos: [{ id: 'ph1', siteLabel: 'Harbour Lane 12', uploadedAt: '2099-03-05T10:00:00Z' }],
+    });
+    await settle(fixture);
+    expect(root.querySelector('#link-photos-heading')?.textContent).toContain('Photos');
+    await painted();
+    const bytes = http.expectOne('/api/v1/project-link/photos/ph1');
+    expect(bytes.request.method).toBe('POST');
+    expect(bytes.request.body).toEqual({ token: TOKEN });
+    expect(bytes.request.urlWithParams).not.toContain(TOKEN);
+    bytes.flush(new Blob([new Uint8Array([0xff, 0xd8, 0xff])], { type: 'image/jpeg' }));
+    await settle(fixture);
+    const image = root.querySelector('img[alt="Photo 1 at Harbour Lane 12"]');
+    expect(image?.getAttribute('src')).toBe('blob:link-photo');
+    expect(root.innerHTML).not.toContain(TOKEN);
+    vi.unstubAllGlobals();
+  });
+
+  it('marks a photo that could not be loaded, such as after the link was revoked', async () => {
+    const { http, fixture, root } = open(`#token=${TOKEN}`);
+    http.expectOne('/api/v1/project-link/view').flush({
+      projectLabel: 'Kitchen renovation',
+      companyName: 'Example Builders',
+      visits: [],
+      photos: [{ id: 'ph1', siteLabel: 'Harbour Lane 12', uploadedAt: '2099-03-05T10:00:00Z' }],
+    });
+    await settle(fixture);
+    await painted();
+    http
+      .expectOne('/api/v1/project-link/photos/ph1')
+      .flush(new Blob(['{}']), { status: 404, statusText: 'Not Found' });
+    await settle(fixture);
+    expect(
+      root.querySelector('[role="img"][aria-label="This photo could not be loaded."]'),
+    ).not.toBeNull();
   });
 });

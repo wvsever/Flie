@@ -73,6 +73,7 @@ import {
 import { D1CompliancePolicyStore } from './adapters/d1-compliance-policy-store';
 import { D1EvidenceStore } from './adapters/d1-evidence-store';
 import * as photos from '../application/photos';
+import * as sharedPhotos from '../application/shared-photos';
 import * as planning from '../application/planning';
 import * as absenceRequests from '../application/absence-requests';
 import type { AbsenceRequestDeps } from '../application/absence-requests';
@@ -364,6 +365,43 @@ function failureResponse(failure: Failure, requestId: string): Response {
   return problemResponse({ status, title, extensions }, requestId);
 }
 
+/**
+ * A private photo's bytes: never kept by shared caches or the browser cache, never sniffed as
+ * another type, and never embedded by another origin.
+ */
+function photoResponse(
+  context: Context,
+  contentType: string,
+  sizeBytes: number,
+  body: ReadableStream<Uint8Array>,
+): Response {
+  return new Response(body, {
+    headers: {
+      'content-type': contentType,
+      'content-length': String(sizeBytes),
+      'cache-control': 'private, no-store',
+      'x-content-type-options': 'nosniff',
+      'content-disposition': 'inline',
+      'cross-origin-resource-policy': 'same-origin',
+      'referrer-policy': 'no-referrer',
+      'x-request-id': context.requestId,
+    },
+  });
+}
+
+/** Photo storage is missing on an installation without a bucket (ADR 0010, ADR 0016). */
+function noPhotoStorage(context: Context): Response {
+  return problemResponse(
+    {
+      status: 503,
+      title: 'Service Unavailable',
+      detail: 'No photo storage is configured for this installation.',
+      extensions: { reason: 'no-photo-storage' },
+    },
+    context.requestId,
+  );
+}
+
 function respond<T>(
   context: Context,
   result: Result<T>,
@@ -417,7 +455,7 @@ const noContent = (context: Context): Response =>
   });
 
 /** What the customer's visit routes need: the visit store, the access check and the zone. */
-function customerVisitDeps(c: Context): visits.CustomerVisitDeps {
+function customerVisitDeps(c: Context): visits.CustomerVisitDeps & sharedPhotos.CustomerPhotoDeps {
   return { ...c.sites, customerAccess: customerAccess(c.env.DB) };
 }
 
@@ -706,21 +744,28 @@ const SITE_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
   'workOrder.photos.list': siteRead(
-    (c) => photos.listPhotos(c.sites, c.actor, id(c)),
+    (c) => sharedPhotos.listPhotosWithShares(c.sites, c.actor, id(c)),
     (list) => ({ photos: list }),
   ),
+  // Sharing with customers (BC18 slice 3) is unavailable wherever uploading is.
+  'workOrder.photo.share': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    return respond(
+      c,
+      await sharedPhotos.sharePhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? ''),
+      (photo) => photo,
+    );
+  },
+  'workOrder.photo.unshare': async (c) =>
+    respond(
+      c,
+      await sharedPhotos.unsharePhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? ''),
+      (photo) => photo,
+    ),
   'workOrder.photo.put': async (c) => {
     if (demoRestricted(c.demo)) return demoDisabled(c);
-    if (c.env.FILES === undefined)
-      return problemResponse(
-        {
-          status: 503,
-          title: 'Service Unavailable',
-          detail: 'No photo storage is configured for this installation.',
-          extensions: { reason: 'no-photo-storage' },
-        },
-        c.requestId,
-      );
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
     // Refuse an oversized body before reading it; the declared length is checked again on the bytes.
     const tooLarge = (): Response =>
       problemResponse(
@@ -744,19 +789,12 @@ const SITE_HANDLERS = {
   'workOrder.photo.get': async (c) => {
     const result = await photos.readPhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? '');
     if (!result.ok) return respond(c, result, () => null);
-    return new Response(result.value.object.body, {
-      headers: {
-        'content-type': result.value.photo.contentType,
-        'content-length': String(result.value.photo.sizeBytes),
-        // Private: never kept by shared caches or the browser cache, and never sniffed as another type.
-        'cache-control': 'private, no-store',
-        'x-content-type-options': 'nosniff',
-        'content-disposition': 'inline',
-        'cross-origin-resource-policy': 'same-origin',
-        'referrer-policy': 'no-referrer',
-        'x-request-id': c.requestId,
-      },
-    });
+    return photoResponse(
+      c,
+      result.value.photo.contentType,
+      result.value.photo.sizeBytes,
+      result.value.object.body,
+    );
   },
   'plan.get': siteRead(
     (c) =>
@@ -1438,6 +1476,29 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         );
       return respond(c, result, (view) => view);
     }),
+  // One shared photo behind a link: the token comes in the body, never in the URL.
+  'projectLink.photo': (c) =>
+    withJson(c, async (body) => {
+      const result = await projectLinks.readLinkPhoto(
+        projectLinkDeps(c),
+        body,
+        c.params['photoId'] ?? '',
+      );
+      if (result.ok)
+        return photoResponse(
+          c,
+          result.value.contentType,
+          result.value.sizeBytes,
+          result.value.object.body,
+        );
+      // One answer for an unusable link and a photo that is not shared, alike.
+      if (result.failure.kind === 'not-found')
+        return problemResponse(
+          { status: 404, title: 'Not Found', extensions: { reason: 'link-unusable' } },
+          c.requestId,
+        );
+      return respond(c, result, () => null);
+    }),
 
   // ---- The customer's own routes: a customer session only, never a member's ----
   'customer.session.get': (c) =>
@@ -1486,6 +1547,36 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         await c.customers.today(),
       ),
       (list) => ({ visits: list }),
+    );
+  },
+  'customer.project.photos': async (c) => {
+    if (c.customer === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    return respond(
+      c,
+      await sharedPhotos.listCustomerPhotos(
+        customerVisitDeps(c),
+        c.customer,
+        id(c),
+        await c.customers.today(),
+      ),
+      (list) => ({ photos: list }),
+    );
+  },
+  'customer.project.photo': async (c) => {
+    if (c.customer === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const result = await sharedPhotos.readCustomerPhoto(
+      customerVisitDeps(c),
+      c.customer,
+      id(c),
+      c.params['photoId'] ?? '',
+      await c.customers.today(),
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.contentType,
+      result.value.sizeBytes,
+      result.value.object.body,
     );
   },
   'customer.visit.flag': (c) => {

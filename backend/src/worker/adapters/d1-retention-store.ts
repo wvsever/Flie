@@ -234,6 +234,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM customer_invitations t WHERE t.customer_id = customers.id)
        AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.customer_id = customers.id)`,
   },
+  // Photos shared with an archived project's customers (BC18) stop being shared once the project
+  // was archived before the cutoff: no customer sees an archived project. Usually the photos
+  // went before with their work orders; a site moved to another project leaves rows like these.
+  {
+    sql: `DELETE FROM shared_photos WHERE project_id IN (
+     SELECT p.id FROM projects p WHERE p.state = 'archived' AND p.updated_at < ?2 LIMIT ?3)`,
+  },
   // The chain of an archived project goes with it (BC2, ADR 0030), only when the project itself
   // goes in this run: nothing else still names it.
   {
@@ -244,6 +251,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
   {
@@ -256,6 +264,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        -- Read-only links (BC18) go first, within weeks of the archive (deleteSpentProjectLinks).
        AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
        -- Its chain went just before; one not reached in this run waits for the next.
        AND NOT EXISTS (SELECT 1 FROM project_chain_parties t WHERE t.project_id = p.id)
      LIMIT ?3)`,
@@ -674,6 +683,11 @@ export class D1RetentionStore implements RetentionStore {
       bind(
         `DELETE FROM audit_events WHERE resource_type = 'work-order' AND resource_id IN (${orders})`,
       ),
+      // Share rows (BC18) go before their photos, in the same batch.
+      bind(
+        `DELETE FROM shared_photos WHERE photo_id IN (
+           SELECT id FROM work_order_photos WHERE work_order_id IN (${orders}))`,
+      ),
       bind(`DELETE FROM work_order_photos WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_materials WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM signature_emails WHERE work_order_id IN (${orders})`),
@@ -681,7 +695,7 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, photos, materials, , signatures, history, workOrders] =
+    const [auditEvents, , photos, materials, , signatures, history, workOrders] =
       results.map(changes);
     return {
       workOrders: workOrders ?? 0,

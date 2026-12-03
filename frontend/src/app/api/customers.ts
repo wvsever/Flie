@@ -1,7 +1,10 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { Api } from './api';
 import type {
   Customer,
+  CustomerPhoto,
   CustomerInvitationCreated,
   CustomerInvitationPreview,
   CustomerProjectAccess,
@@ -25,6 +28,7 @@ import type {
 @Injectable({ providedIn: 'root' })
 export class CustomerApi {
   private readonly api = inject(Api);
+  private readonly http = inject(HttpClient);
 
   // ---- Administrators: customers --------------------------------------------------------
 
@@ -133,6 +137,24 @@ export class CustomerApi {
     ).visits;
   }
 
+  async customerPhotos(projectId: string): Promise<CustomerPhoto[]> {
+    return (
+      await this.api.get<{ photos: CustomerPhoto[] }>(
+        `/customer/projects/${encodeURIComponent(projectId)}/photos`,
+      )
+    ).photos;
+  }
+
+  /** A shared photo's bytes, with the customer's session cookie. */
+  customerPhoto(projectId: string, photoId: string): Promise<Blob> {
+    return firstValueFrom(
+      this.http.get(
+        `/api/v1/customer/projects/${encodeURIComponent(projectId)}/photos/${encodeURIComponent(photoId)}`,
+        { responseType: 'blob' },
+      ),
+    );
+  }
+
   flagVisit(visitId: string, input: { id: string; note: string }): Promise<CustomerVisitFlag> {
     return this.api.send<CustomerVisitFlag>(
       'POST',
@@ -173,6 +195,17 @@ export class CustomerApi {
   /** Public: the token travels in the body, never in a URL the server sees. */
   viewProjectLink(token: string): Promise<ProjectLinkView> {
     return this.api.send<ProjectLinkView>('POST', '/project-link/view', { token });
+  }
+
+  /** Public: a photo shared with the link's project; the token goes in the body, as for the view. */
+  linkPhoto(token: string, photoId: string): Promise<Blob> {
+    return firstValueFrom(
+      this.http.post(
+        `/api/v1/project-link/photos/${encodeURIComponent(photoId)}`,
+        { token },
+        { responseType: 'blob' },
+      ),
+    );
   }
 
   // ---- Staff: visits ----------------------------------------------------------------------

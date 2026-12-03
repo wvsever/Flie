@@ -1811,7 +1811,7 @@ function writeSnapshot(file: string): string {
       String(parts[index * 2]?.results[0]?.['columns'] ?? '[]'),
     ) as string[];
     const records = parts[index * 2 + 1]?.results ?? [];
-    if (table === 'work_order_photos' && records.length > 0) {
+    if ((table === 'work_order_photos' || table === 'shared_photos') && records.length > 0) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
     }
     if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {

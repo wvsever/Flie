@@ -95,6 +95,7 @@ import { localToday } from '../shared/today';
           [assignments]="assignments()"
           [canManage]="admin()"
           [siteActive]="site.state === 'active'"
+          [photosShareable]="admin() && site.projectId !== null"
         />
 
         @if (site.projectId; as projectId) {

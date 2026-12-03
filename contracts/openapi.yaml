@@ -632,6 +632,49 @@ paths:
                     items: { $ref: '#/components/schemas/CustomerVisit' }
         '401': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/photos:
+    get:
+      operationId: listCustomerPhotos
+      summary: >-
+        The progress photos the office shared with one of the customer's projects (BC18 slice 3,
+        ADR 0029), newest first, at most 100. Only the photo's id, its site's label and when it
+        was uploaded: never who took it, the work order or its text. A project the customer may
+        not see today answers 404.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The shared photos.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [photos]
+                properties:
+                  photos:
+                    type: array
+                    items: { $ref: '#/components/schemas/CustomerPhoto' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/photos/{photoId}:
+    get:
+      operationId: getCustomerPhoto
+      summary: The bytes of a photo shared with one of the customer's projects.
+      description: >-
+        The same access check as the list on every request; a photo that is not shared with this project (or no
+        longer is), or a project the customer may not see today, answers 404. Served with Cache-Control private,
+        no-store, nosniff and Cross-Origin-Resource-Policy same-origin.
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - { name: photoId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /customer/visits/{id}/flags:
     post:
       operationId: flagCustomerVisit
@@ -1257,7 +1300,8 @@ paths:
         No session is needed or used. The visits are those a customer with an account sees (confirmed, done or cancelled,
         from 30 days ago, by date then window), without flags, street address, worker names, times, hours or costs. Each
         successful view is counted. Rate-limited per client address like a sign-in step (429). The link allows no
-        action.
+        action. photos lists the progress photos the office shared with the project's customers (BC18 slice 3),
+        newest first, at most 100; fetch each with POST /project-link/photos/{photoId}.
       security: []
       requestBody:
         required: true
@@ -1275,17 +1319,57 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [projectLabel, companyName, visits]
+                required: [projectLabel, companyName, visits, photos]
                 properties:
                   projectLabel: { type: string }
                   companyName: { type: string }
                   visits:
                     type: array
                     items: { $ref: '#/components/schemas/LinkVisit' }
+                  photos:
+                    type: array
+                    items: { $ref: '#/components/schemas/CustomerPhoto' }
         '404':
           description: >-
             reason link-unusable: an unknown, revoked or expired link (expired once the company's date is after
             expiresOn), or an archived project, all alike.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /project-link/photos/{photoId}:
+    parameters:
+      - { name: photoId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      operationId: getProjectLinkPhoto
+      summary: The bytes of a photo shared with a read-only link's project. The token travels in the body, never the URL.
+      description: >-
+        No session is needed or used. The token is checked as for the view on every request, so a revoked or expired
+        link, or an unshared photo, stops being served at once. Not counted as an opening. Rate-limited per client
+        address like a sign-in step (429). Served with Cache-Control private, no-store, nosniff and
+        Cross-Origin-Resource-Policy same-origin; the app turns the bytes into an object URL.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '404':
+          description: >-
+            reason link-unusable: an unknown, revoked or expired link, an archived project, or a photo not shared with
+            the link's project, all alike.
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
@@ -2517,7 +2601,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: listWorkOrderPhotos
-      summary: Stored photos of a work order, oldest first.
+      summary: Stored photos of a work order, oldest first, each with whether it is shared with customers.
       description: Same access as the work order; anyone else gets 404.
       responses:
         '200':
@@ -2530,7 +2614,7 @@ paths:
                 properties:
                   photos:
                     type: array
-                    items: { $ref: '#/components/schemas/Photo' }
+                    items: { $ref: '#/components/schemas/ListedPhoto' }
         '404': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/materials:
     parameters:
@@ -2757,6 +2841,43 @@ paths:
         '409': { $ref: '#/components/responses/Problem' }
         '413': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/photos/{photoId}/share:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - { name: photoId, in: path, required: true, schema: { type: string, format: uuid } }
+    put:
+      operationId: shareWorkOrderPhoto
+      summary: Share a stored photo with the customers of its site's project (administrators; BC18 slice 3).
+      description: >-
+        Customers with access to the project and holders of a working read-only link then see it. Records who shared
+        it and when, and is audited (work-order.photo-shared). Sharing a shared photo again changes nothing. 409
+        no-project when the site has no project, project-archived when the project is archived. Supervisors and
+        employees get 403; a photo that is not a stored photo of this order, 404. Without photo storage 503
+        no-photo-storage; on a demo installation 403 demo-disabled, as for uploads.
+      responses:
+        '200':
+          description: The photo with its share time.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ListedPhoto' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: unshareWorkOrderPhoto
+      summary: Stop sharing a photo with customers, at once (administrators).
+      description: Audited (work-order.photo-unshared). Unsharing a photo that is not shared changes nothing.
+      responses:
+        '200':
+          description: The photo, no longer shared.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ListedPhoto' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /plan:
     get:
       operationId: getPlan
@@ -4309,6 +4430,24 @@ components:
         contentType: { type: string, enum: [image/webp, image/jpeg, image/png] }
         sizeBytes: { type: integer, minimum: 1, maximum: 2097152 }
         createdAt: { type: string, format: date-time }
+    ListedPhoto:
+      allOf:
+        - $ref: '#/components/schemas/Photo'
+        - type: object
+          required: [sharedAt]
+          properties:
+            sharedAt:
+              type: [string, 'null']
+              format: date-time
+              description: When the photo was shared with the project's customers; null when it is not.
+    CustomerPhoto:
+      type: object
+      description: A shared progress photo as customers and the read-only link see it, and nothing else.
+      required: [id, siteLabel, uploadedAt]
+      properties:
+        id: { type: string, format: uuid }
+        siteLabel: { type: string }
+        uploadedAt: { type: string, format: date-time }
     PhotoOutcome:
       type: object
       required: [photo, replayed]

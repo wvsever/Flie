@@ -782,6 +782,15 @@ export interface ProjectLinkView {
   readonly projectLabel: string;
   readonly companyName: string;
   readonly visits: readonly LinkVisit[];
+  /** The photos the office shared with the project's customers, newest first (BC18 slice 3). */
+  readonly photos: readonly CustomerPhoto[];
+}
+
+/** A progress photo the office shared, as customers and the read-only link see it. */
+export interface CustomerPhoto {
+  readonly id: string;
+  readonly siteLabel: string;
+  readonly uploadedAt: string;
 }
 
 export interface CustomerVisitFlag {

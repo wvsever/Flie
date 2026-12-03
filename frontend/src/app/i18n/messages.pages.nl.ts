@@ -680,6 +680,12 @@ export const pagesNl: PageMessages = {
   'photos.remove': 'Verwijderen',
   'photos.added': 'Foto toegevoegd.',
   'photos.full': 'Er wachten te veel foto’s op deze telefoon. Verstuur ze eerst.',
+  'photos.shareFor': 'Foto {n} tonen aan de klant',
+  'photos.sharedNow': 'De klant ziet deze foto nu.',
+  'photos.unsharedNow': 'De klant ziet deze foto niet meer.',
+  'photos.noProject':
+    'Deze werf hoort bij geen project, dus er is geen klant om de foto aan te tonen.',
+  'photos.projectArchived': 'Dit project is gearchiveerd. De klanten zien het niet meer.',
   'photos.unreadable': 'Deze foto kon niet gelezen worden. Probeer een andere.',
   'plan.title': 'Planning',
   'plan.intro':
@@ -1242,7 +1248,7 @@ export const pagesNl: PageMessages = {
     'Deze uitnodigingslink is niet geldig, verlopen of al gebruikt. Vraag {company} om een nieuwe.',
   'links.title': 'Een leeslink delen',
   'links.intro':
-    'Stuur de klant voor een kleine klus een link in plaats van een uitnodiging. Die toont de bevestigde bezoeken en wat voor te bereiden, verder niets, en laat geen wijzigingen toe.',
+    'Stuur de klant voor een kleine klus een link in plaats van een uitnodiging. Die toont de bevestigde bezoeken, wat voor te bereiden en de foto’s die u voor de klant koos, verder niets, en laat geen wijzigingen toe.',
   'links.none': 'Nog geen links.',
   'links.label': 'Notitie voor jezelf',
   'links.labelHint': 'Bijvoorbeeld naar wie je hem stuurt. De klant ziet dit niet.',
@@ -1250,7 +1256,7 @@ export const pagesNl: PageMessages = {
   'links.expiresHint': 'Hoogstens {days} dagen na vandaag.',
   'links.create': 'Link maken',
   'links.ready':
-    'Iedereen met deze link ziet de datums van de bezoeken en wat voor te bereiden, dus deel hem alleen met de klant. Flie verstuurt geen e-mail. De link wordt alleen nu getoond.',
+    'Iedereen met deze link ziet de datums van de bezoeken, wat voor te bereiden en de foto’s die u voor de klant koos, dus deel hem alleen met de klant. Flie verstuurt geen e-mail. De link wordt alleen nu getoond.',
   'links.url': 'Leeslink “{label}”',
   'links.state.active': 'Werkt',
   'links.state.expired': 'Verlopen',
@@ -1264,7 +1270,11 @@ export const pagesNl: PageMessages = {
     'De link “{label}” intrekken? Hij werkt meteen niet meer voor iedereen die hem heeft.',
   'links.gone': 'Deze link bestaat niet meer. De lijst toont nu de laatste stand.',
   'projectLink.readOnly':
-    'Deze pagina toont alleen de bezoeken. Neem contact op met {company} om een bezoek te wijzigen of te melden dat u er niet kunt zijn.',
+    'Deze pagina toont alleen de bezoeken en foto’s. Neem contact op met {company} om een bezoek te wijzigen of te melden dat u er niet kunt zijn.',
   'projectLink.unusableTitle': 'Deze link werkt niet meer',
   'projectLink.unusable': 'Hij is verlopen of ingetrokken. Vraag {company} om een nieuwe.',
+  'sharedPhotos.title': 'Foto’s',
+  'sharedPhotos.none': 'Er zijn nog geen foto’s gedeeld.',
+  'sharedPhotos.alt': 'Foto {n} op {site}',
+  'sharedPhotos.unavailable': 'Deze foto kon niet worden geladen.',
 };

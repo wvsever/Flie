@@ -697,6 +697,12 @@ export const pagesFr: PageMessages = {
   'photos.remove': 'Supprimer',
   'photos.added': 'Photo ajoutée.',
   'photos.full': 'Trop de photos attendent sur ce téléphone. Envoyez-les d’abord.',
+  'photos.shareFor': 'Montrer la photo {n} au client',
+  'photos.sharedNow': 'Le client voit maintenant cette photo.',
+  'photos.unsharedNow': 'Le client ne voit plus cette photo.',
+  'photos.noProject':
+    'Ce chantier n’appartient à aucun projet : il n’y a pas de client à qui montrer la photo.',
+  'photos.projectArchived': 'Ce projet est archivé. Ses clients ne le voient plus.',
   'photos.unreadable': 'Cette photo n’a pas pu être lue. Essayez-en une autre.',
   'plan.title': 'Planning',
   'plan.intro':
@@ -1264,7 +1270,7 @@ export const pagesFr: PageMessages = {
     'Ce lien d’invitation n’est pas valide, a expiré ou a déjà été utilisé. Demandez-en un nouveau à {company}.',
   'links.title': 'Partager un lien en lecture seule',
   'links.intro':
-    'Pour un petit chantier, envoyez au client un lien plutôt qu’une invitation. Il montre les passages confirmés et ce qu’il faut préparer, rien d’autre, et ne permet aucune modification.',
+    'Pour un petit chantier, envoyez au client un lien plutôt qu’une invitation. Il montre les passages confirmés, ce qu’il faut préparer et les photos choisies pour le client, rien d’autre, et ne permet aucune modification.',
   'links.none': 'Pas encore de lien.',
   'links.label': 'Note pour vous',
   'links.labelHint': 'Par exemple à qui vous l’envoyez. Le client ne la voit pas.',
@@ -1272,7 +1278,7 @@ export const pagesFr: PageMessages = {
   'links.expiresHint': 'Au plus {days} jours à partir d’aujourd’hui.',
   'links.create': 'Créer le lien',
   'links.ready':
-    'Toute personne qui a ce lien voit les dates des passages et ce qu’il faut préparer : partagez-le uniquement avec le client. Flie n’envoie aucun e-mail. Le lien n’est affiché que maintenant.',
+    'Toute personne qui a ce lien voit les dates des passages, ce qu’il faut préparer et les photos choisies pour le client : partagez-le uniquement avec le client. Flie n’envoie aucun e-mail. Le lien n’est affiché que maintenant.',
   'links.url': 'Lien en lecture seule « {label} »',
   'links.state.active': 'Valable',
   'links.state.expired': 'Expiré',
@@ -1286,7 +1292,11 @@ export const pagesFr: PageMessages = {
     'Retirer le lien « {label} » ? Il cesse aussitôt de fonctionner pour tous ceux qui l’ont.',
   'links.gone': 'Ce lien n’existe plus. La liste affiche maintenant l’état le plus récent.',
   'projectLink.readOnly':
-    'Cette page montre uniquement les passages. Pour modifier un passage ou signaler que vous ne pouvez pas être là, contactez {company}.',
+    'Cette page montre uniquement les passages et les photos. Pour modifier un passage ou signaler que vous ne pouvez pas être là, contactez {company}.',
   'projectLink.unusableTitle': 'Ce lien ne fonctionne plus',
   'projectLink.unusable': 'Il a expiré ou a été retiré. Demandez-en un nouveau à {company}.',
+  'sharedPhotos.title': 'Photos',
+  'sharedPhotos.none': 'Aucune photo n’est encore partagée.',
+  'sharedPhotos.alt': 'Photo {n} à {site}',
+  'sharedPhotos.unavailable': 'Cette photo n’a pas pu être chargée.',
 };

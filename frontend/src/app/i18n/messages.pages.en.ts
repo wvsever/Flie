@@ -678,6 +678,12 @@ export const pagesEn = {
   'photos.remove': 'Remove',
   'photos.added': 'Photo added.',
   'photos.full': 'Too many photos are waiting on this phone. Send them before adding more.',
+  'photos.shareFor': 'Show photo {n} to the customer',
+  'photos.sharedNow': 'The customer now sees this photo.',
+  'photos.unsharedNow': 'The customer no longer sees this photo.',
+  'photos.noProject':
+    'This site belongs to no project, so there is no customer to show the photo to.',
+  'photos.projectArchived': 'This project is archived. Its customers no longer see it.',
   'photos.unreadable': 'This photo could not be read. Try another one.',
   'plan.title': 'Plan',
   'plan.intro': 'Plan shifts and absences, then publish them so workers see them on Today.',
@@ -1229,7 +1235,7 @@ export const pagesEn = {
     'This invitation link is not valid, has expired or was already used. Ask {company} for a new one.',
   'links.title': 'Share a read-only link',
   'links.intro':
-    'For a small job, send the customer a link instead of an invitation. It shows the confirmed visits and what to prepare, nothing else, and allows no changes.',
+    'For a small job, send the customer a link instead of an invitation. It shows the confirmed visits, what to prepare and the photos you chose for the customer, nothing else, and allows no changes.',
   'links.none': 'No links yet.',
   'links.label': 'Note for yourself',
   'links.labelHint': 'For example who you send it to. The customer does not see it.',
@@ -1237,7 +1243,7 @@ export const pagesEn = {
   'links.expiresHint': 'At most {days} days from today.',
   'links.create': 'Create link',
   'links.ready':
-    'Anyone with this link can see the visit dates and what to prepare, so share it only with the customer. Flie sends no email. The link is shown only now.',
+    'Anyone with this link can see the visit dates, what to prepare and the photos you chose for the customer, so share it only with the customer. Flie sends no email. The link is shown only now.',
   'links.url': 'Read-only link “{label}”',
   'links.state.active': 'Works',
   'links.state.expired': 'Expired',
@@ -1251,7 +1257,11 @@ export const pagesEn = {
     'Revoke the link “{label}”? It stops working at once for everyone who has it.',
   'links.gone': 'This link no longer exists. The list now shows the latest state.',
   'projectLink.readOnly':
-    'This page only shows the visits. To change a visit or say you can’t be there, contact {company}.',
+    'This page only shows the visits and photos. To change a visit or say you can’t be there, contact {company}.',
   'projectLink.unusableTitle': 'This link no longer works',
   'projectLink.unusable': 'It has expired or was withdrawn. Ask {company} for a new one.',
+  'sharedPhotos.title': 'Photos',
+  'sharedPhotos.none': 'No photos are shared yet.',
+  'sharedPhotos.alt': 'Photo {n} at {site}',
+  'sharedPhotos.unavailable': 'This photo could not be loaded.',
 } as const;
