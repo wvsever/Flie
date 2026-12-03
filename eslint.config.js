@@ -57,6 +57,7 @@ export default tseslint.config(
       'backend/vitest.workload.config.ts',
       'backend/vitest.node-host.config.ts',
       'backend/vitest.unit.config.ts',
+      'backend/vitest.split.ts',
     ],
     languageOptions: {
       parserOptions: { projectService: false, project: './backend/tsconfig.node.json' },

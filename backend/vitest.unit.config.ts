@@ -1,11 +1,11 @@
 import { defineConfig } from 'vitest/config';
+import { plainNodeTests } from './vitest.split.ts';
 
-// Domain and application rules are plain TypeScript with no Worker or Node API, and the same code
-// runs on both hosts. Their tests run in plain Node: about 8 seconds faster than starting a Worker
-// runtime and migrating a database for each file. test/worker/ runs in workerd (vitest.config.ts).
+// Domain and application rules are plain TypeScript, and the same code runs on both hosts. Their
+// tests that use no Worker API run here in plain Node (vitest.split.ts); the rest run in workerd.
 export default defineConfig({
   test: {
-    include: ['test/domain/**/*.test.ts', 'test/application/**/*.test.ts'],
+    include: [...plainNodeTests],
     environment: 'node',
     passWithNoTests: false,
   },
