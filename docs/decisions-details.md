@@ -725,7 +725,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Temporary agency workers under the agency as employer, with invoice hours checked against approved weeks**
 
-**Status** — Proposed, awaiting the project owner's acceptance; implemented locally with synthetic data as the first slice of [BC15](belgian-construction-plan.md#ticket-bc15).
+**Status** — Accepted by the project owner on 3 December 2026 with [ADR 0038](adr/0038-agency-workers.md); implemented locally with synthetic data as the first slice of [BC15](belgian-construction-plan.md#ticket-bc15).
 
 **Decision and reason** — An employer can be marked as a temporary work agency; an agency worker is a worker whose dated engagement is with that employer, so the agency stays the legal employer and BE2 already names its number on the worker's official registrations. Administrators type, per agency and ISO week, the invoice reference and the hours per worker on the invoice; Flie keeps no copy of the invoice and receives nothing over Peppol yet. The browser compares the hours with the approved week from the payroll week; the office accepts or disputes each line, a dispute needs a note, and the server records the approved minutes the decision was made against and refuses it when the approval has changed. Lines are versioned and replay-safe, follow time-record retention, survive the end of the engagement and are seen by administrators only.
 
@@ -739,7 +739,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **A snag list per site, tracked to acceptance and printed in the browser**
 
-**Status** — Proposed, 3 December 2026, as the first slice of [BC19](belgian-construction-plan.md#ticket-bc19); implemented locally with synthetic data and awaiting the project owner's acceptance.
+**Status** — Accepted by the project owner on 3 December 2026 with [ADR 0040](adr/0040-snag-list.md), as the first slice of [BC19](belgian-construction-plan.md#ticket-bc19); implemented locally with synthetic data.
 
 **Decision and reason** — Snags are recorded per site, with where, what is wrong, an optional work order and the party to fix them: the company itself or an employer already recorded, such as a subcontractor. They go from open to fixed to accepted, and a manager can reopen them; every change carries the version it was made against and a mutation id, so offline changes from the outbox are applied once and a change against an old version is refused. Workers record and report fixed on the sites they are assigned to today; only administrators and the site's supervisor today accept or reopen. Photos reuse the work-order photo pipeline, budget and retention. Counts and the printable handover list are worked out in the browser, which keeps the server to authorisation, state rules, storage and retention. Accepted snags follow the work-order retention period.
 
@@ -753,7 +753,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Safety qualifications by reference, and site requirements as the company's own choice**
 
-**Status** — Proposed, 3 December 2026, as the first slice of [BC8](belgian-construction-plan.md#ticket-bc8); implemented locally with synthetic data and awaiting the project owner's acceptance.
+**Status** — Accepted by the project owner on 3 December 2026 with [ADR 0039](adr/0039-safety-qualifications.md), as the first slice of [BC8](belgian-construction-plan.md#ticket-bc8); implemented locally with synthetic data.
 
 **Decision and reason** — Administrators record each worker's safety training and qualifications from a fixed list of kinds (basic safety training, working at height, scaffolding, forklift, crane, first aid, other), with issuer, certificate number and dates, or an exemption with a reason, never a copy and never medical data. Per site the company ticks which kinds it requires there; Flie ships no list, because the [regulatory register](regulations-details.md#reg-1f24a830-60a9-4314-9290-4bfaa728e3d2) records no instrument saying which training a task needs. The browser works out validity and warns on the Plan page, the site page and the ready-to-start check when a planned worker lacks a required kind; nothing blocks planning or time recording. Supervisors read validity only for their own sites; workers read their own records on Today.
 
@@ -767,7 +767,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **No subcontractor role; a read-only snag link per subcontractor instead**
 
-**Status** — Direction chosen by the project owner on 3 December 2026, answering [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e). Its design, the [ADR 0040 amendment](adr/0040-snag-list.md#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026), is proposed and implemented locally with synthetic data as BC19's second slice.
+**Status** — Direction chosen by the project owner on 3 December 2026, answering [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e). Its design, the [ADR 0040 amendment](adr/0040-snag-list.md#amendment-a-read-only-link-per-subcontractor-accepted-3-december-2026), was accepted on 3 December 2026 and is implemented locally with synthetic data as BC19's second slice.
 
 **Decision and reason** — Flie gets no subcontractor role for now. An administrator shares, for one site and one subcontractor named on that site's snags, a read-only link that shows that company's snags there: where, what is wrong, the state, the dates and the photos, and nothing else. The link works like the read-only customer link of [ADR 0029](adr/0029-customer-access.md): a token in the URL fragment with only its hash stored, an expiry of at most 90 days, revocable at any time, openings counted. It keeps one company per installation and adds no principal, so no staff endpoint needs a new refusal. A person's company is never derived from their engagement, which would be wrong for temporary agency workers (BC15).
 
@@ -775,7 +775,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC19; later BC4 and BC13 if the role is reconsidered.
 
-**Owning detail** — [ADR 0040 amendment](adr/0040-snag-list.md#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026)
+**Owning detail** — [ADR 0040 amendment](adr/0040-snag-list.md#amendment-a-read-only-link-per-subcontractor-accepted-3-december-2026)
 
 ## D-2c7cdeae-f0df-4b54-be57-f22be8c64ba7
 
