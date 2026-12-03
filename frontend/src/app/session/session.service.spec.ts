@@ -6,6 +6,7 @@ import { adminOnly, demoReviewer, signedIn, signedOut } from './guards';
 import type { ApiError } from '../api/api';
 import { Api } from '../api/api';
 import { Session } from './session.service';
+import { soon } from '../testing/soon';
 
 describe('Session and guards', () => {
   let http: HttpTestingController;
@@ -24,7 +25,37 @@ describe('Session and guards', () => {
   it('sends a signed-out visitor to the sign-in page', async () => {
     const result = guard(signedIn);
     http.expectOne('/api/v1/session').flush({ user: null });
+    // Not a customer either (ADR 0028).
+    (await soon(http, '/api/v1/customer/session')).flush(
+      { status: 401, reason: 'unauthenticated' },
+      { status: 401, statusText: 'Unauthorized' },
+    );
     expect(TestBed.inject(Router).serializeUrl((await result) as never)).toBe('/sign-in');
+  });
+
+  it('sends a signed-in customer from staff pages and the sign-in page to the customer area', async () => {
+    const result = guard(signedIn);
+    http.expectOne('/api/v1/session').flush({ user: null });
+    (await soon(http, '/api/v1/customer/session')).flush({
+      customerId: 'c1',
+      displayName: 'Dana Homeowner',
+    });
+    const router = TestBed.inject(Router);
+    expect(router.serializeUrl((await result) as never)).toBe('/customer');
+    const fromSignIn = guard(signedOut);
+    (await soon(http, '/api/v1/customer/session')).flush({
+      customerId: 'c1',
+      displayName: 'Dana Homeowner',
+    });
+    expect(router.serializeUrl((await fromSignIn) as never)).toBe('/customer');
+    http.verify();
+  });
+
+  it('does not ask about a customer while the device is offline', async () => {
+    const result = guard(signedIn);
+    http.expectOne('/api/v1/session').error(new ProgressEvent('error'));
+    expect(TestBed.inject(Router).serializeUrl((await result) as never)).toBe('/sign-in');
+    http.expectNone('/api/v1/customer/session');
   });
 
   it('lets a worker in but keeps administration pages for administrators', async () => {

@@ -121,4 +121,5 @@ export const fr: CoreMessages = {
   'common.date': 'Date',
   'error.invalid': 'Veuillez vérifier la valeur indiquée.',
   'nav.plan': 'Planning',
+  'nav.customers': 'Clients',
 };

@@ -124,4 +124,30 @@ describe('SiteDetail', () => {
     const request = http.expectOne({ method: 'POST', url: '/api/v1/assignments/a2/end' });
     expect(request.request.body).toEqual({ endsOn: '2026-12-31', version: 2 });
   });
+
+  it('shows the project’s customer visits read-only to a supervisor of a site with a project', async () => {
+    TestBed.configureTestingModule({
+      imports: [SiteDetail],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    TestBed.inject(Session).user.set({ id: 'u', displayName: 'Someone', role: 'supervisor' });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(SiteDetail);
+    fixture.componentRef.setInput('id', 's1');
+    fixture.detectChanges();
+    http.expectOne('/api/v1/worksites/s1').flush({ ...SITE, projectId: 'p1' });
+    http.expectOne('/api/v1/worksites/s1/assignments').flush({ assignments: CREW });
+    await settle(fixture);
+    http.expectOne('/api/v1/projects/p1/visits').flush({ visits: [] });
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('#visits-heading')?.textContent).toContain('Customer visits');
+    expect(root.querySelector('#visit-date')).toBeNull();
+  });
+
+  it('shows no visits section for a site without a project', async () => {
+    const { root, http } = await render('supervisor');
+    expect(root.querySelector('flie-project-visits')).toBeNull();
+    http.expectNone('/api/v1/projects/null/visits');
+  });
 });

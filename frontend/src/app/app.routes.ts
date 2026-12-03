@@ -15,6 +15,16 @@ export const routes: Routes = [
   },
   { path: 'invite', loadComponent: () => import('./pages/invite').then((m) => m.Invite) },
   {
+    path: 'customer-invite',
+    canActivate: [pageMessages],
+    loadComponent: () => import('./pages/customer-invite').then((m) => m.CustomerInvite),
+  },
+  // Customers have their own small area and shell, never the staff menus (ADR 0028).
+  {
+    path: 'customer',
+    loadChildren: () => import('./customer/customer.routes').then((m) => m.CUSTOMER_ROUTES),
+  },
+  {
     path: '',
     canActivate: [signedIn, pageMessages],
     loadComponent: () => import('./shell/shell').then((m) => m.Shell),
@@ -84,6 +94,11 @@ export const routes: Routes = [
         path: 'people',
         canActivate: [adminOnly],
         loadComponent: () => import('./pages/people').then((m) => m.People),
+      },
+      {
+        path: 'customers',
+        canActivate: [adminOnly],
+        loadComponent: () => import('./pages/customers').then((m) => m.Customers),
       },
       {
         path: 'settings',

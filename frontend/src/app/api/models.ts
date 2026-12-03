@@ -641,3 +641,105 @@ export interface OfficialIdentifiers {
   }[];
   readonly canStoreNationalNumbers: boolean;
 }
+
+/* ---- Customer access (BC18, ADR 0028) ----------------------------------- */
+
+export type CustomerState = 'active' | 'deactivated';
+
+/** A customer's access to one project, from a date and optionally until one. */
+export interface CustomerProjectAccess {
+  readonly accessId: string;
+  readonly projectId: string;
+  readonly projectLabel: string;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+  readonly version: number;
+}
+
+/** A customer as an administrator manages them. Customers are not members. */
+export interface Customer {
+  readonly id: string;
+  readonly displayName: string;
+  readonly email: string;
+  readonly state: CustomerState;
+  readonly version: number;
+  /** True once a sign-in identity is bound to the customer. */
+  readonly signedIn: boolean;
+  readonly pendingInvitation: { readonly id: string; readonly expiresAt: string } | null;
+  readonly projects: readonly CustomerProjectAccess[];
+}
+
+/** Returned once, when an invitation is created; the token is never shown again. */
+export interface CustomerInvitationCreated {
+  readonly invitationId: string;
+  readonly token: string;
+  readonly expiresAt: string;
+}
+
+export interface CustomerInvitationPreview {
+  readonly displayName: string;
+  readonly expiresAt: string;
+}
+
+export interface CustomerSessionInfo {
+  readonly customerId: string;
+  readonly displayName: string;
+}
+
+export const VISIT_WINDOWS = ['morning', 'afternoon', 'day'] as const;
+export type VisitWindow = (typeof VISIT_WINDOWS)[number];
+export type VisitState = 'planned' | 'confirmed' | 'done' | 'cancelled';
+
+/** Where a visit was before its latest move. */
+export interface VisitSlot {
+  readonly date: string;
+  readonly window: VisitWindow;
+}
+
+/** A visit as the customer sees it: never planned visits, workers, hours, costs or the address. */
+export interface CustomerVisit {
+  readonly id: string;
+  readonly siteLabel: string;
+  readonly date: string;
+  readonly window: VisitWindow;
+  readonly state: Exclude<VisitState, 'planned'>;
+  readonly prepareNote: string | null;
+  readonly movedFrom: VisitSlot | null;
+  readonly myFlag: { readonly note: string; readonly createdAt: string } | null;
+}
+
+export interface CustomerVisitFlag {
+  readonly id: string;
+  readonly note: string;
+  readonly createdAt: string;
+}
+
+/** A customer's "I can't be there", as the office sees it. */
+export interface StaffVisitFlag {
+  readonly id: string;
+  readonly customerName: string;
+  readonly note: string;
+  readonly createdAt: string;
+  readonly resolvedAt: string | null;
+}
+
+export interface StaffVisit {
+  readonly id: string;
+  readonly projectId: string;
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  readonly date: string;
+  readonly window: VisitWindow;
+  readonly state: VisitState;
+  readonly prepareNote: string | null;
+  readonly movedFrom: VisitSlot | null;
+  readonly version: number;
+  readonly flags: readonly StaffVisitFlag[];
+}
+
+export type VisitAction =
+  | { readonly type: 'confirm' }
+  | { readonly type: 'move'; readonly date: string; readonly window: VisitWindow }
+  | { readonly type: 'editNote'; readonly prepareNote: string | null }
+  | { readonly type: 'done' }
+  | { readonly type: 'cancel' };
