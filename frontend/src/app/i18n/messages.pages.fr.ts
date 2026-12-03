@@ -1691,7 +1691,7 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.note': 'Remarque (facultatif)',
   'expenseReceipts.submit': 'Envoyer le ticket',
   'expenseReceipts.noSite':
-    'Vous n’êtes sur aucun chantier aujourd’hui, vous ne pouvez donc pas ajouter de ticket ici. Demandez à votre chef de chantier.',
+    'Vous n’avez été sur aucun chantier cette dernière année, vous ne pouvez donc pas ajouter de ticket ici. Demandez à votre chef de chantier.',
   'expenseReceipts.waitingTitle': 'Sur ce téléphone',
   'expenseReceipts.refused': 'Refusé',
   'expenseReceipts.waiting': 'En attente d’envoi. Il part dès qu’il y a du réseau.',
@@ -1763,6 +1763,26 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.approved': 'Le ticket de {name} est approuvé.',
   'expenseReceipts.rejected': 'Le ticket de {name} est refusé. Cette personne voit votre motif.',
   'expenseReceipts.downloaded': 'Le fichier reprend les tickets approuvés de cette période.',
+  // Correcting a rejected receipt and other days (BC14, ADR 0037 amendment).
+  'expenseReceipts.noSiteThatDay':
+    'Vous n’étiez sur aucun chantier ce jour-là. Choisissez le jour où vous avez payé.',
+  'expenseReceipts.correct': 'Corriger et renvoyer',
+  'expenseReceipts.correctTitle': 'Corriger un ticket refusé',
+  'expenseReceipts.correctHint':
+    'Il a été refusé pour la raison suivante : {reason}. Modifiez ce qui n’allait pas. Sans nouvelle photo, la photo envoyée reste avec le ticket.',
+  'expenseReceipts.resubmit': 'Renvoyer',
+  'expenseReceipts.cancel': 'Annuler',
+  'expenseReceipts.correctSaved':
+    'Enregistré sur ce téléphone. Il est renvoyé dès qu’il y a du réseau ; le refus reste dans son historique.',
+  'expenseReceipts.correction': 'Correction',
+  'expenseReceipts.sentAt': 'Envoyé le {date}',
+  'expenseReceipts.history':
+    'Refusé auparavant ({round}) : {amount}, {date}, {site}. {name} : {reason}',
+  'expenseReceipts.resubmitted': 'Renvoyé',
+  'expenseReceipts.refused.not-rejected':
+    'Ce ticket n’est plus refusé et ne peut donc pas être corrigé. Supprimez la correction.',
+  'expenseReceipts.refused.too-many-resubmissions':
+    'Ce ticket a déjà été renvoyé cinq fois. Parlez-en à votre chef de chantier.',
   // Suggestions from the browser's built-in translator (BC20, ADR 0034 amendment).
   'crewMessages.suggest': 'Proposer une traduction',
   'crewMessages.suggesting': 'Traduction sur cet appareil…',

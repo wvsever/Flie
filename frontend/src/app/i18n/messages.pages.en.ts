@@ -1644,7 +1644,7 @@ export const pagesEn = {
   'expenseReceipts.note': 'Note (optional)',
   'expenseReceipts.submit': 'Submit receipt',
   'expenseReceipts.noSite':
-    'You are not on a site today, so you cannot add a receipt here. Ask your supervisor.',
+    'You were not on a site in the past year, so you cannot add a receipt here. Ask your supervisor.',
   'expenseReceipts.waitingTitle': 'On this phone',
   'expenseReceipts.refused': 'Refused',
   'expenseReceipts.waiting': 'Waiting to send. It goes as soon as there is a signal.',
@@ -1716,6 +1716,25 @@ export const pagesEn = {
   'expenseReceipts.approved': 'Approved the receipt of {name}.',
   'expenseReceipts.rejected': 'Rejected the receipt of {name}. They see your reason.',
   'expenseReceipts.downloaded': 'The file lists the approved receipts of this period.',
+  // Correcting a rejected receipt and other days (BC14, ADR 0037 amendment).
+  'expenseReceipts.noSiteThatDay': 'You were not on a site that day. Choose the day you paid.',
+  'expenseReceipts.correct': 'Correct and send again',
+  'expenseReceipts.correctTitle': 'Correct a rejected receipt',
+  'expenseReceipts.correctHint':
+    'It was rejected because: {reason}. Change what was wrong. Without a new photo, the photo you sent stays with the receipt.',
+  'expenseReceipts.resubmit': 'Send again',
+  'expenseReceipts.cancel': 'Cancel',
+  'expenseReceipts.correctSaved':
+    'Saved on this phone. It is sent again when there is a signal; the rejection stays in its history.',
+  'expenseReceipts.correction': 'Correction',
+  'expenseReceipts.sentAt': 'Sent {date}',
+  'expenseReceipts.history':
+    'Rejected before ({round}): {amount}, {date}, {site}. {name}: {reason}',
+  'expenseReceipts.resubmitted': 'Sent again',
+  'expenseReceipts.refused.not-rejected':
+    'This receipt is no longer rejected, so it cannot be corrected. Discard the correction.',
+  'expenseReceipts.refused.too-many-resubmissions':
+    'This receipt was already sent again five times. Talk to your supervisor.',
   // Suggestions from the browser's built-in translator (BC20, ADR 0034 amendment).
   'crewMessages.suggest': 'Suggest a translation',
   'crewMessages.suggesting': 'Translating on this device…',

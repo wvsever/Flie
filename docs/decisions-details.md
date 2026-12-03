@@ -745,6 +745,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Alternatives considered** — Sending the details first and the photo later, which leaves receipts without photos when the second request is lost; a separate storage budget for receipts, which a company would have to size twice; letting the server total costs and build the file, which the phone can do from the list it already reads; editing a decided receipt, which loses what the reviewer saw.
 
+**Amendment (proposed, 3 December 2026)** — The person who submitted a rejected receipt may correct it and send it again under the same id at its next version, with each rejection, its reason and what was rejected kept in a history table (migration 0049), at most five times; an approved receipt is still never edited. The phone offers any day of the past year with the sites the person worked on that day, from their own assignment periods, and the server checks the day again. Awaiting the owner's acceptance; built locally. Alternatives considered: a new receipt for the same purchase, which leaves the reviewer two records and the accountant a duplicate; overwriting the rejected receipt, which loses what was rejected and why. Detail in the [ADR 0037 amendment](adr/0037-expense-receipts.md#amendment-correcting-a-rejected-receipt-and-other-days-on-the-phone-3-december-2026).
+
 **Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
 
 **Owning detail** — [ADR 0037](adr/0037-expense-receipts.md)

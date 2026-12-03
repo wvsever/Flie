@@ -191,6 +191,8 @@ export type RouteId =
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
   | 'expenseReceipts.mine'
+  | 'expenseReceipts.sites'
+  | 'expenseReceipt.resubmit'
   | 'expenseReceipt.image'
   | 'expenseReceipt.decide';
 
@@ -440,8 +442,13 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'expenseReceipts.review', POST: 'expenseReceipts.submit' },
   },
   { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
+  { path: '/expense-receipts/sites', methods: { GET: 'expenseReceipts.sites' } },
   { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
   { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
+  {
+    path: '/expense-receipts/:id/resubmission',
+    methods: { POST: 'expenseReceipt.resubmit' },
+  },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

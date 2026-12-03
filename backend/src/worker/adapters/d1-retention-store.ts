@@ -129,6 +129,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
   -- Expense receipts (BC14) keep their site until the photo retention period removes them.
   OR EXISTS (SELECT 1 FROM expense_receipts t WHERE t.worksite_id = s.id)
+  -- An earlier rejection may name another site than its receipt does now (ADR 0037 amendment).
+  OR EXISTS (SELECT 1 FROM expense_receipt_rejections t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r

@@ -267,6 +267,17 @@ const SECTIONS: readonly {
             LEFT JOIN users d ON d.id = e.decided_by
           WHERE e.submitted_by = ?1 AND e.state <> 'reserved' ORDER BY e.spent_on, e.created_at`,
   },
+  {
+    // Earlier rejections of receipts the person corrected and sent again (ADR 0037 amendment).
+    name: 'expenseReceiptRejections',
+    by: 'user',
+    sql: `SELECT r.receipt_id AS receiptId, r.round, s.label AS worksite, r.spent_on AS spentOn,
+            r.amount_cents AS amountCents, r.category, r.decision_reason AS reason,
+            d.display_name AS decidedBy, r.decided_at AS decidedAt, r.resubmitted_at AS resubmittedAt
+          FROM expense_receipt_rejections r JOIN expense_receipts e ON e.id = r.receipt_id
+            JOIN worksites s ON s.id = r.worksite_id LEFT JOIN users d ON d.id = r.decided_by
+          WHERE e.submitted_by = ?1 ORDER BY r.receipt_id, r.round`,
+  },
 ];
 
 export class D1PrivacyStore implements PrivacyStore, ErasureStore {
@@ -517,7 +528,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
       // Expense receipts (BC14, ADR 0037): an approved one stays a project cost under the label,
-      // without its photo or note; the others go, with their audit events.
+      // without its photo or note; the others go, with their audit events. Earlier rejections
+      // of any of them go too: they say what the person once claimed and why it was refused.
+      this.db
+        .prepare(
+          `DELETE FROM expense_receipt_rejections WHERE receipt_id IN (
+             SELECT id FROM expense_receipts WHERE submitted_by = ?1)`,
+        )
+        .bind(u),
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'expense-receipt' AND resource_id IN (

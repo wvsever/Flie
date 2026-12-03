@@ -30,6 +30,7 @@ export async function resetDatabase(): Promise<void> {
       'crew_message_recipients',
       'crew_message_versions',
       'crew_messages',
+      'expense_receipt_rejections',
       'expense_receipts',
       'shared_photos',
       'project_links',

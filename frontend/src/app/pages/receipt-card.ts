@@ -37,6 +37,6 @@ export class ReceiptCard {
   protected readonly i18n = inject(I18n);
   private readonly outbox = inject(Outbox);
   protected readonly waiting = computed(
-    () => this.outbox.actions().filter((action) => action.path === RECEIPTS_PATH).length,
+    () => this.outbox.actions().filter((action) => action.path.startsWith(RECEIPTS_PATH)).length,
   );
 }
