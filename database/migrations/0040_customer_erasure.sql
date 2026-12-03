@@ -1,4 +1,4 @@
--- Migration 0039: erasing customers, and retention of customers and visits (BC18, ADR 0029
+-- Migration 0040: erasing customers, and retention of customers and visits (BC18, ADR 0029
 -- amendment "Ending access, export and erasure").
 -- An erased customer keeps its row under a neutral label ("Former customer 3") until ended-record
 -- retention deletes it; its email column then holds a fixed marker, never shown, because the

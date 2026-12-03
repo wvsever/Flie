@@ -234,6 +234,18 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM customer_invitations t WHERE t.customer_id = customers.id)
        AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.customer_id = customers.id)`,
   },
+  // The chain of an archived project goes with it (BC2, ADR 0030), only when the project itself
+  // goes in this run: nothing else still names it.
+  {
+    sql: `DELETE FROM project_chain_parties WHERE project_id IN (
+     SELECT p.id FROM projects p
+     WHERE p.state = 'archived' AND p.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+     LIMIT ?3)`,
+  },
   {
     count: 'projects',
     sql: `DELETE FROM projects WHERE id IN (
@@ -244,6 +256,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        -- Read-only links (BC18) go first, within weeks of the archive (deleteSpentProjectLinks).
        AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       -- Its chain went just before; one not reached in this run waits for the next.
+       AND NOT EXISTS (SELECT 1 FROM project_chain_parties t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
   // Vehicle assignments (E3) ended before the cutoff, once no trip of that worker on that

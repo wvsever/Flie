@@ -120,7 +120,7 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
     // changed meanwhile keeps everything.
     const erased = 'EXISTS (SELECT 1 FROM customers WHERE id = ?1 AND erased_at IS NOT NULL)';
     const results = await this.db.batch([
-      // The label number comes from a counter that never goes back (migration 0019, 0039).
+      // The label number comes from a counter that never goes back (migration 0019, 0040).
       this.db
         .prepare(
           `INSERT INTO erasure_labels (kind, last_number)

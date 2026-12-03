@@ -56,7 +56,7 @@ Not yet done in this slice: the read-only link (now done; see the [second slice]
 
 ## Second slice: the read-only link (3 December 2026)
 
-Implemented locally with synthetic data (migration 0038, `project_links`). In the **Customer visits** section of a site's page, an administrator lists a project's links (the office's own note, state, expiry, how often and when last opened), makes one with a note and an expiry, and revokes one after confirming. The link's URL, `/customer/link#token=…`, is shown once with a copy button and the warning that anyone who has it sees the visit dates. Anyone who opens it sees the company's name, the project's label and the visits as a customer's own page shows them, with no action. Choices made while building it:
+Implemented locally with synthetic data (migration 0039, `project_links`). In the **Customer visits** section of a site's page, an administrator lists a project's links (the office's own note, state, expiry, how often and when last opened), makes one with a note and an expiry, and revokes one after confirming. The link's URL, `/customer/link#token=…`, is shown once with a copy button and the warning that anyone who has it sees the visit dates. Anyone who opens it sees the company's name, the project's label and the visits as a customer's own page shows them, with no action. Choices made while building it:
 
 - **Same visits, no flags.** The link reuses the selection a customer with an account gets (confirmed, done and cancelled visits from 30 days ago, by date and window) and leaves out flags. It shows no street address, worker, time, hour or cost, and no photos until slice 3.
 - **Expiry.** A local date in the company's time zone, from today through today + 90 days, defaulting to 30 days ahead in the app. The link works through that date. There is no limit on the number of links per project: the office's note says which is which.
@@ -70,7 +70,7 @@ Implemented locally with synthetic data (migration 0038, `project_links`). In th
 
 ## Amendment: ending access, export and erasure (accepted 3 December 2026)
 
-Status: accepted by the project owner on 3 December 2026. Implemented locally with synthetic data (migration 0039).
+Status: accepted by the project owner on 3 December 2026. Implemented locally with synthetic data (migration 0040).
 
 - **Deactivation when access ends.** The nightly run deactivates an active customer who has no access row covering today or a later day on an active project, once they have had access or were added more than 7 days ago (the invitation lifetime, so the office can add a customer and grant access later). Sessions and pending invitations are revoked in the same batch; the audit event `customer.deactivated` names no member and carries `reason: no-access-left`. At most 50 customers a night; the update checks again for current access, so a grant made meanwhile wins. Safe to repeat.
 - **Back by giving access.** Deactivation is not final. Giving a deactivated customer who is not erased access that runs today or later makes them active again in the same batch (`customer.reactivated`), and they sign in with the identity already bound. There is no separate reactivate action: a customer made active without access would be deactivated again the same night, and a new record for the same person could not take the identity still bound to the old one. Access only in the past is refused (`customer-deactivated`); an erased customer is refused (`already-erased`).

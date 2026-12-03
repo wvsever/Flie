@@ -96,6 +96,8 @@ import { D1PlanningStore } from './adapters/d1-planning-store';
 import type { PhotoDeps } from '../application/photos';
 import { bookMaterial, listMaterials, type MaterialDeps } from '../application/materials';
 import { D1MaterialStore } from './adapters/d1-material-store';
+import { addChainParty, listChain, updateChainParty, type ChainDeps } from '../application/chain';
+import { D1ChainStore } from './adapters/d1-chain-store';
 import {
   emailSignature,
   listSignatures,
@@ -185,6 +187,7 @@ interface Context {
     VisitDeps &
     PhotoDeps &
     MaterialDeps &
+    ChainDeps &
     SignatureDeps &
     PlanningDeps &
     RetentionDeps &
@@ -505,6 +508,16 @@ const SITE_HANDLERS = {
   ),
   'projects.create': siteMutation((c, b) => sites.createProject(c.sites, c.actor, b), 201),
   'project.update': siteMutation((c, b) => sites.updateProject(c.sites, c.actor, id(c), b)),
+  'project.chain.list': siteRead(
+    (c) => listChain(c.sites, c.actor, id(c)),
+    (parties) => ({ parties }),
+  ),
+  'project.chain.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await addChainParty(c.sites, c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'chainParty.update': siteMutation((c, b) => updateChainParty(c.sites, c.actor, id(c), b)),
   'worksites.list': siteRead(
     (c) => sites.listWorksites(c.sites, c.actor),
     (worksites) => ({ worksites }),
@@ -1709,6 +1722,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     visits: new D1VisitStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
+    chain: new D1ChainStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
     mail: mailSender(env),
     companyName: async () => (await deps.store.getCompany())?.displayName ?? 'Flie',

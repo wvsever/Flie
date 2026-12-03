@@ -722,6 +722,19 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
+**Results: the chain of companies on a project (BC2, first slice), 3 December 2026** — [ADR 0030](adr/0030-project-chain.md), accepted, migration `0038`. Local only, synthetic company numbers and references; nothing sent.
+
+`npm run check` passed with exit 0 in 5 minutes 54 seconds on the first run: 798 backend tests in workerd and 21 on Node.js, 304 Angular tests, workload 2, a first download of 299.36 kB raw and 80.92 kB with Brotli, smoke 14/14, backup 18/18 over 49 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 144 Playwright tests.
+
+| Check | Actual result |
+|---|---|
+| Company numbers | `0123.456.749`, `BE 0876 543 270` and `1234567894` are read as 10 digits; a wrong check digit, 9 digits or a first digit of 2 are refused (422). |
+| Chain | A client, the company as main contractor and two levels of subcontractors are recorded; a second client is 409 `client-exists`, a subcontractor under the client `sub-under-contractor`, moving a party under its own subcontractor `cycle`, a second own company `own-company-exists`. A replayed add is 200; another body under the id `mutation-reused`. |
+| Declarations | Declared needs a reference and a day, not required a reason (422); switching from declared to not required keeps the reason and clears the reference; an outdated version is 409 `stale-version`. The four audit events hold no company name. |
+| Access | Supervisors and workers get 403 on reading and adding; no session 401; an unknown project 404. |
+| Screens | Angular tests cover the tree order, the levels below the company (0, 1, 2 or more, none without the company), reading the chain only when opened, the client offered first and once, and a refusal in words. The browser test records a client, the company with a corrected company number and a subcontractor, then a declaration with its reference; axe passes. |
+| Demo | The flats project's chain has the client, the company, the roofer with a declaration recorded and the electrician not yet; the self-check passes. |
+
 **Results: e-mailing the customer's copy (E1), 3 December 2026** — [ADR 0028](adr/0028-customer-copy-by-email.md), accepted, migration `0035`. Local only, synthetic data, a mock provider; nothing was sent to Resend or any real address.
 
 `npm run check` passed with exit 0 in 7 minutes 1 second, after a first run failed only on formatting: 792 backend tests in workerd and 21 on Node.js, 297 Angular tests, workload 2, a first download of 299.19 kB raw and 80.81 kB with Brotli, smoke 14/14, backup 18/18 over 48 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 142 Playwright tests.
@@ -833,7 +846,7 @@ At the owner's request the two material limits became installation settings, `MA
 
 **Not yet evidenced** — Sign-in through a real provider, including a code by email ([Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1)); the Worker's own callback route for customers is covered at the application level against the synthetic provider, not over HTTP. Native review of the Dutch and French texts. A screen-reader test of the customer area.
 
-**Results: customer access, read-only link and customer privacy (BC18), 3 December 2026** — Local only, synthetic data. The [second slice](adr/0029-customer-access.md#second-slice-the-read-only-link-3-december-2026) (migration 0038) and the [amendment on ending access, export and erasure](adr/0029-customer-access.md#amendment-ending-access-export-and-erasure-accepted-3-december-2026) (migration 0039, accepted by the owner on 3 December 2026). `npm run check` on both merged: pass in 366.9 s, with 905 backend tests in the Workers pool and 21 on the Node.js host, 365 frontend tests, 150 browser tests, 11 demo browser tests, and the first download at 299.80 kB of the 300 kB budget.
+**Results: customer access, read-only link and customer privacy (BC18), 3 December 2026** — Local only, synthetic data. The [second slice](adr/0029-customer-access.md#second-slice-the-read-only-link-3-december-2026) (migration 0039) and the [amendment on ending access, export and erasure](adr/0029-customer-access.md#amendment-ending-access-export-and-erasure-accepted-3-december-2026) (migration 0040, accepted by the owner on 3 December 2026). `npm run check` on both merged: pass in 366.9 s, with 905 backend tests in the Workers pool and 21 on the Node.js host, 365 frontend tests, 150 browser tests, 11 demo browser tests, and the first download at 299.80 kB of the 300 kB budget.
 
 | Check | Actual result |
 |---|---|

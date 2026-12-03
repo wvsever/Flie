@@ -189,6 +189,8 @@ export interface DemoText {
   readonly materials: Record<MaterialKey, string>;
   /** The customer who signs a completed order (E1, ADR 0027); invented. */
   readonly customer: string;
+  /** The client of the flats project, at the head of its chain (BC2, ADR 0030); invented. */
+  readonly flatsClient: string;
   /**
    * The same homeowner as a customer who follows the house renovation (BC18, ADR 0029): an
    * example.invalid address, and the notes on her visits. No note names a date.
@@ -343,6 +345,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       screed: 'Zandcementchape',
     },
     customer: 'Els Maes (klant, demo)',
+    flatsClient: 'Woonproject Voorbeeld nv (demo, opdrachtgever)',
     homeowner: {
       email: 'els.maes@example.invalid',
       prepare: 'Oprit vrijhouden voor de containerwagen en de keuken leegmaken.',
@@ -460,6 +463,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       screed: 'Chape sable-ciment',
     },
     customer: 'Claire Dubois (cliente, démo)',
+    flatsClient: 'Projet Résidentiel Exemple sa (démo, maître d’ouvrage)',
     homeowner: {
       email: 'claire.dubois@example.invalid',
       prepare: 'Libérer l’allée pour le camion conteneur et vider la cuisine.',

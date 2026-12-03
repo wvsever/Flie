@@ -1,4 +1,4 @@
--- Migration 0038: read-only project links for customers without an account (BC18, ADR 0029).
+-- Migration 0039: read-only project links for customers without an account (BC18, ADR 0029).
 -- An administrator shares a link for a small job; anyone holding it sees the project's confirmed
 -- visits and nothing else. The token travels in the URL fragment; only its SHA-256 hash is stored.
 -- The expiry is a local date (YYYY-MM-DD) in the company's time zone; the link works through it.
