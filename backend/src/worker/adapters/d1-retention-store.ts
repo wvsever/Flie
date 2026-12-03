@@ -108,6 +108,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM compliance_evidence t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worksite_id = s.id)
+  -- Customer visits (BC18) are kept with their site until visit retention is decided.
+  OR EXISTS (SELECT 1 FROM visits t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
