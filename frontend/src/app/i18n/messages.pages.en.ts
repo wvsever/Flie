@@ -1225,6 +1225,38 @@ export const pagesEn = {
   'complianceSettings.exportHint':
     'Also those they recorded a status on, with the site, day, obligation, status and reference.',
   'complianceSettings.saved': 'Saved.',
+  'payroll.agencyChoice.leave-out':
+    'Agency workers: days paid by a temporary work agency are left out of this file and listed below. This is the company’s choice under Settings; confirm it with your payroll office.',
+  'payroll.agencyChoice.mark':
+    'Agency workers: days paid by a temporary work agency are in this file, with the agency in an extra “agency” column, and listed below. This is the company’s choice under Settings; confirm it with your payroll office.',
+  'payroll.agencyChoice.include':
+    'Agency workers: days paid by a temporary work agency are in this file like any other day. This is the company’s choice under Settings; confirm it with your payroll office.',
+  'payroll.agencyTitle': 'Paid by a temporary work agency',
+  'payroll.agencyIntro.leave-out':
+    'The agency is their employer and pays them, so these hours are not in the payroll file. Compare them with the agency’s invoice.',
+  'payroll.agencyIntro.mark':
+    'The agency is their employer and pays them. These hours are in the file, marked with the agency, so your payroll office can tell them apart.',
+  'payroll.agencyName': 'Agency',
+  'payroll.agencyDays': 'Days',
+  'payroll.agencyHours': 'Hours',
+  'payroll.agencyOnly': 'only with the agency this week',
+  'payroll.agencyNotApproved': 'not approved yet',
+  'payroll.agencyLeftOut': 'Hours of days paid by an agency are in neither column.',
+  'payrollSettings.title': 'Payroll file',
+  'payrollSettings.agencyWorkers': 'Agency workers in the payroll file',
+  'payrollSettings.choice.leave-out':
+    'Leave them out and list them as paid by the agency (default)',
+  'payrollSettings.choice.mark': 'Include them, with the agency in an extra column',
+  'payrollSettings.choice.include': 'Include them like any other worker',
+  'payrollSettings.hint':
+    'A temporary work agency is the employer of the workers it places with you, and pays them. The choice applies to each day a worker’s engagement is with an agency. Ask your payroll office which file it expects before you change it; the payroll page shows the choice in force.',
+  'payrollSettings.saved': 'Saved.',
+  'chain.agencyGuidance':
+    'Temporary agency workers: RSZ says that, for the declaration of works, a temporary work agency is a subcontractor of the company that uses its workers, so the agency may need to appear in this chain. Whether official attendance registrations under the agency’s company number are accepted has not been tested in the official simulation yet.',
+  'chain.agencySource': 'RSZ: who registers presence (Checkinatwork, in Dutch)',
+  'agency.chainGuidance':
+    'RSZ says that, for the declaration of works, a temporary work agency is a subcontractor of the company that uses its workers, so the agency may need to appear in a project’s chain of companies (under Projects). Whether official attendance registrations under the agency’s company number are accepted has not been tested in the official simulation yet.',
+  'agency.chainSource': 'RSZ: who registers presence (Checkinatwork, in Dutch)',
   'scope.valueHidden': 'contract value not shown to supervisors',
   'customers.title': 'Customers',
   'customers.intro':

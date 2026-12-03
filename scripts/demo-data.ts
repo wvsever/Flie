@@ -2472,6 +2472,20 @@ async function main(): Promise<void> {
         line.invoicedMinutes === (agencyMinutes.get(lastWeek) ?? 0) + 120,
     );
 
+    // Last week's payroll file leaves the agency worker out by default and lists him as paid by
+    // the agency (ADR 0038, amendment of 3 December 2026); the browser applies the choice.
+    const payrollWeek = await api<{
+      agencyWorkers: string;
+      workers: { workerId: string; engagements: { temporaryAgency: boolean }[] }[];
+    }>('admin', 'GET', `/payroll/week?week=${lastWeek}`);
+    const agencyPaid =
+      payrollWeek.agencyWorkers === 'leave-out' &&
+      payrollWeek.workers.some(
+        (worker) =>
+          worker.workerId === agencyIds.worker &&
+          worker.engagements.every((engagement) => engagement.temporaryAgency),
+      );
+
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
@@ -2484,6 +2498,7 @@ async function main(): Promise<void> {
         'an agency invoice two hours over the approved week, to decide',
         agency.lines === 2 && agency.open === 1 && agencyOpen.length === 1,
       ],
+      ['an agency worker left out of last week’s payroll file', agencyPaid],
       [
         'safety qualifications, with a site that requires two kinds and its crew',
         safe.records === 8 && safe.warned > 0,

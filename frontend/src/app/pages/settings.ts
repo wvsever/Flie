@@ -1,4 +1,5 @@
 import { ComplianceSettings } from './compliance-settings';
+import { PayrollSettings } from './payroll-settings';
 import { PhotoSettings } from './photo-settings';
 import { RetentionSettings } from './retention-settings';
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
@@ -10,7 +11,7 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
 
 @Component({
   selector: 'flie-settings',
-  imports: [ComplianceSettings, PhotoSettings, RetentionSettings],
+  imports: [ComplianceSettings, PayrollSettings, PhotoSettings, RetentionSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split page-split-form">
@@ -74,6 +75,7 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
         </form>
         <flie-photo-settings />
         <flie-compliance-settings />
+        <flie-payroll-settings />
       </div>
       <div class="col col-main">
         <flie-retention-settings />

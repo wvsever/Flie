@@ -61,6 +61,7 @@ const payroll = (workers: PayrollWeek['workers']): PayrollWeek => ({
   week: WEEK,
   timeZone: 'Europe/Brussels',
   mapping: null,
+  agencyWorkers: 'leave-out',
   workers,
 });
 const approved = (workerId: string, hours: number): PayrollWeek['workers'][number] => ({
@@ -72,6 +73,7 @@ const approved = (workerId: string, hours: number): PayrollWeek['workers'][numbe
   dailyMs: [hours * HOUR, 0, 0, 0, 0, 0, 0],
   totalMs: hours * HOUR,
   absences: [],
+  engagements: [],
 });
 
 describe('agency invoice rules (BC15)', () => {

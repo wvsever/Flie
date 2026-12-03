@@ -1264,6 +1264,39 @@ export const pagesFr: PageMessages = {
   'complianceSettings.exportHint':
     'Ainsi que celles dont elle a enregistré le statut, avec le chantier, le jour, l’obligation, le statut et la référence.',
   'complianceSettings.saved': 'Enregistré.',
+  'payroll.agencyChoice.leave-out':
+    'Intérimaires : les jours payés par une agence d’intérim ne sont pas dans ce fichier et sont listés ci-dessous. C’est le choix de l’entreprise dans les Paramètres ; confirmez-le avec votre secrétariat social.',
+  'payroll.agencyChoice.mark':
+    'Intérimaires : les jours payés par une agence d’intérim sont dans ce fichier, avec l’agence dans une colonne « agency » en plus, et sont listés ci-dessous. C’est le choix de l’entreprise dans les Paramètres ; confirmez-le avec votre secrétariat social.',
+  'payroll.agencyChoice.include':
+    'Intérimaires : les jours payés par une agence d’intérim sont dans ce fichier comme tout autre jour. C’est le choix de l’entreprise dans les Paramètres ; confirmez-le avec votre secrétariat social.',
+  'payroll.agencyTitle': 'Payés par une agence d’intérim',
+  'payroll.agencyIntro.leave-out':
+    'L’agence est leur employeur et les paie : ces heures ne sont donc pas dans le fichier de paie. Comparez-les avec la facture de l’agence.',
+  'payroll.agencyIntro.mark':
+    'L’agence est leur employeur et les paie. Ces heures sont dans le fichier, marquées avec l’agence, pour que votre secrétariat social puisse les distinguer.',
+  'payroll.agencyName': 'Agence',
+  'payroll.agencyDays': 'Jours',
+  'payroll.agencyHours': 'Heures',
+  'payroll.agencyOnly': 'uniquement avec l’agence cette semaine',
+  'payroll.agencyNotApproved': 'pas encore approuvées',
+  'payroll.agencyLeftOut':
+    'Les heures des jours payés par une agence ne sont dans aucune des deux colonnes.',
+  'payrollSettings.title': 'Fichier de paie',
+  'payrollSettings.agencyWorkers': 'Intérimaires dans le fichier de paie',
+  'payrollSettings.choice.leave-out':
+    'Les laisser de côté et les lister comme payés par l’agence (par défaut)',
+  'payrollSettings.choice.mark': 'Les inclure, avec l’agence dans une colonne en plus',
+  'payrollSettings.choice.include': 'Les inclure comme tout autre travailleur',
+  'payrollSettings.hint':
+    'Une agence d’intérim est l’employeur des travailleurs qu’elle met à votre disposition, et les paie. Le choix s’applique à chaque jour où l’engagement d’un travailleur est avec une agence. Demandez à votre secrétariat social quel fichier il attend avant de le changer ; la page de paie montre le choix en vigueur.',
+  'payrollSettings.saved': 'Enregistré.',
+  'chain.agencyGuidance':
+    'Intérimaires : selon l’ONSS, pour la déclaration de travaux, une agence d’intérim est un sous-traitant de l’entreprise qui utilise ses intérimaires ; l’agence doit donc peut-être figurer dans cette chaîne. Il n’a pas encore été vérifié, dans la simulation officielle, si les enregistrements de présence officiels sous le numéro d’entreprise de l’agence sont acceptés.',
+  'chain.agencySource': 'ONSS : qui enregistre la présence (Checkinatwork, en néerlandais)',
+  'agency.chainGuidance':
+    'Selon l’ONSS, pour la déclaration de travaux, une agence d’intérim est un sous-traitant de l’entreprise qui utilise ses intérimaires ; l’agence doit donc peut-être figurer dans la chaîne d’entreprises d’un projet (sous Projets). Il n’a pas encore été vérifié, dans la simulation officielle, si les enregistrements de présence officiels sous le numéro d’entreprise de l’agence sont acceptés.',
+  'agency.chainSource': 'ONSS : qui enregistre la présence (Checkinatwork, en néerlandais)',
   'scope.valueHidden': 'valeur du contrat non visible pour les chefs d’équipe',
   'customers.title': 'Clients',
   'customers.intro':

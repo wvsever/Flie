@@ -4,7 +4,16 @@
  * which approved figures and absences exist. The phone builds the payroll file and reconciles it.
  */
 import type { AbsenceCategory } from '../domain/absence-requests';
-import { readMapping, mappingInForce, sameMapping } from '../domain/payroll';
+import { overlaps } from '../domain/dates';
+import {
+  DEFAULT_PAYROLL_POLICY,
+  isAgencyPayrollChoice,
+  mappingInForce,
+  readMapping,
+  sameMapping,
+  type AgencyPayrollChoice,
+  type PayrollPolicy,
+} from '../domain/payroll';
 import { hasPermission } from '../domain/roles';
 import { addDays, isWeekStart } from '../domain/timesheets';
 import type { Actor } from './identity-ports';
@@ -102,6 +111,19 @@ export interface PayrollAbsenceDay {
 }
 
 /**
+ * An engagement of the worker that covers a day of the week, with the employer's facts the
+ * browser needs to leave agency days out of the payroll file (ADR 0038, amendment of
+ * 3 December 2026). Engagements of one worker never overlap, so each day has at most one.
+ */
+export interface PayrollEngagement {
+  readonly employerId: string;
+  readonly employerName: string;
+  readonly temporaryAgency: boolean;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+}
+
+/**
  * One worker's approved figures for the week. `approved` weeks carry the approval snapshot's
  * milliseconds; `not-approved` weeks have time that still waits for approval and are held back
  * whole; `no-time` workers had no recorded time and may still have approved absences.
@@ -115,6 +137,8 @@ export interface PayrollWorker {
   readonly dailyMs: readonly number[] | null;
   readonly totalMs: number | null;
   readonly absences: readonly PayrollAbsenceDay[];
+  /** Engagements overlapping the week, ended ones included, oldest first. */
+  readonly engagements: readonly PayrollEngagement[];
 }
 
 export interface PayrollWeek {
@@ -122,6 +146,8 @@ export interface PayrollWeek {
   readonly timeZone: string;
   /** The version in force for the week, or the one asked for; null when none is in force. */
   readonly mapping: PayrollMapping | null;
+  /** The company's choice for agency workers, read now: the file is built under it. */
+  readonly agencyWorkers: AgencyPayrollChoice;
   readonly workers: readonly PayrollWorker[];
 }
 
@@ -154,13 +180,32 @@ export async function payrollWeek(
     if (mapping === null) return fail({ kind: 'not-found' });
   }
 
-  const [rows, records, absenceDays, timeZone] = await Promise.all([
+  const range = { startsOn: week, endsOn: addDays(week, 6) };
+  const [rows, records, absenceDays, timeZone, engagements, employers, policy] = await Promise.all([
     listTimesheets(deps, actor, week),
     deps.timesheets.listWeek(week),
-    deps.payroll.approvedAbsenceDays(week, addDays(week, 6)),
+    deps.payroll.approvedAbsenceDays(week, range.endsOn),
     deps.companyTimeZone(),
+    deps.store.listEngagements(),
+    deps.store.listEmployers(),
+    deps.payroll.getPolicy(),
   ]);
   if (!rows.ok) return rows;
+  const employerOf = new Map(employers.map((employer) => [employer.id, employer]));
+  const engaged = (workerId: string): PayrollEngagement[] =>
+    engagements
+      .filter((engagement) => engagement.workerId === workerId && overlaps(engagement, range))
+      .sort((a, b) => a.startsOn.localeCompare(b.startsOn))
+      .map((engagement) => {
+        const employer = employerOf.get(engagement.employerId);
+        return {
+          employerId: engagement.employerId,
+          employerName: employer?.displayName ?? '',
+          temporaryAgency: employer?.temporaryAgency === true,
+          startsOn: engagement.startsOn,
+          endsOn: engagement.endsOn,
+        };
+      });
 
   const workers = new Map<string, PayrollWorker>();
   const absent = (workerId: string): PayrollAbsenceDay[] =>
@@ -188,6 +233,7 @@ export async function payrollWeek(
       dailyMs: [0, 1, 2, 3, 4, 5, 6].map((day) => snapshot.dailyMs?.[day] ?? 0),
       totalMs: snapshot.totalMs ?? 0,
       absences: absent(record.workerId),
+      engagements: engaged(record.workerId),
     });
   }
   for (const row of rows.value) {
@@ -203,6 +249,7 @@ export async function payrollWeek(
       dailyMs: null,
       totalMs: null,
       absences,
+      engagements: engaged(row.workerId),
     });
   }
   // A worker with approved absence days but no engagement listed this week is still exported.
@@ -217,12 +264,47 @@ export async function payrollWeek(
       dailyMs: null,
       totalMs: null,
       absences: absent(day.workerId),
+      engagements: engaged(day.workerId),
     });
   }
   return ok({
     week,
     timeZone,
     mapping,
+    agencyWorkers: (policy ?? DEFAULT_PAYROLL_POLICY).agencyWorkers,
     workers: [...workers.values()].sort((a, b) => a.workerId.localeCompare(b.workerId)),
   });
+}
+
+/** The company's payroll choices, for administrators; the default until one is saved. */
+export async function getPayrollPolicy(
+  deps: Pick<PayrollDeps, 'payroll'>,
+  actor: Actor | null,
+): Promise<Result<PayrollPolicy>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'company:update')) return fail({ kind: 'forbidden' });
+  return ok((await deps.payroll.getPolicy()) ?? DEFAULT_PAYROLL_POLICY);
+}
+
+/** Saves the agency-worker choice against the version read; an older version is refused. */
+export async function updatePayrollPolicy(
+  deps: Pick<PayrollDeps, 'payroll' | 'clock'>,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<Result<PayrollPolicy>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'company:update')) return fail({ kind: 'forbidden' });
+  const { agencyWorkers, version } = asBody(raw);
+  if (!isAgencyPayrollChoice(agencyWorkers))
+    return fail({ kind: 'invalid', field: 'agencyWorkers', reason: 'choice' });
+  if (typeof version !== 'number' || !Number.isInteger(version) || version < 0)
+    return fail({ kind: 'invalid', field: 'version', reason: 'integer' });
+  const saved = await deps.payroll.savePolicy(
+    agencyWorkers,
+    version,
+    actor.userId,
+    new Date(deps.clock.now()).toISOString(),
+  );
+  if (!saved) return fail({ kind: 'conflict', reason: 'stale-version' });
+  return ok({ agencyWorkers, version: version + 1 });
 }

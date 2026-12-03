@@ -1058,6 +1058,11 @@ const SITE_HANDLERS = {
       ),
     (week) => week,
   ),
+  'payrollPolicy.get': siteRead(
+    (c) => payroll.getPayrollPolicy(c.sites, c.actor),
+    (policy) => policy,
+  ),
+  'payrollPolicy.update': siteMutation((c, b) => payroll.updatePayrollPolicy(c.sites, c.actor, b)),
   'dashboard.get': siteRead(
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,

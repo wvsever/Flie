@@ -28,7 +28,7 @@ BE2 already records an official attendance registration under the employer of th
 
 ## Payroll
 
-Agency workers' approved weeks remain in the payroll week and the payroll file, as before. Whether the file should leave out workers whose employer is not the own company is a separate decision, open in [Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d](../open-questions-details.md#q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d). A disputed line changes no time record, approval or payroll figure.
+In the first slice, agency workers' approved weeks remained in the payroll week and the payroll file. The [amendment of 3 December 2026](#amendment-agency-workers-in-the-payroll-file-and-guidance-on-the-chain-proposed-3-december-2026) makes this a company choice that leaves them out by default. A disputed line changes no time record, approval or payroll figure.
 
 ## Consequences
 
@@ -36,4 +36,47 @@ Migration 0048 adds `employers.temporary_agency` and the `agency_invoice_lines` 
 
 The page is lazy-loaded with the payroll page, whose route now loads its own routes file. The first download (main script and styles) went from 300 000 to 299 980 bytes, against a budget of 300 000.
 
-Not in this slice: receiving invoices over Peppol or reading a PDF, amounts and rates, several invoices per agency per week, supervisors confirming lines, reminders, and leaving agency workers out of the payroll file.
+Not in this slice: receiving invoices over Peppol or reading a PDF, amounts and rates, several invoices per agency per week, supervisors confirming lines, and reminders. Leaving agency workers out of the payroll file came with the amendment below.
+
+## Amendment: agency workers in the payroll file, and guidance on the chain (proposed, 3 December 2026)
+
+Status: proposed. The project owner decided both points on 3 December 2026, first as a fixed rule and later that day as a company choice; implemented locally with synthetic data. It answers the payroll half of [Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d](../open-questions-details.md#q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d) for Flie's side; the evidence and the options are in [the analysis of 3 December 2026](../open-questions-analysis-2026-12-03.md#agency-workers-in-the-payroll-file). It replaces the **Payroll** section above, where agency workers stayed in the file.
+
+### A company choice, with leaving out as the default
+
+**Settings → Payroll file** holds one choice, *agency workers in the payroll file*, for administrators only (`GET` and `PUT /payroll-policy`, migration 0051, table `payroll_policy`), following the [company choices](0025-compliance-engine.md#amendment-company-choices-2-december-2026) of ADR 0025: one row at most, the default until a save, a save against the version read (0 before the first) with 409 `stale-version` for an older one, and an audit event `payroll-policy.update` with the value and the new version. The values:
+
+- **`leave-out` (the default).** Days paid by a temporary work agency are left out of the file and listed on the payroll week under **Paid by a temporary work agency**, with the agency, the days and the hours, and the words that the agency is their employer and pays them. Leaving out is the default because it fails safe: an omitted line is noticed and asked about, while an extra line can be paid by mistake.
+- **`mark`.** Those days are in the file, with an extra last column `agency` naming the agency (empty on every other line), and listed as above. The column exists only under this value, so a file under the other values keeps the ADR 0023 columns.
+- **`include`.** Those days are in the file like any other, as before this amendment, and nothing is listed.
+
+The server reads the choice each time the payroll week is asked for and sends it with the week (`agencyWorkers`); the browser builds the file under it and shows it above the reconciliation in words, so the office sees which rule built the file. An earlier week built again uses the choice in force now, not the one in force when it was first downloaded; the mapping version still makes the codes reproducible. The company confirms the value with its own payroll office before its first export with agency workers: Flie cannot know what a payroll office expects, and no source read says. The settings hint and the payroll page say so.
+
+### Which days are the agency's
+
+The rule works **per day**, not per week: a day is the agency's when the worker's engagement in force on that day is with an employer marked as a temporary work agency. Engagements of one worker never overlap (I2), so each day has at most one employer. A day with no engagement, or with the own company or a subcontractor, is not the agency's. So:
+
+- **Agency-only week**: every engaged day is the agency's.
+- **Own-company week**: nothing changes.
+- **Mixed week**, for example the agency until Wednesday and the company from Thursday: under `leave-out`, Monday to Wednesday are left out and listed, Thursday onwards are in the file; under `mark`, Monday to Wednesday are marked.
+- **Ended engagement**: what counts is the engagement in force on each day, whether it has ended since or not. An agency engagement that ended before the week changes nothing in it.
+
+Worked minutes are first allocated to the days over the whole week, as ADR 0023 does, and then split, so the days in the file and the agency's days come from the same allocation. Approved leave follows the day it falls on. To do this per day, the payroll week now carries, per worker, the engagements that cover a day of the week with the employer's name and agency flag; the rule itself runs in the browser.
+
+A week that waits for approval is held back whole, as before, except under `leave-out` when every engagement covering the week is with an agency: then the file has nothing to wait for, and the person is listed as *not approved yet* instead.
+
+### Reconciliation still balances
+
+Under `mark` and `include` the file holds every approved minute, so the reconciliation is unchanged. Under `leave-out` it compares only what the file is meant to hold: the expected worked minutes are the approved total less the minutes of the agency's days, and leave on those days is not expected. The file plus the listed agency hours therefore equals the approved total, and any rounding difference shows as before, because the approved total is still the starting point. An agency-only worker has nothing expected and no line, so they are not in the reconciliation table, only in the listing.
+
+### Guidance on the chain, not a rule
+
+The project chain (BC2) and the agency invoices page tell the administrator, in English, Dutch and French and with a link to [RSZ's Checkinatwork page "for whom"](https://www.socialsecurity.be/site_nl/employer/applics/checkinatwork/general/who.htm), that RSZ treats a temporary work agency, for the declaration of works, as a subcontractor of the company that uses its workers, so the agency may need to appear in the chain; and that whether official registrations under the agency's company number are accepted has not been tested in the official simulation yet ([Q-98da0e39-f7df-4816-8979-129e392d5f4f](../open-questions-details.md#q-98da0e39-f7df-4816-8979-129e392d5f4f), until BE3). It is text only: no warning is computed, no rule is evaluated and nothing about the chain is checked.
+
+### Not in this amendment
+
+The agency invoice comparison still compares an invoice with the whole approved week, also in a mixed week, where the agency invoices only its own days. Comparing only the agency's days needs the server's `stale-approval` check to use the same figure, and is left for a later slice. The choice per agency, a column naming the employer for every line, and keeping the choice with each downloaded file are not built.
+
+### Before release
+
+Confirm the default and the `mark` column with one payroll office or pilot company, as the open question's criterion asks; until then the release notes list it as not confirmed.

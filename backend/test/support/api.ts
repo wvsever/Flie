@@ -61,6 +61,7 @@ export async function resetDatabase(): Promise<void> {
       'erasure_labels',
       'photo_policy',
       'compliance_policy',
+      'payroll_policy',
       'schedule_revisions',
       'calendar_entries',
       'absences',

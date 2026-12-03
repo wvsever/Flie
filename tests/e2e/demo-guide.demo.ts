@@ -352,10 +352,13 @@ test('Kevin Vermeulen finds an agency invoice two hours over the approved week',
 }) => {
   await signInAs(page, 'Kevin Vermeulen');
   await page.goto('/payroll');
-  await page.getByRole('link', { name: /^Facturen van uitzendkantoren/ }).click();
-  // The page opens on the payroll page's week, this week; last week the agency invoiced two
-  // hours over the approved 38.
+  // Last week the agency paid Arne Verhaegen, so the payroll file leaves him out and lists him.
   await page.getByRole('button', { name: /Vorige week/ }).click();
+  const paid = page.getByRole('region', { name: 'Betaald door een uitzendkantoor' });
+  await expect(paid.getByRole('row', { name: /Arne Verhaegen/ })).toContainText('38:00');
+  await page.getByRole('link', { name: /^Facturen van uitzendkantoren/ }).click();
+  // The page opens on the payroll page's week, last week, where the agency invoiced two hours
+  // over the approved 38.
   const agency = page.getByRole('region', {
     name: 'Interim Voorbeeld (demo, uitzendkantoor)',
     exact: true,
