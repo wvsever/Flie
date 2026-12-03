@@ -80,6 +80,8 @@ Still needs portal access or a person:
 
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#belgian-adapter-onboarding)): the instrument behind 1 April 2027 is still unknown. Justel still answers a plain download with a CAPTCHA, which was not bypassed; a fetch tool that returns a model's reading of the page reached it, so a person must confirm the wording. That reading gives articles 129 and 131 of the Programme Act of 30 May 2026 (Gazette of 1 June 2026) as "op de door de Koning te bepalen datum en uiterlijk op 1 januari 2027", and the consolidated Welfare Act marks the changes as entering into force on 1 January 2027. RSZ's notice of 30 July 2026 is the only official text that names 1 April 2027. The CIaO contract is unchanged: the OpenAPI 1.4.1 archive and the manual 1.4 have the same hashes as on 30 November, and no 2.0.0 contract is published. The manual describes `activitySector` as the activity sector of the Catena declaration, and the Catena contract, now published, has a reference list for it behind a token. Still open: every item that needs a registered company in simulation.
 
+**Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as questions 1 to 5 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
+
 ## Q-03a6f092-d9fd-4839-86f5-ff32343595e3
 
 **Recovery time and recovery point**
@@ -107,6 +109,8 @@ Still needs portal access or a person:
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#shared-device-pilot)): the Royal Decree of 11 February 2014 (Gazette of 21 February 2014) was read in FOD WASO's copy. Article 3 lists the registration means: the Belgian electronic identity card, the electronic residence card, another means set by the Crossroads Bank for Social Security, a Limosa L1 receipt, or another document accepted by RSZ; they must identify the holder and be secured against forgery. Article 2 lets the device and the means be one where mobile telephony is used. Unknown: whether a company's own NFC or QR badge is a means under article 3, 3°, or part of the "other automatic registration method" of article 31ter § 1 of the Welfare Act, and whether the decree changes for 2027; this is a question for RSZ. The field observation is still to do.
 
 **Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#shared-device-pilot)'s recommendation, recorded as [D-89f53bfd-19fa-4ede-9ef3-90b832c1f25f](decisions-details.md#d-89f53bfd-19fa-4ede-9ef3-90b832c1f25f). The question stays open until its own evidence is in.
+
+**Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as questions 6 and 7 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
 
 ## Q-168d1eee-c3fe-4fb7-b61e-937ed725be24
 
@@ -212,6 +216,8 @@ Still needs portal access or a person:
 
 Still open: the statute's wording, simulation evidence for each operation, remark codes and reference data. No production activation.
 
+**Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as questions 11 and 12 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
+
 ## Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2
 
 **Withholding and payroll rule qualification**
@@ -221,6 +227,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)): for withholding, RSZ's questions and answers, its notice to contractors and the BillRetainment v2.1 contract and test scenarios (13 March 2026) were read. Fiscal part 15%; social part 35% for RSZ or the sector fund and 15% for RSVZ; at most 50% of the invoice excluding VAT for both parts together, with the RSVZ part hidden ("neutralised") when the cap would be exceeded. The check is due at the contract and before each payment; the status is published monthly; an attestation can limit the social withholding where the invoice is €7,143 or more and is valid for 20 days; payment goes at the same time as the invoice, with the structured message. Not read: the statute's wording on joint liability and its caps, FOD Financiën's pages (CAPTCHA), and anything on partial payments or credit notes. Nothing was retrieved for payroll: binding sector agreements, mobility rates and an approved export example still have to come from a social secretariat. An accountant's validation is still required by this question.
 
 **Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)'s recommendation, recorded as [D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00](decisions-details.md#d-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00). The question stays open until its own evidence is in.
+
+**Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as question 13 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
 
 ## Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d
 
@@ -290,6 +298,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 The simulation run should therefore register a synthetic agency worker twice, with and without the agency declared as a subcontractor, and record validity and remarks. A posted agency worker is still unknown.
 
 **Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#the-agencys-company-number-on-an-agency-workers-official-registrations)'s recommendation, recorded as [D-856f7767-81bf-4225-8484-2f40d524307c](decisions-details.md#d-856f7767-81bf-4225-8484-2f40d524307c). The question stays open until its own evidence is in.
+
+**Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as questions 8 to 10 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
 
 ## Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d
 

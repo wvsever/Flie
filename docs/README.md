@@ -22,6 +22,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Project decisions and their status | [docs/decisions.md](decisions.md) |
 | Open questions, owners and resolution criteria | [docs/open-questions.md](open-questions.md) |
 | Open questions: analysis of 3 December 2026 (evidence, options and recommendations) | [docs/open-questions-analysis-2026-12-03.md](open-questions-analysis-2026-12-03.md) |
+| Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
 | Delivery and operational risks | [docs/risks.md](risks.md) |
 | Test and release evidence | [docs/test-and-release-evidence.md](test-and-release-evidence.md) |
