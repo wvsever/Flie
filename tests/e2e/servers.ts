@@ -7,9 +7,9 @@ import { availableParallelism } from 'node:os';
  */
 export const firstPort = Number(process.env['E2E_PORT'] ?? 8810);
 
-/** Each worker runs a browser and a server, so leave the machine a core to spare. */
+/** One worker per core, at most 4: more did not make a 4-core machine faster. */
 export const workerCount = Number(
-  process.env['E2E_WORKERS'] ?? Math.max(1, Math.min(4, availableParallelism() - 1)),
+  process.env['E2E_WORKERS'] ?? Math.max(1, Math.min(4, availableParallelism())),
 );
 
 export function baseUrlFor(parallelIndex: number): string {

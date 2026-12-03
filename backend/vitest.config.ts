@@ -1,6 +1,7 @@
 import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-plugin';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
+import { plainNodeTests } from './vitest.split.ts';
 
 const migrationsDir = fileURLToPath(new URL('../database/migrations', import.meta.url));
 
@@ -25,8 +26,9 @@ export default defineConfig(async () => {
     ],
     test: {
       setupFiles: ['./test/apply-migrations.ts'],
-      // The Node.js host's tests need Node itself: vitest.node-host.config.ts runs them.
-      exclude: ['test/node/**', '**/node_modules/**'],
+      // The Node.js host's tests need Node itself: vitest.node-host.config.ts runs them. Domain and
+      // application tests that use no Worker API run in plain Node (vitest.split.ts).
+      exclude: ['test/node/**', ...plainNodeTests, '**/node_modules/**'],
       passWithNoTests: false,
     },
   };
