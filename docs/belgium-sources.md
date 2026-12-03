@@ -102,6 +102,17 @@ Read through a fetch tool only, because a plain download still gets a CAPTCHA pa
 | Programme Act of 30 May 2026 (Justel) | https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel | Publication on 1 June 2026, an erratum of 19 June 2026, and the entry-into-force wording of articles 129 and 131 |
 | Welfare Act of 4 August 1996 (Justel, consolidated) | https://www.ejustice.just.fgov.be/eli/wet/1996/08/04/1996012650/justel | The footnotes on articles 31ter to 31septies and the items of article 31ter § 2 as amended |
 
+Later on 3 December 2026 the project owner opened the Justel page of the Programme Act of 30 May 2026 in a browser and supplied its text. That copy confirms the wording read above and adds:
+
+| What the owner's copy shows | Detail |
+|---|---|
+| Publication | Gazette of 1 June 2026, number 2026003986, page 29687; erratum in the Gazette of 19 June 2026, number 2026201633, page 32763 |
+| Articles 124 to 128 | The amendments to articles 31ter § 2 (5°: the company number of a self-employed person or helper; 6°: the time of each arrival on and each departure from the site; 7°: the identification number of the notification of works), 31quater § 2, 31quinquies, 31sexies (registration "bij elke aankomst en vertrek"; § 3 repealed; with the online application each person must have their own registration means) and 31septies of the Welfare Act |
+| Articles 129 and 131 | "op de door de Koning te bepalen datum en uiterlijk op 1 januari 2027" |
+| Justel's list of changes to the Act | "INWERKINGTREDING DOOR Koninklijk Besluit van 16-09-2026 gepubliceerd op 25-09-2026", for articles 124 to 131, with the Gazette image at https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf#Page37 |
+
+The copy is a rendering of the page, not the bytes of a download, so no hash is recorded. The royal decree of 16 September 2026 itself was **not read**: a plain download of the Gazette PDF of 25 September 2026, and of the consolidated PDF of the Programme Act, returned the site's challenge page, which was not bypassed. A person must read the decree for the date it sets.
+
 Not reached on 3 December 2026: the Act of 27 June 1969 on Justel (the address was not found and two attempts returned an error), FOD Financiën's withholding pages (CAPTCHA page), and Brussels and Walloon legislation.
 
 ## Adapter served

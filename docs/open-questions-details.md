@@ -76,9 +76,11 @@ Still needs portal access or a person:
 - whether the CIAW endpoints accept the X.509 profile without the STS;
 - whether the GlobalSign certificate's key is exportable;
 - permitted simulation identities (INSZ, company and declaration numbers) for both services;
-- the instrument behind 1 April 2027, since Justel refuses automated reading.
+- the date set by the royal decree of 16 September 2026 (Gazette of 25 September 2026), which Justel names as bringing articles 124 to 131 into force; the Gazette refuses automated reading.
 
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#belgian-adapter-onboarding)): the instrument behind 1 April 2027 is still unknown. Justel still answers a plain download with a CAPTCHA, which was not bypassed; a fetch tool that returns a model's reading of the page reached it, so a person must confirm the wording. That reading gives articles 129 and 131 of the Programme Act of 30 May 2026 (Gazette of 1 June 2026) as "op de door de Koning te bepalen datum en uiterlijk op 1 januari 2027", and the consolidated Welfare Act marks the changes as entering into force on 1 January 2027. RSZ's notice of 30 July 2026 is the only official text that names 1 April 2027. The CIaO contract is unchanged: the OpenAPI 1.4.1 archive and the manual 1.4 have the same hashes as on 30 November, and no 2.0.0 contract is published. The manual describes `activitySector` as the activity sector of the Catena declaration, and the Catena contract, now published, has a reference list for it behind a token. Still open: every item that needs a registered company in simulation.
+
+**Progress** — 3 December 2026, later: the project owner supplied a copy of the Programme Act's Justel page. It confirms the wording of articles 124 to 131 read through the fetch tool, and its list of changes names the instrument: "INWERKINGTREDING DOOR Koninklijk Besluit van 16-09-2026 gepubliceerd op 25-09-2026" for articles 124 to 131 ([sources](belgium-sources.md#sources-added-on-3-december-2026)). The decree itself was not read: a plain download of the Gazette of 25 September 2026 returned the site's challenge page. Still open: the date it sets. `CIAO_START_DATE` stays a configured value and no rule version changes.
 
 **Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as questions 1 to 5 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
 

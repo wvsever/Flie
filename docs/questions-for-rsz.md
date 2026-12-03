@@ -25,7 +25,7 @@ Serves [Q-a3193671-d875-40d7-b64e-74d1e3040143](open-questions-details.md#q-a319
 
 | # | Question | What is known today | Asked | Answer |
 |---|---|---|---|---|
-| 5 | Which instrument sets 1 April 2027 as the start of the duty for construction? | Arts. 129 and 131 of the Programme Act of 30 May 2026 say "at a date set by the King, and at the latest on 1 January 2027". Only the RSZ notice of 30 July 2026 names 1 April 2027 ([analysis](open-questions-analysis-2026-12-03.md#belgian-adapter-onboarding)). Flie keeps the date a configured value. | — | — |
+| 5 | Does the royal decree of 16 September 2026 (Gazette of 25 September 2026) set 1 April 2027 as the start of the duty for construction, and how does that fit the Act's "at the latest on 1 January 2027"? | Arts. 129 and 131 of the Programme Act of 30 May 2026 say "at a date set by the King, and at the latest on 1 January 2027". Justel names that decree as bringing arts. 124 to 131 into force ([sources](belgium-sources.md#sources-added-on-3-december-2026)); it has not been read. Only the RSZ notice of 30 July 2026 names 1 April 2027 ([analysis](open-questions-analysis-2026-12-03.md#belgian-adapter-onboarding)). Reading the decree may answer this without asking. Flie keeps the date a configured value. | — | — |
 
 ## Registration means on a shared device
 
