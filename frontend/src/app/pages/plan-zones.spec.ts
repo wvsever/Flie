@@ -7,7 +7,7 @@ import type { PlannedVisit } from '../shared/low-emission';
 import { settle } from '../testing/settle';
 import { PlanZones } from './plan-zones';
 
-// BC21, ADR 0034: the Plan page's low-emission warnings, from synthetic zones and vehicles.
+// BC21, ADR 0035: the Plan page's low-emission warnings, from synthetic zones and vehicles.
 
 const ZONE: LowEmissionZone = {
   id: 'z1',

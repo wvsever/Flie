@@ -689,7 +689,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC21, E3, F1.
 
-**Owning detail** — [ADR 0034](adr/0034-low-emission-zones.md)
+**Owning detail** — [ADR 0035](adr/0035-low-emission-zones.md)
 
 ## D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05
 

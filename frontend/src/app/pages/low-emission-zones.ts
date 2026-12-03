@@ -61,7 +61,7 @@ const ACCESS: readonly ZoneAccess[] = ['allowed', 'banned', 'minimum'];
 const accessKey = (access: ZoneAccess): MessageKey => `zones.access.${access}`;
 
 /**
- * Low-emission zones for administrators (BC21, ADR 0034). Flie ships no zone rule: the company
+ * Low-emission zones for administrators (BC21, ADR 0035). Flie ships no zone rule: the company
  * records each zone and, from the city's published source, versions of its criteria from a day.
  * Versions are never changed; a correction is a new version from the same day. Which site lies
  * in which zone is chosen on the site's page. A section of the Vehicles page, so it adds no

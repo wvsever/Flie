@@ -1,5 +1,5 @@
 /**
- * The low-emission zone check (BC21, ADR 0034), worked out in the browser for the Plan page.
+ * The low-emission zone check (BC21, ADR 0035), worked out in the browser for the Plan page.
  * Flie ships no zone rule: it checks planned vehicles against the versions the company recorded.
  * Unknown never counts as allowed and never warns; it is shown as not checked, with why.
  */

@@ -1,5 +1,5 @@
 /**
- * Low-emission zones (BC21, ADR 0034). Flie ships no zone rule: an administrator records each
+ * Low-emission zones (BC21, ADR 0035). Flie ships no zone rule: an administrator records each
  * zone and each version of its criteria from a day, with the published source they read. The
  * browser checks planned vehicles against the version in force; the server only keeps the facts
  * valid and decides which version is in force when a plan is kept against a warning.

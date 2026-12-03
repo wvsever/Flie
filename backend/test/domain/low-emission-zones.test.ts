@@ -10,7 +10,7 @@ import {
   type ZoneRule,
 } from '../../src/domain/low-emission-zones';
 
-// BC21, ADR 0034: Flie ships no zone rule; these check what an administrator records.
+// BC21, ADR 0035: Flie ships no zone rule; these check what an administrator records.
 
 const rule = (id: string, effectiveFrom: string, recordedAt: string): ZoneRule => ({
   id,

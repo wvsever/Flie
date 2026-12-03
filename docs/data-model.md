@@ -30,8 +30,8 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | work_order_photos | id (client), work_order_id, uploader_user_id, object_key (random), content_type, size_bytes, sha256, state (reserved or stored). Implemented in F2; see ADR 0010. Which photos customers see is in shared_photos. Other attachments are planned. |
 | attendance_submissions | id, provider, rule_version, worker_id, site_declaration_id, action, state, external_ref, captured_at, submitted_at, acknowledged_at |
 | idempotency_records | actor_id, operation, key, request_hash, response_ref, expiry |
-| vehicles | id, label, plate (optional), odometer_unit (km or mi, fixed), state, version; fuel, vehicle_category and euro_standard, each optional (BC21, ADR 0034). Implemented in E3; see ADR 0021. |
-| low_emission_zones | id, name, state, version. Company-recorded; Flie ships no zone (BC21, ADR 0034, migration `0044`). |
+| vehicles | id, label, plate (optional), odometer_unit (km or mi, fixed), state, version; fuel, vehicle_category and euro_standard, each optional (BC21, ADR 0035). Implemented in E3; see ADR 0021. |
+| low_emission_zones | id, name, state, version. Company-recorded; Flie ships no zone (BC21, ADR 0035, migration `0045`). |
 | low_emission_zone_sites | worksite_id (primary key), zone_id, updated_at: the zone a site lies in; without a row the site is not checked. |
 | low_emission_zone_rules | id, zone_id, effective_from, source_title, source_url (https), source_checked_on, criteria (JSON: fuel, categories, access, minimum Euro standard), recorded_by, recorded_at. Never edited or deleted; on equal days the one recorded last is in force. |
 | low_emission_exceptions | id (client mutation ID), vehicle_id, worksite_id, day, rule_id, reason, recorded_by, recorded_at: a plan kept against a "not allowed" warning, tied to the rule version it answered. |

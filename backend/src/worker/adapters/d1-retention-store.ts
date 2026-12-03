@@ -148,7 +148,7 @@ interface EndedDelete {
 }
 
 const ENDED_DELETES: readonly EndedDelete[] = [
-  // Plans kept against a low-emission warning (BC21, ADR 0034) dated before the cutoff day, so
+  // Plans kept against a low-emission warning (BC21, ADR 0035) dated before the cutoff day, so
   // they no longer keep their vehicle or site.
   {
     sql: `DELETE FROM low_emission_exceptions WHERE id IN (

@@ -6,7 +6,7 @@ import type { LowEmissionZone } from '../api/models';
 import { settle } from '../testing/settle';
 import { SiteZoneCard } from './site-zone';
 
-// BC21, ADR 0034: which recorded zone a site lies in.
+// BC21, ADR 0035: which recorded zone a site lies in.
 
 const zone = (id: string, state: 'active' | 'archived', sites: string[]): LowEmissionZone => ({
   id,

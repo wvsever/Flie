@@ -622,7 +622,7 @@ export interface Vehicle extends EmissionFacts {
 }
 
 /**
- * Low-emission zones (BC21, ADR 0034). Flie ships no zone rule: the company records each zone
+ * Low-emission zones (BC21, ADR 0035). Flie ships no zone rule: the company records each zone
  * and versions of its criteria with their published source. Types only here; the lists and the
  * check live in shared/low-emission.ts, which loads with the pages that use them.
  */

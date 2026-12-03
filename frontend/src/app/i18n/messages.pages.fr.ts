@@ -1350,7 +1350,7 @@ export const pagesFr: PageMessages = {
     'Cette page montre uniquement les passages et les photos. Pour modifier un passage ou signaler que vous ne pouvez pas être là, contactez {company}.',
   'projectLink.unusableTitle': 'Ce lien ne fonctionne plus',
   'projectLink.unusable': 'Il a expiré ou a été retiré. Demandez-en un nouveau à {company}.',
-  // Zones de basses émissions (BC21, ADR 0034).
+  // Zones de basses émissions (BC21, ADR 0035).
   'emissions.summary': 'Émissions : {facts}',
   'emissions.notRecorded': 'non renseignées',
   'emissions.hint':

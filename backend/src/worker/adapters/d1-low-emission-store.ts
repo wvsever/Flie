@@ -65,7 +65,7 @@ const toException = (r: ExceptionRow): ZoneException => ({
 
 const changes = (result: D1Result | undefined): number => result?.meta.changes ?? 0;
 
-/** Low-emission zones in D1 (BC21, ADR 0034); every change audited by identifiers only. */
+/** Low-emission zones in D1 (BC21, ADR 0035); every change audited by identifiers only. */
 export class D1LowEmissionStore implements ZoneStore {
   constructor(
     private readonly db: D1Database,

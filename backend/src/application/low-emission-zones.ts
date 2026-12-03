@@ -1,5 +1,5 @@
 /**
- * Low-emission zones (BC21, ADR 0034), administrators only. They record zones, versions of each
+ * Low-emission zones (BC21, ADR 0035), administrators only. They record zones, versions of each
  * zone's criteria with the published source, which zone a site lies in, and plans kept against
  * a warning. The warning itself is worked out in the browser from what these routes return; the
  * server keeps the facts valid and checks that a kept plan answers the version in force.

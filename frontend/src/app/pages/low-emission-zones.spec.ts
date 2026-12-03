@@ -5,7 +5,7 @@ import type { LowEmissionZone } from '../api/models';
 import { settle } from '../testing/settle';
 import { LowEmissionZones } from './low-emission-zones';
 
-// BC21, ADR 0034: zones and versions of their criteria, recorded by an administrator.
+// BC21, ADR 0035: zones and versions of their criteria, recorded by an administrator.
 
 const ZONE: LowEmissionZone = {
   id: 'z1',

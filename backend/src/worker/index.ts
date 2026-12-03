@@ -1085,7 +1085,7 @@ const SITE_HANDLERS = {
     }),
 } satisfies Partial<Record<RouteId, Handler>>;
 
-/** Low-emission zones (BC21, ADR 0034). */
+/** Low-emission zones (BC21, ADR 0035). */
 function zoneDeps(c: Context): zones.ZoneDeps {
   return {
     zones: new D1LowEmissionStore(c.env.DB),

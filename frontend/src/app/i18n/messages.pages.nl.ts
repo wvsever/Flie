@@ -1328,7 +1328,7 @@ export const pagesNl: PageMessages = {
     'Deze pagina toont alleen de bezoeken en foto’s. Neem contact op met {company} om een bezoek te wijzigen of te melden dat u er niet kunt zijn.',
   'projectLink.unusableTitle': 'Deze link werkt niet meer',
   'projectLink.unusable': 'Hij is verlopen of ingetrokken. Vraag {company} om een nieuwe.',
-  // Lage-emissiezones (BC21, ADR 0034).
+  // Lage-emissiezones (BC21, ADR 0035).
   'emissions.summary': 'Uitstoot: {facts}',
   'emissions.notRecorded': 'niet ingevuld',
   'emissions.hint': 'Uit het inschrijvingsbewijs. Een hybride telt volgens zijn verbrandingsmotor.',

@@ -1371,7 +1371,7 @@ async function vehicles(): Promise<number> {
 }
 
 /**
- * An invented low-emission zone (BC21, ADR 0034) around the Brugge site, with a rule that keeps
+ * An invented low-emission zone (BC21, ADR 0035) around the Brugge site, with a rule that keeps
  * diesel cars and vans below Euro 6 out. Its name and source say it is made up: the demo claims
  * nothing about a real city. Van 1's driver works there, so the Plan page warns; the first of
  * those days is kept with a reason.

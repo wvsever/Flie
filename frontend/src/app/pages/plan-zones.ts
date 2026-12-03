@@ -16,7 +16,7 @@ import { planChecks, type PlannedVisit, type ZoneCheck } from '../shared/low-emi
 import { categoryKey, euroLabel, fuelKey, whyKey } from './low-emission-text';
 
 /**
- * Low-emission zone warnings on the Plan page (BC21, ADR 0034). For each planned shift whose
+ * Low-emission zone warnings on the Plan page (BC21, ADR 0035). For each planned shift whose
  * worker holds a vehicle that day, at a site in a zone, the browser checks the vehicle against
  * the zone's rule version in force, as the company recorded it. A warning never blocks the plan:
  * the planner assigns another vehicle or keeps the plan with a reason, which the server keeps

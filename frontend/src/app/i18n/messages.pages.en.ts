@@ -1312,7 +1312,7 @@ export const pagesEn = {
     'This page only shows the visits and photos. To change a visit or say you can’t be there, contact {company}.',
   'projectLink.unusableTitle': 'This link no longer works',
   'projectLink.unusable': 'It has expired or was withdrawn. Ask {company} for a new one.',
-  // Low-emission zones (BC21, ADR 0034).
+  // Low-emission zones (BC21, ADR 0035).
   'emissions.summary': 'Emissions: {facts}',
   'emissions.notRecorded': 'not recorded',
   'emissions.hint': 'From the registration papers. A hybrid counts by its combustion fuel.',

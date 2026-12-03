@@ -15,7 +15,7 @@ import { EURO_STANDARDS, FUELS, VEHICLE_CATEGORIES } from '../shared/low-emissio
 import { categoryKey, emissionSummary, euroLabel, fuelKey } from './low-emission-text';
 
 /**
- * A vehicle's emission facts, typed from its papers (BC21, ADR 0034): fuel, category and Euro
+ * A vehicle's emission facts, typed from its papers (BC21, ADR 0035): fuel, category and Euro
  * standard. The Plan page checks them against the low-emission zones the company recorded.
  */
 @Component({

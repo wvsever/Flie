@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { collectProblems, expectNoAxeViolations, signInAs } from './support';
 
-// BC21, ADR 0034: an administrator records a low-emission zone and its rule from a (synthetic)
+// BC21, ADR 0035: an administrator records a low-emission zone and its rule from a (synthetic)
 // published source, puts a site in it, plans an old van there and keeps the plan with a reason.
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';

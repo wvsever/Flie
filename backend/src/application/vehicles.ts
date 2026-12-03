@@ -91,7 +91,7 @@ export type VehiclePatch = {
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 
 /**
- * The emission facts in a body (BC21, ADR 0034): each absent is left as it is, null clears it.
+ * The emission facts in a body (BC21, ADR 0035): each absent is left as it is, null clears it.
  * Returns the facts given, or the first field that is not acceptable.
  */
 function readEmissionFacts(

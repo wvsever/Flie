@@ -2058,7 +2058,7 @@ paths:
       operationId: listLowEmissionZones
       summary: Every low-emission zone the company recorded, with its rule versions and the sites in it (administrators).
       description: >-
-        Flie ships no zone rule (ADR 0034). The browser checks planned vehicles against the version in force on a day:
+        Flie ships no zone rule (ADR 0035). The browser checks planned vehicles against the version in force on a day:
         the latest effectiveFrom on or before it, and on equal days the one recorded last.
       responses:
         '200':
@@ -5407,7 +5407,7 @@ components:
         euroStandard: { oneOf: [{ $ref: '#/components/schemas/EuroStandard' }, { type: 'null' }] }
     Fuel:
       type: string
-      description: The vehicle's fuel from its papers; a hybrid by its combustion fuel (ADR 0034).
+      description: The vehicle's fuel from its papers; a hybrid by its combustion fuel (ADR 0035).
       enum: [diesel, petrol, gas, electric, hydrogen]
     VehicleCategory:
       type: string

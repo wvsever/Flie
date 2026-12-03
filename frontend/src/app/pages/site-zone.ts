@@ -13,7 +13,7 @@ import type { LowEmissionZone, Worksite } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 
 /**
- * The low-emission zone a site lies in, for administrators (BC21, ADR 0034). Vehicles planned
+ * The low-emission zone a site lies in, for administrators (BC21, ADR 0035). Vehicles planned
  * for the site are checked against the zone's rules on the Plan page; a site with no zone is
  * not checked.
  */

@@ -1,7 +1,7 @@
 import type { LowEmissionZone, VehicleView, ZoneException, ZoneRule } from '../api/models';
 import { planChecks, ruleInForce, zoneAccess, type PlannedVisit } from './low-emission';
 
-// BC21, ADR 0034: the browser's check of planned vehicles against the zone rules a company
+// BC21, ADR 0035: the browser's check of planned vehicles against the zone rules a company
 // recorded. Synthetic zone, sites and vehicles.
 
 const RULE: ZoneRule = {

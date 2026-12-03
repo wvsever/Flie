@@ -30,7 +30,7 @@ export const VEHICLE_LABEL_MAX = 80;
 export const PLATE_MAX = 20;
 export const CORRECTION_REASON_RANGE = [3, 500] as const;
 
-/** A company vehicle; its emission facts are what a low-emission zone check reads (ADR 0034). */
+/** A company vehicle; its emission facts are what a low-emission zone check reads (ADR 0035). */
 export interface Vehicle extends EmissionFacts {
   readonly id: string;
   readonly label: string;
