@@ -30,6 +30,11 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | vehicle_assignments | id, vehicle_id, worker_id, starts_on, ends_on, version. One worker per vehicle per day. |
 | vehicle_trips | id (client mutation ID), vehicle_id, worker_id, trip_date, recorded and current start/end readings, purpose (category), worksite_id (optional), recorded_by, version. No location. |
 | vehicle_trip_corrections | id (client mutation ID), trip_id, readings before and after, reason, corrected_by |
+| customers | id, display_name, email (contact data, never used to sign in), state, optional oidc_issuer/subject, version. A separate principal, not a member (BC18, ADR 0028, migration 0035). |
+| customer_invitations, customer_sessions | Token **hashes** only; one-use invitations expiring after 7 days; sessions as for members, in their own table. |
+| customer_project_access | customer_id, project_id, starts_on, ends_on, granted_by, version. Which projects a customer may see on a date. |
+| visits | id, project_id, worksite_id, visit_date, time_window (morning, afternoon, day), state (planned, confirmed, done, cancelled), prepare_note, moved_from date and window, version. With visit_changes as history (migration 0036). |
+| visit_flags | id, visit_id, customer_id, note, created_at, resolved_at, resolved_by. "I can't be there"; at most one open flag per customer and visit. |
 | audit_events | actor_id, action, resource_type/id, timestamp, minimal metadata |
 
 The implementation plan's architecture decisions own the rules behind employers, engagements, declarations and versioned statutory policy. Entities for extension tickets, such as badges and materials, are added with their tickets; vehicles and trips arrived with E3 (migration `0027`).

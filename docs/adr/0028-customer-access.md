@@ -1,6 +1,6 @@
 # ADR 0028 — Customer access to their own projects
 
-Status: accepted by the project owner on 3 December 2026 as the design of ticket [BC18](../belgian-construction-plan.md#ticket-bc18). Planned; nothing is implemented. Register entries: [D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe](../decisions-details.md#d-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe), risk [K-2a62bbd6-1245-4272-ad1e-4dd706e4092e](../risks-details.md#k-2a62bbd6-1245-4272-ad1e-4dd706e4092e) and open question [Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](../open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1).
+Status: accepted by the project owner on 3 December 2026 as the design of ticket [BC18](../belgian-construction-plan.md#ticket-bc18). The first delivery slice works locally with synthetic data (3 December 2026); the link and later slices are planned. See [what the first slice does](#first-slice-3-december-2026). Register entries: [D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe](../decisions-details.md#d-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe), risk [K-2a62bbd6-1245-4272-ad1e-4dd706e4092e](../risks-details.md#k-2a62bbd6-1245-4272-ad1e-4dd706e4092e) and open question [Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](../open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1).
 
 ## Context
 
@@ -40,3 +40,16 @@ The main risk is authorisation: a new kind of principal next to members means ev
 - **A customer role among members:** reuses the role model, but every existing endpoint would need a new "deny customer" rule, and one forgotten rule leaks staff data.
 - **Signing in by email address:** simpler to describe, but binding access to an unverified email claim allows takeover; identity stays the provider's issuer and subject.
 - **Showing the published plan to customers:** exposes worker names and times and every reshuffle.
+
+## First slice (3 December 2026)
+
+Implemented locally with synthetic data: customer records, invitations, sign-in, customer sessions and dated project access (migration 0035); visits and "I can't be there" (migration 0036); the administrator's **Customers** page, a **Customer visits** section on the site page, the invitation page and the separate customer area. Choices made while building it:
+
+- **Visit states.** A visit is planned, confirmed, done or cancelled. "Moved" is not a state: a move keeps the state and records the date and window before it, which the customer sees as "moved from …".
+- **Supervisors** read the visits at the sites they supervise today, not every visit of the project; they change nothing.
+- **Flags.** A customer has at most one open flag per visit. Once the office resolves it, the customer may flag that visit again.
+- **Kept apart.** A customer invitation is refused for an identity that belongs to a member, and a member invitation for one that belongs to a customer. Customer invitations are refused on demo installations, as member invitations are.
+- **Rate limits.** Every request from a signed-in customer counts against the change limit under the customer's key. A refusal is logged but not shown to administrators yet.
+- **Retention.** Expired and revoked customer sessions and spent customer invitations are deleted nightly. Archived projects with customer access, and archived sites with visits, are kept until their own retention is decided.
+
+Not yet done: deactivating a customer when no access is left, deleting customer records and visits after a period, including customers in personal data export and erasure, the read-only link (slice 2), photos (slice 3) and approvals (slice 4).

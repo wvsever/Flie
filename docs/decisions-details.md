@@ -617,4 +617,6 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC18, and BC9, BC10 and BC19 for approvals.
 
+**Progress** — 3 December 2026: the first slice works locally with synthetic data: customer accounts by invitation, confirmed visits and "I can't be there" ([ADR 0028](adr/0028-customer-access.md#first-slice-3-december-2026)). The link, photos, approvals, and customers in export, erasure and record retention remain.
+
 **Owning detail** — [ADR 0028](adr/0028-customer-access.md)

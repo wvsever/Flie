@@ -642,7 +642,7 @@ For a private customer who applies for a regional renovation premium, produce th
 
 **Customer access per project**
 
-**Status** — Planned. Design accepted in [ADR 0028](adr/0028-customer-access.md).
+**Status** — Partly done. Customer accounts by invitation, confirmed visits and "I can't be there" work locally with synthetic data ([ADR 0028](adr/0028-customer-access.md#first-slice-3-december-2026)). The read-only link, progress photos, approvals, and customers in export, erasure and record retention are planned.
 
 A customer of the company signs in, after an invitation, to follow their own projects: when the company is coming (a date and a morning, afternoon or whole-day window, what to prepare, and any move), and later selected progress photos, extra works to approve and the handover sign-off. The customer can say they cannot be there; the office decides. For small jobs the office may share a read-only link instead, which shows the visits and selected photos, expires and can be revoked. Customers never see worker names, hours, costs or other projects.
 
