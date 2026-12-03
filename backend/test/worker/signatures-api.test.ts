@@ -278,4 +278,114 @@ describe('customer signatures', () => {
     // A name alone is enough: the drawing is optional.
     expect((await sign(order, robin, { strokes: '' })).status).toBe(201);
   });
+
+  describe('the customer copy by e-mail (ADR 0028)', () => {
+    const MAIL = {
+      MAIL_PROVIDER: 'mock',
+      MAIL_FROM: 'Synthetic <copies@example.invalid>',
+    } as const;
+
+    async function emailCopy(
+      order: Order,
+      signatureId: string,
+      env: Record<string, string> = MAIL,
+      id: string = crypto.randomUUID(),
+      cookie = robin,
+    ): Promise<Response> {
+      return call(`/api/v1/work-orders/${order.id}/signatures/${signatureId}/emails`, {
+        method: 'POST',
+        cookie,
+        env,
+        body: { id, language: 'nl' },
+      });
+    }
+
+    it('keeps the address, suggests it at the same site, and e-mails the copy once', async () => {
+      const order = await completed();
+      const signed = await sign(order, robin, { signerEmail: ' Ann.Peeters@Example.Invalid ' });
+      const { signature } = await json<{ signature: Signature & { signerEmail: string } }>(signed);
+      expect(signature.signerEmail).toBe('ann.peeters@example.invalid');
+
+      // Another order at the same site suggests the address; no provider means no server mail.
+      const next = await completed();
+      const list = await json<{ suggestedEmail: string | null; serverMail: boolean }>(
+        await call(`/api/v1/work-orders/${next.id}/signatures`, { cookie: robin }),
+      );
+      expect(list).toMatchObject({
+        suggestedEmail: 'ann.peeters@example.invalid',
+        serverMail: false,
+      });
+      expect(await reason(await emailCopy(order, signature.id, {}))).toBe('mail-not-configured');
+
+      const id = crypto.randomUUID();
+      const sent = await emailCopy(order, signature.id, MAIL, id);
+      expect(sent.status, await sent.clone().text()).toBe(201);
+      expect(
+        (await json<{ email: { state: string; recipient: string } }>(sent)).email,
+      ).toMatchObject({
+        state: 'sent',
+        recipient: 'ann.peeters@example.invalid',
+      });
+      expect((await emailCopy(order, signature.id, MAIL, id)).status).toBe(200);
+      const stored = await env.DB.prepare(
+        'SELECT provider, provider_message_id FROM signature_emails WHERE id = ?',
+      )
+        .bind(id)
+        .first<{ provider: string; provider_message_id: string }>();
+      expect(stored).toEqual({ provider: 'mock', provider_message_id: `mock-${id}` });
+      // The audit event names the outcome, not the customer's address.
+      const audit = await env.DB.prepare(
+        "SELECT metadata FROM audit_events WHERE action = 'work-order.copy-emailed'",
+      ).first<{ metadata: string }>();
+      expect(audit?.metadata).not.toContain('example.invalid');
+      const shown = await json<{ signatures: { emails: { state: string }[] }[] }>(
+        await call(`/api/v1/work-orders/${order.id}/signatures`, { cookie: sam, env: MAIL }),
+      );
+      expect(shown.signatures[0]?.emails.map((e) => e.state)).toEqual(['sent']);
+    });
+
+    it('records a refusal, needs an address and the current version, and never mails from a demo', async () => {
+      const order = await completed();
+      const refused = await json<{ signature: Signature }>(
+        await sign(order, robin, { signerEmail: 'ann@refuse.example.invalid' }),
+      );
+      const failed = await emailCopy(order, refused.signature.id);
+      expect((await json<{ email: { state: string; error: string } }>(failed)).email).toMatchObject(
+        {
+          state: 'failed',
+          error: 'rejected',
+        },
+      );
+
+      const other = await completed();
+      const noEmail = await json<{ signature: Signature }>(await sign(other, robin));
+      expect(await reason(await emailCopy(other, noEmail.signature.id))).toBe('no-email');
+
+      const returned = await expectOk(await act(order, 'return', sam, { note: 'Again' }));
+      await expectOk(await act(returned, 'complete', robin, { note: 'Done again' }));
+      expect(await reason(await emailCopy(order, refused.signature.id))).toBe('not-current');
+
+      expect((await emailCopy(order, crypto.randomUUID())).status).toBe(404);
+      expect(
+        (await emailCopy(order, refused.signature.id, MAIL, crypto.randomUUID(), lee)).status,
+      ).toBe(404);
+      expect(
+        (await sign(other, robin, { signerEmail: 'not-an-address', version: other.version }))
+          .status,
+      ).toBe(422);
+    });
+
+    it('sends nothing from a demo, whatever its mail settings', async () => {
+      const order = await completed();
+      const signed = await json<{ signature: Signature }>(
+        await sign(order, robin, { signerEmail: 'ann@example.invalid' }),
+      );
+      const demo = await emailCopy(order, signed.signature.id, {
+        ...MAIL,
+        DEMO_MODE: 'public-demo',
+      });
+      expect(demo.status).toBe(403);
+      expect(await env.DB.prepare('SELECT count(*) AS n FROM signature_emails').first('n')).toBe(0);
+    });
+  });
 });

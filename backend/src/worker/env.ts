@@ -48,6 +48,15 @@ export interface Env {
    * default keeps the nightly retention run within Cloudflare's free tier; raise it on a paid plan.
    */
   readonly MATERIAL_ROWS_PER_ORDER?: string;
+  /**
+   * E-mailing the customer's copy from the server (ADR 0028): "resend" with MAIL_FROM (an
+   * address on the company's verified domain) and the secret MAIL_API_KEY. "mock" sends nothing
+   * and is for local development and tests only. Off unless complete, and always off in any demo.
+   */
+  readonly MAIL_PROVIDER?: string;
+  readonly MAIL_FROM?: string;
+  /** Secret. */
+  readonly MAIL_API_KEY?: string;
   /** Material rows the nightly retention run deletes, 1 to 1000; 12 when unset. */
   readonly MATERIAL_ROWS_PER_NIGHT?: string;
   /**

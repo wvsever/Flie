@@ -21,7 +21,8 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | timesheets | worker_id, period_start/end, state, version, approver_id, approved revision |
 | work_orders | id, worksite_id, title, description, planned_on, assignee_worker_id, state, completion_note, version. A draft has no assignee. |
 | work_order_changes | id (client mutation ID), work_order_id, action, actor, version_after, note |
-| work_order_signatures | id (client), work_order_id, order_version (unique per order), signer_name, strokes (at most 16 KB of points), snapshot (JSON of what was shown), digest (SHA-256 of the snapshot), captured_by, signed_at. Insert only; implemented in E1, migration 0034; see ADR 0027. |
+| signature_emails | id (client), signature_id, work_order_id, recipient, state (sent or failed), provider, provider_message_id, error, requested_by, requested_at. Implemented in E1, migration 0035; see ADR 0028. |
+| work_order_signatures | id (client), work_order_id, order_version (unique per order), signer_name, signer_email (optional, migration 0035), strokes (at most 16 KB of points), snapshot (JSON of what was shown), digest (SHA-256 of the snapshot), captured_by, signed_at. Insert only; implemented in E1, migration 0034; see ADR 0027. |
 | work_order_materials | id (client), work_order_id, item, quantity_thousandths (positive booking, negative reversal), unit (fixed list), reverses_id (unique; the row a reversal undoes), booked_by, booked_at. Append-only; implemented in E1, migration 0033; see ADR 0026. |
 | work_order_photos | id (client), work_order_id, uploader_user_id, object_key (random), content_type, size_bytes, sha256, state (reserved or stored). Implemented in F2; see ADR 0010. Other attachments are planned. |
 | attendance_submissions | id, provider, rule_version, worker_id, site_declaration_id, action, state, external_ref, captured_at, submitted_at, acknowledged_at |

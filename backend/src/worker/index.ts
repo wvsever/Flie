@@ -86,8 +86,31 @@ import { D1PlanningStore } from './adapters/d1-planning-store';
 import type { PhotoDeps } from '../application/photos';
 import { bookMaterial, listMaterials, type MaterialDeps } from '../application/materials';
 import { D1MaterialStore } from './adapters/d1-material-store';
-import { listSignatures, signWorkOrder, type SignatureDeps } from '../application/signatures';
+import {
+  emailSignature,
+  listSignatures,
+  signWorkOrder,
+  type SignatureDeps,
+} from '../application/signatures';
 import { D1SignatureStore } from './adapters/d1-signature-store';
+import { ResendSender } from '../integrations/mail/resend';
+import { MockMailSender } from '../integrations/mail/mock';
+import type { MailSender } from '../application/mail-ports';
+
+/**
+ * The configured mail provider (ADR 0028), or none. Fails closed: an incomplete configuration,
+ * or any demo mode, sends nothing.
+ */
+function mailSender(env: Env): MailSender | null {
+  const from = env.MAIL_FROM?.trim() ?? '';
+  if (env.DEMO_MODE !== undefined && env.DEMO_MODE !== '') return null;
+  if (from === '') return null;
+  if (env.MAIL_PROVIDER === 'mock') return new MockMailSender(from);
+  const key = env.MAIL_API_KEY?.trim() ?? '';
+  if (env.MAIL_PROVIDER === 'resend' && key !== '')
+    return new ResendSender(from, key, (input, init) => fetch(input, init));
+  return null;
+}
 import { countSetting, MATERIAL_ROWS_PER_ORDER } from '../domain/materials';
 import { PHOTO_MAX_BYTES } from '../domain/photos';
 import { D1PhotoStore } from './adapters/d1-photo-store';
@@ -572,8 +595,21 @@ const SITE_HANDLERS = {
     }),
   'workOrder.signatures.list': siteRead(
     (c) => listSignatures(c.sites, c.actor, id(c)),
-    (list) => ({ signatures: list }),
+    (list) => list,
   ),
+  'workOrder.signature.email': (c) =>
+    withJson(c, async (body) => {
+      // The demo never e-mails anyone, whatever its configuration says.
+      if (demoRestricted(c.demo)) return demoDisabled(c);
+      const result = await emailSignature(
+        c.sites,
+        c.actor,
+        id(c),
+        c.params['signatureId'] ?? '',
+        body,
+      );
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
   'workOrder.signatures.sign': (c) =>
     withJson(c, async (body) => {
       const result = await signWorkOrder(c.sites, c.actor, id(c), body);
@@ -1345,6 +1381,8 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
+    mail: mailSender(env),
+    companyName: async () => (await deps.store.getCompany())?.displayName ?? 'Flie',
     materialRowsPerOrder: countSetting(env.MATERIAL_ROWS_PER_ORDER, MATERIAL_ROWS_PER_ORDER),
     materialRowsPerNight: countSetting(
       env.MATERIAL_ROWS_PER_NIGHT,
