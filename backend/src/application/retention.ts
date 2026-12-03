@@ -165,6 +165,8 @@ export async function sweepOldTime(
  */
 /** Shifts, absences, absence requests and revisions deleted per run, of each. */
 export const PLANS_PER_SWEEP = 100;
+/** Accepted snags deleted per run; each can still hold up to 6 photo objects (BC19). */
+export const SNAGS_PER_SWEEP = 20;
 /** Work orders deleted per run; each can still hold up to 20 photo objects. */
 export const WORK_ORDERS_PER_SWEEP = 8;
 /**
@@ -216,6 +218,28 @@ export async function sweepOldRecords(
       KEPT_REVISIONS,
       PLANS_PER_SWEEP,
     );
+
+  // Accepted snags (BC19, ADR 0037) under the work-order period, before the orders they name.
+  let snags: RecordsSweepRecord['snags'] = null;
+  if (cutoffs.workOrders !== null) {
+    const beforeIso = startOfLocalDay(cutoffs.workOrders, timeZone);
+    const old = await deps.retention.oldAcceptedSnags(beforeIso, SNAGS_PER_SWEEP);
+    // Objects first, as for work orders: a failure leaves the rows for the next run.
+    let objects = 0;
+    for (const snag of old)
+      for (const key of snag.objectKeys) {
+        await deps.objects.delete(key);
+        objects += 1;
+      }
+    const deleted =
+      old.length === 0
+        ? { snags: 0, changes: 0, photos: 0, auditEvents: 0 }
+        : await deps.retention.deleteSnags(
+            old.map((snag) => snag.id),
+            beforeIso,
+          );
+    snags = { ...deleted, objects };
+  }
 
   let workOrders: RecordsSweepRecord['workOrders'] = null;
   if (cutoffs.workOrders !== null) {
@@ -281,6 +305,7 @@ export async function sweepOldRecords(
       0 ||
     (workOrders?.workOrders ?? 0) > 0 ||
     (workOrders?.materials ?? 0) > 0 ||
+    (snags?.snags ?? 0) > 0 ||
     (officialSubmissions?.submissions ?? 0) > 0 ||
     (officialSubmissions?.complianceEvidence ?? 0) > 0 ||
     (mileage?.trips ?? 0) > 0;
@@ -308,6 +333,7 @@ export async function sweepOldRecords(
     mileage,
     plans,
     workOrders,
+    snags,
     audit,
     years,
   };

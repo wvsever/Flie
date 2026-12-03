@@ -17,6 +17,8 @@ import type {
   OldWorkOrder,
   RecordsSweepRecord,
   RetentionPolicy,
+  DeletedSnags,
+  OldSnag,
   RetentionStore,
   RetentionYears,
   SweepRecord,
@@ -52,6 +54,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'visit-flag': 'SELECT 1 FROM visit_flags r WHERE r.id = a.resource_id',
   'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
+  snag: 'SELECT 1 FROM snags r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -121,6 +124,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM visits t WHERE t.worksite_id = s.id)
   -- Crew messages (BC20) go under plan retention first; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
+  -- Snags (BC19) go under work-order retention once accepted; an unaccepted one keeps the site.
+  OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -695,7 +700,9 @@ export class D1RetentionStore implements RetentionStore {
         `SELECT w.id,
            (SELECT json_group_array(p.object_key) FROM work_order_photos p WHERE p.work_order_id = w.id) AS keys,
            EXISTS (SELECT 1 FROM work_order_materials m WHERE m.work_order_id = w.id) AS materials
-         FROM work_orders w WHERE w.state = 'accepted' AND w.updated_at < ? ORDER BY w.updated_at LIMIT ?`,
+         FROM work_orders w WHERE w.state = 'accepted' AND w.updated_at < ?
+           AND NOT EXISTS (SELECT 1 FROM snags n WHERE n.work_order_id = w.id)
+         ORDER BY w.updated_at LIMIT ?`,
       )
       .bind(beforeIso, limit)
       .all<{ id: string; keys: string; materials: number }>();
@@ -706,12 +713,52 @@ export class D1RetentionStore implements RetentionStore {
     }));
   }
 
+  async oldAcceptedSnags(beforeIso: string, limit: number): Promise<OldSnag[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT n.id,
+           (SELECT json_group_array(p.object_key) FROM snag_photos p WHERE p.snag_id = n.id) AS keys
+         FROM snags n WHERE n.state = 'accepted' AND n.updated_at < ? ORDER BY n.updated_at LIMIT ?`,
+      )
+      .bind(beforeIso, limit)
+      .all<{ id: string; keys: string }>();
+    return rows.results.map((row) => ({
+      id: row.id,
+      objectKeys: JSON.parse(row.keys) as string[],
+    }));
+  }
+
+  async deleteSnags(
+    ids: readonly string[],
+    beforeIso: string,
+  ): Promise<Omit<DeletedSnags, 'objects'>> {
+    // Checked again here: a snag reopened since it was read is left alone.
+    const old = `SELECT n.id FROM json_each(?1) j CROSS JOIN snags n ON n.id = j.value
+      WHERE n.state = 'accepted' AND n.updated_at < ?2`;
+    const bind = (statement: string): D1PreparedStatement =>
+      this.db.prepare(statement).bind(JSON.stringify(ids), beforeIso);
+    const results = await this.db.batch([
+      bind(`DELETE FROM audit_events WHERE resource_type = 'snag' AND resource_id IN (${old})`),
+      bind(`DELETE FROM snag_photos WHERE snag_id IN (${old})`),
+      bind(`DELETE FROM snag_changes WHERE snag_id IN (${old})`),
+      bind(`DELETE FROM snags WHERE id IN (${old})`),
+    ]);
+    const [auditEvents, photos, history, deleted] = results.map(changes);
+    return {
+      snags: deleted ?? 0,
+      changes: history ?? 0,
+      photos: photos ?? 0,
+      auditEvents: auditEvents ?? 0,
+    };
+  }
+
   async deleteWorkOrders(ids: readonly string[], beforeIso: string): Promise<DeletedWorkOrders> {
     // Checked again here: an order changed since it was read is left for another night.
     // CROSS JOIN keeps the given ids as the outer loop, so each is found by its key instead of
     // scanning every old accepted order for each statement.
     const orders = `SELECT w.id FROM json_each(?1) j CROSS JOIN work_orders w ON w.id = j.value
-      WHERE w.state = 'accepted' AND w.updated_at < ?2`;
+      WHERE w.state = 'accepted' AND w.updated_at < ?2
+        AND NOT EXISTS (SELECT 1 FROM snags n WHERE n.work_order_id = w.id)`;
     const bind = (statement: string): D1PreparedStatement =>
       this.db.prepare(statement).bind(JSON.stringify(ids), beforeIso);
     const results = await this.db.batch([

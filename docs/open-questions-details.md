@@ -233,3 +233,13 @@ Still needs portal access or a person:
 **Status** — Open. **Owner** — Identity/deployment maintainer. **Milestone** — Before BC18's first slice is released.
 
 **Evidence that closes it** — The provider's current terms and limits for its built-in email sender versus a custom mail provider, a staging run that sends a code to a synthetic customer address, and the recorded cost at an expected number of customers. The hosted demo's Auth0 set-up ([D-37b57347-eaf2-4818-bcbb-54f3466608a2](decisions-details.md#d-37b57347-eaf2-4818-bcbb-54f3466608a2)) shows the flow works, not that it suits production.
+
+## Q-d19990ae-18a6-4a67-94b8-1743ee9b496e
+
+**A subcontractor's own view of the snags assigned to its company**
+
+**Question** — BC19's acceptance scenario says a subcontractor's supervisor sees only the snags assigned to their company. A Flie installation serves one company; its supervisors are that company's members, and a subcontractor's people are workers recorded under an employer, mostly without a login. Should a subcontractor's people get a view of their company's snags, and if so, through what: a member role tied to an employer, a read-only link per employer like the customer link of [ADR 0029](adr/0029-customer-access.md), or only the printed list? Tying a person to a company through their engagement would be wrong for temporary agency workers (BC15).
+
+**Status** — Open. **Owner** — Project owner. **Milestone** — Before BC19's second slice.
+
+**Evidence that closes it** — Pilot companies' answer to how subcontractors receive and close snags today, and a decision recorded in an ADR that keeps one company per installation ([ADR 0002](adr/0002-single-company-installation.md)) and derives access from the authenticated person, never from a request body.

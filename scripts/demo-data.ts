@@ -28,6 +28,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   CREW_MESSAGES,
+  SNAGS,
   FIRST_NAMES,
   SITES,
   SURNAMES,
@@ -1829,6 +1830,37 @@ async function crewMessages(): Promise<number> {
   return note.recipients.length;
 }
 
+/**
+ * Snags at the Bruges house's handover (BC19): one open for the roofer, one fixed and waiting
+ * for acceptance, one accepted. Recorded by the administrator, who may act on every site, so the
+ * list does not depend on who works there today. No photos: the public demo has no storage.
+ */
+async function snags(): Promise<number> {
+  interface Recorded {
+    readonly id: string;
+    readonly version: number;
+  }
+  const site = siteIds.bruges;
+  const recorded: Recorded[] = [];
+  for (const [index, item] of SNAGS[language].entries()) {
+    const body = {
+      id: randomUUID(),
+      location: item.location,
+      description: item.description,
+      responsibleEmployerId: index === 0 ? employerIds.roofer : employerIds.own,
+    };
+    recorded.push(await api<Recorded>('admin', 'POST', `/worksites/${site}/snags`, body));
+  }
+  const act = (id: string, action: string, version: number): Promise<unknown> =>
+    api('admin', 'POST', `/snags/${id}/actions`, { mutationId: randomUUID(), action, version });
+  const [, fixed, accepted] = recorded;
+  if (fixed === undefined || accepted === undefined) throw new Error('Three demo snags expected.');
+  await act(fixed.id, 'fix', fixed.version);
+  await act(accepted.id, 'fix', accepted.version);
+  await act(accepted.id, 'accept', accepted.version + 1);
+  return recorded.length;
+}
+
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
   let clockedIn = 0;
@@ -1974,7 +2006,10 @@ function writeSnapshot(file: string): string {
       String(parts[index * 2]?.results[0]?.['columns'] ?? '[]'),
     ) as string[];
     const records = parts[index * 2 + 1]?.results ?? [];
-    if ((table === 'work_order_photos' || table === 'shared_photos') && records.length > 0) {
+    if (
+      (table === 'work_order_photos' || table === 'shared_photos' || table === 'snag_photos') &&
+      records.length > 0
+    ) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
     }
     if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
@@ -2101,6 +2136,7 @@ async function main(): Promise<void> {
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
+    const snagged = await snags();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -2154,6 +2190,7 @@ async function main(): Promise<void> {
           ).length,
       ],
       ['a completed order signed by the customer', signatures >= 1],
+      ['three snags at the Bruges house, open, fixed and accepted', snagged === 3],
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,

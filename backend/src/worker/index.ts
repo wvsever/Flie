@@ -61,6 +61,9 @@ import { D1VisitStore } from './adapters/d1-visit-store';
 import * as crewMessages from '../application/crew-messages';
 import type { CrewMessageDeps } from '../application/crew-messages';
 import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
+import * as snags from '../application/snags';
+import type { SnagDeps } from '../application/snags';
+import { D1SnagStore } from './adapters/d1-snag-store';
 import * as projectLinks from '../application/project-links';
 import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
 import { dashboard } from '../application/dashboard';
@@ -199,6 +202,7 @@ interface Context {
     WorkOrderDeps &
     VisitDeps &
     CrewMessageDeps &
+    SnagDeps &
     PhotoDeps &
     MaterialDeps &
     ChainDeps &
@@ -741,6 +745,61 @@ const SITE_HANDLERS = {
   'me.crewMessage.confirm': siteMutation((c, b) =>
     crewMessages.confirmMessage(c.sites, c.actor, id(c), b),
   ),
+  'worksite.snags.list': siteRead(
+    (c) => snags.listSiteSnags(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.snags.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await snags.recordSnag(c.sites, c.actor, id(c), body);
+      // A replay answers 200 with the stored snag, so a resend from the outbox is safe.
+      return respond(
+        c,
+        result,
+        (value) => value.snag,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'project.snags.list': siteRead(
+    (c) => snags.listProjectSnags(c.sites, c.actor, id(c)),
+    (list) => ({ snags: list }),
+  ),
+  'snag.act': siteMutation(async (c, b) => {
+    const result = await snags.actOnSnag(c.sites, c.actor, id(c), b);
+    return result.ok ? { ok: true, value: result.value.snag } : result;
+  }),
+  'snag.photo.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const tooLarge = (): Response =>
+      problemResponse(
+        { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
+        c.requestId,
+      );
+    if (Number(c.request.headers.get('content-length') ?? '0') > PHOTO_MAX_BYTES) return tooLarge();
+    const bytes = new Uint8Array(await c.request.arrayBuffer());
+    if (bytes.byteLength > PHOTO_MAX_BYTES) return tooLarge();
+    const contentType = (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null;
+    const result = await snags.uploadSnagPhoto(
+      c.sites,
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+      contentType,
+      bytes,
+    );
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'snag.photo.get': async (c) => {
+    const result = await snags.readSnagPhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? '');
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.photo.contentType,
+      result.value.photo.sizeBytes,
+      result.value.object.body,
+    );
+  },
   'photoPolicy.get': siteRead(
     (c) => photos.getPhotoPolicy(c.sites, c.actor),
     (policy) => policy,
@@ -1877,6 +1936,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     workOrders: new D1WorkOrderStore(env.DB),
     visits: new D1VisitStore(env.DB),
     crewMessages: new D1CrewMessageStore(env.DB),
+    snags: new D1SnagStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     chain: new D1ChainStore(env.DB),
@@ -2038,8 +2098,12 @@ export default {
     };
     const now = deps.clock.now();
     const result = await photos.photoMaintenance(siteDeps(env, deps), now);
+    // Snag photos (BC19) follow the same retention, on accepted snags.
+    const snagPhotos = await snags.snagPhotoMaintenance(siteDeps(env, deps), now);
     // Counts only: never photo ids, keys or personal data.
-    console.log(JSON.stringify({ level: 'info', message: 'photo maintenance', ...result }));
+    console.log(
+      JSON.stringify({ level: 'info', message: 'photo maintenance', ...result, snagPhotos }),
+    );
     const refusals = await deleteOldRefusals({
       refusals: new D1RefusalStore(env.DB),
       clock: deps.clock,

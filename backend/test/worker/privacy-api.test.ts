@@ -118,6 +118,23 @@ async function fixture(): Promise<void> {
         ),
       ];
     }),
+    // A snag Robin recorded (BC19), named a party for and photographed.
+    env.DB.prepare(
+      "INSERT INTO snags (id, worksite_id, location, description, state, version, recorded_by, recorded_at, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c001', ?, 'Hall (demo)', 'Paint chipped (demo)', 'open', 2, ?, ?, ?)",
+    ).bind(HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO snag_changes (id, snag_id, action, actor_user_id, state_after, version_after, occurred_at) VALUES (?, 'd0e1f2a3-0000-4000-8000-00000000c001', 'assign', ?, 'open', 2, ?)",
+    ).bind(crypto.randomUUID(), DEMO.employee, at),
+    env.DB.prepare(
+      "INSERT INTO snag_photos (id, snag_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, 'd0e1f2a3-0000-4000-8000-00000000c001', ?, ?, 'image/jpeg', 10, ?, 'stored', ?, ?)",
+    ).bind(
+      crypto.randomUUID(),
+      DEMO.employee,
+      `photos/${crypto.randomUUID()}`,
+      'a'.repeat(64),
+      at,
+      at,
+    ),
     // Kim's records, which must not appear in Robin's export.
     env.DB.prepare(
       "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 1, 'start', ?, ?, ?, ?)",
@@ -165,6 +182,9 @@ describe('personal data export', () => {
         'sessions',
         'shifts',
         'siteLinks',
+        'snagChanges',
+        'snagPhotos',
+        'snagsRecorded',
         'timeAdjustments',
         'timeEvents',
         'timesheetApprovals',

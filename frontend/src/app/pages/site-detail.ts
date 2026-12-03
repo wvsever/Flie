@@ -26,6 +26,7 @@ import { ProjectVisits } from './project-visits';
 import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteRegionCard } from './site-region';
+import { SiteSnags } from './site-snags';
 import { SiteWorkOrders } from './work-orders';
 import { localToday } from '../shared/today';
 
@@ -40,6 +41,7 @@ import { localToday } from '../shared/today';
     SiteCrewMessages,
     SiteQr,
     SiteRegionCard,
+    SiteSnags,
     SiteWorkOrders,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -102,6 +104,14 @@ import { localToday } from '../shared/today';
             [canManage]="admin()"
             [siteActive]="site.state === 'active'"
             [photosShareable]="admin() && site.projectId !== null"
+          />
+
+          <flie-site-snags
+            [siteId]="site.id"
+            [siteLabel]="site.label"
+            [projectId]="site.projectId"
+            [siteActive]="site.state === 'active'"
+            [admin]="admin()"
           />
 
           @if (site.projectId; as projectId) {

@@ -542,3 +542,23 @@ export const CREW_MESSAGES: Record<
     instruction: 'La grue arrive demain à 10 heures. Laissez l’accès de la porte est dégagé.',
   },
 };
+
+/** Snags at the Bruges house's handover (BC19): the first is for the roofer. */
+export const SNAGS: Record<
+  DemoLanguage,
+  readonly { readonly location: string; readonly description: string }[]
+> = {
+  nl: [
+    { location: 'Dak, achtergevel', description: 'Loodslab aan de schouw ligt los.' },
+    { location: 'Badkamer', description: 'Silicone voeg langs het bad ontbreekt.' },
+    { location: 'Inkomhal', description: 'Plint naast de voordeur is beschadigd.' },
+  ],
+  fr: [
+    { location: 'Toiture, façade arrière', description: 'Le solin de la cheminée est décollé.' },
+    {
+      location: 'Salle de bains',
+      description: 'Le joint silicone le long de la baignoire manque.',
+    },
+    { location: 'Hall d’entrée', description: 'La plinthe près de la porte d’entrée est abîmée.' },
+  ],
+};

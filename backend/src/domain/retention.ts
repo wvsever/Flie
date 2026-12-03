@@ -187,6 +187,8 @@ export const AUDIT_RECORD_TYPES = [
   // Crew messages (BC20): their events go with the message under plan retention.
   'crew-message',
   'calendar-entry',
+  // Snags (BC19): their events go with the snag under work-order retention.
+  'snag',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];
