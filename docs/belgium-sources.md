@@ -128,6 +128,20 @@ What the decree says, read directly (Dutch and French columns):
 
 The Gazette PDF is not copied into the repository.
 
+The project owner also supplied Justel's consolidated PDF of the Welfare Act:
+
+| Title | Issuer | Version | URL | SHA-256 of the file supplied |
+|---|---|---|---|---|
+| Wet van 4 augustus 1996 betreffende het welzijn van de werknemers bij de uitvoering van hun werk, consolidated (42 pages) | Justel (FOD Justitie) | "gepubliceerd tot en met 01-06-2026", printed 8 September 2026; includes the Programme Act's changes with "Inwerkingtreding : 01-01-2027" | https://www.ejustice.just.fgov.be/img_l/pdf/1996/08/04/1996012650_N.pdf | `91451d94d48572c97ca708523b2a91245689fc924ce78f6a36d26c81a629938e` |
+
+Read directly in it, articles 31bis to 31octies:
+
+- **Confirms** the reading through the fetch tool and the FOD WASO coordination: the €500,000 threshold (art. 31bis § 2, set by the Royal Decree of 15 February 2016 from 1 March 2016, which the King may change); the "other automatic registration method" with equivalent guarantees set by the King (art. 31ter § 1, 2°); the items of art. 31ter § 2 as amended, including 6° each arrival and departure and 7° the identification number of the notification of works under article 30 of the Royal Decree of 27 December 2007; the device duty (art. 31quater § 2); registration before entering or leaving (art. 31quinquies); the employer handing each worker a means compatible with the device and, with the government's online application, each person's own means (art. 31sexies § 2); the repeal of art. 31sexies § 3; and the user's duties for agency workers (art. 31octies).
+- **Not shown in the consolidation:** article 127, 2° of the Programme Act adds "bij elke aankomst en vertrek" to art. 31sexies § 1, but the consolidated § 1 reads only "is ertoe gehouden onmiddellijk [...] zijn aanwezigheid op de bouwplaats te registreren", with "en dagelijks" removed. The duty to register each arrival and departure still follows from art. 31ter § 2, 6° and from the Programme Act itself; the gap is Justel's.
+- **Art. 31septies, 1°:** the King sets how each person may consult the database for their own presences.
+
+The Welfare Act is no longer only "read through a fetch tool": this file is its hashed source for articles 31bis to 31octies.
+
 Not reached on 3 December 2026: the Act of 27 June 1969 on Justel (the address was not found and two attempts returned an error), FOD Financiën's withholding pages (CAPTCHA page), and Brussels and Walloon legislation.
 
 ## Adapter served
