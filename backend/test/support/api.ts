@@ -28,6 +28,9 @@ export async function resetDatabase(): Promise<void> {
   await env.DB.batch(
     [
       'expense_receipts',
+      'crew_message_recipients',
+      'crew_message_texts',
+      'crew_messages',
       'shared_photos',
       'project_links',
       'visit_flags',

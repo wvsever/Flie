@@ -704,6 +704,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
 
 **Owning detail** — [ADR 0036](adr/0036-expense-receipts.md)
+
 ## D-195faa81-57c5-45b9-8b27-71767d7feb0f
 
 **Municipal and road-authority permits per site, recorded by hand**
@@ -717,3 +718,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC16, and later BC9 for regional permit conditions and the handover file.
 
 **Owning detail** — [ADR 0035](adr/0035-site-permits.md)
+
+## D-7d34a7c4-dd33-4f68-abe4-afeedd63a4c2
+
+**Crew messages in the languages a person wrote, with a replay-safe read confirmation**
+
+**Status** — Proposed, 3 December 2026; implemented locally with synthetic data at the project owner's request and awaiting the owner's acceptance.
+
+**Decision and reason** — BC20's first slice. An administrator, or a supervisor for a site they supervise, sends a site instruction or safety note to the crew of one site on one day, in an original language with optional versions in English, Dutch or French that the sender typed or checked. Flie translates nothing. Each worker's phone shows the version in its chosen language, or the original marked as not translated, keeps the messages for offline reading and sends a read confirmation through the outbox with a mutation id. The sender sees who confirmed; a worker sees only their own messages and confirmation. Messages follow the plans retention period.
+
+**Alternatives considered** — Machine translation, which would put words in the sender's mouth on safety matters that no person checked; choosing the language on the server, which breaks an offline language change; a free list of recipients, which goes beyond a site's crew and needs its own access rules; a confirmation without a mutation id, which a lost answer would send twice or lose.
+
+**Affected tickets** — BC20, and later BC8 for toolbox talks and safety instructions.
+
+**Owning detail** — [ADR 0034](adr/0034-crew-messages.md)

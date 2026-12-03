@@ -1612,4 +1612,55 @@ export const pagesFr: PageMessages = {
   'sitePermits.settingsSaved': 'Rappel enregistré.',
   'ready.code.permit-ended':
     'l’autorisation « {name} » renseignée pour ce chantier a expiré le {date} et aucune autorisation ultérieure n’est renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez le poste.',
+  // Crew messages (BC20, ADR 0034).
+  'crewMessages.title': 'Messages de votre chantier',
+  'crewMessages.offline':
+    'Enregistrés sur ce téléphone ; il peut y avoir des messages plus récents.',
+  'crewMessages.from': 'de {name}',
+  'crewMessages.untranslated':
+    'Pas disponible dans votre langue. Affiché en {language}, la langue dans laquelle il a été écrit.',
+  'crewMessages.showOriginal': 'Afficher l’original en {language}',
+  'crewMessages.confirmedAt': 'Vous avez confirmé l’avoir lu le {time}.',
+  'crewMessages.confirmRefused':
+    'Votre confirmation a été refusée. Supprimez-la et parlez-en à votre chef d’équipe.',
+  'crewMessages.discard': 'Supprimer',
+  'crewMessages.confirmWaiting': 'Confirmé sur ce téléphone. Envoyé dès qu’il y a une connexion.',
+  'crewMessages.confirmSent': 'Confirmé.',
+  'crewMessages.confirm': 'J’ai lu ce message',
+  'crewMessages.kind': 'Type',
+  'crewMessages.kind.instruction': 'Consigne de chantier',
+  'crewMessages.kind.safety': 'Note de sécurité',
+  'crewMessages.language.en': 'anglais',
+  'crewMessages.language.nl': 'néerlandais',
+  'crewMessages.language.fr': 'français',
+  'crewMessages.siteTitle': 'Messages du chantier',
+  'crewMessages.siteIntro':
+    'Un message pour toutes les personnes affectées à ce chantier un jour donné, affiché sur leur Aujourd’hui dans leur propre langue.',
+  'crewMessages.versions': 'Écrit en : {languages}.',
+  'crewMessages.confirmedCount': '{confirmed} sur {total} ont confirmé l’avoir lu',
+  'crewMessages.noSignIn':
+    'n’a pas de connexion, Flie ne peut donc pas le lui montrer. Prévenez cette personne vous-même.',
+  'crewMessages.recipientConfirmed': 'confirmé le {time}',
+  'crewMessages.recipientWaiting': 'pas encore confirmé',
+  'crewMessages.recipientSent': 'envoyé',
+  'crewMessages.none': 'Aucun message ces 30 derniers jours.',
+  'crewMessages.write': 'Écrire à l’équipe',
+  'crewMessages.date': 'Pour l’équipe du',
+  'crewMessages.originalLanguage': 'Écrit en',
+  'crewMessages.originalText': 'Message en {language}',
+  'crewMessages.versionsLegend': 'Autres langues (facultatif)',
+  'crewMessages.versionsHint':
+    'Rédigez ou vérifiez vous-même chaque version ; Flie ne traduit pas. Une personne dont la langue n’a pas de version voit votre original, signalé comme non traduit.',
+  'crewMessages.versionText': 'Version en {language}',
+  'crewMessages.ask': 'Demander à chacun de confirmer l’avoir lu',
+  'crewMessages.recipientsHint':
+    'Il est envoyé aux personnes affectées à ce chantier ce jour-là, sauf vous.',
+  'crewMessages.send': 'Envoyer à l’équipe',
+  'crewMessages.sent': 'Envoyé à {count} personnes.',
+  'crewMessages.error.noCrew': 'Personne n’est affecté à ce chantier ce jour-là.',
+  'crewMessages.error.siteArchived':
+    'Ce chantier est archivé ; son équipe ne reçoit plus de nouveaux messages.',
+  'crewMessages.error.date': 'Choisissez aujourd’hui ou un jour des deux prochaines semaines.',
+  'crewMessages.error.original':
+    'Rédigez le message dans la langue choisie, et ne laissez aucune version avec seulement des espaces.',
 };

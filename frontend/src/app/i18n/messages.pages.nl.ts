@@ -1589,4 +1589,54 @@ export const pagesNl: PageMessages = {
   'sitePermits.settingsSaved': 'Herinnering opgeslagen.',
   'ready.code.permit-ended':
     'de vergunning “{name}” die voor deze werf is ingevuld, liep af op {date} en er is geen latere ingevuld. Verleng de vergunning op de werfpagina, of verplaats de shift.',
+  // Crew messages (BC20, ADR 0034).
+  'crewMessages.title': 'Berichten van je werf',
+  'crewMessages.offline': 'Bewaard op deze telefoon; er kunnen nieuwere berichten zijn.',
+  'crewMessages.from': 'van {name}',
+  'crewMessages.untranslated':
+    'Niet beschikbaar in jouw taal. Getoond in het {language}, de taal waarin het geschreven is.',
+  'crewMessages.showOriginal': 'Toon het origineel in het {language}',
+  'crewMessages.confirmedAt': 'Je hebt op {time} bevestigd dat je dit gelezen hebt.',
+  'crewMessages.confirmRefused':
+    'Je bevestiging is geweigerd. Verwijder ze en vraag het aan je ploegbaas.',
+  'crewMessages.discard': 'Verwijderen',
+  'crewMessages.confirmWaiting':
+    'Bevestigd op deze telefoon. Ze wordt verstuurd zodra er verbinding is.',
+  'crewMessages.confirmSent': 'Bevestigd.',
+  'crewMessages.confirm': 'Ik heb dit gelezen',
+  'crewMessages.kind': 'Soort',
+  'crewMessages.kind.instruction': 'Werfinstructie',
+  'crewMessages.kind.safety': 'Veiligheidsbericht',
+  'crewMessages.language.en': 'Engels',
+  'crewMessages.language.nl': 'Nederlands',
+  'crewMessages.language.fr': 'Frans',
+  'crewMessages.siteTitle': 'Werfberichten',
+  'crewMessages.siteIntro':
+    'Een bericht voor iedereen die op een dag aan deze werf is toegewezen, op hun Vandaag in hun eigen taal.',
+  'crewMessages.versions': 'Geschreven in: {languages}.',
+  'crewMessages.confirmedCount': '{confirmed} van {total} bevestigden dat ze het lazen',
+  'crewMessages.noSignIn': 'heeft geen aanmelding, dus Flie kan het niet tonen. Zeg het zelf.',
+  'crewMessages.recipientConfirmed': 'bevestigd op {time}',
+  'crewMessages.recipientWaiting': 'nog niet bevestigd',
+  'crewMessages.recipientSent': 'verstuurd',
+  'crewMessages.none': 'Geen berichten in de laatste 30 dagen.',
+  'crewMessages.write': 'Schrijf aan de ploeg',
+  'crewMessages.date': 'Voor de ploeg van',
+  'crewMessages.originalLanguage': 'Geschreven in',
+  'crewMessages.originalText': 'Bericht in het {language}',
+  'crewMessages.versionsLegend': 'Andere talen (niet verplicht)',
+  'crewMessages.versionsHint':
+    'Schrijf of controleer elke versie zelf; Flie vertaalt niet. Wie een taal zonder versie gebruikt, ziet je origineel, gemarkeerd als niet vertaald.',
+  'crewMessages.versionText': 'Versie in het {language}',
+  'crewMessages.ask': 'Vraag elke werknemer te bevestigen dat hij het gelezen heeft',
+  'crewMessages.recipientsHint':
+    'Het gaat naar wie die dag aan deze werf is toegewezen, behalve jij.',
+  'crewMessages.send': 'Verstuur naar de ploeg',
+  'crewMessages.sent': 'Verstuurd naar {count} personen.',
+  'crewMessages.error.noCrew': 'Niemand is die dag aan deze werf toegewezen.',
+  'crewMessages.error.siteArchived':
+    'Deze werf is gearchiveerd; de ploeg krijgt geen nieuwe berichten.',
+  'crewMessages.error.date': 'Kies vandaag of een dag in de komende twee weken.',
+  'crewMessages.error.original':
+    'Schrijf het bericht in de gekozen taal, en laat geen versie met alleen spaties.',
 };

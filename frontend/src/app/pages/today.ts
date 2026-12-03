@@ -16,6 +16,7 @@ import { AccountCache } from '../offline/account-cache';
 import { Session } from '../session/session.service';
 import { AdminCard } from './admin-card';
 import { MyAbsences } from './my-absences';
+import { MyCrewMessages } from './my-crew-messages';
 import { MyDuties } from './my-duties';
 import { MySchedule } from './my-schedule';
 import { OfficialRegistration } from './official-registration';
@@ -39,6 +40,7 @@ import { MyWorkOrders } from './work-orders';
     AdminCard,
     HealthStatus,
     MyAbsences,
+    MyCrewMessages,
     MyDuties,
     MySchedule,
     MyWorkOrders,
@@ -212,6 +214,8 @@ import { MyWorkOrders } from './work-orders';
                 [scannedSiteId]="scannedSiteId"
               />
               @if (hasWorker()) {
+                <!-- Crew messages (BC20): only when there is one to read. -->
+                <flie-my-crew-messages />
                 <flie-official-registration [day]="day()" />
                 <!-- A supervisor's duties cover several sites; they go with the work instead. -->
                 @if (!reviewer()) {

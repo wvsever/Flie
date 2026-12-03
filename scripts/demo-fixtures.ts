@@ -280,6 +280,11 @@ export interface DemoText {
     readonly containerConditions: string;
     readonly scaffoldConditions: string;
   };
+  /**
+   * A safety note to the crew of one site (BC20, ADR 0034), in the demo's language and in the
+   * other one, as if the supervisor wrote both. Invented; nothing is machine-translated.
+   */
+  readonly crewMessage: { readonly nl: string; readonly fr: string };
 }
 
 export const TEXT: Record<DemoLanguage, DemoText> = {
@@ -421,6 +426,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       containerConditions: 'Alleen op werkdagen. Voetpad vrijhouden en signalisatie plaatsen.',
       scaffoldConditions: 'Doorgang van 1,5 m voor voetgangers. Verlichting bij duisternis.',
     },
+    crewMessage: {
+      nl: 'Vandaag wordt de trapkoker gestort. Helm en veiligheidsschoenen verplicht op de eerste verdieping; blijf buiten de afgezette zone tot de kraan klaar is.',
+      fr: 'Aujourd’hui, on coule la cage d’escalier. Casque et chaussures de sécurité obligatoires au premier étage ; restez hors de la zone balisée jusqu’à la fin du travail de la grue.',
+    },
   },
   fr: {
     company: 'Flie Demo',
@@ -560,6 +569,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       containerConditions:
         'Uniquement en semaine. Laisser le trottoir libre et placer la signalisation.',
       scaffoldConditions: 'Passage de 1,5 m pour les piétons. Éclairage la nuit.',
+    },
+    crewMessage: {
+      fr: 'Aujourd’hui, on coule la cage d’escalier. Casque et chaussures de sécurité obligatoires au premier étage ; restez hors de la zone balisée jusqu’à la fin du travail de la grue.',
+      nl: 'Vandaag wordt de trapkoker gestort. Helm en veiligheidsschoenen verplicht op de eerste verdieping; blijf buiten de afgezette zone tot de kraan klaar is.',
     },
   },
 };

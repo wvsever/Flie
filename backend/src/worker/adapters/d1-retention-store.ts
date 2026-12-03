@@ -53,6 +53,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
+  'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -106,7 +107,9 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = w.id)
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.worker_id = w.id)
-  OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worker_id = w.id))`;
+  OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worker_id = w.id)
+  -- Crew messages (BC20) go with plans; until then they keep the worker they went to.
+  OR EXISTS (SELECT 1 FROM crew_message_recipients t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
@@ -124,7 +127,9 @@ const SITE_REFERENCED = `(
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
-    WHERE r.number >= (SELECT max(number) - 1 FROM schedule_revisions) AND instr(r.shifts, s.id) > 0))`;
+    WHERE r.number >= (SELECT max(number) - 1 FROM schedule_revisions) AND instr(r.shifts, s.id) > 0)
+  -- Crew messages (BC20) go with plans; until then they keep their site.
+  OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id))`;
 /*
  * Customers (BC18, ADR 0029 amendment): deactivated before the cutoff instant. The same ordered
  * query picks them in every statement of the batch, so their rows go first and the customer last.
@@ -622,6 +627,7 @@ export class D1RetentionStore implements RetentionStore {
       `SELECT id FROM absence_requests r WHERE last_date < ${date}
          AND NOT EXISTS (SELECT 1 FROM absences t WHERE t.request_id = r.id)
        ORDER BY last_date, id LIMIT ${max}`;
+    const crewMessages = `SELECT id FROM crew_messages WHERE message_date < ?1 ORDER BY message_date, id LIMIT ?2`;
     const revisions = (iso: string, max: string, kept: string): string =>
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
@@ -663,6 +669,14 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM absence_requests WHERE id IN (${requests('?1', '?2')})`)
         .bind(beforeDate, limit),
+      // Crew messages (BC20, ADR 0034) dated before the cutoff, with their texts, recipients and
+      // audit events, after the plans so the same batch stays within the row guard.
+      ...[
+        `DELETE FROM audit_events WHERE resource_type = 'crew-message' AND resource_id IN (${crewMessages})`,
+        `DELETE FROM crew_message_texts WHERE message_id IN (${crewMessages})`,
+        `DELETE FROM crew_message_recipients WHERE message_id IN (${crewMessages})`,
+        `DELETE FROM crew_messages WHERE id IN (${crewMessages})`,
+      ].map((sql) => this.db.prepare(sql).bind(beforeDate, limit)),
     ]);
     const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
       results.map(changes);
@@ -671,7 +685,8 @@ export class D1RetentionStore implements RetentionStore {
       absences: deletedAbsences ?? 0,
       revisions: deletedRevisions ?? 0,
       absenceRequests: changes(results[7]),
-      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0),
+      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0) + changes(results[8]),
+      crewMessages: changes(results[11]),
     };
   }
 

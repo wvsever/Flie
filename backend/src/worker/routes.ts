@@ -181,7 +181,12 @@ export type RouteId =
   | 'sitePermit.update'
   | 'sitePermit.remove'
   | 'sitePermitSettings.get'
-  | 'sitePermitSettings.update';
+  | 'sitePermitSettings.update'
+  // Crew messages (BC20, ADR 0034).
+  | 'crewMessages.site.list'
+  | 'crewMessages.site.send'
+  | 'crewMessages.mine'
+  | 'crewMessages.confirm';
 
 /** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
@@ -414,6 +419,12 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/site-permit-settings',
     methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },
   },
+  {
+    path: '/worksites/:id/crew-messages',
+    methods: { GET: 'crewMessages.site.list', POST: 'crewMessages.site.send' },
+  },
+  { path: '/me/crew-messages', methods: { GET: 'crewMessages.mine' } },
+  { path: '/crew-messages/:id/confirmations', methods: { POST: 'crewMessages.confirm' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

@@ -56,6 +56,8 @@ Sign in as **Tom Wouters**, who supervises Rijwoning Brugge, Appartementen Meche
 
 A supervisor sees only the sites they supervise. Sign in as **Jan Renard**, who supervises Basisschool Leuven and Kantoren Namen, to compare (on a public demo, after **Show all**).
 
+Crew messages: as **Jan Renard**, open **Sites**, Basisschool Leuven. Under **Site messages / Werfberichten / Messages du chantier**, today's safety note about pouring the stairwell went to Wout Mertens and Lien Martin in Dutch with a French version; Wout confirmed reading it and Lien has not yet. Write another note, add a version in another language or leave it out, and **Send to the crew / Verstuur naar de ploeg / Envoyer à l’équipe**. Then sign in as **Lien Martin**: Today shows the note under **Messages from your site / Berichten van je werf / Messages de votre chantier**. Change the language in the menu under your initials to see the French version, or English to see the original marked as not translated, and tap **I have read this / Ik heb dit gelezen / J’ai lu ce message**, also with the connection off. Back as Jan, the site page shows her confirmation.
+
 ## As the administrator
 
 Sign in as **Kevin Vermeulen**. The tab bar shows Today, Plan, Hours and Sites; everything else, including customers, payroll export, vehicles and official attendance, is under **More / Meer / Plus**.

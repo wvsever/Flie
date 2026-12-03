@@ -238,6 +238,36 @@ const SECTIONS: readonly {
             LEFT JOIN users d ON d.id = e.decided_by
           WHERE e.submitted_by = ?1 AND e.state <> 'reserved' ORDER BY e.spent_on, e.created_at`,
   },
+  {
+    // Crew messages sent to this person (BC20, ADR 0034), with every version and when they
+    // confirmed reading; never who else received them.
+    name: 'crewMessagesReceived',
+    by: 'worker',
+    sql: `SELECT m.id, s.label AS worksite, m.message_date AS date, m.kind,
+            m.original_language AS originalLanguage,
+            (SELECT json_group_array(json_object('language', t.language, 'body', t.body))
+               FROM crew_message_texts t WHERE t.message_id = m.id) AS texts,
+            m.ask_confirmation AS askConfirmation, u.display_name AS sentBy, m.sent_at AS sentAt,
+            r.confirmed_at AS confirmedAt
+          FROM crew_message_recipients r JOIN crew_messages m ON m.id = r.message_id
+            JOIN worksites s ON s.id = m.worksite_id LEFT JOIN users u ON u.id = m.sent_by
+          WHERE r.worker_id = ?1 ORDER BY m.message_date, m.sent_at`,
+  },
+  {
+    // Crew messages this person sent, with how many received and confirmed them, not who.
+    name: 'crewMessagesSent',
+    by: 'user',
+    sql: `SELECT m.id, s.label AS worksite, m.message_date AS date, m.kind,
+            m.original_language AS originalLanguage,
+            (SELECT json_group_array(json_object('language', t.language, 'body', t.body))
+               FROM crew_message_texts t WHERE t.message_id = m.id) AS texts,
+            m.ask_confirmation AS askConfirmation, m.sent_at AS sentAt,
+            (SELECT count(*) FROM crew_message_recipients r WHERE r.message_id = m.id) AS recipients,
+            (SELECT count(*) FROM crew_message_recipients r
+               WHERE r.message_id = m.id AND r.confirmed_at IS NOT NULL) AS confirmed
+          FROM crew_messages m JOIN worksites s ON s.id = m.worksite_id
+          WHERE m.sent_by = ?1 ORDER BY m.message_date, m.sent_at`,
+  },
 ];
 
 export class D1PrivacyStore implements PrivacyStore, ErasureStore {
@@ -503,6 +533,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE submitted_by = ?1`,
         )
         .bind(u),
+      // Crew messages sent to them (BC20): whether and when they read each one. The message
+      // stays for the rest of the crew; one they sent stays under their neutral label.
+      this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
     ]);
     const name = (index: number): string | null =>
       (results[index]?.results[0] as { display_name: string } | undefined)?.display_name ?? null;

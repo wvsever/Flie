@@ -1896,6 +1896,34 @@ async function customerVisits(): Promise<number> {
   return 3;
 }
 
+/**
+ * A safety note from the school's supervisor to its crew of two for today (BC20, ADR 0034), in the
+ * demo's language with a version in the other, asking each to confirm. One worker confirmed; the
+ * other has not yet, so the site page shows who did.
+ */
+async function crewMessages(): Promise<number> {
+  const other: DemoLanguage = language === 'nl' ? 'fr' : 'nl';
+  const id = randomUUID();
+  const sent = await api<{ recipients: number }>(
+    'sup2',
+    'POST',
+    `/worksites/${siteIds.leuven}/crew-messages`,
+    {
+      id,
+      date: today,
+      kind: 'safety',
+      originalLanguage: language,
+      askConfirmation: true,
+      texts: [
+        { language, body: text.crewMessage[language] },
+        { language: other, body: text.crewMessage[other] },
+      ],
+    },
+  );
+  await api('e6', 'POST', `/crew-messages/${id}/confirmations`, { mutationId: randomUUID() });
+  return sent.recipients;
+}
+
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
   let clockedIn = 0;
@@ -1985,6 +2013,8 @@ const DATE_COLUMNS = new Set([
   'moved_from_date',
   'date_before',
   'date_after',
+  // Crew messages (BC20): the day a message is for.
+  'message_date',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -2174,6 +2204,7 @@ async function main(): Promise<void> {
     const permits = await sitePermits();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
+    const crewMessaged = await crewMessages();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -2264,6 +2295,7 @@ async function main(): Promise<void> {
               v.flags.some((flag) => flag.resolvedAt === null),
           ),
       ],
+      ['a crew message in two languages to a crew of two', crewMessaged === 2],
     ];
     const seconds = ((performance.now() - started) / 1000).toFixed(1);
     console.log(

@@ -28,7 +28,7 @@ Pilot foreman-assisted entry after individual timekeeping. Sequence shared time 
 
 ## Belgian construction expansion (proposed)
 
-The [BC1–BC21 queue](docs/belgian-construction-plan.md) extends the existing phases; all entries are planned except BC1's slices and the first slices of BC2, BC4, BC11, BC12 and BC18, done locally, and the first slices of BC14 and BC16, built locally for review. The current engineering next task and pilot gates are unchanged.
+The [BC1–BC21 queue](docs/belgian-construction-plan.md) extends the existing phases; all entries are planned except BC1's slices and the first slices of BC2, BC4, BC11, BC12 and BC18, done locally, and the first slices of BC14, BC16 and BC20, built locally for review. The current engineering next task and pilot gates are unchanged.
 
 | Sequence | Scope | Status |
 |---|---|---|

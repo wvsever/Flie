@@ -26,6 +26,7 @@ import { ProjectVisits } from './project-visits';
 import { SiteDeclarations } from './site-declarations';
 import { SiteRegionCard } from './site-region';
 import { SitePermits } from './site-permits';
+import { SiteCrewMessages } from './site-crew-messages';
 import { SiteWorkOrders } from './work-orders';
 import { localToday } from '../shared/today';
 
@@ -41,6 +42,7 @@ import { localToday } from '../shared/today';
     SiteRegionCard,
     SiteWorkOrders,
     SitePermits,
+    SiteCrewMessages,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -93,6 +95,9 @@ import { localToday } from '../shared/today';
               }
             </ul>
           </section>
+
+          <!-- Crew messages (BC20): notes to the crew of a day, for the site's managers. -->
+          <flie-site-crew-messages [siteId]="site.id" [siteActive]="site.state === 'active'" />
 
           <flie-site-work-orders
             [siteId]="site.id"

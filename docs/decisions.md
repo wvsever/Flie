@@ -56,3 +56,4 @@
 | [D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05](decisions-details.md#d-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05) | The company's days off in planning, entered by the company with their origin |
 | [D-dd90e146-65c5-4933-921b-3cad7fed7574](decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574) | Expense receipts by photo, sent with the photo through the outbox and decided on their version |
 | [D-195faa81-57c5-45b9-8b27-71767d7feb0f](decisions-details.md#d-195faa81-57c5-45b9-8b27-71767d7feb0f) | Municipal and road-authority permits per site, recorded by hand |
+| [D-7d34a7c4-dd33-4f68-abe4-afeedd63a4c2](decisions-details.md#d-7d34a7c4-dd33-4f68-abe4-afeedd63a4c2) | Crew messages in the languages a person wrote, with a replay-safe read confirmation |

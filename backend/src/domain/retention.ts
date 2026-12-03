@@ -190,6 +190,8 @@ export const AUDIT_RECORD_TYPES = [
   'expense-receipt',
   // Site permits (BC16): their events go once the permit itself is deleted.
   'site-permit',
+  // Crew messages (BC20): their events go once the message itself is deleted.
+  'crew-message',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

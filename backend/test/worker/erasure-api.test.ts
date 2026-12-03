@@ -155,6 +155,18 @@ describe('erasing a person', () => {
     )
       .bind(crypto.randomUUID(), person.workerId)
       .run();
+    const message = crypto.randomUUID();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO crew_messages (id, worksite_id, message_date, kind, original_language, ask_confirmation, sent_by, sent_at) VALUES (?, ?, '2026-03-03', 'safety', 'en', 1, ?, '2026-03-02T16:00:00.000Z')",
+      ).bind(message, HARBOUR, DEMO.admin),
+      env.DB.prepare(
+        "INSERT INTO crew_message_texts (message_id, language, body) VALUES (?, 'en', 'Harness on the scaffold (demo)')",
+      ).bind(message),
+      env.DB.prepare(
+        "INSERT INTO crew_message_recipients (message_id, worker_id, confirmed_at, confirmation_id) VALUES (?, ?, '2026-03-03T07:05:00.000Z', ?), (?, ?, NULL, NULL)",
+      ).bind(message, person.workerId, crypto.randomUUID(), message, ROBIN),
+    ]);
     const response = await erase(admin, {
       workerId: person.workerId,
       confirmName: ` ${NAME.toUpperCase()} `,
@@ -179,6 +191,10 @@ describe('erasing a person', () => {
     expect(await count('absences WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('worker_official_ids WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('dossier_documents WHERE worker_id = ?', person.workerId)).toBe(0);
+    // Crew messages (BC20): whether they read one goes; the message stays for Robin.
+    expect(await count('crew_message_recipients WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('crew_message_recipients WHERE worker_id = ?', ROBIN)).toBe(1);
+    expect(await count('crew_messages')).toBe(1);
     expect(await count('work_order_photos WHERE uploader_user_id = ?', person.userId)).toBe(0);
     // Minutes their changes hit a rate limit go; another member's stay.
     expect(await count('rate_limit_refusals WHERE subject = ?', person.userId)).toBe(0);

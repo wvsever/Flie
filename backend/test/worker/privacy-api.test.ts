@@ -8,6 +8,31 @@ const KIM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03';
 const VAN = 'c0a80101-0000-4000-8000-00000000a001';
 const TRIP = 'c0a80101-0000-4000-8000-00000000b001';
 
+const CREW_RECEIVED = 'c0a80101-0000-4000-8000-00000000c001';
+const CREW_SENT = 'c0a80101-0000-4000-8000-00000000c002';
+
+/** A crew message with one Dutch text, sent to the given workers (BC20, ADR 0034). */
+function crewMessage(
+  id: string,
+  sentBy: string,
+  workers: readonly string[],
+  at: string,
+): D1PreparedStatement[] {
+  return [
+    env.DB.prepare(
+      "INSERT INTO crew_messages (id, worksite_id, message_date, kind, original_language, ask_confirmation, sent_by, sent_at) VALUES (?, ?, '2026-06-01', 'safety', 'nl', 1, ?, ?)",
+    ).bind(id, HARBOUR, sentBy, at),
+    env.DB.prepare(
+      "INSERT INTO crew_message_texts (message_id, language, body) VALUES (?, 'nl', 'Helm op (demo)')",
+    ).bind(id),
+    ...workers.map((worker) =>
+      env.DB.prepare(
+        'INSERT INTO crew_message_recipients (message_id, worker_id) VALUES (?, ?)',
+      ).bind(id, worker),
+    ),
+  ];
+}
+
 interface Export {
   subject: { userId: string | null; workerId: string | null };
   sections: Record<string, Record<string, unknown>[]>;
@@ -111,6 +136,13 @@ async function fixture(): Promise<void> {
       at,
       at,
     ),
+    // Crew messages (BC20): one sent to Robin and Kim, which Kim confirmed, and one Robin sent
+    // in an earlier role as a supervisor, to Kim.
+    ...crewMessage(CREW_RECEIVED, DEMO.admin, [ROBIN, KIM], at),
+    env.DB.prepare(
+      'UPDATE crew_message_recipients SET confirmed_at = ?, confirmation_id = ? WHERE worker_id = ?',
+    ).bind(at, crypto.randomUUID(), KIM),
+    ...crewMessage(CREW_SENT, DEMO.employee, [KIM], at),
     // Kim's records, which must not appear in Robin's export.
     env.DB.prepare(
       "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 1, 'start', ?, ?, ?, ?)",
@@ -166,8 +198,18 @@ describe('personal data export', () => {
         'trips',
         'tripCorrections',
         'expenseReceipts',
+        'crewMessagesReceived',
+        'crewMessagesSent',
       ].sort(),
     );
+    // Robin's own message only, without Kim's confirmation; the one Robin sent, by count.
+    expect(data.sections['crewMessagesReceived']).toEqual([
+      expect.objectContaining({ id: CREW_RECEIVED, confirmedAt: null, kind: 'safety' }),
+    ]);
+    expect(JSON.stringify(data.sections['crewMessagesReceived'])).not.toContain(KIM);
+    expect(data.sections['crewMessagesSent']).toEqual([
+      expect.objectContaining({ id: CREW_SENT, recipients: 1, confirmed: 0 }),
+    ]);
     expect(data.sections['vehicleAssignments']).toHaveLength(1);
     expect(data.sections['trips']?.[0]).toMatchObject({
       recordedEndReading: 1042,
