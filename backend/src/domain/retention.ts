@@ -176,6 +176,8 @@ export const AUDIT_RECORD_TYPES = [
   'vehicle',
   'vehicle-assignment',
   'trip',
+  // Read-only project links (BC18): their events go once the link itself is deleted.
+  'project-link',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

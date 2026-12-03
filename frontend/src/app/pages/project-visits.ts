@@ -23,6 +23,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import { formatVisitDate } from '../shared/visit-format';
+import { ProjectLinks } from './project-links';
 
 type Panel = { readonly visitId: string; readonly kind: 'move' | 'note' } | null;
 
@@ -32,6 +33,7 @@ type Panel = { readonly visitId: string; readonly kind: 'move' | 'note' } | null
  */
 @Component({
   selector: 'flie-project-visits',
+  imports: [ProjectLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     textarea {
@@ -345,6 +347,10 @@ type Panel = { readonly visitId: string; readonly kind: 'move' | 'note' } | null
             {{ i18n.t('visits.addButton') }}
           </button>
         </form>
+      }
+
+      @if (canManage()) {
+        <flie-project-links [projectId]="projectId()" [projectActive]="siteActive()" />
       }
     </section>
   `,

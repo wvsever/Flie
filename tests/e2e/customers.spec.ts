@@ -243,3 +243,79 @@ test('the invitation page previews a valid invitation and refuses a revoked one'
   await visitorContext.close();
   await adminContext.close();
 });
+
+test('an administrator shares a read-only link, anyone with it sees the visits, and a revoked link stops working', async ({
+  browser,
+}) => {
+  const note = `Keep the gate open ${String(Date.now())}`;
+  const label = `Sent to the homeowner ${String(Date.now())}`;
+  const date = daysFromToday(5);
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  const adminProblems = collectProblems(admin);
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto(`/sites/${HARBOUR_SITE}`);
+  const visits = admin.getByRole('region', { name: 'Customer visits' });
+  await visits.getByLabel('Date', { exact: true }).fill(date);
+  await visits.getByLabel('Time of day').selectOption('morning');
+  await visits.getByLabel('What to prepare (optional)').fill(note);
+  await visits.getByRole('radio', { name: 'Yes: confirmed' }).check();
+  await visits.getByRole('button', { name: 'Add visit' }).click();
+  await expect(visits.getByRole('listitem').filter({ hasText: note })).toContainText('Confirmed');
+
+  // The link: a note for the office, an expiry 30 days ahead by default, its URL shown once.
+  const links = admin.getByRole('group', { name: 'Share a read-only link' });
+  await expect(links.getByLabel('Works until')).toHaveValue(daysFromToday(30));
+  await links.getByLabel('Note for yourself').fill(label);
+  await links.getByRole('button', { name: 'Create link' }).click();
+  const field = links.getByLabel(`Read-only link “${label}”`);
+  await expect(field).toHaveValue(/\/customer\/link#token=[A-Za-z0-9_-]{43}$/);
+  await expect(links.getByRole('status')).toContainText('share it only with the customer');
+  const url = await field.inputValue();
+  const row = links.getByRole('listitem').filter({ hasText: label });
+  await expect(row).toContainText('Works');
+  await expect(row).toContainText('not opened yet');
+  await expectNoAxeViolations(admin);
+
+  // Anyone with the link, without an account, sees the visit and nothing to act on.
+  const visitorContext = await browser.newContext();
+  const visitor = await visitorContext.newPage();
+  const visitorProblems = collectProblems(visitor);
+  await visitor.goto(url);
+  await expect(visitor.getByRole('heading', { level: 1 })).toHaveText(HARBOUR_PROJECT);
+  // The token leaves the address bar straight away.
+  await expect(visitor).toHaveURL(/\/customer\/link$/);
+  const seen = visitor.getByRole('article').filter({ hasText: note });
+  await expect(seen.getByRole('heading')).toHaveText(`${written(date, true)} in the morning`);
+  await expect(seen).toContainText('Please prepare');
+  await expect(visitor.getByRole('button', { name: 'I can’t be there' })).toHaveCount(0);
+  const text = await visitor.locator('main').innerText();
+  for (const hidden of ['Robin Worker', 'Sam Supervisor', 'Alex Admin', 'Harbour Lane, 9999'])
+    expect(text).not.toContain(hidden);
+  await expectNoAxeViolations(visitor);
+  expect(visitorProblems).toEqual([]);
+
+  // The office sees the opening, then revokes the link after confirming.
+  await admin.reload();
+  const opened = admin
+    .getByRole('group', { name: 'Share a read-only link' })
+    .getByRole('listitem')
+    .filter({ hasText: label });
+  await expect(opened).toContainText('opened 1×');
+  await expect(admin.getByLabel(`Read-only link “${label}”`)).toHaveCount(0);
+  admin.once('dialog', (dialog) => void dialog.accept());
+  await opened.getByRole('button', { name: `Revoke the link “${label}”` }).click();
+  await expect(opened).toContainText('Revoked');
+  await expect(opened.getByRole('button')).toHaveCount(0);
+  expect(adminProblems).toEqual([]);
+
+  // Opened again later, as from the message it came in.
+  const later = await visitorContext.newPage();
+  await later.goto(url);
+  await expect(later.getByRole('heading', { level: 1 })).toHaveText('This link no longer works');
+  await expect(later.getByRole('alert')).toContainText('Ask');
+  await expect(later.getByText(note)).toHaveCount(0);
+  await expectNoAxeViolations(later);
+  await visitorContext.close();
+  await adminContext.close();
+});

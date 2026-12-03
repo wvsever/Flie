@@ -4,9 +4,15 @@ import { customerSignedIn } from '../session/customer-session';
 
 /**
  * The customer area (ADR 0029), loaded only when a customer opens it: its own small shell, never
- * the staff menus.
+ * the staff menus. A read-only project link needs no session, so only the signed-in pages sit
+ * behind the customer guard.
  */
 export const CUSTOMER_ROUTES: Routes = [
+  {
+    path: 'link',
+    canActivate: [pageMessages],
+    loadComponent: () => import('./project-link').then((m) => m.ProjectLinkPage),
+  },
   {
     path: '',
     canActivate: [customerSignedIn, pageMessages],

@@ -129,6 +129,11 @@ export type RouteId =
   | 'project.visits.create'
   | 'visit.act'
   | 'visitFlag.resolve'
+  | 'project.links.list'
+  | 'project.links.create'
+  | 'projectLink.revoke'
+  // Public: anyone holding a read-only project link (BC18 slice 2); no session is resolved.
+  | 'projectLink.view'
   | 'customers.list'
   | 'customers.create'
   | 'customers.update'
@@ -218,6 +223,12 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'project.visits.list', POST: 'project.visits.create' },
   },
   { path: '/visits/:id/actions', methods: { POST: 'visit.act' } },
+  {
+    path: '/projects/:id/links',
+    methods: { GET: 'project.links.list', POST: 'project.links.create' },
+  },
+  { path: '/project-links/:id/revoke', methods: { POST: 'projectLink.revoke' } },
+  { path: '/project-link/view', methods: { POST: 'projectLink.view' } },
   { path: '/visit-flags/:id/resolve', methods: { POST: 'visitFlag.resolve' } },
   { path: '/worksites', methods: { GET: 'worksites.list', POST: 'worksites.create' } },
   { path: '/worksites/:id', methods: { GET: 'worksite.get', PATCH: 'worksite.update' } },

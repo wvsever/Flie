@@ -22,7 +22,10 @@ export const LIMITS: Readonly<Record<LimitKind, LimitRule>> = {
   mutation: { limit: 300, periodSeconds: 60 },
 };
 
-/** Sign-in steps reachable without a session. Invitations are accepted through auth.login. */
+/**
+ * Sign-in steps reachable without a session, and link openings. Invitations are accepted through
+ * auth.login.
+ */
 const AUTH_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
   'auth.login',
   'auth.callback',
@@ -31,6 +34,8 @@ const AUTH_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
   'dev.reviewer',
   'customerInvitations.preview',
   'dev.customerSignIn',
+  // Opening a read-only project link (BC18): a guessed token costs a request like a sign-in.
+  'projectLink.view',
 ]);
 
 /**
