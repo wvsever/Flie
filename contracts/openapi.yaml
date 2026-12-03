@@ -636,6 +636,109 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Project' }
         '409': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/visits:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listProjectVisits
+      summary: A project's visits for the office (BC18, ADR 0028).
+      description: >-
+        Administrators see every visit of the project; a supervisor sees the visits at the project's sites they supervise
+        today, and gets 404 for a project where they supervise no site. Workers get 403. Ordered by date, then morning,
+        afternoon and the whole day. Flags are customers' "I can't be there" notes, open and resolved.
+      responses:
+        '200':
+          description: The project's visits.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [visits]
+                properties:
+                  visits:
+                    type: array
+                    items: { $ref: '#/components/schemas/StaffVisit' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createVisit
+      summary: Record a planned or confirmed visit on one of the project's sites. Administrators only.
+      description: >-
+        The worksite must belong to the project (422 not-in-project). The id is chosen by the client: repeating the same
+        request returns the same visit; the id with other values is 409 mutation-reused. 409 project-archived or
+        site-archived on an archived project or site.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VisitCreate' }
+      responses:
+        '201':
+          description: Created, or a replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffVisit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /visits/{id}/actions:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: actOnVisit
+      summary: Confirm, move, edit the note of, mark done or cancel a visit. Administrators only.
+      description: >-
+        confirm from planned; move and editNote from planned or confirmed (a move keeps the state and records the earlier
+        date and window as movedFrom); done from confirmed; cancel from planned or confirmed; nothing from done or
+        cancelled (409 invalid-transition). expectedVersion is the version the person saw: 409 stale-version when it
+        changed. A repeated mutationId returns the current visit; the same id for another action is mutation-reused.
+        Every change is kept in the visit's history and audited. Supervisors get 403 on a visit they can see, 404
+        otherwise.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VisitActionRequest' }
+      responses:
+        '200':
+          description: Applied, or a replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffVisit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /visit-flags/{id}/resolve:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: resolveVisitFlag
+      summary: Mark a customer's "I can't be there" as dealt with. Administrators only.
+      description: >-
+        The visit does not change. A repeated mutationId returns the same flag; a flag already resolved by another request
+        is 409 already-resolved; a mutationId used for another flag is 409 mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mutationId]
+              properties:
+                mutationId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Resolved, or a replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffVisitFlag' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worksites:
     get:
       operationId: listWorksites
@@ -4002,6 +4105,87 @@ components:
             maxLength: 2000,
             description: Optional for complete; required for return.,
           }
+    VisitSlot:
+      type: object
+      required: [date, window]
+      properties:
+        date: { type: string, format: date, description: A local date in the worksite's time zone. }
+        window: { type: string, enum: [morning, afternoon, day] }
+    StaffVisitFlag:
+      type: object
+      required: [id, customerName, note, createdAt, resolvedAt]
+      properties:
+        id: { type: string, format: uuid }
+        customerName: { type: string }
+        note: { type: string, maxLength: 500 }
+        createdAt: { type: string, format: date-time }
+        resolvedAt: { type: [string, 'null'], format: date-time }
+    StaffVisit:
+      type: object
+      required:
+        [
+          id,
+          projectId,
+          worksiteId,
+          siteLabel,
+          date,
+          window,
+          state,
+          prepareNote,
+          movedFrom,
+          version,
+          flags,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        siteLabel: { type: string }
+        date: { type: string, format: date }
+        window: { type: string, enum: [morning, afternoon, day] }
+        state: { type: string, enum: [planned, confirmed, done, cancelled] }
+        prepareNote: { type: [string, 'null'], maxLength: 500 }
+        movedFrom:
+          description: The date and window before the latest move.
+          oneOf:
+            - { $ref: '#/components/schemas/VisitSlot' }
+            - { type: 'null' }
+        version: { type: integer, minimum: 1 }
+        flags:
+          type: array
+          items: { $ref: '#/components/schemas/StaffVisitFlag' }
+    VisitCreate:
+      type: object
+      required: [id, worksiteId, date, window, state]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid, description: A worksite of the project. }
+        date: { type: string, format: date }
+        window: { type: string, enum: [morning, afternoon, day] }
+        prepareNote: { type: [string, 'null'], maxLength: 500 }
+        state: { type: string, enum: [planned, confirmed] }
+    VisitActionRequest:
+      type: object
+      required: [mutationId, expectedVersion, action]
+      properties:
+        mutationId: { type: string, format: uuid }
+        expectedVersion: { type: integer, minimum: 1 }
+        action:
+          oneOf:
+            - type: object
+              required: [type]
+              properties: { type: { type: string, enum: [confirm, done, cancel] } }
+            - type: object
+              required: [type, date, window]
+              properties:
+                type: { type: string, enum: [move] }
+                date: { type: string, format: date }
+                window: { type: string, enum: [morning, afternoon, day] }
+            - type: object
+              required: [type, prepareNote]
+              properties:
+                type: { type: string, enum: [editNote] }
+                prepareNote: { type: [string, 'null'], maxLength: 500 }
     CorrectionCreate:
       type: object
       required: [id, workerId, kind, reason]

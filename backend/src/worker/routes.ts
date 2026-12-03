@@ -123,7 +123,11 @@ export type RouteId =
   | 'employer.officialNumber.set'
   | 'employer.officialNumber.remove'
   | 'worksite.officialPlace.set'
-  | 'worksite.officialPlace.remove';
+  | 'worksite.officialPlace.remove'
+  | 'project.visits.list'
+  | 'project.visits.create'
+  | 'visit.act'
+  | 'visitFlag.resolve';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -170,6 +174,12 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
   { path: '/projects/:id', methods: { PATCH: 'project.update' } },
+  {
+    path: '/projects/:id/visits',
+    methods: { GET: 'project.visits.list', POST: 'project.visits.create' },
+  },
+  { path: '/visits/:id/actions', methods: { POST: 'visit.act' } },
+  { path: '/visit-flags/:id/resolve', methods: { POST: 'visitFlag.resolve' } },
   { path: '/worksites', methods: { GET: 'worksites.list', POST: 'worksites.create' } },
   { path: '/worksites/:id', methods: { GET: 'worksite.get', PATCH: 'worksite.update' } },
   {

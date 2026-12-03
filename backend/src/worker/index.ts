@@ -56,6 +56,9 @@ import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
+import * as visits from '../application/visits';
+import type { VisitDeps } from '../application/visits';
+import { D1VisitStore } from './adapters/d1-visit-store';
 import { dashboard } from '../application/dashboard';
 import {
   complianceOverview,
@@ -141,6 +144,7 @@ interface Context {
   readonly deps: IdentityDeps;
   readonly sites: TimesheetDeps &
     WorkOrderDeps &
+    VisitDeps &
     PhotoDeps &
     MaterialDeps &
     SignatureDeps &
@@ -543,6 +547,16 @@ const SITE_HANDLERS = {
   ),
   'workOrder.update': siteMutation((c, b) => workOrders.editWorkOrder(c.sites, c.actor, id(c), b)),
   'workOrder.act': siteMutation((c, b) => workOrders.actOnWorkOrder(c.sites, c.actor, id(c), b)),
+  'project.visits.list': siteRead(
+    (c) => visits.listProjectVisits(c.sites, c.actor, id(c)),
+    (list) => ({ visits: list }),
+  ),
+  'project.visits.create': siteMutation(
+    (c, b) => visits.createVisit(c.sites, c.actor, id(c), b),
+    201,
+  ),
+  'visit.act': siteMutation((c, b) => visits.actOnVisit(c.sites, c.actor, id(c), b)),
+  'visitFlag.resolve': siteMutation((c, b) => visits.resolveVisitFlag(c.sites, c.actor, id(c), b)),
   'photoPolicy.get': siteRead(
     (c) => photos.getPhotoPolicy(c.sites, c.actor),
     (policy) => policy,
@@ -1342,6 +1356,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     time: new D1TimeStore(env.DB),
     timesheets: new D1TimesheetStore(env.DB),
     workOrders: new D1WorkOrderStore(env.DB),
+    visits: new D1VisitStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
