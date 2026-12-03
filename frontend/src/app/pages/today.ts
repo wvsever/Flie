@@ -15,6 +15,7 @@ import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Session } from '../session/session.service';
 import { AdminCard } from './admin-card';
+import { CrewMessagesCard } from './crew-messages-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
 import { MySchedule } from './my-schedule';
@@ -23,6 +24,7 @@ import { Overview } from './overview';
 import { TimeCard } from './time-card';
 import { TodaySites } from './today-sites';
 import { TripCard } from './trip-card';
+import { ReceiptCard } from './receipt-card';
 import { MyWorkOrders } from './work-orders';
 
 /**
@@ -36,6 +38,7 @@ import { MyWorkOrders } from './work-orders';
   selector: 'flie-today',
   imports: [
     AdminCard,
+    CrewMessagesCard,
     HealthStatus,
     MyAbsences,
     MyDuties,
@@ -46,6 +49,7 @@ import { MyWorkOrders } from './work-orders';
     TimeCard,
     TodaySites,
     TripCard,
+    ReceiptCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
@@ -210,6 +214,8 @@ import { MyWorkOrders } from './work-orders';
                 [scannedSiteId]="scannedSiteId"
               />
               @if (hasWorker()) {
+                <!-- Messages to the person's crew; the card stays hidden while there are none. -->
+                <flie-crew-messages />
                 <flie-official-registration [day]="day()" />
                 <!-- A supervisor's duties cover several sites; they go with the work instead. -->
                 @if (!reviewer()) {
@@ -230,6 +236,8 @@ import { MyWorkOrders } from './work-orders';
                 @if (!reviewer()) {
                   <flie-trip-card [day]="day()" />
                 }
+                <!-- Expense receipts by photo (BC14): the page loads only when opened. -->
+                <flie-receipt-card />
               } @else {
                 <!-- An administrator without a worker record has no day of their own here. -->
                 <flie-admin-card [noWorker]="true" />

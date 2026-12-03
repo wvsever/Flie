@@ -97,6 +97,41 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO rate_limit_refusals (minute, kind, subject) VALUES ('2026-06-02T07:01:00.000Z', 'mutation', ?), ('2026-06-02T07:01:00.000Z', 'auth', '')",
     ).bind(DEMO.employee),
+    // Crew messages (BC20): one Robin received and confirmed, one sent in his name, and one
+    // only Kim received, which stays out.
+    ...(['received', 'sent', 'kim'] as const).flatMap((which) => {
+      const id = crypto.randomUUID();
+      return [
+        env.DB.prepare(
+          "INSERT INTO crew_messages (id, worksite_id, message_date, kind, original_language, requires_confirmation, sent_by, sent_at) VALUES (?, ?, '2026-06-01', 'safety', 'nl', 1, ?, ?)",
+        ).bind(id, HARBOUR, which === 'sent' ? DEMO.employee : DEMO.admin, at),
+        env.DB.prepare(
+          "INSERT INTO crew_message_versions (message_id, language, body, position) VALUES (?, 'nl', 'Helm op (demo)', 0)",
+        ).bind(id),
+        env.DB.prepare(
+          'INSERT INTO crew_message_recipients (message_id, worker_id, confirmed_at, confirmed_language) VALUES (?, ?, ?, ?)',
+        ).bind(
+          id,
+          which === 'received' ? ROBIN : KIM,
+          which === 'received' ? at : null,
+          which === 'received' ? 'nl' : null,
+        ),
+      ];
+    }),
+    // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason.
+    env.DB.prepare(
+      "INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category, object_key, content_type, size_bytes, sha256, state, decision_reason, decided_by, decided_at, created_at, submitted_at) VALUES (?, ?, ?, '2026-06-01', 1250, 'parking', ?, 'image/jpeg', 100, ?, 'rejected', 'Private trip (demo)', ?, ?, ?, ?)",
+    ).bind(
+      crypto.randomUUID(),
+      DEMO.employee,
+      HARBOUR,
+      `receipts/${crypto.randomUUID()}`,
+      'e'.repeat(64),
+      DEMO.supervisor,
+      at,
+      at,
+      at,
+    ),
     // Kim's records, which must not appear in Robin's export.
     env.DB.prepare(
       "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 1, 'start', ?, ?, ?, ?)",
@@ -131,6 +166,8 @@ describe('personal data export', () => {
         'absences',
         'assignments',
         'auditEvents',
+        'crewMessagesReceived',
+        'crewMessagesSent',
         'dossierDocuments',
         'engagements',
         'materials',
@@ -151,6 +188,7 @@ describe('personal data export', () => {
         'vehicleAssignments',
         'trips',
         'tripCorrections',
+        'expenseReceipts',
       ].sort(),
     );
     expect(data.sections['vehicleAssignments']).toHaveLength(1);

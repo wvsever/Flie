@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { Session } from '../session/session.service';
 import { MemoryDeviceStore } from './device-store';
 import { DEVICE_STORE } from './device-store.token';
-import { Outbox, SEND_TIMEOUT_MS } from './outbox';
+import { FORM_TIMEOUT_MS, formBody, Outbox, SEND_TIMEOUT_MS } from './outbox';
 import { PhotoQueue } from './photo-queue';
 
 const ROBIN = { id: 'robin', displayName: 'Robin', role: 'employee' as const };
@@ -270,5 +270,34 @@ describe('Outbox', () => {
     expect(restarted.pending()).toEqual([]);
     expect(await restarted.sync()).toBe('idle');
     http.expectNone('/api/v1/me/time-events');
+  });
+
+  it('sends an expense receipt with its photo as one form, and keeps it while offline', async () => {
+    const outbox = setup();
+    const image = new Blob([new Uint8Array([0xff, 0xd8, 0xff])], { type: 'image/jpeg' });
+    await outbox.add('/expense-receipts', { id: 'r1', amountCents: 1250, image });
+    const offline = outbox.sync();
+    await flushMicrotasks();
+    http
+      .expectOne('/api/v1/expense-receipts')
+      .error(new ProgressEvent('error'), { status: 0, statusText: 'Unknown Error' });
+    expect(await offline).toBe('offline');
+    expect(outbox.pending().map((action) => action.id)).toEqual(['r1']);
+
+    const online = outbox.sync();
+    await flushMicrotasks();
+    const request = http.expectOne('/api/v1/expense-receipts');
+    const form = request.request.body as FormData;
+    expect(form).toBeInstanceOf(FormData);
+    expect(JSON.parse(form.get('receipt') as string)).toEqual({ id: 'r1', amountCents: 1250 });
+    expect(form.get('image')).toBeInstanceOf(Blob);
+    request.flush({ replayed: true }, { status: 200, statusText: 'OK' });
+    expect(await online).toBe('synced');
+    expect(outbox.pending()).toEqual([]);
+  });
+
+  it('builds a form only for a body that holds a file, with a longer wait', () => {
+    expect(formBody({ id: 'a1', type: 'start' })).toBeNull();
+    expect(FORM_TIMEOUT_MS).toBeGreaterThan(SEND_TIMEOUT_MS);
   });
 });

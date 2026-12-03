@@ -7,6 +7,7 @@ import type {
   VehicleStore,
 } from '../../application/vehicles';
 import type { LocalDate } from '../../domain/dates';
+import type { EuroStandard, Fuel, VehicleCategory } from '../../domain/low-emission-zones';
 import type {
   OdometerUnit,
   Readings,
@@ -23,6 +24,9 @@ interface VehicleRow {
   odometer_unit: OdometerUnit;
   state: 'active' | 'archived';
   version: number;
+  fuel: Fuel | null;
+  vehicle_category: VehicleCategory | null;
+  euro_standard: EuroStandard | null;
 }
 
 interface AssignmentRow {
@@ -75,6 +79,9 @@ const toVehicle = (r: VehicleRow): Vehicle => ({
   unit: r.odometer_unit,
   state: r.state,
   version: r.version,
+  fuel: r.fuel,
+  category: r.vehicle_category,
+  euroStandard: r.euro_standard,
 });
 
 const toAssignment = (r: AssignmentRow): VehicleAssignment => ({
@@ -182,10 +189,21 @@ export class D1VehicleStore implements VehicleStore {
     await this.db.batch([
       this.db
         .prepare(
-          `INSERT INTO vehicles (id, label, plate, odometer_unit, state, version, created_at, updated_at)
-           VALUES (?, ?, ?, ?, 'active', 1, ?, ?)`,
+          `INSERT INTO vehicles (id, label, plate, odometer_unit, state, version, created_at, updated_at,
+             fuel, vehicle_category, euro_standard)
+           VALUES (?, ?, ?, ?, 'active', 1, ?, ?, ?, ?, ?)`,
         )
-        .bind(vehicle.id, vehicle.label, vehicle.plate, vehicle.unit, now, now),
+        .bind(
+          vehicle.id,
+          vehicle.label,
+          vehicle.plate,
+          vehicle.unit,
+          now,
+          now,
+          vehicle.fuel,
+          vehicle.category,
+          vehicle.euroStandard,
+        ),
       this.audit(actorId, 'vehicle.created', 'vehicle', vehicle.id, now, { unit: vehicle.unit }),
     ]);
   }
@@ -210,6 +228,15 @@ export class D1VehicleStore implements VehicleStore {
     if (patch.state !== undefined) {
       sets.push('state = ?');
       values.push(patch.state);
+    }
+    for (const [column, value] of [
+      ['fuel', patch.fuel],
+      ['vehicle_category', patch.category],
+      ['euro_standard', patch.euroStandard],
+    ] as const) {
+      if (value === undefined) continue;
+      sets.push(`${column} = ?`);
+      values.push(value);
     }
     const [result] = await this.db.batch([
       this.db

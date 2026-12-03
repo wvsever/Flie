@@ -433,6 +433,13 @@ main:focus {
   padding: 0;
 }
 
+/* A form below a list starts after a dividing line, so its first field does not read as a row. */
+.rows + .form {
+  margin-top: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
 .stack {
   display: grid;
   gap: 0.5rem;
@@ -726,6 +733,11 @@ select {
   font-weight: 700;
 }
 
+/* In the administrator's list of sites a site's name stays below the card's title. */
+.official-site .site-name {
+  font-size: 1rem;
+}
+
 .site-today .muted {
   margin: 0.125rem 0 0;
 }
@@ -761,7 +773,7 @@ a.row-title {
 
 .link-button {
   min-height: 44px;
-  padding: 0 0.25rem;
+  padding: 0;
   font: inherit;
   font-weight: 600;
   color: var(--accent);

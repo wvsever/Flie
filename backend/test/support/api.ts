@@ -27,6 +27,10 @@ export function execStatements(sql: string): string {
 export async function resetDatabase(): Promise<void> {
   await env.DB.batch(
     [
+      'crew_message_recipients',
+      'crew_message_versions',
+      'crew_messages',
+      'expense_receipts',
       'shared_photos',
       'project_links',
       'visit_flags',
@@ -34,6 +38,9 @@ export async function resetDatabase(): Promise<void> {
       'visits',
       'customer_project_access',
       'customer_sessions',
+      'low_emission_exceptions',
+      'low_emission_zone_rules',
+      'low_emission_zone_sites',
       'vehicle_trip_corrections',
       'vehicle_trips',
       'vehicle_assignments',
@@ -41,6 +48,8 @@ export async function resetDatabase(): Promise<void> {
       'compliance_evidence',
       'official_submissions',
       'site_declarations',
+      'site_permits',
+      'site_permit_settings',
       'worker_official_ids',
       'employer_official_ids',
       'site_official_places',
@@ -71,6 +80,7 @@ export async function resetDatabase(): Promise<void> {
       'assignments',
       'engagements',
       'worksites',
+      'low_emission_zones',
       'project_chain_parties',
       'dossier_documents',
       'projects',
@@ -128,14 +138,21 @@ export async function call(path: string, options: CallOptions = {}): Promise<Res
   const headers: Record<string, string> = { ...options.headers };
   if (method !== 'GET' && headers['sec-fetch-site'] === undefined)
     headers['sec-fetch-site'] = 'same-origin';
-  if (options.body !== undefined) headers['content-type'] ??= 'application/json';
+  // A form (expense receipts, BC14) sets its own multipart content type with the boundary.
+  const form = options.body instanceof FormData;
+  if (options.body !== undefined && !form) headers['content-type'] ??= 'application/json';
   if (options.cookie !== undefined && options.cookie !== null) headers['cookie'] = options.cookie;
   const request = new Request(`${options.origin ?? ORIGIN}${path}`, {
     method,
     headers,
     ...(options.body === undefined
       ? {}
-      : { body: typeof options.body === 'string' ? options.body : JSON.stringify(options.body) }),
+      : {
+          body:
+            options.body instanceof FormData || typeof options.body === 'string'
+              ? options.body
+              : JSON.stringify(options.body),
+        }),
   });
   return worker.fetch(
     request as Request<unknown, IncomingRequestCfProperties>,

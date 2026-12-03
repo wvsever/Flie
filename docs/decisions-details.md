@@ -677,6 +677,34 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [ADR 0029](adr/0029-customer-access.md)
 
+## D-dbb2d08a-d0ad-4634-85b0-1f17fde30a50
+
+**Low-emission zones checked against planned vehicles, from rules the company records**
+
+**Status** — Accepted by the project owner, 3 December 2026, as the first slice of [BC21](belgian-construction-plan.md#ticket-bc21); implemented locally with synthetic data.
+
+**Decision and reason** — Flie ships no zone rule. Administrators record each zone the company works in and versions of its criteria from a day (per fuel and vehicle category: allowed, not allowed, or from a minimum Euro standard), each with the title and https address of the published source and the day it was read. Each vehicle gets its fuel, category and Euro standard from its papers, and a site may lie in one zone. The Plan page works out in the browser, for each planned shift whose worker holds a vehicle that day, whether the version in force lets it in; unknown is never allowed. A planner who keeps a plan against a warning gives a reason, stored with the rule version it answered, so a newer version warns again. The cities' instruments, criteria and dates are not recorded in the [regulatory register](regulations-details.md#reg-a369e077-a654-4e3f-b307-d2831aaaa87f) and change over time, so the project cannot vouch for them in every release.
+
+**Alternatives considered** — Shipping criteria for the Belgian zones in the code, which needs each instrument and date recorded and a release for every change; reading a vehicle register by plate, which needs an authorised service and personal data; refusing to plan a vehicle that may not enter, which would block a legitimate day permit; evaluating on the server, which the frontend-first rule leaves to the browser because nothing is decided that the server must trust.
+
+**Affected tickets** — BC21, E3, F1.
+
+**Owning detail** — [ADR 0035](adr/0035-low-emission-zones.md)
+
+## D-4fc4dd04-82c1-4e47-b323-3c33938d6d67
+
+**Crew messages in each worker's language, translated by people**
+
+**Status** — Accepted by the project owner, 3 December 2026, as the first slice of [BC20](belgian-construction-plan.md#ticket-bc20); implemented locally with synthetic data.
+
+**Decision and reason** — Administrators, and supervisors for the sites they supervise today, send an instruction or safety note to the workers assigned to a site today or tomorrow. The recipients are fixed when it is sent. The sender writes the original and may add up to five versions in other languages from a fixed list; Flie translates nothing, so no machine-made wording reaches a crew as if a person had checked it. The server returns every version and stores no language preference, because a language can hint at nationality; each phone picks the version in the message language chosen on that device, or shows the original marked as not translated. A recipient confirms having read it online only, so the recorded time is when Flie received it, with the language of the version shown. Sent messages are never edited; they follow plan retention, and erasure removes a person's recipient rows.
+
+**Alternatives considered** — Machine translation, which would put unreviewed wording into safety notes; a language preference stored per worker, which records more about the person than the message needs; confirming offline with the phone's time, which would let a confirmation be backdated; editing sent messages, which would change what someone already confirmed.
+
+**Affected tickets** — BC20.
+
+**Owning detail** — [ADR 0034](adr/0034-crew-messages.md)
+
 ## D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05
 
 **The company's days off in planning, entered by the company with their origin**
@@ -690,3 +718,31 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC12, and later E2 and BC5 for counting days off.
 
 **Owning detail** — [ADR 0033](adr/0033-company-calendar.md)
+
+## D-195faa81-57c5-45b9-8b27-71767d7feb0f
+
+**Municipal and road-authority permits per site, recorded by hand**
+
+**Status** — Proposed, 3 December 2026, for BC16's first slice; implemented locally with synthetic data at the project owner's request and awaiting the owner's acceptance.
+
+**Decision and reason** — Administrators record per site the permits a municipality or road authority issued (container, scaffold or crane on the public road, parking ban, road closure, or another with a name): who issued it, the reference, the first and last day and the conditions, never a copy of the document. A permit is extended by changing its last day, audited as an extension, or removed; the audit trail holds the site, kind and version only. The site's supervisor reads them on the site page; workers see none. The Overview reminds administrators of permits ending within a company-set number of days (14 by default), and the Plan and the ready-to-start check show shifts planned after a permit ended with no later permit of the same kind, all worked out in the browser. Flie requests no permit and says nothing for a site with no permit recorded, because the register records no rule on when one is needed.
+
+**Alternatives considered** — Storing the document as a file, which needs storage and retention of copies the slice does not need to remind anyone; reminders by e-mail, which need a mail provider and a schedule; warning about any planned site without a permit, which would decide a permit duty Flie cannot know; working the gaps out on the server, which the frontend-first rule leaves to the browser.
+
+**Affected tickets** — BC16, and later BC9 for regional permit conditions and the handover file.
+
+**Owning detail** — [ADR 0036](adr/0036-site-permits.md)
+
+## D-dd90e146-65c5-4933-921b-3cad7fed7574
+
+**Expense receipts by photo, sent with the photo through the outbox and decided on their version**
+
+**Status** — Proposed, 3 December 2026; implemented locally with synthetic data at the project owner's request, awaiting the owner's acceptance.
+
+**Decision and reason** — BC14's first slice. A worker records a receipt's photo, amount in euro cents, day, a category from a fixed list and a site (or a work order on it) they were assigned to that day. The receipt and its photo go as one multipart request through the existing outbox with an id chosen on the phone, so a resend is a replay and the receipt never exists without its photo. The photo is a private object under the photo pipeline's rules: resized on the phone, type checked from the bytes, served only after authorisation, counted in the photo storage budget and deleted with the decided receipt after the photo retention period. A supervisor of the site or an administrator approves or rejects it on its version; a rejection keeps its reason. Costs per project and the accountant's CSV of approved receipts are made in the browser. Flie makes no VAT or reimbursement decision.
+
+**Alternatives considered** — Sending the details first and the photo later, which leaves receipts without photos when the second request is lost; a separate storage budget for receipts, which a company would have to size twice; letting the server total costs and build the file, which the phone can do from the list it already reads; editing a decided receipt, which loses what the reviewer saw.
+
+**Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
+
+**Owning detail** — [ADR 0037](adr/0037-expense-receipts.md)

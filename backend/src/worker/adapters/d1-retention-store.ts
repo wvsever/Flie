@@ -50,7 +50,12 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'customer-access': 'SELECT 1 FROM customer_project_access r WHERE r.id = a.resource_id',
   visit: 'SELECT 1 FROM visits r WHERE r.id = a.resource_id',
   'visit-flag': 'SELECT 1 FROM visit_flags r WHERE r.id = a.resource_id',
+  'low-emission-zone': 'SELECT 1 FROM low_emission_zones r WHERE r.id = a.resource_id',
+  'low-emission-exception': 'SELECT 1 FROM low_emission_exceptions r WHERE r.id = a.resource_id',
+  'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
+  'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
+  'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -104,7 +109,8 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = w.id)
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.worker_id = w.id)
-  OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worker_id = w.id))`;
+  OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM crew_message_recipients t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
@@ -115,8 +121,14 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM compliance_evidence t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worksite_id = s.id)
+  -- Plans kept against a low-emission warning (BC21) go first, below, once their day is past.
+  OR EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.worksite_id = s.id)
   -- Customer visits (BC18) dated before the cutoff go first, below; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM visits t WHERE t.worksite_id = s.id)
+  -- Crew messages (BC20) go under plan retention first; a later one keeps the site.
+  OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
+  -- Expense receipts (BC14) keep their site until the photo retention period removes them.
+  OR EXISTS (SELECT 1 FROM expense_receipts t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -144,6 +156,12 @@ interface EndedDelete {
 }
 
 const ENDED_DELETES: readonly EndedDelete[] = [
+  // Plans kept against a low-emission warning (BC21, ADR 0035) dated before the cutoff day, so
+  // they no longer keep their vehicle or site.
+  {
+    sql: `DELETE FROM low_emission_exceptions WHERE id IN (
+     SELECT id FROM low_emission_exceptions WHERE day < ?1 ORDER BY day LIMIT ?3 * 5)`,
+  },
   {
     count: 'assignments',
     sql: `DELETE FROM assignments WHERE id IN (
@@ -193,6 +211,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visit_flags t WHERE t.visit_id = visits.id)
        AND NOT EXISTS (SELECT 1 FROM visit_changes t WHERE t.visit_id = visits.id)`,
   },
+  // Site permits (BC16, ADR 0036) whose last day is before the cutoff day; a site keeps the
+  // permits still in their period, and goes once none is left.
+  {
+    count: 'sitePermits',
+    sql: `DELETE FROM site_permits WHERE id IN (
+     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)`,
+  },
   // A site's declarations of works go with it; the site follows once none is left.
   {
     sql: `DELETE FROM site_declarations WHERE worksite_id IN (
@@ -206,6 +231,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
   },
+  // Which low-emission zone the site lies in (BC21) goes with it.
+  {
+    sql: `DELETE FROM low_emission_zone_sites WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  },
   {
     count: 'worksites',
     sql: `DELETE FROM worksites WHERE id IN (
@@ -213,6 +245,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
        AND NOT EXISTS (SELECT 1 FROM site_declarations t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_official_places t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_zone_sites t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM site_permits t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   },
   // A customer deactivated before the cutoff goes with everything held about them: their
@@ -296,6 +330,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE v.state = 'archived' AND v.updated_at < ?2
        AND NOT EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
   },
 ];
@@ -610,6 +645,9 @@ export class D1RetentionStore implements RetentionStore {
       `SELECT id FROM absence_requests r WHERE last_date < ${date}
          AND NOT EXISTS (SELECT 1 FROM absences t WHERE t.request_id = r.id)
        ORDER BY last_date, id LIMIT ${max}`;
+    const messages = (date: string, max: string): string =>
+      `SELECT id FROM crew_messages WHERE message_date < ${date} ORDER BY message_date, id LIMIT ${max}`;
+    const messageLimit = Math.max(1, Math.floor(limit / 4));
     const revisions = (iso: string, max: string, kept: string): string =>
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
@@ -651,6 +689,24 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM absence_requests WHERE id IN (${requests('?1', '?2')})`)
         .bind(beforeDate, limit),
+      // Crew messages (ADR 0034), a quarter as many: each holds its versions and recipients.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'crew-message'
+             AND resource_id IN (${messages('?1', '?2')})`,
+        )
+        .bind(beforeDate, messageLimit),
+      this.db
+        .prepare(
+          `DELETE FROM crew_message_recipients WHERE message_id IN (${messages('?1', '?2')})`,
+        )
+        .bind(beforeDate, messageLimit),
+      this.db
+        .prepare(`DELETE FROM crew_message_versions WHERE message_id IN (${messages('?1', '?2')})`)
+        .bind(beforeDate, messageLimit),
+      this.db
+        .prepare(`DELETE FROM crew_messages WHERE id IN (${messages('?1', '?2')})`)
+        .bind(beforeDate, messageLimit),
     ]);
     const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
       results.map(changes);
@@ -659,7 +715,8 @@ export class D1RetentionStore implements RetentionStore {
       absences: deletedAbsences ?? 0,
       revisions: deletedRevisions ?? 0,
       absenceRequests: changes(results[7]),
-      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0),
+      crewMessages: changes(results[11]),
+      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0) + changes(results[8]),
     };
   }
 
@@ -702,9 +759,11 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM signature_emails WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_signatures WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
+      // An expense receipt (BC14, ADR 0037) keeps its site and amount; only the order goes.
+      bind(`UPDATE expense_receipts SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, , photos, materials, , signatures, history, workOrders] =
+    const [auditEvents, , photos, materials, , signatures, history, , workOrders] =
       results.map(changes);
     return {
       workOrders: workOrders ?? 0,
@@ -859,6 +918,7 @@ export class D1RetentionStore implements RetentionStore {
       visits: 0,
       customers: 0,
       customerAccess: 0,
+      sitePermits: 0,
     };
     ENDED_DELETES.forEach((statement, index) => {
       if (statement.count !== undefined) totals[statement.count] += changes(results[index]);

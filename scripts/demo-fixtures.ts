@@ -263,8 +263,25 @@ export interface DemoText {
     readonly dayOffReason: string;
   };
   readonly vehicles: { readonly van1: string; readonly van2: string; readonly pickup: string };
+  /** An invented low-emission zone and rule (BC21): never a real city's rule. */
+  readonly zone: { readonly name: string; readonly source: string; readonly kept: string };
   readonly tripTypo: string;
   readonly payrollFormat: string;
+  /** Site permits (BC16): an invented road authority and conditions, never a real permit. */
+  readonly sitePermits: {
+    readonly authority: string;
+    readonly containerConditions: string;
+    readonly scaffoldConditions: string;
+  };
+  /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
+  readonly receipts: {
+    readonly parking: string;
+    readonly fuel: string;
+    readonly material: string;
+    readonly toll: string;
+    readonly ticket: string;
+    readonly rejected: string;
+  };
 }
 
 export const TEXT: Record<DemoLanguage, DemoText> = {
@@ -391,8 +408,26 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       van2: 'Bestelwagen 2 (demo)',
       pickup: 'Pick-up met laadbak (demo)',
     },
+    zone: {
+      name: 'Voorbeeldzone (demo, verzonnen regel)',
+      source: 'Verzonnen regel voor de demo, niet de regel van een stad',
+      kept: 'Dagpas aangevraagd voor de levering (demo).',
+    },
     tripTypo: 'Eindstand met een cijfer te veel ingetikt.',
     payrollFormat: 'Voorbeeld loonbestand (demo)',
+    sitePermits: {
+      authority: 'Wegbeheerder van de gemeente (demo)',
+      containerConditions: 'Alleen op werkdagen. Voetpad vrijhouden en signalisatie plaatsen.',
+      scaffoldConditions: 'Doorgang van 1,5 m voor voetgangers. Verlichting bij duisternis.',
+    },
+    receipts: {
+      parking: 'Parkeren bij de werf (demo)',
+      fuel: 'Tanken met de eigen wagen (demo)',
+      material: 'Siliconenkit en schroeven (demo)',
+      toll: 'Tunneltol op weg naar de werf (demo)',
+      ticket: 'Trein naar de werf (demo)',
+      rejected: 'Tanken met de eigen wagen wordt via de kilometervergoeding betaald.',
+    },
   },
   fr: {
     company: 'Flie Demo',
@@ -517,7 +552,47 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       van2: 'Camionnette 2 (démo)',
       pickup: 'Pick-up à benne (démo)',
     },
+    zone: {
+      name: 'Zone exemple (démo, règle inventée)',
+      source: 'Règle inventée pour la démo, pas la règle d’une ville',
+      kept: 'Pass journalier demandé pour la livraison (démo).',
+    },
     tripTypo: 'Relevé de fin tapé avec un chiffre de trop.',
     payrollFormat: 'Fichier de paie exemple (démo)',
+    sitePermits: {
+      authority: 'Gestionnaire de voirie de la commune (démo)',
+      containerConditions:
+        'Uniquement en semaine. Laisser le trottoir libre et placer la signalisation.',
+      scaffoldConditions: 'Passage de 1,5 m pour les piétons. Éclairage la nuit.',
+    },
+    receipts: {
+      parking: 'Parking près du chantier (démo)',
+      fuel: 'Plein avec la voiture personnelle (démo)',
+      material: 'Mastic silicone et vis (démo)',
+      toll: 'Péage du tunnel vers le chantier (démo)',
+      ticket: 'Train vers le chantier (démo)',
+      rejected: 'Le carburant de la voiture personnelle passe par l’indemnité kilométrique.',
+    },
+  },
+};
+
+/**
+ * A safety note a supervisor sends to the school site's crew (BC20, ADR 0034), in each demo
+ * language. The demo sends it in its own language with a version in the other one, as a person
+ * would type it; Flie translates nothing. Invented.
+ */
+export const CREW_MESSAGES: Record<
+  DemoLanguage,
+  { readonly safety: string; readonly instruction: string }
+> = {
+  nl: {
+    safety:
+      'Vanaf vandaag staat de stelling aan de oostgevel tot op niveau 4. Draag boven niveau 2 altijd je harnas en haak aan.',
+    instruction: 'De kraan komt morgen om 10 uur. Houd de toegang aan de oostpoort vrij.',
+  },
+  fr: {
+    safety:
+      'À partir d’aujourd’hui, l’échafaudage de la façade côté est monte jusqu’au niveau 4. Au-dessus du niveau 2, portez toujours votre harnais et accrochez-vous.',
+    instruction: 'La grue arrive demain à 10 heures. Laissez l’accès de la porte est dégagé.',
   },
 };

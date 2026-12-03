@@ -127,6 +127,13 @@ export type RouteId =
   | 'trips.list'
   | 'trip.get'
   | 'trip.corrections.create'
+  | 'lowEmissionZones.list'
+  | 'lowEmissionZones.create'
+  | 'lowEmissionZone.update'
+  | 'lowEmissionZone.rules.create'
+  | 'worksite.lowEmissionZone.set'
+  | 'lowEmissionExceptions.list'
+  | 'lowEmissionExceptions.create'
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
@@ -141,6 +148,10 @@ export type RouteId =
   | 'project.visits.create'
   | 'visit.act'
   | 'visitFlag.resolve'
+  | 'worksite.crewMessages.list'
+  | 'worksite.crewMessages.create'
+  | 'me.crewMessages'
+  | 'me.crewMessage.confirm'
   | 'project.links.list'
   | 'project.links.create'
   | 'projectLink.revoke'
@@ -168,7 +179,20 @@ export type RouteId =
   | 'customer.project.visits'
   | 'customer.project.photos'
   | 'customer.project.photo'
-  | 'customer.visit.flag';
+  | 'customer.visit.flag'
+  // Site permits (BC16, ADR 0036).
+  | 'sitePermits.list'
+  | 'sitePermits.create'
+  | 'sitePermit.update'
+  | 'sitePermit.remove'
+  | 'sitePermitSettings.get'
+  | 'sitePermitSettings.update'
+  // Expense receipts by photo (BC14, ADR 0037).
+  | 'expenseReceipts.review'
+  | 'expenseReceipts.submit'
+  | 'expenseReceipts.mine'
+  | 'expenseReceipt.image'
+  | 'expenseReceipt.decide';
 
 /** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
@@ -265,6 +289,12 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/project-link/view', methods: { POST: 'projectLink.view' } },
   { path: '/project-link/photos/:photoId', methods: { POST: 'projectLink.photo' } },
   { path: '/visit-flags/:id/resolve', methods: { POST: 'visitFlag.resolve' } },
+  {
+    path: '/worksites/:id/crew-messages',
+    methods: { GET: 'worksite.crewMessages.list', POST: 'worksite.crewMessages.create' },
+  },
+  { path: '/me/crew-messages', methods: { GET: 'me.crewMessages' } },
+  { path: '/me/crew-messages/:id/confirm', methods: { POST: 'me.crewMessage.confirm' } },
   { path: '/worksites', methods: { GET: 'worksites.list', POST: 'worksites.create' } },
   { path: '/worksites/:id', methods: { GET: 'worksite.get', PATCH: 'worksite.update' } },
   {
@@ -304,6 +334,17 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/trips', methods: { GET: 'trips.list' } },
   { path: '/trips/:id', methods: { GET: 'trip.get' } },
   { path: '/trips/:id/corrections', methods: { POST: 'trip.corrections.create' } },
+  {
+    path: '/low-emission-zones',
+    methods: { GET: 'lowEmissionZones.list', POST: 'lowEmissionZones.create' },
+  },
+  { path: '/low-emission-zones/:id', methods: { PATCH: 'lowEmissionZone.update' } },
+  { path: '/low-emission-zones/:id/rules', methods: { POST: 'lowEmissionZone.rules.create' } },
+  { path: '/worksites/:id/low-emission-zone', methods: { PUT: 'worksite.lowEmissionZone.set' } },
+  {
+    path: '/low-emission-exceptions',
+    methods: { GET: 'lowEmissionExceptions.list', POST: 'lowEmissionExceptions.create' },
+  },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
@@ -384,6 +425,23 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/work-orders/:id/photos/:photoId/share',
     methods: { PUT: 'workOrder.photo.share', DELETE: 'workOrder.photo.unshare' },
   },
+  { path: '/site-permits', methods: { GET: 'sitePermits.list', POST: 'sitePermits.create' } },
+  {
+    path: '/site-permits/:id',
+    methods: { PATCH: 'sitePermit.update', DELETE: 'sitePermit.remove' },
+  },
+  {
+    path: '/site-permit-settings',
+    methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },
+  },
+  // Expense receipts by photo (BC14, ADR 0037).
+  {
+    path: '/expense-receipts',
+    methods: { GET: 'expenseReceipts.review', POST: 'expenseReceipts.submit' },
+  },
+  { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
+  { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
+  { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

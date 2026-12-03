@@ -23,8 +23,11 @@ import { EndDate } from '../shared/end-date';
 import { SiteQr } from '../shared/site-qr';
 import { OfficialLink } from './official-link';
 import { ProjectVisits } from './project-visits';
+import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteRegionCard } from './site-region';
+import { SiteZoneCard } from './site-zone';
+import { SitePermits } from './site-permits';
 import { SiteWorkOrders } from './work-orders';
 import { localToday } from '../shared/today';
 
@@ -36,9 +39,12 @@ import { localToday } from '../shared/today';
     OfficialLink,
     ProjectVisits,
     SiteDeclarations,
+    SiteCrewMessages,
     SiteQr,
     SiteRegionCard,
+    SiteZoneCard,
     SiteWorkOrders,
+    SitePermits,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -92,6 +98,8 @@ import { localToday } from '../shared/today';
             </ul>
           </section>
 
+          <flie-site-crew-messages [siteId]="site.id" [siteActive]="site.state === 'active'" />
+
           <flie-site-work-orders
             [siteId]="site.id"
             [assignments]="assignments()"
@@ -108,6 +116,12 @@ import { localToday } from '../shared/today';
               [siteActive]="site.state === 'active'"
             />
           }
+
+          <flie-site-permits
+            [siteId]="site.id"
+            [canManage]="admin()"
+            [siteActive]="site.state === 'active'"
+          />
         </div>
 
         @if (admin() && site.state === 'active') {
@@ -168,6 +182,7 @@ import { localToday } from '../shared/today';
               </form>
             </section>
             <flie-site-region [site]="site" (saved)="replaceSite($event)" />
+            <flie-site-zone [site]="site" />
             <flie-site-declarations [siteId]="site.id" />
             <flie-official-link [site]="site" (saved)="replaceSite($event)" />
             <flie-site-qr [siteId]="site.id" [siteLabel]="site.label" />

@@ -15,6 +15,8 @@ import { I18n } from '../i18n/i18n.service';
 import { EndDate } from '../shared/end-date';
 import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
+import { LowEmissionZones } from './low-emission-zones';
+import { VehicleEmissions } from './vehicle-emissions';
 
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'overlapping-vehicle-assignment': 'vehicles.error.overlapping',
@@ -35,7 +37,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-vehicles',
-  imports: [EndDate, RouterLink],
+  imports: [EndDate, LowEmissionZones, RouterLink, VehicleEmissions],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .vehicle-row {
@@ -43,6 +45,10 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
     }
     .vehicle-row .row-main {
       gap: 0.5rem;
+    }
+    /* The worker list keeps its prompt readable; the date and button wrap below when needed. */
+    .vehicle-row .grow {
+      min-width: min(100%, 13.5rem);
     }
     .vehicle-assignments {
       display: grid;
@@ -168,6 +174,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                       }}</span>
                     }
                   </span>
+                  <flie-vehicle-emissions [vehicle]="vehicle" (saved)="reload()" />
                   <ul class="vehicle-assignments">
                     @for (assignment of vehicle.assignments; track assignment.id) {
                       <li>
@@ -263,6 +270,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
             }
           </ul>
         </section>
+        <flie-low-emission-zones />
       </div>
     </div>
   `,
@@ -288,6 +296,11 @@ export class Vehicles implements OnInit {
   >({});
 
   ngOnInit(): void {
+    void this.load();
+  }
+
+  /** After a child card saved: show the new version, so the next save is not refused. */
+  protected reload(): void {
     void this.load();
   }
 

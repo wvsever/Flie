@@ -62,6 +62,8 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 
 **Scope:** separate Flanders, Brussels and Wallonia; research permit conditions, occupation of public domain, utility plans (KLIP in Flanders, other regional systems), GIPOD, demolition/asbestos, waste tracking and EPB/PEB. **Sources:** [KLIP](https://klip.vlaanderen.be/public), [GIPOD](https://www.vlaanderen.be/gipod), [OVAM construction waste](https://ovam.vlaanderen.be/bouw-sloopopvolging), [Brussels Environment](https://environnement.brussels/), [Wallonia](https://www.wallonie.be/). **Evidence:** permit reference, applicability, deadline, utility plan revision and disposal/handover proof. **Tests:** each region, unknown location, excavation versus indoor work, expired plan. **Status:** discovery only; no assumed API or uniform rule.
 
+**Progress:** 3 December 2026: BC16's first slice records, per site, the permits the company holds, with the issuing authority, reference, dates and conditions, a reminder before a permit ends and the plan's shifts after one ended ([ADR 0036](adr/0036-site-permits.md), proposed, built locally with synthetic data). It builds no rule: which works need a permit, by region or municipality, stays unknown, and a site with no permit recorded shows nothing.
+
 ## REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd
 
 **Privacy and retention**
@@ -73,3 +75,9 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 **Customer signatures on completed work**
 
 **Scope:** the evidential value of a customer's name and finger-drawn signature on a phone, bound to a digest of a completed work order ([ADR 0027](adr/0027-customer-signatures.md)). Research candidates, not validated: the eIDAS Regulation (EU) No 910/2014, under which a simple electronic signature is not denied legal effect or admissibility solely because it is electronic, and Belgian evidence law for private agreements; how such a confirmation relates to provisional or final acceptance of works ([REG-600e2dda-9c52-4d23-9743-554e20fddcca](#reg-600e2dda-9c52-4d23-9743-554e20fddcca)). **Status:** unknown. Flie records who signed, when and what was shown, and claims no legal effect; whether it serves as acceptance, proof of delivery or anything else is for the company and its adviser. **Evidence:** none recorded yet; record the instrument, its effective date and an adviser's reading before Flie describes any legal effect.
+
+## REG-a369e077-a654-4e3f-b307-d2831aaaa87f
+
+**Low-emission zones**
+
+**Scope:** which vehicles may enter a city's low-emission zone on a day, by fuel, vehicle category and Euro standard, and the exemptions and day permits a city offers ([BC21](belgian-construction-plan.md#ticket-bc21)). Research candidates, not validated: the regional and municipal instruments that create the zones in Flanders, Brussels and Wallonia, each city's published criteria and the dates they tighten, and how a vehicle registered abroad is treated. **Status:** unknown. No instrument, criterion or effective date is recorded here, so Flie ships no zone rule; a company records the criteria it reads in a city's published source, with that source and the day it read it, and Flie checks planned vehicles against what the company recorded ([ADR 0035](adr/0035-low-emission-zones.md)). **Evidence:** none recorded yet; record each instrument, its effective dates and the official publication before any criteria ship with the release.

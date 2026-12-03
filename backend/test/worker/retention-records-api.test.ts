@@ -273,6 +273,42 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     });
   });
 
+  it('deletes crew messages dated before the boundary day with versions, recipients and audit events', async () => {
+    const boundary = cutoff();
+    const message = async (date: string): Promise<string> => {
+      const id = crypto.randomUUID();
+      await env.DB.batch([
+        env.DB.prepare(
+          "INSERT INTO crew_messages (id, worksite_id, message_date, kind, original_language, requires_confirmation, sent_by, sent_at) VALUES (?, ?, ?, 'safety', 'nl', 1, ?, ?)",
+        ).bind(id, HARBOUR, date, DEMO.admin, on(date)),
+        env.DB.prepare(
+          "INSERT INTO crew_message_versions (message_id, language, body, position) VALUES (?, 'nl', 'Helm op (demo)', 0)",
+        ).bind(id),
+        env.DB.prepare(
+          "INSERT INTO crew_message_recipients (message_id, worker_id, confirmed_at, confirmed_language) VALUES (?, ?, ?, 'nl')",
+        ).bind(id, ROBIN, on(date, 11)),
+      ]);
+      await audit('crew-message.send', 'crew-message', id, on(date));
+      return id;
+    };
+    const old = await message(addDays(boundary, -1));
+    const kept = await message(boundary);
+    await setPeriods(admin, { planYears: 1 });
+    await runMaintenance();
+
+    expect(await count('crew_messages')).toBe(1);
+    expect(await count('crew_messages', 'id = ?', kept)).toBe(1);
+    expect(await count('crew_message_versions', 'message_id = ?', old)).toBe(0);
+    expect(await count('crew_message_recipients', 'message_id = ?', old)).toBe(0);
+    expect(await count('crew_message_recipients', 'message_id = ?', kept)).toBe(1);
+    expect(
+      await count('audit_events', "resource_type = 'crew-message' AND resource_id = ?", old),
+    ).toBe(0);
+    expect(await lastSweep()).toMatchObject({
+      plans: { crewMessages: 1, auditEvents: 1 },
+    });
+  });
+
   it('deletes accepted work orders past the period with photos, objects, history and audit events, and never open ones', async () => {
     const boundary = cutoff();
     const old = await workOrder('accepted', addDays(boundary, -1));

@@ -27,6 +27,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
+  CREW_MESSAGES,
   FIRST_NAMES,
   SITES,
   SURNAMES,
@@ -1309,15 +1310,25 @@ interface TripOutcome {
   readonly trip: { readonly id: string; readonly version: number };
 }
 
-/** Three vehicles: two vans with drivers who logged last week's trips, and one in the pool. */
+/**
+ * Three vehicles: two vans with drivers who logged last week's trips, and one in the pool. The
+ * vans' emission facts are recorded (BC21): an older diesel and a newer one; the pick-up's are
+ * not, so the zone check says it was not checked.
+ */
 async function vehicles(): Promise<number> {
-  const drivers: [PersonKey, string, number][] = [
-    ['e1', text.vehicles.van1, 48_210],
-    ['sup1', text.vehicles.van2, 112_840],
+  const drivers: [PersonKey, string, number, string][] = [
+    ['e1', text.vehicles.van1, 48_210, 'euro-5'],
+    ['sup1', text.vehicles.van2, 112_840, 'euro-6d'],
   ];
   let trips = 0;
-  for (const [key, label, odometer] of drivers) {
-    const { id } = await api<{ id: string }>('admin', 'POST', '/vehicles', { label, unit: 'km' });
+  for (const [key, label, odometer, euroStandard] of drivers) {
+    const { id } = await api<{ id: string }>('admin', 'POST', '/vehicles', {
+      label,
+      unit: 'km',
+      fuel: 'diesel',
+      category: 'n1',
+      euroStandard,
+    });
     await api('admin', 'POST', `/vehicles/${id}/assignments`, {
       workerId: workerOf(key),
       startsOn: setupDate,
@@ -1358,6 +1369,121 @@ async function vehicles(): Promise<number> {
   }
   await api('admin', 'POST', '/vehicles', { label: text.vehicles.pickup, unit: 'km' });
   return trips;
+}
+
+/**
+ * An invented low-emission zone (BC21, ADR 0035) around the Brugge site, with a rule that keeps
+ * diesel cars and vans below Euro 6 out. Its name and source say it is made up: the demo claims
+ * nothing about a real city. Van 1's driver works there, so the Plan page warns; the first of
+ * those days is kept with a reason.
+ */
+async function lowEmissionZone(): Promise<number> {
+  const zone = await api<{ id: string }>('admin', 'POST', '/low-emission-zones', {
+    name: text.zone.name,
+  });
+  const rule = await api<{ id: string }>('admin', 'POST', `/low-emission-zones/${zone.id}/rules`, {
+    effectiveFrom: setupDate,
+    sourceTitle: text.zone.source,
+    sourceUrl: 'https://low-emission-zone.example.invalid/demo-rule',
+    sourceCheckedOn: setupDate,
+    criteria: [
+      { fuel: 'diesel', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-6' },
+      { fuel: 'petrol', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-2' },
+      { fuel: 'electric', categories: ['m1', 'n1', 'n2', 'n3'], access: 'allowed' },
+    ],
+  });
+  await api('admin', 'PUT', `/worksites/${siteIds.bruges}/low-emission-zone`, { zoneId: zone.id });
+  const { vehicles: list } = await api<{ vehicles: { id: string; label: string }[] }>(
+    'admin',
+    'GET',
+    '/vehicles',
+  );
+  const van = list.find((vehicle) => vehicle.label === text.vehicles.van1);
+  if (van === undefined) throw new Error('Van 1 is missing.');
+  // The first day Dries is actually planned in Brugge with the van, so the Plan page shows it.
+  const planned = await api<{ shifts: { workerId: string; worksiteId: string; date: string }[] }>(
+    'admin',
+    'GET',
+    `/plan?from=${today}&to=${addDays(today, 13)}`,
+  );
+  const day = planned.shifts
+    .filter((shift) => shift.workerId === workerOf('e1') && shift.worksiteId === siteIds.bruges)
+    .map((shift) => shift.date)
+    .sort()[0];
+  if (day === undefined) throw new Error('Dries has no shift in Brugge in the next two weeks.');
+  await api('admin', 'POST', '/low-emission-exceptions', {
+    id: randomUUID(),
+    vehicleId: van.id,
+    worksiteId: siteIds.bruges,
+    date: day,
+    ruleId: rule.id,
+    reason: text.zone.kept,
+  });
+  return 1;
+}
+
+/**
+ * Expense receipts (BC14, ADR 0037): approved, rejected with a reason and waiting. Built with
+ * a generated photo; a snapshot holds the receipts without photos, since the public demo has
+ * no storage.
+ */
+async function expenseReceipts(): Promise<number> {
+  const planned: [PersonKey, number, number, string, keyof DemoText['receipts'], string | null][] =
+    [
+      ['e1', 6, 650, 'parking', 'parking', 'approve'],
+      ['e2', 5, 4_120, 'fuel', 'fuel', 'reject'],
+      ['e6', 4, 1_895, 'small-material', 'material', 'approve'],
+      ['e1', 2, 1_200, 'toll', 'toll', null],
+      ['e6', 1, 480, 'public-transport', 'ticket', null],
+    ];
+  let receipts = 0;
+  for (const [key, back, amountCents, category, note, decision] of planned) {
+    // The latest workday at least `back` days ago on which the person works on a site.
+    let spentOn = addDays(today, -back);
+    while (!isWorkday(spentOn) || siteFor(key, spentOn) === null) spentOn = addDays(spentOn, -1);
+    const site = siteFor(key, spentOn) ?? 'bruges';
+    const id = randomUUID();
+    const details = {
+      id,
+      worksiteId: siteIds[site],
+      workOrderId: null,
+      spentOn,
+      amountCents,
+      category,
+      note: text.receipts[note],
+    };
+    if (snapshotFile === undefined) {
+      const form = new FormData();
+      form.set('receipt', JSON.stringify(details));
+      form.set(
+        'image',
+        new Blob([sitePhoto('tiles', photoSeed++)], { type: 'image/png' }),
+        'receipt.png',
+      );
+      const response = await fetch(`${base}/api/v1/expense-receipts`, {
+        method: 'POST',
+        headers: { cookie: await signIn(userOf(key)), 'sec-fetch-site': 'same-origin' },
+        body: form,
+      });
+      if (response.status !== 201) {
+        throw new Error(`receipt answered ${String(response.status)}: ${await response.text()}`);
+      }
+    } else {
+      const at = new Date(now - (back * 24 - 2) * 3_600_000).toISOString();
+      executeSql(`receipt-${String(receipts)}`, [
+        `INSERT INTO expense_receipts (id, submitted_by, worksite_id, work_order_id, spent_on, amount_cents, category, note, state, version, created_at, submitted_at) VALUES ${row(id, userOf(key), siteIds[site], null, spentOn, amountCents, category, text.receipts[note], 'submitted', 1, at, at)};`,
+      ]);
+    }
+    if (decision !== null) {
+      await api(supervisorOf[site] ?? 'admin', 'POST', `/expense-receipts/${id}/decision`, {
+        decision,
+        version: 1,
+        ...(decision === 'reject' ? { reason: text.receipts.rejected } : {}),
+      });
+    }
+    receipts += 1;
+  }
+  return receipts;
 }
 
 /** The first workday on or after a date. */
@@ -1635,6 +1761,45 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
   return { documents: 6, domestic: own };
 }
 
+/**
+ * Site permits (BC16, ADR 0036): a container on the road at the Mechelen flats that ends this
+ * Friday while work is planned there next week, so the Plan shows the gap and the Overview
+ * reminds the office; a scaffold in Ghent valid for weeks; a parking ban in Leuven, which the
+ * other supervisor reads. Invented references only; nothing is requested from any authority.
+ */
+async function sitePermits(): Promise<number> {
+  const { authority, containerConditions, scaffoldConditions } = text.sitePermits;
+  const permits: Record<string, unknown>[] = [
+    {
+      worksiteId: siteIds.mechelen,
+      kind: 'container',
+      reference: 'SYNTH-PERMIT-0001',
+      validFrom: addDays(thisMonday, -14),
+      validUntil: addDays(thisMonday, 4),
+      conditions: containerConditions,
+    },
+    {
+      worksiteId: siteIds.ghent,
+      kind: 'scaffold',
+      reference: 'SYNTH-PERMIT-0002',
+      validFrom: addDays(thisMonday, -21),
+      validUntil: addDays(today, 45),
+      conditions: scaffoldConditions,
+    },
+    {
+      worksiteId: siteIds.leuven,
+      kind: 'parking-ban',
+      reference: 'SYNTH-PERMIT-0003',
+      validFrom: addDays(thisMonday, -7),
+      validUntil: addDays(thisMonday, 20),
+      conditions: null,
+    },
+  ];
+  for (const permit of permits)
+    await api('admin', 'POST', '/site-permits', { id: randomUUID(), authority, ...permit });
+  return permits.length;
+}
+
 async function regionsAndScope(): Promise<number> {
   let recorded = 0;
   for (const [site, region] of Object.entries(SITE_REGION) as [SiteKey, string][]) {
@@ -1793,6 +1958,41 @@ async function customerVisits(): Promise<number> {
   return 3;
 }
 
+/**
+ * Crew messages (BC20, ADR 0034): the school site's supervisor sends today's crew a safety note
+ * in the demo's language with a version in the other one, typed as a person would, and asks
+ * them to confirm; one worker has confirmed in the other language. The administrator sends the
+ * house's crew an instruction for tomorrow without a translation. Returns the recipients of the
+ * safety note.
+ */
+async function crewMessages(): Promise<number> {
+  const other: DemoLanguage = language === 'nl' ? 'fr' : 'nl';
+  interface Sent {
+    readonly id: string;
+    readonly recipients: readonly { readonly workerId: string }[];
+  }
+  const note = await api<Sent>('sup2', 'POST', `/worksites/${siteIds.leuven}/crew-messages`, {
+    id: randomUUID(),
+    date: today,
+    kind: 'safety',
+    originalLanguage: language,
+    body: CREW_MESSAGES[language].safety,
+    requiresConfirmation: true,
+    translations: [{ language: other, body: CREW_MESSAGES[other].safety }],
+  });
+  await api('e6', 'POST', `/me/crew-messages/${note.id}/confirm`, { language: other });
+  await api('admin', 'POST', `/worksites/${siteIds.bruges}/crew-messages`, {
+    id: randomUUID(),
+    date: addDays(today, 1),
+    kind: 'instruction',
+    originalLanguage: language,
+    body: CREW_MESSAGES[language].instruction,
+    requiresConfirmation: false,
+    translations: [],
+  });
+  return note.recipients.length;
+}
+
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
   let clockedIn = 0;
@@ -1865,12 +2065,19 @@ const DATE_COLUMNS = new Set([
   'absence_date',
   'from_date',
   'trip_date',
+  // Expense receipts (BC14): the day of the expense.
+  'spent_on',
   'first_date',
   'last_date',
   'day_date',
   'effective_from',
   'evaluation_date',
+  // Low-emission zones (BC21): when a rule's source was read, and a kept plan's day.
+  'source_checked_on',
+  'day',
   'declared_on',
+  // Crew messages (BC20).
+  'message_date',
   'valid_from',
   'valid_until',
   'checked_on',
@@ -1938,6 +2145,11 @@ function writeSnapshot(file: string): string {
     const records = parts[index * 2 + 1]?.results ?? [];
     if ((table === 'work_order_photos' || table === 'shared_photos') && records.length > 0) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
+    }
+    if (table === 'expense_receipts' && records.some((r) => r['object_key'] !== null)) {
+      throw new Error(
+        'A demo snapshot must not contain receipt photos: the public demo has no storage.',
+      );
     }
     if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
       throw new Error('A demo snapshot must not contain an invitation a customer could accept.');
@@ -2054,14 +2266,18 @@ async function main(): Promise<void> {
     const daysOff = await companyCalendar();
     const shifts = await plan();
     const trips = await vehicles();
+    const zones = await lowEmissionZone();
+    const receipts = await expenseReceipts();
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
     const declared = await declarations();
     const scoped = await regionsAndScope();
     const chained = await projectChain();
     const { documents: dossierDocuments, domestic } = await dossier();
+    const permits = await sitePermits();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
+    const messaged = await crewMessages();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -2078,6 +2294,13 @@ async function main(): Promise<void> {
       sites: { kept: { status: string; stale: boolean }[] }[];
     }>('admin', 'GET', `/compliance?date=${addDays(today, -1)}`);
     const keptRows = yesterdays.sites.flatMap((site) => site.kept);
+    const receiptStates = (
+      await api<{ receipts: { state: string; decisionReason: string | null }[] }>(
+        'admin',
+        'GET',
+        `/expense-receipts?from=${addDays(today, -30)}&to=${today}`,
+      )
+    ).receipts;
     const houseVisits = (
       await api<{
         visits: {
@@ -2089,14 +2312,26 @@ async function main(): Promise<void> {
       }>('admin', 'GET', `/projects/${projectIds.house}/visits`)
     ).visits;
 
+    const leuvenMessages = (
+      await api<{
+        messages: {
+          kind: string;
+          versions: unknown[];
+          recipients: { confirmedAt: string | null }[];
+        }[];
+      }>('admin', 'GET', `/worksites/${siteIds.leuven}/crew-messages`)
+    ).messages;
+
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
+      ['an invented low-emission zone with a kept plan', zones === 1],
       ['a dossier with an A1 ending next week', dossierDocuments === 6],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
+      ['site permits, one ending this Friday before planned work', permits === 3],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         domestic ===
@@ -2126,6 +2361,23 @@ async function main(): Promise<void> {
           keptRows.some((row) => row.stale),
       ],
       [
+        'a translated safety note to the crew, confirmed by one of them',
+        messaged >= 2 &&
+          leuvenMessages.some(
+            (m) =>
+              m.kind === 'safety' &&
+              m.versions.length === 2 &&
+              m.recipients.filter((r) => r.confirmedAt !== null).length === 1,
+          ),
+      ],
+      [
+        'expense receipts: approved, rejected with a reason, and waiting',
+        receipts === 5 &&
+          receiptStates.some((r) => r.state === 'approved') &&
+          receiptStates.some((r) => r.state === 'rejected' && r.decisionReason !== null) &&
+          receiptStates.some((r) => r.state === 'submitted'),
+      ],
+      [
         'customer visits: done, planned, and moved with a note and an open flag',
         houseVisits.some((v) => v.state === 'done') &&
           houseVisits.some((v) => v.state === 'planned') &&
@@ -2146,7 +2398,7 @@ async function main(): Promise<void> {
       `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos and ${String(materialRows)} material rows, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     console.log(
-      `  ${String(trips)} trips in 3 vehicles, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits.`,
+      `  ${String(trips)} trips in 3 vehicles, ${String(receipts)} expense receipts, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits, a crew message to ${String(messaged)} people, ${String(zones)} invented low-emission zone.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;

@@ -612,13 +612,79 @@ export type OdometerUnit = 'km' | 'mi';
 export const TRIP_PURPOSES = ['site', 'supplies', 'client', 'other'] as const;
 export type TripPurpose = (typeof TRIP_PURPOSES)[number];
 
-export interface Vehicle {
+export interface Vehicle extends EmissionFacts {
   readonly id: string;
   readonly label: string;
   readonly plate: string | null;
   readonly unit: OdometerUnit;
   readonly state: RecordState;
   readonly version: number;
+}
+
+/**
+ * Low-emission zones (BC21, ADR 0035). Flie ships no zone rule: the company records each zone
+ * and versions of its criteria with their published source. Types only here; the lists and the
+ * check live in shared/low-emission.ts, which loads with the pages that use them.
+ */
+export type Fuel = 'diesel' | 'petrol' | 'gas' | 'electric' | 'hydrogen';
+/** M1 car, N1 van, N2 and N3 lorries. */
+export type VehicleCategory = 'm1' | 'n1' | 'n2' | 'n3';
+export type EuroStandard =
+  | 'euro-0'
+  | 'euro-1'
+  | 'euro-2'
+  | 'euro-3'
+  | 'euro-4'
+  | 'euro-5'
+  | 'euro-6'
+  | 'euro-6d-temp'
+  | 'euro-6d'
+  | 'euro-7';
+export type ZoneAccess = 'allowed' | 'banned' | 'minimum';
+
+/** What a vehicle's papers say; each null until an administrator records it. */
+export interface EmissionFacts {
+  readonly fuel: Fuel | null;
+  readonly category: VehicleCategory | null;
+  readonly euroStandard: EuroStandard | null;
+}
+
+export interface ZoneCriterion {
+  readonly fuel: Fuel;
+  readonly categories: readonly VehicleCategory[];
+  readonly access: ZoneAccess;
+  readonly minimumEuro: EuroStandard | null;
+}
+
+export interface ZoneRule {
+  readonly id: string;
+  readonly zoneId: string;
+  readonly effectiveFrom: string;
+  readonly sourceTitle: string;
+  readonly sourceUrl: string;
+  readonly sourceCheckedOn: string;
+  readonly criteria: readonly ZoneCriterion[];
+  readonly recordedAt: string;
+}
+
+export interface LowEmissionZone {
+  readonly id: string;
+  readonly name: string;
+  readonly state: RecordState;
+  readonly version: number;
+  readonly rules: readonly ZoneRule[];
+  readonly worksiteIds: readonly string[];
+}
+
+/** A plan kept against a "not allowed" warning, with the rule version it answered. */
+export interface ZoneException {
+  readonly id: string;
+  readonly vehicleId: string;
+  readonly worksiteId: string;
+  readonly date: string;
+  readonly ruleId: string;
+  readonly reason: string;
+  readonly recordedAt: string;
 }
 
 export interface VehicleAssignment {
@@ -868,3 +934,98 @@ export type VisitAction =
   | { readonly type: 'editNote'; readonly prepareNote: string | null }
   | { readonly type: 'done' }
   | { readonly type: 'cancel' };
+
+/** Expense receipts by photo (BC14, ADR 0037). The category is a label only, never a tax rule. */
+export const EXPENSE_CATEGORIES = [
+  'parking',
+  'fuel',
+  'toll',
+  'public-transport',
+  'small-material',
+  'tools',
+  'meal',
+  'other',
+] as const;
+export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number];
+
+export interface ExpenseReceipt {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly projectId: string | null;
+  readonly projectLabel: string | null;
+  readonly workOrderId: string | null;
+  readonly workOrderTitle: string | null;
+  readonly spentOn: string;
+  /** Whole euro cents. */
+  readonly amountCents: number;
+  readonly category: ExpenseCategory;
+  readonly note: string | null;
+  readonly hasImage: boolean;
+  readonly state: 'submitted' | 'approved' | 'rejected';
+  readonly decisionReason: string | null;
+  readonly decidedByName: string | null;
+  readonly decidedAt: string | null;
+  readonly version: number;
+  readonly submittedAt: string | null;
+  readonly submitterName: string;
+  /** The submitter's worker record: the worker reference in the accountant's file. */
+  readonly workerId: string | null;
+  readonly mine: boolean;
+}
+
+export interface ExpenseReceiptReview {
+  readonly from: string;
+  readonly to: string;
+  readonly complete: boolean;
+  readonly receipts: readonly ExpenseReceipt[];
+}
+
+/** Crew messages (BC20, ADR 0034). Codes from a fixed list, as the server checks them. */
+export type CrewMessageKind = 'instruction' | 'safety';
+
+export interface CrewMessageVersion {
+  readonly language: string;
+  readonly body: string;
+}
+
+/** Who was asked to read a message, as its sender sees them. */
+export interface CrewMessageRecipient {
+  readonly workerId: string;
+  readonly workerName: string;
+  /** False for a worker without a login: tell them in person. */
+  readonly canRead: boolean;
+  readonly confirmedAt: string | null;
+  readonly confirmedLanguage: string | null;
+}
+
+/** A message as its sender and the site's supervisors and administrators see it. */
+export interface SentCrewMessage {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  readonly date: string;
+  readonly kind: CrewMessageKind;
+  readonly originalLanguage: string;
+  readonly requiresConfirmation: boolean;
+  /** The original first, then the translations. */
+  readonly versions: readonly CrewMessageVersion[];
+  readonly senderName: string;
+  readonly sentAt: string;
+  readonly recipients: readonly CrewMessageRecipient[];
+}
+
+/** A message as its recipient sees it: their own confirmation only. */
+export interface ReceivedCrewMessage {
+  readonly id: string;
+  readonly siteLabel: string;
+  readonly date: string;
+  readonly kind: CrewMessageKind;
+  readonly originalLanguage: string;
+  readonly requiresConfirmation: boolean;
+  readonly versions: readonly CrewMessageVersion[];
+  readonly senderName: string;
+  readonly sentAt: string;
+  readonly confirmedAt: string | null;
+  readonly confirmedLanguage: string | null;
+}

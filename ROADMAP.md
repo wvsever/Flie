@@ -28,7 +28,7 @@ Pilot foreman-assisted entry after individual timekeeping. Sequence shared time 
 
 ## Belgian construction expansion (proposed)
 
-The [BC1–BC21 queue](docs/belgian-construction-plan.md) extends the existing phases; all entries are planned except BC1's slices and the first slices of BC2, BC4, BC11, BC12 and BC18, done locally. The current engineering next task and pilot gates are unchanged.
+The [BC1–BC21 queue](docs/belgian-construction-plan.md) extends the existing phases; all entries are planned except BC1's slices and the first slices of BC2, BC4, BC11, BC12, BC18, BC20 and BC21, done locally, and the first slices of BC14 and BC16, built locally for review. The current engineering next task and pilot gates are unchanged.
 
 | Sequence | Scope | Status |
 |---|---|---|
@@ -36,6 +36,7 @@ The [BC1–BC21 queue](docs/belgian-construction-plan.md) extends the existing p
 | After internal pilot | BC4–BC6: subcontractor evidence, PC 124 payroll and mobility, weather and temporary unemployment | BC4's first slice, the dossier recorded by hand, done locally ([ADR 0031](docs/adr/0031-subcontractor-dossier.md), accepted); BC5–BC6 planned |
 | After core evidence is available | BC7–BC8: site diary, inspection and safety | Planned |
 | Commercial extension | BC10: Belgian billing, extra works, cash-flow and Peppol extensions; B1–B4 dependencies | Planned |
-| Regional expansion | BC9: handover, permits, environmental and utility workflows | Planned |
+| Regional expansion | BC9: handover, permits, environmental and utility workflows | Planned; BC16's first slice, municipal permits per site recorded by hand, built locally for review ([ADR 0036](docs/adr/0036-site-permits.md), proposed) |
+| Field and office additions | BC11–BC21: ready-to-start check, sector calendar, purchases, receipts, agency workers, permits, renovation premiums, customer access, snag list, crew messages, low-emission zones | BC18's first two slices done locally ([ADR 0029](docs/adr/0029-customer-access.md)); BC20's first slice, crew messages in each worker's language, done locally ([ADR 0034](docs/adr/0034-crew-messages.md), accepted); the rest planned |
 
 Scope is driven by [market evidence](docs/market-research.md) and [regulatory applicability](docs/regulations.md), not by a claim of legal compliance. Retain the simple worker experience and company-operated deployment.

@@ -44,6 +44,8 @@ import {
 import { D1DeclarationStore } from './adapters/d1-declaration-store';
 import * as vehicles from '../application/vehicles';
 import { D1VehicleStore } from './adapters/d1-vehicle-store';
+import * as zones from '../application/low-emission-zones';
+import { D1LowEmissionStore } from './adapters/d1-low-emission-store';
 import { D1SubmissionStore } from './adapters/d1-submission-store';
 import { ciaoStartDate, officialProviders } from './official-providers';
 import * as officialIds from '../application/official-identifiers';
@@ -58,6 +60,9 @@ import * as workOrders from '../application/work-orders';
 import * as visits from '../application/visits';
 import type { VisitDeps } from '../application/visits';
 import { D1VisitStore } from './adapters/d1-visit-store';
+import * as crewMessages from '../application/crew-messages';
+import type { CrewMessageDeps } from '../application/crew-messages';
+import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
 import * as projectLinks from '../application/project-links';
 import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
 import { dashboard } from '../application/dashboard';
@@ -98,6 +103,8 @@ import { D1PlanningStore } from './adapters/d1-planning-store';
 import type { PhotoDeps } from '../application/photos';
 import { bookMaterial, listMaterials, type MaterialDeps } from '../application/materials';
 import { D1MaterialStore } from './adapters/d1-material-store';
+import * as expenseReceipts from '../application/expense-receipts';
+import { D1ExpenseReceiptStore } from './adapters/d1-expense-receipt-store';
 import { addChainParty, listChain, updateChainParty, type ChainDeps } from '../application/chain';
 import { D1ChainStore } from './adapters/d1-chain-store';
 import {
@@ -108,6 +115,8 @@ import {
   type DossierDeps,
 } from '../application/dossier';
 import { D1DossierStore } from './adapters/d1-dossier-store';
+import * as sitePermits from '../application/site-permits';
+import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import {
   emailSignature,
   listSignatures,
@@ -195,6 +204,7 @@ interface Context {
   readonly sites: TimesheetDeps &
     WorkOrderDeps &
     VisitDeps &
+    CrewMessageDeps &
     PhotoDeps &
     MaterialDeps &
     ChainDeps &
@@ -203,7 +213,8 @@ interface Context {
     PlanningDeps &
     RetentionDeps &
     AbsenceRequestDeps &
-    PayrollDeps;
+    PayrollDeps &
+    expenseReceipts.ExpenseReceiptDeps;
   readonly actor: Actor | null;
   readonly signIn: SignInProviders;
   readonly demo: DemoMode;
@@ -715,6 +726,28 @@ const SITE_HANDLERS = {
   ),
   'visit.act': siteMutation((c, b) => visits.actOnVisit(c.sites, c.actor, id(c), b)),
   'visitFlag.resolve': siteMutation((c, b) => visits.resolveVisitFlag(c.sites, c.actor, id(c), b)),
+  'worksite.crewMessages.list': siteRead(
+    (c) => crewMessages.listSiteMessages(c.sites, c.actor, id(c)),
+    (messages) => ({ messages }),
+  ),
+  'worksite.crewMessages.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await crewMessages.sendCrewMessage(c.sites, c.actor, id(c), body);
+      // A replay answers 200 with the stored message, so a retried send is safe.
+      return respond(
+        c,
+        result,
+        (value) => value.message,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'me.crewMessages': siteRead(
+    (c) => crewMessages.myMessages(c.sites, c.actor),
+    (messages) => ({ messages }),
+  ),
+  'me.crewMessage.confirm': siteMutation((c, b) =>
+    crewMessages.confirmMessage(c.sites, c.actor, id(c), b),
+  ),
   'photoPolicy.get': siteRead(
     (c) => photos.getPhotoPolicy(c.sites, c.actor),
     (policy) => policy,
@@ -1050,6 +1083,78 @@ const SITE_HANDLERS = {
       const result = await vehicles.correctTrip(vehicleDeps(c), c.actor, id(c), body);
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
+  'lowEmissionZones.list': siteRead(
+    (c) => zones.listZones(zoneDeps(c), c.actor),
+    (list) => ({ zones: list }),
+  ),
+  'lowEmissionZones.create': siteMutation((c, b) => zones.createZone(zoneDeps(c), c.actor, b), 201),
+  'lowEmissionZone.update': siteMutation((c, b) =>
+    zones.updateZone(zoneDeps(c), c.actor, id(c), b),
+  ),
+  'lowEmissionZone.rules.create': siteMutation(
+    (c, b) => zones.addRule(zoneDeps(c), c.actor, id(c), b),
+    201,
+  ),
+  'worksite.lowEmissionZone.set': siteMutation((c, b) =>
+    zones.setSiteZone(zoneDeps(c), c.actor, id(c), b),
+  ),
+  'lowEmissionExceptions.list': siteRead(
+    (c) =>
+      zones.listExceptions(
+        zoneDeps(c),
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (list) => ({ exceptions: list }),
+  ),
+  'lowEmissionExceptions.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await zones.keepPlan(zoneDeps(c), c.actor, body);
+      // A replay answers 200 with the stored exception, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Low-emission zones (BC21, ADR 0035). */
+function zoneDeps(c: Context): zones.ZoneDeps {
+  return {
+    zones: new D1LowEmissionStore(c.env.DB),
+    clock: c.sites.clock,
+    random: c.sites.random,
+    companyTimeZone: c.sites.companyTimeZone,
+  };
+}
+
+/** Site permits (BC16, ADR 0036). */
+function sitePermitDeps(c: Context): sitePermits.SitePermitDeps {
+  return { ...c.sites, permits: new D1SitePermitStore(c.env.DB) };
+}
+
+const SITE_PERMIT_HANDLERS = {
+  'sitePermits.list': siteRead(
+    (c) =>
+      sitePermits.listSitePermits(sitePermitDeps(c), c.actor, c.url.searchParams.get('worksiteId')),
+    (value) => value,
+  ),
+  'sitePermits.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await sitePermits.addSitePermit(sitePermitDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'sitePermit.update': siteMutation((c, b) =>
+    sitePermits.updateSitePermit(sitePermitDeps(c), c.actor, id(c), b),
+  ),
+  'sitePermit.remove': siteMutation((c, b) =>
+    sitePermits.removeSitePermit(sitePermitDeps(c), c.actor, id(c), b),
+  ),
+  'sitePermitSettings.get': siteRead(
+    (c) => sitePermits.getSitePermitSettings(sitePermitDeps(c), c.actor),
+    (value) => value,
+  ),
+  'sitePermitSettings.update': siteMutation((c, b) =>
+    sitePermits.updateSitePermitSettings(sitePermitDeps(c), c.actor, b),
+  ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 /** Vehicles and trips (E3, ADR 0021). */
@@ -1117,6 +1222,101 @@ function officialDeps(c: Context): declarations.DeclarationDeps & OfficialAttend
     ciaoStartDate: ciaoStartDate(c.env),
   };
 }
+
+/** A receipt's form: its photo, at most as large as a work-order photo, and a little JSON. */
+const RECEIPT_FORM_MAX_BYTES = PHOTO_MAX_BYTES + 32 * 1024;
+
+/**
+ * Expense receipts by photo (BC14, ADR 0037). A submission is one multipart request, so the
+ * receipt and its photo arrive together and a resend is a replay: a part named `receipt` holds the
+ * JSON details with the client's id, a part named `image` the photo resized on the device.
+ */
+const EXPENSE_RECEIPT_HANDLERS = {
+  'expenseReceipts.mine': siteRead(
+    (c) => expenseReceipts.myReceipts(c.sites, c.actor),
+    (list) => ({ receipts: list }),
+  ),
+  'expenseReceipts.review': siteRead(
+    (c) =>
+      expenseReceipts.reviewReceipts(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (list) => list,
+  ),
+  'expenseReceipts.submit': async (c: Context): Promise<Response> => {
+    if (c.actor === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    // Uploads are unavailable on a demo and without photo storage, as photos are (ADR 0016).
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const type = (c.request.headers.get('content-type') ?? '').toLowerCase();
+    if (!type.startsWith('multipart/form-data'))
+      return problemResponse(
+        {
+          status: 415,
+          title: 'Unsupported Media Type',
+          detail: 'Send multipart/form-data.',
+        },
+        c.requestId,
+      );
+    const tooLarge = (): Response =>
+      problemResponse(
+        { status: 413, title: 'Content Too Large', extensions: { field: 'image', reason: 'size' } },
+        c.requestId,
+      );
+    if (Number(c.request.headers.get('content-length') ?? '0') > RECEIPT_FORM_MAX_BYTES)
+      return tooLarge();
+    const invalid = (field: string): Response =>
+      failureResponse({ kind: 'invalid', field, reason: 'format' }, c.requestId);
+    let form: FormData;
+    try {
+      form = await c.request.formData();
+    } catch {
+      return invalid('body');
+    }
+    const details = form.get('receipt');
+    if (typeof details !== 'string' || details.length > 16 * 1024) return invalid('receipt');
+    let body: unknown;
+    try {
+      body = JSON.parse(details) as unknown;
+    } catch {
+      return invalid('receipt');
+    }
+    const part = form.get('image');
+    let image: expenseReceipts.ReceiptImage | null = null;
+    if (part !== null && typeof part !== 'string') {
+      if (part.size > PHOTO_MAX_BYTES) return tooLarge();
+      image = { declaredType: part.type || null, bytes: new Uint8Array(await part.arrayBuffer()) };
+    }
+    const fields = (typeof body === 'object' && body !== null ? body : {}) as Record<
+      string,
+      unknown
+    >;
+    const result = await expenseReceipts.submitReceipt(
+      c.sites,
+      c.actor,
+      fields['id'],
+      fields,
+      image,
+    );
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'expenseReceipt.image': async (c: Context): Promise<Response> => {
+    const result = await expenseReceipts.readReceiptImage(c.sites, c.actor, id(c));
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.contentType,
+      result.value.sizeBytes,
+      result.value.object.body,
+    );
+  },
+  'expenseReceipt.decide': siteMutation((c, b) =>
+    expenseReceipts.decideReceipt(c.sites, c.actor, id(c), b),
+  ),
+};
 
 const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   health: async (context) => {
@@ -1759,6 +1959,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   },
 
   ...SITE_HANDLERS,
+  ...SITE_PERMIT_HANDLERS,
+  ...EXPENSE_RECEIPT_HANDLERS,
 };
 
 function logError(requestId: string, message: string, error: unknown): void {
@@ -1850,8 +2052,10 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     timesheets: new D1TimesheetStore(env.DB),
     workOrders: new D1WorkOrderStore(env.DB),
     visits: new D1VisitStore(env.DB),
+    crewMessages: new D1CrewMessageStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
+    expenseReceipts: new D1ExpenseReceiptStore(env.DB),
     chain: new D1ChainStore(env.DB),
     dossier: new D1DossierStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
@@ -2013,6 +2217,9 @@ export default {
     const result = await photos.photoMaintenance(siteDeps(env, deps), now);
     // Counts only: never photo ids, keys or personal data.
     console.log(JSON.stringify({ level: 'info', message: 'photo maintenance', ...result }));
+    // Expense receipts (BC14, ADR 0037): the photo retention period, counted from the decision.
+    const receipts = await expenseReceipts.receiptMaintenance(siteDeps(env, deps), now);
+    console.log(JSON.stringify({ level: 'info', message: 'receipt maintenance', ...receipts }));
     const refusals = await deleteOldRefusals({
       refusals: new D1RefusalStore(env.DB),
       clock: deps.clock,

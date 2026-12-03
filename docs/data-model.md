@@ -30,7 +30,11 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | work_order_photos | id (client), work_order_id, uploader_user_id, object_key (random), content_type, size_bytes, sha256, state (reserved or stored). Implemented in F2; see ADR 0010. Which photos customers see is in shared_photos. Other attachments are planned. |
 | attendance_submissions | id, provider, rule_version, worker_id, site_declaration_id, action, state, external_ref, captured_at, submitted_at, acknowledged_at |
 | idempotency_records | actor_id, operation, key, request_hash, response_ref, expiry |
-| vehicles | id, label, plate (optional), odometer_unit (km or mi, fixed), state, version. Implemented in E3; see ADR 0021. |
+| vehicles | id, label, plate (optional), odometer_unit (km or mi, fixed), state, version; fuel, vehicle_category and euro_standard, each optional (BC21, ADR 0035). Implemented in E3; see ADR 0021. |
+| low_emission_zones | id, name, state, version. Company-recorded; Flie ships no zone (BC21, ADR 0035, migration `0045`). |
+| low_emission_zone_sites | worksite_id (primary key), zone_id, updated_at: the zone a site lies in; without a row the site is not checked. |
+| low_emission_zone_rules | id, zone_id, effective_from, source_title, source_url (https), source_checked_on, criteria (JSON: fuel, categories, access, minimum Euro standard), recorded_by, recorded_at. Never edited or deleted; on equal days the one recorded last is in force. |
+| low_emission_exceptions | id (client mutation ID), vehicle_id, worksite_id, day, rule_id, reason, recorded_by, recorded_at: a plan kept against a "not allowed" warning, tied to the rule version it answered. |
 | vehicle_assignments | id, vehicle_id, worker_id, starts_on, ends_on, version. One worker per vehicle per day. |
 | vehicle_trips | id (client mutation ID), vehicle_id, worker_id, trip_date, recorded and current start/end readings, purpose (category), worksite_id (optional), recorded_by, version. No location. |
 | vehicle_trip_corrections | id (client mutation ID), trip_id, readings before and after, reason, corrected_by |
@@ -41,6 +45,8 @@ This is the conceptual design. Migrations in `database/migrations` implement `co
 | visit_flags | id, visit_id, customer_id, note, created_at, resolved_at, resolved_by. "I can't be there"; at most one open flag per customer and visit. |
 | project_links | id, project_id, label (the office's note), token_hash (unique; the token is never stored), expires_on (local date, at most 90 days ahead), created_by, created_at, revoked_at, revoked_by, open_count, last_opened_at. A read-only link to a project's visits (migration 0039). |
 | shared_photos | photo_id (primary key, a stored work_order_photos row), project_id, shared_by, shared_at. A progress photo an administrator shared with the project's customers; customers and the read-only link see it while the photo's site still belongs to the project. Deleted with its photo in the same batch, on unsharing, and for a project archived before the ended-records cutoff (migration 0042, [ADR 0029](adr/0029-customer-access.md#third-slice-progress-photos)). |
+| site_permits | id (client), worksite_id, kind (container, scaffold, crane, parking-ban, road-closure, other), label (for another kind), authority, reference, valid_from, valid_until (both required, inclusive), conditions, version. References and dates only, never a copy of the document. One-row `site_permit_settings` holds the reminder period (1–90 days, 14 without a row). Implemented in BC16, migration 0046; see ADR 0036. |
+| expense_receipts | id (client), submitted_by, worksite_id, optional work_order_id, spent_on, amount_cents, category (fixed list), note, object_key (random, under `receipts/`), content_type, size_bytes, sha256, state (reserved, submitted, approved, rejected), decision_reason, decided_by, decided_at, version. An expense receipt and its private photo (BC14, migration 0047, [ADR 0037](adr/0037-expense-receipts.md)). |
 | audit_events | actor_id, action, resource_type/id, timestamp, minimal metadata |
 
 The implementation plan's architecture decisions own the rules behind employers, engagements, declarations and versioned statutory policy. Entities for extension tickets, such as badges and materials, are added with their tickets; vehicles and trips arrived with E3 (migration `0027`).
