@@ -653,7 +653,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **The company's days off in planning, entered by the company with their origin**
 
-**Status** — Proposed, 3 December 2026; built locally with synthetic data for the project owner's review. Not accepted.
+**Status** — Accepted by the project owner, 3 December 2026; implemented locally with synthetic data.
 
 **Decision and reason** — BC12's first slice. Administrators enter public holidays, collective rest days and the building holiday by hand or from a CSV file read in the browser, each with where its dates come from; Flie ships no dates and decides no day off. The plan marks these days and warns about shifts on them; a shift is planned on one only with a reason, which the server requires and keeps with the shift. Changing the calendar changes no shift, published plan or time record. Workers see the next 60 days' days off on Today.
 
