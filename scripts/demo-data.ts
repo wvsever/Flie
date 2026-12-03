@@ -1760,7 +1760,16 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
     validFrom: setupDate,
     validUntil: addDays(today, 700),
   });
-  return { documents: 6, domestic: own };
+  // A worker at the Mechelen flats whose work-platform qualification ended last week: a gap in
+  // the ready-to-start check for the office and for the site's supervisor (BC11, amendment).
+  await add({
+    workerId: workerOf('e4'),
+    kind: 'qualification',
+    label: text.endedQualification,
+    validFrom: setupDate,
+    validUntil: addDays(today, -6),
+  });
+  return { documents: 7, domestic: own };
 }
 
 /**
@@ -2331,7 +2340,7 @@ async function main(): Promise<void> {
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
       ['an invented low-emission zone with a kept plan', zones === 1],
-      ['a dossier with an A1 ending next week', dossierDocuments === 6],
+      ['a dossier with an A1 ending next week', dossierDocuments === 7],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
       ['site permits, one ending this Friday before planned work', permits === 3],
       [

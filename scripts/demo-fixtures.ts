@@ -193,6 +193,8 @@ export interface DemoText {
   readonly flatsClient: string;
   /** A qualification in the dossier and why one engagement is exempt (BC4, ADR 0031); invented. */
   readonly qualification: string;
+  /** A qualification that ended last week, for the ready-to-start check (BC11); invented. */
+  readonly endedQualification: string;
   readonly exemptNote: string;
   /**
    * The same homeowner as a customer who follows the house renovation (BC18, ADR 0029): an
@@ -374,6 +376,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     customer: 'Els Maes (klant, demo)',
     flatsClient: 'Woonproject Voorbeeld nv (demo, opdrachtgever)',
     qualification: 'Basisveiligheid (demo)',
+    endedQualification: 'Hoogwerker (demo)',
     exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
     homeowner: {
       email: 'els.maes@example.invalid',
@@ -518,6 +521,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     customer: 'Claire Dubois (cliente, démo)',
     flatsClient: 'Projet Résidentiel Exemple sa (démo, maître d’ouvrage)',
     qualification: 'Sécurité de base (démo)',
+    endedQualification: 'Nacelle élévatrice (démo)',
     exemptNote: 'Conseiller : montage court, voir dossier (démo)',
     homeowner: {
       email: 'claire.dubois@example.invalid',

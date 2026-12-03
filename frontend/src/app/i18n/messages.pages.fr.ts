@@ -1592,6 +1592,14 @@ export const pagesFr: PageMessages = {
   'ready.openSite': 'Ouvrir le chantier',
   'ready.openWorkers': 'Ouvrir Ouvriers',
   'ready.openDossier': 'Ouvrir le dossier',
+  // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
+  'ready.published':
+    "Cette vérification lit le planning publié, pour les chantiers dont vous êtes chef d'équipe ce jour-là.",
+  'ready.askOffice':
+    'Le bureau enregistre les engagements et le dossier : demandez-lui de combler une lacune concernant une personne.',
+  'ready.overview': 'Pas encore prêt à commencer :',
+  'ready.overviewToday': "Aujourd'hui : {gaps} lacunes et {unknowns} questions ouvertes",
+  'ready.overviewTomorrow': 'Demain : {gaps} lacunes et {unknowns} questions ouvertes',
   'ready.code.no-engagement':
     'aucun engagement ce jour-là, ou désactivé. Prolongez l’engagement ou déplacez le service.',
   'ready.code.posting-unknown':

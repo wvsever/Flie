@@ -4288,6 +4288,76 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /ready-check:
+    get:
+      operationId: getReadyCheckInputs
+      summary: What the ready-to-start check reads for today or tomorrow (BC11, ADR 0032 amendment).
+      description: >-
+        Administrators read the draft plan for every site; a supervisor the latest published plan for the sites they
+        supervise on that day only, scoped by their own assignments. With the shifts come the planned workers' engagement
+        that day, their Limosa, A1 and qualification entries (kind, name and dates only, never a reference), the planned
+        sites and their permits. The check is worked out in the browser; it says nothing about any government service.
+        Workers get 403; a date other than today or tomorrow in the company's time zone is 422.
+      parameters:
+        - { name: date, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: The reads for that day, within the caller's scope.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [date, plan, unpublished, shifts, workers, documents, worksites, permits]
+                properties:
+                  date: { type: string, format: date }
+                  plan: { type: string, enum: [draft, published] }
+                  unpublished: { type: boolean }
+                  shifts:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, workerName, worksiteId, worksiteLabel, date]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        workerName: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        date: { type: string, format: date }
+                  workers:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, displayName, active, engagements]
+                      properties:
+                        id: { type: string, format: uuid }
+                        displayName: { type: string }
+                        active: { type: boolean }
+                        engagements:
+                          type: array
+                          items:
+                            type: object
+                            required: [startsOn, endsOn, postingStatus]
+                            properties:
+                              startsOn: { type: string, format: date }
+                              endsOn: { type: [string, 'null'], format: date }
+                              postingStatus:
+                                { type: string, enum: [unknown, domestic, posted, exempt] }
+                  documents:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, kind, label, validFrom, validUntil]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        kind: { type: string, enum: [limosa, a1, qualification] }
+                        label: { type: [string, 'null'] }
+                        validFrom: { type: string, format: date }
+                        validUntil: { type: [string, 'null'], format: date }
+                  worksites: { type: array, items: { $ref: '#/components/schemas/Worksite' } }
+                  permits: { type: array, items: { $ref: '#/components/schemas/SitePermit' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:

@@ -192,7 +192,9 @@ export type RouteId =
   | 'expenseReceipts.submit'
   | 'expenseReceipts.mine'
   | 'expenseReceipt.image'
-  | 'expenseReceipt.decide';
+  | 'expenseReceipt.decide'
+  // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
+  | 'readyCheck.get';
 
 /** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
@@ -442,6 +444,8 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
   { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
   { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
+  // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
+  { path: '/ready-check', methods: { GET: 'readyCheck.get' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

@@ -659,6 +659,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC11, BC4.
 
+**Progress, 3 December 2026** — A [proposed amendment](adr/0032-ready-to-start-check.md#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026), awaiting the owner's acceptance, changes who sees the check: supervisors see it on the Obligations page for the published plan at the sites they supervise, and the Overview counts today's and tomorrow's gaps and open questions. Both read one new endpoint, `GET /ready-check`, scoped by the server to the caller's role and assignments and returning only the dossier entries the check needs, instead of the five administrator requests; the check itself stays in the browser.
+
 **Owning detail** — [ADR 0032](adr/0032-ready-to-start-check.md)
 
 ## D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe

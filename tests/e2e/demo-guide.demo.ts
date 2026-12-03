@@ -322,6 +322,36 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
     ).toContainText('Niet beslist');
 });
 
+test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)', async ({
+  page,
+}) => {
+  const weekday = (offset: number): number =>
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(
+      new Intl.DateTimeFormat('en', { weekday: 'short', timeZone: 'Europe/Brussels' }).format(
+        new Date(Date.now() + offset * 86_400_000),
+      ),
+    ) + 1;
+  const day = weekday(1) <= 5 ? 1 : weekday(0) <= 5 ? 0 : null;
+  test.skip(day === null, 'Neither today nor tomorrow is a working day.');
+  await signInAs(page, 'Tom Wouters');
+  const count = page.getByRole('status').filter({ hasText: 'Nog niet klaar om te starten:' });
+  await count.getByRole('link', { name: day === 1 ? /^Morgen:/ : /^Vandaag:/ }).click();
+  await expect(page).toHaveURL(day === 1 ? /\/obligations#ready$/ : /\/obligations#ready-today$/);
+  const section = page.getByRole('region', { name: 'Klaar om te starten' });
+  await expect(section.getByRole('status')).toContainText('gepubliceerde planning');
+  // Appartementen Mechelen, which he supervises: no declaration of works, and a worker whose
+  // work-platform qualification ended last week, which the office fills in.
+  await expect(
+    section.getByRole('listitem').filter({ hasText: 'Appartementen Mechelen' }),
+  ).toContainText('aangifte van werken');
+  await expect(
+    section.getByRole('listitem').filter({ hasText: 'Hoogwerker (demo)' }),
+  ).toContainText('Hiaat');
+  await expect(section).toContainText('Het kantoor legt de tewerkstellingen en het dossier vast');
+  // Basisschool Leuven is the other supervisor's site.
+  await expect(section).not.toContainText('Basisschool Leuven');
+});
+
 test('Kevin Vermeulen sees a permit ending before planned work, and Tom Wouters reads it', async ({
   page,
   browser,

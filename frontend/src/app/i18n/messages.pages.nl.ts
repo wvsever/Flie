@@ -1568,6 +1568,14 @@ export const pagesNl: PageMessages = {
   'ready.openSite': 'De werf openen',
   'ready.openWorkers': 'Medewerkers openen',
   'ready.openDossier': 'Het dossier openen',
+  // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
+  'ready.published':
+    'Deze controle leest de gepubliceerde planning, voor de werven waar je die dag ploegleider bent.',
+  'ready.askOffice':
+    'Het kantoor legt de tewerkstellingen en het dossier vast: vraag hen een hiaat bij een persoon in te vullen.',
+  'ready.overview': 'Nog niet klaar om te starten:',
+  'ready.overviewToday': 'Vandaag: {gaps} hiaten en {unknowns} open vragen',
+  'ready.overviewTomorrow': 'Morgen: {gaps} hiaten en {unknowns} open vragen',
   'ready.code.no-engagement':
     'geen tewerkstelling op deze dag, of gedeactiveerd. Verleng de tewerkstelling of verplaats de shift.',
   'ready.code.posting-unknown':

@@ -9,7 +9,7 @@ import type {
   ComplianceOverview,
   DossierDocument,
   DossierKind,
-  Worker,
+  Engagement,
   Worksite,
 } from '../api/models';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
@@ -60,18 +60,44 @@ export interface ReadyCheck {
   readonly readySites: readonly string[];
 }
 
+/** A planned worker as the check reads them: whether active, and the engagement on the day. */
+export interface ReadyWorker {
+  readonly id: string;
+  readonly active: boolean;
+  readonly engagements: readonly Pick<Engagement, 'startsOn' | 'endsOn' | 'postingStatus'>[];
+}
+
+/** A dossier entry as the check reads it: never its reference (ADR 0032 amendment). */
+export type ReadyDocument = Pick<
+  DossierDocument,
+  'workerId' | 'kind' | 'label' | 'validFrom' | 'validUntil'
+>;
+
+/** What `GET /ready-check` returns for one day: the plan and what it names, in the caller's scope. */
+export interface ReadyCheckAnswer {
+  readonly date: string;
+  /** The draft for administrators; the published plan for a supervisor's own sites. */
+  readonly plan: 'draft' | 'published';
+  readonly unpublished: boolean;
+  readonly shifts: readonly PlannedShift[];
+  readonly workers: readonly (ReadyWorker & { readonly displayName: string })[];
+  readonly documents: readonly ReadyDocument[];
+  readonly worksites: readonly Worksite[];
+  readonly permits: readonly SitePermit[];
+}
+
 export interface ReadyInputs {
   readonly date: string;
   readonly shifts: readonly PlannedShift[];
-  readonly workers: readonly Worker[];
-  readonly documents: readonly DossierDocument[];
-  readonly worksites: readonly Worksite[];
+  readonly workers: readonly ReadyWorker[];
+  readonly documents: readonly ReadyDocument[];
+  readonly worksites: readonly Pick<Worksite, 'id' | 'officialAttendanceUrl'>[];
   readonly compliance: ComplianceOverview;
   /** The permits recorded per site (BC16); absent where they could not be read. */
   readonly permits?: readonly SitePermit[];
 }
 
-const current = (document: DossierDocument, date: string): boolean => {
+const current = (document: ReadyDocument, date: string): boolean => {
   const state = validity(document, date);
   return state === 'valid' || state === 'ending';
 };
@@ -85,7 +111,7 @@ function workerItems(workerId: string, name: string, inputs: ReadyInputs): Ready
   const items: ReadyItem[] = [];
   const own = inputs.documents.filter((document) => document.workerId === workerId);
   // A qualification that ended, with no current one of the same name.
-  const ended = new Map<string, DossierDocument>();
+  const ended = new Map<string, ReadyDocument>();
   for (const document of own) {
     if (document.kind !== 'qualification' || document.label === null) continue;
     const key = document.label.toLocaleLowerCase();
@@ -182,4 +208,13 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
   return { date: inputs.date, items, readyWorkers, readySites };
+}
+
+/** How many gaps and open questions a check found. */
+export function readyCounts(check: ReadyCheck): {
+  readonly gaps: number;
+  readonly unknowns: number;
+} {
+  const gaps = check.items.filter((item) => item.kind === 'gap').length;
+  return { gaps, unknowns: check.items.length - gaps };
 }

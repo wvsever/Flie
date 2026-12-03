@@ -1,6 +1,6 @@
 # ADR 0032 — A ready-to-start check, worked out in the browser
 
-Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d).
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d). The [amendment for a supervisor's view and a count on the Overview](#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026) is proposed, awaiting acceptance.
 
 ## Context
 
@@ -40,3 +40,21 @@ Where the build differs in detail from the decision above, as accepted:
 ## Amendment: permits recorded for a site (3 December 2026)
 
 Accepted by the project owner on 3 December 2026 with [ADR 0036](0036-site-permits.md) for BC16's first slice; the decision above is unchanged. The check reads one more answer, the site permits (`GET /site-permits`), and adds one more gap: a planned site where a permit recorded for it ended before the day and no permit of the same kind is valid that day (*extend the permit on the site page, or move the shift*), linking to the site page. A site with no permit recorded, or a kind never recorded for it, gives nothing: the check adds no rule on when a permit is needed. The section still loads with the Plan page, so the first download does not grow.
+
+## Amendment: a supervisor's view and a count on the Overview (3 December 2026)
+
+Status: proposed, awaiting the project owner's acceptance. Built locally with synthetic data for BC11's second slice. The decision above stays in force for administrators except where this section says otherwise.
+
+**Context.** BC11 asks that a supervisor sees the check for their own scope and that the office sees at a glance whether anything is open. A supervisor could read the sites they supervise today, the obligations evaluated for a day and those sites' permits, but not the plan, the people or the dossier (`GET /plan`, `GET /workers` and `GET /dossier` answer 403). An Overview count for administrators built from the first slice's six requests would cost twelve requests for two days on every visit to Today.
+
+**Decision.**
+
+- **One narrow read, `GET /ready-check?date=`,** for today or tomorrow in the company's time zone only (any other day is 422; workers get 403). It returns what the check reads and nothing more: the shifts planned that day, the planned workers with whether they are active and only the engagements that cover the day (start, end and posting status), their Limosa, A1 and qualification entries with only the kind, the qualification's name and the first and last day (never the reference, country, note or who checked it, and no other kind), the planned sites and those sites' permits. The check is still worked out in the browser with the same rules; the page reads this answer and `GET /compliance?date=`, two requests instead of six.
+- **Scope from the server.** An administrator reads the draft for every site, with whether it differs from the published plan, as before. A supervisor reads the **published** plan, the one the crew was told, and only shifts at the sites they supervise on that day according to their own assignments (the same rule as `GET /compliance?date=`). The draft stays the office's: a shift planned but not yet published does not show. Nothing in the request widens the scope; a parameter such as a site or a role is ignored.
+- **Where a supervisor sees it.** The same **Ready to start** section, on the **Obligations** page, which supervisors already open and which holds the same day's obligations. It says that it reads the published plan for the sites they supervise. Site items link to the site page; items about a person name the gap and the action without a link, since engagements and the dossier are the office's pages, and the section says once to ask the office.
+- **The count on the Overview.** Administrators and supervisors see on **Today**, when anything is open, *Not ready to start yet* with today's and tomorrow's gaps and open questions, each a link that opens the section on that day: on the Plan page for an administrator, on Obligations for a supervisor (`#ready-today` and `#ready`). It makes the same reads as the section for both days, so it shows what the section would show. A failure leaves the count out; the rest of the Overview does not depend on it.
+- **Unchanged.** No rule about what the law requires is added; the check still never says that a declaration, Limosa notification or Dimona exists, and checks nothing with a government service. No table or migration.
+
+**Consequences.** A supervisor learns, for the people planned at their own sites, whether how they are engaged is recorded, whether a posted worker has a current Limosa or A1 entry, and whether a named qualification has ended; the privacy inventory records this. The Overview makes four more requests (two days, two reads each), all small D1 reads within the free tier. The first download does not grow (298.95 kB): the section, its rules and the count load with the pages that show them.
+
+**Not in this slice.** The reminder the evening before: it would need a scheduled job and a way to send it (e-mail or a notification), which is server scheduling this slice does not add; the Overview count is what a supervisor or the office sees when they open Flie. Dimona references remain BC4's remaining work.

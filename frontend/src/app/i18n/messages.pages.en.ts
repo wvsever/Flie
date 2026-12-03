@@ -1549,6 +1549,14 @@ export const pagesEn = {
   'ready.openSite': 'Open the site',
   'ready.openWorkers': 'Open Workers',
   'ready.openDossier': 'Open the dossier',
+  // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
+  'ready.published':
+    'This check reads the published plan, for the sites you supervise on this day.',
+  'ready.askOffice':
+    'The office records engagements and the dossier: ask them to fill a gap about a person.',
+  'ready.overview': 'Not ready to start yet:',
+  'ready.overviewToday': 'Today: {gaps} gaps and {unknowns} open questions',
+  'ready.overviewTomorrow': 'Tomorrow: {gaps} gaps and {unknowns} open questions',
   'ready.code.no-engagement':
     'no engagement on this day, or deactivated. Extend the engagement, or move the shift.',
   'ready.code.posting-unknown':

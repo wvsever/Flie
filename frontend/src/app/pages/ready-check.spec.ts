@@ -1,20 +1,33 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import type { DossierDocument } from '../api/models';
+import { ActivatedRoute, provideRouter } from '@angular/router';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
-import { compliance, document, shift, site, worker, worksite } from '../testing/ready-check';
+import {
+  compliance,
+  document,
+  readyAnswer,
+  shift,
+  site,
+  worker,
+  worksite,
+} from '../testing/ready-check';
 import { ReadyCheckSection } from './ready-check';
+import type { ReadyDocument } from './ready-check-rules';
 import type { SitePermit } from './site-permit-rules';
 
 const TODAY = localToday('Europe/Brussels');
 const TOMORROW = shiftDays(TODAY, 1);
 
-async function render() {
+async function render(fragment: string | null = null) {
   TestBed.configureTestingModule({
-    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    providers: [
+      provideHttpClient(),
+      provideHttpClientTesting(),
+      provideRouter([]),
+      { provide: ActivatedRoute, useValue: { snapshot: { fragment } } },
+    ],
   });
   const http = TestBed.inject(HttpTestingController);
   const fixture = TestBed.createComponent(ReadyCheckSection);
@@ -22,35 +35,36 @@ async function render() {
   await settle(fixture);
   const root = fixture.nativeElement as HTMLElement;
   const text = (): string => root.textContent.replace(/\s+/g, ' ');
-  /** Answers the six reads for a day, with the given dossier and site permits. */
+  /** Answers the two reads for a day, with the given dossier and site permits. */
   const answer = (
     date: string,
-    documents: readonly DossierDocument[],
+    documents: readonly ReadyDocument[],
     permits: readonly SitePermit[] = [],
+    plan: 'draft' | 'published' = 'draft',
   ) => {
-    http.expectOne(`/api/v1/plan?from=${date}&to=${date}`).flush({
-      shifts: [
-        shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane', date),
-        shift('w2', 'Piotr (synthetic)', 's1', 'Harbour Lane', date),
-        shift('w3', 'Ben (synthetic)', 's2', 'Mill Road', date),
-      ],
-      unpublished: true,
-    });
-    http.expectOne('/api/v1/workers').flush({
-      workers: [
-        worker('w1', 'Ana (synthetic)', 'domestic'),
-        worker('w2', 'Piotr (synthetic)', 'posted'),
-        worker('w3', 'Ben (synthetic)', 'domestic'),
-      ],
-    });
-    http.expectOne('/api/v1/dossier').flush({ documents, onwardSubcontracting: [] });
-    http
-      .expectOne('/api/v1/worksites')
-      .flush({ worksites: [worksite('s1', 'Harbour Lane'), worksite('s2', 'Mill Road')] });
+    http.expectOne(`/api/v1/ready-check?date=${date}`).flush(
+      readyAnswer({
+        date,
+        plan,
+        unpublished: plan === 'draft',
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane', date),
+          shift('w2', 'Piotr (synthetic)', 's1', 'Harbour Lane', date),
+          shift('w3', 'Ben (synthetic)', 's2', 'Mill Road', date),
+        ],
+        workers: [
+          worker('w1', 'Ana (synthetic)', 'domestic'),
+          worker('w2', 'Piotr (synthetic)', 'posted'),
+          worker('w3', 'Ben (synthetic)', 'domestic'),
+        ],
+        documents,
+        worksites: [worksite('s1', 'Harbour Lane'), worksite('s2', 'Mill Road')],
+        permits,
+      }),
+    );
     http
       .expectOne(`/api/v1/compliance?date=${date}`)
       .flush(compliance([site('s1', 'Harbour Lane', 'd1'), site('s2', 'Mill Road', null)]));
-    http.expectOne('/api/v1/site-permits').flush({ permits, reminderDays: 14 });
   };
   const open = async () => {
     const details = root.querySelector('details');
@@ -147,18 +161,35 @@ describe('ReadyCheckSection', () => {
     const { fixture, http, root, open } = await render();
     await open();
     http
-      .expectOne(`/api/v1/plan?from=${TOMORROW}&to=${TOMORROW}`)
+      .expectOne(`/api/v1/ready-check?date=${TOMORROW}`)
       .flush({ reason: 'forbidden' }, { status: 403, statusText: 'Forbidden' });
-    for (const url of [
-      '/api/v1/workers',
-      '/api/v1/dossier',
-      '/api/v1/worksites',
-      '/api/v1/site-permits',
-    ])
-      http.expectOne(url).flush({});
     http.expectOne(`/api/v1/compliance?date=${TOMORROW}`).flush({});
     await settle(fixture);
     expect(root.querySelector('[role=alert]')).not.toBeNull();
     expect(root.querySelector('.items')).toBeNull();
+  });
+
+  it("shows a supervisor's check on the published plan, with person gaps left to the office", async () => {
+    const { fixture, http, root, text, answer, open } = await render();
+    await open();
+    answer(TOMORROW, [], [], 'published');
+    await settle(fixture);
+    expect(text()).toContain('reads the published plan, for the sites you supervise');
+    expect(text()).not.toContain('this check reads the draft');
+    expect(text()).toContain('ask them to fill a gap about a person');
+    const links = [...root.querySelectorAll('.items a')].map((a) => a.getAttribute('href'));
+    // Only the site has a link: the dossier and Workers are the office's pages.
+    expect(links).toEqual(['/sites/s2']);
+    expect(text()).toContain('Piotr (synthetic)');
+    http.verify();
+  });
+
+  it('opens itself on today when the Overview links to #ready-today', async () => {
+    const { fixture, http, root } = await render('ready-today');
+    await settle(fixture);
+    expect(root.querySelector('details')?.open).toBe(true);
+    http.expectOne(`/api/v1/ready-check?date=${TODAY}`);
+    http.expectOne(`/api/v1/compliance?date=${TODAY}`);
+    expect(root.querySelector('[aria-pressed="true"]')?.textContent.trim()).toBe('Today');
   });
 });

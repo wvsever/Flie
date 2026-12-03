@@ -116,6 +116,7 @@ import {
 } from '../application/dossier';
 import { D1DossierStore } from './adapters/d1-dossier-store';
 import * as sitePermits from '../application/site-permits';
+import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import {
   emailSignature,
@@ -1154,6 +1155,16 @@ const SITE_PERMIT_HANDLERS = {
   ),
   'sitePermitSettings.update': siteMutation((c, b) =>
     sitePermits.updateSitePermitSettings(sitePermitDeps(c), c.actor, b),
+  ),
+  // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
+  'readyCheck.get': siteRead(
+    (c) =>
+      readyCheckInputs(
+        { ...c.sites, permits: new D1SitePermitStore(c.env.DB) },
+        c.actor,
+        c.url.searchParams.get('date'),
+      ),
+    (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 

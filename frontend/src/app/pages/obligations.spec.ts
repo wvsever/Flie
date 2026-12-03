@@ -26,8 +26,24 @@ describe('Obligations', () => {
     const root = fixture.nativeElement as HTMLElement;
     const heading = root.querySelector('h1');
     expect(heading?.textContent.trim()).toBe('Obligations');
-    const card = root.querySelector('section[aria-labelledby]');
+    const card = root.querySelector('flie-compliance-card section[aria-labelledby]');
     expect(card?.getAttribute('aria-labelledby')).toBe(heading?.id);
     expect(root.textContent).toContain('No active sites to check.');
+    // A supervisor's ready-to-start check for their own sites, closed until opened (BC11).
+    const ready = root.querySelector('flie-ready-check section');
+    expect(ready?.getAttribute('aria-labelledby')).toBe('ready-heading');
+    expect(ready?.querySelector('details')?.open).toBe(false);
+    http.verify();
+  });
+
+  it('leaves the ready-to-start check to the Plan page for administrators', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    TestBed.inject(Session).user.set({ id: 'u', displayName: 'Alex', role: 'admin' });
+    const fixture = TestBed.createComponent(Obligations);
+    fixture.detectChanges();
+    await settle(fixture);
+    expect((fixture.nativeElement as HTMLElement).querySelector('flie-ready-check')).toBeNull();
   });
 });

@@ -8,7 +8,7 @@ import type {
   Worker,
   Worksite,
 } from '../api/models';
-import type { PlannedShift } from '../pages/ready-check-rules';
+import type { PlannedShift, ReadyCheckAnswer } from '../pages/ready-check-rules';
 
 export const DAY = '2026-12-04';
 
@@ -120,3 +120,16 @@ export const shift = (
   worksiteLabel: string,
   date = DAY,
 ): PlannedShift => ({ workerId, workerName, worksiteId, worksiteLabel, date });
+
+/** An answer of `GET /ready-check`, as the server would scope it. */
+export const readyAnswer = (over: Partial<ReadyCheckAnswer> = {}): ReadyCheckAnswer => ({
+  date: DAY,
+  plan: 'draft',
+  unpublished: false,
+  shifts: [],
+  workers: [],
+  documents: [],
+  worksites: [],
+  permits: [],
+  ...over,
+});

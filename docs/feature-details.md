@@ -558,11 +558,13 @@ An operator deploys a separate installation with `DEMO_MODE=public-demo`, synthe
 
 **Ready-to-start check**
 
-**Status** — Partly implemented (BC11 first slice, 3 December 2026, [ADR 0032](adr/0032-ready-to-start-check.md)): administrators open **Ready to start** on the Plan page for today or tomorrow and see each planned worker and site that is not ready, as a gap from the installation's own records or as an open question where the rule is not validated, with the next action and who is ready. Dimona references, a supervisor's view and a reminder the evening before are not built.
+**Status** — Partly implemented (BC11 first slice, 3 December 2026, [ADR 0032](adr/0032-ready-to-start-check.md)): administrators open **Ready to start** on the Plan page for today or tomorrow and see each planned worker and site that is not ready, as a gap from the installation's own records or as an open question where the rule is not validated, with the next action and who is ready. Second slice done locally the same day ([ADR 0032 amendment](adr/0032-ready-to-start-check.md#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026), proposed): a supervisor opens the same check on **Obligations** for the published plan at the sites they supervise, and **Today**'s Overview counts the gaps and open questions for today and tomorrow, each linking to the check. Dimona references and a reminder the evening before are not built.
 
 The evening before and on the day, show the office every planned worker and site that is not ready: no Dimona or Limosa reference on file where one applies, an ended engagement, a missing declaration of works or official registration link, or an expired safety qualification. Each item names the gap and the next action. Flie checks only what is recorded in the installation and never states that a government declaration exists.
 
 **Delivery tickets** [BC11](belgian-construction-plan.md#ticket-bc11).
+
+**Acceptance scenario (second slice)** — Publish a plan with a worker at a supervisor's site whose qualification ended last week and a worker at another supervisor's site. The supervisor opens **Ready to start** on Obligations from the Overview's count and sees the first as a gap, with no link to the dossier, and nothing of the other site; a shift planned after publishing does not show. A worker's request for the same read is refused.
 
 **Acceptance scenario** — Plan three workers for tomorrow: one complete, one posted worker without a Limosa reference and one on a site without a declaration reference. The office sees two gaps with their actions and no gap for the first. Filling in a reference clears its gap. A worker or supervisor sees nothing beyond their own scope. A rule the project could not validate shows as unknown, not as ready.
 
