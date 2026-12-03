@@ -114,6 +114,14 @@ import {
 } from '../application/dossier';
 import { D1DossierStore } from './adapters/d1-dossier-store';
 import {
+  addInvoiceLine,
+  changeInvoiceLine,
+  decideInvoiceLine,
+  readAgencyWeek,
+  type AgencyInvoiceDeps,
+} from '../application/agency-invoices';
+import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
+import {
   emailSignature,
   listSignatures,
   signWorkOrder,
@@ -205,6 +213,7 @@ interface Context {
     MaterialDeps &
     ChainDeps &
     DossierDeps &
+    AgencyInvoiceDeps &
     SignatureDeps &
     PlanningDeps &
     RetentionDeps &
@@ -583,6 +592,17 @@ const SITE_HANDLERS = {
     }),
   'dossierDocument.update': siteMutation((c, b) => updateDocument(c.sites, c.actor, id(c), b)),
   'engagement.posting.set': siteMutation((c, b) => setPosting(c.sites, c.actor, id(c), b)),
+  'agencyInvoices.get': siteRead(
+    (c) => readAgencyWeek(c.sites, c.actor, c.url.searchParams.get('week')),
+    (value) => value,
+  ),
+  'agencyInvoiceLines.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await addInvoiceLine(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'agencyInvoiceLine.update': siteMutation((c, b) => changeInvoiceLine(c.sites, c.actor, id(c), b)),
+  'agencyInvoiceLine.decide': siteMutation((c, b) => decideInvoiceLine(c.sites, c.actor, id(c), b)),
   'worksites.list': siteRead(
     (c) => sites.listWorksites(c.sites, c.actor),
     (worksites) => ({ worksites }),
@@ -1924,6 +1944,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     materials: new D1MaterialStore(env.DB),
     chain: new D1ChainStore(env.DB),
     dossier: new D1DossierStore(env.DB),
+    agencyInvoices: new D1AgencyInvoiceStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
     mail: mailSender(env),
     companyName: async () => (await deps.store.getCompany())?.displayName ?? 'Flie',

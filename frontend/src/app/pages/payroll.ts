@@ -6,7 +6,7 @@ import {
   signal,
   type OnInit,
 } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
@@ -30,13 +30,18 @@ import { PayrollMappingEditor } from './payroll-mapping';
  */
 @Component({
   selector: 'flie-payroll',
-  imports: [PayrollMappingEditor],
+  imports: [PayrollMappingEditor, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split">
       <header class="page-header">
         <h1>{{ i18n.t('payroll.title') }}</h1>
         <p class="muted">{{ i18n.t('payroll.intro') }}</p>
+        <p class="small">
+          <a routerLink="agency-invoices" [queryParams]="{ week: week() }">{{
+            i18n.t('payroll.agencyLink')
+          }}</a>
+        </p>
       </header>
 
       <nav class="week-nav" [attr.aria-label]="i18n.t('timesheets.week')">

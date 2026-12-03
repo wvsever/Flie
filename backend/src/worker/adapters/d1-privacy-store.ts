@@ -233,6 +233,20 @@ const SECTIONS: readonly {
           FROM worker_official_ids WHERE worker_id = ?1`,
   },
   {
+    // Agency invoices (BC15, ADR 0038): the hours an agency invoiced for this person, and what
+    // the office decided about them, withdrawn lines too.
+    name: 'agencyInvoiceLines',
+    by: 'worker',
+    sql: `SELECT l.id, e.display_name AS agency, l.week_start AS weekStart,
+            l.invoice_reference AS invoiceReference, l.invoiced_minutes AS invoicedMinutes,
+            l.decision, l.decision_note AS decisionNote,
+            l.decided_approved_minutes AS decidedApprovedMinutes, u.display_name AS decidedBy,
+            l.decided_at AS decidedAt, l.withdrawn_at AS withdrawnAt
+          FROM agency_invoice_lines l JOIN employers e ON e.id = l.employer_id
+            LEFT JOIN users u ON u.id = l.decided_by
+          WHERE l.worker_id = ?1 ORDER BY l.week_start, l.created_at`,
+  },
+  {
     // The dossier (BC4, ADR 0031): the documents recorded for this person, withdrawn ones too.
     name: 'dossierDocuments',
     by: 'worker',

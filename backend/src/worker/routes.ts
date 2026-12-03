@@ -43,6 +43,10 @@ export type RouteId =
   | 'dossier.get'
   | 'dossierDocuments.create'
   | 'dossierDocument.update'
+  | 'agencyInvoices.get'
+  | 'agencyInvoiceLines.create'
+  | 'agencyInvoiceLine.update'
+  | 'agencyInvoiceLine.decide'
   | 'engagement.posting.set'
   | 'project.update'
   | 'worksites.list'
@@ -256,6 +260,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/dossier', methods: { GET: 'dossier.get' } },
   { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
   { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },
+  { path: '/agency-invoices', methods: { GET: 'agencyInvoices.get' } },
+  { path: '/agency-invoice-lines', methods: { POST: 'agencyInvoiceLines.create' } },
+  { path: '/agency-invoice-lines/:id', methods: { PATCH: 'agencyInvoiceLine.update' } },
+  { path: '/agency-invoice-lines/:id/decision', methods: { PUT: 'agencyInvoiceLine.decide' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
   { path: '/projects/:id', methods: { PATCH: 'project.update' } },
   {

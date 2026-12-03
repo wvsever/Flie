@@ -70,6 +70,13 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO worker_official_ids (worker_id, national_number_ciphertext, national_number_last4, updated_by, updated_at) VALUES (?, 'v1.c3ludGhldGlj.c2VhbGVk', '8901', ?, ?)",
     ).bind(ROBIN, DEMO.admin, at),
+    // An agency invoice line (BC15, ADR 0038): the hours an agency invoiced for Robin.
+    env.DB.prepare(
+      "INSERT INTO employers (id, display_name, temporary_agency, created_at, updated_at) VALUES ('4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d09', 'Example Temp Agency (demo)', 1, ?, ?)",
+    ).bind(at, at),
+    env.DB.prepare(
+      "INSERT INTO agency_invoice_lines (id, employer_id, week_start, worker_id, invoice_reference, invoiced_minutes, created_at, updated_at) VALUES (?, '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d09', '2026-06-01', ?, 'SYNTH-INV-1', 2400, ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
     // A dossier document (BC4, ADR 0031): a reference and its days, never a copy.
     env.DB.prepare(
       "INSERT INTO dossier_documents (id, worker_id, kind, reference, issuing_country, valid_from, valid_until, created_at, updated_at) VALUES (?, ?, 'a1', 'SYNTH-A1-1', 'PL', '2026-05-01', '2026-10-31', ?, ?)",
@@ -150,6 +157,7 @@ describe('personal data export', () => {
       [
         'absenceRequests',
         'absences',
+        'agencyInvoiceLines',
         'assignments',
         'auditEvents',
         'crewMessagesReceived',

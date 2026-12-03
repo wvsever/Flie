@@ -606,7 +606,7 @@ A worker photographs a receipt for parking, fuel or a small purchase, enters the
 
 **Temporary agency workers and agency invoices**
 
-**Status** — Planned.
+**Status** — Partly done. The first slice works locally with synthetic data ([ADR 0038](adr/0038-agency-workers.md), proposed, awaiting acceptance): an employer is marked as a temporary work agency; administrators type per agency and week the invoice reference and each worker's invoiced hours under **Payroll → Agency invoices**, see the difference with the approved hours, and accept or dispute each line with a note. Not yet: receiving invoices over Peppol, amounts and rates, and a validated official registration under the agency's number ([Q-98da0e39-f7df-4816-8979-129e392d5f4f](open-questions-details.md#q-98da0e39-f7df-4816-8979-129e392d5f4f)).
 
 Record a temporary agency worker under the agency as employer, with the dated engagement. Their approved hours in Flie are compared with the hours on the agency's invoice per week, and differences are listed for the office.
 

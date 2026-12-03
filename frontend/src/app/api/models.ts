@@ -88,7 +88,28 @@ export interface Employer {
   readonly id: string;
   readonly displayName: string;
   readonly ownCompany: boolean;
+  /** A temporary work agency, the legal employer of the workers it places (BC15, ADR 0038). */
+  readonly temporaryAgency: boolean;
   readonly state: RecordState;
+  readonly version: number;
+}
+
+export type AgencyDecision = 'open' | 'accepted' | 'disputed';
+
+/** The hours an agency's invoice lists for one worker and week, typed by hand (BC15, ADR 0038). */
+export interface AgencyInvoiceLine {
+  readonly id: string;
+  readonly employerId: string;
+  readonly weekStart: string;
+  readonly workerId: string;
+  readonly invoiceReference: string;
+  readonly invoicedMinutes: number;
+  readonly decision: AgencyDecision;
+  readonly decisionNote: string | null;
+  /** The approved minutes the decision was made against; null when nothing was approved. */
+  readonly decidedApprovedMinutes: number | null;
+  readonly decidedAt: string | null;
+  readonly decidedByName: string | null;
   readonly version: number;
 }
 

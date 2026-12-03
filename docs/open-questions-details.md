@@ -233,3 +233,23 @@ Still needs portal access or a person:
 **Status** — Open. **Owner** — Identity/deployment maintainer. **Milestone** — Before BC18's first slice is released.
 
 **Evidence that closes it** — The provider's current terms and limits for its built-in email sender versus a custom mail provider, a staging run that sends a code to a synthetic customer address, and the recorded cost at an expected number of customers. The hosted demo's Auth0 set-up ([D-37b57347-eaf2-4818-bcbb-54f3466608a2](decisions-details.md#d-37b57347-eaf2-4818-bcbb-54f3466608a2)) shows the flow works, not that it suits production.
+
+## Q-98da0e39-f7df-4816-8979-129e392d5f4f
+
+**The agency's company number on an agency worker's official registrations**
+
+**Question** — Flie records an agency worker's official attendance registration under the employer of the engagement in force that day, which is the agency ([ADR 0038](adr/0038-agency-workers.md)), as the [Belgium research](belgium.md) reads art. 31ter § 2 and 31octies and CIaO questions 25 and 26. Do CIaO and Checkinatwork accept the agency's company number for a worker at the user company's site with no field naming the user company, and does anything change when the agency worker is also posted from abroad?
+
+**Status** — Open. **Owner** — Government integration maintainer. **Milestone** — Before an agency worker's registration is sent outside the mock (BE3).
+
+**Evidence that closes it** — The current CIaO and Checkinatwork contracts for the employer field, and a simulation run that registers a synthetic agency worker under a synthetic agency number at a synthetic user company's site, with the response recorded.
+
+## Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d
+
+**Agency workers in the payroll file**
+
+**Question** — The payroll week and the payroll file ([ADR 0023](adr/0023-payroll-mappings.md)) include every approved week, including those of workers whose employer is a temporary work agency, who are paid by the agency. Should the file leave out workers whose engagement that week is not with the own company, or mark them, and what do payroll offices expect?
+
+**Status** — Open. **Owner** — Product lead. **Milestone** — Before BC15 is released.
+
+**Evidence that closes it** — A payroll office's or pilot company's answer on whether agency workers' hours belong in their import, and the owner's decision recorded in the decisions register.

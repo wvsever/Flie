@@ -11,6 +11,7 @@ const OWN: Employer = {
   id: 'e0',
   displayName: 'Synthetic Builders',
   ownCompany: true,
+  temporaryAgency: false,
   state: 'active',
   version: 1,
 };
@@ -18,6 +19,7 @@ const SUB: Employer = {
   id: 'e1',
   displayName: 'Roofing (synthetic)',
   ownCompany: false,
+  temporaryAgency: false,
   state: 'active',
   version: 1,
 };

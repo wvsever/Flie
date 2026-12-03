@@ -47,7 +47,7 @@ export const routes: Routes = [
       {
         path: 'payroll',
         canActivate: [adminOnly],
-        loadComponent: () => import('./pages/payroll').then((m) => m.Payroll),
+        loadChildren: () => import('./pages/payroll.routes'),
       },
       {
         path: 'sites',
