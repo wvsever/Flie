@@ -77,6 +77,6 @@ test('an administrator publishes a plan, changes it, and the worker sees what ch
 test('settings moved to the account menu for administrators', async ({ page }) => {
   await signInAs(page, /Alex Admin/);
   await page.getByRole('button', { name: 'Account' }).or(page.locator('summary')).first().click();
-  await page.getByRole('link', { name: 'Settings' }).click();
+  await page.locator('.account-panel').getByRole('link', { name: 'Settings' }).click();
   await expect(page).toHaveURL(/\/settings$/);
 });

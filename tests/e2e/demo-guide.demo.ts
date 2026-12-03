@@ -69,9 +69,9 @@ test.describe('as a worker, on a phone', () => {
 
 test('Tom Wouters reviews weeks, the approval history and work to accept', async ({ page }) => {
   await signInAs(page, 'Tom Wouters');
-  await expect(page.getByText('Weken goed te keuren')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Weken goed te keuren' })).toBeVisible();
   await expect(
-    page.getByRole('link', { name: /Dakgoot achtergevel vervangen · Rijwoning Brugge/ }),
+    page.getByRole('link', { name: /Dakgoot achtergevel vervangen.*Rijwoning Brugge/ }),
   ).toBeVisible();
 
   await page.goto('/timesheets');

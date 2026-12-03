@@ -72,6 +72,44 @@ describe('Today', () => {
     expect(root.textContent.match(/not linked to a worker record/g)).toHaveLength(1);
   });
 
+  it('gives an administrator without a worker record the company, not a time card', async () => {
+    TestBed.configureTestingModule({
+      imports: [Today],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    TestBed.inject(Session).user.set({ id: 'u', displayName: 'Alex Admin', role: 'admin' });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(Today);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/me/day').flush({ date: '2026-06-10', worker: null, assignments: [] });
+    http.match('/api/v1/health').forEach((request) => {
+      request.flush({ status: 'ok' });
+    });
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    // No working-time card or site card that could only say the account has no worker record.
+    expect(root.querySelector('flie-time-card')).toBeNull();
+    expect(root.querySelector('[aria-labelledby="site-heading"]')).toBeNull();
+    expect(root.querySelector('[aria-labelledby="overview-heading"]')).not.toBeNull();
+    const shortcuts = root.querySelector('[aria-labelledby="admin-heading"]');
+    expect(
+      [...(shortcuts?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href')),
+    ).toEqual([
+      '/people',
+      '/workers',
+      '/payroll',
+      '/vehicles',
+      '/official-attendance',
+      '/settings',
+    ]);
+    expect(shortcuts?.textContent).toContain('You have no worker record');
+    http
+      .match(() => true)
+      .forEach((request) => {
+        request.flush({});
+      });
+  });
+
   it('gives a supervisor today’s obligations per site in the overview, reloaded with it', async () => {
     TestBed.configureTestingModule({
       imports: [Today],
