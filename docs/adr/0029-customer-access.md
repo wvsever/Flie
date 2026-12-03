@@ -1,6 +1,6 @@
 # ADR 0029 — Customer access to their own projects
 
-Status: accepted by the project owner on 3 December 2026 as the design of ticket [BC18](../belgian-construction-plan.md#ticket-bc18). The first delivery slice works locally with synthetic data (3 December 2026); the link and later slices are planned. See [what the first slice does](#first-slice-3-december-2026). Register entries: [D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe](../decisions-details.md#d-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe), risk [K-2a62bbd6-1245-4272-ad1e-4dd706e4092e](../risks-details.md#k-2a62bbd6-1245-4272-ad1e-4dd706e4092e) and open question [Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](../open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1).
+Status: accepted by the project owner on 3 December 2026 as the design of ticket [BC18](../belgian-construction-plan.md#ticket-bc18). The first two delivery slices work locally with synthetic data (3 December 2026); photos and approvals are planned. See [what the first slice does](#first-slice-3-december-2026) and [the second](#second-slice-the-read-only-link-3-december-2026). Register entries: [D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe](../decisions-details.md#d-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe), risk [K-2a62bbd6-1245-4272-ad1e-4dd706e4092e](../risks-details.md#k-2a62bbd6-1245-4272-ad1e-4dd706e4092e) and open question [Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](../open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1).
 
 ## Context
 
@@ -52,11 +52,21 @@ Implemented locally with synthetic data: customer records, invitations, sign-in,
 - **Rate limits.** Every request from a signed-in customer counts against the change limit under the customer's key. A refusal is logged but not shown to administrators yet.
 - **Retention.** Expired and revoked customer sessions and spent customer invitations are deleted nightly. Archived projects with customer access, and archived sites with visits, are kept until their own retention is decided.
 
-Not yet done in this slice: deactivating a customer when no access is left, deleting customer records and visits after a period, and including customers in personal data export and erasure (see [Amendment: ending access, export and erasure](#amendment-ending-access-export-and-erasure)); the read-only link ([Second slice](#second-slice-the-read-only-link)); photos (slice 3) and approvals (slice 4).
+Not yet done in this slice: deactivating a customer when no access is left, deleting customer records and visits after a period, and including customers in personal data export and erasure (see [Amendment: ending access, export and erasure](#amendment-ending-access-export-and-erasure)); the read-only link (now done; see the [second slice](#second-slice-the-read-only-link-3-december-2026)); photos (slice 3) and approvals (slice 4).
 
-## Second slice: the read-only link
+## Second slice: the read-only link (3 December 2026)
 
-Status: in progress; not yet merged. This section will record what the second slice builds and the choices made.
+Implemented locally with synthetic data (migration 0038, `project_links`). In the **Customer visits** section of a site's page, an administrator lists a project's links (the office's own note, state, expiry, how often and when last opened), makes one with a note and an expiry, and revokes one after confirming. The link's URL, `/customer/link#token=…`, is shown once with a copy button and the warning that anyone who has it sees the visit dates. Anyone who opens it sees the company's name, the project's label and the visits as a customer's own page shows them, with no action. Choices made while building it:
+
+- **Same visits, no flags.** The link reuses the selection a customer with an account gets (confirmed, done and cancelled visits from 30 days ago, by date and window) and leaves out flags. It shows no street address, worker, time, hour or cost, and no photos until slice 3.
+- **Expiry.** A local date in the company's time zone, from today through today + 90 days, defaulting to 30 days ahead in the app. The link works through that date. There is no limit on the number of links per project: the office's note says which is which.
+- **Token.** 256 random bits, base64url, returned only in the answer that makes the link; only its SHA-256 hash is stored and no log line or audit event holds it. A repeated request with the same client id returns the link with no token, so the token is never shown twice. The app reads the token from the fragment, removes it from the address bar and posts it to `POST /project-link/view`.
+- **One answer for every unusable link.** An unknown, revoked or expired token and an archived project all answer 404 `link-unusable`, and the page says the link no longer works. Each successful opening increments the count and sets the time of the last opening; failed ones are not counted.
+- **Administrators only.** Supervisors and employees are refused (403) on the three staff routes. Making a link is refused on demo installations, as customer invitations are.
+- **Rate limit.** Opening a link counts against the sign-in limit per client address ([ADR 0015](0015-rate-limits.md)), so guessing tokens costs as much as guessing sign-ins. Its route id does not start with `customer.`, so no session of either kind is resolved for it.
+- **Audit.** Making and revoking a link write `project-link.created` and `project-link.revoked` with the project id; openings are counted on the link, not audited. Those events go with the audit sweep once the link is deleted.
+- **Retention.** The nightly run deletes links 30 days after they were revoked or expired, as invitations, and the links of a project archived more than 30 days ago. An archived project is deleted by the ended-records sweep only once its links are gone, so the night never fails on them.
+- **The page.** `/customer/link` sits in the lazily loaded customer routes, outside the customer sign-in guard, and its words are in the page catalogues, so the first download does not grow.
 
 ## Amendment: ending access, export and erasure
 
