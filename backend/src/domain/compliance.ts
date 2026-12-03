@@ -41,6 +41,12 @@ export type NextAction =
   | 'configure-ciao-start'
   | 'ask-adviser';
 
+/**
+ * When a duty is due, as the register records it (ADR 0025, deadlines amendment). A duty
+ * without a recorded deadline has none.
+ */
+export type Timing = 'before-work-each-day' | 'in-real-time';
+
 export type ComplianceReason =
   // required
   | 'threshold-reached'
@@ -116,6 +122,8 @@ export interface RuleVersion {
   readonly validated: boolean;
   /** The duty each party has where the obligation is required. A party without one has none. */
   readonly duties: Readonly<Partial<Record<Party, NextAction>>>;
+  /** When each party's duty is due, where the register records it. */
+  readonly timing?: Readonly<Partial<Record<Party, Timing>>>;
   readonly decide: (facts: SiteFacts) => Decision;
 }
 
@@ -128,6 +136,8 @@ export interface Evaluation {
   readonly state: ComplianceState;
   readonly reason: ComplianceReason;
   readonly nextAction: NextAction | null;
+  /** When the duty is due; only on a required evaluation whose rule records it. */
+  readonly timing?: Timing;
 }
 
 const WELFARE_ACT: LegalSource = {
@@ -191,6 +201,7 @@ export const RULES: readonly RuleVersion[] = [
     validUntil: null,
     validated: true,
     duties: { company: 'register-ciaw-before-work' },
+    timing: { company: 'before-work-each-day' },
     decide: attendance(['construction', 'ready-mixed-concrete'], 'ciaw'),
   },
   {
@@ -206,6 +217,7 @@ export const RULES: readonly RuleVersion[] = [
       company: 'provide-registration-means',
       'person-on-site': 'register-arrival-departure',
     },
+    timing: { 'person-on-site': 'in-real-time' },
     decide: attendance(['construction', 'ready-mixed-concrete'], 'ciao'),
   },
   {
@@ -221,6 +233,7 @@ export const RULES: readonly RuleVersion[] = [
       company: 'provide-registration-means',
       'person-on-site': 'register-start-end-breaks',
     },
+    timing: { 'person-on-site': 'in-real-time' },
     decide: attendance(['cleaning'], 'ciao'),
   },
   {
@@ -308,7 +321,9 @@ export function evaluate(
   if (decision.state === 'unknown')
     return result(rule.version, decision, nextForUnknown(decision.reason));
   if (decision.state === 'not-applicable') return result(rule.version, decision, null);
-  return result(rule.version, decision, duty);
+  const timing = rule.timing?.[party];
+  const required = result(rule.version, decision, duty);
+  return timing === undefined ? required : { ...required, timing };
 }
 
 /** Every obligation for one site, day and party, in catalogue order. */

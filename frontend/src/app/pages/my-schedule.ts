@@ -3,7 +3,9 @@ import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
+import { Icon } from '../shared/icon';
 import { localToday, shiftDays } from '../shared/today';
+import { AGENDA_STYLES, CARD_HEAD_STYLES } from '../shared/card-styles';
 
 interface ScheduleShift {
   readonly id: string;
@@ -29,46 +31,50 @@ interface Schedule {
 @Component({
   selector: 'flie-my-schedule',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: `
-    .shift {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 0.75rem;
-      padding: 0.5rem 0;
-      border-top: 1px solid var(--border);
-    }
-    .shift:first-child {
-      border-top: 0;
-    }
-    .shift-day {
-      min-width: 5.5rem;
-      font-weight: 600;
-    }
-    .shift-what {
-      color: var(--muted);
-    }
-    .more {
-      min-height: 44px;
-      margin-top: 0.5rem;
-    }
-  `,
+  imports: [Icon],
+  styles: [
+    CARD_HEAD_STYLES,
+    AGENDA_STYLES,
+    `
+      .notice ul {
+        margin: 0.25rem 0 0;
+        padding-left: 1.25rem;
+      }
+      .notice p {
+        margin: 0;
+      }
+      .notice {
+        margin-bottom: 0.75rem;
+      }
+      .revision {
+        margin: -0.5rem 0 0.75rem 2.75rem;
+      }
+      .more {
+        min-height: 44px;
+        margin-top: 0.75rem;
+      }
+    `,
+  ],
   template: `
     <section class="card" aria-labelledby="schedule-heading">
-      <h2 id="schedule-heading">{{ i18n.t('schedule.title') }}</h2>
+      <div class="card-head">
+        <span class="card-icon"><flie-icon name="hours" /></span>
+        <h2 id="schedule-heading">{{ i18n.t('schedule.title') }}</h2>
+      </div>
+      @if (schedule()?.revision; as revision) {
+        <p class="muted small revision">
+          {{
+            i18n.t('schedule.revision', {
+              n: revision.number,
+              time: i18n.formatDate(revision.publishedAt, company.timeZone(), 'short'),
+            })
+          }}
+          @if (offline()) {
+            · {{ i18n.t('schedule.offline') }}
+          }
+        </p>
+      }
       @if (schedule(); as s) {
-        @if (s.revision; as revision) {
-          <p class="muted small">
-            {{
-              i18n.t('schedule.revision', {
-                n: revision.number,
-                time: i18n.formatDate(revision.publishedAt, company.timeZone(), 'short'),
-              })
-            }}
-            @if (offline()) {
-              · {{ i18n.t('schedule.offline') }}
-            }
-          </p>
-        }
         @if (newer(); as previous) {
           <div class="notice" role="status">
             <p>{{ i18n.t('schedule.changed', { from: previous }) }}</p>
@@ -85,20 +91,25 @@ interface Schedule {
             }
           </div>
         }
-        <ul class="rows">
-          @for (shift of all() ? s.shifts : s.shifts.slice(0, FIRST); track shift.id) {
-            <li class="shift">
-              <span class="shift-day">{{ day(shift.date) }}</span>
-              <span class="shift-what"
-                >{{ shift.startsAt }}–{{ shift.endsAt }} · {{ shift.worksiteLabel }}</span
-              >
-            </li>
-          } @empty {
-            <li class="muted">
-              {{ s.revision === null ? i18n.t('schedule.none') : i18n.t('schedule.empty') }}
-            </li>
-          }
-        </ul>
+        @if (s.shifts.length > 0) {
+          <ul class="agenda">
+            @for (shift of all() ? s.shifts : s.shifts.slice(0, FIRST); track shift.id) {
+              <li class="shift" [attr.data-today]="shift.date === todayDate() ? '' : null">
+                <span class="agenda-day shift-day">{{ day(shift.date) }}</span>
+                <span class="agenda-slot">
+                  <span class="agenda-time">{{ shift.startsAt }}–{{ shift.endsAt }}</span>
+                  <span class="agenda-what"
+                    ><span class="visually-hidden"> · </span>{{ shift.worksiteLabel }}</span
+                  >
+                </span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="muted">
+            {{ s.revision === null ? i18n.t('schedule.none') : i18n.t('schedule.empty') }}
+          </p>
+        }
         @if (s.shifts.length > FIRST) {
           <button
             type="button"
@@ -146,6 +157,10 @@ export class MySchedule implements OnInit {
       this.offline.set(cached !== undefined);
       if (cached === undefined) this.schedule.set({ revision: null, shifts: [], changes: [] });
     }
+  }
+
+  protected todayDate(): string {
+    return localToday(this.company.timeZone());
   }
 
   protected changeLabel(kind: 'added' | 'removed' | 'changed'): string {

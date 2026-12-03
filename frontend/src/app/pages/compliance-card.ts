@@ -11,6 +11,7 @@ import { Api, ApiError } from '../api/api';
 import type {
   ComplianceEvaluation,
   ComplianceNextAction,
+  ComplianceTiming,
   ComplianceOverview,
   SiteCompliance,
 } from '../api/models';
@@ -254,6 +255,10 @@ const REASONS: readonly string[] = [
                               }
                             </span>
                           }
+                          @if (line.timing; as timing) {
+                            <br />
+                            <span class="small">{{ i18n.t(timingKey(timing)) }}</span>
+                          }
                         </li>
                       }
                     </ul>
@@ -408,6 +413,10 @@ export class ComplianceCard implements OnInit {
 
   protected stateKey(row: Pick<ComplianceLine, 'state'>): MessageKey {
     return `compliance.state.${row.state}` as MessageKey;
+  }
+
+  protected timingKey(timing: ComplianceTiming): MessageKey {
+    return `compliance.timing.${timing}` as MessageKey;
   }
 
   protected actionKey(action: ComplianceNextAction): MessageKey {

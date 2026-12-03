@@ -1,65 +1,83 @@
-import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnInit,
+} from '@angular/core';
 import { HealthService } from '../api/health.service';
 import { I18n } from '../i18n/i18n.service';
+import { Icon } from '../shared/icon';
+import { PILL_STYLES } from '../shared/card-styles';
 
 type ViewState = 'checking' | 'available' | 'unavailable';
 
+/**
+ * Whether this device reaches the Flie service: a compact status line with a button to check
+ * again. The words carry the state; the colour only repeats it.
+ */
 @Component({
   selector: 'flie-health-status',
+  imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: `
-    :host {
-      display: block;
-    }
-    /* A quiet line under the greeting: the state with a dot, and "Check again" beside it. It
-       stays a named region so readers can find it, without taking a card's room on a phone. */
-    .health {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0 0.5rem;
-      font-size: 0.875rem;
-    }
-    .health h2 {
-      margin: 0;
-      font-size: inherit;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .health .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-      margin: 0;
-      font-weight: 600;
-    }
-    .dot {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 50%;
-      background: var(--muted);
-    }
-    .status[data-state='available'] {
-      color: var(--ok);
-    }
-    .status[data-state='available'] .dot {
-      background: var(--ok);
-    }
-    .status[data-state='unavailable'] {
-      color: var(--danger);
-    }
-    .status[data-state='unavailable'] .dot {
-      background: var(--danger);
-    }
-    .health .link-button {
-      font-size: inherit;
-    }
-  `,
+  styles: [
+    PILL_STYLES,
+    `
+      .health {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.5rem;
+      }
+
+      .health h2 {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      .health .status {
+        margin: 0;
+        padding-block: 0.25rem;
+        font-size: 0.875rem;
+      }
+
+      .recheck {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        color: var(--muted);
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .recheck:hover:not(:disabled) {
+        color: var(--text);
+        border-color: var(--border);
+      }
+
+      .recheck:disabled {
+        opacity: 0.5;
+        cursor: progress;
+      }
+    `,
+  ],
   template: `
     <section class="health" aria-labelledby="health-heading">
       <h2 id="health-heading">{{ i18n.t('health.title') }}</h2>
-      <p class="status" [attr.data-state]="state()" role="status" aria-live="polite">
-        <span class="dot" aria-hidden="true"></span>
+      <p
+        class="pill status"
+        [attr.data-state]="state()"
+        [attr.data-tone]="tone()"
+        role="status"
+        aria-live="polite"
+      >
         @switch (state()) {
           @case ('checking') {
             {{ i18n.t('health.checking') }}
@@ -72,11 +90,16 @@ type ViewState = 'checking' | 'available' | 'unavailable';
           }
         }
       </p>
-      @if (state() !== 'checking') {
-        <button type="button" class="link-button" (click)="refresh()">
-          {{ i18n.t('health.recheck') }}
-        </button>
-      }
+      <button
+        type="button"
+        class="recheck"
+        [attr.aria-label]="i18n.t('health.recheck')"
+        [title]="i18n.t('health.recheck')"
+        (click)="refresh()"
+        [disabled]="state() === 'checking'"
+      >
+        <flie-icon name="refresh" [size]="18" />
+      </button>
     </section>
   `,
 })
@@ -84,6 +107,10 @@ export class HealthStatus implements OnInit {
   private readonly health = inject(HealthService);
   protected readonly i18n = inject(I18n);
   protected readonly state = signal<ViewState>('checking');
+  protected readonly tone = computed(() => {
+    const state = this.state();
+    return state === 'available' ? 'ok' : state === 'unavailable' ? 'warn' : null;
+  });
 
   ngOnInit(): void {
     void this.refresh();

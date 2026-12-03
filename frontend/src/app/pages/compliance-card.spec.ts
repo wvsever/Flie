@@ -93,6 +93,7 @@ const OVERVIEW: ComplianceOverview = {
           state: 'required',
           reason: 'threshold-reached',
           nextAction: 'register-ciaw-before-work',
+          timing: 'before-work-each-day',
         },
         {
           obligation: 'attendance-ciao-construction',
@@ -189,6 +190,8 @@ describe('ComplianceCard', () => {
     expect(text).toContain('Harbour Lane renovation');
     expect(text).toContain('1 required, 2 not decided yet');
     expect(text).toContain('Daily presence in Checkinatwork (CIAW)');
+    // A required duty names its recorded deadline.
+    expect(text).toContain('Due: each working day, before work begins.');
     expect(text).toContain('Why: This site has no declaration of works for this day');
     expect(text).toContain('No explanation is available for this result.');
     expect(text).toContain('Not applicable (1)');

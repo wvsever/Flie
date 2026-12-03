@@ -69,6 +69,40 @@ describe('Outbox', () => {
     expect(outbox.confirmed().map((action) => action.id)).toEqual(['a1', 'a2']);
   });
 
+  it('tries again after a run that ended offline, when a sync was asked for while it was sending', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
+    // Offline: the run's send fails. The device reconnects while that send is still failing,
+    // and the reconnect's sync must not just wait for the run that has already tried a1.
+    const offlineRun = outbox.sync();
+    await flushMicrotasks();
+    const failing = http.expectOne('/api/v1/me/time-events');
+    const reconnect = outbox.sync();
+    failing.error(new ProgressEvent('error'), { status: 0, statusText: 'Unknown Error' });
+    expect(await offlineRun).toBe('offline');
+    await flushMicrotasks();
+    http
+      .expectOne('/api/v1/me/time-events')
+      .flush({ replayed: false }, { status: 201, statusText: 'Created' });
+    expect(await reconnect).toBe('synced');
+    expect(outbox.pending()).toEqual([]);
+  });
+
+  it('runs at most once more for a burst of calls made while a run is sending', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
+    const run = outbox.sync();
+    await flushMicrotasks();
+    const calls = [outbox.sync(), outbox.sync(), outbox.sync()];
+    expect(new Set(calls).size).toBe(1);
+    http
+      .expectOne('/api/v1/me/time-events')
+      .flush({ replayed: false }, { status: 201, statusText: 'Created' });
+    expect(await run).toBe('synced');
+    expect(await Promise.all(calls)).toEqual(['synced', 'synced', 'synced']);
+    http.expectNone('/api/v1/me/time-events');
+  });
+
   it('keeps an action waiting, not refused, on too many requests, and resends it after Retry-After', async () => {
     const outbox = setup();
     await outbox.add('/me/time-events', { id: 'a1', type: 'start' });

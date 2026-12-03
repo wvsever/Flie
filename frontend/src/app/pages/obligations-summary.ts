@@ -21,12 +21,16 @@ import { I18n } from '../i18n/i18n.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     h3 {
-      margin: 0 0 0.25rem;
-      font-size: 1rem;
+      margin: 0 0 0.375rem;
+      font-size: 0.9375rem;
     }
     ul {
+      display: grid;
+      gap: 0.25rem;
       margin: 0;
-      padding-left: 1.1rem;
+      padding: 0;
+      list-style: none;
+      font-size: 0.9375rem;
     }
   `,
   template: `

@@ -101,3 +101,17 @@ Proposed and accepted by the project owner on 2 December 2026, for the fourth sl
 - **Not kept.** Per-person evaluations are computed on request and stored nowhere. They hold no new personal data beyond the assignment and name the role already sees. Keeping them as evidence is a later amendment.
 - **Cost.** The Overview reads one more D1 query, the assignments active on the day with worker names, whatever the number of sites. The worker's call reads the caller's worker, their assignments, those sites and projects, the day's declarations, a fixed number.
 - **Not in this amendment:** kept evaluations per person, facts about a person (employer, self-employed, posting), a person's duties on another day, notifications, and anything sent to an authority.
+
+## Amendment: deadlines (2 December 2026)
+
+Proposed on 2 December 2026 for the fifth slice of BC1, awaiting the project owner's acceptance. Implemented locally with synthetic data. It adds no obligation: it records when the existing duties are due, only where the register records it.
+
+- **A deadline is part of the rule version.** Each version records, per party, when its duty is due. Only two deadlines are recorded, both in [belgium.md](../belgium.md) with their sources:
+  - **CIAW daily presence** (the company): each working day, before work begins (Welfare Act of 4 August 1996, arts. 31bis to 31octies).
+  - **CIaO arrival and departure, and start, end and breaks** (the person on site): in real time, when it happens. The official service refuses a registration more than 10 minutes old (CIaO contract, since 11 December 2025).
+
+  The company's duty to provide a means of registration, and the declaration of works, have no recorded deadline and show none. A changed deadline is a new rule version, as any change is.
+- **Shown only when required.** An evaluation carries its deadline (`timing`) only when its state is required and its party has that duty. Unknown and not applicable carry none, so a deadline is never shown for something Flie cannot say is due.
+- **Fixed wording, no clock.** The deadline is a fixed phrase ("before work begins each working day", "when it happens, at most 10 minutes late"), worded in three languages by the page. Flie computes no time of day from the plan: planned shifts may be drafts, and a deadline must not depend on them.
+- **Kept records.** A kept evaluation's deadline follows from the rule version it kept, so nothing new is stored and staleness is unchanged.
+- **Not in this amendment:** deadlines for the declaration of works, Catena or any regional rule; reminders or notifications; a computed time of day.

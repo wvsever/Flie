@@ -13,141 +13,135 @@ import type { Dashboard, RateLimitAlerts } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
+import { CARD_HEAD_STYLES } from '../shared/card-styles';
+import { Icon } from '../shared/icon';
 import { ObligationsSummary } from './obligations-summary';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
 @Component({
   selector: 'flie-overview',
-  imports: [ObligationsSummary, RouterLink],
+  imports: [Icon, ObligationsSummary, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: `
-    .overview-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0 0.75rem;
-    }
-    .overview-head h2 {
-      margin: 0;
-    }
-    .overview-head p {
-      margin: 0;
-    }
-    .overview-head .link-button {
-      min-height: 36px;
-    }
-    /* Four counts at a glance: two by two on a phone, one row when there is room. The label
+  styles: [
+    CARD_HEAD_STYLES,
+    `
+      .card-meta .link-button {
+        min-height: 32px;
+        font-size: inherit;
+      }
+      /* Four counts at a glance: two by two on a phone, one row when there is room. The label
        comes first for screen readers ("Working now 2"); the number is drawn above it. */
-    .tiles {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.5rem;
-      margin: 0.75rem 0 0;
-      padding: 0;
-      list-style: none;
-    }
-    @container overview (min-width: 34rem) {
       .tiles {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-    .tile {
-      display: flex;
-      flex-direction: column-reverse;
-      justify-content: flex-end;
-      gap: 0.125rem;
-      min-height: 4.75rem;
-      padding: 0.625rem 0.75rem;
-      border-radius: 10px;
-      background: var(--surface-2);
-    }
-    .tile .label {
-      margin: 0;
-      font-size: 0.875rem;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--muted);
-      overflow-wrap: anywhere;
-      hyphens: auto;
-    }
-    .tile .count {
-      font-size: 1.75rem;
-      font-weight: 700;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-    .tile[data-attention] {
-      background: var(--accent-soft);
-    }
-    .tile[data-attention] .label,
-    .tile[data-attention] .count {
-      color: var(--accent);
-    }
-    .details {
-      display: grid;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    @container overview (min-width: 40rem) {
-      .details {
+        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
       }
-    }
-    .details h3 {
-      margin: 0 0 0.25rem;
-      font-size: 1rem;
-    }
-    /* Rows divided by a line rather than bullets, so long names wrap cleanly. */
-    .rows {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .rows li {
-      overflow-wrap: anywhere;
-      padding: 0.5rem 0;
-      border-top: 1px solid var(--border);
-    }
-    .rows li:last-child {
-      padding-bottom: 0;
-    }
-    .rows .who {
-      font-weight: 600;
-    }
-    .rows .muted {
-      display: block;
-      font-size: 0.875rem;
-    }
-    .rows a {
-      display: block;
-      font-weight: 600;
-    }
-    .all-clear {
-      margin: 1rem 0 0;
-    }
-    .overview-foot {
-      margin-top: 1rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-    }
-    .overview-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 1rem;
-      margin: 0.75rem 0 0;
-    }
-    :host {
-      display: block;
-      container: overview / inline-size;
-    }
-  `,
+      @container overview (min-width: 34rem) {
+        .tiles {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .tile {
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+        gap: 0.125rem;
+        min-height: 4.75rem;
+        padding: 0.625rem 0.75rem;
+        border-radius: 10px;
+        background: var(--surface-2);
+      }
+      .tile .label {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+        hyphens: auto;
+      }
+      .tile .count {
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+      }
+      .tile[data-attention] {
+        background: var(--accent-soft);
+      }
+      .tile[data-attention] .label,
+      .tile[data-attention] .count {
+        color: var(--accent);
+      }
+      .details {
+        display: grid;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      @container overview (min-width: 40rem) {
+        .details {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .details h3 {
+        margin: 0 0 0.25rem;
+        font-size: 1rem;
+      }
+      /* Rows divided by a line rather than bullets, so long names wrap cleanly. */
+      .rows {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .rows li {
+        overflow-wrap: anywhere;
+        padding: 0.5rem 0;
+        border-top: 1px solid var(--border);
+      }
+      .rows li:last-child {
+        padding-bottom: 0;
+      }
+      .rows .who {
+        font-weight: 600;
+      }
+      .rows .muted {
+        display: block;
+        font-size: 0.875rem;
+      }
+      .rows a {
+        display: block;
+        font-weight: 600;
+      }
+      .all-clear {
+        margin: 1rem 0 0;
+      }
+      .overview-foot {
+        margin-top: 1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
+      }
+      .overview-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        margin: 0.75rem 0 0;
+      }
+      :host {
+        display: block;
+        container: overview / inline-size;
+      }
+    `,
+  ],
   template: `
     <section class="card" aria-labelledby="overview-heading">
-      <div class="overview-head">
+      <div class="card-head">
+        <span class="card-icon"><flie-icon name="overview" /></span>
         <h2 id="overview-heading">{{ i18n.t('overview.title') }}</h2>
         @if (figures(); as f) {
-          <p class="muted small">
+          <p class="card-meta">
             {{ i18n.t('overview.asOf', { time: clock(f.asOf) }) }}
             <button type="button" class="link-button" (click)="refresh()">
               {{ i18n.t('overview.refresh') }}

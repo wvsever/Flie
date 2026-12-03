@@ -162,7 +162,7 @@ const SEARCH_ABOVE = 8;
           <flie-language-picker [hideLabel]="true" />
         </div>
 
-        <div class="sign-in-main">
+        <div class="sign-in-main sign-in-main-top">
           <div class="auth-card sign-in-card">
             <header class="auth-header">
               <!-- On a phone the card names the company; on a wide screen the brand panel does. -->
