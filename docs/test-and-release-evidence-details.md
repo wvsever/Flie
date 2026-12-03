@@ -1546,7 +1546,7 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Expense receipts by photo**
 
-**Gate** — BC14 ([ADR 0037](adr/0037-expense-receipts.md), proposed)
+**Gate** — BC14 ([ADR 0037](adr/0037-expense-receipts.md), accepted 3 December 2026)
 
 **Required evidence** — A receipt submitted offline arriving once on reconnect; another site's supervisor unable to open it or its photo; a rejected receipt keeping its reason and adding no cost; the accountant's file listing approved receipts with date, amount, project and worker reference; storage budget, retention, export and erasure covering receipts; and, later, physical phones with camera photos.
 

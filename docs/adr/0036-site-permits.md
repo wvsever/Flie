@@ -1,6 +1,6 @@
 # ADR 0036 — Municipal and road-authority permits per site, recorded by hand
 
-Status: proposed on 3 December 2026 for the first slice of ticket [BC16](../belgian-construction-plan.md#ticket-bc16). Implemented locally with synthetic data at the project owner's request; awaiting the owner's acceptance. Register entry: [D-195faa81-57c5-45b9-8b27-71767d7feb0f](../decisions-details.md#d-195faa81-57c5-45b9-8b27-71767d7feb0f).
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC16](../belgian-construction-plan.md#ticket-bc16). Implemented locally with synthetic data. Register entry: [D-195faa81-57c5-45b9-8b27-71767d7feb0f](../decisions-details.md#d-195faa81-57c5-45b9-8b27-71767d7feb0f).
 
 ## Context
 

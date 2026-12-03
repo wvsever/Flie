@@ -723,7 +723,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Municipal and road-authority permits per site, recorded by hand**
 
-**Status** — Proposed, 3 December 2026, for BC16's first slice; implemented locally with synthetic data at the project owner's request and awaiting the owner's acceptance.
+**Status** — Accepted by the project owner on 3 December 2026, for BC16's first slice; implemented locally with synthetic data.
 
 **Decision and reason** — Administrators record per site the permits a municipality or road authority issued (container, scaffold or crane on the public road, parking ban, road closure, or another with a name): who issued it, the reference, the first and last day and the conditions, never a copy of the document. A permit is extended by changing its last day, audited as an extension, or removed; the audit trail holds the site, kind and version only. The site's supervisor reads them on the site page; workers see none. The Overview reminds administrators of permits ending within a company-set number of days (14 by default), and the Plan and the ready-to-start check show shifts planned after a permit ended with no later permit of the same kind, all worked out in the browser. Flie requests no permit and says nothing for a site with no permit recorded, because the register records no rule on when one is needed.
 
@@ -737,7 +737,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Expense receipts by photo, sent with the photo through the outbox and decided on their version**
 
-**Status** — Proposed, 3 December 2026; implemented locally with synthetic data at the project owner's request, awaiting the owner's acceptance.
+**Status** — Accepted by the project owner on 3 December 2026; implemented locally with synthetic data.
 
 **Decision and reason** — BC14's first slice. A worker records a receipt's photo, amount in euro cents, day, a category from a fixed list and a site (or a work order on it) they were assigned to that day. The receipt and its photo go as one multipart request through the existing outbox with an id chosen on the phone, so a resend is a replay and the receipt never exists without its photo. The photo is a private object under the photo pipeline's rules: resized on the phone, type checked from the bytes, served only after authorisation, counted in the photo storage budget and deleted with the decided receipt after the photo retention period. A supervisor of the site or an administrator approves or rejects it on its version; a rejection keeps its reason. Costs per project and the accountant's CSV of approved receipts are made in the browser. Flie makes no VAT or reimbursement decision.
 

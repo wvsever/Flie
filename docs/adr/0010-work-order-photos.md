@@ -22,6 +22,6 @@ Crews need to show what they did, and supervisors need to see it before acceptin
 
 The cost workload measured 10 D1 rows written and 1 R2 write per photo. For 25 workers taking two 150 KB photos a day, that is about 1.7 GB a year before backups, inside the R2 free storage for several years, if the company keeps that pace and no backup copies. Not yet built: thumbnails and derivatives, AVIF, an optional original, EXIF location stripping beyond what re-encoding removes, and photos outside work orders.
 
-## Amendment: expense receipts share the budget and retention (proposed, 3 December 2026)
+## Amendment: expense receipts share the budget and retention (accepted 3 December 2026)
 
-Expense receipt photos ([ADR 0037](0037-expense-receipts.md), proposed) are stored in the same private bucket under `receipts/`, count in this storage budget and follow this retention period, counted from the receipt's decision. This decision is otherwise unchanged.
+Expense receipt photos ([ADR 0037](0037-expense-receipts.md), accepted) are stored in the same private bucket under `receipts/`, count in this storage budget and follow this retention period, counted from the receipt's decision. This decision is otherwise unchanged.

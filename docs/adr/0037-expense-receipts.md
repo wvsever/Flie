@@ -1,6 +1,6 @@
 # ADR 0037 — Expense receipts by photo
 
-Status: proposed on 3 December 2026 for the first slice of ticket [BC14](../belgian-construction-plan.md#ticket-bc14). Implemented locally with synthetic data at the project owner's request; awaiting the owner's acceptance. Register entry: [D-dd90e146-65c5-4933-921b-3cad7fed7574](../decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574).
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC14](../belgian-construction-plan.md#ticket-bc14). Implemented locally with synthetic data. Register entry: [D-dd90e146-65c5-4933-921b-3cad7fed7574](../decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574).
 
 ## Context
 
