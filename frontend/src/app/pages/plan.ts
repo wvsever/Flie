@@ -17,6 +17,7 @@ import { holdFocus } from '../shared/focus';
 import { RouterLink } from '@angular/router';
 import { AbsenceReview } from './absence-review';
 import { ReadyCheckSection } from './ready-check';
+import { SitePermitGaps } from './site-permit-gaps';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 
 interface PlanShift {
@@ -24,6 +25,8 @@ interface PlanShift {
   readonly workerId: string;
   readonly workerName: string;
   readonly worksiteLabel: string;
+  /** The site's id, for the permit check (BC16). */
+  readonly worksiteId: string;
   readonly date: string;
   readonly startsAt: string;
   readonly endsAt: string;
@@ -55,7 +58,7 @@ interface Plan {
 /** Administrators plan shifts per worker and site, then publish a revision workers see. */
 @Component({
   selector: 'flie-plan',
-  imports: [AbsenceReview, ReadyCheckSection, RouterLink],
+  imports: [AbsenceReview, ReadyCheckSection, RouterLink, SitePermitGaps],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .page.plan-page {
@@ -390,6 +393,7 @@ interface Plan {
           </section>
 
           <flie-ready-check />
+          <flie-site-permit-gaps [shifts]="plan()?.shifts ?? []" />
           <flie-absence-review (changed)="reload()" />
         </div>
 

@@ -274,6 +274,12 @@ export interface DemoText {
     readonly ticket: string;
     readonly rejected: string;
   };
+  /** Site permits (BC16): an invented road authority and conditions, never a real permit. */
+  readonly sitePermits: {
+    readonly authority: string;
+    readonly containerConditions: string;
+    readonly scaffoldConditions: string;
+  };
 }
 
 export const TEXT: Record<DemoLanguage, DemoText> = {
@@ -410,6 +416,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       ticket: 'Trein naar de werf (demo)',
       rejected: 'Tanken met de eigen wagen wordt via de kilometervergoeding betaald.',
     },
+    sitePermits: {
+      authority: 'Wegbeheerder van de gemeente (demo)',
+      containerConditions: 'Alleen op werkdagen. Voetpad vrijhouden en signalisatie plaatsen.',
+      scaffoldConditions: 'Doorgang van 1,5 m voor voetgangers. Verlichting bij duisternis.',
+    },
   },
   fr: {
     company: 'Flie Demo',
@@ -543,6 +554,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       toll: 'Péage du tunnel vers le chantier (démo)',
       ticket: 'Train vers le chantier (démo)',
       rejected: 'Le carburant de la voiture personnelle passe par l’indemnité kilométrique.',
+    },
+    sitePermits: {
+      authority: 'Gestionnaire de voirie de la commune (démo)',
+      containerConditions:
+        'Uniquement en semaine. Laisser le trottoir libre et placer la signalisation.',
+      scaffoldConditions: 'Passage de 1,5 m pour les piétons. Éclairage la nuit.',
     },
   },
 };

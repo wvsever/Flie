@@ -7,6 +7,7 @@ import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { compliance, document, shift, site, worker, worksite } from '../testing/ready-check';
 import { ReadyCheckSection } from './ready-check';
+import type { SitePermit } from './site-permit-rules';
 
 const TODAY = localToday('Europe/Brussels');
 const TOMORROW = shiftDays(TODAY, 1);
@@ -21,8 +22,12 @@ async function render() {
   await settle(fixture);
   const root = fixture.nativeElement as HTMLElement;
   const text = (): string => root.textContent.replace(/\s+/g, ' ');
-  /** Answers the five reads for a day, with the given dossier. */
-  const answer = (date: string, documents: readonly DossierDocument[]) => {
+  /** Answers the six reads for a day, with the given dossier and site permits. */
+  const answer = (
+    date: string,
+    documents: readonly DossierDocument[],
+    permits: readonly SitePermit[] = [],
+  ) => {
     http.expectOne(`/api/v1/plan?from=${date}&to=${date}`).flush({
       shifts: [
         shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane', date),
@@ -45,6 +50,7 @@ async function render() {
     http
       .expectOne(`/api/v1/compliance?date=${date}`)
       .flush(compliance([site('s1', 'Harbour Lane', 'd1'), site('s2', 'Mill Road', null)]));
+    http.expectOne('/api/v1/site-permits').flush({ permits, reminderDays: 14 });
   };
   const open = async () => {
     const details = root.querySelector('details');
@@ -103,13 +109,52 @@ describe('ReadyCheckSection', () => {
     http.verify();
   });
 
+  it('names a site whose permit ended before the day, and clears it once the permit is extended (BC16)', async () => {
+    const { fixture, http, root, text, answer, open } = await render();
+    await open();
+    const container: SitePermit = {
+      id: 'p1',
+      worksiteId: 's1',
+      kind: 'container',
+      label: null,
+      authority: 'Exampletown (synthetic)',
+      reference: null,
+      validFrom: shiftDays(TOMORROW, -10),
+      validUntil: shiftDays(TOMORROW, -3),
+      conditions: null,
+      version: 1,
+    };
+    answer(TOMORROW, [a1], [container]);
+    await settle(fixture);
+    const items = [...root.querySelectorAll('.items li')].map((item) =>
+      item.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(items[0]).toContain(
+      'Harbour Lane: the permit “Container on the public road” recorded for this site ended on',
+    );
+    expect(text()).not.toContain('Sites ready: Harbour Lane.');
+    // Tomorrow again, after the permit was extended on the site page.
+    [...root.querySelectorAll<HTMLButtonElement>('.days button')][1]?.click();
+    await settle(fixture);
+    answer(TOMORROW, [a1], [{ ...container, validUntil: shiftDays(TOMORROW, 4), version: 2 }]);
+    await settle(fixture);
+    expect(text()).not.toContain('Container on the public road');
+    expect(text()).toContain('Sites ready: Harbour Lane.');
+    http.verify();
+  });
+
   it('shows the reason when a read is refused', async () => {
     const { fixture, http, root, open } = await render();
     await open();
     http
       .expectOne(`/api/v1/plan?from=${TOMORROW}&to=${TOMORROW}`)
       .flush({ reason: 'forbidden' }, { status: 403, statusText: 'Forbidden' });
-    for (const url of ['/api/v1/workers', '/api/v1/dossier', '/api/v1/worksites'])
+    for (const url of [
+      '/api/v1/workers',
+      '/api/v1/dossier',
+      '/api/v1/worksites',
+      '/api/v1/site-permits',
+    ])
       http.expectOne(url).flush({});
     http.expectOne(`/api/v1/compliance?date=${TOMORROW}`).flush({});
     await settle(fixture);

@@ -1699,6 +1699,45 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
   return { documents: 6, domestic: own };
 }
 
+/**
+ * Site permits (BC16, ADR 0035): a container on the road at the Mechelen flats that ends this
+ * Friday while work is planned there next week, so the Plan shows the gap and the Overview
+ * reminds the office; a scaffold in Ghent valid for weeks; a parking ban in Leuven, which the
+ * other supervisor reads. Invented references only; nothing is requested from any authority.
+ */
+async function sitePermits(): Promise<number> {
+  const { authority, containerConditions, scaffoldConditions } = text.sitePermits;
+  const permits: Record<string, unknown>[] = [
+    {
+      worksiteId: siteIds.mechelen,
+      kind: 'container',
+      reference: 'SYNTH-PERMIT-0001',
+      validFrom: addDays(thisMonday, -14),
+      validUntil: addDays(thisMonday, 4),
+      conditions: containerConditions,
+    },
+    {
+      worksiteId: siteIds.ghent,
+      kind: 'scaffold',
+      reference: 'SYNTH-PERMIT-0002',
+      validFrom: addDays(thisMonday, -21),
+      validUntil: addDays(today, 45),
+      conditions: scaffoldConditions,
+    },
+    {
+      worksiteId: siteIds.leuven,
+      kind: 'parking-ban',
+      reference: 'SYNTH-PERMIT-0003',
+      validFrom: addDays(thisMonday, -7),
+      validUntil: addDays(thisMonday, 20),
+      conditions: null,
+    },
+  ];
+  for (const permit of permits)
+    await api('admin', 'POST', '/site-permits', { id: randomUUID(), authority, ...permit });
+  return permits.length;
+}
+
 async function regionsAndScope(): Promise<number> {
   let recorded = 0;
   for (const [site, region] of Object.entries(SITE_REGION) as [SiteKey, string][]) {
@@ -2132,6 +2171,7 @@ async function main(): Promise<void> {
     const scoped = await regionsAndScope();
     const chained = await projectChain();
     const { documents: dossierDocuments, domestic } = await dossier();
+    const permits = await sitePermits();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
@@ -2176,6 +2216,7 @@ async function main(): Promise<void> {
       ['a project chain with a declaration recorded', chained === 4],
       ['a dossier with an A1 ending next week', dossierDocuments === 6],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
+      ['site permits, one ending this Friday before planned work', permits === 3],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         domestic ===

@@ -174,7 +174,14 @@ export type RouteId =
   | 'expenseReceipts.submit'
   | 'expenseReceipts.mine'
   | 'expenseReceipt.image'
-  | 'expenseReceipt.decide';
+  | 'expenseReceipt.decide'
+  // Site permits (BC16, ADR 0035).
+  | 'sitePermits.list'
+  | 'sitePermits.create'
+  | 'sitePermit.update'
+  | 'sitePermit.remove'
+  | 'sitePermitSettings.get'
+  | 'sitePermitSettings.update';
 
 /** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
@@ -398,6 +405,15 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
   { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
   { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
+  { path: '/site-permits', methods: { GET: 'sitePermits.list', POST: 'sitePermits.create' } },
+  {
+    path: '/site-permits/:id',
+    methods: { PATCH: 'sitePermit.update', DELETE: 'sitePermit.remove' },
+  },
+  {
+    path: '/site-permit-settings',
+    methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },
+  },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

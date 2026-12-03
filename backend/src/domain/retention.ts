@@ -188,6 +188,8 @@ export const AUDIT_RECORD_TYPES = [
   // Expense receipts (BC14, ADR 0036): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',
+  // Site permits (BC16): their events go once the permit itself is deleted.
+  'site-permit',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

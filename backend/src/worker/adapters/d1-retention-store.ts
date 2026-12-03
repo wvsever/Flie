@@ -52,6 +52,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'visit-flag': 'SELECT 1 FROM visit_flags r WHERE r.id = a.resource_id',
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
+  'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -196,6 +197,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visit_flags t WHERE t.visit_id = visits.id)
        AND NOT EXISTS (SELECT 1 FROM visit_changes t WHERE t.visit_id = visits.id)`,
   },
+  // Site permits (BC16, ADR 0035) whose last day is before the cutoff day; a site keeps the
+  // permits still in their period, and goes once none is left.
+  {
+    count: 'sitePermits',
+    sql: `DELETE FROM site_permits WHERE id IN (
+     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)`,
+  },
   // A site's declarations of works go with it; the site follows once none is left.
   {
     sql: `DELETE FROM site_declarations WHERE worksite_id IN (
@@ -216,6 +224,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
        AND NOT EXISTS (SELECT 1 FROM site_declarations t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_official_places t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM site_permits t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   },
   // A customer deactivated before the cutoff goes with everything held about them: their
@@ -864,6 +873,7 @@ export class D1RetentionStore implements RetentionStore {
       visits: 0,
       customers: 0,
       customerAccess: 0,
+      sitePermits: 0,
     };
     ENDED_DELETES.forEach((statement, index) => {
       if (statement.count !== undefined) totals[statement.count] += changes(results[index]);

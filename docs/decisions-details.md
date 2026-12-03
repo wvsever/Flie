@@ -704,3 +704,16 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
 
 **Owning detail** — [ADR 0036](adr/0036-expense-receipts.md)
+## D-195faa81-57c5-45b9-8b27-71767d7feb0f
+
+**Municipal and road-authority permits per site, recorded by hand**
+
+**Status** — Proposed, 3 December 2026, for BC16's first slice; implemented locally with synthetic data at the project owner's request and awaiting the owner's acceptance.
+
+**Decision and reason** — Administrators record per site the permits a municipality or road authority issued (container, scaffold or crane on the public road, parking ban, road closure, or another with a name): who issued it, the reference, the first and last day and the conditions, never a copy of the document. A permit is extended by changing its last day, audited as an extension, or removed; the audit trail holds the site, kind and version only. The site's supervisor reads them on the site page; workers see none. The Overview reminds administrators of permits ending within a company-set number of days (14 by default), and the Plan and the ready-to-start check show shifts planned after a permit ended with no later permit of the same kind, all worked out in the browser. Flie requests no permit and says nothing for a site with no permit recorded, because the register records no rule on when one is needed.
+
+**Alternatives considered** — Storing the document as a file, which needs storage and retention of copies the slice does not need to remind anyone; reminders by e-mail, which need a mail provider and a schedule; warning about any planned site without a permit, which would decide a permit duty Flie cannot know; working the gaps out on the server, which the frontend-first rule leaves to the browser.
+
+**Affected tickets** — BC16, and later BC9 for regional permit conditions and the handover file.
+
+**Owning detail** — [ADR 0035](adr/0035-site-permits.md)
