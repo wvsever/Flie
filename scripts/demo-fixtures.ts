@@ -609,3 +609,9 @@ export const SNAGS: Record<
     { location: 'Hall d’entrée', description: 'La plinthe près de la porte d’entrée est abîmée.' },
   ],
 };
+
+/** The office's note on the read-only snag link it sent the roofer (BC19 second slice). */
+export const SNAG_LINK_LABEL: Record<DemoLanguage, string> = {
+  nl: 'Gestuurd naar de dakwerker',
+  fr: 'Envoyé au couvreur',
+};

@@ -57,6 +57,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
   snag: 'SELECT 1 FROM snags r WHERE r.id = a.resource_id',
+  'snag-link': 'SELECT 1 FROM snag_links r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -133,6 +134,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
   -- Snags (BC19) go under work-order retention once accepted; an unaccepted one keeps the site.
   OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
+  -- Read-only snag links (BC19) go within weeks of the archive (deleteSpentSnagLinks).
+  OR EXISTS (SELECT 1 FROM snag_links t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -499,6 +502,25 @@ export class D1RetentionStore implements RetentionStore {
            UNION SELECT id FROM project_links WHERE expires_on < ?2
            UNION SELECT l.id FROM project_links l JOIN projects p ON p.id = l.project_id
              WHERE p.state = 'archived' AND p.updated_at < ?1
+           LIMIT ?3)`,
+      )
+      .bind(beforeIso, beforeDate, limit)
+      .run();
+    return changes(result);
+  }
+
+  async deleteSpentSnagLinks(
+    beforeIso: string,
+    beforeDate: LocalDate,
+    limit: number,
+  ): Promise<number> {
+    const result = await this.db
+      .prepare(
+        `DELETE FROM snag_links WHERE id IN (
+           SELECT id FROM snag_links WHERE revoked_at < ?1
+           UNION SELECT id FROM snag_links WHERE expires_on < ?2
+           UNION SELECT l.id FROM snag_links l JOIN worksites s ON s.id = l.worksite_id
+             WHERE s.state = 'archived' AND s.updated_at < ?1
            LIMIT ?3)`,
       )
       .bind(beforeIso, beforeDate, limit)

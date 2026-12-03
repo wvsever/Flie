@@ -1567,6 +1567,29 @@ export const pagesEn = {
   'snags.error.too-many-photos': 'This snag already has 6 photos.',
   'snags.error.stale-version': 'Someone changed this snag meanwhile. Look at it again.',
   'snags.error.invalid-transition': 'This snag is no longer in that state.',
+  'snags.printFor': 'Print for',
+  'snags.printAll': 'All companies',
+  // Read-only snag links per subcontractor (BC19 second slice, ADR 0037 amendment).
+  'snagLinks.title': 'Links for subcontractors',
+  'snagLinks.intro':
+    'Send a subcontractor a link to the snags they are to fix on this site. It shows where each one is, what is wrong, its state, dates and photos, nothing about other companies or people, and allows no changes.',
+  'snagLinks.employer': 'Company',
+  'snagLinks.choose': 'Choose a company',
+  'snagLinks.employerOption': '{name} ({count} snags)',
+  'snagLinks.noEmployers':
+    'No other company is named to fix a snag on this site yet. Name who fixes a snag first.',
+  'snagLinks.labelHint': 'For example who you send it to. The subcontractor does not see it.',
+  'snagLinks.ready':
+    'Anyone with this link can see this company’s snags on this site and their photos, so share it only with that company. Flie sends no email. The link is shown only now.',
+  'snagLinks.url': 'Snag link “{label}”',
+  'snagLinks.for': 'for {company}',
+  'snagLinks.error.no-snags': 'This company has no snags on this site.',
+  'snagLink.title': 'Snags at {site}',
+  'snagLink.intro': '{company} shares the snags that {employer} is to fix on this site.',
+  'snagLink.recorded': 'recorded on {date}',
+  'snagLink.none': 'No snags on this site are assigned to your company at the moment.',
+  'snagLink.readOnly':
+    'This page only shows the snags. To report one fixed or ask about one, contact {company}.',
   'crewMessages.error.too-many-messages': 'This site already has 20 messages that day.',
   'sharedPhotos.title': 'Photos',
   'sharedPhotos.none': 'No photos are shared yet.',

@@ -1755,6 +1755,172 @@ paths:
               schema: { $ref: '#/components/schemas/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '429': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/snag-links:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSnagLinks
+      summary: A site's read-only snag links per subcontractor (BC19 second slice, ADR 0037 amendment). Administrators only.
+      description: >-
+        Newest first, at most 200. Never the token or its hash. employers lists the companies other than the
+        installation's own that are named to fix at least one of the site's snags: whom a new link can be for.
+        Supervisors and employees get 404, as for a site they cannot see.
+      responses:
+        '200':
+          description: The site's links and the companies a link can be for.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [links, employers]
+                properties:
+                  links:
+                    type: array
+                    items: { $ref: '#/components/schemas/SnagLink' }
+                  employers:
+                    type: array
+                    items: { $ref: '#/components/schemas/SnagLinkEmployer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createSnagLink
+      summary: Share a read-only link to one subcontractor's snags on this site. Administrators only.
+      description: >-
+        employerId must be a company other than the installation's own that is named on at least one of the site's
+        snags (422 no-snags otherwise). expiresOn is a local date in the company's time zone, from today through today +
+        90 days (422 past, too-far or date). 409 site-archived on an archived site. The 256-bit token is returned only in
+        this answer; only its SHA-256 hash is stored, and the app puts it in the link's fragment. The id is chosen by the
+        client: repeating the same request returns the link with token null, so the token is never shown twice; the id
+        with other values is 409 mutation-reused. Audited. 403 demo-disabled on a demo installation. Supervisors and
+        employees get 404.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, employerId, label, expiresOn]
+              properties:
+                id: { type: string, format: uuid }
+                employerId: { type: string, format: uuid }
+                label: { type: string, minLength: 1, maxLength: 80 }
+                expiresOn: { type: string, format: date }
+      responses:
+        '201':
+          description: Created, or a replay of the same request (token null).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [link, token]
+                properties:
+                  link: { $ref: '#/components/schemas/SnagLink' }
+                  token: { type: [string, 'null'] }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /snag-links/{id}/revoke:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: revokeSnagLink
+      summary: End a read-only snag link at once. Administrators only; revoking a revoked link returns it unchanged.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The revoked link.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SnagLink' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /snag-link/view:
+    post:
+      operationId: viewSnagLink
+      summary: What anyone holding a read-only snag link sees. The token travels in the body, never the URL.
+      description: >-
+        No session is needed or used. The snags on the link's site that its company is named to fix, oldest first, with
+        where, what is wrong, the state, when it was recorded and since when it is in its state, and the ids of their
+        stored photos (fetch each with POST /snag-link/photos/{photoId}). Never other companies' snags, names of people,
+        the work order, hours, costs or the street address. Each successful view is counted. Rate-limited per client
+        address like a sign-in step (429). The link allows no action.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: The company, the site, the subcontractor and its snags.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [companyName, siteLabel, employerName, snags]
+                properties:
+                  companyName: { type: string }
+                  siteLabel: { type: string }
+                  employerName: { type: string }
+                  snags:
+                    type: array
+                    items: { $ref: '#/components/schemas/LinkedSnag' }
+        '404':
+          description: >-
+            reason link-unusable: an unknown, revoked or expired link (expired once the company's date is after
+            expiresOn), or an archived site, all alike.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /snag-link/photos/{photoId}:
+    parameters:
+      - { name: photoId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      operationId: getSnagLinkPhoto
+      summary: The bytes of a photo of a snag a read-only snag link shows. The token travels in the body, never the URL.
+      description: >-
+        No session is needed or used. The token is checked as for the view on every request, so a revoked or expired
+        link stops serving photos at once. Not counted as an opening. Rate-limited per client address like a sign-in step
+        (429). Served with Cache-Control private, no-store, nosniff and Cross-Origin-Resource-Policy same-origin.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '404':
+          description: >-
+            reason link-unusable: an unknown, revoked or expired link, an archived site, or a photo of a snag of another
+            company or site, all alike.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
   /visits/{id}/actions:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -6366,6 +6532,67 @@ components:
       properties:
         date: { type: string, format: date, description: A local date in the worksite's time zone. }
         window: { type: string, enum: [morning, afternoon, day] }
+    SnagLink:
+      type: object
+      required:
+        [
+          id,
+          worksiteId,
+          employerId,
+          employerName,
+          label,
+          expiresOn,
+          state,
+          createdAt,
+          createdByName,
+          revokedAt,
+          openCount,
+          lastOpenedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        employerId: { type: string, format: uuid }
+        employerName: { type: string }
+        label:
+          {
+            type: string,
+            maxLength: 80,
+            description: "The office's own note, such as who it was sent to.",
+          }
+        expiresOn: { type: string, format: date, description: The last local date the link works. }
+        state: { type: string, enum: [active, expired, revoked] }
+        createdAt: { type: string, format: date-time }
+        createdByName: { type: string }
+        revokedAt: { type: [string, 'null'], format: date-time }
+        openCount: { type: integer, minimum: 0 }
+        lastOpenedAt: { type: [string, 'null'], format: date-time }
+    SnagLinkEmployer:
+      type: object
+      required: [id, displayName, snagCount]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string }
+        snagCount: { type: integer, minimum: 1 }
+    LinkedSnag:
+      type: object
+      description: A snag as a subcontractor's read-only link shows it. No names of people and no work order.
+      required: [id, location, description, state, recordedAt, stateSince, photos]
+      properties:
+        id: { type: string, format: uuid }
+        location: { type: string, maxLength: 200 }
+        description: { type: string, maxLength: 1000 }
+        state: { type: string, enum: [open, fixed, accepted] }
+        recordedAt: { type: string, format: date-time }
+        stateSince: { type: string, format: date-time }
+        photos:
+          type: array
+          items:
+            type: object
+            required: [id, createdAt]
+            properties:
+              id: { type: string, format: uuid }
+              createdAt: { type: string, format: date-time }
     ProjectLink:
       type: object
       required:

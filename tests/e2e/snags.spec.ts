@@ -106,3 +106,100 @@ test('a worker gets 404 for the snag list of a site they are not on today', asyn
   }, '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02');
   expect(status).toBe(404);
 });
+
+test('an administrator sends the roofer a read-only link that shows only its snags, then revokes it', async ({
+  browser,
+}) => {
+  const stamp = String(Date.now());
+  const roofer = `Chimney flashing ${stamp}`;
+  const ours = `Skirting board ${stamp}`;
+  const label = `Sent to the roofer ${stamp}`;
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  const adminProblems = collectProblems(admin);
+  await signInAs(admin, /Alex Admin/);
+  // One snag for the roofer and one for our own company, recorded through the API.
+  const statuses = await admin.evaluate(
+    async ({ site, snags }) => {
+      const answers: number[] = [];
+      for (const [location, employer] of snags) {
+        const response = await fetch(`/api/v1/worksites/${site}/snags`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            id: crypto.randomUUID(),
+            location,
+            description: 'To put right before handover.',
+            responsibleEmployerId: employer,
+          }),
+        });
+        answers.push(response.status);
+      }
+      return answers;
+    },
+    {
+      site: HARBOUR_SITE,
+      snags: [
+        [roofer, '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02'],
+        [ours, '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01'],
+      ],
+    },
+  );
+  expect(statuses).toEqual([201, 201]);
+
+  await admin.goto(`/sites/${HARBOUR_SITE}`);
+  const card = admin.getByRole('region', { name: 'Links for subcontractors' });
+  const company = card.getByLabel('Company');
+  const roofing = await company
+    .locator('option', { hasText: 'Example Roofing' })
+    .getAttribute('value');
+  await company.selectOption(roofing ?? '');
+  await card.getByLabel('Note for yourself').fill(label);
+  await card.getByRole('button', { name: 'Create link' }).click();
+  const field = card.getByLabel(`Snag link “${label}”`);
+  await expect(field).toHaveValue(/\/customer\/snags#token=[A-Za-z0-9_-]{43}$/);
+  await expect(card.getByRole('status')).toContainText('share it only with that company');
+  const url = await field.inputValue();
+  const row = card.getByRole('listitem').filter({ hasText: label });
+  await expect(row).toContainText('for Example Roofing Subcontractor (demo)');
+  await expect(row).toContainText('not opened yet');
+  await expectNoAxeViolations(admin);
+
+  // The roofer, without an account, sees its own snag and nothing else, with nothing to act on.
+  const visitorContext = await browser.newContext();
+  const visitor = await visitorContext.newPage();
+  const visitorProblems = collectProblems(visitor);
+  await visitor.goto(url);
+  await expect(visitor.getByRole('heading', { level: 1 })).toHaveText(
+    'Snags at Harbour Lane 12 (demo)',
+  );
+  await expect(visitor).toHaveURL(/\/customer\/snags$/);
+  const seen = visitor.getByRole('article').filter({ hasText: roofer });
+  await expect(seen).toContainText('Open');
+  await expect(seen).toContainText('recorded on');
+  const text = await visitor.locator('main').innerText();
+  for (const hidden of [ours, 'Robin Worker', 'Sam Supervisor', 'Alex Admin', 'Exampletown'])
+    expect(text).not.toContain(hidden);
+  await expect(visitor.getByRole('main').getByRole('button')).toHaveCount(0);
+  await expectNoAxeViolations(visitor);
+  expect(visitorProblems).toEqual([]);
+
+  // The office sees the opening and revokes the link; opened again, it says only that it no
+  // longer works.
+  await admin.reload();
+  const opened = admin
+    .getByRole('region', { name: 'Links for subcontractors' })
+    .getByRole('listitem')
+    .filter({ hasText: label });
+  await expect(opened).toContainText('opened 1×');
+  admin.once('dialog', (dialog) => void dialog.accept());
+  await opened.getByRole('button', { name: `Revoke the link “${label}”` }).click();
+  await expect(opened).toContainText('Revoked');
+  expect(adminProblems).toEqual([]);
+  const later = await visitorContext.newPage();
+  await later.goto(url);
+  await expect(later.getByRole('heading', { level: 1 })).toHaveText('This link no longer works');
+  await expect(later.getByText(roofer)).toHaveCount(0);
+  await visitorContext.close();
+  await adminContext.close();
+});

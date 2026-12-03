@@ -168,6 +168,13 @@ export type RouteId =
   | 'snag.act'
   | 'snag.photo.get'
   | 'snag.photo.put'
+  | 'worksite.snagLinks.list'
+  | 'worksite.snagLinks.create'
+  | 'snagLink.revoke'
+  // Public: anyone holding a read-only snag link (BC19 second slice); no session is resolved.
+  | 'snagLink.view'
+  // Public: one photo of a snag the link shows; the token is in the body.
+  | 'snagLink.photo'
   | 'project.links.list'
   | 'project.links.create'
   | 'projectLink.revoke'
@@ -319,6 +326,13 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/snags/:id/photos/:photoId',
     methods: { GET: 'snag.photo.get', PUT: 'snag.photo.put' },
   },
+  {
+    path: '/worksites/:id/snag-links',
+    methods: { GET: 'worksite.snagLinks.list', POST: 'worksite.snagLinks.create' },
+  },
+  { path: '/snag-links/:id/revoke', methods: { POST: 'snagLink.revoke' } },
+  { path: '/snag-link/view', methods: { POST: 'snagLink.view' } },
+  { path: '/snag-link/photos/:photoId', methods: { POST: 'snagLink.photo' } },
   { path: '/me/crew-messages', methods: { GET: 'me.crewMessages' } },
   { path: '/me/crew-messages/:id/confirm', methods: { POST: 'me.crewMessage.confirm' } },
   { path: '/worksites', methods: { GET: 'worksites.list', POST: 'worksites.create' } },

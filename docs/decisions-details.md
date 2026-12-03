@@ -760,3 +760,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC8, BC11, BC4.
 
 **Owning detail** — [ADR 0039](adr/0039-safety-qualifications.md)
+
+## D-e4a7700a-f366-4336-88dd-3e92f306e139
+
+**No subcontractor role; a read-only snag link per subcontractor instead**
+
+**Status** — Direction chosen by the project owner on 3 December 2026, answering [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e). Its design, the [ADR 0037 amendment](adr/0037-snag-list.md#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026), is proposed and implemented locally with synthetic data as BC19's second slice.
+
+**Decision and reason** — Flie gets no subcontractor role for now. An administrator shares, for one site and one subcontractor named on that site's snags, a read-only link that shows that company's snags there: where, what is wrong, the state, the dates and the photos, and nothing else. The link works like the read-only customer link of [ADR 0029](adr/0029-customer-access.md): a token in the URL fragment with only its hash stored, an expiry of at most 90 days, revocable at any time, openings counted. It keeps one company per installation and adds no principal, so no staff endpoint needs a new refusal. A person's company is never derived from their engagement, which would be wrong for temporary agency workers (BC15).
+
+**Alternatives considered** — A "subcontractor lead" member role tied explicitly to one employer by an administrator. It would let a subcontractor mark its snags fixed, and later act on BC4 references and BC13 deliveries, but it changes the access model of every feature. It is reconsidered only if pilots show that subcontractors must act in Flie across features, and then with its own ADR. Only the printed list, which the office already has, gives the subcontractor nothing between visits.
+
+**Affected tickets** — BC19; later BC4 and BC13 if the role is reconsidered.
+
+**Owning detail** — [ADR 0037 amendment](adr/0037-snag-list.md#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026)

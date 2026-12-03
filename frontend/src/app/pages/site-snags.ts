@@ -23,8 +23,10 @@ import {
   bySite,
   countSnags,
   DESCRIPTION_MAX,
+  forCompany,
   isSnagAction,
   LOCATION_MAX,
+  responsibleCompanies,
   snagActionPath,
   snagsPath,
   withQueuedSnags,
@@ -65,6 +67,7 @@ function reasonKey(status: number, reason: string | null): MessageKey {
   styles: `
     .snags .snag {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.375rem;
       padding: 0.75rem 0;
       border-top: 1px solid var(--border);
@@ -82,6 +85,11 @@ function reasonKey(status: number, reason: string | null): MessageKey {
       flex-wrap: wrap;
       gap: 0.5rem;
       align-items: center;
+    }
+    /* A long company name must not widen the page on a narrow phone. */
+    .snags .snag-actions select {
+      min-width: 0;
+      max-width: 100%;
     }
     .snags .file-button input {
       position: absolute;
@@ -353,6 +361,26 @@ function reasonKey(status: number, reason: string | null): MessageKey {
         </form>
       }
 
+      @if (printCompanies().length > 0) {
+        <div class="field">
+          <label class="field-label" [for]="'snag-print-for-' + siteId()">{{
+            i18n.t('snags.printFor')
+          }}</label>
+          <select
+            [id]="'snag-print-for-' + siteId()"
+            (change)="printEmployer.set($any($event.target).value)"
+          >
+            <option value="" [selected]="printEmployer() === ''">
+              {{ i18n.t('snags.printAll') }}
+            </option>
+            @for (party of printCompanies(); track party.id) {
+              <option [value]="party.id" [selected]="printEmployer() === party.id">
+                {{ party.name }}
+              </option>
+            }
+          </select>
+        </div>
+      }
       <p class="snag-actions">
         <button
           type="button"
@@ -478,11 +506,15 @@ export class SiteSnags implements OnInit, OnDestroy {
           this.shown().some((snag) => touches(action, snag.id))),
     ),
   );
+  /** One company to print the list for, chosen in the browser; '' prints every snag. */
+  protected readonly printEmployer = signal('');
+  protected readonly printCompanies = computed(() => responsibleCompanies(this.shown()));
   protected readonly printGroups = computed(() => {
+    const only = this.printEmployer();
     if (this.printProject() && this.projectSnags() !== null)
-      return bySite(this.projectSnags() ?? []);
+      return bySite(forCompany(this.projectSnags() ?? [], only));
     const label = this.siteLabel() || (this.data()?.snags[0]?.siteLabel ?? '');
-    return [{ siteLabel: label, snags: this.shown() }];
+    return [{ siteLabel: label, snags: forCompany(this.shown(), only) }];
   });
 
   private readonly onOnline = (): void => {

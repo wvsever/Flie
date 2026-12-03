@@ -59,3 +59,4 @@
 | [D-3540182e-6265-4dde-b043-b42c17a073f1](decisions-details.md#d-3540182e-6265-4dde-b043-b42c17a073f1) | Temporary agency workers under the agency as employer, with invoice hours checked against approved weeks |
 | [D-7817a339-65d9-44a6-857f-48b6c46ad4d4](decisions-details.md#d-7817a339-65d9-44a6-857f-48b6c46ad4d4) | A snag list per site, tracked to acceptance and printed in the browser |
 | [D-6e09472f-9290-49a9-b070-bdc1341b5ff8](decisions-details.md#d-6e09472f-9290-49a9-b070-bdc1341b5ff8) | Safety qualifications by reference, and site requirements as the company's own choice |
+| [D-e4a7700a-f366-4336-88dd-3e92f306e139](decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139) | No subcontractor role; a read-only snag link per subcontractor instead |

@@ -22,4 +22,4 @@
 | [Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1) | Email-code sign-in for customers in production |
 | [Q-98da0e39-f7df-4816-8979-129e392d5f4f](open-questions-details.md#q-98da0e39-f7df-4816-8979-129e392d5f4f) | The agency's company number on an agency worker's official registrations |
 | [Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d](open-questions-details.md#q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d) | Agency workers in the payroll file |
-| [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e) | A subcontractor's own view of the snags assigned to its company |
+| [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e) | A subcontractor's own view of the snags assigned to its company (closed) |

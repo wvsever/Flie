@@ -23,6 +23,7 @@ import { EndDate } from '../shared/end-date';
 import { SiteQr } from '../shared/site-qr';
 import { OfficialLink } from './official-link';
 import { ProjectVisits } from './project-visits';
+import { SnagLinks } from './snag-links';
 import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteRegionCard } from './site-region';
@@ -39,6 +40,7 @@ import { localToday } from '../shared/today';
     EndDate,
     OfficialLink,
     ProjectVisits,
+    SnagLinks,
     SiteDeclarations,
     SiteCrewMessages,
     SiteQr,
@@ -119,6 +121,10 @@ import { localToday } from '../shared/today';
             [siteActive]="site.state === 'active'"
             [admin]="admin()"
           />
+
+          @if (admin()) {
+            <flie-snag-links [siteId]="site.id" [siteActive]="site.state === 'active'" />
+          }
 
           @if (site.projectId; as projectId) {
             <flie-project-visits

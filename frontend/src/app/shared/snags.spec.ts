@@ -3,7 +3,9 @@ import {
   availableActions,
   bySite,
   countSnags,
+  forCompany,
   nextState,
+  responsibleCompanies,
   withQueuedSnags,
   type Snag,
   type SnagParty,
@@ -138,5 +140,23 @@ describe('bySite', () => {
       ['Harbour Lane 12', ['a', 'c']],
       ['Yard', ['b']],
     ]);
+  });
+});
+
+describe("printing one company's handover list", () => {
+  it('lists the companies named on the snags once, by name, and filters to one', () => {
+    const snags = [
+      snag('a', { responsibleEmployerId: 'roof', responsibleName: 'Roofing' }),
+      snag('b', { responsibleEmployerId: null, responsibleName: null }),
+      snag('c', { responsibleEmployerId: 'own', responsibleName: 'Flie Demo' }),
+      snag('d', { responsibleEmployerId: 'roof', responsibleName: 'Roofing' }),
+    ];
+    expect(responsibleCompanies(snags)).toEqual([
+      { id: 'own', name: 'Flie Demo' },
+      { id: 'roof', name: 'Roofing' },
+    ]);
+    expect(forCompany(snags, 'roof').map((s) => s.id)).toEqual(['a', 'd']);
+    expect(forCompany(snags, '').map((s) => s.id)).toEqual(['a', 'b', 'c', 'd']);
+    expect(forCompany(snags, 'nobody')).toEqual([]);
   });
 });

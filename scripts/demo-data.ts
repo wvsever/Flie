@@ -28,6 +28,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   CREW_MESSAGES,
+  SNAG_LINK_LABEL,
   SNAGS,
   FIRST_NAMES,
   SITES,
@@ -2100,6 +2101,37 @@ async function snags(): Promise<number> {
   return recorded.length;
 }
 
+/**
+ * A read-only snag link for the roofer at the Bruges house (BC19 second slice), opened twice and
+ * then revoked: the office's list shows how it was used. A snapshot holds no working link, as it
+ * holds no working project link; a link made locally works until it expires.
+ */
+async function snagLink(): Promise<number> {
+  interface Created {
+    readonly link: { readonly id: string };
+    readonly token: string | null;
+  }
+  const created = await api<Created>('admin', 'POST', `/worksites/${siteIds.bruges}/snag-links`, {
+    id: randomUUID(),
+    employerId: employerIds.roofer,
+    label: SNAG_LINK_LABEL[language],
+    expiresOn: addDays(today, 30),
+  });
+  if (created.token === null) throw new Error('A new snag link returns its token.');
+  let snags = 0;
+  for (let opening = 0; opening < 2; opening += 1) {
+    const response = await fetch(`${base}/api/v1/snag-link/view`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'sec-fetch-site': 'same-origin' },
+      body: JSON.stringify({ token: created.token }),
+    });
+    if (!response.ok) throw new Error(`Opening the snag link answered ${String(response.status)}.`);
+    snags = ((await response.json()) as { snags: unknown[] }).snags.length;
+  }
+  await api('admin', 'POST', `/snag-links/${created.link.id}/revoke`, {});
+  return snags;
+}
+
 async function today_(): Promise<number> {
   if (!isWorkday(today) || nowMinutes < 6 * 60 + 30 || nowMinutes > 21 * 60) return 0;
   let clockedIn = 0;
@@ -2191,6 +2223,8 @@ const DATE_COLUMNS = new Set([
   'obtained_on',
   // Customer visits (BC18) and their history.
   'visit_date',
+  // Read-only snag links (BC19): the last day a link works.
+  'expires_on',
   'moved_from_date',
   'date_before',
   'date_after',
@@ -2258,6 +2292,9 @@ function writeSnapshot(file: string): string {
     }
     if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
       throw new Error('A demo snapshot must not contain an invitation a customer could accept.');
+    }
+    if (table === 'snag_links' && records.some((r) => r['revoked_at'] === null)) {
+      throw new Error('A demo snapshot must not contain a read-only snag link that still works.');
     }
     if (table === 'project_links' && records.some((r) => r['revoked_at'] === null)) {
       throw new Error(
@@ -2385,6 +2422,7 @@ async function main(): Promise<void> {
     const visits = await customerVisits();
     const messaged = await crewMessages();
     const snagged = await snags();
+    const linkedSnags = await snagLink();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -2460,6 +2498,7 @@ async function main(): Promise<void> {
       ],
       ['a completed order signed by the customer', signatures >= 1],
       ['three snags at the Bruges house, open, fixed and accepted', snagged === 3],
+      ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,

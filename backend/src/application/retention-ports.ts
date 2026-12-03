@@ -152,6 +152,11 @@ export interface RetentionStore {
    * `beforeDate`, or of a project archived before `beforeIso`.
    */
   deleteSpentProjectLinks(beforeIso: string, beforeDate: LocalDate, limit: number): Promise<number>;
+  /**
+   * Deletes read-only snag links (BC19) revoked before `beforeIso`, expired before `beforeDate`,
+   * or of a site archived before `beforeIso`.
+   */
+  deleteSpentSnagLinks(beforeIso: string, beforeDate: LocalDate, limit: number): Promise<number>;
   /** Workers with any time record before the first kept week, in random order. */
   workersWithOldTime(beforeIso: string, firstKeptWeek: LocalDate, limit: number): Promise<string[]>;
   oldTime(

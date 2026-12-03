@@ -350,6 +350,7 @@ export async function retentionMaintenance(
   sessions: number;
   invitations: number;
   projectLinks: number;
+  snagLinks: number;
   time: SweepRecord | null;
   records: RecordsSweepRecord | null;
 }> {
@@ -357,11 +358,10 @@ export async function retentionMaintenance(
   const graceStart = new Date(Date.parse(now) - INVITATION_GRACE_DAYS * 86_400_000).toISOString();
   const invitations = await deps.retention.deleteSpentInvitations(graceStart, 500);
   // Read-only project links (BC18) go the same number of days after they end.
-  const projectLinks = await deps.retention.deleteSpentProjectLinks(
-    graceStart,
-    localDateIn(new Date(graceStart), await deps.companyTimeZone()),
-    500,
-  );
+  const graceDate = localDateIn(new Date(graceStart), await deps.companyTimeZone());
+  const projectLinks = await deps.retention.deleteSpentProjectLinks(graceStart, graceDate, 500);
+  // Read-only snag links (BC19) alike: 30 days after they end or their site was archived.
+  const snagLinks = await deps.retention.deleteSpentSnagLinks(graceStart, graceDate, 500);
   const time = await sweepOldTime(deps, now);
   // A night that deleted time records has used most of its row budget; the other sweeps wait for
   // a night without, so one run never does both at full size. A worker blocked by an unapproved
@@ -371,6 +371,7 @@ export async function retentionMaintenance(
     sessions,
     invitations,
     projectLinks,
+    snagLinks,
     time,
     records: timeDeleted ? null : await sweepOldRecords(deps, now),
   };

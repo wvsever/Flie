@@ -134,6 +134,17 @@ test('Tom Wouters finds the handover snags at Rijwoning Brugge, one to accept', 
   await expect(snags.locator('.snag-handover tbody tr')).toHaveCount(3);
 });
 
+test('Kevin Vermeulen sees the revoked snag link the roofer opened twice', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/sites');
+  await page.getByRole('link', { name: /Rijwoning Brugge/ }).click();
+  const links = page.getByRole('region', { name: 'Links voor onderaannemers' });
+  const link = links.getByRole('listitem').filter({ hasText: 'Gestuurd naar de dakwerker' });
+  await expect(link).toContainText('Ingetrokken');
+  await expect(link).toContainText('2× geopend');
+  await expect(link.getByRole('button')).toHaveCount(0);
+});
+
 test('Lien Martin reads the safety note in French, and Polish falls back to the original', async ({
   page,
 }) => {

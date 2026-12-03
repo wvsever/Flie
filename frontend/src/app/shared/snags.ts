@@ -184,3 +184,26 @@ export function bySite<T extends Pick<Snag, 'worksiteId' | 'siteLabel'>>(
   }
   return [...groups.values()];
 }
+
+/** The companies named to fix at least one of the snags, by name, for printing one company's list. */
+export function responsibleCompanies(
+  snags: readonly Pick<Snag, 'responsibleEmployerId' | 'responsibleName'>[],
+): { id: string; name: string }[] {
+  const names = new Map<string, string>();
+  for (const snag of snags)
+    if (snag.responsibleEmployerId !== null)
+      names.set(snag.responsibleEmployerId, snag.responsibleName ?? '');
+  return [...names]
+    .map(([id, name]) => ({ id, name }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** The snags one company is to fix, or all of them when no company is chosen (''). */
+export function forCompany<T extends Pick<Snag, 'responsibleEmployerId'>>(
+  snags: readonly T[],
+  employerId: string,
+): T[] {
+  return employerId === ''
+    ? [...snags]
+    : snags.filter((snag) => snag.responsibleEmployerId === employerId);
+}

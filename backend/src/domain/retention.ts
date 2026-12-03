@@ -193,6 +193,8 @@ export const AUDIT_RECORD_TYPES = [
   'calendar-entry',
   // Snags (BC19): their events go with the snag under work-order retention.
   'snag',
+  // Read-only snag links (BC19): their events go once the link itself is deleted.
+  'snag-link',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

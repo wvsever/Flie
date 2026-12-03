@@ -1613,6 +1613,29 @@ export const pagesFr: PageMessages = {
   'snags.error.stale-version':
     'Quelqu’un a modifié cette réserve entre-temps. Regardez-la à nouveau.',
   'snags.error.invalid-transition': 'Cette réserve n’est plus dans cet état.',
+  'snags.printFor': 'Imprimer pour',
+  'snags.printAll': 'Toutes les entreprises',
+  'snagLinks.title': 'Liens pour les sous-traitants',
+  'snagLinks.intro':
+    'Envoyez à un sous-traitant un lien vers les réserves qu’il doit lever sur ce chantier. Il montre où se trouve chaque réserve, ce qui ne va pas, son état, les dates et les photos, rien sur d’autres entreprises ou des personnes, et ne permet aucune modification.',
+  'snagLinks.employer': 'Entreprise',
+  'snagLinks.choose': 'Choisissez une entreprise',
+  'snagLinks.employerOption': '{name} ({count} réserves)',
+  'snagLinks.noEmployers':
+    'Aucune autre entreprise n’est encore désignée pour lever une réserve sur ce chantier. Désignez d’abord qui corrige une réserve.',
+  'snagLinks.labelHint': 'Par exemple à qui vous l’envoyez. Le sous-traitant ne la voit pas.',
+  'snagLinks.ready':
+    'Toute personne qui a ce lien voit les réserves de cette entreprise sur ce chantier et leurs photos : ne le partagez qu’avec cette entreprise. Flie n’envoie pas d’e-mail. Le lien n’est affiché que maintenant.',
+  'snagLinks.url': 'Lien vers les réserves « {label} »',
+  'snagLinks.for': 'pour {company}',
+  'snagLinks.error.no-snags': 'Cette entreprise n’a pas de réserve sur ce chantier.',
+  'snagLink.title': 'Réserves sur {site}',
+  'snagLink.intro': '{company} partage les réserves que {employer} doit lever sur ce chantier.',
+  'snagLink.recorded': 'notée le {date}',
+  'snagLink.none':
+    'Aucune réserve de ce chantier n’est attribuée à votre entreprise pour le moment.',
+  'snagLink.readOnly':
+    'Cette page montre seulement les réserves. Pour signaler qu’une réserve est levée ou poser une question, contactez {company}.',
   'crewMessages.error.too-many-messages': 'Ce chantier a déjà 20 messages ce jour-là.',
   'sharedPhotos.title': 'Photos',
   'sharedPhotos.none': 'Aucune photo n’est encore partagée.',

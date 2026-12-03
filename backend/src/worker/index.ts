@@ -68,6 +68,8 @@ import type { SnagDeps } from '../application/snags';
 import { D1SnagStore } from './adapters/d1-snag-store';
 import * as projectLinks from '../application/project-links';
 import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
+import * as snagLinks from '../application/snag-links';
+import { D1SnagLinkStore } from './adapters/d1-snag-link-store';
 import { dashboard } from '../application/dashboard';
 import {
   complianceOverview,
@@ -498,6 +500,28 @@ function projectLinkDeps(c: Context): projectLinks.ProjectLinkDeps {
     links: new D1ProjectLinkStore(c.env.DB),
     hash: c.deps.hash,
   };
+}
+
+/** What the read-only snag link routes need (BC19 second slice). */
+function snagLinkDeps(c: Context): snagLinks.SnagLinkDeps {
+  return {
+    ...c.sites,
+    snagLinks: new D1SnagLinkStore(c.env.DB),
+    hash: c.deps.hash,
+  };
+}
+
+/** One answer for every unusable link and for a photo the link does not show, alike. */
+function linkUnusable(c: Context, detail?: string): Response {
+  return problemResponse(
+    {
+      status: 404,
+      title: 'Not Found',
+      ...(detail === undefined ? {} : { detail }),
+      extensions: { reason: 'link-unusable' },
+    },
+    c.requestId,
+  );
 }
 
 async function withJson(
@@ -1713,6 +1737,50 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       return respond(c, result, () => null);
     }),
 
+  // ---- Read-only snag links per subcontractor (BC19 second slice): administrators only ----
+  'worksite.snagLinks.list': async (c) =>
+    respond(c, await snagLinks.listSnagLinks(snagLinkDeps(c), c.actor, id(c)), (value) => value),
+  'worksite.snagLinks.create': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : withJson(c, async (body) =>
+          respond(
+            c,
+            await snagLinks.createSnagLink(snagLinkDeps(c), c.actor, id(c), body),
+            // The token is returned once; the app puts it in the link's fragment.
+            (created) => created,
+            201,
+          ),
+        ),
+  'snagLink.revoke': (c) =>
+    withJson(c, async () =>
+      respond(c, await snagLinks.revokeSnagLink(snagLinkDeps(c), c.actor, id(c)), (link) => link),
+    ),
+  'snagLink.view': (c) =>
+    withJson(c, async (body) => {
+      const result = await snagLinks.viewSnagLink(snagLinkDeps(c), body);
+      if (!result.ok && result.failure.kind === 'not-found')
+        return linkUnusable(c, 'This link no longer works.');
+      return respond(c, result, (view) => view);
+    }),
+  'snagLink.photo': (c) =>
+    withJson(c, async (body) => {
+      const result = await snagLinks.readSnagLinkPhoto(
+        snagLinkDeps(c),
+        body,
+        c.params['photoId'] ?? '',
+      );
+      if (result.ok)
+        return photoResponse(
+          c,
+          result.value.contentType,
+          result.value.sizeBytes,
+          result.value.object.body,
+        );
+      if (result.failure.kind === 'not-found') return linkUnusable(c);
+      return respond(c, result, () => null);
+    }),
+
   // ---- The customer's own routes: a customer session only, never a member's ----
   'customer.session.get': (c) =>
     Promise.resolve(
@@ -2213,6 +2281,7 @@ export default {
         rateLimitRefusals: refusals,
         invitations: kept.invitations,
         projectLinks: kept.projectLinks,
+        snagLinks: kept.snagLinks,
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,

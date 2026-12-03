@@ -1587,6 +1587,28 @@ export const pagesNl: PageMessages = {
   'snags.error.too-many-photos': "Dit punt heeft al 6 foto's.",
   'snags.error.stale-version': 'Iemand heeft dit punt intussen gewijzigd. Bekijk het opnieuw.',
   'snags.error.invalid-transition': 'Dit punt staat niet meer in die stand.',
+  'snags.printFor': 'Afdrukken voor',
+  'snags.printAll': 'Alle bedrijven',
+  'snagLinks.title': 'Links voor onderaannemers',
+  'snagLinks.intro':
+    'Stuur een onderaannemer een link naar de opleverpunten die hij op deze werf moet herstellen. Hij toont waar elk punt is, wat er mis is, de stand, datums en foto’s, niets over andere bedrijven of personen, en laat geen wijzigingen toe.',
+  'snagLinks.employer': 'Bedrijf',
+  'snagLinks.choose': 'Kies een bedrijf',
+  'snagLinks.employerOption': '{name} ({count} punten)',
+  'snagLinks.noEmployers':
+    'Op deze werf is nog geen ander bedrijf aangeduid om een punt te herstellen. Duid eerst aan wie een punt herstelt.',
+  'snagLinks.labelHint': 'Bijvoorbeeld naar wie je hem stuurt. De onderaannemer ziet dit niet.',
+  'snagLinks.ready':
+    'Iedereen met deze link ziet de opleverpunten van dit bedrijf op deze werf en hun foto’s, deel hem dus alleen met dat bedrijf. Flie stuurt geen e-mail. De link wordt alleen nu getoond.',
+  'snagLinks.url': 'Link naar opleverpunten “{label}”',
+  'snagLinks.for': 'voor {company}',
+  'snagLinks.error.no-snags': 'Dit bedrijf heeft geen opleverpunten op deze werf.',
+  'snagLink.title': 'Opleverpunten op {site}',
+  'snagLink.intro': '{company} deelt de opleverpunten die {employer} op deze werf moet herstellen.',
+  'snagLink.recorded': 'genoteerd op {date}',
+  'snagLink.none': 'Op deze werf staan op dit moment geen punten op naam van je bedrijf.',
+  'snagLink.readOnly':
+    'Deze pagina toont alleen de opleverpunten. Om een punt als hersteld te melden of er een vraag over te stellen, neem contact op met {company}.',
   'crewMessages.error.too-many-messages': 'Deze werf heeft die dag al 20 berichten.',
   'sharedPhotos.title': 'Foto’s',
   'sharedPhotos.none': 'Er zijn nog geen foto’s gedeeld.',
