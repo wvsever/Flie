@@ -55,6 +55,8 @@ interface Outcome {
   readonly script: string;
   readonly ok: boolean;
   readonly seconds: number;
+  /** Seconds after the run started. */
+  readonly startedAt: number;
 }
 
 const started = performance.now();
@@ -85,7 +87,12 @@ function run(step: Step): Promise<void> {
     const finish = (ok: boolean, extra = ''): void => {
       const seconds = (performance.now() - stepStarted) / 1000;
       running.delete(step.script);
-      outcomes.set(step.script, { script: step.script, ok, seconds });
+      outcomes.set(step.script, {
+        script: step.script,
+        ok,
+        seconds,
+        startedAt: (stepStarted - started) / 1000,
+      });
       if (!ok) failed = true;
       const mark = ok ? 'ok' : 'FAILED';
       process.stdout.write(`\n── ${step.script}: ${mark} in ${seconds.toFixed(1)} s ──\n`);
@@ -131,7 +138,7 @@ async function main(): Promise<void> {
     const result =
       outcome === undefined
         ? 'not run'
-        : `${outcome.ok ? 'ok' : 'FAILED'}  ${outcome.seconds.toFixed(1).padStart(6)} s`;
+        : `${outcome.ok ? 'ok' : 'FAILED'}  ${outcome.seconds.toFixed(1).padStart(6)} s  (from ${outcome.startedAt.toFixed(0).padStart(3)} s)`;
     console.log(`${step.script.padEnd(20)} ${result}`);
   }
   console.log(`${'total'.padEnd(20)} ${total.toFixed(1).padStart(10)} s (${String(jobs)} jobs)`);

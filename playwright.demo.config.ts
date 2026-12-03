@@ -18,6 +18,9 @@ export default defineConfig({
   forbidOnly: process.env['CI'] !== undefined,
   retries: 0,
   reporter: 'list',
+  // Its own folder: Playwright empties the output folder when a run starts, and `npm run check`
+  // runs this walk beside the browser tests.
+  outputDir: 'test-results/demo-guide',
   use: {
     ...devices['Desktop Chrome'],
     baseURL: `http://127.0.0.1:${String(port)}`,

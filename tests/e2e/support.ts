@@ -13,9 +13,34 @@ export function collectProblems(page: Page): string[] {
 }
 
 /** Signs in with a synthetic demo account through the local development sign-in. */
+/**
+ * Signs in as the demo member whose name matches, through the same development endpoints as the
+ * sign-in page's buttons, then opens Today. Loading the app once instead of twice saves about a
+ * fifth of the CPU of a sign-in; offline.spec.ts clicks the page's buttons, and the accessibility
+ * tests scan it.
+ */
 export async function signInAs(page: Page, name: RegExp): Promise<void> {
-  await page.goto('/sign-in');
-  await page.getByRole('button', { name }).click();
+  await page.goto('/api/v1/health');
+  await page.evaluate(
+    async ({ source, flags }) => {
+      const pattern = new RegExp(source, flags);
+      const listed = await fetch('/api/v1/dev/members');
+      if (!listed.ok) throw new Error(`Listing the demo members failed: ${String(listed.status)}`);
+      const { members } = (await listed.json()) as {
+        members: { id: string; displayName: string }[];
+      };
+      const member = members.find((candidate) => pattern.test(candidate.displayName));
+      if (member === undefined) throw new Error(`No demo member matches ${pattern.source}`);
+      const response = await fetch('/api/v1/dev/sign-in', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ userId: member.id }),
+      });
+      if (!response.ok) throw new Error(`Signing in failed: ${String(response.status)}`);
+    },
+    { source: name.source, flags: name.flags },
+  );
+  await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Hello');
 }
 

@@ -5,17 +5,21 @@ import { baseUrlFor, firstPort, workerCount } from './tests/e2e/servers';
  * Browser tests against the real Worker, static assets and local D1 served by
  * `wrangler dev --local`. Requires `npm run build -w frontend` first.
  *
- * Each Playwright worker has its own server and freshly seeded database (tests/e2e/servers.ts),
- * so test files run in parallel while the tests within a file still run in order.
- * `E2E_WORKERS=1` runs everything on one server, as before.
+ * Each Playwright worker has its own server and seeded database (tests/e2e/servers.ts), put
+ * back to the seeded company whenever the worker moves to another file (tests/e2e/fixtures.ts).
+ * Tests are spread over the workers one by one; a file whose tests build on each other says
+ * `test.describe.configure({ mode: 'serial' })` and runs in order on one worker.
+ * `E2E_WORKERS=1` runs everything on one server.
  */
 export default defineConfig({
   testDir: 'tests/e2e',
-  fullyParallel: false,
+  fullyParallel: true,
   workers: workerCount,
   forbidOnly: process.env['CI'] !== undefined,
   retries: 0,
   reporter: process.env['CI'] === undefined ? 'list' : [['list'], ['html', { open: 'never' }]],
+  // Beside the demo walk's folder (playwright.demo.config.ts): each run empties only its own.
+  outputDir: 'test-results/e2e',
   use: {
     trace: 'off',
     // Installing the service worker fetches every script again in each new browser context,
