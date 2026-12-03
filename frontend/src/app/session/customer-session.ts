@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Router, type CanActivateFn } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { CustomerSessionInfo } from '../api/models';
+import { customerHint } from './customer-hint';
 
 /**
  * A signed-in customer (ADR 0028). Customers are not members: the server keeps their session
@@ -28,10 +29,12 @@ export class CustomerSession {
     try {
       this.customer.set(await this.api.get<CustomerSessionInfo>('/customer/session'));
       this.failure.set(null);
+      customerHint(true);
     } catch (error: unknown) {
       const failure = error instanceof ApiError ? error : new ApiError(0, null, null);
       this.customer.set(null);
       this.failure.set(failure.status === 401 ? null : failure);
+      if (failure.status === 401) customerHint(false);
       // Try again on the next check when the answer was not a definite "no session".
       if (failure.status !== 401) this.loading = null;
     }
@@ -39,6 +42,7 @@ export class CustomerSession {
 
   /** The server no longer accepts the session: treat the customer as signed out. */
   forget(): void {
+    customerHint(false);
     this.customer.set(null);
     this.failure.set(null);
     this.loading = Promise.resolve();

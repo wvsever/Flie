@@ -7,6 +7,7 @@ import type { ApiError } from '../api/api';
 import { Api } from '../api/api';
 import { Session } from './session.service';
 import { soon } from '../testing/soon';
+import { customerHint } from './customer-hint';
 
 describe('Session and guards', () => {
   let http: HttpTestingController;
@@ -16,24 +17,35 @@ describe('Session and guards', () => {
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
+    customerHint(false);
   });
 
   async function guard(fn: typeof signedIn): Promise<unknown> {
     return TestBed.runInInjectionContext(() => fn({} as never, {} as never));
   }
 
-  it('sends a signed-out visitor to the sign-in page', async () => {
+  it('sends a signed-out visitor to the sign-in page without asking about a customer', async () => {
     const result = guard(signedIn);
     http.expectOne('/api/v1/session').flush({ user: null });
-    // Not a customer either (ADR 0028).
+    expect(TestBed.inject(Router).serializeUrl((await result) as never)).toBe('/sign-in');
+    // A device that never held a customer session makes no request that can only answer 401.
+    http.expectNone('/api/v1/customer/session');
+  });
+
+  it('forgets the customer hint when the customer session has ended', async () => {
+    customerHint(true);
+    const result = guard(signedIn);
+    http.expectOne('/api/v1/session').flush({ user: null });
     (await soon(http, '/api/v1/customer/session')).flush(
       { status: 401, reason: 'unauthenticated' },
       { status: 401, statusText: 'Unauthorized' },
     );
     expect(TestBed.inject(Router).serializeUrl((await result) as never)).toBe('/sign-in');
+    expect(customerHint()).toBe(false);
   });
 
   it('sends a signed-in customer from staff pages and the sign-in page to the customer area', async () => {
+    customerHint(true);
     const result = guard(signedIn);
     http.expectOne('/api/v1/session').flush({ user: null });
     (await soon(http, '/api/v1/customer/session')).flush({

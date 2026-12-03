@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { CustomerSession, customerSignedIn } from './customer-session';
 import { soon } from '../testing/soon';
+import { customerHint } from './customer-hint';
 
 describe('Customer session and guard', () => {
   let http: HttpTestingController;
@@ -33,9 +34,12 @@ describe('Customer session and guard', () => {
     });
     expect(await result).toBe(true);
     expect(TestBed.inject(CustomerSession).customer()?.displayName).toBe('Dana Homeowner');
+    // Staff pages on this device now ask about the customer session (guards.ts).
+    expect(customerHint()).toBe(true);
   });
 
   it('sends a visitor without a customer session (401) to sign in', async () => {
+    customerHint(true);
     const result = guard();
     (await soon(http, '/api/v1/customer/session')).flush(
       { status: 401, reason: 'unauthenticated' },
@@ -43,6 +47,7 @@ describe('Customer session and guard', () => {
     );
     expect(TestBed.inject(Router).serializeUrl((await result) as never)).toBe('/sign-in');
     expect(TestBed.inject(CustomerSession).failure()).toBeNull();
+    expect(customerHint()).toBe(false);
   });
 
   it('opens the area with a retry when the check fails for another reason, and checks again next time', async () => {
@@ -66,6 +71,7 @@ describe('Customer session and guard', () => {
   });
 
   it('signs the customer out on this device even when the server cannot end the session', async () => {
+    customerHint(true);
     const session = TestBed.inject(CustomerSession);
     session.customer.set({ customerId: 'c1', displayName: 'Dana Homeowner' });
     const out = session.signOut();
@@ -74,6 +80,7 @@ describe('Customer session and guard', () => {
       .flush({ status: 503 }, { status: 503, statusText: 'Service Unavailable' });
     expect(await out).toBe(false);
     expect(session.customer()).toBeNull();
+    expect(customerHint()).toBe(false);
     // Known to be signed out: no further check.
     await session.ensureLoaded();
     http.expectNone('/api/v1/customer/session');

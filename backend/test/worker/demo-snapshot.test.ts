@@ -84,6 +84,7 @@ describe('the public demo snapshot', () => {
     expect(header.timezone).toBe('Europe/Brussels');
     expect(header.tables).toContain('time_events');
     expect(header.tables).not.toContain('sessions');
+    expect(header.tables).not.toContain('customer_sessions');
     for (const date of header.dates) expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
@@ -118,6 +119,32 @@ describe('the public demo snapshot', () => {
       body: { workerId: waiting?.workerId, week: lastWeek, revision: waiting?.revision },
     });
     expect(approved.status).toBe(200);
+  });
+
+  it('shows the office a customer with visits and an open flag, and no usable invitation', async () => {
+    await resetAt(`${header.reference}T09:00:00Z`);
+    expect(
+      await column<number>("SELECT count(*) FROM customer_invitations WHERE state = 'pending'"),
+    ).toEqual([0]);
+    const admin = await signInAs('admin');
+    const { customers } = await json<{
+      customers: { projects: { projectId: string }[] }[];
+    }>(await call('/api/v1/customers', { cookie: admin }));
+    expect(customers).toHaveLength(1);
+    const projectId = customers[0]?.projects[0]?.projectId ?? '';
+    const { visits } = await json<{
+      visits: {
+        state: string;
+        date: string;
+        movedFrom: unknown;
+        flags: { resolvedAt: unknown }[];
+      }[];
+    }>(await call(`/api/v1/projects/${projectId}/visits`, { cookie: admin }));
+    expect(visits.map((visit) => visit.state).sort()).toEqual(['confirmed', 'done', 'planned']);
+    const moved = visits.find((visit) => visit.movedFrom !== null);
+    expect(moved?.flags.filter((flag) => flag.resolvedAt === null)).toHaveLength(1);
+    // Moved with the rest of the company: the confirmed visit is still ahead.
+    expect((moved?.date ?? '') > header.reference).toBe(true);
   });
 
   it('keeps local clock times when moved into summer time, and moves every kind of date', async () => {

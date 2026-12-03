@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { Router, type CanActivateFn } from '@angular/router';
-import { Api } from '../api/api';
+import { Api, ApiError } from '../api/api';
+import { customerHint } from './customer-hint';
 import { Session } from './session.service';
 
 /**
@@ -8,10 +9,13 @@ import { Session } from './session.service';
  * area, so they go there instead of to the staff sign-in or staff pages.
  */
 function customerArea(session: Session, api: Api): Promise<boolean> {
-  if (session.offline() || session.demo() !== null) return Promise.resolve(false);
+  // Asked only on a device that held a customer's session, so other visitors see no 401.
+  if (session.offline() || session.demo() !== null || !customerHint())
+    return Promise.resolve(false);
   return api.get('/customer/session').then(
     () => true,
-    () => false,
+    // A definite "no customer session" forgets the hint; any other failure keeps it.
+    (error: unknown) => error instanceof ApiError && error.status === 401 && customerHint(false),
   );
 }
 
