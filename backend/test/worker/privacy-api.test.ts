@@ -70,9 +70,20 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO worker_official_ids (worker_id, national_number_ciphertext, national_number_last4, updated_by, updated_at) VALUES (?, 'v1.c3ludGhldGlj.c2VhbGVk', '8901', ?, ?)",
     ).bind(ROBIN, DEMO.admin, at),
+    // An agency invoice line (BC15, ADR 0038): the hours an agency invoiced for Robin.
+    env.DB.prepare(
+      "INSERT INTO employers (id, display_name, temporary_agency, created_at, updated_at) VALUES ('4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d09', 'Example Temp Agency (demo)', 1, ?, ?)",
+    ).bind(at, at),
+    env.DB.prepare(
+      "INSERT INTO agency_invoice_lines (id, employer_id, week_start, worker_id, invoice_reference, invoiced_minutes, created_at, updated_at) VALUES (?, '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d09', '2026-06-01', ?, 'SYNTH-INV-1', 2400, ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
     // A dossier document (BC4, ADR 0031): a reference and its days, never a copy.
     env.DB.prepare(
       "INSERT INTO dossier_documents (id, worker_id, kind, reference, issuing_country, valid_from, valid_until, created_at, updated_at) VALUES (?, ?, 'a1', 'SYNTH-A1-1', 'PL', '2026-05-01', '2026-10-31', ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
+    // A safety qualification (BC8, ADR 0039): a reference and its days, never a copy.
+    env.DB.prepare(
+      "INSERT INTO safety_qualifications (id, worker_id, kind, issuer, reference, obtained_on, valid_until, created_at, updated_at) VALUES (?, ?, 'work-at-height', 'Synthetic Training Centre', 'SYNTH-H-1', '2026-02-01', '2029-01-31', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
     env.DB.prepare(
       "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at) VALUES (?, ?, 'timesheet.approved', 'timesheet', ?, ?)",
@@ -118,7 +129,25 @@ async function fixture(): Promise<void> {
         ),
       ];
     }),
-    // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason.
+    // A snag Robin recorded (BC19), named a party for and photographed.
+    env.DB.prepare(
+      "INSERT INTO snags (id, worksite_id, location, description, state, version, recorded_by, recorded_at, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c001', ?, 'Hall (demo)', 'Paint chipped (demo)', 'open', 2, ?, ?, ?)",
+    ).bind(HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO snag_changes (id, snag_id, action, actor_user_id, state_after, version_after, occurred_at) VALUES (?, 'd0e1f2a3-0000-4000-8000-00000000c001', 'assign', ?, 'open', 2, ?)",
+    ).bind(crypto.randomUUID(), DEMO.employee, at),
+    env.DB.prepare(
+      "INSERT INTO snag_photos (id, snag_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, 'd0e1f2a3-0000-4000-8000-00000000c001', ?, ?, 'image/jpeg', 10, ?, 'stored', ?, ?)",
+    ).bind(
+      crypto.randomUUID(),
+      DEMO.employee,
+      `photos/${crypto.randomUUID()}`,
+      'a'.repeat(64),
+      at,
+      at,
+    ),
+    // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason, after an
+    // earlier rejection Robin corrected (ADR 0037 amendment).
     env.DB.prepare(
       "INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category, object_key, content_type, size_bytes, sha256, state, decision_reason, decided_by, decided_at, created_at, submitted_at) VALUES (?, ?, ?, '2026-06-01', 1250, 'parking', ?, 'image/jpeg', 100, ?, 'rejected', 'Private trip (demo)', ?, ?, ?, ?)",
     ).bind(
@@ -132,6 +161,9 @@ async function fixture(): Promise<void> {
       at,
       at,
     ),
+    env.DB.prepare(
+      "INSERT INTO expense_receipt_rejections (receipt_id, round, worksite_id, spent_on, amount_cents, category, decision_reason, decided_by, decided_at, mutation_id, request_sha256, resubmitted_at) SELECT id, 1, worksite_id, spent_on, 1520, category, 'Wrong amount (demo)', ?, ?, ?, ?, ? FROM expense_receipts WHERE submitted_by = ?",
+    ).bind(DEMO.supervisor, at, crypto.randomUUID(), 'f'.repeat(64), at, DEMO.employee),
     // Kim's records, which must not appear in Robin's export.
     env.DB.prepare(
       "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 1, 'start', ?, ?, ?, ?)",
@@ -164,6 +196,7 @@ describe('personal data export', () => {
       [
         'absenceRequests',
         'absences',
+        'agencyInvoiceLines',
         'assignments',
         'auditEvents',
         'crewMessagesReceived',
@@ -176,9 +209,13 @@ describe('personal data export', () => {
         'officialSubmissions',
         'photos',
         'rateLimitRefusals',
+        'safetyQualifications',
         'sessions',
         'shifts',
         'siteLinks',
+        'snagChanges',
+        'snagPhotos',
+        'snagsRecorded',
         'timeAdjustments',
         'timeEvents',
         'timesheetApprovals',
@@ -189,6 +226,7 @@ describe('personal data export', () => {
         'trips',
         'tripCorrections',
         'expenseReceipts',
+        'expenseReceiptRejections',
       ].sort(),
     );
     expect(data.sections['vehicleAssignments']).toHaveLength(1);

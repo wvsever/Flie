@@ -10,9 +10,12 @@ import type {
   DossierDocument,
   DossierKind,
   Engagement,
+  SafetyRequirements,
+  SafetyValidity,
   Worksite,
 } from '../api/models';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
+import { lacking, requiredAt, type SafetyLack } from './safety-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 
 /** A planned shift as `GET /plan` returns it. */
@@ -29,6 +32,7 @@ export type ReadyCode =
   | 'posting-unknown'
   | 'posted-without'
   | 'qualification-ended'
+  | 'safety-missing'
   | 'site-closed'
   | 'no-declaration'
   | 'no-ciao-link'
@@ -48,6 +52,9 @@ export interface ReadyItem {
   readonly endedOn?: string;
   readonly reason?: string;
   readonly action?: string | null;
+  /** For safety-missing (BC8, ADR 0039): the site and the kinds the company requires there. */
+  readonly site?: string;
+  readonly lacks?: readonly SafetyLack[];
   /** The kind of permit that ended; its name, for another kind, is in `label`. */
   readonly permitKind?: SitePermitKind;
 }
@@ -84,6 +91,14 @@ export interface ReadyCheckAnswer {
   readonly documents: readonly ReadyDocument[];
   readonly worksites: readonly Worksite[];
   readonly permits: readonly SitePermit[];
+  /** The planned workers' safety records (kind and days only) and the planned sites' requirements. */
+  readonly safety: ReadySafety;
+}
+
+/** What the safety gaps read (BC8, ADR 0039): never an issuer, reference or reason. */
+export interface ReadySafety {
+  readonly qualifications: readonly (SafetyValidity & { readonly workerId: string })[];
+  readonly requirements: readonly SafetyRequirements[];
 }
 
 export interface ReadyInputs {
@@ -93,6 +108,8 @@ export interface ReadyInputs {
   readonly documents: readonly ReadyDocument[];
   readonly worksites: readonly Pick<Worksite, 'id' | 'officialAttendanceUrl'>[];
   readonly compliance: ComplianceOverview;
+  /** Safety qualifications and site requirements (BC8, ADR 0039); none read, none checked. */
+  readonly safety?: ReadySafety;
   /** The permits recorded per site (BC16); absent where they could not be read. */
   readonly permits?: readonly SitePermit[];
 }
@@ -183,6 +200,39 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
   return items;
 }
 
+/**
+ * A kind the company requires at a site where the worker is planned that day, with no record
+ * valid that day (BC8, ADR 0039 amendment): a gap from the company's own choice, never a rule.
+ */
+function safetyItems(
+  workerId: string,
+  name: string,
+  shifts: readonly PlannedShift[],
+  inputs: ReadyInputs,
+): ReadyItem[] {
+  const safety = inputs.safety;
+  if (safety === undefined) return [];
+  const records = safety.qualifications.filter((record) => record.workerId === workerId);
+  const items: ReadyItem[] = [];
+  const seen = new Set<string>();
+  for (const shift of shifts) {
+    if (shift.workerId !== workerId || seen.has(shift.worksiteId)) continue;
+    seen.add(shift.worksiteId);
+    const lacks = lacking(requiredAt(safety.requirements, shift.worksiteId), records, inputs.date);
+    if (lacks.length > 0)
+      items.push({
+        subject: 'worker',
+        id: workerId,
+        name,
+        kind: 'gap',
+        code: 'safety-missing',
+        site: shift.worksiteLabel,
+        lacks,
+      });
+  }
+  return items;
+}
+
 /** Each planned worker and site once, in the order first planned, with what is not ready. */
 export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const shifts = inputs.shifts.filter((shift) => shift.date === inputs.date);
@@ -196,7 +246,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const readyWorkers: string[] = [];
   const readySites: string[] = [];
   for (const [id, name] of workers) {
-    const found = workerItems(id, name, inputs);
+    const found = [...workerItems(id, name, inputs), ...safetyItems(id, name, shifts, inputs)];
     if (found.length === 0) readyWorkers.push(name);
     items.push(...found);
   }

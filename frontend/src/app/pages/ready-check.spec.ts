@@ -14,7 +14,7 @@ import {
   worksite,
 } from '../testing/ready-check';
 import { ReadyCheckSection } from './ready-check';
-import type { ReadyDocument } from './ready-check-rules';
+import type { ReadyDocument, ReadySafety } from './ready-check-rules';
 import type { SitePermit } from './site-permit-rules';
 
 const TODAY = localToday('Europe/Brussels');
@@ -35,10 +35,11 @@ async function render(fragment: string | null = null) {
   await settle(fixture);
   const root = fixture.nativeElement as HTMLElement;
   const text = (): string => root.textContent.replace(/\s+/g, ' ');
-  /** Answers the two reads for a day, with the given dossier and site permits. */
+  /** Answers the two reads for a day, with the given dossier, safety records and site permits. */
   const answer = (
     date: string,
     documents: readonly ReadyDocument[],
+    safety: ReadySafety = { qualifications: [], requirements: [] },
     permits: readonly SitePermit[] = [],
     plan: 'draft' | 'published' = 'draft',
   ) => {
@@ -60,6 +61,7 @@ async function render(fragment: string | null = null) {
         documents,
         worksites: [worksite('s1', 'Harbour Lane'), worksite('s2', 'Mill Road')],
         permits,
+        safety,
       }),
     );
     http
@@ -123,6 +125,27 @@ describe('ReadyCheckSection', () => {
     http.verify();
   });
 
+  it('lists a qualification the company requires on the site as a gap (BC8, ADR 0039)', async () => {
+    const { fixture, http, root, text, answer, open } = await render();
+    await open();
+    answer(TOMORROW, [a1], {
+      requirements: [{ worksiteId: 's1', kinds: ['work-at-height'], version: 1 }],
+      qualifications: [
+        { workerId: 'w2', kind: 'work-at-height', obtainedOn: '2020-01-01', validUntil: null },
+      ],
+    });
+    await settle(fixture);
+    expect(text()).toContain('2 gaps and 1 open questions.');
+    const items = [...root.querySelectorAll('.items li')].map((item) =>
+      item.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(items).toContain(
+      'Gap Ana (synthetic): lacks what your company requires at Harbour Lane: Working at height: not recorded. Record it in the dossier, or plan someone else. Open the dossier',
+    );
+    expect(text()).toContain('Ready: Ben (synthetic).');
+    http.verify();
+  });
+
   it('names a site whose permit ended before the day, and clears it once the permit is extended (BC16)', async () => {
     const { fixture, http, root, text, answer, open } = await render();
     await open();
@@ -138,7 +161,7 @@ describe('ReadyCheckSection', () => {
       conditions: null,
       version: 1,
     };
-    answer(TOMORROW, [a1], [container]);
+    answer(TOMORROW, [a1], undefined, [container]);
     await settle(fixture);
     const items = [...root.querySelectorAll('.items li')].map((item) =>
       item.textContent.replace(/\s+/g, ' ').trim(),
@@ -150,7 +173,9 @@ describe('ReadyCheckSection', () => {
     // Tomorrow again, after the permit was extended on the site page.
     [...root.querySelectorAll<HTMLButtonElement>('.days button')][1]?.click();
     await settle(fixture);
-    answer(TOMORROW, [a1], [{ ...container, validUntil: shiftDays(TOMORROW, 4), version: 2 }]);
+    answer(TOMORROW, [a1], undefined, [
+      { ...container, validUntil: shiftDays(TOMORROW, 4), version: 2 },
+    ]);
     await settle(fixture);
     expect(text()).not.toContain('Container on the public road');
     expect(text()).toContain('Sites ready: Harbour Lane.');
@@ -172,7 +197,7 @@ describe('ReadyCheckSection', () => {
   it("shows a supervisor's check on the published plan, with person gaps left to the office", async () => {
     const { fixture, http, root, text, answer, open } = await render();
     await open();
-    answer(TOMORROW, [], [], 'published');
+    answer(TOMORROW, [], undefined, [], 'published');
     await settle(fixture);
     expect(text()).toContain('reads the published plan, for the sites you supervise');
     expect(text()).not.toContain('this check reads the draft');

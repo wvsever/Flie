@@ -14,6 +14,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { afterPaint } from '../shared/focus';
 import { localToday, shiftDays } from '../shared/today';
+import { lacksText } from './safety-text';
 import { permitName } from './site-permits';
 import { loadReadyCheck } from './ready-check-load';
 import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rules';
@@ -105,6 +106,7 @@ import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rule
                 item.code +
                 (item.reason ?? '') +
                 (item.label ?? '') +
+                (item.site ?? '') +
                 (item.permitKind ?? '')
             ) {
               <li class="small">
@@ -209,6 +211,11 @@ export class ReadyCheckSection {
         return this.i18n.t('ready.code.qualification-ended', {
           label: item.label ?? '',
           date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
+        });
+      case 'safety-missing':
+        return this.i18n.t('ready.code.safety-missing', {
+          site: item.site ?? '',
+          lacks: lacksText(this.i18n, item.lacks ?? []),
         });
       case 'obligation-unknown': {
         const reason = this.i18n.t(`compliance.reason.${item.reason ?? 'other'}` as MessageKey);

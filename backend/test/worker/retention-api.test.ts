@@ -214,6 +214,43 @@ describe('nightly time-record sweep', () => {
     expect(sweep?.metadata).not.toContain(ROBIN);
   });
 
+  it('deletes agency invoice lines of the weeks that go, with their audit events (BC15)', async () => {
+    const kept = firstKeptWeek(today(), 1);
+    const old = addDays(kept, -7);
+    await week(old, true);
+    await week(kept, true);
+    const agency = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d09';
+    const [oldLine, keptLine] = [crypto.randomUUID(), crypto.randomUUID()];
+    const at = new Date().toISOString();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO employers (id, display_name, temporary_agency, created_at, updated_at) VALUES (?, 'Example Temp Agency (demo)', 1, ?, ?)",
+      ).bind(agency, at, at),
+      ...[
+        [oldLine, old],
+        [keptLine, kept],
+      ].flatMap(([id, monday]) => [
+        env.DB.prepare(
+          "INSERT INTO agency_invoice_lines (id, employer_id, week_start, worker_id, invoice_reference, invoiced_minutes, created_at, updated_at) VALUES (?, ?, ?, ?, 'SYNTH-INV', 480, ?, ?)",
+        ).bind(id, agency, monday, ROBIN, at, at),
+        env.DB.prepare(
+          "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES (?, ?, 'agency-invoice.line-added', 'agency-invoice-line', ?, ?, '{}')",
+        ).bind(crypto.randomUUID(), DEMO.admin, id, at),
+      ]),
+    ]);
+    await setYears(admin, 1);
+    await runMaintenance();
+
+    expect(await count('agency_invoice_lines', 'id = ?', oldLine)).toBe(0);
+    expect(await count('agency_invoice_lines', 'id = ?', keptLine)).toBe(1);
+    expect(await count('audit_events', 'resource_id = ?', oldLine)).toBe(0);
+    expect(await count('audit_events', 'resource_id = ?', keptLine)).toBe(1);
+    const sweep = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'retention.sweep'",
+    ).first<{ metadata: string }>();
+    expect(JSON.parse(sweep?.metadata ?? '{}')).toMatchObject({ agencyInvoiceLines: 1 });
+  });
+
   it('never deletes a week that is not approved, nor anything after it', async () => {
     const kept = firstKeptWeek(today(), 1);
     await week(addDays(kept, -7 * 30), true);

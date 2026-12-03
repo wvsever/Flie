@@ -99,10 +99,13 @@ export async function createEmployer(
   if (!allowed.ok) return allowed;
   const body = asBody(raw);
   if (!validDisplayName(body['displayName'])) return invalid('displayName', 'length');
+  const agency = body['temporaryAgency'] ?? false;
+  if (typeof agency !== 'boolean') return invalid('temporaryAgency', 'boolean');
   const employer: Employer = {
     id: deps.random.uuid(),
     displayName: body['displayName'].trim(),
     ownCompany: false,
+    temporaryAgency: agency,
     state: 'active',
     version: 1,
   };
@@ -121,7 +124,7 @@ export async function updateEmployer(
   const body = asBody(raw);
   const version = versionOf(body);
   if (version === null) return invalid('version', 'required');
-  const patch: { displayName?: string; state?: RecordState } = {};
+  const patch: { displayName?: string; state?: RecordState; temporaryAgency?: boolean } = {};
   if (body['displayName'] !== undefined) {
     if (!validDisplayName(body['displayName'])) return invalid('displayName', 'length');
     patch.displayName = body['displayName'].trim();
@@ -130,9 +133,14 @@ export async function updateEmployer(
     if (!isState(body['state'])) return invalid('state', 'unknown-state');
     patch.state = body['state'];
   }
+  if (body['temporaryAgency'] !== undefined) {
+    if (typeof body['temporaryAgency'] !== 'boolean') return invalid('temporaryAgency', 'boolean');
+    patch.temporaryAgency = body['temporaryAgency'];
+  }
   const existing = await deps.store.getEmployer(id);
   if (existing === null) return fail({ kind: 'not-found' });
-  if (existing.ownCompany && patch.state === 'archived')
+  // The company itself is never its own temporary work agency (BC15, ADR 0038).
+  if (existing.ownCompany && (patch.state === 'archived' || patch.temporaryAgency === true))
     return fail({ kind: 'conflict', reason: 'own-company' });
   const changed = await deps.store.updateEmployer(
     allowed.value.userId,

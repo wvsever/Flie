@@ -23,10 +23,13 @@ import { EndDate } from '../shared/end-date';
 import { SiteQr } from '../shared/site-qr';
 import { OfficialLink } from './official-link';
 import { ProjectVisits } from './project-visits';
+import { SnagLinks } from './snag-links';
 import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteRegionCard } from './site-region';
+import { SiteSafetyCard } from './site-safety';
 import { SiteZoneCard } from './site-zone';
+import { SiteSnags } from './site-snags';
 import { SitePermits } from './site-permits';
 import { SiteWorkOrders } from './work-orders';
 import { localToday } from '../shared/today';
@@ -38,11 +41,14 @@ import { localToday } from '../shared/today';
     EndDate,
     OfficialLink,
     ProjectVisits,
+    SnagLinks,
     SiteDeclarations,
     SiteCrewMessages,
     SiteQr,
     SiteRegionCard,
+    SiteSafetyCard,
     SiteZoneCard,
+    SiteSnags,
     SiteWorkOrders,
     SitePermits,
   ],
@@ -100,6 +106,8 @@ import { localToday } from '../shared/today';
 
           <flie-site-crew-messages [siteId]="site.id" [siteActive]="site.state === 'active'" />
 
+          <flie-site-safety [siteId]="site.id" [canManage]="admin() && site.state === 'active'" />
+
           <flie-site-work-orders
             [siteId]="site.id"
             [assignments]="assignments()"
@@ -107,6 +115,18 @@ import { localToday } from '../shared/today';
             [siteActive]="site.state === 'active'"
             [photosShareable]="admin() && site.projectId !== null"
           />
+
+          <flie-site-snags
+            [siteId]="site.id"
+            [siteLabel]="site.label"
+            [projectId]="site.projectId"
+            [siteActive]="site.state === 'active'"
+            [admin]="admin()"
+          />
+
+          @if (admin()) {
+            <flie-snag-links [siteId]="site.id" [siteActive]="site.state === 'active'" />
+          }
 
           @if (site.projectId; as projectId) {
             <flie-project-visits

@@ -8,7 +8,9 @@
  * the one the crew was told, and only for the sites they supervise on that day: the scope comes
  * from their own assignments, never from the request. Of the dossier a supervisor sees only what
  * the check needs, for the people planned at those sites: the kind, the name of a qualification
- * and the first and last day; never a reference, a country, a note or who checked it.
+ * and the first and last day; never a reference, a country, a note or who checked it. Of the
+ * safety records (BC8, ADR 0039) only the kind and its days, with the planned sites' required
+ * kinds; never the issuer, reference or reason for an exemption.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import { isActiveOn, isLocalDate } from '../domain/dates';
@@ -20,6 +22,7 @@ import { addDays } from '../domain/timesheets';
 import type { DossierStore } from './dossier';
 import type { Actor } from './identity-ports';
 import type { PlanningStore } from './planning-ports';
+import type { SafetyStore, SiteRequirements } from './safety';
 import { fail, ok, type Result } from './result';
 import type { SitePermitStore } from './site-permits';
 import { today, type SiteDeps } from './sites';
@@ -28,6 +31,7 @@ export interface ReadyCheckDeps extends SiteDeps {
   readonly planning: PlanningStore;
   readonly dossier: DossierStore;
   readonly permits: SitePermitStore;
+  readonly safety: SafetyStore;
 }
 
 /** The dossier kinds the check reads. */
@@ -61,6 +65,14 @@ export interface ReadyDocument {
   readonly validUntil: string | null;
 }
 
+/** A safety record as the check reads it (BC8, ADR 0039): the kind and its days only. */
+export interface ReadySafetyRecord {
+  readonly workerId: string;
+  readonly kind: string;
+  readonly obtainedOn: string;
+  readonly validUntil: string | null;
+}
+
 export interface ReadyCheckAnswer {
   readonly date: string;
   /** Which plan was read: the draft (administrators) or the latest published one (supervisors). */
@@ -72,6 +84,11 @@ export interface ReadyCheckAnswer {
   readonly documents: readonly ReadyDocument[];
   readonly worksites: readonly Worksite[];
   readonly permits: readonly SitePermit[];
+  /** The planned workers' safety records and the planned sites' required kinds (BC8). */
+  readonly safety: {
+    readonly qualifications: readonly ReadySafetyRecord[];
+    readonly requirements: readonly SiteRequirements[];
+  };
 }
 
 /** The ready-to-start check's reads for one day, today or tomorrow, within the caller's scope. */
@@ -113,13 +130,16 @@ export async function readyCheckInputs(
 
   const workerIds = new Set(shifts.map((shift) => shift.workerId));
   const siteIds = [...new Set(shifts.map((shift) => shift.worksiteId))];
-  const [workers, engagements, documents, worksites, permits] = await Promise.all([
-    deps.store.listWorkers(),
-    deps.store.listEngagements(),
-    workerIds.size === 0 ? Promise.resolve([]) : deps.dossier.list(),
-    siteIds.length === 0 ? Promise.resolve([]) : deps.store.listWorksites(siteIds),
-    siteIds.length === 0 ? Promise.resolve([]) : deps.permits.list(siteIds),
-  ]);
+  const [workers, engagements, documents, worksites, permits, records, requirements] =
+    await Promise.all([
+      deps.store.listWorkers(),
+      deps.store.listEngagements(),
+      workerIds.size === 0 ? Promise.resolve([]) : deps.dossier.list(),
+      siteIds.length === 0 ? Promise.resolve([]) : deps.store.listWorksites(siteIds),
+      siteIds.length === 0 ? Promise.resolve([]) : deps.permits.list(siteIds),
+      workerIds.size === 0 ? Promise.resolve([]) : deps.safety.listForWorkers([...workerIds]),
+      siteIds.length === 0 ? Promise.resolve([]) : deps.safety.listRequirements(),
+    ]);
   const workerName = new Map(workers.map((worker) => [worker.id, worker.displayName]));
   const siteLabel = new Map(worksites.map((site) => [site.id, site.label]));
 
@@ -163,5 +183,14 @@ export async function readyCheckInputs(
     ),
     worksites,
     permits,
+    safety: {
+      qualifications: records.map((record) => ({
+        workerId: record.workerId,
+        kind: record.kind,
+        obtainedOn: record.obtainedOn,
+        validUntil: record.validUntil,
+      })),
+      requirements: requirements.filter((entry) => siteIds.includes(entry.worksiteId)),
+    },
   });
 }

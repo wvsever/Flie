@@ -296,3 +296,92 @@ describe('a payroll week', () => {
     });
   });
 });
+
+describe('the agency-worker choice (ADR 0038, amendment of 3 December 2026)', () => {
+  const policy = (cookie: string, body?: Record<string, unknown>) =>
+    call(
+      '/api/v1/payroll-policy',
+      body === undefined ? { cookie } : { method: 'PUT', cookie, body },
+    );
+
+  it('is for administrators only, starts on leave-out and is saved against the version read', async () => {
+    for (const cookie of [await signIn(DEMO.supervisor), await signIn(DEMO.employee)]) {
+      expect((await policy(cookie)).status).toBe(403);
+      expect((await policy(cookie, { agencyWorkers: 'include', version: 0 })).status).toBe(403);
+    }
+    expect((await call('/api/v1/payroll-policy')).status).toBe(401);
+    expect(await json(await policy(admin))).toEqual({ agencyWorkers: 'leave-out', version: 0 });
+
+    expect(await problem(await policy(admin, { agencyWorkers: 'drop', version: 0 }))).toMatchObject(
+      { status: 422, field: 'agencyWorkers' },
+    );
+    expect(await problem(await policy(admin, { agencyWorkers: 'mark' }))).toMatchObject({
+      status: 422,
+      field: 'version',
+    });
+
+    const saved = await policy(admin, { agencyWorkers: 'mark', version: 0 });
+    expect(saved.status).toBe(200);
+    expect(await json(saved)).toEqual({ agencyWorkers: 'mark', version: 1 });
+    // A second save on the version first read is refused; the stored choice stays.
+    expect(
+      await problem(await policy(admin, { agencyWorkers: 'include', version: 0 })),
+    ).toMatchObject({ status: 409, reason: 'stale-version' });
+    expect(await json(await policy(admin))).toEqual({ agencyWorkers: 'mark', version: 1 });
+    expect((await policy(admin, { agencyWorkers: 'include', version: 1 })).status).toBe(200);
+
+    const audits = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'payroll-policy.update' ORDER BY occurred_at, metadata",
+    ).all<{ metadata: string }>();
+    expect(audits.results.map((row) => JSON.parse(row.metadata) as unknown)).toEqual([
+      { agencyWorkers: 'mark', version: 1 },
+      { agencyWorkers: 'include', version: 2 },
+    ]);
+  });
+
+  it('sends the choice in force and each worker’s engagements with the agency flag', async () => {
+    const created = await call('/api/v1/employers', {
+      method: 'POST',
+      cookie: admin,
+      body: { displayName: 'Example Temp Agency (demo)', temporaryAgency: true },
+    });
+    expect(created.status).toBe(201);
+    const agency = (await json<{ id: string }>(created)).id;
+    const hired = await call('/api/v1/workers', {
+      method: 'POST',
+      cookie: admin,
+      body: {
+        displayName: 'Pat Placed (demo, no login)',
+        employerId: agency,
+        startsOn: '2026-05-04',
+      },
+    });
+    expect(hired.status).toBe(201);
+    const placed = (await json<{ id: string }>(hired)).id;
+    const snapshot = JSON.stringify({ dailyMs: [8 * 3_600_000], totalMs: 8 * 3_600_000 });
+    await env.DB.prepare(
+      `INSERT INTO timesheets (worker_id, week_start, state, revision, approved_by, approved_at, snapshot, version, updated_at)
+       VALUES (?, ?, 'approved', 'r1', ?, '2026-06-08T07:00:00.000Z', ?, 1, '2026-06-08T07:00:00.000Z')`,
+    )
+      .bind(placed, WEEK, DEMO.admin, snapshot)
+      .run();
+
+    const first = await json<PayrollWeek & { agencyWorkers: string }>(await week(`week=${WEEK}`));
+    expect(first.agencyWorkers).toBe('leave-out');
+    const pat = first.workers.find((w) => w.workerId === placed) as
+      (PayrollWorker & { engagements: unknown[] }) | undefined;
+    expect(pat?.engagements).toEqual([
+      {
+        employerId: agency,
+        employerName: 'Example Temp Agency (demo)',
+        temporaryAgency: true,
+        startsOn: '2026-05-04',
+        endsOn: null,
+      },
+    ]);
+
+    await policy(admin, { agencyWorkers: 'include', version: 0 });
+    const second = await json<{ agencyWorkers: string }>(await week(`week=${WEEK}`));
+    expect(second.agencyWorkers).toBe('include');
+  });
+});

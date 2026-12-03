@@ -5,6 +5,13 @@
  */
 import type { ChainParty } from '../api/models';
 
+/**
+ * RSZ's Checkinatwork page "for whom", which says a temporary work agency is a subcontractor of
+ * the user company for the declaration of works. Shown as guidance only (ADR 0038).
+ */
+export const AGENCY_SUBCONTRACTOR_SOURCE =
+  'https://www.socialsecurity.be/site_nl/employer/applics/checkinatwork/general/who.htm';
+
 export interface ChainLine {
   readonly party: ChainParty;
   readonly depth: number;

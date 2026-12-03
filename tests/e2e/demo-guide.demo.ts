@@ -117,6 +117,34 @@ test('Tom Wouters sees his sites’ facts without the contract value', async ({ 
   await expect(obligations).not.toContainText('1.650.000');
 });
 
+test('Tom Wouters finds the handover snags at Rijwoning Brugge, one to accept', async ({
+  page,
+}) => {
+  await signInAs(page, 'Tom Wouters');
+  await page.goto('/sites');
+  await page.getByRole('link', { name: /Rijwoning Brugge/ }).click();
+  const snags = page.getByRole('region', { name: 'Opleverpunten' });
+  await expect(snags).toContainText('1 open');
+  await expect(snags).toContainText('1 hersteld, te aanvaarden');
+  await expect(snags).toContainText('1 aanvaard');
+  const roof = snags.getByRole('listitem').filter({ hasText: 'Loodslab' });
+  await expect(roof.getByLabel('Te herstellen door')).toHaveValue(/.+/);
+  const bathroom = snags.getByRole('listitem').filter({ hasText: 'Silicone voeg' });
+  await expect(bathroom.getByRole('button', { name: 'Aanvaarden' })).toBeVisible();
+  await expect(snags.locator('.snag-handover tbody tr')).toHaveCount(3);
+});
+
+test('Kevin Vermeulen sees the revoked snag link the roofer opened twice', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/sites');
+  await page.getByRole('link', { name: /Rijwoning Brugge/ }).click();
+  const links = page.getByRole('region', { name: 'Links voor onderaannemers' });
+  const link = links.getByRole('listitem').filter({ hasText: 'Gestuurd naar de dakwerker' });
+  await expect(link).toContainText('Ingetrokken');
+  await expect(link).toContainText('2× geopend');
+  await expect(link.getByRole('button')).toHaveCount(0);
+});
+
 test('Lien Martin reads the safety note in French, and Polish falls back to the original', async ({
   page,
 }) => {
@@ -352,6 +380,30 @@ test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)
   await expect(section).not.toContainText('Basisschool Leuven');
 });
 
+test('Kevin Vermeulen finds an agency invoice two hours over the approved week', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/payroll');
+  // Last week the agency paid Arne Verhaegen, so the payroll file leaves him out and lists him.
+  await page.getByRole('button', { name: /Vorige week/ }).click();
+  const paid = page.getByRole('region', { name: 'Betaald door een uitzendkantoor' });
+  await expect(paid.getByRole('row', { name: /Arne Verhaegen/ })).toContainText('38:00');
+  await page.getByRole('link', { name: /^Facturen van uitzendkantoren/ }).click();
+  // The page opens on the payroll page's week, last week, where the agency invoiced two hours
+  // over the approved 38.
+  const agency = page.getByRole('region', {
+    name: 'Interim Voorbeeld (demo, uitzendkantoor)',
+    exact: true,
+  });
+  const row = agency.getByRole('row', { name: 'Arne Verhaegen' });
+  await expect(row).toContainText('+2:00');
+  await expect(row).toContainText('Te beslissen');
+  // The week before matched and was accepted.
+  await page.getByRole('button', { name: /Vorige week/ }).click();
+  await expect(agency.getByRole('row', { name: 'Arne Verhaegen' })).toContainText('Aanvaard');
+});
+
 test('Kevin Vermeulen sees a permit ending before planned work, and Tom Wouters reads it', async ({
   page,
   browser,
@@ -383,5 +435,31 @@ test('Kevin Vermeulen sees a permit ending before planned work, and Tom Wouters 
     'Container op de openbare weg',
   );
   await expect(tom.getByRole('button', { name: /verlengen/ })).toHaveCount(0);
+  await tom.close();
+});
+
+test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom Wouters gets none', async ({
+  page,
+  browser,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/dossier');
+  await page.getByRole('link', { name: 'Controles inhoudingsplicht' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Controles inhoudingsplicht' }),
+  ).toBeVisible();
+  await expect(card(page, 'Elektro Voorbeeld')).toContainText('Onbekend');
+  await expect(card(page, 'Gevelwerken Voorbeeld')).toContainText('Verouderd');
+  await expect(card(page, 'Gevelwerken Voorbeeld')).toContainText('Gemeld: inhoudingsplicht');
+  const roofer = card(page, 'Dakwerken Voorbeeld');
+  await expect(roofer).toContainText('Gecontroleerd');
+  await expect(roofer).toContainText('Bewijs: SYNTH-WITHHOLDING-0001');
+  await roofer.getByRole('button', { name: /^Eerdere controles/ }).click();
+  await expect(roofer).toContainText('Dienst niet beschikbaar, geen antwoord');
+
+  const tom = await browser.newPage();
+  await signInAs(tom, 'Tom Wouters');
+  await tom.goto('/withholding-checks');
+  await expect(tom.getByRole('heading', { name: 'Controles inhoudingsplicht' })).toHaveCount(0);
   await tom.close();
 });

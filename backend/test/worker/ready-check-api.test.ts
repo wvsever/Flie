@@ -169,6 +169,76 @@ describe('the ready-to-start check reads', () => {
     ]);
   });
 
+  it("gives a supervisor the safety records and requirements of their own plan only, never another site's crew (BC8)", async () => {
+    for (const body of [
+      {
+        workerId: ROBIN,
+        kind: 'work-at-height',
+        issuer: 'Synthetic Training Centre',
+        reference: 'SYNTH-H-0001',
+        obtainedOn: '2025-03-01',
+        validUntil: '2026-06-30',
+      },
+      {
+        workerId: KIM,
+        kind: 'forklift',
+        issuer: 'Synthetic Training Centre',
+        reference: 'SYNTH-F-0001',
+        obtainedOn: '2025-03-01',
+        validUntil: null,
+      },
+    ]) {
+      const response = await post('/safety-qualifications', { id: crypto.randomUUID(), ...body });
+      expect(response.status, await response.clone().text()).toBe(201);
+    }
+    for (const [site, kinds] of [
+      [SITE.harbour, ['work-at-height']],
+      [SITE.yard, ['forklift']],
+    ] as const) {
+      const response = await call(`/api/v1/worksites/${site}/safety-requirements`, {
+        method: 'PUT',
+        cookie: admin,
+        body: { kinds, version: 0 },
+      });
+      expect(response.status, await response.clone().text()).toBe(200);
+    }
+    await plan(ROBIN, SITE.harbour);
+    await plan(KIM, SITE.yard);
+    await publish();
+    const answer = await json<
+      Answer & {
+        safety: {
+          qualifications: Record<string, unknown>[];
+          requirements: { worksiteId: string; kinds: string[] }[];
+        };
+      }
+    >(await read(supervisor));
+    expect(answer.safety.qualifications).toEqual([
+      {
+        workerId: ROBIN,
+        kind: 'work-at-height',
+        obtainedOn: '2025-03-01',
+        validUntil: '2026-06-30',
+      },
+    ]);
+    expect(answer.safety.requirements).toEqual([
+      expect.objectContaining({ worksiteId: SITE.harbour, kinds: ['work-at-height'] }),
+    ]);
+    const text = JSON.stringify(answer);
+    for (const hidden of [
+      'SYNTH-H-0001',
+      'SYNTH-F-0001',
+      'Synthetic Training Centre',
+      'forklift',
+      KIM,
+    ])
+      expect(text).not.toContain(hidden);
+    // The administrator's draft names both crews and both sites' requirements.
+    const office = await json<typeof answer>(await read(admin));
+    expect(office.safety.qualifications).toHaveLength(2);
+    expect(office.safety.requirements).toHaveLength(2);
+  });
+
   it('refuses workers, anonymous callers and any day but today or tomorrow', async () => {
     expect((await read(employee)).status).toBe(403);
     expect((await call(`/api/v1/ready-check?date=${tomorrow()}`)).status).toBe(401);

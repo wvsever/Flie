@@ -2,6 +2,8 @@ import type {
   ExpenseReceipt,
   ExpenseReceiptRow,
   ExpenseReceiptStore,
+  ReceiptRejection,
+  ResubmissionChange,
 } from '../../application/expense-receipts';
 import type { LocalDate } from '../../domain/dates';
 import type { ExpenseCategory, ExpenseReceiptState } from '../../domain/expense-receipts';
@@ -37,6 +39,7 @@ interface JoinedRow extends Row {
   project_label: string | null;
   work_order_title: string | null;
   decided_by_name: string | null;
+  rejections: string | null;
 }
 
 const toReceipt = (r: Row): ExpenseReceipt => ({
@@ -70,12 +73,22 @@ const toRow = (r: JoinedRow): ExpenseReceiptRow => ({
   projectLabel: r.project_label,
   workOrderTitle: r.work_order_title,
   decidedByName: r.decided_by_name,
+  rejections: (JSON.parse(r.rejections ?? '[]') as ReceiptRejection[]).sort(
+    (a, b) => a.round - b.round,
+  ),
 });
 
 /** Receipts with the names a reader needs; the project is the site's project. */
 const JOINED = `SELECT e.*, u.display_name AS submitter_name, w.id AS worker_id,
     s.label AS worksite_label, s.project_id, p.label AS project_label, o.title AS work_order_title,
-    d.display_name AS decided_by_name
+    d.display_name AS decided_by_name,
+    (SELECT json_group_array(json_object('round', r.round, 'worksiteLabel', rs.label,
+        'spentOn', r.spent_on, 'amountCents', r.amount_cents, 'category', r.category,
+        'reason', r.decision_reason, 'decidedByName', ru.display_name, 'decidedAt', r.decided_at,
+        'resubmittedAt', r.resubmitted_at))
+      FROM expense_receipt_rejections r JOIN worksites rs ON rs.id = r.worksite_id
+        LEFT JOIN users ru ON ru.id = r.decided_by
+      WHERE r.receipt_id = e.id) AS rejections
   FROM expense_receipts e
   JOIN users u ON u.id = e.submitted_by
   LEFT JOIN workers w ON w.user_id = e.submitted_by
@@ -222,6 +235,88 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
     return (updated?.meta.changes ?? 0) === 1;
   }
 
+  async findResubmission(
+    mutationId: string,
+  ): Promise<{ receiptId: string; requestSha256: string } | null> {
+    const row = await this.db
+      .prepare(
+        'SELECT receipt_id, request_sha256 FROM expense_receipt_rejections WHERE mutation_id = ?',
+      )
+      .bind(mutationId)
+      .first<{ receipt_id: string; request_sha256: string }>();
+    return row === null ? null : { receiptId: row.receipt_id, requestSha256: row.request_sha256 };
+  }
+
+  async resubmit(change: ResubmissionChange): Promise<boolean> {
+    const { details, image } = change;
+    const guard = "WHERE id = ? AND submitted_by = ? AND state = 'rejected' AND version = ?";
+    const guardValues = [change.id, change.submittedBy, change.expectedVersion] as const;
+    try {
+      const [, , updated] = await this.db.batch([
+        // The rejection as it stood, with the resubmission that ended it.
+        this.db
+          .prepare(
+            `INSERT INTO expense_receipt_rejections (receipt_id, round, worksite_id, spent_on,
+               amount_cents, category, decision_reason, decided_by, decided_at, mutation_id,
+               request_sha256, resubmitted_at)
+             SELECT id, (SELECT count(*) + 1 FROM expense_receipt_rejections WHERE receipt_id = expense_receipts.id),
+               worksite_id, spent_on, amount_cents, category, decision_reason, decided_by, decided_at,
+               ?, ?, ?
+             FROM expense_receipts ${guard}`,
+          )
+          .bind(change.mutationId, change.requestSha256, change.at, ...guardValues),
+        this.db
+          .prepare(
+            `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+             SELECT ?, submitted_by, 'expense-receipt.resubmitted', 'expense-receipt', id, ?,
+               json_object('version', version + 1, 'worksiteId', ?, 'amountCents', ?, 'category', ?,
+                 'newImage', json(?))
+             FROM expense_receipts ${guard}`,
+          )
+          .bind(
+            this.newId(),
+            change.at,
+            details.worksiteId,
+            details.amountCents,
+            details.category,
+            image === null ? 'false' : 'true',
+            ...guardValues,
+          ),
+        this.db
+          .prepare(
+            `UPDATE expense_receipts SET worksite_id = ?1, work_order_id = ?2, spent_on = ?3,
+               amount_cents = ?4, category = ?5, note = ?6,
+               object_key = CASE WHEN ?7 IS NULL THEN object_key ELSE ?7 END,
+               content_type = CASE WHEN ?7 IS NULL THEN content_type ELSE ?8 END,
+               size_bytes = CASE WHEN ?7 IS NULL THEN size_bytes ELSE ?9 END,
+               sha256 = CASE WHEN ?7 IS NULL THEN sha256 ELSE ?10 END,
+               state = 'submitted', decision_reason = NULL, decided_by = NULL, decided_at = NULL,
+               version = version + 1, submitted_at = ?11
+             WHERE id = ?12 AND submitted_by = ?13 AND state = 'rejected' AND version = ?14`,
+          )
+          .bind(
+            details.worksiteId,
+            details.workOrderId,
+            details.spentOn,
+            details.amountCents,
+            details.category,
+            details.note,
+            image?.objectKey ?? null,
+            image?.contentType ?? null,
+            image?.sizeBytes ?? null,
+            image?.sha256 ?? null,
+            change.at,
+            ...guardValues,
+          ),
+      ]);
+      return (updated?.meta.changes ?? 0) === 1;
+    } catch (error: unknown) {
+      // The same mutation id raced in from another request: nothing was written by this one.
+      if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message)) return false;
+      throw error;
+    }
+  }
+
   async staleReservations(before: string, limit: number): Promise<ExpenseReceipt[]> {
     const rows = await this.db
       .prepare(
@@ -258,6 +353,13 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'expense-receipt'
              AND resource_id IN (SELECT value FROM json_each(?))`,
+        )
+        .bind(list),
+      this.db
+        .prepare(
+          `DELETE FROM expense_receipt_rejections WHERE receipt_id IN (
+             SELECT id FROM expense_receipts WHERE state IN ('approved', 'rejected')
+               AND id IN (SELECT value FROM json_each(?)))`,
         )
         .bind(list),
       this.db

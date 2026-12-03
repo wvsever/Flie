@@ -21,6 +21,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Architecture and runtime boundaries | [ARCHITECTURE.md](../ARCHITECTURE.md) |
 | Project decisions and their status | [docs/decisions.md](decisions.md) |
 | Open questions, owners and resolution criteria | [docs/open-questions.md](open-questions.md) |
+| Open questions: analysis of 3 December 2026 (evidence, options and recommendations) | [docs/open-questions-analysis-2026-12-03.md](open-questions-analysis-2026-12-03.md) |
+| Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
 | Delivery and operational risks | [docs/risks.md](risks.md) |
 | Test and release evidence | [docs/test-and-release-evidence.md](test-and-release-evidence.md) |
@@ -50,7 +52,11 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Payroll mappings decision | [docs/adr/0023-payroll-mappings.md](adr/0023-payroll-mappings.md) |
 | Compliance engine decision | [docs/adr/0025-compliance-engine.md](adr/0025-compliance-engine.md) |
 | Customer access decision | [docs/adr/0029-customer-access.md](adr/0029-customer-access.md) |
+| Snag list decision (proposed) | [docs/adr/0040-snag-list.md](adr/0040-snag-list.md) |
+| Agency workers decision (proposed) | [docs/adr/0038-agency-workers.md](adr/0038-agency-workers.md) |
+| Safety qualifications decision (proposed) | [docs/adr/0039-safety-qualifications.md](adr/0039-safety-qualifications.md) |
 | Expense receipts decision | [docs/adr/0037-expense-receipts.md](adr/0037-expense-receipts.md) |
+| Counterparty withholding checks decision | [docs/adr/0041-counterparty-withholding-checks.md](adr/0041-counterparty-withholding-checks.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

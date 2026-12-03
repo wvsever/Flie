@@ -131,5 +131,6 @@ export const readyAnswer = (over: Partial<ReadyCheckAnswer> = {}): ReadyCheckAns
   documents: [],
   worksites: [],
   permits: [],
+  safety: { qualifications: [], requirements: [] },
   ...over,
 });

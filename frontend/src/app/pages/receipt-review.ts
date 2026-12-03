@@ -7,7 +7,12 @@ import {
   type OnInit,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
-import type { ExpenseCategory, ExpenseReceipt, ExpenseReceiptReview } from '../api/models';
+import type {
+  ExpenseCategory,
+  ExpenseReceipt,
+  ExpenseReceiptReview,
+  ReceiptRejection,
+} from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
@@ -16,6 +21,21 @@ import { costByProject, formatEuro, receiptsCsv } from '../shared/expense-receip
 import { localToday, shiftDays } from '../shared/today';
 
 const REFUSALS = ['already-decided', 'version-mismatch'];
+
+/**
+ * One earlier rejection of a receipt sent again (ADR 0037 amendment), for the reviewer and the
+ * worker alike: what was claimed then, and who rejected it for what reason.
+ */
+export function rejectionLine(i18n: I18n, rejection: ReceiptRejection): string {
+  return i18n.t('expenseReceipts.history', {
+    round: rejection.round,
+    amount: formatEuro(rejection.amountCents, i18n.locale()),
+    date: i18n.formatLocalDate(rejection.spentOn),
+    site: rejection.worksiteLabel,
+    name: rejection.decidedByName ?? '',
+    reason: rejection.reason,
+  });
+}
 
 /**
  * Receipts to decide and account for (BC14, ADR 0037), for supervisors and administrators: every
@@ -121,6 +141,17 @@ const REFUSALS = ['already-decided', 'version-mismatch'];
                   · {{ receipt.note }}
                 }
               </span>
+              @if (receipt.submittedAt) {
+                <span class="row-meta">
+                  {{ i18n.t('expenseReceipts.sentAt', { date: sentOn(receipt.submittedAt) }) }}
+                  @if (receipt.rejections.length > 0) {
+                    · <span class="badge">{{ i18n.t('expenseReceipts.resubmitted') }}</span>
+                  }
+                </span>
+              }
+              @for (rejection of receipt.rejections; track rejection.round) {
+                <span class="row-meta">{{ history(rejection) }}</span>
+              }
               @if (shown() === receipt.id) {
                 <img
                   class="receipt-image"
@@ -268,6 +299,14 @@ export class ReceiptReview implements OnInit {
 
   protected euro(cents: number): string {
     return formatEuro(cents, this.i18n.locale());
+  }
+
+  protected sentOn(iso: string): string {
+    return this.i18n.formatDate(iso, this.company.timeZone(), 'short');
+  }
+
+  protected history(rejection: ReceiptRejection): string {
+    return rejectionLine(this.i18n, rejection);
   }
 
   protected imageUrl(receipt: ExpenseReceipt): string {

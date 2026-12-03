@@ -16,6 +16,8 @@ import {
   type ExpenseCategory,
   type ExpenseReceipt,
   type MyDay,
+  type ReceiptRejection,
+  type ReceiptSites,
   type WorkOrder,
 } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
@@ -24,11 +26,11 @@ import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Outbox, type OutboxAction } from '../offline/outbox';
 import { Session } from '../session/session.service';
-import { formatEuro, parseEuroCents } from '../shared/expense-receipts';
+import { formatEuro, parseEuroCents, resubmissionPath, sitesOn } from '../shared/expense-receipts';
 import { resizeForUpload } from '../shared/photo-resize';
-import { localToday } from '../shared/today';
+import { localToday, shiftDays } from '../shared/today';
 import { RECEIPTS_PATH } from './receipt-card';
-import { ReceiptReview } from './receipt-review';
+import { ReceiptReview, rejectionLine } from './receipt-review';
 
 /** Receipts that may wait on one phone, photos included, so a phone without signal stays light. */
 export const RECEIPTS_WAITING_MAX = 10;
@@ -42,14 +44,19 @@ const KNOWN_REFUSALS = [
   'no-photo-storage',
   'mutation-reused',
   'http-404',
+  'not-rejected',
+  'version-mismatch',
+  'too-many-resubmissions',
 ];
 
 /**
- * Expense receipts (BC14, ADR 0037). A worker photographs a receipt, types the amount and picks a
- * site they work on today, optionally one of their work orders there. The receipt waits on the
- * phone with its photo, resized here, and goes with the person's other actions when there is a
- * signal; resending it is a replay, so it is counted once. Their own receipts show each decision
- * and its reason. Supervisors and administrators also review their sites' receipts below.
+ * Expense receipts (BC14, ADR 0037). A worker photographs a receipt, types the amount, picks the
+ * day they paid and a site they worked on that day, optionally one of their work orders there. The
+ * receipt waits on the phone with its photo, resized here, and goes with the person's other
+ * actions when there is a signal; resending it is a replay, so it is counted once. Their own
+ * receipts show each decision and its reason, and a rejected one can be corrected and sent again
+ * with its history kept (ADR 0037 amendment). Supervisors and administrators also review their
+ * sites' receipts below.
  */
 @Component({
   selector: 'flie-expense-receipts',
@@ -83,9 +90,22 @@ const KNOWN_REFUSALS = [
       </header>
 
       <div class="col col-side">
-        @if (sites().length > 0) {
+        @if (canFile() || correcting() !== null) {
           <section class="card" aria-labelledby="receipt-new-heading">
-            <h2 id="receipt-new-heading">{{ i18n.t('expenseReceipts.new') }}</h2>
+            <h2 id="receipt-new-heading">
+              {{
+                i18n.t(
+                  correcting() === null ? 'expenseReceipts.new' : 'expenseReceipts.correctTitle'
+                )
+              }}
+            </h2>
+            @if (correcting(); as receipt) {
+              <p class="small">
+                {{
+                  i18n.t('expenseReceipts.correctHint', { reason: receipt.decisionReason ?? '' })
+                }}
+              </p>
+            }
             <form class="form" (submit)="submit($event)">
               <div class="field">
                 <span class="field-label">{{ i18n.t('expenseReceipts.photo') }}</span>
@@ -131,9 +151,10 @@ const KNOWN_REFUSALS = [
                     id="receipt-date"
                     type="date"
                     required
+                    [min]="earliest()"
                     [max]="today()"
                     [value]="spentOn()"
-                    (input)="spentOn.set(value($event))"
+                    (input)="pickDay(value($event))"
                   />
                 </div>
               </div>
@@ -153,13 +174,22 @@ const KNOWN_REFUSALS = [
                 <label class="field-label" for="receipt-site">{{
                   i18n.t('expenseReceipts.site')
                 }}</label>
-                <select id="receipt-site" (change)="pickSite(value($event))">
+                <select
+                  id="receipt-site"
+                  [disabled]="sites().length === 0"
+                  (change)="pickSite(value($event))"
+                >
                   @for (site of sites(); track site.id) {
                     <option [value]="site.id" [selected]="site.id === siteId()">
                       {{ site.label }}
                     </option>
                   }
                 </select>
+                @if (sites().length === 0) {
+                  <span class="small" role="status">{{
+                    i18n.t('expenseReceipts.noSiteThatDay')
+                  }}</span>
+                }
               </div>
               @if (siteOrders().length > 0) {
                 <div class="field">
@@ -189,9 +219,25 @@ const KNOWN_REFUSALS = [
                   (input)="note.set(value($event))"
                 />
               </div>
-              <button id="receipt-submit" type="submit" class="btn btn-primary" [disabled]="busy()">
-                {{ i18n.t('expenseReceipts.submit') }}
-              </button>
+              <div class="row-actions">
+                <button
+                  id="receipt-submit"
+                  type="submit"
+                  class="btn btn-primary"
+                  [disabled]="busy()"
+                >
+                  {{
+                    i18n.t(
+                      correcting() === null ? 'expenseReceipts.submit' : 'expenseReceipts.resubmit'
+                    )
+                  }}
+                </button>
+                @if (correcting() !== null) {
+                  <button type="button" class="btn btn-secondary" (click)="stopCorrecting()">
+                    {{ i18n.t('expenseReceipts.cancel') }}
+                  </button>
+                }
+              </div>
             </form>
             @if (message(); as message) {
               <p class="notice" [class.notice-error]="message.error" role="status">
@@ -212,7 +258,12 @@ const KNOWN_REFUSALS = [
               @for (action of waiting(); track action.id) {
                 <li class="row">
                   <div class="row-main">
-                    <span class="row-title">{{ describe(action) }}</span>
+                    <span class="row-title">
+                      @if (action.path !== receiptsPath) {
+                        {{ i18n.t('expenseReceipts.correction') }} ·
+                      }
+                      {{ describe(action) }}
+                    </span>
                     <span class="row-meta">
                       @if (action.state === 'rejected') {
                         <span class="badge">{{ i18n.t('expenseReceipts.refused') }}</span>
@@ -271,8 +322,27 @@ const KNOWN_REFUSALS = [
                         })
                       }}
                     }
+                    @if (receipt.submittedAt) {
+                      ·
+                      {{ i18n.t('expenseReceipts.sentAt', { date: sentOn(receipt.submittedAt) }) }}
+                    }
                   </span>
+                  @for (rejection of receipt.rejections; track rejection.round) {
+                    <span class="row-meta">{{ history(rejection) }}</span>
+                  }
                 </div>
+                @if (receipt.state === 'rejected' && !correctionWaiting(receipt.id)) {
+                  <div class="row-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [attr.id]="'receipt-correct-' + receipt.id"
+                      (click)="startCorrecting(receipt)"
+                    >
+                      {{ i18n.t('expenseReceipts.correct') }}
+                    </button>
+                  </div>
+                }
               </li>
             }
           </ul>
@@ -293,8 +363,13 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
   private readonly outbox = inject(Outbox);
 
   protected readonly categories = EXPENSE_CATEGORIES;
+  protected readonly receiptsPath = RECEIPTS_PATH;
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   private readonly day = signal<MyDay | null>(null);
+  /** The person's assignment periods over the last year, from the server or this phone's copy. */
+  private readonly periods = signal<ReceiptSites | null>(null);
+  /** The rejected receipt being corrected, or null for a new one. */
+  protected readonly correcting = signal<ExpenseReceipt | null>(null);
   protected readonly dayKnown = signal(false);
   private readonly orders = signal<readonly WorkOrder[]>([]);
   protected readonly mine = signal<readonly ExpenseReceipt[]>([]);
@@ -313,7 +388,7 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
     return role === 'admin' || role === 'supervisor';
   });
   /** Today's sites, from the server or this device's last copy; a worker record is needed. */
-  protected readonly sites = computed(() => {
+  private readonly todaySites = computed(() => {
     const day = this.day();
     if (day?.worker === null || day === null) return [];
     const seen = new Map<string, string>();
@@ -321,13 +396,33 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
       seen.set(assignment.worksite.id, assignment.worksite.label);
     return [...seen].map(([id, label]) => ({ id, label }));
   });
-  protected readonly siteId = computed(() => this.chosenSite() ?? this.sites()[0]?.id ?? null);
+  /**
+   * The sites of the chosen day: from the person's assignment periods when known, else today's
+   * sites for today. The server checks the day again when the receipt arrives.
+   */
+  protected readonly sites = computed(() => {
+    const periods = this.periods();
+    if (periods !== null) return sitesOn(periods.periods, this.spentOn());
+    return this.spentOn() === this.today() ? this.todaySites() : [];
+  });
+  /** Whether the person worked on any site in the days a receipt may cover. */
+  protected readonly canFile = computed(
+    () => (this.periods()?.periods.length ?? 0) > 0 || this.todaySites().length > 0,
+  );
+  protected readonly earliest = computed(
+    () => this.periods()?.from ?? shiftDays(this.today(), -366),
+  );
+  protected readonly siteId = computed(() => {
+    const chosen = this.chosenSite();
+    const sites = this.sites();
+    return sites.some((site) => site.id === chosen) ? chosen : (sites[0]?.id ?? null);
+  });
   protected readonly siteOrders = computed(() =>
     this.orders().filter((order) => order.worksiteId === this.siteId()),
   );
-  /** Receipts still on this phone, waiting or refused. */
+  /** Receipts and corrections still on this phone, waiting or refused. */
   protected readonly waiting = computed(() =>
-    this.outbox.actions().filter((action) => action.path === RECEIPTS_PATH),
+    this.outbox.actions().filter((action) => action.path.startsWith(RECEIPTS_PATH)),
   );
 
   constructor() {
@@ -343,6 +438,7 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
   ngOnInit(): void {
     window.addEventListener('online', this.onOnline);
     void this.loadDay();
+    void this.loadSites();
     void this.loadMine();
     void this.outbox.sync();
   }
@@ -391,6 +487,16 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
     }
   }
 
+  private async loadSites(): Promise<void> {
+    try {
+      const sites = await this.api.get<ReceiptSites>(`${RECEIPTS_PATH}/sites`);
+      this.periods.set(sites);
+      await this.cache.put('receipt-sites', sites);
+    } catch {
+      this.periods.set((await this.cache.get<ReceiptSites>('receipt-sites')) ?? null);
+    }
+  }
+
   async loadMine(): Promise<void> {
     try {
       this.mine.set(
@@ -426,6 +532,48 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
     return String(Math.max(1, Math.round(bytes / 1024)));
   }
 
+  protected sentOn(iso: string): string {
+    return this.i18n.formatDate(iso, this.company.timeZone(), 'short');
+  }
+
+  protected history(rejection: ReceiptRejection): string {
+    return rejectionLine(this.i18n, rejection);
+  }
+
+  /** A correction of this receipt already waits on the phone: it is not offered twice. */
+  protected correctionWaiting(id: string): boolean {
+    return this.waiting().some((action) => action.path === resubmissionPath(id));
+  }
+
+  protected pickDay(day: string): void {
+    this.spentOn.set(day);
+    this.workOrderId.set(null);
+  }
+
+  /** Fills the form with the rejected receipt, so the person changes only what was wrong. */
+  protected startCorrecting(receipt: ExpenseReceipt): void {
+    this.correcting.set(receipt);
+    this.photo.set(null);
+    this.amount.set((receipt.amountCents / 100).toFixed(2).replace('.', ','));
+    this.spentOn.set(receipt.spentOn);
+    this.category.set(receipt.category);
+    this.chosenSite.set(receipt.worksiteId);
+    this.workOrderId.set(receipt.workOrderId);
+    this.note.set(receipt.note ?? '');
+    this.message.set(null);
+    setTimeout(() => document.getElementById('receipt-amount')?.focus(), 0);
+  }
+
+  protected stopCorrecting(): void {
+    this.correcting.set(null);
+    this.photo.set(null);
+    this.amount.set('');
+    this.note.set('');
+    this.spentOn.set(this.today());
+    this.workOrderId.set(null);
+    this.message.set(null);
+  }
+
   protected pickSite(id: string): void {
     this.chosenSite.set(id);
     this.workOrderId.set(null);
@@ -447,22 +595,30 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
 
   protected async submit(event: Event): Promise<void> {
     event.preventDefault();
+    const correcting = this.correcting();
     const photo = this.photo();
     const amountCents = parseEuroCents(this.amount());
     const siteId = this.siteId();
     const problem: MessageKey | null =
-      photo === null
+      photo === null && correcting === null
         ? 'expenseReceipts.photoMissing'
         : amountCents === null
           ? 'expenseReceipts.amountInvalid'
-          : this.spentOn() === '' || this.spentOn() > this.today()
+          : this.spentOn() === '' ||
+              this.spentOn() > this.today() ||
+              this.spentOn() < this.earliest()
             ? 'expenseReceipts.dateInvalid'
             : siteId === null
-              ? 'expenseReceipts.noSite'
+              ? 'expenseReceipts.noSiteThatDay'
               : this.waiting().length >= RECEIPTS_WAITING_MAX
                 ? 'expenseReceipts.phoneFull'
                 : null;
-    if (problem !== null || photo === null || amountCents === null || siteId === null) {
+    if (
+      problem !== null ||
+      amountCents === null ||
+      siteId === null ||
+      (correcting === null && photo === null)
+    ) {
       this.message.set({
         text: this.i18n.t(problem ?? 'expenseReceipts.photoMissing'),
         error: true,
@@ -472,25 +628,42 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
     this.busy.set(true);
     try {
       const site = this.sites().find((candidate) => candidate.id === siteId);
-      await this.outbox.add(
-        RECEIPTS_PATH,
-        {
-          id: crypto.randomUUID(),
-          worksiteId: siteId,
-          workOrderId: this.workOrderId(),
-          spentOn: this.spentOn(),
-          amountCents,
-          category: this.category(),
-          note: this.note().trim() === '' ? null : this.note().trim(),
-          image: photo,
-        },
-        { siteLabel: site?.label ?? '' },
-      );
+      const details = {
+        worksiteId: siteId,
+        workOrderId: this.workOrderId(),
+        spentOn: this.spentOn(),
+        amountCents,
+        category: this.category(),
+        note: this.note().trim() === '' ? null : this.note().trim(),
+      };
+      // A correction keeps the photo already sent unless a new one was taken.
+      await (correcting === null
+        ? this.outbox.add(
+            RECEIPTS_PATH,
+            { id: crypto.randomUUID(), ...details, image: photo },
+            { siteLabel: site?.label ?? '' },
+          )
+        : this.outbox.add(
+            resubmissionPath(correcting.id),
+            {
+              mutationId: crypto.randomUUID(),
+              version: correcting.version,
+              ...details,
+              ...(photo === null ? {} : { image: photo }),
+            },
+            { siteLabel: site?.label ?? '' },
+          ));
+      this.correcting.set(null);
       this.photo.set(null);
       this.amount.set('');
       this.note.set('');
       this.workOrderId.set(null);
-      this.message.set({ text: this.i18n.t('expenseReceipts.saved'), error: false });
+      this.message.set({
+        text: this.i18n.t(
+          correcting === null ? 'expenseReceipts.saved' : 'expenseReceipts.correctSaved',
+        ),
+        error: false,
+      });
       void this.outbox.sync();
     } finally {
       this.busy.set(false);
@@ -515,15 +688,15 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
       : this.i18n.t('expenseReceipts.refused.other');
   }
 
-  /** Sends a refused receipt again as a new one, once the reason was dealt with. */
+  /** Sends a refused receipt or correction again under a new id, once the reason was dealt with. */
   protected async retry(action: OutboxAction): Promise<void> {
     await this.outbox.discard(action.id);
     await this.outbox.add(
-      RECEIPTS_PATH,
-      { ...action.body, id: crypto.randomUUID() },
-      {
-        ...action.meta,
-      },
+      action.path,
+      'mutationId' in action.body
+        ? { ...action.body, mutationId: crypto.randomUUID() }
+        : { ...action.body, id: crypto.randomUUID() },
+      { ...action.meta },
     );
     void this.outbox.sync();
   }

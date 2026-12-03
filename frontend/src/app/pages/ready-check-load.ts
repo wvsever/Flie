@@ -27,6 +27,7 @@ export async function loadReadyCheck(api: Api, date: string): Promise<LoadedRead
       worksites: answer.worksites,
       compliance,
       permits: answer.permits,
+      safety: answer.safety,
     }),
     plan: answer.plan,
     unpublished: answer.unpublished,

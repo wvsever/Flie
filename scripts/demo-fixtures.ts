@@ -197,6 +197,11 @@ export interface DemoText {
   readonly endedQualification: string;
   readonly exemptNote: string;
   /**
+   * Safety qualifications (BC8, ADR 0039): who issued the demo's training and why one roofer is
+   * exempt from basic safety training; invented, like the references.
+   */
+  readonly safety: { readonly issuer: string; readonly exemption: string };
+  /**
    * The same homeowner as a customer who follows the house renovation (BC18, ADR 0029): an
    * example.invalid address, and the notes on her visits. No note names a date.
    */
@@ -269,12 +274,24 @@ export interface DemoText {
   readonly zone: { readonly name: string; readonly source: string; readonly kept: string };
   readonly tripTypo: string;
   readonly payrollFormat: string;
+  /**
+   * A temporary work agency, the worker it placed for two weeks and the reference its invoices
+   * carry (BC15, ADR 0038). Invented; the worker's name is outside the name lists above.
+   */
+  readonly agency: {
+    readonly name: string;
+    readonly worker: string;
+    readonly reference: string;
+    readonly sheet: string;
+  };
   /** Site permits (BC16): an invented road authority and conditions, never a real permit. */
   readonly sitePermits: {
     readonly authority: string;
     readonly containerConditions: string;
     readonly scaffoldConditions: string;
   };
+  /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
+  readonly withholdingFacades: string;
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
     readonly parking: string;
@@ -283,6 +300,9 @@ export interface DemoText {
     readonly toll: string;
     readonly ticket: string;
     readonly rejected: string;
+    /** A receipt rejected for its amount and sent again corrected (ADR 0037 amendment). */
+    readonly meal: string;
+    readonly wrongAmount: string;
   };
 }
 
@@ -378,6 +398,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     qualification: 'Basisveiligheid (demo)',
     endedQualification: 'Hoogwerker (demo)',
     exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
+    safety: {
+      issuer: 'Opleidingscentrum Voorbeeld (demo)',
+      exemption: 'Gelijkwaardige opleiding in het buitenland, volgens de adviseur (demo)',
+    },
     homeowner: {
       email: 'els.maes@example.invalid',
       prepare: 'Oprit vrijhouden voor de containerwagen en de keuken leegmaken.',
@@ -418,11 +442,18 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     tripTypo: 'Eindstand met een cijfer te veel ingetikt.',
     payrollFormat: 'Voorbeeld loonbestand (demo)',
+    agency: {
+      name: 'Interim Voorbeeld (demo, uitzendkantoor)',
+      worker: 'Arne Verhaegen',
+      reference: 'DEMO-UITZ',
+      sheet: 'Ingevoerd van het papieren weekblad van het uitzendkantoor.',
+    },
     sitePermits: {
       authority: 'Wegbeheerder van de gemeente (demo)',
       containerConditions: 'Alleen op werkdagen. Voetpad vrijhouden en signalisatie plaatsen.',
       scaffoldConditions: 'Doorgang van 1,5 m voor voetgangers. Verlichting bij duisternis.',
     },
+    withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
       fuel: 'Tanken met de eigen wagen (demo)',
@@ -430,6 +461,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       toll: 'Tunneltol op weg naar de werf (demo)',
       ticket: 'Trein naar de werf (demo)',
       rejected: 'Tanken met de eigen wagen wordt via de kilometervergoeding betaald.',
+      meal: 'Broodjes voor de ploeg tijdens de stortdag (demo)',
+      wrongAmount: 'Het bedrag klopt niet met het bonnetje op de foto.',
     },
   },
   fr: {
@@ -523,6 +556,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     qualification: 'Sécurité de base (démo)',
     endedQualification: 'Nacelle élévatrice (démo)',
     exemptNote: 'Conseiller : montage court, voir dossier (démo)',
+    safety: {
+      issuer: 'Centre de formation Exemple (démo)',
+      exemption: 'Formation équivalente à l’étranger, selon le conseiller (démo)',
+    },
     homeowner: {
       email: 'claire.dubois@example.invalid',
       prepare: 'Libérer l’allée pour le camion conteneur et vider la cuisine.',
@@ -563,12 +600,19 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     tripTypo: 'Relevé de fin tapé avec un chiffre de trop.',
     payrollFormat: 'Fichier de paie exemple (démo)',
+    agency: {
+      name: 'Intérim Exemple (démo, agence d’intérim)',
+      worker: 'Yannick Delvaux',
+      reference: 'DEMO-INTERIM',
+      sheet: 'Encodé depuis la feuille de semaine papier de l’agence d’intérim.',
+    },
     sitePermits: {
       authority: 'Gestionnaire de voirie de la commune (démo)',
       containerConditions:
         'Uniquement en semaine. Laisser le trottoir libre et placer la signalisation.',
       scaffoldConditions: 'Passage de 1,5 m pour les piétons. Éclairage la nuit.',
     },
+    withholdingFacades: 'Façades Exemple (démo)',
     receipts: {
       parking: 'Parking près du chantier (démo)',
       fuel: 'Plein avec la voiture personnelle (démo)',
@@ -576,6 +620,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       toll: 'Péage du tunnel vers le chantier (démo)',
       ticket: 'Train vers le chantier (démo)',
       rejected: 'Le carburant de la voiture personnelle passe par l’indemnité kilométrique.',
+      meal: 'Sandwichs pour l’équipe le jour du coulage (démo)',
+      wrongAmount: 'Le montant ne correspond pas au ticket sur la photo.',
     },
   },
 };
@@ -599,4 +645,30 @@ export const CREW_MESSAGES: Record<
       'À partir d’aujourd’hui, l’échafaudage de la façade côté est monte jusqu’au niveau 4. Au-dessus du niveau 2, portez toujours votre harnais et accrochez-vous.',
     instruction: 'La grue arrive demain à 10 heures. Laissez l’accès de la porte est dégagé.',
   },
+};
+
+/** Snags at the Bruges house's handover (BC19): the first is for the roofer. */
+export const SNAGS: Record<
+  DemoLanguage,
+  readonly { readonly location: string; readonly description: string }[]
+> = {
+  nl: [
+    { location: 'Dak, achtergevel', description: 'Loodslab aan de schouw ligt los.' },
+    { location: 'Badkamer', description: 'Silicone voeg langs het bad ontbreekt.' },
+    { location: 'Inkomhal', description: 'Plint naast de voordeur is beschadigd.' },
+  ],
+  fr: [
+    { location: 'Toiture, façade arrière', description: 'Le solin de la cheminée est décollé.' },
+    {
+      location: 'Salle de bains',
+      description: 'Le joint silicone le long de la baignoire manque.',
+    },
+    { location: 'Hall d’entrée', description: 'La plinthe près de la porte d’entrée est abîmée.' },
+  ],
+};
+
+/** The office's note on the read-only snag link it sent the roofer (BC19 second slice). */
+export const SNAG_LINK_LABEL: Record<DemoLanguage, string> = {
+  nl: 'Gestuurd naar de dakwerker',
+  fr: 'Envoyé au couvreur',
 };

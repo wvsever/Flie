@@ -56,5 +56,16 @@
 | [D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe](decisions-details.md#d-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe) | Customer accounts by invitation, with a read-only project link for small jobs |
 | [D-4fc4dd04-82c1-4e47-b323-3c33938d6d67](decisions-details.md#d-4fc4dd04-82c1-4e47-b323-3c33938d6d67) | Crew messages in each worker's language, translated by people |
 | [D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05](decisions-details.md#d-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05) | The company's days off in planning, entered by the company with their origin |
+| [D-3540182e-6265-4dde-b043-b42c17a073f1](decisions-details.md#d-3540182e-6265-4dde-b043-b42c17a073f1) | Temporary agency workers under the agency as employer, with invoice hours checked against approved weeks |
+| [D-7817a339-65d9-44a6-857f-48b6c46ad4d4](decisions-details.md#d-7817a339-65d9-44a6-857f-48b6c46ad4d4) | A snag list per site, tracked to acceptance and printed in the browser |
+| [D-6e09472f-9290-49a9-b070-bdc1341b5ff8](decisions-details.md#d-6e09472f-9290-49a9-b070-bdc1341b5ff8) | Safety qualifications by reference, and site requirements as the company's own choice |
+| [D-e4a7700a-f366-4336-88dd-3e92f306e139](decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139) | No subcontractor role; a read-only snag link per subcontractor instead |
+| [D-2c7cdeae-f0df-4b54-be57-f22be8c64ba7](decisions-details.md#d-2c7cdeae-f0df-4b54-be57-f22be8c64ba7) | Agency workers in the payroll file as a company choice, left out by default |
+| [D-17374edc-ec2e-496e-ad5b-818fef495b34](decisions-details.md#d-17374edc-ec2e-496e-ad5b-818fef495b34) | Customer sign-in defaults to Google or Microsoft and the read-only link; email codes are an optional recipe |
+| [D-89f53bfd-19fa-4ede-9ef3-90b832c1f25f](decisions-details.md#d-89f53bfd-19fa-4ede-9ef3-90b832c1f25f) | A shared-device pilot in two steps, with no claim that a badge meets the official duty |
+| [D-659ee5a9-aba1-4633-b78f-e4f390e8a727](decisions-details.md#d-659ee5a9-aba1-4633-b78f-e4f390e8a727) | Regional obligations stay company-filled records without rules for now |
+| [D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00](decisions-details.md#d-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00) | Withholding and payroll rules qualified as two separate pieces of work |
+| [D-856f7767-81bf-4225-8484-2f40d524307c](decisions-details.md#d-856f7767-81bf-4225-8484-2f40d524307c) | Guidance that RSZ treats a temporary work agency as a subcontractor in the declaration of works |
 | [D-195faa81-57c5-45b9-8b27-71767d7feb0f](decisions-details.md#d-195faa81-57c5-45b9-8b27-71767d7feb0f) | Municipal and road-authority permits per site, recorded by hand |
 | [D-dd90e146-65c5-4933-921b-3cad7fed7574](decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574) | Expense receipts by photo, sent with the photo through the outbox and decided on their version |
+| [D-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad](decisions-details.md#d-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad) | Counterparty withholding checks recorded by hand, append-only, with no clearance |

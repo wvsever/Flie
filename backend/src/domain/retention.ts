@@ -191,6 +191,10 @@ export const AUDIT_RECORD_TYPES = [
   // Crew messages (BC20): their events go with the message under plan retention.
   'crew-message',
   'calendar-entry',
+  // Snags (BC19): their events go with the snag under work-order retention.
+  'snag',
+  // Read-only snag links (BC19): their events go once the link itself is deleted.
+  'snag-link',
   // Site permits (BC16): their events go once the permit itself is deleted.
   'site-permit',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the

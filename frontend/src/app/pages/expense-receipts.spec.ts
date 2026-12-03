@@ -2,7 +2,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import type { ExpenseReceipt, ExpenseReceiptReview, MyDay } from '../api/models';
+import type { ExpenseReceipt, ExpenseReceiptReview, MyDay, ReceiptSites } from '../api/models';
+import { localToday, shiftDays } from '../shared/today';
 import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
 import { Outbox } from '../offline/outbox';
@@ -49,8 +50,25 @@ const receipt = (over: Partial<ExpenseReceipt>): ExpenseReceipt => ({
   submitterName: 'Robin Worker (demo)',
   workerId: 'w1',
   mine: true,
+  rejections: [],
   ...over,
 });
+
+/** Robin on the harbour until today, and on the depot for a few days last week. */
+const today = localToday('Europe/Brussels');
+const SITES: ReceiptSites = {
+  from: shiftDays(today, -366),
+  to: today,
+  periods: [
+    { worksiteId: 's1', worksiteLabel: 'Harbour Lane 12 (demo)', from: '2026-01-05', to: today },
+    {
+      worksiteId: 's2',
+      worksiteLabel: 'Depot Ring Road (demo)',
+      from: shiftDays(today, -9),
+      to: shiftDays(today, -5),
+    },
+  ],
+};
 
 async function render(role: 'employee' | 'supervisor', mine: ExpenseReceipt[] = []) {
   TestBed.configureTestingModule({
@@ -68,6 +86,7 @@ async function render(role: 'employee' | 'supervisor', mine: ExpenseReceipt[] = 
   fixture.detectChanges();
   await settle(fixture);
   http.expectOne('/api/v1/me/day').flush(DAY);
+  http.expectOne('/api/v1/expense-receipts/sites').flush(SITES);
   http.expectOne('/api/v1/expense-receipts/mine').flush({ receipts: mine });
   await settle(fixture);
   http.expectOne('/api/v1/me/work-orders').flush({ workOrders: [] });
@@ -142,6 +161,112 @@ describe('ExpenseReceipts', () => {
     http.expectOne('/api/v1/expense-receipts/mine').flush({ receipts: [receipt({})] });
     await settle(fixture);
     expect(outbox.actions()).toEqual([]);
+  });
+
+  it('offers the sites of the chosen day, and none on a day without', async () => {
+    const { fixture, root } = await render('employee');
+    const date = root.querySelector<HTMLInputElement>('#receipt-date');
+    if (date === null) throw new Error('no date field');
+    expect(date.min).toBe(shiftDays(today, -366));
+    const options = (): string[] =>
+      [...root.querySelectorAll<HTMLOptionElement>('#receipt-site option')].map((option) =>
+        option.textContent.trim(),
+      );
+    expect(options()).toEqual(['Harbour Lane 12 (demo)']);
+    date.value = shiftDays(today, -7);
+    date.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    expect(options()).toEqual(['Harbour Lane 12 (demo)', 'Depot Ring Road (demo)']);
+    date.value = '2025-06-01';
+    date.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    expect(options()).toEqual([]);
+    expect(root.textContent).toContain('You were not on a site that day.');
+  });
+
+  it('corrects a rejected receipt and keeps it on the phone until it is sent', async () => {
+    const rejected = receipt({
+      state: 'rejected',
+      decisionReason: 'Amount does not match (demo)',
+      version: 2,
+      amountCents: 4120,
+      category: 'fuel',
+    });
+    const { fixture, root, text, outbox, http } = await render('employee', [rejected]);
+    root.querySelector<HTMLButtonElement>('#receipt-correct-r1')?.click();
+    await settle(fixture);
+    expect(text()).toContain('Correct a rejected receipt');
+    expect(text()).toContain('It was rejected because: Amount does not match (demo).');
+    const amount = root.querySelector<HTMLInputElement>('#receipt-amount');
+    expect(amount?.value).toBe('41,20');
+    if (amount === null) throw new Error('no amount field');
+    amount.value = '42,10';
+    amount.dispatchEvent(new Event('input'));
+    root.querySelector<HTMLButtonElement>('#receipt-submit')?.click();
+    await settle(fixture);
+    // No new photo was needed: the one sent stays with the receipt.
+    const [action] = outbox.actions();
+    expect(action?.path).toBe('/expense-receipts/r1/resubmission');
+    expect(action?.body).toMatchObject({
+      version: 2,
+      worksiteId: 's1',
+      amountCents: 4210,
+      category: 'fuel',
+      spentOn: '2026-12-01',
+    });
+    expect(action?.body['image']).toBeUndefined();
+    expect(text()).toContain('the rejection stays in its history');
+    // While the correction waits, the receipt is not offered for correction again.
+    expect(root.querySelector('#receipt-correct-r1')).toBeNull();
+    const sent = http.expectOne('/api/v1/expense-receipts/r1/resubmission');
+    expect(sent.request.body).toMatchObject({ mutationId: action?.id, amountCents: 4210 });
+    sent.flush({
+      receipt: receipt({
+        amountCents: 4210,
+        category: 'fuel',
+        version: 3,
+        rejections: [
+          {
+            round: 1,
+            worksiteLabel: 'Harbour Lane 12 (demo)',
+            spentOn: '2026-12-01',
+            amountCents: 4120,
+            category: 'fuel',
+            reason: 'Amount does not match (demo)',
+            decidedByName: 'Sam Supervisor (demo)',
+            decidedAt: '2026-12-02T09:00:00.000Z',
+            resubmittedAt: '2026-12-03T09:00:00.000Z',
+          },
+        ],
+      }),
+      replayed: false,
+    });
+    await settle(fixture);
+    http.expectOne('/api/v1/expense-receipts/mine').flush({
+      receipts: [
+        receipt({
+          amountCents: 4210,
+          version: 3,
+          rejections: [
+            {
+              round: 1,
+              worksiteLabel: 'Harbour Lane 12 (demo)',
+              spentOn: '2026-12-01',
+              amountCents: 4120,
+              category: 'fuel',
+              reason: 'Amount does not match (demo)',
+              decidedByName: 'Sam Supervisor (demo)',
+              decidedAt: '2026-12-02T09:00:00.000Z',
+              resubmittedAt: '2026-12-03T09:00:00.000Z',
+            },
+          ],
+        }),
+      ],
+    });
+    await settle(fixture);
+    expect(outbox.actions()).toEqual([]);
+    expect(text()).toContain('Rejected before (1): €41.20');
+    expect(text()).toContain('Sam Supervisor (demo): Amount does not match (demo)');
   });
 
   it('lets a supervisor approve, reject with a reason, and see the cost per project', async () => {

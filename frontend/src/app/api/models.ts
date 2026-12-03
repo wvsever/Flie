@@ -88,7 +88,28 @@ export interface Employer {
   readonly id: string;
   readonly displayName: string;
   readonly ownCompany: boolean;
+  /** A temporary work agency, the legal employer of the workers it places (BC15, ADR 0038). */
+  readonly temporaryAgency: boolean;
   readonly state: RecordState;
+  readonly version: number;
+}
+
+export type AgencyDecision = 'open' | 'accepted' | 'disputed';
+
+/** The hours an agency's invoice lists for one worker and week, typed by hand (BC15, ADR 0038). */
+export interface AgencyInvoiceLine {
+  readonly id: string;
+  readonly employerId: string;
+  readonly weekStart: string;
+  readonly workerId: string;
+  readonly invoiceReference: string;
+  readonly invoicedMinutes: number;
+  readonly decision: AgencyDecision;
+  readonly decisionNote: string | null;
+  /** The approved minutes the decision was made against; null when nothing was approved. */
+  readonly decidedApprovedMinutes: number | null;
+  readonly decidedAt: string | null;
+  readonly decidedByName: string | null;
   readonly version: number;
 }
 
@@ -138,6 +159,49 @@ export interface DossierAnswer {
     readonly employerId: string;
     readonly projectId: string;
     readonly projectLabel: string;
+  }[];
+}
+
+/** Safety qualifications (BC8, ADR 0039). */
+export type SafetyKind =
+  'basic-safety' | 'work-at-height' | 'scaffolding' | 'forklift' | 'crane' | 'first-aid' | 'other';
+
+/** What anyone who may see a record's validity sees: its kind and days. */
+export interface SafetyValidity {
+  readonly kind: SafetyKind;
+  readonly obtainedOn: string;
+  readonly validUntil: string | null;
+}
+
+export interface SafetyQualification extends SafetyValidity {
+  readonly id: string;
+  readonly workerId: string;
+  readonly label: string | null;
+  readonly issuer: string | null;
+  readonly reference: string | null;
+  readonly exemptionReason: string | null;
+  readonly withdrawnOn: string | null;
+  readonly version: number;
+}
+
+export interface SafetyRequirements {
+  readonly worksiteId: string;
+  readonly kinds: readonly SafetyKind[];
+  /** 0 while none is recorded. */
+  readonly version: number;
+}
+
+export interface SafetyAnswer {
+  readonly qualifications: readonly SafetyQualification[];
+  readonly requirements: readonly SafetyRequirements[];
+}
+
+/** A site's requirements and its crew's validity, for administrators and its supervisors. */
+export interface SiteSafety extends SafetyRequirements {
+  readonly crew: readonly {
+    readonly workerId: string;
+    readonly workerName: string;
+    readonly qualifications: readonly (SafetyValidity & { readonly exempt: boolean })[];
   }[];
 }
 
@@ -972,6 +1036,34 @@ export interface ExpenseReceipt {
   /** The submitter's worker record: the worker reference in the accountant's file. */
   readonly workerId: string | null;
   readonly mine: boolean;
+  /** Earlier rejections its submitter corrected and sent again, oldest first (ADR 0037 amendment). */
+  readonly rejections: readonly ReceiptRejection[];
+}
+
+export interface ReceiptRejection {
+  readonly round: number;
+  readonly worksiteLabel: string;
+  readonly spentOn: string;
+  readonly amountCents: number;
+  readonly category: ExpenseCategory;
+  readonly reason: string;
+  readonly decidedByName: string | null;
+  readonly decidedAt: string;
+  readonly resubmittedAt: string;
+}
+
+/** The days on which the reader worked on each site, for a receipt (ADR 0037 amendment). */
+export interface ReceiptSitePeriod {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly from: string;
+  readonly to: string;
+}
+
+export interface ReceiptSites {
+  readonly from: string;
+  readonly to: string;
+  readonly periods: readonly ReceiptSitePeriod[];
 }
 
 export interface ExpenseReceiptReview {
