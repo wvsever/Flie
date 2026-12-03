@@ -558,7 +558,7 @@ An operator deploys a separate installation with `DEMO_MODE=public-demo`, synthe
 
 **Ready-to-start check**
 
-**Status** — Planned.
+**Status** — Partly implemented (BC11 first slice, 3 December 2026, [ADR 0032](adr/0032-ready-to-start-check.md)): administrators open **Ready to start** on the Plan page for today or tomorrow and see each planned worker and site that is not ready, as a gap from the installation's own records or as an open question where the rule is not validated, with the next action and who is ready. Dimona references, a supervisor's view and a reminder the evening before are not built.
 
 The evening before and on the day, show the office every planned worker and site that is not ready: no Dimona or Limosa reference on file where one applies, an ended engagement, a missing declaration of works or official registration link, or an expired safety qualification. Each item names the gap and the next action. Flie checks only what is recorded in the installation and never states that a government declaration exists.
 

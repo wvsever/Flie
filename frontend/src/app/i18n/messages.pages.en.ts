@@ -1382,4 +1382,37 @@ export const pagesEn = {
   'dossier.refused.postingNote': 'Give the adviser’s reason for the exemption.',
   'overview.dossier': 'Dossier: {ending} documents end within 30 days and {ended} have ended.',
   'overview.dossierLink': 'Open the dossier',
+  'ready.title': 'Ready to start',
+  'ready.hint':
+    'Who and what is planned, and what is not ready: gaps in what is recorded in Flie, and questions Flie cannot decide because the law behind them is not recorded.',
+  'ready.day': 'Day to check',
+  'ready.today': 'Today',
+  'ready.tomorrow': 'Tomorrow',
+  'ready.summary': '{date}: {gaps} gaps and {unknowns} open questions.',
+  'ready.unpublished':
+    'The plan has changes that are not published yet; this check reads the draft.',
+  'ready.nothingPlanned': 'Nobody is planned on this day.',
+  'ready.gap': 'Gap',
+  'ready.unknown': 'Not decided',
+  'ready.next': 'Next: {action}.',
+  'ready.readyWorkers': 'Ready: {names}.',
+  'ready.readySites': 'Sites ready: {names}.',
+  'ready.noClaim':
+    'Flie checks only what is recorded here. It does not check with any government service and never says that a declaration, Limosa notification or Dimona exists. Whether a declaration of works is required is not decided yet, because its law is not recorded.',
+  'ready.openSite': 'Open the site',
+  'ready.openWorkers': 'Open Workers',
+  'ready.openDossier': 'Open the dossier',
+  'ready.code.no-engagement':
+    'no engagement on this day, or deactivated. Extend the engagement, or move the shift.',
+  'ready.code.posting-unknown':
+    'how this person is engaged is not recorded. Record it in the dossier.',
+  'ready.code.posted-without':
+    'posted to Belgium, with no current {kinds} recorded. Ask your adviser whether one applies, and record the reference in the dossier.',
+  'ready.code.qualification-ended':
+    'the qualification {label} ended on {date}. Record the new one, or check with the worker.',
+  'ready.code.site-closed': 'this site is not open for work. Move the shift or reopen the site.',
+  'ready.code.no-declaration':
+    'no declaration of works recorded for this day, so its obligations cannot be decided. Record the declaration on the site page.',
+  'ready.code.no-ciao-link':
+    'CIaO registration is required here and the site has no official registration link. Add the link on the site page.',
 } as const;
