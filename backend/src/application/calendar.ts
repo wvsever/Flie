@@ -1,5 +1,5 @@
 /**
- * The company calendar in planning (BC12, ADR 0032). Administrators add public holidays, the
+ * The company calendar in planning (BC12, ADR 0033). Administrators add public holidays, the
  * sector's collective rest days and the building holiday by hand or from a file the browser reads,
  * each with where its dates come from, and remove them. Changing the calendar never changes a shift
  * or a published plan: the plan's warnings are worked out from it whenever the plan is read.

@@ -1214,7 +1214,7 @@ function planDay(key: PersonKey, date: string): PlannedDay {
 }
 
 /**
- * The company's days off (BC12, ADR 0032), invented for the demo: a collective rest day on the
+ * The company's days off (BC12, ADR 0033), invented for the demo: a collective rest day on the
  * Friday after next week and a two-week building holiday five weeks ahead, both from one source.
  */
 const restDay = addDays(thisMonday, 18);

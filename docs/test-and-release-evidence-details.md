@@ -722,7 +722,7 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
-**Results: the company's days off in planning (BC12, first slice), 3 December 2026** — [ADR 0032](adr/0032-company-calendar.md), accepted, migration `0043`. Local only, synthetic calendars invented for the tests and the demo; the project ships no dates as law.
+**Results: the company's days off in planning (BC12, first slice), 3 December 2026** — [ADR 0033](adr/0033-company-calendar.md), accepted, migration `0043`. Local only, synthetic calendars invented for the tests and the demo; the project ships no dates as law.
 
 `npm run check` passed with exit 0 in 5 minutes 21 seconds: 880 backend tests in workerd and 21 on Node.js, 370 Angular tests, workload 2, a first download of 299.90 kB raw and 80.98 kB with Brotli, smoke 14/14, backup 18/18 over 57 tables, bootstrap 10/10, Node host 15/15, 11 demo browser tests and 152 Playwright tests. Earlier runs failed on a second `status` region in the plan form, on the file example scrolling sideways at 320 CSS pixels and on a first download of 300.17 kB; all three were fixed before this run.
 

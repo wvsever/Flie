@@ -1,5 +1,5 @@
 /**
- * The company's calendar of days off (BC12, ADR 0032): public holidays, the sector's collective
+ * The company's calendar of days off (BC12, ADR 0033): public holidays, the sector's collective
  * rest days and the building holiday. Each entry is an inclusive range of local dates. Flie ships
  * no dates: every entry comes from the company, with where its dates come from.
  */

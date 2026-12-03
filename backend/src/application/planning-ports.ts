@@ -39,7 +39,7 @@ export interface PlanningStore {
   revisionByMutation(mutationId: string): Promise<ScheduleRevision | null>;
   /** Inserts revision `number`; 'taken' when another publish took that number first. */
   publish(revision: ScheduleRevision): Promise<'published' | 'taken'>;
-  /** Calendar entries that touch the inclusive range (BC12, ADR 0032). */
+  /** Calendar entries that touch the inclusive range (BC12, ADR 0033). */
   calendarBetween(from: string, to: string): Promise<CalendarEntry[]>;
   calendarEntries(ids: readonly string[]): Promise<CalendarEntry[]>;
   /** All or none; 'duplicate-id' when one of the ids exists. Writes an audit event per entry. */

@@ -144,7 +144,7 @@ function readText(body: Body, field: string, max: number): Result<string> {
 
 /**
  * Plans a shift for a worker at a site where they are assigned, outside absences and other shifts.
- * On a company day off (BC12, ADR 0032) the administrator gives a reason, kept with the shift.
+ * On a company day off (BC12, ADR 0033) the administrator gives a reason, kept with the shift.
  */
 export async function addShift(
   deps: PlanningDeps,

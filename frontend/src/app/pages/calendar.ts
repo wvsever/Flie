@@ -27,7 +27,7 @@ import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
 
 /**
- * The company's days off for planning (BC12, ADR 0032), for administrators. Flie ships no dates:
+ * The company's days off for planning (BC12, ADR 0033), for administrators. Flie ships no dates:
  * each year's public holidays, collective rest days and building holiday come from the company,
  * typed here or read from a file in the browser, each with where its dates come from.
  */

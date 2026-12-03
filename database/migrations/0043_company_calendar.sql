@@ -1,4 +1,4 @@
--- Migration 0043: the company's calendar of days off in planning (BC12, ADR 0032).
+-- Migration 0043: the company's calendar of days off in planning (BC12, ADR 0033).
 -- Public holidays, the sector's collective rest days and the building holiday, each a range of
 -- local dates with the name the company gives it and where its dates come from. The project ships
 -- no dates: an administrator enters each year's days by hand or from a file. No personal data.

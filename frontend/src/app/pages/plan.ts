@@ -47,7 +47,7 @@ interface Plan {
   readonly absences: PlanAbsence[];
   readonly latestRevision: { readonly number: number; readonly publishedAt: string } | null;
   readonly unpublished: boolean;
-  /** The company's days off that touch the week (BC12, ADR 0032). */
+  /** The company's days off that touch the week (BC12, ADR 0033). */
   readonly calendar: CalendarEntry[];
 }
 

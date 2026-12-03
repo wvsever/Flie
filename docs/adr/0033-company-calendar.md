@@ -1,4 +1,4 @@
-# ADR 0032 — The company's days off in planning
+# ADR 0033 — The company's days off in planning
 
 Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC12](../belgian-construction-plan.md#ticket-bc12). Implemented locally with synthetic data. Register entry: [D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05](../decisions-details.md#d-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05).
 

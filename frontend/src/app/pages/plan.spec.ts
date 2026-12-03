@@ -104,7 +104,7 @@ describe('PlanPage', () => {
     expect(root.querySelector<HTMLInputElement>('#plan-date')?.value).toBe(monday);
   });
 
-  // BC12, ADR 0032: the company's days off in the plan. Invented names and dates.
+  // BC12, ADR 0033: the company's days off in the plan. Invented names and dates.
   const REST_DAY = (date: string) => ({
     id: 'c1',
     kind: 'rest-day',

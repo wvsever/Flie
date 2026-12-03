@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { entriesOn, readCalendarEntry, type CalendarEntry } from '../../src/domain/calendar';
 
-// BC12, ADR 0032. Invented dates: the project ships no calendar.
+// BC12, ADR 0033. Invented dates: the project ships no calendar.
 const ID = '0b7f6a52-3c1d-4e8f-9a2b-6c5d4e3f2a10';
 const base = {
   id: ID,

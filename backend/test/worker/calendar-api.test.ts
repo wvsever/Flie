@@ -4,7 +4,7 @@ import { localDateIn } from '../../src/domain/dates';
 import { addDays } from '../../src/domain/timesheets';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
-// BC12, ADR 0032: the company calendar in planning. Administrators only; the dates are invented.
+// BC12, ADR 0033: the company calendar in planning. Administrators only; the dates are invented.
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
 const ORIGIN = 'Synthetic sector calendar (test)';

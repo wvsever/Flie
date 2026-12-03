@@ -3049,7 +3049,7 @@ paths:
                     }
                   calendar:
                     type: array
-                    description: The company's days off that touch the range (BC12, ADR 0032).
+                    description: The company's days off that touch the range (BC12, ADR 0033).
                     items: { $ref: '#/components/schemas/CalendarEntry' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -3060,7 +3060,7 @@ paths:
       description: >-
         The worker must be active, engaged and assigned to the site on that date. 409 reasons are overlapping-shift,
         worker-absent, no-engagement, worker-inactive, site-archived, company-day-off and mutation-reused; the same id
-        and fields replay. On a day of the company calendar (BC12, ADR 0032) a dayOffReason is required and kept with
+        and fields replay. On a day of the company calendar (BC12, ADR 0033) a dayOffReason is required and kept with
         the shift; on any other day it is ignored.
       requestBody:
         required: true

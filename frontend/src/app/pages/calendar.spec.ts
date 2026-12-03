@@ -6,7 +6,7 @@ import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
 import { CalendarPage } from './calendar';
 
-// BC12, ADR 0032: the administrator's days off. Invented names, dates and sources.
+// BC12, ADR 0033: the administrator's days off. Invented names, dates and sources.
 const ENTRY = {
   id: 'c1',
   kind: 'rest-day',

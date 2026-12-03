@@ -1,5 +1,5 @@
 /**
- * The company's days off in planning (BC12, ADR 0032): public holidays, the sector's collective
+ * The company's days off in planning (BC12, ADR 0033): public holidays, the sector's collective
  * rest days and the building holiday. Flie ships no dates; the company enters each year's days by
  * hand or from a file, which this module reads in the browser. The server checks every entry again.
  */
