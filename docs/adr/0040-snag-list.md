@@ -1,6 +1,6 @@
 # ADR 0040 — Snag list at handover
 
-Status: proposed (written as ADR 0037 and renumbered on 3 December 2026, after BC14 took 0037 on main), and implemented locally as the first slice of ticket [BC19](../belgian-construction-plan.md#ticket-bc19), with synthetic data only. It awaits the project owner's acceptance. Register entry: [D-7817a339-65d9-44a6-857f-48b6c46ad4d4](../decisions-details.md#d-7817a339-65d9-44a6-857f-48b6c46ad4d4). Its open point on a subcontractor's own view is closed by the [amendment below](#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026) ([Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](../open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e), [D-e4a7700a-f366-4336-88dd-3e92f306e139](../decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139)).
+Status: accepted by the project owner on 3 December 2026 (written as ADR 0037 and renumbered on 3 December 2026, after BC14 took 0037 on main), and implemented locally as the first slice of ticket [BC19](../belgian-construction-plan.md#ticket-bc19), with synthetic data only. Register entry: [D-7817a339-65d9-44a6-857f-48b6c46ad4d4](../decisions-details.md#d-7817a339-65d9-44a6-857f-48b6c46ad4d4). Its open point on a subcontractor's own view is closed by the [amendment below](#amendment-a-read-only-link-per-subcontractor-accepted-3-december-2026) ([Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](../open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e), [D-e4a7700a-f366-4336-88dd-3e92f306e139](../decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139)).
 
 ## Context
 
@@ -20,7 +20,7 @@ At handover, a site supervisor walks the building with the customer and notes ev
 
 ## Open points
 
-- **A subcontractor's supervisor.** BC19's acceptance scenario says that a subcontractor's supervisor sees only the items assigned to their company. Flie has no such role: a supervisor is a member of the one company that runs the installation, and a subcontractor's people are workers recorded under an employer, mostly without a login. Inferring a person's company from their engagement would be wrong for temporary agency workers (BC15), who work for one company while employed by another. This slice therefore gives subcontractors no view of their own; the office prints or shares the handover list. Recorded as [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](../open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e), now answered by the [read-only link per subcontractor](#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026).
+- **A subcontractor's supervisor.** BC19's acceptance scenario says that a subcontractor's supervisor sees only the items assigned to their company. Flie has no such role: a supervisor is a member of the one company that runs the installation, and a subcontractor's people are workers recorded under an employer, mostly without a login. Inferring a person's company from their engagement would be wrong for temporary agency workers (BC15), who work for one company while employed by another. This slice therefore gives subcontractors no view of their own; the office prints or shares the handover list. Recorded as [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](../open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e), now answered by the [read-only link per subcontractor](#amendment-a-read-only-link-per-subcontractor-accepted-3-december-2026).
 - **Offline records after an assignment ends.** A snag queued offline is checked against the worker's assignment when it reaches the server. If the assignment ended in between, it is refused and the worker must tell the supervisor. Accepting it on the day it was captured would let a phone choose the day it is judged by.
 - **Erasure and open snags.** Erasing a person deletes their snag photos even on a snag that is still open, so evidence of the defect may go with them. The snag itself stays.
 - **Bundle headroom.** The first download is at its 300 kB limit before and after this slice; the main chunk is unchanged at 288 785 bytes. The next feature that adds to the first download needs room made first.
@@ -31,9 +31,9 @@ Three tables (`snags`, `snag_changes` and `snag_photos`, migration 0049), six AP
 
 Not in this slice: a view for a subcontractor's own people, signing the handover list by the customer, sharing it with the customer's account (BC18), due dates and reminders, linking a snag to a purchase or a cost, deleting a snag, and a server-built PDF.
 
-## Amendment: a read-only link per subcontractor (proposed, 3 December 2026)
+## Amendment: a read-only link per subcontractor (accepted, 3 December 2026)
 
-Status: proposed, and implemented locally with synthetic data as BC19's second slice (migration 0052, `snag_links`). It awaits the project owner's acceptance. The owner chose this approach over a subcontractor role ([D-e4a7700a-f366-4336-88dd-3e92f306e139](../decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139), closing [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](../open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e)).
+Status: accepted by the project owner on 3 December 2026, and implemented locally with synthetic data as BC19's second slice (migration 0052, `snag_links`). The owner chose this approach over a subcontractor role ([D-e4a7700a-f366-4336-88dd-3e92f306e139](../decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139), closing [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](../open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e)).
 
 ### Context
 
