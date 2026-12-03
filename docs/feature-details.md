@@ -666,7 +666,7 @@ At handover, record each defect with a photo, location, description and the resp
 
 **Multilingual crew messages**
 
-**Status** — Partly done. The first slice works locally with synthetic data ([ADR 0034](adr/0034-crew-messages.md), accepted 3 December 2026): administrators and a site's supervisors send an instruction or safety note to the crew of today or tomorrow with up to five versions they type themselves; each phone shows the version in its message language, chosen on the device, or the original marked as not translated; workers confirm online and the sender sees who confirmed in which language. Editing, withdrawing, several sites at once, notifications and reminders are not built.
+**Status** — Partly done. The first slice works locally with synthetic data ([ADR 0034](adr/0034-crew-messages.md), accepted 3 December 2026): administrators and a site's supervisors send an instruction or safety note to the crew of today or tomorrow with up to five versions they type themselves or, where their browser has a built-in translator, that it suggests on the device for them to check ([amendment](adr/0034-crew-messages.md#amendment-suggestions-from-the-browsers-built-in-translator-3-december-2026)); each phone shows the version in its message language, chosen on the device, or the original marked as not translated; workers confirm online and the sender sees who confirmed in which language. Editing, withdrawing, several sites at once, notifications and reminders are not built.
 
 Send a site instruction or safety note to a crew and show it to each worker in their chosen language. Translations are entered or reviewed by a person. A message can ask for confirmation that it was read.
 

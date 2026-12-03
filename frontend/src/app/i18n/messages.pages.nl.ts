@@ -1469,7 +1469,7 @@ export const pagesNl: PageMessages = {
   'crewMessages.removeTranslationFor': 'De versie in het {language} verwijderen',
   'crewMessages.addTranslation': 'Een versie in een andere taal toevoegen',
   'crewMessages.translateHint':
-    'Typ of plak elke versie zelf, of laat ze nakijken door iemand die de taal spreekt. Een verstuurd bericht kan niet meer veranderen.',
+    'Typ of plak elke versie zelf, of laat ze nakijken door iemand die de taal spreekt. Heeft deze browser een ingebouwde vertaler, dan kan die op dit toestel een versie voorstellen; lees en verbeter ze voor je verstuurt. Een verstuurd bericht kan niet meer veranderen.',
   'crewMessages.duplicateLanguage': 'Elke taal kan maar één versie hebben.',
   'crewMessages.emptyTranslation': 'Vul elke versie in, of verwijder de lege.',
   'crewMessages.askConfirmation': 'Vraag iedereen te bevestigen dat ze het lazen',
@@ -1738,4 +1738,17 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.approved': 'Het bonnetje van {name} is goedgekeurd.',
   'expenseReceipts.rejected': 'Het bonnetje van {name} is afgewezen. Hij of zij ziet je reden.',
   'expenseReceipts.downloaded': 'Het bestand bevat de goedgekeurde bonnetjes van deze periode.',
+  // Suggestions from the browser's built-in translator (BC20, ADR 0034 amendment).
+  'crewMessages.suggest': 'Vertaling voorstellen',
+  'crewMessages.suggesting': 'Vertalen op dit toestel…',
+  'crewMessages.suggestedNote':
+    'Voorgesteld door de vertaler van deze browser, op dit toestel. Lees en verbeter ze voor je verstuurt.',
+  'crewMessages.suggestFailed':
+    'Deze browser kon geen vertaling voorstellen. Schrijf de versie zelf.',
+  'crewMessages.checkSuggested':
+    'Ik heb de voorgestelde versies gelezen en ze zeggen wat ik bedoel.',
+  'crewMessages.checkSuggestedFirst':
+    'Lees de voorgestelde versies en bevestig dat ze zeggen wat je bedoelt.',
+  'crewMessages.suggestedShown':
+    'Vertaling voorgesteld door een vertaler en nagekeken door {name}.',
 };

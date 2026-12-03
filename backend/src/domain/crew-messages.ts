@@ -1,7 +1,8 @@
 /**
  * Crew messages in each worker's language (BC20, ADR 0034). A message goes to the workers
  * assigned to one site on one day, in an original language with optional versions in others,
- * each typed by a person. Pure rules only; nothing here translates.
+ * each typed by a person or suggested by the sender's own browser translator and checked by them
+ * (ADR 0034 amendment). Pure rules only; nothing here translates.
  */
 import { isLocalDate, type LocalDate } from './dates';
 
@@ -38,6 +39,11 @@ export const MESSAGE_HISTORY_DAYS = 14;
 export interface MessageVersion {
   readonly language: MessageLanguage;
   readonly body: string;
+  /**
+   * True when the sender's browser translator suggested this translation and the sender checked
+   * it. Never true for the original, which is always what the sender wrote.
+   */
+  readonly suggested: boolean;
 }
 
 export interface MessageContent {
@@ -63,7 +69,8 @@ export type ContentRefusal =
   | { readonly field: 'body'; readonly reason: 'required' | 'too-long' }
   | {
       readonly field: 'translations';
-      readonly reason: 'list' | 'too-many' | 'unknown-language' | 'duplicate-language';
+      readonly reason:
+        'list' | 'too-many' | 'unknown-language' | 'duplicate-language' | 'suggested-boolean';
     }
   | { readonly field: 'translations'; readonly reason: 'required' | 'too-long' };
 
@@ -106,7 +113,9 @@ export function readMessageContent(
   if (!Array.isArray(raw)) return { ok: false, refusal: { field: 'translations', reason: 'list' } };
   if (raw.length > MAX_TRANSLATIONS)
     return { ok: false, refusal: { field: 'translations', reason: 'too-many' } };
-  const versions: MessageVersion[] = [{ language: originalLanguage, body: original.body }];
+  const versions: MessageVersion[] = [
+    { language: originalLanguage, body: original.body, suggested: false },
+  ];
   for (const item of raw as readonly unknown[]) {
     const translation = asBody(item);
     const language = translation['language'];
@@ -116,7 +125,10 @@ export function readMessageContent(
       return { ok: false, refusal: { field: 'translations', reason: 'duplicate-language' } };
     const text = readBody(translation['body']);
     if (!text.ok) return { ok: false, refusal: { field: 'translations', reason: text.reason } };
-    versions.push({ language, body: text.body });
+    const suggested = translation['suggested'] ?? false;
+    if (typeof suggested !== 'boolean')
+      return { ok: false, refusal: { field: 'translations', reason: 'suggested-boolean' } };
+    versions.push({ language, body: text.body, suggested });
   }
   return { ok: true, content: { kind, originalLanguage, requiresConfirmation, versions } };
 }
@@ -130,8 +142,11 @@ export function sameContent(a: MessageContent, b: MessageContent): boolean {
     a.versions.length !== b.versions.length
   )
     return false;
-  const byLanguage = new Map(b.versions.map((version) => [version.language, version.body]));
-  return a.versions.every((version) => byLanguage.get(version.language) === version.body);
+  const byLanguage = new Map(b.versions.map((version) => [version.language, version]));
+  return a.versions.every((version) => {
+    const other = byLanguage.get(version.language);
+    return other?.body === version.body && other.suggested === version.suggested;
+  });
 }
 
 /** The local date `days` days after `date` (negative for before). */

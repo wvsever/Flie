@@ -701,6 +701,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Alternatives considered** — Machine translation, which would put unreviewed wording into safety notes; a language preference stored per worker, which records more about the person than the message needs; confirming offline with the phone's time, which would let a confirmation be backdated; editing sent messages, which would change what someone already confirmed.
 
+**Amendment, 3 December 2026 (accepted)** — At the owner's request, the sender's browser may suggest a translation with its built-in, on-device translator. The sender corrects it and confirms having checked it before sending, and the crew sees that the version was suggested by a translator and checked by the sender. Nothing is translated on the server or sent to a third party. See the [ADR 0034 amendment](adr/0034-crew-messages.md#amendment-suggestions-from-the-browsers-built-in-translator-3-december-2026).
+
 **Affected tickets** — BC20.
 
 **Owning detail** — [ADR 0034](adr/0034-crew-messages.md)

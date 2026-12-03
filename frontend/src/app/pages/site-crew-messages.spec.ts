@@ -136,6 +136,73 @@ describe('SiteCrewMessages', () => {
     expect(root.textContent).toContain('Sent to 3 people.');
   });
 
+  describe("with the browser's built-in translator", () => {
+    const calls: string[] = [];
+    beforeEach(() => {
+      calls.length = 0;
+      // A fake of the browser's on-device Translator API: Dutch to French only.
+      (globalThis as { Translator?: unknown }).Translator = {
+        availability: ({ sourceLanguage, targetLanguage }: Record<string, string>) =>
+          Promise.resolve(
+            sourceLanguage === 'nl' && targetLanguage === 'fr' ? 'downloadable' : 'unavailable',
+          ),
+        create: () =>
+          Promise.resolve({
+            translate: (input: string) => {
+              calls.push(input);
+              return Promise.resolve(`[fr] ${input}`);
+            },
+            destroy: () => undefined,
+          }),
+      };
+    });
+    afterEach(() => {
+      delete (globalThis as { Translator?: unknown }).Translator;
+    });
+
+    it('suggests a translation on the device, asks the sender to check it, and sends the mark', async () => {
+      await render([]);
+      type('#crew-message-original', 'nl');
+      type('#crew-message-body', 'Helm op.');
+      button('Add a version in another language').click();
+      await settle(fixture);
+      const languageId = must(root.querySelector('.translation select')).id;
+      const bodyId = must(root.querySelector('.translation textarea')).id;
+      // German has no model in this browser: no button.
+      type(`#${languageId}`, 'de');
+      await settle(fixture);
+      expect(root.textContent).not.toContain('Suggest a translation');
+      type(`#${languageId}`, 'fr');
+      await settle(fixture);
+      button('Suggest a translation').click();
+      await settle(fixture);
+      expect(calls).toEqual(['Helm op.']);
+      expect(must(root.querySelector<HTMLTextAreaElement>(`#${bodyId}`)).value).toBe(
+        '[fr] Helm op.',
+      );
+      expect(root.textContent).toContain("Suggested by this browser's translator, on this device.");
+
+      // Not sent before the sender says they read it.
+      button('Send to the crew').click();
+      await settle(fixture);
+      http.expectNone((r) => r.method === 'POST');
+      expect(root.textContent).toContain('Read the suggested versions and confirm');
+      type(`#${bodyId}`, 'Casque obligatoire.');
+      const check = must(root.querySelector<HTMLInputElement>('input[name=checkedSuggestions]'));
+      check.checked = true;
+      check.dispatchEvent(new Event('change'));
+      await settle(fixture);
+      button('Send to the crew').click();
+      await settle(fixture);
+      const request = http.expectOne(
+        (r) => r.method === 'POST' && r.url === '/api/v1/worksites/s1/crew-messages',
+      );
+      expect((request.request.body as { translations: unknown }).translations).toEqual([
+        { language: 'fr', body: 'Casque obligatoire.', suggested: true },
+      ]);
+    });
+  });
+
   it('words the refusal when nobody else is on the site', async () => {
     await render([]);
     type('#crew-message-body', 'Helm op.');

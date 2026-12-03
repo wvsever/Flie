@@ -6133,6 +6133,13 @@ components:
       properties:
         language: { $ref: '#/components/schemas/CrewMessageLanguage' }
         body: { type: string, minLength: 1, maxLength: 1000 }
+        suggested:
+          type: boolean
+          default: false
+          description: >-
+            The sender's browser translator suggested this translation on the device and the
+            sender checked it (ADR 0034 amendment). Always false for the original. Answers always
+            carry it; a request may leave it out.
     CrewMessageRecipient:
       type: object
       required: [workerId, workerName, canRead, confirmedAt, confirmedLanguage]

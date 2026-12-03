@@ -1451,7 +1451,7 @@ export const pagesEn = {
   'crewMessages.removeTranslationFor': 'Remove the version in {language}',
   'crewMessages.addTranslation': 'Add a version in another language',
   'crewMessages.translateHint':
-    'Type or paste each version yourself, or have someone who speaks the language check it. A message cannot be changed once sent.',
+    'Type or paste each version yourself, or have someone who speaks the language check it. Where this browser has a built-in translator, it can suggest a version on this device; read and correct it before sending. A message cannot be changed once sent.',
   'crewMessages.duplicateLanguage': 'Each language can have one version only.',
   'crewMessages.emptyTranslation': 'Fill in every version, or remove the empty one.',
   'crewMessages.askConfirmation': 'Ask each person to confirm they read it',
@@ -1716,4 +1716,15 @@ export const pagesEn = {
   'expenseReceipts.approved': 'Approved the receipt of {name}.',
   'expenseReceipts.rejected': 'Rejected the receipt of {name}. They see your reason.',
   'expenseReceipts.downloaded': 'The file lists the approved receipts of this period.',
+  // Suggestions from the browser's built-in translator (BC20, ADR 0034 amendment).
+  'crewMessages.suggest': 'Suggest a translation',
+  'crewMessages.suggesting': 'Translating on this device…',
+  'crewMessages.suggestedNote':
+    "Suggested by this browser's translator, on this device. Read it and correct it before sending.",
+  'crewMessages.suggestFailed':
+    'This browser could not suggest a translation. Write the version yourself.',
+  'crewMessages.checkSuggested': 'I read the suggested versions and they say what I mean.',
+  'crewMessages.checkSuggestedFirst':
+    'Read the suggested versions and confirm that they say what you mean.',
+  'crewMessages.suggestedShown': 'Translation suggested by a translator and checked by {name}.',
 } as const;

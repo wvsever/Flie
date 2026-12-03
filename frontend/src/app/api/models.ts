@@ -987,6 +987,11 @@ export type CrewMessageKind = 'instruction' | 'safety';
 export interface CrewMessageVersion {
   readonly language: string;
   readonly body: string;
+  /**
+   * Suggested by the sender's browser translator and checked by the sender (ADR 0034
+   * amendment). Absent in lists cached before it.
+   */
+  readonly suggested?: boolean;
 }
 
 /** Who was asked to read a message, as its sender sees them. */

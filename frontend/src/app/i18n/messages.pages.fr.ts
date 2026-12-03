@@ -1493,7 +1493,7 @@ export const pagesFr: PageMessages = {
   'crewMessages.removeTranslationFor': 'Retirer la version en {language}',
   'crewMessages.addTranslation': 'Ajouter une version dans une autre langue',
   'crewMessages.translateHint':
-    'Tapez ou collez chaque version vous-même, ou faites-la vérifier par quelqu’un qui parle la langue. Un message envoyé ne peut plus être modifié.',
+    'Tapez ou collez chaque version vous-même, ou faites-la vérifier par quelqu’un qui parle la langue. Si ce navigateur a un traducteur intégré, il peut proposer une version sur cet appareil ; relisez-la et corrigez-la avant l’envoi. Un message envoyé ne peut plus être modifié.',
   'crewMessages.duplicateLanguage': 'Chaque langue ne peut avoir qu’une version.',
   'crewMessages.emptyTranslation': 'Remplissez chaque version, ou retirez celle qui est vide.',
   'crewMessages.askConfirmation': 'Demander à chacun de confirmer la lecture',
@@ -1763,4 +1763,16 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.approved': 'Le ticket de {name} est approuvé.',
   'expenseReceipts.rejected': 'Le ticket de {name} est refusé. Cette personne voit votre motif.',
   'expenseReceipts.downloaded': 'Le fichier reprend les tickets approuvés de cette période.',
+  // Suggestions from the browser's built-in translator (BC20, ADR 0034 amendment).
+  'crewMessages.suggest': 'Proposer une traduction',
+  'crewMessages.suggesting': 'Traduction sur cet appareil…',
+  'crewMessages.suggestedNote':
+    'Proposée par le traducteur de ce navigateur, sur cet appareil. Relisez-la et corrigez-la avant l’envoi.',
+  'crewMessages.suggestFailed':
+    'Ce navigateur n’a pas pu proposer de traduction. Rédigez la version vous-même.',
+  'crewMessages.checkSuggested':
+    'J’ai relu les versions proposées et elles disent ce que je veux dire.',
+  'crewMessages.checkSuggestedFirst':
+    'Relisez les versions proposées et confirmez qu’elles disent ce que vous voulez dire.',
+  'crewMessages.suggestedShown': 'Traduction proposée par un traducteur et vérifiée par {name}.',
 };

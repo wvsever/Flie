@@ -80,6 +80,21 @@ describe('CrewMessagesCard', () => {
     expect(root.textContent).not.toContain('Not translated');
   });
 
+  it('says when a version was suggested by a translator and checked by the sender', async () => {
+    const suggested: ReceivedCrewMessage = {
+      ...NOTE,
+      versions: [
+        { language: 'nl', body: 'Draag een harnas vanaf niveau 3.', suggested: false },
+        { language: 'en', body: 'Wear a harness from level 3.', suggested: true },
+      ],
+    };
+    const { root } = await render([suggested]);
+    expect(root.textContent).toContain('Wear a harness from level 3.');
+    expect(root.textContent).toContain(
+      'Translation suggested by a translator and checked by Sam Supervisor.',
+    );
+  });
+
   it('follows the message language chosen on the phone, kept on the device only', async () => {
     const { fixture, root } = await render([NOTE]);
     const select = must(root.querySelector<HTMLSelectElement>('#crew-message-language'));

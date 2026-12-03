@@ -31,14 +31,14 @@ interface Sent {
   kind: string;
   originalLanguage: string;
   requiresConfirmation: boolean;
-  versions: { language: string; body: string }[];
+  versions: { language: string; body: string; suggested?: boolean }[];
   senderName: string;
   recipients: Recipient[];
 }
 interface Received {
   id: string;
   siteLabel: string;
-  versions: { language: string; body: string }[];
+  versions: { language: string; body: string; suggested?: boolean }[];
   confirmedAt: string | null;
   confirmedLanguage: string | null;
 }
@@ -97,8 +97,8 @@ describe('sending a crew message', () => {
     const message = await json<Sent>(response);
     expect(message.senderName).toBe('Sam Supervisor (demo)');
     expect(message.versions).toEqual([
-      { language: 'nl', body: NOTE.body },
-      { language: 'fr', body: NOTE.translations[0]?.body },
+      { language: 'nl', body: NOTE.body, suggested: false },
+      { language: 'fr', body: NOTE.translations[0]?.body, suggested: false },
     ]);
     expect(message.recipients).toEqual([
       {
@@ -132,6 +132,20 @@ describe('sending a crew message', () => {
     expect(message.recipients.map((r) => r.workerId).sort()).toEqual(
       [WORKER.kim, WORKER.robin, WORKER.sam].sort(),
     );
+  });
+
+  it('keeps a translation the browser suggested, and counts the mark as part of the message', async () => {
+    const id = crypto.randomUUID();
+    const suggested = { translations: [{ ...NOTE.translations[0], suggested: true }] };
+    const response = await send({ id, ...suggested });
+    expect(response.status).toBe(201);
+    expect((await json<Sent>(response)).versions.map((version) => version.suggested)).toEqual([
+      false,
+      true,
+    ]);
+    // The same texts without the mark are another message under a used id.
+    expect((await send({ id })).status).toBe(409);
+    expect((await send({ id, ...suggested })).status).toBe(200);
   });
 
   it('answers a replay with the stored message and refuses a reused id', async () => {

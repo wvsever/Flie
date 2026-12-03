@@ -120,6 +120,11 @@ import { formatVisitDate } from '../shared/visit-format';
             <p class="body" [attr.lang]="show(message).version.language">
               {{ show(message).version.body }}
             </p>
+            @if (show(message).version.suggested) {
+              <p class="small muted">
+                {{ i18n.t('crewMessages.suggestedShown', { name: message.senderName }) }}
+              </p>
+            }
             @if (!show(message).translated) {
               <p class="small muted">
                 {{
