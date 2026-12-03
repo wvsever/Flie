@@ -1181,4 +1181,31 @@ export const pagesNl: PageMessages = {
   'customerInvite.expires': 'Deze uitnodiging werkt één keer, tot {date}.',
   'customerInvite.invalid':
     'Deze uitnodigingslink is niet geldig, verlopen of al gebruikt. Vraag {company} om een nieuwe.',
+  'links.title': 'Een leeslink delen',
+  'links.intro':
+    'Stuur de klant voor een kleine klus een link in plaats van een uitnodiging. Die toont de bevestigde bezoeken en wat voor te bereiden, verder niets, en laat geen wijzigingen toe.',
+  'links.none': 'Nog geen links.',
+  'links.label': 'Notitie voor jezelf',
+  'links.labelHint': 'Bijvoorbeeld naar wie je hem stuurt. De klant ziet dit niet.',
+  'links.expiresOn': 'Werkt tot',
+  'links.expiresHint': 'Hoogstens {days} dagen na vandaag.',
+  'links.create': 'Link maken',
+  'links.ready':
+    'Iedereen met deze link ziet de datums van de bezoeken en wat voor te bereiden, dus deel hem alleen met de klant. Flie verstuurt geen e-mail. De link wordt alleen nu getoond.',
+  'links.url': 'Leeslink “{label}”',
+  'links.state.active': 'Werkt',
+  'links.state.expired': 'Verlopen',
+  'links.state.revoked': 'Ingetrokken',
+  'links.until': 'tot {date}',
+  'links.opened': '{count}× geopend, laatst op {date}',
+  'links.neverOpened': 'nog niet geopend',
+  'links.revoke': 'Intrekken',
+  'links.revokeFor': 'De link “{label}” intrekken',
+  'links.confirmRevoke':
+    'De link “{label}” intrekken? Hij werkt meteen niet meer voor iedereen die hem heeft.',
+  'links.gone': 'Deze link bestaat niet meer. De lijst toont nu de laatste stand.',
+  'projectLink.readOnly':
+    'Deze pagina toont alleen de bezoeken. Neem contact op met {company} om een bezoek te wijzigen of te melden dat u er niet kunt zijn.',
+  'projectLink.unusableTitle': 'Deze link werkt niet meer',
+  'projectLink.unusable': 'Hij is verlopen of ingetrokken. Vraag {company} om een nieuwe.',
 };

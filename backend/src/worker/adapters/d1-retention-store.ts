@@ -44,6 +44,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   vehicle: 'SELECT 1 FROM vehicles r WHERE r.id = a.resource_id',
   'vehicle-assignment': 'SELECT 1 FROM vehicle_assignments r WHERE r.id = a.resource_id',
   trip: 'SELECT 1 FROM vehicle_trips r WHERE r.id = a.resource_id',
+  'project-link': 'SELECT 1 FROM project_links r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -156,6 +157,8 @@ const ENDED_DELETES = [
      WHERE p.state = 'archived' AND p.updated_at < ?2
        AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
+       -- Read-only links (BC18) go first, within weeks of the archive (deleteSpentProjectLinks).
+       AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   // Vehicle assignments (E3) ended before the cutoff, once no trip of that worker on that
   // vehicle remains in their range; then archived vehicles nothing refers to any more.
@@ -311,6 +314,25 @@ export class D1RetentionStore implements RetentionStore {
         .bind(before, limit),
     ]);
     return changes(result) + changes(customerResult);
+  }
+
+  async deleteSpentProjectLinks(
+    beforeIso: string,
+    beforeDate: LocalDate,
+    limit: number,
+  ): Promise<number> {
+    const result = await this.db
+      .prepare(
+        `DELETE FROM project_links WHERE id IN (
+           SELECT id FROM project_links WHERE revoked_at < ?1
+           UNION SELECT id FROM project_links WHERE expires_on < ?2
+           UNION SELECT l.id FROM project_links l JOIN projects p ON p.id = l.project_id
+             WHERE p.state = 'archived' AND p.updated_at < ?1
+           LIMIT ?3)`,
+      )
+      .bind(beforeIso, beforeDate, limit)
+      .run();
+    return changes(result);
   }
 
   async workersWithOldTime(

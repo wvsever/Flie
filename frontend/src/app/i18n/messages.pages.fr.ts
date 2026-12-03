@@ -1202,4 +1202,31 @@ export const pagesFr: PageMessages = {
   'customerInvite.expires': 'Cette invitation peut être utilisée une fois, jusqu’au {date}.',
   'customerInvite.invalid':
     'Ce lien d’invitation n’est pas valide, a expiré ou a déjà été utilisé. Demandez-en un nouveau à {company}.',
+  'links.title': 'Partager un lien en lecture seule',
+  'links.intro':
+    'Pour un petit chantier, envoyez au client un lien plutôt qu’une invitation. Il montre les passages confirmés et ce qu’il faut préparer, rien d’autre, et ne permet aucune modification.',
+  'links.none': 'Pas encore de lien.',
+  'links.label': 'Note pour vous',
+  'links.labelHint': 'Par exemple à qui vous l’envoyez. Le client ne la voit pas.',
+  'links.expiresOn': 'Valable jusqu’au',
+  'links.expiresHint': 'Au plus {days} jours à partir d’aujourd’hui.',
+  'links.create': 'Créer le lien',
+  'links.ready':
+    'Toute personne qui a ce lien voit les dates des passages et ce qu’il faut préparer : partagez-le uniquement avec le client. Flie n’envoie aucun e-mail. Le lien n’est affiché que maintenant.',
+  'links.url': 'Lien en lecture seule « {label} »',
+  'links.state.active': 'Valable',
+  'links.state.expired': 'Expiré',
+  'links.state.revoked': 'Retiré',
+  'links.until': 'jusqu’au {date}',
+  'links.opened': 'ouvert {count}×, la dernière fois le {date}',
+  'links.neverOpened': 'pas encore ouvert',
+  'links.revoke': 'Retirer',
+  'links.revokeFor': 'Retirer le lien « {label} »',
+  'links.confirmRevoke':
+    'Retirer le lien « {label} » ? Il cesse aussitôt de fonctionner pour tous ceux qui l’ont.',
+  'links.gone': 'Ce lien n’existe plus. La liste affiche maintenant l’état le plus récent.',
+  'projectLink.readOnly':
+    'Cette page montre uniquement les passages. Pour modifier un passage ou signaler que vous ne pouvez pas être là, contactez {company}.',
+  'projectLink.unusableTitle': 'Ce lien ne fonctionne plus',
+  'projectLink.unusable': 'Il a expiré ou a été retiré. Demandez-en un nouveau à {company}.',
 };

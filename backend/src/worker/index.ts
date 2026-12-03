@@ -58,6 +58,8 @@ import * as workOrders from '../application/work-orders';
 import * as visits from '../application/visits';
 import type { VisitDeps } from '../application/visits';
 import { D1VisitStore } from './adapters/d1-visit-store';
+import * as projectLinks from '../application/project-links';
+import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
 import { dashboard } from '../application/dashboard';
 import {
   complianceOverview,
@@ -407,6 +409,15 @@ const noContent = (context: Context): Response =>
 /** What the customer's visit routes need: the visit store, the access check and the zone. */
 function customerVisitDeps(c: Context): visits.CustomerVisitDeps {
   return { ...c.sites, customerAccess: customerAccess(c.env.DB) };
+}
+
+/** What the read-only project link routes need (BC18 slice 2). */
+function projectLinkDeps(c: Context): projectLinks.ProjectLinkDeps {
+  return {
+    ...c.sites,
+    links: new D1ProjectLinkStore(c.env.DB),
+    hash: c.deps.hash,
+  };
 }
 
 async function withJson(
@@ -1338,6 +1349,52 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       ),
     ),
 
+  // ---- Read-only project links (BC18 slice 2): administrators share, anyone with one reads ----
+  'project.links.list': async (c) =>
+    respond(
+      c,
+      await projectLinks.listProjectLinks(projectLinkDeps(c), c.actor, id(c)),
+      (links) => ({
+        links,
+      }),
+    ),
+  'project.links.create': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : withJson(c, async (body) =>
+          respond(
+            c,
+            await projectLinks.createProjectLink(projectLinkDeps(c), c.actor, id(c), body),
+            // The token is returned once; the app puts it in the link's fragment.
+            (created) => created,
+            201,
+          ),
+        ),
+  'projectLink.revoke': (c) =>
+    withJson(c, async () =>
+      respond(
+        c,
+        await projectLinks.revokeProjectLink(projectLinkDeps(c), c.actor, id(c)),
+        (link) => link,
+      ),
+    ),
+  'projectLink.view': (c) =>
+    withJson(c, async (body) => {
+      const result = await projectLinks.viewProjectLink(projectLinkDeps(c), body);
+      // One answer for unknown, revoked and expired links and archived projects alike.
+      if (!result.ok && result.failure.kind === 'not-found')
+        return problemResponse(
+          {
+            status: 404,
+            title: 'Not Found',
+            detail: 'This link no longer works.',
+            extensions: { reason: 'link-unusable' },
+          },
+          c.requestId,
+        );
+      return respond(c, result, (view) => view);
+    }),
+
   // ---- The customer's own routes: a customer session only, never a member's ----
   'customer.session.get': (c) =>
     Promise.resolve(
@@ -1792,6 +1849,7 @@ export default {
         sessions: kept.sessions,
         rateLimitRefusals: refusals,
         invitations: kept.invitations,
+        projectLinks: kept.projectLinks,
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,

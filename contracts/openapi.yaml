@@ -1016,6 +1016,127 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/links:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listProjectLinks
+      summary: A project's read-only links (BC18 slice 2, ADR 0029). Administrators only.
+      description: Newest first. Never the token or its hash.
+      responses:
+        '200':
+          description: The project's links.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [links]
+                properties:
+                  links:
+                    type: array
+                    items: { $ref: '#/components/schemas/ProjectLink' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createProjectLink
+      summary: Share a read-only link to the project's visits. Administrators only.
+      description: >-
+        expiresOn is a local date in the company's time zone, from today through today + 90 days (422 past, too-far or
+        date). 409 project-archived on an archived project. The 256-bit token is returned only in this answer; only its
+        SHA-256 hash is stored, and the app puts it in the link's fragment. The id is chosen by the client: repeating
+        the same request returns the link with token null, so the token is never shown twice; the id with other values
+        is 409 mutation-reused. Audited. 403 on a demo installation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, label, expiresOn]
+              properties:
+                id: { type: string, format: uuid }
+                label: { type: string, minLength: 1, maxLength: 80 }
+                expiresOn: { type: string, format: date }
+      responses:
+        '201':
+          description: Created, or a replay of the same request (token null).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [link, token]
+                properties:
+                  link: { $ref: '#/components/schemas/ProjectLink' }
+                  token: { type: [string, 'null'] }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /project-links/{id}/revoke:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: revokeProjectLink
+      summary: End a read-only link at once. Administrators only; revoking a revoked link returns it unchanged.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The revoked link.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProjectLink' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /project-link/view:
+    post:
+      operationId: viewProjectLink
+      summary: What anyone holding a read-only project link sees. The token travels in the body, never the URL.
+      description: >-
+        No session is needed or used. The visits are those a customer with an account sees (confirmed, done or cancelled,
+        from 30 days ago, by date then window), without flags, street address, worker names, times, hours or costs. Each
+        successful view is counted. Rate-limited per client address like a sign-in step (429). The link allows no
+        action.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: The company, the project and its visits.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [projectLabel, companyName, visits]
+                properties:
+                  projectLabel: { type: string }
+                  companyName: { type: string }
+                  visits:
+                    type: array
+                    items: { $ref: '#/components/schemas/LinkVisit' }
+        '404':
+          description: >-
+            reason link-unusable: an unknown, revoked or expired link (expired once the company's date is after
+            expiresOn), or an archived project, all alike.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
   /visits/{id}/actions:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -4563,6 +4684,52 @@ components:
       properties:
         date: { type: string, format: date, description: A local date in the worksite's time zone. }
         window: { type: string, enum: [morning, afternoon, day] }
+    ProjectLink:
+      type: object
+      required:
+        [
+          id,
+          projectId,
+          label,
+          expiresOn,
+          state,
+          createdAt,
+          createdByName,
+          revokedAt,
+          openCount,
+          lastOpenedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        label:
+          {
+            type: string,
+            maxLength: 80,
+            description: The office's own note,
+            such as who it was sent to.,
+          }
+        expiresOn: { type: string, format: date, description: The last local date the link works. }
+        state: { type: string, enum: [active, expired, revoked] }
+        createdAt: { type: string, format: date-time }
+        createdByName: { type: string }
+        revokedAt: { type: [string, 'null'], format: date-time }
+        openCount: { type: integer, minimum: 0 }
+        lastOpenedAt: { type: [string, 'null'], format: date-time }
+    LinkVisit:
+      type: object
+      required: [id, siteLabel, date, window, state, prepareNote, movedFrom]
+      properties:
+        id: { type: string, format: uuid }
+        siteLabel: { type: string }
+        date: { type: string, format: date }
+        window: { type: string, enum: [morning, afternoon, day] }
+        state: { type: string, enum: [confirmed, done, cancelled] }
+        prepareNote: { type: [string, 'null'], maxLength: 500 }
+        movedFrom:
+          oneOf:
+            - { $ref: '#/components/schemas/VisitSlot' }
+            - { type: 'null' }
     CustomerVisitFlag:
       type: object
       required: [id, note, createdAt]

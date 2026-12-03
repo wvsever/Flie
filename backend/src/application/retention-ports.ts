@@ -121,6 +121,11 @@ export interface RetentionStore {
   deleteSpentSessions(now: string, limit: number): Promise<number>;
   /** Deletes member and customer invitations accepted, revoked or expired before `before`. */
   deleteSpentInvitations(before: string, limit: number): Promise<number>;
+  /**
+   * Deletes read-only project links (BC18) revoked before `beforeIso`, expired before
+   * `beforeDate`, or of a project archived before `beforeIso`.
+   */
+  deleteSpentProjectLinks(beforeIso: string, beforeDate: LocalDate, limit: number): Promise<number>;
   /** Workers with any time record before the first kept week, in random order. */
   workersWithOldTime(beforeIso: string, firstKeptWeek: LocalDate, limit: number): Promise<string[]>;
   oldTime(
