@@ -298,11 +298,12 @@ describe("the administrator's official attendance day", () => {
     ).toBe(422);
   });
 
-  it('takes a CIAW presence from an administrator for today or tomorrow, never yesterday', async () => {
+  it('takes a CIAW presence from an administrator for today only, never tomorrow or yesterday', async () => {
     const sent = await submit(presence(), admin, CIAW);
     expect(await json(sent)).toMatchObject({ provider: 'ciaw', state: 'received' });
     const tomorrow = await submit(presence({ occurredAt: noon(shift(today(), 1)) }), admin, CIAW);
-    expect(await json(tomorrow)).toMatchObject({ state: 'received' });
+    expect(tomorrow.status).toBe(422);
+    expect(await json(tomorrow)).toMatchObject({ reason: 'date-not-allowed' });
     const yesterday = await submit(presence({ occurredAt: noon(shift(today(), -1)) }), admin, CIAW);
     expect(yesterday.status).toBe(422);
     expect(await json(yesterday)).toMatchObject({ reason: 'date-not-allowed' });

@@ -902,3 +902,18 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
 
 **Owning detail** — [ADR 0037](adr/0037-expense-receipts.md)
+
+## D-b6a9d062-9586-458b-bd64-046363bdbd2a
+
+**Follow the Belgian rules that apply from April 2027**
+
+**Status** — Decided by the project owner on 3 December 2026.
+
+**Decision and reason** — Flie aims for a release in 2027, so it follows the newest Belgian rules, those in force when RSZ starts Check In and Out at Work for construction on 1 April 2027, rather than the rules of 2026. Where a 2027 rule is stricter and the stricter behaviour is also lawful today, Flie applies it now instead of switching on a date. The first case is CIAW: the royal decree of 16 September 2026 removes anticipatory registration from 1 January 2027, so Flie registers a daily presence for today only ([ADR 0017 amendment](adr/0017-official-attendance-ports.md#amendment-no-anticipatory-ciaw-registration-3-december-2026)). The CIaO start date stays a value each company configures; [deployment](deployment.md#official-attendance-settings) suggests 1 April 2027, RSZ's announced date. The legal entry into force is 1 January 2027, and what applies between the two dates is [question 5 for RSZ](questions-for-rsz.md#the-start-date-of-check-in-and-out-at-work).
+
+**Alternatives considered** — Switching each rule on its own legal date: more exact in 2026, but it adds dated branches that no 2027 installation would use.
+
+**Affected tickets** — BE2, BE3, and every BC ticket that reads Belgian rules.
+
+**Owning detail** — [ADR 0017 amendment](adr/0017-official-attendance-ports.md#amendment-no-anticipatory-ciaw-registration-3-december-2026)
+

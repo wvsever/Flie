@@ -127,7 +127,7 @@ export const pagesNl: PageMessages = {
   'officialDay.presence': 'Dagelijkse aanwezigheid',
   'officialDay.line': '{name} · {action} · {site} · {date}',
   'officialDay.dateNotAllowed':
-    'Een dagelijkse aanwezigheid kan alleen voor vandaag of morgen worden geregistreerd. Er is niets geregistreerd.',
+    'Een dagelijkse aanwezigheid kan alleen voor vandaag worden geregistreerd. Er is niets geregistreerd.',
   'officialDay.unsettledTitle': 'Na te kijken',
   'officialDay.unsettledHint':
     'Niet bekend of de dienst deze ontving. Kijk het na bij de dienst: Flie vraagt het na en verstuurt ze nooit opnieuw.',

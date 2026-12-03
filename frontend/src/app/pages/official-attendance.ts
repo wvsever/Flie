@@ -281,18 +281,15 @@ export class OfficialAttendance implements OnInit {
     );
   }
 
-  /** CIAW presence is offered for today and tomorrow only; the server checks it again. */
+  /** CIAW presence is offered for today only (no anticipatory registration); the server checks it again. */
   protected presenceOpen(site: OfficialDay['sites'][number]): boolean {
     const day = this.day();
     if (day === null) return false;
-    const tomorrow = new Date(Date.parse(`${day.today}T00:00:00Z`) + 86_400_000)
-      .toISOString()
-      .slice(0, 10);
     return (
       site.decision.kind === 'provider' &&
       site.decision.provider === 'ciaw' &&
       site.providerEnabled &&
-      (day.date === day.today || day.date === tomorrow)
+      day.date === day.today
     );
   }
 
