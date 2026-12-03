@@ -1421,4 +1421,38 @@ export const pagesFr: PageMessages = {
   'overview.dossier':
     'Dossier : {ending} documents expirent dans les 30 jours et {ended} ont expiré.',
   'overview.dossierLink': 'Ouvrir le dossier',
+  'ready.title': 'Prêt à commencer',
+  'ready.hint':
+    'Qui et quoi est planifié, et ce qui n’est pas prêt : les lacunes dans ce qui est renseigné dans Flie, et les questions que Flie ne peut pas trancher parce que la loi correspondante n’est pas enregistrée.',
+  'ready.day': 'Jour à vérifier',
+  'ready.today': 'Aujourd’hui',
+  'ready.tomorrow': 'Demain',
+  'ready.summary': '{date} : {gaps} lacunes et {unknowns} questions ouvertes.',
+  'ready.unpublished':
+    'Le planning a des modifications non publiées ; cette vérification lit le brouillon.',
+  'ready.nothingPlanned': 'Personne n’est planifié ce jour-là.',
+  'ready.gap': 'Lacune',
+  'ready.unknown': 'Non tranché',
+  'ready.next': 'Étape suivante : {action}.',
+  'ready.readyWorkers': 'Prêts : {names}.',
+  'ready.readySites': 'Chantiers prêts : {names}.',
+  'ready.noClaim':
+    'Flie vérifie uniquement ce qui est renseigné ici. Il ne vérifie rien auprès d’un service public et ne dit jamais qu’une déclaration, une déclaration Limosa ou une Dimona existe. La nécessité d’une déclaration de travaux n’est pas encore tranchée, car sa loi n’est pas enregistrée.',
+  'ready.openSite': 'Ouvrir le chantier',
+  'ready.openWorkers': 'Ouvrir Ouvriers',
+  'ready.openDossier': 'Ouvrir le dossier',
+  'ready.code.no-engagement':
+    'aucun engagement ce jour-là, ou désactivé. Prolongez l’engagement ou déplacez le service.',
+  'ready.code.posting-unknown':
+    'la façon dont cette personne est occupée n’est pas renseignée. Renseignez-la dans le dossier.',
+  'ready.code.posted-without':
+    'détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un, et renseignez la référence dans le dossier.',
+  'ready.code.qualification-ended':
+    'la qualification {label} a expiré le {date}. Renseignez la nouvelle, ou vérifiez avec le travailleur.',
+  'ready.code.site-closed':
+    'ce chantier n’est pas ouvert au travail. Déplacez le service ou rouvrez le chantier.',
+  'ready.code.no-declaration':
+    'aucune déclaration de travaux renseignée pour ce jour, donc ses obligations ne peuvent pas être tranchées. Renseignez la déclaration sur la page du chantier.',
+  'ready.code.no-ciao-link':
+    'l’enregistrement CIaO est obligatoire ici et le chantier n’a pas de lien d’enregistrement officiel. Ajoutez le lien sur la page du chantier.',
 };

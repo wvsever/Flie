@@ -1549,17 +1549,24 @@ async function projectChain(): Promise<number> {
 /**
  * The dossier (BC4, ADR 0031): the roofer's insurance ending soon, one roofer posted to Belgium
  * with an A1 that ends next week and no Limosa recorded, the other exempt on the adviser's word,
- * the electrician's worker employed in Belgium with a qualification, and the electrician's
- * insurance ended. Synthetic references only; nothing is checked with any service.
+ * the electrician's worker employed in Belgium with a qualification, the electrician's
+ * insurance ended, and the company's own crew employed in Belgium. Synthetic references only; nothing is checked with any service.
  */
-async function dossier(): Promise<number> {
+async function dossier(): Promise<{ documents: number; domestic: number }> {
   const add = async (body: Record<string, unknown>): Promise<void> => {
     await api('admin', 'POST', '/dossier-documents', { id: randomUUID(), ...body });
   };
   const { workers } = await api<{
     workers: {
       id: string;
-      engagements: { id: string; endsOn: string | null; version: number }[];
+      active: boolean;
+      engagements: {
+        id: string;
+        employerId: string;
+        endsOn: string | null;
+        postingStatus: string;
+        version: number;
+      }[];
     }[];
   }>('admin', 'GET', '/workers');
   const posting = async (key: PersonKey, body: Record<string, unknown>): Promise<void> => {
@@ -1605,6 +1612,19 @@ async function dossier(): Promise<number> {
   });
   await posting('r2', { postingStatus: 'exempt', postingNote: text.exemptNote });
   await posting('el1', { postingStatus: 'domestic' });
+  // The company's own crew is employed in Belgium, so the ready-to-start check (BC11) has
+  // nothing to ask about them.
+  let own = 0;
+  for (const worker of workers.filter((candidate) => candidate.active)) {
+    const engagement = worker.engagements.find((candidate) => candidate.endsOn === null);
+    if (engagement?.employerId !== employerIds.own || engagement.postingStatus !== 'unknown')
+      continue;
+    await api('admin', 'PUT', `/engagements/${engagement.id}/posting`, {
+      version: engagement.version,
+      postingStatus: 'domestic',
+    });
+    own += 1;
+  }
   await add({
     workerId: workerOf('el1'),
     kind: 'qualification',
@@ -1612,7 +1632,7 @@ async function dossier(): Promise<number> {
     validFrom: setupDate,
     validUntil: addDays(today, 700),
   });
-  return 6;
+  return { documents: 6, domestic: own };
 }
 
 async function regionsAndScope(): Promise<number> {
@@ -2039,7 +2059,7 @@ async function main(): Promise<void> {
     const declared = await declarations();
     const scoped = await regionsAndScope();
     const chained = await projectChain();
-    const dossierDocuments = await dossier();
+    const { documents: dossierDocuments, domestic } = await dossier();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
@@ -2077,6 +2097,13 @@ async function main(): Promise<void> {
       ['a project chain with a declaration recorded', chained === 4],
       ['a dossier with an A1 ending next week', dossierDocuments === 6],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
+      [
+        'the own crew employed in Belgium, for the ready-to-start check',
+        domestic ===
+          [...people.values()].filter(
+            (p) => p.employer === 'own' && p.workerId !== null && !p.deactivated,
+          ).length,
+      ],
       ['a completed order signed by the customer', signatures >= 1],
       [
         'people working now (on a working day during working hours)',

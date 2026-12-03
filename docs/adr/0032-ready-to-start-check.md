@@ -1,6 +1,6 @@
 # ADR 0032 — A ready-to-start check, worked out in the browser
 
-Status: proposed on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11); not accepted, not implemented. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d).
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d).
 
 ## Context
 
@@ -26,3 +26,13 @@ Two constraints shape the slice. Flie's rule is frontend first: a summary and it
 A component on the Plan page and a pure function that turns the five answers into items, with unit tests for each kind of item, a screen test of the acceptance scenario (three workers planned for tomorrow: one ready, one posted without a Limosa reference, one on a site without a declaration; the first not listed as a gap, the second unknown, the third a gap, and recording the reference clearing it) and a browser test that a supervisor cannot reach it. Screens in English, Dutch and French. Demo data plans that scenario for tomorrow and records the company's own crew as employed in Belgium, so the demo shows meaningful items. No server cost beyond the requests an administrator already makes, all within Cloudflare's free tier.
 
 Not in this slice: Dimona references (not recorded in Flie yet; BC4's remaining work), a supervisor's view of their own sites, a count on the Overview, a notification the evening before, and any rule on posted workers or onward subcontracting.
+
+## Implementation notes (3 December 2026)
+
+Where the build differs in detail from the decision above, as accepted:
+
+- **One more gap.** A planned site that is no longer open (archived, so the day's evaluation does not list it) is a gap of its own: *move the shift or reopen the site*.
+- **A missing declaration is said once.** Where the site has no declaration, the catalogue's own *declaration unknown* evaluations are not repeated as unknowns under the gap, and the catalogue's unknowns are listed once per reason per site.
+- **What clears an item.** Switching between **Today** and **Tomorrow** reads all five answers again, and so does closing and reopening the section; the page does not watch for changes made elsewhere.
+- **The demo.** The company's own crew is recorded as employed in Belgium. On a working day the demo shows a site without a declaration of works, a cleaning site where CIaO is required without its official link and a site waiting for the CIaO start date; from Tuesday to Thursday the posted roofer with no Limosa recorded is an open question.
+- **The first download** stays at 299.88 of 300.00 kB: the section, its rules and its messages load with the Plan page.

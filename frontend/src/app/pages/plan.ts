@@ -16,6 +16,7 @@ import { entriesOn, type CalendarEntry, type CalendarKind } from '../shared/cale
 import { holdFocus } from '../shared/focus';
 import { RouterLink } from '@angular/router';
 import { AbsenceReview } from './absence-review';
+import { ReadyCheckSection } from './ready-check';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 
 interface PlanShift {
@@ -54,7 +55,7 @@ interface Plan {
 /** Administrators plan shifts per worker and site, then publish a revision workers see. */
 @Component({
   selector: 'flie-plan',
-  imports: [AbsenceReview, RouterLink],
+  imports: [AbsenceReview, ReadyCheckSection, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .page.plan-page {
@@ -388,6 +389,7 @@ interface Plan {
             </p>
           </section>
 
+          <flie-ready-check />
           <flie-absence-review (changed)="reload()" />
         </div>
 

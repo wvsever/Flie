@@ -1399,4 +1399,38 @@ export const pagesNl: PageMessages = {
   'overview.dossier':
     'Dossier: {ending} documenten lopen binnen 30 dagen af en {ended} zijn afgelopen.',
   'overview.dossierLink': 'Het dossier openen',
+  'ready.title': 'Klaar om te starten',
+  'ready.hint':
+    'Wie en wat er gepland is, en wat nog niet klaar is: hiaten in wat in Flie is ingevuld, en vragen die Flie niet kan beslissen omdat de wet erachter niet is vastgelegd.',
+  'ready.day': 'Te controleren dag',
+  'ready.today': 'Vandaag',
+  'ready.tomorrow': 'Morgen',
+  'ready.summary': '{date}: {gaps} hiaten en {unknowns} open vragen.',
+  'ready.unpublished':
+    'De planning heeft wijzigingen die nog niet gepubliceerd zijn; deze controle leest het ontwerp.',
+  'ready.nothingPlanned': 'Niemand is op deze dag gepland.',
+  'ready.gap': 'Hiaat',
+  'ready.unknown': 'Niet beslist',
+  'ready.next': 'Volgende stap: {action}.',
+  'ready.readyWorkers': 'Klaar: {names}.',
+  'ready.readySites': 'Werven klaar: {names}.',
+  'ready.noClaim':
+    'Flie controleert alleen wat hier is ingevuld. Het controleert niets bij een overheidsdienst en zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat. Of een aangifte van werken nodig is, is nog niet beslist, omdat de wet erachter niet is vastgelegd.',
+  'ready.openSite': 'De werf openen',
+  'ready.openWorkers': 'Medewerkers openen',
+  'ready.openDossier': 'Het dossier openen',
+  'ready.code.no-engagement':
+    'geen tewerkstelling op deze dag, of gedeactiveerd. Verleng de tewerkstelling of verplaats de shift.',
+  'ready.code.posting-unknown':
+    'hoe deze persoon tewerkgesteld is, is niet ingevuld. Vul het in het dossier in.',
+  'ready.code.posted-without':
+    'gedetacheerd naar België, zonder geldige {kinds} ingevuld. Vraag je adviseur of die nodig is, en vul de referentie in het dossier in.',
+  'ready.code.qualification-ended':
+    'de kwalificatie {label} liep af op {date}. Vul de nieuwe in, of vraag het na bij de werknemer.',
+  'ready.code.site-closed':
+    'deze werf is niet open voor werk. Verplaats de shift of heropen de werf.',
+  'ready.code.no-declaration':
+    'geen aangifte van werken ingevuld voor deze dag, dus de verplichtingen kunnen niet beslist worden. Vul de aangifte in op de werfpagina.',
+  'ready.code.no-ciao-link':
+    'CIaO-registratie is hier verplicht en de werf heeft geen officiële registratielink. Voeg de link toe op de werfpagina.',
 };

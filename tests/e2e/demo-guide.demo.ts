@@ -43,9 +43,10 @@ test.describe('as a worker, on a phone', () => {
       }
     });
     await signInAs(page, 'Dries Aerts');
-    await expect(page.getByText('Kapucijnenvoer 41, 8000 Brugge')).toBeVisible();
-    // Today lists only today's site, not the yard or Gent he goes to on other days.
+    // Today lists only today's site, not the yard or Gent he goes to on other days. During working
+    // hours the running time card names the address too.
     const sites = page.getByRole('region', { name: /Je werven? vandaag/ });
+    await expect(sites.getByText('Kapucijnenvoer 41, 8000 Brugge')).toBeVisible();
     await expect(sites.getByText('Stapelplaats Kortrijk')).toHaveCount(0);
     await expect(page.getByText(/Planningsversie 2/)).toBeVisible();
     // His two weeks vary: a Thursday in Gent and an early morning at the yard.
@@ -258,4 +259,36 @@ test('Kevin Vermeulen finds a project’s contract and chain and a site’s regi
   await expect(offices.getByLabel('Contractwaarde zonder btw (€)')).toHaveValue('');
   await page.getByRole('link', { name: 'Stapelplaats Kortrijk' }).click();
   await expect(page.getByLabel('Gewest van deze werf')).toHaveValue('');
+});
+
+test('Kevin Vermeulen sees who and what is not ready to start', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/plan');
+  const section = page.getByRole('region', { name: 'Klaar om te starten' });
+  await section.getByText('Klaar om te starten').click();
+  await expect(section.getByRole('status')).toContainText('hiaten en');
+  await expect(section).toContainText(
+    'zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat',
+  );
+  // The plan has working days only; check the next one of today and tomorrow.
+  const weekday = (offset: number): number =>
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(
+      new Intl.DateTimeFormat('en', { weekday: 'short', timeZone: 'Europe/Brussels' }).format(
+        new Date(Date.now() + offset * 86_400_000),
+      ),
+    ) + 1;
+  const day = weekday(1) <= 5 ? 1 : weekday(0) <= 5 ? 0 : null;
+  test.skip(day === null, 'Neither today nor tomorrow is a working day.');
+  if (day === 0) await section.getByRole('button', { name: 'Vandaag' }).click();
+  // Appartementen Mechelen has no declaration of works: a gap, with the site page to record it.
+  const mechelen = section.getByRole('listitem').filter({ hasText: 'Appartementen Mechelen' });
+  await expect(mechelen).toContainText('Hiaat');
+  await expect(mechelen).toContainText('geen aangifte van werken ingevuld');
+  await expect(section).toContainText('Klaar:');
+  // From Tuesday to Thursday the posted roofer, with no Limosa recorded, is a question.
+  const checked = weekday(day ?? 0);
+  if (checked >= 2 && checked <= 4)
+    await expect(
+      section.getByRole('listitem').filter({ hasText: 'gedetacheerd naar België' }),
+    ).toContainText('Niet beslist');
 });

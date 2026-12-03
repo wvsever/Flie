@@ -651,7 +651,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **A ready-to-start check, worked out in the browser**
 
-**Status** — Proposed, 3 December 2026, as the first slice of [BC11](belgian-construction-plan.md#ticket-bc11). Awaiting the project owner's acceptance; not implemented.
+**Status** — Accepted by the project owner, 3 December 2026, as the first slice of [BC11](belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data.
 
 **Decision and reason** — A **Ready to start** section on the Plan page shows administrators, for today or tomorrow, each planned worker and site as a gap (no engagement that day, no declaration recorded for the site, CIaO required without an official registration link, an ended qualification), as unknown (posting not recorded, a posted worker with no current Limosa or A1 recorded, an obligation the catalogue cannot decide) or as ready, with the next action. It is worked out in the browser from five existing administrator requests, with no new endpoint, table or route, because every fact is already readable and the first download has no room for a new route. It never says that a government declaration exists.
 
