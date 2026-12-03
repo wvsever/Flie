@@ -100,9 +100,13 @@ export async function beginOidcSignIn(
   providerId: string,
   redirectUri: string,
   invitationToken: string | null,
+  /** A customer invitation the caller already found usable (BC18); never with a member's. */
+  customerInvitationId: string | null = null,
 ): Promise<Result<URL>> {
   const oidc = providers(providerId);
   if (oidc === null) return fail({ kind: 'invalid', field: 'provider', reason: 'unknown' });
+  if (invitationToken !== null && customerInvitationId !== null)
+    return fail({ kind: 'invalid', field: 'invitationToken', reason: 'one-invitation' });
   let invitationId: string | null = null;
   if (invitationToken !== null) {
     const invitation = await deps.store.findInvitationByTokenHash(await deps.hash(invitationToken));
@@ -120,6 +124,7 @@ export async function beginOidcSignIn(
     codeVerifier,
     nonce,
     invitationId,
+    customerInvitationId,
     expiresAt: addMs(deps.clock.now(), AUTH_FLOW_LIFETIME_MS),
   });
   return ok(await oidc.authorizationUrl({ redirectUri, state, nonce, codeVerifier }));
@@ -130,6 +135,8 @@ export interface VerifiedCallback {
   readonly issuer: string;
   readonly subject: string;
   readonly invitationId: string | null;
+  /** The customer invitation the attempt carried (BC18). */
+  readonly customerInvitationId: string | null;
 }
 
 /**
@@ -161,7 +168,11 @@ export async function verifyOidcCallback(
       nonce: flow.nonce,
       codeVerifier: flow.codeVerifier,
     });
-    return ok({ ...identity, invitationId: flow.invitationId });
+    return ok({
+      ...identity,
+      invitationId: flow.invitationId,
+      customerInvitationId: flow.customerInvitationId,
+    });
   } catch {
     return fail({ kind: 'unauthenticated' });
   }
@@ -175,8 +186,18 @@ export async function completeOidcSignIn(
 ): Promise<Result<IssuedSession>> {
   const verified = await verifyOidcCallback(deps, providers, callbackUrl, redirectUri);
   if (!verified.ok) return verified;
-  const identity = verified.value;
+  return completeMemberSignIn(deps, verified.value);
+}
 
+/**
+ * Signs a verified identity in as a member: a returning member, or one accepting a member
+ * invitation. An attempt that carried a customer invitation is never a member's.
+ */
+export async function completeMemberSignIn(
+  deps: IdentityDeps,
+  identity: VerifiedCallback,
+): Promise<Result<IssuedSession>> {
+  if (identity.customerInvitationId !== null) return fail({ kind: 'forbidden' });
   const existing = await deps.store.findMemberByIdentity(identity.issuer, identity.subject);
   if (existing !== null) {
     if (existing.status !== 'active') return fail({ kind: 'forbidden' });

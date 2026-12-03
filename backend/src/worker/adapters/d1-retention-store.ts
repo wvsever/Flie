@@ -153,6 +153,7 @@ const ENDED_DELETES = [
      SELECT p.id FROM projects p
      WHERE p.state = 'archived' AND p.updated_at < ?2
        AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   // Vehicle assignments (E3) ended before the cutoff, once no trip of that worker on that
   // vehicle remains in their range; then archived vehicles nothing refers to any more.
@@ -264,7 +265,7 @@ export class D1RetentionStore implements RetentionStore {
   }
 
   async deleteSpentSessions(now: string, limit: number): Promise<number> {
-    const [, sessions] = await this.db.batch([
+    const [, sessions, customerSessions] = await this.db.batch([
       this.db.prepare('DELETE FROM auth_flows WHERE expires_at < ?').bind(now),
       this.db
         .prepare(
@@ -273,22 +274,41 @@ export class D1RetentionStore implements RetentionStore {
              UNION SELECT id_hash FROM sessions WHERE revoked_at IS NOT NULL LIMIT ?2)`,
         )
         .bind(now, limit),
+      // Customers' sessions (BC18) go the same way.
+      this.db
+        .prepare(
+          `DELETE FROM customer_sessions WHERE id_hash IN (
+             SELECT id_hash FROM customer_sessions WHERE expires_at < ?1
+             UNION SELECT id_hash FROM customer_sessions WHERE revoked_at IS NOT NULL LIMIT ?2)`,
+        )
+        .bind(now, limit),
     ]);
-    return changes(sessions);
+    return changes(sessions) + changes(customerSessions);
   }
 
   async deleteSpentInvitations(before: string, limit: number): Promise<number> {
-    const result = await this.db
-      .prepare(
-        `DELETE FROM invitations WHERE id IN (
-           SELECT id FROM invitations
-           WHERE ((state = 'pending' AND expires_at < ?1) OR (state IN ('accepted', 'revoked') AND updated_at < ?1))
-             AND id NOT IN (SELECT invitation_id FROM auth_flows WHERE invitation_id IS NOT NULL)
-           LIMIT ?2)`,
-      )
-      .bind(before, limit)
-      .run();
-    return changes(result);
+    const [result, customerResult] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM invitations WHERE id IN (
+             SELECT id FROM invitations
+             WHERE ((state = 'pending' AND expires_at < ?1) OR (state IN ('accepted', 'revoked') AND updated_at < ?1))
+               AND id NOT IN (SELECT invitation_id FROM auth_flows WHERE invitation_id IS NOT NULL)
+             LIMIT ?2)`,
+        )
+        .bind(before, limit),
+      // Customers' invitation links (BC18) under the same rule.
+      this.db
+        .prepare(
+          `DELETE FROM customer_invitations WHERE id IN (
+             SELECT id FROM customer_invitations
+             WHERE ((state = 'pending' AND expires_at < ?1) OR (state IN ('accepted', 'revoked') AND updated_at < ?1))
+               AND id NOT IN (SELECT customer_invitation_id FROM auth_flows WHERE customer_invitation_id IS NOT NULL)
+             LIMIT ?2)`,
+        )
+        .bind(before, limit),
+    ]);
+    return changes(result) + changes(customerResult);
   }
 
   async workersWithOldTime(

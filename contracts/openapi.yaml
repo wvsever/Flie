@@ -196,6 +196,11 @@ paths:
               properties:
                 invitationToken:
                   { type: string, description: Token from an invitation link fragment. }
+                customerInvitationToken:
+                  type: string
+                  description: >-
+                    Token from a customer invitation link fragment (BC18). Never together with
+                    invitationToken; an unusable link answers 409 invitation-unusable.
                 provider:
                   type: string
                   description: Id of the provider to sign in with. Required when several are offered.
@@ -220,8 +225,10 @@ paths:
       responses:
         '302':
           description: >-
-            Redirect to / on success (to /persona for an authenticated demo reviewer) or
-            /sign-in?error=<reason>.
+            Redirect to / on success (to /customer for a customer, to /persona for an
+            authenticated demo reviewer) or /sign-in?error=<reason>. A customer invitation
+            binds the identity to that customer; an identity that already belongs to a member
+            or another customer is refused with identity-in-use.
   /dev/members:
     get:
       operationId: listDevelopmentMembers
@@ -262,6 +269,332 @@ paths:
       responses:
         '204': { description: Reviewer session cookie set; no persona yet. }
         '404': { $ref: '#/components/responses/Problem' }
+  /dev/customer-sign-in:
+    post:
+      operationId: developmentCustomerSignIn
+      summary: >-
+        Customer sign-in without a provider (BC18): local development (flag and loopback host)
+        or a public demo installation, as /dev/sign-in. 404 everywhere else.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerId]
+              properties:
+                customerId: { type: string, format: uuid }
+      responses:
+        '204': { description: Customer session cookie set. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customers:
+    get:
+      operationId: listCustomers
+      summary: Customers who follow their own projects (BC18, administrators).
+      responses:
+        '200':
+          description: Active customers first, by name; at most 500.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [customers]
+                properties:
+                  customers:
+                    type: array
+                    items: { $ref: '#/components/schemas/Customer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createCustomer
+      summary: >-
+        Adds a customer under a client-chosen id. The same id and body again returns the same
+        customer; the same id with another body answers 409 mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, displayName, email]
+              properties:
+                id: { type: string, format: uuid }
+                displayName: { type: string, minLength: 1, maxLength: 120 }
+                email:
+                  type: string
+                  minLength: 3
+                  maxLength: 254
+                  description: Contact data for the office; never used to sign in.
+      responses:
+        '201':
+          description: Created, or the same request repeated.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /customers/{id}:
+    patch:
+      operationId: updateCustomer
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedVersion]
+              properties:
+                expectedVersion: { type: integer, minimum: 1 }
+                displayName: { type: string, minLength: 1, maxLength: 120 }
+                email: { type: string, minLength: 3, maxLength: 254 }
+      responses:
+        '200':
+          description: Updated.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /customers/{id}/deactivate:
+    post:
+      operationId: deactivateCustomer
+      summary: Ends the account; its sessions and pending invitations are revoked in the same batch.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedVersion]
+              properties:
+                expectedVersion: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Deactivated.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /customers/{id}/invitations:
+    post:
+      operationId: inviteCustomer
+      summary: >-
+        A new invitation link for an active customer, valid for 7 days and once. An earlier
+        pending invitation stops working. The office sends the link; Flie sends no email. A demo
+        installation answers 403 demo-disabled.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '201':
+          description: The token is returned once; only its hash is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invitationId, token, expiresAt]
+                properties:
+                  invitationId: { type: string, format: uuid }
+                  token: { type: string, description: Put in the link's URL fragment. }
+                  expiresAt: { type: string, format: date-time }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /customers/{id}/projects:
+    post:
+      operationId: grantCustomerProjectAccess
+      summary: >-
+        Lets the customer see a project from a local date, under a client-chosen id. The same id
+        and body again returns the same row.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, projectId, startsOn]
+              properties:
+                id: { type: string, format: uuid }
+                projectId: { type: string, format: uuid }
+                startsOn: { type: string, format: date }
+                endsOn: { type: [string, 'null'], format: date }
+      responses:
+        '201':
+          description: Granted, or the same request repeated.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerProjectAccess' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /customer-invitations/preview:
+    post:
+      operationId: previewCustomerInvitation
+      summary: What a customer sees before signing in. The token travels in the body, never the URL.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: The name the invitation was made for and its expiry.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [displayName, expiresAt]
+                properties:
+                  displayName: { type: string }
+                  expiresAt: { type: string, format: date-time }
+        '404':
+          description: Unknown, expired, used or revoked, or the customer was deactivated.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /customer-invitations/{id}:
+    delete:
+      operationId: revokeCustomerInvitation
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '204': { description: Revoked. }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /customer-project-access/{id}:
+    patch:
+      operationId: changeCustomerProjectAccess
+      summary: Sets or clears the last day the customer may see the project.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedVersion, endsOn]
+              properties:
+                expectedVersion: { type: integer, minimum: 1 }
+                endsOn: { type: [string, 'null'], format: date }
+      responses:
+        '200':
+          description: Changed.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerProjectAccess' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /customer/session:
+    get:
+      operationId: getCustomerSession
+      summary: >-
+        The signed-in customer (BC18). Customer routes accept a customer session only; a
+        member's session is anonymous here and answers 401, as a customer's does on every staff
+        route.
+      responses:
+        '200':
+          description: The customer behind the session.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [customerId, displayName]
+                properties:
+                  customerId: { type: string, format: uuid }
+                  displayName: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: endCustomerSession
+      responses:
+        '204': { description: Signed out; the cookie is cleared. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /customer/projects:
+    get:
+      operationId: listCustomerProjects
+      summary: >-
+        The projects the customer may see today: an access row covers today's local date, the
+        project is not archived and the customer is active.
+      responses:
+        '200':
+          description: By label.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [projects]
+                properties:
+                  projects:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, label]
+                      properties:
+                        id: { type: string, format: uuid }
+                        label: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/visits:
+    get:
+      operationId: listCustomerVisits
+      summary: >-
+        The visits on one of the customer's projects (ADR 0028): confirmed, done or cancelled,
+        from 30 days ago, by date then window. Planned visits, worker names, times, hours, costs
+        and the street address are never included. A project the customer may not see today
+        answers 404.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The visits.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [visits]
+                properties:
+                  visits:
+                    type: array
+                    items: { $ref: '#/components/schemas/CustomerVisit' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customer/visits/{id}/flags:
+    post:
+      operationId: flagCustomerVisit
+      summary: >-
+        "I can't be there": only on a confirmed visit from today on, on a project the customer may
+        see. One open flag per customer and visit; the same id repeated returns the same flag. The
+        office decides; the visit does not change.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, note]
+              properties:
+                id: { type: string, format: uuid }
+                note: { type: string, minLength: 1, maxLength: 500 }
+      responses:
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerVisitFlag' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /demo/personas:
     get:
       operationId: listDemoPersonas
@@ -2738,6 +3071,39 @@ components:
         status: { $ref: '#/components/schemas/InvitationStatus' }
         expiresAt: { type: string, format: date-time }
         createdAt: { type: string, format: date-time }
+    Customer:
+      type: object
+      description: A customer who follows their own projects (BC18); never a member.
+      required: [id, displayName, email, state, version, signedIn, pendingInvitation, projects]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string }
+        email: { type: string }
+        state: { type: string, enum: [active, deactivated] }
+        version: { type: integer }
+        signedIn:
+          { type: boolean, description: An invitation was accepted and an identity is bound. }
+        pendingInvitation:
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [id, expiresAt]
+              properties:
+                id: { type: string, format: uuid }
+                expiresAt: { type: string, format: date-time }
+        projects:
+          type: array
+          items: { $ref: '#/components/schemas/CustomerProjectAccess' }
+    CustomerProjectAccess:
+      type: object
+      required: [accessId, projectId, projectLabel, startsOn, endsOn, version]
+      properties:
+        accessId: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        projectLabel: { type: string }
+        startsOn: { type: string, format: date }
+        endsOn: { type: [string, 'null'], format: date }
+        version: { type: integer }
     Company:
       type: object
       required: [displayName, locale, timezone, version]
@@ -4111,6 +4477,35 @@ components:
       properties:
         date: { type: string, format: date, description: A local date in the worksite's time zone. }
         window: { type: string, enum: [morning, afternoon, day] }
+    CustomerVisitFlag:
+      type: object
+      required: [id, note, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        note: { type: string, maxLength: 500 }
+        createdAt: { type: string, format: date-time }
+    CustomerVisit:
+      type: object
+      required: [id, siteLabel, date, window, state, prepareNote, movedFrom, myFlag]
+      properties:
+        id: { type: string, format: uuid }
+        siteLabel: { type: string }
+        date: { type: string, format: date }
+        window: { type: string, enum: [morning, afternoon, day] }
+        state: { type: string, enum: [confirmed, done, cancelled] }
+        prepareNote: { type: [string, 'null'], maxLength: 500 }
+        movedFrom:
+          oneOf:
+            - { $ref: '#/components/schemas/VisitSlot' }
+            - { type: 'null' }
+        myFlag:
+          oneOf:
+            - type: object
+              required: [note, createdAt]
+              properties:
+                note: { type: string }
+                createdAt: { type: string, format: date-time }
+            - { type: 'null' }
     StaffVisitFlag:
       type: object
       required: [id, customerName, note, createdAt, resolvedAt]

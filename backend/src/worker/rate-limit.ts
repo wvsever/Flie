@@ -5,7 +5,7 @@
  * fortnight's offline backlog, stays well under them. They stop a runaway client
  * or script from filling D1 and the free daily allowances.
  */
-import type { RouteId } from './routes';
+import { isCustomerRoute, type RouteId } from './routes';
 
 export type LimitKind = 'auth' | 'mutation';
 
@@ -29,12 +29,15 @@ const AUTH_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
   'invitations.preview',
   'dev.signIn',
   'dev.reviewer',
+  'customerInvitations.preview',
+  'dev.customerSignIn',
 ]);
 
 /**
  * Which limit applies to a request, and the key it counts under; null when none applies. On an
  * authenticated demo, changes count per reviewer, so reviewers acting as the same synthetic
- * member do not share a limit, and choosing a persona counts too.
+ * member do not share a limit, and choosing a persona counts too. Customer routes (BC18) count
+ * every request of a signed-in customer, reads included, under that customer's own key.
  */
 export function limitFor(
   route: RouteId,
@@ -42,8 +45,11 @@ export function limitFor(
   actorUserId: string | null,
   clientAddress: string | null,
   reviewerId: string | null = null,
+  customerId: string | null = null,
 ): { kind: LimitKind; key: string } | null {
   if (AUTH_ROUTES.has(route)) return { kind: 'auth', key: `auth:${clientAddress ?? 'unknown'}` };
+  if (isCustomerRoute(route))
+    return customerId === null ? null : { kind: 'mutation', key: `customer:${customerId}` };
   if (method === 'GET' || method === 'HEAD') return null;
   if (reviewerId !== null) return { kind: 'mutation', key: `reviewer:${reviewerId}` };
   if (actorUserId === null) return null;
