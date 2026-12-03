@@ -685,6 +685,8 @@ export interface Customer {
   readonly version: number;
   /** True once a sign-in identity is bound to the customer. */
   readonly signedIn: boolean;
+  /** Erased: the name is a neutral label and the email address is empty. */
+  readonly erased: boolean;
   readonly pendingInvitation: { readonly id: string; readonly expiresAt: string } | null;
   readonly projects: readonly CustomerProjectAccess[];
 }

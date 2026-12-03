@@ -382,6 +382,70 @@ paths:
               schema: { $ref: '#/components/schemas/Customer' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+  /customers/{id}/export:
+    get:
+      operationId: exportCustomerData
+      summary: Everything Flie holds about one customer, as JSON, for an access request (administrators).
+      description: >-
+        The record (the email address is left out once erased), project access with project labels, invitations
+        without token hashes, session times, the customer's "I can't be there" notes with the visit's date, minutes
+        their requests hit a rate limit, and audit events about them. Each download is recorded in the audit trail.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The export, as an attachment.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [generatedAt, subject, sections]
+                properties:
+                  generatedAt: { type: string, format: date-time }
+                  subject:
+                    type: object
+                    required: [customerId]
+                    properties:
+                      customerId: { type: string, format: uuid }
+                  sections:
+                    { type: object, additionalProperties: { type: array, items: { type: object } } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customers/{id}/erase:
+    post:
+      operationId: eraseCustomer
+      summary: Erase one deactivated customer (administrators).
+      description: >-
+        Pass confirmName with the customer's current name. The name becomes a neutral label ("Former customer 3"); the
+        email address, sign-in identity, sessions, invitations, project access, "I can't be there" notes and rate-limit
+        minutes are deleted; visits and their history stay with the office's records. The erasure is audited without
+        the name. An active customer answers 409 erasure-blocked with blockers [active-customer]; a repeat answers 409
+        already-erased.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [confirmName]
+              properties:
+                confirmName: { type: string }
+      responses:
+        '200':
+          description: Erased.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [customerLabel]
+                properties:
+                  customerLabel: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /customers/{id}/invitations:
     post:
       operationId: inviteCustomer
@@ -409,7 +473,9 @@ paths:
       operationId: grantCustomerProjectAccess
       summary: >-
         Lets the customer see a project from a local date, under a client-chosen id. The same id
-        and body again returns the same row.
+        and body again returns the same row. Access that runs today or later makes a deactivated
+        customer active again, audited as customer.reactivated; an erased customer answers 409
+        already-erased, and access only in the past to a deactivated one 409 customer-deactivated.
       parameters: [{ $ref: '#/components/parameters/Id' }]
       requestBody:
         required: true
@@ -3246,7 +3312,8 @@ components:
     Customer:
       type: object
       description: A customer who follows their own projects (BC18); never a member.
-      required: [id, displayName, email, state, version, signedIn, pendingInvitation, projects]
+      required:
+        [id, displayName, email, state, version, signedIn, erased, pendingInvitation, projects]
       properties:
         id: { type: string, format: uuid }
         displayName: { type: string }
@@ -3255,6 +3322,11 @@ components:
         version: { type: integer }
         signedIn:
           { type: boolean, description: An invitation was accepted and an identity is bound. }
+        erased:
+          type: boolean
+          description: >-
+            Erased: the name is a neutral label, the email address is empty and the identity is gone.
+            Deactivated customers are deactivated by the nightly run once no access is left.
         pendingInvitation:
           oneOf:
             - type: 'null'

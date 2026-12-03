@@ -1,4 +1,5 @@
 import type {
+  AccessFact,
   Customer,
   CustomerInvitation,
   CustomerInvitationState,
@@ -21,6 +22,7 @@ interface CustomerRow {
   email: string;
   state: CustomerState;
   oidc_issuer: string | null;
+  erased_at: string | null;
   version: number;
 }
 
@@ -42,7 +44,7 @@ interface AccessRow {
   version: number;
 }
 
-const CUSTOMER_COLUMNS = 'id, display_name, email, state, oidc_issuer, version';
+const CUSTOMER_COLUMNS = 'id, display_name, email, state, oidc_issuer, erased_at, version';
 const INVITATION_COLUMNS = 'id, customer_id, state, expires_at, created_at';
 const ACCESS_SELECT = `SELECT a.id, a.customer_id, a.project_id, p.label AS project_label,
   a.starts_on, a.ends_on, a.version
@@ -53,9 +55,11 @@ function toCustomer(row: CustomerRow): Customer {
   return {
     id: row.id,
     displayName: row.display_name,
-    email: row.email,
+    // An erased customer's column holds a marker, never an address.
+    email: row.erased_at === null ? row.email : '',
     state: row.state,
     signedIn: row.oidc_issuer !== null,
+    erased: row.erased_at !== null,
     version: row.version,
   };
 }
@@ -81,6 +85,12 @@ function toAccess(row: AccessRow): CustomerAccessView {
     version: row.version,
   };
 }
+
+const changes = (result: D1Result | undefined): number => result?.meta.changes ?? 0;
+
+/** An access row that lets the customer see an active project on ?2 or later. */
+const ACCESS_LEFT = `EXISTS (SELECT 1 FROM customer_project_access a JOIN projects p ON p.id = a.project_id
+  WHERE a.customer_id = c.id AND p.state = 'active' AND (a.ends_on IS NULL OR a.ends_on >= ?2))`;
 
 function isUniqueViolation(error: unknown): boolean {
   return error instanceof Error && /UNIQUE constraint failed/i.test(error.message);
@@ -433,13 +443,38 @@ export class D1CustomerStore implements CustomerStore {
     actorId: string,
     access: CustomerProjectAccess,
     now: string,
-  ): Promise<'created' | 'duplicate-id'> {
+    reactivate: boolean,
+  ): Promise<'created' | 'duplicate-id' | 'customer-inactive'> {
+    const reactivation = reactivate
+      ? [
+          this.db
+            .prepare(
+              `UPDATE customers SET state = 'active', deactivated_at = NULL, version = version + 1, updated_at = ?
+               WHERE id = ? AND state = 'deactivated' AND erased_at IS NULL`,
+            )
+            .bind(now, access.customerId),
+          this.auditAfterChange(
+            actorId,
+            'customer.reactivated',
+            'customer',
+            access.customerId,
+            now,
+            {
+              accessId: access.id,
+            },
+          ),
+        ]
+      : [];
+    let inserted: D1Result | undefined;
     try {
-      await this.db.batch([
+      const results = await this.db.batch([
+        ...reactivation,
+        // Only for an active customer, so a deactivation meanwhile leaves no access behind.
         this.db
           .prepare(
             `INSERT INTO customer_project_access (id, customer_id, project_id, starts_on, ends_on, granted_by, version, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?)`,
+             SELECT ?, ?, ?, ?, ?, ?, 1, ?, ?
+             WHERE EXISTS (SELECT 1 FROM customers WHERE id = ? AND state = 'active')`,
           )
           .bind(
             access.id,
@@ -450,6 +485,7 @@ export class D1CustomerStore implements CustomerStore {
             actorId,
             now,
             now,
+            access.customerId,
           ),
         this.auditAfterChange(
           actorId,
@@ -465,11 +501,12 @@ export class D1CustomerStore implements CustomerStore {
           },
         ),
       ]);
-      return 'created';
+      inserted = results[reactivation.length];
     } catch (error: unknown) {
       if (isUniqueViolation(error)) return 'duplicate-id';
       throw error;
     }
+    return changes(inserted) === 1 ? 'created' : 'customer-inactive';
   }
 
   async changeAccessEnd(
@@ -507,5 +544,78 @@ export class D1CustomerStore implements CustomerStore {
       .bind(customerId, today, MAX_LIST)
       .all<{ id: string; label: string }>();
     return rows.results.map((row) => ({ id: row.id, label: row.label }));
+  }
+
+  async customersWithoutAccess(
+    today: LocalDate,
+    limit: number,
+  ): Promise<{ id: string; createdAt: string; access: AccessFact[] }[]> {
+    const candidates = `SELECT c.id FROM customers c
+      WHERE c.state = 'active' AND NOT ${ACCESS_LEFT.replaceAll('?2', '?1')}
+      ORDER BY c.created_at, c.id LIMIT ?2`;
+    const [customers, access] = await this.db.batch([
+      this.db
+        .prepare(
+          `SELECT id, created_at FROM customers WHERE id IN (${candidates}) ORDER BY created_at, id`,
+        )
+        .bind(today, limit),
+      this.db
+        .prepare(
+          `SELECT a.customer_id, a.starts_on, a.ends_on, p.state AS project_state
+           FROM customer_project_access a JOIN projects p ON p.id = a.project_id
+           WHERE a.customer_id IN (${candidates})`,
+        )
+        .bind(today, limit),
+    ]);
+    const facts = new Map<string, AccessFact[]>();
+    for (const row of (access?.results ?? []) as {
+      customer_id: string;
+      starts_on: string;
+      ends_on: string | null;
+      project_state: string;
+    }[]) {
+      const list = facts.get(row.customer_id) ?? [];
+      list.push({
+        startsOn: row.starts_on,
+        endsOn: row.ends_on,
+        projectActive: row.project_state === 'active',
+      });
+      facts.set(row.customer_id, list);
+    }
+    return ((customers?.results ?? []) as { id: string; created_at: string }[]).map((row) => ({
+      id: row.id,
+      createdAt: row.created_at,
+      access: facts.get(row.id) ?? [],
+    }));
+  }
+
+  async deactivateWithoutAccess(id: string, today: LocalDate, now: string): Promise<boolean> {
+    const [update] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE customers AS c SET state = 'deactivated', deactivated_at = ?3, version = version + 1, updated_at = ?3
+           WHERE c.id = ?1 AND c.state = 'active' AND NOT ${ACCESS_LEFT}`,
+        )
+        .bind(id, today, now),
+      // A system action: no member acted, and the reason says why.
+      this.auditAfterChange(null, 'customer.deactivated', 'customer', id, now, {
+        reason: 'no-access-left',
+      }),
+      this.db
+        .prepare(
+          `UPDATE customer_sessions SET revoked_at = ?
+           WHERE customer_id = ? AND revoked_at IS NULL
+             AND EXISTS (SELECT 1 FROM customers WHERE id = ? AND state = 'deactivated')`,
+        )
+        .bind(now, id, id),
+      this.db
+        .prepare(
+          `UPDATE customer_invitations SET state = 'revoked', updated_at = ?
+           WHERE customer_id = ? AND state = 'pending'
+             AND EXISTS (SELECT 1 FROM customers WHERE id = ? AND state = 'deactivated')`,
+        )
+        .bind(now, id, id),
+    ]);
+    return changes(update) === 1;
   }
 }

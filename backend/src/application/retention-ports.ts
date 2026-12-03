@@ -55,6 +55,12 @@ export interface DeletedEndedRecords {
   readonly projects: number;
   readonly vehicleAssignments: number;
   readonly vehicles: number;
+  /** Customer visits on sites or projects archived before the cutoff (BC18). */
+  readonly visits: number;
+  /** Customers deactivated before the cutoff, with everything held about them (BC18). */
+  readonly customers: number;
+  /** Customer access rows of those customers, ended before the cutoff, or to archived projects. */
+  readonly customerAccess: number;
 }
 
 /** Trips past the mileage period, with their corrections and audit events. */

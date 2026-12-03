@@ -724,7 +724,7 @@ export const pagesFr: PageMessages = {
   'settings.endedRecordYears':
     'Conserver les affectations terminées, chantiers archivés et anciens travailleurs',
   'settings.endedRecordHint':
-    'Compté depuis la fin d’un engagement ou d’une affectation, l’archivage d’un chantier ou d’un projet, ou la désactivation d’un travailleur sans connexion. Chacun n’est supprimé que lorsque plus aucune heure, planification ou ordre de travail conservé n’y fait référence.',
+    'Compté depuis la fin d’un engagement ou d’une affectation, l’archivage d’un chantier ou d’un projet, ou la désactivation d’un travailleur sans connexion ou d’un client. Chacun n’est supprimé que lorsque plus aucune heure, planification ou ordre de travail conservé n’y fait référence. Les passages chez le client partent avec leur chantier archivé.',
   'settings.auditYears': "Conserver l'historique d'audit",
   'settings.auditHint':
     "Connexions plus anciennes et historique de données qui n'existent plus. L'historique des données encore conservées reste.",
@@ -1136,6 +1136,21 @@ export const pagesFr: PageMessages = {
   'customers.grantButton': 'Donner accès',
   'customers.endAccess': 'Mettre fin à l’accès de {name} à {project}',
   'customers.gone': 'Cet élément n’existe plus. La liste affiche maintenant l’état le plus récent.',
+  'customers.reactivateHint':
+    'Désactivé pendant la nuit dès qu’il ne reste aucun accès à un projet, ou par vous. Donner un accès qui court aujourd’hui ou plus tard le réactive, et il se connecte comme avant.',
+  'customers.grantAgain': 'Redonner l’accès',
+  'customers.exportData': 'Exporter les données',
+  'customers.exportDataFor': 'Exporter toutes les données sur {name}',
+  'customers.erase': 'Effacer',
+  'customers.eraseFor': 'Effacer {name}',
+  'customers.eraseExplain':
+    'Son nom devient une étiquette neutre. Son adresse e-mail, sa connexion, ses invitations, ses accès aux projets et ses notes « Je ne serai pas là » sont supprimés. Les visites restent dans vos données. C’est irréversible.',
+  'customers.eraseConfirmLabel': 'Tapez {name} pour confirmer',
+  'customers.eraseConfirm': 'Effacer définitivement',
+  'customers.eraseMismatch': 'Le nom saisi ne correspond pas.',
+  'customers.eraseActive': 'Désactivez d’abord ce client.',
+  'customers.erased': 'Effacé',
+  'customers.eraseDone': 'Effacé. La fiche s’appelle maintenant {label}.',
   'visits.title': 'Passages chez le client',
   'visits.intro':
     'Dès que vous confirmez un passage, le client voit sa date, le matin ou l’après-midi et ce qu’il faut préparer. Jamais qui vient ni pour combien de temps.',

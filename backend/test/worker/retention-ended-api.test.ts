@@ -337,7 +337,7 @@ describe('retention of ended and archived records', () => {
     expect(await exists('projects', old.project)).toBe(true);
   });
 
-  it('keeps an archived site that has a customer visit, and still runs to the end', async () => {
+  it('keeps an archived site whose customer visit is not yet past the period', async () => {
     await setEndedYears(admin, 1);
     const old = await former(addDays(cutoff(), -10));
     await env.DB.prepare(
@@ -347,7 +347,7 @@ describe('retention of ended and archived records', () => {
         crypto.randomUUID(),
         old.project,
         old.site,
-        addDays(cutoff(), -40),
+        cutoff(),
         DEMO.admin,
         on(addDays(cutoff(), -40)),
         on(addDays(cutoff(), -40)),

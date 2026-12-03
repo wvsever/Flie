@@ -45,6 +45,11 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'vehicle-assignment': 'SELECT 1 FROM vehicle_assignments r WHERE r.id = a.resource_id',
   trip: 'SELECT 1 FROM vehicle_trips r WHERE r.id = a.resource_id',
   'project-link': 'SELECT 1 FROM project_links r WHERE r.id = a.resource_id',
+  customer: 'SELECT 1 FROM customers r WHERE r.id = a.resource_id',
+  'customer-invitation': 'SELECT 1 FROM customer_invitations r WHERE r.id = a.resource_id',
+  'customer-access': 'SELECT 1 FROM customer_project_access r WHERE r.id = a.resource_id',
+  visit: 'SELECT 1 FROM visits r WHERE r.id = a.resource_id',
+  'visit-flag': 'SELECT 1 FROM visit_flags r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -109,72 +114,159 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM compliance_evidence t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worksite_id = s.id)
-  -- Customer visits (BC18) are kept with their site until visit retention is decided.
+  -- Customer visits (BC18) dated before the cutoff go first, below; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM visits t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
     WHERE r.number >= (SELECT max(number) - 1 FROM schedule_revisions) AND instr(r.shifts, s.id) > 0))`;
-const ENDED_DELETES = [
-  `DELETE FROM assignments WHERE id IN (
+/*
+ * Customers (BC18, ADR 0029 amendment): deactivated before the cutoff instant. The same ordered
+ * query picks them in every statement of the batch, so their rows go first and the customer last.
+ */
+const OLD_CUSTOMERS = `SELECT c.id FROM customers c
+  WHERE c.state = 'deactivated' AND c.deactivated_at < ?2 ORDER BY c.deactivated_at, c.id LIMIT ?3`;
+/*
+ * Customer visits dated before the cutoff day, on a site or project archived before the cutoff
+ * instant. Five times the per-kind limit, since a site can hold many visits.
+ */
+const OLD_VISITS = `SELECT v.id FROM visits v
+  JOIN worksites s ON s.id = v.worksite_id JOIN projects p ON p.id = v.project_id
+  WHERE v.visit_date < ?1
+    AND ((s.state = 'archived' AND s.updated_at < ?2) OR (p.state = 'archived' AND p.updated_at < ?2))
+  ORDER BY v.visit_date, v.id LIMIT ?3 * 5`;
+
+/** One statement of the ended-record batch; `count` names the total its changes add to. */
+interface EndedDelete {
+  readonly count?: keyof DeletedEndedRecords;
+  readonly sql: string;
+}
+
+const ENDED_DELETES: readonly EndedDelete[] = [
+  {
+    count: 'assignments',
+    sql: `DELETE FROM assignments WHERE id IN (
      SELECT a.id FROM assignments a
      WHERE a.ends_on IS NOT NULL AND a.ends_on < ?1
        AND NOT ${WORKER_HAS_OLD('a.worker_id')} AND NOT ${SITE_HAS_OLD('a.worksite_id')}
      LIMIT ?3)`,
-  `DELETE FROM engagements WHERE id IN (
+  },
+  {
+    count: 'engagements',
+    sql: `DELETE FROM engagements WHERE id IN (
      SELECT e.id FROM engagements e
      WHERE e.ends_on IS NOT NULL AND e.ends_on < ?1 AND NOT ${WORKER_HAS_OLD('e.worker_id')}
      LIMIT ?3)`,
+  },
   // A former worker: no login, deactivated before the cutoff, and nothing left that refers to
   // them. Their name goes with the row; no snapshot or audit detail holds it (ADR 0013).
   // A former worker's restricted national number goes with them; the worker follows once it is gone.
-  `DELETE FROM worker_official_ids WHERE worker_id IN (
+  {
+    sql: `DELETE FROM worker_official_ids WHERE worker_id IN (
      SELECT w.id FROM workers w
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
-  `DELETE FROM workers WHERE id IN (
+  },
+  {
+    count: 'workers',
+    sql: `DELETE FROM workers WHERE id IN (
      SELECT w.id FROM workers w
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
        AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
      LIMIT ?3)`,
+  },
+  // Customer visits go before their site: flags and history first, then the visit.
+  { sql: `DELETE FROM visit_flags WHERE visit_id IN (${OLD_VISITS})` },
+  { sql: `DELETE FROM visit_changes WHERE visit_id IN (${OLD_VISITS})` },
+  {
+    count: 'visits',
+    sql: `DELETE FROM visits WHERE id IN (${OLD_VISITS})
+       AND NOT EXISTS (SELECT 1 FROM visit_flags t WHERE t.visit_id = visits.id)
+       AND NOT EXISTS (SELECT 1 FROM visit_changes t WHERE t.visit_id = visits.id)`,
+  },
   // A site's declarations of works go with it; the site follows once none is left.
-  `DELETE FROM site_declarations WHERE worksite_id IN (
+  {
+    sql: `DELETE FROM site_declarations WHERE worksite_id IN (
      SELECT s.id FROM worksites s
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
-  `DELETE FROM site_official_places WHERE worksite_id IN (
+  },
+  {
+    sql: `DELETE FROM site_official_places WHERE worksite_id IN (
      SELECT s.id FROM worksites s
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
-  `DELETE FROM worksites WHERE id IN (
+  },
+  {
+    count: 'worksites',
+    sql: `DELETE FROM worksites WHERE id IN (
      SELECT s.id FROM worksites s
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
        AND NOT EXISTS (SELECT 1 FROM site_declarations t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_official_places t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
-  `DELETE FROM projects WHERE id IN (
+  },
+  // A customer deactivated before the cutoff goes with everything held about them: their
+  // notes, sessions, invitations (and sign-in attempts naming one) and access rows.
+  { sql: `DELETE FROM visit_flags WHERE customer_id IN (${OLD_CUSTOMERS})` },
+  { sql: `DELETE FROM customer_sessions WHERE customer_id IN (${OLD_CUSTOMERS})` },
+  {
+    sql: `DELETE FROM auth_flows WHERE customer_invitation_id IN (
+     SELECT id FROM customer_invitations WHERE customer_id IN (${OLD_CUSTOMERS}))`,
+  },
+  { sql: `DELETE FROM customer_invitations WHERE customer_id IN (${OLD_CUSTOMERS})` },
+  // Access rows of those customers, and any access that ended before the cutoff day or is to a
+  // project archived before the cutoff, so it no longer keeps that project.
+  {
+    count: 'customerAccess',
+    sql: `DELETE FROM customer_project_access WHERE id IN (
+     SELECT a.id FROM customer_project_access a JOIN projects p ON p.id = a.project_id
+     WHERE a.customer_id IN (${OLD_CUSTOMERS})
+       OR (a.ends_on IS NOT NULL AND a.ends_on < ?1)
+       OR (p.state = 'archived' AND p.updated_at < ?2)
+     LIMIT ?3 * 5)`,
+  },
+  {
+    count: 'customers',
+    sql: `DELETE FROM customers WHERE id IN (${OLD_CUSTOMERS})
+       AND NOT EXISTS (SELECT 1 FROM visit_flags t WHERE t.customer_id = customers.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_sessions t WHERE t.customer_id = customers.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_invitations t WHERE t.customer_id = customers.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.customer_id = customers.id)`,
+  },
+  {
+    count: 'projects',
+    sql: `DELETE FROM projects WHERE id IN (
      SELECT p.id FROM projects p
      WHERE p.state = 'archived' AND p.updated_at < ?2
        AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
        -- Read-only links (BC18) go first, within weeks of the archive (deleteSpentProjectLinks).
        AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
      LIMIT ?3)`,
+  },
   // Vehicle assignments (E3) ended before the cutoff, once no trip of that worker on that
   // vehicle remains in their range; then archived vehicles nothing refers to any more.
-  `DELETE FROM vehicle_assignments WHERE id IN (
+  {
+    count: 'vehicleAssignments',
+    sql: `DELETE FROM vehicle_assignments WHERE id IN (
      SELECT a.id FROM vehicle_assignments a
      WHERE a.ends_on IS NOT NULL AND a.ends_on < ?1
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = a.vehicle_id
          AND t.worker_id = a.worker_id AND t.trip_date BETWEEN a.starts_on AND a.ends_on)
      LIMIT ?3)`,
-  `DELETE FROM vehicles WHERE id IN (
+  },
+  {
+    count: 'vehicles',
+    sql: `DELETE FROM vehicles WHERE id IN (
      SELECT v.id FROM vehicles v
      WHERE v.state = 'archived' AND v.updated_at < ?2
        AND NOT EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
-] as const;
+  },
+];
 
 const changes = (result: D1Result | undefined): number => result?.meta.changes ?? 0;
 
@@ -712,31 +804,29 @@ export class D1RetentionStore implements RetentionStore {
     limit: number,
   ): Promise<DeletedEndedRecords> {
     // One batch, in this order: an assignment or engagement deleted first can free its worker
-    // or site in the same run, and a site deleted first can free its project.
+    // or site in the same run, visits free their site, and a site or customer deleted first can
+    // free its project.
     const results = await this.db.batch(
-      ENDED_DELETES.map((sql) => this.db.prepare(sql).bind(cutoff, cutoffIso, limit)),
+      ENDED_DELETES.map((statement) =>
+        this.db.prepare(statement.sql).bind(cutoff, cutoffIso, limit),
+      ),
     );
-    const [
-      assignments,
-      engagements,
-      ,
-      workers,
-      ,
-      ,
-      worksites,
-      projects,
-      vehicleAssignments,
-      vehicles,
-    ] = results.map(changes);
-    return {
-      assignments: assignments ?? 0,
-      engagements: engagements ?? 0,
-      workers: workers ?? 0,
-      worksites: worksites ?? 0,
-      projects: projects ?? 0,
-      vehicleAssignments: vehicleAssignments ?? 0,
-      vehicles: vehicles ?? 0,
+    const totals: { -readonly [K in keyof DeletedEndedRecords]: number } = {
+      assignments: 0,
+      engagements: 0,
+      workers: 0,
+      worksites: 0,
+      projects: 0,
+      vehicleAssignments: 0,
+      vehicles: 0,
+      visits: 0,
+      customers: 0,
+      customerAccess: 0,
     };
+    ENDED_DELETES.forEach((statement, index) => {
+      if (statement.count !== undefined) totals[statement.count] += changes(results[index]);
+    });
+    return totals;
   }
 
   async deleteOldTrips(beforeDate: LocalDate, limit: number): Promise<DeletedTrips> {

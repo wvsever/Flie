@@ -49,6 +49,15 @@ export class CustomerApi {
     });
   }
 
+  /** Erases a deactivated customer; the name typed must match theirs. */
+  eraseCustomer(id: string, confirmName: string): Promise<{ customerLabel: string }> {
+    return this.api.send<{ customerLabel: string }>(
+      'POST',
+      `/customers/${encodeURIComponent(id)}/erase`,
+      { confirmName },
+    );
+  }
+
   createInvitation(customerId: string): Promise<CustomerInvitationCreated> {
     return this.api.send<CustomerInvitationCreated>(
       'POST',

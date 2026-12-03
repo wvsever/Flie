@@ -1612,6 +1612,24 @@ async function customerVisits(): Promise<number> {
     body: JSON.stringify({ id: randomUUID(), note: text.homeowner.cantBeThere }),
   });
   if (flagged.status !== 201) throw new Error(`the flag answered ${String(flagged.status)}`);
+
+  // A former customer whose access ended last week. The nightly run deactivates such a customer;
+  // the script does it directly, so an administrator can try Export data and Erase on them.
+  const formerId = randomUUID();
+  const former = await api<{ version: number }>('admin', 'POST', '/customers', {
+    id: formerId,
+    displayName: text.formerCustomer.name,
+    email: text.formerCustomer.email,
+  });
+  await api('admin', 'POST', `/customers/${formerId}/projects`, {
+    id: randomUUID(),
+    projectId: projectIds.house,
+    startsOn: weeks[0],
+    endsOn: addDays(lastWeek, 4),
+  });
+  await api('admin', 'POST', `/customers/${formerId}/deactivate`, {
+    expectedVersion: former.version,
+  });
   return 3;
 }
 

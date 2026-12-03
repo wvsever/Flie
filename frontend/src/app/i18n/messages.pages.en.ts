@@ -704,7 +704,7 @@ export const pagesEn = {
     'Accepted work orders last changed longer ago, with their photos and history. Open work is never deleted.',
   'settings.endedRecordYears': 'Keep ended assignments, archived sites and former workers for',
   'settings.endedRecordHint':
-    'Counted from when an engagement or assignment ended, a site or project was archived, or a worker without a login was deactivated. Each goes only once no kept hours, plan or work order refers to it.',
+    'Counted from when an engagement or assignment ended, a site or project was archived, or a worker without a login or a customer was deactivated. Each goes only once no kept hours, plan or work order refers to it. Customer visits go with their archived site.',
   'settings.auditYears': 'Keep audit history for',
   'settings.auditHint':
     'Older sign-ins, and history about records that no longer exist. History about records that are still kept stays.',
@@ -1103,6 +1103,21 @@ export const pagesEn = {
   'customers.grantButton': 'Give access',
   'customers.endAccess': 'End access of {name} to {project}',
   'customers.gone': 'This no longer exists. The list now shows the latest state.',
+  'customers.reactivateHint':
+    'Deactivated overnight once no project access is left, or by you. Giving access that runs today or later makes them active again, and they sign in as before.',
+  'customers.grantAgain': 'Give access again',
+  'customers.exportData': 'Export data',
+  'customers.exportDataFor': 'Export all data held about {name}',
+  'customers.erase': 'Erase',
+  'customers.eraseFor': 'Erase {name}',
+  'customers.eraseExplain':
+    'Their name becomes a neutral label. Their email address, sign-in, invitations, project access and “I can’t be there” notes are deleted. Visits stay with your records. This cannot be undone.',
+  'customers.eraseConfirmLabel': 'Type {name} to confirm',
+  'customers.eraseConfirm': 'Erase permanently',
+  'customers.eraseMismatch': 'The name you typed does not match.',
+  'customers.eraseActive': 'Deactivate this customer first.',
+  'customers.erased': 'Erased',
+  'customers.eraseDone': 'Erased. The record is now {label}.',
   'visits.title': 'Customer visits',
   'visits.intro':
     'Once you confirm a visit, the customer sees its date, morning or afternoon and what to prepare. Never who comes or for how long.',

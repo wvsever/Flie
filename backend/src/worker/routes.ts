@@ -138,6 +138,8 @@ export type RouteId =
   | 'customers.create'
   | 'customers.update'
   | 'customers.deactivate'
+  | 'customers.export'
+  | 'customers.erase'
   | 'customers.invitations.create'
   | 'customerInvitation.revoke'
   | 'customerInvitations.preview'
@@ -189,6 +191,8 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/customers', methods: { GET: 'customers.list', POST: 'customers.create' } },
   { path: '/customers/:id', methods: { PATCH: 'customers.update' } },
   { path: '/customers/:id/deactivate', methods: { POST: 'customers.deactivate' } },
+  { path: '/customers/:id/export', methods: { GET: 'customers.export' } },
+  { path: '/customers/:id/erase', methods: { POST: 'customers.erase' } },
   { path: '/customers/:id/invitations', methods: { POST: 'customers.invitations.create' } },
   { path: '/customers/:id/projects', methods: { POST: 'customers.projects.create' } },
   { path: '/customer-invitations/preview', methods: { POST: 'customerInvitations.preview' } },

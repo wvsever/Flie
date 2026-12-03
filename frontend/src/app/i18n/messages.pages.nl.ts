@@ -708,7 +708,7 @@ export const pagesNl: PageMessages = {
   'settings.endedRecordYears':
     'Beëindigde toewijzingen, gearchiveerde werven en vroegere werkers bewaren',
   'settings.endedRecordHint':
-    'Gerekend vanaf het einde van een tewerkstelling of toewijzing, het archiveren van een werf of project, of het deactiveren van een werker zonder aanmelding. Elk verdwijnt pas als geen bewaarde uren, planning of werkopdracht er nog naar verwijzen.',
+    'Gerekend vanaf het einde van een tewerkstelling of toewijzing, het archiveren van een werf of project, of het deactiveren van een werker zonder aanmelding of een klant. Elk verdwijnt pas als geen bewaarde uren, planning of werkopdracht er nog naar verwijzen. Klantbezoeken verdwijnen met hun gearchiveerde werf.',
   'settings.auditYears': 'Auditgeschiedenis bewaren',
   'settings.auditHint':
     'Oudere aanmeldingen en geschiedenis over gegevens die niet meer bestaan. Geschiedenis over gegevens die nog bewaard worden, blijft.',
@@ -1115,6 +1115,21 @@ export const pagesNl: PageMessages = {
   'customers.grantButton': 'Toegang geven',
   'customers.endAccess': 'Toegang van {name} tot {project} beëindigen',
   'customers.gone': 'Dit bestaat niet meer. De lijst toont nu de laatste stand.',
+  'customers.reactivateHint':
+    'Wordt ’s nachts gedeactiveerd zodra er geen toegang tot een project meer is, of door jou. Toegang geven die vandaag of later loopt, maakt de klant weer actief; die meldt zich aan zoals voorheen.',
+  'customers.grantAgain': 'Opnieuw toegang geven',
+  'customers.exportData': 'Gegevens exporteren',
+  'customers.exportDataFor': 'Alle gegevens over {name} exporteren',
+  'customers.erase': 'Wissen',
+  'customers.eraseFor': '{name} wissen',
+  'customers.eraseExplain':
+    'De naam wordt een neutraal label. Het e-mailadres, de aanmelding, uitnodigingen, toegang tot projecten en notities “Ik kan er niet zijn” worden verwijderd. Bezoeken blijven in je gegevens. Dit kan niet ongedaan worden gemaakt.',
+  'customers.eraseConfirmLabel': 'Typ {name} om te bevestigen',
+  'customers.eraseConfirm': 'Definitief wissen',
+  'customers.eraseMismatch': 'De getypte naam komt niet overeen.',
+  'customers.eraseActive': 'Deactiveer deze klant eerst.',
+  'customers.erased': 'Gewist',
+  'customers.eraseDone': 'Gewist. De fiche heet nu {label}.',
   'visits.title': 'Klantbezoeken',
   'visits.intro':
     'Zodra je een bezoek bevestigt, ziet de klant de datum, voormiddag of namiddag en wat voor te bereiden. Nooit wie komt of hoe lang.',

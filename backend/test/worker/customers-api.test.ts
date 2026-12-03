@@ -182,6 +182,7 @@ describe('customer management (administrators only)', () => {
       state: 'active',
       version: 1,
       signedIn: false,
+      erased: false,
       pendingInvitation: null,
       projects: [],
     });
@@ -364,15 +365,18 @@ describe('deactivating a customer', () => {
         })
       ).status,
     ).toBe(403);
-    // A deactivated customer gets no new invitation, access or edit.
+    // A deactivated customer gets no new invitation, edit or access only in the past.
     const reinvite = await call(`/api/v1/customers/${customer.id}/invitations`, {
       method: 'POST',
       cookie,
       body: {},
     });
     expect(reinvite.status).toBe(409);
-    expect((await grant(cookie, customer.id, SEED_PROJECT, today())).status).toBe(409);
+    const past = await grant(cookie, customer.id, SEED_PROJECT, today(-5), today(-1));
+    expect(past.status).toBe(409);
+    expect(await json(past)).toMatchObject({ reason: 'customer-deactivated' });
     expect(await auditCount('customer.deactivated')).toBe(1);
+    expect(await auditCount('customer.reactivated')).toBe(0);
   });
 });
 
