@@ -70,25 +70,35 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 11 February 2014 on the electronic registration of presence on temporary or mobile worksites',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2014/02/11/2014201196/justel',
     how: 'browser',
+    sha256: '20b9fd284180b6ba40c6ffec1b0369ca54e2b15fa3bc8933ff65cac2ada982e4',
   },
   {
     id: 'social-security-act-1969',
     title: 'Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1969/06/27/1969062710/justel',
     how: 'browser',
+    sha256: '38de7092d48a2e3c9ebd746128c3bbdfc6ff8f470125bf5c14407d846f1a200b',
+  },
+  {
+    id: 'royal-decree-2007-12-27',
+    title:
+      'Royal decree of 27 December 2007 executing arts. 12, 30bis and 30ter of the Act of 27 June 1969',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/12/27',
+    how: 'browser',
+    find: 'the list of decrees of 27 December 2007: pick the one executing articles 30bis and 30ter',
   },
   {
     id: 'income-tax-code-1992',
-    title: 'Income Tax Code 1992 (arts. 400 to 408, withholding and joint liability for tax debts)',
+    title: 'Income Tax Code 1992 (arts. 400 to 408); Justel stopped updating this text in 2002',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1992/04/10/1992041050/justel',
     how: 'browser',
+    sha256: '90fad95c15f866a27ec32945942e7e6d817f31a5be52fea370b8a14bae2681ab',
   },
   {
     id: 'social-penal-code-2010',
     title: 'Social Penal Code (Book II, chapter 5/3, ban on financial subcontracting)',
-    url: 'https://www.ejustice.just.fgov.be/eli/wet/2010/06/06',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2010/06/06/2010A09589/justel',
     how: 'browser',
-    find: 'the list of acts of 6 June 2010: pick the Social Penal Code (Sociaal Strafwetboek)',
   },
   {
     id: 'subcontracting-act-2024-05-15',
@@ -96,6 +106,7 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 15 May 2024 amending social criminal law and various labour law provisions (ban on financial subcontracting)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2024/05/15/2024202958/justel',
     how: 'browser',
+    sha256: '9b4b57f71fb99478206371a01f4f42bdf24b71570053f7120cfda1ec1a2b90d7',
   },
   {
     id: 'programme-act-2006-limosa',
@@ -119,18 +130,21 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 6 February 2024 introducing structured e-invoicing in the VAT Code and the Income Tax Code 1992',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2024/02/06/2024001635/justel',
     how: 'browser',
+    sha256: 'fdac900efc6be864e47f7120e1046f5ec6d844c47929d6082d001381ad53bcde',
   },
   {
     id: 'vat-act-2026-02-10',
     title: 'Act of 10 February 2026 with various provisions on VAT (amends the e-invoicing act)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/02/10/2026001291/justel',
     how: 'browser',
+    sha256: 'b851e364b5796c99590095cc66b81edec8fe555324b253ca67b48d0c6f5fd4cf',
   },
   {
     id: 'late-payment-act-2002',
     title: 'Act of 2 August 2002 on late payment in commercial transactions',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2002/08/02/2002009716/justel',
     how: 'browser',
+    sha256: '447f51bfd5049f71f4d72d4da1a395b941f3cdf0e479dec4930000f82835e0ab',
   },
   {
     id: 'flemish-permit-decree-2014',
