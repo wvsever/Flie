@@ -27,6 +27,7 @@ import { WeekCorrections } from './week-corrections';
   styles: `
     .sheet-days {
       width: 100%;
+      table-layout: fixed;
       margin: 0.75rem 0;
       border-collapse: collapse;
       font-variant-numeric: tabular-nums;
@@ -46,6 +47,16 @@ import { WeekCorrections } from './week-corrections';
     .sheet-days td,
     .sheet-days th {
       padding: 0.25rem 0.125rem;
+    }
+
+    /* Seven equal day columns and a wider total, so the days line up from person to person. */
+    @media (max-width: 1099px) {
+      .sheet-days th:last-child {
+        width: 3.5rem;
+      }
+      .sheet-days td {
+        font-size: 0.875rem;
+      }
     }
 
     /* At 320 CSS pixels (a phone at 200 % zoom) the eight columns still fit. */
@@ -86,6 +97,12 @@ import { WeekCorrections } from './week-corrections';
     }
     .sheet-columns {
       display: none;
+    }
+    .export-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem 0.75rem;
     }
     /* Laptops: one aligned row per person, so a crew of twenty fits on about two screens. */
     @media (min-width: 1100px) {
@@ -137,7 +154,6 @@ import { WeekCorrections } from './week-corrections';
         padding: 0 0.875rem;
       }
       .sheet-days {
-        table-layout: fixed;
         margin: 0;
       }
       /* The strip above the list names the columns; each table keeps its own header for screen readers. */
@@ -178,7 +194,7 @@ import { WeekCorrections } from './week-corrections';
       }
 
       @if (admin()) {
-        <p>
+        <p class="export-row">
           <a
             class="btn btn-secondary"
             [href]="'/api/v1/timesheets/export?week=' + week()"

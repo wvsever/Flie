@@ -23,6 +23,12 @@ const MIB = 1024 * 1024;
 @Component({
   selector: 'flie-photo-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    meter {
+      width: 100%;
+      height: 1rem;
+    }
+  `,
   template: `
     <form
       class="card form"
