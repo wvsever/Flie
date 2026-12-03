@@ -703,4 +703,4 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC16, and later BC9 for regional permit conditions and the handover file.
 
-**Owning detail** — [ADR 0035](adr/0035-site-permits.md)
+**Owning detail** — [ADR 0036](adr/0036-site-permits.md)

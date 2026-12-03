@@ -169,7 +169,7 @@ export type RouteId =
   | 'customer.project.photos'
   | 'customer.project.photo'
   | 'customer.visit.flag'
-  // Site permits (BC16, ADR 0035).
+  // Site permits (BC16, ADR 0036).
   | 'sitePermits.list'
   | 'sitePermits.create'
   | 'sitePermit.update'

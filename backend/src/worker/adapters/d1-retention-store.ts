@@ -194,7 +194,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visit_flags t WHERE t.visit_id = visits.id)
        AND NOT EXISTS (SELECT 1 FROM visit_changes t WHERE t.visit_id = visits.id)`,
   },
-  // Site permits (BC16, ADR 0035) whose last day is before the cutoff day; a site keeps the
+  // Site permits (BC16, ADR 0036) whose last day is before the cutoff day; a site keeps the
   // permits still in their period, and goes once none is left.
   {
     count: 'sitePermits',

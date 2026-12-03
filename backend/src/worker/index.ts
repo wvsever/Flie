@@ -1054,7 +1054,7 @@ const SITE_HANDLERS = {
     }),
 } satisfies Partial<Record<RouteId, Handler>>;
 
-/** Site permits (BC16, ADR 0035). */
+/** Site permits (BC16, ADR 0036). */
 function sitePermitDeps(c: Context): sitePermits.SitePermitDeps {
   return { ...c.sites, permits: new D1SitePermitStore(c.env.DB) };
 }

@@ -1,4 +1,4 @@
--- Migration 0045: municipal and road-authority permits per site, recorded by hand (BC16, ADR 0035).
+-- Migration 0046: municipal and road-authority permits per site, recorded by hand (BC16, ADR 0036).
 -- An administrator records what a municipality or road authority issued for a site, such as
 -- occupying the public road with a container, scaffold or crane: the kind, who issued it, the
 -- reference, the days it is valid and its conditions. Never a copy of the document, and Flie

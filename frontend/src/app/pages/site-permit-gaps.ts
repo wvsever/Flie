@@ -20,7 +20,7 @@ import {
 import { permitName } from './site-permits';
 
 /**
- * On the Plan page (BC16, ADR 0035): shifts of the week on screen planned on a site after a
+ * On the Plan page (BC16, ADR 0036): shifts of the week on screen planned on a site after a
  * permit recorded for it ended, with no later permit of the same kind recorded. Worked out in
  * the browser from the plan and the permits; shown only when there is such a shift. A site with
  * no permit recorded gives nothing, since Flie does not decide whether one is needed.

@@ -1455,7 +1455,7 @@ export const pagesFr: PageMessages = {
     'aucune déclaration de travaux renseignée pour ce jour, donc ses obligations ne peuvent pas être tranchées. Renseignez la déclaration sur la page du chantier.',
   'ready.code.no-ciao-link':
     'l’enregistrement CIaO est obligatoire ici et le chantier n’a pas de lien d’enregistrement officiel. Ajoutez le lien sur la page du chantier.',
-  // Site permits (BC16, ADR 0035).
+  // Site permits (BC16, ADR 0036).
   'sitePermits.title': 'Autorisations',
   'sitePermits.hint':
     'Autorisations délivrées pour ce chantier par une commune ou un gestionnaire de voirie, par exemple pour occuper la voie publique avec un conteneur, un échafaudage ou une grue. Flie garde la référence et les dates, pas le document, et ne demande aucune autorisation.',

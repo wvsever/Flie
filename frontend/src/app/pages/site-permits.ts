@@ -43,7 +43,7 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
 }
 
 /**
- * A site's municipal and road-authority permits (BC16, ADR 0035) on its page: administrators
+ * A site's municipal and road-authority permits (BC16, ADR 0036) on its page: administrators
  * record, extend and remove them; the site's supervisor reads them. The reference and dates,
  * never a copy of the document. A site with no permit recorded says only that.
  */

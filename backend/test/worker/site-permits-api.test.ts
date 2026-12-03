@@ -6,7 +6,7 @@ import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// BC16, ADR 0035: municipal and road-authority permits per site. Administrators record them;
+// BC16, ADR 0036: municipal and road-authority permits per site. Administrators record them;
 // the site's supervisor reads them; workers see nothing. References, never copies.
 const SITE = {
   /** Supervised by the demo supervisor. */

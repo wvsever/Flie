@@ -1,5 +1,5 @@
 /**
- * Municipal and road-authority permits per site (BC16, ADR 0035), worked out in the browser:
+ * Municipal and road-authority permits per site (BC16, ADR 0036), worked out in the browser:
  * which permits end soon for the Overview's reminder, and which planned shifts fall after the
  * end of a permit recorded for their site with no later permit of the same kind covering them.
  * Flie decides no permit duty: a site with no permit recorded, or a kind never recorded for it,

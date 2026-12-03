@@ -6,7 +6,7 @@ import {
   type SitePermit,
 } from './site-permit-rules';
 
-// BC16, ADR 0035: worked out in the browser from the permits recorded per site.
+// BC16, ADR 0036: worked out in the browser from the permits recorded per site.
 const permit = (overrides: Partial<SitePermit>): SitePermit => ({
   id: 'p1',
   worksiteId: 's1',

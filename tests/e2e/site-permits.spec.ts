@@ -1,7 +1,7 @@
 import { expect, test, type Page } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
-// BC16, ADR 0035: municipal and road-authority permits per site, recorded by hand. The office
+// BC16, ADR 0036: municipal and road-authority permits per site, recorded by hand. The office
 // records them on the site page, the site's supervisor reads them, workers see nothing, and the
 // Plan shows shifts planned after a permit ended with no later one recorded.
 

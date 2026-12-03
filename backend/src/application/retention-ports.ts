@@ -61,7 +61,7 @@ export interface DeletedEndedRecords {
   readonly customers: number;
   /** Customer access rows of those customers, ended before the cutoff, or to archived projects. */
   readonly customerAccess: number;
-  /** Site permits whose last day is before the cutoff (BC16, ADR 0035). */
+  /** Site permits whose last day is before the cutoff (BC16, ADR 0036). */
   readonly sitePermits: number;
 }
 

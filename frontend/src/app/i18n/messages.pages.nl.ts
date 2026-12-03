@@ -1433,7 +1433,7 @@ export const pagesNl: PageMessages = {
     'geen aangifte van werken ingevuld voor deze dag, dus de verplichtingen kunnen niet beslist worden. Vul de aangifte in op de werfpagina.',
   'ready.code.no-ciao-link':
     'CIaO-registratie is hier verplicht en de werf heeft geen officiële registratielink. Voeg de link toe op de werfpagina.',
-  // Site permits (BC16, ADR 0035).
+  // Site permits (BC16, ADR 0036).
   'sitePermits.title': 'Vergunningen',
   'sitePermits.hint':
     'Vergunningen die een gemeente of wegbeheerder voor deze werf afleverde, zoals de inname van de openbare weg met een container, stelling of kraan. Flie bewaart de referentie en de data, niet het document, en vraagt zelf geen vergunning aan.',

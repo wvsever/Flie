@@ -6,7 +6,7 @@ import {
   type SitePermitFields,
 } from '../../src/domain/site-permits';
 
-// BC16, ADR 0035: permits per site, recorded by hand.
+// BC16, ADR 0036: permits per site, recorded by hand.
 const container = {
   kind: 'container',
   authority: 'Exampletown road authority',

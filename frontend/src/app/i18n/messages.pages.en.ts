@@ -1415,7 +1415,7 @@ export const pagesEn = {
     'no declaration of works recorded for this day, so its obligations cannot be decided. Record the declaration on the site page.',
   'ready.code.no-ciao-link':
     'CIaO registration is required here and the site has no official registration link. Add the link on the site page.',
-  // Site permits (BC16, ADR 0035).
+  // Site permits (BC16, ADR 0036).
   'sitePermits.title': 'Permits',
   'sitePermits.hint':
     'Permits a municipality or road authority issued for this site, such as occupying the road with a container, scaffold or crane. Flie keeps the reference and dates, not the document, and requests no permit.',

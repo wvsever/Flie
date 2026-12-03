@@ -33,7 +33,7 @@ export type ReadyCode =
   | 'no-declaration'
   | 'no-ciao-link'
   | 'obligation-unknown'
-  // A permit recorded for the site ended before the day, with no later one (BC16, ADR 0035).
+  // A permit recorded for the site ended before the day, with no later one (BC16, ADR 0036).
   | 'permit-ended';
 
 export interface ReadyItem {

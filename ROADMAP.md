@@ -36,6 +36,6 @@ The [BC1–BC21 queue](docs/belgian-construction-plan.md) extends the existing p
 | After internal pilot | BC4–BC6: subcontractor evidence, PC 124 payroll and mobility, weather and temporary unemployment | BC4's first slice, the dossier recorded by hand, done locally ([ADR 0031](docs/adr/0031-subcontractor-dossier.md), accepted); BC5–BC6 planned |
 | After core evidence is available | BC7–BC8: site diary, inspection and safety | Planned |
 | Commercial extension | BC10: Belgian billing, extra works, cash-flow and Peppol extensions; B1–B4 dependencies | Planned |
-| Regional expansion | BC9: handover, permits, environmental and utility workflows | Planned; BC16's first slice, municipal permits per site recorded by hand, built locally for review ([ADR 0035](docs/adr/0035-site-permits.md), proposed) |
+| Regional expansion | BC9: handover, permits, environmental and utility workflows | Planned; BC16's first slice, municipal permits per site recorded by hand, built locally for review ([ADR 0036](docs/adr/0036-site-permits.md), proposed) |
 
 Scope is driven by [market evidence](docs/market-research.md) and [regulatory applicability](docs/regulations.md), not by a claim of legal compliance. Retain the simple worker experience and company-operated deployment.

@@ -1,4 +1,4 @@
-# ADR 0035 — Municipal and road-authority permits per site, recorded by hand
+# ADR 0036 — Municipal and road-authority permits per site, recorded by hand
 
 Status: proposed on 3 December 2026 for the first slice of ticket [BC16](../belgian-construction-plan.md#ticket-bc16). Implemented locally with synthetic data at the project owner's request; awaiting the owner's acceptance. Register entry: [D-195faa81-57c5-45b9-8b27-71767d7feb0f](../decisions-details.md#d-195faa81-57c5-45b9-8b27-71767d7feb0f).
 
@@ -23,7 +23,7 @@ Two constraints shape the slice. Flie's rule is frontend first: the reminder and
 
 ## Consequences
 
-Migration 0045 adds the `site_permits` table and a one-row `site_permit_settings` table. The API gains `GET` and `POST /site-permits`, `PATCH` and `DELETE /site-permits/{id}`, and `GET` and `PUT /site-permit-settings`. The site page, the Overview, the Plan, the ready-to-start check and Settings each gain a section, all in lazily loaded pages, so the first download does not grow. Screens are in English, Dutch and French. Demo data records a container permit at one site that ends this Friday while work is planned there next week, a scaffold permit valid for weeks at another, and a parking ban the other supervisor reads.
+Migration 0046 adds the `site_permits` table and a one-row `site_permit_settings` table. The API gains `GET` and `POST /site-permits`, `PATCH` and `DELETE /site-permits/{id}`, and `GET` and `PUT /site-permit-settings`. The site page, the Overview, the Plan, the ready-to-start check and Settings each gain a section, all in lazily loaded pages, so the first download does not grow. Screens are in English, Dutch and French. Demo data records a container permit at one site that ends this Friday while work is planned there next week, a scaffold permit valid for weeks at another, and a parking ban the other supervisor reads.
 
 Every request stays within Cloudflare's free tier: the site page makes one more read, the Overview two for administrators, and the Plan one per visit.
 
