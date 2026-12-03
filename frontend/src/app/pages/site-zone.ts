@@ -28,7 +28,11 @@ import { I18n } from '../i18n/i18n.service';
       <form class="form" (submit)="$event.preventDefault(); save()">
         <div class="field">
           <label class="field-label" for="site-zone">{{ i18n.t('siteZone.label') }}</label>
-          <select id="site-zone" (change)="choice.set($any($event.target).value)">
+          <select
+            id="site-zone"
+            [disabled]="!loaded()"
+            (change)="choice.set($any($event.target).value)"
+          >
             <option value="" [selected]="choice() === ''">{{ i18n.t('siteZone.none') }}</option>
             @for (zone of choices(); track zone.id) {
               <option [value]="zone.id" [selected]="choice() === zone.id">{{ zone.name }}</option>
