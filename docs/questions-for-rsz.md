@@ -61,4 +61,4 @@ Serves [Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2](open-questions-details.md#q-2ffb
 
 | # | Question | What is known today | Asked | Answer |
 |---|---|---|---|---|
-| 13 | How does the check and the withholding apply to a partial payment, an advance and a credit note on the same contract? | The check is due at the contract and before each payment; the sources read do not address partial payments, advances or credit notes ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)). | — | — |
+| 13 | How does the withholding apply to an advance paid before an invoice, and to a credit note on the same contract? | Article 30bis § 4, read directly, applies the 35% to each payment of "een deel of het geheel van de prijs" to a counterparty with debts at the moment of payment, so a partial payment is covered ([sources](belgium-sources.md#sources-added-on-3-december-2026)). Advances and credit notes are not addressed ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)). | — | — |

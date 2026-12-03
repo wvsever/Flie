@@ -142,6 +142,25 @@ Read directly in it, articles 31bis to 31octies:
 
 The Welfare Act is no longer only "read through a fetch tool": this file is its hashed source for articles 31bis to 31octies.
 
+The project owner also supplied Justel's consolidated PDF of the Act of 27 June 1969:
+
+| Title | Issuer | Version | URL | SHA-256 of the file supplied |
+|---|---|---|---|---|
+| Wet van 27 juni 1969 tot herziening van de besluitwet van 28 december 1944 betreffende de maatschappelijke zekerheid der arbeiders, consolidated (45 pages) | Justel (FOD Justitie) | "gepubliceerd tot en met 02-07-2026"; article 30bis in its current version and as "TOEKOMSTIG RECHT" | https://www.ejustice.just.fgov.be/img_l/pdf/1969/06/27/1969062710_N.pdf | `f1a6f6aadbfa16ae63706872ced0cc118035ebe058ce99d6c9f80aa5a70ee0f4` |
+
+Read directly in article 30bis (current version, last changed by the Act of 15 May 2024 with effect from 1 April 2022):
+
+- **§ 1, works:** the works of article 20, § 2 of VAT Royal Decree no. 1 and the delivery of ready-mixed concrete, with 33 agricultural and forestry activities excluded; for §§ 7 to 9 also works that need a prior notification under the Welfare Act. Principal, contractor and subcontractor are defined; a subcontractor includes one who puts workers at a contractor's disposal.
+- **§ 3, joint liability:** a principal or contractor who engages a contractor or subcontractor with social debts when the contract is concluded is jointly liable for those debts, and for debts arising during the contract, up to the total price of the works excluding VAT; 65% where the fiscal joint liability (article 54, § 4 of the Recovery Code) is also applied. § 3/1: not a debtor towards RSZ with all declarations sent to the second-last quarter and no more than €2,500 owed (for joint committee 124, the provisions of article 34bis of the Royal Decree of 28 November 1969 paid); not a debtor towards the construction sector fund with the gross wage data to the second-last quarter available and no more than €70 owed. § 3/2: liability cascades up the chain, the principal last.
+- **§ 4, withholding:** whoever pays "een deel of het geheel van de prijs" to a contractor or subcontractor with social debts **at the moment of payment** withholds 35% of the amount owed excluding VAT and pays it to RSZ, limited to the debts at that moment. Correct withholding at every payment removes the joint liability. For an invoice of €7,143 or more the payer asks the counterparty for an attestation of the debt; without it within a month, 35% of the invoice is withheld. No withholding for a contractor not established in Belgium without Belgian social debts whose workers all hold a valid posting certificate.
+- **§ 5:** a payer who does not pay over the withholding owes a surcharge equal to the amount, which RSZ may reduce to 20% or waive.
+- **§ 7, declaration:** before the works start, the contractor engaged by the principal gives RSZ the information to assess the works and identify the principal and every subcontractor; a later subcontractor is reported beforehand, through the contractor, in writing; start and end dates and a withdrawn subcontractor are reported too. A contractor who is its own principal, or works for its own account, counts as the contractor (public bodies without economic activity and certain cleaning excepted).
+- **§ 8:** 5% of the undeclared works excluding VAT; § 9: **the King sets the thresholds** below which §§ 7 and 8 do not apply, without or with one subcontractor, never for works needing a prior notification. The amounts are in the implementing decree, not the Act.
+- **§ 10:** not applicable to a natural person as principal who has the works done for private purposes only.
+- **"Toekomstig recht":** § 7/1 (Act of 15 May 2024, art. 203, in force on **1 January 2027**) has RSZ keep the declaration data at most three years after the works end, a court case ends or § 8 sums are recovered; and a change to § 9 (Act of 26 December 2022, art. 49, date "onbepaald") would deny the threshold limits to maintenance and cleaning.
+
+Partial payments are covered by "een deel of het geheel van de prijs"; advances and credit notes are not addressed in the article.
+
 Not reached on 3 December 2026: the Act of 27 June 1969 on Justel (the address was not found and two attempts returned an error), FOD Financiën's withholding pages (CAPTCHA page), and Brussels and Walloon legislation.
 
 ## Adapter served
