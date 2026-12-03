@@ -17,11 +17,12 @@ import { CARD_HEAD_STYLES } from '../shared/card-styles';
 import { Icon } from '../shared/icon';
 import { DossierReminder } from './dossier-reminder';
 import { ObligationsSummary } from './obligations-summary';
+import { SitePermitReminder } from './site-permit-reminder';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
 @Component({
   selector: 'flie-overview',
-  imports: [DossierReminder, Icon, ObligationsSummary, RouterLink],
+  imports: [DossierReminder, Icon, ObligationsSummary, RouterLink, SitePermitReminder],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     CARD_HEAD_STYLES,
@@ -155,6 +156,7 @@ import { ObligationsSummary } from './obligations-summary';
       }
       @if (session.isAdmin()) {
         <flie-dossier-reminder />
+        <flie-site-permit-reminder />
       }
       @if (refusals(); as alerts) {
         <div class="notice" role="status" aria-labelledby="rate-limit-heading">

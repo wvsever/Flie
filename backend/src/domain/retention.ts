@@ -191,6 +191,8 @@ export const AUDIT_RECORD_TYPES = [
   // Crew messages (BC20): their events go with the message under plan retention.
   'crew-message',
   'calendar-entry',
+  // Site permits (BC16): their events go once the permit itself is deleted.
+  'site-permit',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

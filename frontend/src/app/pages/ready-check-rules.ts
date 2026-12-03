@@ -13,6 +13,7 @@ import type {
   Worksite,
 } from '../api/models';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
+import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 
 /** A planned shift as `GET /plan` returns it. */
 export interface PlannedShift {
@@ -31,7 +32,9 @@ export type ReadyCode =
   | 'site-closed'
   | 'no-declaration'
   | 'no-ciao-link'
-  | 'obligation-unknown';
+  | 'obligation-unknown'
+  // A permit recorded for the site ended before the day, with no later one (BC16, ADR 0036).
+  | 'permit-ended';
 
 export interface ReadyItem {
   readonly kind: 'gap' | 'unknown';
@@ -45,6 +48,8 @@ export interface ReadyItem {
   readonly endedOn?: string;
   readonly reason?: string;
   readonly action?: string | null;
+  /** The kind of permit that ended; its name, for another kind, is in `label`. */
+  readonly permitKind?: SitePermitKind;
 }
 
 export interface ReadyCheck {
@@ -62,6 +67,8 @@ export interface ReadyInputs {
   readonly documents: readonly DossierDocument[];
   readonly worksites: readonly Worksite[];
   readonly compliance: ComplianceOverview;
+  /** The permits recorded per site (BC16); absent where they could not be read. */
+  readonly permits?: readonly SitePermit[];
 }
 
 const current = (document: DossierDocument, date: string): boolean => {
@@ -135,6 +142,18 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
       action: evaluation.nextAction,
     });
   }
+  // A site with no permit recorded gives nothing: Flie does not decide whether one is needed.
+  for (const gap of permitGaps(inputs.permits ?? [], [
+    { worksiteId, worksiteLabel: name, date: inputs.date },
+  ]))
+    items.push({
+      ...base,
+      kind: 'gap',
+      code: 'permit-ended',
+      permitKind: gap.kind,
+      label: gap.label ?? '',
+      endedOn: gap.endedOn,
+    });
   return items;
 }
 

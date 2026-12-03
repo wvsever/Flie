@@ -1606,4 +1606,64 @@ export const pagesFr: PageMessages = {
     'aucune déclaration de travaux renseignée pour ce jour, donc ses obligations ne peuvent pas être tranchées. Renseignez la déclaration sur la page du chantier.',
   'ready.code.no-ciao-link':
     'l’enregistrement CIaO est obligatoire ici et le chantier n’a pas de lien d’enregistrement officiel. Ajoutez le lien sur la page du chantier.',
+  // Site permits (BC16, ADR 0036).
+  'sitePermits.title': 'Autorisations',
+  'sitePermits.hint':
+    'Autorisations délivrées pour ce chantier par une commune ou un gestionnaire de voirie, par exemple pour occuper la voie publique avec un conteneur, un échafaudage ou une grue. Flie garde la référence et les dates, pas le document, et ne demande aucune autorisation.',
+  'sitePermits.none': 'Aucune autorisation renseignée pour ce chantier.',
+  'sitePermits.kind.container': 'Conteneur sur la voie publique',
+  'sitePermits.kind.scaffold': 'Échafaudage sur la voie publique',
+  'sitePermits.kind.crane': 'Grue ou élévateur sur la voie publique',
+  'sitePermits.kind.parking-ban': 'Interdiction de stationner',
+  'sitePermits.kind.road-closure': 'Fermeture de voirie',
+  'sitePermits.kind.other': 'Autre autorisation',
+  'sitePermits.state.not-yet': 'Pas encore valable',
+  'sitePermits.state.valid': 'Valable',
+  'sitePermits.state.ending': 'Expire bientôt',
+  'sitePermits.state.ended': 'Expirée',
+  'sitePermits.issuedBy': 'Délivrée par {authority}',
+  'sitePermits.referenceShown': 'référence {reference}',
+  'sitePermits.kindField': 'Type d’autorisation',
+  'sitePermits.label': 'Nom de l’autorisation',
+  'sitePermits.authority': 'Délivrée par',
+  'sitePermits.authorityHint': 'La commune ou le gestionnaire de voirie, comme sur l’autorisation.',
+  'sitePermits.reference': 'Référence',
+  'sitePermits.validFrom': 'Premier jour',
+  'sitePermits.validUntil': 'Dernier jour',
+  'sitePermits.conditions': 'Conditions',
+  'sitePermits.conditionsHint':
+    'Horaires, signalisation ou autres conditions de l’autorisation, telles que l’équipe doit les connaître.',
+  'sitePermits.add': 'Renseigner une autorisation',
+  'sitePermits.save': 'Enregistrer l’autorisation',
+  'sitePermits.saved': 'Autorisation renseignée.',
+  'sitePermits.extend': 'Prolonger',
+  'sitePermits.extendOne': 'Prolonger « {name} »',
+  'sitePermits.extendLabel': 'Nouveau dernier jour de « {name} »',
+  'sitePermits.extendSave': 'Enregistrer le nouveau dernier jour',
+  'sitePermits.extended': 'Dernier jour modifié.',
+  'sitePermits.remove': 'Supprimer',
+  'sitePermits.removeOne': 'Supprimer « {name} »',
+  'sitePermits.confirmRemove':
+    'Supprimer « {name} » ? Ne supprimez qu’une autorisation renseignée par erreur ; prolongez celle qui a été renouvelée.',
+  'sitePermits.removed': 'Autorisation supprimée.',
+  'sitePermits.siteArchived':
+    'Ce chantier est archivé : aucune autorisation ne peut y être renseignée.',
+  'sitePermits.tooMany':
+    'Ce chantier a déjà 50 autorisations renseignées. Supprimez d’abord les anciennes.',
+  'sitePermits.endBeforeStart': 'Le dernier jour ne peut pas précéder le premier jour.',
+  'sitePermits.reminder': 'Autorisations qui expirent dans les {days} jours : {count}.',
+  'sitePermits.reminderItem': '« {name} » sur {site} expire le {date}.',
+  'sitePermits.gapsTitle': 'Postes après la fin d’une autorisation',
+  'sitePermits.gap':
+    '{site} : l’autorisation « {name} » renseignée pour ce chantier a expiré le {date}, et des postes sont planifiés le {dates} sans autorisation ultérieure de ce type renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez les postes.',
+  'sitePermits.gapsHint':
+    'Calculé à partir des autorisations renseignées dans Flie pour la semaine affichée. Flie ne décide pas si un chantier a besoin d’une autorisation.',
+  'sitePermits.openSite': 'Ouvrir le chantier',
+  'sitePermits.settingsTitle': 'Rappels d’autorisations',
+  'sitePermits.settingsHint':
+    'Combien de jours avant le dernier jour d’une autorisation la Vue d’ensemble le rappelle au bureau.',
+  'sitePermits.reminderDays': 'Jours avant le dernier jour',
+  'sitePermits.settingsSaved': 'Rappel enregistré.',
+  'ready.code.permit-ended':
+    'l’autorisation « {name} » renseignée pour ce chantier a expiré le {date} et aucune autorisation ultérieure n’est renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez le poste.',
 };

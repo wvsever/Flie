@@ -307,7 +307,10 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
   test.skip(day === null, 'Neither today nor tomorrow is a working day.');
   if (day === 0) await section.getByRole('button', { name: 'Vandaag' }).click();
   // Appartementen Mechelen has no declaration of works: a gap, with the site page to record it.
-  const mechelen = section.getByRole('listitem').filter({ hasText: 'Appartementen Mechelen' });
+  const mechelen = section
+    .getByRole('listitem')
+    .filter({ hasText: 'Appartementen Mechelen' })
+    .filter({ hasText: 'aangifte van werken' });
   await expect(mechelen).toContainText('Hiaat');
   await expect(mechelen).toContainText('geen aangifte van werken ingevuld');
   await expect(section).toContainText('Klaar:');
@@ -317,4 +320,38 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
     await expect(
       section.getByRole('listitem').filter({ hasText: 'gedetacheerd naar België' }),
     ).toContainText('Niet beslist');
+});
+
+test('Kevin Vermeulen sees a permit ending before planned work, and Tom Wouters reads it', async ({
+  page,
+  browser,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  // On a working day, the Overview reminds the office of the container permit ending on Friday.
+  const weekday = new Intl.DateTimeFormat('en', {
+    weekday: 'short',
+    timeZone: 'Europe/Brussels',
+  }).format(new Date());
+  if (['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday))
+    await expect(page.getByRole('main')).toContainText('Vergunningen die binnen 14 dagen aflopen');
+  await page.goto('/plan');
+  await page.getByRole('button', { name: 'Volgende week' }).click();
+  const gaps = page.getByRole('region', { name: 'Shiften na het einde van een vergunning' });
+  await expect(gaps).toContainText(
+    'Appartementen Mechelen: de vergunning “Container op de openbare weg”',
+  );
+  await gaps.getByRole('link', { name: 'Werf openen' }).click();
+  const permits = page.getByRole('region', { name: 'Vergunningen' });
+  await expect(permits).toContainText('referentie SYNTH-PERMIT-0001');
+  await expect(permits.getByRole('button', { name: /verlengen/ })).toBeVisible();
+
+  const tom = await browser.newPage();
+  await signInAs(tom, 'Tom Wouters');
+  await tom.goto('/sites');
+  await tom.getByRole('link', { name: 'Appartementen Mechelen' }).click();
+  await expect(tom.getByRole('region', { name: 'Vergunningen' })).toContainText(
+    'Container op de openbare weg',
+  );
+  await expect(tom.getByRole('button', { name: /verlengen/ })).toHaveCount(0);
+  await tom.close();
 });

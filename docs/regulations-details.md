@@ -62,6 +62,8 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 
 **Scope:** separate Flanders, Brussels and Wallonia; research permit conditions, occupation of public domain, utility plans (KLIP in Flanders, other regional systems), GIPOD, demolition/asbestos, waste tracking and EPB/PEB. **Sources:** [KLIP](https://klip.vlaanderen.be/public), [GIPOD](https://www.vlaanderen.be/gipod), [OVAM construction waste](https://ovam.vlaanderen.be/bouw-sloopopvolging), [Brussels Environment](https://environnement.brussels/), [Wallonia](https://www.wallonie.be/). **Evidence:** permit reference, applicability, deadline, utility plan revision and disposal/handover proof. **Tests:** each region, unknown location, excavation versus indoor work, expired plan. **Status:** discovery only; no assumed API or uniform rule.
 
+**Progress:** 3 December 2026: BC16's first slice records, per site, the permits the company holds, with the issuing authority, reference, dates and conditions, a reminder before a permit ends and the plan's shifts after one ended ([ADR 0036](adr/0036-site-permits.md), proposed, built locally with synthetic data). It builds no rule: which works need a permit, by region or municipality, stays unknown, and a site with no permit recorded shows nothing.
+
 ## REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd
 
 **Privacy and retention**

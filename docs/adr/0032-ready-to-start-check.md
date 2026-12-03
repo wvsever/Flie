@@ -36,3 +36,7 @@ Where the build differs in detail from the decision above, as accepted:
 - **What clears an item.** Switching between **Today** and **Tomorrow** reads all five answers again, and so does closing and reopening the section; the page does not watch for changes made elsewhere.
 - **The demo.** The company's own crew is recorded as employed in Belgium. On a working day the demo shows a site without a declaration of works, a cleaning site where CIaO is required without its official link and a site waiting for the CIaO start date; from Tuesday to Thursday the posted roofer with no Limosa recorded is an open question.
 - **The first download** stays at 299.88 of 300.00 kB: the section, its rules and its messages load with the Plan page.
+
+## Amendment: permits recorded for a site (3 December 2026)
+
+Proposed with [ADR 0036](0036-site-permits.md) for BC16's first slice, awaiting the owner's acceptance; the decision above is unchanged. The check reads one more answer, the site permits (`GET /site-permits`), and adds one more gap: a planned site where a permit recorded for it ended before the day and no permit of the same kind is valid that day (*extend the permit on the site page, or move the shift*), linking to the site page. A site with no permit recorded, or a kind never recorded for it, gives nothing: the check adds no rule on when a permit is needed. The section still loads with the Plan page, so the first download does not grow.

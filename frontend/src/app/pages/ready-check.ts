@@ -12,6 +12,8 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday, shiftDays } from '../shared/today';
+import type { SitePermitAnswer } from './site-permit-rules';
+import { permitName } from './site-permits';
 import {
   readyCheck,
   type PlannedShift,
@@ -96,7 +98,12 @@ import {
           <ul class="items">
             @for (
               item of check.items;
-              track item.subject + item.id + item.code + (item.reason ?? '') + (item.label ?? '')
+              track item.subject +
+                item.id +
+                item.code +
+                (item.reason ?? '') +
+                (item.label ?? '') +
+                (item.permitKind ?? '')
             ) {
               <li class="small">
                 <span
@@ -157,7 +164,7 @@ export class ReadyCheckSection {
     const today = localToday(this.company.timeZone());
     const date = this.tomorrow() ? shiftDays(today, 1) : today;
     try {
-      const [plan, workers, dossier, worksites, compliance] = await Promise.all([
+      const [plan, workers, dossier, worksites, compliance, permits] = await Promise.all([
         this.api.get<{ shifts: PlannedShift[]; unpublished: boolean }>(
           `/plan?from=${date}&to=${date}`,
         ),
@@ -165,6 +172,7 @@ export class ReadyCheckSection {
         this.api.get<DossierAnswer>('/dossier'),
         this.api.get<{ worksites: Worksite[] }>('/worksites'),
         this.api.get<ComplianceOverview>(`/compliance?date=${date}`),
+        this.api.get<SitePermitAnswer>('/site-permits'),
       ]);
       this.check.set(
         readyCheck({
@@ -174,6 +182,7 @@ export class ReadyCheckSection {
           documents: dossier.documents,
           worksites: worksites.worksites,
           compliance,
+          permits: permits.permits,
         }),
       );
       this.unpublished.set(plan.unpublished);
@@ -201,6 +210,14 @@ export class ReadyCheckSection {
               action: this.i18n.t(`compliance.action.${item.action}` as MessageKey),
             })}`;
       }
+      case 'permit-ended':
+        return this.i18n.t('ready.code.permit-ended', {
+          name: permitName(this.i18n, {
+            kind: item.permitKind ?? 'other',
+            label: item.label === '' ? null : (item.label ?? null),
+          }),
+          date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
+        });
       default:
         return this.i18n.t(`ready.code.${item.code}` as MessageKey);
     }
