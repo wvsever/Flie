@@ -69,6 +69,7 @@ function deps(rules: readonly RuleVersion[], evidence: MemoryEvidence): Complian
     evidence,
     policy: { getPolicy: () => Promise.resolve(null), savePolicy: () => Promise.resolve(true) },
     declarations: { listOn: () => Promise.resolve([declaration]) },
+    chain: { list: () => Promise.resolve([]) },
     store: {
       listWorksites: () => Promise.resolve([site]),
       listProjects: () => Promise.resolve([]),
@@ -138,6 +139,7 @@ describe('site region and project scope (second amendment)', () => {
     contractValueExclVatCents: null,
     contractRole: null,
     subcontractingLevels: null,
+    priorNotice: null,
     state: 'active',
     version: 1,
   };
@@ -325,13 +327,14 @@ describe('duties per person on site (fourth amendment)', () => {
       state: 'required',
       nextAction: 'register-arrival-departure',
     });
-    // CIAW gives the person no duty; the declaration of works stays unknown, not clear.
+    // Neither CIAW nor the declaration of works (version 2, ADR 0042) gives the person a duty.
     expect(duties.find((row) => row.obligation === 'attendance-ciaw')).toMatchObject({
       state: 'not-applicable',
     });
     expect(duties.find((row) => row.obligation === 'declaration-of-works')).toMatchObject({
-      state: 'unknown',
-      reason: 'rule-not-validated',
+      ruleVersion: 2,
+      state: 'not-applicable',
+      reason: 'no-duty-for-party',
     });
     // The company's duty on the same site is to provide the means.
     expect(

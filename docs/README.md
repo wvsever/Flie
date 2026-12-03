@@ -58,7 +58,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Safety qualifications decision | [docs/adr/0039-safety-qualifications.md](adr/0039-safety-qualifications.md) |
 | Expense receipts decision | [docs/adr/0037-expense-receipts.md](adr/0037-expense-receipts.md) |
 | Counterparty withholding checks decision | [docs/adr/0041-counterparty-withholding-checks.md](adr/0041-counterparty-withholding-checks.md) |
-| Declaration of works rule decision (proposed) | [docs/adr/0042-declaration-of-works-rule.md](adr/0042-declaration-of-works-rule.md) |
+| Declaration of works rule decision | [docs/adr/0042-declaration-of-works-rule.md](adr/0042-declaration-of-works-rule.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

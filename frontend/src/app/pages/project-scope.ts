@@ -30,9 +30,10 @@ export function readEuro(text: string): number | null | 'invalid' {
 }
 
 /**
- * A project's contract value excluding VAT and its place in the subcontracting chain, for
- * administrators on the Sites page (BC1, ADR 0025 second amendment). Each stays not recorded
- * until set; the rules that will read them then stay unknown.
+ * A project's contract value excluding VAT, its place in the subcontracting chain and whether
+ * its works need a prior notice, for administrators on the Sites page (BC1, ADR 0025 second
+ * amendment; ADR 0042). Each stays not recorded until set; the declaration-of-works rule that
+ * reads them then stays unknown.
  */
 @Component({
   selector: 'flie-project-scope',
@@ -107,6 +108,26 @@ export function readEuro(text: string): number | null | 'invalid' {
             </select>
           </div>
         </div>
+        <div class="field">
+          <label class="field-label" [for]="ids().priorNotice">{{
+            i18n.t('projectScope.priorNotice')
+          }}</label>
+          <select
+            data-scope="prior-notice"
+            [id]="ids().priorNotice"
+            (change)="priorNotice.set($any($event.target).value)"
+          >
+            <option value="" [selected]="priorNotice() === ''">
+              {{ i18n.t('projectScope.notRecorded') }}
+            </option>
+            <option value="yes" [selected]="priorNotice() === 'yes'">
+              {{ i18n.t('projectScope.yes') }}
+            </option>
+            <option value="no" [selected]="priorNotice() === 'no'">
+              {{ i18n.t('projectScope.no') }}
+            </option>
+          </select>
+        </div>
         <div class="row-actions">
           <button type="submit" class="btn btn-secondary" [disabled]="busy()">
             {{ i18n.t('projectScope.save') }}
@@ -133,12 +154,14 @@ export class ProjectScope {
       error: `scope-value-error-${id}`,
       role: `scope-role-${id}`,
       levels: `scope-levels-${id}`,
+      priorNotice: `scope-prior-notice-${id}`,
     };
   });
   protected readonly open = signal(false);
   protected readonly value = signal('');
   protected readonly role = signal<ContractRole | ''>('');
   protected readonly levels = signal('');
+  protected readonly priorNotice = signal<'' | 'yes' | 'no'>('');
   protected readonly valueInvalid = signal(false);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -156,6 +179,7 @@ export class ProjectScope {
       this.levels.set(
         project.subcontractingLevels === null ? '' : String(project.subcontractingLevels),
       );
+      this.priorNotice.set(project.priorNotice === null ? '' : project.priorNotice ? 'yes' : 'no');
     });
   }
 
@@ -173,6 +197,7 @@ export class ProjectScope {
         contractValueExclVatEur: cents === null ? null : cents / 100,
         contractRole: role === '' ? null : role,
         subcontractingLevels: levels === '' ? null : Number(levels),
+        priorNotice: this.priorNotice() === '' ? null : this.priorNotice() === 'yes',
         version: project.version,
       });
       this.saved.emit(updated);

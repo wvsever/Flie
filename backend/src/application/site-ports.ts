@@ -31,6 +31,7 @@ export type ProjectPatch = {
   readonly contractValueExclVatCents?: number | null;
   readonly contractRole?: ContractRole | null;
   readonly subcontractingLevels?: number | null;
+  readonly priorNotice?: boolean | null;
   readonly state?: RecordState;
 };
 export type WorksitePatch = {

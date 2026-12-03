@@ -11,6 +11,7 @@ const PROJECT: Project = {
   contractValueExclVatCents: null,
   contractRole: 'main-contractor',
   subcontractingLevels: 0,
+  priorNotice: null,
   state: 'active',
   version: 1,
 };

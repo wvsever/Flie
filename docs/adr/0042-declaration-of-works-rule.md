@@ -1,6 +1,6 @@
 # ADR 0042 — Declaration of works: the first validated rule
 
-Status: proposed on 3 December 2026 for the next slice of tickets [BC1](../belgian-construction-plan.md#ticket-bc1) and [BC2](../belgian-construction-plan.md#ticket-bc2); awaiting the project owner's acceptance. Nothing is built. Register entry: [D-74173963-02d4-4a0b-adfe-f83b3eda837c](../decisions-details.md#d-74173963-02d4-4a0b-adfe-f83b3eda837c).
+Status: proposed on 3 December 2026 for the next slice of tickets [BC1](../belgian-construction-plan.md#ticket-bc1) and [BC2](../belgian-construction-plan.md#ticket-bc2), accepted by the project owner the same day, and built locally with synthetic data, with the [amendment](#amendment-built-3-december-2026) below. It has not been checked by a specialist, which the release gate still requires. Register entry: [D-74173963-02d4-4a0b-adfe-f83b3eda837c](../decisions-details.md#d-74173963-02d4-4a0b-adfe-f83b3eda837c).
 
 ## Context
 
@@ -12,7 +12,7 @@ Both are now recorded in [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](../regulatio
 - **Who counts as the contractor:** also a contractor who is its own principal and sells afterwards, and one who does such works for its own account (§ 7).
 - **The scope:** works in immovable property as defined for VAT and the delivery of ready-mixed concrete, minus a list of agricultural and forestry activities (§ 1, 1°, a); for §§ 7 to 9 also the other works that need a prior notice under the Welfare Act (§ 1, 1°, b).
 - **The exemptions:** art. 31 of the royal decree of 27 December 2007, as amended by the royal decree of 21 December 2013, art. 3, from 1 January 2014. No declaration by a contractor without a subcontractor for works entrusted to it below €30,000 excluding VAT, nor by one with one single subcontractor below €5,000. With two or more there is no exemption (§ 9 allows none), and none applies to the works of § 1, 1°, b), that need a prior notice (§ 9, third paragraph).
-- **Private customers:** art. 30bis does not apply to a natural person who orders works only for private purposes (§ 10).
+- **Private customers:** art. 30bis does not apply to a natural person who orders works only for private purposes (§ 10). As built, this exempts that principal only, not the contractor's declaration; see the [amendment](#amendment-built-3-december-2026).
 - **Catena:** RSZ replaces the online service on 1 April 2027 and states that the legal conditions do not change.
 
 The facts the rule needs are mostly stored already:
@@ -86,3 +86,19 @@ Not in this decision:
 - a Catena adapter;
 - the subcontracting ban (Act of 15 May 2024);
 - withholding amounts ([ADR 0041](0041-counterparty-withholding-checks.md)).
+
+## Amendment: built, 3 December 2026
+
+Built as decided above, with these differences. Each one keeps a result unknown or required where the proposal would have given a less careful answer.
+
+- **No private-client fact.** § 10 reads "Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken uitsluitend voor privé-doeleinden laat uitvoeren". It names the principal, not the contractor. RSZ's [declaration of works FAQ](https://www.socialsecurity.be/site_nl/employer/applics/ddt/general/faq.htm), read on 3 December 2026, says such works "moeten eveneens gemeld worden door de aannemer": the contractor declares them and marks the principal as a private person, who owes no withholding. So decision line 2 is left out, and only one new fact is stored: **the works need a prior notice under the Welfare Act** (migration 0056, `projects.prior_notice`, yes, no or not recorded).
+- **How the count is held.** The server reduces the chain to one of four values for the day: none, one, several (two or more direct subcontractors) or unclear (one direct subcontractor with its own, or only the project's levels recorded). Only the reduced value is kept with a kept evaluation, and a record kept before this version has none and is not compared on it.
+- **Reasons and next actions.**
+  - Required: `threshold-reached`, `several-subcontractors`, `prior-notice-works` and, for a subcontractor, `engaged-subcontractor`.
+  - Not applicable: `below-threshold`, `no-subcontractor`.
+  - Unknown: `activity-unknown`, `activity-not-modelled`, `contract-role-unknown`, `contract-value-unknown`, `subcontractors-unknown`, `subcontractor-count-unclear` and `prior-notice-unknown`.
+  - Next actions: `declare-works-before-start` (timing `before-works-start`), `inform-contractor-before-subcontracting` (no timing recorded) and `record-contract-and-chain`, which links an administrator to **Sites**. An unclear count asks the adviser.
+- **A value is needed only below €30,000.** Two or more subcontractors give required without a value, and €30,000 or more gives required without a count.
+- **Version dates.** Version 2 decides from 3 December 2026; version 1 now ends that day.
+- **Demo data.** The demo company shows two required cases: the Bruges house above €30,000 and the flats with two subcontractors in its chain. The other sites stay unknown for their own reasons: no declaration of works recorded, or cleaning, which this rule does not model. The [demo guide](../demo-guide.md) shows how to reach the below-threshold and unclear-count cases by changing the house's contract and chain.
+- **Ready-to-start (BC11)** still skips the declaration of works; its note on the page now points to the Obligations page instead of saying the law is not recorded.

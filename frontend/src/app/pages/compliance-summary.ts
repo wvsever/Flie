@@ -153,6 +153,18 @@ export function scopeFacts(
           : t('scope.value', { amount: money(value) }),
       t(role === null ? 'scope.noRole' : roleKey(role)),
       t(levels === null ? 'scope.noLevels' : chainKey(levels)),
+      // Absent from a record kept before ADR 0042, which did not read it.
+      ...(inputs.priorNotice === undefined
+        ? []
+        : [
+            t(
+              inputs.priorNotice === null
+                ? 'scope.noPriorNotice'
+                : inputs.priorNotice
+                  ? 'scope.priorNotice'
+                  : 'scope.noPriorNoticeNeeded',
+            ),
+          ]),
     ],
   };
 }
@@ -192,6 +204,8 @@ const FACT_KEYS: Readonly<Record<keyof Inputs, MessageKey>> = {
   contractValueExclVatCents: 'scope.changed.value',
   contractRole: 'scope.changed.chain',
   projectSubcontractingLevels: 'scope.changed.chain',
+  subcontractors: 'scope.changed.chain',
+  priorNotice: 'scope.changed.priorNotice',
 };
 
 /**

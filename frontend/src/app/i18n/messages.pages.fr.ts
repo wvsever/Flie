@@ -448,7 +448,7 @@ export const pagesFr: PageMessages = {
   'compliance.state.not-applicable': 'Non applicable',
   'compliance.state.unknown': 'Pas encore déterminé',
   'compliance.reason.threshold-reached':
-    'La déclaration enregistrée entre dans le champ et atteint le seuil.',
+    'Les données enregistrées entrent dans le champ et atteignent le seuil.',
   'compliance.reason.activity-not-covered':
     'L’activité déclarée n’est pas couverte par cette règle.',
   'compliance.reason.below-threshold': 'Le montant déclaré est inférieur au seuil.',
@@ -460,6 +460,24 @@ export const pagesFr: PageMessages = {
   'compliance.reason.other-region': 'Cette règle relève d’une autre région.',
   'compliance.reason.no-duty-for-party':
     'Cette règle n’impose ici aucune obligation à l’entreprise.',
+  'compliance.reason.several-subcontractors':
+    'L’entreprise a fait appel à deux sous-traitants ou plus sur ce projet : aucun montant n’est exempté.',
+  'compliance.reason.prior-notice-works':
+    'Les travaux exigent une notification préalable selon la loi sur le bien-être, donc l’exemption sous les seuils ne s’applique pas.',
+  'compliance.reason.engaged-subcontractor':
+    'L’entreprise, comme sous-traitant, a fait appel à son propre sous-traitant sur ce projet.',
+  'compliance.reason.no-subcontractor':
+    'L’entreprise, comme sous-traitant, n’a fait appel à aucun sous-traitant sur ce projet.',
+  'compliance.reason.contract-role-unknown':
+    'Le projet n’indique pas si l’entreprise est entrepreneur principal ou sous-traitant.',
+  'compliance.reason.contract-value-unknown':
+    'Le projet n’a pas de valeur du contrat hors TVA enregistrée.',
+  'compliance.reason.subcontractors-unknown':
+    'Ni la chaîne d’entreprises ni les niveaux de sous-traitance du projet ne sont enregistrés.',
+  'compliance.reason.subcontractor-count-unclear':
+    'Sous 5 000 €, cela dépend de savoir si les sous-traitants d’un sous-traitant comptent, ce que la loi ne tranche pas.',
+  'compliance.reason.prior-notice-unknown':
+    'Sous les seuils, cela dépend de savoir si les travaux exigent une notification préalable selon la loi sur le bien-être, ce qui n’est pas enregistré.',
   'compliance.reason.activity-unknown':
     'Aucune déclaration de travaux n’est enregistrée pour ce chantier ce jour-là, et l’activité et le montant déclarés décident lesquelles s’appliquent.',
   'compliance.reason.activity-not-modelled': 'Flie ne modélise pas cette activité.',
@@ -488,6 +506,11 @@ export const pagesFr: PageMessages = {
   'compliance.action.record-region': 'enregistrez la région de ce chantier',
   'compliance.action.configure-ciao-start':
     'demandez à la personne qui gère l’installation de configurer la date de début de CIaO',
+  'compliance.action.declare-works-before-start':
+    'déclarez les travaux à l’ONSS avant leur début, et enregistrez la déclaration dans la chaîne',
+  'compliance.action.inform-contractor-before-subcontracting':
+    'informez par écrit votre entrepreneur avant de faire appel à un sous-traitant',
+  'compliance.action.record-contract-and-chain': 'enregistrez le contrat et la chaîne du projet',
   'compliance.action.ask-adviser':
     'demandez à votre conseiller ou secrétariat social si elle s’applique',
   'personDuties.title': 'Personnes sur le chantier ({count})',
@@ -585,6 +608,7 @@ export const pagesFr: PageMessages = {
     'Échéance : chaque jour de travail, avant le début du travail.',
   'compliance.timing.in-real-time':
     'Échéance : au moment même ; le service refuse un enregistrement de plus de 10 minutes de retard.',
+  'compliance.timing.before-works-start': 'Échéance : avant le début des travaux.',
   'myDuties.realTime':
     'Enregistrez au moment même : un enregistrement de plus de 10 minutes de retard est refusé et ne peut plus être corrigé.',
   'copy.show': 'Copie pour le client',
@@ -1226,6 +1250,9 @@ export const pagesFr: PageMessages = {
   'scope.levels1': 'un niveau de sous-traitants',
   'scope.levels2': 'deux niveaux de sous-traitants ou plus',
   'scope.noLevels': 'sous-traitance non enregistrée',
+  'scope.priorNotice': 'travaux avec notification préalable',
+  'scope.noPriorNoticeNeeded': 'travaux sans notification préalable',
+  'scope.noPriorNotice': 'notification préalable non enregistrée',
   'scope.project': 'Projet : {facts}',
   'scope.changed.declaration': 'déclaration de travaux',
   'scope.changed.ciaoStart': 'date de début de CIaO',
@@ -1233,6 +1260,7 @@ export const pagesFr: PageMessages = {
   'scope.changed.project': 'projet',
   'scope.changed.value': 'valeur du contrat',
   'scope.changed.chain': 'chaîne de sous-traitance',
+  'scope.changed.priorNotice': 'notification préalable',
   'compliance.changed': 'Modifié depuis sa conservation : {facts}.',
   'compliance.changedRule': 'La règle ou son résultat a changé depuis sa conservation.',
   'region.title': 'Région',
@@ -1245,10 +1273,14 @@ export const pagesFr: PageMessages = {
   'region.cleared': 'Région supprimée.',
   'projectScope.title': 'Contrat et chaîne',
   'projectScope.hint':
-    'Les règles des déclarations de travaux et des chaînes de sous-traitance liront ces données. Tant qu’une donnée n’est pas enregistrée, une règle qui en a besoin reste inconnue. Aucune règle ne les lit encore.',
+    'La déclaration de travaux lit ces données, ainsi que la chaîne d’entreprises ci-dessous si elle est enregistrée. Tant qu’une donnée n’est pas enregistrée, une règle qui en a besoin reste inconnue.',
   'projectScope.value': 'Valeur du contrat hors TVA (€)',
   'projectScope.role': 'Votre entreprise est',
   'projectScope.levels': 'Sous-traitance sous votre entreprise',
+  'projectScope.priorNotice':
+    'Les travaux exigent une notification préalable selon la loi sur le bien-être',
+  'projectScope.yes': 'Oui',
+  'projectScope.no': 'Non',
   'projectScope.notRecorded': 'Non enregistré',
   'projectScope.save': 'Enregistrer',
   'projectScope.saved': 'Enregistré.',
@@ -1814,7 +1846,7 @@ export const pagesFr: PageMessages = {
   'ready.readyWorkers': 'Prêts : {names}.',
   'ready.readySites': 'Chantiers prêts : {names}.',
   'ready.noClaim':
-    'Flie vérifie uniquement ce qui est renseigné ici. Il ne vérifie rien auprès d’un service public et ne dit jamais qu’une déclaration, une déclaration Limosa ou une Dimona existe. La nécessité d’une déclaration de travaux n’est pas encore tranchée, car sa loi n’est pas enregistrée.',
+    'Flie vérifie uniquement ce qui est renseigné ici. Il ne vérifie rien auprès d’un service public et ne dit jamais qu’une déclaration, une déclaration Limosa ou une Dimona existe. La nécessité d’une déclaration de travaux figure sur la page Obligations ; ce contrôle ne la liste pas encore.',
   'ready.openSite': 'Ouvrir le chantier',
   'ready.openWorkers': 'Ouvrir Ouvriers',
   'ready.openDossier': 'Ouvrir le dossier',

@@ -79,6 +79,7 @@ const project: Project = {
   contractValueExclVatCents: null,
   contractRole: null,
   subcontractingLevels: null,
+  priorNotice: null,
   state: 'active',
   version: 1,
 };

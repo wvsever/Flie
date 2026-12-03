@@ -29,6 +29,7 @@ import {
   type RuleVersion,
   type SiteFacts,
 } from '../domain/compliance';
+import { subcontractorsFromLevels, subcontractorsOn, type ChainParty } from '../domain/chain';
 import { declarationOn, type SiteDeclaration } from '../domain/declarations';
 import { hasPermission } from '../domain/roles';
 import type { Project, SiteRole, Worksite } from '../domain/sites';
@@ -96,6 +97,8 @@ export interface CompliancePolicyStore {
 export interface ComplianceDeps {
   readonly policy: CompliancePolicyStore;
   readonly declarations: { listOn(date: LocalDate): Promise<SiteDeclaration[]> };
+  /** Each project's chain of companies, to count its subcontractors (ADR 0042). */
+  readonly chain: { list(projectId: string): Promise<ChainParty[]> };
   readonly evidence: EvidenceStore;
   readonly store: Pick<
     SiteStore,
@@ -176,14 +179,30 @@ const summary = (rule: RuleVersion): RuleSummary => ({
   validated: rule.validated,
 });
 
+/** The chains of the given projects, by project id; a project without one maps to []. */
+async function chainsOf(
+  deps: ComplianceDeps,
+  projectIds: readonly (string | null)[],
+): Promise<ReadonlyMap<string, readonly ChainParty[]>> {
+  const ids = [...new Set(projectIds.filter((id): id is string => id !== null))];
+  const lists = await Promise.all(ids.map((id) => deps.chain.list(id)));
+  return new Map(ids.map((id, index) => [id, lists[index] ?? []]));
+}
+
 /** The facts the server stores for one site and day, and the inputs to keep with them. */
 function siteFacts(
   deps: ComplianceDeps,
   declarations: readonly SiteDeclaration[],
   site: Worksite,
   project: Project | null,
+  chain: readonly ChainParty[],
   date: LocalDate,
 ): { readonly facts: SiteFacts; readonly inputs: ComplianceInputs } {
+  // The chain decides when it records the company; otherwise the project's levels, if any.
+  const subcontractors =
+    project === null
+      ? null
+      : (subcontractorsOn(chain, date) ?? subcontractorsFromLevels(project.subcontractingLevels));
   const declaration = declarationOn(
     declarations.filter((candidate) => candidate.worksiteId === site.id),
     date,
@@ -200,6 +219,8 @@ function siteFacts(
     contractValueExclVatCents: project?.contractValueExclVatCents ?? null,
     contractRole: project?.contractRole ?? null,
     projectSubcontractingLevels: project?.subcontractingLevels ?? null,
+    subcontractors,
+    priorNotice: project?.priorNotice ?? null,
   };
   return {
     inputs,
@@ -218,6 +239,8 @@ function siteFacts(
           : project.contractValueExclVatCents / 100,
       contractRole: project?.contractRole ?? null,
       projectSubcontractingLevels: project?.subcontractingLevels ?? null,
+      subcontractors,
+      priorNotice: inputs.priorNotice ?? null,
     },
   };
 }
@@ -279,42 +302,48 @@ export async function complianceOverview(
   const projectOf = (site: Worksite): Project | null =>
     site.projectId === null ? null : (projectById.get(site.projectId) ?? null);
 
-  const sites: SiteCompliance[] = worksites
-    .filter((site) => site.state === 'active' && (scope === null || scope.has(site.id)))
-    .map((site) => {
-      const project = projectOf(site);
-      const { facts, inputs } = siteFacts(deps, declarations, site, project, date);
-      const evaluations = evaluateAll(rules, facts, 'company');
-      const people = assignments
-        .filter((assignment) => assignment.worksiteId === site.id)
-        .map((assignment) => ({
-          workerId: assignment.workerId,
-          workerName: assignment.workerName,
-          siteRole: assignment.siteRole,
-          evaluations: evaluateAll(rules, facts, 'person-on-site'),
-        }));
-      const current = new Map(evaluations.map((evaluation) => [evaluation.obligation, evaluation]));
-      return {
-        worksiteId: site.id,
-        worksiteLabel: site.label,
-        projectId: site.projectId,
-        projectLabel: project?.label ?? null,
-        inputs: shown(inputs),
-        evaluations,
-        people,
-        kept: kept
-          .filter((row) => row.worksiteId === site.id)
-          .sort((a, b) => (a.recordedAt < b.recordedAt ? 1 : a.recordedAt > b.recordedAt ? -1 : 0))
-          .map((row) => {
-            const now = current.get(row.evaluation.obligation);
-            return {
-              ...row,
-              inputs: shown(row.inputs),
-              stale: now === undefined || isStale(row, { inputs, evaluation: now }),
-            };
-          }),
-      };
-    });
+  const visible = worksites.filter(
+    (site) => site.state === 'active' && (scope === null || scope.has(site.id)),
+  );
+  const chains = await chainsOf(
+    deps,
+    visible.map((site) => projectOf(site)?.id ?? null),
+  );
+  const sites: SiteCompliance[] = visible.map((site) => {
+    const project = projectOf(site);
+    const chain = project === null ? [] : (chains.get(project.id) ?? []);
+    const { facts, inputs } = siteFacts(deps, declarations, site, project, chain, date);
+    const evaluations = evaluateAll(rules, facts, 'company');
+    const people = assignments
+      .filter((assignment) => assignment.worksiteId === site.id)
+      .map((assignment) => ({
+        workerId: assignment.workerId,
+        workerName: assignment.workerName,
+        siteRole: assignment.siteRole,
+        evaluations: evaluateAll(rules, facts, 'person-on-site'),
+      }));
+    const current = new Map(evaluations.map((evaluation) => [evaluation.obligation, evaluation]));
+    return {
+      worksiteId: site.id,
+      worksiteLabel: site.label,
+      projectId: site.projectId,
+      projectLabel: project?.label ?? null,
+      inputs: shown(inputs),
+      evaluations,
+      people,
+      kept: kept
+        .filter((row) => row.worksiteId === site.id)
+        .sort((a, b) => (a.recordedAt < b.recordedAt ? 1 : a.recordedAt > b.recordedAt ? -1 : 0))
+        .map((row) => {
+          const now = current.get(row.evaluation.obligation);
+          return {
+            ...row,
+            inputs: shown(row.inputs),
+            stale: now === undefined || isStale(row, { inputs, evaluation: now }),
+          };
+        }),
+    };
+  });
 
   const deciding = rules.filter(
     (rule) => rule.validFrom <= date && (rule.validUntil === null || date < rule.validUntil),
@@ -386,7 +415,8 @@ export async function myDuties(
     if (site === undefined || site.state !== 'active' || assignment.workerId !== worker.id)
       continue;
     const project = site.projectId === null ? null : (projectById.get(site.projectId) ?? null);
-    const { facts } = siteFacts(deps, declarations, site, project, date);
+    // No rule gives a person on site a duty that reads the chain, so it is not read here.
+    const { facts } = siteFacts(deps, declarations, site, project, [], date);
     sites.push({
       worksiteId: site.id,
       worksiteLabel: site.label,
@@ -446,6 +476,7 @@ export async function keepEvaluation(
     await deps.declarations.listOn(date),
     site,
     project,
+    project === null ? [] : await deps.chain.list(project.id),
     date,
   );
   const now = new Date(deps.clock.now()).toISOString();

@@ -54,6 +54,7 @@ interface ProjectRow {
   contract_value_excl_vat_cents: number | null;
   contract_role: ContractRole | null;
   subcontracting_levels: number | null;
+  prior_notice: number | null;
   state: RecordState;
   version: number;
 }
@@ -113,6 +114,7 @@ const toProject = (r: ProjectRow): Project => ({
   contractValueExclVatCents: r.contract_value_excl_vat_cents,
   contractRole: r.contract_role,
   subcontractingLevels: r.subcontracting_levels,
+  priorNotice: r.prior_notice === null ? null : r.prior_notice === 1,
   state: r.state,
   version: r.version,
 });
@@ -151,6 +153,7 @@ const COLUMNS: Readonly<Record<Table, Readonly<Record<string, string>>>> = {
     contractValueExclVatCents: 'contract_value_excl_vat_cents',
     contractRole: 'contract_role',
     subcontractingLevels: 'subcontracting_levels',
+    priorNotice: 'prior_notice',
     state: 'state',
   },
   worksites: {
@@ -420,6 +423,7 @@ export class D1SiteStore implements SiteStore {
         contract_value_excl_vat_cents: p.contractValueExclVatCents,
         contract_role: p.contractRole,
         subcontracting_levels: p.subcontractingLevels,
+        prior_notice: p.priorNotice === null ? null : p.priorNotice ? 1 : 0,
         state: p.state,
       },
       now,

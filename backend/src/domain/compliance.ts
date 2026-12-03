@@ -39,17 +39,23 @@ export type NextAction =
   | 'record-declaration'
   | 'record-region'
   | 'configure-ciao-start'
+  | 'declare-works-before-start'
+  | 'inform-contractor-before-subcontracting'
+  | 'record-contract-and-chain'
   | 'ask-adviser';
 
 /**
  * When a duty is due, as the register records it (ADR 0025, deadlines amendment). A duty
  * without a recorded deadline has none.
  */
-export type Timing = 'before-work-each-day' | 'in-real-time';
+export type Timing = 'before-work-each-day' | 'in-real-time' | 'before-works-start';
 
 export type ComplianceReason =
   // required
   | 'threshold-reached'
+  | 'several-subcontractors'
+  | 'prior-notice-works'
+  | 'engaged-subcontractor'
   // not applicable
   | 'activity-not-covered'
   | 'below-threshold'
@@ -59,6 +65,7 @@ export type ComplianceReason =
   | 'not-in-force'
   | 'other-region'
   | 'no-duty-for-party'
+  | 'no-subcontractor'
   // unknown
   | 'activity-unknown'
   | 'activity-not-modelled'
@@ -67,7 +74,19 @@ export type ComplianceReason =
   | 'concrete-before-ciao-start'
   | 'region-unknown'
   | 'rule-not-validated'
-  | 'period-not-validated';
+  | 'period-not-validated'
+  | 'contract-role-unknown'
+  | 'contract-value-unknown'
+  | 'subcontractors-unknown'
+  | 'subcontractor-count-unclear'
+  | 'prior-notice-unknown';
+
+/**
+ * The subcontractors the company engaged on the project, as far as the facts tell (ADR 0042):
+ * none, exactly one, several direct ones, or at least one where the count is unclear (one direct
+ * subcontractor with its own, or only the project's levels recorded).
+ */
+export type Subcontractors = 'none' | 'one' | 'several' | 'unclear';
 
 export interface LegalSource {
   readonly citation: string;
@@ -94,10 +113,21 @@ export interface SiteFacts {
   readonly contractValueExclVatEur: number | null;
   readonly contractRole: ContractRole | null;
   readonly projectSubcontractingLevels: number | null;
+  /** From the project's chain, or its levels when no chain is recorded; null when neither is. */
+  readonly subcontractors: Subcontractors | null;
+  /** Whether the project's works need a prior notice under the Welfare Act; null unrecorded. */
+  readonly priorNotice: boolean | null;
 }
 
 export type Decision =
-  | { readonly state: 'required'; readonly reason: ComplianceReason }
+  | {
+      readonly state: 'required';
+      readonly reason: ComplianceReason;
+      /** The duty when it is not the rule's duty for the party (a subcontractor's, ADR 0042). */
+      readonly duty?: NextAction;
+      /** Its timing; none when the duty overrides the rule's and gives none. */
+      readonly timing?: Timing | null;
+    }
   | { readonly state: 'not-applicable'; readonly reason: ComplianceReason }
   | { readonly state: 'unknown'; readonly reason: ComplianceReason };
 
@@ -153,12 +183,26 @@ const PROGRAMME_ACT_2022: LegalSource = {
   url: 'https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/index.htm',
 };
 
+const SOCIAL_SECURITY_ACT_30BIS: LegalSource = {
+  citation: 'Act of 27 June 1969, art. 30bis, §§ 1, 7, 9 and 10',
+  url: 'https://www.ejustice.just.fgov.be/eli/wet/1969/06/27/1969062710/justel',
+};
+const ROYAL_DECREE_2007_ART_31: LegalSource = {
+  citation: 'Royal decree of 27 December 2007, art. 31, as amended from 1 January 2014',
+  url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/12/27/2007003609/justel',
+};
+
 const ATTENDANCE_REGISTER = 'REG-2c4bad74-a7af-4510-89b3-81d0c6065a48';
 const DECLARATION_REGISTER = 'REG-8bdcdf61-234c-4ec6-9741-8523cefe7819';
 /** The day the attendance rules were last checked against their sources (docs/belgium.md). */
 const ATTENDANCE_CHECKED_ON: LocalDate = '2026-11-29';
 /** CIaO has applied to covered cleaning since this day (docs/belgium.md). */
 const CIAO_CLEANING_FROM: LocalDate = '2024-09-01';
+/** The day version 2 of the declaration of works shipped (ADR 0042); it does not reach back. */
+const DECLARATION_V2_FROM: LocalDate = '2026-12-03';
+/** Art. 31 of the royal decree of 27 December 2007: "lager dan" these amounts is exempt. */
+const DECLARATION_WITHOUT_SUBCONTRACTOR_EUR = 30_000;
+const DECLARATION_ONE_SUBCONTRACTOR_EUR = 5_000;
 
 const unknown = (reason: ComplianceReason): Decision => ({ state: 'unknown', reason });
 const notApplicable = (reason: ComplianceReason): Decision => ({ state: 'not-applicable', reason });
@@ -187,6 +231,45 @@ function attendance(
         return notApplicable(provider === 'ciaw' ? 'from-ciao-start' : 'before-ciao-start');
     }
   };
+}
+
+/**
+ * The declaration of works for the company on the site's project (ADR 0042). Each step wins
+ * over the ones below it; a missing fact stays unknown wherever it could change the result.
+ */
+function declarationOfWorks(facts: SiteFacts): Decision {
+  if (facts.activity === null) return unknown('activity-unknown');
+  // Other works in immovable property that the VAT definition covers are not modelled.
+  if (facts.activity !== 'construction' && facts.activity !== 'ready-mixed-concrete')
+    return unknown('activity-not-modelled');
+  if (facts.contractRole === null) return unknown('contract-role-unknown');
+  const count = facts.subcontractors;
+
+  if (facts.contractRole === 'subcontractor') {
+    // Art. 30bis, § 7: a subcontractor tells its contractor in writing before engaging another.
+    if (count === null) return unknown('subcontractors-unknown');
+    if (count === 'none') return notApplicable('no-subcontractor');
+    return {
+      state: 'required',
+      reason: 'engaged-subcontractor',
+      duty: 'inform-contractor-before-subcontracting',
+      timing: null,
+    };
+  }
+
+  // Main contractor. § 9 allows no exemption with two or more subcontractors.
+  if (count === 'several') return { state: 'required', reason: 'several-subcontractors' };
+  const value = facts.contractValueExclVatEur;
+  if (value === null) return unknown('contract-value-unknown');
+  if (value >= DECLARATION_WITHOUT_SUBCONTRACTOR_EUR) return required;
+  if (count === null) return unknown('subcontractors-unknown');
+  if (count !== 'none' && value >= DECLARATION_ONE_SUBCONTRACTOR_EUR) return required;
+  // Below €5,000 one direct subcontractor with its own may count as one or as two (Q-411eada9).
+  if (count === 'unclear') return unknown('subcontractor-count-unclear');
+  // Below the exemption amount; § 9, third paragraph, leaves no exemption for prior-notice works.
+  if (facts.priorNotice === null) return unknown('prior-notice-unknown');
+  if (facts.priorNotice) return { state: 'required', reason: 'prior-notice-works' };
+  return notApplicable('below-threshold');
 }
 
 /** The rules of this slice. Each obligation keeps every version, oldest first. */
@@ -237,19 +320,32 @@ export const RULES: readonly RuleVersion[] = [
     decide: attendance(['cleaning'], 'ciao'),
   },
   {
-    // Still unvalidated. The register records the instrument and effective date since
-    // 3 December 2026 (art. 30bis of the Act of 27 June 1969; art. 31 of the royal decree of
-    // 27 December 2007 as amended from 1 January 2014); a validated version awaits ADR 0042.
+    // Version 1 was checked before the instrument and its date were recorded: unknown only.
     obligation: 'declaration-of-works',
     version: 1,
     jurisdiction: 'federal',
     instruments: [],
     register: DECLARATION_REGISTER,
     validFrom: ATTENDANCE_CHECKED_ON,
-    validUntil: null,
+    validUntil: DECLARATION_V2_FROM,
     validated: false,
     duties: { company: 'ask-adviser' },
     decide: () => unknown('rule-not-validated'),
+  },
+  {
+    // ADR 0042: art. 30bis, §§ 1, 7, 9 and 10, of the Act of 27 June 1969 and art. 31 of the
+    // royal decree of 27 December 2007 as amended from 1 January 2014.
+    obligation: 'declaration-of-works',
+    version: 2,
+    jurisdiction: 'federal',
+    instruments: [SOCIAL_SECURITY_ACT_30BIS, ROYAL_DECREE_2007_ART_31],
+    register: DECLARATION_REGISTER,
+    validFrom: DECLARATION_V2_FROM,
+    validUntil: null,
+    validated: true,
+    duties: { company: 'declare-works-before-start' },
+    timing: { company: 'before-works-start' },
+    decide: declarationOfWorks,
   },
 ];
 
@@ -279,6 +375,13 @@ function nextForUnknown(reason: ComplianceReason): NextAction {
     return 'record-declaration';
   if (reason === 'start-date-unknown') return 'configure-ciao-start';
   if (reason === 'region-unknown') return 'record-region';
+  if (
+    reason === 'contract-role-unknown' ||
+    reason === 'contract-value-unknown' ||
+    reason === 'subcontractors-unknown' ||
+    reason === 'prior-notice-unknown'
+  )
+    return 'record-contract-and-chain';
   // A modelling gap, an unvalidated rule or period: only a person with legal advice settles it.
   return 'ask-adviser';
 }
@@ -295,7 +398,14 @@ export function evaluate(
     ruleVersion: number | null,
     decision: Decision,
     nextAction: NextAction | null,
-  ): Evaluation => ({ obligation, ruleVersion, party, ...decision, nextAction });
+  ): Evaluation => ({
+    obligation,
+    ruleVersion,
+    party,
+    state: decision.state,
+    reason: decision.reason,
+    nextAction,
+  });
 
   if (rule === null) {
     const versions = rules.filter((candidate) => candidate.obligation === obligation);
@@ -323,8 +433,10 @@ export function evaluate(
   if (decision.state === 'unknown')
     return result(rule.version, decision, nextForUnknown(decision.reason));
   if (decision.state === 'not-applicable') return result(rule.version, decision, null);
-  const timing = rule.timing?.[party];
-  const required = result(rule.version, decision, duty);
+  // A decision may name the party's duty itself, as for a subcontractor's (ADR 0042).
+  const own = decision.duty !== undefined;
+  const timing = own ? (decision.timing ?? undefined) : rule.timing?.[party];
+  const required = result(rule.version, decision, decision.duty ?? duty);
   return timing === undefined ? required : { ...required, timing };
 }
 
@@ -396,6 +508,9 @@ export interface EvaluationInputs {
   readonly contractValueExclVatCents?: number | null;
   readonly contractRole?: ContractRole | null;
   readonly projectSubcontractingLevels?: number | null;
+  /** Read from the project's chain or levels since ADR 0042; absent from older records. */
+  readonly subcontractors?: Subcontractors | null;
+  readonly priorNotice?: boolean | null;
 }
 
 /** The facts compared for staleness, in the order a person would read them. */
@@ -411,6 +526,8 @@ const COMPARED: readonly (keyof EvaluationInputs)[] = [
   'contractValueExclVatCents',
   'contractRole',
   'projectSubcontractingLevels',
+  'subcontractors',
+  'priorNotice',
 ];
 
 /** The facts that differ between a kept evaluation and today's; absent kept facts are skipped. */

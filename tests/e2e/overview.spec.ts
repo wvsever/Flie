@@ -92,7 +92,10 @@ test('the overview lists obligations per site, keeps a missing declaration unkno
   await expect(
     obligations.getByRole('link', { name: /Welfare Act of 4 August 1996/ }).first(),
   ).toBeVisible();
-  await expect(obligations).toContainText('The law behind this rule is not recorded yet');
+  // The declaration of works cites its law since ADR 0042.
+  await expect(
+    obligations.getByRole('link', { name: /Act of 27 June 1969, art\. 30bis/ }),
+  ).toBeVisible();
   await expect(obligations).not.toContainText(/compliant/i);
   await expectNoAxeViolations(admin);
   await adminContext.close();
@@ -116,9 +119,8 @@ test('each person on site sees only their own duties; the office sees everyone o
   await signInAs(worker, /Robin Worker/);
   const mine = worker.getByRole('region', { name: 'My duties today' });
   await expect(mine).toContainText('Flie does not register for you.');
-  // The declaration of works has no recorded instrument, so it is never shown as nothing to do.
-  await expect(mine).toContainText('Not known yet:');
-  await expect(mine).toContainText('Declaration of works');
+  // The declaration of works is the company's duty, never a person's (ADR 0042).
+  await expect(mine).not.toContainText('Declaration of works');
   // A company's duty such as CIAW is not the worker's, and no one else is named.
   await expect(mine).not.toContainText('Checkinatwork');
   await expect(mine).not.toContainText('Kim Roofer');

@@ -1,8 +1,10 @@
 /**
  * The chain of companies on a project, recorded by hand (BC2, ADR 0030): the client, the main
  * contractor and the subcontractors, who hired whom, and what a person recorded about each
- * contract's declaration of works. No rule reads it yet. Pure functions, no I/O.
+ * contract's declaration of works. The declaration-of-works rule counts its subcontractors
+ * (ADR 0042). Pure functions, no I/O.
  */
+import type { Subcontractors } from './compliance';
 import { isLocalDate, type LocalDate } from './dates';
 
 export const CHAIN_ROLES = ['client', 'main-contractor', 'subcontractor'] as const;
@@ -206,4 +208,49 @@ export function chainProblem(
   }
   if (party.ownCompany && rest.some((other) => other.ownCompany)) return 'own-company-exists';
   return null;
+}
+
+/**
+ * The subcontractors the company engaged on a project on a day, from its chain (ADR 0042), or
+ * null when the chain does not record the company itself. Every subcontractor below the
+ * company's party counts unless its contract ended before that day; one not started yet counts.
+ * Several direct subcontractors are several; one direct subcontractor with subcontractors of
+ * its own is unclear, because art. 31 of the royal decree of 27 December 2007 does not say
+ * whether that is one or two (Q-411eada9).
+ */
+export function subcontractorsOn(
+  parties: readonly ChainParty[],
+  date: LocalDate,
+): Subcontractors | null {
+  const own = parties.find((party) => party.ownCompany);
+  if (own === undefined) return null;
+  const active = (party: ChainParty): boolean =>
+    party.role === 'subcontractor' && (party.endsOn === null || party.endsOn >= date);
+  const children = (id: string): ChainParty[] => parties.filter((party) => party.parentId === id);
+  let direct = 0;
+  let total = 0;
+  const seen = new Set<string>([own.id]);
+  const queue: { readonly party: ChainParty; readonly depth: number }[] = children(own.id).map(
+    (party) => ({ party, depth: 1 }),
+  );
+  while (queue.length > 0) {
+    const next = queue.shift();
+    if (next === undefined || seen.has(next.party.id)) continue;
+    seen.add(next.party.id);
+    if (active(next.party)) {
+      total += 1;
+      if (next.depth === 1) direct += 1;
+    }
+    for (const child of children(next.party.id))
+      queue.push({ party: child, depth: next.depth + 1 });
+  }
+  if (total === 0) return 'none';
+  if (direct >= 2) return 'several';
+  return total === 1 ? 'one' : 'unclear';
+}
+
+/** The same from a project's recorded levels when no chain is recorded: 0 none, 1 or more unclear. */
+export function subcontractorsFromLevels(levels: number | null): Subcontractors | null {
+  if (levels === null) return null;
+  return levels === 0 ? 'none' : 'unclear';
 }

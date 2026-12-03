@@ -11,6 +11,7 @@ const PROJECT: Project = {
   contractValueExclVatCents: null,
   contractRole: null,
   subcontractingLevels: null,
+  priorNotice: null,
   state: 'active',
   version: 2,
 };
@@ -85,6 +86,11 @@ describe('ProjectScope', () => {
     );
     expect(field('role').value).toBe('');
     expect(field('levels').value).toBe('');
+    const notice = field('prior-notice');
+    expect(notice.value).toBe('');
+    expect(root.querySelector(`label[for="${notice.id}"]`)?.textContent).toContain(
+      'prior notice under the Welfare Act',
+    );
   });
 
   it('saves the facts with the version read and hands back the project', async () => {
@@ -92,12 +98,14 @@ describe('ProjectScope', () => {
     set('value', '900000,50');
     set('role', 'subcontractor');
     set('levels', '1');
+    set('prior-notice', 'yes');
     await save();
     const request = http.expectOne({ method: 'PATCH', url: '/api/v1/projects/p1' });
     expect(request.request.body).toEqual({
       contractValueExclVatEur: 900_000.5,
       contractRole: 'subcontractor',
       subcontractingLevels: 1,
+      priorNotice: true,
       version: 2,
     });
     request.flush({
@@ -118,16 +126,20 @@ describe('ProjectScope', () => {
       contractValueExclVatCents: 50_000_000,
       contractRole: 'main-contractor',
       subcontractingLevels: 0,
+      priorNotice: false,
     });
     expect(field('value').value).toBe('500000.00');
+    expect(field('prior-notice').value).toBe('no');
     set('value', '');
     set('role', '');
     set('levels', '');
+    set('prior-notice', '');
     await save();
     expect(http.expectOne('/api/v1/projects/p1').request.body).toEqual({
       contractValueExclVatEur: null,
       contractRole: null,
       subcontractingLevels: null,
+      priorNotice: null,
       version: 2,
     });
   });

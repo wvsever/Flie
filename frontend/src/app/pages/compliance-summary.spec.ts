@@ -166,4 +166,26 @@ describe('compliance summary', () => {
     expect(region).toBeNull();
     expect(changedFactKeys(older, { ...base, region: 'wallonia' })).toEqual([]);
   });
+
+  it('names the prior-notice fact and its change once it was read (ADR 0042)', () => {
+    const read = { ...base, subcontractors: 'none' as const, priorNotice: null };
+    expect(scopeFacts(read, t, money).project).toEqual([
+      'scope.noValue',
+      'scope.noRole',
+      'scope.noLevels',
+      'scope.noPriorNotice',
+    ]);
+    expect(scopeFacts({ ...read, priorNotice: true }, t, money).project.at(-1)).toBe(
+      'scope.priorNotice',
+    );
+    expect(scopeFacts({ ...read, priorNotice: false }, t, money).project.at(-1)).toBe(
+      'scope.noPriorNoticeNeeded',
+    );
+    expect(changedFactKeys(read, { ...read, priorNotice: true, subcontractors: 'one' })).toEqual([
+      'scope.changed.chain',
+      'scope.changed.priorNotice',
+    ]);
+    // A record kept before ADR 0042 did not read them and is not compared on them.
+    expect(changedFactKeys(base, { ...read, priorNotice: true })).toEqual([]);
+  });
 });

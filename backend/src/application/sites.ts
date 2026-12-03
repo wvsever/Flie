@@ -13,6 +13,7 @@ import {
   readContractValue,
   readOfficialAttendanceUrl,
   readRegion,
+  readPriorNotice,
   readSubcontractingLevels,
   validCoordinates,
   type Assignment,
@@ -360,6 +361,11 @@ function readProjectScope(body: Body): Result<ProjectPatch> {
     if (!('value' in read)) return invalid('subcontractingLevels', read.reason);
     patch.subcontractingLevels = read.value;
   }
+  if (body['priorNotice'] !== undefined) {
+    const read = readPriorNotice(body['priorNotice']);
+    if (!('value' in read)) return invalid('priorNotice', read.reason);
+    patch.priorNotice = read.value;
+  }
   return ok(patch);
 }
 
@@ -388,6 +394,7 @@ export async function createProject(
     contractValueExclVatCents: scope.value.contractValueExclVatCents ?? null,
     contractRole: scope.value.contractRole ?? null,
     subcontractingLevels: scope.value.subcontractingLevels ?? null,
+    priorNotice: scope.value.priorNotice ?? null,
     state: 'active',
     version: 1,
   };

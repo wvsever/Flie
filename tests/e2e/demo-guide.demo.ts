@@ -112,7 +112,7 @@ test('Tom Wouters sees his sites’ facts without the contract value', async ({ 
   await expect(
     obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }).locator('.facts'),
   ).toHaveText(
-    'Gewest: Vlaanderen · Project: contractwaarde niet zichtbaar voor ploegleiders, hoofdaannemer, één niveau onderaannemers',
+    'Gewest: Vlaanderen · Project: contractwaarde niet zichtbaar voor ploegleiders, hoofdaannemer, één niveau onderaannemers, werken met voorafgaande kennisgeving',
   );
   await expect(obligations).not.toContainText('1.650.000');
 });
@@ -287,6 +287,10 @@ test('Kevin Vermeulen sees the obligations per site on their own page', async ({
   await expect(obligations.locator('.site').filter({ hasText: 'Rijwoning Brugge' })).toContainText(
     'Niet van toepassing (3)',
   );
+  // Its €180,000 contract needs a declaration of works before the works start (ADR 0042).
+  await expect(obligations.locator('.site').filter({ hasText: 'Rijwoning Brugge' })).toContainText(
+    'geef de werken aan bij de RSZ voor ze beginnen',
+  );
   // Each site names the region and project scope it was evaluated with, or that none is recorded.
   await expect(school.locator('.facts')).toContainText('Gewest: Vlaanderen');
   await expect(school.locator('.facts')).toContainText('onderaannemer, geen onderaannemers');
@@ -308,6 +312,9 @@ test('Kevin Vermeulen finds a project’s contract and chain and a site’s regi
   await flats.getByText('Contract en keten').click();
   await expect(flats.getByLabel('Contractwaarde zonder btw (€)')).toHaveValue('1650000.00');
   await expect(flats.getByLabel('Je bedrijf is')).toHaveValue('main-contractor');
+  await expect(
+    flats.getByLabel('De werken hebben een voorafgaande kennisgeving volgens de Welzijnswet nodig'),
+  ).toHaveValue('yes');
   const offices = projects.getByRole('listitem').filter({ hasText: 'Inrichting kantoren' });
   await offices.getByText('Contract en keten').click();
   await expect(offices.getByLabel('Contractwaarde zonder btw (€)')).toHaveValue('');

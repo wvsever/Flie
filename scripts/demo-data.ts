@@ -1686,20 +1686,24 @@ const SITE_REGION: Partial<Record<SiteKey, 'flanders' | 'brussels' | 'wallonia'>
 };
 
 /**
- * Project scope for BC2's coming rules: the house and the flats as main contractor, the school's
- * cleaning as a subcontractor. The offices keep theirs unrecorded, so the card says what is
- * missing. Recorded before evidence is kept, so the kept records name them.
+ * Project scope, read by the declaration of works (ADR 0042): the house and the flats as main
+ * contractor, the school's cleaning as a subcontractor. The house needs a declaration above
+ * €30,000 and its works need no prior notice; the flats need one because the company engaged two
+ * subcontractors, and its works need a prior notice. The offices keep theirs unrecorded, so the
+ * card says what is missing. Recorded before evidence is kept, so the kept records name them.
  */
 const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
   house: {
     contractValueExclVatEur: 180_000,
     contractRole: 'main-contractor',
     subcontractingLevels: 0,
+    priorNotice: false,
   },
   flats: {
     contractValueExclVatEur: 1_650_000,
     contractRole: 'main-contractor',
     subcontractingLevels: 1,
+    priorNotice: true,
   },
   school: {
     contractValueExclVatEur: 42_000,
@@ -2610,11 +2614,14 @@ async function main(): Promise<void> {
     const dashboard = await api<Dashboard>('admin', 'GET', '/dashboard');
     const obligations = await api<{
       sites: {
-        evaluations: { state: string }[];
+        evaluations: { obligation: string; state: string; reason: string }[];
         inputs: { region?: string | null; contractValueExclVatCents?: number | null };
       }[];
     }>('admin', 'GET', '/compliance');
     const states = obligations.sites.flatMap((site) => site.evaluations.map((e) => e.state));
+    const worksDeclarations = obligations.sites.flatMap((site) =>
+      site.evaluations.filter((e) => e.obligation === 'declaration-of-works'),
+    );
     const inputs = obligations.sites.map((site) => site.inputs);
     const yesterdays = await api<{
       sites: { kept: { status: string; stale: boolean }[] }[];
@@ -2712,6 +2719,11 @@ async function main(): Promise<void> {
       [
         'obligations required, not applicable and unknown',
         ['required', 'not-applicable', 'unknown'].every((state) => states.includes(state)),
+      ],
+      [
+        'a declaration of works required above €30,000 and with two subcontractors',
+        worksDeclarations.some((e) => e.reason === 'threshold-reached') &&
+          worksDeclarations.some((e) => e.reason === 'several-subcontractors'),
       ],
       [
         'regions and project scope, recorded and not recorded',

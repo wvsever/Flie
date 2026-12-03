@@ -1377,6 +1377,7 @@ function officialContexts(env: Env): OfficialContextSource | null {
 function complianceDeps(c: Context): ComplianceDeps {
   return {
     declarations: new D1DeclarationStore(c.env.DB),
+    chain: new D1ChainStore(c.env.DB),
     evidence: new D1EvidenceStore(c.env.DB),
     policy: new D1CompliancePolicyStore(c.env.DB),
     store: c.sites.store,

@@ -223,6 +223,8 @@ export interface Project {
   readonly contractRole: ContractRole | null;
   /** Subcontracting levels below the company: 0, 1, or 2 for two or more. */
   readonly subcontractingLevels: number | null;
+  /** Whether the works need a prior notice under the Welfare Act; null unrecorded (ADR 0042). */
+  readonly priorNotice: boolean | null;
   readonly state: RecordState;
   readonly version: number;
 }
@@ -405,6 +407,9 @@ export type ComplianceNextAction =
   | 'record-declaration'
   | 'record-region'
   | 'configure-ciao-start'
+  | 'declare-works-before-start'
+  | 'inform-contractor-before-subcontracting'
+  | 'record-contract-and-chain'
   | 'ask-adviser';
 
 export interface ComplianceEvaluation {
@@ -418,7 +423,7 @@ export interface ComplianceEvaluation {
   readonly timing?: ComplianceTiming;
 }
 
-export type ComplianceTiming = 'before-work-each-day' | 'in-real-time';
+export type ComplianceTiming = 'before-work-each-day' | 'in-real-time' | 'before-works-start';
 
 export interface ComplianceRule {
   readonly obligation: ObligationId;
@@ -449,6 +454,9 @@ export interface SiteCompliance {
     readonly contractValueExclVatCents?: number | null;
     readonly contractRole?: ContractRole | null;
     readonly projectSubcontractingLevels?: number | null;
+    /** From the project's chain or levels (ADR 0042); absent from older records. */
+    readonly subcontractors?: 'none' | 'one' | 'several' | 'unclear' | null;
+    readonly priorNotice?: boolean | null;
   };
   readonly evaluations: readonly ComplianceEvaluation[];
   /** The people assigned to the site that day, supervisors first, with their own duties. */

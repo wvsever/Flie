@@ -437,8 +437,7 @@ export const pagesEn = {
   'compliance.state.required': 'Required',
   'compliance.state.not-applicable': 'Not applicable',
   'compliance.state.unknown': 'Not decided yet',
-  'compliance.reason.threshold-reached':
-    'The recorded declaration is in scope and reaches the threshold.',
+  'compliance.reason.threshold-reached': 'The recorded facts are in scope and reach the threshold.',
   'compliance.reason.activity-not-covered': 'The declared activity is not covered by this rule.',
   'compliance.reason.below-threshold': 'The declared amount is below the threshold.',
   'compliance.reason.before-cleaning-start': 'Before the start date for cleaning.',
@@ -447,6 +446,24 @@ export const pagesEn = {
   'compliance.reason.not-in-force': 'This rule is no longer in force on this day.',
   'compliance.reason.other-region': 'This rule belongs to another region.',
   'compliance.reason.no-duty-for-party': 'This rule gives the company no duty here.',
+  'compliance.reason.several-subcontractors':
+    'The company engaged two or more subcontractors on this project: no amount is exempt.',
+  'compliance.reason.prior-notice-works':
+    'The works need a prior notice under the Welfare Act, so the exemption below the thresholds does not apply.',
+  'compliance.reason.engaged-subcontractor':
+    'The company, as a subcontractor, engaged a subcontractor of its own on this project.',
+  'compliance.reason.no-subcontractor':
+    'The company, as a subcontractor, engaged no subcontractor on this project.',
+  'compliance.reason.contract-role-unknown':
+    'The project does not record whether the company is main contractor or subcontractor.',
+  'compliance.reason.contract-value-unknown':
+    'The project has no contract value excluding VAT recorded.',
+  'compliance.reason.subcontractors-unknown':
+    'Neither the chain of companies nor the subcontracting levels of the project are recorded.',
+  'compliance.reason.subcontractor-count-unclear':
+    'Below €5,000 it depends on whether a subcontractor’s own subcontractors count, which the law does not settle.',
+  'compliance.reason.prior-notice-unknown':
+    'Below the thresholds it depends on whether the works need a prior notice under the Welfare Act, which is not recorded.',
   'compliance.reason.activity-unknown':
     'This site has no declaration of works for this day, and the declared activity and amount decide which of these apply.',
   'compliance.reason.activity-not-modelled': 'Flie does not model this activity.',
@@ -475,6 +492,11 @@ export const pagesEn = {
   'compliance.action.record-region': 'record the region of this site',
   'compliance.action.configure-ciao-start':
     'ask whoever runs the installation to set the CIaO start date',
+  'compliance.action.declare-works-before-start':
+    'declare the works to the NSSO before they start, and record the declaration in the chain',
+  'compliance.action.inform-contractor-before-subcontracting':
+    'tell your contractor in writing before you engage a subcontractor',
+  'compliance.action.record-contract-and-chain': 'record the project’s contract and chain',
   'compliance.action.ask-adviser': 'ask your adviser or social secretariat whether it applies',
   'personDuties.title': 'People on site ({count})',
   'personDuties.none': 'No one is assigned to this site on this day.',
@@ -568,6 +590,7 @@ export const pagesEn = {
   'compliance.timing.before-work-each-day': 'Due: each working day, before work begins.',
   'compliance.timing.in-real-time':
     'Due: when it happens; the service refuses a registration more than 10 minutes late.',
+  'compliance.timing.before-works-start': 'Due: before the works start.',
   'myDuties.realTime':
     'Register at the moment itself: a registration more than 10 minutes late is refused and cannot be corrected.',
   'copy.show': 'Copy for the customer',
@@ -1187,6 +1210,9 @@ export const pagesEn = {
   'scope.levels1': 'one level of subcontractors',
   'scope.levels2': 'two or more levels of subcontractors',
   'scope.noLevels': 'subcontracting not recorded',
+  'scope.priorNotice': 'works need a prior notice',
+  'scope.noPriorNoticeNeeded': 'works need no prior notice',
+  'scope.noPriorNotice': 'prior notice not recorded',
   'scope.project': 'Project: {facts}',
   'scope.changed.declaration': 'declaration of works',
   'scope.changed.ciaoStart': 'CIaO start date',
@@ -1194,6 +1220,7 @@ export const pagesEn = {
   'scope.changed.project': 'project',
   'scope.changed.value': 'contract value',
   'scope.changed.chain': 'subcontracting chain',
+  'scope.changed.priorNotice': 'prior notice',
   'compliance.changed': 'Changed since it was kept: {facts}.',
   'compliance.changedRule': 'The rule or its result changed since it was kept.',
   'region.title': 'Region',
@@ -1206,10 +1233,13 @@ export const pagesEn = {
   'region.cleared': 'Region removed.',
   'projectScope.title': 'Contract and chain',
   'projectScope.hint':
-    'The rules for declarations of works and subcontracting chains will read these facts. Until one is recorded, a rule that needs it stays unknown. No rule reads them yet.',
+    'The declaration of works reads these facts, with the chain of companies below when it is recorded. Until one is recorded, a rule that needs it stays unknown.',
   'projectScope.value': 'Contract value excluding VAT (€)',
   'projectScope.role': 'Your company is',
   'projectScope.levels': 'Subcontracting below your company',
+  'projectScope.priorNotice': 'The works need a prior notice under the Welfare Act',
+  'projectScope.yes': 'Yes',
+  'projectScope.no': 'No',
   'projectScope.notRecorded': 'Not recorded',
   'projectScope.save': 'Save',
   'projectScope.saved': 'Saved.',
@@ -1765,7 +1795,7 @@ export const pagesEn = {
   'ready.readyWorkers': 'Ready: {names}.',
   'ready.readySites': 'Sites ready: {names}.',
   'ready.noClaim':
-    'Flie checks only what is recorded here. It does not check with any government service and never says that a declaration, Limosa notification or Dimona exists. Whether a declaration of works is required is not decided yet, because its law is not recorded.',
+    'Flie checks only what is recorded here. It does not check with any government service and never says that a declaration, Limosa notification or Dimona exists. Whether a declaration of works is required is shown on the Obligations page; this check does not list it yet.',
   'ready.openSite': 'Open the site',
   'ready.openWorkers': 'Open Workers',
   'ready.openDossier': 'Open the dossier',

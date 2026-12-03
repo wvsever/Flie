@@ -441,7 +441,7 @@ export const pagesNl: PageMessages = {
   'compliance.state.not-applicable': 'Niet van toepassing',
   'compliance.state.unknown': 'Nog niet bepaald',
   'compliance.reason.threshold-reached':
-    'De vastgelegde aangifte valt onder de regel en bereikt de drempel.',
+    'De vastgelegde gegevens vallen onder de regel en bereiken de drempel.',
   'compliance.reason.activity-not-covered': 'De aangegeven activiteit valt niet onder deze regel.',
   'compliance.reason.below-threshold': 'Het aangegeven bedrag ligt onder de drempel.',
   'compliance.reason.before-cleaning-start': 'Vóór de startdatum voor schoonmaak.',
@@ -450,6 +450,24 @@ export const pagesNl: PageMessages = {
   'compliance.reason.not-in-force': 'Deze regel geldt op deze dag niet meer.',
   'compliance.reason.other-region': 'Deze regel hoort bij een ander gewest.',
   'compliance.reason.no-duty-for-party': 'Deze regel legt het bedrijf hier geen plicht op.',
+  'compliance.reason.several-subcontractors':
+    'Het bedrijf deed op dit project een beroep op twee of meer onderaannemers: geen enkel bedrag is vrijgesteld.',
+  'compliance.reason.prior-notice-works':
+    'Voor de werken is een voorafgaande kennisgeving volgens de Welzijnswet nodig, dus geldt de vrijstelling onder de drempels niet.',
+  'compliance.reason.engaged-subcontractor':
+    'Het bedrijf deed als onderaannemer zelf een beroep op een onderaannemer op dit project.',
+  'compliance.reason.no-subcontractor':
+    'Het bedrijf deed als onderaannemer geen beroep op een onderaannemer op dit project.',
+  'compliance.reason.contract-role-unknown':
+    'Het project legt niet vast of het bedrijf hoofdaannemer of onderaannemer is.',
+  'compliance.reason.contract-value-unknown':
+    'Het project heeft geen contractwaarde zonder btw vastgelegd.',
+  'compliance.reason.subcontractors-unknown':
+    'Noch de keten van bedrijven noch de onderaannemingsniveaus van het project zijn vastgelegd.',
+  'compliance.reason.subcontractor-count-unclear':
+    'Onder € 5.000 hangt het ervan af of de onderaannemers van een onderaannemer meetellen, wat de wet niet regelt.',
+  'compliance.reason.prior-notice-unknown':
+    'Onder de drempels hangt het ervan af of de werken een voorafgaande kennisgeving volgens de Welzijnswet nodig hebben, wat niet vastgelegd is.',
   'compliance.reason.activity-unknown':
     'Voor deze werf is op deze dag geen aangifte van werken vastgelegd, en de aangegeven activiteit en het bedrag bepalen welke hiervan gelden.',
   'compliance.reason.activity-not-modelled': 'Flie modelleert deze activiteit niet.',
@@ -478,6 +496,12 @@ export const pagesNl: PageMessages = {
   'compliance.action.record-region': 'leg het gewest van deze werf vast',
   'compliance.action.configure-ciao-start':
     'vraag wie de installatie beheert om de startdatum van CIaO in te stellen',
+  'compliance.action.declare-works-before-start':
+    'geef de werken aan bij de RSZ voor ze beginnen, en leg de aangifte vast in de keten',
+  'compliance.action.inform-contractor-before-subcontracting':
+    'breng je aannemer schriftelijk op de hoogte voor je een onderaannemer inschakelt',
+  'compliance.action.record-contract-and-chain':
+    'leg het contract en de keten van het project vast',
   'compliance.action.ask-adviser': 'vraag je adviseur of sociaal secretariaat of ze geldt',
   'personDuties.title': 'Mensen op de werf ({count})',
   'personDuties.none': 'Niemand is op deze dag aan deze werf toegewezen.',
@@ -570,6 +594,7 @@ export const pagesNl: PageMessages = {
   'compliance.timing.before-work-each-day': 'Uiterlijk: elke werkdag, voor het werk begint.',
   'compliance.timing.in-real-time':
     'Uiterlijk: op het moment zelf; de dienst weigert een registratie die meer dan 10 minuten te laat is.',
+  'compliance.timing.before-works-start': 'Uiterlijk: voor de werken beginnen.',
   'myDuties.realTime':
     'Registreer op het moment zelf: een registratie die meer dan 10 minuten te laat is, wordt geweigerd en kan niet meer verbeterd worden.',
   'copy.show': 'Kopie voor de klant',
@@ -1203,6 +1228,9 @@ export const pagesNl: PageMessages = {
   'scope.levels1': 'één niveau onderaannemers',
   'scope.levels2': 'twee of meer niveaus onderaannemers',
   'scope.noLevels': 'onderaanneming niet vastgelegd',
+  'scope.priorNotice': 'werken met voorafgaande kennisgeving',
+  'scope.noPriorNoticeNeeded': 'werken zonder voorafgaande kennisgeving',
+  'scope.noPriorNotice': 'voorafgaande kennisgeving niet vastgelegd',
   'scope.project': 'Project: {facts}',
   'scope.changed.declaration': 'aangifte van werken',
   'scope.changed.ciaoStart': 'startdatum CIaO',
@@ -1210,6 +1238,7 @@ export const pagesNl: PageMessages = {
   'scope.changed.project': 'project',
   'scope.changed.value': 'contractwaarde',
   'scope.changed.chain': 'onderaannemingsketen',
+  'scope.changed.priorNotice': 'voorafgaande kennisgeving',
   'compliance.changed': 'Gewijzigd sinds het bewaard werd: {facts}.',
   'compliance.changedRule': 'De regel of het resultaat is gewijzigd sinds het bewaard werd.',
   'region.title': 'Gewest',
@@ -1222,10 +1251,14 @@ export const pagesNl: PageMessages = {
   'region.cleared': 'Gewest verwijderd.',
   'projectScope.title': 'Contract en keten',
   'projectScope.hint':
-    'De regels voor aangiften van werken en onderaannemingsketens zullen deze gegevens lezen. Zolang een gegeven niet vastgelegd is, blijft een regel die het nodig heeft onbekend. Nog geen enkele regel leest ze.',
+    'De aangifte van werken leest deze gegevens, en de keten van bedrijven hieronder als die vastgelegd is. Zolang een gegeven niet vastgelegd is, blijft een regel die het nodig heeft onbekend.',
   'projectScope.value': 'Contractwaarde zonder btw (€)',
   'projectScope.role': 'Je bedrijf is',
   'projectScope.levels': 'Onderaanneming onder je bedrijf',
+  'projectScope.priorNotice':
+    'De werken hebben een voorafgaande kennisgeving volgens de Welzijnswet nodig',
+  'projectScope.yes': 'Ja',
+  'projectScope.no': 'Nee',
   'projectScope.notRecorded': 'Niet vastgelegd',
   'projectScope.save': 'Bewaren',
   'projectScope.saved': 'Bewaard.',
@@ -1786,7 +1819,7 @@ export const pagesNl: PageMessages = {
   'ready.readyWorkers': 'Klaar: {names}.',
   'ready.readySites': 'Werven klaar: {names}.',
   'ready.noClaim':
-    'Flie controleert alleen wat hier is ingevuld. Het controleert niets bij een overheidsdienst en zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat. Of een aangifte van werken nodig is, is nog niet beslist, omdat de wet erachter niet is vastgelegd.',
+    'Flie controleert alleen wat hier is ingevuld. Het controleert niets bij een overheidsdienst en zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat. Of een aangifte van werken nodig is, staat op de pagina Verplichtingen; deze controle toont het nog niet.',
   'ready.openSite': 'De werf openen',
   'ready.openWorkers': 'Medewerkers openen',
   'ready.openDossier': 'Het dossier openen',

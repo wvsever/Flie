@@ -89,7 +89,7 @@ Read on 3 December 2026 from the copies above. This records wording for the regi
 - **Declaration of works** (§ 7): before the works start, the contractor engaged by the principal gives RSZ the information to assess the works and identify the principal and every subcontractor; a subcontractor who engages another must tell the contractor in writing first; start and end dates and withdrawn subcontractors are reported too. A builder-seller and a company doing such works for its own account count as contractor.
 - **Penalty** (§ 8): 5% of the undeclared works excluding VAT, for the contractor and for a subcontractor who did not inform.
 - **Thresholds** (§ 9): the King may limit §§ 7 and 8 to works above an amount without a subcontractor and above another amount with one subcontractor; never for the works of § 1, 1°, b), the other works that need a prior notice under the Welfare Act. The amounts themselves are not in the Act.
-- **Private customers** (§ 10): the article does not apply to a natural person who orders works only for private purposes.
+- **Private customers** (§ 10): the article does not apply to the principal who is a natural person ordering works only for private purposes. It names the principal, not the contractor: RSZ's [declaration of works FAQ](https://www.socialsecurity.be/site_nl/employer/applics/ddt/general/faq.htm) says the contractor still declares such works and marks the principal as a private person, who owes no withholding.
 - **Future law:** Justel marks a version of art. 30bis amended by the Act of 26 December 2022, art. 49, with an entry into force still to be set.
 
 ### The declaration threshold

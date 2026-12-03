@@ -924,11 +924,11 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 ## D-74173963-02d4-4a0b-adfe-f83b3eda837c
 
-**Declaration of works as a validated rule from art. 30bis and art. 31 of the royal decree of 27 December 2007 (proposed)**
+**Declaration of works as a validated rule from art. 30bis and art. 31 of the royal decree of 27 December 2007**
 
-**Status** — Proposed, 3 December 2026; awaiting the project owner's acceptance. Not built.
+**Status** — Accepted by the project owner, 3 December 2026, and built locally with synthetic data. Not yet checked by a specialist.
 
-**Decision and reason** — Replace the unvalidated declaration-of-works rule with a validated version 2 from the day it ships. It reads the project's contract role and value, the subcontractors below the company in the recorded chain, and two new project facts (a private client ordering for private purposes; works needing a prior notice). It says required, not applicable or unknown with the exemptions of art. 31 as amended from 1 January 2014: below €30,000 without a subcontractor, below €5,000 with one, none with two or more or for works needing a prior notice. A subcontractor is told to inform its contractor in writing before engaging a subcontractor. Unclear counting stays unknown. The instrument and effective date are now recorded in [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819).
+**Decision and reason** — Replace the unvalidated declaration-of-works rule with a validated version 2 from the day it ships. It reads the project's contract role and value, the subcontractors below the company in the recorded chain, and a new project fact: whether the works need a prior notice. The proposed private-client fact was dropped while building: § 10 exempts the private principal, not the contractor, and RSZ's FAQ says the contractor still declares such works ([amendment](adr/0042-declaration-of-works-rule.md#amendment-built-3-december-2026)). It says required, not applicable or unknown with the exemptions of art. 31 as amended from 1 January 2014: below €30,000 without a subcontractor, below €5,000 with one, none with two or more or for works needing a prior notice. A subcontractor is told to inform its contractor in writing before engaging a subcontractor. Unclear counting stays unknown. The instrument and effective date are now recorded in [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819).
 
 **Alternatives considered** — Applying the thresholds from 2014 to past days, which would change days version 1 decided; counting subcontracting levels instead of subcontractors, which the decree does not do; treating a missing private-client or prior-notice fact as "no", which would be a guess; treating the declaration as done once a reference is recorded, which mixes evidence with the duty.
 

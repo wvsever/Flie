@@ -25,6 +25,9 @@ import { groupByProject, lines, scopeFacts, type ComplianceLine } from './compli
 /** Reasons the server gives that this page has words for (domain/compliance.ts). */
 const REASONS: readonly string[] = [
   'threshold-reached',
+  'several-subcontractors',
+  'prior-notice-works',
+  'engaged-subcontractor',
   'activity-not-covered',
   'below-threshold',
   'before-cleaning-start',
@@ -33,6 +36,7 @@ const REASONS: readonly string[] = [
   'not-in-force',
   'other-region',
   'no-duty-for-party',
+  'no-subcontractor',
   'activity-unknown',
   'activity-not-modelled',
   'declaration-unknown',
@@ -41,6 +45,11 @@ const REASONS: readonly string[] = [
   'region-unknown',
   'rule-not-validated',
   'period-not-validated',
+  'contract-role-unknown',
+  'contract-value-unknown',
+  'subcontractors-unknown',
+  'subcontractor-count-unclear',
+  'prior-notice-unknown',
 ];
 
 /**
@@ -445,6 +454,8 @@ export class ComplianceCard implements OnInit {
     if (action === 'record-declaration' || action === 'record-region')
       return ['/sites', site.worksiteId];
     if (action === 'register-ciaw-before-work') return ['/official-attendance'];
+    // A project's contract and chain are recorded in its row on the Sites page.
+    if (action === 'record-contract-and-chain') return ['/sites'];
     return null;
   }
 }
