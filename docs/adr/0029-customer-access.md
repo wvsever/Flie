@@ -50,9 +50,9 @@ Implemented locally with synthetic data: customer records, invitations, sign-in,
 - **Flags.** A customer has at most one open flag per visit. Once the office resolves it, the customer may flag that visit again.
 - **Kept apart.** A customer invitation is refused for an identity that belongs to a member, and a member invitation for one that belongs to a customer. Customer invitations are refused on demo installations, as member invitations are.
 - **Rate limits.** Every request from a signed-in customer counts against the change limit under the customer's key. A refusal is logged but not shown to administrators yet.
-- **Retention.** Expired and revoked customer sessions and spent customer invitations are deleted nightly. Customers and visits follow ended-record retention (see the [amendment on ending access, export and erasure](#amendment-ending-access-export-and-erasure-proposed-3-december-2026)).
+- **Retention.** Expired and revoked customer sessions and spent customer invitations are deleted nightly. Customers and visits follow ended-record retention (see the [amendment on ending access, export and erasure](#amendment-ending-access-export-and-erasure-accepted-3-december-2026)).
 
-Not yet done in this slice: the read-only link (now done; see the [second slice](#second-slice-the-read-only-link-3-december-2026)), photos (slice 3) and approvals (slice 4). Deactivation when access ends, export, erasure and retention of customers and visits came later (see the [amendment](#amendment-ending-access-export-and-erasure-proposed-3-december-2026)).
+Not yet done in this slice: the read-only link (now done; see the [second slice](#second-slice-the-read-only-link-3-december-2026)), photos (slice 3) and approvals (slice 4). Deactivation when access ends, export, erasure and retention of customers and visits came later (see the [amendment](#amendment-ending-access-export-and-erasure-accepted-3-december-2026)).
 
 ## Second slice: the read-only link (3 December 2026)
 
@@ -68,9 +68,9 @@ Implemented locally with synthetic data (migration 0038, `project_links`). In th
 - **Retention.** The nightly run deletes links 30 days after they were revoked or expired, as invitations, and the links of a project archived more than 30 days ago. An archived project is deleted by the ended-records sweep only once its links are gone, so the night never fails on them.
 - **The page.** `/customer/link` sits in the lazily loaded customer routes, outside the customer sign-in guard, and its words are in the page catalogues, so the first download does not grow.
 
-## Amendment: ending access, export and erasure (proposed 3 December 2026)
+## Amendment: ending access, export and erasure (accepted 3 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Implemented locally with synthetic data (migration 0039).
+Status: accepted by the project owner on 3 December 2026. Implemented locally with synthetic data (migration 0039).
 
 - **Deactivation when access ends.** The nightly run deactivates an active customer who has no access row covering today or a later day on an active project, once they have had access or were added more than 7 days ago (the invitation lifetime, so the office can add a customer and grant access later). Sessions and pending invitations are revoked in the same batch; the audit event `customer.deactivated` names no member and carries `reason: no-access-left`. At most 50 customers a night; the update checks again for current access, so a grant made meanwhile wins. Safe to repeat.
 - **Back by giving access.** Deactivation is not final. Giving a deactivated customer who is not erased access that runs today or later makes them active again in the same batch (`customer.reactivated`), and they sign in with the identity already bound. There is no separate reactivate action: a customer made active without access would be deactivated again the same night, and a new record for the same person could not take the identity still bound to the old one. Access only in the past is refused (`customer-deactivated`); an erased customer is refused (`already-erased`).
