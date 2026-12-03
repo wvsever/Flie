@@ -46,6 +46,7 @@ const REASONS: readonly string[] = [
   'rule-not-validated',
   'period-not-validated',
   'contract-role-unknown',
+  'contract-role-conflict',
   'contract-value-unknown',
   'subcontractors-unknown',
   'subcontractor-count-unclear',

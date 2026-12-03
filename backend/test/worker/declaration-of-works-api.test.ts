@@ -110,7 +110,7 @@ describe('the declaration of works, version 2', () => {
       state: 'required',
       reason: 'prior-notice-works',
       nextAction: 'declare-works-before-start',
-      timing: 'before-works-start',
+      timing: 'fifteen-days-before-works-start',
     });
 
     await patchProject({ priorNotice: false, contractValueExclVatEur: 30_000 });
@@ -141,14 +141,7 @@ describe('the declaration of works, version 2', () => {
     });
     expect(await declaration()).toMatchObject({ reason: 'below-threshold' });
 
-    // An ended subcontractor does not count; one still working does.
-    await addParty({
-      role: 'subcontractor',
-      parentId: own,
-      name: 'Old (synth)',
-      endsOn: '2026-12-01',
-    });
-    expect(await declaration()).toMatchObject({ reason: 'below-threshold' });
+    // One direct subcontractor below €5,000: still exempt.
     const direct = await addParty({ role: 'subcontractor', parentId: own, name: 'Roofer (synth)' });
     expect(await declaration()).toMatchObject({ state: 'not-applicable' });
 
@@ -166,6 +159,52 @@ describe('the declaration of works, version 2', () => {
       state: 'required',
       reason: 'several-subcontractors',
     });
+  });
+
+  it('keeps counting a subcontractor whose contract ended', async () => {
+    await patchProject({
+      contractRole: 'main-contractor',
+      contractValueExclVatEur: 4_000,
+      priorNotice: false,
+    });
+    const client = await addParty({ role: 'client', name: 'Owner (synthetic)' });
+    const own = await addParty({
+      role: 'main-contractor',
+      parentId: client,
+      name: 'Synthetic Builders',
+      ownCompany: true,
+    });
+    for (const name of ['Old (synth)', 'Older (synth)'])
+      await addParty({ role: 'subcontractor', parentId: own, name, endsOn: '2026-12-01' });
+    expect(await declaration()).toMatchObject({ reason: 'several-subcontractors' });
+  });
+
+  it('stays unknown when the chain and the project disagree on the role', async () => {
+    await patchProject({ contractRole: 'subcontractor', contractValueExclVatEur: 50_000 });
+    const client = await addParty({ role: 'client', name: 'Owner (synthetic)' });
+    await addParty({
+      role: 'main-contractor',
+      parentId: client,
+      name: 'Synthetic Builders',
+      ownCompany: true,
+    });
+    expect(await declaration()).toMatchObject({
+      state: 'unknown',
+      reason: 'contract-role-conflict',
+      nextAction: 'record-contract-and-chain',
+    });
+  });
+
+  it('does not fall back to the levels when the chain does not record the company', async () => {
+    await patchProject({
+      contractRole: 'main-contractor',
+      contractValueExclVatEur: 4_000,
+      subcontractingLevels: 0,
+      priorNotice: false,
+    });
+    const client = await addParty({ role: 'client', name: 'Owner (synthetic)' });
+    await addParty({ role: 'main-contractor', parentId: client, name: 'Other builder (synth)' });
+    expect(await declaration()).toMatchObject({ reason: 'subcontractors-unknown' });
   });
 
   it('gives the company as subcontractor the duty to inform its contractor', async () => {

@@ -29,7 +29,12 @@ import {
   type RuleVersion,
   type SiteFacts,
 } from '../domain/compliance';
-import { subcontractorsFromLevels, subcontractorsOn, type ChainParty } from '../domain/chain';
+import {
+  ownRoleIn,
+  subcontractorsFromLevels,
+  subcontractorsIn,
+  type ChainParty,
+} from '../domain/chain';
 import { declarationOn, type SiteDeclaration } from '../domain/declarations';
 import { hasPermission } from '../domain/roles';
 import type { Project, SiteRole, Worksite } from '../domain/sites';
@@ -199,10 +204,15 @@ function siteFacts(
   date: LocalDate,
 ): { readonly facts: SiteFacts; readonly inputs: ComplianceInputs } {
   // The chain decides when it records the company; otherwise the project's levels, if any.
+  // A recorded chain decides, and one that does not record the company leaves the count
+  // unknown; only without any chain do the project's levels speak.
   const subcontractors =
     project === null
       ? null
-      : (subcontractorsOn(chain, date) ?? subcontractorsFromLevels(project.subcontractingLevels));
+      : chain.length > 0
+        ? subcontractorsIn(chain)
+        : subcontractorsFromLevels(project.subcontractingLevels);
+  const chainRole = project === null ? null : ownRoleIn(chain);
   const declaration = declarationOn(
     declarations.filter((candidate) => candidate.worksiteId === site.id),
     date,
@@ -221,6 +231,7 @@ function siteFacts(
     projectSubcontractingLevels: project?.subcontractingLevels ?? null,
     subcontractors,
     priorNotice: project?.priorNotice ?? null,
+    chainRole,
   };
   return {
     inputs,
@@ -241,6 +252,7 @@ function siteFacts(
       projectSubcontractingLevels: project?.subcontractingLevels ?? null,
       subcontractors,
       priorNotice: inputs.priorNotice ?? null,
+      chainRole,
     },
   };
 }

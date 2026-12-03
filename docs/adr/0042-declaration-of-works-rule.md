@@ -62,7 +62,7 @@ One fact is not stored where the rule needs it: a site's activity is read today 
 ## Open points
 
 - **What "één enkel onderaannemer" counts.** The contractor's direct subcontractors or every subcontractor in the chain ([Q-411eada9-d388-4d58-9c13-15f98b6c0d40](../open-questions-details.md#q-411eada9-d388-4d58-9c13-15f98b6c0d40)). To be asked of RSZ ([question 14](../questions-for-rsz.md#declaration-of-works)) and kept unknown until answered.
-- **A subcontractor whose contract ended.** Art. 31 exempts contractors "die geen beroep doen op een onderaannemer" and does not say whether one that has left still counts. Leaving it out of the count, as above, is this proposal's reading and needs the specialist's check.
+- **A subcontractor whose contract ended.** Settled by the [AI review amendment](#amendment-ai-review-3-december-2026): it keeps counting.
 - **Works of § 1, 1°, a), that also need a prior notice.** § 9, third paragraph, names the works of § 1, 1°, b), the other works that need a prior notice. Whether construction works that need one also lose the exemption is not said in the text. The rule treats every recorded prior notice as ending the exemption until a specialist confirms. The prior-notice criteria themselves are in arts. 45 and 26 of the royal decree of 25 January 2001, read on 3 December 2026 ([legal sources](../legal-sources.md#the-prior-notice-for-construction-sites)); a person still records the answer.
 - **Where a site's activity is recorded** when it has no declaration of works yet. Until that is settled, such a site stays unknown under line 1.
 - **Works beyond construction and ready-mixed concrete** that the VAT definition covers, and the works needing a prior notice, are recorded by a person, not derived. Their legal list is not modelled.
@@ -102,3 +102,21 @@ Built as decided above, with these differences. Each one keeps a result unknown 
 - **Version dates.** Version 2 decides from 3 December 2026; version 1 now ends that day.
 - **Demo data.** The demo company shows two required cases: the Bruges house above €30,000 and the flats with two subcontractors in its chain. The other sites stay unknown for their own reasons: no declaration of works recorded, or cleaning, which this rule does not model. The [demo guide](../demo-guide.md) shows how to reach the below-threshold and unclear-count cases by changing the house's contract and chain.
 - **Ready-to-start (BC11)** still skips the declaration of works; its note on the page now points to the Obligations page instead of saying the law is not recorded.
+
+## Amendment: AI review, 3 December 2026
+
+The project owner has no human adviser, so a second AI model reviewed the rule against the legal texts without seeing this design's reasoning. That review is a second reading, **not legal validation**. Each finding below was checked against the texts before anything changed, and every change makes Flie say "required" or "unknown" more often, never "not applicable".
+
+- **An ended subcontractor keeps counting.** § 9 limits the exemption to works "waarvoor geen beroep is gedaan op een onderaannemer". RSZ's [FAQ](https://www.socialsecurity.be/site_nl/employer/applics/ddt/general/faq.htm) says that when an exemption condition no longer holds during the works, the contractor must "alsnog de werken melden". The count now includes every subcontractor below the company in the chain, whatever its dates. This replaces the counting rule of the decision and of the built amendment.
+- **The chain and the project must agree on the company's role.** Where the chain records the company, its role there is used. When it differs from the project's recorded role, or the company sits in the chain as the client, the rule is unknown (`contract-role-conflict`). A chain that does not record the company leaves the count unknown, instead of falling back to the project's levels.
+- **At least 15 calendar days.** The FAQ asks for the declaration "tenminste 15 kalenderdagen voor aanvang van de werken" on a temporary or mobile construction site and for asbestos removal. The timing is now `fifteen-days-before-works-start`, worded as RSZ's request.
+- **What the contract value means.** The FAQ: "Het bedrag van de werken is de som van de bedragen van de contracten op de werkplaats", and for open-ended works the yearly amount. **Contract and chain** now says so under the value and warns against splitting one job over several projects. Flie does not add up several projects on one site.
+- **What a prior notice means.** The field now explains the criteria of arts. 45 and 26 of the royal decree of 25 January 2001 and includes asbestos removal, which RSZ says must be mentioned in the declaration.
+
+Recorded, not changed:
+
+- **The literal reading of § 1, 1°, b)** ("de andere werken") may leave construction works with a prior notice inside the exemption. Welfare Act art. 6ter calls the 30bis declaration itself the "voorafgaande aangifte". The rule keeps treating a recorded prior notice as ending the exemption, which can only say "required" more often.
+- **"Eén enkel onderaannemer":** § 1, 4°, defines a subcontractor "hetzij rechtstreeks, hetzij onrechtstreeks, in welk stadium ook", which leans to counting the whole chain. The case stays unknown.
+- **Lot contractors and partnerships.** Several contractors hired separately by one principal each declare (§ 7). RSZ says a partnership's partners are declared as its subcontractors, and subcontractors without staff count. A company that records itself as a lot contractor's subcontractor gets a wrong answer; the guide on **Contract and chain** does not prompt for this yet.
+- **Own-account and builder-seller contractors.** Art. 31 exempts works "die aan hen zijn toevertrouwd"; nothing is entrusted to them, so the thresholds may not apply. They should not rely on a "not applicable".
+- **`validated`** means the instrument and its date are recorded (ADR 0025). It does not mean a specialist checked the rule; the release notes must say so.

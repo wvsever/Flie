@@ -30,6 +30,7 @@ const construction: SiteFacts = {
   projectSubcontractingLevels: null,
   subcontractors: null,
   priorNotice: null,
+  chainRole: null,
 };
 
 const state = (

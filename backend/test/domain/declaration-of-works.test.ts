@@ -10,8 +10,9 @@ import {
   type Subcontractors,
 } from '../../src/domain/compliance';
 import {
+  ownRoleIn,
   subcontractorsFromLevels,
-  subcontractorsOn,
+  subcontractorsIn,
   type ChainParty,
 } from '../../src/domain/chain';
 
@@ -32,6 +33,7 @@ const base: SiteFacts = {
   projectSubcontractingLevels: null,
   subcontractors: 'none',
   priorNotice: false,
+  chainRole: null,
 };
 const company = (facts: Partial<SiteFacts>) =>
   evaluate(RULES, 'declaration-of-works', { ...base, ...facts }, 'company');
@@ -77,7 +79,7 @@ describe('version 2 of the declaration of works', () => {
       state: 'required',
       reason: 'threshold-reached',
       nextAction: 'declare-works-before-start',
-      timing: 'before-works-start',
+      timing: 'fifteen-days-before-works-start',
     });
     expect(company({ subcontractors: 'several', contractValueExclVatEur: null })).toMatchObject({
       state: 'required',
@@ -167,6 +169,19 @@ describe('version 2 of the declaration of works', () => {
     });
   });
 
+  it('takes the role from the chain and stays unknown when the two disagree', () => {
+    expect(
+      company({ contractRole: null, chainRole: 'main-contractor', contractValueExclVatEur: 30_000 })
+        .state,
+    ).toBe('required');
+    expect(company({ contractRole: 'subcontractor', chainRole: 'main-contractor' })).toMatchObject({
+      state: 'unknown',
+      reason: 'contract-role-conflict',
+      nextAction: 'record-contract-and-chain',
+    });
+    expect(company({ chainRole: 'client' })).toMatchObject({ reason: 'contract-role-conflict' });
+  });
+
   it('gives a person on site no duty', () => {
     expect(
       evaluate(
@@ -203,34 +218,36 @@ describe('counting subcontractors from the chain', () => {
   const own = party({ id: 'own', role: 'main-contractor', parentId: 'client', ownCompany: true });
 
   it('is null without the company in the chain', () => {
-    expect(subcontractorsOn([], DAY)).toBeNull();
-    expect(subcontractorsOn([client, party({ parentId: 'client' })], DAY)).toBeNull();
+    expect(subcontractorsIn([])).toBeNull();
+    expect(subcontractorsIn([client, party({ parentId: 'client' })])).toBeNull();
   });
 
   it('counts none, one and several direct subcontractors', () => {
-    expect(subcontractorsOn([client, own], DAY)).toBe('none');
-    expect(subcontractorsOn([client, own, party({ parentId: 'own' })], DAY)).toBe('one');
+    expect(subcontractorsIn([client, own])).toBe('none');
+    expect(subcontractorsIn([client, own, party({ parentId: 'own' })])).toBe('one');
     expect(
-      subcontractorsOn([client, own, party({ parentId: 'own' }), party({ parentId: 'own' })], DAY),
+      subcontractorsIn([client, own, party({ parentId: 'own' }), party({ parentId: 'own' })]),
     ).toBe('several');
   });
 
-  it('leaves out a subcontractor whose contract ended before the day', () => {
+  it('counts a subcontractor whose contract ended, or has not started yet', () => {
+    // § 9: works for which a subcontractor "is gedaan"; leaving does not undo it.
     const ended = party({ parentId: 'own', endsOn: '2026-12-09' });
-    const endsToday = party({ parentId: 'own', endsOn: DAY });
-    expect(subcontractorsOn([client, own, ended], DAY)).toBe('none');
-    expect(subcontractorsOn([client, own, endsToday], DAY)).toBe('one');
-    // A contract not started yet counts: the company engaged it.
+    expect(subcontractorsIn([client, own, ended])).toBe('one');
+    expect(subcontractorsIn([client, own, ended, party({ parentId: 'own' })])).toBe('several');
     expect(
-      subcontractorsOn([client, own, party({ parentId: 'own', startsOn: '2027-01-01' })], DAY),
+      subcontractorsIn([client, own, party({ parentId: 'own', startsOn: '2027-01-01' })]),
     ).toBe('one');
+  });
+
+  it('names the company’s own role in the chain', () => {
+    expect(ownRoleIn([client, own])).toBe('main-contractor');
+    expect(ownRoleIn([client])).toBeNull();
   });
 
   it('calls one direct subcontractor with its own unclear', () => {
     const direct = party({ id: 'direct', parentId: 'own' });
-    expect(subcontractorsOn([client, own, direct, party({ parentId: 'direct' })], DAY)).toBe(
-      'unclear',
-    );
+    expect(subcontractorsIn([client, own, direct, party({ parentId: 'direct' })])).toBe('unclear');
   });
 
   it('counts only below the company, not beside or above it', () => {
@@ -242,7 +259,7 @@ describe('counting subcontractors from the chain', () => {
       ownCompany: false,
     });
     const sibling = party({ parentId: 'main' });
-    expect(subcontractorsOn([client, main, sub, sibling], DAY)).toBe('none');
+    expect(subcontractorsIn([client, main, sub, sibling])).toBe('none');
   });
 
   it('falls back to the project levels only where they are unambiguous', () => {

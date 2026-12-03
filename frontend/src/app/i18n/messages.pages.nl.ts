@@ -460,6 +460,8 @@ export const pagesNl: PageMessages = {
     'Het bedrijf deed als onderaannemer geen beroep op een onderaannemer op dit project.',
   'compliance.reason.contract-role-unknown':
     'Het project legt niet vast of het bedrijf hoofdaannemer of onderaannemer is.',
+  'compliance.reason.contract-role-conflict':
+    'Het project legt het bedrijf vast als hoofdaannemer of onderaannemer, en de keten van bedrijven zegt iets anders.',
   'compliance.reason.contract-value-unknown':
     'Het project heeft geen contractwaarde zonder btw vastgelegd.',
   'compliance.reason.subcontractors-unknown':
@@ -594,7 +596,8 @@ export const pagesNl: PageMessages = {
   'compliance.timing.before-work-each-day': 'Uiterlijk: elke werkdag, voor het werk begint.',
   'compliance.timing.in-real-time':
     'Uiterlijk: op het moment zelf; de dienst weigert een registratie die meer dan 10 minuten te laat is.',
-  'compliance.timing.before-works-start': 'Uiterlijk: voor de werken beginnen.',
+  'compliance.timing.fifteen-days-before-works-start':
+    'Uiterlijk: minstens 15 kalenderdagen voor de werken op een bouwplaats beginnen, zoals de RSZ vraagt.',
   'myDuties.realTime':
     'Registreer op het moment zelf: een registratie die meer dan 10 minuten te laat is, wordt geweigerd en kan niet meer verbeterd worden.',
   'copy.show': 'Kopie voor de klant',
@@ -1253,6 +1256,10 @@ export const pagesNl: PageMessages = {
   'projectScope.hint':
     'De aangifte van werken leest deze gegevens, en de keten van bedrijven hieronder als die vastgelegd is. Zolang een gegeven niet vastgelegd is, blijft een regel die het nodig heeft onbekend.',
   'projectScope.value': 'Contractwaarde zonder btw (€)',
+  'projectScope.valueHint':
+    'Het totaal van al je contracten voor de werken op deze werf, zonder btw; voor doorlopende werken zonder vast einde het jaarbedrag. Splits één opdracht niet over meerdere projecten.',
+  'projectScope.priorNoticeHint':
+    'Ja als de werf langer dan 30 werkdagen duurt met meer dan 20 werknemers tegelijk, of meer dan 500 mandagen telt, of meer dan vijf werkdagen werken met verhoogd risico heeft (zoals sleuven dieper dan 1,20 m, valgevaar van 5 m of meer, springstoffen), of asbest verwijdert. Niet zeker: laat het niet vastgelegd.',
   'projectScope.role': 'Je bedrijf is',
   'projectScope.levels': 'Onderaanneming onder je bedrijf',
   'projectScope.priorNotice':

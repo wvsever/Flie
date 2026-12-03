@@ -151,8 +151,12 @@ describe('ProjectScope', () => {
     http.expectNone('/api/v1/projects/p1');
     const value = field('value');
     expect(value.getAttribute('aria-invalid')).toBe('true');
-    const error = root.querySelector(`#${value.getAttribute('aria-describedby') ?? 'none'}`);
-    expect(error?.textContent).toContain('at most two decimals');
+    // The error and the hint both describe the field, the error first.
+    const [errorId = 'none', hintId = 'none'] = (
+      value.getAttribute('aria-describedby') ?? ''
+    ).split(' ');
+    expect(root.querySelector(`#${errorId}`)?.textContent).toContain('at most two decimals');
+    expect(root.querySelector(`#${hintId}`)?.textContent).toContain('excluding VAT');
   });
 
   it('shows the server’s refusal of a stale version', async () => {

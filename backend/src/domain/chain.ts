@@ -211,21 +211,17 @@ export function chainProblem(
 }
 
 /**
- * The subcontractors the company engaged on a project on a day, from its chain (ADR 0042), or
- * null when the chain does not record the company itself. Every subcontractor below the
- * company's party counts unless its contract ended before that day; one not started yet counts.
- * Several direct subcontractors are several; one direct subcontractor with subcontractors of
- * its own is unclear, because art. 31 of the royal decree of 27 December 2007 does not say
- * whether that is one or two (Q-411eada9).
+ * The subcontractors the company engaged on a project, from its chain (ADR 0042), or null when
+ * the chain does not record the company itself. Every subcontractor below the company's party
+ * counts, whether its contract has started, is running or has ended: art. 30bis, § 9, speaks of
+ * works for which a subcontractor "is gedaan", and RSZ asks a contractor to declare after all
+ * once an exemption condition no longer holds. Several direct subcontractors are several; one
+ * direct subcontractor with subcontractors of its own is unclear, because art. 31 of the royal
+ * decree of 27 December 2007 does not say whether that is one or two (Q-411eada9).
  */
-export function subcontractorsOn(
-  parties: readonly ChainParty[],
-  date: LocalDate,
-): Subcontractors | null {
+export function subcontractorsIn(parties: readonly ChainParty[]): Subcontractors | null {
   const own = parties.find((party) => party.ownCompany);
   if (own === undefined) return null;
-  const active = (party: ChainParty): boolean =>
-    party.role === 'subcontractor' && (party.endsOn === null || party.endsOn >= date);
   const children = (id: string): ChainParty[] => parties.filter((party) => party.parentId === id);
   let direct = 0;
   let total = 0;
@@ -237,7 +233,7 @@ export function subcontractorsOn(
     const next = queue.shift();
     if (next === undefined || seen.has(next.party.id)) continue;
     seen.add(next.party.id);
-    if (active(next.party)) {
+    if (next.party.role === 'subcontractor') {
       total += 1;
       if (next.depth === 1) direct += 1;
     }
@@ -247,6 +243,11 @@ export function subcontractorsOn(
   if (total === 0) return 'none';
   if (direct >= 2) return 'several';
   return total === 1 ? 'one' : 'unclear';
+}
+
+/** The company's own role in the chain; null when the chain does not record the company. */
+export function ownRoleIn(parties: readonly ChainParty[]): ChainRole | null {
+  return parties.find((party) => party.ownCompany)?.role ?? null;
 }
 
 /** The same from a project's recorded levels when no chain is recorded: 0 none, 1 or more unclear. */

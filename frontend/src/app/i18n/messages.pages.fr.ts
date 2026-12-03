@@ -470,6 +470,8 @@ export const pagesFr: PageMessages = {
     'L’entreprise, comme sous-traitant, n’a fait appel à aucun sous-traitant sur ce projet.',
   'compliance.reason.contract-role-unknown':
     'Le projet n’indique pas si l’entreprise est entrepreneur principal ou sous-traitant.',
+  'compliance.reason.contract-role-conflict':
+    'Le projet enregistre l’entreprise comme entrepreneur principal ou sous-traitant, et sa chaîne d’entreprises dit autre chose.',
   'compliance.reason.contract-value-unknown':
     'Le projet n’a pas de valeur du contrat hors TVA enregistrée.',
   'compliance.reason.subcontractors-unknown':
@@ -608,7 +610,8 @@ export const pagesFr: PageMessages = {
     'Échéance : chaque jour de travail, avant le début du travail.',
   'compliance.timing.in-real-time':
     'Échéance : au moment même ; le service refuse un enregistrement de plus de 10 minutes de retard.',
-  'compliance.timing.before-works-start': 'Échéance : avant le début des travaux.',
+  'compliance.timing.fifteen-days-before-works-start':
+    'Échéance : au moins 15 jours calendrier avant le début des travaux sur un chantier, comme le demande l’ONSS.',
   'myDuties.realTime':
     'Enregistrez au moment même : un enregistrement de plus de 10 minutes de retard est refusé et ne peut plus être corrigé.',
   'copy.show': 'Copie pour le client',
@@ -1275,6 +1278,10 @@ export const pagesFr: PageMessages = {
   'projectScope.hint':
     'La déclaration de travaux lit ces données, ainsi que la chaîne d’entreprises ci-dessous si elle est enregistrée. Tant qu’une donnée n’est pas enregistrée, une règle qui en a besoin reste inconnue.',
   'projectScope.value': 'Valeur du contrat hors TVA (€)',
+  'projectScope.valueHint':
+    'Le total de tous vos contrats pour les travaux de ce chantier, hors TVA ; pour des travaux continus sans fin fixée, le montant annuel. Ne divisez pas une même commande en plusieurs projets.',
+  'projectScope.priorNoticeHint':
+    'Oui si le chantier dure plus de 30 jours ouvrables avec plus de 20 travailleurs en même temps, ou compte plus de 500 hommes-jours, ou comporte pendant plus de cinq jours ouvrables des travaux à risque accru (comme des tranchées de plus de 1,20 m, une chute de 5 m ou plus, des explosifs), ou enlève de l’amiante. En cas de doute : laissez-le non enregistré.',
   'projectScope.role': 'Votre entreprise est',
   'projectScope.levels': 'Sous-traitance sous votre entreprise',
   'projectScope.priorNotice':

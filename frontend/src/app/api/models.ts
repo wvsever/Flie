@@ -423,7 +423,8 @@ export interface ComplianceEvaluation {
   readonly timing?: ComplianceTiming;
 }
 
-export type ComplianceTiming = 'before-work-each-day' | 'in-real-time' | 'before-works-start';
+export type ComplianceTiming =
+  'before-work-each-day' | 'in-real-time' | 'fifteen-days-before-works-start';
 
 export interface ComplianceRule {
   readonly obligation: ObligationId;
@@ -457,6 +458,7 @@ export interface SiteCompliance {
     /** From the project's chain or levels (ADR 0042); absent from older records. */
     readonly subcontractors?: 'none' | 'one' | 'several' | 'unclear' | null;
     readonly priorNotice?: boolean | null;
+    readonly chainRole?: ContractRole | 'client' | null;
   };
   readonly evaluations: readonly ComplianceEvaluation[];
   /** The people assigned to the site that day, supervisors first, with their own duties. */

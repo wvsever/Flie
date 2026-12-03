@@ -6050,7 +6050,7 @@ components:
                         - null
                     timing:
                       type: string
-                      enum: [before-work-each-day, in-real-time, before-works-start]
+                      enum: [before-work-each-day, in-real-time, fifteen-days-before-works-start]
                       description: When the duty is due, only on a required evaluation whose rule records it.
     ComplianceRuleSummary:
       type: object
@@ -6366,7 +6366,7 @@ components:
         nextAction: { type: [string, 'null'] }
         timing:
           type: string
-          enum: [before-work-each-day, in-real-time, before-works-start]
+          enum: [before-work-each-day, in-real-time, fifteen-days-before-works-start]
           description: When the duty is due, only on a required evaluation whose rule records it (ADR 0025 deadlines amendment).
     AgencyPayrollChoice:
       type: string
@@ -6429,6 +6429,10 @@ components:
             The subcontractors below the company on the day, from the project's chain or, without one, its levels
             (ADR 0042); absent from a record kept before it was read.
         priorNotice: { type: [boolean, 'null'] }
+        chainRole:
+          type: [string, 'null']
+          enum: [client, main-contractor, subcontractor, null]
+          description: The company's own role in the project's chain; null when the chain does not record it.
     KeptEvaluation:
       type: object
       required:

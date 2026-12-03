@@ -61,9 +61,12 @@ export function readEuro(text: string): number | null | 'invalid' {
             [id]="ids().value"
             [value]="value()"
             [attr.aria-invalid]="valueInvalid()"
-            [attr.aria-describedby]="valueInvalid() ? ids().error : null"
+            [attr.aria-describedby]="
+              valueInvalid() ? ids().error + ' ' + ids().valueHint : ids().valueHint
+            "
             (input)="value.set($any($event.target).value)"
           />
+          <p class="muted small" [id]="ids().valueHint">{{ i18n.t('projectScope.valueHint') }}</p>
           @if (valueInvalid()) {
             <p class="notice notice-error" role="alert" [id]="ids().error">
               {{ i18n.t('projectScope.valueInvalid') }}
@@ -115,6 +118,7 @@ export function readEuro(text: string): number | null | 'invalid' {
           <select
             data-scope="prior-notice"
             [id]="ids().priorNotice"
+            [attr.aria-describedby]="ids().priorNoticeHint"
             (change)="priorNotice.set($any($event.target).value)"
           >
             <option value="" [selected]="priorNotice() === ''">
@@ -127,6 +131,9 @@ export function readEuro(text: string): number | null | 'invalid' {
               {{ i18n.t('projectScope.no') }}
             </option>
           </select>
+          <p class="muted small" [id]="ids().priorNoticeHint">
+            {{ i18n.t('projectScope.priorNoticeHint') }}
+          </p>
         </div>
         <div class="row-actions">
           <button type="submit" class="btn btn-secondary" [disabled]="busy()">
@@ -155,6 +162,8 @@ export class ProjectScope {
       role: `scope-role-${id}`,
       levels: `scope-levels-${id}`,
       priorNotice: `scope-prior-notice-${id}`,
+      valueHint: `scope-value-hint-${id}`,
+      priorNoticeHint: `scope-prior-notice-hint-${id}`,
     };
   });
   protected readonly open = signal(false);

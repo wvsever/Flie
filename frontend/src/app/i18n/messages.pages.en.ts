@@ -456,6 +456,8 @@ export const pagesEn = {
     'The company, as a subcontractor, engaged no subcontractor on this project.',
   'compliance.reason.contract-role-unknown':
     'The project does not record whether the company is main contractor or subcontractor.',
+  'compliance.reason.contract-role-conflict':
+    'The project records the company as main contractor or subcontractor, and its chain of companies says otherwise.',
   'compliance.reason.contract-value-unknown':
     'The project has no contract value excluding VAT recorded.',
   'compliance.reason.subcontractors-unknown':
@@ -590,7 +592,8 @@ export const pagesEn = {
   'compliance.timing.before-work-each-day': 'Due: each working day, before work begins.',
   'compliance.timing.in-real-time':
     'Due: when it happens; the service refuses a registration more than 10 minutes late.',
-  'compliance.timing.before-works-start': 'Due: before the works start.',
+  'compliance.timing.fifteen-days-before-works-start':
+    'Due: at least 15 calendar days before the works start on a construction site, as RSZ asks.',
   'myDuties.realTime':
     'Register at the moment itself: a registration more than 10 minutes late is refused and cannot be corrected.',
   'copy.show': 'Copy for the customer',
@@ -1235,6 +1238,10 @@ export const pagesEn = {
   'projectScope.hint':
     'The declaration of works reads these facts, with the chain of companies below when it is recorded. Until one is recorded, a rule that needs it stays unknown.',
   'projectScope.value': 'Contract value excluding VAT (€)',
+  'projectScope.valueHint':
+    'The total of every contract you have for the works on this site, excluding VAT; for ongoing work without a fixed end, the yearly amount. Do not split one job into several projects.',
+  'projectScope.priorNoticeHint':
+    'Yes if the site lasts more than 30 working days with more than 20 workers at once, or more than 500 man-days, or has high-risk work (such as trenches over 1.20 m, falls of 5 m or more, demolition with explosives) for more than five working days, or removes asbestos. Not sure: leave it not recorded.',
   'projectScope.role': 'Your company is',
   'projectScope.levels': 'Subcontracting below your company',
   'projectScope.priorNotice': 'The works need a prior notice under the Welfare Act',

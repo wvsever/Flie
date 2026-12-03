@@ -48,7 +48,7 @@ export type NextAction =
  * When a duty is due, as the register records it (ADR 0025, deadlines amendment). A duty
  * without a recorded deadline has none.
  */
-export type Timing = 'before-work-each-day' | 'in-real-time' | 'before-works-start';
+export type Timing = 'before-work-each-day' | 'in-real-time' | 'fifteen-days-before-works-start';
 
 export type ComplianceReason =
   // required
@@ -76,6 +76,7 @@ export type ComplianceReason =
   | 'rule-not-validated'
   | 'period-not-validated'
   | 'contract-role-unknown'
+  | 'contract-role-conflict'
   | 'contract-value-unknown'
   | 'subcontractors-unknown'
   | 'subcontractor-count-unclear'
@@ -117,6 +118,8 @@ export interface SiteFacts {
   readonly subcontractors: Subcontractors | null;
   /** Whether the project's works need a prior notice under the Welfare Act; null unrecorded. */
   readonly priorNotice: boolean | null;
+  /** The company's own role in the project's chain; null when the chain does not record it. */
+  readonly chainRole: ContractRole | 'client' | null;
 }
 
 export type Decision =
@@ -242,10 +245,19 @@ function declarationOfWorks(facts: SiteFacts): Decision {
   // Other works in immovable property that the VAT definition covers are not modelled.
   if (facts.activity !== 'construction' && facts.activity !== 'ready-mixed-concrete')
     return unknown('activity-not-modelled');
-  if (facts.contractRole === null) return unknown('contract-role-unknown');
+  // The chain, where it records the company, must agree with the project's recorded role.
+  const role = facts.chainRole ?? facts.contractRole;
+  if (role === null) return unknown('contract-role-unknown');
+  if (
+    role === 'client' ||
+    (facts.chainRole !== null &&
+      facts.contractRole !== null &&
+      facts.chainRole !== facts.contractRole)
+  )
+    return unknown('contract-role-conflict');
   const count = facts.subcontractors;
 
-  if (facts.contractRole === 'subcontractor') {
+  if (role === 'subcontractor') {
     // Art. 30bis, § 7: a subcontractor tells its contractor in writing before engaging another.
     if (count === null) return unknown('subcontractors-unknown');
     if (count === 'none') return notApplicable('no-subcontractor');
@@ -344,7 +356,7 @@ export const RULES: readonly RuleVersion[] = [
     validUntil: null,
     validated: true,
     duties: { company: 'declare-works-before-start' },
-    timing: { company: 'before-works-start' },
+    timing: { company: 'fifteen-days-before-works-start' },
     decide: declarationOfWorks,
   },
 ];
@@ -377,6 +389,7 @@ function nextForUnknown(reason: ComplianceReason): NextAction {
   if (reason === 'region-unknown') return 'record-region';
   if (
     reason === 'contract-role-unknown' ||
+    reason === 'contract-role-conflict' ||
     reason === 'contract-value-unknown' ||
     reason === 'subcontractors-unknown' ||
     reason === 'prior-notice-unknown'
@@ -511,6 +524,7 @@ export interface EvaluationInputs {
   /** Read from the project's chain or levels since ADR 0042; absent from older records. */
   readonly subcontractors?: Subcontractors | null;
   readonly priorNotice?: boolean | null;
+  readonly chainRole?: ContractRole | 'client' | null;
 }
 
 /** The facts compared for staleness, in the order a person would read them. */
@@ -528,6 +542,7 @@ const COMPARED: readonly (keyof EvaluationInputs)[] = [
   'projectSubcontractingLevels',
   'subcontractors',
   'priorNotice',
+  'chainRole',
 ];
 
 /** The facts that differ between a kept evaluation and today's; absent kept facts are skipped. */
