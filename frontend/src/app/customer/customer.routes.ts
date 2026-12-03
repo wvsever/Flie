@@ -13,7 +13,7 @@ export const CUSTOMER_ROUTES: Routes = [
     canActivate: [pageMessages],
     loadComponent: () => import('./project-link').then((m) => m.ProjectLinkPage),
   },
-  // A subcontractor's read-only snag link (BC19, ADR 0037 amendment): no session either. It sits
+  // A subcontractor's read-only snag link (BC19, ADR 0040 amendment): no session either. It sits
   // with the project link so the first download does not grow.
   {
     path: 'snags',

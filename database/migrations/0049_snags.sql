@@ -1,4 +1,4 @@
--- Migration 0047: snag list at handover (BC19, ADR 0037).
+-- Migration 0049: snag list at handover (BC19, ADR 0040).
 -- A snag is one defect on a site, recorded on the phone, often offline: its id is the one the
 -- browser chose, so a repeated send finds the stored snag. It moves open -> fixed -> accepted and
 -- can be reopened; every change is a row in snag_changes under the client's mutation id.

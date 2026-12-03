@@ -1601,7 +1601,7 @@ export const pagesEn = {
   'snags.error.invalid-transition': 'This snag is no longer in that state.',
   'snags.printFor': 'Print for',
   'snags.printAll': 'All companies',
-  // Read-only snag links per subcontractor (BC19 second slice, ADR 0037 amendment).
+  // Read-only snag links per subcontractor (BC19 second slice, ADR 0040 amendment).
   'snagLinks.title': 'Links for subcontractors',
   'snagLinks.intro':
     'Send a subcontractor a link to the snags they are to fix on this site. It shows where each one is, what is wrong, its state, dates and photos, nothing about other companies or people, and allows no changes.',

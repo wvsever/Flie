@@ -1,4 +1,4 @@
--- Migration 0049: safety qualifications and the qualifications a company requires on a site
+-- Migration 0051: safety qualifications and the qualifications a company requires on a site
 -- (BC8, ADR 0039). An administrator records each worker's safety training and qualifications as
 -- a reference and the days it is valid, or an exemption with a reason, never a copy. Per site
 -- the company chooses which kinds it requires there; Flie ships no rule saying which training a

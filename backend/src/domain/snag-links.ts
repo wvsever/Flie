@@ -1,5 +1,5 @@
 /**
- * Read-only snag links per subcontractor (BC19 second slice, ADR 0037 amendment). An
+ * Read-only snag links per subcontractor (BC19 second slice, ADR 0040 amendment). An
  * administrator shares, for one site and one employer, a link that shows that employer's snags
  * on that site. The label, expiry and state rules are those of the read-only project link
  * (ADR 0029) and are reused from there; this module holds only what the link may show.

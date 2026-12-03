@@ -59,7 +59,7 @@ export interface SnagLinkView {
 }
 
 /**
- * Read-only snag links per subcontractor (BC19 second slice, ADR 0037 amendment). Administrators
+ * Read-only snag links per subcontractor (BC19 second slice, ADR 0040 amendment). Administrators
  * list, make and revoke them; anyone holding one reads its snags with the token in the body.
  * Loaded only with the site page and the link's own page, never with the first download.
  */

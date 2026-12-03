@@ -1,6 +1,6 @@
-# ADR 0037 — Snag list at handover
+# ADR 0040 — Snag list at handover
 
-Status: proposed, and implemented locally as the first slice of ticket [BC19](../belgian-construction-plan.md#ticket-bc19), with synthetic data only. It awaits the project owner's acceptance. Register entry: [D-7817a339-65d9-44a6-857f-48b6c46ad4d4](../decisions-details.md#d-7817a339-65d9-44a6-857f-48b6c46ad4d4). Its open point on a subcontractor's own view is closed by the [amendment below](#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026) ([Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](../open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e), [D-e4a7700a-f366-4336-88dd-3e92f306e139](../decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139)).
+Status: proposed (written as ADR 0037 and renumbered on 3 December 2026, after BC14 took 0037 on main), and implemented locally as the first slice of ticket [BC19](../belgian-construction-plan.md#ticket-bc19), with synthetic data only. It awaits the project owner's acceptance. Register entry: [D-7817a339-65d9-44a6-857f-48b6c46ad4d4](../decisions-details.md#d-7817a339-65d9-44a6-857f-48b6c46ad4d4). Its open point on a subcontractor's own view is closed by the [amendment below](#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026) ([Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](../open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e), [D-e4a7700a-f366-4336-88dd-3e92f306e139](../decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139)).
 
 ## Context
 
@@ -27,13 +27,13 @@ At handover, a site supervisor walks the building with the customer and notes ev
 
 ## Consequences
 
-Three tables (`snags`, `snag_changes` and `snag_photos`, migration 0047), six API routes, a **Snag list** section on the site page and a card on Today, screens in English, Dutch and French, demo data with three snags at the Bruges house (one open for the roofer, one fixed and one accepted), and API tests for another worker's snag, an unassigned site, another supervisor, a replayed record and a stale version. The storage budget counts work-order and snag photos together.
+Three tables (`snags`, `snag_changes` and `snag_photos`, migration 0049), six API routes, a **Snag list** section on the site page and a card on Today, screens in English, Dutch and French, demo data with three snags at the Bruges house (one open for the roofer, one fixed and one accepted), and API tests for another worker's snag, an unassigned site, another supervisor, a replayed record and a stale version. The storage budget counts work-order and snag photos together.
 
 Not in this slice: a view for a subcontractor's own people, signing the handover list by the customer, sharing it with the customer's account (BC18), due dates and reminders, linking a snag to a purchase or a cost, deleting a snag, and a server-built PDF.
 
 ## Amendment: a read-only link per subcontractor (proposed, 3 December 2026)
 
-Status: proposed, and implemented locally with synthetic data as BC19's second slice (migration 0050, `snag_links`). It awaits the project owner's acceptance. The owner chose this approach over a subcontractor role ([D-e4a7700a-f366-4336-88dd-3e92f306e139](../decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139), closing [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](../open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e)).
+Status: proposed, and implemented locally with synthetic data as BC19's second slice (migration 0052, `snag_links`). It awaits the project owner's acceptance. The owner chose this approach over a subcontractor role ([D-e4a7700a-f366-4336-88dd-3e92f306e139](../decisions-details.md#d-e4a7700a-f366-4336-88dd-3e92f306e139), closing [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](../open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e)).
 
 ### Context
 
@@ -53,7 +53,7 @@ A subcontractor needs to know which defects are theirs on a site, with the photo
 
 ### Consequences
 
-One table (`snag_links`, migration 0050), five API routes (three for administrators and two public), a card on the site page, a public page, words in English, Dutch and French, demo data with a revoked link for the roofer at the Bruges house opened twice, and API tests for another company's snags, another site, revoked, expired and wrong tokens, an archived site, a replayed create, supervisors' and workers' 404s, the opening count and photos through the link. The public page is checked in a browser test.
+One table (`snag_links`, migration 0052), five API routes (three for administrators and two public), a card on the site page, a public page, words in English, Dutch and French, demo data with a revoked link for the roofer at the Bruges house opened twice, and API tests for another company's snags, another site, revoked, expired and wrong tokens, an archived site, a replayed create, supervisors' and workers' 404s, the opening count and photos through the link. The public page is checked in a browser test.
 
 Not in this amendment: any action by the subcontractor (marking fixed, comments), notifications, a link across several sites or a whole project, and a subcontractor role.
 

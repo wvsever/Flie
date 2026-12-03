@@ -5,7 +5,7 @@ import { CARD_HEAD_STYLES } from '../shared/card-styles';
 import { SiteSnags } from './site-snags';
 
 /**
- * The snag lists of the sites the person is on today (BC19, ADR 0037), on Today. Each opens on
+ * The snag lists of the sites the person is on today (BC19, ADR 0040), on Today. Each opens on
  * request, so Today reads no list nobody looks at; once opened, a list works offline. The list
  * is imported statically: a dynamic import or a defer block here moved code into the first
  * download, which is at its limit.

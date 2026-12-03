@@ -32,7 +32,7 @@ In the first slice, agency workers' approved weeks remained in the payroll week 
 
 ## Consequences
 
-Migration 0048 adds `employers.temporary_agency` and the `agency_invoice_lines` table with one current line per agency, week and worker. There are four routes, an **Agency invoices** page in English, Dutch and French, and demo data: an agency worker with an ended engagement, a week invoiced as approved and accepted, and last week invoiced two hours over and left to decide. The tests cover the 38-against-40 acceptance, roles, unknown ids, replays, stale versions and approvals, retention and export.
+Migration 0050 adds `employers.temporary_agency` and the `agency_invoice_lines` table with one current line per agency, week and worker. There are four routes, an **Agency invoices** page in English, Dutch and French, and demo data: an agency worker with an ended engagement, a week invoiced as approved and accepted, and last week invoiced two hours over and left to decide. The tests cover the 38-against-40 acceptance, roles, unknown ids, replays, stale versions and approvals, retention and export.
 
 The page is lazy-loaded with the payroll page, whose route now loads its own routes file. The first download (main script and styles) went from 300 000 to 299 980 bytes, against a budget of 300 000.
 
@@ -44,7 +44,7 @@ Status: proposed. The project owner decided both points on 3 December 2026, firs
 
 ### A company choice, with leaving out as the default
 
-**Settings → Payroll file** holds one choice, *agency workers in the payroll file*, for administrators only (`GET` and `PUT /payroll-policy`, migration 0051, table `payroll_policy`), following the [company choices](0025-compliance-engine.md#amendment-company-choices-2-december-2026) of ADR 0025: one row at most, the default until a save, a save against the version read (0 before the first) with 409 `stale-version` for an older one, and an audit event `payroll-policy.update` with the value and the new version. The values:
+**Settings → Payroll file** holds one choice, *agency workers in the payroll file*, for administrators only (`GET` and `PUT /payroll-policy`, migration 0053, table `payroll_policy`), following the [company choices](0025-compliance-engine.md#amendment-company-choices-2-december-2026) of ADR 0025: one row at most, the default until a save, a save against the version read (0 before the first) with 409 `stale-version` for an older one, and an audit event `payroll-policy.update` with the value and the new version. The values:
 
 - **`leave-out` (the default).** Days paid by a temporary work agency are left out of the file and listed on the payroll week under **Paid by a temporary work agency**, with the agency, the days and the hours, and the words that the agency is their employer and pays them. Leaving out is the default because it fails safe: an omitted line is noticed and asked about, while an extra line can be paid by mistake.
 - **`mark`.** Those days are in the file, with an extra last column `agency` naming the agency (empty on every other line), and listed as above. The column exists only under this value, so a file under the other values keeps the ADR 0023 columns.

@@ -20,7 +20,7 @@ const LABEL_MAX = 80;
 const KNOWN_REASONS = new Set(['no-snags']);
 
 /**
- * Read-only snag links per subcontractor (BC19 second slice, ADR 0037 amendment), for
+ * Read-only snag links per subcontractor (BC19 second slice, ADR 0040 amendment), for
  * administrators on a site's page: list, make and revoke links that show one company's snags on
  * this site to anyone who has one. The token is shown once, inside the URL's fragment, and never
  * stored by the app. The server decides who may do this and whom a link can be for.

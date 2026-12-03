@@ -1,5 +1,5 @@
 /**
- * Snag list at handover (BC19, ADR 0037).
+ * Snag list at handover (BC19, ADR 0040).
  *
  * Scope, derived from the session's role and today's assignments only: an administrator sees and
  * manages every site's snags; a supervisor manages those of the sites they supervise today; anyone

@@ -220,7 +220,7 @@ export async function sweepOldRecords(
       PLANS_PER_SWEEP,
     );
 
-  // Accepted snags (BC19, ADR 0037) under the work-order period, before the orders they name.
+  // Accepted snags (BC19, ADR 0040) under the work-order period, before the orders they name.
   let snags: RecordsSweepRecord['snags'] = null;
   if (cutoffs.workOrders !== null) {
     const beforeIso = startOfLocalDay(cutoffs.workOrders, timeZone);

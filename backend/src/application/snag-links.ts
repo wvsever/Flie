@@ -1,5 +1,5 @@
 /**
- * Read-only snag links per subcontractor (BC19 second slice, ADR 0037 amendment). Instead of a
+ * Read-only snag links per subcontractor (BC19 second slice, ADR 0040 amendment). Instead of a
  * subcontractor role, an administrator shares, for one site and one employer named on snags
  * there, a link that shows that employer's snags on that site: where, what is wrong, the state,
  * the dates and the photos. Nothing else: no other company's snags, no names of people, no work

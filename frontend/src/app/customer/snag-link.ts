@@ -9,7 +9,7 @@ import { LanguagePicker } from '../shell/language-picker';
 import { SharedPhotoGrid, type PhotoLoader } from './shared-photo-grid';
 
 /**
- * A read-only snag link (BC19 second slice, ADR 0037 amendment): what a subcontractor holding the
+ * A read-only snag link (BC19 second slice, ADR 0040 amendment): what a subcontractor holding the
  * link sees, without an account. It follows the read-only project link: the token is read from
  * the URL fragment, which browsers never send to servers, removed from the address bar straight
  * away and posted to the server. The page shows that company's snags on one site, where, what is

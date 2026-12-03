@@ -1,4 +1,4 @@
--- Migration 0050: read-only snag links per subcontractor (BC19 second slice, ADR 0037 amendment).
+-- Migration 0052: read-only snag links per subcontractor (BC19 second slice, ADR 0040 amendment).
 -- An administrator shares, for one site and one employer with snags there, a link that shows that
 -- employer's snags on that site and nothing else. It follows the read-only project link (ADR 0029):
 -- the token travels in the URL fragment and only its SHA-256 hash is stored; the expiry is a local

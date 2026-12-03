@@ -1,5 +1,5 @@
 /**
- * Snag list at handover (BC19, ADR 0037): the contract types and what the browser works out
+ * Snag list at handover (BC19, ADR 0040): the contract types and what the browser works out
  * from them. The server checks every change again; these only shape what the person sees.
  */
 import type { OutboxAction } from '../offline/outbox';

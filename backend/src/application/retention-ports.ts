@@ -18,7 +18,7 @@ export interface OldWorkOrder {
   readonly materials: number;
 }
 
-/** An accepted snag past the work-order period (BC19, ADR 0037), with its photo objects. */
+/** An accepted snag past the work-order period (BC19, ADR 0040), with its photo objects. */
 export interface OldSnag {
   readonly id: string;
   readonly objectKeys: readonly string[];
@@ -100,7 +100,7 @@ export interface RecordsSweepRecord {
   readonly mileage: DeletedTrips | null;
   readonly plans: DeletedPlans | null;
   readonly workOrders: (DeletedWorkOrders & { readonly objects: number }) | null;
-  /** Accepted snags, under the work-order period (BC19, ADR 0037). */
+  /** Accepted snags, under the work-order period (BC19, ADR 0040). */
   readonly snags: DeletedSnags | null;
   readonly audit: AuditSweep | null;
   readonly years: RecordYears;

@@ -53,7 +53,7 @@ function reasonKey(status: number, reason: string | null): MessageKey {
 }
 
 /**
- * The snag list of one site at handover (BC19, ADR 0037). Anyone assigned to the site today
+ * The snag list of one site at handover (BC19, ADR 0040). Anyone assigned to the site today
  * records snags, names who must fix one and reports it fixed, also offline: each change waits in
  * the phone's outbox under its own id and is sent once. Photos are resized on the phone and wait
  * in the photo queue until their snag has reached the server. Managers accept and reopen. The

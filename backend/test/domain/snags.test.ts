@@ -10,7 +10,7 @@ import {
   SNAG_STATES,
 } from '../../src/domain/snags';
 
-// BC19 (ADR 0037): the states of a snag and who may move it.
+// BC19 (ADR 0040): the states of a snag and who may move it.
 
 describe('nextSnagState', () => {
   it('moves open to fixed to accepted', () => {

@@ -745,7 +745,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC19, and later BC18 for sharing the list with the customer.
 
-**Owning detail** — [ADR 0037](adr/0037-snag-list.md)
+**Owning detail** — [ADR 0040](adr/0040-snag-list.md)
 
 ## D-6e09472f-9290-49a9-b070-bdc1341b5ff8
 
@@ -765,7 +765,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **No subcontractor role; a read-only snag link per subcontractor instead**
 
-**Status** — Direction chosen by the project owner on 3 December 2026, answering [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e). Its design, the [ADR 0037 amendment](adr/0037-snag-list.md#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026), is proposed and implemented locally with synthetic data as BC19's second slice.
+**Status** — Direction chosen by the project owner on 3 December 2026, answering [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e). Its design, the [ADR 0040 amendment](adr/0040-snag-list.md#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026), is proposed and implemented locally with synthetic data as BC19's second slice.
 
 **Decision and reason** — Flie gets no subcontractor role for now. An administrator shares, for one site and one subcontractor named on that site's snags, a read-only link that shows that company's snags there: where, what is wrong, the state, the dates and the photos, and nothing else. The link works like the read-only customer link of [ADR 0029](adr/0029-customer-access.md): a token in the URL fragment with only its hash stored, an expiry of at most 90 days, revocable at any time, openings counted. It keeps one company per installation and adds no principal, so no staff endpoint needs a new refusal. A person's company is never derived from their engagement, which would be wrong for temporary agency workers (BC15).
 
@@ -773,7 +773,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC19; later BC4 and BC13 if the role is reconsidered.
 
-**Owning detail** — [ADR 0037 amendment](adr/0037-snag-list.md#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026)
+**Owning detail** — [ADR 0040 amendment](adr/0040-snag-list.md#amendment-a-read-only-link-per-subcontractor-proposed-3-december-2026)
 
 ## D-2c7cdeae-f0df-4b54-be57-f22be8c64ba7
 

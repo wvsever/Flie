@@ -7,7 +7,7 @@ import { limitFor } from '../../src/worker/rate-limit';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, ORIGIN, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// BC19 second slice (ADR 0037 amendment): a read-only snag link per subcontractor. Administrators
+// BC19 second slice (ADR 0040 amendment): a read-only snag link per subcontractor. Administrators
 // make and revoke links for one site and one employer named on its snags; anyone holding a working
 // link sees that employer's snags on that site, with their photos, and nothing else.
 

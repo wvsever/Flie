@@ -1,5 +1,5 @@
 /**
- * Snag list at handover (BC19, ADR 0037). A snag is one defect on a site: where it is, what is
+ * Snag list at handover (BC19, ADR 0040). A snag is one defect on a site: where it is, what is
  * wrong and who must fix it. It moves open -> fixed -> accepted; a fixed or accepted snag can be
  * reopened. Pure rules, so they are tested without a database.
  */

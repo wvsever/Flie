@@ -138,7 +138,7 @@ const SECTIONS: readonly {
           FROM work_order_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
   {
-    // Snags the person recorded (BC19, ADR 0037), with their state now and who must fix them.
+    // Snags the person recorded (BC19, ADR 0040), with their state now and who must fix them.
     name: 'snagsRecorded',
     by: 'user',
     sql: `SELECT n.id, s.label AS worksite, n.location, n.description, e.display_name AS responsible,
@@ -545,7 +545,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
-      // Photos of snags they took (BC19, ADR 0037); the snags themselves stay, signed by the label.
+      // Photos of snags they took (BC19, ADR 0040); the snags themselves stay, signed by the label.
       this.db.prepare('DELETE FROM snag_photos WHERE uploader_user_id = ?1').bind(u),
       this.db.prepare('DELETE FROM safety_qualifications WHERE worker_id = ?1').bind(w),
     ]);

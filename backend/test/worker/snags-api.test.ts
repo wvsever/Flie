@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, ORIGIN, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// BC19 snag list (ADR 0037): administrators see every site's snags, a supervisor those of the
+// BC19 snag list (ADR 0040): administrators see every site's snags, a supervisor those of the
 // sites they supervise today and anyone assigned to a site today those of that site. Accepting
 // and reopening are for managers. Everyone else gets 404, through every path.
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { snagsForEmployer, type SnagForLink } from '../../src/domain/snag-links';
 
-// BC19 second slice (ADR 0037 amendment): what a subcontractor's read-only link may show.
+// BC19 second slice (ADR 0040 amendment): what a subcontractor's read-only link may show.
 
 const base = {
   location: 'Roof, north side',

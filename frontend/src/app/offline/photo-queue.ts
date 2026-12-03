@@ -56,7 +56,7 @@ export interface QueuedPhoto {
   readonly userId: string;
   /** The work order the photo belongs to; empty for a snag's photo. */
   readonly workOrderId: string;
-  /** The snag the photo belongs to (BC19, ADR 0037), when it is not a work order's. */
+  /** The snag the photo belongs to (BC19, ADR 0040), when it is not a work order's. */
   readonly snagId?: string;
   readonly blob: Blob;
   readonly addedAt: string;

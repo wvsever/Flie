@@ -1,4 +1,4 @@
--- Migration 0051: the company's choice for agency workers in the payroll file (BC15, ADR 0038,
+-- Migration 0053: the company's choice for agency workers in the payroll file (BC15, ADR 0038,
 -- amendment of 3 December 2026). One row at most; without it the default applies.
 --   agency_workers: what the payroll file does with a day whose engagement is with a temporary
 --     work agency: 'leave-out' (the default: left out and listed as paid by the agency), 'mark'

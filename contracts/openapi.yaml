@@ -1760,7 +1760,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: listSnagLinks
-      summary: A site's read-only snag links per subcontractor (BC19 second slice, ADR 0037 amendment). Administrators only.
+      summary: A site's read-only snag links per subcontractor (BC19 second slice, ADR 0040 amendment). Administrators only.
       description: >-
         Newest first, at most 200. Never the token or its hash. employers lists the companies other than the
         installation's own that are named to fix at least one of the site's snags: whom a new link can be for.
@@ -2166,7 +2166,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: listSiteSnags
-      summary: A site's snag list (BC19, ADR 0037), oldest first, with who can be named responsible.
+      summary: A site's snag list (BC19, ADR 0040), oldest first, with who can be named responsible.
       description: >-
         Administrators see every site's snags; a supervisor those of a site they supervise today; anyone assigned to the
         site today sees its snags too. Everyone else gets 404. canManage is true for administrators and the site's
@@ -6767,7 +6767,7 @@ components:
             - { type: 'null' }
     Snag:
       type: object
-      description: One defect on a site at handover (BC19, ADR 0037).
+      description: One defect on a site at handover (BC19, ADR 0040).
       required:
         - id
         - worksiteId
