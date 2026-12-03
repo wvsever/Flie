@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   type ElementRef,
   inject,
   input,
@@ -18,7 +19,9 @@ import { AccountCache } from '../offline/account-cache';
 import { Outbox } from '../offline/outbox';
 import { formatDistance, rankByDistance } from '../shared/geo';
 import { matchesSearch } from '../shared/site-search';
+import { Icon } from '../shared/icon';
 import { mondayOf } from '../shared/today';
+import { CARD_HEAD_STYLES, PILL_STYLES } from '../shared/card-styles';
 
 const EVENTS_PATH = '/me/time-events';
 /** The chooser offers a search field once it lists more sites than this. */
@@ -45,56 +48,152 @@ interface Overlay {
 @Component({
   selector: 'flie-time-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: `
-    .chooser-group {
-      margin: 0.75rem 0 0.25rem;
-      color: var(--muted);
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
-
-    .time-address {
-      margin: -0.5rem 0 0.75rem;
-    }
-    /* Two buttons side by side on a phone: one line each, even in longer languages. */
-    .time-actions .btn {
-      padding-inline: 0.5rem;
-      white-space: nowrap;
-    }
-    .internal-note {
-      margin: 0.75rem 0 0;
-    }
-    .official {
-      margin-top: 0.75rem;
-    }
-    .official p {
-      margin: 0.25rem 0 0;
-    }
-    .site-search {
-      margin: 0.75rem 0 0;
-    }
-    .locate {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
-  `,
+  imports: [Icon],
+  styles: [
+    CARD_HEAD_STYLES,
+    PILL_STYLES,
+    `
+      .time-card {
+        display: grid;
+        gap: 1rem;
+        border-top: 4px solid var(--accent);
+      }
+      .time-card > * {
+        margin: 0;
+      }
+      .time-card .card-head {
+        margin: 0;
+      }
+      .time-card[data-state='on-break'] {
+        border-top-color: var(--warn);
+      }
+      .time-status {
+        justify-self: start;
+        font-size: 1rem;
+      }
+      .btn-huge {
+        min-height: 64px;
+        font-size: 1.25rem;
+      }
+      .time-status:focus-visible {
+        outline-offset: 3px;
+      }
+      .place {
+        display: grid;
+        gap: 0.125rem;
+      }
+      .place p {
+        margin: 0;
+      }
+      .time-site {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.75rem;
+        font-size: 1.1875rem;
+        font-weight: 700;
+      }
+      .time-site .link-button {
+        font-size: 0.9375rem;
+      }
+      .time-site .muted {
+        font-weight: 400;
+      }
+      /* Two buttons side by side on a phone: one line each, even in longer languages. */
+      .time-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+      .time-actions .btn {
+        padding-inline: 0.5rem;
+        white-space: nowrap;
+      }
+      .official {
+        display: grid;
+        gap: 0.25rem;
+      }
+      .official p {
+        margin: 0;
+      }
+      .worked {
+        display: grid;
+        gap: 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+      }
+      .worked p {
+        margin: 0;
+      }
+      .time-total {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-weight: 600;
+      }
+      .sessions .row {
+        padding: 0.375rem 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .hand-in {
+        justify-self: start;
+      }
+      .chooser {
+        margin: 0;
+      }
+      .chooser-group {
+        margin: 0.75rem 0 0.25rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+      .site-search {
+        margin: 0.75rem 0 0;
+      }
+      .locate {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .notice > :last-child {
+        margin-bottom: 0;
+      }
+      .internal-note {
+        font-size: 0.8125rem;
+      }
+    `,
+  ],
   template: `
-    <section class="card card-accent time-card" aria-labelledby="time-heading">
-      <h2 id="time-heading">{{ i18n.t('time.title') }}</h2>
+    <section
+      class="card time-card"
+      [attr.data-state]="ready() ? state() : null"
+      aria-labelledby="time-heading"
+    >
+      <div class="card-head">
+        <span class="card-icon"><flie-icon name="today" /></span>
+        <h2 id="time-heading">{{ i18n.t('time.title') }}</h2>
+      </div>
 
-      <p #status class="time-status" role="status" aria-live="polite" tabindex="-1">
+      <!-- An account without a worker record has no working time: only the explanation below. -->
+      <p
+        #status
+        class="pill time-status"
+        [hidden]="noWorker()"
+        [attr.data-tone]="statusTone()"
+        role="status"
+        aria-live="polite"
+        tabindex="-1"
+      >
         @if (!ready()) {
           {{ i18n.t('common.loading') }}
         } @else {
           @switch (state()) {
             @case ('working') {
-              <span class="dot dot-working" aria-hidden="true"></span>
               {{ i18n.t('time.working', { time: clock(overlay().openStart?.startedAt) }) }}
             }
             @case ('on-break') {
-              <span class="dot dot-break" aria-hidden="true"></span>
               {{ i18n.t('time.onBreak', { time: clock(overlay().since) }) }}
             }
             @default {
@@ -104,81 +203,67 @@ interface Overlay {
         }
       </p>
 
-      @if (!ready()) {
-        <!-- Nothing to tap until the day is known: an unlinked member must never see Start work. -->
-      } @else if (noWorker()) {
+      @if (noWorker()) {
         <p>{{ i18n.t('error.no-worker') }}</p>
-      } @else if (state() === 'off') {
-        <p class="time-site">
-          @if (chosenSite(); as site) {
-            {{ i18n.t('time.at', { site: site.label }) }}
-          } @else {
-            {{ i18n.t('time.sitePending') }}
-          }
-          <button type="button" class="link-button" (click)="openChooser('start')">
-            {{ i18n.t('time.changeSite') }}
-          </button>
-        </p>
-        @if (siteAddress(); as address) {
-          <p class="time-address muted">{{ address }}</p>
-        }
-        @if (plannedElsewhere(); as planned) {
-          <p class="time-address muted">{{ i18n.t('time.plannedToday', { site: planned }) }}</p>
-        }
-        <button type="button" class="btn btn-primary btn-block btn-huge" (click)="act('start')">
-          {{ i18n.t('time.start') }}
-        </button>
-        @if (officialLink(); as link) {
-          <div class="official">
-            <a
-              class="btn btn-secondary btn-block"
-              [href]="link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {{ i18n.t('time.officialRegister') }}
-            </a>
-            <p class="small muted">
-              {{ online() ? i18n.t('time.officialNote') : i18n.t('time.officialOffline') }}
-            </p>
-          </div>
-        }
+      } @else if (!ready()) {
+        <!-- Nothing to tap until the day is known: an unlinked member must never see Start work. -->
       } @else {
-        @if (overlay().openStart; as session) {
-          <p class="time-site">
-            @if (session.label) {
-              {{ i18n.t('time.at', { site: session.label }) }}
-              @if (session.linked) {
-                <span class="muted small">({{ i18n.t('time.linkedAfter') }})</span>
+        <div class="place">
+          @if (state() === 'off') {
+            <p class="time-site">
+              @if (chosenSite(); as site) {
+                {{ i18n.t('time.at', { site: site.label }) }}
+              } @else {
+                {{ i18n.t('time.sitePending') }}
               }
-            } @else {
-              <span class="badge" data-status="pending">{{ i18n.t('time.sitePending') }}</span>
-              <button type="button" class="link-button" (click)="openChooser('link')">
-                {{ i18n.t('time.chooseSite') }}
+              <button type="button" class="link-button" (click)="openChooser('start')">
+                {{ i18n.t('time.changeSite') }}
               </button>
-            }
-          </p>
+            </p>
+          } @else if (overlay().openStart; as session) {
+            <p class="time-site">
+              @if (session.label) {
+                {{ i18n.t('time.at', { site: session.label }) }}
+                @if (session.linked) {
+                  <span class="muted small">({{ i18n.t('time.linkedAfter') }})</span>
+                }
+              } @else {
+                <span class="badge" data-status="pending">{{ i18n.t('time.sitePending') }}</span>
+                <button type="button" class="link-button" (click)="openChooser('link')">
+                  {{ i18n.t('time.chooseSite') }}
+                </button>
+              }
+            </p>
+          }
           @if (siteAddress(); as address) {
-            <p class="time-address muted">{{ address }}</p>
+            <p class="muted time-address">{{ address }}</p>
           }
           @if (plannedElsewhere(); as planned) {
-            <p class="time-address muted">{{ i18n.t('time.plannedToday', { site: planned }) }}</p>
+            <p class="muted small">{{ i18n.t('time.plannedToday', { site: planned }) }}</p>
           }
-        }
-        <div class="time-actions">
-          @if (state() === 'working') {
-            <button type="button" class="btn btn-secondary btn-large" (click)="act('break')">
-              {{ i18n.t('time.break') }}
-            </button>
-          } @else {
-            <button type="button" class="btn btn-secondary btn-large" (click)="act('resume')">
-              {{ i18n.t('time.resume') }}
-            </button>
-          }
-          <button type="button" class="btn btn-primary btn-large" (click)="act('stop')">
-            {{ i18n.t('time.stop') }}
-          </button>
         </div>
+
+        @if (state() === 'off') {
+          <button type="button" class="btn btn-primary btn-block btn-huge" (click)="act('start')">
+            {{ i18n.t('time.start') }}
+          </button>
+        } @else {
+          <div class="time-actions">
+            @if (state() === 'working') {
+              <button type="button" class="btn btn-secondary btn-large" (click)="act('break')">
+                {{ i18n.t('time.break') }}
+              </button>
+            } @else {
+              <button type="button" class="btn btn-secondary btn-large" (click)="act('resume')">
+                {{ i18n.t('time.resume') }}
+              </button>
+            }
+            <button type="button" class="btn btn-primary btn-large" (click)="act('stop')">
+              {{ i18n.t('time.stop') }}
+            </button>
+          </div>
+        }
+
         @if (officialLink(); as link) {
           <div class="official">
             <a
@@ -187,6 +272,7 @@ interface Overlay {
               target="_blank"
               rel="noopener noreferrer"
             >
+              <flie-icon name="official" />
               {{ i18n.t('time.officialRegister') }}
             </a>
             <p class="small muted">
@@ -345,25 +431,25 @@ interface Overlay {
 
       @if (time(); as time) {
         @if (time.sessions.length > 0) {
-          <p class="time-total">
-            {{ i18n.t('time.workedToday', { duration: duration(workedToday()) }) }}
-          </p>
-          <ul class="rows small">
-            @for (session of time.sessions; track session.startEventId) {
-              <li class="row">{{ sessionLine(session) }}</li>
+          <div class="worked">
+            <p class="time-total">
+              {{ i18n.t('time.workedToday', { duration: duration(workedToday()) }) }}
+            </p>
+            <ul class="rows small sessions">
+              @for (session of time.sessions; track session.startEventId) {
+                <li class="row">{{ sessionLine(session) }}</li>
+              }
+            </ul>
+            <!-- Once a week, after the day's hours: kept away from the start and stop buttons. -->
+            @if (state() === 'off' && outbox.pending().length === 0) {
+              <button type="button" class="btn btn-secondary hand-in" (click)="handIn()">
+                {{ i18n.t('time.handIn') }}
+              </button>
             }
-          </ul>
+          </div>
         }
       }
-      <!-- Once a week, after the day's hours: kept away from the start and stop buttons. -->
-      @if (
-        state() === 'off' && (time()?.sessions?.length ?? 0) > 0 && outbox.pending().length === 0
-      ) {
-        <button type="button" class="btn btn-secondary hand-in" (click)="handIn()">
-          {{ i18n.t('time.handIn') }}
-        </button>
-      }
-      <p class="muted small internal-note">{{ i18n.t('time.internalNote') }}</p>
+      <p class="muted internal-note">{{ i18n.t('time.internalNote') }}</p>
     </section>
   `,
 })
@@ -379,6 +465,19 @@ export class TimeCard implements OnInit, OnDestroy {
   readonly day = input<MyDay | null>(null);
   /** A site id from a scanned site QR code (/?site=…); preselects it for explicit confirmation. */
   readonly scannedSiteId = input<string | null>(null);
+  /**
+   * False while the page is still asking for today's plan. The card waits for that answer
+   * before asking for the day's time, so an account without a worker record is not sent a
+   * request that can only be refused. Standalone, the card does not wait.
+   */
+  readonly dayKnown = input(true);
+  private resolveDayKnown: () => void = () => undefined;
+  private readonly dayAnswered = new Promise<void>((resolve) => {
+    this.resolveDayKnown = resolve;
+  });
+  private readonly watchDay = effect(() => {
+    if (this.dayKnown()) this.resolveDayKnown();
+  });
   protected readonly canLocate = typeof navigator !== 'undefined' && 'geolocation' in navigator;
   protected readonly locating = signal(false);
   protected readonly locationNote = signal<string | null>(null);
@@ -390,8 +489,12 @@ export class TimeCard implements OnInit, OnDestroy {
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
   protected readonly chooser = signal<'start' | 'link' | null>(null);
   protected readonly pick = signal('');
-  /** The member has no worker record, so there is nothing to start. */
-  protected readonly noWorker = signal(false);
+  /** The server answered that the member has no worker record, so there is nothing to start. */
+  private readonly serverNoWorker = signal(false);
+  /** The member has no worker record, as the server said or as today's plan shows. */
+  protected readonly noWorker = computed(
+    () => this.serverNoWorker() || this.day()?.worker === null,
+  );
   /** False until the day is known from this device, its waiting actions or the server. */
   protected readonly ready = signal(false);
   protected readonly storageOk = signal(true);
@@ -460,6 +563,12 @@ export class TimeCard implements OnInit, OnDestroy {
     return { state, since, openStart };
   });
   protected readonly state = computed(() => this.overlay().state);
+  /** The status pill's colour, which only repeats what its words say. */
+  protected readonly statusTone = computed(() => {
+    if (!this.ready()) return null;
+    const state = this.state();
+    return state === 'working' ? 'ok' : state === 'on-break' ? 'warn' : null;
+  });
   protected readonly plannedSites = computed<SiteLabel[]>(
     () =>
       this.day()?.assignments.map((a) => ({
@@ -574,6 +683,7 @@ export class TimeCard implements OnInit, OnDestroy {
     if (cached !== undefined && this.time() === null) this.time.set(cached);
     // A saved day or a waiting tap shows at once, so the card works offline without waiting.
     if (cached !== undefined || this.outbox.pending().length > 0) this.ready.set(true);
+    await this.dayAnswered;
     try {
       await this.syncNow();
     } finally {
@@ -663,6 +773,11 @@ export class TimeCard implements OnInit, OnDestroy {
   }
 
   private async refresh(): Promise<void> {
+    // No worker record, as today's plan says: there is no working time to ask for.
+    if (this.day()?.worker === null) {
+      this.time.set(null);
+      return;
+    }
     const request = ++this.refreshes;
     // A tap confirmed while this request is on its way may be missing from its answer.
     const included = this.outbox.confirmed();
@@ -672,14 +787,14 @@ export class TimeCard implements OnInit, OnDestroy {
       if (request !== this.refreshes) return;
       this.time.set(time);
       this.outbox.clearConfirmed(included);
-      this.noWorker.set(false);
+      this.serverNoWorker.set(false);
       this.loadedAt = Date.now();
       this.now.set(this.loadedAt);
       await this.cache.put('time', time);
     } catch (error: unknown) {
       if (error instanceof ApiError && error.reason === 'no-worker') {
         this.time.set(null);
-        this.noWorker.set(true);
+        this.serverNoWorker.set(true);
       }
       // Offline: keep the cached view with this device's actions applied.
     }

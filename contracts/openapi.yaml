@@ -3192,6 +3192,10 @@ components:
                         - configure-ciao-start
                         - ask-adviser
                         - null
+                    timing:
+                      type: string
+                      enum: [before-work-each-day, in-real-time]
+                      description: When the duty is due, only on a required evaluation whose rule records it.
     ComplianceRuleSummary:
       type: object
       required:
@@ -3304,6 +3308,10 @@ components:
         state: { type: string, enum: [required, not-applicable, unknown] }
         reason: { type: string }
         nextAction: { type: [string, 'null'] }
+        timing:
+          type: string
+          enum: [before-work-each-day, in-real-time]
+          description: When the duty is due, only on a required evaluation whose rule records it (ADR 0025 deadlines amendment).
     CompliancePolicy:
       type: object
       required: [supervisorsSeeContractValue, exportIncludesEvidence, version]

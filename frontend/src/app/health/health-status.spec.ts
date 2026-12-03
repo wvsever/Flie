@@ -63,4 +63,11 @@ describe('HealthStatus', () => {
     const root = await render({ state: 'available' });
     expect(root.querySelector('[role="status"]')?.getAttribute('aria-live')).toBe('polite');
   });
+
+  it('colours the status only to repeat its words, and checks again from an icon button with a name', async () => {
+    const root = await render({ state: 'unavailable' });
+    const status = root.querySelector('[role="status"]');
+    expect(status?.getAttribute('data-tone')).toBe('warn');
+    expect(root.querySelector('button')?.getAttribute('aria-label')).toBe('Check again');
+  });
 });

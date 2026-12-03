@@ -30,7 +30,10 @@ const DUTIES: MyComplianceDuties = {
       siteRole: 'crew',
       evaluations: [
         duty('attendance-ciaw', 'not-applicable', null),
-        duty('attendance-ciao-construction', 'required', 'register-arrival-departure'),
+        {
+          ...duty('attendance-ciao-construction', 'required', 'register-arrival-departure'),
+          timing: 'in-real-time',
+        },
       ],
     },
     {
@@ -71,6 +74,7 @@ describe('MyDuties', () => {
     expect(text).toContain('My duties today');
     expect(text).toContain('Harbour Lane 12');
     expect(text).toContain('Register every arrival and departure yourself');
+    expect(text).toContain('a registration more than 10 minutes late is refused');
     // An unknown is never shown as nothing to do.
     expect(text).toContain('Not known yet: Arrival and departure in Check In and Out at Work');
     expect(text).toContain('Ask your supervisor.');

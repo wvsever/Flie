@@ -7,6 +7,7 @@ import type {
   ComplianceEvaluation,
   ComplianceNextAction,
   ComplianceState,
+  ComplianceTiming,
   ContractRole,
   ObligationId,
   SiteCompliance,
@@ -41,6 +42,8 @@ export interface ComplianceLine {
   readonly state: ComplianceState;
   readonly reason: string;
   readonly nextAction: ComplianceNextAction | null;
+  /** When the line's duty is due, where the rule records it. */
+  readonly timing: ComplianceTiming | null;
 }
 
 /**
@@ -50,7 +53,7 @@ export interface ComplianceLine {
 export function lines(evaluations: readonly ComplianceEvaluation[]): ComplianceLine[] {
   const joined = new Map<string, ComplianceLine>();
   for (const row of byAttention(evaluations)) {
-    const key = `${row.state}|${row.reason}|${row.nextAction ?? ''}`;
+    const key = `${row.state}|${row.reason}|${row.nextAction ?? ''}|${row.timing ?? ''}`;
     const line = joined.get(key);
     joined.set(
       key,
@@ -60,6 +63,7 @@ export function lines(evaluations: readonly ComplianceEvaluation[]): ComplianceL
             state: row.state,
             reason: row.reason,
             nextAction: row.nextAction,
+            timing: row.timing ?? null,
           }
         : { ...line, obligations: [...line.obligations, row.obligation] },
     );

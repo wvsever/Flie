@@ -236,5 +236,13 @@ test('the customer signs completed work on the worker’s phone, also offline, a
     seen.getByRole('img', { name: 'Signature of Ann Peeters (demo customer)' }),
   ).toBeVisible();
   await expect(seen.getByRole('button', { name: 'Ask the customer to sign' })).toHaveCount(0);
+  // A copy for the customer, made in the browser from what is already loaded.
+  await seen.getByRole('button', { name: 'Copy for the customer' }).click();
+  const copy = seen.getByRole('article', { name: 'Completed work, signed by the customer' });
+  await expect(copy).toContainText(title);
+  await expect(copy).toContainText('Note: Two coats');
+  await expect(copy).toContainText('Signed by Ann Peeters (demo customer) on');
+  await expect(copy.getByRole('button', { name: 'Print or save as PDF' })).toBeVisible();
+  await expectNoAxeViolations(supervisor);
   await supervisorContext.close();
 });

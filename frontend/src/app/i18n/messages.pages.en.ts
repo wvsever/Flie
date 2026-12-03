@@ -298,8 +298,6 @@ export const pagesEn = {
   'today.sitesTitle': 'Your sites today',
   'today.noSite':
     'No site is planned for you today. You will be able to start work and choose the site yourself.',
-  'today.noWorker':
-    'Your account is not linked to a worker record yet, so no sites are planned for you.',
   'today.supervising': 'You supervise this site',
   'sites.title': 'Sites',
   'sites.projects': 'Projects',
@@ -562,6 +560,20 @@ export const pagesEn = {
     'The work changed after the customer saw it. Ask them to sign again.',
   'signature.refused.already-signed': 'This version of the work is already signed.',
   'signature.refused.other': 'The signature was refused.',
+  'compliance.timing.before-work-each-day': 'Due: each working day, before work begins.',
+  'compliance.timing.in-real-time':
+    'Due: when it happens; the service refuses a registration more than 10 minutes late.',
+  'myDuties.realTime':
+    'Register at the moment itself: a registration more than 10 minutes late is refused and cannot be corrected.',
+  'copy.show': 'Copy for the customer',
+  'copy.hide': 'Hide the copy',
+  'copy.title': 'Completed work, signed by the customer',
+  'copy.signed': 'Signed by {name} on {time}.',
+  'copy.version': 'Work order version {version}.',
+  'copy.digest': 'Fingerprint of what was signed (SHA-256): {digest}',
+  'copy.noLegal':
+    'A record of the customer’s confirmation, kept with the work order. Flie makes no claim about its legal effect.',
+  'copy.print': 'Print or save as PDF',
   'compliance.keep': 'Keep as evidence',
   'compliance.kept': 'Kept. It will not change when the rules or facts change.',
   'compliance.offline': 'Keeping evidence and recording a status need a connection.',

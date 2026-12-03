@@ -306,8 +306,6 @@ export const pagesFr: PageMessages = {
   'today.sitesTitle': "Vos chantiers aujourd'hui",
   'today.noSite':
     "Aucun chantier n'est prévu pour vous aujourd'hui. Vous pourrez choisir vous-même le chantier en commençant.",
-  'today.noWorker':
-    "Votre compte n'est pas encore lié à une fiche d'ouvrier : aucun chantier n'est prévu.",
   'today.supervising': "Vous êtes chef d'équipe sur ce chantier",
   'sites.title': 'Chantiers',
   'sites.projects': 'Projets',
@@ -578,6 +576,21 @@ export const pagesFr: PageMessages = {
     'Le travail a changé après que le client l’a vu. Faites signer à nouveau.',
   'signature.refused.already-signed': 'Cette version du travail est déjà signée.',
   'signature.refused.other': 'La signature a été refusée.',
+  'compliance.timing.before-work-each-day':
+    'Échéance : chaque jour de travail, avant le début du travail.',
+  'compliance.timing.in-real-time':
+    'Échéance : au moment même ; le service refuse un enregistrement de plus de 10 minutes de retard.',
+  'myDuties.realTime':
+    'Enregistrez au moment même : un enregistrement de plus de 10 minutes de retard est refusé et ne peut plus être corrigé.',
+  'copy.show': 'Copie pour le client',
+  'copy.hide': 'Masquer la copie',
+  'copy.title': 'Travail terminé, signé par le client',
+  'copy.signed': 'Signé par {name} le {time}.',
+  'copy.version': 'Version {version} de l’ordre de travail.',
+  'copy.digest': 'Empreinte de ce qui a été signé (SHA-256) : {digest}',
+  'copy.noLegal':
+    'Une trace de la confirmation du client, conservée avec l’ordre de travail. Flie ne se prononce pas sur sa valeur juridique.',
+  'copy.print': 'Imprimer ou enregistrer en PDF',
   'compliance.keep': 'Conserver comme preuve',
   'compliance.kept': 'Conservé. Cela ne change pas si les règles ou les données changent.',
   'compliance.offline': 'Conserver une preuve et enregistrer un statut nécessitent une connexion.',

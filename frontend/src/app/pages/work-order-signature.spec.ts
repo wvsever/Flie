@@ -103,8 +103,16 @@ describe('WorkOrderSignature', () => {
     input.value = ' Ann  Peeters ';
     input.dispatchEvent(new Event('input'));
     button('Sign')?.click();
-    await settle(fixture);
-    const sent = http.expectOne('/api/v1/work-orders/o1/signatures');
+    // The digest is computed asynchronously; wait for the request rather than for one settle.
+    let found = http.match('/api/v1/work-orders/o1/signatures');
+    for (let tries = 0; tries < 50 && found.length === 0; tries += 1) {
+      await settle(fixture);
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      found = http.match('/api/v1/work-orders/o1/signatures');
+    }
+    expect(found).toHaveLength(1);
+    const [sent] = found;
+    if (sent === undefined) throw new Error('no signature sent');
     expect(sent.request.method).toBe('POST');
     const expected = await sha256Hex(canonicalSummary(ORDER, summaryMaterials([BRACKETS])));
     expect(sent.request.body).toMatchObject({
@@ -134,6 +142,37 @@ describe('WorkOrderSignature', () => {
       signatures: [{ ...SIGNED, orderVersion: 4, current: true }],
     });
     expect(button('Ask the customer to sign')).toBeUndefined();
+  });
+
+  it('gives the customer a copy of the current signed work, printed by the browser', async () => {
+    const current = { ...SIGNED, orderVersion: 4, current: true, digest: 'b'.repeat(64) };
+    const { fixture, root, button, text } = await render({ signatures: [current] });
+    button('Copy for the customer')?.click();
+    await settle(fixture);
+    const copy = root.querySelector('.customer-copy')?.textContent.replace(/\s+/g, ' ') ?? '';
+    expect(copy).toContain('Completed work, signed by the customer');
+    expect(copy).toContain('Replace gutter · Harbour Lane 12');
+    expect(copy).toContain('Note: Fitted and tested');
+    expect(copy).toContain('8 pieces · Gutter bracket');
+    expect(copy).toContain('Signed by Ann Peeters on');
+    expect(copy).toContain('Work order version 4.');
+    expect(copy).toContain('b'.repeat(64));
+    expect(copy).toContain('Flie makes no claim about its legal effect.');
+    let printed = false;
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {
+      printed = document.body.classList.contains('printing-copy');
+    });
+    button('Print or save as PDF')?.click();
+    print.mockRestore();
+    expect(printed).toBe(true);
+    window.dispatchEvent(new Event('afterprint'));
+    expect(document.body.classList.contains('printing-copy')).toBe(false);
+    expect(text()).toContain('Hide the copy');
+  });
+
+  it('offers no copy of an earlier version', async () => {
+    const { button } = await render({ signatures: [SIGNED] });
+    expect(button('Copy for the customer')).toBeUndefined();
   });
 
   it('speaks Dutch', async () => {

@@ -337,23 +337,42 @@ describe('TimeCard', () => {
     expect((request.request.body as { worksiteId: string }).worksiteId).toBe('s2');
   });
 
-  it('explains instead of offering Start work when the member has no worker record', async () => {
-    await render({ date: '2026-11-30', worker: null, assignments: [] }, 'no-worker');
+  it('explains instead of offering Start work when the server says there is no worker record', async () => {
+    // A day this device saw earlier still lists a worker; the server knows the link is gone.
+    await render(day(), 'no-worker');
     expect(root.textContent).toContain('not linked to a worker record');
+    expect(() => button('Start work')).toThrow();
+  });
+
+  it("explains at once, without asking for the time, when today's plan has no worker record", async () => {
+    device = new MemoryDeviceStore(true);
+    TestBed.configureTestingModule({
+      imports: [TimeCard],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(device) },
+      ],
+    });
+    TestBed.inject(Session).user.set({ id: 'robin', displayName: 'Robin', role: 'employee' });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(TimeCard);
+    fixture.componentRef.setInput('day', { date: '2026-11-30', worker: null, assignments: [] });
+    fixture.detectChanges();
+    await settle(fixture);
+    root = fixture.nativeElement as HTMLElement;
+    http.expectNone('/api/v1/me/time');
+    expect(root.textContent).toContain('not linked to a worker record');
+    expect(root.querySelector<HTMLElement>('.time-status')?.hidden).toBe(true);
     expect(() => button('Start work')).toThrow();
   });
 
   it('shows no Start work while the day is still loading', async () => {
     let waiting = '';
-    await render(
-      { date: '2026-11-30', worker: null, assignments: [] },
-      'no-worker',
-      null,
-      (card) => {
-        waiting = card.textContent;
-        expect(card.querySelector('.btn-primary')).toBeNull();
-      },
-    );
+    await render(day(), 'no-worker', null, (card) => {
+      waiting = card.textContent;
+      expect(card.querySelector('.btn-primary')).toBeNull();
+    });
     expect(waiting).toContain('Loading');
     expect(waiting).not.toContain('You are not working');
     expect(() => button('Start work')).toThrow();

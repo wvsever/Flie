@@ -63,9 +63,13 @@ describe('Today', () => {
     expect(root.textContent).toContain('No site is planned for you today');
   });
 
-  it('explains a member without a worker record', async () => {
+  it('explains a member without a worker record once, in the working-time card', async () => {
     const root = await render({ date: '2026-11-30', worker: null, assignments: [] });
-    expect(root.textContent).toContain('not linked to a worker record');
+    expect(root.querySelector('.time-card')?.textContent).toContain(
+      'not linked to a worker record',
+    );
+    expect(root.querySelector('#site-heading')).toBeNull();
+    expect(root.textContent.match(/not linked to a worker record/g)).toHaveLength(1);
   });
 
   it('gives a supervisor today’s obligations per site in the overview, reloaded with it', async () => {
@@ -133,5 +137,88 @@ describe('Today', () => {
       ?.click();
     http.expectOne('/api/v1/dashboard');
     http.expectOne('/api/v1/compliance').flush(compliance);
+  });
+
+  it('lists each site with its role when someone supervises, beside the working-time card', async () => {
+    const root = await render({
+      date: '2026-11-30',
+      worker: { id: 'w', displayName: 'Robin Worker' },
+      assignments: [
+        {
+          assignmentId: 'a',
+          siteRole: 'supervisor',
+          worksite: {
+            id: 's',
+            label: 'Harbour Lane 12',
+            address: '',
+            timezone: 'Europe/Brussels',
+          },
+        },
+        {
+          assignmentId: 'b',
+          siteRole: 'crew',
+          worksite: {
+            id: 't',
+            label: 'Mill Road 3',
+            address: '3 Mill Road',
+            timezone: 'Europe/Brussels',
+          },
+        },
+      ],
+    });
+    const sites = root.querySelector('[aria-labelledby="site-heading"]');
+    expect(sites?.querySelector('h2')?.textContent).toContain('Your sites today');
+    expect(sites?.querySelectorAll('li')).toHaveLength(2);
+    expect(sites?.textContent).toContain('You supervise this site');
+    expect(sites?.textContent).toContain('3 Mill Road');
+  });
+
+  it('shows the connection in the page header and the work groups in reading order', async () => {
+    const root = await render({
+      date: '2026-11-30',
+      worker: { id: 'w', displayName: 'Robin' },
+      assignments: [],
+    });
+    expect(root.querySelector('.today-header [aria-labelledby="health-heading"]')).not.toBeNull();
+    const groups = [...root.querySelectorAll('.today-own > .col')].map((col) => col.className);
+    expect(groups.map((name) => name.split(' ').find((c) => c.startsWith('today-')))).toEqual([
+      'today-now',
+      'today-work',
+      'today-plan',
+    ]);
+  });
+
+  it('shows a member without a worker record only their status, not the work groups', async () => {
+    const root = await render({ date: '2026-11-30', worker: null, assignments: [] });
+    expect(root.querySelector('.today-work')).toBeNull();
+    expect(root.querySelector('flie-my-schedule')).toBeNull();
+  });
+
+  it('asks for the working time only once the day is known, and never without a worker record', async () => {
+    async function requestsFor(day: MyDay): Promise<number> {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        imports: [Today],
+        providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      });
+      TestBed.inject(Session).user.set({ id: 'u', displayName: 'Robin', role: 'employee' });
+      const http = TestBed.inject(HttpTestingController);
+      const fixture = TestBed.createComponent(Today);
+      fixture.detectChanges();
+      await settle(fixture);
+      // Before today's plan is answered, the card does not ask for the day's time.
+      expect(http.match('/api/v1/me/time')).toHaveLength(0);
+      http.expectOne('/api/v1/me/day').flush(day);
+      await settle(fixture);
+      return http.match('/api/v1/me/time').length;
+    }
+    expect(await requestsFor({ date: '2026-11-30', worker: null, assignments: [] })).toBe(0);
+    expect(
+      await requestsFor({
+        date: '2026-11-30',
+        worker: { id: 'w', displayName: 'Robin' },
+        assignments: [],
+      }),
+    ).toBe(1);
   });
 });

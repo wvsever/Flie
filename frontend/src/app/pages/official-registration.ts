@@ -12,6 +12,8 @@ import { Api, ApiError } from '../api/api';
 import type { MyDay, MyOfficialStatus, OfficialSubmission, SubmissionState } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { Icon } from '../shared/icon';
+import { CARD_HEAD_STYLES } from '../shared/card-styles';
 
 /** Refusals the server explains in words; its checks are the ones that count. */
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
@@ -38,19 +40,26 @@ interface Pending {
  */
 @Component({
   selector: 'flie-official-registration',
+  imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: `
-    .official-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-  `,
+  styles: [
+    CARD_HEAD_STYLES,
+    `
+      .official-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+    `,
+  ],
   template: `
     @if (status(); as status) {
       @if (status.sites.length > 0) {
         <section class="card" aria-labelledby="official-heading">
-          <h2 id="official-heading">{{ i18n.t('official.title') }}</h2>
+          <div class="card-head">
+            <span class="card-icon"><flie-icon name="official" /></span>
+            <h2 id="official-heading">{{ i18n.t('official.title') }}</h2>
+          </div>
           <p class="notice">{{ i18n.t('official.mock') }}</p>
           <p class="muted small">{{ i18n.t('official.separate') }}</p>
           @for (site of status.sites; track site.worksiteId) {
