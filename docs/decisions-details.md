@@ -604,3 +604,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Progress** — 2 December 2026: a [copy for the customer](adr/0027-customer-signatures.md#amendment-a-copy-for-the-customer-2-december-2026), proposed and awaiting the owner's acceptance, shows the current signed work as a page the phone prints or saves as a PDF, made in the browser with nothing stored or sent.
 
 **Owning detail** — [ADR 0027](adr/0027-customer-signatures.md)
+
+## D-c01b36af-f2e2-4735-a410-19ef1659f877
+
+**Sending the customer's copy by e-mail, from the phone or through a configured provider**
+
+**Status** — Accepted by the project owner, 3 December 2026, with Resend as the first provider. Implemented locally with a mock provider; nothing has been sent to Resend.
+
+**Decision and reason** — The owner asked for both ways of sending and for keeping the customer's address. The signing screen takes an optional e-mail address, kept with the signature and suggested for the next signature at the same site. From the phone, the copy opens in the phone's mail app with the address filled in, or is shared as a picture: free, and nothing passes through Flie. From the server, a company that configures a mail provider sends it from its own address; it is off unless fully configured and always off in a demo, so a free demo never e-mails anyone. Each server send is recorded with its outcome, and its id is the provider's idempotency key.
+
+**Alternatives considered** — Phone only, which leaves no record and sends from the worker's own account; server only, which needs a paid or configured service a demo does not have; Cloudflare's own Worker e-mail, which sends only to addresses verified in advance.
+
+**Affected tickets** — E1.
+
+**Owning detail** — [ADR 0028](adr/0028-customer-copy-by-email.md)
