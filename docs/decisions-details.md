@@ -918,6 +918,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Alternatives considered** — Switching each rule on its own legal date: more exact in 2026, but it adds dated branches that no 2027 installation would use.
 
+**Relation to [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)** — Refusing a CIAW registration for tomorrow is not a legal rule that blocks work: it is the standing exception that Flie never files an official registration it cannot support, and from 1 January 2027 the law no longer supports an anticipatory one. Planning, starting work and recording time are never stopped, and the company can still use Checkinatwork itself.
+
 **Affected tickets** — BE2, BE3, and every BC ticket that reads Belgian rules.
 
 **Owning detail** — [ADR 0017 amendment](adr/0017-official-attendance-ports.md#amendment-no-anticipatory-ciaw-registration-3-december-2026)
