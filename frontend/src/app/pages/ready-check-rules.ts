@@ -160,7 +160,13 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
     return [{ ...base, kind: 'gap', code: 'site-closed' }];
   const items: ReadyItem[] = [];
   const company = site.evaluations.filter((evaluation) => evaluation.party === 'company');
-  if (site.inputs.declarationId === null)
+  // ADR 0042: no declaration is expected where the declaration of works is not applicable, such
+  // as works below the thresholds; anything else, unknown included, leaves the gap.
+  const declaration = company.find(
+    (evaluation) => evaluation.obligation === 'declaration-of-works',
+  );
+  const notExpected = site.inputs.declarationId === null && declaration?.state === 'not-applicable';
+  if (site.inputs.declarationId === null && !notExpected)
     items.push({ ...base, kind: 'gap', code: 'no-declaration' });
   const ciao = company.some(
     (evaluation) =>
@@ -172,7 +178,11 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
   for (const evaluation of company) {
     if (evaluation.state !== 'unknown') continue;
     // A missing declaration is its own gap; the declaration of works is noted once on the page.
-    if (evaluation.reason === 'activity-unknown' || evaluation.reason === 'declaration-unknown')
+    // Where none is expected, what still needs one is passed on.
+    if (
+      !notExpected &&
+      (evaluation.reason === 'activity-unknown' || evaluation.reason === 'declaration-unknown')
+    )
       continue;
     if (evaluation.obligation === 'declaration-of-works') continue;
     if (reasons.has(evaluation.reason)) continue;

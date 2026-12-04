@@ -166,6 +166,55 @@ describe('readyCheck', () => {
     expect(check.readySites).toEqual([]);
   });
 
+  it('expects no declaration where the declaration of works is not applicable (ADR 0042)', () => {
+    const below = (attendance: 'not-applicable' | 'unknown') =>
+      readyCheck(
+        inputs({
+          compliance: compliance([
+            site('s1', 'Harbour Lane', null, [
+              evaluation({
+                obligation: 'declaration-of-works',
+                ruleVersion: 2,
+                state: 'not-applicable',
+                reason: 'below-threshold',
+              }),
+              attendance === 'unknown'
+                ? evaluation({
+                    state: 'unknown',
+                    reason: 'declaration-unknown',
+                    nextAction: 'record-declaration',
+                  })
+                : evaluation({}),
+            ]),
+          ]),
+        }),
+      );
+    expect(below('not-applicable').items).toEqual([]);
+    expect(below('not-applicable').readySites).toEqual(['Harbour Lane']);
+    // An attendance rule that still needs the declaration is passed on, not hidden.
+    expect(below('unknown').items.map((item) => [item.kind, item.code])).toEqual([
+      ['unknown', 'obligation-unknown'],
+    ]);
+    // A required or unknown declaration of works without a recorded declaration stays a gap.
+    for (const state of ['required', 'unknown'] as const) {
+      const check = readyCheck(
+        inputs({
+          compliance: compliance([
+            site('s1', 'Harbour Lane', null, [
+              evaluation({
+                obligation: 'declaration-of-works',
+                ruleVersion: 2,
+                state,
+                reason: state === 'required' ? 'threshold-reached' : 'contract-value-unknown',
+              }),
+            ]),
+          ]),
+        }),
+      );
+      expect(check.items.map((item) => item.code)).toEqual(['no-declaration']);
+    }
+  });
+
   it('reports a required CIaO registration on a site without its official link as a gap', () => {
     const ciao = [
       evaluation({

@@ -280,6 +280,10 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Evidence that closes it** — The provider's current terms and limits for its built-in email sender versus a custom mail provider, a staging run that sends a code to a synthetic customer address, and the recorded cost at an expected number of customers. The hosted demo's Auth0 set-up ([D-37b57347-eaf2-4818-bcbb-54f3466608a2](decisions-details.md#d-37b57347-eaf2-4818-bcbb-54f3466608a2)) shows the flow works, not that it suits production.
 
+**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#email-code-sign-in-for-customers-in-production)): Auth0's documentation, read through a fetch tool, says its built-in email provider does not support production use, allows 10 emails a minute and no custom templates, and that production needs an external SMTP provider. So with Auth0 a company needs its own mail service. The staging run to a synthetic customer address, the cost at an expected number of customers and the provider's rules on sign-up by outsiders are still missing.
+
+**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#email-code-sign-in-for-customers-in-production)'s recommendation, recorded as [D-17374edc-ec2e-496e-ad5b-818fef495b34](decisions-details.md#d-17374edc-ec2e-496e-ad5b-818fef495b34). The question stays open until its own evidence is in.
+
 ## Q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b
 
 **Withholding checks: freshness, evidence and retention**
@@ -290,9 +294,7 @@ Which legal instrument, in which version and from which effective date, sets the
 
 **Evidence that closes it** — The legal instrument and effective date recorded in [REG-d2071c64-671b-403c-ba2f-cf46b0781181](regulations-details.md#reg-d2071c64-671b-403c-ba2f-cf46b0781181), the official service's documented freshness and proof rules, the retention period with its source, and the BillRetainment contract qualified under [INT-c1bd7c53-fea6-46f4-8c5e-9f4d68f4e14a](government-integrations-details.md#int-c1bd7c53-fea6-46f4-8c5e-9f4d68f4e14a).
 
-**Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#email-code-sign-in-for-customers-in-production)): Auth0's documentation, read through a fetch tool, says its built-in email provider does not support production use, allows 10 emails a minute and no custom templates, and that production needs an external SMTP provider. So with Auth0 a company needs its own mail service. The staging run to a synthetic customer address, the cost at an expected number of customers and the provider's rules on sign-up by outsiders are still missing.
-
-**Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#email-code-sign-in-for-customers-in-production)'s recommendation, recorded as [D-17374edc-ec2e-496e-ad5b-818fef495b34](decisions-details.md#d-17374edc-ec2e-496e-ad5b-818fef495b34). The question stays open until its own evidence is in.
+**Progress** — 4 December 2026 ([legal sources](legal-sources.md#the-tax-withholding-recovery-code-articles-53-to-59)). The instruments are now recorded in [REG-d2071c64-671b-403c-ba2f-cf46b0781181](regulations-details.md#reg-d2071c64-671b-403c-ba2f-cf46b0781181): art. 30bis §§ 3 to 5 of the Act of 27 June 1969 for social debts (35%) and arts. 53 to 59 of the Recovery Code of 13 April 2019 for tax debts (15%, art. 55, replacing arts. 402 to 408 of the Income Tax Code 1992 from 1 January 2020). Both look at the counterparty's debts **at the moment of each payment**, so the law asks about the payment day, not about a period: a check made before that day does not show the debts on it. Art. 55 names FOD Financiën's public database as the evidence for the tax part, and from an invoice of €7,143 the payer asks for a certificate, whose validity is left to the King. A natural person ordering works only for private purposes is excluded (art. 58; art. 30bis § 10). Still not recorded: the royal decrees on how the withheld sums are paid and the 50% combined cap, the certificate's validity, what proof of the social part counts, and how long the payer keeps the proof. The question stays open for those.
 
 ## Q-98da0e39-f7df-4816-8979-129e392d5f4f
 
