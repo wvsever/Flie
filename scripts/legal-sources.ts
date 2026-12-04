@@ -33,8 +33,12 @@ interface LegalSource {
   readonly url: string;
   /** `fetch`: an official file a script may download. `browser`: a person saves it. */
   readonly how: 'fetch' | 'browser';
-  /** For `fetch`: the file type the server must answer with. */
-  readonly ext?: 'pdf' | 'json';
+  /**
+   * For `fetch`: the file type the server must answer with. `fisconet` is a FisconetPlus
+   * document: the JSON answer's key order varies, so the article's HTML inside it is saved
+   * and hashed.
+   */
+  readonly ext?: 'pdf' | 'json' | 'fisconet';
   /** SHA-256 of the copy recorded in docs/legal-sources.md, if one was taken. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -102,6 +106,69 @@ const SOURCES: readonly LegalSource[] = [
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2001/01/25/2001012050/justel',
     how: 'browser',
     sha256: '0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93',
+  },
+  {
+    id: 'recovery-code-art-53',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 53 (definitions of works, principal, contractor, subcontractor and debts), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/f2dd7dbf-ee79-4456-9533-10bc0f250852',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20',
+  },
+  {
+    id: 'recovery-code-art-54',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 54 (joint liability for tax debts), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/151543ba-634d-4589-bdfa-046f94d4cc95',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b',
+  },
+  {
+    id: 'recovery-code-art-55',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 55 (15% withholding and the €7,143 certificate), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/a2e3ae61-5022-449a-a5e5-71c4394787ac',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c',
+  },
+  {
+    id: 'recovery-code-art-56',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 56 (partners of a partnership without legal personality), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8a0fdc06-5ed0-43de-97c1-c60b00b3210c',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '784e627f1af4488d060ae218ba0f377ceb58eccae2f5756e4f0fd733633ee590',
+  },
+  {
+    id: 'recovery-code-art-57',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 57 (use and refund of the withheld amount), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/150c3fd3-5e24-48e8-b1c4-0793ff32cdae',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '6910041c04228bdb9cd020870108276f8cbd6d77fba14752300afc6a53d1032f',
+  },
+  {
+    id: 'recovery-code-art-58',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 58 (private principals excluded), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/173dec0c-0412-4cb2-a559-df23b09d3f12',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '3e8a5765676ae5604429454adf35f422a7ae1832b315b017fac57d89522972c7',
+  },
+  {
+    id: 'recovery-code-art-59',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 59 (insolvency and assignment), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/2398198d-6deb-49ec-9dc2-b754cceafc35',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'ad36e4b9e79970e6731d1c1f70bc2d0fe5f248f8bc6e45ff193c592e1d2a6ded',
   },
   {
     id: 'income-tax-code-1992',
@@ -204,18 +271,40 @@ function list(): void {
   }
 }
 
+/** The article's HTML from a FisconetPlus document answer, `data.content.content` in base64. */
+function fisconetHtml(json: Uint8Array): Uint8Array | null {
+  const body = JSON.parse(new TextDecoder().decode(json)) as {
+    data?: { content?: { content?: unknown } };
+  };
+  const encoded = body.data?.content?.content;
+  return typeof encoded === 'string' ? new Uint8Array(Buffer.from(encoded, 'base64')) : null;
+}
+
 async function fetchAll(): Promise<number> {
   mkdirSync(folder, { recursive: true });
   let problems = 0;
   for (const source of SOURCES.filter((s) => s.how === 'fetch')) {
     const response = await fetch(source.url, { redirect: 'follow' });
     const type = response.headers.get('content-type') ?? '';
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const ext = source.ext ?? 'pdf';
-    if (!response.ok || !type.includes(ext)) {
-      console.error(`${source.id}: expected ${ext}, got ${response.status} ${type}; not saved`);
+    let bytes: Uint8Array = new Uint8Array(await response.arrayBuffer());
+    let ext: string = source.ext ?? 'pdf';
+    const expected = ext === 'fisconet' ? 'json' : ext;
+    if (!response.ok || !type.includes(expected)) {
+      console.error(
+        `${source.id}: expected ${expected}, got ${response.status} ${type}; not saved`,
+      );
       problems += 1;
       continue;
+    }
+    if (ext === 'fisconet') {
+      const html = fisconetHtml(bytes);
+      if (html === null) {
+        console.error(`${source.id}: no document in the FisconetPlus answer; not saved`);
+        problems += 1;
+        continue;
+      }
+      bytes = html;
+      ext = 'html';
     }
     writeFileSync(join(folder, `${source.id}.${ext}`), bytes);
     const hash = sha256(bytes);
