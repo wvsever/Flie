@@ -31,3 +31,15 @@ Migration 0055 adds the `withholding_checks` table and a one-row `withholding_ch
 Every request stays within Cloudflare's free tier: the page reads one listing on open and one history on request.
 
 Not in this slice: consulting the BillRetainment service (INT-c1bd7c53-fea6-46f4-8c5e-9f4d68f4e14a, which needs its contract, credentials and explicit authorisation), invoices and payments to check against, a fresh-check warning before a payment, combined rules and attestations, amounts, proposed payment instructions, uploaded evidence files, retention of checks, and a supervisor's view. Temporary agencies and their invoices ([ADR 0038](0038-agency-workers.md), agency workers, whose article 31octies concerns official attendance registration, not withholding) are not read either: whether a payment to an agency falls under the withholding regime is not recorded, so an agency appears here only when an administrator records a check for its company number.
+
+## Update: the legal texts read on 4 December 2026
+
+After this ADR was written, the project recorded the instruments behind the regime in the [regulatory register](../regulations-details.md#reg-d2071c64-671b-403c-ba2f-cf46b0781181) and the [legal sources](../legal-sources.md#the-tax-withholding-recovery-code-articles-53-to-59): article 30bis §§ 3 to 5 of the Act of 27 June 1969 (social debts, 35%) and articles 53 to 59 of the Recovery Code of 13 April 2019 (tax debts, 15%). The context above, which says no instrument is recorded, is out of date on that point; the rest of this decision is unchanged and is still proposed.
+
+What the texts change for this slice:
+
+- **The moment that counts is each payment.** Both articles look at the counterparty's debts at the moment of payment. A check is evidence of what the service showed when it was consulted, so the page's **Stale** label remains an office choice; the page's sentence that Flie does not know how recent a check the law requires should instead say that the law looks at the day of payment, so the office should check on that day. Changing that text, and whether the default of 7 days should become 1, is for the owner to decide; neither is changed by this update.
+- **Evidence.** Article 55 names FOD Financiën's public database as the evidence for the tax part, which the evidence text already holds as copied. From an invoice of €7,143 the payer asks for a certificate; the royal decrees of 20 December 2019 (art. 5) and 27 December 2007 (art. 23) make the tax and social certificates valid for 20 days, and have both withholdings paid at the same moment as the payment to the contractor.
+- **Private principals.** Neither part applies to a natural person ordering works only for private purposes, so a company working only for private customers is outside the regime for those works.
+
+Still not recorded, and still not built: the 50% combined cap and the RSVZ part, retention of the proof ([Q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b](../open-questions-details.md#q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b)), and any amount, payment warning or service call.
