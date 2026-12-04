@@ -357,6 +357,13 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389',
   },
   {
+    id: 'fod-withholding-construction',
+    title: 'FOD Financiën: tax withholding in the construction sector (guidance, not law)',
+    url: 'https://financien.belgium.be/nl/ondernemingen/inhoudingsplicht/samenvatting/bouwsector',
+    how: 'browser',
+    sha256: 'a9d6f86a1565b1a7491ff5622ba9bb0541d3ccb1c953f88844295ca28d134549',
+  },
+  {
     id: 'flemish-permit-decree-2014',
     title:
       'Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data)',
