@@ -5,8 +5,10 @@ import {
   buildPayrollFile,
   expectedTotals,
   hoursAndMinutes,
+  monthPayrollFile,
   payrollCsv,
   reconcile,
+  weeksOfMonth,
   type PayrollKind,
   type PayrollWeek,
 } from './payroll';
@@ -108,29 +110,23 @@ describe('rounding to the minute', () => {
 });
 
 describe('a mismatch', () => {
-  it('lists a used kind without a code as missing and never drops its minutes silently', () => {
+  it('keeps a used kind without a code in the file with an empty code, and lists it once', () => {
     const week: PayrollWeek = {
       ...REFERENCE_WEEK,
       mapping: { ...REFERENCE_MAPPING, codes: { ...REFERENCE_MAPPING.codes, training: null } },
     };
     const file = buildPayrollFile(week);
     expect(file.missing).toEqual([{ kind: 'training', minutes: 240, workers: 1 }]);
-    const result = reconcile(file.lines, referenceRows());
-    expect(result.matches).toBe(false);
-    expect(result.rows.filter((row) => row.difference !== 0)).toEqual([
-      {
-        workerId: '00000000-0000-4000-8000-00000000000b',
-        kind: 'training',
-        expected: 240,
-        exported: 0,
-        difference: -240,
-      },
-    ]);
+    const training = file.lines.filter((line) => line.kind === 'training');
+    expect(training.map((line) => [line.code, line.minutes])).toEqual([['', 240]]);
+    // Nothing is dropped: the file still adds up to the approved figures.
+    expect(reconcile(file.lines, referenceRows()).matches).toBe(true);
+    expect(payrollCsv(week.week, week.mapping, file.lines)).toContain('"training","","240"');
   });
 
-  it('lists every used kind as missing when no mapping is in force', () => {
+  it('keeps every line with an empty code when no mapping is in force', () => {
     const file = buildPayrollFile({ ...REFERENCE_WEEK, mapping: null });
-    expect(file.lines).toEqual([]);
+    expect(file.lines.every((line) => line.code === '')).toBe(true);
     expect(file.missing.map((m) => [m.kind, m.minutes, m.workers])).toEqual([
       ['worked', 1700 + 2280, 2],
       ['holiday', 1440, 1],
@@ -138,6 +134,10 @@ describe('a mismatch', () => {
       ['family-event', 240, 1],
       ['training', 240, 1],
     ]);
+    expect(reconcile(file.lines, referenceRows()).matches).toBe(true);
+    const csv = payrollCsv(REFERENCE_WEEK.week, null, file.lines);
+    // The version and format columns are empty, like the codes.
+    expect(csv.split('\r\n')[1]).toMatch(/,"no","",""$|,"yes","",""$/);
   });
 
   it('detects a line added, changed or lost against the reference file', () => {
@@ -151,5 +151,212 @@ describe('a mismatch', () => {
       kind: 'worked',
       difference: 1,
     });
+  });
+});
+
+describe('agency workers in the payroll file (ADR 0038, amendment of 3 December 2026)', () => {
+  const OWN = {
+    employerId: '00000000-0000-4000-8000-0000000000e1',
+    employerName: 'Example Builders',
+    temporaryAgency: false,
+  };
+  const AGENCY = {
+    employerId: '00000000-0000-4000-8000-0000000000e2',
+    employerName: 'Example Interim',
+    temporaryAgency: true,
+  };
+  const hours = (n: number): number => n * 3_600_000;
+  const eightHourWeek = [hours(8), hours(8), hours(8), hours(8), hours(8), 0, 0];
+  type Worker = PayrollWeek['workers'][number];
+
+  /** One approved worker with 40 hours, Monday to Friday, and the given engagements. */
+  function worker(id: string, engagements: Worker['engagements'], extra: Partial<Worker> = {}) {
+    return {
+      workerId: `00000000-0000-4000-8000-00000000010${id}`,
+      workerName: `Worker ${id}`,
+      timesheet: 'approved',
+      revision: '1.1.0',
+      approvedAt: '2026-06-08T07:00:00.000Z',
+      dailyMs: eightHourWeek,
+      totalMs: hours(40),
+      absences: [],
+      engagements,
+      ...extra,
+    } satisfies Worker;
+  }
+
+  // 1: own company all week; 2: agency all week; 3: agency Monday to Wednesday, then the own
+  // company, with a holiday on Friday; 4: an agency engagement that ended the Sunday before.
+  const own = worker('1', [{ ...OWN, startsOn: '2025-01-06', endsOn: null }]);
+  const agencyOnly = worker('2', [{ ...AGENCY, startsOn: '2026-05-04', endsOn: null }]);
+  const mixed = worker(
+    '3',
+    [
+      { ...AGENCY, startsOn: '2026-04-06', endsOn: '2026-06-03' },
+      { ...OWN, startsOn: '2026-06-04', endsOn: null },
+    ],
+    {
+      absences: [
+        {
+          requestId: '00000000-0000-4000-8000-0000000001a1',
+          date: '2026-06-05',
+          category: 'holiday',
+          startsAt: '00:00',
+          endsAt: '24:00',
+          minutes: 1440,
+        },
+      ],
+    },
+  );
+  // The server sends only engagements overlapping the week, so the ended one is not there.
+  const ended = worker('4', [{ ...OWN, startsOn: '2026-06-01', endsOn: null }]);
+
+  const week = (
+    agencyWorkers: PayrollWeek['agencyWorkers'],
+    workers: readonly Worker[] = [own, agencyOnly, mixed, ended],
+  ): PayrollWeek => ({ ...REFERENCE_WEEK, agencyWorkers, workers });
+
+  const minutesOf = (lines: readonly { workerId: string; minutes: number }[], id: string) =>
+    lines.filter((line) => line.workerId === id).reduce((sum, line) => sum + line.minutes, 0);
+
+  it('leaves out an agency-only week and the agency days of a mixed week, and still reconciles', () => {
+    const data = week('leave-out');
+    const file = buildPayrollFile(data);
+    expect(minutesOf(file.lines, own.workerId)).toBe(2400);
+    expect(minutesOf(file.lines, agencyOnly.workerId)).toBe(0);
+    // Thursday and Friday worked, and Friday's holiday, under the own company.
+    expect(minutesOf(file.lines, mixed.workerId)).toBe(960 + 1440);
+    expect(
+      file.lines.filter((line) => line.workerId === mixed.workerId).map((line) => line.date),
+    ).toEqual(['2026-06-04', '2026-06-05', '2026-06-05']);
+    expect(minutesOf(file.lines, ended.workerId)).toBe(2400);
+    expect(file.lines.every((line) => line.agency === null)).toBe(true);
+
+    expect(file.agency.map((row) => [row.worker.workerName, row.partly, row.minutes])).toEqual([
+      ['Worker 2', false, 2400],
+      ['Worker 3', true, 1440],
+    ]);
+    expect(file.agency[1]?.days).toEqual(['2026-06-01', '2026-06-02', '2026-06-03']);
+    expect(file.agency[1]?.agencies).toEqual(['Example Interim']);
+
+    const result = reconcile(file.lines, expectedTotals(data));
+    expect(result.matches).toBe(true);
+    expect(result.rows.some((row) => row.workerId === agencyOnly.workerId)).toBe(false);
+    // The worked minutes in the file and the agency's days together make the approved total.
+    for (const person of [agencyOnly, mixed]) {
+      const inFile = minutesOf(
+        file.lines.filter((line) => line.kind === 'worked'),
+        person.workerId,
+      );
+      const paid = file.agency.find((row) => row.worker.workerId === person.workerId);
+      expect(inFile + (paid?.minutes ?? 0)).toBe(Math.round((person.totalMs ?? 0) / 60_000));
+    }
+  });
+
+  it('marks agency days with the agency in an extra column, lists them, and reconciles the whole week', () => {
+    const data = week('mark');
+    const file = buildPayrollFile(data);
+    expect(minutesOf(file.lines, agencyOnly.workerId)).toBe(2400);
+    expect(minutesOf(file.lines, mixed.workerId)).toBe(2400 + 1440);
+    const marked = file.lines.filter((line) => line.agency !== null);
+    expect(new Set(marked.map((line) => line.workerId))).toEqual(
+      new Set([agencyOnly.workerId, mixed.workerId]),
+    );
+    expect(marked.filter((line) => line.workerId === mixed.workerId)).toHaveLength(3);
+    expect(file.agency.map((row) => row.worker.workerName)).toEqual(['Worker 2', 'Worker 3']);
+    expect(reconcile(file.lines, expectedTotals(data)).matches).toBe(true);
+
+    const csv = payrollCsv(data.week, REFERENCE_MAPPING, file.lines, 'mark').split('\r\n');
+    expect(csv[0]?.endsWith(',"agency"')).toBe(true);
+    expect(csv.find((row) => row.includes('"Worker 2"'))?.endsWith(',"Example Interim"')).toBe(
+      true,
+    );
+    expect(csv.find((row) => row.includes('"Worker 1"'))?.endsWith(',""')).toBe(true);
+  });
+
+  it('includes agency days like any other under include, as before the choice existed', () => {
+    const data = week('include');
+    const file = buildPayrollFile(data);
+    expect(minutesOf(file.lines, agencyOnly.workerId)).toBe(2400);
+    expect(file.agency).toEqual([]);
+    expect(file.lines.every((line) => line.agency === null)).toBe(true);
+    expect(reconcile(file.lines, expectedTotals(data)).matches).toBe(true);
+    expect(payrollCsv(data.week, REFERENCE_MAPPING, file.lines, 'include')).toBe(
+      payrollCsv(data.week, REFERENCE_MAPPING, file.lines),
+    );
+    expect(payrollCsv(data.week, REFERENCE_MAPPING, file.lines).split('\r\n')[0]).not.toContain(
+      'agency',
+    );
+  });
+
+  it('holds back a week not approved unless only an agency pays it and the company leaves it out', () => {
+    const waiting = { timesheet: 'not-approved', dailyMs: null, totalMs: null } as const;
+    const workers = [
+      { ...agencyOnly, ...waiting },
+      { ...mixed, ...waiting },
+    ];
+    const left = buildPayrollFile(week('leave-out', workers));
+    expect(left.heldBack.map((w) => w.workerName)).toEqual(['Worker 3']);
+    expect(left.agency.map((row) => row.minutes)).toEqual([null, null]);
+    expect(buildPayrollFile(week('mark', workers)).heldBack).toHaveLength(2);
+    expect(buildPayrollFile(week('include', workers)).heldBack).toHaveLength(2);
+  });
+
+  it('keeps the reference week unchanged under every choice when nobody works for an agency', () => {
+    for (const choice of ['leave-out', 'mark', 'include'] as const) {
+      const data = { ...REFERENCE_WEEK, agencyWorkers: choice };
+      const file = buildPayrollFile(data);
+      expect(file.lines).toEqual(buildPayrollFile(REFERENCE_WEEK).lines);
+      expect(file.agency).toEqual([]);
+      expect(reconcile(file.lines, expectedTotals(data)).matches).toBe(true);
+    }
+  });
+});
+
+describe('the payroll file of a whole month', () => {
+  it('lists the Mondays of the weeks that overlap the month', () => {
+    expect(weeksOfMonth('2026-06')).toEqual([
+      '2026-06-01',
+      '2026-06-08',
+      '2026-06-15',
+      '2026-06-22',
+      '2026-06-29',
+    ]);
+    // February 2027 starts on a Monday and ends on a Sunday.
+    expect(weeksOfMonth('2027-02')).toEqual([
+      '2027-02-01',
+      '2027-02-08',
+      '2027-02-15',
+      '2027-02-22',
+    ]);
+    expect(weeksOfMonth('2026-11')[0]).toBe('2026-10-26');
+  });
+
+  it('joins the weekly files under one header, each line with its week and mapping', () => {
+    const empty: PayrollWeek = { ...REFERENCE_WEEK, week: '2026-06-08', workers: [] };
+    const month = monthPayrollFile('2026-06', [REFERENCE_WEEK, empty]);
+    const weekly = payrollCsv(
+      REFERENCE_WEEK.week,
+      REFERENCE_MAPPING,
+      buildPayrollFile(REFERENCE_WEEK).lines,
+    );
+    expect(month.notReady).toEqual([]);
+    expect(month.withoutCode).toEqual([]);
+    expect(month.csv).toBe(weekly);
+    expect(month.lines).toBe(weekly.trimEnd().split('\r\n').length - 1);
+  });
+
+  it('keeps only the days of the month, and a week without a mapping with empty codes', () => {
+    expect(monthPayrollFile('2026-05', [REFERENCE_WEEK])).toEqual({
+      csv: null,
+      notReady: [],
+      withoutCode: [],
+      lines: 0,
+    });
+    const unmapped: PayrollWeek = { ...REFERENCE_WEEK, mapping: null };
+    const month = monthPayrollFile('2026-06', [unmapped]);
+    expect(month.notReady).toEqual([]);
+    expect(month.withoutCode).toEqual([REFERENCE_WEEK.week]);
+    expect(month.csv).toBe(payrollCsv(REFERENCE_WEEK.week, null, buildPayrollFile(unmapped).lines));
   });
 });

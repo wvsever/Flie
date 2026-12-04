@@ -1,78 +1,65 @@
-import type { Locale } from '../domain/company';
-import type { CrewMessageDraft, CrewMessageKind, CrewMessageText } from '../domain/crew-messages';
+import type { LocalDate } from '../domain/dates';
+import type { MessageContent, MessageLanguage } from '../domain/crew-messages';
 
-/** A message as its readers see it, without who else it went to. */
-export interface CrewMessageView {
-  readonly id: string;
-  readonly worksiteId: string;
-  readonly worksiteLabel: string;
-  readonly date: string;
-  readonly kind: CrewMessageKind;
-  readonly originalLanguage: Locale;
-  /** The original first, then the other versions by language. */
-  readonly texts: readonly CrewMessageText[];
-  readonly askConfirmation: boolean;
-  readonly sentByName: string;
-  readonly sentAt: string;
-}
-
-export interface CrewMessageRecipient {
+/** A person asked to read a message, with their confirmation once Flie received it. */
+export interface MessageRecipient {
   readonly workerId: string;
   readonly workerName: string;
-  /** False for a worker without a sign-in: Flie cannot show them the message. */
-  readonly hasSignIn: boolean;
+  /** False for a worker without a login: the sender tells them in person. */
+  readonly canRead: boolean;
   readonly confirmedAt: string | null;
+  readonly confirmedLanguage: MessageLanguage | null;
 }
 
-/** A site's message for its sender and the site's other managers: who confirmed. */
-export interface SiteCrewMessage extends CrewMessageView {
-  readonly recipients: readonly CrewMessageRecipient[];
-}
-
-/** A worker's own message: only their own confirmation. */
-export interface MyCrewMessage extends CrewMessageView {
-  readonly confirmedAt: string | null;
-}
-
-/** A stored message as a repeated request is compared with. */
-export type StoredCrewMessage = CrewMessageDraft & {
+/** A stored message with its site's label and sender's name, filled in on read. */
+export interface CrewMessage extends MessageContent {
+  readonly id: string;
   readonly worksiteId: string;
+  readonly siteLabel: string;
+  readonly date: LocalDate;
   readonly sentBy: string;
-  /** How many workers it went to. */
-  readonly recipients: number;
-};
-
-export interface RecipientState {
-  readonly askConfirmation: boolean;
-  readonly confirmedAt: string | null;
-  readonly confirmationId: string | null;
+  readonly senderName: string;
+  readonly sentAt: string;
+  readonly recipients: readonly MessageRecipient[];
 }
 
-/** Persistence for crew messages. Each method is one D1 call or one batch. */
+export interface NewCrewMessage extends MessageContent {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly date: LocalDate;
+  readonly sentBy: string;
+  readonly sentAt: string;
+  readonly recipientWorkerIds: readonly string[];
+}
+
+/** A worker on a site's crew on a day: assigned, active and engaged then. */
+export interface CrewMember {
+  readonly workerId: string;
+  readonly userId: string | null;
+}
+
+/** Persistence for crew messages. Every send and confirmation is audited in the same batch. */
 export interface CrewMessageStore {
-  get(id: string): Promise<StoredCrewMessage | null>;
+  get(id: string): Promise<CrewMessage | null>;
+  /** A site's messages dated from `fromDate`, newest first, at most 200. */
+  listForSite(worksiteId: string, fromDate: LocalDate): Promise<CrewMessage[]>;
+  /** The messages a worker received, dated from `fromDate`, newest first, at most 200. */
+  listForWorker(workerId: string, fromDate: LocalDate): Promise<CrewMessage[]>;
+  /** How many messages a site has on a day. */
+  countForSiteDay(worksiteId: string, date: LocalDate): Promise<number>;
+  /** The site's crew on a day, the same people Today counts as on the site. */
+  crewOn(worksiteId: string, date: LocalDate): Promise<CrewMember[]>;
+  /** Inserts the message, its versions and recipients; 'duplicate-id' when the id exists. */
+  create(message: NewCrewMessage): Promise<'created' | 'duplicate-id'>;
   /**
-   * Inserts the message, its texts, its recipients and an audit event in one batch;
-   * 'duplicate-id' when the id exists.
+   * Records a recipient's confirmation if they have none yet; 'already' when one exists, which
+   * is then left unchanged.
    */
-  create(
-    message: CrewMessageDraft & { readonly worksiteId: string },
-    recipientWorkerIds: readonly string[],
-    sentBy: string,
-    sentAt: string,
-  ): Promise<'created' | 'duplicate-id'>;
-  /** The site's messages dated on or after `from`, newest day first, at most 50. */
-  listForSite(worksiteId: string, from: string): Promise<SiteCrewMessage[]>;
-  /** The worker's messages dated between the days, newest day first, at most 30. */
-  listForWorker(workerId: string, from: string, to: string): Promise<MyCrewMessage[]>;
-  recipient(messageId: string, workerId: string): Promise<RecipientState | null>;
-  /** Whether a confirmation id is already used, by any recipient. */
-  confirmationUsed(confirmationId: string): Promise<boolean>;
-  /** Records the confirmation unless one is already recorded; false when nothing changed. */
   confirm(
     messageId: string,
     workerId: string,
-    confirmationId: string,
+    actorUserId: string,
+    language: MessageLanguage,
     at: string,
-  ): Promise<boolean>;
+  ): Promise<'confirmed' | 'already'>;
 }

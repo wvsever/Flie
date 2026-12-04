@@ -44,6 +44,8 @@ import {
 import { D1DeclarationStore } from './adapters/d1-declaration-store';
 import * as vehicles from '../application/vehicles';
 import { D1VehicleStore } from './adapters/d1-vehicle-store';
+import * as zones from '../application/low-emission-zones';
+import { D1LowEmissionStore } from './adapters/d1-low-emission-store';
 import { D1SubmissionStore } from './adapters/d1-submission-store';
 import { ciaoStartDate, officialProviders } from './official-providers';
 import * as officialIds from '../application/official-identifiers';
@@ -58,8 +60,16 @@ import * as workOrders from '../application/work-orders';
 import * as visits from '../application/visits';
 import type { VisitDeps } from '../application/visits';
 import { D1VisitStore } from './adapters/d1-visit-store';
+import * as crewMessages from '../application/crew-messages';
+import type { CrewMessageDeps } from '../application/crew-messages';
+import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
+import * as snags from '../application/snags';
+import type { SnagDeps } from '../application/snags';
+import { D1SnagStore } from './adapters/d1-snag-store';
 import * as projectLinks from '../application/project-links';
 import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
+import * as snagLinks from '../application/snag-links';
+import { D1SnagLinkStore } from './adapters/d1-snag-link-store';
 import { dashboard } from '../application/dashboard';
 import {
   complianceOverview,
@@ -110,8 +120,21 @@ import {
   type DossierDeps,
 } from '../application/dossier';
 import { D1DossierStore } from './adapters/d1-dossier-store';
+import * as safety from '../application/safety';
+import { D1SafetyStore } from './adapters/d1-safety-store';
+import {
+  addInvoiceLine,
+  changeInvoiceLine,
+  decideInvoiceLine,
+  readAgencyWeek,
+  type AgencyInvoiceDeps,
+} from '../application/agency-invoices';
+import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
 import * as sitePermits from '../application/site-permits';
+import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
+import * as withholdingChecks from '../application/withholding-checks';
+import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import {
   emailSignature,
   listSignatures,
@@ -119,8 +142,6 @@ import {
   type SignatureDeps,
 } from '../application/signatures';
 import { D1SignatureStore } from './adapters/d1-signature-store';
-import * as crewMessages from '../application/crew-messages';
-import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
 import { ResendSender } from '../integrations/mail/resend';
 import { MockMailSender } from '../integrations/mail/mock';
 import type { MailSender } from '../application/mail-ports';
@@ -201,10 +222,14 @@ interface Context {
   readonly sites: TimesheetDeps &
     WorkOrderDeps &
     VisitDeps &
+    CrewMessageDeps &
+    SnagDeps &
     PhotoDeps &
     MaterialDeps &
     ChainDeps &
     DossierDeps &
+    AgencyInvoiceDeps &
+    safety.SafetyDeps &
     SignatureDeps &
     PlanningDeps &
     RetentionDeps &
@@ -485,6 +510,28 @@ function projectLinkDeps(c: Context): projectLinks.ProjectLinkDeps {
   };
 }
 
+/** What the read-only snag link routes need (BC19 second slice). */
+function snagLinkDeps(c: Context): snagLinks.SnagLinkDeps {
+  return {
+    ...c.sites,
+    snagLinks: new D1SnagLinkStore(c.env.DB),
+    hash: c.deps.hash,
+  };
+}
+
+/** One answer for every unusable link and for a photo the link does not show, alike. */
+function linkUnusable(c: Context, detail?: string): Response {
+  return problemResponse(
+    {
+      status: 404,
+      title: 'Not Found',
+      ...(detail === undefined ? {} : { detail }),
+      extensions: { reason: 'link-unusable' },
+    },
+    c.requestId,
+  );
+}
+
 async function withJson(
   context: Context,
   use: (body: unknown) => Promise<Response>,
@@ -584,6 +631,40 @@ const SITE_HANDLERS = {
     }),
   'dossierDocument.update': siteMutation((c, b) => updateDocument(c.sites, c.actor, id(c), b)),
   'engagement.posting.set': siteMutation((c, b) => setPosting(c.sites, c.actor, id(c), b)),
+  'agencyInvoices.get': siteRead(
+    (c) => readAgencyWeek(c.sites, c.actor, c.url.searchParams.get('week')),
+    (value) => value,
+  ),
+  'agencyInvoiceLines.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await addInvoiceLine(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'agencyInvoiceLine.update': siteMutation((c, b) => changeInvoiceLine(c.sites, c.actor, id(c), b)),
+  'agencyInvoiceLine.decide': siteMutation((c, b) => decideInvoiceLine(c.sites, c.actor, id(c), b)),
+  'safety.get': siteRead(
+    (c) => safety.readSafety(c.sites, c.actor),
+    (value) => value,
+  ),
+  'safetyQualifications.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await safety.addQualification(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'safetyQualification.update': siteMutation((c, b) =>
+    safety.updateQualification(c.sites, c.actor, id(c), b),
+  ),
+  'worksite.safety.get': siteRead(
+    (c) => safety.readSiteSafety(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.safetyRequirements.set': siteMutation((c, b) =>
+    safety.setSiteRequirements(c.sites, c.actor, id(c), b),
+  ),
+  'me.safety': siteRead(
+    (c) => safety.readMySafety(c.sites, c.actor),
+    (qualifications) => ({ qualifications }),
+  ),
   'worksites.list': siteRead(
     (c) => sites.listWorksites(c.sites, c.actor),
     (worksites) => ({ worksites }),
@@ -722,6 +803,83 @@ const SITE_HANDLERS = {
   ),
   'visit.act': siteMutation((c, b) => visits.actOnVisit(c.sites, c.actor, id(c), b)),
   'visitFlag.resolve': siteMutation((c, b) => visits.resolveVisitFlag(c.sites, c.actor, id(c), b)),
+  'worksite.crewMessages.list': siteRead(
+    (c) => crewMessages.listSiteMessages(c.sites, c.actor, id(c)),
+    (messages) => ({ messages }),
+  ),
+  'worksite.crewMessages.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await crewMessages.sendCrewMessage(c.sites, c.actor, id(c), body);
+      // A replay answers 200 with the stored message, so a retried send is safe.
+      return respond(
+        c,
+        result,
+        (value) => value.message,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'me.crewMessages': siteRead(
+    (c) => crewMessages.myMessages(c.sites, c.actor),
+    (messages) => ({ messages }),
+  ),
+  'me.crewMessage.confirm': siteMutation((c, b) =>
+    crewMessages.confirmMessage(c.sites, c.actor, id(c), b),
+  ),
+  'worksite.snags.list': siteRead(
+    (c) => snags.listSiteSnags(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.snags.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await snags.recordSnag(c.sites, c.actor, id(c), body);
+      // A replay answers 200 with the stored snag, so a resend from the outbox is safe.
+      return respond(
+        c,
+        result,
+        (value) => value.snag,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'project.snags.list': siteRead(
+    (c) => snags.listProjectSnags(c.sites, c.actor, id(c)),
+    (list) => ({ snags: list }),
+  ),
+  'snag.act': siteMutation(async (c, b) => {
+    const result = await snags.actOnSnag(c.sites, c.actor, id(c), b);
+    return result.ok ? { ok: true, value: result.value.snag } : result;
+  }),
+  'snag.photo.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const tooLarge = (): Response =>
+      problemResponse(
+        { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
+        c.requestId,
+      );
+    if (Number(c.request.headers.get('content-length') ?? '0') > PHOTO_MAX_BYTES) return tooLarge();
+    const bytes = new Uint8Array(await c.request.arrayBuffer());
+    if (bytes.byteLength > PHOTO_MAX_BYTES) return tooLarge();
+    const contentType = (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null;
+    const result = await snags.uploadSnagPhoto(
+      c.sites,
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+      contentType,
+      bytes,
+    );
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'snag.photo.get': async (c) => {
+    const result = await snags.readSnagPhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? '');
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.photo.contentType,
+      result.value.photo.sizeBytes,
+      result.value.object.body,
+    );
+  },
   'photoPolicy.get': siteRead(
     (c) => photos.getPhotoPolicy(c.sites, c.actor),
     (policy) => policy,
@@ -908,6 +1066,11 @@ const SITE_HANDLERS = {
       ),
     (week) => week,
   ),
+  'payrollPolicy.get': siteRead(
+    (c) => payroll.getPayrollPolicy(c.sites, c.actor),
+    (policy) => policy,
+  ),
+  'payrollPolicy.update': siteMutation((c, b) => payroll.updatePayrollPolicy(c.sites, c.actor, b)),
   'dashboard.get': siteRead(
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
@@ -1048,6 +1211,11 @@ const SITE_HANDLERS = {
       ),
     (list) => list,
   ),
+  'trips.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await vehicles.recordMissedTrip(vehicleDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
   'trip.get': siteRead(
     (c) => vehicles.getTrip(vehicleDeps(c), c.actor, id(c)),
     (trip) => trip,
@@ -1057,9 +1225,50 @@ const SITE_HANDLERS = {
       const result = await vehicles.correctTrip(vehicleDeps(c), c.actor, id(c), body);
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
+  'lowEmissionZones.list': siteRead(
+    (c) => zones.listZones(zoneDeps(c), c.actor),
+    (list) => ({ zones: list }),
+  ),
+  'lowEmissionZones.create': siteMutation((c, b) => zones.createZone(zoneDeps(c), c.actor, b), 201),
+  'lowEmissionZone.update': siteMutation((c, b) =>
+    zones.updateZone(zoneDeps(c), c.actor, id(c), b),
+  ),
+  'lowEmissionZone.rules.create': siteMutation(
+    (c, b) => zones.addRule(zoneDeps(c), c.actor, id(c), b),
+    201,
+  ),
+  'worksite.lowEmissionZone.set': siteMutation((c, b) =>
+    zones.setSiteZone(zoneDeps(c), c.actor, id(c), b),
+  ),
+  'lowEmissionExceptions.list': siteRead(
+    (c) =>
+      zones.listExceptions(
+        zoneDeps(c),
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (list) => ({ exceptions: list }),
+  ),
+  'lowEmissionExceptions.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await zones.keepPlan(zoneDeps(c), c.actor, body);
+      // A replay answers 200 with the stored exception, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
 } satisfies Partial<Record<RouteId, Handler>>;
 
-/** Site permits (BC16, ADR 0035). */
+/** Low-emission zones (BC21, ADR 0035). */
+function zoneDeps(c: Context): zones.ZoneDeps {
+  return {
+    zones: new D1LowEmissionStore(c.env.DB),
+    clock: c.sites.clock,
+    random: c.sites.random,
+    companyTimeZone: c.sites.companyTimeZone,
+  };
+}
+
+/** Site permits (BC16, ADR 0036). */
 function sitePermitDeps(c: Context): sitePermits.SitePermitDeps {
   return { ...c.sites, permits: new D1SitePermitStore(c.env.DB) };
 }
@@ -1088,6 +1297,50 @@ const SITE_PERMIT_HANDLERS = {
   'sitePermitSettings.update': siteMutation((c, b) =>
     sitePermits.updateSitePermitSettings(sitePermitDeps(c), c.actor, b),
   ),
+  // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
+  'readyCheck.get': siteRead(
+    (c) =>
+      readyCheckInputs(
+        { ...c.sites, permits: new D1SitePermitStore(c.env.DB) },
+        c.actor,
+        c.url.searchParams.get('date'),
+      ),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Counterparty withholding checks (BC3, ADR 0041). */
+function withholdingCheckDeps(c: Context): withholdingChecks.WithholdingCheckDeps {
+  return { checks: new D1WithholdingCheckStore(c.env.DB), clock: c.sites.clock };
+}
+
+const WITHHOLDING_CHECK_HANDLERS = {
+  'withholdingChecks.list': siteRead(
+    (c) =>
+      withholdingChecks.listWithholdingChecks(
+        withholdingCheckDeps(c),
+        c.actor,
+        c.url.searchParams.get('companyNumber'),
+      ),
+    (value) => value,
+  ),
+  'withholdingChecks.record': (c) =>
+    withJson(c, async (body) => {
+      const result = await withholdingChecks.recordWithholdingCheck(
+        withholdingCheckDeps(c),
+        c.actor,
+        body,
+      );
+      // A replay answers 200 with the stored check, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'withholdingCheckSettings.get': siteRead(
+    (c) => withholdingChecks.getWithholdingCheckSettings(withholdingCheckDeps(c), c.actor),
+    (value) => value,
+  ),
+  'withholdingCheckSettings.update': siteMutation((c, b) =>
+    withholdingChecks.updateWithholdingCheckSettings(withholdingCheckDeps(c), c.actor, b),
+  ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 /** Vehicles and trips (E3, ADR 0021). */
@@ -1100,44 +1353,6 @@ function vehicleDeps(c: Context): vehicles.VehicleDeps {
     companyTimeZone: c.sites.companyTimeZone,
   };
 }
-
-/** Crew messages (BC20, ADR 0034). */
-function crewMessageDeps(c: Context): crewMessages.CrewMessageDeps {
-  return {
-    crewMessages: new D1CrewMessageStore(c.env.DB),
-    store: c.sites.store,
-    clock: c.sites.clock,
-    random: c.sites.random,
-    companyTimeZone: c.sites.companyTimeZone,
-  };
-}
-
-const CREW_MESSAGE_HANDLERS = {
-  'crewMessages.site.list': siteRead(
-    (c) => crewMessages.listSiteCrewMessages(crewMessageDeps(c), c.actor, id(c)),
-    (messages) => ({ messages }),
-  ),
-  'crewMessages.site.send': (c) =>
-    withJson(c, async (body) => {
-      const result = await crewMessages.sendCrewMessage(crewMessageDeps(c), c.actor, id(c), body);
-      // A replay answers 200, so a message sent again after a lost answer is safe.
-      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
-    }),
-  'crewMessages.mine': siteRead(
-    (c) => crewMessages.myCrewMessages(crewMessageDeps(c), c.actor),
-    (messages) => ({ messages }),
-  ),
-  'crewMessages.confirm': (c) =>
-    withJson(c, async (body) => {
-      const result = await crewMessages.confirmCrewMessage(
-        crewMessageDeps(c),
-        c.actor,
-        id(c),
-        body,
-      );
-      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
-    }),
-} satisfies Partial<Record<RouteId, Handler>>;
 
 /** Restricted identifiers (ADR 0019): national numbers are sealed only when OFFICIAL_ID_KEY is set. */
 async function idDeps(c: Context): Promise<officialIds.OfficialIdentifierDeps> {
@@ -1167,6 +1382,7 @@ function officialContexts(env: Env): OfficialContextSource | null {
 function complianceDeps(c: Context): ComplianceDeps {
   return {
     declarations: new D1DeclarationStore(c.env.DB),
+    chain: new D1ChainStore(c.env.DB),
     evidence: new D1EvidenceStore(c.env.DB),
     policy: new D1CompliancePolicyStore(c.env.DB),
     store: c.sites.store,
@@ -1198,11 +1414,78 @@ function officialDeps(c: Context): declarations.DeclarationDeps & OfficialAttend
 const RECEIPT_FORM_MAX_BYTES = PHOTO_MAX_BYTES + 32 * 1024;
 
 /**
- * Expense receipts by photo (BC14, ADR 0036). A submission is one multipart request, so the
+ * Expense receipts by photo (BC14, ADR 0037). A submission is one multipart request, so the
  * receipt and its photo arrive together and a resend is a replay: a part named `receipt` holds the
  * JSON details with the client's id, a part named `image` the photo resized on the device.
  */
+/**
+ * Reads a receipt's form: the JSON details in a part named `receipt` and the photo, if any, in a
+ * part named `image`. A resubmission without a new photo may also come as plain JSON, as the
+ * outbox sends an action without a file. A Response is a refusal to send back as it is.
+ */
+async function readReceiptForm(
+  c: Context,
+  allowJson: boolean,
+): Promise<
+  { fields: Record<string, unknown>; image: expenseReceipts.ReceiptImage | null } | Response
+> {
+  const type = (c.request.headers.get('content-type') ?? '').toLowerCase();
+  const invalid = (field: string): Response =>
+    failureResponse({ kind: 'invalid', field, reason: 'format' }, c.requestId);
+  const asFields = (body: unknown): Record<string, unknown> =>
+    (typeof body === 'object' && body !== null && !Array.isArray(body) ? body : {}) as Record<
+      string,
+      unknown
+    >;
+  if (allowJson && type.startsWith('application/json')) {
+    const body = await readJson(c.request);
+    if (!body.ok) return problemResponse(body.response, c.requestId);
+    return { fields: asFields(body.value), image: null };
+  }
+  if (!type.startsWith('multipart/form-data'))
+    return problemResponse(
+      {
+        status: 415,
+        title: 'Unsupported Media Type',
+        detail: 'Send multipart/form-data.',
+      },
+      c.requestId,
+    );
+  const tooLarge = (): Response =>
+    problemResponse(
+      { status: 413, title: 'Content Too Large', extensions: { field: 'image', reason: 'size' } },
+      c.requestId,
+    );
+  if (Number(c.request.headers.get('content-length') ?? '0') > RECEIPT_FORM_MAX_BYTES)
+    return tooLarge();
+  let form: FormData;
+  try {
+    form = await c.request.formData();
+  } catch {
+    return invalid('body');
+  }
+  const details = form.get('receipt');
+  if (typeof details !== 'string' || details.length > 16 * 1024) return invalid('receipt');
+  let body: unknown;
+  try {
+    body = JSON.parse(details) as unknown;
+  } catch {
+    return invalid('receipt');
+  }
+  const part = form.get('image');
+  let image: expenseReceipts.ReceiptImage | null = null;
+  if (part !== null && typeof part !== 'string') {
+    if (part.size > PHOTO_MAX_BYTES) return tooLarge();
+    image = { declaredType: part.type || null, bytes: new Uint8Array(await part.arrayBuffer()) };
+  }
+  return { fields: asFields(body), image };
+}
+
 const EXPENSE_RECEIPT_HANDLERS = {
+  'expenseReceipts.sites': siteRead(
+    (c) => expenseReceipts.receiptSites(c.sites, c.actor),
+    (sites) => sites,
+  ),
   'expenseReceipts.mine': siteRead(
     (c) => expenseReceipts.myReceipts(c.sites, c.actor),
     (list) => ({ receipts: list }),
@@ -1222,57 +1505,38 @@ const EXPENSE_RECEIPT_HANDLERS = {
     // Uploads are unavailable on a demo and without photo storage, as photos are (ADR 0016).
     if (demoRestricted(c.demo)) return demoDisabled(c);
     if (c.env.FILES === undefined) return noPhotoStorage(c);
-    const type = (c.request.headers.get('content-type') ?? '').toLowerCase();
-    if (!type.startsWith('multipart/form-data'))
-      return problemResponse(
-        {
-          status: 415,
-          title: 'Unsupported Media Type',
-          detail: 'Send multipart/form-data.',
-        },
-        c.requestId,
-      );
-    const tooLarge = (): Response =>
-      problemResponse(
-        { status: 413, title: 'Content Too Large', extensions: { field: 'image', reason: 'size' } },
-        c.requestId,
-      );
-    if (Number(c.request.headers.get('content-length') ?? '0') > RECEIPT_FORM_MAX_BYTES)
-      return tooLarge();
-    const invalid = (field: string): Response =>
-      failureResponse({ kind: 'invalid', field, reason: 'format' }, c.requestId);
-    let form: FormData;
-    try {
-      form = await c.request.formData();
-    } catch {
-      return invalid('body');
-    }
-    const details = form.get('receipt');
-    if (typeof details !== 'string' || details.length > 16 * 1024) return invalid('receipt');
-    let body: unknown;
-    try {
-      body = JSON.parse(details) as unknown;
-    } catch {
-      return invalid('receipt');
-    }
-    const part = form.get('image');
-    let image: expenseReceipts.ReceiptImage | null = null;
-    if (part !== null && typeof part !== 'string') {
-      if (part.size > PHOTO_MAX_BYTES) return tooLarge();
-      image = { declaredType: part.type || null, bytes: new Uint8Array(await part.arrayBuffer()) };
-    }
-    const fields = (typeof body === 'object' && body !== null ? body : {}) as Record<
-      string,
-      unknown
-    >;
+    const read = await readReceiptForm(c, false);
+    if (read instanceof Response) return read;
     const result = await expenseReceipts.submitReceipt(
       c.sites,
       c.actor,
-      fields['id'],
-      fields,
-      image,
+      read.fields['id'],
+      read.fields,
+      read.image,
     );
     return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  /**
+   * Resubmitting a rejected receipt (ADR 0037 amendment). With a new photo it is a multipart form
+   * like a submission, refused on a demo and without photo storage; without one it may be JSON,
+   * which uploads nothing and so is allowed on a demo too.
+   */
+  'expenseReceipt.resubmit': async (c: Context): Promise<Response> => {
+    if (c.actor === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const read = await readReceiptForm(c, true);
+    if (read instanceof Response) return read;
+    if (read.image !== null) {
+      if (demoRestricted(c.demo)) return demoDisabled(c);
+      if (c.env.FILES === undefined) return noPhotoStorage(c);
+    }
+    const result = await expenseReceipts.resubmitReceipt(
+      c.sites,
+      c.actor,
+      id(c),
+      read.fields,
+      read.image,
+    );
+    return respond(c, result, (value) => value);
   },
   'expenseReceipt.image': async (c: Context): Promise<Response> => {
     const result = await expenseReceipts.readReceiptImage(c.sites, c.actor, id(c));
@@ -1710,6 +1974,50 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       return respond(c, result, () => null);
     }),
 
+  // ---- Read-only snag links per subcontractor (BC19 second slice): administrators only ----
+  'worksite.snagLinks.list': async (c) =>
+    respond(c, await snagLinks.listSnagLinks(snagLinkDeps(c), c.actor, id(c)), (value) => value),
+  'worksite.snagLinks.create': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : withJson(c, async (body) =>
+          respond(
+            c,
+            await snagLinks.createSnagLink(snagLinkDeps(c), c.actor, id(c), body),
+            // The token is returned once; the app puts it in the link's fragment.
+            (created) => created,
+            201,
+          ),
+        ),
+  'snagLink.revoke': (c) =>
+    withJson(c, async () =>
+      respond(c, await snagLinks.revokeSnagLink(snagLinkDeps(c), c.actor, id(c)), (link) => link),
+    ),
+  'snagLink.view': (c) =>
+    withJson(c, async (body) => {
+      const result = await snagLinks.viewSnagLink(snagLinkDeps(c), body);
+      if (!result.ok && result.failure.kind === 'not-found')
+        return linkUnusable(c, 'This link no longer works.');
+      return respond(c, result, (view) => view);
+    }),
+  'snagLink.photo': (c) =>
+    withJson(c, async (body) => {
+      const result = await snagLinks.readSnagLinkPhoto(
+        snagLinkDeps(c),
+        body,
+        c.params['photoId'] ?? '',
+      );
+      if (result.ok)
+        return photoResponse(
+          c,
+          result.value.contentType,
+          result.value.sizeBytes,
+          result.value.object.body,
+        );
+      if (result.failure.kind === 'not-found') return linkUnusable(c);
+      return respond(c, result, () => null);
+    }),
+
   // ---- The customer's own routes: a customer session only, never a member's ----
   'customer.session.get': (c) =>
     Promise.resolve(
@@ -1930,9 +2238,9 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   },
 
   ...SITE_HANDLERS,
-  ...EXPENSE_RECEIPT_HANDLERS,
   ...SITE_PERMIT_HANDLERS,
-  ...CREW_MESSAGE_HANDLERS,
+  ...WITHHOLDING_CHECK_HANDLERS,
+  ...EXPENSE_RECEIPT_HANDLERS,
 };
 
 function logError(requestId: string, message: string, error: unknown): void {
@@ -2024,11 +2332,15 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     timesheets: new D1TimesheetStore(env.DB),
     workOrders: new D1WorkOrderStore(env.DB),
     visits: new D1VisitStore(env.DB),
+    crewMessages: new D1CrewMessageStore(env.DB),
+    snags: new D1SnagStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     expenseReceipts: new D1ExpenseReceiptStore(env.DB),
     chain: new D1ChainStore(env.DB),
     dossier: new D1DossierStore(env.DB),
+    agencyInvoices: new D1AgencyInvoiceStore(env.DB),
+    safety: new D1SafetyStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
     mail: mailSender(env),
     companyName: async () => (await deps.store.getCompany())?.displayName ?? 'Flie',
@@ -2186,9 +2498,13 @@ export default {
     };
     const now = deps.clock.now();
     const result = await photos.photoMaintenance(siteDeps(env, deps), now);
+    // Snag photos (BC19) follow the same retention, on accepted snags.
+    const snagPhotos = await snags.snagPhotoMaintenance(siteDeps(env, deps), now);
     // Counts only: never photo ids, keys or personal data.
-    console.log(JSON.stringify({ level: 'info', message: 'photo maintenance', ...result }));
-    // Expense receipts (BC14, ADR 0036): the photo retention period, counted from the decision.
+    console.log(
+      JSON.stringify({ level: 'info', message: 'photo maintenance', ...result, snagPhotos }),
+    );
+    // Expense receipts (BC14, ADR 0037): the photo retention period, counted from the decision.
     const receipts = await expenseReceipts.receiptMaintenance(siteDeps(env, deps), now);
     console.log(JSON.stringify({ level: 'info', message: 'receipt maintenance', ...receipts }));
     const refusals = await deleteOldRefusals({
@@ -2209,6 +2525,7 @@ export default {
         rateLimitRefusals: refusals,
         invitations: kept.invitations,
         projectLinks: kept.projectLinks,
+        snagLinks: kept.snagLinks,
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,

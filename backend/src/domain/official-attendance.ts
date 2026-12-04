@@ -5,7 +5,6 @@
  * Sources are in docs/belgium.md. Internal time is separate: nothing here is derived from an
  * internal start or stop, and nothing reports success without a positive receipt.
  */
-import { addDays } from './timesheets';
 import type { LocalDate } from './dates';
 
 /** The activity of the declared works. Only what the resolver models; anything else is `other`. */
@@ -123,7 +122,8 @@ export function actionsFor(model: RegistrationModel): readonly OfficialAction[] 
 /**
  * Timing rules that keep an official registration real: CIaO takes only a registration made
  * now (at most 10 minutes old, never in the future), so an offline tap is never sent later;
- * CIAW takes today or tomorrow only, never a past day.
+ * CIAW takes today only: the Royal Decree of 16 September 2026 (arts. 2, 5 and 6) removes
+ * anticipatory registration from 1 January 2027, and Flie applies the 2027 rules now.
  */
 export function timingProblem(
   provider: OfficialProviderId,
@@ -138,9 +138,7 @@ export function timingProblem(
     if (age > CIAO_MAX_AGE_MS) return 'too-old';
     return null;
   }
-  return registrationDate === today || registrationDate === addDays(today, 1)
-    ? null
-    : 'date-not-allowed';
+  return registrationDate === today ? null : 'date-not-allowed';
 }
 
 /**

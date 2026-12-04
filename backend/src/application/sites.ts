@@ -13,6 +13,7 @@ import {
   readContractValue,
   readOfficialAttendanceUrl,
   readRegion,
+  readPriorNotice,
   readSubcontractingLevels,
   validCoordinates,
   type Assignment,
@@ -99,10 +100,13 @@ export async function createEmployer(
   if (!allowed.ok) return allowed;
   const body = asBody(raw);
   if (!validDisplayName(body['displayName'])) return invalid('displayName', 'length');
+  const agency = body['temporaryAgency'] ?? false;
+  if (typeof agency !== 'boolean') return invalid('temporaryAgency', 'boolean');
   const employer: Employer = {
     id: deps.random.uuid(),
     displayName: body['displayName'].trim(),
     ownCompany: false,
+    temporaryAgency: agency,
     state: 'active',
     version: 1,
   };
@@ -121,7 +125,7 @@ export async function updateEmployer(
   const body = asBody(raw);
   const version = versionOf(body);
   if (version === null) return invalid('version', 'required');
-  const patch: { displayName?: string; state?: RecordState } = {};
+  const patch: { displayName?: string; state?: RecordState; temporaryAgency?: boolean } = {};
   if (body['displayName'] !== undefined) {
     if (!validDisplayName(body['displayName'])) return invalid('displayName', 'length');
     patch.displayName = body['displayName'].trim();
@@ -130,9 +134,14 @@ export async function updateEmployer(
     if (!isState(body['state'])) return invalid('state', 'unknown-state');
     patch.state = body['state'];
   }
+  if (body['temporaryAgency'] !== undefined) {
+    if (typeof body['temporaryAgency'] !== 'boolean') return invalid('temporaryAgency', 'boolean');
+    patch.temporaryAgency = body['temporaryAgency'];
+  }
   const existing = await deps.store.getEmployer(id);
   if (existing === null) return fail({ kind: 'not-found' });
-  if (existing.ownCompany && patch.state === 'archived')
+  // The company itself is never its own temporary work agency (BC15, ADR 0038).
+  if (existing.ownCompany && (patch.state === 'archived' || patch.temporaryAgency === true))
     return fail({ kind: 'conflict', reason: 'own-company' });
   const changed = await deps.store.updateEmployer(
     allowed.value.userId,
@@ -166,6 +175,16 @@ export async function listWorkers(
       engagements: engagements.filter((e) => e.workerId === worker.id),
     })),
   );
+}
+
+/**
+ * The posting status a new engagement starts with (ADR 0032, amendment of 4 December 2026): the
+ * company's own employees are employed by it here, so there is no posting question to ask about
+ * them; for any other employer it stays unknown until the office records it. An administrator can
+ * still change either in the dossier.
+ */
+function initialPosting(employer: Pick<Employer, 'ownCompany'>): 'domestic' | 'unknown' {
+  return employer.ownCompany ? 'domestic' : 'unknown';
 }
 
 export async function createWorker(
@@ -203,7 +222,7 @@ export async function createWorker(
     employerId,
     startsOn: body['startsOn'],
     endsOn: null,
-    postingStatus: 'unknown',
+    postingStatus: initialPosting(employer),
     postingNote: null,
     version: 1,
   };
@@ -286,7 +305,7 @@ export async function addEngagement(
     workerId,
     employerId,
     ...range,
-    postingStatus: 'unknown',
+    postingStatus: initialPosting(employer),
     postingNote: null,
     version: 1,
   };
@@ -352,6 +371,11 @@ function readProjectScope(body: Body): Result<ProjectPatch> {
     if (!('value' in read)) return invalid('subcontractingLevels', read.reason);
     patch.subcontractingLevels = read.value;
   }
+  if (body['priorNotice'] !== undefined) {
+    const read = readPriorNotice(body['priorNotice']);
+    if (!('value' in read)) return invalid('priorNotice', read.reason);
+    patch.priorNotice = read.value;
+  }
   return ok(patch);
 }
 
@@ -380,6 +404,7 @@ export async function createProject(
     contractValueExclVatCents: scope.value.contractValueExclVatCents ?? null,
     contractRole: scope.value.contractRole ?? null,
     subcontractingLevels: scope.value.subcontractingLevels ?? null,
+    priorNotice: scope.value.priorNotice ?? null,
     state: 'active',
     version: 1,
   };

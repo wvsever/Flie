@@ -26,6 +26,7 @@ interface EmployerRow {
   id: string;
   display_name: string;
   own_company: number;
+  temporary_agency: number;
   state: RecordState;
   version: number;
 }
@@ -53,6 +54,7 @@ interface ProjectRow {
   contract_value_excl_vat_cents: number | null;
   contract_role: ContractRole | null;
   subcontracting_levels: number | null;
+  prior_notice: number | null;
   state: RecordState;
   version: number;
 }
@@ -84,6 +86,7 @@ const toEmployer = (r: EmployerRow): Employer => ({
   id: r.id,
   displayName: r.display_name,
   ownCompany: r.own_company === 1,
+  temporaryAgency: r.temporary_agency === 1,
   state: r.state,
   version: r.version,
 });
@@ -111,6 +114,7 @@ const toProject = (r: ProjectRow): Project => ({
   contractValueExclVatCents: r.contract_value_excl_vat_cents,
   contractRole: r.contract_role,
   subcontractingLevels: r.subcontracting_levels,
+  priorNotice: r.prior_notice === null ? null : r.prior_notice === 1,
   state: r.state,
   version: r.version,
 });
@@ -141,7 +145,7 @@ type Table = 'employers' | 'workers' | 'engagements' | 'projects' | 'worksites' 
 
 /** camelCase patch field -> snake_case column, per table. Only these columns can ever be updated. */
 const COLUMNS: Readonly<Record<Table, Readonly<Record<string, string>>>> = {
-  employers: { displayName: 'display_name', state: 'state' },
+  employers: { displayName: 'display_name', state: 'state', temporaryAgency: 'temporary_agency' },
   workers: { displayName: 'display_name', userId: 'user_id', active: 'active' },
   engagements: { endsOn: 'ends_on', postingStatus: 'posting_status', postingNote: 'posting_note' },
   projects: {
@@ -149,6 +153,7 @@ const COLUMNS: Readonly<Record<Table, Readonly<Record<string, string>>>> = {
     contractValueExclVatCents: 'contract_value_excl_vat_cents',
     contractRole: 'contract_role',
     subcontractingLevels: 'subcontracting_levels',
+    priorNotice: 'prior_notice',
     state: 'state',
   },
   worksites: {
@@ -270,7 +275,13 @@ export class D1SiteStore implements SiteStore {
     return this.insert(
       actorId,
       'employers',
-      { id: e.id, display_name: e.displayName, own_company: e.ownCompany ? 1 : 0, state: e.state },
+      {
+        id: e.id,
+        display_name: e.displayName,
+        own_company: e.ownCompany ? 1 : 0,
+        temporary_agency: e.temporaryAgency ? 1 : 0,
+        state: e.state,
+      },
       now,
     );
   }
@@ -412,6 +423,7 @@ export class D1SiteStore implements SiteStore {
         contract_value_excl_vat_cents: p.contractValueExclVatCents,
         contract_role: p.contractRole,
         subcontracting_levels: p.subcontractingLevels,
+        prior_notice: p.priorNotice === null ? null : p.priorNotice ? 1 : 0,
         state: p.state,
       },
       now,

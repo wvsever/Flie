@@ -1,0 +1,154 @@
+import { expect, test } from './fixtures';
+import { expectNoAxeViolations, signInAs } from './support';
+
+// BC8, ADR 0039: the company requires a qualification on a site; the plan warns for a planned
+// worker who lacks it until it is recorded; a supervisor reads validity only; a worker sees their
+// own records on Today.
+
+const OWN = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+
+test('a missing qualification warns on the plan until it is recorded, and never blocks', async ({
+  browser,
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  // A worker of their own, planned today at Harbour Lane, so the browser projects do not meet.
+  const name = `Noor ${test.info().project.name} ${String(Date.now())} (demo)`;
+  const today = new Date().toISOString().slice(0, 10);
+  const { assignmentId, statuses } = await page.evaluate(
+    async ([displayName, employerId, site, day, robin]) => {
+      const post = (url: string, body: unknown, method = 'POST') =>
+        fetch(url, {
+          method,
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+      const created = await post('/api/v1/workers', {
+        displayName,
+        employerId,
+        startsOn: '2026-01-05',
+      });
+      const { id } = (await created.json()) as { id: string };
+      const assigned = await post(`/api/v1/worksites/${site}/assignments`, {
+        workerId: id,
+        siteRole: 'crew',
+        startsOn: '2026-01-05',
+      });
+      const planned = await post('/api/v1/plan/shifts', {
+        id: crypto.randomUUID(),
+        workerId: id,
+        worksiteId: site,
+        date: day,
+        startsAt: '05:00',
+        endsAt: '05:30',
+      });
+      // Robin's own first-aid course, for his Today.
+      const robins = await post('/api/v1/safety-qualifications', {
+        id: crypto.randomUUID(),
+        workerId: robin,
+        kind: 'first-aid',
+        issuer: 'Synthetic Training Centre',
+        reference: 'SYNTH-FA-E2E',
+        obtainedOn: '2026-01-05',
+      });
+      const { id: assignmentId } = (await assigned.json()) as { id: string };
+      return {
+        assignmentId,
+        statuses: [created.status, assigned.status, planned.status, robins.status],
+      };
+    },
+    [name, OWN, HARBOUR, today, ROBIN] as const,
+  );
+  expect(statuses).toEqual([201, 201, 201, 201]);
+
+  // The company requires first aid at Harbour Lane: its own choice, not a rule from Flie.
+  await page.goto(`/sites/${HARBOUR}`);
+  const site = page.getByRole('region', { name: 'Safety qualifications on this site' });
+  await expect(site).toContainText('Flie does not know which training the law requires');
+  // The other browser project shares this database and may have saved the choice already.
+  const firstAid = site.getByLabel('First aid');
+  if (!(await firstAid.isChecked())) {
+    await firstAid.check();
+    await site.getByRole('button', { name: 'Save' }).click();
+    await expect(site.getByRole('status')).toContainText('Saved.');
+  }
+  const row = site.getByRole('listitem').filter({ hasText: name });
+  await expect(row).toContainText('First aid: not recorded');
+  await expectNoAxeViolations(page);
+
+  await page.goto('/plan');
+  const plan = page.getByRole('region', { name: 'Safety qualifications' });
+  const warning = plan.getByRole('listitem').filter({ hasText: name });
+  await expect(warning).toContainText(`${name} at Harbour Lane 12 (demo)`);
+  await expect(warning).toContainText('First aid: not recorded');
+  await expect(plan).toContainText('A warning never blocks the plan or the hours worked.');
+  await expectNoAxeViolations(page);
+
+  // The warning opens the worker in the dossier, where recording the course clears it.
+  await warning.getByRole('link', { name: `Record it for ${name} in the dossier` }).click();
+  await expect(page).toHaveURL(/\/dossier#worker-/);
+  const block = page.locator('.worker').filter({ hasText: name });
+  await expect(block).toBeInViewport();
+  await block.getByText('Add a safety qualification').click();
+  const form = block.getByRole('form', { name: `Add a safety qualification for ${name}` });
+  await form.getByLabel('Qualification').selectOption('first-aid');
+  await form.getByLabel('Obtained on').fill('2026-02-01');
+  await form.getByRole('button', { name: 'Add' }).click();
+  await expect(block.locator('flie-safety-qualifications')).toContainText('First aid');
+  await page.goto('/plan');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Plan');
+  const after = page.getByRole('region', { name: 'Safety qualifications' });
+  await expect(after.getByRole('heading', { name: 'Safety qualifications' })).toBeVisible();
+  await expect(after.getByRole('listitem').filter({ hasText: name })).toHaveCount(0);
+
+  // A supervisor of the site reads validity only; another site and the office's list stay closed.
+  const samContext = await browser.newContext();
+  const sam = await samContext.newPage();
+  await signInAs(sam, /Sam Supervisor/);
+  await sam.goto(`/sites/${HARBOUR}`);
+  const samSite = sam.getByRole('region', { name: 'Safety qualifications on this site' });
+  await expect(samSite).toContainText('Required here:');
+  await expect(samSite.getByRole('listitem').filter({ hasText: name })).toContainText(
+    'Holds what is required',
+  );
+  await expect(samSite.getByRole('checkbox')).toHaveCount(0);
+  await expect(samSite).not.toContainText('SYNTH');
+  const refused = await sam.evaluate(
+    async ([yard]) =>
+      Promise.all(
+        [`/api/v1/worksites/${yard}/safety`, '/api/v1/safety'].map(
+          async (url) => (await fetch(url)).status,
+        ),
+      ),
+    [YARD] as const,
+  );
+  expect(refused).toEqual([404, 403]);
+  await samContext.close();
+
+  // Robin sees his own course on Today.
+  const robinContext = await browser.newContext();
+  const robin = await robinContext.newPage();
+  await signInAs(robin, /Robin Worker/);
+  const mine = robin.getByRole('region', { name: 'My safety qualifications' });
+  await expect(mine).toContainText('First aid');
+  await expect(mine).toContainText('SYNTH-FA-E2E');
+  await robinContext.close();
+
+  // Tests that count Harbour Lane's crew share this worker's database: take Noor off it again.
+  const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+  const ended = await page.evaluate(
+    async ([id, day]) =>
+      (
+        await fetch(`/api/v1/assignments/${id}/end`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ endsOn: day, version: 1 }),
+        })
+      ).status,
+    [assignmentId, yesterday] as const,
+  );
+  expect(ended).toBe(200);
+});

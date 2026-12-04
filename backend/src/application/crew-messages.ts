@@ -1,47 +1,145 @@
 /**
- * Multilingual crew messages (BC20, ADR 0034). Administrators, for any site, and supervisors, for
- * a site they supervise on the message's day, send a note to the crew of that site and day. Each
- * worker reads their own messages, in the language their phone shows, and confirms reading when
- * asked. Only the senders' side sees who confirmed; a worker sees only their own confirmation.
+ * Crew messages in each worker's language (BC20, ADR 0034).
+ *
+ * Senders: an administrator sends to the crew of any active site; a supervisor to the crew of a
+ * site they supervise today. Both read the site's messages with every recipient's confirmation.
+ * Recipients: a worker reads the messages sent to them and confirms one they were asked to.
+ * Anyone else gets not-found, so other ids reveal nothing. The phone picks the version to show;
+ * the server returns every version and stores no language preference.
  */
 import {
-  crewOf,
-  MAX_DAYS_AHEAD,
-  readCrewMessage,
-  RECENT_DAYS,
-  sameMessage,
-  SITE_HISTORY_DAYS,
+  historyStart,
+  isMessageDay,
+  MAX_MESSAGES_PER_SITE_DAY,
+  readMessageContent,
+  sameContent,
+  type MessageKind,
+  type MessageLanguage,
+  type MessageVersion,
 } from '../domain/crew-messages';
+import type { LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
-import { addDays } from '../domain/timesheets';
-import type { CrewMessageStore, MyCrewMessage, SiteCrewMessage } from './crew-message-ports';
+import type { CrewMessage, CrewMessageStore, MessageRecipient } from './crew-message-ports';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
-import { getWorksite, today, type SiteDeps } from './sites';
+import { today, type SiteDeps } from './sites';
 
 export interface CrewMessageDeps extends SiteDeps {
   readonly crewMessages: CrewMessageStore;
 }
 
-export interface SendOutcome {
+/** What a sender sees: the message with every recipient. */
+export interface SentMessage {
   readonly id: string;
-  /** How many workers the message went to. */
-  readonly recipients: number;
-  /** True when this request repeated one already applied; nothing changed. */
-  readonly replayed: boolean;
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  readonly date: LocalDate;
+  readonly kind: MessageKind;
+  readonly originalLanguage: MessageLanguage;
+  readonly requiresConfirmation: boolean;
+  readonly versions: readonly MessageVersion[];
+  readonly senderName: string;
+  readonly sentAt: string;
+  readonly recipients: readonly MessageRecipient[];
 }
 
-export interface ConfirmOutcome {
-  readonly confirmedAt: string;
+/** What a recipient sees: the message and their own confirmation, nobody else's. */
+export interface ReceivedMessage {
+  readonly id: string;
+  readonly siteLabel: string;
+  readonly date: LocalDate;
+  readonly kind: MessageKind;
+  readonly originalLanguage: MessageLanguage;
+  readonly requiresConfirmation: boolean;
+  readonly versions: readonly MessageVersion[];
+  readonly senderName: string;
+  readonly sentAt: string;
+  readonly confirmedAt: string | null;
+  readonly confirmedLanguage: MessageLanguage | null;
+}
+
+export interface SendOutcome {
+  readonly message: SentMessage;
+  /** True when this repeated a send already stored; nothing changed. */
   readonly replayed: boolean;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+type Body = Readonly<Record<string, unknown>>;
+const asBody = (body: unknown): Body =>
+  typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Body) : {};
+
+const sentJson = (message: CrewMessage): SentMessage => ({
+  id: message.id,
+  worksiteId: message.worksiteId,
+  siteLabel: message.siteLabel,
+  date: message.date,
+  kind: message.kind,
+  originalLanguage: message.originalLanguage,
+  requiresConfirmation: message.requiresConfirmation,
+  versions: message.versions,
+  senderName: message.senderName,
+  sentAt: message.sentAt,
+  recipients: message.recipients,
+});
+
+function receivedJson(message: CrewMessage, workerId: string): ReceivedMessage {
+  const mine = message.recipients.find((recipient) => recipient.workerId === workerId);
+  return {
+    id: message.id,
+    siteLabel: message.siteLabel,
+    date: message.date,
+    kind: message.kind,
+    originalLanguage: message.originalLanguage,
+    requiresConfirmation: message.requiresConfirmation,
+    versions: message.versions,
+    senderName: message.senderName,
+    sentAt: message.sentAt,
+    confirmedAt: mine?.confirmedAt ?? null,
+    confirmedLanguage: mine?.confirmedLanguage ?? null,
+  };
+}
 
 /**
- * Sends a message to the crew of a site on a day. The crew is fixed now: the workers assigned to
- * the site that day, without the sender. The browser chooses the id, so a repeated request returns
- * the message already sent; an id reused for another message is refused.
+ * Whether the actor may send to and read a site's messages: an administrator for every site, a
+ * supervisor for the sites they supervise today. Workers are forbidden; a supervisor asking for
+ * another site gets not-found. Derived from the session's role and assignments only.
+ */
+async function senderScope(
+  deps: CrewMessageDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<{ actor: Actor; date: LocalDate }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const date = await today(deps);
+  const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
+  if (site === null) return fail({ kind: 'not-found' });
+  if (!admin) {
+    const supervised = await deps.store.worksiteIdsForUser(actor.userId, date, 'supervisor');
+    if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
+  }
+  return ok({ actor, date });
+}
+
+/** A site's messages from the last 14 days, newest first, with every recipient. */
+export async function listSiteMessages(
+  deps: CrewMessageDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<SentMessage[]>> {
+  const scope = await senderScope(deps, actor, worksiteId);
+  if (!scope.ok) return scope;
+  const messages = await deps.crewMessages.listForSite(worksiteId, historyStart(scope.value.date));
+  return ok(messages.map(sentJson));
+}
+
+/**
+ * Sends a message to the site's crew on today or tomorrow. The recipients are fixed now: every
+ * worker assigned to the site that day, except the sender. A repeated id with the same content
+ * returns the stored message; a different one is `mutation-reused`.
  */
 export async function sendCrewMessage(
   deps: CrewMessageDeps,
@@ -49,112 +147,110 @@ export async function sendCrewMessage(
   worksiteId: string,
   input: unknown,
 ): Promise<Result<SendOutcome>> {
-  if (actor === null) return fail({ kind: 'unauthenticated' });
-  const admin = hasPermission(actor.role, 'sites:manage');
-  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
-    return fail({ kind: 'forbidden' });
-  const read = readCrewMessage(input, await today(deps));
-  if (!read.ok)
-    return fail({ kind: 'invalid', field: read.problem.field, reason: read.problem.reason });
-  const draft = read.draft;
+  const scope = await senderScope(deps, actor, worksiteId);
+  if (!scope.ok) return scope;
+  const sender = scope.value.actor;
+  const body = asBody(input);
+  const id = body['id'];
+  if (typeof id !== 'string' || !UUID.test(id))
+    return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
+  const date = body['date'];
+  if (!isMessageDay(date, scope.value.date))
+    return fail({ kind: 'invalid', field: 'date', reason: 'today-or-tomorrow' });
+  const content = readMessageContent(body);
+  if (!content.ok) return fail({ kind: 'invalid', ...content.refusal });
+
+  const existing = await deps.crewMessages.get(id);
+  if (existing !== null) {
+    const same =
+      existing.sentBy === sender.userId &&
+      existing.worksiteId === worksiteId &&
+      existing.date === date &&
+      sameContent(existing, content.content);
+    return same
+      ? ok({ message: sentJson(existing), replayed: true })
+      : fail({ kind: 'conflict', reason: 'mutation-reused' });
+  }
 
   const site = await deps.store.getWorksite(worksiteId);
   if (site === null) return fail({ kind: 'not-found' });
-  // A supervisor writes only to the crews they lead that day; any other site reads as unknown.
-  if (!admin) {
-    const supervised = await deps.store.worksiteIdsForUser(actor.userId, draft.date, 'supervisor');
-    if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
-  }
-
-  const message = { ...draft, worksiteId };
-  const existing = await deps.crewMessages.get(draft.id);
-  if (existing !== null)
-    return existing.sentBy === actor.userId && sameMessage(existing, message)
-      ? ok({ id: draft.id, recipients: existing.recipients, replayed: true })
-      : fail({ kind: 'conflict', reason: 'mutation-reused' });
-
-  if (site.state !== 'active') return fail({ kind: 'conflict', reason: 'site-archived' });
-  const [assignments, sender] = await Promise.all([
-    deps.store.listAssignmentsOn(draft.date),
-    deps.store.findWorkerByUser(actor.userId),
-  ]);
-  const recipients = crewOf(assignments, worksiteId, sender?.id ?? null);
-  if (recipients.length === 0) return fail({ kind: 'conflict', reason: 'no-crew' });
-
-  const now = new Date(deps.clock.now()).toISOString();
-  if ((await deps.crewMessages.create(message, recipients, actor.userId, now)) !== 'created')
-    return fail({ kind: 'conflict', reason: 'mutation-reused' });
-  return ok({ id: draft.id, recipients: recipients.length, replayed: false });
-}
-
-/** A site's recent and coming messages with who confirmed, for those who may see the site. */
-export async function listSiteCrewMessages(
-  deps: CrewMessageDeps,
-  actor: Actor | null,
-  worksiteId: string,
-): Promise<Result<SiteCrewMessage[]>> {
-  const site = await getWorksite(deps, actor, worksiteId);
-  if (!site.ok) return site;
-  const date = await today(deps);
-  return ok(await deps.crewMessages.listForSite(worksiteId, addDays(date, -SITE_HISTORY_DAYS)));
-}
-
-/** The signed-in worker's messages of the past week and the next two, with their own confirmation. */
-export async function myCrewMessages(
-  deps: CrewMessageDeps,
-  actor: Actor | null,
-): Promise<Result<MyCrewMessage[]>> {
-  if (actor === null) return fail({ kind: 'unauthenticated' });
-  if (!hasPermission(actor.role, 'assignments:read-own')) return fail({ kind: 'forbidden' });
-  const worker = await deps.store.findWorkerByUser(actor.userId);
-  if (worker === null) return ok([]);
-  const date = await today(deps);
-  return ok(
-    await deps.crewMessages.listForWorker(
-      worker.id,
-      addDays(date, -RECENT_DAYS),
-      addDays(date, MAX_DAYS_AHEAD),
-    ),
+  if (site.state === 'archived') return fail({ kind: 'conflict', reason: 'site-archived' });
+  if ((await deps.crewMessages.countForSiteDay(worksiteId, date)) >= MAX_MESSAGES_PER_SITE_DAY)
+    return fail({ kind: 'conflict', reason: 'too-many-messages' });
+  const crew = (await deps.crewMessages.crewOn(worksiteId, date)).filter(
+    (member) => member.userId !== sender.userId,
   );
+  if (crew.length === 0) return fail({ kind: 'conflict', reason: 'no-crew' });
+
+  const result = await deps.crewMessages.create({
+    id,
+    worksiteId,
+    date,
+    ...content.content,
+    sentBy: sender.userId,
+    sentAt: new Date(deps.clock.now()).toISOString(),
+    recipientWorkerIds: crew.map((member) => member.workerId),
+  });
+  const stored = await deps.crewMessages.get(id);
+  if (stored === null) return fail({ kind: 'not-found' });
+  if (result === 'duplicate-id') {
+    // Sent at the same moment by another request with this id: answer as a replay if equal.
+    return stored.sentBy === sender.userId && sameContent(stored, content.content)
+      ? ok({ message: sentJson(stored), replayed: true })
+      : fail({ kind: 'conflict', reason: 'mutation-reused' });
+  }
+  return ok({ message: sentJson(stored), replayed: false });
+}
+
+/** The signed-in member's worker record, if any. */
+async function ownWorkerId(deps: CrewMessageDeps, actor: Actor): Promise<string | null> {
+  return (await deps.store.findWorkerByUser(actor.userId))?.id ?? null;
+}
+
+/** The messages sent to the signed-in person in the last 14 days, newest first. */
+export async function myMessages(
+  deps: CrewMessageDeps,
+  actor: Actor | null,
+): Promise<Result<ReceivedMessage[]>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const workerId = await ownWorkerId(deps, actor);
+  if (workerId === null) return ok([]);
+  const messages = await deps.crewMessages.listForWorker(workerId, historyStart(await today(deps)));
+  return ok(messages.map((message) => receivedJson(message, workerId)));
 }
 
 /**
- * The signed-in worker confirms they read a message sent to them. The phone chooses the mutation
- * id, so a confirmation sent again after a lost answer is a replay; confirming twice keeps the
- * first time. Another worker's message, or one that does not exist, reads as unknown.
+ * Records that the signed-in recipient read a message, in the language of the version they
+ * were shown. The time is when Flie received it. A second confirmation returns the first.
  */
-export async function confirmCrewMessage(
+export async function confirmMessage(
   deps: CrewMessageDeps,
   actor: Actor | null,
   messageId: string,
   input: unknown,
-): Promise<Result<ConfirmOutcome>> {
+): Promise<Result<ReceivedMessage>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
-  const body =
-    typeof input === 'object' && input !== null && !Array.isArray(input)
-      ? (input as Readonly<Record<string, unknown>>)
-      : {};
-  const mutationId = body['mutationId'];
-  if (typeof mutationId !== 'string' || !UUID.test(mutationId))
-    return fail({ kind: 'invalid', field: 'mutationId', reason: 'uuid' });
-  const worker = await deps.store.findWorkerByUser(actor.userId);
-  if (worker === null) return fail({ kind: 'not-found' });
-  const state = await deps.crewMessages.recipient(messageId, worker.id);
-  if (state === null) return fail({ kind: 'not-found' });
-  if (state.confirmationId === mutationId && state.confirmedAt !== null)
-    return ok({ confirmedAt: state.confirmedAt, replayed: true });
-  if (await deps.crewMessages.confirmationUsed(mutationId))
-    return fail({ kind: 'conflict', reason: 'mutation-reused' });
-  if (!state.askConfirmation) return fail({ kind: 'conflict', reason: 'no-confirmation-asked' });
-  if (state.confirmedAt !== null) return ok({ confirmedAt: state.confirmedAt, replayed: true });
+  const workerId = await ownWorkerId(deps, actor);
+  const message = UUID.test(messageId) ? await deps.crewMessages.get(messageId) : null;
+  if (
+    workerId === null ||
+    message === null ||
+    !message.recipients.some((recipient) => recipient.workerId === workerId)
+  )
+    return fail({ kind: 'not-found' });
+  if (!message.requiresConfirmation) return fail({ kind: 'conflict', reason: 'not-requested' });
+  const language = asBody(input)['language'];
+  const version = message.versions.find((candidate) => candidate.language === language);
+  if (version === undefined)
+    return fail({ kind: 'invalid', field: 'language', reason: 'not-a-version' });
 
-  const now = new Date(deps.clock.now()).toISOString();
-  if (await deps.crewMessages.confirm(messageId, worker.id, mutationId, now))
-    return ok({ confirmedAt: now, replayed: false });
-  // Confirmed meanwhile from another device: the first confirmation stands.
-  const after = await deps.crewMessages.recipient(messageId, worker.id);
-  const confirmedAt = after?.confirmedAt ?? null;
-  return confirmedAt === null
-    ? fail({ kind: 'conflict', reason: 'mutation-reused' })
-    : ok({ confirmedAt, replayed: true });
+  await deps.crewMessages.confirm(
+    message.id,
+    workerId,
+    actor.userId,
+    version.language,
+    new Date(deps.clock.now()).toISOString(),
+  );
+  const stored = await deps.crewMessages.get(message.id);
+  return stored === null ? fail({ kind: 'not-found' }) : ok(receivedJson(stored, workerId));
 }

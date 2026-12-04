@@ -71,6 +71,7 @@ export function lines(evaluations: readonly ComplianceEvaluation[]): ComplianceL
   return [...joined.values()];
 }
 
+/** Counts per state of the sites' own evaluations, without the installation-wide unknowns. */
 export function countStates(
   sites: readonly SiteCompliance[],
 ): Readonly<Record<ComplianceState, number>> {
@@ -79,7 +80,9 @@ export function countStates(
     unknown: 0,
     'not-applicable': 0,
   };
-  for (const site of sites) for (const evaluation of site.evaluations) counts[evaluation.state]++;
+  // The installation-wide unknowns are said once on the page, not counted per site.
+  for (const site of sites)
+    for (const evaluation of siteOwn(site.evaluations)) counts[evaluation.state]++;
   return counts;
 }
 
@@ -141,8 +144,13 @@ export function scopeFacts(
       : t('scope.region', { region: t(regionKey(inputs.region)) });
   if (inputs.projectId === undefined || inputs.projectId === null) return { region, project: [] };
   const value = inputs.contractValueExclVatCents ?? null;
-  const role = inputs.contractRole ?? null;
+  // Where the chain marks the company, it decides the role and the subcontractors, as on the
+  // server (ADR 0042 amendment of 4 December 2026); the project's own fields are not read then.
+  const chainRole = inputs.chainRole ?? null;
+  const fromChain = chainRole !== null && chainRole !== 'client';
+  const role = fromChain ? chainRole : (inputs.contractRole ?? null);
   const levels = inputs.projectSubcontractingLevels ?? null;
+  const subcontractors = inputs.subcontractors ?? null;
   return {
     region,
     project: [
@@ -152,7 +160,21 @@ export function scopeFacts(
           ? t('scope.noValue')
           : t('scope.value', { amount: money(value) }),
       t(role === null ? 'scope.noRole' : roleKey(role)),
-      t(levels === null ? 'scope.noLevels' : chainKey(levels)),
+      fromChain
+        ? t(subcontractors === null ? 'scope.noLevels' : `scope.chain.${subcontractors}`)
+        : t(levels === null ? 'scope.noLevels' : chainKey(levels)),
+      // Absent from a record kept before ADR 0042, which did not read it.
+      ...(inputs.priorNotice === undefined
+        ? []
+        : [
+            t(
+              inputs.priorNotice === null
+                ? 'scope.noPriorNotice'
+                : inputs.priorNotice
+                  ? 'scope.priorNotice'
+                  : 'scope.noPriorNoticeNeeded',
+            ),
+          ]),
     ],
   };
 }
@@ -192,6 +214,9 @@ const FACT_KEYS: Readonly<Record<keyof Inputs, MessageKey>> = {
   contractValueExclVatCents: 'scope.changed.value',
   contractRole: 'scope.changed.chain',
   projectSubcontractingLevels: 'scope.changed.chain',
+  subcontractors: 'scope.changed.chain',
+  priorNotice: 'scope.changed.priorNotice',
+  chainRole: 'scope.changed.chain',
 };
 
 /**
@@ -225,4 +250,33 @@ export function personDuties(evaluations: readonly ComplianceEvaluation[]): Pers
     if (row.state === 'unknown') unknown.push(row.obligation);
   }
   return { actions, unknown };
+}
+
+/**
+ * Reasons an obligation is unknown that come from the installation, not from the site (ADR 0025
+ * amendment of 4 December 2026): a rule or period the project has not validated, or the CIaO
+ * start date nobody set. They read the same on every site and every day, so the pages say them
+ * once, with their next step, and count a site only for what the site's own facts leave open.
+ */
+const INSTALLATION_REASONS: readonly string[] = [
+  'start-date-unknown',
+  'rule-not-validated',
+  'period-not-validated',
+];
+
+export const installationWide = (row: Pick<ComplianceEvaluation, 'state' | 'reason'>): boolean =>
+  row.state === 'unknown' && INSTALLATION_REASONS.includes(row.reason);
+
+/** A site's evaluations without the installation-wide unknowns, which are said once. */
+export function siteOwn(evaluations: readonly ComplianceEvaluation[]): ComplianceEvaluation[] {
+  return evaluations.filter((row) => !installationWide(row));
+}
+
+/** The installation-wide unknowns of every site, each obligation once, one line per reason. */
+export function installationLines(sites: readonly SiteCompliance[]): ComplianceLine[] {
+  const seen = new Map<string, ComplianceEvaluation>();
+  for (const site of sites)
+    for (const row of site.evaluations)
+      if (installationWide(row)) seen.set(`${row.obligation}|${row.reason}`, row);
+  return lines([...seen.values()]);
 }

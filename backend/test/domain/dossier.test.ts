@@ -48,8 +48,12 @@ describe('a dossier document', () => {
 });
 
 describe('a posting status', () => {
-  it('needs a reason for an exemption, and keeps none otherwise', () => {
-    expect(readPosting({ postingStatus: 'exempt' })).toMatchObject({ ok: false });
+  it('takes an optional reason for an exemption, and keeps none otherwise', () => {
+    expect(readPosting({ postingStatus: 'exempt' })).toEqual({
+      ok: true,
+      status: 'exempt',
+      note: null,
+    });
     expect(readPosting({ postingStatus: 'exempt', postingNote: ' Adviser ' })).toEqual({
       ok: true,
       status: 'exempt',

@@ -1,123 +1,124 @@
 /**
- * Crew messages (BC20, ADR 0034): what the API sends, and which version a reader sees. The phone
- * picks the version, so switching language shows another one at once, also offline. Nothing here
- * translates: a language without a version shows the original, marked as such, and a version the
- * sender's browser suggested is shown with that said.
+ * Crew messages on the phone (BC20, ADR 0034). The server sends every version; the phone picks
+ * the one in the reader's message language, a choice kept only on this device.
  */
-import type { Language } from '../i18n/messages';
+import type { CrewMessageVersion, ReceivedCrewMessage } from '../api/models';
 
-export type CrewMessageKind = 'instruction' | 'safety';
+/** The same fixed list the server accepts, in the order the sender's menu offers them. */
+export const MESSAGE_LANGUAGES = [
+  'nl',
+  'fr',
+  'de',
+  'en',
+  'pl',
+  'ro',
+  'pt',
+  'es',
+  'it',
+  'bg',
+  'tr',
+  'uk',
+] as const;
+export type MessageLanguage = (typeof MESSAGE_LANGUAGES)[number];
 
-export interface CrewMessageText {
-  readonly language: Language;
-  readonly body: string;
-  /**
-   * True when the sender's browser translator suggested this version and the sender checked it
-   * (ADR 0034 amendment). Absent in lists cached before the amendment.
-   */
-  readonly suggested?: boolean;
+export const MESSAGE_BODY_MAX = 1000;
+export const MAX_TRANSLATIONS = 5;
+
+const STORAGE_KEY = 'flie.messageLanguage';
+
+export function isMessageLanguage(value: unknown): value is MessageLanguage {
+  return typeof value === 'string' && (MESSAGE_LANGUAGES as readonly string[]).includes(value);
 }
 
-export interface CrewMessage {
-  readonly id: string;
-  readonly worksiteId: string;
-  readonly worksiteLabel: string;
-  readonly date: string;
-  readonly kind: CrewMessageKind;
-  readonly originalLanguage: Language;
-  /** The original first. */
-  readonly texts: readonly CrewMessageText[];
-  readonly askConfirmation: boolean;
-  readonly sentByName: string;
-  readonly sentAt: string;
+/** The language messages are shown in on this device, or null to follow the app's language. */
+export function storedMessageLanguage(): MessageLanguage | null {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return isMessageLanguage(stored) ? stored : null;
+  } catch {
+    return null;
+  }
 }
 
-export interface MyCrewMessage extends CrewMessage {
-  readonly confirmedAt: string | null;
+/** Remembers the choice on this device only; null follows the app's language again. */
+export function storeMessageLanguage(language: MessageLanguage | null): void {
+  try {
+    if (language === null) localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, language);
+  } catch {
+    // Storage refused: the choice lasts until the page reloads.
+  }
 }
 
-export interface CrewMessageRecipient {
-  readonly workerId: string;
-  readonly workerName: string;
-  readonly hasSignIn: boolean;
-  readonly confirmedAt: string | null;
-}
-
-export interface SiteCrewMessage extends CrewMessage {
-  readonly recipients: readonly CrewMessageRecipient[];
-}
-
-export interface ShownText {
-  readonly language: Language;
-  readonly body: string;
-  /** True when the reader's language has no version and the original is shown instead. */
-  readonly untranslated: boolean;
-  /** True when this version was suggested by a translator and checked by the sender. */
-  readonly suggested: boolean;
-  /** The original, when a version in the reader's language is shown instead of it. */
-  readonly original: CrewMessageText | null;
-}
-
-/** The version in the reader's language, or the original marked as untranslated. */
-export function textFor(message: CrewMessage, language: Language): ShownText {
-  const original = message.texts.find((text) => text.language === message.originalLanguage) ??
-    message.texts[0] ?? { language: message.originalLanguage, body: '' };
-  const own = message.texts.find((text) => text.language === language);
-  if (own === undefined)
-    return {
-      language: original.language,
-      body: original.body,
-      untranslated: true,
-      suggested: false,
-      original: null,
-    };
-  return {
-    language: own.language,
-    body: own.body,
-    untranslated: false,
-    suggested: own.suggested === true && own.language !== original.language,
-    original: own.language === original.language ? null : original,
-  };
+export interface ShownVersion {
+  readonly version: CrewMessageVersion;
+  /** False when no version is in the reader's language and the original is shown instead. */
+  readonly translated: boolean;
 }
 
 /**
- * What Today shows: today's and coming messages, and earlier ones still waiting for this worker's
- * confirmation. Coming days last, the soonest first; unconfirmed earlier ones before today's.
+ * The version to show a reader: theirs when there is one, otherwise the original. `chosen` is a
+ * version the reader opened by hand, which wins while it exists.
  */
-export function messagesForToday(
-  messages: readonly MyCrewMessage[],
-  today: string,
-  confirmedHere: ReadonlySet<string> = new Set(),
-): MyCrewMessage[] {
-  const open = (message: MyCrewMessage): boolean =>
-    message.askConfirmation && message.confirmedAt === null && !confirmedHere.has(message.id);
-  return messages
-    .filter((message) => message.date >= today || open(message))
-    .sort((a, b) =>
-      a.date === b.date ? b.sentAt.localeCompare(a.sentAt) : a.date.localeCompare(b.date),
-    );
+export function pickVersion(
+  message: Pick<ReceivedCrewMessage, 'versions' | 'originalLanguage'>,
+  readerLanguage: string,
+  chosen: string | null = null,
+): ShownVersion {
+  const find = (language: string | null): CrewMessageVersion | undefined =>
+    language === null ? undefined : message.versions.find((v) => v.language === language);
+  const picked = find(chosen);
+  if (picked !== undefined) return { version: picked, translated: true };
+  const own = find(readerLanguage);
+  if (own !== undefined) return { version: own, translated: true };
+  const original = find(message.originalLanguage) ??
+    message.versions[0] ?? { language: message.originalLanguage, body: '' };
+  return { version: original, translated: false };
 }
 
-/** How many of the workers who can read a message in Flie confirmed it. */
-export function confirmationCount(message: SiteCrewMessage): {
-  readonly confirmed: number;
-  readonly reachable: number;
-} {
-  const reachable = message.recipients.filter((recipient) => recipient.hasSignIn);
+/**
+ * A language's name in the reader's locale, from the browser; the code when it has none. On its
+ * own (a menu, a button) it starts with a capital; in a sentence it is written as the locale
+ * writes it, so French says « en français ».
+ */
+export function languageName(code: string, locale: string, inSentence = false): string {
+  try {
+    const name = new Intl.DisplayNames([locale], { type: 'language' }).of(code);
+    if (name === undefined || name === code) return code;
+    return inSentence ? name : name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+  } catch {
+    return code;
+  }
+}
+
+/** Messages still waiting for the reader's confirmation first, then the newest first. */
+export function sortReceived(messages: readonly ReceivedCrewMessage[]): ReceivedCrewMessage[] {
+  const waiting = (m: ReceivedCrewMessage): number =>
+    m.requiresConfirmation && m.confirmedAt === null ? 0 : 1;
+  return [...messages].sort(
+    (a, b) =>
+      waiting(a) - waiting(b) ||
+      (a.date === b.date ? b.sentAt.localeCompare(a.sentAt) : b.date.localeCompare(a.date)),
+  );
+}
+
+/** How many of the recipients who were asked have confirmed. */
+export function confirmationCount(message: {
+  readonly recipients: readonly { readonly confirmedAt: string | null }[];
+}): { readonly confirmed: number; readonly total: number } {
   return {
-    confirmed: reachable.filter((recipient) => recipient.confirmedAt !== null).length,
-    reachable: reachable.length,
+    confirmed: message.recipients.filter((r) => r.confirmedAt !== null).length,
+    total: message.recipients.length,
   };
 }
 
-/** The path a confirmation is sent to, also from the outbox. */
-export function confirmationPath(messageId: string): string {
-  return `/crew-messages/${messageId}/confirmations`;
-}
-
-const CONFIRMATION = /^\/crew-messages\/([^/]+)\/confirmations$/;
-
-/** The message an outbox action confirms, or null for any other action. */
-export function confirmedMessageId(path: string): string | null {
-  return CONFIRMATION.exec(path)?.[1] ?? null;
+/** A day and time, e.g. "3 Dec, 09:12", in the company's time zone. */
+export function formatMoment(iso: string, locale: string, timeZone: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone,
+  }).format(new Date(iso));
 }

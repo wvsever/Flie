@@ -1,0 +1,132 @@
+# ADR 0042 — Declaration of works: the first validated rule
+
+Status: proposed on 3 December 2026 for the next slice of tickets [BC1](../belgian-construction-plan.md#ticket-bc1) and [BC2](../belgian-construction-plan.md#ticket-bc2), accepted by the project owner the same day, and built locally with synthetic data, with the [amendment](#amendment-built-3-december-2026) below. It has not been checked by a specialist, which the release gate still requires. Register entry: [D-74173963-02d4-4a0b-adfe-f83b3eda837c](../decisions-details.md#d-74173963-02d4-4a0b-adfe-f83b3eda837c).
+
+## Context
+
+The compliance engine ([ADR 0025](0025-compliance-engine.md)) lists the declaration of works (*aangifte van werken*) as an unvalidated rule, so it is always **unknown** with "check with your adviser". The reason was that the register recorded RSZ's thresholds but not the legal instrument or the date they apply from.
+
+Both are now recorded in [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](../regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819), read in the texts listed in [legal sources](../legal-sources.md#the-declaration-threshold):
+
+- **The duty:** art. 30bis, § 7, of the Act of 27 June 1969. Before the works start, the contractor engaged by the principal gives RSZ the information to assess the works and identify the principal and every subcontractor, then the start and end dates, later subcontractors and withdrawn ones. A subcontractor who engages another must tell the contractor in writing first.
+- **Who counts as the contractor:** also a contractor who is its own principal and sells afterwards, and one who does such works for its own account (§ 7).
+- **The scope:** works in immovable property as defined for VAT and the delivery of ready-mixed concrete, minus a list of agricultural and forestry activities (§ 1, 1°, a); for §§ 7 to 9 also the other works that need a prior notice under the Welfare Act (§ 1, 1°, b).
+- **The exemptions:** art. 31 of the royal decree of 27 December 2007, as amended by the royal decree of 21 December 2013, art. 3, from 1 January 2014. No declaration by a contractor without a subcontractor for works entrusted to it below €30,000 excluding VAT, nor by one with one single subcontractor below €5,000. With two or more there is no exemption (§ 9 allows none), and none applies to the works of § 1, 1°, b), that need a prior notice (§ 9, third paragraph).
+- **Private customers:** art. 30bis does not apply to a natural person who orders works only for private purposes (§ 10). As built, this exempts that principal only, not the contractor's declaration; see the [amendment](#amendment-built-3-december-2026).
+- **Catena:** RSZ replaces the online service on 1 April 2027 and states that the legal conditions do not change.
+
+The facts the rule needs are mostly stored already:
+
+- **Contract value excluding VAT:** the project's (ADR 0025, second amendment).
+- **The company's place in the chain:** the project's contract role, main contractor or subcontractor.
+- **Who the company hired:** each project's chain of companies ([ADR 0030](0030-project-chain.md)), with each party's start and end dates and the declaration status a person recorded per contract.
+
+One fact is not stored where the rule needs it: a site's activity is read today from the declaration of works recorded for that site, so a site without one has no activity.
+
+## Decision
+
+- **Version 2 of `declaration-of-works`.** A validated version citing art. 30bis, §§ 1, 7, 9 and 10, and art. 31 of the royal decree of 27 December 2007 as amended. Its `validFrom` is the day the version ships; version 1 ends that day. An evaluation kept for a day from then on goes stale, because another version decides that day; earlier days stay as version 1 decided them, unknown, and evaluations kept for them do not change. The rule does not reach back to 2014: the exemptions were checked against 2014 to 2026 texts only for the current wording.
+- **Who has a duty.**
+  - **Main contractor:** "declare the works before they start" (new next action `declare-works-before-start`, timing `before-works-start`).
+  - **Subcontractor:** "tell your contractor in writing before you engage a subcontractor" (`inform-contractor-before-subcontracting`), only when the chain shows it engaged one; otherwise not applicable.
+  - **Person on site:** no duty.
+- **How it decides, for the company on a project** (each line wins over the ones below):
+  1. Site activity not recorded: unknown (`activity-unknown`). Site activity is not construction or ready-mixed concrete: unknown (`activity-not-modelled`), not "not applicable". Flie does not model other works the VAT definition covers.
+  2. Client recorded as a private person ordering only for private purposes: not applicable (`private-client`).
+  3. Contract role not recorded: unknown, with a new next action "record the company's place in the chain".
+  4. Subcontractor role: the subcontractor duty above.
+  5. Main contractor, counting the subcontractors below the company in the chain:
+     - two or more: required;
+     - otherwise €30,000 or more: required;
+     - otherwise one subcontractor and €5,000 or more: required;
+     - otherwise below the exemption amount: not applicable (`below-threshold`) only if the works are recorded as needing no prior notice under the Welfare Act; unknown when that is not recorded.
+
+     "Lager is dan" means an amount of exactly €30,000 or €5,000 is required.
+- **Counting subcontractors.** From the project's chain: every subcontractor party below the company's own party whose contract has not ended on the day evaluated. The chain stores an end date per party (`endsOn`), not an ended flag; a party without one has not ended. When no chain is recorded, the project's subcontracting levels (none, one, or two or more) decide only where they are unambiguous: none means zero, and one or more means at least one subcontractor. That is enough from €5,000, where one subcontractor and several both give required. Below €5,000 it stays unknown, because one level may hold several subcontractors and two levels may be one direct subcontractor with one of its own.
+  - **When the count stays unknown:** exactly one direct subcontractor with subcontractors of its own. Read narrowly, that is one subcontractor; read as RSZ's table counts the chain, it is two or more. From €5,000 both readings give required. Below €5,000 it stays unknown with "check with your adviser" until the question below is answered.
+- **Two new project facts**, each yes, no or not recorded, set by administrators on the project's **Contract and chain**:
+  - the client is a private person ordering only for private purposes;
+  - the works need a prior notice under the Welfare Act.
+
+  Neither is personal data: the first says nothing about who the client is. Missing stays unknown, as with every fact. The server reads them from the stored project, never from the request, and they join the evaluation inputs and the stale comparison.
+- **Evidence stays separate from the duty.** A required declaration stays required after a person records it as declared in the chain. The Obligations card shows the recorded status, reference and day beside it, and a kept evaluation can cite it. Flie never says RSZ accepted a declaration and files nothing; the link to the official service stays, and switches to Catena's address when RSZ publishes it.
+- **Frontend first.** The browser shows the reasons, the threshold table and which fact to record next. The server evaluates with the same pure function, and its result is the one that counts, as for the other rules.
+- **Tests.**
+  - Amounts of €4,999.99, €5,000.00, €29,999.99 and €30,000.00 with zero, one and two subcontractors.
+  - A private client, works needing a prior notice and works not recorded either way.
+  - The company as subcontractor, with and without its own subcontractor.
+  - An ended subcontractor, the narrow-and-wide counting case, no chain with each levels value, and a missing role or value.
+  - A day before version 2, and a kept evaluation going stale on a changed fact or version.
+  - API tests that a supervisor sees only supervised sites and a worker is refused.
+
+## Open points
+
+- **What "één enkel onderaannemer" counts.** The contractor's direct subcontractors or every subcontractor in the chain ([Q-411eada9-d388-4d58-9c13-15f98b6c0d40](../open-questions-details.md#q-411eada9-d388-4d58-9c13-15f98b6c0d40)). To be asked of RSZ ([question 14](../questions-for-rsz.md#declaration-of-works)) and kept unknown until answered.
+- **A subcontractor whose contract ended.** Settled by the [AI review amendment](#amendment-ai-review-3-december-2026): it keeps counting.
+- **Works of § 1, 1°, a), that also need a prior notice.** § 9, third paragraph, names the works of § 1, 1°, b), the other works that need a prior notice. Whether construction works that need one also lose the exemption is not said in the text. The rule treats every recorded prior notice as ending the exemption until a specialist confirms. The prior-notice criteria themselves are in arts. 45 and 26 of the royal decree of 25 January 2001, read on 3 December 2026 ([legal sources](../legal-sources.md#the-prior-notice-for-construction-sites)); a person still records the answer.
+- **Where a site's activity is recorded** when it has no declaration of works yet. Until that is settled, such a site stays unknown under line 1.
+- **Works beyond construction and ready-mixed concrete** that the VAT definition covers, and the works needing a prior notice, are recorded by a person, not derived. Their legal list is not modelled.
+- **Own-account and builder-seller contractors** record themselves as main contractor; Flie adds no separate role.
+- **The 5% sum and its reduction** (art. 30bis, § 8; art. 29 of the 2007 decree) are not shown as amounts.
+- **Specialist validation.** The table and the counting must be checked by a social secretariat or labour lawyer with real cases before a company relies on them, as every rule's release gate requires.
+
+## Consequences
+
+- **Migration:** two nullable columns on `projects`.
+- **Code:** one rule version, three next actions, one timing and the new reasons, such as `private-client`, in the catalogue.
+- **Screens:** the two facts on **Contract and chain**, and reasons on the Obligations card, in English, Dutch and French.
+- **Demo data:** one project of each case (required, below threshold, unknown count).
+- **Tests:** as listed above.
+
+The ready-to-start check (BC11) today skips the declaration of works per site and notes it once on the page as unvalidated. Changing that, to list it as a gap where version 2 says required and the chain records it as not declared yet, is left to a BC11 amendment.
+
+Not in this decision:
+
+- deadlines beyond "before the works start";
+- a Catena adapter;
+- the subcontracting ban (Act of 15 May 2024);
+- withholding amounts ([ADR 0041](0041-counterparty-withholding-checks.md)).
+
+## Amendment: built, 3 December 2026
+
+Built as decided above, with these differences. Each one keeps a result unknown or required where the proposal would have given a less careful answer.
+
+- **No private-client fact.** § 10 reads "Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken uitsluitend voor privé-doeleinden laat uitvoeren". It names the principal, not the contractor. RSZ's [declaration of works FAQ](https://www.socialsecurity.be/site_nl/employer/applics/ddt/general/faq.htm), read on 3 December 2026, says such works "moeten eveneens gemeld worden door de aannemer": the contractor declares them and marks the principal as a private person, who owes no withholding. So decision line 2 is left out, and only one new fact is stored: **the works need a prior notice under the Welfare Act** (migration 0056, `projects.prior_notice`, yes, no or not recorded).
+- **How the count is held.** The server reduces the chain to one of four values for the day: none, one, several (two or more direct subcontractors) or unclear (one direct subcontractor with its own, or only the project's levels recorded). Only the reduced value is kept with a kept evaluation, and a record kept before this version has none and is not compared on it.
+- **Reasons and next actions.**
+  - Required: `threshold-reached`, `several-subcontractors`, `prior-notice-works` and, for a subcontractor, `engaged-subcontractor`.
+  - Not applicable: `below-threshold`, `no-subcontractor`.
+  - Unknown: `activity-unknown`, `activity-not-modelled`, `contract-role-unknown`, `contract-value-unknown`, `subcontractors-unknown`, `subcontractor-count-unclear` and `prior-notice-unknown`.
+  - Next actions: `declare-works-before-start` (timing `before-works-start`), `inform-contractor-before-subcontracting` (no timing recorded) and `record-contract-and-chain`, which links an administrator to **Sites**. An unclear count asks the adviser.
+- **A value is needed only below €30,000.** Two or more subcontractors give required without a value, and €30,000 or more gives required without a count.
+- **Version dates.** Version 2 decides from 3 December 2026; version 1 now ends that day.
+- **Demo data.** The demo company shows two required cases: the Bruges house above €30,000 and the flats with two subcontractors in its chain. The other sites stay unknown for their own reasons: no declaration of works recorded, or cleaning, which this rule does not model. The [demo guide](../demo-guide.md) shows how to reach the below-threshold and unclear-count cases by changing the house's contract and chain.
+- **Ready-to-start (BC11)** still skips the declaration of works; its note on the page now points to the Obligations page instead of saying the law is not recorded.
+
+## Amendment: AI review, 3 December 2026
+
+The project owner has no human adviser, so a second AI model reviewed the rule against the legal texts without seeing this design's reasoning. That review is a second reading, **not legal validation**. Each finding below was checked against the texts before anything changed, and every change makes Flie say "required" or "unknown" more often, never "not applicable".
+
+- **An ended subcontractor keeps counting.** § 9 limits the exemption to works "waarvoor geen beroep is gedaan op een onderaannemer". RSZ's [FAQ](https://www.socialsecurity.be/site_nl/employer/applics/ddt/general/faq.htm) says that when an exemption condition no longer holds during the works, the contractor must "alsnog de werken melden". The count now includes every subcontractor below the company in the chain, whatever its dates. This replaces the counting rule of the decision and of the built amendment.
+- **The chain and the project must agree on the company's role.** Where the chain records the company, its role there is used. When it differs from the project's recorded role, or the company sits in the chain as the client, the rule is unknown (`contract-role-conflict`). A chain that does not record the company leaves the count unknown, instead of falling back to the project's levels.
+- **At least 15 calendar days.** The FAQ asks for the declaration "tenminste 15 kalenderdagen voor aanvang van de werken" on a temporary or mobile construction site and for asbestos removal. The timing is now `fifteen-days-before-works-start`, worded as RSZ's request.
+- **What the contract value means.** The FAQ: "Het bedrag van de werken is de som van de bedragen van de contracten op de werkplaats", and for open-ended works the yearly amount. **Contract and chain** now says so under the value and warns against splitting one job over several projects. Flie does not add up several projects on one site.
+- **What a prior notice means.** The field now explains the criteria of arts. 45 and 26 of the royal decree of 25 January 2001 and includes asbestos removal, which RSZ says must be mentioned in the declaration.
+
+Recorded, not changed:
+
+- **The literal reading of § 1, 1°, b)** ("de andere werken") may leave construction works with a prior notice inside the exemption. Welfare Act art. 6ter calls the 30bis declaration itself the "voorafgaande aangifte". The rule keeps treating a recorded prior notice as ending the exemption, which can only say "required" more often.
+- **"Eén enkel onderaannemer":** § 1, 4°, defines a subcontractor "hetzij rechtstreeks, hetzij onrechtstreeks, in welk stadium ook", which leans to counting the whole chain. The case stays unknown.
+- **Lot contractors and partnerships.** Several contractors hired separately by one principal each declare (§ 7). RSZ says a partnership's partners are declared as its subcontractors, and subcontractors without staff count. A company that records itself as a lot contractor's subcontractor gets a wrong answer; the guide on **Contract and chain** does not prompt for this yet.
+- **Own-account and builder-seller contractors.** Art. 31 exempts works "die aan hen zijn toevertrouwd"; nothing is entrusted to them, so the thresholds may not apply. They should not rely on a "not applicable".
+- **`validated`** means the instrument and its date are recorded (ADR 0025). It does not mean a specialist checked the rule; the release notes must say so.
+
+## Amendment: the chain decides the role (4 December 2026)
+
+Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. Follows the owner's rule that legal rules advise and reuse what Flie holds ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+
+The AI review above made the rule unknown (`contract-role-conflict`) when the chain marks the company with another role than the project's own field. That asked the office to keep two records of one fact in step, and the project's field is now hidden once the chain marks the company ([ADR 0030 amendment](0030-project-chain.md#amendment-one-reference-rule-the-chain-decides-and-a-sites-declaration-starts-from-it-4-december-2026)), so the conflict could not be resolved on the page. Changed:
+
+- **Where the chain marks the company, its role there is the company's role.** The server no longer reads the project's role field then: the evaluation's `contractRole` input is empty and `chainRole` decides. Only where no chain marks the company does the project's role speak, as before. The rule's code and version are unchanged; what changed is which stored fact feeds it, so a record kept with both roles goes stale and can be kept again.
+- **What stays unknown.** A chain that marks the company as the client still leaves the rule unknown under `contract-role-conflict`, now worded as that case: the declaration is a contractor's duty, and the chain may be wrong. A chain that does not mark the company still leaves the subcontractor count unknown.
+- **What it can change.** A project whose field said *subcontractor* while its chain marks the company as main contractor is now evaluated as main contractor, so it can read *required* or *not applicable* where it read *unknown*. The chain is the more detailed record of the two, and the obligations card names its source (*from the chain*).

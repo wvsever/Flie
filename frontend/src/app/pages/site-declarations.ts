@@ -12,10 +12,13 @@ import { CheckinatworkRoute } from './checkinatwork-route';
 import { Api, ApiError } from '../api/api';
 import {
   DECLARED_ACTIVITIES,
+  type ChainParty,
   type Declaration,
   type DeclaredActivity,
+  type Project,
   type SiteOfficialStatus,
 } from '../api/models';
+import { declarationPrefill, readDeclarationReference } from './chain';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 
@@ -31,7 +34,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
 /**
  * A site's declarations of works and what the resolver decides for today (BE2, ADR 0017), for
  * administrators. Recording a declaration sends nothing; it only tells Flie which official
- * service, if any, applies on which days.
+ * service, if any, applies on which days. A new one starts filled in from the site's project and
+ * its chain of companies, so nothing Flie holds is typed again (ADR 0030 amendment of
+ * 4 December 2026).
  */
 @Component({
   selector: 'flie-site-declarations',
@@ -99,6 +104,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
 
       <form class="form" (submit)="add($event)">
         <h3 class="small">{{ i18n.t('declarations.add') }}</h3>
+        @if (prefilled()) {
+          <p class="muted small" data-prefilled>{{ i18n.t('declarations.prefilled') }}</p>
+        }
         <div class="form-row">
           <div class="field">
             <label class="field-label" for="declaration-activity">{{
@@ -201,6 +209,8 @@ export class SiteDeclarations implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   readonly siteId = input.required<string>();
+  /** The site's project, whose contract and chain prefill a new declaration. */
+  readonly projectId = input<string | null>(null);
 
   protected readonly activities = DECLARED_ACTIVITIES;
   protected readonly status = signal<SiteOfficialStatus | null>(null);
@@ -214,6 +224,8 @@ export class SiteDeclarations implements OnInit {
   protected readonly amountText = signal('');
   protected readonly startsOn = signal('');
   protected readonly endsOn = signal('');
+  /** True once a field was filled in from the project or its chain. */
+  protected readonly prefilled = signal(false);
   protected readonly complete = computed(
     () => this.reference().trim() !== '' && this.amountText() !== '' && this.startsOn() !== '',
   );
@@ -235,6 +247,38 @@ export class SiteDeclarations implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    void this.prefill();
+  }
+
+  /**
+   * Fills the empty fields from the project's contract value and the company's own line in its
+   * chain. Administrators only reach this card; a failed read leaves the form empty.
+   */
+  private async prefill(): Promise<void> {
+    const projectId = this.projectId();
+    if (projectId === null) return;
+    try {
+      const [projects, chain] = await Promise.all([
+        this.api.get<{ projects: Project[] }>('/projects'),
+        this.api.get<{ parties: ChainParty[] }>(`/projects/${projectId}/chain`),
+      ]);
+      const project = projects.projects.find((candidate) => candidate.id === projectId) ?? null;
+      const draft = declarationPrefill(project, chain.parties);
+      let filled = false;
+      const fill = (target: { (): string; set(value: string): void }, value: string): void => {
+        if (value === '' || target() !== '') return;
+        target.set(value);
+        filled = true;
+      };
+      fill(this.amountText, draft.amountText);
+      fill(this.reference, draft.reference);
+      fill(this.startsOn, draft.startsOn);
+      fill(this.endsOn, draft.endsOn);
+      if (draft.levels !== null) this.levels.set(draft.levels);
+      this.prefilled.set(filled);
+    } catch {
+      // Prefilling saves typing; without it the form works as before.
+    }
   }
 
   private async load(): Promise<void> {
@@ -278,7 +322,7 @@ export class SiteDeclarations implements OnInit {
     await this.run(async () => {
       await this.api.send('POST', `/worksites/${this.siteId()}/declarations`, {
         activity: this.activity(),
-        declarationReference: this.reference().trim(),
+        declarationReference: readDeclarationReference(this.reference()) ?? this.reference().trim(),
         amountExclVatEur: Number(this.amountText()),
         subcontractingLevels: this.activity() === 'cleaning' ? this.levels() : null,
         startsOn: this.startsOn(),
@@ -286,6 +330,7 @@ export class SiteDeclarations implements OnInit {
       });
       this.reference.set('');
       this.amountText.set('');
+      this.prefilled.set(false);
       this.message.set({ text: this.i18n.t('declarations.saved'), error: false });
     });
   }

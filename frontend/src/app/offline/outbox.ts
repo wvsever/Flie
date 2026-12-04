@@ -45,21 +45,18 @@ const PREFIX = 'outbox:';
 export const FORM_TIMEOUT_MS = 60_000;
 
 /**
- * An action whose body holds a file (an expense receipt's photo, ADR 0036) is sent as multipart
+ * An action whose body holds a file (an expense receipt's photo, ADR 0037) is sent as multipart
  * form data: the file under its own name, the other fields as JSON in a part named `receipt`.
  * Null for an ordinary JSON action.
  */
 export function formBody(body: Readonly<Record<string, unknown>>): FormData | null {
-  const files = Object.entries(body).filter(
-    (entry): entry is [string, Blob] => entry[1] instanceof Blob,
-  );
-  if (files.length === 0) return null;
   const form = new FormData();
-  const fields = Object.fromEntries(
-    Object.entries(body).filter(([, value]) => !(value instanceof Blob)),
-  );
+  const fields: Record<string, unknown> = {};
+  for (const [name, value] of Object.entries(body))
+    if (value instanceof Blob) form.set(name, value);
+    else fields[name] = value;
+  if ([...form.keys()].length === 0) return null;
   form.set('receipt', JSON.stringify(fields));
-  for (const [name, file] of files) form.set(name, file);
   return form;
 }
 

@@ -17,6 +17,8 @@ import type {
   OldWorkOrder,
   RecordsSweepRecord,
   RetentionPolicy,
+  DeletedSnags,
+  OldSnag,
   RetentionStore,
   RetentionYears,
   SweepRecord,
@@ -50,10 +52,14 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'customer-access': 'SELECT 1 FROM customer_project_access r WHERE r.id = a.resource_id',
   visit: 'SELECT 1 FROM visits r WHERE r.id = a.resource_id',
   'visit-flag': 'SELECT 1 FROM visit_flags r WHERE r.id = a.resource_id',
-  'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
-  'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
-  'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
+  'low-emission-zone': 'SELECT 1 FROM low_emission_zones r WHERE r.id = a.resource_id',
+  'low-emission-exception': 'SELECT 1 FROM low_emission_exceptions r WHERE r.id = a.resource_id',
   'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
+  'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
+  snag: 'SELECT 1 FROM snags r WHERE r.id = a.resource_id',
+  'snag-link': 'SELECT 1 FROM snag_links r WHERE r.id = a.resource_id',
+  'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
+  'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -87,6 +93,7 @@ const WORKER_HAS_OLD = (worker: string): string => `(
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worker_id = ${worker} AND t.shift_date < ?1)
   OR EXISTS (SELECT 1 FROM absences t WHERE t.worker_id = ${worker} AND t.absence_date < ?1)
   OR EXISTS (SELECT 1 FROM absence_requests t WHERE t.worker_id = ${worker} AND t.first_date < ?1)
+  OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = ${worker} AND t.week_start < ?1)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = ${worker} AND t.planned_on < ?1))`;
 const SITE_HAS_OLD = (site: string): string => `(
   EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = ${site} AND t.occurred_at < ?2)
@@ -108,8 +115,9 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worker_id = w.id)
-  -- Crew messages (BC20) go with plans; until then they keep the worker they went to.
-  OR EXISTS (SELECT 1 FROM crew_message_recipients t WHERE t.worker_id = w.id))`;
+  OR EXISTS (SELECT 1 FROM crew_message_recipients t WHERE t.worker_id = w.id)
+  -- Agency invoice lines (BC15) go with the worker's time under time-record retention.
+  OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
@@ -120,16 +128,24 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM compliance_evidence t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worksite_id = s.id)
+  -- Plans kept against a low-emission warning (BC21) go first, below, once their day is past.
+  OR EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.worksite_id = s.id)
   -- Customer visits (BC18) dated before the cutoff go first, below; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM visits t WHERE t.worksite_id = s.id)
+  -- Crew messages (BC20) go under plan retention first; a later one keeps the site.
+  OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
+  -- Snags (BC19) go under work-order retention once accepted; an unaccepted one keeps the site.
+  OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
+  -- Read-only snag links (BC19) go within weeks of the archive (deleteSpentSnagLinks).
+  OR EXISTS (SELECT 1 FROM snag_links t WHERE t.worksite_id = s.id)
   -- Expense receipts (BC14) keep their site until the photo retention period removes them.
   OR EXISTS (SELECT 1 FROM expense_receipts t WHERE t.worksite_id = s.id)
+  -- An earlier rejection may name another site than its receipt does now (ADR 0037 amendment).
+  OR EXISTS (SELECT 1 FROM expense_receipt_rejections t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
-    WHERE r.number >= (SELECT max(number) - 1 FROM schedule_revisions) AND instr(r.shifts, s.id) > 0)
-  -- Crew messages (BC20) go with plans; until then they keep their site.
-  OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id))`;
+    WHERE r.number >= (SELECT max(number) - 1 FROM schedule_revisions) AND instr(r.shifts, s.id) > 0))`;
 /*
  * Customers (BC18, ADR 0029 amendment): deactivated before the cutoff instant. The same ordered
  * query picks them in every statement of the batch, so their rows go first and the customer last.
@@ -153,6 +169,12 @@ interface EndedDelete {
 }
 
 const ENDED_DELETES: readonly EndedDelete[] = [
+  // Plans kept against a low-emission warning (BC21, ADR 0035) dated before the cutoff day, so
+  // they no longer keep their vehicle or site.
+  {
+    sql: `DELETE FROM low_emission_exceptions WHERE id IN (
+     SELECT id FROM low_emission_exceptions WHERE day < ?1 ORDER BY day LIMIT ?3 * 5)`,
+  },
   {
     count: 'assignments',
     sql: `DELETE FROM assignments WHERE id IN (
@@ -184,6 +206,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
   },
+  // Their safety qualifications (BC8, ADR 0039) go the same way.
+  {
+    sql: `DELETE FROM safety_qualifications WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
   {
     count: 'workers',
     sql: `DELETE FROM workers WHERE id IN (
@@ -191,6 +220,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
        AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
      LIMIT ?3)`,
   },
   // Customer visits go before their site: flags and history first, then the visit.
@@ -202,7 +232,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visit_flags t WHERE t.visit_id = visits.id)
        AND NOT EXISTS (SELECT 1 FROM visit_changes t WHERE t.visit_id = visits.id)`,
   },
-  // Site permits (BC16, ADR 0035) whose last day is before the cutoff day; a site keeps the
+  // Site permits (BC16, ADR 0036) whose last day is before the cutoff day; a site keeps the
   // permits still in their period, and goes once none is left.
   {
     count: 'sitePermits',
@@ -222,6 +252,20 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
   },
+  // Which low-emission zone the site lies in (BC21) goes with it.
+  {
+    sql: `DELETE FROM low_emission_zone_sites WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  },
+  // The safety qualifications the company required there (BC8) go with it.
+  {
+    sql: `DELETE FROM worksite_safety_requirements WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  },
   {
     count: 'worksites',
     sql: `DELETE FROM worksites WHERE id IN (
@@ -229,6 +273,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
        AND NOT EXISTS (SELECT 1 FROM site_declarations t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_official_places t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_zone_sites t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM worksite_safety_requirements t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_permits t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   },
@@ -313,6 +359,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE v.state = 'archived' AND v.updated_at < ?2
        AND NOT EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
   },
 ];
@@ -476,6 +523,25 @@ export class D1RetentionStore implements RetentionStore {
     return changes(result);
   }
 
+  async deleteSpentSnagLinks(
+    beforeIso: string,
+    beforeDate: LocalDate,
+    limit: number,
+  ): Promise<number> {
+    const result = await this.db
+      .prepare(
+        `DELETE FROM snag_links WHERE id IN (
+           SELECT id FROM snag_links WHERE revoked_at < ?1
+           UNION SELECT id FROM snag_links WHERE expires_on < ?2
+           UNION SELECT l.id FROM snag_links l JOIN worksites s ON s.id = l.worksite_id
+             WHERE s.state = 'archived' AND s.updated_at < ?1
+           LIMIT ?3)`,
+      )
+      .bind(beforeIso, beforeDate, limit)
+      .run();
+    return changes(result);
+  }
+
   async workersWithOldTime(
     beforeIso: string,
     firstKeptWeek: LocalDate,
@@ -491,7 +557,8 @@ export class D1RetentionStore implements RetentionStore {
                         UNION ALL SELECT id FROM (SELECT id FROM workers WHERE id < ?4 ORDER BY id LIMIT ?5))
            AND (EXISTS (SELECT 1 FROM time_events e WHERE e.worker_id = w.id AND e.occurred_at < ?1)
             OR EXISTS (SELECT 1 FROM time_adjustments a WHERE a.worker_id = w.id AND a.occurred_at < ?1)
-            OR EXISTS (SELECT 1 FROM timesheets t WHERE t.worker_id = w.id AND t.week_start < ?2 AND t.state = 'approved'))
+            OR EXISTS (SELECT 1 FROM timesheets t WHERE t.worker_id = w.id AND t.week_start < ?2 AND t.state = 'approved')
+            OR EXISTS (SELECT 1 FROM agency_invoice_lines l WHERE l.worker_id = w.id AND l.week_start < ?2))
          ORDER BY random() LIMIT ?3`,
       )
       .bind(beforeIso, firstKeptWeek, limit, crypto.randomUUID(), TIME_WORKER_WINDOW)
@@ -553,6 +620,9 @@ export class D1RetentionStore implements RetentionStore {
     const deletedEvents = 'SELECT id FROM time_events WHERE worker_id = ?1 AND sequence <= ?2';
     const approvedWeeks =
       "SELECT week_start FROM timesheets WHERE worker_id = ?1 AND week_start < ?3 AND state = 'approved'";
+    // Agency invoice lines (BC15, ADR 0038) of the weeks that go: the hours an invoice listed.
+    const oldInvoiceLines =
+      'SELECT id FROM agency_invoice_lines WHERE worker_id = ?1 AND week_start < ?3';
     // Children first, for the foreign keys; every statement is bounded by this one worker.
     const results = await this.db.batch([
       this.db
@@ -560,7 +630,8 @@ export class D1RetentionStore implements RetentionStore {
           `DELETE FROM audit_events WHERE
              (resource_type = 'time-event' AND resource_id IN (${deletedEvents}))
              OR (resource_type = 'worker-time' AND resource_id = ?1 AND json_extract(metadata, '$.occurredAt') < ?4)
-             OR (resource_type = 'timesheet' AND resource_id IN (SELECT ?1 || '/' || week_start FROM (${approvedWeeks})))`,
+             OR (resource_type = 'timesheet' AND resource_id IN (SELECT ?1 || '/' || week_start FROM (${approvedWeeks})))
+             OR (resource_type = 'agency-invoice-line' AND resource_id IN (${oldInvoiceLines}))`,
         )
         .bind(workerId, through, beforeWeek, beforeWeekIso),
       this.db
@@ -585,8 +656,12 @@ export class D1RetentionStore implements RetentionStore {
           "DELETE FROM timesheets WHERE worker_id = ?1 AND week_start < ?3 AND state = 'approved'",
         )
         .bind(workerId, through, beforeWeek),
+      this.db
+        .prepare('DELETE FROM agency_invoice_lines WHERE worker_id = ?1 AND week_start < ?3')
+        .bind(workerId, through, beforeWeek),
     ]);
-    const [audit, corrections, adjustments, events, approvals, timesheets] = results.map(changes);
+    const [audit, corrections, adjustments, events, approvals, timesheets, invoiceLines] =
+      results.map(changes);
     return {
       auditEvents: audit ?? 0,
       corrections: corrections ?? 0,
@@ -594,6 +669,7 @@ export class D1RetentionStore implements RetentionStore {
       events: events ?? 0,
       approvals: approvals ?? 0,
       timesheets: timesheets ?? 0,
+      agencyInvoiceLines: invoiceLines ?? 0,
     };
   }
 
@@ -627,7 +703,9 @@ export class D1RetentionStore implements RetentionStore {
       `SELECT id FROM absence_requests r WHERE last_date < ${date}
          AND NOT EXISTS (SELECT 1 FROM absences t WHERE t.request_id = r.id)
        ORDER BY last_date, id LIMIT ${max}`;
-    const crewMessages = `SELECT id FROM crew_messages WHERE message_date < ?1 ORDER BY message_date, id LIMIT ?2`;
+    const messages = (date: string, max: string): string =>
+      `SELECT id FROM crew_messages WHERE message_date < ${date} ORDER BY message_date, id LIMIT ${max}`;
+    const messageLimit = Math.max(1, Math.floor(limit / 4));
     const revisions = (iso: string, max: string, kept: string): string =>
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
@@ -669,14 +747,24 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM absence_requests WHERE id IN (${requests('?1', '?2')})`)
         .bind(beforeDate, limit),
-      // Crew messages (BC20, ADR 0034) dated before the cutoff, with their texts, recipients and
-      // audit events, after the plans so the same batch stays within the row guard.
-      ...[
-        `DELETE FROM audit_events WHERE resource_type = 'crew-message' AND resource_id IN (${crewMessages})`,
-        `DELETE FROM crew_message_texts WHERE message_id IN (${crewMessages})`,
-        `DELETE FROM crew_message_recipients WHERE message_id IN (${crewMessages})`,
-        `DELETE FROM crew_messages WHERE id IN (${crewMessages})`,
-      ].map((sql) => this.db.prepare(sql).bind(beforeDate, limit)),
+      // Crew messages (ADR 0034), a quarter as many: each holds its versions and recipients.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'crew-message'
+             AND resource_id IN (${messages('?1', '?2')})`,
+        )
+        .bind(beforeDate, messageLimit),
+      this.db
+        .prepare(
+          `DELETE FROM crew_message_recipients WHERE message_id IN (${messages('?1', '?2')})`,
+        )
+        .bind(beforeDate, messageLimit),
+      this.db
+        .prepare(`DELETE FROM crew_message_versions WHERE message_id IN (${messages('?1', '?2')})`)
+        .bind(beforeDate, messageLimit),
+      this.db
+        .prepare(`DELETE FROM crew_messages WHERE id IN (${messages('?1', '?2')})`)
+        .bind(beforeDate, messageLimit),
     ]);
     const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
       results.map(changes);
@@ -685,8 +773,8 @@ export class D1RetentionStore implements RetentionStore {
       absences: deletedAbsences ?? 0,
       revisions: deletedRevisions ?? 0,
       absenceRequests: changes(results[7]),
-      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0) + changes(results[8]),
       crewMessages: changes(results[11]),
+      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0) + changes(results[8]),
     };
   }
 
@@ -696,7 +784,9 @@ export class D1RetentionStore implements RetentionStore {
         `SELECT w.id,
            (SELECT json_group_array(p.object_key) FROM work_order_photos p WHERE p.work_order_id = w.id) AS keys,
            EXISTS (SELECT 1 FROM work_order_materials m WHERE m.work_order_id = w.id) AS materials
-         FROM work_orders w WHERE w.state = 'accepted' AND w.updated_at < ? ORDER BY w.updated_at LIMIT ?`,
+         FROM work_orders w WHERE w.state = 'accepted' AND w.updated_at < ?
+           AND NOT EXISTS (SELECT 1 FROM snags n WHERE n.work_order_id = w.id)
+         ORDER BY w.updated_at LIMIT ?`,
       )
       .bind(beforeIso, limit)
       .all<{ id: string; keys: string; materials: number }>();
@@ -707,12 +797,52 @@ export class D1RetentionStore implements RetentionStore {
     }));
   }
 
+  async oldAcceptedSnags(beforeIso: string, limit: number): Promise<OldSnag[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT n.id,
+           (SELECT json_group_array(p.object_key) FROM snag_photos p WHERE p.snag_id = n.id) AS keys
+         FROM snags n WHERE n.state = 'accepted' AND n.updated_at < ? ORDER BY n.updated_at LIMIT ?`,
+      )
+      .bind(beforeIso, limit)
+      .all<{ id: string; keys: string }>();
+    return rows.results.map((row) => ({
+      id: row.id,
+      objectKeys: JSON.parse(row.keys) as string[],
+    }));
+  }
+
+  async deleteSnags(
+    ids: readonly string[],
+    beforeIso: string,
+  ): Promise<Omit<DeletedSnags, 'objects'>> {
+    // Checked again here: a snag reopened since it was read is left alone.
+    const old = `SELECT n.id FROM json_each(?1) j CROSS JOIN snags n ON n.id = j.value
+      WHERE n.state = 'accepted' AND n.updated_at < ?2`;
+    const bind = (statement: string): D1PreparedStatement =>
+      this.db.prepare(statement).bind(JSON.stringify(ids), beforeIso);
+    const results = await this.db.batch([
+      bind(`DELETE FROM audit_events WHERE resource_type = 'snag' AND resource_id IN (${old})`),
+      bind(`DELETE FROM snag_photos WHERE snag_id IN (${old})`),
+      bind(`DELETE FROM snag_changes WHERE snag_id IN (${old})`),
+      bind(`DELETE FROM snags WHERE id IN (${old})`),
+    ]);
+    const [auditEvents, photos, history, deleted] = results.map(changes);
+    return {
+      snags: deleted ?? 0,
+      changes: history ?? 0,
+      photos: photos ?? 0,
+      auditEvents: auditEvents ?? 0,
+    };
+  }
+
   async deleteWorkOrders(ids: readonly string[], beforeIso: string): Promise<DeletedWorkOrders> {
     // Checked again here: an order changed since it was read is left for another night.
     // CROSS JOIN keeps the given ids as the outer loop, so each is found by its key instead of
     // scanning every old accepted order for each statement.
     const orders = `SELECT w.id FROM json_each(?1) j CROSS JOIN work_orders w ON w.id = j.value
-      WHERE w.state = 'accepted' AND w.updated_at < ?2`;
+      WHERE w.state = 'accepted' AND w.updated_at < ?2
+        AND NOT EXISTS (SELECT 1 FROM snags n WHERE n.work_order_id = w.id)`;
     const bind = (statement: string): D1PreparedStatement =>
       this.db.prepare(statement).bind(JSON.stringify(ids), beforeIso);
     const results = await this.db.batch([
@@ -729,7 +859,7 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM signature_emails WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_signatures WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
-      // An expense receipt (BC14, ADR 0036) keeps its site and amount; only the order goes.
+      // An expense receipt (BC14, ADR 0037) keeps its site and amount; only the order goes.
       bind(`UPDATE expense_receipts SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);

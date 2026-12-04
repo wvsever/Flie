@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
-import type { Project } from '../api/models';
+import type { ChainParty, Project } from '../api/models';
 import { settle } from '../testing/settle';
 import { ProjectScope, readEuro } from './project-scope';
 
@@ -11,6 +11,7 @@ const PROJECT: Project = {
   contractValueExclVatCents: null,
   contractRole: null,
   subcontractingLevels: null,
+  priorNotice: null,
   state: 'active',
   version: 2,
 };
@@ -85,6 +86,11 @@ describe('ProjectScope', () => {
     );
     expect(field('role').value).toBe('');
     expect(field('levels').value).toBe('');
+    const notice = field('prior-notice');
+    expect(notice.value).toBe('');
+    expect(root.querySelector(`label[for="${notice.id}"]`)?.textContent).toContain(
+      'prior notice under the Welfare Act',
+    );
   });
 
   it('saves the facts with the version read and hands back the project', async () => {
@@ -92,12 +98,14 @@ describe('ProjectScope', () => {
     set('value', '900000,50');
     set('role', 'subcontractor');
     set('levels', '1');
+    set('prior-notice', 'yes');
     await save();
     const request = http.expectOne({ method: 'PATCH', url: '/api/v1/projects/p1' });
     expect(request.request.body).toEqual({
       contractValueExclVatEur: 900_000.5,
       contractRole: 'subcontractor',
       subcontractingLevels: 1,
+      priorNotice: true,
       version: 2,
     });
     request.flush({
@@ -118,16 +126,20 @@ describe('ProjectScope', () => {
       contractValueExclVatCents: 50_000_000,
       contractRole: 'main-contractor',
       subcontractingLevels: 0,
+      priorNotice: false,
     });
     expect(field('value').value).toBe('500000.00');
+    expect(field('prior-notice').value).toBe('no');
     set('value', '');
     set('role', '');
     set('levels', '');
+    set('prior-notice', '');
     await save();
     expect(http.expectOne('/api/v1/projects/p1').request.body).toEqual({
       contractValueExclVatEur: null,
       contractRole: null,
       subcontractingLevels: null,
+      priorNotice: null,
       version: 2,
     });
   });
@@ -139,8 +151,12 @@ describe('ProjectScope', () => {
     http.expectNone('/api/v1/projects/p1');
     const value = field('value');
     expect(value.getAttribute('aria-invalid')).toBe('true');
-    const error = root.querySelector(`#${value.getAttribute('aria-describedby') ?? 'none'}`);
-    expect(error?.textContent).toContain('at most two decimals');
+    // The error and the hint both describe the field, the error first.
+    const [errorId = 'none', hintId = 'none'] = (
+      value.getAttribute('aria-describedby') ?? ''
+    ).split(' ');
+    expect(root.querySelector(`#${errorId}`)?.textContent).toContain('at most two decimals');
+    expect(root.querySelector(`#${hintId}`)?.textContent).toContain('excluding VAT');
   });
 
   it('shows the server’s refusal of a stale version', async () => {
@@ -153,5 +169,64 @@ describe('ProjectScope', () => {
     await settle(fixture);
     expect(saved).toEqual([]);
     expect(root.querySelector('.notice-error')).not.toBeNull();
+  });
+
+  const party = (over: Partial<ChainParty>): ChainParty => ({
+    id: 'c',
+    projectId: 'p1',
+    parentId: null,
+    role: 'client',
+    name: 'Owner',
+    companyNumber: null,
+    ownCompany: false,
+    contractValueExclVatCents: null,
+    startsOn: null,
+    endsOn: null,
+    declarationStatus: null,
+    declarationReference: null,
+    declaredOn: null,
+    declarationNote: null,
+    version: 1,
+    ...over,
+  });
+  const CHAIN = [
+    party({}),
+    party({ id: 'm', parentId: 'c', role: 'main-contractor', ownCompany: true }),
+    party({ id: 's', parentId: 'm', role: 'subcontractor' }),
+  ];
+
+  it('reads the chain when opened and shows its role and levels instead of asking them', async () => {
+    await render({ ...PROJECT, contractRole: 'subcontractor', subcontractingLevels: 0 });
+    const details = root.querySelector('details');
+    if (details === null) throw new Error('no details');
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+    await settle(fixture);
+    http.expectOne('/api/v1/projects/p1/chain').flush({ parties: CHAIN });
+    await settle(fixture);
+    expect(root.querySelector('[data-scope="role"]')).toBeNull();
+    expect(root.querySelector('[data-scope="levels"]')).toBeNull();
+    expect(root.querySelector('[data-scope="from-chain"]')?.textContent).toContain(
+      'your company is main contractor, with one level of subcontractors',
+    );
+    // What the chain gives is not sent, so a value left in the project is not changed.
+    set('value', '1000');
+    await save();
+    expect(http.expectOne('/api/v1/projects/p1').request.body).toEqual({
+      contractValueExclVatEur: 1000,
+      priorNotice: null,
+      version: 2,
+    });
+  });
+
+  it('still asks the role when the chain does not mark the company', async () => {
+    await render(PROJECT);
+    fixture.componentInstance.useChain([party({})]);
+    await settle(fixture);
+    expect(root.querySelector('[data-scope="role"]')).not.toBeNull();
+    expect(root.querySelector('[data-scope="levels"]')).toBeNull();
+    expect(root.querySelector('[data-scope="from-chain"]')?.textContent).toContain(
+      'does not mark your company yet',
+    );
   });
 });

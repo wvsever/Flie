@@ -14,6 +14,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Quotations, cost versus budget, invoices, payments and hosting options | [docs/commercial-and-hosting-options.md](commercial-and-hosting-options.md) |
 | Belgian government attendance adapters | [docs/belgium.md](belgium.md) |
 | Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
+| Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
 | Photo capture and private uploads | [docs/photos.md](photos.md) |
 | What works today and what is next | [STATUS.md](../STATUS.md) |
 | Release scope and sequencing | [ROADMAP.md](../ROADMAP.md) |
@@ -21,6 +22,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Architecture and runtime boundaries | [ARCHITECTURE.md](../ARCHITECTURE.md) |
 | Project decisions and their status | [docs/decisions.md](decisions.md) |
 | Open questions, owners and resolution criteria | [docs/open-questions.md](open-questions.md) |
+| Open questions: analysis of 3 December 2026 (evidence, options and recommendations) | [docs/open-questions-analysis-2026-12-03.md](open-questions-analysis-2026-12-03.md) |
+| Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
 | Delivery and operational risks | [docs/risks.md](risks.md) |
 | Test and release evidence | [docs/test-and-release-evidence.md](test-and-release-evidence.md) |
@@ -50,7 +53,12 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Payroll mappings decision | [docs/adr/0023-payroll-mappings.md](adr/0023-payroll-mappings.md) |
 | Compliance engine decision | [docs/adr/0025-compliance-engine.md](adr/0025-compliance-engine.md) |
 | Customer access decision | [docs/adr/0029-customer-access.md](adr/0029-customer-access.md) |
-| Expense receipts decision | [docs/adr/0036-expense-receipts.md](adr/0036-expense-receipts.md) |
+| Snag list decision | [docs/adr/0040-snag-list.md](adr/0040-snag-list.md) |
+| Agency workers decision | [docs/adr/0038-agency-workers.md](adr/0038-agency-workers.md) |
+| Safety qualifications decision | [docs/adr/0039-safety-qualifications.md](adr/0039-safety-qualifications.md) |
+| Expense receipts decision | [docs/adr/0037-expense-receipts.md](adr/0037-expense-receipts.md) |
+| Counterparty withholding checks decision | [docs/adr/0041-counterparty-withholding-checks.md](adr/0041-counterparty-withholding-checks.md) |
+| Declaration of works rule decision | [docs/adr/0042-declaration-of-works-rule.md](adr/0042-declaration-of-works-rule.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

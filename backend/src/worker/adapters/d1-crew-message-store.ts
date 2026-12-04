@@ -1,58 +1,80 @@
 import type {
-  CrewMessageRecipient,
+  CrewMember,
+  CrewMessage,
   CrewMessageStore,
-  CrewMessageView,
-  MyCrewMessage,
-  RecipientState,
-  SiteCrewMessage,
-  StoredCrewMessage,
+  MessageRecipient,
+  NewCrewMessage,
 } from '../../application/crew-message-ports';
-import type { Locale } from '../../domain/company';
-import type {
-  CrewMessageDraft,
-  CrewMessageKind,
-  CrewMessageText,
-} from '../../domain/crew-messages';
+import type { MessageKind, MessageLanguage, MessageVersion } from '../../domain/crew-messages';
+import type { LocalDate } from '../../domain/dates';
 
-interface MessageRow {
+interface Row {
   id: string;
   worksite_id: string;
-  worksite_label: string;
+  site_label: string;
   message_date: string;
-  kind: CrewMessageKind;
-  original_language: Locale;
-  ask_confirmation: number;
+  kind: MessageKind;
+  original_language: MessageLanguage;
+  requires_confirmation: number;
   sent_by: string;
-  sent_by_name: string;
+  sender_name: string;
   sent_at: string;
-  /** JSON array of {language, body}, the original first. */
-  texts: string;
+  versions: string;
+  recipients: string;
 }
 
-/** Every message column the views read, with its texts as one JSON array, the original first. */
-const MESSAGE_COLUMNS = `m.id, m.worksite_id, s.label AS worksite_label, m.message_date, m.kind,
-  m.original_language, m.ask_confirmation, m.sent_by, u.display_name AS sent_by_name, m.sent_at,
-  (SELECT json_group_array(json_object('language', t.language, 'body', t.body,
-       'suggested', json(CASE t.suggested WHEN 1 THEN 'true' ELSE 'false' END)))
-     FROM (SELECT * FROM crew_message_texts WHERE message_id = m.id
-           ORDER BY language <> m.original_language, language) t) AS texts`;
-const MESSAGE_FROM = `crew_messages m JOIN worksites s ON s.id = m.worksite_id
+interface RecipientJson {
+  workerId: string;
+  workerName: string;
+  canRead: number;
+  confirmedAt: string | null;
+  confirmedLanguage: MessageLanguage | null;
+}
+
+/*
+ * One row per message, with its versions in order and its recipients by name as JSON, so a
+ * list costs one query whatever its length. Names are read from workers and users, never copied.
+ */
+const SELECT = `SELECT m.*, s.label AS site_label, u.display_name AS sender_name,
+  (SELECT json_group_array(json_object('language', v.language, 'body', v.body,
+       'suggested', json(CASE v.suggested WHEN 1 THEN 'true' ELSE 'false' END)))
+     FROM (SELECT * FROM crew_message_versions WHERE message_id = m.id ORDER BY position) v) AS versions,
+  (SELECT json_group_array(json_object('workerId', r.worker_id, 'workerName', r.display_name,
+       'canRead', r.can_read, 'confirmedAt', r.confirmed_at, 'confirmedLanguage', r.confirmed_language))
+     FROM (SELECT c.*, w.display_name,
+             (w.user_id IS NOT NULL AND EXISTS (
+               SELECT 1 FROM users x WHERE x.id = w.user_id AND x.status = 'active')) AS can_read
+           FROM crew_message_recipients c JOIN workers w ON w.id = c.worker_id
+           WHERE c.message_id = m.id ORDER BY w.display_name COLLATE NOCASE, c.worker_id) r) AS recipients
+  FROM crew_messages m
+  JOIN worksites s ON s.id = m.worksite_id
   JOIN users u ON u.id = m.sent_by`;
 
-const toView = (row: MessageRow): CrewMessageView => ({
-  id: row.id,
-  worksiteId: row.worksite_id,
-  worksiteLabel: row.worksite_label,
-  date: row.message_date,
-  kind: row.kind,
-  originalLanguage: row.original_language,
-  texts: JSON.parse(row.texts) as CrewMessageText[],
-  askConfirmation: row.ask_confirmation === 1,
-  sentByName: row.sent_by_name,
-  sentAt: row.sent_at,
+/** At most this many messages per list. */
+const MAX_LIST = 200;
+
+const toMessage = (r: Row): CrewMessage => ({
+  id: r.id,
+  worksiteId: r.worksite_id,
+  siteLabel: r.site_label,
+  date: r.message_date,
+  kind: r.kind,
+  originalLanguage: r.original_language,
+  requiresConfirmation: r.requires_confirmation === 1,
+  versions: JSON.parse(r.versions) as MessageVersion[],
+  sentBy: r.sent_by,
+  senderName: r.sender_name,
+  sentAt: r.sent_at,
+  recipients: (JSON.parse(r.recipients) as RecipientJson[]).map((recipient): MessageRecipient => ({
+    workerId: recipient.workerId,
+    workerName: recipient.workerName,
+    canRead: recipient.canRead === 1,
+    confirmedAt: recipient.confirmedAt,
+    confirmedLanguage: recipient.confirmedLanguage,
+  })),
 });
 
-const isDuplicate = (error: unknown): boolean =>
+const isUniqueViolation = (error: unknown): boolean =>
   error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message);
 
 export class D1CrewMessageStore implements CrewMessageStore {
@@ -61,43 +83,67 @@ export class D1CrewMessageStore implements CrewMessageStore {
     private readonly newId: () => string = () => crypto.randomUUID(),
   ) {}
 
-  async get(id: string): Promise<StoredCrewMessage | null> {
-    const row = await this.db
-      .prepare(
-        `SELECT ${MESSAGE_COLUMNS},
-           (SELECT count(*) FROM crew_message_recipients r WHERE r.message_id = m.id) AS recipients
-         FROM ${MESSAGE_FROM} WHERE m.id = ?`,
-      )
-      .bind(id)
-      .first<MessageRow & { recipients: number }>();
-    if (row === null) return null;
-    const view = toView(row);
-    return {
-      id: view.id,
-      worksiteId: view.worksiteId,
-      date: view.date,
-      kind: view.kind,
-      originalLanguage: view.originalLanguage,
-      texts: view.texts,
-      askConfirmation: view.askConfirmation,
-      sentBy: row.sent_by,
-      recipients: row.recipients,
-    };
+  async get(id: string): Promise<CrewMessage | null> {
+    const row = await this.db.prepare(`${SELECT} WHERE m.id = ?`).bind(id).first<Row>();
+    return row === null ? null : toMessage(row);
   }
 
-  async create(
-    message: CrewMessageDraft & { readonly worksiteId: string },
-    recipientWorkerIds: readonly string[],
-    sentBy: string,
-    sentAt: string,
-  ): Promise<'created' | 'duplicate-id'> {
+  async listForSite(worksiteId: string, fromDate: LocalDate): Promise<CrewMessage[]> {
+    const rows = await this.db
+      .prepare(
+        `${SELECT} WHERE m.worksite_id = ? AND m.message_date >= ?
+         ORDER BY m.message_date DESC, m.sent_at DESC, m.id LIMIT ?`,
+      )
+      .bind(worksiteId, fromDate, MAX_LIST)
+      .all<Row>();
+    return rows.results.map(toMessage);
+  }
+
+  async listForWorker(workerId: string, fromDate: LocalDate): Promise<CrewMessage[]> {
+    const rows = await this.db
+      .prepare(
+        `${SELECT} WHERE m.message_date >= ?
+           AND EXISTS (SELECT 1 FROM crew_message_recipients c WHERE c.message_id = m.id AND c.worker_id = ?)
+         ORDER BY m.message_date DESC, m.sent_at DESC, m.id LIMIT ?`,
+      )
+      .bind(fromDate, workerId, MAX_LIST)
+      .all<Row>();
+    return rows.results.map(toMessage);
+  }
+
+  async countForSiteDay(worksiteId: string, date: LocalDate): Promise<number> {
+    const row = await this.db
+      .prepare('SELECT count(*) AS n FROM crew_messages WHERE worksite_id = ? AND message_date = ?')
+      .bind(worksiteId, date)
+      .first<{ n: number }>();
+    return row?.n ?? 0;
+  }
+
+  async crewOn(worksiteId: string, date: LocalDate): Promise<CrewMember[]> {
+    // The same people listAssignmentsOn counts as on a site: active, engaged and assigned then.
+    const rows = await this.db
+      .prepare(
+        `SELECT DISTINCT w.id AS worker_id, w.user_id FROM assignments a
+         JOIN workers w ON w.id = a.worker_id
+         WHERE a.worksite_id = ?2 AND w.active = 1
+           AND a.starts_on <= ?1 AND (a.ends_on IS NULL OR a.ends_on >= ?1)
+           AND EXISTS (SELECT 1 FROM engagements e WHERE e.worker_id = w.id
+             AND e.starts_on <= ?1 AND (e.ends_on IS NULL OR e.ends_on >= ?1))
+         ORDER BY w.id LIMIT 500`,
+      )
+      .bind(date, worksiteId)
+      .all<{ worker_id: string; user_id: string | null }>();
+    return rows.results.map((row) => ({ workerId: row.worker_id, userId: row.user_id }));
+  }
+
+  async create(message: NewCrewMessage): Promise<'created' | 'duplicate-id'> {
     try {
-      // Four statements whatever the crew's size: a free plan allows few queries a request.
       await this.db.batch([
         this.db
           .prepare(
             `INSERT INTO crew_messages (id, worksite_id, message_date, kind, original_language,
-               ask_confirmation, sent_by, sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+               requires_confirmation, sent_by, sent_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
           )
           .bind(
             message.id,
@@ -105,133 +151,66 @@ export class D1CrewMessageStore implements CrewMessageStore {
             message.date,
             message.kind,
             message.originalLanguage,
-            message.askConfirmation ? 1 : 0,
-            sentBy,
-            sentAt,
+            message.requiresConfirmation ? 1 : 0,
+            message.sentBy,
+            message.sentAt,
           ),
-        this.db
-          .prepare(
-            `INSERT INTO crew_message_texts (message_id, language, body, suggested)
-             SELECT ?1, json_extract(value, '$.language'), json_extract(value, '$.body'),
-               json_extract(value, '$.suggested') FROM json_each(?2)`,
-          )
-          .bind(message.id, JSON.stringify(message.texts)),
-        this.db
-          .prepare(
-            `INSERT INTO crew_message_recipients (message_id, worker_id)
-             SELECT ?1, value FROM json_each(?2)`,
-          )
-          .bind(message.id, JSON.stringify(recipientWorkerIds)),
-        // Counts and languages only: the text stays in the message, which retention deletes.
+        ...message.versions.map((version, position) =>
+          this.db
+            .prepare(
+              'INSERT INTO crew_message_versions (message_id, language, body, position, suggested) VALUES (?, ?, ?, ?, ?)',
+            )
+            .bind(message.id, version.language, version.body, position, version.suggested ? 1 : 0),
+        ),
+        ...message.recipientWorkerIds.map((workerId) =>
+          this.db
+            .prepare('INSERT INTO crew_message_recipients (message_id, worker_id) VALUES (?, ?)')
+            .bind(message.id, workerId),
+        ),
+        // Counts and languages only, never the text.
         this.db
           .prepare(
             `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
-             VALUES (?, ?, 'crew-message.send', 'crew-message', ?, ?,
-               json_object('worksiteId', ?, 'recipients', ?, 'languages', json(?), 'kind', ?))`,
+             VALUES (?, ?, 'crew-message.send', 'crew-message', ?, ?, json_object('recipients', ?, 'versions', ?))`,
           )
           .bind(
             this.newId(),
-            sentBy,
+            message.sentBy,
             message.id,
-            sentAt,
-            message.worksiteId,
-            recipientWorkerIds.length,
-            JSON.stringify(message.texts.map((text) => text.language)),
-            message.kind,
+            message.sentAt,
+            message.recipientWorkerIds.length,
+            message.versions.length,
           ),
       ]);
       return 'created';
     } catch (error: unknown) {
-      if (isDuplicate(error)) return 'duplicate-id';
+      if (isUniqueViolation(error)) return 'duplicate-id';
       throw error;
     }
-  }
-
-  async listForSite(worksiteId: string, from: string): Promise<SiteCrewMessage[]> {
-    const rows = await this.db
-      .prepare(
-        `SELECT ${MESSAGE_COLUMNS},
-           (SELECT json_group_array(json_object('workerId', r.worker_id, 'workerName', w.display_name,
-                'hasSignIn', CASE WHEN w.user_id IS NULL THEN json('false') ELSE json('true') END,
-                'confirmedAt', r.confirmed_at))
-              FROM (SELECT * FROM crew_message_recipients WHERE message_id = m.id) r
-              JOIN workers w ON w.id = r.worker_id) AS recipients
-         FROM ${MESSAGE_FROM}
-         WHERE m.worksite_id = ? AND m.message_date >= ?
-         ORDER BY m.message_date DESC, m.sent_at DESC LIMIT 50`,
-      )
-      .bind(worksiteId, from)
-      .all<MessageRow & { recipients: string }>();
-    return rows.results.map((row) => ({
-      ...toView(row),
-      recipients: (JSON.parse(row.recipients) as CrewMessageRecipient[]).sort((a, b) =>
-        a.workerName.localeCompare(b.workerName),
-      ),
-    }));
-  }
-
-  async listForWorker(workerId: string, from: string, to: string): Promise<MyCrewMessage[]> {
-    const rows = await this.db
-      .prepare(
-        `SELECT ${MESSAGE_COLUMNS}, r.confirmed_at
-         FROM crew_message_recipients r JOIN crew_messages m ON m.id = r.message_id
-           JOIN worksites s ON s.id = m.worksite_id JOIN users u ON u.id = m.sent_by
-         WHERE r.worker_id = ? AND m.message_date BETWEEN ? AND ?
-         ORDER BY m.message_date DESC, m.sent_at DESC LIMIT 30`,
-      )
-      .bind(workerId, from, to)
-      .all<MessageRow & { confirmed_at: string | null }>();
-    return rows.results.map((row) => ({ ...toView(row), confirmedAt: row.confirmed_at }));
-  }
-
-  async recipient(messageId: string, workerId: string): Promise<RecipientState | null> {
-    const row = await this.db
-      .prepare(
-        `SELECT m.ask_confirmation, r.confirmed_at, r.confirmation_id
-         FROM crew_message_recipients r JOIN crew_messages m ON m.id = r.message_id
-         WHERE r.message_id = ? AND r.worker_id = ?`,
-      )
-      .bind(messageId, workerId)
-      .first<{
-        ask_confirmation: number;
-        confirmed_at: string | null;
-        confirmation_id: string | null;
-      }>();
-    return row === null
-      ? null
-      : {
-          askConfirmation: row.ask_confirmation === 1,
-          confirmedAt: row.confirmed_at,
-          confirmationId: row.confirmation_id,
-        };
-  }
-
-  async confirmationUsed(confirmationId: string): Promise<boolean> {
-    const row = await this.db
-      .prepare('SELECT 1 AS used FROM crew_message_recipients WHERE confirmation_id = ?')
-      .bind(confirmationId)
-      .first<{ used: number }>();
-    return row !== null;
   }
 
   async confirm(
     messageId: string,
     workerId: string,
-    confirmationId: string,
+    actorUserId: string,
+    language: MessageLanguage,
     at: string,
-  ): Promise<boolean> {
-    try {
-      const result = await this.db
+  ): Promise<'confirmed' | 'already'> {
+    const [result] = await this.db.batch([
+      this.db
         .prepare(
-          `UPDATE crew_message_recipients SET confirmed_at = ?, confirmation_id = ?
+          `UPDATE crew_message_recipients SET confirmed_at = ?, confirmed_language = ?
            WHERE message_id = ? AND worker_id = ? AND confirmed_at IS NULL`,
         )
-        .bind(at, confirmationId, messageId, workerId)
-        .run();
-      return result.meta.changes === 1;
-    } catch (error: unknown) {
-      if (isDuplicate(error)) return false;
-      throw error;
-    }
+        .bind(at, language, messageId, workerId),
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?, ?, 'crew-message.confirm', 'crew-message', ?, ?, json_object('language', ?)
+           WHERE changes() = 1`,
+        )
+        .bind(this.newId(), actorUserId, messageId, at, language),
+    ]);
+    return (result?.meta.changes ?? 0) === 1 ? 'confirmed' : 'already';
   }
 }

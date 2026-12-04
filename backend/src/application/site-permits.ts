@@ -1,5 +1,5 @@
 /**
- * Municipal and road-authority permits per site (BC16, ADR 0035). Administrators record, extend
+ * Municipal and road-authority permits per site (BC16, ADR 0036). Administrators record, extend
  * and remove them; a supervisor reads the permits of the sites they supervise; workers see none.
  * Recorded by hand: no copies of documents, nothing requested from an authority, and no rule
  * reads them. The reminder and the plan's gaps are worked out in the browser. Every change is

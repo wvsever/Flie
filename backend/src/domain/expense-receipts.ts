@@ -1,5 +1,5 @@
 /**
- * Expense receipts by photo (BC14 first slice, ADR 0036). A worker records what they paid for
+ * Expense receipts by photo (BC14 first slice, ADR 0037). A worker records what they paid for
  * the company, with a photo of the receipt; a supervisor of the site or an administrator approves
  * or rejects it. Amounts are whole euro cents, so no floating point enters a cost. The category is
  * a label for the office only: Flie decides nothing about VAT or deductibility. Pure functions.
@@ -118,11 +118,93 @@ export function readDecision(
   return { decision, reason, version };
 }
 
-/** Only a receipt waiting for a decision can be decided; decisions are final in this slice. */
+/** Only a receipt waiting for a decision can be decided; an approval is final. */
 export function decidable(state: ExpenseReceiptState): boolean {
   return state === 'submitted';
 }
 
 export function stateAfter(decision: ExpenseDecision): 'approved' | 'rejected' {
   return decision === 'approve' ? 'approved' : 'rejected';
+}
+
+/**
+ * Resubmitting a rejected receipt (ADR 0037 amendment, 3 December 2026). The worker who submitted
+ * it sends corrected details, optionally a new photo, against the version they saw; the receipt
+ * waits for a decision again and each rejection stays in its history.
+ */
+export const RESUBMISSIONS_MAX = 5;
+
+export interface ResubmissionInput {
+  readonly mutationId: string;
+  readonly version: number;
+  readonly details: ReceiptDetails;
+}
+
+export function readResubmission(
+  body: Readonly<Record<string, unknown>>,
+  today: LocalDate,
+): ResubmissionInput | DetailsProblem {
+  const mutationId = body['mutationId'];
+  if (typeof mutationId !== 'string' || !UUID.test(mutationId))
+    return { field: 'mutationId', reason: 'uuid' };
+  const version = body['version'];
+  if (typeof version !== 'number' || !Number.isInteger(version) || version < 1)
+    return { field: 'version', reason: 'integer' };
+  const details = readReceiptDetails(body, today);
+  if (!('amountCents' in details)) return details;
+  return { mutationId, version, details };
+}
+
+/** Only a rejected receipt can be sent again; an approved or waiting one cannot. */
+export function resubmittable(state: ExpenseReceiptState): boolean {
+  return state === 'rejected';
+}
+
+/** What a resubmission asked, in a fixed order, so a resend can be told from a different one. */
+export function resubmissionFingerprint(
+  details: ReceiptDetails,
+  imageSha256: string | null,
+): string {
+  return JSON.stringify([
+    details.worksiteId,
+    details.workOrderId,
+    details.spentOn,
+    details.amountCents,
+    details.category,
+    details.note,
+    imageSha256,
+  ]);
+}
+
+/** One period in which a person worked on a site, as far as a receipt is concerned. */
+export interface AssignedPeriod {
+  readonly worksiteId: string;
+  readonly from: LocalDate;
+  readonly to: LocalDate;
+}
+
+/**
+ * The days within [from, to] on which each assignment counted: the assignment and one of the
+ * person's engagements both ran. The server checks the chosen day again on submission.
+ */
+export function assignedPeriods(
+  assignments: readonly {
+    readonly worksiteId: string;
+    readonly startsOn: LocalDate;
+    readonly endsOn: LocalDate | null;
+  }[],
+  engagements: readonly { readonly startsOn: LocalDate; readonly endsOn: LocalDate | null }[],
+  from: LocalDate,
+  to: LocalDate,
+): AssignedPeriod[] {
+  const periods: AssignedPeriod[] = [];
+  for (const assignment of assignments)
+    for (const engagement of engagements) {
+      const start = [assignment.startsOn, engagement.startsOn, from].sort()[2] ?? from;
+      const end = [assignment.endsOn ?? to, engagement.endsOn ?? to, to].sort()[0] ?? to;
+      if (start <= end) periods.push({ worksiteId: assignment.worksiteId, from: start, to: end });
+    }
+  return periods.sort(
+    (a, b) => b.to.localeCompare(a.to) || a.worksiteId.localeCompare(b.worksiteId),
+  );
 }

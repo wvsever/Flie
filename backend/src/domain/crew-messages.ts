@@ -1,169 +1,166 @@
 /**
- * Multilingual crew messages (BC20, ADR 0034). A site instruction or safety note for the crew of
- * one site on one day, written in one language, with versions in other languages that a person
- * wrote or checked. Nothing here translates; nothing here decides anything statutory. A version
- * may be marked as suggested by the sender's browser translator and checked by the sender
- * (ADR 0034 amendment); the server only keeps that mark.
+ * Crew messages in each worker's language (BC20, ADR 0034). A message goes to the workers
+ * assigned to one site on one day, in an original language with optional versions in others,
+ * each typed by a person or suggested by the sender's own browser translator and checked by them
+ * (ADR 0034 amendment). Pure rules only; nothing here translates.
  */
 import { isLocalDate, type LocalDate } from './dates';
-import { isLocale, type Locale } from './company';
-import { addDays } from './timesheets';
 
-export const CREW_MESSAGE_KINDS = ['instruction', 'safety'] as const;
-export type CrewMessageKind = (typeof CREW_MESSAGE_KINDS)[number];
+export const MESSAGE_KINDS = ['instruction', 'safety'] as const;
+export type MessageKind = (typeof MESSAGE_KINDS)[number];
 
-/** The longest text of one language: a short note, not a document. */
-export const MAX_BODY = 1000;
-/** A message may be prepared for up to two weeks ahead, never for a day that has passed. */
-export const MAX_DAYS_AHEAD = 14;
-/** Workers see on Today the messages of the past week and of the next two weeks. */
-export const RECENT_DAYS = 6;
-/** The site page lists the messages of the last 30 days and those ahead. */
-export const SITE_HISTORY_DAYS = 30;
+/**
+ * The languages a version may be in, as ISO 639-1 codes. A fixed list, so a code is never free
+ * text; the browser names each one in the reader's language.
+ */
+export const MESSAGE_LANGUAGES = [
+  'nl',
+  'fr',
+  'de',
+  'en',
+  'pl',
+  'ro',
+  'pt',
+  'es',
+  'it',
+  'bg',
+  'tr',
+  'uk',
+] as const;
+export type MessageLanguage = (typeof MESSAGE_LANGUAGES)[number];
 
-export interface CrewMessageText {
-  readonly language: Locale;
+export const MESSAGE_BODY_MAX = 1000;
+/** Versions besides the original. */
+export const MAX_TRANSLATIONS = 5;
+export const MAX_MESSAGES_PER_SITE_DAY = 20;
+/** Workers and senders see messages from this many days ago onwards. */
+export const MESSAGE_HISTORY_DAYS = 14;
+
+export interface MessageVersion {
+  readonly language: MessageLanguage;
   readonly body: string;
-  /** True when the sender's browser suggested this version and the sender checked it. */
+  /**
+   * True when the sender's browser translator suggested this translation and the sender checked
+   * it. Never true for the original, which is always what the sender wrote.
+   */
   readonly suggested: boolean;
 }
 
-export interface CrewMessageDraft {
-  readonly id: string;
-  readonly date: LocalDate;
-  readonly kind: CrewMessageKind;
-  readonly originalLanguage: Locale;
-  /** The original first, then the other versions by language. */
-  readonly texts: readonly CrewMessageText[];
-  readonly askConfirmation: boolean;
+export interface MessageContent {
+  readonly kind: MessageKind;
+  readonly originalLanguage: MessageLanguage;
+  readonly requiresConfirmation: boolean;
+  /** The original first, then the translations in the order given. */
+  readonly versions: readonly MessageVersion[];
 }
 
-export type DraftProblem =
-  | { readonly field: 'id'; readonly reason: 'uuid' }
-  | { readonly field: 'date'; readonly reason: 'date' | 'in-the-past' | 'too-far-ahead' }
+export function isMessageLanguage(value: unknown): value is MessageLanguage {
+  return typeof value === 'string' && (MESSAGE_LANGUAGES as readonly string[]).includes(value);
+}
+
+export function isMessageKind(value: unknown): value is MessageKind {
+  return typeof value === 'string' && (MESSAGE_KINDS as readonly string[]).includes(value);
+}
+
+export type ContentRefusal =
   | { readonly field: 'kind'; readonly reason: 'unknown' }
-  | { readonly field: 'originalLanguage'; readonly reason: 'unsupported' }
-  | { readonly field: 'askConfirmation'; readonly reason: 'boolean' }
+  | { readonly field: 'originalLanguage'; readonly reason: 'unknown' }
+  | { readonly field: 'requiresConfirmation'; readonly reason: 'boolean' }
+  | { readonly field: 'body'; readonly reason: 'required' | 'too-long' }
   | {
-      readonly field: 'texts';
-      readonly reason: 'list' | 'unsupported' | 'duplicate-language' | 'missing-original';
+      readonly field: 'translations';
+      readonly reason:
+        'list' | 'too-many' | 'unknown-language' | 'duplicate-language' | 'suggested-boolean';
     }
-  | {
-      readonly field: `texts.${Locale}`;
-      readonly reason: 'required' | 'too-long' | 'boolean' | 'original-suggested';
-    };
+  | { readonly field: 'translations'; readonly reason: 'required' | 'too-long' };
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+type Body = Readonly<Record<string, unknown>>;
+const asBody = (value: unknown): Body =>
+  typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Body) : {};
 
-export const isCrewMessageKind = (value: unknown): value is CrewMessageKind =>
-  typeof value === 'string' && (CREW_MESSAGE_KINDS as readonly string[]).includes(value);
+/** A version's text: trimmed, required, at most MESSAGE_BODY_MAX characters. */
+function readBody(
+  value: unknown,
+): { ok: true; body: string } | { ok: false; reason: 'required' | 'too-long' } {
+  if (typeof value !== 'string' || value.trim() === '') return { ok: false, reason: 'required' };
+  const body = value.trim();
+  return body.length > MESSAGE_BODY_MAX ? { ok: false, reason: 'too-long' } : { ok: true, body };
+}
 
 /**
- * Reads a message to send from an untrusted body, for a company whose today is `today`. Texts are
- * trimmed; an empty version is an error rather than silently dropped, so what the sender saw is
- * what the crew gets.
+ * Reads a message's content from a request body: `kind`, `originalLanguage`, `body`,
+ * `requiresConfirmation` and `translations`, a list of `{ language, body }`. Each language
+ * appears once, the original's included.
  */
-export function readCrewMessage(
+export function readMessageContent(
   input: unknown,
-  today: LocalDate,
-): { ok: true; draft: CrewMessageDraft } | { ok: false; problem: DraftProblem } {
-  const body =
-    typeof input === 'object' && input !== null && !Array.isArray(input)
-      ? (input as Readonly<Record<string, unknown>>)
-      : {};
-  const id = body['id'];
-  if (typeof id !== 'string' || !UUID.test(id))
-    return { ok: false, problem: { field: 'id', reason: 'uuid' } };
-  const date = body['date'];
-  if (!isLocalDate(date)) return { ok: false, problem: { field: 'date', reason: 'date' } };
-  if (date < today) return { ok: false, problem: { field: 'date', reason: 'in-the-past' } };
-  if (date > addDays(today, MAX_DAYS_AHEAD))
-    return { ok: false, problem: { field: 'date', reason: 'too-far-ahead' } };
+):
+  | { readonly ok: true; readonly content: MessageContent }
+  | { readonly ok: false; readonly refusal: ContentRefusal } {
+  const body = asBody(input);
   const kind = body['kind'];
-  if (!isCrewMessageKind(kind)) return { ok: false, problem: { field: 'kind', reason: 'unknown' } };
+  if (!isMessageKind(kind)) return { ok: false, refusal: { field: 'kind', reason: 'unknown' } };
   const originalLanguage = body['originalLanguage'];
-  if (!isLocale(originalLanguage))
-    return { ok: false, problem: { field: 'originalLanguage', reason: 'unsupported' } };
-  const askConfirmation = body['askConfirmation'];
-  if (typeof askConfirmation !== 'boolean')
-    return { ok: false, problem: { field: 'askConfirmation', reason: 'boolean' } };
-  const list = body['texts'];
-  if (!Array.isArray(list) || list.length === 0)
-    return { ok: false, problem: { field: 'texts', reason: 'list' } };
-  const texts: CrewMessageText[] = [];
-  for (const item of list as unknown[]) {
-    const entry =
-      typeof item === 'object' && item !== null ? (item as Readonly<Record<string, unknown>>) : {};
-    const language = entry['language'];
-    if (!isLocale(language))
-      return { ok: false, problem: { field: 'texts', reason: 'unsupported' } };
-    if (texts.some((text) => text.language === language))
-      return { ok: false, problem: { field: 'texts', reason: 'duplicate-language' } };
-    const text = entry['body'];
-    const trimmed = typeof text === 'string' ? text.trim() : '';
-    if (trimmed === '')
-      return { ok: false, problem: { field: `texts.${language}`, reason: 'required' } };
-    if (trimmed.length > MAX_BODY)
-      return { ok: false, problem: { field: `texts.${language}`, reason: 'too-long' } };
-    const suggested = entry['suggested'] ?? false;
+  if (!isMessageLanguage(originalLanguage))
+    return { ok: false, refusal: { field: 'originalLanguage', reason: 'unknown' } };
+  const requiresConfirmation = body['requiresConfirmation'];
+  if (typeof requiresConfirmation !== 'boolean')
+    return { ok: false, refusal: { field: 'requiresConfirmation', reason: 'boolean' } };
+  const original = readBody(body['body']);
+  if (!original.ok) return { ok: false, refusal: { field: 'body', reason: original.reason } };
+
+  const raw = body['translations'] ?? [];
+  if (!Array.isArray(raw)) return { ok: false, refusal: { field: 'translations', reason: 'list' } };
+  if (raw.length > MAX_TRANSLATIONS)
+    return { ok: false, refusal: { field: 'translations', reason: 'too-many' } };
+  const versions: MessageVersion[] = [
+    { language: originalLanguage, body: original.body, suggested: false },
+  ];
+  for (const item of raw as readonly unknown[]) {
+    const translation = asBody(item);
+    const language = translation['language'];
+    if (!isMessageLanguage(language))
+      return { ok: false, refusal: { field: 'translations', reason: 'unknown-language' } };
+    if (versions.some((version) => version.language === language))
+      return { ok: false, refusal: { field: 'translations', reason: 'duplicate-language' } };
+    const text = readBody(translation['body']);
+    if (!text.ok) return { ok: false, refusal: { field: 'translations', reason: text.reason } };
+    const suggested = translation['suggested'] ?? false;
     if (typeof suggested !== 'boolean')
-      return { ok: false, problem: { field: `texts.${language}`, reason: 'boolean' } };
-    texts.push({ language, body: trimmed, suggested });
+      return { ok: false, refusal: { field: 'translations', reason: 'suggested-boolean' } };
+    versions.push({ language, body: text.body, suggested });
   }
-  const original = texts.find((text) => text.language === originalLanguage);
-  if (original === undefined)
-    return { ok: false, problem: { field: 'texts', reason: 'missing-original' } };
-  // The original is what the sender wrote; only another language can come from a translator.
-  if (original.suggested)
-    return {
-      ok: false,
-      problem: { field: `texts.${originalLanguage}`, reason: 'original-suggested' },
-    };
-  const others = texts
-    .filter((text) => text.language !== originalLanguage)
-    .sort((a, b) => a.language.localeCompare(b.language));
-  return {
-    ok: true,
-    draft: { id, date, kind, originalLanguage, texts: [original, ...others], askConfirmation },
-  };
+  return { ok: true, content: { kind, originalLanguage, requiresConfirmation, versions } };
 }
 
-/** True when a stored message is the one a repeated request describes. */
-export function sameMessage(
-  a: CrewMessageDraft & { readonly worksiteId: string },
-  b: CrewMessageDraft & { readonly worksiteId: string },
-): boolean {
-  return (
-    a.id === b.id &&
-    a.worksiteId === b.worksiteId &&
-    a.date === b.date &&
-    a.kind === b.kind &&
-    a.originalLanguage === b.originalLanguage &&
-    a.askConfirmation === b.askConfirmation &&
-    a.texts.length === b.texts.length &&
-    a.texts.every((text) =>
-      b.texts.some(
-        (other) =>
-          other.language === text.language &&
-          other.body === text.body &&
-          other.suggested === text.suggested,
-      ),
-    )
-  );
+/** Whether two contents are the same message, for answering a repeated send. */
+export function sameContent(a: MessageContent, b: MessageContent): boolean {
+  if (
+    a.kind !== b.kind ||
+    a.originalLanguage !== b.originalLanguage ||
+    a.requiresConfirmation !== b.requiresConfirmation ||
+    a.versions.length !== b.versions.length
+  )
+    return false;
+  const byLanguage = new Map(b.versions.map((version) => [version.language, version]));
+  return a.versions.every((version) => {
+    const other = byLanguage.get(version.language);
+    return other?.body === version.body && other.suggested === version.suggested;
+  });
 }
 
-/**
- * The crew of a site on a day: each worker assigned there that day once, without the sender's own
- * worker record. The assignments given are already those in effect on the day.
- */
-export function crewOf(
-  assignments: readonly { readonly worksiteId: string; readonly workerId: string }[],
-  worksiteId: string,
-  senderWorkerId: string | null,
-): string[] {
-  const ids = new Set<string>();
-  for (const assignment of assignments)
-    if (assignment.worksiteId === worksiteId && assignment.workerId !== senderWorkerId)
-      ids.add(assignment.workerId);
-  return [...ids].sort();
+/** The local date `days` days after `date` (negative for before). */
+export function addDays(date: LocalDate, days: number): LocalDate {
+  const [year, month, day] = date.split('-').map(Number) as [number, number, number];
+  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
+}
+
+/** A message goes to today's or tomorrow's crew. */
+export function isMessageDay(value: unknown, today: LocalDate): value is LocalDate {
+  return isLocalDate(value) && (value === today || value === addDays(today, 1));
+}
+
+/** The first day whose messages are still listed on `today`. */
+export function historyStart(today: LocalDate): LocalDate {
+  return addDays(today, -MESSAGE_HISTORY_DAYS);
 }

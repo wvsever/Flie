@@ -5,7 +5,14 @@
  * trip, supervisors their own and those linked to a site they supervise that day, workers their
  * own. Names, sorting, totals and the CSV file are the page's work.
  */
-import { isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
+import { isActiveOn, isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
+import {
+  isEuroStandard,
+  isFuel,
+  isVehicleCategory,
+  readFact,
+  type EmissionFacts,
+} from '../domain/low-emission-zones';
 import { hasPermission } from '../domain/roles';
 import { isEffectiveOn, type Worker } from '../domain/sites';
 import { addDays } from '../domain/timesheets';
@@ -45,6 +52,11 @@ export interface Trip extends TripSpan {
   readonly recordedBy: string;
   readonly recordedAt: string;
   readonly version: number;
+  /**
+   * Why an administrator recorded the trip for the worker after the worker's own window had
+   * passed (ADR 0021, amendment of 4 December 2026); null for a trip the worker recorded.
+   */
+  readonly lateReason: string | null;
 }
 
 export interface TripCorrection extends Readings {
@@ -76,7 +88,33 @@ export type VehiclePatch = {
   readonly label?: string;
   readonly plate?: string | null;
   readonly state?: Vehicle['state'];
+  readonly fuel?: EmissionFacts['fuel'];
+  readonly category?: EmissionFacts['category'];
+  readonly euroStandard?: EmissionFacts['euroStandard'];
 };
+
+type Mutable<T> = { -readonly [K in keyof T]: T[K] };
+
+/**
+ * The emission facts in a body (BC21, ADR 0035): each absent is left as it is, null clears it.
+ * Returns the facts given, or the first field that is not acceptable.
+ */
+function readEmissionFacts(
+  body: Body,
+):
+  { readonly facts: Partial<EmissionFacts> } | { readonly field: string; readonly reason: string } {
+  const facts: Partial<Mutable<EmissionFacts>> = {};
+  const fuel = readFact(body['fuel'], isFuel, 'fuel');
+  if (!('value' in fuel)) return fuel;
+  if (fuel.value !== undefined) facts.fuel = fuel.value;
+  const category = readFact(body['category'], isVehicleCategory, 'category');
+  if (!('value' in category)) return category;
+  if (category.value !== undefined) facts.category = category.value;
+  const euro = readFact(body['euroStandard'], isEuroStandard, 'euroStandard');
+  if (!('value' in euro)) return euro;
+  if (euro.value !== undefined) facts.euroStandard = euro.value;
+  return { facts };
+}
 
 /** Persistence for vehicles and trips. Every change writes an audit event by identifiers only. */
 export interface VehicleStore {
@@ -234,6 +272,8 @@ export async function createVehicle(
   const plate = readPlate(body['plate']);
   if (plate === undefined) return invalid('plate', 'length');
   if (!isOdometerUnit(body['unit'])) return invalid('unit', 'unknown-unit');
+  const emission = readEmissionFacts(body);
+  if (!('facts' in emission)) return invalid(emission.field, emission.reason);
   const vehicle: Vehicle = {
     id: deps.random.uuid(),
     label,
@@ -241,12 +281,18 @@ export async function createVehicle(
     unit: body['unit'],
     state: 'active',
     version: 1,
+    fuel: emission.facts.fuel ?? null,
+    category: emission.facts.category ?? null,
+    euroStandard: emission.facts.euroStandard ?? null,
   };
   await deps.vehicles.createVehicle(vehicle, allowed.value.userId, nowIso(deps));
   return ok(vehicle);
 }
 
-/** Renames, changes the plate, archives or restores; the unit never changes. */
+/**
+ * Renames, changes the plate or the emission facts, archives or restores; the unit never
+ * changes.
+ */
 export async function updateVehicle(
   deps: VehicleDeps,
   actor: Actor | null,
@@ -260,7 +306,9 @@ export async function updateVehicle(
   if (typeof version !== 'number' || !Number.isSafeInteger(version))
     return invalid('version', 'required');
   if ('unit' in body) return invalid('unit', 'fixed');
-  const patch: { label?: string; plate?: string | null; state?: Vehicle['state'] } = {};
+  const emission = readEmissionFacts(body);
+  if (!('facts' in emission)) return invalid(emission.field, emission.reason);
+  const patch: Mutable<VehiclePatch> = { ...emission.facts };
   if (body['label'] !== undefined) {
     const label = readText(body['label'], VEHICLE_LABEL_MAX);
     if (label === null) return invalid('label', 'length');
@@ -431,7 +479,8 @@ const sameTrip = (a: Trip, b: Trip): boolean =>
   a.recordedStartReading === b.recordedStartReading &&
   a.recordedEndReading === b.recordedEndReading &&
   a.purpose === b.purpose &&
-  a.worksiteId === b.worksiteId;
+  a.worksiteId === b.worksiteId &&
+  a.lateReason === b.lateReason;
 
 /**
  * Records one of the member's own trips on a vehicle they hold that day. The client chooses the
@@ -475,6 +524,7 @@ export async function recordTrip(
     recordedBy: actor.userId,
     recordedAt: nowIso(deps),
     version: 1,
+    lateReason: null,
   };
 
   const existing = await deps.vehicles.getTrip(id);
@@ -493,6 +543,84 @@ export async function recordTrip(
   if (worksiteId !== null) {
     const sites = await deps.store.worksiteIdsForUser(actor.userId, tripDate);
     if (!sites.includes(worksiteId)) return invalid('worksiteId', 'not-assigned-to-site');
+  }
+  const conflict = tripConflict(
+    trip,
+    await deps.vehicles.tripsAround(vehicleId, tripDate, readings, 20),
+  );
+  if (conflict !== null) return fail({ kind: 'conflict', reason: conflict });
+  const added = await deps.vehicles.addTrip(trip);
+  if (added === 'duplicate-id') return fail({ kind: 'conflict', reason: 'mutation-reused' });
+  if (added === 'overlapping-trip') return fail({ kind: 'conflict', reason: 'overlapping-trip' });
+  const stored = await deps.vehicles.getTrip(id);
+  return stored === null ? fail({ kind: 'not-found' }) : ok({ trip: stored, replayed: false });
+}
+
+/**
+ * Records a trip a worker missed, for that worker, with a reason; administrators only (ADR 0021,
+ * amendment of 4 December 2026). The worker's own window of TRIP_BACKDATE_DAYS does not apply,
+ * so a forgotten trip is never lost; the integrity checks do: no later day, a vehicle the worker
+ * held that day, a site the worker was assigned to that day, and readings that overlap no other
+ * trip of the vehicle. The administrator is recorded as who recorded it, and the reason is kept
+ * on the trip and in its audit event. The client chooses the id, so a replay is safe.
+ */
+export async function recordMissedTrip(
+  deps: VehicleDeps,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<Result<{ trip: TripView; replayed: boolean }>> {
+  const allowed = admin(actor);
+  if (!allowed.ok) return allowed;
+  const body = asBody(raw);
+  const id = body['id'];
+  if (typeof id !== 'string' || !UUID.test(id)) return invalid('id', 'uuid');
+  const vehicleId = body['vehicleId'];
+  if (typeof vehicleId !== 'string' || !UUID.test(vehicleId)) return invalid('vehicleId', 'uuid');
+  const workerId = body['workerId'];
+  if (typeof workerId !== 'string' || !UUID.test(workerId)) return invalid('workerId', 'uuid');
+  const tripDate = body['tripDate'];
+  if (!isLocalDate(tripDate)) return invalid('tripDate', 'date');
+  const readings = readReadings(body['startReading'], body['endReading']);
+  if ('reason' in readings) return invalid(readings.field, readings.reason);
+  const purpose = body['purpose'] ?? null;
+  if (purpose !== null && !isTripPurpose(purpose)) return invalid('purpose', 'unknown-purpose');
+  const worksiteId = body['worksiteId'] ?? null;
+  if (worksiteId !== null && (typeof worksiteId !== 'string' || !UUID.test(worksiteId)))
+    return invalid('worksiteId', 'uuid');
+  const reason = readReason(body['reason']);
+  if (reason === null) return invalid('reason', 'length');
+
+  const trip: Trip = {
+    id,
+    vehicleId,
+    workerId,
+    tripDate,
+    ...readings,
+    recordedStartReading: readings.startReading,
+    recordedEndReading: readings.endReading,
+    purpose,
+    worksiteId,
+    recordedBy: allowed.value.userId,
+    recordedAt: nowIso(deps),
+    version: 1,
+    lateReason: reason,
+  };
+  const existing = await deps.vehicles.getTrip(id);
+  if (existing !== null)
+    return sameTrip(existing, trip)
+      ? ok({ trip: existing, replayed: true })
+      : fail({ kind: 'conflict', reason: 'mutation-reused' });
+
+  if ((await deps.store.getWorker(workerId)) === null) return invalid('workerId', 'unknown');
+  const dateProblem = checkTripDate(tripDate, await todayIn(deps), tripDate);
+  if (dateProblem !== null) return fail({ kind: 'conflict', reason: dateProblem });
+  const assignments = await deps.vehicles.listAssignmentsForWorker(workerId);
+  if (!holdsVehicleOn(assignments, vehicleId, workerId, tripDate))
+    return fail({ kind: 'conflict', reason: 'vehicle-not-assigned' });
+  if (worksiteId !== null) {
+    const sites = await deps.store.listAssignmentsForWorker(workerId);
+    if (!sites.some((site) => site.worksiteId === worksiteId && isActiveOn(site, tripDate)))
+      return invalid('worksiteId', 'not-assigned-to-site');
   }
   const conflict = tripConflict(
     trip,

@@ -1,331 +1,323 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { localDateIn, startOfLocalDay } from '../../src/domain/dates';
-import { yearsBefore } from '../../src/domain/retention';
-import { addDays } from '../../src/domain/timesheets';
-import worker from '../../src/worker/index';
-import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
+import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
-// BC20, ADR 0034: crew messages. Harbour Lane 12's crew is Sam (supervisor), Robin and Kim (no
-// sign-in); Lou, added here, works at the yard only. Every text is invented.
-const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
-const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
-const DEPOT = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b03';
-const SAM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e01';
-const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
-const KIM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03';
-const EMPLOYER = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
-const LOU_USER = '8a7f2c1e-5b3d-4e6f-9a1b-2c3d4e5f6a09';
-const LOU = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e09';
-const ZONE = 'Europe/Brussels';
+// BC20 crew messages (ADR 0034): administrators send to any site's crew, a supervisor to the
+// crew of a site they supervise today; recipients are fixed when sent; each recipient reads
+// and confirms only their own; everyone else gets 404.
 
-const today = (): string => localDateIn(new Date(), ZONE);
+const SITE = {
+  harbour: '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01',
+  yard: '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02',
+  depot: '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b03',
+};
+const WORKER = {
+  sam: '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e01',
+  robin: '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02',
+  kim: '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03',
+};
 
 interface Recipient {
   workerId: string;
   workerName: string;
-  hasSignIn: boolean;
+  canRead: boolean;
   confirmedAt: string | null;
+  confirmedLanguage: string | null;
 }
-interface Message {
+interface Sent {
   id: string;
   worksiteId: string;
   date: string;
   kind: string;
   originalLanguage: string;
-  texts: { language: string; body: string; suggested?: boolean }[];
-  askConfirmation: boolean;
-  sentByName: string;
-  confirmedAt?: string | null;
-  recipients?: Recipient[];
+  requiresConfirmation: boolean;
+  versions: { language: string; body: string; suggested?: boolean }[];
+  senderName: string;
+  recipients: Recipient[];
+}
+interface Received {
+  id: string;
+  siteLabel: string;
+  versions: { language: string; body: string; suggested?: boolean }[];
+  confirmedAt: string | null;
+  confirmedLanguage: string | null;
 }
 
-const note = (overrides: Record<string, unknown> = {}) => ({
-  id: crypto.randomUUID(),
-  date: today(),
-  kind: 'safety',
-  originalLanguage: 'nl',
-  askConfirmation: true,
-  texts: [
-    { language: 'nl', body: 'Helm en veiligheidsschoenen verplicht op de vloerplaat (demo).' },
-    { language: 'fr', body: 'Casque et chaussures de sécurité obligatoires sur la dalle (démo).' },
-  ],
-  ...overrides,
-});
+/** The company's today and tomorrow, in Europe/Brussels as the demo company is. */
+function localDay(offset = 0): string {
+  const date = new Date(Date.now() + offset * 86_400_000);
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(date);
+}
 
 let admin = '';
 let sam = '';
 let robin = '';
-let lou = '';
 
 beforeEach(async () => {
   await resetDatabase();
-  const at = '2026-01-05T08:00:00.000Z';
-  await env.DB.batch([
-    env.DB.prepare(
-      "INSERT INTO users (id, display_name, role, status, created_at, updated_at) VALUES (?, 'Lou Yard (demo)', 'employee', 'active', ?, ?)",
-    ).bind(LOU_USER, at, at),
-    env.DB.prepare(
-      "INSERT INTO workers (id, display_name, user_id, created_at, updated_at) VALUES (?, 'Lou Yard (demo)', ?, ?, ?)",
-    ).bind(LOU, LOU_USER, at, at),
-    env.DB.prepare(
-      "INSERT INTO engagements (id, worker_id, employer_id, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, ?, '2026-01-05', NULL, ?, ?)",
-    ).bind(crypto.randomUUID(), LOU, EMPLOYER, at, at),
-    env.DB.prepare(
-      "INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, ?, 'crew', '2026-01-05', NULL, ?, ?)",
-    ).bind(crypto.randomUUID(), LOU, YARD, at, at),
+  [admin, sam, robin] = await Promise.all([
+    signIn(DEMO.admin),
+    signIn(DEMO.supervisor),
+    signIn(DEMO.employee),
   ]);
-  admin = await signIn(DEMO.admin);
-  sam = await signIn(DEMO.supervisor);
-  robin = await signIn(DEMO.employee);
-  lou = await signIn(LOU_USER);
 });
 
-const send = (cookie: string, site: string, body: unknown) =>
-  call(`/api/v1/worksites/${site}/crew-messages`, { method: 'POST', cookie, body });
-const siteList = async (cookie: string, site = HARBOUR) =>
-  call(`/api/v1/worksites/${site}/crew-messages`, { cookie });
-const mine = async (cookie: string): Promise<Message[]> => {
-  const response = await call('/api/v1/me/crew-messages', { cookie });
-  expect(response.status).toBe(200);
-  return (await json<{ messages: Message[] }>(response)).messages;
+const NOTE = {
+  kind: 'safety',
+  originalLanguage: 'nl',
+  body: 'Draag een harnas op de stelling vanaf niveau 3.',
+  requiresConfirmation: true,
+  translations: [{ language: 'fr', body: "Portez un harnais sur l'échafaudage dès le niveau 3." }],
 };
-const confirm = (cookie: string, id: string, mutationId: string = crypto.randomUUID()) =>
-  call(`/api/v1/crew-messages/${id}/confirmations`, {
+
+function send(
+  fields: Record<string, unknown> = {},
+  cookie = admin,
+  site = SITE.harbour,
+): Promise<Response> {
+  return call(`/api/v1/worksites/${site}/crew-messages`, {
     method: 'POST',
     cookie,
-    body: { mutationId },
+    body: { id: crypto.randomUUID(), date: localDay(), ...NOTE, ...fields },
   });
+}
+
+function confirm(id: string, language: string, cookie = robin): Promise<Response> {
+  return call(`/api/v1/me/crew-messages/${id}/confirm`, {
+    method: 'POST',
+    cookie,
+    body: { language },
+  });
+}
 
 describe('sending a crew message', () => {
-  it("sends to the site's crew that day, and a repeat is a replay", async () => {
-    const body = note();
-    const sent = await send(admin, HARBOUR, body);
-    expect(sent.status).toBe(201);
-    expect(await json(sent)).toEqual({ id: body.id, recipients: 3, replayed: false });
-
-    const again = await send(admin, HARBOUR, body);
-    expect(again.status).toBe(200);
-    expect(await json(again)).toEqual({ id: body.id, recipients: 3, replayed: true });
-    const reused = await send(admin, HARBOUR, { ...body, texts: [body.texts[0]] });
-    expect(reused.status).toBe(409);
-    expect(await json(reused)).toMatchObject({ reason: 'mutation-reused' });
-
-    const list = await json<{ messages: Message[] }>(await siteList(admin));
-    expect(list.messages).toHaveLength(1);
-    expect(list.messages[0]).toMatchObject({
-      id: body.id,
-      kind: 'safety',
-      originalLanguage: 'nl',
-      askConfirmation: true,
-      sentByName: 'Alex Admin (demo)',
-    });
-    expect(list.messages[0]?.texts.map((text) => text.language)).toEqual(['nl', 'fr']);
-    expect(list.messages[0]?.texts.map((text) => text.suggested)).toEqual([false, false]);
-    expect(list.messages[0]?.recipients).toEqual([
+  it('fixes the recipients to the site crew of the day, except the sender', async () => {
+    const response = await send({}, sam);
+    expect(response.status).toBe(201);
+    const message = await json<Sent>(response);
+    expect(message.senderName).toBe('Sam Supervisor (demo)');
+    expect(message.versions).toEqual([
+      { language: 'nl', body: NOTE.body, suggested: false },
+      { language: 'fr', body: NOTE.translations[0]?.body, suggested: false },
+    ]);
+    expect(message.recipients).toEqual([
       {
-        workerId: KIM,
+        workerId: WORKER.kim,
         workerName: 'Kim Roofer (demo, no login)',
-        hasSignIn: false,
+        canRead: false,
         confirmedAt: null,
+        confirmedLanguage: null,
       },
-      { workerId: ROBIN, workerName: 'Robin Worker (demo)', hasSignIn: true, confirmedAt: null },
-      { workerId: SAM, workerName: 'Sam Supervisor (demo)', hasSignIn: true, confirmedAt: null },
+      {
+        workerId: WORKER.robin,
+        workerName: 'Robin Worker (demo)',
+        canRead: true,
+        confirmedAt: null,
+        confirmedLanguage: null,
+      },
     ]);
-    // Counts and languages only in the audit trail, never the text.
-    const audit = await env.DB.prepare(
-      "SELECT metadata FROM audit_events WHERE action = 'crew-message.send' AND resource_id = ?",
-    )
-      .bind(body.id)
-      .first<{ metadata: string }>();
-    expect(JSON.parse(audit?.metadata ?? '{}')).toEqual({
-      worksiteId: HARBOUR,
-      recipients: 3,
-      languages: ['nl', 'fr'],
-      kind: 'safety',
-    });
-  });
-
-  it('keeps a version the browser suggested, marked for the crew, and refuses a suggested original', async () => {
-    const body = note({
-      texts: [
-        { language: 'nl', body: 'Helm verplicht op de vloerplaat (demo).' },
-        { language: 'fr', body: 'Casque obligatoire sur la dalle (démo).', suggested: true },
-      ],
-    });
-    expect((await send(admin, HARBOUR, body)).status).toBe(201);
-    // The mark is part of the message: the same texts without it are another message.
-    const unmarked = note({ id: body.id });
-    expect((await send(admin, HARBOUR, unmarked)).status).toBe(409);
-    expect((await send(admin, HARBOUR, body)).status).toBe(200);
-    const robins = await mine(robin);
-    expect(robins[0]?.texts).toEqual([
-      { language: 'nl', body: 'Helm verplicht op de vloerplaat (demo).', suggested: false },
-      { language: 'fr', body: 'Casque obligatoire sur la dalle (démo).', suggested: true },
-    ]);
-
-    const original = await send(
-      admin,
-      HARBOUR,
-      note({ texts: [{ language: 'nl', body: 'Helm op (demo).', suggested: true }] }),
-    );
-    expect(original.status).toBe(422);
-  });
-
-  it('lets a supervisor write to their own crew only, without themselves', async () => {
-    const sent = await send(sam, HARBOUR, note());
-    expect(sent.status).toBe(201);
-    expect(await json(sent)).toMatchObject({ recipients: 2 });
-    // The yard is not Sam's: it reads as unknown, for sending and for reading.
-    expect((await send(sam, YARD, note())).status).toBe(404);
-    expect((await siteList(sam, YARD)).status).toBe(404);
-    expect((await siteList(sam)).status).toBe(200);
-  });
-
-  it('refuses workers, other days, sites without a crew and archived sites', async () => {
-    expect((await send(robin, HARBOUR, note())).status).toBe(403);
-    expect((await siteList(robin)).status).toBe(403);
-    const past = await send(admin, HARBOUR, note({ date: addDays(today(), -1) }));
-    expect(past.status).toBe(422);
-    expect(await json(past)).toMatchObject({ field: 'date', reason: 'in-the-past' });
-    expect((await send(admin, HARBOUR, note({ date: addDays(today(), 15) }))).status).toBe(422);
-    const empty = await send(admin, HARBOUR, note({ texts: [{ language: 'fr', body: 'Casque' }] }));
-    expect(await json(empty)).toMatchObject({ field: 'texts', reason: 'missing-original' });
-    const noCrew = await send(admin, DEPOT, note());
-    expect(noCrew.status).toBe(409);
-    expect(await json(noCrew)).toMatchObject({ reason: 'site-archived' });
-    // Lou's yard has a crew of one; a day after an unknown site has none.
-    expect((await send(admin, crypto.randomUUID(), note())).status).toBe(404);
-    expect(await env.DB.prepare('SELECT count(*) AS n FROM crew_messages').first('n')).toBe(0);
-  });
-
-  it('refuses a site whose crew is empty that day', async () => {
+    // A later assignment change does not change who was asked.
     await env.DB.prepare('UPDATE assignments SET ends_on = ? WHERE worker_id = ?')
-      .bind(addDays(today(), -1), LOU)
+      .bind('2026-01-06', WORKER.robin)
       .run();
-    const response = await send(admin, YARD, note());
+    const list = await json<{ messages: Sent[] }>(
+      await call(`/api/v1/worksites/${SITE.harbour}/crew-messages`, { cookie: admin }),
+    );
+    expect(list.messages.map((m) => m.recipients.length)).toEqual([2]);
+  });
+
+  it('lets an administrator send to tomorrow and includes the supervisor', async () => {
+    const message = await json<Sent>(await send({ date: localDay(1) }));
+    expect(message.date).toBe(localDay(1));
+    expect(message.recipients.map((r) => r.workerId).sort()).toEqual(
+      [WORKER.kim, WORKER.robin, WORKER.sam].sort(),
+    );
+  });
+
+  it('keeps a translation the browser suggested, and counts the mark as part of the message', async () => {
+    const id = crypto.randomUUID();
+    const suggested = { translations: [{ ...NOTE.translations[0], suggested: true }] };
+    const response = await send({ id, ...suggested });
+    expect(response.status).toBe(201);
+    expect((await json<Sent>(response)).versions.map((version) => version.suggested)).toEqual([
+      false,
+      true,
+    ]);
+    // The same texts without the mark are another message under a used id.
+    expect((await send({ id })).status).toBe(409);
+    expect((await send({ id, ...suggested })).status).toBe(200);
+  });
+
+  it('answers a replay with the stored message and refuses a reused id', async () => {
+    const id = crypto.randomUUID();
+    expect((await send({ id })).status).toBe(201);
+    const replay = await send({ id });
+    expect(replay.status).toBe(200);
+    expect((await json<Sent>(replay)).id).toBe(id);
+    const reused = await send({ id, body: 'Something else' });
+    expect(reused.status).toBe(409);
+    expect((await json<{ reason: string }>(reused)).reason).toBe('mutation-reused');
+    expect(
+      await env.DB.prepare(
+        "SELECT count(*) AS n FROM audit_events WHERE action = 'crew-message.send'",
+      ).first<number>('n'),
+    ).toBe(1);
+  });
+
+  it('refuses workers, other supervisors’ sites, unknown sites and an empty crew', async () => {
+    expect((await send({}, robin)).status).toBe(403);
+    expect((await send({}, sam, SITE.yard)).status).toBe(404);
+    expect((await send({}, admin, crypto.randomUUID())).status).toBe(404);
+    const empty = await send({}, admin, SITE.yard);
+    expect(empty.status).toBe(409);
+    expect((await json<{ reason: string }>(empty)).reason).toBe('no-crew');
+    const archived = await send({}, admin, SITE.depot);
+    expect(archived.status).toBe(409);
+    expect((await json<{ reason: string }>(archived)).reason).toBe('site-archived');
+  });
+
+  it('validates the day, kind, languages and text', async () => {
+    const cases: [Record<string, unknown>, string][] = [
+      [{ date: localDay(2) }, 'date'],
+      [{ date: localDay(-1) }, 'date'],
+      [{ kind: 'gossip' }, 'kind'],
+      [{ originalLanguage: 'xx' }, 'originalLanguage'],
+      [{ body: '   ' }, 'body'],
+      [{ body: 'x'.repeat(1001) }, 'body'],
+      [{ translations: [{ language: 'nl', body: 'dubbel' }] }, 'translations'],
+      [{ translations: [{ language: 'qq', body: 'x' }] }, 'translations'],
+      [
+        {
+          translations: ['fr', 'de', 'en', 'pl', 'ro', 'pt'].map((language) => ({
+            language,
+            body: 'x',
+          })),
+        },
+        'translations',
+      ],
+      [{ requiresConfirmation: 'yes' }, 'requiresConfirmation'],
+    ];
+    for (const [fields, field] of cases) {
+      const response = await send(fields);
+      expect(response.status, JSON.stringify(fields)).toBe(422);
+      expect((await json<{ field: string }>(response)).field).toBe(field);
+    }
+  });
+
+  it('limits a site to 20 messages a day', async () => {
+    for (let index = 0; index < 20; index += 1)
+      expect((await send({ requiresConfirmation: false })).status).toBe(201);
+    const response = await send();
     expect(response.status).toBe(409);
-    expect(await json(response)).toMatchObject({ reason: 'no-crew' });
+    expect((await json<{ reason: string }>(response)).reason).toBe('too-many-messages');
   });
 });
 
 describe('reading and confirming', () => {
-  it('shows each worker only their own messages and their own confirmation', async () => {
-    const body = note();
-    await send(admin, HARBOUR, body);
-    await send(admin, YARD, note({ kind: 'instruction', askConfirmation: false }));
+  it('shows a recipient their own messages and confirmation only', async () => {
+    const sent = await json<Sent>(await send());
+    const mine = await json<{ messages: Received[] }>(
+      await call('/api/v1/me/crew-messages', { cookie: robin }),
+    );
+    expect(mine.messages).toHaveLength(1);
+    expect(mine.messages[0]).not.toHaveProperty('recipients');
+    expect(mine.messages[0]?.siteLabel).toBe('Harbour Lane 12 (demo)');
 
-    const robins = await mine(robin);
-    expect(robins).toHaveLength(1);
-    expect(robins[0]).toMatchObject({ id: body.id, confirmedAt: null, worksiteId: HARBOUR });
-    expect(robins[0]).not.toHaveProperty('recipients');
-    expect(JSON.stringify(robins)).not.toContain(KIM);
-    const lous = await mine(lou);
-    expect(lous.map((message) => message.worksiteId)).toEqual([YARD]);
+    const confirmed = await confirm(sent.id, 'fr');
+    expect(confirmed.status).toBe(200);
+    const first = await json<Received>(confirmed);
+    expect(first.confirmedLanguage).toBe('fr');
+    expect(first.confirmedAt).not.toBeNull();
+    // A second confirmation, in another language, returns the first unchanged.
+    const again = await json<Received>(await confirm(sent.id, 'nl'));
+    expect(again.confirmedAt).toBe(first.confirmedAt);
+    expect(again.confirmedLanguage).toBe('fr');
+    expect(
+      await env.DB.prepare(
+        "SELECT count(*) AS n FROM audit_events WHERE action = 'crew-message.confirm'",
+      ).first<number>('n'),
+    ).toBe(1);
 
-    // Another worker's message reads as unknown, and nothing changes.
-    expect((await confirm(lou, body.id)).status).toBe(404);
-    // Admins have no worker record here: nothing is addressed to them.
-    expect(await mine(admin)).toEqual([]);
-    expect((await confirm(admin, body.id)).status).toBe(404);
+    const site = await json<{ messages: Sent[] }>(
+      await call(`/api/v1/worksites/${SITE.harbour}/crew-messages`, { cookie: sam }),
+    );
+    const robinRow = site.messages[0]?.recipients.find((r) => r.workerId === WORKER.robin);
+    expect(robinRow?.confirmedLanguage).toBe('fr');
   });
 
-  it('records a confirmation once; a replay and a second tap keep the first time', async () => {
-    const body = note();
-    await send(admin, HARBOUR, body);
-    const mutationId = crypto.randomUUID();
-    const first = await confirm(robin, body.id, mutationId);
-    expect(first.status).toBe(201);
-    const { confirmedAt } = await json<{ confirmedAt: string }>(first);
-
-    const replay = await confirm(robin, body.id, mutationId);
-    expect(replay.status).toBe(200);
-    expect(await json(replay)).toEqual({ confirmedAt, replayed: true });
-    const second = await confirm(robin, body.id);
-    expect(await json(second)).toEqual({ confirmedAt, replayed: true });
-    expect((await mine(robin))[0]?.confirmedAt).toBe(confirmedAt);
-
-    // The same mutation id from Sam's phone is not Sam's confirmation.
-    const reused = await confirm(sam, body.id, mutationId);
-    expect(reused.status).toBe(409);
-    expect(await json(reused)).toMatchObject({ reason: 'mutation-reused' });
-
-    const list = await json<{ messages: Message[] }>(await siteList(sam));
-    expect(list.messages[0]?.recipients?.map((r) => [r.workerId, r.confirmedAt])).toEqual([
-      [KIM, null],
-      [ROBIN, confirmedAt],
-      [SAM, null],
-    ]);
+  it('refuses another person’s message, a language without a version and an unasked confirmation', async () => {
+    // Sam sends; Sam is not a recipient of his own message.
+    const own = await json<Sent>(await send({}, sam));
+    expect((await confirm(own.id, 'nl', sam)).status).toBe(404);
+    expect((await confirm(crypto.randomUUID(), 'nl')).status).toBe(404);
+    const missing = await confirm(own.id, 'de');
+    expect(missing.status).toBe(422);
+    const plain = await json<Sent>(await send({ requiresConfirmation: false }));
+    const unasked = await confirm(plain.id, 'nl');
+    expect(unasked.status).toBe(409);
+    expect((await json<{ reason: string }>(unasked)).reason).toBe('not-requested');
+    // Sam receives the administrator's message, never his own.
+    const samList = await json<{ messages: Received[] }>(
+      await call('/api/v1/me/crew-messages', { cookie: sam }),
+    );
+    expect(samList.messages.map((m) => m.id)).toEqual([plain.id]);
   });
 
-  it('refuses a confirmation nobody asked for, and a malformed one', async () => {
-    const body = note({ askConfirmation: false });
-    await send(admin, HARBOUR, body);
-    const response = await confirm(robin, body.id);
-    expect(response.status).toBe(409);
-    expect(await json(response)).toMatchObject({ reason: 'no-confirmation-asked' });
-    const malformed = await call(`/api/v1/crew-messages/${body.id}/confirmations`, {
-      method: 'POST',
-      cookie: robin,
-      body: { mutationId: 'tap-1' },
-    });
-    expect(malformed.status).toBe(422);
+  it('keeps a site’s messages from workers and other supervisors', async () => {
+    await send();
+    expect(
+      (await call(`/api/v1/worksites/${SITE.harbour}/crew-messages`, { cookie: robin })).status,
+    ).toBe(403);
+    expect(
+      (await call(`/api/v1/worksites/${SITE.yard}/crew-messages`, { cookie: sam })).status,
+    ).toBe(404);
+    expect((await call('/api/v1/me/crew-messages')).status).toBe(401);
   });
 });
 
-describe('retention', () => {
-  it('deletes messages dated before the plan period with their texts, recipients and audit events', async () => {
-    const cutoff = yearsBefore(today(), 1);
-    const old = crypto.randomUUID();
-    const kept = crypto.randomUUID();
-    for (const [id, date] of [
-      [old, addDays(cutoff, -1)],
-      [kept, cutoff],
-    ] as const) {
-      const at = startOfLocalDay(date, ZONE);
-      await env.DB.batch([
-        env.DB.prepare(
-          "INSERT INTO crew_messages (id, worksite_id, message_date, kind, original_language, ask_confirmation, sent_by, sent_at) VALUES (?, ?, ?, 'instruction', 'en', 0, ?, ?)",
-        ).bind(id, HARBOUR, date, DEMO.admin, at),
-        env.DB.prepare(
-          "INSERT INTO crew_message_texts (message_id, language, body) VALUES (?, 'en', 'Delivery at 10 (demo)')",
-        ).bind(id),
-        env.DB.prepare(
-          'INSERT INTO crew_message_recipients (message_id, worker_id) VALUES (?, ?)',
-        ).bind(id, ROBIN),
-        env.DB.prepare(
-          "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES (?, ?, 'crew-message.send', 'crew-message', ?, ?, '{}')",
-        ).bind(crypto.randomUUID(), DEMO.admin, id, at),
-      ]);
-    }
-    const { version } = await json<{ version: number }>(
-      await call('/api/v1/retention-policy', { cookie: admin }),
+describe('privacy', () => {
+  it('exports received and sent messages and erases a recipient’s rows', async () => {
+    const sent = await json<Sent>(await send({}, sam));
+    await confirm(sent.id, 'nl');
+    const exported = await json<{
+      sections: { crewMessagesReceived: { id: string }[]; crewMessagesSent: { id: string }[] };
+    }>(
+      await call(`/api/v1/privacy/export?workerId=${WORKER.robin}`, {
+        cookie: admin,
+      }),
     );
-    expect(
-      (
-        await call('/api/v1/retention-policy', {
-          method: 'PUT',
-          cookie: admin,
-          body: { planYears: 1, version },
-        })
-      ).status,
-    ).toBe(200);
-    await worker.scheduled(
-      { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
-      workerEnv(),
+    expect(exported.sections.crewMessagesReceived.map((m) => m.id)).toEqual([sent.id]);
+    const samExport = await json<{ sections: { crewMessagesSent: { id: string }[] } }>(
+      await call(`/api/v1/privacy/export?userId=${DEMO.supervisor}`, { cookie: admin }),
     );
-    const count = async (table: string, column: string, id: string): Promise<unknown> =>
-      env.DB.prepare(`SELECT count(*) AS n FROM ${table} WHERE ${column} = ?`).bind(id).first('n');
-    expect(await count('crew_messages', 'id', old)).toBe(0);
-    expect(await count('crew_message_texts', 'message_id', old)).toBe(0);
-    expect(await count('crew_message_recipients', 'message_id', old)).toBe(0);
-    expect(await count('audit_events', 'resource_id', old)).toBe(0);
-    expect(await count('crew_messages', 'id', kept)).toBe(1);
-    expect(await count('crew_message_recipients', 'message_id', kept)).toBe(1);
-    expect(await count('audit_events', 'resource_id', kept)).toBe(1);
-    const sweep = await env.DB.prepare(
-      "SELECT metadata FROM audit_events WHERE action = 'retention.records-sweep' ORDER BY rowid DESC LIMIT 1",
-    ).first<{ metadata: string }>();
-    expect(JSON.parse(sweep?.metadata ?? '{}')).toMatchObject({ plans: { crewMessages: 1 } });
+    expect(samExport.sections.crewMessagesSent.map((m) => m.id)).toEqual([sent.id]);
+  });
+
+  it('erases a former worker’s recipient rows and keeps what others sent', async () => {
+    const sent = await json<Sent>(await send());
+    await confirm(sent.id, 'fr');
+    // Robin leaves: no current engagement, assignment or login, so erasure is allowed.
+    await env.DB.batch([
+      env.DB.prepare('UPDATE engagements SET ends_on = ? WHERE worker_id = ?').bind(
+        '2026-01-06',
+        WORKER.robin,
+      ),
+      env.DB.prepare('UPDATE assignments SET ends_on = ? WHERE worker_id = ?').bind(
+        '2026-01-06',
+        WORKER.robin,
+      ),
+      env.DB.prepare("UPDATE users SET status = 'deactivated' WHERE id = ?").bind(DEMO.employee),
+      env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(DEMO.employee),
+    ]);
+    const erased = await call('/api/v1/privacy/erase', {
+      method: 'POST',
+      cookie: admin,
+      body: { workerId: WORKER.robin, confirmName: 'Robin Worker (demo)' },
+    });
+    expect(erased.status).toBe(200);
+    const site = await json<{ messages: Sent[] }>(
+      await call(`/api/v1/worksites/${SITE.harbour}/crew-messages`, { cookie: admin }),
+    );
+    expect(site.messages[0]?.recipients.map((r) => r.workerId)).toEqual([WORKER.kim, WORKER.sam]);
   });
 });

@@ -79,6 +79,7 @@ const project: Project = {
   contractValueExclVatCents: null,
   contractRole: null,
   subcontractingLevels: null,
+  priorNotice: null,
   state: 'active',
   version: 1,
 };
@@ -94,6 +95,7 @@ const employer: Employer = {
   id: 'x',
   displayName: 'Employer',
   ownCompany: false,
+  temporaryAgency: false,
   state: 'active',
   version: 1,
 };

@@ -6,6 +6,8 @@ import {
   plainEuro,
   RECEIPT_CSV_COLUMNS,
   receiptsCsv,
+  resubmissionPath,
+  sitesOn,
 } from './expense-receipts';
 
 const BASE: ExpenseReceipt = {
@@ -30,7 +32,42 @@ const BASE: ExpenseReceipt = {
   submitterName: 'Robin Worker (demo)',
   workerId: 'w1',
   mine: false,
+  rejections: [],
 };
+
+describe('the sites of the day a receipt is for (ADR 0037 amendment)', () => {
+  const periods = [
+    {
+      worksiteId: 's1',
+      worksiteLabel: 'Harbour Lane 12 (demo)',
+      from: '2026-11-15',
+      to: '2026-12-03',
+    },
+    { worksiteId: 's2', worksiteLabel: 'Depot (demo)', from: '2026-11-15', to: '2026-11-20' },
+    {
+      worksiteId: 's1',
+      worksiteLabel: 'Harbour Lane 12 (demo)',
+      from: '2026-01-05',
+      to: '2026-11-10',
+    },
+  ];
+
+  it('offers each site the person worked on that day once, and none on a day without', () => {
+    expect(sitesOn(periods, '2026-11-18')).toEqual([
+      { id: 's1', label: 'Harbour Lane 12 (demo)' },
+      { id: 's2', label: 'Depot (demo)' },
+    ]);
+    expect(sitesOn(periods, '2026-11-20')).toHaveLength(2);
+    expect(sitesOn(periods, '2026-11-21')).toEqual([{ id: 's1', label: 'Harbour Lane 12 (demo)' }]);
+    expect(sitesOn(periods, '2026-11-12')).toEqual([]);
+    expect(sitesOn(periods, '2026-01-05')).toEqual([{ id: 's1', label: 'Harbour Lane 12 (demo)' }]);
+    expect(sitesOn([], '2026-12-03')).toEqual([]);
+  });
+
+  it('sends a correction to the receipt it corrects', () => {
+    expect(resubmissionPath('r1')).toBe('/expense-receipts/r1/resubmission');
+  });
+});
 
 describe('expense receipts on the device', () => {
   it('reads euro typed with a comma or a point', () => {
@@ -63,11 +100,21 @@ describe('expense receipts on the device', () => {
   });
 
   it('lists approved receipts only in the accountant’s file, with the worker reference', () => {
-    const csv = receiptsCsv([
-      { ...BASE, id: 'r2', spentOn: '2026-12-01', note: '=SUM(A1)', category: 'fuel' },
-      BASE,
-      { ...BASE, id: 'r3', state: 'rejected', decisionReason: 'Private (demo)' },
-    ]);
+    const csv = receiptsCsv(
+      [
+        {
+          ...BASE,
+          id: 'r2',
+          spentOn: '2026-12-01',
+          note: '=SUM(A1)',
+          category: 'fuel',
+          hasImage: false,
+        },
+        { ...BASE, hasImage: true },
+        { ...BASE, id: 'r3', state: 'rejected', decisionReason: 'Private (demo)' },
+      ],
+      'https://flie.example.invalid',
+    );
     const lines = csv.split('\r\n');
     expect(lines[0]).toBe(RECEIPT_CSV_COLUMNS.map((column) => `"${column}"`).join(','));
     expect(lines).toHaveLength(4);
@@ -75,6 +122,11 @@ describe('expense receipts on the device', () => {
     expect(lines[1]).toContain('"w1","Robin Worker (demo)"');
     // A note that looks like a formula is neutralised.
     expect(lines[2]).toContain(`"'=SUM(A1)"`);
+    // A link to the photo in Flie, which opens only when signed in; none once it is deleted.
+    expect(lines[1]).toContain(
+      `"https://flie.example.invalid/api/v1/expense-receipts/${BASE.id}/image"`,
+    );
+    expect(lines[2]?.endsWith(',""')).toBe(true);
     expect(csv).not.toContain('r3');
   });
 });

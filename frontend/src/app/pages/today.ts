@@ -15,11 +15,13 @@ import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Session } from '../session/session.service';
 import { AdminCard } from './admin-card';
+import { CrewMessagesCard } from './crew-messages-card';
 import { MyAbsences } from './my-absences';
-import { MyCrewMessages } from './my-crew-messages';
 import { MyDuties } from './my-duties';
+import { MySafety } from './my-safety';
 import { MySchedule } from './my-schedule';
 import { OfficialRegistration } from './official-registration';
+import { SnagsCard } from './snags-card';
 import { Overview } from './overview';
 import { TimeCard } from './time-card';
 import { TodaySites } from './today-sites';
@@ -38,14 +40,16 @@ import { MyWorkOrders } from './work-orders';
   selector: 'flie-today',
   imports: [
     AdminCard,
+    CrewMessagesCard,
     HealthStatus,
     MyAbsences,
-    MyCrewMessages,
+    MySafety,
     MyDuties,
     MySchedule,
     MyWorkOrders,
     OfficialRegistration,
     Overview,
+    SnagsCard,
     TimeCard,
     TodaySites,
     TripCard,
@@ -214,8 +218,8 @@ import { MyWorkOrders } from './work-orders';
                 [scannedSiteId]="scannedSiteId"
               />
               @if (hasWorker()) {
-                <!-- Crew messages (BC20): only when there is one to read. -->
-                <flie-my-crew-messages />
+                <!-- Messages to the person's crew; the card stays hidden while there are none. -->
+                <flie-crew-messages />
                 <flie-official-registration [day]="day()" />
                 <!-- A supervisor's duties cover several sites; they go with the work instead. -->
                 @if (!reviewer()) {
@@ -232,6 +236,8 @@ import { MyWorkOrders } from './work-orders';
                   <flie-my-duties />
                 }
                 <flie-my-work-orders />
+                <!-- Snag lists of today's sites (BC19); each opens on request. -->
+                <flie-snags-card [day]="day()" />
                 <!-- A supervisor's duties make this group long; their mileage goes with the plan. -->
                 @if (!reviewer()) {
                   <flie-trip-card [day]="day()" />
@@ -249,6 +255,7 @@ import { MyWorkOrders } from './work-orders';
             <div class="col today-plan">
               <flie-my-schedule />
               <flie-my-absences />
+              <flie-my-safety />
               @if (reviewer()) {
                 <flie-trip-card [day]="day()" />
               }

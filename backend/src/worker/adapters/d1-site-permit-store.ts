@@ -6,7 +6,7 @@ interface Row {
   worksite_id: string;
   kind: SitePermitKind;
   label: string | null;
-  authority: string;
+  authority: string | null;
   reference: string | null;
   valid_from: string;
   valid_until: string;
@@ -48,7 +48,7 @@ const values = (p: SitePermit): unknown[] => [
 /** A site's id list is bounded by the sites one supervisor sees; D1 allows 100 bound values. */
 const MAX_IDS = 90;
 
-/** Site permits (BC16, ADR 0035); every change writes an audit event without the values. */
+/** Site permits (BC16, ADR 0036); every change writes an audit event without the values. */
 export class D1SitePermitStore implements SitePermitStore {
   constructor(
     private readonly db: D1Database,

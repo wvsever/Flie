@@ -12,13 +12,29 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { EndDate } from '../shared/end-date';
 import { holdFocus } from '../shared/focus';
+import { formatCompanyNumber } from './chain';
 import { EraseWorker } from './erase-worker';
+import { counterpartyNamed, type WithholdingListing } from './withholding-check-rules';
 import { localToday } from '../shared/today';
 
 @Component({
   selector: 'flie-workers',
   imports: [EndDate, EraseWorker],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    /* On a phone a worker's actions no longer fit beside each other: one column of equal
+       buttons instead of a ragged stack. */
+    @media (max-width: 767px) {
+      .worker-actions {
+        display: grid;
+        width: 100%;
+      }
+      .worker-actions > flie-end-date,
+      .worker-actions > flie-erase-worker {
+        display: grid;
+      }
+    }
+  `,
   template: `
     <div class="page page-split page-split-form">
       <header class="page-header">
@@ -127,7 +143,7 @@ import { localToday } from '../shared/today';
                   </span>
                 </div>
                 @if (!worker.erased) {
-                  <div class="row-actions">
+                  <div class="row-actions worker-actions">
                     <a
                       class="btn btn-secondary"
                       [href]="'/api/v1/privacy/export?workerId=' + worker.id"
@@ -183,9 +199,26 @@ import { localToday } from '../shared/today';
                 id="employer-name"
                 required
                 maxlength="120"
+                list="chain-companies"
                 [value]="employerName()"
                 (input)="employerName.set($any($event.target).value)"
               />
+              <datalist id="chain-companies">
+                @for (company of newCompanies(); track company.companyNumber) {
+                  <option [value]="company.name"></option>
+                }
+              </datalist>
+              @if (chainNumber(); as number) {
+                <label class="small">
+                  <input
+                    type="checkbox"
+                    data-chain-number
+                    [checked]="useChainNumber()"
+                    (change)="useChainNumber.set($any($event.target).checked)"
+                  />
+                  {{ i18n.t('workers.numberFromChain', { number: formatNumber(number) }) }}
+                </label>
+              }
             </div>
             <button
               type="submit"
@@ -235,11 +268,36 @@ export class Workers implements OnInit {
   protected readonly startsOn = signal('');
   protected readonly userId = signal('');
   protected readonly employerName = signal('');
+  /** Companies in the chains with their numbers, offered when an employer is created. */
+  private readonly counterparties = signal<WithholdingListing['counterparties']>([]);
+  /** Those not yet an employer, by name. */
+  protected readonly newCompanies = computed(() => {
+    const employers = this.employers().map((employer) => ({ name: employer.displayName }));
+    return this.counterparties().filter(
+      (company) => counterpartyNamed(company.name, employers) === null,
+    );
+  });
+  /** The chain's number for the employer being created, if its name matches one company. */
+  protected readonly chainNumber = computed(
+    () => counterpartyNamed(this.employerName(), this.counterparties())?.companyNumber ?? null,
+  );
+  protected readonly useChainNumber = signal(true);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
 
   ngOnInit(): void {
     this.startsOn.set(this.today());
     void this.run(() => this.load());
+    // Only to save typing (ADR 0019 amendment of 4 December 2026); without it, as before.
+    void this.api
+      .get<WithholdingListing>('/withholding-checks')
+      .then((listing) => {
+        this.counterparties.set(listing.counterparties);
+      })
+      .catch(() => undefined);
+  }
+
+  protected formatNumber(digits: string): string {
+    return formatCompanyNumber(digits);
   }
 
   private async load(): Promise<void> {
@@ -292,8 +350,18 @@ export class Workers implements OnInit {
   protected async createEmployer(event: Event): Promise<void> {
     event.preventDefault();
     await this.run(async () => {
-      await this.api.send('POST', '/employers', { displayName: this.employerName().trim() });
+      const number = this.useChainNumber() ? this.chainNumber() : null;
+      const employer = await this.api.send<Employer>('POST', '/employers', {
+        displayName: this.employerName().trim(),
+      });
+      // The number the chain already records, so it is not typed again for official attendance.
+      if (number !== null)
+        await this.api.send('PUT', `/employers/${employer.id}/official-number`, {
+          kind: 'enterprise',
+          number,
+        });
       this.employerName.set('');
+      this.useChainNumber.set(true);
       await this.load();
     });
   }

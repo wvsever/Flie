@@ -1,41 +1,41 @@
--- Migration 0044: multilingual crew messages (BC20, ADR 0034).
--- An administrator, or a supervisor of the site, sends a site instruction or safety note to the
--- crew of one site for one day, in the language it was written in and in any other language a
--- person wrote or checked. Nothing is translated by a machine. The crew is fixed when the message
--- is sent: the workers assigned to the site that day. Each worker reads it in their own language on
--- Today and, when asked, confirms they read it. The text decides nothing statutory.
+-- Migration 0044: crew messages in each worker's language (BC20, ADR 0034).
+-- A message is sent once and never edited. Its recipients are fixed when it is sent: the workers
+-- assigned to the site on the message's day. Every version of the text is entered by a person.
 CREATE TABLE crew_messages (
-  -- Chosen by the browser, so a repeated request is recognised.
+  -- The id the browser chose, so a repeated send finds the stored message.
   id TEXT PRIMARY KEY,
   worksite_id TEXT NOT NULL REFERENCES worksites (id),
-  message_date TEXT NOT NULL CHECK (message_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+  -- The local date in the company's time zone whose crew received it.
+  message_date TEXT NOT NULL CHECK (length(message_date) = 10),
   kind TEXT NOT NULL CHECK (kind IN ('instruction', 'safety')),
-  original_language TEXT NOT NULL CHECK (original_language IN ('en', 'nl', 'fr')),
-  ask_confirmation INTEGER NOT NULL CHECK (ask_confirmation IN (0, 1)),
+  original_language TEXT NOT NULL CHECK (length(original_language) BETWEEN 2 AND 3),
+  requires_confirmation INTEGER NOT NULL CHECK (requires_confirmation IN (0, 1)),
   sent_by TEXT NOT NULL REFERENCES users (id),
   sent_at TEXT NOT NULL
 ) STRICT;
 
-CREATE INDEX crew_messages_site_date ON crew_messages (worksite_id, message_date);
+CREATE INDEX crew_messages_site ON crew_messages (worksite_id, message_date);
 CREATE INDEX crew_messages_date ON crew_messages (message_date);
 
--- One text per language: the original, and each version a person entered or checked.
-CREATE TABLE crew_message_texts (
+-- The original and each translation; one version per language per message.
+CREATE TABLE crew_message_versions (
   message_id TEXT NOT NULL REFERENCES crew_messages (id),
-  language TEXT NOT NULL CHECK (language IN ('en', 'nl', 'fr')),
+  language TEXT NOT NULL CHECK (length(language) BETWEEN 2 AND 3),
   body TEXT NOT NULL CHECK (length(body) BETWEEN 1 AND 1000),
+  -- 0 for the original, then the translations in the order the sender gave them.
+  position INTEGER NOT NULL CHECK (position BETWEEN 0 AND 5),
   PRIMARY KEY (message_id, language)
 ) STRICT;
 
--- Who the message went to, and when each confirmed reading it. The confirmation's mutation id
--- comes from the worker's phone, so a confirmation sent again after a lost answer is a replay.
+-- Who was asked to read it, and when Flie received their confirmation, with the language of the
+-- version they were shown. No name is copied here: names are read from workers, so erasure holds.
 CREATE TABLE crew_message_recipients (
   message_id TEXT NOT NULL REFERENCES crew_messages (id),
   worker_id TEXT NOT NULL REFERENCES workers (id),
   confirmed_at TEXT,
-  confirmation_id TEXT UNIQUE,
+  confirmed_language TEXT CHECK (confirmed_language IS NULL OR length(confirmed_language) BETWEEN 2 AND 3),
   PRIMARY KEY (message_id, worker_id),
-  CHECK ((confirmed_at IS NULL) = (confirmation_id IS NULL))
+  CHECK ((confirmed_at IS NULL) = (confirmed_language IS NULL))
 ) STRICT;
 
 CREATE INDEX crew_message_recipients_worker ON crew_message_recipients (worker_id);

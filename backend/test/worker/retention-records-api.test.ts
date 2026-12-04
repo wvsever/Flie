@@ -273,6 +273,42 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     });
   });
 
+  it('deletes crew messages dated before the boundary day with versions, recipients and audit events', async () => {
+    const boundary = cutoff();
+    const message = async (date: string): Promise<string> => {
+      const id = crypto.randomUUID();
+      await env.DB.batch([
+        env.DB.prepare(
+          "INSERT INTO crew_messages (id, worksite_id, message_date, kind, original_language, requires_confirmation, sent_by, sent_at) VALUES (?, ?, ?, 'safety', 'nl', 1, ?, ?)",
+        ).bind(id, HARBOUR, date, DEMO.admin, on(date)),
+        env.DB.prepare(
+          "INSERT INTO crew_message_versions (message_id, language, body, position) VALUES (?, 'nl', 'Helm op (demo)', 0)",
+        ).bind(id),
+        env.DB.prepare(
+          "INSERT INTO crew_message_recipients (message_id, worker_id, confirmed_at, confirmed_language) VALUES (?, ?, ?, 'nl')",
+        ).bind(id, ROBIN, on(date, 11)),
+      ]);
+      await audit('crew-message.send', 'crew-message', id, on(date));
+      return id;
+    };
+    const old = await message(addDays(boundary, -1));
+    const kept = await message(boundary);
+    await setPeriods(admin, { planYears: 1 });
+    await runMaintenance();
+
+    expect(await count('crew_messages')).toBe(1);
+    expect(await count('crew_messages', 'id = ?', kept)).toBe(1);
+    expect(await count('crew_message_versions', 'message_id = ?', old)).toBe(0);
+    expect(await count('crew_message_recipients', 'message_id = ?', old)).toBe(0);
+    expect(await count('crew_message_recipients', 'message_id = ?', kept)).toBe(1);
+    expect(
+      await count('audit_events', "resource_type = 'crew-message' AND resource_id = ?", old),
+    ).toBe(0);
+    expect(await lastSweep()).toMatchObject({
+      plans: { crewMessages: 1, auditEvents: 1 },
+    });
+  });
+
   it('deletes accepted work orders past the period with photos, objects, history and audit events, and never open ones', async () => {
     const boundary = cutoff();
     const old = await workOrder('accepted', addDays(boundary, -1));
@@ -294,6 +330,64 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     }
     expect(await lastSweep()).toMatchObject({
       workOrders: { workOrders: 1, changes: 1, photos: 1, auditEvents: 1, objects: 1 },
+    });
+  });
+
+  it('deletes accepted snags past the work-order period with photos and objects, before the order they name', async () => {
+    const boundary = cutoff();
+    const order = await workOrder('accepted', addDays(boundary, -1));
+    const snag = async (
+      state: string,
+      changedOn: string,
+      orderId: string | null,
+    ): Promise<{ id: string; key: string }> => {
+      const id = crypto.randomUUID();
+      const at = on(changedOn);
+      const key = `photos/${crypto.randomUUID()}`;
+      await env.FILES.put(key, JPEG);
+      await env.DB.batch([
+        env.DB.prepare(
+          "INSERT INTO snags (id, worksite_id, work_order_id, location, description, state, recorded_by, recorded_at, updated_at) VALUES (?, ?, ?, 'Hall (demo)', 'Paint chipped (demo)', ?, ?, ?, ?)",
+        ).bind(id, HARBOUR, orderId, state, DEMO.employee, at, at),
+        env.DB.prepare(
+          "INSERT INTO snag_changes (id, snag_id, action, actor_user_id, state_after, version_after, occurred_at) VALUES (?, ?, 'record', ?, 'open', 1, ?)",
+        ).bind(id, id, DEMO.employee, at),
+        env.DB.prepare(
+          "INSERT INTO snag_photos (id, snag_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, ?, ?, ?, 'image/jpeg', ?, ?, 'stored', ?, ?)",
+        ).bind(
+          crypto.randomUUID(),
+          id,
+          DEMO.employee,
+          key,
+          JPEG.byteLength,
+          'e'.repeat(64),
+          at,
+          at,
+        ),
+      ]);
+      await audit('snag.accept', 'snag', id, at);
+      return { id, key };
+    };
+    const old = await snag('accepted', addDays(boundary, -1), order.id);
+    const atBoundary = await snag('accepted', boundary, null);
+    const openOld = await snag('fixed', addDays(boundary, -400), null);
+    await setPeriods(admin, { workOrderYears: 1 });
+    await runMaintenance();
+
+    expect(await count('snags', 'id = ?', old.id)).toBe(0);
+    expect(await count('snag_photos', 'snag_id = ?', old.id)).toBe(0);
+    expect(await count('snag_changes', 'snag_id = ?', old.id)).toBe(0);
+    expect(await count('audit_events', 'resource_id = ?', old.id)).toBe(0);
+    expect(await env.FILES.head(old.key)).toBeNull();
+    for (const kept of [atBoundary, openOld]) {
+      expect(await count('snags', 'id = ?', kept.id)).toBe(1);
+      expect(await env.FILES.head(kept.key)).not.toBeNull();
+    }
+    // The order the old snag named goes in the same run, once the snag is gone.
+    expect(await count('work_orders', 'id = ?', order.id)).toBe(0);
+    expect(await lastSweep()).toMatchObject({
+      snags: { snags: 1, changes: 1, photos: 1, auditEvents: 1, objects: 1 },
+      workOrders: { workOrders: 1 },
     });
   });
 

@@ -1,31 +1,32 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  signal,
+} from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type {
-  ComplianceOverview,
-  DossierAnswer,
-  DossierKind,
-  Worker,
-  Worksite,
-} from '../api/models';
+import type { DossierKind } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { afterPaint } from '../shared/focus';
 import { localToday, shiftDays } from '../shared/today';
-import type { SitePermitAnswer } from './site-permit-rules';
+import { lacksText } from './safety-text';
 import { permitName } from './site-permits';
-import {
-  readyCheck,
-  type PlannedShift,
-  type ReadyCheck,
-  type ReadyItem,
-} from './ready-check-rules';
+import { loadReadyCheck } from './ready-check-load';
+import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rules';
 
 /**
- * The ready-to-start check on the Plan page (BC11, ADR 0032), for administrators: for today or
- * tomorrow, each planned worker and site that is not ready, with the next action, and who is.
- * Read only when opened, and again on each day switch, so a reference recorded meanwhile clears
- * its item. It checks what is recorded in Flie, never with a government service.
+ * The ready-to-start check (BC11, ADR 0032): for today or tomorrow, each planned worker and site
+ * that is not ready, with the next action, and who is. On the Plan page for administrators, who
+ * check the draft for every site; on the Obligations page for supervisors, who check the
+ * published plan for the sites they supervise (amendment of 3 December 2026). The server decides
+ * the scope. Read only when opened, and again on each day switch, so a reference recorded
+ * meanwhile clears its item. The Overview links here with `#ready` (tomorrow) or `#ready-today`,
+ * which opens it on that day. It checks what is recorded in Flie, never with a government service.
  */
 @Component({
   selector: 'flie-ready-check',
@@ -50,8 +51,8 @@ import {
     }
   `,
   template: `
-    <section class="card" aria-labelledby="ready-heading">
-      <details (toggle)="opened($event)">
+    <section class="card" id="ready" aria-labelledby="ready-heading">
+      <details [open]="startOpen" (toggle)="opened($event)">
         <summary>
           <h2 id="ready-heading">{{ i18n.t('ready.title') }}</h2>
         </summary>
@@ -88,7 +89,9 @@ import {
                 })
               }}
             </p>
-            @if (unpublished()) {
+            @if (published()) {
+              <p class="small">{{ i18n.t('ready.published') }}</p>
+            } @else if (unpublished()) {
               <p class="small">{{ i18n.t('ready.unpublished') }}</p>
             }
           </div>
@@ -103,6 +106,7 @@ import {
                 item.code +
                 (item.reason ?? '') +
                 (item.label ?? '') +
+                (item.site ?? '') +
                 (item.permitKind ?? '')
             ) {
               <li class="small">
@@ -113,7 +117,9 @@ import {
                     i18n.t(item.kind === 'gap' ? 'ready.gap' : 'ready.unknown')
                   }}</span>&ngsp;<strong>{{ item.name }}</strong
                 >: {{ text(item) }}
-                <a [routerLink]="link(item)">{{ i18n.t(linkKey(item)) }}</a>
+                @if (item.subject === 'site' || !published()) {
+                  <a [routerLink]="link(item)">{{ i18n.t(linkKey(item)) }}</a>
+                }
               </li>
             }
           </ul>
@@ -127,6 +133,9 @@ import {
               {{ i18n.t('ready.readySites', { names: check.readySites.join(', ') }) }}
             </p>
           }
+          @if (published() && askOffice()) {
+            <p class="small">{{ i18n.t('ready.askOffice') }}</p>
+          }
           <p class="small muted">{{ i18n.t('ready.noClaim') }}</p>
         }
       </details>
@@ -137,18 +146,37 @@ export class ReadyCheckSection {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
+  private readonly fragment = inject(ActivatedRoute).snapshot.fragment;
+  /** Opened from the Overview's link, on the day it named. */
+  protected readonly startOpen = this.fragment === 'ready' || this.fragment === 'ready-today';
 
-  protected readonly tomorrow = signal(true);
+  protected readonly tomorrow = signal(this.fragment !== 'ready-today');
   protected readonly check = signal<ReadyCheck | null>(null);
   protected readonly unpublished = signal(false);
+  /** A supervisor's check reads the published plan; workers' gaps are then the office's to fill. */
+  protected readonly published = signal(false);
   protected readonly error = signal<string | null>(null);
-  protected readonly gaps = computed(
-    () => this.check()?.items.filter((item) => item.kind === 'gap').length ?? 0,
-  );
-  protected readonly unknowns = computed(
-    () => this.check()?.items.filter((item) => item.kind === 'unknown').length ?? 0,
+  protected readonly gaps = computed(() => {
+    const check = this.check();
+    return check === null ? 0 : readyCounts(check).gaps;
+  });
+  protected readonly unknowns = computed(() => {
+    const check = this.check();
+    return check === null ? 0 : readyCounts(check).unknowns;
+  });
+  protected readonly askOffice = computed(
+    () => this.check()?.items.some((item) => item.subject === 'worker') ?? false,
   );
   private open = false;
+
+  constructor() {
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    if (this.startOpen)
+      afterPaint(() => {
+        // Not every test document can scroll.
+        if ('scrollIntoView' in host) host.scrollIntoView({ block: 'start' });
+      });
+  }
 
   protected opened(event: Event): void {
     this.open = (event.target as HTMLDetailsElement).open;
@@ -164,28 +192,10 @@ export class ReadyCheckSection {
     const today = localToday(this.company.timeZone());
     const date = this.tomorrow() ? shiftDays(today, 1) : today;
     try {
-      const [plan, workers, dossier, worksites, compliance, permits] = await Promise.all([
-        this.api.get<{ shifts: PlannedShift[]; unpublished: boolean }>(
-          `/plan?from=${date}&to=${date}`,
-        ),
-        this.api.get<{ workers: Worker[] }>('/workers'),
-        this.api.get<DossierAnswer>('/dossier'),
-        this.api.get<{ worksites: Worksite[] }>('/worksites'),
-        this.api.get<ComplianceOverview>(`/compliance?date=${date}`),
-        this.api.get<SitePermitAnswer>('/site-permits'),
-      ]);
-      this.check.set(
-        readyCheck({
-          date,
-          shifts: plan.shifts,
-          workers: workers.workers,
-          documents: dossier.documents,
-          worksites: worksites.worksites,
-          compliance,
-          permits: permits.permits,
-        }),
-      );
-      this.unpublished.set(plan.unpublished);
+      const loaded = await loadReadyCheck(this.api, date);
+      this.check.set(loaded.check);
+      this.unpublished.set(loaded.unpublished);
+      this.published.set(loaded.plan === 'published');
       this.error.set(null);
     } catch (error: unknown) {
       this.check.set(null);
@@ -201,6 +211,11 @@ export class ReadyCheckSection {
         return this.i18n.t('ready.code.qualification-ended', {
           label: item.label ?? '',
           date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
+        });
+      case 'safety-missing':
+        return this.i18n.t('ready.code.safety-missing', {
+          site: item.site ?? '',
+          lacks: lacksText(this.i18n, item.lacks ?? []),
         });
       case 'obligation-unknown': {
         const reason = this.i18n.t(`compliance.reason.${item.reason ?? 'other'}` as MessageKey);

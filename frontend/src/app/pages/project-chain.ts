@@ -1,9 +1,17 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import type { ChainDeclarationStatus, ChainParty, ChainRole, Project } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
-import { formatCompanyNumber, levelsBelowOwn, treeOrder } from './chain';
+import { AGENCY_SUBCONTRACTOR_SOURCE, formatCompanyNumber, treeOrder } from './chain';
 import { readEuro } from './project-scope';
 
 /** The official online service for declarations of works (art. 30bis), as the register records. */
@@ -56,20 +64,6 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
       @if (error(); as error) {
         <p class="notice notice-error small" role="alert">{{ error }}</p>
       }
-      @if (
-        levels() !== null &&
-        project().subcontractingLevels !== null &&
-        levels() !== project().subcontractingLevels
-      ) {
-        <p class="notice small" role="status">
-          {{
-            i18n.t('chain.levelsDiffer', {
-              chain: levels() ?? 0,
-              recorded: project().subcontractingLevels ?? 0,
-            })
-          }}
-        </p>
-      }
       <ul class="parties">
         @for (line of lines(); track line.party.id) {
           <li class="small" [style.margin-left.rem]="line.depth">
@@ -104,10 +98,16 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
                       <span>{{ i18n.t('chain.reference') }}</span>
                       <input
                         name="reference"
-                        maxlength="40"
+                        maxlength="13"
+                        autocapitalize="characters"
+                        spellcheck="false"
+                        [attr.aria-describedby]="'chain-reference-hint-' + line.party.id"
                         [value]="reference()"
                         (input)="reference.set(value($event))"
                       />
+                      <span class="muted small" [id]="'chain-reference-hint-' + line.party.id">{{
+                        i18n.t('declarations.referenceHint')
+                      }}</span>
                     </label>
                     <label>
                       <span>{{ i18n.t('chain.declaredOn') }}</span>
@@ -199,7 +199,7 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
           </label>
         }
         <label class="check small">
-          <input type="checkbox" name="own" [checked]="own()" (change)="own.set(checked($event))" />
+          <input type="checkbox" name="own" [checked]="own()" (change)="markOwn(checked($event))" />
           {{ i18n.t('chain.isOwn') }}
         </label>
         <div class="row-actions">
@@ -214,6 +214,13 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
           i18n.t('chain.service')
         }}</a>
       </p>
+      <!-- Guidance, not a rule (ADR 0038, amendment of 3 December 2026). -->
+      <p class="small muted">
+        {{ i18n.t('chain.agencyGuidance') }}
+        <a [href]="agencySource" rel="noopener noreferrer" target="_blank" lang="nl">{{
+          i18n.t('chain.agencySource')
+        }}</a>
+      </p>
     </details>
   `,
 })
@@ -221,12 +228,14 @@ export class ProjectChain {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   readonly project = input.required<Project>();
+  /** The chain each time it is read, so the project's scope shows what it says (ADR 0042). */
+  readonly chainRead = output<readonly ChainParty[]>();
 
   protected readonly service = DECLARATION_SERVICE;
+  protected readonly agencySource = AGENCY_SUBCONTRACTOR_SOURCE;
   protected readonly statuses = STATUSES;
   protected readonly parties = signal<ChainParty[]>([]);
   protected readonly lines = computed(() => treeOrder(this.parties()));
-  protected readonly levels = computed(() => levelsBelowOwn(this.parties()));
   /** The client comes first and once; after it, contractors. */
   protected readonly roles = computed<ChainRole[]>(() =>
     this.parties().some((party) => party.role === 'client')
@@ -264,6 +273,7 @@ export class ProjectChain {
         `/projects/${this.project().id}/chain`,
       );
       this.parties.set(answer.parties);
+      this.chainRead.emit(answer.parties);
       if (answer.parties.some((party) => party.role === 'client')) this.role.set('main-contractor');
     } catch (error: unknown) {
       this.loaded = false;
@@ -314,8 +324,21 @@ export class ProjectChain {
         date: party.declaredOn === null ? '' : this.i18n.formatLocalDate(party.declaredOn),
       });
     if (party.declarationStatus === 'not-required')
-      return this.i18n.t('chain.notRequiredText', { note: party.declarationNote ?? '' });
+      return party.declarationNote === null
+        ? this.i18n.t('chain.notRequiredPlain')
+        : this.i18n.t('chain.notRequiredText', { note: party.declarationNote });
     return this.i18n.t('chain.status.not-declared');
+  }
+
+  /**
+   * Marking the company itself fills in the contract value the project already records, so it
+   * is not typed twice (ADR 0030 amendment of 4 December 2026).
+   */
+  protected markOwn(own: boolean): void {
+    this.own.set(own);
+    const cents = this.project().contractValueExclVatCents;
+    if (own && cents !== null && this.valueText().trim() === '')
+      this.valueText.set((cents / 100).toFixed(2));
   }
 
   protected edit(party: ChainParty): void {
@@ -391,7 +414,13 @@ export class ProjectChain {
       'stale-version',
     ];
     const key =
-      reason !== null && known.includes(reason) ? reason : field === 'name' ? 'name' : null;
+      reason !== null && known.includes(reason)
+        ? reason
+        : field === 'name'
+          ? 'name'
+          : field === 'declarationReference' && reason === 'format'
+            ? 'reference'
+            : null;
     this.error.set(
       key !== null
         ? this.i18n.t(`chain.refused.${key}` as MessageKey)

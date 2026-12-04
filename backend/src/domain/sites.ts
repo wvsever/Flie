@@ -16,6 +16,11 @@ export interface Employer {
   readonly displayName: string;
   /** True for the company that runs this installation; others are subcontractors. */
   readonly ownCompany: boolean;
+  /**
+   * A temporary work agency (BC15, ADR 0038): the legal employer of the workers it places here.
+   * Never the company's own employer record.
+   */
+  readonly temporaryAgency: boolean;
   readonly state: RecordState;
   readonly version: number;
 }
@@ -56,6 +61,11 @@ export interface Project {
   readonly contractRole: ContractRole | null;
   /** Subcontracting levels below the company: 0 none, 1 one, 2 two or more. */
   readonly subcontractingLevels: number | null;
+  /**
+   * Whether the works need a prior notice under the Welfare Act (ADR 0042): below the
+   * declaration-of-works thresholds such works have no exemption. Null until recorded.
+   */
+  readonly priorNotice: boolean | null;
   readonly state: RecordState;
   readonly version: number;
 }
@@ -108,6 +118,12 @@ export function readSubcontractingLevels(value: unknown): Read<number | null> {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 2
     ? { value }
     : { reason: 'range' };
+}
+
+/** Yes or no; null clears it. */
+export function readPriorNotice(value: unknown): Read<boolean | null> {
+  if (value === null) return { value: null };
+  return typeof value === 'boolean' ? { value } : { reason: 'boolean' };
 }
 
 /** The physical place where work happens. */

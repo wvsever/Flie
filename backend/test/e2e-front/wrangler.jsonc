@@ -1,0 +1,20 @@
+// Browser tests only, never deployed: see front.ts. It shares the app's local database and
+// bucket (backend/wrangler.jsonc) and reaches the app through a service binding.
+{
+  "$schema": "../../../node_modules/wrangler/config-schema.json",
+  "name": "flie-e2e-front",
+  "main": "front.ts",
+  "compatibility_date": "2026-11-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "flie-local",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+    },
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "flie-files-local" }],
+  "services": [{ "binding": "APP", "service": "flie-local" }],
+  "send_metrics": false,
+  "workers_dev": false,
+  "preview_urls": false,
+}

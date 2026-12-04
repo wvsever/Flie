@@ -43,7 +43,17 @@ export type RouteId =
   | 'dossier.get'
   | 'dossierDocuments.create'
   | 'dossierDocument.update'
+  | 'agencyInvoices.get'
+  | 'agencyInvoiceLines.create'
+  | 'agencyInvoiceLine.update'
+  | 'agencyInvoiceLine.decide'
   | 'engagement.posting.set'
+  | 'safety.get'
+  | 'safetyQualifications.create'
+  | 'safetyQualification.update'
+  | 'worksite.safety.get'
+  | 'worksite.safetyRequirements.set'
+  | 'me.safety'
   | 'project.update'
   | 'worksites.list'
   | 'worksites.create'
@@ -125,11 +135,21 @@ export type RouteId =
   | 'me.vehicles'
   | 'me.trips.create'
   | 'trips.list'
+  | 'trips.create'
   | 'trip.get'
   | 'trip.corrections.create'
+  | 'lowEmissionZones.list'
+  | 'lowEmissionZones.create'
+  | 'lowEmissionZone.update'
+  | 'lowEmissionZone.rules.create'
+  | 'worksite.lowEmissionZone.set'
+  | 'lowEmissionExceptions.list'
+  | 'lowEmissionExceptions.create'
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
+  | 'payrollPolicy.get'
+  | 'payrollPolicy.update'
   | 'officialIdentifiers.get'
   | 'worker.nationalNumber.set'
   | 'worker.nationalNumber.remove'
@@ -141,6 +161,23 @@ export type RouteId =
   | 'project.visits.create'
   | 'visit.act'
   | 'visitFlag.resolve'
+  | 'worksite.crewMessages.list'
+  | 'worksite.crewMessages.create'
+  | 'me.crewMessages'
+  | 'me.crewMessage.confirm'
+  | 'worksite.snags.list'
+  | 'worksite.snags.create'
+  | 'project.snags.list'
+  | 'snag.act'
+  | 'snag.photo.get'
+  | 'snag.photo.put'
+  | 'worksite.snagLinks.list'
+  | 'worksite.snagLinks.create'
+  | 'snagLink.revoke'
+  // Public: anyone holding a read-only snag link (BC19 second slice); no session is resolved.
+  | 'snagLink.view'
+  // Public: one photo of a snag the link shows; the token is in the body.
+  | 'snagLink.photo'
   | 'project.links.list'
   | 'project.links.create'
   | 'projectLink.revoke'
@@ -169,24 +206,28 @@ export type RouteId =
   | 'customer.project.photos'
   | 'customer.project.photo'
   | 'customer.visit.flag'
-  // Expense receipts by photo (BC14, ADR 0036).
-  | 'expenseReceipts.review'
-  | 'expenseReceipts.submit'
-  | 'expenseReceipts.mine'
-  | 'expenseReceipt.image'
-  | 'expenseReceipt.decide'
-  // Site permits (BC16, ADR 0035).
+  // Site permits (BC16, ADR 0036).
   | 'sitePermits.list'
   | 'sitePermits.create'
   | 'sitePermit.update'
   | 'sitePermit.remove'
   | 'sitePermitSettings.get'
   | 'sitePermitSettings.update'
-  // Crew messages (BC20, ADR 0034).
-  | 'crewMessages.site.list'
-  | 'crewMessages.site.send'
-  | 'crewMessages.mine'
-  | 'crewMessages.confirm';
+  // Counterparty withholding checks (BC3, ADR 0041).
+  | 'withholdingChecks.list'
+  | 'withholdingChecks.record'
+  | 'withholdingCheckSettings.get'
+  | 'withholdingCheckSettings.update'
+  // Expense receipts by photo (BC14, ADR 0037).
+  | 'expenseReceipts.review'
+  | 'expenseReceipts.submit'
+  | 'expenseReceipts.mine'
+  | 'expenseReceipts.sites'
+  | 'expenseReceipt.resubmit'
+  | 'expenseReceipt.image'
+  | 'expenseReceipt.decide'
+  // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
+  | 'readyCheck.get';
 
 /** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
@@ -263,6 +304,19 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/dossier', methods: { GET: 'dossier.get' } },
   { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
   { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },
+  { path: '/agency-invoices', methods: { GET: 'agencyInvoices.get' } },
+  { path: '/agency-invoice-lines', methods: { POST: 'agencyInvoiceLines.create' } },
+  { path: '/agency-invoice-lines/:id', methods: { PATCH: 'agencyInvoiceLine.update' } },
+  { path: '/agency-invoice-lines/:id/decision', methods: { PUT: 'agencyInvoiceLine.decide' } },
+  { path: '/safety', methods: { GET: 'safety.get' } },
+  { path: '/safety-qualifications', methods: { POST: 'safetyQualifications.create' } },
+  { path: '/safety-qualifications/:id', methods: { PATCH: 'safetyQualification.update' } },
+  { path: '/worksites/:id/safety', methods: { GET: 'worksite.safety.get' } },
+  {
+    path: '/worksites/:id/safety-requirements',
+    methods: { PUT: 'worksite.safetyRequirements.set' },
+  },
+  { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
   { path: '/projects/:id', methods: { PATCH: 'project.update' } },
   {
@@ -283,6 +337,29 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/project-link/view', methods: { POST: 'projectLink.view' } },
   { path: '/project-link/photos/:photoId', methods: { POST: 'projectLink.photo' } },
   { path: '/visit-flags/:id/resolve', methods: { POST: 'visitFlag.resolve' } },
+  {
+    path: '/worksites/:id/crew-messages',
+    methods: { GET: 'worksite.crewMessages.list', POST: 'worksite.crewMessages.create' },
+  },
+  {
+    path: '/worksites/:id/snags',
+    methods: { GET: 'worksite.snags.list', POST: 'worksite.snags.create' },
+  },
+  { path: '/projects/:id/snags', methods: { GET: 'project.snags.list' } },
+  { path: '/snags/:id/actions', methods: { POST: 'snag.act' } },
+  {
+    path: '/snags/:id/photos/:photoId',
+    methods: { GET: 'snag.photo.get', PUT: 'snag.photo.put' },
+  },
+  {
+    path: '/worksites/:id/snag-links',
+    methods: { GET: 'worksite.snagLinks.list', POST: 'worksite.snagLinks.create' },
+  },
+  { path: '/snag-links/:id/revoke', methods: { POST: 'snagLink.revoke' } },
+  { path: '/snag-link/view', methods: { POST: 'snagLink.view' } },
+  { path: '/snag-link/photos/:photoId', methods: { POST: 'snagLink.photo' } },
+  { path: '/me/crew-messages', methods: { GET: 'me.crewMessages' } },
+  { path: '/me/crew-messages/:id/confirm', methods: { POST: 'me.crewMessage.confirm' } },
   { path: '/worksites', methods: { GET: 'worksites.list', POST: 'worksites.create' } },
   { path: '/worksites/:id', methods: { GET: 'worksite.get', PATCH: 'worksite.update' } },
   {
@@ -319,9 +396,20 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
   { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },
-  { path: '/trips', methods: { GET: 'trips.list' } },
+  { path: '/trips', methods: { GET: 'trips.list', POST: 'trips.create' } },
   { path: '/trips/:id', methods: { GET: 'trip.get' } },
   { path: '/trips/:id/corrections', methods: { POST: 'trip.corrections.create' } },
+  {
+    path: '/low-emission-zones',
+    methods: { GET: 'lowEmissionZones.list', POST: 'lowEmissionZones.create' },
+  },
+  { path: '/low-emission-zones/:id', methods: { PATCH: 'lowEmissionZone.update' } },
+  { path: '/low-emission-zones/:id/rules', methods: { POST: 'lowEmissionZone.rules.create' } },
+  { path: '/worksites/:id/low-emission-zone', methods: { PUT: 'worksite.lowEmissionZone.set' } },
+  {
+    path: '/low-emission-exceptions',
+    methods: { GET: 'lowEmissionExceptions.list', POST: 'lowEmissionExceptions.create' },
+  },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
@@ -388,6 +476,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'payrollMappings.list', POST: 'payrollMappings.create' },
   },
   { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
+  {
+    path: '/payroll-policy',
+    methods: { GET: 'payrollPolicy.get', PUT: 'payrollPolicy.update' },
+  },
   { path: '/photo-policy', methods: { GET: 'photoPolicy.get', PUT: 'photoPolicy.update' } },
   { path: '/rate-limit-alerts', methods: { GET: 'rateLimitAlerts.get' } },
   {
@@ -402,14 +494,6 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/work-orders/:id/photos/:photoId/share',
     methods: { PUT: 'workOrder.photo.share', DELETE: 'workOrder.photo.unshare' },
   },
-  // Expense receipts by photo (BC14, ADR 0036).
-  {
-    path: '/expense-receipts',
-    methods: { GET: 'expenseReceipts.review', POST: 'expenseReceipts.submit' },
-  },
-  { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
-  { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
-  { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
   { path: '/site-permits', methods: { GET: 'sitePermits.list', POST: 'sitePermits.create' } },
   {
     path: '/site-permits/:id',
@@ -419,12 +503,30 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/site-permit-settings',
     methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },
   },
+  // Counterparty withholding checks (BC3, ADR 0041): append-only, so no PATCH or DELETE.
   {
-    path: '/worksites/:id/crew-messages',
-    methods: { GET: 'crewMessages.site.list', POST: 'crewMessages.site.send' },
+    path: '/withholding-checks',
+    methods: { GET: 'withholdingChecks.list', POST: 'withholdingChecks.record' },
   },
-  { path: '/me/crew-messages', methods: { GET: 'crewMessages.mine' } },
-  { path: '/crew-messages/:id/confirmations', methods: { POST: 'crewMessages.confirm' } },
+  {
+    path: '/withholding-check-settings',
+    methods: { GET: 'withholdingCheckSettings.get', PUT: 'withholdingCheckSettings.update' },
+  },
+  // Expense receipts by photo (BC14, ADR 0037).
+  {
+    path: '/expense-receipts',
+    methods: { GET: 'expenseReceipts.review', POST: 'expenseReceipts.submit' },
+  },
+  { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
+  { path: '/expense-receipts/sites', methods: { GET: 'expenseReceipts.sites' } },
+  { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
+  { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
+  {
+    path: '/expense-receipts/:id/resubmission',
+    methods: { POST: 'expenseReceipt.resubmit' },
+  },
+  // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
+  { path: '/ready-check', methods: { GET: 'readyCheck.get' } },
 ];
 
 const PREFIX = `/api/${API_VERSION}`;

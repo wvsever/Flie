@@ -18,3 +18,24 @@ Belgian construction companies plan around days the whole crew is off: public ho
 ## Consequences
 
 One new table (`calendar_entries`, migration 0043) and a nullable `day_off_reason` on shifts. Published revisions made before this change hold no reason and read as none. The Plan page links to a new **Days off** page; the Plan routes load lazily together so the first download does not grow. Not in this slice: an iCalendar import, regional calendars or calendars per site, recurring days, counting days off in holiday balances or payroll (E2, BC5), reminders, and any statement that a day is off by law.
+
+## Amendment: a reason is optional on a day off (4 December 2026)
+
+Status: proposed, awaiting the owner's acceptance. Implemented locally with synthetic data.
+
+The owner's decision [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) says rules about days off advise and never block, and that Flie adds no field a person must complete before carrying on. The decision above made the server refuse a shift on a company day off without a reason (`company-day-off`) and the form keep **Add** disabled until one was typed. Nothing in the recorded law ([legal sources](../legal-sources.md), [regulatory register](../regulations-details.md)) makes such a reason a duty: the calendar is the company's own record, and working on a public holiday or a collective rest day has its own rules (replacement days, pay) that Flie does not check. The refusal was therefore a step Flie added, not an integrity check.
+
+- **The reason is optional.** The server plans the shift whether or not a reason is given. A reason is still kept with the shift when one is given on a day off; an empty or blank one is stored as none (`dayOffReason` null). The refusal `company-day-off` is gone; the shift's other checks (engagement, assignment, overlap, absence, archived site) are unchanged.
+- **The warning stays, neutral.** Before a shift is planned on a day off, the form names the day off and offers an optional reason field (**Reason for working on the day off (optional)**). The week counts its shifts on a day off without a reason in a neutral notice ("They stay planned; check that each one is meant") instead of an error, and marks those shifts in the warning colour, not the error colour. It no longer tells the planner to remove and plan them again.
+- **No editing of an existing shift's reason.** Adding a reason to a shift already planned would need a new versioned mutation of shifts; since the reason is now optional, nothing needs it, and it is left out to keep the change small.
+
+No migration: `day_off_reason` already accepts NULL.
+
+## Amendment: public holidays as a suggestion, and an optional source (4 December 2026)
+
+Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+
+- **Belgium's ten public holidays in one tap.** Art. 1 of the royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (Gazette 24 April 1974) lists ten public holidays, read on Justel on 4 December 2026 and recorded in the [legal sources](../legal-sources.md). The **Days off** page computes them in the browser for the year shown (fixed dates, and Easter Monday, Ascension Day and Whit Monday from Easter Sunday) and, while any of them is not yet covered by a public-holiday entry, offers **Add the 10 public holidays of …** with their names and the decree as their source. The administrator adds them with one tap through the existing route; nothing is added on its own. Replacement days for a holiday on a Sunday or another usual day off depend on the company and its sector and are not suggested.
+- **The source is optional.** Where a date comes from is no longer required, by hand or from a file: no duty asks for it, and the suggested holidays carry their source already. Migration 0060 makes `calendar_entries.origin` nullable, rebuilding the small table with its checks and index; existing rows keep their source. An entry without one shows none.
+
+The first decision's "Flie ships no calendar, no default dates" changes only in that Flie now suggests the ten statutory dates for the company to add. The reason for a shift planned on a day off is optional under the amendment above.

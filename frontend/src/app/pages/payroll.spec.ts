@@ -80,23 +80,26 @@ describe('Payroll', () => {
     expect(csv).not.toContain('Dee Example');
   });
 
-  it('refuses the download and names a used kind that has no code', async () => {
+  it('names a used kind that has no code once, and still lets the file be downloaded', async () => {
     await render({
       ...REFERENCE_WEEK,
       mapping: EARLIER,
     });
-    expect(root.querySelector('[role="alert"]')?.textContent).toContain(
+    expect(root.textContent).toContain(
       'These kinds of hours have no code in mapping version 2: Training (4:00).',
     );
-    expect(root.textContent).toContain('Totals that differ from the approved figures: 1.');
-    expect(root.textContent).toContain('-4:00');
-    expect(download()?.disabled).toBe(true);
+    // Advice, not an error: the file matches and can be downloaded (D-935cac80).
+    expect(root.querySelector('.notice-error')).toBeNull();
+    expect(root.textContent).toContain(
+      'The file matches the approved hours and leave to the minute.',
+    );
+    expect(download()?.disabled).toBe(false);
   });
 
   it('says when no mapping is in force, and builds an earlier file with a chosen version', async () => {
     await render({ ...REFERENCE_WEEK, mapping: null });
-    expect(root.textContent).toContain('No payroll mapping is in force for this week.');
-    expect(download()?.disabled).toBe(true);
+    expect(root.textContent).toContain('No payroll mapping is in force for this week');
+    expect(download()?.disabled).toBe(false);
 
     const select = root.querySelector<HTMLSelectElement>('#payroll-version');
     if (select === null) throw new Error('no version select');
@@ -106,6 +109,171 @@ describe('Payroll', () => {
     request.flush({ ...REFERENCE_WEEK, mapping: EARLIER });
     await settle(fixture);
     expect(root.textContent).toContain('Mapping version 2');
+  });
+
+  describe('with an agency worker (ADR 0038, amendment of 3 December 2026)', () => {
+    const AGENCY = {
+      employerId: '00000000-0000-4000-8000-0000000000e2',
+      employerName: 'Example Interim',
+      temporaryAgency: true,
+    };
+    const OWN = {
+      ...AGENCY,
+      employerId: '00000000-0000-4000-8000-0000000000e1',
+      employerName: 'Example Builders',
+      temporaryAgency: false,
+    };
+    const eight = 8 * 3_600_000;
+    const pat = {
+      workerId: '00000000-0000-4000-8000-00000000000e',
+      workerName: 'Pat Example',
+      timesheet: 'approved' as const,
+      revision: '3.1.0',
+      approvedAt: '2026-06-08T07:00:00.000Z',
+      dailyMs: [eight, eight, eight, eight, eight, 0, 0],
+      totalMs: 5 * eight,
+      absences: [],
+      engagements: [{ ...AGENCY, startsOn: '2026-05-04', endsOn: null }],
+    };
+    // Engaged by the agency Monday and Tuesday, then by the company.
+    const lou = {
+      ...pat,
+      workerId: '00000000-0000-4000-8000-00000000000f',
+      workerName: 'Lou Example',
+      engagements: [
+        { ...AGENCY, startsOn: '2026-05-04', endsOn: '2026-06-02' },
+        { ...OWN, startsOn: '2026-06-03', endsOn: null },
+      ],
+    };
+    const withAgency = (choice: PayrollWeek['agencyWorkers']): PayrollWeek => ({
+      ...REFERENCE_WEEK,
+      agencyWorkers: choice,
+      workers: [...REFERENCE_WEEK.workers, pat, lou],
+    });
+
+    const agencyRows = (): string[] =>
+      [...root.querySelectorAll('.payroll-agency tbody tr')].map((row) => row.textContent);
+
+    it('leaves the agency days out, lists them as paid by the agency and still matches', async () => {
+      await render(withAgency('leave-out'));
+      expect(root.textContent).toContain(
+        'Agency workers: days paid by a temporary work agency are left out of this file and listed below.',
+      );
+      expect(root.textContent).toContain('Paid by a temporary work agency');
+      expect(root.textContent).toContain('so these hours are not in the payroll file');
+      const rows = agencyRows();
+      expect(rows).toHaveLength(2);
+      expect(rows[0]).toContain('Pat Example');
+      expect(rows[0]).toContain('Example Interim');
+      expect(rows[0]).toContain('only with the agency this week');
+      expect(rows[0]).toContain('40:00');
+      expect(rows[1]).toContain('Lou Example');
+      expect(rows[1]).toContain('16:00');
+      expect(root.textContent).toContain(
+        'The file matches the approved hours and leave to the minute.',
+      );
+      const reconciled = [
+        ...root.querySelectorAll('.payroll-table:not(.payroll-agency) tbody tr'),
+      ].map((row) => row.textContent);
+      expect(reconciled.some((row) => row.includes('Pat Example'))).toBe(false);
+      expect(reconciled.find((row) => row.includes('Lou Example'))).toContain('24:00');
+
+      let written: Blob | null = null;
+      vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+        written = blob as Blob;
+        return 'blob:payroll';
+      });
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+      download()?.click();
+      const csv = (await (written as Blob | null)?.text()) ?? '';
+      expect(csv).not.toContain('Pat Example');
+      expect(csv).not.toContain('"Lou Example","2026-06-01"');
+      expect(csv).toContain('"Lou Example","2026-06-03"');
+      expect(csv.split('\r\n')[0]).not.toContain('agency');
+    });
+
+    it('marks the agency days in an extra column when the company chose so', async () => {
+      await render(withAgency('mark'));
+      expect(root.textContent).toContain('with the agency in an extra “agency” column');
+      expect(agencyRows()).toHaveLength(2);
+      expect(root.textContent).toContain('These hours are in the file, marked with the agency');
+      let written: Blob | null = null;
+      vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+        written = blob as Blob;
+        return 'blob:payroll';
+      });
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+      download()?.click();
+      const csv = (await (written as Blob | null)?.text()) ?? '';
+      expect(csv.split('\r\n')[0]).toContain('"agency"');
+      expect(csv).toContain('"Pat Example","2026-06-01","worked","EX-100","480"');
+      expect(csv).toContain('"Example Interim"');
+    });
+
+    it('includes them like anyone else, with no listing, when the company chose so', async () => {
+      await render(withAgency('include'));
+      expect(root.textContent).toContain('are in this file like any other day');
+      expect(agencyRows()).toHaveLength(0);
+      expect(root.textContent).toContain(
+        'The file matches the approved hours and leave to the minute.',
+      );
+    });
+  });
+
+  it('builds the whole month from its weeks on this device, with empty codes where none is set', async () => {
+    await render(REFERENCE_WEEK);
+    const month = root.querySelector<HTMLInputElement>('#payroll-month');
+    if (month === null) throw new Error('no month field');
+    month.value = '2026-06';
+    month.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    let written: Blob | null = null;
+    vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+      written = blob as Blob;
+      return 'blob:payroll';
+    });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    const button = [...root.querySelectorAll<HTMLButtonElement>('button')].find((b) =>
+      b.textContent.includes('Download the file for the month'),
+    );
+    button?.click();
+    await settle(fixture);
+    const asked = http.match((req) => req.url.startsWith('/api/v1/payroll/week?week='));
+    expect(asked.map((req) => req.request.url)).toEqual([
+      '/api/v1/payroll/week?week=2026-06-01',
+      '/api/v1/payroll/week?week=2026-06-08',
+      '/api/v1/payroll/week?week=2026-06-15',
+      '/api/v1/payroll/week?week=2026-06-22',
+      '/api/v1/payroll/week?week=2026-06-29',
+    ]);
+    asked.forEach((req, index) => {
+      req.flush(
+        index === 0
+          ? REFERENCE_WEEK
+          : { ...REFERENCE_WEEK, week: req.request.url.slice(-10), workers: [] },
+      );
+    });
+    await settle(fixture);
+    expect(root.textContent).toContain('File built with');
+    const csv = await (written as Blob | null)?.text();
+    expect(csv).toContain('"Ana Example","2026-06-04","holiday","EX-200"');
+
+    button?.click();
+    await settle(fixture);
+    http
+      .match((req) => req.url.startsWith('/api/v1/payroll/week?week='))
+      .forEach((req, index) => {
+        req.flush({
+          ...REFERENCE_WEEK,
+          week: req.request.url.slice(-10),
+          mapping: index === 1 ? null : REFERENCE_MAPPING,
+          workers: index === 1 ? REFERENCE_WEEK.workers : [],
+        });
+      });
+    await settle(fixture);
+    // A week without a mapping is in the file with empty codes, named once (ADR 0023).
+    expect(root.textContent).toContain('File built with');
+    expect(root.textContent).toContain('have an empty code');
   });
 });
 

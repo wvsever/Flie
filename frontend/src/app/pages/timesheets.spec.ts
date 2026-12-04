@@ -68,6 +68,47 @@ describe('Timesheets', () => {
     ).toBe(false);
   });
 
+  it('approves all ready weeks with the per-row request, and leaves the rest as they are', async () => {
+    const kim = { ...ROW, workerId: 'w2', workerName: 'Kim Roofer', revision: '7.2' };
+    const lee = { ...ROW, workerId: 'w3', workerName: 'Lee Mason', revision: '2.1' };
+    const running = { ...ROW, workerId: 'w4', workerName: 'Sam Running', openSessions: 1 };
+    const { http, fixture, root } = await render('supervisor', [ROW, kim, lee, running]);
+    const all = [...root.querySelectorAll('button')].find((button) =>
+      button.textContent.includes('Approve all ready weeks'),
+    );
+    expect(all?.textContent).toContain('(3)');
+    all?.click();
+    await settle(fixture);
+    for (const [row, status] of [
+      [ROW, 200],
+      [kim, 409],
+      [lee, 200],
+    ] as const) {
+      const request = http.expectOne({ method: 'POST', url: '/api/v1/timesheets/approve' });
+      expect(request.request.body).toMatchObject({
+        workerId: row.workerId,
+        revision: row.revision,
+      });
+      if (status === 200) request.flush({});
+      else
+        request.flush(
+          { status: 409, reason: 'stale-revision' },
+          { status: 409, statusText: 'Conflict' },
+        );
+      await settle(fixture);
+    }
+    http
+      .expectOne((request) => request.url.startsWith('/api/v1/timesheets?week='))
+      .flush({ timesheets: [{ ...ROW, state: 'approved' }, kim, { ...lee, state: 'approved' }] });
+    await settle(fixture);
+    expect(root.textContent).toContain('Weeks approved: 2 of 3.');
+  });
+
+  it('offers no bulk approval for a single ready week', async () => {
+    const { root } = await render('supervisor', [ROW]);
+    expect(root.textContent).not.toContain('Approve all ready weeks');
+  });
+
   it('offers the CSV download to administrators only', async () => {
     const admin = await render('admin', [ROW]);
     expect(admin.root.querySelector('a[download]')?.getAttribute('href')).toMatch(

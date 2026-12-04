@@ -184,14 +184,22 @@ export const AUDIT_RECORD_TYPES = [
   'customer-access',
   'visit',
   'visit-flag',
+  // Low-emission zones (BC21): a zone is never deleted, so its events stay; a kept exception's
+  // events go once the exception does.
+  'low-emission-zone',
+  'low-emission-exception',
+  // Crew messages (BC20): their events go with the message under plan retention.
+  'crew-message',
   'calendar-entry',
-  // Expense receipts (BC14, ADR 0036): their events go with them, and after them once the
-  // audit period has passed.
-  'expense-receipt',
+  // Snags (BC19): their events go with the snag under work-order retention.
+  'snag',
+  // Read-only snag links (BC19): their events go once the link itself is deleted.
+  'snag-link',
   // Site permits (BC16): their events go once the permit itself is deleted.
   'site-permit',
-  // Crew messages (BC20): their events go once the message itself is deleted.
-  'crew-message',
+  // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
+  // audit period has passed.
+  'expense-receipt',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

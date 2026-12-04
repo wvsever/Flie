@@ -7,6 +7,7 @@ import type {
   VehicleStore,
 } from '../../application/vehicles';
 import type { LocalDate } from '../../domain/dates';
+import type { EuroStandard, Fuel, VehicleCategory } from '../../domain/low-emission-zones';
 import type {
   OdometerUnit,
   Readings,
@@ -23,6 +24,9 @@ interface VehicleRow {
   odometer_unit: OdometerUnit;
   state: 'active' | 'archived';
   version: number;
+  fuel: Fuel | null;
+  vehicle_category: VehicleCategory | null;
+  euro_standard: EuroStandard | null;
 }
 
 interface AssignmentRow {
@@ -48,6 +52,7 @@ interface TripRow {
   recorded_by: string;
   recorded_at: string;
   version: number;
+  late_reason: string | null;
   vehicle_label: string;
   plate: string | null;
   odometer_unit: OdometerUnit;
@@ -75,6 +80,9 @@ const toVehicle = (r: VehicleRow): Vehicle => ({
   unit: r.odometer_unit,
   state: r.state,
   version: r.version,
+  fuel: r.fuel,
+  category: r.vehicle_category,
+  euroStandard: r.euro_standard,
 });
 
 const toAssignment = (r: AssignmentRow): VehicleAssignment => ({
@@ -113,6 +121,7 @@ const toTrip = (r: TripRow, corrections: readonly CorrectionView[]): TripView =>
   recordedBy: r.recorded_by,
   recordedAt: r.recorded_at,
   version: r.version,
+  lateReason: r.late_reason,
   vehicleLabel: r.vehicle_label,
   plate: r.plate,
   unit: r.odometer_unit,
@@ -182,10 +191,21 @@ export class D1VehicleStore implements VehicleStore {
     await this.db.batch([
       this.db
         .prepare(
-          `INSERT INTO vehicles (id, label, plate, odometer_unit, state, version, created_at, updated_at)
-           VALUES (?, ?, ?, ?, 'active', 1, ?, ?)`,
+          `INSERT INTO vehicles (id, label, plate, odometer_unit, state, version, created_at, updated_at,
+             fuel, vehicle_category, euro_standard)
+           VALUES (?, ?, ?, ?, 'active', 1, ?, ?, ?, ?, ?)`,
         )
-        .bind(vehicle.id, vehicle.label, vehicle.plate, vehicle.unit, now, now),
+        .bind(
+          vehicle.id,
+          vehicle.label,
+          vehicle.plate,
+          vehicle.unit,
+          now,
+          now,
+          vehicle.fuel,
+          vehicle.category,
+          vehicle.euroStandard,
+        ),
       this.audit(actorId, 'vehicle.created', 'vehicle', vehicle.id, now, { unit: vehicle.unit }),
     ]);
   }
@@ -210,6 +230,15 @@ export class D1VehicleStore implements VehicleStore {
     if (patch.state !== undefined) {
       sets.push('state = ?');
       values.push(patch.state);
+    }
+    for (const [column, value] of [
+      ['fuel', patch.fuel],
+      ['vehicle_category', patch.category],
+      ['euro_standard', patch.euroStandard],
+    ] as const) {
+      if (value === undefined) continue;
+      sets.push(`${column} = ?`);
+      values.push(value);
     }
     const [result] = await this.db.batch([
       this.db
@@ -370,8 +399,9 @@ export class D1VehicleStore implements VehicleStore {
       this.db
         .prepare(
           `INSERT INTO vehicle_trips (id, vehicle_id, worker_id, trip_date, recorded_start_reading, recorded_end_reading,
-             start_reading, end_reading, purpose, worksite_id, recorded_by, recorded_at, version, updated_at)
-           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?5, ?6, ?7, ?8, ?9, ?10, 1, ?10
+             start_reading, end_reading, purpose, worksite_id, recorded_by, recorded_at, version, updated_at,
+             late_reason)
+           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?5, ?6, ?7, ?8, ?9, ?10, 1, ?10, ?11
            WHERE NOT ${OVERLAP('?2', '?5', '?6', '?1')}
            ON CONFLICT (id) DO NOTHING`,
         )
@@ -386,14 +416,19 @@ export class D1VehicleStore implements VehicleStore {
           trip.worksiteId,
           trip.recordedBy,
           trip.recordedAt,
+          trip.lateReason,
         ),
       this.audit(
         trip.recordedBy,
-        'trip.recorded',
+        trip.lateReason === null ? 'trip.recorded' : 'trip.recorded-for-worker',
         'trip',
         trip.id,
         trip.recordedAt,
-        { vehicleId: trip.vehicleId, workerId: trip.workerId },
+        {
+          vehicleId: trip.vehicleId,
+          workerId: trip.workerId,
+          ...(trip.lateReason === null ? {} : { reason: trip.lateReason }),
+        },
         true,
       ),
     ]);

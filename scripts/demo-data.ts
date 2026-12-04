@@ -15,6 +15,7 @@
  *
  * Usage:
  *   node scripts/demo-data.ts [--reset] [--language nl|fr] [--crew 25] [--port 8790]
+ *   (the port defaults to 8790 plus CHECK_PORT_OFFSET, scripts/ports.ts)
  *   node scripts/demo-data.ts --rehearse   (throwaway database, then checks)
  *   node scripts/demo-data.ts --serve      (throwaway database, then keeps serving; for the guide's browser test)
  *   node scripts/demo-data.ts --snapshot database/seed/demo-company.sql
@@ -27,6 +28,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
+  CREW_MESSAGES,
+  SNAG_LINK_LABEL,
+  SNAGS,
   FIRST_NAMES,
   SITES,
   SURNAMES,
@@ -38,6 +42,7 @@ import {
 } from './demo-fixtures.ts';
 import { sitePhoto, type PhotoScene } from './demo-photos.ts';
 import { freshLocalDatabase } from './local-d1.ts';
+import { checkPort } from './ports.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
@@ -52,7 +57,7 @@ const { values: options } = parseArgs({
     serve: { type: 'boolean', default: false },
     snapshot: { type: 'string' },
     language: { type: 'string', default: 'nl' },
-    port: { type: 'string', default: '8790' },
+    port: { type: 'string', default: String(checkPort(undefined, 8790)) },
     crew: { type: 'string', default: '0' },
   },
 });
@@ -730,6 +735,64 @@ function historyStatements(): string[] {
   ];
 }
 
+/*
+ * A temporary agency worker (BC15, ADR 0038): a temporary work agency placed one worker without a
+ * phone at Mechelen for the two weeks before this one, and the engagement ended last Friday. His
+ * paper week sheets are entered like the roofers'. Outside the core cast, so their names stay.
+ */
+const agencyIds = { employer: randomUUID(), worker: randomUUID() };
+const agencyFrom = twoWeeksAgo;
+const agencyUntil = addDays(lastWeek, 4);
+/** Minutes on his week sheets, per week start, as the approved weeks will hold them. */
+const agencyMinutes = new Map<string, number>();
+
+function agencyStatements(): string[] {
+  const adjustments: string[] = [];
+  const audits: string[] = [];
+  const actor = userOf('sup1');
+  for (let date = agencyFrom; date <= agencyUntil; date = addDays(date, 1)) {
+    if (!isWorkday(date)) continue;
+    // 07:30 to 16:00 with half an hour's break, and to 14:00 on Fridays: 38 hours a week.
+    const stop = isoWeekday(date) === 5 ? 14 * 60 : 16 * 60;
+    const week = mondayOf(date);
+    agencyMinutes.set(week, (agencyMinutes.get(week) ?? 0) + stop - (7 * 60 + 30) - 30);
+    const entered = instant(addDays(date, 1), 7 * 60 + 50);
+    for (const [type, minutes] of [
+      ['start', 7 * 60 + 30],
+      ['break', 12 * 60],
+      ['resume', 12 * 60 + 30],
+      ['stop', stop],
+    ] as const) {
+      const at = instant(date, minutes);
+      adjustments.push(
+        row(
+          randomUUID(),
+          agencyIds.worker,
+          'add',
+          type,
+          at,
+          type === 'start' ? siteIds.mechelen : null,
+          null,
+          text.agency.sheet,
+          actor,
+          entered,
+        ),
+      );
+      audits.push(
+        `(${q(randomUUID())}, ${q(actor)}, 'time.added', 'worker-time', ${q(agencyIds.worker)}, ${q(entered)}, json_object('reason', ${q(text.agency.sheet)}, 'occurredAt', ${q(at)}))`,
+      );
+    }
+  }
+  return [
+    `INSERT INTO employers (id, display_name, own_company, temporary_agency, created_at, updated_at) VALUES ${row(agencyIds.employer, text.agency.name, 0, 1, setupAt, setupAt)};`,
+    `INSERT INTO workers (id, display_name, user_id, active, created_at, updated_at) VALUES ${row(agencyIds.worker, text.agency.worker, null, 1, setupAt, setupAt)};`,
+    `INSERT INTO engagements (id, worker_id, employer_id, starts_on, ends_on, posting_status, created_at, updated_at) VALUES ${row(randomUUID(), agencyIds.worker, agencyIds.employer, agencyFrom, agencyUntil, 'domestic', setupAt, setupAt)};`,
+    `INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES ${row(randomUUID(), agencyIds.worker, siteIds.mechelen, 'crew', agencyFrom, agencyUntil, setupAt, setupAt)};`,
+    `INSERT INTO time_adjustments (id, worker_id, kind, event_type, occurred_at, worksite_id, target_event_id, reason, actor_user_id, created_at) VALUES ${adjustments.join(',\n')};`,
+    `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES ${audits.join(',\n')};`,
+  ];
+}
+
 // ---------------------------------------------------------------------------
 // 3. The running Worker.
 
@@ -1309,15 +1372,25 @@ interface TripOutcome {
   readonly trip: { readonly id: string; readonly version: number };
 }
 
-/** Three vehicles: two vans with drivers who logged last week's trips, and one in the pool. */
+/**
+ * Three vehicles: two vans with drivers who logged last week's trips, and one in the pool. The
+ * vans' emission facts are recorded (BC21): an older diesel and a newer one; the pick-up's are
+ * not, so the zone check says it was not checked.
+ */
 async function vehicles(): Promise<number> {
-  const drivers: [PersonKey, string, number][] = [
-    ['e1', text.vehicles.van1, 48_210],
-    ['sup1', text.vehicles.van2, 112_840],
+  const drivers: [PersonKey, string, number, string][] = [
+    ['e1', text.vehicles.van1, 48_210, 'euro-5'],
+    ['sup1', text.vehicles.van2, 112_840, 'euro-6d'],
   ];
   let trips = 0;
-  for (const [key, label, odometer] of drivers) {
-    const { id } = await api<{ id: string }>('admin', 'POST', '/vehicles', { label, unit: 'km' });
+  for (const [key, label, odometer, euroStandard] of drivers) {
+    const { id } = await api<{ id: string }>('admin', 'POST', '/vehicles', {
+      label,
+      unit: 'km',
+      fuel: 'diesel',
+      category: 'n1',
+      euroStandard,
+    });
     await api('admin', 'POST', `/vehicles/${id}/assignments`, {
       workerId: workerOf(key),
       startsOn: setupDate,
@@ -1361,19 +1434,72 @@ async function vehicles(): Promise<number> {
 }
 
 /**
- * Expense receipts (BC14, ADR 0036): approved, rejected with a reason and waiting. Built with
- * a generated photo; a snapshot holds the receipts without photos, since the public demo has
- * no storage.
+ * An invented low-emission zone (BC21, ADR 0035) around the Brugge site, with a rule that keeps
+ * diesel cars and vans below Euro 6 out. Its name and source say it is made up: the demo claims
+ * nothing about a real city. Van 1's driver works there, so the Plan page warns; the first of
+ * those days is kept with a reason.
+ */
+async function lowEmissionZone(): Promise<number> {
+  const zone = await api<{ id: string }>('admin', 'POST', '/low-emission-zones', {
+    name: text.zone.name,
+  });
+  const rule = await api<{ id: string }>('admin', 'POST', `/low-emission-zones/${zone.id}/rules`, {
+    effectiveFrom: setupDate,
+    sourceTitle: text.zone.source,
+    sourceUrl: 'https://low-emission-zone.example.invalid/demo-rule',
+    sourceCheckedOn: setupDate,
+    criteria: [
+      { fuel: 'diesel', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-6' },
+      { fuel: 'petrol', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-2' },
+      { fuel: 'electric', categories: ['m1', 'n1', 'n2', 'n3'], access: 'allowed' },
+    ],
+  });
+  await api('admin', 'PUT', `/worksites/${siteIds.bruges}/low-emission-zone`, { zoneId: zone.id });
+  const { vehicles: list } = await api<{ vehicles: { id: string; label: string }[] }>(
+    'admin',
+    'GET',
+    '/vehicles',
+  );
+  const van = list.find((vehicle) => vehicle.label === text.vehicles.van1);
+  if (van === undefined) throw new Error('Van 1 is missing.');
+  // The first day Dries is actually planned in Brugge with the van, so the Plan page shows it.
+  const planned = await api<{ shifts: { workerId: string; worksiteId: string; date: string }[] }>(
+    'admin',
+    'GET',
+    `/plan?from=${today}&to=${addDays(today, 13)}`,
+  );
+  const day = planned.shifts
+    .filter((shift) => shift.workerId === workerOf('e1') && shift.worksiteId === siteIds.bruges)
+    .map((shift) => shift.date)
+    .sort()[0];
+  if (day === undefined) throw new Error('Dries has no shift in Brugge in the next two weeks.');
+  await api('admin', 'POST', '/low-emission-exceptions', {
+    id: randomUUID(),
+    vehicleId: van.id,
+    worksiteId: siteIds.bruges,
+    date: day,
+    ruleId: rule.id,
+    reason: text.zone.kept,
+  });
+  return 1;
+}
+
+/**
+ * Expense receipts (BC14, ADR 0037): approved, rejected with a reason and waiting, and one
+ * rejected for its amount and sent again corrected, waiting with its history (ADR 0037
+ * amendment). Built with a generated photo; a snapshot holds the receipts without photos, since
+ * the public demo has no storage.
  */
 async function expenseReceipts(): Promise<number> {
-  const planned: [PersonKey, number, number, string, keyof DemoText['receipts'], string | null][] =
-    [
-      ['e1', 6, 650, 'parking', 'parking', 'approve'],
-      ['e2', 5, 4_120, 'fuel', 'fuel', 'reject'],
-      ['e6', 4, 1_895, 'small-material', 'material', 'approve'],
-      ['e1', 2, 1_200, 'toll', 'toll', null],
-      ['e6', 1, 480, 'public-transport', 'ticket', null],
-    ];
+  type Decision = 'approve' | 'reject' | 'correct' | null;
+  const planned: [PersonKey, number, number, string, keyof DemoText['receipts'], Decision][] = [
+    ['e1', 6, 650, 'parking', 'parking', 'approve'],
+    ['e2', 5, 4_120, 'fuel', 'fuel', 'reject'],
+    ['e6', 4, 1_895, 'small-material', 'material', 'approve'],
+    ['e1', 2, 1_200, 'toll', 'toll', null],
+    ['e6', 1, 480, 'public-transport', 'ticket', null],
+    ['e1', 3, 3_850, 'meal', 'meal', 'correct'],
+  ];
   let receipts = 0;
   for (const [key, back, amountCents, category, note, decision] of planned) {
     // The latest workday at least `back` days ago on which the person works on a site.
@@ -1414,9 +1540,20 @@ async function expenseReceipts(): Promise<number> {
     }
     if (decision !== null) {
       await api(supervisorOf[site] ?? 'admin', 'POST', `/expense-receipts/${id}/decision`, {
-        decision,
+        decision: decision === 'approve' ? 'approve' : 'reject',
         version: 1,
-        ...(decision === 'reject' ? { reason: text.receipts.rejected } : {}),
+        ...(decision === 'approve'
+          ? {}
+          : { reason: decision === 'reject' ? text.receipts.rejected : text.receipts.wrongAmount }),
+      });
+    }
+    if (decision === 'correct') {
+      // The worker typed 38,50 for a receipt of 35,80; corrected, it waits for a decision again.
+      await api(key, 'POST', `/expense-receipts/${id}/resubmission`, {
+        ...details,
+        mutationId: randomUUID(),
+        version: 2,
+        amountCents: amountCents - 270,
       });
     }
     receipts += 1;
@@ -1549,20 +1686,24 @@ const SITE_REGION: Partial<Record<SiteKey, 'flanders' | 'brussels' | 'wallonia'>
 };
 
 /**
- * Project scope for BC2's coming rules: the house and the flats as main contractor, the school's
- * cleaning as a subcontractor. The offices keep theirs unrecorded, so the card says what is
- * missing. Recorded before evidence is kept, so the kept records name them.
+ * Project scope, read by the declaration of works (ADR 0042): the house and the flats as main
+ * contractor, the school's cleaning as a subcontractor. The house needs a declaration above
+ * €30,000 and its works need no prior notice; the flats need one because the company engaged two
+ * subcontractors, and its works need a prior notice. The offices keep theirs unrecorded, so the
+ * card says what is missing. Recorded before evidence is kept, so the kept records name them.
  */
 const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
   house: {
     contractValueExclVatEur: 180_000,
     contractRole: 'main-contractor',
     subcontractingLevels: 0,
+    priorNotice: false,
   },
   flats: {
     contractValueExclVatEur: 1_650_000,
     contractRole: 'main-contractor',
     subcontractingLevels: 1,
+    priorNotice: true,
   },
   school: {
     contractValueExclVatEur: 42_000,
@@ -1573,7 +1714,9 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
 
 /**
  * The chain of the flats project (BC2, ADR 0030): the client, the company as main contractor
- * and its two subcontractors, one declaration recorded and one not yet. Synthetic company
+ * with its own declaration recorded, and its two subcontractors, one declaration recorded and
+ * one not yet. Appartementen Mechelen has no site declaration, so its card starts from the
+ * company's reference and contract (ADR 0030 amendment of 4 December 2026). Synthetic company
  * numbers and references only; nothing is sent anywhere.
  */
 async function projectChain(): Promise<number> {
@@ -1589,6 +1732,10 @@ async function projectChain(): Promise<number> {
     companyNumber: '0123456749',
     ownCompany: true,
     contractValueExclVatCents: 165_000_000,
+    startsOn: weeks[0],
+    declarationStatus: 'declared',
+    declarationReference: 'SYNTHDEM00005',
+    declaredOn: weeks[0],
   });
   await add({
     role: 'subcontractor',
@@ -1597,7 +1744,7 @@ async function projectChain(): Promise<number> {
     companyNumber: '0876543270',
     contractValueExclVatCents: 18_500_000,
     declarationStatus: 'declared',
-    declarationReference: 'SYNTH-30BIS-0001',
+    declarationReference: 'SYNTH30B00001',
     declaredOn: weeks[0],
   });
   await add({
@@ -1608,6 +1755,50 @@ async function projectChain(): Promise<number> {
     contractValueExclVatCents: 9_200_000,
   });
   return 4;
+}
+
+/**
+ * Counterparty withholding checks (BC3, ADR 0041), recorded by hand as if the office had read
+ * them from the official service: the roofer checked this morning with no obligation reported,
+ * after an earlier attempt when the service gave no answer; an invented facade company, paid
+ * without a project chain, checked three weeks ago with an obligation reported, so it shows as
+ * stale; the electrician never checked, so it shows as unknown. Synthetic company numbers and
+ * references only; no service is consulted and no amount is computed.
+ */
+async function withholdingChecks(): Promise<{ checks: number; counterparties: number }> {
+  const daysAgo = (days: number, hour: number): string =>
+    new Date(now - days * 86_400_000 - hour * 3_600_000).toISOString();
+  const checks: Record<string, unknown>[] = [
+    {
+      companyNumber: '0876543270',
+      counterpartyName: text.roofer,
+      checkedAt: daysAgo(12, 3),
+      outcome: 'unavailable',
+      evidenceReference: null,
+    },
+    {
+      companyNumber: '0876543270',
+      counterpartyName: text.roofer,
+      checkedAt: daysAgo(0, 2),
+      outcome: 'no-obligation',
+      evidenceReference: 'SYNTH-WITHHOLDING-0001',
+    },
+    {
+      companyNumber: '0203040596',
+      counterpartyName: text.withholdingFacades,
+      checkedAt: daysAgo(21, 4),
+      outcome: 'obligation',
+      evidenceReference: 'SYNTH-WITHHOLDING-0002',
+    },
+  ];
+  for (const check of checks)
+    await api('admin', 'POST', '/withholding-checks', { id: randomUUID(), ...check });
+  const listing = await api<{ checks: unknown[]; counterparties: unknown[] }>(
+    'admin',
+    'GET',
+    '/withholding-checks',
+  );
+  return { checks: listing.checks.length, counterparties: listing.counterparties.length };
 }
 
 /**
@@ -1689,6 +1880,12 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
     });
     own += 1;
   }
+  // A roofer who starts in ten days: listed already, so his documents can be recorded first.
+  await api('admin', 'POST', '/workers', {
+    displayName: text.upcomingWorker,
+    employerId: employerIds.roofer,
+    startsOn: addDays(today, 10),
+  });
   await add({
     workerId: workerOf('el1'),
     kind: 'qualification',
@@ -1696,11 +1893,140 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
     validFrom: setupDate,
     validUntil: addDays(today, 700),
   });
-  return { documents: 6, domestic: own };
+  // A worker at the Mechelen flats whose work-platform qualification ended last week: a gap in
+  // the ready-to-start check for the office and for the site's supervisor (BC11, amendment).
+  await add({
+    workerId: workerOf('e4'),
+    kind: 'qualification',
+    label: text.endedQualification,
+    validFrom: setupDate,
+    validUntil: addDays(today, -6),
+  });
+  return { documents: 7, domestic: own };
 }
 
 /**
- * Site permits (BC16, ADR 0035): a container on the road at the Mechelen flats that ends this
+ * Agency invoices (BC15, ADR 0038): the office approves both of the agency worker's weeks, types
+ * the agency's invoice lines and accepts the one that matches. Last week's invoice lists two
+ * hours more than were approved and waits for a decision, for the visitor to accept or dispute.
+ */
+async function agencyInvoices(): Promise<{ readonly lines: number; readonly open: number }> {
+  let open = 0;
+  for (const week of [twoWeeksAgo, lastWeek]) {
+    const { timesheets } = await api<{ timesheets: TimesheetRow[] }>(
+      'admin',
+      'GET',
+      `/timesheets?week=${week}`,
+    );
+    const found = timesheets.find((t) => t.workerId === agencyIds.worker);
+    if (found === undefined) throw new Error(`no agency week ${week}`);
+    await api('admin', 'POST', '/timesheets/approve', {
+      workerId: agencyIds.worker,
+      week,
+      revision: found.revision,
+    });
+    const approved = agencyMinutes.get(week) ?? 0;
+    const { line } = await api<{ line: { id: string; version: number } }>(
+      'admin',
+      'POST',
+      '/agency-invoice-lines',
+      {
+        id: randomUUID(),
+        employerId: agencyIds.employer,
+        week,
+        workerId: agencyIds.worker,
+        invoiceReference: `${text.agency.reference}-${week === lastWeek ? '0002' : '0001'}`,
+        invoicedMinutes: week === lastWeek ? approved + 120 : approved,
+      },
+    );
+    if (week === lastWeek) {
+      open += 1;
+      continue;
+    }
+    await api('admin', 'PUT', `/agency-invoice-lines/${line.id}/decision`, {
+      version: line.version,
+      decision: 'accepted',
+      note: null,
+      approvedMinutes: approved,
+    });
+  }
+  return { lines: 2, open };
+}
+
+/**
+ * Safety qualifications (BC8, ADR 0039): Rijwoning Brugge requires basic safety training and
+ * working at height, as the company's own choice. Dries holds both, his height training ending
+ * in three weeks; one roofer's height training ended last month; the other roofer is exempt from
+ * basic safety training on the adviser's word and has no height training recorded, so the plan
+ * warns for both roofers. The electrician holds first aid. Synthetic references only.
+ */
+async function safety(): Promise<{ records: number; warned: number }> {
+  let records = 0;
+  const add = async (key: PersonKey, body: Record<string, unknown>): Promise<void> => {
+    await api('admin', 'POST', '/safety-qualifications', {
+      id: randomUUID(),
+      workerId: workerOf(key),
+      ...body,
+    });
+    records += 1;
+  };
+  await api('admin', 'PUT', `/worksites/${siteIds.bruges}/safety-requirements`, {
+    version: 0,
+    kinds: ['basic-safety', 'work-at-height'],
+  });
+  const issuer = text.safety.issuer;
+  for (const key of ['e1', 'e2', 'r1'] as const)
+    await add(key, {
+      kind: 'basic-safety',
+      label: 'VCA (demo)',
+      issuer,
+      reference: `SYNTH-VCA-${key.toUpperCase()}`,
+      obtainedOn: setupDate,
+      validUntil: addDays(today, 900),
+    });
+  await add('e1', {
+    kind: 'work-at-height',
+    issuer,
+    reference: 'SYNTH-H-E1',
+    obtainedOn: setupDate,
+    validUntil: addDays(today, 21),
+  });
+  await add('e2', {
+    kind: 'work-at-height',
+    issuer,
+    reference: 'SYNTH-H-E2',
+    obtainedOn: setupDate,
+    validUntil: addDays(today, 600),
+  });
+  await add('r1', {
+    kind: 'work-at-height',
+    issuer,
+    reference: 'SYNTH-H-R1',
+    obtainedOn: addDays(setupDate, -1000),
+    validUntil: addDays(today, -30),
+  });
+  await add('r2', {
+    kind: 'basic-safety',
+    obtainedOn: setupDate,
+    exemptionReason: text.safety.exemption,
+  });
+  await add('el1', {
+    kind: 'first-aid',
+    issuer,
+    reference: 'SYNTH-FA-EL1',
+    obtainedOn: setupDate,
+    validUntil: addDays(today, 400),
+  });
+  const site = await api<{ crew: { qualifications: unknown[] }[]; kinds: string[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.bruges}/safety`,
+  );
+  return { records, warned: site.kinds.length === 2 ? site.crew.length : 0 };
+}
+
+/**
+ * Site permits (BC16, ADR 0036): a container on the road at the Mechelen flats that ends this
  * Friday while work is planned there next week, so the Plan shows the gap and the Overview
  * reminds the office; a scaffold in Ghent valid for weeks; a parking ban in Leuven, which the
  * other supervisor reads. Invented references only; nothing is requested from any authority.
@@ -1897,31 +2223,100 @@ async function customerVisits(): Promise<number> {
 }
 
 /**
- * A safety note from the school's supervisor to its crew of two for today (BC20, ADR 0034), in the
- * demo's language with a version in the other, asking each to confirm. One worker confirmed; the
- * other has not yet, so the site page shows who did.
+ * Crew messages (BC20, ADR 0034): the school site's supervisor sends today's crew a safety note
+ * in the demo's language with a version in the other one, typed as a person would, and asks
+ * them to confirm; one worker has confirmed in the other language. The administrator sends the
+ * house's crew an instruction for tomorrow without a translation. Returns the recipients of the
+ * safety note.
  */
 async function crewMessages(): Promise<number> {
   const other: DemoLanguage = language === 'nl' ? 'fr' : 'nl';
-  const id = randomUUID();
-  const sent = await api<{ recipients: number }>(
-    'sup2',
-    'POST',
-    `/worksites/${siteIds.leuven}/crew-messages`,
-    {
-      id,
-      date: today,
-      kind: 'safety',
-      originalLanguage: language,
-      askConfirmation: true,
-      texts: [
-        { language, body: text.crewMessage[language] },
-        { language: other, body: text.crewMessage[other] },
-      ],
-    },
-  );
-  await api('e6', 'POST', `/crew-messages/${id}/confirmations`, { mutationId: randomUUID() });
-  return sent.recipients;
+  interface Sent {
+    readonly id: string;
+    readonly recipients: readonly { readonly workerId: string }[];
+  }
+  const note = await api<Sent>('sup2', 'POST', `/worksites/${siteIds.leuven}/crew-messages`, {
+    id: randomUUID(),
+    date: today,
+    kind: 'safety',
+    originalLanguage: language,
+    body: CREW_MESSAGES[language].safety,
+    requiresConfirmation: true,
+    translations: [{ language: other, body: CREW_MESSAGES[other].safety }],
+  });
+  await api('e6', 'POST', `/me/crew-messages/${note.id}/confirm`, { language: other });
+  await api('admin', 'POST', `/worksites/${siteIds.bruges}/crew-messages`, {
+    id: randomUUID(),
+    date: addDays(today, 1),
+    kind: 'instruction',
+    originalLanguage: language,
+    body: CREW_MESSAGES[language].instruction,
+    requiresConfirmation: false,
+    translations: [],
+  });
+  return note.recipients.length;
+}
+
+/**
+ * Snags at the Bruges house's handover (BC19): one open for the roofer, one fixed and waiting
+ * for acceptance, one accepted. Recorded by the administrator, who may act on every site, so the
+ * list does not depend on who works there today. No photos: the public demo has no storage.
+ */
+async function snags(): Promise<number> {
+  interface Recorded {
+    readonly id: string;
+    readonly version: number;
+  }
+  const site = siteIds.bruges;
+  const recorded: Recorded[] = [];
+  for (const [index, item] of SNAGS[language].entries()) {
+    const body = {
+      id: randomUUID(),
+      location: item.location,
+      description: item.description,
+      responsibleEmployerId: index === 0 ? employerIds.roofer : employerIds.own,
+    };
+    recorded.push(await api<Recorded>('admin', 'POST', `/worksites/${site}/snags`, body));
+  }
+  const act = (id: string, action: string, version: number): Promise<unknown> =>
+    api('admin', 'POST', `/snags/${id}/actions`, { mutationId: randomUUID(), action, version });
+  const [, fixed, accepted] = recorded;
+  if (fixed === undefined || accepted === undefined) throw new Error('Three demo snags expected.');
+  await act(fixed.id, 'fix', fixed.version);
+  await act(accepted.id, 'fix', accepted.version);
+  await act(accepted.id, 'accept', accepted.version + 1);
+  return recorded.length;
+}
+
+/**
+ * A read-only snag link for the roofer at the Bruges house (BC19 second slice), opened twice and
+ * then revoked: the office's list shows how it was used. A snapshot holds no working link, as it
+ * holds no working project link; a link made locally works until it expires.
+ */
+async function snagLink(): Promise<number> {
+  interface Created {
+    readonly link: { readonly id: string };
+    readonly token: string | null;
+  }
+  const created = await api<Created>('admin', 'POST', `/worksites/${siteIds.bruges}/snag-links`, {
+    id: randomUUID(),
+    employerId: employerIds.roofer,
+    label: SNAG_LINK_LABEL[language],
+    expiresOn: addDays(today, 30),
+  });
+  if (created.token === null) throw new Error('A new snag link returns its token.');
+  let snags = 0;
+  for (let opening = 0; opening < 2; opening += 1) {
+    const response = await fetch(`${base}/api/v1/snag-link/view`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'sec-fetch-site': 'same-origin' },
+      body: JSON.stringify({ token: created.token }),
+    });
+    if (!response.ok) throw new Error(`Opening the snag link answered ${String(response.status)}.`);
+    snags = ((await response.json()) as { snags: unknown[] }).snags.length;
+  }
+  await api('admin', 'POST', `/snag-links/${created.link.id}/revoke`, {});
+  return snags;
 }
 
 async function today_(): Promise<number> {
@@ -2003,18 +2398,25 @@ const DATE_COLUMNS = new Set([
   'day_date',
   'effective_from',
   'evaluation_date',
+  // Low-emission zones (BC21): when a rule's source was read, and a kept plan's day.
+  'source_checked_on',
+  'day',
   'declared_on',
+  // Crew messages (BC20).
+  'message_date',
   'valid_from',
   'valid_until',
   'checked_on',
   'withdrawn_on',
+  // Safety qualifications (BC8).
+  'obtained_on',
   // Customer visits (BC18) and their history.
   'visit_date',
+  // Read-only snag links (BC19): the last day a link works.
+  'expires_on',
   'moved_from_date',
   'date_before',
   'date_after',
-  // Crew messages (BC20): the day a message is for.
-  'message_date',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -2071,7 +2473,10 @@ function writeSnapshot(file: string): string {
       String(parts[index * 2]?.results[0]?.['columns'] ?? '[]'),
     ) as string[];
     const records = parts[index * 2 + 1]?.results ?? [];
-    if ((table === 'work_order_photos' || table === 'shared_photos') && records.length > 0) {
+    if (
+      (table === 'work_order_photos' || table === 'shared_photos' || table === 'snag_photos') &&
+      records.length > 0
+    ) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
     }
     if (table === 'expense_receipts' && records.some((r) => r['object_key'] !== null)) {
@@ -2081,6 +2486,9 @@ function writeSnapshot(file: string): string {
     }
     if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
       throw new Error('A demo snapshot must not contain an invitation a customer could accept.');
+    }
+    if (table === 'snag_links' && records.some((r) => r['revoked_at'] === null)) {
+      throw new Error('A demo snapshot must not contain a read-only snag link that still works.');
     }
     if (table === 'project_links' && records.some((r) => r['revoked_at'] === null)) {
       throw new Error(
@@ -2186,6 +2594,7 @@ async function main(): Promise<void> {
   else wrangler(['d1', 'migrations', 'apply', 'DB']);
   executeSql('base', baseStatements());
   executeSql('history', historyStatements());
+  executeSql('agency', agencyStatements());
 
   const dev = await startServer();
   try {
@@ -2194,39 +2603,46 @@ async function main(): Promise<void> {
     const daysOff = await companyCalendar();
     const shifts = await plan();
     const trips = await vehicles();
+    const zones = await lowEmissionZone();
     const receipts = await expenseReceipts();
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
     const declared = await declarations();
     const scoped = await regionsAndScope();
     const chained = await projectChain();
+    const withholding = await withholdingChecks();
     const { documents: dossierDocuments, domestic } = await dossier();
+    const agency = await agencyInvoices();
+    const safe = await safety();
     const permits = await sitePermits();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
-    const crewMessaged = await crewMessages();
+    const messaged = await crewMessages();
+    const snagged = await snags();
+    const linkedSnags = await snagLink();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
     const dashboard = await api<Dashboard>('admin', 'GET', '/dashboard');
     const obligations = await api<{
       sites: {
-        evaluations: { state: string }[];
+        evaluations: { obligation: string; state: string; reason: string }[];
         inputs: { region?: string | null; contractValueExclVatCents?: number | null };
       }[];
     }>('admin', 'GET', '/compliance');
     const states = obligations.sites.flatMap((site) => site.evaluations.map((e) => e.state));
+    const worksDeclarations = obligations.sites.flatMap((site) =>
+      site.evaluations.filter((e) => e.obligation === 'declaration-of-works'),
+    );
     const inputs = obligations.sites.map((site) => site.inputs);
     const yesterdays = await api<{
       sites: { kept: { status: string; stale: boolean }[] }[];
     }>('admin', 'GET', `/compliance?date=${addDays(today, -1)}`);
     const keptRows = yesterdays.sites.flatMap((site) => site.kept);
     const receiptStates = (
-      await api<{ receipts: { state: string; decisionReason: string | null }[] }>(
-        'admin',
-        'GET',
-        `/expense-receipts?from=${addDays(today, -30)}&to=${today}`,
-      )
+      await api<{
+        receipts: { state: string; decisionReason: string | null; rejections: unknown[] }[];
+      }>('admin', 'GET', `/expense-receipts?from=${addDays(today, -30)}&to=${today}`)
     ).receipts;
     const houseVisits = (
       await api<{
@@ -2239,13 +2655,63 @@ async function main(): Promise<void> {
       }>('admin', 'GET', `/projects/${projectIds.house}/visits`)
     ).visits;
 
+    const leuvenMessages = (
+      await api<{
+        messages: {
+          kind: string;
+          versions: unknown[];
+          recipients: { confirmedAt: string | null }[];
+        }[];
+      }>('admin', 'GET', `/worksites/${siteIds.leuven}/crew-messages`)
+    ).messages;
+
+    const agencyOpen = (
+      await api<{ lines: { decision: string; invoicedMinutes: number }[] }>(
+        'admin',
+        'GET',
+        `/agency-invoices?week=${lastWeek}`,
+      )
+    ).lines.filter(
+      (line) =>
+        line.decision === 'open' &&
+        line.invoicedMinutes === (agencyMinutes.get(lastWeek) ?? 0) + 120,
+    );
+
+    // Last week's payroll file leaves the agency worker out by default and lists him as paid by
+    // the agency (ADR 0038, amendment of 3 December 2026); the browser applies the choice.
+    const payrollWeek = await api<{
+      agencyWorkers: string;
+      workers: { workerId: string; engagements: { temporaryAgency: boolean }[] }[];
+    }>('admin', 'GET', `/payroll/week?week=${lastWeek}`);
+    const agencyPaid =
+      payrollWeek.agencyWorkers === 'leave-out' &&
+      payrollWeek.workers.some(
+        (worker) =>
+          worker.workerId === agencyIds.worker &&
+          worker.engagements.every((engagement) => engagement.temporaryAgency),
+      );
+
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
-      ['a dossier with an A1 ending next week', dossierDocuments === 6],
+      [
+        'withholding checks: one fresh, one stale and a hired company never checked',
+        withholding.checks === 2 && withholding.counterparties === 2,
+      ],
+      ['an invented low-emission zone with a kept plan', zones === 1],
+      ['a dossier with an A1 ending next week', dossierDocuments === 7],
+      [
+        'an agency invoice two hours over the approved week, to decide',
+        agency.lines === 2 && agency.open === 1 && agencyOpen.length === 1,
+      ],
+      ['an agency worker left out of last week’s payroll file', agencyPaid],
+      [
+        'safety qualifications, with a site that requires two kinds and its crew',
+        safe.records === 8 && safe.warned > 0,
+      ],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
       ['site permits, one ending this Friday before planned work', permits === 3],
       [
@@ -2256,6 +2722,8 @@ async function main(): Promise<void> {
           ).length,
       ],
       ['a completed order signed by the customer', signatures >= 1],
+      ['three snags at the Bruges house, open, fixed and accepted', snagged === 3],
+      ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,
@@ -2263,6 +2731,11 @@ async function main(): Promise<void> {
       [
         'obligations required, not applicable and unknown',
         ['required', 'not-applicable', 'unknown'].every((state) => states.includes(state)),
+      ],
+      [
+        'a declaration of works required above €30,000 and with two subcontractors',
+        worksDeclarations.some((e) => e.reason === 'threshold-reached') &&
+          worksDeclarations.some((e) => e.reason === 'several-subcontractors'),
       ],
       [
         'regions and project scope, recorded and not recorded',
@@ -2277,11 +2750,22 @@ async function main(): Promise<void> {
           keptRows.some((row) => row.stale),
       ],
       [
-        'expense receipts: approved, rejected with a reason, and waiting',
-        receipts === 5 &&
+        'a translated safety note to the crew, confirmed by one of them',
+        messaged >= 2 &&
+          leuvenMessages.some(
+            (m) =>
+              m.kind === 'safety' &&
+              m.versions.length === 2 &&
+              m.recipients.filter((r) => r.confirmedAt !== null).length === 1,
+          ),
+      ],
+      [
+        'expense receipts: approved, rejected with a reason, waiting, and one sent again corrected',
+        receipts === 6 &&
           receiptStates.some((r) => r.state === 'approved') &&
           receiptStates.some((r) => r.state === 'rejected' && r.decisionReason !== null) &&
-          receiptStates.some((r) => r.state === 'submitted'),
+          receiptStates.some((r) => r.state === 'submitted') &&
+          receiptStates.some((r) => r.state === 'submitted' && r.rejections.length === 1),
       ],
       [
         'customer visits: done, planned, and moved with a note and an open flag',
@@ -2295,7 +2779,6 @@ async function main(): Promise<void> {
               v.flags.some((flag) => flag.resolvedAt === null),
           ),
       ],
-      ['a crew message in two languages to a crew of two', crewMessaged === 2],
     ];
     const seconds = ((performance.now() - started) / 1000).toFixed(1);
     console.log(
@@ -2305,7 +2788,7 @@ async function main(): Promise<void> {
       `  ${String(approvedWeeks)} approved weeks, ${String(dashboard.awaitingApproval.length)} waiting for approval, ${String(orders)} work orders with ${String(photos)} photos and ${String(materialRows)} material rows, ${String(shifts)} planned shifts, ${String(dashboard.workingNow.length)} working now.`,
     );
     console.log(
-      `  ${String(trips)} trips in 3 vehicles, ${String(receipts)} expense receipts, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits.`,
+      `  ${String(trips)} trips in 3 vehicles, ${String(receipts)} expense receipts, ${String(requests)} time-off requests, ${String(mappings)} payroll mapping versions, ${String(declared.size)} declarations of works, ${String(scoped)} regions and project scopes, ${String(kept)} kept evaluations, ${String(visits)} customer visits, a crew message to ${String(messaged)} people, ${String(zones)} invented low-emission zone.`,
     );
     for (const [name, ok] of checks) console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name}`);
     if (checks.some(([, ok]) => !ok)) return;

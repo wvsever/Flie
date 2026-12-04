@@ -103,13 +103,15 @@ describe('the company calendar', () => {
     ).toBe(2);
   });
 
-  it('refuses entries without an origin, with an unknown kind or with impossible dates', async () => {
+  it('refuses entries with a too long origin, an unknown kind or impossible dates', async () => {
     const field = async (body: unknown): Promise<string | undefined> => {
       const response = await post('/calendar/entries', body);
       expect(response.status).toBe(422);
       return (await json<{ field?: string }>(response)).field;
     };
-    expect(await field({ entries: [entry({ origin: ' ' })] })).toBe('entries[0].origin');
+    expect(await field({ entries: [entry({ origin: 'x'.repeat(201) })] })).toBe(
+      'entries[0].origin',
+    );
     expect(await field({ entries: [entry(), entry({ kind: 'holiday' })] })).toBe('entries[1].kind');
     expect(await field({ entries: [entry({ endsOn: addDays(restDay(), -1) })] })).toBe(
       'entries[0].endsOn',
@@ -134,6 +136,13 @@ describe('the company calendar', () => {
     };
     expect((await post('/calendar/entries', { entries: [single] })).status).toBe(201);
     expect((await plan(restDay(), restDay())).calendar[0]?.endsOn).toBe(restDay());
+    // Where the dates come from is optional: no duty asks the company to name it.
+    const bare = { ...single, id: crypto.randomUUID(), name: 'No origin', origin: ' ' };
+    expect((await post('/calendar/entries', { entries: [bare] })).status).toBe(201);
+    const stored = await env.DB.prepare('SELECT origin FROM calendar_entries WHERE id = ?')
+      .bind(bare.id)
+      .first<{ origin: string | null }>();
+    expect(stored?.origin).toBeNull();
   });
 
   it('is for administrators only', async () => {
@@ -176,18 +185,18 @@ describe('the company calendar', () => {
 });
 
 describe('planning on a day off', () => {
-  it('asks for a reason on a rest day and keeps it with the shift', async () => {
+  it('plans a shift on a day off with or without a reason, and keeps a given reason', async () => {
     await loadCalendar();
-    expect(await reason(await post('/plan/shifts', shift()))).toBe('company-day-off');
-    expect(await reason(await post('/plan/shifts', shift({ dayOffReason: '   ' })))).toBe(
-      'company-day-off',
-    );
+    // D-935cac80: the calendar advises and never blocks planning; no reason is stored as none.
+    const bare = shift({ startsAt: '05:00', endsAt: '06:00' });
+    expect((await post('/plan/shifts', bare)).status).toBe(201);
+    const blank = shift({ startsAt: '06:00', endsAt: '06:30', dayOffReason: '   ' });
+    expect((await post('/plan/shifts', blank)).status).toBe(201);
     const planned = shift({ dayOffReason: 'Urgent roof repair after the storm' });
     expect((await post('/plan/shifts', planned)).status).toBe(201);
     // Inside the closure too.
-    expect(await reason(await post('/plan/shifts', shift({ date: closure().endsOn })))).toBe(
-      'company-day-off',
-    );
+    const inClosure = shift({ date: closure().endsOn });
+    expect((await post('/plan/shifts', inClosure)).status).toBe(201);
     // On an ordinary day a reason is not needed and not kept.
     const ordinary = shift({ date: addDays(today(), 2), dayOffReason: 'Not a day off' });
     expect((await post('/plan/shifts', ordinary)).status).toBe(201);
@@ -196,6 +205,8 @@ describe('planning on a day off', () => {
     const week = await plan(restDay(), addDays(restDay(), 5));
     expect(week.calendar.map((e) => e.kind)).toEqual(['rest-day']);
     expect(week.shifts.map((s) => [s.id, s.dayOffReason])).toEqual([
+      [bare.id, null],
+      [blank.id, null],
       [planned.id, 'Urgent roof repair after the storm'],
       [ordinary.id, null],
     ]);

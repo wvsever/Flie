@@ -54,7 +54,10 @@ export const PHOTO_QUEUE_MAX_BYTES = 20 * 1024 * 1024;
 export interface QueuedPhoto {
   readonly id: string;
   readonly userId: string;
+  /** The work order the photo belongs to; empty for a snag's photo. */
   readonly workOrderId: string;
+  /** The snag the photo belongs to (BC19, ADR 0040), when it is not a work order's. */
+  readonly snagId?: string;
   readonly blob: Blob;
   readonly addedAt: string;
   readonly state: 'waiting' | 'failed';
@@ -98,8 +101,11 @@ export class PhotoQueue {
     );
   }
 
-  /** Keeps the photo on the device first; 'full' when the queue is at its limit. */
-  async add(workOrderId: string, blob: Blob): Promise<QueuedPhoto | 'full'> {
+  /**
+   * Keeps the photo on the device first; 'full' when the queue is at its limit. A snag's photo
+   * (BC19) shares the queue and its limits, under an empty work order.
+   */
+  async add(workOrderId: string, blob: Blob, snagId?: string): Promise<QueuedPhoto | 'full'> {
     const userId = this.session.user()?.id;
     if (userId === undefined) throw new Error('No signed-in member');
     const queued = this.items();
@@ -110,6 +116,7 @@ export class PhotoQueue {
       id: crypto.randomUUID(),
       userId,
       workOrderId,
+      ...(snagId === undefined ? {} : { snagId }),
       blob,
       addedAt: new Date().toISOString(),
       state: 'waiting',
@@ -126,7 +133,9 @@ export class PhotoQueue {
     this.setProgress(id, 0);
     try {
       const result = await this.uploader(
-        `/api/v1/work-orders/${item.workOrderId}/photos/${item.id}`,
+        item.snagId === undefined
+          ? `/api/v1/work-orders/${item.workOrderId}/photos/${item.id}`
+          : `/api/v1/snags/${item.snagId}/photos/${item.id}`,
         item.blob,
         (percent) => {
           this.setProgress(id, percent);

@@ -16,7 +16,11 @@ export interface AssignmentView extends Assignment {
   readonly workerName: string;
 }
 
-export type EmployerPatch = { readonly displayName?: string; readonly state?: RecordState };
+export type EmployerPatch = {
+  readonly displayName?: string;
+  readonly state?: RecordState;
+  readonly temporaryAgency?: boolean;
+};
 export type WorkerPatch = {
   readonly displayName?: string;
   readonly userId?: string | null;
@@ -27,6 +31,7 @@ export type ProjectPatch = {
   readonly contractValueExclVatCents?: number | null;
   readonly contractRole?: ContractRole | null;
   readonly subcontractingLevels?: number | null;
+  readonly priorNotice?: boolean | null;
   readonly state?: RecordState;
 };
 export type WorksitePatch = {

@@ -1,0 +1,572 @@
+/**
+ * Local copies of the Belgian legal sources behind the top complaints
+ * (docs/legal-sources.md). Files go to legal-sources/, which is committed
+ * with the list, the addresses and the SHA-256 of each copy. A copy is the
+ * text as retrieved on its recorded date, not the law in force today.
+ *
+ * Codex Vlaanderen texts come from its open data API. Justel and the Belgian Official Gazette answer automated requests with a
+ * CAPTCHA page. This script does not get around it: those sources are saved
+ * by a person in a browser and then added with `add`.
+ *
+ * Usage:
+ *   node scripts/legal-sources.ts list             what to get and from where
+ *   node scripts/legal-sources.ts fetch            download the sources a script may fetch
+ *   node scripts/legal-sources.ts add <id> <file>  copy a file saved in a browser
+ *   node scripts/legal-sources.ts verify           compare local copies with recorded hashes
+ */
+import { createHash } from 'node:crypto';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs';
+import { extname, join } from 'node:path';
+import { repoRoot } from './lib.ts';
+
+interface LegalSource {
+  readonly id: string;
+  readonly title: string;
+  /** The address to open, or for `fetch` the file to download. */
+  readonly url: string;
+  /** `fetch`: an official file a script may download. `browser`: a person saves it. */
+  readonly how: 'fetch' | 'browser';
+  /**
+   * For `fetch`: the file type the server must answer with. `fisconet` is a FisconetPlus
+   * document: the JSON answer's key order varies, so the article's HTML inside it is saved
+   * and hashed.
+   */
+  readonly ext?: 'pdf' | 'json' | 'html' | 'fisconet';
+  /** SHA-256 of the copy recorded in docs/legal-sources.md, if one was taken. */
+  readonly sha256?: string;
+  /** What to look for once the page is open, when the address is not the text itself. */
+  readonly find?: string;
+}
+
+const SOURCES: readonly LegalSource[] = [
+  {
+    id: 'welfare-act-1996',
+    title: 'Act of 4 August 1996 on well-being at work, consolidated (arts. 31bis to 31octies)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1996/08/04/1996012650/justel',
+    how: 'browser',
+    sha256: '8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a',
+  },
+  {
+    id: 'programme-act-2026',
+    title: 'Programme Act of 30 May 2026, title 6, chapter 1 (arts. 124 to 131)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel',
+    how: 'browser',
+    sha256: '65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd',
+  },
+  {
+    id: 'royal-decree-2026-09-16',
+    title:
+      'Belgian Official Gazette of 25 September 2026, first edition, with the royal decree of 16 September 2026 (p. 37)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf#Page37',
+    how: 'browser',
+    sha256: 'd76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2',
+  },
+  {
+    id: 'royal-decree-2014-02-11',
+    title:
+      'Royal decree of 11 February 2014 on the electronic registration of presence on temporary or mobile worksites',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2014/02/11/2014201196/justel',
+    how: 'browser',
+    sha256: '316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c',
+  },
+  {
+    id: 'social-security-act-1969',
+    title: 'Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1969/06/27/1969062710/justel',
+    how: 'browser',
+    sha256: 'ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882',
+  },
+  {
+    id: 'royal-decree-2007-12-27-gazette',
+    title:
+      'Belgian Official Gazette of 31 December 2007, fourth edition, with the royal decree of 27 December 2007 as first published',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2007/12/31_4.pdf',
+    how: 'browser',
+    sha256: '026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890',
+  },
+  {
+    id: 'royal-decree-2007-12-27',
+    title:
+      'Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the Act of 27 June 1969 (title since 2020), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/12/27/2007003609/justel',
+    how: 'browser',
+    sha256: 'f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b',
+  },
+  {
+    id: 'royal-decree-2001-01-25',
+    title:
+      'Royal decree of 25 January 2001 on temporary or mobile construction sites, consolidated to amendments published by 14 April 2023 (prior notice, arts. 44 to 47)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2001/01/25/2001012050/justel',
+    how: 'browser',
+    sha256: '0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93',
+  },
+  {
+    id: 'recovery-code-art-53',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 53 (definitions of works, principal, contractor, subcontractor and debts), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/f2dd7dbf-ee79-4456-9533-10bc0f250852',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20',
+  },
+  {
+    id: 'recovery-code-art-54',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 54 (joint liability for tax debts), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/151543ba-634d-4589-bdfa-046f94d4cc95',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b',
+  },
+  {
+    id: 'recovery-code-art-55',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 55 (15% withholding and the €7,143 certificate), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/a2e3ae61-5022-449a-a5e5-71c4394787ac',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c',
+  },
+  {
+    id: 'recovery-code-art-56',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 56 (partners of a partnership without legal personality), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8a0fdc06-5ed0-43de-97c1-c60b00b3210c',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '784e627f1af4488d060ae218ba0f377ceb58eccae2f5756e4f0fd733633ee590',
+  },
+  {
+    id: 'recovery-code-art-57',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 57 (use and refund of the withheld amount), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/150c3fd3-5e24-48e8-b1c4-0793ff32cdae',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '6910041c04228bdb9cd020870108276f8cbd6d77fba14752300afc6a53d1032f',
+  },
+  {
+    id: 'recovery-code-art-58',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 58 (private principals excluded), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/173dec0c-0412-4cb2-a559-df23b09d3f12',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '3e8a5765676ae5604429454adf35f422a7ae1832b315b017fac57d89522972c7',
+  },
+  {
+    id: 'recovery-code-art-59',
+    title:
+      'Code on amicable and forced recovery of 13 April 2019, art. 59 (insolvency and assignment), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/2398198d-6deb-49ec-9dc2-b754cceafc35',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'ad36e4b9e79970e6731d1c1f70bc2d0fe5f248f8bc6e45ff193c592e1d2a6ded',
+  },
+  {
+    id: 'royal-decree-2019-12-20',
+    title:
+      'Royal decree of 20 December 2019 executing the Code on amicable and forced recovery, arts. 4 to 6 (payment, certificate, refund), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/5b26b2a1-a42f-4f2d-b060-a6242fcbe7c6',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '82cbac863b2837f7bb48e86c6155195705540cf0d48e66036bd0fc724d3807e7',
+  },
+  {
+    id: 'income-tax-decree-art-210',
+    title:
+      'Royal decree executing the Income Tax Code 1992, art. 210 (reduced fine for a missed tax withholding), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/3de1a0b0-c721-4d60-9155-660fbb3fe2db',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'cd88e51dd4e807e462b75b20d5277cda581a94487eb8f38e62c8585ed5022668',
+  },
+  {
+    id: 'income-tax-code-art-393',
+    title:
+      'Income Tax Code 1992, art. 393 (the fine for a missed tax withholding), version "inkomsten 2027", FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/346cdb77-cbec-4cf1-8ecd-76953531fba4',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'be36f871192d03e57f8ce801cc3c63c9a6bfed6447794f71aaa2c20f63c94f68',
+  },
+  {
+    id: 'vat-royal-decree-1-art-20',
+    title:
+      'VAT royal decree no. 1 of 29 December 1992, art. 20 (works in immovable property, current text from 1 January 2024), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/136d803b-a3ab-4699-ad50-c2b27d107efc',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a',
+  },
+  {
+    id: 'circular-2024-c-88',
+    title:
+      'FOD Financiën circular 2024/C/88 on the Code on amicable and forced recovery (administrative guidance), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e6de8118-205a-4cb6-b13b-c454be450011',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1',
+  },
+  {
+    id: 'rsz-withholding-overview',
+    title:
+      'RSZ, withholding on invoices: legal bases and the social, RSVZ and tax parts (guidance)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/30bis/index.htm?type=freelancer',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600',
+  },
+  {
+    id: 'rsz-withholding-faq-invoice',
+    title: 'RSZ, FAQ on checking, preparing and paying the withholding (guidance)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849',
+  },
+  {
+    id: 'rsz-withholding-faq-other',
+    title: 'RSZ, FAQ on other questions: the 50% cap and paying the RSVZ part (guidance)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/answer.htm',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8',
+  },
+  {
+    id: 'rsvz-withholding',
+    title: 'RSVZ, withholding in the social status of the self-employed (guidance)',
+    url: 'https://www.rsvz-inasti.fgov.be/nl/inhoudingsplicht-het-sociaal-statuut-van-de-zelfstandigen',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796',
+  },
+  {
+    id: 'royal-decree-38-1967',
+    title:
+      'Royal decree no. 38 of 27 July 1967 on the social status of the self-employed, consolidated to amendments published by 1 June 2026 (arts. 15/1 and 17bis)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1967/07/27/1967072702/justel',
+    how: 'browser',
+    sha256: 'd05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801',
+  },
+  {
+    id: 'chamber-55-3697-010',
+    title:
+      'Chamber of Representatives, DOC 55 3697/010: report on arts. 65 to 81 of the draft Programme Act (14 December 2023)',
+    url: 'https://www.lachambre.be/doc/flwb/pdf/55/3697/55K3697010.pdf',
+    how: 'browser',
+    sha256: '04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e',
+  },
+  {
+    id: 'chamber-55-3697-016',
+    title:
+      'Chamber of Representatives, DOC 55 3697/016: draft Programme Act, text adopted by the committees (18 December 2023)',
+    url: 'https://www.lachambre.be/FLWB/PDF/55/3697/55K3697016.pdf',
+    how: 'browser',
+    sha256: 'ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042',
+  },
+  {
+    id: 'income-tax-code-1992',
+    title: 'Income Tax Code 1992 (arts. 400 to 408); Justel stopped updating this text in 2002',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1992/04/10/1992041050/justel',
+    how: 'browser',
+    sha256: 'd00a164f3271f1c98929c4d26f03a489d52a9861f5d982f5cba69c0e9f05faca',
+  },
+  {
+    id: 'social-penal-code-2010',
+    title:
+      'Social Penal Code, consolidated PDF (sanction levels, arts. 132 and 132/1 on worksite registration, art. 184/1/5 on the subcontracting ban)',
+    url: 'https://www.ejustice.just.fgov.be/img_l/pdf/2010/06/06/2010A09589_N.pdf',
+    how: 'browser',
+    sha256: '099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99',
+  },
+  {
+    id: 'subcontracting-act-2024-05-15',
+    title:
+      'Act of 15 May 2024 amending social criminal law and various labour law provisions (ban on financial subcontracting)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2024/05/15/2024202958/justel',
+    how: 'browser',
+    sha256: '3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e',
+  },
+  {
+    id: 'programme-act-2006-limosa',
+    title: 'Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract',
+    url: 'https://www.workinginbelgium.fgov.be/de/documents/act_mb_28122006.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'd5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378',
+  },
+  {
+    id: 'siod-checklist-2026',
+    title: 'SIOD construction checklist, version 31 March 2026',
+    url: 'https://www.siod.belgie.be/sites/default/files/2026-04/20260331%20checklist%20bouw.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'a2aa44291e06acc1debeea88888b56a31ac396630d68d0dd081aac1c8a3e2d2c',
+  },
+  {
+    id: 'e-invoicing-act-2024-02-06',
+    title:
+      'Act of 6 February 2024 introducing structured e-invoicing in the VAT Code and the Income Tax Code 1992',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2024/02/06/2024001635/justel',
+    how: 'browser',
+    sha256: '987d3546cd6e9b1b1aa1bacbc904c641959aaa8bf9f64da521c09f46b150ff40',
+  },
+  {
+    id: 'vat-act-2026-02-10',
+    title: 'Act of 10 February 2026 with various provisions on VAT (amends the e-invoicing act)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/02/10/2026001291/justel',
+    how: 'browser',
+    sha256: '7ebe749abba7f864283644c9a0677ebc1672f9d90cb50b1c938afb48713e0a87',
+  },
+  {
+    id: 'late-payment-act-2002',
+    title: 'Act of 2 August 2002 on late payment in commercial transactions',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2002/08/02/2002009716/justel',
+    how: 'browser',
+    sha256: 'ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b',
+  },
+  {
+    id: 'programme-act-2023-12-22',
+    title:
+      'Programme Act of 22 December 2023, Title 5 Chapter 1 inserts the RSVZ withholding (art. 15/1 RD no. 38)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2023/12/22/2023048600/justel',
+    how: 'browser',
+    sha256: 'b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6',
+  },
+  {
+    id: 'royal-decree-2024-07-17',
+    title:
+      'Royal decree of 17 July 2024 on paying, assigning and refunding the RSVZ withholding (arts. 53bis/1-53bis/5 RD 19 December 1967)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/07/17/2024203814/justel',
+    how: 'browser',
+    sha256: 'd117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b',
+  },
+  {
+    id: 'fod-withholding-summary',
+    title: 'FOD Financiën: summary of the tax withholding (guidance, not law)',
+    url: 'https://financien.belgium.be/nl/ondernemingen/inhoudingsplicht/samenvatting',
+    how: 'browser',
+    sha256: 'eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389',
+  },
+  {
+    id: 'fod-withholding-construction',
+    title: 'FOD Financiën: tax withholding in the construction sector (guidance, not law)',
+    url: 'https://financien.belgium.be/nl/ondernemingen/inhoudingsplicht/samenvatting/bouwsector',
+    how: 'browser',
+    sha256: 'a9d6f86a1565b1a7491ff5622ba9bb0541d3ccb1c953f88844295ca28d134549',
+  },
+  {
+    id: 'royal-decree-1974-04-18',
+    title: 'Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1974/04/18/1974041801/justel',
+    how: 'browser',
+    sha256: '98784cc59c8c49039e5fafa07a6aa667d15148b061b1d2cf15da4ecc732b4598',
+  },
+  {
+    id: 'programme-act-2022-12-26',
+    title: 'Programme Act (I) of 26 December 2022, Title 4 Chapter 1: presence registration for maintenance and cleaning activities',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/12/26/2022043127/justel',
+    how: 'browser',
+    sha256: '2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee',
+  },
+  {
+    id: 'temporary-work-act-1987',
+    title: 'Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1987/07/24/1987012597/justel',
+    how: 'browser',
+    sha256: 'feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323',
+  },
+  {
+    id: 'programme-act-2006-12-27',
+    title: 'Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2006/12/27/2006021362/justel',
+    how: 'browser',
+    sha256: 'bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5',
+  },
+  {
+    id: 'dimona-royal-decree-2002',
+    title: 'Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2002/11/05/2002022901/justel',
+    how: 'browser',
+    sha256: '7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32',
+  },
+  {
+    id: 'royal-decree-2025-01-07',
+    title: 'Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/01/07/2024206073/justel',
+    how: 'browser',
+    sha256: 'ddb910d0d21f2bea15e4111969ba3c8ec11ae29204e0adacd611c06093f86253',
+  },
+  {
+    id: 'gdpr-2016-679',
+    title: 'Regulation (EU) 2016/679, General Data Protection Regulation, Dutch text',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679',
+    how: 'browser',
+    sha256: '6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f',
+  },
+  {
+    id: 'regulation-883-2004',
+    title: 'Regulation (EC) No 883/2004 on the coordination of social security systems, consolidated to 31 July 2019, Dutch text (arts. 12-13: posting, work in several states)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02004R0883-20190731',
+    how: 'browser',
+    sha256: '3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb',
+  },
+  {
+    id: 'regulation-987-2009',
+    title: 'Regulation (EC) No 987/2009 implementing Regulation 883/2004, Dutch text (arts. 15-19: applicable legislation, A1)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32009R0987',
+    how: 'browser',
+    sha256: '92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839',
+  },
+  {
+    id: 'flemish-permit-decree-2014',
+    title:
+      'Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024690/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118',
+  },
+  {
+    id: 'flemish-gipod-decree-2014',
+    title:
+      'Flemish GIPOD decree of 4 April 2014 on occupying the public domain (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024277/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf',
+  },
+];
+
+const folder = join(repoRoot, 'legal-sources');
+
+function sha256(bytes: Uint8Array): string {
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
+function localCopy(id: string): string | undefined {
+  if (!existsSync(folder)) return undefined;
+  const name = readdirSync(folder).find((file) => file.replace(/\.[^.]+$/, '') === id);
+  return name === undefined ? undefined : join(folder, name);
+}
+
+function list(): void {
+  for (const source of SOURCES) {
+    const copy = localCopy(source.id);
+    console.log(`${source.id}  [${source.how}]${copy === undefined ? '' : '  (local copy)'}`);
+    console.log(`  ${source.title}`);
+    console.log(`  ${source.url}`);
+    if (source.find !== undefined) console.log(`  look for: ${source.find}`);
+  }
+}
+
+/** The article's HTML from a FisconetPlus document answer, `data.content.content` in base64. */
+function fisconetHtml(json: Uint8Array): Uint8Array | null {
+  const body = JSON.parse(new TextDecoder().decode(json)) as {
+    data?: { content?: { content?: unknown } };
+  };
+  const encoded = body.data?.content?.content;
+  return typeof encoded === 'string' ? new Uint8Array(Buffer.from(encoded, 'base64')) : null;
+}
+
+async function fetchAll(): Promise<number> {
+  mkdirSync(folder, { recursive: true });
+  let problems = 0;
+  for (const source of SOURCES.filter((s) => s.how === 'fetch')) {
+    const response = await fetch(source.url, { redirect: 'follow' });
+    const type = response.headers.get('content-type') ?? '';
+    let bytes: Uint8Array = new Uint8Array(await response.arrayBuffer());
+    let ext: string = source.ext ?? 'pdf';
+    const expected = ext === 'fisconet' ? 'json' : ext;
+    if (!response.ok || !type.includes(expected)) {
+      console.error(
+        `${source.id}: expected ${expected}, got ${response.status} ${type}; not saved`,
+      );
+      problems += 1;
+      continue;
+    }
+    if (ext === 'fisconet') {
+      const html = fisconetHtml(bytes);
+      if (html === null) {
+        console.error(`${source.id}: no document in the FisconetPlus answer; not saved`);
+        problems += 1;
+        continue;
+      }
+      bytes = html;
+      ext = 'html';
+    }
+    writeFileSync(join(folder, `${source.id}.${ext}`), bytes);
+    const hash = sha256(bytes);
+    const state =
+      source.sha256 === undefined
+        ? 'no hash recorded'
+        : hash === source.sha256
+          ? 'unchanged'
+          : 'CHANGED since recorded';
+    if (state.startsWith('CHANGED')) problems += 1;
+    console.log(`${source.id}: saved, ${state}, sha256 ${hash}`);
+  }
+  return problems;
+}
+
+function add(id: string | undefined, file: string | undefined): number {
+  const source = SOURCES.find((s) => s.id === id);
+  if (source === undefined || file === undefined || !existsSync(file)) {
+    console.error(
+      'Usage: node scripts/legal-sources.ts add <id> <file>  (ids: node scripts/legal-sources.ts list)',
+    );
+    return 2;
+  }
+  const bytes = readFileSync(file);
+  const text = bytes.toString('latin1');
+  if (/captcha/i.test(text) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(text)) {
+    console.error(
+      `${file} looks like a CAPTCHA page, not the text; open the address in a browser and save the page itself`,
+    );
+    return 1;
+  }
+  mkdirSync(folder, { recursive: true });
+  const target = join(folder, `${source.id}${extname(file).toLowerCase() || '.html'}`);
+  copyFileSync(file, target);
+  console.log(`${source.id}: copied to ${target}`);
+  console.log(
+    `sha256 ${sha256(bytes)}  record it with the retrieval date in docs/legal-sources.md`,
+  );
+  return 0;
+}
+
+function verify(): number {
+  let problems = 0;
+  for (const source of SOURCES) {
+    const copy = localCopy(source.id);
+    if (copy === undefined) continue;
+    const hash = sha256(readFileSync(copy));
+    if (source.sha256 !== undefined && hash !== source.sha256) {
+      console.error(`${source.id}: local copy differs from the recorded hash`);
+      problems += 1;
+    } else {
+      console.log(
+        `${source.id}: ${source.sha256 === undefined ? 'no hash recorded' : 'matches'}, sha256 ${hash}`,
+      );
+    }
+  }
+  return problems;
+}
+
+const [command, ...rest] = process.argv.slice(2);
+if (command === 'list') list();
+else if (command === 'fetch') process.exitCode = (await fetchAll()) === 0 ? 0 : 1;
+else if (command === 'add') process.exitCode = add(rest[0], rest[1]);
+else if (command === 'verify') process.exitCode = verify() === 0 ? 0 : 1;
+else {
+  console.error('Usage: node scripts/legal-sources.ts list | fetch | add <id> <file> | verify');
+  process.exitCode = 2;
+}

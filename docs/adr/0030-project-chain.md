@@ -18,3 +18,22 @@ BC2 asks Flie to follow the declaration of works (aangifte van werken, art. 30bi
 ## Consequences
 
 One new table (`project_chain_parties`, migration 0038), where each party's row also holds its contract with the party above it and what is known of that contract's declaration, and a **Chain of companies** section in each active project's row on the Sites page, read only when opened. At most 100 parties per project. The declaration of works can later be evaluated per contract from these facts. Not in this slice: any rule, a Catena or 30bis adapter, deadlines for declarations, the posted-worker dossier (BC4), and withholding checks (BC3).
+
+## Amendment: why a declaration is not required is optional (4 December 2026)
+
+Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+
+A contract marked *not required* no longer needs the reason typed with it: no duty asks Flie for it, and the field is labelled optional. A reason given is kept and shown; without one the line says *Not required.* The declared status still needs its reference and day, which are the declaration's own record. No migration: the column was already nullable.
+
+## Amendment: one reference rule, the chain decides, and a site's declaration starts from it (4 December 2026)
+
+Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. Follows the owner's rule that legal features reuse what Flie holds instead of asking again ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+
+The same facts of a declaration of works could be typed in three places: the project's **Contract and chain** (contract value, the company's role, subcontracting levels), this chain (role, contract values, each contract's declaration reference and day) and a site's **Declaration of works** card (amount, levels, reference, start, nothing filled in). Changed:
+
+- **One rule for a declaration reference.** The chain accepted free text of up to 40 characters and a site's declaration RSZ's 13 characters, digits or letters without I or O, as the CIaO contract records them ([belgium.md](../belgium.md), [open questions analysis](../open-questions-analysis-2026-12-03.md)). Both now apply the 13-character rule, with spaces removed and letters in capitals. The chain checks it only for a contract recorded as declared; a reference stored before this change stays until it is typed again. CIaO has verified a check digit since its release 1.4, but its algorithm is not recorded, so Flie does not check it and the server's refusal is the only one that counts.
+- **The chain decides, the project does not ask again.** The decision above showed the chain's levels beside the project's and asked the administrator to correct one when they differed. Instead, once a project has a chain, **Contract and chain** shows the levels it gives and no longer asks for them; once the chain marks the company, it shows the company's role too, and no longer asks for it. Those fields are then not sent, so a value left in them is not changed, and the server does not read it ([ADR 0042 amendment](0042-declaration-of-works-rule.md#amendment-the-chain-decides-the-role-4-december-2026)). The message about differing levels is gone: it no longer names a real conflict. Where the chain does not mark the company, the page says so once and the role is still asked.
+- **A site's declaration starts from what Flie holds.** On a site with a project, the **Declaration of works** card fills its empty fields from the project's contract value, and from the company's own line in the chain its declaration reference (when recorded as declared and in the 13-character form), its contract's first and last day, and the levels below it. It says the fields were filled in and asks to check them before saving; nothing is saved without the administrator. Only administrators see the card, the projects and the chain, so nothing of another site is filled in for a supervisor; the API tests check that a supervisor is refused both reads.
+- **Adding the company itself** to the chain fills in the project's contract value.
+
+No migration and no new route. The API's chain refusal for a malformed reference is now `format` instead of `length`, recorded in the OpenAPI contract.

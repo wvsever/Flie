@@ -28,6 +28,9 @@ const construction: SiteFacts = {
   contractValueExclVatEur: null,
   contractRole: null,
   projectSubcontractingLevels: null,
+  subcontractors: null,
+  priorNotice: null,
+  chainRole: null,
 };
 
 const state = (

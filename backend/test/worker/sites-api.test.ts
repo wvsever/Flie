@@ -415,6 +415,47 @@ describe('assignment and engagement rules over HTTP', () => {
     expect(await json(relink)).toMatchObject({ reason: 'user-already-linked' });
   });
 
+  it("starts the company's own employees as employed here, and asks about other employers' (amendment of 4 December 2026)", async () => {
+    const admin = await signIn(DEMO.admin);
+    const hire = async (employerId: string) =>
+      json<{ id: string; engagements: { id: string; version: number; postingStatus: string }[] }>(
+        await call('/api/v1/workers', {
+          method: 'POST',
+          body: { displayName: 'Hired (demo)', employerId, startsOn: '2026-02-01' },
+          cookie: admin,
+        }),
+      );
+    const own = await hire(EMPLOYER.own);
+    const theirs = await hire(EMPLOYER.roofing);
+    expect(own.engagements[0]?.postingStatus).toBe('domestic');
+    expect(theirs.engagements[0]?.postingStatus).toBe('unknown');
+
+    // A later engagement follows its own employer, whichever came before.
+    const first = theirs.engagements[0];
+    if (first === undefined) throw new Error('fixture');
+    await call(`/api/v1/engagements/${first.id}/end`, {
+      method: 'POST',
+      body: { endsOn: '2026-05-31', version: first.version },
+      cookie: admin,
+    });
+    const moved = await call(`/api/v1/workers/${theirs.id}/engagements`, {
+      method: 'POST',
+      body: { employerId: EMPLOYER.own, startsOn: '2026-06-01' },
+      cookie: admin,
+    });
+    expect(moved.status).toBe(201);
+    expect(await json(moved)).toMatchObject({ postingStatus: 'domestic' });
+
+    // Only an administrator adds people or engagements; the body names no posting status.
+    const supervisor = await signIn(DEMO.supervisor);
+    const refused = await call('/api/v1/workers', {
+      method: 'POST',
+      body: { displayName: 'Hired (demo)', employerId: EMPLOYER.own, startsOn: '2026-02-01' },
+      cookie: supervisor,
+    });
+    expect(refused.status).toBe(403);
+  });
+
   it('rejects stale versions, bad coordinates and unknown time zones', async () => {
     const admin = await signIn(DEMO.admin);
     expect(

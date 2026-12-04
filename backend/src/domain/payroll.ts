@@ -101,3 +101,23 @@ export function mappingInForce<T extends { readonly effectiveFrom: string }>(
   }
   return found;
 }
+
+/**
+ * The company's choice for workers whose employer on a day is a temporary work agency (ADR 0038,
+ * amendment of 3 December 2026): leave those days out of the payroll file and list them as paid
+ * by the agency (the default), include them marked with the agency, or include them like any
+ * other day. The browser applies it; the server stores it and sends it with the week.
+ */
+export const AGENCY_PAYROLL_CHOICES = ['leave-out', 'mark', 'include'] as const;
+export type AgencyPayrollChoice = (typeof AGENCY_PAYROLL_CHOICES)[number];
+
+export interface PayrollPolicy {
+  readonly agencyWorkers: AgencyPayrollChoice;
+  /** 0 while the company has not saved a choice. */
+  readonly version: number;
+}
+
+export const DEFAULT_PAYROLL_POLICY: PayrollPolicy = { agencyWorkers: 'leave-out', version: 0 };
+
+export const isAgencyPayrollChoice = (value: unknown): value is AgencyPayrollChoice =>
+  typeof value === 'string' && (AGENCY_PAYROLL_CHOICES as readonly string[]).includes(value);

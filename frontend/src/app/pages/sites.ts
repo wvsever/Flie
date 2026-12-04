@@ -165,8 +165,15 @@ import { ProjectScope } from './project-scope';
                       }}</span></span
                     >
                     @if (project.state === 'active') {
-                      <flie-project-scope [project]="project" (saved)="replaceProject($event)" />
-                      <flie-project-chain [project]="project" />
+                      <flie-project-scope
+                        #scope
+                        [project]="project"
+                        (saved)="replaceProject($event)"
+                      />
+                      <flie-project-chain
+                        [project]="project"
+                        (chainRead)="scope.useChain($event)"
+                      />
                     }
                   </div>
                   <div class="row-actions">

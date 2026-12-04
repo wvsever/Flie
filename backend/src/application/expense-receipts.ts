@@ -1,5 +1,5 @@
 /**
- * Expense receipts by photo (BC14 first slice, ADR 0036). A worker submits a receipt with its
+ * Expense receipts by photo (BC14 first slice, ADR 0037). A worker submits a receipt with its
  * photo for a site they were assigned to on the day they paid, also offline: the browser chooses
  * the id, so a resent submission is a replay, counted once. A supervisor of the site today, or an
  * administrator, approves or rejects it against its version; a rejection keeps its reason. The
@@ -17,17 +17,24 @@ import {
   type PhotoType,
 } from '../domain/photos';
 import {
+  assignedPeriods,
   decidable,
   OPEN_RECEIPTS_PER_PERSON,
   readDecision,
   readReceiptDetails,
+  readResubmission,
+  RESUBMISSIONS_MAX,
+  resubmissionFingerprint,
+  resubmittable,
   sameDetails,
+  SPENT_ON_MAX_AGE_DAYS,
   stateAfter,
   type ExpenseCategory,
   type ExpenseReceiptState,
   type ReceiptDetails,
 } from '../domain/expense-receipts';
 import { isLocalDate, type LocalDate } from '../domain/dates';
+import { addDays } from '../domain/timesheets';
 import { hasPermission } from '../domain/roles';
 import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
@@ -53,8 +60,23 @@ export interface ExpenseReceipt extends ReceiptDetails {
   readonly submittedAt: string | null;
 }
 
+/** One earlier rejection of a receipt that its submitter corrected and sent again. */
+export interface ReceiptRejection {
+  readonly round: number;
+  readonly worksiteLabel: string;
+  readonly spentOn: string;
+  readonly amountCents: number;
+  readonly category: ExpenseCategory;
+  readonly reason: string;
+  readonly decidedByName: string | null;
+  readonly decidedAt: string;
+  readonly resubmittedAt: string;
+}
+
 /** A receipt with the names a reader needs, joined when it is listed. */
 export interface ExpenseReceiptRow extends ExpenseReceipt {
+  /** Earlier rejections, oldest first (ADR 0037 amendment). */
+  readonly rejections: readonly ReceiptRejection[];
   readonly submitterName: string;
   /** The submitter's worker record: the worker reference in the accountant's file. */
   readonly workerId: string | null;
@@ -97,6 +119,16 @@ export interface ExpenseReceiptStore {
     actorId: string,
     at: string,
   ): Promise<boolean>;
+  /** The resubmission sent under this client mutation id, if any. */
+  findResubmission(
+    mutationId: string,
+  ): Promise<{ receiptId: string; requestSha256: string } | null>;
+  /**
+   * Keeps the receipt's rejection in its history and puts the corrected details (and the new
+   * image, when there is one) in its place, waiting for a decision at the next version, with its
+   * audit event, in one batch. False when it is no longer rejected at `expectedVersion`.
+   */
+  resubmit(change: ResubmissionChange): Promise<boolean>;
   /** Reservations created before the instant, oldest first. */
   staleReservations(before: string, limit: number): Promise<ExpenseReceipt[]>;
   deleteReservation(id: string): Promise<void>;
@@ -104,6 +136,25 @@ export interface ExpenseReceiptStore {
   expired(before: string, limit: number): Promise<ExpenseReceipt[]>;
   /** Deletes receipts with their audit events (their objects were deleted first by the caller). */
   deleteReceipts(ids: readonly string[]): Promise<void>;
+}
+
+/** A new image for a receipt, stored before the record points to it. */
+export interface ReceiptImageRef {
+  readonly objectKey: string;
+  readonly contentType: PhotoType;
+  readonly sizeBytes: number;
+  readonly sha256: string;
+}
+
+export interface ResubmissionChange {
+  readonly id: string;
+  readonly submittedBy: string;
+  readonly expectedVersion: number;
+  readonly details: ReceiptDetails;
+  readonly image: ReceiptImageRef | null;
+  readonly mutationId: string;
+  readonly requestSha256: string;
+  readonly at: string;
 }
 
 export interface ExpenseReceiptDeps extends PhotoDeps {
@@ -134,6 +185,8 @@ export interface ExpenseReceiptView {
   readonly workerId: string | null;
   /** Submitted by the reader. */
   readonly mine: boolean;
+  /** Earlier rejections, oldest first; empty for a receipt never sent again. */
+  readonly rejections: readonly ReceiptRejection[];
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -169,6 +222,7 @@ function view(row: ExpenseReceiptRow, actor: Actor): ExpenseReceiptView {
     submitterName: row.submitterName,
     workerId: row.workerId,
     mine: row.submittedBy === actor.userId,
+    rejections: row.rejections,
   };
 }
 
@@ -295,6 +349,7 @@ export async function submitReceipt(
     projectLabel: null,
     workOrderTitle: null,
     decidedByName: null,
+    rejections: [],
   };
   if ((await deps.expenseReceipts.reserve(receipt)) === 'duplicate-id')
     return fail({ kind: 'conflict', reason: 'mutation-reused' });
@@ -433,6 +488,153 @@ export async function decideReceipt(
   const stored = await deps.expenseReceipts.get(receipt.id);
   if (stored === null) return fail({ kind: 'not-found' });
   return ok({ receipt: view(stored, me), replayed: false });
+}
+
+/**
+ * Sends a rejected receipt again with corrected details and, optionally, a new photo (ADR 0037
+ * amendment, 3 December 2026). Only the person who submitted it may, only while it is rejected and
+ * at the version they saw; the day is checked against their assignments as on a first submission.
+ * The rejection stays in the receipt's history. The client's mutation id makes a resend a replay;
+ * the same id with anything else is refused as mutation-reused.
+ */
+export async function resubmitReceipt(
+  deps: ExpenseReceiptDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+  image: ReceiptImage | null,
+): Promise<Result<{ receipt: ExpenseReceiptView; replayed: boolean }>> {
+  const found = await visibleReceipt(deps, actor, id);
+  if (!found.ok) return found;
+  const { receipt, relation } = found.value;
+  const me = found.value.actor;
+  // A reviewer sees the receipt but may not change what the worker claims.
+  if (!relation.owner) return fail({ kind: 'forbidden' });
+  const input = readResubmission(asBody(raw), await today(deps));
+  if (!('details' in input)) return fail({ kind: 'invalid', ...input });
+  let type: PhotoType | null = null;
+  if (image !== null) {
+    if (image.bytes.byteLength === 0 || image.bytes.byteLength > PHOTO_MAX_BYTES)
+      return fail({ kind: 'invalid', field: 'image', reason: 'size' });
+    type = sniffPhotoType(image.bytes);
+    if (type === null || !isPhotoType(image.declaredType) || image.declaredType !== type)
+      return fail({ kind: 'invalid', field: 'image', reason: 'type' });
+  }
+  const imageSha = image === null ? null : await deps.sha256Hex(image.bytes);
+  const requestSha256 = await deps.sha256Hex(
+    new TextEncoder().encode(resubmissionFingerprint(input.details, imageSha)),
+  );
+
+  // A resend after a lost answer: the same receipt and the same request answer with the receipt.
+  const earlier = await deps.expenseReceipts.findResubmission(input.mutationId);
+  if (earlier !== null) {
+    if (earlier.receiptId !== receipt.id || earlier.requestSha256 !== requestSha256)
+      return fail({ kind: 'conflict', reason: 'mutation-reused' });
+    return ok({ receipt: view(receipt, me), replayed: true });
+  }
+  if (!resubmittable(receipt.state)) return fail({ kind: 'conflict', reason: 'not-rejected' });
+  if (receipt.version !== input.version)
+    return fail({ kind: 'conflict', reason: 'version-mismatch' });
+  if (receipt.rejections.length >= RESUBMISSIONS_MAX)
+    return fail({ kind: 'conflict', reason: 'too-many-resubmissions' });
+
+  const worker = await deps.store.findWorkerByUser(me.userId);
+  if (worker === null) return fail({ kind: 'forbidden' });
+  if (!worker.active) return fail({ kind: 'conflict', reason: 'worker-inactive' });
+  const { details } = input;
+  // As on a first submission: a site the person worked on that day, their own work order there.
+  const assigned = await deps.store.worksiteIdsForUser(me.userId, details.spentOn);
+  if (!assigned.includes(details.worksiteId)) return fail({ kind: 'not-found' });
+  if (details.workOrderId !== null) {
+    const order = await deps.workOrders.get(details.workOrderId);
+    if (order?.worksiteId !== details.worksiteId || order.assigneeWorkerId !== worker.id)
+      return fail({ kind: 'not-found' });
+  }
+  if ((await deps.expenseReceipts.countOpen(me.userId)) >= OPEN_RECEIPTS_PER_PERSON)
+    return fail({ kind: 'conflict', reason: 'too-many-receipts' });
+
+  let stored: ReceiptImageRef | null = null;
+  if (image !== null && type !== null && imageSha !== null) {
+    const [usage, policy] = await Promise.all([deps.photos.usage(), deps.photos.getPolicy()]);
+    if (exceedsBudget(usage.bytes, image.bytes.byteLength, policy ?? DEFAULT_PHOTO_POLICY))
+      return fail({ kind: 'conflict', reason: 'storage-budget' });
+    stored = {
+      objectKey: newObjectKey('receipts', () => deps.random.uuid()),
+      contentType: type,
+      sizeBytes: image.bytes.byteLength,
+      sha256: imageSha,
+    };
+    await deps.objects.put(stored.objectKey, image.bytes, { contentType: type });
+  }
+  const changed = await deps.expenseReceipts.resubmit({
+    id: receipt.id,
+    submittedBy: me.userId,
+    expectedVersion: input.version,
+    details,
+    image: stored,
+    mutationId: input.mutationId,
+    requestSha256,
+    at: new Date(deps.clock.now()).toISOString(),
+  });
+  if (!changed) {
+    if (stored !== null) await deps.objects.delete(stored.objectKey);
+    return fail({ kind: 'conflict', reason: 'version-mismatch' });
+  }
+  // The rejected photo was replaced: it is no longer the receipt's and leaves the bucket.
+  if (stored !== null && receipt.objectKey !== null) await deps.objects.delete(receipt.objectKey);
+  const after = await deps.expenseReceipts.get(receipt.id);
+  if (after === null) return fail({ kind: 'not-found' });
+  return ok({ receipt: view(after, me), replayed: false });
+}
+
+/** The sites a person may file a receipt for, by day, over the days a receipt may cover. */
+export interface ReceiptSites {
+  readonly from: LocalDate;
+  readonly to: LocalDate;
+  readonly periods: readonly {
+    readonly worksiteId: string;
+    readonly worksiteLabel: string;
+    readonly from: LocalDate;
+    readonly to: LocalDate;
+  }[];
+}
+
+/**
+ * The reader's own assignment periods over the days a receipt may cover, so the phone can offer
+ * the sites of the day the person paid, also offline. Only the reader's own; the server checks
+ * the chosen day again when the receipt arrives.
+ */
+export async function receiptSites(
+  deps: ExpenseReceiptDeps,
+  actor: Actor | null,
+): Promise<Result<ReceiptSites>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const to = await today(deps);
+  const from = addDays(to, -SPENT_ON_MAX_AGE_DAYS);
+  const worker = await deps.store.findWorkerByUser(actor.userId);
+  if (worker === null || !worker.active) return ok({ from, to, periods: [] });
+  const [assignments, engagements] = await Promise.all([
+    deps.store.listAssignmentsForWorker(worker.id),
+    deps.store.listEngagements(worker.id),
+  ]);
+  const periods = assignedPeriods(assignments, engagements, from, to);
+  const ids = [...new Set(periods.map((period) => period.worksiteId))];
+  const labels = new Map(
+    (ids.length === 0 ? [] : await deps.store.listWorksites(ids)).map((site) => [
+      site.id,
+      site.label,
+    ]),
+  );
+  return ok({
+    from,
+    to,
+    periods: periods.map((period) => ({
+      worksiteId: period.worksiteId,
+      worksiteLabel: labels.get(period.worksiteId) ?? '',
+      from: period.from,
+      to: period.to,
+    })),
+  });
 }
 
 /** Removes reservations whose upload never finished, with any object they wrote. */

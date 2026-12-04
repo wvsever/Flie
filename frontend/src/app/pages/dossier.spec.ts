@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import type { DossierAnswer, DossierDocument, Employer, Worker } from '../api/models';
 import { settle } from '../testing/settle';
 import { localToday, shiftDays } from '../shared/today';
@@ -11,6 +12,7 @@ const OWN: Employer = {
   id: 'e0',
   displayName: 'Synthetic Builders',
   ownCompany: true,
+  temporaryAgency: false,
   state: 'active',
   version: 1,
 };
@@ -18,6 +20,7 @@ const SUB: Employer = {
   id: 'e1',
   displayName: 'Roofing (synthetic)',
   ownCompany: false,
+  temporaryAgency: false,
   state: 'active',
   version: 1,
 };
@@ -66,8 +69,16 @@ const document = (over: Partial<DossierDocument>): DossierDocument => ({
   ...over,
 });
 
-async function render(dossier: DossierAnswer) {
-  TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+interface Extra {
+  readonly workers?: readonly Worker[];
+  readonly numbers?: readonly { employerId: string; kind: 'enterprise'; number: string }[];
+  readonly checks?: readonly Record<string, unknown>[];
+}
+
+async function render(dossier: DossierAnswer, extra: Extra = {}) {
+  TestBed.configureTestingModule({
+    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+  });
   const http = TestBed.inject(HttpTestingController);
   const fixture = TestBed.createComponent(Dossier);
   fixture.detectChanges();
@@ -75,14 +86,28 @@ async function render(dossier: DossierAnswer) {
   const answer = () => {
     http.expectOne('/api/v1/employers').flush({ employers: [OWN, SUB] });
     http.expectOne('/api/v1/workers').flush({
-      workers: [
+      workers: extra.workers ?? [
         worker('w1', 'Piotr (synthetic)', SUB.id, 'posted'),
         worker('w2', 'Sam (synthetic)', OWN.id, 'unknown'),
       ],
     });
     http.expectOne('/api/v1/dossier').flush(dossier);
+    http.expectOne('/api/v1/safety').flush({ qualifications: [], requirements: [] });
   };
   answer();
+  // Read once, only to show each subcontractor's latest withholding check.
+  http.expectOne('/api/v1/official-identifiers').flush({
+    workers: [],
+    employers: extra.numbers ?? [],
+    sites: [],
+    canStoreNationalNumbers: true,
+  });
+  http.expectOne('/api/v1/withholding-checks').flush({
+    checks: extra.checks ?? [],
+    counterparties: [],
+    staleAfterDays: 7,
+    settingsVersion: 0,
+  });
   await settle(fixture);
   const root = fixture.nativeElement as HTMLElement;
   const text = (): string => root.textContent.replace(/\s+/g, ' ');
@@ -190,5 +215,104 @@ describe('Dossier', () => {
     await settle(fixture);
     expect(root.textContent).toContain('At most 20 documents per worker or company.');
     http.verify();
+  });
+
+  it('adds an exemption from basic safety training, with its reason and no reference (BC8)', async () => {
+    const { fixture, http, root } = await render({ documents: [], onwardSubcontracting: [] });
+    const form = root.querySelector<HTMLFormElement>(
+      'form[aria-label="Add a safety qualification for Piotr (synthetic)"]',
+    );
+    if (form === null) throw new Error('no form');
+    const exempt = form.querySelector<HTMLInputElement>('input[name=exempt]');
+    if (exempt === null) throw new Error('no checkbox');
+    exempt.checked = true;
+    exempt.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    // Without a reason nothing is sent.
+    form.querySelector<HTMLButtonElement>('button[type=submit]')?.click();
+    await settle(fixture);
+    expect(root.textContent).toContain('Give the reason for the exemption.');
+    expect(form.querySelector('input[name=reference]')).toBeNull();
+    const reason = form.querySelector<HTMLInputElement>('input[name=exemptionReason]');
+    if (reason === null) throw new Error('no reason');
+    reason.value = 'Adviser: equivalent training abroad (synthetic)';
+    reason.dispatchEvent(new Event('input'));
+    const obtained = form.querySelector<HTMLInputElement>('input[name=obtainedOn]');
+    if (obtained === null) throw new Error('no date');
+    obtained.value = '2026-01-05';
+    obtained.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    form.querySelector<HTMLButtonElement>('button[type=submit]')?.click();
+    await settle(fixture);
+    const sent = http.expectOne('/api/v1/safety-qualifications');
+    expect(sent.request.body).toMatchObject({
+      workerId: 'w1',
+      kind: 'basic-safety',
+      issuer: null,
+      reference: null,
+      exemptionReason: 'Adviser: equivalent training abroad (synthetic)',
+      obtainedOn: '2026-01-05',
+    });
+    sent.flush({ qualification: {}, replayed: false }, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    for (const url of ['/api/v1/employers', '/api/v1/workers', '/api/v1/dossier', '/api/v1/safety'])
+      http.expectOne(url).flush({});
+    http.verify();
+  });
+
+  it('lists a worker whose engagement starts within 30 days, so documents can be recorded before work', async () => {
+    const later = (id: string, name: string, days: number): Worker => {
+      const base = worker(id, name, SUB.id, 'posted');
+      return {
+        ...base,
+        engagements: base.engagements.map((engagement) => ({
+          ...engagement,
+          startsOn: shiftDays(TODAY, days),
+        })),
+      };
+    };
+    const { text, root } = await render(
+      { documents: [], onwardSubcontracting: [] },
+      { workers: [later('w3', 'Nina (synthetic)', 12), later('w4', 'Olek (synthetic)', 45)] },
+    );
+    expect(text()).toContain('Nina (synthetic)');
+    const badge = [...root.querySelectorAll('h3 .badge')].map((b) => b.textContent.trim());
+    expect(badge).toHaveLength(1);
+    expect(badge[0]).toMatch(/^starts /);
+    // Beyond 30 days it is not listed yet.
+    expect(text()).not.toContain('Olek (synthetic)');
+    expect(
+      root.querySelector('form[aria-label="Add a safety qualification for Nina (synthetic)"]'),
+    ).not.toBeNull();
+  });
+
+  it('shows a subcontractor’s latest withholding check, with a link that fills in the company', async () => {
+    const { root, text } = await render(
+      { documents: [], onwardSubcontracting: [] },
+      {
+        numbers: [{ employerId: SUB.id, kind: 'enterprise', number: '0876543270' }],
+        checks: [
+          {
+            id: 'c1',
+            companyNumber: '0876543270',
+            counterpartyName: 'Roofing (synthetic)',
+            checkedAt: new Date().toISOString(),
+            outcome: 'no-obligation',
+            evidenceReference: 'SYNTH-1',
+            checkedBy: 'u1',
+            checkedByName: 'Office',
+            recordedAt: new Date().toISOString(),
+          },
+        ],
+      },
+    );
+    const lines = [...root.querySelectorAll('[data-withholding]')];
+    // The subcontractor only; the company itself has none.
+    expect(lines).toHaveLength(1);
+    expect(text()).toContain('Withholding check: Reported: no obligation to withhold');
+    const link = lines[0]?.querySelector('a');
+    expect(link?.getAttribute('href')).toBe(
+      '/withholding-checks?number=0876.543.270&name=Roofing%20(synthetic)',
+    );
   });
 });

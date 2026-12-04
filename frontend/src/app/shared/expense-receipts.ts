@@ -1,11 +1,31 @@
-import type { ExpenseReceipt } from '../api/models';
+import type { ExpenseReceipt, ReceiptSitePeriod } from '../api/models';
 import { csvField } from './trip-csv';
 
 /**
- * Expense receipts on the device (BC14, ADR 0036): reading a typed amount, the cost per project
+ * Expense receipts on the device (BC14, ADR 0037): reading a typed amount, the cost per project
  * and the accountant's file are made here from what the server let this reader see. The server
  * checks every amount again; Flie decides nothing about VAT or deductibility.
  */
+
+/**
+ * The sites a person worked on during one day, from their assignment periods, each once, in the
+ * order the server gave (latest period first). The server checks the day again on arrival.
+ */
+export function sitesOn(
+  periods: readonly ReceiptSitePeriod[],
+  day: string,
+): { id: string; label: string }[] {
+  const sites = new Map<string, string>();
+  for (const period of periods)
+    if (period.from <= day && day <= period.to && !sites.has(period.worksiteId))
+      sites.set(period.worksiteId, period.worksiteLabel);
+  return [...sites].map(([id, label]) => ({ id, label }));
+}
+
+/** Where a correction of a rejected receipt waits in the outbox (ADR 0037 amendment). */
+export function resubmissionPath(receiptId: string): string {
+  return `/expense-receipts/${receiptId}/resubmission`;
+}
 
 /** Euro typed with a comma or a point, at most two decimals, as whole cents; null otherwise. */
 export function parseEuroCents(text: string): number | null {
@@ -65,10 +85,16 @@ export const RECEIPT_CSV_COLUMNS = [
   'approvedBy',
   'approvedAt',
   'receiptId',
+  'receiptImage',
 ] as const;
 
-/** Approved receipts only, by day; one header line; CRLF line ends as RFC 4180 asks. */
-export function receiptsCsv(receipts: readonly ExpenseReceipt[]): string {
+/**
+ * Approved receipts only, by day; one header line; CRLF line ends as RFC 4180 asks. The last
+ * column links to the receipt's photo in Flie while it is kept (ADR 0037 amendment of 4 December
+ * 2026): the link opens only for someone signed in who may see the receipt, so the file exposes
+ * no image; it is empty once retention has deleted the photo.
+ */
+export function receiptsCsv(receipts: readonly ExpenseReceipt[], origin = ''): string {
   const approved = receipts
     .filter((receipt) => receipt.state === 'approved')
     .sort((a, b) => a.spentOn.localeCompare(b.spentOn) || a.id.localeCompare(b.id));
@@ -89,6 +115,7 @@ export function receiptsCsv(receipts: readonly ExpenseReceipt[]): string {
         receipt.decidedByName ?? '',
         receipt.decidedAt ?? '',
         receipt.id,
+        receipt.hasImage ? `${origin}/api/v1/expense-receipts/${receipt.id}/image` : '',
       ]
         .map(csvField)
         .join(','),

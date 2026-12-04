@@ -19,7 +19,7 @@ import { permitName } from './site-permits';
 const LISTED = 5;
 
 /**
- * The Overview's reminder about site permits (BC16, ADR 0035), for administrators: permits whose
+ * The Overview's reminder about site permits (BC16, ADR 0036), for administrators: permits whose
  * last day is within the company's reminder period, with no later permit of the same kind
  * recorded, each linked to its site. Shown only when there is something to say; a failure leaves
  * it out, since the rest of the Overview does not depend on it. Nothing is sent by e-mail.

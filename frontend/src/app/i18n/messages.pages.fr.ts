@@ -94,15 +94,16 @@ export const pagesFr: PageMessages = {
   'official.arrival': 'Enregistrer l’arrivée',
   'official.departure': 'Enregistrer le départ',
   'official.offline':
-    'Un enregistrement officiel demande une connexion. Sans connexion, rien n’est enregistré ni envoyé plus tard.',
+    'Un enregistrement officiel demande une connexion, et rien n’est envoyé plus tard. Une fois connecté, enregistrez-vous ici ou avec le lien officiel ou le code QR du chantier.',
   'official.noAnswer':
     'Aucune réponse n’est arrivée : l’enregistrement a peut-être eu lieu, peut-être pas. Réessayez maintenant : le même enregistrement est envoyé, jamais un second.',
   'official.retry': 'Réessayer',
   'official.tooOld':
-    'Trop tard : un enregistrement officiel doit parvenir au service dans les 10 minutes. Rien n’a été enregistré.',
+    'Trop tard : un enregistrement officiel doit parvenir au service dans les 10 minutes, donc rien n’a été enregistré. Enregistrez-vous avec le lien officiel ou le code QR du chantier et prévenez votre responsable.',
   'official.notPlanned':
-    'Vous n’êtes pas planifié sur ce chantier aujourd’hui. Rien n’a été enregistré.',
-  'official.notEnabled': 'Aucun service officiel n’est connecté. Rien n’a été enregistré.',
+    'Vous n’êtes pas planifié sur ce chantier aujourd’hui, donc Flie n’a rien enregistré. Enregistrez-vous avec le lien officiel ou le code QR du chantier et prévenez votre responsable.',
+  'official.notEnabled':
+    'Aucun service officiel n’est connecté à Flie, donc rien n’a été enregistré. Enregistrez-vous avec le lien officiel ou le code QR du chantier.',
   'official.todayList': 'Vos enregistrements officiels aujourd’hui',
   'official.state.prepared': 'Préparé, pas encore envoyé',
   'official.state.dispatching': 'En cours d’envoi',
@@ -130,7 +131,7 @@ export const pagesFr: PageMessages = {
   'officialDay.presence': 'Présence journalière',
   'officialDay.line': '{name} · {action} · {site} · {date}',
   'officialDay.dateNotAllowed':
-    'Une présence journalière ne peut être enregistrée que pour aujourd’hui ou demain. Rien n’a été enregistré.',
+    'Une présence journalière ne peut être enregistrée que pour aujourd’hui. Rien n’a été enregistré.',
   'officialDay.unsettledTitle': 'À vérifier',
   'officialDay.unsettledHint':
     'On ne sait pas si le service les a reçus. Vérifiez auprès du service : Flie le lui demande et ne les renvoie jamais.',
@@ -147,7 +148,7 @@ export const pagesFr: PageMessages = {
   'officialIds.workersHint':
     'Conservé chiffré et jamais réaffiché, seulement ses quatre derniers chiffres. Reprenez-le des documents du travailleur.',
   'officialIds.noKey':
-    'Cette installation n’a pas de clé pour les numéros de registre national (OFFICIAL_ID_KEY) : ils ne peuvent pas être enregistrés.',
+    'Flie ne peut pas encore enregistrer les numéros de registre national : demandez à la personne qui gère Flie d’ajouter la clé prévue pour eux.',
   'officialIds.notSet': 'Non renseigné',
   'officialIds.setEnding': 'Renseigné, se terminant par {last4}',
   'officialIds.removeNumberOf': 'Supprimer le numéro de registre national de {name}',
@@ -277,6 +278,10 @@ export const pagesFr: PageMessages = {
   'timesheets.hoursFor': 'Heures travaillées par {name} par jour',
   'timesheets.total': 'Total',
   'timesheets.approve': 'Approuver la semaine',
+  'timesheets.approveAll': 'Approuver toutes les semaines prêtes ({n})',
+  'timesheets.approvedAll': 'Semaines approuvées : {n}.',
+  'timesheets.approvedSome':
+    'Semaines approuvées : {n} sur {total}. Les autres ont changé entre-temps ; vérifiez-les ci-dessous.',
   'timesheets.reopen': 'Rouvrir',
   'timesheets.reopenReason': 'Pourquoi rouvrir la semaine de {name} ? (au moins 3 caractères)',
   'timesheets.state.draft': 'Non remise',
@@ -418,7 +423,7 @@ export const pagesFr: PageMessages = {
   'compliance.todayTitle': 'Obligations aujourd’hui',
   'compliance.openPage': 'Raisons, prochaines étapes et preuves',
   'compliance.intro':
-    'Ce que les règles enregistrées disent pour chaque chantier. « Pas encore déterminé » signifie qu’il manque une donnée ou une règle vérifiée, si bien que Flie ne peut pas dire si l’obligation s’applique. Considérez-la comme peut-être obligatoire tant que ce n’est pas réglé.',
+    'Ce que les règles enregistrées disent pour chaque chantier. « Pas encore déterminé » signifie que Flie ne peut pas encore le dire, faute d’une donnée ou d’une règle vérifiée ; la ligne indique quoi compléter ou à qui demander.',
   'compliance.date': 'Pour le {date}, pour l’entreprise.',
   'compliance.dayNav': 'Jour affiché',
   'compliance.previousDay': 'Jour précédent',
@@ -429,6 +434,9 @@ export const pagesFr: PageMessages = {
   'compliance.noSites': 'Aucun chantier actif à vérifier.',
   'compliance.next': 'Étape suivante :',
   'compliance.toDecide': 'Pour décider :',
+  'compliance.installation': 'Pour toute l’installation',
+  'compliance.installationLine':
+    'Pas encore déterminé pour toute l’installation : {obligations}. Pour décider : {next}.',
   'compliance.why': 'Pourquoi :',
   'compliance.notApplicable': 'Non applicables ({count})',
   'compliance.sources': 'Règles et sources',
@@ -448,7 +456,7 @@ export const pagesFr: PageMessages = {
   'compliance.state.not-applicable': 'Non applicable',
   'compliance.state.unknown': 'Pas encore déterminé',
   'compliance.reason.threshold-reached':
-    'La déclaration enregistrée entre dans le champ et atteint le seuil.',
+    'Les données enregistrées entrent dans le champ et atteignent le seuil.',
   'compliance.reason.activity-not-covered':
     'L’activité déclarée n’est pas couverte par cette règle.',
   'compliance.reason.below-threshold': 'Le montant déclaré est inférieur au seuil.',
@@ -460,6 +468,26 @@ export const pagesFr: PageMessages = {
   'compliance.reason.other-region': 'Cette règle relève d’une autre région.',
   'compliance.reason.no-duty-for-party':
     'Cette règle n’impose ici aucune obligation à l’entreprise.',
+  'compliance.reason.several-subcontractors':
+    'L’entreprise a fait appel à deux sous-traitants ou plus sur ce projet : aucun montant n’est exempté.',
+  'compliance.reason.prior-notice-works':
+    'Les travaux exigent une notification préalable selon la loi sur le bien-être, donc l’exemption sous les seuils ne s’applique pas.',
+  'compliance.reason.engaged-subcontractor':
+    'L’entreprise, comme sous-traitant, a fait appel à son propre sous-traitant sur ce projet.',
+  'compliance.reason.no-subcontractor':
+    'L’entreprise, comme sous-traitant, n’a fait appel à aucun sous-traitant sur ce projet.',
+  'compliance.reason.contract-role-unknown':
+    'Le projet n’indique pas si l’entreprise est entrepreneur principal ou sous-traitant.',
+  'compliance.reason.contract-role-conflict':
+    'La chaîne d’entreprises désigne l’entreprise comme maître d’ouvrage ; la déclaration de travaux est un devoir d’entrepreneur. Corrigez la chaîne si c’est faux.',
+  'compliance.reason.contract-value-unknown':
+    'Le projet n’a pas de valeur du contrat hors TVA enregistrée.',
+  'compliance.reason.subcontractors-unknown':
+    'Ni la chaîne d’entreprises ni les niveaux de sous-traitance du projet ne sont enregistrés.',
+  'compliance.reason.subcontractor-count-unclear':
+    'Sous 5 000 €, cela dépend de savoir si les sous-traitants d’un sous-traitant comptent, ce que la loi ne tranche pas.',
+  'compliance.reason.prior-notice-unknown':
+    'Sous les seuils, cela dépend de savoir si les travaux exigent une notification préalable selon la loi sur le bien-être, ce qui n’est pas enregistré.',
   'compliance.reason.activity-unknown':
     'Aucune déclaration de travaux n’est enregistrée pour ce chantier ce jour-là, et l’activité et le montant déclarés décident lesquelles s’appliquent.',
   'compliance.reason.activity-not-modelled': 'Flie ne modélise pas cette activité.',
@@ -488,6 +516,11 @@ export const pagesFr: PageMessages = {
   'compliance.action.record-region': 'enregistrez la région de ce chantier',
   'compliance.action.configure-ciao-start':
     'demandez à la personne qui gère l’installation de configurer la date de début de CIaO',
+  'compliance.action.declare-works-before-start':
+    'déclarez les travaux à l’ONSS avant leur début, et enregistrez la déclaration dans la chaîne',
+  'compliance.action.inform-contractor-before-subcontracting':
+    'informez par écrit votre entrepreneur avant de faire appel à un sous-traitant',
+  'compliance.action.record-contract-and-chain': 'enregistrez le contrat et la chaîne du projet',
   'compliance.action.ask-adviser':
     'demandez à votre conseiller ou secrétariat social si elle s’applique',
   'personDuties.title': 'Personnes sur le chantier ({count})',
@@ -505,9 +538,6 @@ export const pagesFr: PageMessages = {
     'Enregistrez vous-même chaque arrivée et chaque départ dans Check In and Out at Work (CIaO), au moment même.',
   'myDuties.action.register-start-end-breaks':
     'Enregistrez vous-même votre début, votre fin et vos pauses dans Check In and Out at Work (CIaO).',
-  'myDuties.unknown': 'Pas encore connu : {obligations}. Demandez à votre responsable de chantier.',
-  'myDuties.none':
-    'Les règles enregistrées ne vous demandent aucun enregistrement ici aujourd’hui.',
   'myDuties.notAdvice':
     'D’après les règles et les faits enregistrés dans Flie. Flie n’enregistre pas à votre place.',
   'myDuties.offline': 'Vos obligations du jour s’affichent lorsque vous êtes en ligne.',
@@ -585,6 +615,8 @@ export const pagesFr: PageMessages = {
     'Échéance : chaque jour de travail, avant le début du travail.',
   'compliance.timing.in-real-time':
     'Échéance : au moment même ; le service refuse un enregistrement de plus de 10 minutes de retard.',
+  'compliance.timing.fifteen-days-before-works-start':
+    'Échéance : au moins 15 jours calendrier avant le début des travaux sur un chantier, comme le demande l’ONSS.',
   'myDuties.realTime':
     'Enregistrez au moment même : un enregistrement de plus de 10 minutes de retard est refusé et ne peut plus être corrigé.',
   'copy.show': 'Copie pour le client',
@@ -615,12 +647,10 @@ export const pagesFr: PageMessages = {
   'chain.title': 'Chaîne d’entreprises ({count})',
   'chain.empty': 'Aucune entreprise enregistrée. Commencez par le maître d’ouvrage.',
   'chain.own': 'notre entreprise',
-  'chain.levelsDiffer':
-    'La chaîne montre {chain} niveau(x) de sous-traitants sous l’entreprise, mais le projet indique {recorded}. Corrigez l’un des deux.',
   'chain.declaration': 'Déclaration de travaux',
   'chain.reference': 'Référence de la déclaration',
   'chain.declaredOn': 'Déclaré le',
-  'chain.note': 'Pourquoi non requise (conseiller)',
+  'chain.note': 'Pourquoi non requise (facultatif)',
   'chain.save': 'Enregistrer',
   'chain.cancel': 'Annuler',
   'chain.recordDeclaration': 'Enregistrer la déclaration',
@@ -638,6 +668,7 @@ export const pagesFr: PageMessages = {
   'chain.valueInvalid': 'Indiquez un montant en euros, avec deux décimales au plus.',
   'chain.declaredText': 'Déclaré : référence {reference}, le {date}.',
   'chain.notRequiredText': 'Non requise, selon le conseiller : {note}',
+  'chain.notRequiredPlain': 'Non requise.',
   'chain.role.client': 'Maître d’ouvrage',
   'chain.role.main-contractor': 'Entrepreneur principal',
   'chain.role.subcontractor': 'Sous-traitant',
@@ -740,21 +771,36 @@ export const pagesFr: PageMessages = {
   'plan.calendarLink': 'Jours de congé : jours fériés, jours de repos et congés du bâtiment',
   'plan.off': 'Congé',
   'plan.dayOffWarnings':
-    "Postes de cette semaine sur un jour de congé de l'entreprise sans motif : {n}. Supprimez-les, ou planifiez-les à nouveau avec un motif.",
+    "Postes de cette semaine sur un jour de congé de l'entreprise : {n}. Ils restent planifiés ; vérifiez que chacun est voulu.",
   'plan.dayOffWarning':
-    "Le {date} est un jour de congé de l'entreprise ({names}). Vous pouvez quand même planifier un poste ; dites pourquoi.",
-  'plan.dayOffReason': 'Motif pour travailler le jour de congé',
+    "Le {date} est un jour de congé de l'entreprise ({names}). Vous pouvez quand même planifier un poste.",
+  'plan.dayOffReason': 'Motif pour travailler le jour de congé (facultatif)',
   'plan.dayOffShift': 'Jour de congé : {reason}',
-  'plan.dayOffNoReason': 'Un jour de congé ({names}), sans motif',
-  'plan.dayOffRequired':
-    "Ce jour est un jour de congé de l'entreprise. Donnez un motif pour y planifier un poste.",
+  'plan.dayOffNoReason': 'Un jour de congé ({names})',
   'calendar.back': 'Planning',
   'calendar.title': 'Jours de congé',
   'calendar.intro':
-    "Les jours fériés, les jours de repos collectifs du secteur et les congés du bâtiment. Flie ne contient aucune date : saisissez les jours de chaque année depuis votre propre calendrier ou une source publiée, et indiquez d'où ils viennent. Le planning marque ces jours et demande un motif avant d'y planifier un poste.",
+    'Jours fériés, jours de repos collectifs du secteur et congés du bâtiment. Flie propose les dix jours fériés belges ; saisissez les autres jours d’après votre calendrier ou une source publiée. Le planning marque ces jours et demande une raison avant d’y planifier un poste.',
   'calendar.year': 'Jours de congé en {year}',
   'calendar.none': 'Aucun jour de congé saisi pour {year}.',
   'calendar.originShown': 'Source : {origin}',
+  'calendar.holidaysOffer': 'Jours fériés belges pas encore dans {year} : {names}.',
+  'calendar.holidaysSourceHint':
+    'D’après l’arrêté royal du 18 avril 1974 relatif aux jours fériés. Quand l’un tombe un dimanche ou un autre jour habituel de repos, ajoutez vous-même le jour de remplacement choisi.',
+  'calendar.holidaysAdd': 'Ajouter les {n} jours fériés de {year}',
+  'calendar.holidaysAdded': 'Jours fériés ajoutés : {n}.',
+  'calendar.holidaysSource':
+    'Arrêté royal du 18 avril 1974, art. 1er, d’exécution de la loi du 4 janvier 1974 relative aux jours fériés',
+  'calendar.holiday.new-year': 'Jour de l’An',
+  'calendar.holiday.easter-monday': 'Lundi de Pâques',
+  'calendar.holiday.labour-day': 'Fête du Travail',
+  'calendar.holiday.ascension': 'Ascension',
+  'calendar.holiday.whit-monday': 'Lundi de Pentecôte',
+  'calendar.holiday.national-day': 'Fête nationale',
+  'calendar.holiday.assumption': 'Assomption',
+  'calendar.holiday.all-saints': 'Toussaint',
+  'calendar.holiday.armistice': 'Armistice',
+  'calendar.holiday.christmas': 'Noël',
   'calendar.remove': 'Supprimer',
   'calendar.removeOne': 'Supprimer {name}, {period}',
   'calendar.removed': '{name} supprimé. Les postes déjà planifiés ce jour-là gardent leur motif.',
@@ -767,7 +813,7 @@ export const pagesFr: PageMessages = {
   'calendar.from': 'Du',
   'calendar.until': 'Au (facultatif)',
   'calendar.untilHint': 'Laissez vide pour un seul jour. Au plus {days} jours.',
-  'calendar.origin': "D'où viennent les dates",
+  'calendar.origin': 'D’où viennent les dates (facultatif)',
   'calendar.originHint':
     "Par exemple une décision de l'entreprise elle-même, ou le titre et la date du calendrier sectoriel publié.",
   'calendar.addButton': 'Ajouter',
@@ -985,7 +1031,7 @@ export const pagesFr: PageMessages = {
   'absenceReview.none': 'Aucune demande en attente.',
   'absenceReview.approvedUpcoming': 'Approuvées et pas encore terminées',
   'absenceReview.conflicts':
-    'Chevauche des prestations planifiées. Déplacez-les ou supprimez-les ci-dessous avant d’approuver :',
+    'Chevauche des prestations planifiées. Approuver les retire du planning ; pour les garder, déplacez-les d’abord dans le planning :',
   'absenceReview.published':
     'Une prestation retirée du brouillon figure encore dans le planning publié. Publiez après l’approbation pour que le travailleur voie qu’elle a disparu.',
   'absenceReview.refuseReason': 'Motif du refus (facultatif)',
@@ -995,9 +1041,14 @@ export const pagesFr: PageMessages = {
   'absenceReview.refuse': 'Refuser',
   'absenceReview.cancel': 'Annuler l’approbation',
   'absenceReview.approveFor': 'Approuver la demande de {name}',
+  'absenceReview.approveRemove': 'Approuver et retirer les prestations',
+  'absenceReview.approveRemoveFor':
+    'Approuver la demande de {name} et retirer les prestations qui se chevauchent',
   'absenceReview.refuseFor': 'Refuser la demande de {name}',
   'absenceReview.cancelFor': 'Annuler la demande approuvée de {name}',
   'absenceReview.approved': 'Approuvé. Les jours figurent maintenant dans le planning.',
+  'absenceReview.approvedRemoved':
+    'Approuvé. Les jours figurent dans le planning et les prestations qui se chevauchaient sont retirées ; publiez le planning pour que les travailleurs le voient.',
   'absenceReview.refused': 'Refusé.',
   'absenceReview.cancelledDone': 'Approbation annulée. Les jours sont retirés du planning.',
   'error.overlapping-request': 'Vous avez déjà demandé un congé qui chevauche ces jours.',
@@ -1092,7 +1143,15 @@ export const pagesFr: PageMessages = {
     'Trop de trajets pour un export. Choisissez une période plus courte.',
   'trips.error.in-the-future': 'Un trajet ne peut pas être enregistré pour un jour à venir.',
   'trips.error.too-old':
-    'Les trajets peuvent être enregistrés jusqu’à 7 jours en arrière. Demandez à un administrateur.',
+    'Les trajets peuvent être enregistrés jusqu’à 7 jours en arrière. Un administrateur peut encore enregistrer celui-ci pour vous, dans Trajets.',
+  'trips.error.not-held': 'Ce travailleur n’avait pas ce véhicule ce jour-là.',
+  'trips.missedTitle': 'Enregistrer un trajet oublié',
+  'trips.missedIntro':
+    'Pour un trajet qu’un travailleur n’a pas pu enregistrer à temps. Vous restez indiqué comme celui qui l’a enregistré, avec votre motif.',
+  'trips.worker': 'Travailleur',
+  'trips.missedReason': 'Pourquoi il est enregistré maintenant',
+  'trips.missedSaved': 'Trajet enregistré pour {name}.',
+  'trips.recordedLate': 'Enregistré plus tard par un administrateur : {reason}',
   'trips.error.no-worker': 'Votre compte n’est pas lié à une fiche de travailleur.',
   'trips.error.before-start': 'Le relevé d’arrivée est inférieur au relevé de départ.',
   'trips.error.too-long': 'Plus de 2 000 en un trajet. Vérifiez les relevés.',
@@ -1109,11 +1168,11 @@ export const pagesFr: PageMessages = {
   'payroll.versionOption': 'Version {version}, à partir du {date}',
   'payroll.inForce': 'Correspondance version {version} ({format}), en vigueur à partir du {date}.',
   'payroll.noMapping':
-    'Aucune correspondance de paie n’est en vigueur cette semaine. Enregistrez-en une ci-dessous avant d’exporter.',
+    'Aucune correspondance de paie n’est en vigueur cette semaine, le fichier n’a donc pas de codes. Vous pouvez quand même le télécharger et compléter les codes dans votre logiciel de paie, ou enregistrer une version ci-dessous.',
   'payroll.heldBack':
     'Absents du fichier car leurs heures ne sont pas encore approuvées : {names}.',
   'payroll.missing':
-    'Ces types d’heures n’ont pas de code dans la correspondance version {version} : {kinds}. Enregistrez une nouvelle version avec un code avant d’exporter.',
+    'Ces types d’heures n’ont pas de code dans la correspondance version {version} : {kinds}. Leurs lignes sont dans le fichier avec un code vide ; complétez-le dans votre logiciel de paie.',
   'payroll.nothing': 'Rien d’approuvé à exporter cette semaine.',
   'payroll.reconciliation': 'Rapprochement',
   'payroll.person': 'Personne',
@@ -1124,10 +1183,80 @@ export const pagesFr: PageMessages = {
   'payroll.rowMatches': 'concorde',
   'payroll.matches': 'Le fichier concorde à la minute près avec les heures et congés approuvés.',
   'payroll.differs':
-    'Totaux qui s’écartent des chiffres approuvés : {count}. Le fichier ne peut pas être téléchargé.',
+    'Totaux différents des chiffres approuvés : {count}. Le fichier ne peut pas encore être téléchargé. Rechargez la page ; si un total diffère encore, ouvrez la semaine dans Heures et vérifiez les lignes en gras.',
   'payroll.download': 'Télécharger le fichier de paie',
   'payroll.downloadHint':
     'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne.',
+  'payroll.monthTitle': 'Mois entier',
+  'payroll.monthField': 'Mois',
+  'payroll.monthDownload': 'Télécharger le fichier du mois',
+  'payroll.monthHint':
+    'Construit sur cet appareil à partir de chaque semaine du mois, chaque semaine vérifiée comme ci-dessus. Une semaine qui déborde sur le mois précédent ou suivant est coupée au bord du mois.',
+  'payroll.monthNotReady':
+    'Pas encore prêt : les semaines commençant le {weeks}. Ouvrez chacune de ces semaines ci-dessus pour voir ce qui manque.',
+  'payroll.monthEmpty': 'Pas encore d’heures ni de congés approuvés ce mois-ci.',
+  'payroll.monthWithoutCode':
+    'Les lignes sans code, dans les semaines commençant le {weeks}, ont un code vide : complétez-le dans votre outil de paie.',
+  'payroll.monthReady': 'Fichier construit avec {n} lignes.',
+  'payroll.agencyLink':
+    'Factures des agences d’intérim : les heures facturées à côté des heures approuvées',
+  'agency.title': 'Factures des agences d’intérim',
+  'agency.hint':
+    'Saisissez les heures que la facture d’une agence d’intérim indique pour chaque travailleur, comparez-les aux heures approuvées dans Flie et acceptez ou contestez chaque écart avec une note.',
+  'agency.backToPayroll': 'Retour à l’export de paie',
+  'agency.openDifferences': 'Lignes avec un écart pas encore tranché : {count}.',
+  'agency.noWorkers': 'Cette agence n’a placé personne dans l’entreprise cette semaine.',
+  'agency.reference': 'Numéro ou référence de la facture',
+  'agency.tableOf': 'Heures de {agency}',
+  'agency.worker': 'Travailleur',
+  'agency.approved': 'Approuvé dans Flie',
+  'agency.invoiced': 'Sur la facture',
+  'agency.difference': 'Écart',
+  'agency.decision': 'Décision',
+  'agency.decision.open': 'À décider',
+  'agency.decision.accepted': 'Acceptée',
+  'agency.decision.disputed': 'Contestée',
+  'agency.ended': 'occupation terminée le {date}',
+  'agency.hoursFor': 'Heures sur la facture pour {name}',
+  'agency.saveLines': 'Enregistrer les heures de la facture',
+  'agency.decidedBy': '{name} le {date}',
+  'agency.decidedOnOther':
+    'Décidé quand {hours} était approuvé ; les heures approuvées ont changé depuis. Décidez à nouveau.',
+  'agency.nothingApproved': 'rien',
+  'agency.decideFor': 'Décision sur les heures de {name}',
+  'agency.note': 'Note (nécessaire pour contester)',
+  'agency.noteNeeded': 'Pour contester, écrivez pourquoi, en au moins 3 caractères.',
+  'agency.accept': 'Accepter',
+  'agency.dispute': 'Contester',
+  'agency.decideAgain': 'Décider à nouveau',
+  'agency.withdraw': 'Retirer la ligne',
+  'agency.withdrawFor': 'Retirer la ligne de facture de {name}',
+  'agency.noAgencies': 'Aucun employeur n’est encore indiqué comme agence d’intérim.',
+  'agency.which': 'Agences d’intérim',
+  'agency.whichHint':
+    'Cochez chaque employeur qui est une agence d’intérim. Ses travailleurs sont enregistrés sous Travailleurs avec l’agence comme employeur et l’occupation datée.',
+  'agency.noEmployers':
+    'Il n’y a pas encore d’autre employeur. Ajoutez l’agence sous Travailleurs.',
+  'agency.notes':
+    'Flie garde la référence de la facture et les heures que vous saisissez, jamais une copie de la facture. La réception des factures via Peppol viendra plus tard. Les enregistrements officiels de présence d’un intérimaire utilisent le numéro enregistré pour l’agence sous Numéros officiels ; demandez à votre conseiller si les vôtres doivent mentionner l’agence.',
+  'agency.noTime': 'Aucun temps enregistré',
+  'agency.notApproved': 'Pas encore approuvé',
+  'agency.matches': 'Concorde',
+  'agency.referenceNeeded': 'Saisissez d’abord le numéro ou la référence de la facture.',
+  'agency.hoursWrong':
+    'Les heures de {name} ne sont pas un nombre d’heures, comme 38, 38,5 ou 37:30.',
+  'agency.nothingTyped': 'Saisissez les heures d’au moins un travailleur.',
+  'agency.refused.not-an-agency': 'Cet employeur n’est pas indiqué comme agence d’intérim.',
+  'agency.refused.no-agency-engagement':
+    'Ce travailleur n’était pas occupé par l’agence cette semaine.',
+  'agency.refused.line-exists':
+    'Ce travailleur a déjà une ligne pour cette agence et cette semaine. Retirez-la d’abord pour la saisir à nouveau.',
+  'agency.refused.stale-approval':
+    'Les heures approuvées ont changé pendant que vous regardiez. Vérifiez la ligne et décidez à nouveau.',
+  'agency.refused.stale-version':
+    'Quelqu’un a modifié cette ligne entre-temps. Elle montre maintenant ce qui est enregistré.',
+  'agency.refused.withdrawn': 'Cette ligne a été retirée.',
+  'agency.refused.own-company': 'Votre propre entreprise ne peut pas être une agence d’intérim.',
   'payroll.kind.worked': 'Heures travaillées',
   'payroll.mappingTitle': 'Correspondance de paie',
   'payroll.mappingIntro':
@@ -1167,6 +1296,9 @@ export const pagesFr: PageMessages = {
   'scope.levels1': 'un niveau de sous-traitants',
   'scope.levels2': 'deux niveaux de sous-traitants ou plus',
   'scope.noLevels': 'sous-traitance non enregistrée',
+  'scope.priorNotice': 'travaux avec notification préalable',
+  'scope.noPriorNoticeNeeded': 'travaux sans notification préalable',
+  'scope.noPriorNotice': 'notification préalable non enregistrée',
   'scope.project': 'Projet : {facts}',
   'scope.changed.declaration': 'déclaration de travaux',
   'scope.changed.ciaoStart': 'date de début de CIaO',
@@ -1174,6 +1306,7 @@ export const pagesFr: PageMessages = {
   'scope.changed.project': 'projet',
   'scope.changed.value': 'valeur du contrat',
   'scope.changed.chain': 'chaîne de sous-traitance',
+  'scope.changed.priorNotice': 'notification préalable',
   'compliance.changed': 'Modifié depuis sa conservation : {facts}.',
   'compliance.changedRule': 'La règle ou son résultat a changé depuis sa conservation.',
   'region.title': 'Région',
@@ -1186,10 +1319,18 @@ export const pagesFr: PageMessages = {
   'region.cleared': 'Région supprimée.',
   'projectScope.title': 'Contrat et chaîne',
   'projectScope.hint':
-    'Les règles des déclarations de travaux et des chaînes de sous-traitance liront ces données. Tant qu’une donnée n’est pas enregistrée, une règle qui en a besoin reste inconnue. Aucune règle ne les lit encore.',
+    'La déclaration de travaux lit ces données, ainsi que la chaîne d’entreprises ci-dessous si elle est enregistrée. Tant qu’une donnée n’est pas enregistrée, une règle qui en a besoin reste inconnue.',
   'projectScope.value': 'Valeur du contrat hors TVA (€)',
+  'projectScope.valueHint':
+    'Le total de tous vos contrats pour les travaux de ce chantier, hors TVA ; pour des travaux continus sans fin fixée, le montant annuel. Ne divisez pas une même commande en plusieurs projets.',
+  'projectScope.priorNoticeHint':
+    'Oui pour un chantier de plus de 30 jours ouvrables avec plus de 20 travailleurs en même temps, ou de plus de 500 hommes-jours, pour des travaux à risque accru pendant plus de cinq jours ouvrables, ou pour un enlèvement d’amiante. En cas de doute : laissez-le non enregistré.',
   'projectScope.role': 'Votre entreprise est',
   'projectScope.levels': 'Sous-traitance sous votre entreprise',
+  'projectScope.priorNotice':
+    'Les travaux exigent une notification préalable selon la loi sur le bien-être',
+  'projectScope.yes': 'Oui',
+  'projectScope.no': 'Non',
   'projectScope.notRecorded': 'Non enregistré',
   'projectScope.save': 'Enregistrer',
   'projectScope.saved': 'Enregistré.',
@@ -1205,6 +1346,39 @@ export const pagesFr: PageMessages = {
   'complianceSettings.exportHint':
     'Ainsi que celles dont elle a enregistré le statut, avec le chantier, le jour, l’obligation, le statut et la référence.',
   'complianceSettings.saved': 'Enregistré.',
+  'payroll.agencyChoice.leave-out':
+    'Intérimaires : les jours payés par une agence d’intérim ne sont pas dans ce fichier et sont listés ci-dessous. C’est le choix de l’entreprise dans les Paramètres ; confirmez-le avec votre secrétariat social.',
+  'payroll.agencyChoice.mark':
+    'Intérimaires : les jours payés par une agence d’intérim sont dans ce fichier, avec l’agence dans une colonne « agency » en plus, et sont listés ci-dessous. C’est le choix de l’entreprise dans les Paramètres ; confirmez-le avec votre secrétariat social.',
+  'payroll.agencyChoice.include':
+    'Intérimaires : les jours payés par une agence d’intérim sont dans ce fichier comme tout autre jour. C’est le choix de l’entreprise dans les Paramètres ; confirmez-le avec votre secrétariat social.',
+  'payroll.agencyTitle': 'Payés par une agence d’intérim',
+  'payroll.agencyIntro.leave-out':
+    'L’agence est leur employeur et les paie : ces heures ne sont donc pas dans le fichier de paie. Comparez-les avec la facture de l’agence.',
+  'payroll.agencyIntro.mark':
+    'L’agence est leur employeur et les paie. Ces heures sont dans le fichier, marquées avec l’agence, pour que votre secrétariat social puisse les distinguer.',
+  'payroll.agencyName': 'Agence',
+  'payroll.agencyDays': 'Jours',
+  'payroll.agencyHours': 'Heures',
+  'payroll.agencyOnly': 'uniquement avec l’agence cette semaine',
+  'payroll.agencyNotApproved': 'pas encore approuvées',
+  'payroll.agencyLeftOut':
+    'Les heures des jours payés par une agence ne sont dans aucune des deux colonnes.',
+  'payrollSettings.title': 'Fichier de paie',
+  'payrollSettings.agencyWorkers': 'Intérimaires dans le fichier de paie',
+  'payrollSettings.choice.leave-out':
+    'Les laisser de côté et les lister comme payés par l’agence (par défaut)',
+  'payrollSettings.choice.mark': 'Les inclure, avec l’agence dans une colonne en plus',
+  'payrollSettings.choice.include': 'Les inclure comme tout autre travailleur',
+  'payrollSettings.hint':
+    'Une agence d’intérim est l’employeur des travailleurs qu’elle met à votre disposition, et les paie. Le choix s’applique à chaque jour où l’engagement d’un travailleur est avec une agence. Demandez à votre secrétariat social quel fichier il attend avant de le changer ; la page de paie montre le choix en vigueur.',
+  'payrollSettings.saved': 'Enregistré.',
+  'chain.agencyGuidance':
+    'Intérimaires : selon l’ONSS, pour la déclaration de travaux, une agence d’intérim est un sous-traitant de l’entreprise qui utilise ses intérimaires ; l’agence doit donc peut-être figurer dans cette chaîne. Il n’a pas encore été vérifié, dans la simulation officielle, si les enregistrements de présence officiels sous le numéro d’entreprise de l’agence sont acceptés.',
+  'chain.agencySource': 'ONSS : qui enregistre la présence (Checkinatwork, en néerlandais)',
+  'agency.chainGuidance':
+    'Selon l’ONSS, pour la déclaration de travaux, une agence d’intérim est un sous-traitant de l’entreprise qui utilise ses intérimaires ; l’agence doit donc peut-être figurer dans la chaîne d’entreprises d’un projet (sous Projets). Il n’a pas encore été vérifié, dans la simulation officielle, si les enregistrements de présence officiels sous le numéro d’entreprise de l’agence sont acceptés.',
+  'agency.chainSource': 'ONSS : qui enregistre la présence (Checkinatwork, en néerlandais)',
   'scope.valueHidden': 'valeur du contrat non visible pour les chefs d’équipe',
   'customers.title': 'Clients',
   'customers.intro':
@@ -1350,6 +1524,233 @@ export const pagesFr: PageMessages = {
     'Cette page montre uniquement les passages et les photos. Pour modifier un passage ou signaler que vous ne pouvez pas être là, contactez {company}.',
   'projectLink.unusableTitle': 'Ce lien ne fonctionne plus',
   'projectLink.unusable': 'Il a expiré ou a été retiré. Demandez-en un nouveau à {company}.',
+  // Zones de basses émissions (BC21, ADR 0035).
+  'emissions.summary': 'Émissions : {facts}',
+  'emissions.notRecorded': 'non renseignées',
+  'emissions.hint':
+    'D’après le certificat d’immatriculation. Un hybride compte selon son carburant thermique.',
+  'emissions.fuel': 'Carburant',
+  'emissions.category': 'Catégorie',
+  'emissions.euro': 'Norme Euro',
+  'emissions.unknown': 'Non renseigné',
+  'emissions.save': 'Enregistrer les émissions',
+  'emissions.saveFor': 'Enregistrer les émissions de {vehicle}',
+  'emissions.saved': 'Émissions enregistrées.',
+  'fuel.diesel': 'Diesel',
+  'fuel.petrol': 'Essence',
+  'fuel.gas': 'Gaz (GPL ou GNC)',
+  'fuel.electric': 'Électrique',
+  'fuel.hydrogen': 'Hydrogène',
+  'category.m1': 'Voiture (M1)',
+  'category.n1': 'Camionnette (N1)',
+  'category.n2': 'Camion jusqu’à 12 t (N2)',
+  'category.n3': 'Camion de plus de 12 t (N3)',
+  'zones.title': 'Zones de basses émissions',
+  'zones.hint':
+    'Flie ne contient aucune règle de zone. Renseignez chaque zone où entrent vos véhicules et, d’après la source publiée par la ville, quels véhicules peuvent y entrer à partir de quel jour. La page Planning signale alors quand un véhicule qui ne peut pas entrer est prévu pour un chantier dans une zone.',
+  'zones.add': 'Ajouter une zone',
+  'zones.name': 'Zone, par exemple la ville',
+  'zones.addButton': 'Ajouter la zone',
+  'zones.added': 'Zone ajoutée.',
+  'zones.none': 'Aucune zone renseignée. Sans zone, rien n’est vérifié.',
+  'zones.archived': 'Archivée',
+  'zones.archivedDone': 'Zone archivée.',
+  'zones.restored': 'Zone restaurée.',
+  'zones.sites': 'Chantiers dans cette zone : {sites}',
+  'zones.noSites': 'Aucun chantier dans cette zone. Choisissez la zone sur la page d’un chantier.',
+  'zones.versions': 'Versions de la règle',
+  'zones.noVersions':
+    'Aucune règle renseignée : les véhicules prévus pour ses chantiers ne sont pas vérifiés.',
+  'zones.from': 'À partir du {date}',
+  'zones.source': 'Source : {title}, lue le {date}',
+  'zones.addVersion': 'Ajouter une version de la règle',
+  'zones.addVersionHint':
+    'Une version s’applique à partir de son jour jusqu’à une version plus récente. Les versions ne sont jamais modifiées : pour en corriger une, ajoutez une nouvelle version à partir du même jour.',
+  'zones.effectiveFrom': 'S’applique à partir du',
+  'zones.sourceCheckedOn': 'Source lue le',
+  'zones.sourceTitle': 'Titre de la source publiée',
+  'zones.sourceUrl': 'Adresse web de la source (https)',
+  'zones.criteria': 'Critères',
+  'zones.criterion': 'Critère {n}',
+  'zones.categories': 'Catégories de véhicules',
+  'zones.access': 'Peut entrer',
+  'zones.access.allowed': 'Oui',
+  'zones.access.banned': 'Non',
+  'zones.access.minimum': 'À partir d’une norme Euro',
+  'zones.minimum': 'Norme Euro minimale',
+  'zones.addCriterion': 'Ajouter un critère',
+  'zones.removeCriterion': 'Retirer le critère {n}',
+  'zones.saveVersion': 'Enregistrer la version',
+  'zones.versionAdded': 'Version de la règle enregistrée.',
+  'zones.rule.allowed': '{fuel} — {categories} : peut entrer',
+  'zones.rule.banned': '{fuel} — {categories} : ne peut pas entrer',
+  'zones.rule.minimum': '{fuel} — {categories} : à partir de {euro}',
+  'zones.error.inUse':
+    'Un chantier actif se trouve encore dans cette zone. Retirez-le d’abord de la zone.',
+  'zones.error.archived': 'Cette zone est archivée. Restaurez-la d’abord.',
+  'zones.error.overlapping':
+    'Deux critères portent sur le même carburant et la même catégorie. Gardez-en un.',
+  'zones.error.url': 'Indiquez l’adresse web de la source, commençant par https://.',
+  'zones.error.title': 'Donnez à la source un titre de 3 à 200 caractères.',
+  'zones.error.checkedOn': 'Le jour où vous avez lu la source ne peut pas être dans le futur.',
+  'zones.error.minimum':
+    'Choisissez la norme Euro minimale pour chaque critère qui en demande une.',
+  'zones.error.name': 'Donnez à la zone un nom de 80 caractères au plus.',
+  'siteZone.title': 'Zone de basses émissions',
+  'siteZone.hint':
+    'Les véhicules prévus pour ce chantier sont vérifiés selon les règles de la zone sur la page Planning. Sans zone, rien n’est vérifié.',
+  'siteZone.label': 'Zone de ce chantier',
+  'siteZone.none': 'Dans aucune zone renseignée',
+  'siteZone.save': 'Enregistrer la zone',
+  'siteZone.saved': 'Zone enregistrée.',
+  'siteZone.cleared': 'Chantier retiré de la zone.',
+  'siteZone.manage': 'Gérer les zones sur la page Véhicules',
+  'planZones.title': 'Zones de basses émissions cette semaine',
+  'planZones.hint':
+    'Vérifié selon les règles de zone renseignées par votre entreprise, pas selon un registre officiel.',
+  'planZones.allClear': 'Aucun véhicule prévu n’est exclu d’une zone cette semaine.',
+  'planZones.notAllowed': '{vehicle} ne peut pas entrer dans {zone} pour {site} le {date}',
+  'planZones.why.minimum':
+    'La règle à partir du {date} demande {euro} ou plus propre ; ce véhicule est {actual}.',
+  'planZones.why.banned': 'La règle à partir du {date} exclut {fuel}, {category}.',
+  'planZones.who': 'Prévu avec : {names}',
+  'planZones.source': 'Source : {title}',
+  'planZones.otherVehicle': 'Choisir un autre véhicule',
+  'planZones.keep': 'Garder avec une raison',
+  'planZones.reason': 'Raison, par exemple un pass journalier',
+  'planZones.keepSave': 'Garder le planning',
+  'planZones.kept': 'Gardé : {reason}',
+  'planZones.keptDone': 'Planning gardé avec votre raison.',
+  'planZones.notChecked': 'Non vérifié ({count})',
+  'planZones.notCheckedItem': '{vehicle} pour {site} le {date} : {why}',
+  'planZones.why.no-rule': 'aucune règle de {zone} ne s’applique ce jour-là',
+  'planZones.why.vehicle-facts': 'les émissions du véhicule ne sont pas renseignées',
+  'planZones.why.not-covered': 'la règle de {zone} ne couvre pas ce carburant et cette catégorie',
+  'planZones.error.stale': 'La règle de la zone a changé. Vérifiez à nouveau l’avertissement.',
+  'planZones.error.reason': 'Donnez une raison de 3 à 500 caractères.',
+  'crewMessages.title': 'Messages pour l’équipe',
+  'crewMessages.waiting': '{count} à confirmer',
+  'crewMessages.offline': 'Pas de connexion : voici les messages de votre dernière visite.',
+  'crewMessages.kind.instruction': 'Consigne',
+  'crewMessages.kind.safety': 'Sécurité',
+  'crewMessages.untranslated': 'Pas de traduction en {language}. Voici l’original en {original}.',
+  'crewMessages.otherVersions': 'Lire en :',
+  'crewMessages.confirm': 'J’ai lu ce message',
+  'crewMessages.confirmOnline':
+    'Connectez-vous pour confirmer : Flie enregistre l’heure à laquelle il reçoit votre confirmation.',
+  'crewMessages.confirmedAt': 'Vous avez confirmé le {time}, en {language}.',
+  'crewMessages.showIn': 'Afficher les messages en',
+  'crewMessages.appLanguage': 'La langue de l’application ({language})',
+  'crewMessages.showInHint':
+    'Gardé sur ce téléphone uniquement. Un message sans votre langue s’affiche dans l’original.',
+  'crewMessages.siteTitle': 'Messages pour l’équipe',
+  'crewMessages.intro':
+    'Envoyez une consigne ou une note de sécurité aux personnes qui travaillent ici aujourd’hui ou demain. Ajoutez les versions que votre équipe lit ; Flie ne traduit rien.',
+  'crewMessages.none': 'Aucun message ces 14 derniers jours.',
+  'crewMessages.versions': 'En : {languages}',
+  'crewMessages.confirmedCount': '{confirmed} sur {total} ont confirmé',
+  'crewMessages.noLogin': 'pas de connexion : prévenez-le en personne',
+  'crewMessages.readAt': 'lu le {time}, en {language}',
+  'crewMessages.notYet': 'pas encore confirmé',
+  'crewMessages.sentTo': 'envoyé',
+  'crewMessages.new': 'Nouveau message',
+  'crewMessages.day': 'Pour l’équipe de',
+  'crewMessages.today': 'Aujourd’hui',
+  'crewMessages.tomorrow': 'Demain',
+  'crewMessages.kind': 'Type',
+  'crewMessages.writtenIn': 'Rédigé en',
+  'crewMessages.text': 'Message',
+  'crewMessages.translationLanguage': 'Version {number} : langue',
+  'crewMessages.translationText': 'Message en {language}',
+  'crewMessages.removeTranslation': 'Retirer',
+  'crewMessages.removeTranslationFor': 'Retirer la version en {language}',
+  'crewMessages.addTranslation': 'Ajouter une version dans une autre langue',
+  'crewMessages.translateHint':
+    'Tapez ou collez chaque version vous-même, ou faites-la vérifier par quelqu’un qui parle la langue. Si ce navigateur a un traducteur intégré, il peut proposer une version sur cet appareil ; relisez-la et corrigez-la avant l’envoi. Un message envoyé ne peut plus être modifié.',
+  'crewMessages.duplicateLanguage': 'Chaque langue ne peut avoir qu’une version.',
+  'crewMessages.emptyTranslation': 'Remplissez chaque version, ou retirez celle qui est vide.',
+  'crewMessages.askConfirmation': 'Demander à chacun de confirmer la lecture',
+  'crewMessages.send': 'Envoyer à l’équipe',
+  'crewMessages.sentNotice': 'Envoyé à {count} personnes.',
+  'crewMessages.error.no-crew': 'Personne d’autre n’est affecté à ce chantier ce jour-là.',
+  'snags.title': 'Réserves',
+  'snags.titleFor': 'Réserves sur {site}',
+  'snags.cardTitle': 'Réserves',
+  'snags.cardHint': 'Défauts à corriger avant la réception, par chantier où vous êtes aujourd’hui.',
+  'snags.show': 'Ouvrir les réserves',
+  'snags.hide': 'Fermer les réserves',
+  'snags.openCount': '{count} ouvertes',
+  'snags.fixedCount': '{count} levées, à accepter',
+  'snags.acceptedCount': '{count} acceptées',
+  'snags.projectOpen': '{count} ouvertes sur tout le projet',
+  'snags.offline':
+    'Pas de connexion : voici la liste de votre dernière visite. Les nouvelles réserves et les changements sont envoyés dès votre retour en ligne.',
+  'snags.rejected': 'Un changement n’a pas été accepté : {reason}',
+  'snags.waiting': 'en attente d’envoi',
+  'snags.recorded': 'Notée par {name} le {date}',
+  'snags.workOrder': 'bon de travail {title}',
+  'snags.photoAlt': 'Photo {n} de la réserve à {location}',
+  'snags.responsible': 'À corriger par',
+  'snags.responsibleIs': 'Corrigée par {name}',
+  'snags.nobody': 'personne n’est encore désigné',
+  'snags.ownCompany': '{name} (notre entreprise)',
+  'snags.none': 'Aucune réserve notée.',
+  'snags.new': 'Noter une réserve',
+  'snags.location': 'Où',
+  'snags.description': 'Ce qui ne va pas',
+  'snags.linkWorkOrder': 'Bon de travail',
+  'snags.withPhoto': 'Ajouter une photo',
+  'snags.photoChosen': 'Photo ajoutée, la changer',
+  'snags.record': 'Noter la réserve',
+  'snags.recordedNotice': 'Réserve notée. Elle est envoyée dès qu’il y a une connexion.',
+  'snags.printSite': 'Imprimer la liste de réception',
+  'snags.printProject': 'Imprimer la liste du projet',
+  'snags.handoverTitle': 'Réserves à la réception',
+  'snags.printedOn': 'Imprimée le {date}.',
+  'snags.state': 'État',
+  'snags.photos': 'Photos',
+  'snags.since': 'depuis le {date}',
+  'snags.summary': '{open} ouvertes, {fixed} levées et à accepter, {accepted} acceptées.',
+  'snags.noLegal':
+    'Une liste tenue dans Flie pour la réception. Ce n’est pas une réception formelle des travaux.',
+  'snags.state.open': 'Ouverte',
+  'snags.state.fixed': 'Levée',
+  'snags.state.accepted': 'Acceptée',
+  'snags.action.assign': 'Désigner qui corrige',
+  'snags.action.fix': 'Marquer levée',
+  'snags.action.accept': 'Accepter',
+  'snags.action.reopen': 'Rouvrir',
+  'snags.error.site-archived': 'Ce chantier est archivé.',
+  'snags.error.too-many-snags': 'Ce chantier a déjà 500 réserves.',
+  'snags.error.snag-accepted': 'Cette réserve est déjà acceptée.',
+  'snags.error.too-many-photos': 'Cette réserve a déjà 6 photos.',
+  'snags.error.stale-version':
+    'Quelqu’un a modifié cette réserve entre-temps. Regardez-la à nouveau.',
+  'snags.error.invalid-transition': 'Cette réserve n’est plus dans cet état.',
+  'snags.printFor': 'Imprimer pour',
+  'snags.printAll': 'Toutes les entreprises',
+  'snagLinks.title': 'Liens pour les sous-traitants',
+  'snagLinks.intro':
+    'Envoyez à un sous-traitant un lien vers les réserves qu’il doit lever sur ce chantier. Il montre où se trouve chaque réserve, ce qui ne va pas, son état, les dates et les photos, rien sur d’autres entreprises ou des personnes, et ne permet aucune modification.',
+  'snagLinks.employer': 'Entreprise',
+  'snagLinks.choose': 'Choisissez une entreprise',
+  'snagLinks.employerOption': '{name} ({count} réserves)',
+  'snagLinks.noEmployers':
+    'Aucune autre entreprise n’est encore désignée pour lever une réserve sur ce chantier. Désignez d’abord qui corrige une réserve.',
+  'snagLinks.labelHint': 'Par exemple à qui vous l’envoyez. Le sous-traitant ne la voit pas.',
+  'snagLinks.ready':
+    'Toute personne qui a ce lien voit les réserves de cette entreprise sur ce chantier et leurs photos : ne le partagez qu’avec cette entreprise. Flie n’envoie pas d’e-mail. Le lien n’est affiché que maintenant.',
+  'snagLinks.url': 'Lien vers les réserves « {label} »',
+  'snagLinks.for': 'pour {company}',
+  'snagLinks.error.no-snags': 'Cette entreprise n’a pas de réserve sur ce chantier.',
+  'snagLink.title': 'Réserves sur {site}',
+  'snagLink.intro': '{company} partage les réserves que {employer} doit lever sur ce chantier.',
+  'snagLink.recorded': 'notée le {date}',
+  'snagLink.none':
+    'Aucune réserve de ce chantier n’est attribuée à votre entreprise pour le moment.',
+  'snagLink.readOnly':
+    'Cette page montre seulement les réserves. Pour signaler qu’une réserve est levée ou poser une question, contactez {company}.',
+  'crewMessages.error.too-many-messages': 'Ce chantier a déjà 20 messages ce jour-là.',
   'sharedPhotos.title': 'Photos',
   'sharedPhotos.none': 'Aucune photo n’est encore partagée.',
   'sharedPhotos.alt': 'Photo {n} à {site}',
@@ -1368,12 +1769,13 @@ export const pagesFr: PageMessages = {
   'dossier.posting.domestic': 'Occupé en Belgique',
   'dossier.posting.posted': 'Détaché en Belgique',
   'dossier.posting.exempt': 'Dispensé, selon le conseiller',
-  'dossier.postingNote': 'Pourquoi dispensé (conseiller)',
+  'dossier.postingNote': 'Pourquoi dispensé (facultatif)',
   'dossier.save': 'Enregistrer',
   'dossier.cancel': 'Annuler',
   'dossier.askAdviser':
     'Détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un.',
-  'dossier.noWorkers': 'Personne ne travaille pour cette entreprise aujourd’hui.',
+  'dossier.noWorkers':
+    'Personne ne travaille pour cette entreprise aujourd’hui ni ne commence dans les 30 jours.',
   'dossier.noRule':
     'Renseigné à la main. Flie n’envoie rien et ne vérifie aucune référence auprès d’un service public.',
   'dossier.limosaService': 'Ouvrir Limosa',
@@ -1417,7 +1819,64 @@ export const pagesFr: PageMessages = {
   'dossier.refused.validFrom': 'Indiquez le premier jour de validité.',
   'dossier.refused.validUntil': 'Le dernier jour ne peut pas précéder le premier.',
   'dossier.refused.field': 'Vérifiez les champs et réessayez.',
-  'dossier.refused.postingNote': 'Indiquez la raison de la dispense donnée par le conseiller.',
+  'safety.title': 'Qualifications de sécurité',
+  'safety.none': 'Aucune qualification de sécurité enregistrée.',
+  'safety.add': 'Ajouter une qualification de sécurité',
+  'safety.addFor': 'Ajouter une qualification de sécurité pour {name}',
+  'safety.kind': 'Qualification',
+  'safety.kind.basic-safety': 'Formation de base à la sécurité (comme VCA ou BeSaCC)',
+  'safety.kind.work-at-height': 'Travail en hauteur',
+  'safety.kind.scaffolding': 'Échafaudages',
+  'safety.kind.forklift': 'Chariot élévateur',
+  'safety.kind.crane': 'Grue',
+  'safety.kind.first-aid': 'Premiers secours',
+  'safety.kind.other': 'Autre',
+  'safety.label': 'Nom de la formation (facultatif)',
+  'safety.labelRequired': 'Nom de la formation',
+  'safety.exemption': 'Il s’agit d’une dispense',
+  'safety.exemptionReason': 'Motif de la dispense',
+  'safety.exempt': 'Dispensé',
+  'safety.exemptBecause': 'dispensé : {reason}',
+  'safety.issuer': 'Délivré par (facultatif)',
+  'safety.reference': 'Numéro du certificat (facultatif)',
+  'safety.obtainedOn': 'Obtenu le',
+  'safety.exemptFrom': 'Dispensé à partir du',
+  'safety.validUntil': 'Valable jusqu’au (facultatif)',
+  'safety.lack.none': '{kind} : non enregistré',
+  'safety.lack.ended': '{kind} : expiré le {date}',
+  'safety.lack.future': '{kind} : valable seulement à partir du {date}',
+  'safety.refused.too-many':
+    'Ce travailleur a déjà 30 enregistrements de sécurité en cours. Retirez-en un d’abord.',
+  'safety.refused.label': 'Donnez un nom à la formation.',
+  'safety.refused.obtainedOn': 'Indiquez le jour où elle a été obtenue.',
+  'safety.refused.exemptionReason': 'Indiquez le motif de la dispense.',
+  'siteSafety.title': 'Qualifications de sécurité sur ce chantier',
+  'siteSafety.hint':
+    'Choisissez les qualifications que votre entreprise exige ici. C’est le choix de votre entreprise : Flie ne sait pas quelle formation la loi exige pour ce travail. Le planning avertit quand un travailleur planifié n’en a pas ; les heures peuvent toujours être enregistrées.',
+  'siteSafety.readHint':
+    'Ce que votre entreprise exige sur ce chantier, et où en est l’équipe aujourd’hui. Demandez au bureau d’enregistrer ce qui manque.',
+  'siteSafety.required': 'Exigé ici par votre entreprise',
+  'siteSafety.requiredList': 'Exigé ici : {kinds}.',
+  'siteSafety.noneRequired':
+    'Votre entreprise n’exige aucune qualification de sécurité sur ce chantier.',
+  'siteSafety.save': 'Enregistrer',
+  'siteSafety.saved': 'Enregistré.',
+  'siteSafety.crew': 'Équipe le {date}',
+  'siteSafety.allHeld': 'A ce qui est exigé',
+  'siteSafety.lacks': 'Manque',
+  'siteSafety.noCrew': 'Personne n’est affecté à ce chantier.',
+  'siteSafety.record': 'Enregistrer les qualifications dans le dossier',
+  'planSafety.title': 'Qualifications de sécurité',
+  'planSafety.hint':
+    'Travailleurs planifiés à qui il manque une qualification que votre entreprise exige ce jour-là sur ce chantier. Un avertissement ne bloque jamais le planning ni les heures prestées.',
+  'planSafety.allClear':
+    'Toutes les personnes planifiées cette semaine ont ce que votre entreprise exige sur leurs chantiers.',
+  'planSafety.item': '{name} à {site} le {date}',
+  'planSafety.itemDays': '{name} à {site} : {days} jours planifiés, du {from} au {to}',
+  'planSafety.open': 'Enregistrez-la pour {name} dans le dossier',
+  'mySafety.title': 'Mes qualifications de sécurité',
+  'mySafety.hint':
+    'Telles que votre entreprise les a enregistrées. Demandez au bureau si quelque chose est faux ou manque.',
   'overview.dossier':
     'Dossier : {ending} documents expirent dans les 30 jours et {ended} ont expiré.',
   'overview.dossierLink': 'Ouvrir le dossier',
@@ -1437,10 +1896,18 @@ export const pagesFr: PageMessages = {
   'ready.readyWorkers': 'Prêts : {names}.',
   'ready.readySites': 'Chantiers prêts : {names}.',
   'ready.noClaim':
-    'Flie vérifie uniquement ce qui est renseigné ici. Il ne vérifie rien auprès d’un service public et ne dit jamais qu’une déclaration, une déclaration Limosa ou une Dimona existe. La nécessité d’une déclaration de travaux n’est pas encore tranchée, car sa loi n’est pas enregistrée.',
+    'Flie vérifie uniquement ce qui est renseigné ici. Il ne vérifie rien auprès d’un service public et ne dit jamais qu’une déclaration, une déclaration Limosa ou une Dimona existe. La nécessité d’une déclaration de travaux figure sur la page Obligations ; ce contrôle ne la liste pas encore.',
   'ready.openSite': 'Ouvrir le chantier',
   'ready.openWorkers': 'Ouvrir Ouvriers',
   'ready.openDossier': 'Ouvrir le dossier',
+  // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
+  'ready.published':
+    "Cette vérification lit le planning publié, pour les chantiers dont vous êtes chef d'équipe ce jour-là.",
+  'ready.askOffice':
+    'Le bureau enregistre les engagements et le dossier : demandez-lui de combler une lacune concernant une personne.',
+  'ready.overview': 'Pas encore prêt à commencer :',
+  'ready.overviewToday': "Aujourd'hui : {gaps} lacunes et {unknowns} questions ouvertes",
+  'ready.overviewTomorrow': 'Demain : {gaps} lacunes et {unknowns} questions ouvertes',
   'ready.code.no-engagement':
     'aucun engagement ce jour-là, ou désactivé. Prolongez l’engagement ou déplacez le service.',
   'ready.code.posting-unknown':
@@ -1449,13 +1916,75 @@ export const pagesFr: PageMessages = {
     'détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un, et renseignez la référence dans le dossier.',
   'ready.code.qualification-ended':
     'la qualification {label} a expiré le {date}. Renseignez la nouvelle, ou vérifiez avec le travailleur.',
+  'ready.code.safety-missing':
+    'n’a pas ce que votre entreprise exige à {site} : {lacks}. Enregistrez-le dans le dossier, ou planifiez quelqu’un d’autre.',
   'ready.code.site-closed':
     'ce chantier n’est pas ouvert au travail. Déplacez le service ou rouvrez le chantier.',
   'ready.code.no-declaration':
     'aucune déclaration de travaux renseignée pour ce jour, donc ses obligations ne peuvent pas être tranchées. Renseignez la déclaration sur la page du chantier.',
   'ready.code.no-ciao-link':
     'l’enregistrement CIaO est obligatoire ici et le chantier n’a pas de lien d’enregistrement officiel. Ajoutez le lien sur la page du chantier.',
-  // Expense receipts by photo (BC14, ADR 0036).
+  // Site permits (BC16, ADR 0036).
+  'sitePermits.title': 'Autorisations',
+  'sitePermits.hint':
+    'Autorisations délivrées pour ce chantier par une commune ou un gestionnaire de voirie, par exemple pour occuper la voie publique avec un conteneur, un échafaudage ou une grue. Flie garde la référence et les dates, pas le document, et ne demande aucune autorisation.',
+  'sitePermits.none': 'Aucune autorisation renseignée pour ce chantier.',
+  'sitePermits.kind.container': 'Conteneur sur la voie publique',
+  'sitePermits.kind.scaffold': 'Échafaudage sur la voie publique',
+  'sitePermits.kind.crane': 'Grue ou élévateur sur la voie publique',
+  'sitePermits.kind.parking-ban': 'Interdiction de stationner',
+  'sitePermits.kind.road-closure': 'Fermeture de voirie',
+  'sitePermits.kind.other': 'Autre autorisation',
+  'sitePermits.state.not-yet': 'Pas encore valable',
+  'sitePermits.state.valid': 'Valable',
+  'sitePermits.state.ending': 'Expire bientôt',
+  'sitePermits.state.ended': 'Expirée',
+  'sitePermits.issuedBy': 'Délivrée par {authority}',
+  'sitePermits.referenceShown': 'référence {reference}',
+  'sitePermits.kindField': 'Type d’autorisation',
+  'sitePermits.label': 'Nom de l’autorisation',
+  'sitePermits.authority': 'Délivrée par (facultatif)',
+  'sitePermits.authorityHint': 'La commune ou le gestionnaire de voirie, comme sur l’autorisation.',
+  'sitePermits.reference': 'Référence',
+  'sitePermits.validFrom': 'Premier jour',
+  'sitePermits.validUntil': 'Dernier jour',
+  'sitePermits.conditions': 'Conditions',
+  'sitePermits.conditionsHint':
+    'Horaires, signalisation ou autres conditions de l’autorisation, telles que l’équipe doit les connaître.',
+  'sitePermits.add': 'Renseigner une autorisation',
+  'sitePermits.save': 'Enregistrer l’autorisation',
+  'sitePermits.saved': 'Autorisation renseignée.',
+  'sitePermits.extend': 'Prolonger',
+  'sitePermits.extendOne': 'Prolonger « {name} »',
+  'sitePermits.extendLabel': 'Nouveau dernier jour de « {name} »',
+  'sitePermits.extendSave': 'Enregistrer le nouveau dernier jour',
+  'sitePermits.extended': 'Dernier jour modifié.',
+  'sitePermits.remove': 'Supprimer',
+  'sitePermits.removeOne': 'Supprimer « {name} »',
+  'sitePermits.confirmRemove':
+    'Supprimer « {name} » ? Ne supprimez qu’une autorisation renseignée par erreur ; prolongez celle qui a été renouvelée.',
+  'sitePermits.removed': 'Autorisation supprimée.',
+  'sitePermits.siteArchived':
+    'Ce chantier est archivé : aucune autorisation ne peut y être renseignée.',
+  'sitePermits.tooMany':
+    'Ce chantier a déjà 50 autorisations renseignées. Supprimez d’abord les anciennes.',
+  'sitePermits.endBeforeStart': 'Le dernier jour ne peut pas précéder le premier jour.',
+  'sitePermits.reminder': 'Autorisations qui expirent dans les {days} jours : {count}.',
+  'sitePermits.reminderItem': '« {name} » sur {site} expire le {date}.',
+  'sitePermits.gapsTitle': 'Postes après la fin d’une autorisation',
+  'sitePermits.gap':
+    '{site} : l’autorisation « {name} » renseignée pour ce chantier a expiré le {date}, et des postes sont planifiés le {dates} sans autorisation ultérieure de ce type renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez les postes.',
+  'sitePermits.gapsHint':
+    'Calculé à partir des autorisations renseignées dans Flie pour la semaine affichée. Flie ne décide pas si un chantier a besoin d’une autorisation.',
+  'sitePermits.openSite': 'Ouvrir le chantier',
+  'sitePermits.settingsTitle': 'Rappels d’autorisations',
+  'sitePermits.settingsHint':
+    'Combien de jours avant le dernier jour d’une autorisation la Vue d’ensemble le rappelle au bureau.',
+  'sitePermits.reminderDays': 'Jours avant le dernier jour',
+  'sitePermits.settingsSaved': 'Rappel enregistré.',
+  'ready.code.permit-ended':
+    'l’autorisation « {name} » renseignée pour ce chantier a expiré le {date} et aucune autorisation ultérieure n’est renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez le poste.',
+  // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',
   'expenseReceipts.cardHint':
@@ -1480,7 +2009,7 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.note': 'Remarque (facultatif)',
   'expenseReceipts.submit': 'Envoyer le ticket',
   'expenseReceipts.noSite':
-    'Vous n’êtes sur aucun chantier aujourd’hui, vous ne pouvez donc pas ajouter de ticket ici. Demandez à votre chef de chantier.',
+    'Vous n’avez été sur aucun chantier cette dernière année, vous ne pouvez donc pas ajouter de ticket ici. Demandez à votre chef de chantier.',
   'expenseReceipts.waitingTitle': 'Sur ce téléphone',
   'expenseReceipts.refused': 'Refusé',
   'expenseReceipts.waiting': 'En attente d’envoi. Il part dès qu’il y a du réseau.',
@@ -1552,127 +2081,112 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.approved': 'Le ticket de {name} est approuvé.',
   'expenseReceipts.rejected': 'Le ticket de {name} est refusé. Cette personne voit votre motif.',
   'expenseReceipts.downloaded': 'Le fichier reprend les tickets approuvés de cette période.',
-  // Site permits (BC16, ADR 0035).
-  'sitePermits.title': 'Autorisations',
-  'sitePermits.hint':
-    'Autorisations délivrées pour ce chantier par une commune ou un gestionnaire de voirie, par exemple pour occuper la voie publique avec un conteneur, un échafaudage ou une grue. Flie garde la référence et les dates, pas le document, et ne demande aucune autorisation.',
-  'sitePermits.none': 'Aucune autorisation renseignée pour ce chantier.',
-  'sitePermits.kind.container': 'Conteneur sur la voie publique',
-  'sitePermits.kind.scaffold': 'Échafaudage sur la voie publique',
-  'sitePermits.kind.crane': 'Grue ou élévateur sur la voie publique',
-  'sitePermits.kind.parking-ban': 'Interdiction de stationner',
-  'sitePermits.kind.road-closure': 'Fermeture de voirie',
-  'sitePermits.kind.other': 'Autre autorisation',
-  'sitePermits.state.not-yet': 'Pas encore valable',
-  'sitePermits.state.valid': 'Valable',
-  'sitePermits.state.ending': 'Expire bientôt',
-  'sitePermits.state.ended': 'Expirée',
-  'sitePermits.issuedBy': 'Délivrée par {authority}',
-  'sitePermits.referenceShown': 'référence {reference}',
-  'sitePermits.kindField': 'Type d’autorisation',
-  'sitePermits.label': 'Nom de l’autorisation',
-  'sitePermits.authority': 'Délivrée par',
-  'sitePermits.authorityHint': 'La commune ou le gestionnaire de voirie, comme sur l’autorisation.',
-  'sitePermits.reference': 'Référence',
-  'sitePermits.validFrom': 'Premier jour',
-  'sitePermits.validUntil': 'Dernier jour',
-  'sitePermits.conditions': 'Conditions',
-  'sitePermits.conditionsHint':
-    'Horaires, signalisation ou autres conditions de l’autorisation, telles que l’équipe doit les connaître.',
-  'sitePermits.add': 'Renseigner une autorisation',
-  'sitePermits.save': 'Enregistrer l’autorisation',
-  'sitePermits.saved': 'Autorisation renseignée.',
-  'sitePermits.extend': 'Prolonger',
-  'sitePermits.extendOne': 'Prolonger « {name} »',
-  'sitePermits.extendLabel': 'Nouveau dernier jour de « {name} »',
-  'sitePermits.extendSave': 'Enregistrer le nouveau dernier jour',
-  'sitePermits.extended': 'Dernier jour modifié.',
-  'sitePermits.remove': 'Supprimer',
-  'sitePermits.removeOne': 'Supprimer « {name} »',
-  'sitePermits.confirmRemove':
-    'Supprimer « {name} » ? Ne supprimez qu’une autorisation renseignée par erreur ; prolongez celle qui a été renouvelée.',
-  'sitePermits.removed': 'Autorisation supprimée.',
-  'sitePermits.siteArchived':
-    'Ce chantier est archivé : aucune autorisation ne peut y être renseignée.',
-  'sitePermits.tooMany':
-    'Ce chantier a déjà 50 autorisations renseignées. Supprimez d’abord les anciennes.',
-  'sitePermits.endBeforeStart': 'Le dernier jour ne peut pas précéder le premier jour.',
-  'sitePermits.reminder': 'Autorisations qui expirent dans les {days} jours : {count}.',
-  'sitePermits.reminderItem': '« {name} » sur {site} expire le {date}.',
-  'sitePermits.gapsTitle': 'Postes après la fin d’une autorisation',
-  'sitePermits.gap':
-    '{site} : l’autorisation « {name} » renseignée pour ce chantier a expiré le {date}, et des postes sont planifiés le {dates} sans autorisation ultérieure de ce type renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez les postes.',
-  'sitePermits.gapsHint':
-    'Calculé à partir des autorisations renseignées dans Flie pour la semaine affichée. Flie ne décide pas si un chantier a besoin d’une autorisation.',
-  'sitePermits.openSite': 'Ouvrir le chantier',
-  'sitePermits.settingsTitle': 'Rappels d’autorisations',
-  'sitePermits.settingsHint':
-    'Combien de jours avant le dernier jour d’une autorisation la Vue d’ensemble le rappelle au bureau.',
-  'sitePermits.reminderDays': 'Jours avant le dernier jour',
-  'sitePermits.settingsSaved': 'Rappel enregistré.',
-  'ready.code.permit-ended':
-    'l’autorisation « {name} » renseignée pour ce chantier a expiré le {date} et aucune autorisation ultérieure n’est renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez le poste.',
-  // Crew messages (BC20, ADR 0034).
-  'crewMessages.title': 'Messages de votre chantier',
-  'crewMessages.offline':
-    'Enregistrés sur ce téléphone ; il peut y avoir des messages plus récents.',
-  'crewMessages.from': 'de {name}',
-  'crewMessages.untranslated':
-    'Pas disponible dans votre langue. Affiché en {language}, la langue dans laquelle il a été écrit.',
-  'crewMessages.showOriginal': 'Afficher l’original en {language}',
-  'crewMessages.confirmedAt': 'Vous avez confirmé l’avoir lu le {time}.',
-  'crewMessages.confirmRefused':
-    'Votre confirmation a été refusée. Supprimez-la et parlez-en à votre chef d’équipe.',
-  'crewMessages.discard': 'Supprimer',
-  'crewMessages.confirmWaiting': 'Confirmé sur ce téléphone. Envoyé dès qu’il y a une connexion.',
-  'crewMessages.confirmSent': 'Confirmé.',
-  'crewMessages.confirm': 'J’ai lu ce message',
-  'crewMessages.kind': 'Type',
-  'crewMessages.kind.instruction': 'Consigne de chantier',
-  'crewMessages.kind.safety': 'Note de sécurité',
-  'crewMessages.language.en': 'anglais',
-  'crewMessages.language.nl': 'néerlandais',
-  'crewMessages.language.fr': 'français',
-  'crewMessages.siteTitle': 'Messages du chantier',
-  'crewMessages.siteIntro':
-    'Un message pour toutes les personnes affectées à ce chantier un jour donné, affiché sur leur Aujourd’hui dans leur propre langue.',
-  'crewMessages.versions': 'Écrit en : {languages}.',
-  'crewMessages.confirmedCount': '{confirmed} sur {total} ont confirmé l’avoir lu',
-  'crewMessages.noSignIn':
-    'n’a pas de connexion, Flie ne peut donc pas le lui montrer. Prévenez cette personne vous-même.',
-  'crewMessages.recipientConfirmed': 'confirmé le {time}',
-  'crewMessages.recipientWaiting': 'pas encore confirmé',
-  'crewMessages.recipientSent': 'envoyé',
-  'crewMessages.none': 'Aucun message ces 30 derniers jours.',
-  'crewMessages.write': 'Écrire à l’équipe',
-  'crewMessages.date': 'Pour l’équipe du',
-  'crewMessages.originalLanguage': 'Écrit en',
-  'crewMessages.originalText': 'Message en {language}',
-  'crewMessages.versionsLegend': 'Autres langues (facultatif)',
-  'crewMessages.versionsHint':
-    'Rédigez ou vérifiez vous-même chaque version. Si ce navigateur a un traducteur intégré, il peut proposer une version sur cet appareil ; relisez-la et corrigez-la avant l’envoi. Une personne dont la langue n’a pas de version voit votre original, signalé comme non traduit.',
-  'crewMessages.versionText': 'Version en {language}',
-  'crewMessages.ask': 'Demander à chacun de confirmer l’avoir lu',
-  'crewMessages.recipientsHint':
-    'Il est envoyé aux personnes affectées à ce chantier ce jour-là, sauf vous.',
-  'crewMessages.send': 'Envoyer à l’équipe',
-  'crewMessages.sent': 'Envoyé à {count} personnes.',
-  'crewMessages.error.noCrew': 'Personne n’est affecté à ce chantier ce jour-là.',
-  'crewMessages.error.siteArchived':
-    'Ce chantier est archivé ; son équipe ne reçoit plus de nouveaux messages.',
-  'crewMessages.error.date': 'Choisissez aujourd’hui ou un jour des deux prochaines semaines.',
-  'crewMessages.error.original':
-    'Rédigez le message dans la langue choisie, et ne laissez aucune version avec seulement des espaces.',
+  // Correcting a rejected receipt and other days (BC14, ADR 0037 amendment).
+  'expenseReceipts.noSiteThatDay':
+    'Vous n’étiez sur aucun chantier ce jour-là. Choisissez le jour où vous avez payé.',
+  'expenseReceipts.correct': 'Corriger et renvoyer',
+  'expenseReceipts.correctTitle': 'Corriger un ticket refusé',
+  'expenseReceipts.correctHint':
+    'Il a été refusé pour la raison suivante : {reason}. Modifiez ce qui n’allait pas. Sans nouvelle photo, la photo envoyée reste avec le ticket.',
+  'expenseReceipts.resubmit': 'Renvoyer',
+  'expenseReceipts.cancel': 'Annuler',
+  'expenseReceipts.correctSaved':
+    'Enregistré sur ce téléphone. Il est renvoyé dès qu’il y a du réseau ; le refus reste dans son historique.',
+  'expenseReceipts.correction': 'Correction',
+  'expenseReceipts.sentAt': 'Envoyé le {date}',
+  'expenseReceipts.history':
+    'Refusé auparavant ({round}) : {amount}, {date}, {site}. {name} : {reason}',
+  'expenseReceipts.resubmitted': 'Renvoyé',
+  'expenseReceipts.refused.not-rejected':
+    'Ce ticket n’est plus refusé et ne peut donc pas être corrigé. Supprimez la correction.',
+  'expenseReceipts.refused.too-many-resubmissions':
+    'Ce ticket a déjà été renvoyé cinq fois. Parlez-en à votre chef de chantier.',
   // Suggestions from the browser's built-in translator (BC20, ADR 0034 amendment).
   'crewMessages.suggest': 'Proposer une traduction',
   'crewMessages.suggesting': 'Traduction sur cet appareil…',
   'crewMessages.suggestedNote':
-    'Proposée par le traducteur de ce navigateur, sur cet appareil. Relisez-la et corrigez-la avant l’envoi.',
+    'Proposée par le traducteur de ce navigateur, sur cet appareil. Relisez-la et corrigez-la avant l’envoi ; l’équipe voit qu’elle a été proposée.',
   'crewMessages.suggestFailed':
     'Ce navigateur n’a pas pu proposer de traduction. Rédigez la version vous-même.',
-  'crewMessages.checkSuggested':
-    'J’ai relu les versions proposées et elles disent ce que je veux dire.',
-  'crewMessages.error.checkSuggested':
-    'Relisez les versions proposées et confirmez qu’elles disent ce que vous voulez dire.',
-  'crewMessages.suggestedShown': 'Traduction proposée par un traducteur et vérifiée par {name}.',
+  'crewMessages.suggestedShown': 'Traduction proposée par un traducteur et envoyée par {name}.',
+  // Contrôles de l’obligation de retenue (BC3, ADR 0041).
+  'withholding.title': 'Contrôles de retenue',
+  'withholding.hint':
+    'Enregistrez ce que le service officiel de l’obligation de retenue a indiqué pour une entreprise que vous payez. Un contrôle n’est jamais modifié : enregistrez-en un nouveau pour corriger une erreur.',
+  'withholding.never':
+    'Flie ne consulte pas le service, ne calcule aucun montant à retenir et ne dit pas qu’un paiement peut être fait. Il montre ce qui a été enregistré ici et depuis quand.',
+  'withholding.service': 'Ouvrir le service officiel de l’obligation de retenue',
+  'withholding.counterparties': 'Entreprises que vous payez',
+  'withholding.staleRule':
+    'La loi regarde les dettes de l’entreprise le jour de chaque paiement : contrôlez donc le jour où vous payez. Un contrôle de plus de {days} jours est périmé ; vous pouvez le changer plus bas.',
+  'withholding.unknownLine':
+    'Entreprises sans contrôle : {count}. Flie ne sait pas s’il faut retenir pour elles ; consultez le service officiel le jour où vous payez.',
+  'withholding.companyNumber': 'Numéro d’entreprise {number}',
+  'withholding.freshness.unknown': 'Inconnu',
+  'withholding.freshness.fresh': 'Contrôlé',
+  'withholding.freshness.stale': 'Périmé',
+  'withholding.outcome.obligation': 'Indiqué : obligation de retenue',
+  'withholding.outcome.no-obligation': 'Indiqué : pas d’obligation de retenue',
+  'withholding.outcome.unavailable': 'Service indisponible, pas de réponse',
+  'withholding.checkedWhen': 'contrôlé le {when} ({age}) par {name}',
+  'withholding.age.today': 'il y a moins d’un jour',
+  'withholding.age.one': 'il y a 1 jour',
+  'withholding.age.many': 'il y a {count} jours',
+  'withholding.evidenceShown': 'Preuve : {evidence}',
+  'withholding.noneRecorded': 'Aucun contrôle enregistré.',
+  'withholding.noCounterparties':
+    'Aucune entreprise pour l’instant. Les entreprises engagées dans la chaîne d’un projet apparaissent ici, comme toute entreprise pour laquelle vous enregistrez un contrôle.',
+  'withholding.record': 'Enregistrer un contrôle',
+  'withholding.recordFor': 'Enregistrer un contrôle pour {name}',
+  'withholding.noObligationToday': 'Pas d’obligation aujourd’hui',
+  'withholding.noObligationTodayFor':
+    'Le service n’indique pas d’obligation aujourd’hui pour {name}',
+  'withholding.obligationToday': 'Obligation aujourd’hui',
+  'withholding.obligationTodayFor': 'Le service indique une obligation aujourd’hui pour {name}',
+  'withholding.quickSaved': 'Contrôle enregistré pour {name}, maintenant.',
+  'withholding.history': 'Contrôles précédents',
+  'withholding.historyOf': 'Contrôles précédents de {name}',
+  'withholding.recordedAt': 'enregistré le {when}',
+  'withholding.recordTitle': 'Enregistrer un contrôle',
+  'withholding.recordHint':
+    'Saisissez ce que le service officiel affichait quand vous l’avez consulté. Vous êtes enregistré comme la personne qui a contrôlé.',
+  'withholding.numberField': 'Numéro d’entreprise',
+  'withholding.nameField': 'Nom de l’entreprise (facultatif)',
+  'withholding.checkedAt': 'Contrôlé le',
+  'withholding.outcome': 'Ce que le service a indiqué',
+  'withholding.evidence': 'Preuve officielle (facultatif)',
+  'withholding.evidenceHint':
+    'La référence ou le texte donné par le service, si vous voulez le garder ici.',
+  'withholding.save': 'Enregistrer le contrôle',
+  'withholding.saved': 'Contrôle enregistré.',
+  'withholding.badCompanyNumber': 'Ce n’est pas un numéro d’entreprise belge valide.',
+  'withholding.future': 'Un contrôle ne peut pas être dans le futur.',
+  'withholding.settingTitle': 'Quand un contrôle est périmé',
+  'withholding.staleDays': 'Périmé après (jours)',
+  'withholding.staleHint':
+    'De 1 à 365 jours. La loi regarde le jour de chaque paiement : 1 jour convient à la plupart des bureaux.',
+  'withholding.settingSaved': 'Enregistré.',
+  'scope.chain.none': 'aucun sous-traitant (selon la chaîne)',
+  'scope.chain.one': 'un sous-traitant (selon la chaîne)',
+  'scope.chain.several': 'deux sous-traitants ou plus (selon la chaîne)',
+  'scope.chain.unclear': 'un sous-traitant avec ses propres sous-traitants (selon la chaîne)',
+  'projectScope.fromChain':
+    'Selon la chaîne d’entreprises ci-dessous : votre entreprise est {role}, avec {levels}. Modifiez la chaîne pour les changer.',
+  'projectScope.chainWithoutOwn':
+    'La chaîne d’entreprises ci-dessous ne désigne pas encore votre entreprise, donc les sous-traitants en dessous ne sont pas connus. Ajoutez-y votre entreprise avec « C’est notre entreprise ».',
+  'projectScope.chainClient':
+    'La chaîne d’entreprises ci-dessous désigne votre entreprise comme maître d’ouvrage. La déclaration de travaux est un devoir d’entrepreneur, elle reste donc non décidée ; corrigez la chaîne si c’est faux.',
+  'chain.refused.reference':
+    'Une référence de déclaration compte 13 chiffres ou lettres, sans I ni O.',
+  'declarations.prefilled':
+    'Rempli à partir du contrat du projet et de sa chaîne d’entreprises. Vérifiez avant d’enregistrer.',
+  'officialIds.placePrefilled':
+    'Rempli à partir de l’adresse et de la position du chantier. Vérifiez avant d’enregistrer.',
+  'officialIds.numberFromChain':
+    'Rempli à partir de la chaîne d’entreprises. Vérifiez avant d’enregistrer.',
+  'workers.numberFromChain':
+    'Enregistrer aussi le numéro d’entreprise {number} de la chaîne d’entreprises',
+  'dossier.startsOn': 'commence le {date}',
+  'dossier.withholdingLatest': 'Contrôle de retenue : {outcome}, {date}.',
+  'dossier.withholdingNone': 'Aucun contrôle de retenue enregistré.',
 };

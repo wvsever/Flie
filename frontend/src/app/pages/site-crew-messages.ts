@@ -6,42 +6,47 @@ import {
   inject,
   input,
   signal,
-  type OnInit,
+  untracked,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
+import type { CrewMessageKind, SentCrewMessage } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
-import { LANGUAGES, type Language, type MessageKey } from '../i18n/messages';
+import type { PageKey } from '../i18n/messages';
 import {
+  MAX_TRANSLATIONS,
+  MESSAGE_BODY_MAX,
+  MESSAGE_LANGUAGES,
   confirmationCount,
-  textFor,
-  type CrewMessageKind,
-  type ShownText,
-  type SiteCrewMessage,
+  formatMoment,
+  isMessageLanguage,
+  languageName,
+  type MessageLanguage,
 } from '../shared/crew-messages';
-import { localToday, shiftDays } from '../shared/today';
 import { browserTranslator, canSuggest, suggestTranslation } from '../shared/browser-translator';
+import { localToday, shiftDays } from '../shared/today';
+import { formatVisitDate } from '../shared/visit-format';
 
-/** Refusals the server explains in words of this page; its check is the one that counts. */
-const REFUSALS: Readonly<Record<string, MessageKey>> = {
-  'no-crew': 'crewMessages.error.noCrew',
-  'site-archived': 'crewMessages.error.siteArchived',
-  'in-the-past': 'crewMessages.error.date',
-  'too-far-ahead': 'crewMessages.error.date',
-  'missing-original': 'crewMessages.error.original',
-  required: 'crewMessages.error.original',
-  'original-suggested': 'crewMessages.error.original',
+interface Draft {
+  readonly key: number;
+  readonly language: MessageLanguage;
+  readonly body: string;
+  /** Filled in by the browser's translator; the sender still reads and corrects it. */
+  readonly suggested: boolean;
+}
+
+/** Refusals this section words itself; anything else uses the shared messages. */
+const OWN_REASONS: Readonly<Record<string, PageKey>> = {
+  'no-crew': 'crewMessages.error.no-crew',
+  'too-many-messages': 'crewMessages.error.too-many-messages',
 };
 
-/** As many days ahead as the server accepts. */
-const DAYS_AHEAD = 14;
-
 /**
- * A site's crew messages (BC20, ADR 0034), on the site page for administrators and the site's
- * supervisor: write a note to the crew of a day in one language, with versions in other languages
- * that a person wrote or checked, and see who confirmed reading it. Where the browser has a
- * built-in translator, it may suggest a version on the device, which the sender reads, corrects and
- * confirms before sending (ADR 0034 amendment); Flie itself translates nothing.
+ * Crew messages on the site page (BC20, ADR 0034): administrators and the site's supervisors
+ * send an instruction or safety note to the crew of today or tomorrow, with versions in other
+ * languages they type themselves or that the browser's built-in translator suggests on the device
+ * for them to check (ADR 0034 amendment), and see who confirmed in which language. Hidden from
+ * anyone the server refuses.
  */
 @Component({
   selector: 'flie-site-crew-messages',
@@ -56,28 +61,35 @@ const DAYS_AHEAD = 14;
       border: 1px solid var(--muted);
       border-radius: 8px;
     }
-    .messages {
+    .message {
       display: grid;
-      gap: 1rem;
-      margin: 0 0 1rem;
-      padding: 0;
-      list-style: none;
-    }
-    .message + .message {
-      padding-top: 1rem;
+      gap: 0.5rem;
+      padding: 0.75rem 0;
       border-top: 1px solid var(--border);
+    }
+    .message:first-child {
+      border-top: 0;
     }
     .message p {
       margin: 0;
-    }
-    .body {
-      margin: 0.375rem 0 !important;
-      white-space: pre-line;
       overflow-wrap: anywhere;
     }
+    .body {
+      white-space: pre-line;
+    }
     .recipients {
-      margin: 0.375rem 0 0;
-      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .translation {
+      display: grid;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      background: var(--surface-2);
     }
     fieldset {
       margin: 0;
@@ -86,399 +98,455 @@ const DAYS_AHEAD = 14;
     }
   `,
   template: `
-    <section class="card" aria-labelledby="crew-messages-heading">
-      <h2 id="crew-messages-heading">{{ i18n.t('crewMessages.siteTitle') }}</h2>
-      <p class="muted small">{{ i18n.t('crewMessages.siteIntro') }}</p>
-
-      <ul class="messages">
-        @for (message of messages(); track message.id) {
-          @if (textOf(message); as text) {
+    @if (allowed()) {
+      <section class="card" aria-labelledby="site-messages-heading">
+        <h2 id="site-messages-heading">{{ i18n.t('crewMessages.siteTitle') }}</h2>
+        <p class="muted small">{{ i18n.t('crewMessages.intro') }}</p>
+        @if (error(); as error) {
+          <p class="notice notice-error" role="alert">{{ error }}</p>
+        }
+        @if (notice(); as notice) {
+          <p class="notice" role="status">{{ notice }}</p>
+        }
+        @if (loaded() && messages().length === 0) {
+          <p class="muted">{{ i18n.t('crewMessages.none') }}</p>
+        }
+        <ul class="rows">
+          @for (message of messages(); track message.id) {
             <li class="message">
               <p class="small muted">
-                <strong>{{ i18n.t(kindKey(message.kind)) }}</strong> ·
-                {{ i18n.formatLocalDate(message.date) }} ·
-                {{ i18n.t('crewMessages.from', { name: message.sentByName }) }}
+                <span
+                  class="badge"
+                  [attr.data-status]="message.kind === 'safety' ? 'pending' : null"
+                  >{{ i18n.t(kindKey(message.kind)) }}</span
+                >
+                · {{ day(message.date) }} · {{ message.senderName }} · {{ moment(message.sentAt) }}
               </p>
-              @if (text.untranslated) {
-                <p class="small muted">
-                  {{
-                    i18n.t('crewMessages.untranslated', { language: languageName(text.language) })
-                  }}
-                </p>
-              }
-              <p class="body" [attr.lang]="text.language">{{ text.body }}</p>
-              @if (text.suggested) {
-                <p class="small muted">
-                  {{ i18n.t('crewMessages.suggestedShown', { name: message.sentByName }) }}
-                </p>
-              }
+              <p class="body" [attr.lang]="message.originalLanguage">
+                {{ message.versions[0]?.body }}
+              </p>
               <p class="small muted">
-                {{ i18n.t('crewMessages.versions', { languages: versions(message) }) }}
+                {{ i18n.t('crewMessages.versions', { languages: versionNames(message) }) }}
               </p>
-              @if (message.askConfirmation) {
-                @if (counts(message); as count) {
-                  <p class="small">
-                    <strong>{{
-                      i18n.t('crewMessages.confirmedCount', {
-                        confirmed: count.confirmed,
-                        total: count.reachable,
-                      })
-                    }}</strong>
-                  </p>
-                }
+              @if (message.requiresConfirmation) {
+                <p class="small">
+                  <strong>{{ i18n.t('crewMessages.confirmedCount', counted(message)) }}</strong>
+                </p>
               }
               <ul class="recipients small">
                 @for (recipient of message.recipients; track recipient.workerId) {
                   <li>
-                    {{ recipient.workerName }}:
-                    @if (!recipient.hasSignIn) {
-                      {{ i18n.t('crewMessages.noSignIn') }}
+                    {{ recipient.workerName }} —
+                    @if (!recipient.canRead) {
+                      <span class="muted">{{ i18n.t('crewMessages.noLogin') }}</span>
                     } @else if (recipient.confirmedAt; as at) {
-                      {{ i18n.t('crewMessages.recipientConfirmed', { time: when(at) }) }}
-                    } @else if (message.askConfirmation) {
-                      {{ i18n.t('crewMessages.recipientWaiting') }}
+                      {{
+                        i18n.t('crewMessages.readAt', {
+                          time: moment(at),
+                          language: inline(recipient.confirmedLanguage ?? ''),
+                        })
+                      }}
+                    } @else if (message.requiresConfirmation) {
+                      <span class="muted">{{ i18n.t('crewMessages.notYet') }}</span>
                     } @else {
-                      {{ i18n.t('crewMessages.recipientSent') }}
+                      <span class="muted">{{ i18n.t('crewMessages.sentTo') }}</span>
                     }
                   </li>
                 }
               </ul>
             </li>
           }
-        } @empty {
-          <li class="muted">{{ i18n.t('crewMessages.none') }}</li>
-        }
-      </ul>
+        </ul>
 
-      @if (siteActive()) {
-        <form class="form" (submit)="send($event)">
-          <h3 class="small">{{ i18n.t('crewMessages.write') }}</h3>
-          <div class="form-row">
-            <div class="field">
-              <label class="field-label" for="crew-message-date">{{
-                i18n.t('crewMessages.date')
-              }}</label>
-              <input
-                id="crew-message-date"
-                type="date"
-                required
-                [min]="today()"
-                [max]="lastDay()"
-                [value]="date()"
-                (input)="edit(date, $any($event.target).value)"
-              />
-            </div>
-            <div class="field">
-              <label class="field-label" for="crew-message-kind">{{
-                i18n.t('crewMessages.kind')
-              }}</label>
-              <select id="crew-message-kind" (change)="edit(kind, $any($event.target).value)">
-                @for (option of kinds; track option) {
-                  <option [value]="option" [selected]="option === kind()">
-                    {{ i18n.t(kindKey(option)) }}
-                  </option>
-                }
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-label" for="crew-message-language">{{
-                i18n.t('crewMessages.originalLanguage')
-              }}</label>
-              <select
-                id="crew-message-language"
-                (change)="edit(original, $any($event.target).value)"
-              >
-                @for (option of languages; track option) {
-                  <option [value]="option" [selected]="option === original()">
-                    {{ languageName(option) }}
-                  </option>
-                }
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label class="field-label" for="crew-message-original">{{
-              i18n.t('crewMessages.originalText', { language: languageName(original()) })
-            }}</label>
-            <textarea
-              id="crew-message-original"
-              rows="3"
-              maxlength="1000"
-              required
-              [value]="bodies()[original()]"
-              (input)="setBody(original(), $any($event.target).value)"
-            ></textarea>
-          </div>
-          <fieldset>
-            <legend class="small">{{ i18n.t('crewMessages.versionsLegend') }}</legend>
-            <p class="muted small">{{ i18n.t('crewMessages.versionsHint') }}</p>
-            @for (language of others(); track language) {
+        @if (siteActive()) {
+          <form class="form" (submit)="send($event)" aria-labelledby="site-messages-new">
+            <h3 id="site-messages-new">{{ i18n.t('crewMessages.new') }}</h3>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('crewMessages.day') }}</legend>
+              <label class="choice">
+                <input
+                  type="radio"
+                  name="crew-message-day"
+                  [checked]="!tomorrow()"
+                  (change)="tomorrow.set(false)"
+                />
+                {{ i18n.t('crewMessages.today') }}
+              </label>
+              <label class="choice">
+                <input
+                  type="radio"
+                  name="crew-message-day"
+                  [checked]="tomorrow()"
+                  (change)="tomorrow.set(true)"
+                />
+                {{ i18n.t('crewMessages.tomorrow') }}
+              </label>
+            </fieldset>
+            <div class="form-row">
               <div class="field">
-                <label class="field-label" [for]="'crew-message-' + language">{{
-                  i18n.t('crewMessages.versionText', { language: languageName(language) })
+                <label class="field-label" for="crew-message-kind">{{
+                  i18n.t('crewMessages.kind')
                 }}</label>
-                <textarea
-                  [id]="'crew-message-' + language"
-                  rows="3"
-                  maxlength="1000"
-                  [value]="bodies()[language]"
-                  (input)="setBody(language, $any($event.target).value)"
-                ></textarea>
-                @if (suggested()[language]) {
-                  <p class="small muted">{{ i18n.t('crewMessages.suggestedNote') }}</p>
-                }
-                @if (suggestable().includes(language)) {
+                <select id="crew-message-kind" (change)="setKind($any($event.target).value)">
+                  @for (option of kinds; track option) {
+                    <option [value]="option" [selected]="option === kind()">
+                      {{ i18n.t(kindKey(option)) }}
+                    </option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="crew-message-original">{{
+                  i18n.t('crewMessages.writtenIn')
+                }}</label>
+                <select
+                  id="crew-message-original"
+                  (change)="setOriginal($any($event.target).value)"
+                >
+                  @for (language of languages; track language) {
+                    <option [value]="language" [selected]="language === original()">
+                      {{ name(language) }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="crew-message-body">{{
+                i18n.t('crewMessages.text')
+              }}</label>
+              <textarea
+                id="crew-message-body"
+                rows="3"
+                required
+                [attr.maxlength]="bodyMax"
+                [attr.lang]="original()"
+                [value]="body()"
+                (input)="setBody($any($event.target).value)"
+              ></textarea>
+            </div>
+            @for (draft of translations(); track draft.key; let index = $index) {
+              <div class="translation">
+                <div class="field">
+                  <label class="field-label" [for]="'crew-translation-language-' + draft.key">{{
+                    i18n.t('crewMessages.translationLanguage', { number: index + 1 })
+                  }}</label>
+                  <select
+                    [id]="'crew-translation-language-' + draft.key"
+                    (change)="updateDraft(draft.key, { language: $any($event.target).value })"
+                  >
+                    @for (language of languages; track language) {
+                      <option [value]="language" [selected]="language === draft.language">
+                        {{ name(language) }}
+                      </option>
+                    }
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" [for]="'crew-translation-body-' + draft.key">{{
+                    i18n.t('crewMessages.translationText', { language: inline(draft.language) })
+                  }}</label>
+                  <textarea
+                    [id]="'crew-translation-body-' + draft.key"
+                    rows="3"
+                    required
+                    [attr.maxlength]="bodyMax"
+                    [attr.lang]="draft.language"
+                    [value]="draft.body"
+                    (input)="updateDraft(draft.key, { body: $any($event.target).value })"
+                  ></textarea>
+                  @if (draft.suggested) {
+                    <p class="small muted">{{ i18n.t('crewMessages.suggestedNote') }}</p>
+                  }
+                </div>
+                <div class="row-actions">
+                  @if (suggestable().includes(draft.language)) {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="suggesting() !== null || body().trim() === ''"
+                      (click)="suggest(draft.key)"
+                    >
+                      {{
+                        i18n.t(
+                          suggesting() === draft.key
+                            ? 'crewMessages.suggesting'
+                            : 'crewMessages.suggest'
+                        )
+                      }}
+                    </button>
+                  }
                   <button
                     type="button"
                     class="btn btn-secondary"
-                    [disabled]="suggesting() !== null || bodies()[original()].trim() === ''"
-                    (click)="suggest(language)"
+                    [attr.aria-label]="
+                      i18n.t('crewMessages.removeTranslationFor', {
+                        language: inline(draft.language),
+                      })
+                    "
+                    (click)="removeDraft(draft.key)"
                   >
-                    {{
-                      i18n.t(
-                        suggesting() === language
-                          ? 'crewMessages.suggesting'
-                          : 'crewMessages.suggest'
-                      )
-                    }}
+                    {{ i18n.t('crewMessages.removeTranslation') }}
                   </button>
-                }
+                </div>
               </div>
             }
-          </fieldset>
-          @if (hasSuggestions()) {
+            @if (problem(); as problem) {
+              <p class="small notice notice-error">{{ i18n.t(problem) }}</p>
+            }
+            <p class="small muted">{{ i18n.t('crewMessages.translateHint') }}</p>
+            @if (translations().length < maxTranslations) {
+              <div class="row-actions">
+                <button type="button" class="btn btn-secondary" (click)="addDraft()">
+                  {{ i18n.t('crewMessages.addTranslation') }}
+                </button>
+              </div>
+            }
             <label class="choice">
               <input
                 type="checkbox"
-                name="checkedSuggestions"
-                [checked]="checked()"
-                (change)="edit(checked, $any($event.target).checked)"
+                [checked]="requiresConfirmation()"
+                (change)="requiresConfirmation.set($any($event.target).checked)"
               />
-              <span>{{ i18n.t('crewMessages.checkSuggested') }}</span>
+              {{ i18n.t('crewMessages.askConfirmation') }}
             </label>
-          }
-          <label class="choice">
-            <input
-              type="checkbox"
-              name="askConfirmation"
-              [checked]="ask()"
-              (change)="edit(ask, $any($event.target).checked)"
-            />
-            <span>{{ i18n.t('crewMessages.ask') }}</span>
-          </label>
-          <p class="muted small">{{ i18n.t('crewMessages.recipientsHint') }}</p>
-          <button type="submit" class="btn btn-primary" [disabled]="busy()">
-            {{ i18n.t('crewMessages.send') }}
-          </button>
-        </form>
-      }
-      @if (notice(); as notice) {
-        <p
-          class="notice"
-          [class.notice-error]="notice.error"
-          [attr.role]="notice.error ? 'alert' : 'status'"
-        >
-          {{ notice.text }}
-        </p>
-      }
-    </section>
+            <div class="form-row">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="busy() || body().trim() === '' || problem() !== null"
+              >
+                {{ i18n.t('crewMessages.send') }}
+              </button>
+            </div>
+          </form>
+        }
+      </section>
+    }
   `,
 })
-export class SiteCrewMessages implements OnInit {
-  protected readonly i18n = inject(I18n);
-  private readonly api = inject(Api);
-  private readonly company = inject(CompanyProfile);
-
+export class SiteCrewMessages {
   readonly siteId = input.required<string>();
   readonly siteActive = input(true);
 
-  protected readonly kinds: readonly CrewMessageKind[] = ['instruction', 'safety'];
-  protected readonly languages = LANGUAGES;
-  protected readonly messages = signal<SiteCrewMessage[]>([]);
-  protected readonly busy = signal(false);
-  protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
+  protected readonly i18n = inject(I18n);
+  protected readonly company = inject(CompanyProfile);
+  private readonly api = inject(Api);
 
-  protected readonly today = computed(() => localToday(this.company.timeZone()));
-  protected readonly lastDay = computed(() => shiftDays(this.today(), DAYS_AHEAD));
-  protected readonly date = signal('');
+  protected readonly kinds: readonly CrewMessageKind[] = ['instruction', 'safety'];
+  protected readonly languages = MESSAGE_LANGUAGES;
+  protected readonly bodyMax = MESSAGE_BODY_MAX;
+  protected readonly maxTranslations = MAX_TRANSLATIONS;
+
+  /** False once the server refused this person the site's messages: the section hides. */
+  protected readonly allowed = signal(true);
+  protected readonly loaded = signal(false);
+  protected readonly messages = signal<SentCrewMessage[]>([]);
+  protected readonly busy = signal(false);
+  protected readonly error = signal<string | null>(null);
+  protected readonly notice = signal<string | null>(null);
+
+  protected readonly tomorrow = signal(false);
   protected readonly kind = signal<CrewMessageKind>('instruction');
-  protected readonly original = signal<Language>(this.i18n.language());
-  protected readonly bodies = signal<Record<Language, string>>({ en: '', nl: '', fr: '' });
-  protected readonly ask = signal(true);
-  protected readonly others = computed(() =>
-    LANGUAGES.filter((language) => language !== this.original()),
-  );
-  /** Versions the browser's translator filled in, until the sender empties them. */
-  protected readonly suggested = signal<Record<Language, boolean>>({
-    en: false,
-    nl: false,
-    fr: false,
-  });
-  /** The languages this browser can suggest a version in, from the original's language. */
-  protected readonly suggestable = signal<readonly Language[]>([]);
-  protected readonly suggesting = signal<Language | null>(null);
-  /** The sender read the suggested versions; asked again whenever the text changes. */
-  protected readonly checked = signal(false);
-  protected readonly hasSuggestions = computed(() =>
-    this.others().some(
-      (language) => this.suggested()[language] && this.bodies()[language].trim() !== '',
-    ),
-  );
+  protected readonly original = signal<MessageLanguage>(this.appLanguage());
+  protected readonly body = signal('');
+  protected readonly translations = signal<Draft[]>([]);
+  /** On for a safety note, off for an instruction, until the sender changes it (ADR 0034 amendment). */
+  protected readonly requiresConfirmation = signal(false);
+  private nextKey = 1;
   private readonly translator = browserTranslator();
-  /**
-   * The id of the message being sent, kept until it is sent so a retry after a lost answer is a
-   * replay; any change to the message makes it a new one.
-   */
-  private sendingId: string | null = null;
+  /** The languages this browser can suggest a translation into, from the original's language. */
+  protected readonly suggestable = signal<readonly MessageLanguage[]>([]);
+  /** The draft being translated on the device. */
+  protected readonly suggesting = signal<number | null>(null);
+  /** The languages of the latest message on this site, offered first for a new version. */
+  private readonly lastLanguages = computed<readonly MessageLanguage[]>(() =>
+    (this.messages()[0]?.versions ?? [])
+      .map((version) => version.language)
+      .filter((language): language is MessageLanguage => isMessageLanguage(language)),
+  );
+  private sendId: string = crypto.randomUUID();
+
+  /** A language given twice, or an empty translation: shown before sending, checked again by the server. */
+  protected readonly problem = computed<PageKey | null>(() => {
+    const languages = [this.original(), ...this.translations().map((draft) => draft.language)];
+    if (new Set(languages).size !== languages.length) return 'crewMessages.duplicateLanguage';
+    if (this.translations().some((draft) => draft.body.trim() === ''))
+      return 'crewMessages.emptyTranslation';
+    return null;
+  });
 
   constructor() {
-    // Ask the browser which versions it could suggest; a browser without a translator offers none.
+    effect(() => {
+      const siteId = this.siteId();
+      untracked(() => void this.load(siteId));
+    });
+    // Ask the browser which translations it could suggest; one without a translator offers none.
     effect(() => {
       const from = this.original();
-      const others = this.others();
       void Promise.all(
-        others.map(async (to) => ((await canSuggest(this.translator, from, to)) ? to : null)),
+        MESSAGE_LANGUAGES.map(async (to) =>
+          (await canSuggest(this.translator, from, to)) ? to : null,
+        ),
       ).then((found) => {
         if (this.original() === from)
-          this.suggestable.set(found.filter((to): to is Language => to !== null));
+          this.suggestable.set(found.filter((to): to is MessageLanguage => to !== null));
       });
     });
   }
 
-  ngOnInit(): void {
-    this.date.set(this.today());
-    void this.load();
+  private appLanguage(): MessageLanguage {
+    const language = this.i18n.language();
+    return isMessageLanguage(language) ? language : 'en';
   }
 
-  async load(): Promise<void> {
+  private async load(siteId: string = this.siteId()): Promise<void> {
     try {
-      const answer = await this.api.get<{ messages: SiteCrewMessage[] }>(
-        `/worksites/${this.siteId()}/crew-messages`,
+      const list = await this.api.get<{ messages: SentCrewMessage[] }>(
+        `/worksites/${siteId}/crew-messages`,
       );
-      this.messages.set(answer.messages);
+      this.messages.set(list.messages);
+      this.loaded.set(true);
     } catch (error: unknown) {
-      this.notice.set({ text: this.failure(error), error: true });
+      if (error instanceof ApiError && (error.status === 403 || error.status === 404))
+        this.allowed.set(false);
     }
   }
 
-  protected edit<T>(field: { set(value: T): void }, value: T): void {
-    field.set(value);
-    this.sendingId = null;
+  protected counted(message: SentCrewMessage): { confirmed: number; total: number } {
+    const readers = message.recipients.filter((recipient) => recipient.canRead);
+    return confirmationCount({ recipients: readers });
   }
 
-  protected setBody(language: Language, value: string): void {
-    this.bodies.update((current) => ({ ...current, [language]: value }));
-    if (value.trim() === '')
-      this.suggested.update((current) => ({ ...current, [language]: false }));
-    // A changed text, original or version, has to be checked again.
-    this.checked.set(false);
-    this.sendingId = null;
+  protected kindKey(kind: CrewMessageKind): `crewMessages.kind.${CrewMessageKind}` {
+    return `crewMessages.kind.${kind}`;
   }
 
-  /** Fills in a version suggested by the browser, on the device, from the sender's tap. */
-  protected async suggest(language: Language): Promise<void> {
-    const from = this.original();
-    this.suggesting.set(language);
-    this.notice.set(null);
+  protected name(code: string): string {
+    return languageName(code, this.i18n.locale());
+  }
+
+  /** A language's name inside a sentence. */
+  protected inline(code: string): string {
+    return languageName(code, this.i18n.locale(), true);
+  }
+
+  protected versionNames(message: SentCrewMessage): string {
+    return message.versions.map((version) => this.name(version.language)).join(', ');
+  }
+
+  protected day(date: string): string {
+    return formatVisitDate(date, this.i18n.locale(), { year: false });
+  }
+
+  protected moment(iso: string): string {
+    return formatMoment(iso, this.i18n.locale(), this.company.timeZone());
+  }
+
+  protected setOriginal(value: string): void {
+    if (isMessageLanguage(value)) this.original.set(value);
+  }
+
+  protected setKind(value: string): void {
+    if (value !== 'instruction' && value !== 'safety') return;
+    this.kind.set(value);
+    // Only a safety note asks each person to confirm by default; the sender can still change it.
+    this.requiresConfirmation.set(value === 'safety');
+  }
+
+  protected setBody(value: string): void {
+    this.body.set(value);
+  }
+
+  /** Fills in a translation suggested by the browser, on the device, from the sender's tap. */
+  protected async suggest(key: number): Promise<void> {
+    const draft = this.translations().find((candidate) => candidate.key === key);
+    if (draft === undefined) return;
+    this.suggesting.set(key);
+    this.error.set(null);
     try {
-      const text = await suggestTranslation(this.translator, this.bodies()[from], from, language);
-      if (text === null) {
-        this.notice.set({ text: this.i18n.t('crewMessages.suggestFailed'), error: true });
-        return;
-      }
-      this.setBody(language, text);
-      this.suggested.update((current) => ({ ...current, [language]: true }));
+      const text = await suggestTranslation(
+        this.translator,
+        this.body(),
+        this.original(),
+        draft.language,
+      );
+      if (text === null) this.error.set(this.i18n.t('crewMessages.suggestFailed'));
+      else this.updateDraft(key, { body: text, suggested: true });
     } finally {
       this.suggesting.set(null);
     }
   }
 
-  protected textOf(message: SiteCrewMessage): ShownText {
-    return textFor(message, this.i18n.language());
+  protected addDraft(): void {
+    const used = new Set([this.original(), ...this.translations().map((d) => d.language)]);
+    // The languages used last on this site first, so the usual crew's languages come up at once.
+    const language =
+      [...this.lastLanguages(), ...MESSAGE_LANGUAGES].find((candidate) => !used.has(candidate)) ??
+      'en';
+    this.translations.update((list) => [
+      ...list,
+      { key: this.nextKey++, language, body: '', suggested: false },
+    ]);
   }
 
-  protected counts(message: SiteCrewMessage): ReturnType<typeof confirmationCount> {
-    return confirmationCount(message);
+  protected updateDraft(key: number, change: Partial<Omit<Draft, 'key'>>): void {
+    if (change.language !== undefined && !isMessageLanguage(change.language)) return;
+    this.translations.update((list) =>
+      list.map((draft) => {
+        if (draft.key !== key) return draft;
+        const next = { ...draft, ...change };
+        // A suggestion stops being one when emptied, or when its language changes under it.
+        const keep =
+          change.suggested ??
+          (draft.suggested && next.body.trim() !== '' && next.language === draft.language);
+        return { ...next, suggested: keep };
+      }),
+    );
   }
 
-  protected versions(message: SiteCrewMessage): string {
-    return message.texts.map((text) => this.languageName(text.language)).join(', ');
-  }
-
-  protected kindKey(kind: CrewMessageKind): MessageKey {
-    return `crewMessages.kind.${kind}`;
-  }
-
-  protected languageName(language: string): string {
-    return this.i18n.t(`crewMessages.language.${language}` as MessageKey);
-  }
-
-  protected when(iso: string): string {
-    return new Intl.DateTimeFormat(this.i18n.locale(), {
-      dateStyle: 'short',
-      timeStyle: 'short',
-      timeZone: this.company.timeZone(),
-    }).format(new Date(iso));
+  protected removeDraft(key: number): void {
+    this.translations.update((list) => list.filter((draft) => draft.key !== key));
   }
 
   protected async send(event: Event): Promise<void> {
     event.preventDefault();
-    const bodies = this.bodies();
-    const original = this.original();
-    if (bodies[original].trim() === '') {
-      this.notice.set({ text: this.i18n.t('crewMessages.error.original'), error: true });
-      return;
-    }
-    if (this.hasSuggestions() && !this.checked()) {
-      this.notice.set({ text: this.i18n.t('crewMessages.error.checkSuggested'), error: true });
-      return;
-    }
-    // Only the versions a person filled in or checked; the original is always the sender's own.
-    const suggested = this.suggested();
-    const texts = [original, ...this.others()]
-      .filter((language) => bodies[language].trim() !== '')
-      .map((language) => ({
-        language,
-        body: bodies[language],
-        suggested: language !== original && suggested[language],
-      }));
-    this.sendingId ??= crypto.randomUUID();
+    if (this.problem() !== null) return;
     this.busy.set(true);
+    this.error.set(null);
     this.notice.set(null);
+    const today = localToday(this.company.timeZone());
     try {
-      const sent = await this.api.send<{ recipients: number }>(
+      const sent = await this.api.send<SentCrewMessage>(
         'POST',
         `/worksites/${this.siteId()}/crew-messages`,
         {
-          id: this.sendingId,
-          date: this.date(),
+          id: this.sendId,
+          date: this.tomorrow() ? shiftDays(today, 1) : today,
           kind: this.kind(),
-          originalLanguage: original,
-          askConfirmation: this.ask(),
-          texts,
+          originalLanguage: this.original(),
+          body: this.body(),
+          requiresConfirmation: this.requiresConfirmation(),
+          translations: this.translations().map(({ language, body, suggested }) => ({
+            language,
+            body,
+            suggested,
+          })),
         },
       );
-      this.sendingId = null;
-      this.bodies.set({ en: '', nl: '', fr: '' });
-      this.suggested.set({ en: false, nl: false, fr: false });
-      this.checked.set(false);
-      this.notice.set({
-        text: this.i18n.t('crewMessages.sent', { count: sent.recipients }),
-        error: false,
-      });
+      this.sendId = crypto.randomUUID();
+      this.body.set('');
+      this.translations.set([]);
+      this.notice.set(this.i18n.t('crewMessages.sentNotice', { count: sent.recipients.length }));
       await this.load();
     } catch (error: unknown) {
-      this.notice.set({ text: this.failure(error), error: true });
+      const own =
+        error instanceof ApiError && error.reason !== null ? OWN_REASONS[error.reason] : undefined;
+      this.error.set(
+        this.i18n.t(own ?? (error instanceof ApiError ? error.messageKey() : 'error.generic')),
+      );
     } finally {
       this.busy.set(false);
     }
-  }
-
-  private failure(error: unknown): string {
-    if (error instanceof ApiError) {
-      const known = REFUSALS[error.reason ?? ''];
-      return this.i18n.t(known ?? error.messageKey());
-    }
-    return this.i18n.t('error.generic');
   }
 }

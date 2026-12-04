@@ -43,7 +43,7 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
 }
 
 /**
- * A site's municipal and road-authority permits (BC16, ADR 0035) on its page: administrators
+ * A site's municipal and road-authority permits (BC16, ADR 0036) on its page: administrators
  * record, extend and remove them; the site's supervisor reads them. The reference and dates,
  * never a copy of the document. A site with no permit recorded says only that.
  */
@@ -77,7 +77,9 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
                       to: i18n.formatLocalDate(permit.validUntil),
                     })
                   }}
-                  · {{ i18n.t('sitePermits.issuedBy', { authority: permit.authority }) }}
+                  @if (permit.authority !== null) {
+                    · {{ i18n.t('sitePermits.issuedBy', { authority: permit.authority }) }}
+                  }
                   @if (permit.reference !== null) {
                     · {{ i18n.t('sitePermits.referenceShown', { reference: permit.reference }) }}
                   }
@@ -185,7 +187,6 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
               }}</label>
               <input
                 id="permit-authority"
-                required
                 maxlength="80"
                 aria-describedby="permit-authority-hint"
                 [value]="authority()"
@@ -288,7 +289,6 @@ export class SitePermits implements OnInit {
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly complete = computed(
     () =>
-      this.authority().trim() !== '' &&
       this.validFrom() !== '' &&
       this.validUntil() !== '' &&
       (this.kind() !== 'other' || this.label().trim() !== ''),
@@ -344,7 +344,7 @@ export class SitePermits implements OnInit {
         worksiteId: this.siteId(),
         kind: this.kind(),
         label: this.kind() === 'other' ? this.label().trim() : null,
-        authority: this.authority().trim(),
+        authority: optional(this.authority()),
         reference: optional(this.reference()),
         validFrom: this.validFrom(),
         validUntil: this.validUntil(),

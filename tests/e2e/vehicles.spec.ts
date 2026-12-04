@@ -82,5 +82,24 @@ test('an administrator assigns a van, the worker records a trip from odometer re
   await expect(recorded).toContainText('Recorded as 1,000 to 1,042');
   await expect(recorded).toContainText('Typed 42 instead of 24');
   await expectNoAxeViolations(page);
+
+  // A trip the worker missed is recorded for them, with a reason (ADR 0021 amendment).
+  const missed = page.getByRole('region', { name: 'Record a missed trip' });
+  await missed.getByLabel('Vehicle').selectOption({ label });
+  await missed.getByLabel('Worker').selectOption({ label: 'Robin Worker (demo)' });
+  // Today in the company's time zone, as the period's end shows it.
+  const day = await page.getByLabel('To', { exact: true }).inputValue();
+  await missed.getByLabel('Date').fill(day);
+  await missed.getByLabel('Start reading').fill('2000');
+  await missed.getByLabel('End reading').fill('2010');
+  await missed.getByLabel('Why it is recorded now').fill('Phone was broken (test)');
+  await missed.getByRole('button', { name: 'Record trip' }).click();
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Trip recorded for Robin Worker (demo).' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('listitem').filter({ hasText: 'Phone was broken (test)' }),
+  ).toContainText('Recorded later by an administrator');
+  await expectNoAxeViolations(page);
   expect(problems).toEqual([]);
 });

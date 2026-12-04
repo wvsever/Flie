@@ -155,18 +155,23 @@ describe('erasing a person', () => {
     )
       .bind(crypto.randomUUID(), person.workerId)
       .run();
-    const message = crypto.randomUUID();
+    // A snag they recorded and photographed (BC19): the photo goes, the snag stays.
+    const snagId = crypto.randomUUID();
+    const snagKey = `photos/${crypto.randomUUID()}`;
+    await env.FILES.put(snagKey, new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 4, 5, 6]));
     await env.DB.batch([
       env.DB.prepare(
-        "INSERT INTO crew_messages (id, worksite_id, message_date, kind, original_language, ask_confirmation, sent_by, sent_at) VALUES (?, ?, '2026-03-03', 'safety', 'en', 1, ?, '2026-03-02T16:00:00.000Z')",
-      ).bind(message, HARBOUR, DEMO.admin),
+        "INSERT INTO snags (id, worksite_id, location, description, state, recorded_by, recorded_at, updated_at) VALUES (?, ?, 'Hall (demo)', 'Paint chipped (demo)', 'open', ?, '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
+      ).bind(snagId, HARBOUR, person.userId),
       env.DB.prepare(
-        "INSERT INTO crew_message_texts (message_id, language, body) VALUES (?, 'en', 'Harness on the scaffold (demo)')",
-      ).bind(message),
-      env.DB.prepare(
-        "INSERT INTO crew_message_recipients (message_id, worker_id, confirmed_at, confirmation_id) VALUES (?, ?, '2026-03-03T07:05:00.000Z', ?), (?, ?, NULL, NULL)",
-      ).bind(message, person.workerId, crypto.randomUUID(), message, ROBIN),
+        "INSERT INTO snag_photos (id, snag_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, ?, ?, ?, 'image/jpeg', 7, ?, 'stored', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
+      ).bind(crypto.randomUUID(), snagId, person.userId, snagKey, 'd'.repeat(64)),
     ]);
+    await env.DB.prepare(
+      "INSERT INTO safety_qualifications (id, worker_id, kind, reference, obtained_on, created_at, updated_at) VALUES (?, ?, 'first-aid', 'SYNTH-FA1', '2026-03-02', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
+    )
+      .bind(crypto.randomUUID(), person.workerId)
+      .run();
     const response = await erase(admin, {
       workerId: person.workerId,
       confirmName: ` ${NAME.toUpperCase()} `,
@@ -175,8 +180,11 @@ describe('erasing a person', () => {
     expect(await json(response)).toEqual({
       workerLabel: 'Former worker 1',
       memberLabel: 'Former member 1',
-      photosDeleted: 1,
+      photosDeleted: 2,
     });
+    expect(await count('snag_photos WHERE uploader_user_id = ?', person.userId)).toBe(0);
+    expect(await count('snags WHERE id = ?', snagId)).toBe(1);
+    expect(await env.FILES.get(snagKey)).toBeNull();
 
     expect(await mentions(NAME)).toBe(0);
     expect(await mentions('Jordan')).toBe(0);
@@ -191,10 +199,7 @@ describe('erasing a person', () => {
     expect(await count('absences WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('worker_official_ids WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('dossier_documents WHERE worker_id = ?', person.workerId)).toBe(0);
-    // Crew messages (BC20): whether they read one goes; the message stays for Robin.
-    expect(await count('crew_message_recipients WHERE worker_id = ?', person.workerId)).toBe(0);
-    expect(await count('crew_message_recipients WHERE worker_id = ?', ROBIN)).toBe(1);
-    expect(await count('crew_messages')).toBe(1);
+    expect(await count('safety_qualifications WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('work_order_photos WHERE uploader_user_id = ?', person.userId)).toBe(0);
     // Minutes their changes hit a rate limit go; another member's stay.
     expect(await count('rate_limit_refusals WHERE subject = ?', person.userId)).toBe(0);

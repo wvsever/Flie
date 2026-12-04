@@ -8,31 +8,6 @@ const KIM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03';
 const VAN = 'c0a80101-0000-4000-8000-00000000a001';
 const TRIP = 'c0a80101-0000-4000-8000-00000000b001';
 
-const CREW_RECEIVED = 'c0a80101-0000-4000-8000-00000000c001';
-const CREW_SENT = 'c0a80101-0000-4000-8000-00000000c002';
-
-/** A crew message with one Dutch text, sent to the given workers (BC20, ADR 0034). */
-function crewMessage(
-  id: string,
-  sentBy: string,
-  workers: readonly string[],
-  at: string,
-): D1PreparedStatement[] {
-  return [
-    env.DB.prepare(
-      "INSERT INTO crew_messages (id, worksite_id, message_date, kind, original_language, ask_confirmation, sent_by, sent_at) VALUES (?, ?, '2026-06-01', 'safety', 'nl', 1, ?, ?)",
-    ).bind(id, HARBOUR, sentBy, at),
-    env.DB.prepare(
-      "INSERT INTO crew_message_texts (message_id, language, body) VALUES (?, 'nl', 'Helm op (demo)')",
-    ).bind(id),
-    ...workers.map((worker) =>
-      env.DB.prepare(
-        'INSERT INTO crew_message_recipients (message_id, worker_id) VALUES (?, ?)',
-      ).bind(id, worker),
-    ),
-  ];
-}
-
 interface Export {
   subject: { userId: string | null; workerId: string | null };
   sections: Record<string, Record<string, unknown>[]>;
@@ -95,9 +70,20 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO worker_official_ids (worker_id, national_number_ciphertext, national_number_last4, updated_by, updated_at) VALUES (?, 'v1.c3ludGhldGlj.c2VhbGVk', '8901', ?, ?)",
     ).bind(ROBIN, DEMO.admin, at),
+    // An agency invoice line (BC15, ADR 0038): the hours an agency invoiced for Robin.
+    env.DB.prepare(
+      "INSERT INTO employers (id, display_name, temporary_agency, created_at, updated_at) VALUES ('4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d09', 'Example Temp Agency (demo)', 1, ?, ?)",
+    ).bind(at, at),
+    env.DB.prepare(
+      "INSERT INTO agency_invoice_lines (id, employer_id, week_start, worker_id, invoice_reference, invoiced_minutes, created_at, updated_at) VALUES (?, '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d09', '2026-06-01', ?, 'SYNTH-INV-1', 2400, ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
     // A dossier document (BC4, ADR 0031): a reference and its days, never a copy.
     env.DB.prepare(
       "INSERT INTO dossier_documents (id, worker_id, kind, reference, issuing_country, valid_from, valid_until, created_at, updated_at) VALUES (?, ?, 'a1', 'SYNTH-A1-1', 'PL', '2026-05-01', '2026-10-31', ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
+    // A safety qualification (BC8, ADR 0039): a reference and its days, never a copy.
+    env.DB.prepare(
+      "INSERT INTO safety_qualifications (id, worker_id, kind, issuer, reference, obtained_on, valid_until, created_at, updated_at) VALUES (?, ?, 'work-at-height', 'Synthetic Training Centre', 'SYNTH-H-1', '2026-02-01', '2029-01-31', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
     env.DB.prepare(
       "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at) VALUES (?, ?, 'timesheet.approved', 'timesheet', ?, ?)",
@@ -122,7 +108,46 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO rate_limit_refusals (minute, kind, subject) VALUES ('2026-06-02T07:01:00.000Z', 'mutation', ?), ('2026-06-02T07:01:00.000Z', 'auth', '')",
     ).bind(DEMO.employee),
-    // An expense receipt Robin submitted (BC14, ADR 0036), rejected with a reason.
+    // Crew messages (BC20): one Robin received and confirmed, one sent in his name, and one
+    // only Kim received, which stays out.
+    ...(['received', 'sent', 'kim'] as const).flatMap((which) => {
+      const id = crypto.randomUUID();
+      return [
+        env.DB.prepare(
+          "INSERT INTO crew_messages (id, worksite_id, message_date, kind, original_language, requires_confirmation, sent_by, sent_at) VALUES (?, ?, '2026-06-01', 'safety', 'nl', 1, ?, ?)",
+        ).bind(id, HARBOUR, which === 'sent' ? DEMO.employee : DEMO.admin, at),
+        env.DB.prepare(
+          "INSERT INTO crew_message_versions (message_id, language, body, position) VALUES (?, 'nl', 'Helm op (demo)', 0)",
+        ).bind(id),
+        env.DB.prepare(
+          'INSERT INTO crew_message_recipients (message_id, worker_id, confirmed_at, confirmed_language) VALUES (?, ?, ?, ?)',
+        ).bind(
+          id,
+          which === 'received' ? ROBIN : KIM,
+          which === 'received' ? at : null,
+          which === 'received' ? 'nl' : null,
+        ),
+      ];
+    }),
+    // A snag Robin recorded (BC19), named a party for and photographed.
+    env.DB.prepare(
+      "INSERT INTO snags (id, worksite_id, location, description, state, version, recorded_by, recorded_at, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c001', ?, 'Hall (demo)', 'Paint chipped (demo)', 'open', 2, ?, ?, ?)",
+    ).bind(HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO snag_changes (id, snag_id, action, actor_user_id, state_after, version_after, occurred_at) VALUES (?, 'd0e1f2a3-0000-4000-8000-00000000c001', 'assign', ?, 'open', 2, ?)",
+    ).bind(crypto.randomUUID(), DEMO.employee, at),
+    env.DB.prepare(
+      "INSERT INTO snag_photos (id, snag_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, 'd0e1f2a3-0000-4000-8000-00000000c001', ?, ?, 'image/jpeg', 10, ?, 'stored', ?, ?)",
+    ).bind(
+      crypto.randomUUID(),
+      DEMO.employee,
+      `photos/${crypto.randomUUID()}`,
+      'a'.repeat(64),
+      at,
+      at,
+    ),
+    // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason, after an
+    // earlier rejection Robin corrected (ADR 0037 amendment).
     env.DB.prepare(
       "INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category, object_key, content_type, size_bytes, sha256, state, decision_reason, decided_by, decided_at, created_at, submitted_at) VALUES (?, ?, ?, '2026-06-01', 1250, 'parking', ?, 'image/jpeg', 100, ?, 'rejected', 'Private trip (demo)', ?, ?, ?, ?)",
     ).bind(
@@ -136,13 +161,9 @@ async function fixture(): Promise<void> {
       at,
       at,
     ),
-    // Crew messages (BC20): one sent to Robin and Kim, which Kim confirmed, and one Robin sent
-    // in an earlier role as a supervisor, to Kim.
-    ...crewMessage(CREW_RECEIVED, DEMO.admin, [ROBIN, KIM], at),
     env.DB.prepare(
-      'UPDATE crew_message_recipients SET confirmed_at = ?, confirmation_id = ? WHERE worker_id = ?',
-    ).bind(at, crypto.randomUUID(), KIM),
-    ...crewMessage(CREW_SENT, DEMO.employee, [KIM], at),
+      "INSERT INTO expense_receipt_rejections (receipt_id, round, worksite_id, spent_on, amount_cents, category, decision_reason, decided_by, decided_at, mutation_id, request_sha256, resubmitted_at) SELECT id, 1, worksite_id, spent_on, 1520, category, 'Wrong amount (demo)', ?, ?, ?, ?, ? FROM expense_receipts WHERE submitted_by = ?",
+    ).bind(DEMO.supervisor, at, crypto.randomUUID(), 'f'.repeat(64), at, DEMO.employee),
     // Kim's records, which must not appear in Robin's export.
     env.DB.prepare(
       "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 1, 'start', ?, ?, ?, ?)",
@@ -175,8 +196,11 @@ describe('personal data export', () => {
       [
         'absenceRequests',
         'absences',
+        'agencyInvoiceLines',
         'assignments',
         'auditEvents',
+        'crewMessagesReceived',
+        'crewMessagesSent',
         'dossierDocuments',
         'engagements',
         'materials',
@@ -185,9 +209,13 @@ describe('personal data export', () => {
         'officialSubmissions',
         'photos',
         'rateLimitRefusals',
+        'safetyQualifications',
         'sessions',
         'shifts',
         'siteLinks',
+        'snagChanges',
+        'snagPhotos',
+        'snagsRecorded',
         'timeAdjustments',
         'timeEvents',
         'timesheetApprovals',
@@ -198,18 +226,9 @@ describe('personal data export', () => {
         'trips',
         'tripCorrections',
         'expenseReceipts',
-        'crewMessagesReceived',
-        'crewMessagesSent',
+        'expenseReceiptRejections',
       ].sort(),
     );
-    // Robin's own message only, without Kim's confirmation; the one Robin sent, by count.
-    expect(data.sections['crewMessagesReceived']).toEqual([
-      expect.objectContaining({ id: CREW_RECEIVED, confirmedAt: null, kind: 'safety' }),
-    ]);
-    expect(JSON.stringify(data.sections['crewMessagesReceived'])).not.toContain(KIM);
-    expect(data.sections['crewMessagesSent']).toEqual([
-      expect.objectContaining({ id: CREW_SENT, recipients: 1, confirmed: 0 }),
-    ]);
     expect(data.sections['vehicleAssignments']).toHaveLength(1);
     expect(data.sections['trips']?.[0]).toMatchObject({
       recordedEndReading: 1042,

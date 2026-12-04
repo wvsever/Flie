@@ -103,6 +103,49 @@ describe('readyCheck', () => {
     expect(check.readyWorkers).toEqual([]);
   });
 
+  it('asks nothing about the posting of the company’s own employees, even when recorded as unknown', () => {
+    const own: Worker = worker('w1', 'Ana (synthetic)', 'unknown');
+    const check = readyCheck(
+      inputs({
+        workers: [
+          {
+            ...own,
+            engagements: own.engagements.map((engagement) => ({
+              ...engagement,
+              ownCompany: true,
+            })),
+          },
+        ],
+      }),
+    );
+    expect(check.items).toEqual([]);
+    expect(check.readyWorkers).toEqual(['Ana (synthetic)']);
+  });
+
+  it('leaves an unknown that comes from the installation to the Obligations page', () => {
+    const check = readyCheck(
+      inputs({
+        compliance: compliance([
+          site('s1', 'Harbour Lane', 'd1', [
+            evaluation({
+              state: 'unknown',
+              reason: 'rule-not-validated',
+              nextAction: 'ask-adviser',
+            }),
+            evaluation({
+              obligation: 'attendance-ciao-construction',
+              state: 'unknown',
+              reason: 'start-date-unknown',
+              nextAction: 'configure-ciao-start',
+            }),
+          ]),
+        ]),
+      }),
+    );
+    expect(check.items).toEqual([]);
+    expect(check.readySites).toEqual(['Harbour Lane']);
+  });
+
   it('reports a qualification that ended before the day, unless a later one of the same name is current', () => {
     const check = readyCheck(
       inputs({
@@ -164,6 +207,55 @@ describe('readyCheck', () => {
       ['s2', 'gap', 'site-closed'],
     ]);
     expect(check.readySites).toEqual([]);
+  });
+
+  it('expects no declaration where the declaration of works is not applicable (ADR 0042)', () => {
+    const below = (attendance: 'not-applicable' | 'unknown') =>
+      readyCheck(
+        inputs({
+          compliance: compliance([
+            site('s1', 'Harbour Lane', null, [
+              evaluation({
+                obligation: 'declaration-of-works',
+                ruleVersion: 2,
+                state: 'not-applicable',
+                reason: 'below-threshold',
+              }),
+              attendance === 'unknown'
+                ? evaluation({
+                    state: 'unknown',
+                    reason: 'declaration-unknown',
+                    nextAction: 'record-declaration',
+                  })
+                : evaluation({}),
+            ]),
+          ]),
+        }),
+      );
+    expect(below('not-applicable').items).toEqual([]);
+    expect(below('not-applicable').readySites).toEqual(['Harbour Lane']);
+    // An attendance rule that still needs the declaration is passed on, not hidden.
+    expect(below('unknown').items.map((item) => [item.kind, item.code])).toEqual([
+      ['unknown', 'obligation-unknown'],
+    ]);
+    // A required or unknown declaration of works without a recorded declaration stays a gap.
+    for (const state of ['required', 'unknown'] as const) {
+      const check = readyCheck(
+        inputs({
+          compliance: compliance([
+            site('s1', 'Harbour Lane', null, [
+              evaluation({
+                obligation: 'declaration-of-works',
+                ruleVersion: 2,
+                state,
+                reason: state === 'required' ? 'threshold-reached' : 'contract-value-unknown',
+              }),
+            ]),
+          ]),
+        }),
+      );
+      expect(check.items.map((item) => item.code)).toEqual(['no-declaration']);
+    }
   });
 
   it('reports a required CIaO registration on a site without its official link as a gap', () => {

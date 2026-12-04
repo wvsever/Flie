@@ -2,10 +2,10 @@
  * `npm run check`: every gate a change must pass before it is committed, run side by side where
  * they do not depend on each other. The steps and what each needs:
  *
- * - The static checks, the build and the cached migrated database (scripts/local-d1.ts) need
- *   nothing and run first, together.
- * - The unit tests, the workload, the bundle check, the smoke test, the rehearsals and the demo
- *   walk run once the build is done; each uses its own throwaway database and port.
+ * - The static checks, the build, the cached migrated database (scripts/local-d1.ts), the backend
+ *   unit tests and the workload need nothing and start first.
+ * - The Angular unit tests, the bundle check, the smoke test, the rehearsals and the demo walk run
+ *   once the build is done; each uses its own throwaway database and port.
  * - The browser tests run last and alone: they spread over several workers of their own
  *   (tests/e2e/servers.ts) and already keep every core busy.
  *
@@ -28,20 +28,22 @@ interface Step {
 }
 
 const STEPS: readonly Step[] = [
+  // Listed longest first within what can start, so the slow ones do not start last.
+  { script: 'test:backend', after: [] },
   { script: 'build', after: [] },
-  { script: 'local-d1', after: [] },
   { script: 'lint', after: [] },
+  { script: 'local-d1', after: [] },
   { script: 'typecheck', after: [] },
+  { script: 'workload', after: [] },
   { script: 'format:check', after: [] },
   { script: 'check:repo', after: [] },
-  // Longest first, so the slow ones do not start last.
-  { script: 'e2e:demo', after: ['build', 'local-d1'] },
-  { script: 'test', after: ['build'] },
   { script: 'rehearse:backup', after: ['build', 'local-d1'] },
+  { script: 'e2e:demo', after: ['build', 'local-d1'] },
+  // Angular's unit tests share the build's cache, so they wait for it.
+  { script: 'test:frontend', after: ['build'] },
   { script: 'rehearse:bootstrap', after: ['build', 'local-d1'] },
   { script: 'rehearse:node-host', after: ['build', 'local-d1'] },
   { script: 'smoke', after: ['build'] },
-  { script: 'workload', after: ['build'] },
   { script: 'check:bundle', after: ['build'] },
   { script: 'e2e', after: ['*'], alone: true },
 ];
@@ -53,6 +55,8 @@ interface Outcome {
   readonly script: string;
   readonly ok: boolean;
   readonly seconds: number;
+  /** Seconds after the run started. */
+  readonly startedAt: number;
 }
 
 const started = performance.now();
@@ -83,7 +87,12 @@ function run(step: Step): Promise<void> {
     const finish = (ok: boolean, extra = ''): void => {
       const seconds = (performance.now() - stepStarted) / 1000;
       running.delete(step.script);
-      outcomes.set(step.script, { script: step.script, ok, seconds });
+      outcomes.set(step.script, {
+        script: step.script,
+        ok,
+        seconds,
+        startedAt: (stepStarted - started) / 1000,
+      });
       if (!ok) failed = true;
       const mark = ok ? 'ok' : 'FAILED';
       process.stdout.write(`\n── ${step.script}: ${mark} in ${seconds.toFixed(1)} s ──\n`);
@@ -129,7 +138,7 @@ async function main(): Promise<void> {
     const result =
       outcome === undefined
         ? 'not run'
-        : `${outcome.ok ? 'ok' : 'FAILED'}  ${outcome.seconds.toFixed(1).padStart(6)} s`;
+        : `${outcome.ok ? 'ok' : 'FAILED'}  ${outcome.seconds.toFixed(1).padStart(6)} s  (from ${outcome.startedAt.toFixed(0).padStart(3)} s)`;
     console.log(`${step.script.padEnd(20)} ${result}`);
   }
   console.log(`${'total'.padEnd(20)} ${total.toFixed(1).padStart(10)} s (${String(jobs)} jobs)`);

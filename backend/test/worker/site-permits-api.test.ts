@@ -6,7 +6,7 @@ import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// BC16, ADR 0035: municipal and road-authority permits per site. Administrators record them;
+// BC16, ADR 0036: municipal and road-authority permits per site. Administrators record them;
 // the site's supervisor reads them; workers see nothing. References, never copies.
 const SITE = {
   /** Supervised by the demo supervisor. */
@@ -150,7 +150,10 @@ describe('site permits', () => {
     expect(early.status).toBe(422);
     expect(await reason(early)).toBe('before-start');
     expect((await add({ ...container, kind: 'other' })).status).toBe(422);
-    expect((await add({ ...container, authority: '' })).status).toBe(422);
+    expect((await add({ ...container, authority: 'x'.repeat(81) })).status).toBe(422);
+    // No duty asks who issued the permit: it is kept without one (migration 0060).
+    const bare = await permit(await add({ ...container, authority: '' }));
+    expect(bare.authority).toBeNull();
     expect((await add({ ...container, validUntil: undefined })).status).toBe(422);
   });
 

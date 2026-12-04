@@ -39,78 +39,23 @@ export const routes: Routes = [
         canActivate: [adminOnly],
         loadChildren: () => import('./pages/plan.routes').then((m) => m.PLAN_ROUTES),
       },
+      // Supervisor and administrator pages, loaded together on first use like the ones below.
       {
-        path: 'timesheets',
-        canActivate: [supervisorOrAdmin],
-        loadComponent: () => import('./pages/timesheets').then((m) => m.Timesheets),
-      },
-      {
-        path: 'payroll',
-        canActivate: [adminOnly],
-        loadComponent: () => import('./pages/payroll').then((m) => m.Payroll),
-      },
-      {
-        path: 'sites',
-        canActivate: [supervisorOrAdmin],
-        loadComponent: () => import('./pages/sites').then((m) => m.Sites),
-      },
-      {
-        path: 'sites/:id',
-        canActivate: [supervisorOrAdmin],
-        loadComponent: () => import('./pages/site-detail').then((m) => m.SiteDetail),
-      },
-      {
-        path: 'obligations',
-        canActivate: [supervisorOrAdmin],
-        loadComponent: () => import('./pages/obligations').then((m) => m.Obligations),
-      },
-      {
-        path: 'official-attendance',
-        canActivate: [adminOnly],
-        loadComponent: () =>
-          import('./pages/official-attendance').then((m) => m.OfficialAttendance),
-      },
-      {
-        path: 'vehicles',
-        canActivate: [adminOnly],
-        loadComponent: () => import('./pages/vehicles').then((m) => m.Vehicles),
+        path: '',
+        canActivateChild: [supervisorOrAdmin],
+        loadChildren: () => import('./pages/supervisor.routes').then((m) => m.SUPERVISOR_ROUTES),
       },
       {
         path: 'trips',
         loadComponent: () => import('./pages/trips').then((m) => m.Trips),
       },
+      // Administrator pages, loaded together on first use so the first download stays small.
       {
-        path: 'official-identifiers',
-        canActivate: [adminOnly],
-        loadComponent: () =>
-          import('./pages/official-identifiers').then((m) => m.OfficialIdentifiers),
+        path: '',
+        canActivateChild: [adminOnly],
+        loadChildren: () => import('./pages/admin.routes').then((m) => m.ADMIN_ROUTES),
       },
-      {
-        path: 'workers',
-        canActivate: [adminOnly],
-        loadComponent: () => import('./pages/workers').then((m) => m.Workers),
-      },
-      {
-        path: 'people',
-        canActivate: [adminOnly],
-        loadComponent: () => import('./pages/people').then((m) => m.People),
-      },
-      {
-        path: 'dossier',
-        canActivate: [adminOnly],
-        loadComponent: () => import('./pages/dossier').then((m) => m.Dossier),
-      },
-      {
-        path: 'customers',
-        canActivate: [adminOnly],
-        loadComponent: () => import('./pages/customers').then((m) => m.Customers),
-      },
-      {
-        path: 'settings',
-        canActivate: [adminOnly],
-        loadComponent: () => import('./pages/settings').then((m) => m.Settings),
-      },
-      // Expense receipts by photo (BC14, ADR 0036): from Today's card and the overview.
+      // Expense receipts by photo (BC14, ADR 0037): from Today's card and the overview.
       {
         path: 'expense-receipts',
         loadComponent: () => import('./pages/expense-receipts'),

@@ -284,6 +284,8 @@ export async function actOnAbsenceRequest(
 
   const reason = readReason(body['reason'], action, owner);
   if (!reason.ok) return reason;
+  const removeShifts = readShiftIds(body['removeShifts'], action);
+  if (!removeShifts.ok) return removeShifts;
   const decision = decide(action, {
     state: request.state,
     owner,
@@ -299,20 +301,25 @@ export async function actOnAbsenceRequest(
   if (version !== request.version) return fail({ kind: 'conflict', reason: 'stale-version' });
 
   let add: { id: string; date: string; startsAt: string; endsAt: string }[] = [];
+  let removed: string[] = [];
   if (action === 'approve') {
-    // A shift in the requested time must move first, as for an absence entered on the plan.
+    // One timeline: a draft shift in the requested time never stays beside the absence. The
+    // administrator either moves it first or names it to be removed in this same transition
+    // (ADR 0024, amendment of 4 December 2026); only the worker's own overlapping draft shifts
+    // are ever removed, whatever else the request names.
     const shifts = await deps.absenceRequests.shiftsOf(
       [request.workerId],
       request.firstDate,
       request.lastDate,
     );
     const blocking = shifts.filter((shift) => overlapsAny(request.days, shift));
-    if (blocking.length > 0)
+    if (blocking.some((shift) => !removeShifts.value.includes(shift.id)))
       return fail({
         kind: 'conflict',
         reason: 'overlapping-shift',
         details: blocking.map((shift) => shift.id),
       });
+    removed = blocking.map((shift) => shift.id);
     add = request.days.map((day) => ({
       id: deps.random.uuid(),
       date: day.date,
@@ -344,12 +351,32 @@ export async function actOnAbsenceRequest(
       versionAfter: request.version + 1,
       occurredAt: now,
     },
-    { add, removeAbsences: action === 'cancel' && request.state === 'approved' },
+    {
+      add,
+      removeAbsences: action === 'cancel' && request.state === 'approved',
+      removeShifts: removed,
+    },
   );
   if (result === 'stale') return fail({ kind: 'conflict', reason: 'stale-version' });
   if (result === 'duplicate-id') return fail({ kind: 'conflict', reason: 'mutation-reused' });
   const stored = await deps.absenceRequests.get(request.id);
   return stored === null ? fail({ kind: 'not-found' }) : ok({ request: stored, replayed: false });
+}
+
+/** The draft shifts an approval may remove: unique ids, only when approving, at most 200. */
+function readShiftIds(value: unknown, action: RequestAction): Result<readonly string[]> {
+  if (value === undefined || value === null) return ok([]);
+  if (!Array.isArray(value) || value.length > 200)
+    return fail({ kind: 'invalid', field: 'removeShifts', reason: 'list' });
+  if (value.length > 0 && action !== 'approve')
+    return fail({ kind: 'invalid', field: 'removeShifts', reason: 'not-allowed' });
+  const ids: string[] = [];
+  for (const id of value as unknown[]) {
+    if (typeof id !== 'string' || !UUID.test(id))
+      return fail({ kind: 'invalid', field: 'removeShifts', reason: 'uuid' });
+    if (!ids.includes(id)) ids.push(id);
+  }
+  return ok(ids);
 }
 
 /**

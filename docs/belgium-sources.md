@@ -69,6 +69,100 @@ The UDDI link on the English CIAW page (`/portal/web7/registrysocsec/uddi/...pre
 | CIaO citizen page, same notice | NL | page | https://www.socialsecurity.be/citizen/nl/static/applics/check-in-and-out-at-work/index.htm | `67fd5f1cf576bd71f6759005e8c2b16d79b7b5c43696a3369dc145beb6f118ed` |
 | Programme Act of 30 May 2026 (Justel) | NL | as published | https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel | not retrieved: the site answered automated requests with a CAPTCHA page, which was not bypassed |
 
+## Sources added on 3 December 2026
+
+Retrieved on 3 December 2026 for the [open questions analysis](open-questions-analysis-2026-12-03.md), from public pages only, without login, and with nothing sent to any simulation or production service. As above, this is a manifest: no official document is copied into the repository.
+
+| Title | Issuer | Version | URL | SHA-256 of the download |
+|---|---|---|---|---|
+| Catena vervangt Aangifte van werken | RSZ | page of 3 December 2026 | https://www.socialsecurity.be/site_nl/employer/infos/catena.htm | `e4050e064ec7d68ddaad2c54316cc80c9f5bd9424dd999a2b0fc7cf53d6b8209` |
+| Ketenaangifte via webservice | RSZ | version 1, production 1 April 2027, simulation 8 September 2026 | https://www.socialsecurity.be/site_nl/employer/applics/ddt/introduction/webservice.htm | `c37bc2511ea5e13f9ba0cf5c4e8be6b2fcfd5a022ca6b4a790d61da924730026` |
+| OpenAPI archive `catena-openapi.zip` | RSZ | `info.version` 1.2.0 | https://www.socialsecurity.be/site_nl/employer/applics/ddt/documents/yaml/catena-openapi.zip | `d70c72e2a5d2d638f8888ca69c3504c53ff50edac7e8d17beeb3d7c186b6fcde` |
+| ↳ `catena-openapi.yaml` | RSZ | 1.2.0 | inside the archive | `c9ca58916504d7408cf09f86bfb9f3e42ba2a9c93b68392e587ea9cd16985e33` |
+| Catena Webservice (enterpriseWorkContractChain), user manual | RSZ | 1.1 of 27 August 2026 | https://www.socialsecurity.be/site_nl/employer/applics/ddt/documents/pdf/webservice-catena-cookbook-enterprise.pdf | `ebc6bb933d03de3843907b369c04574ba6401f124052f1b781fc78f4fada7983` |
+| Over de Aangifte van werken 30bis | RSZ | page | https://www.socialsecurity.be/site_nl/employer/applics/ddt/general/declaration_bis.htm | `dda06619661173cd29108100868d67c030a77459d75f63cd7d28b1fd8fe19512` |
+| Bericht aan de aannemers en opdrachtgevers (article 30bis § 7 of the Act of 27 June 1969) | RSZ | undated; cites the Act of 15 May 2024 | https://www.socialsecurity.be/site_nl/employer/applics/ddt/documents/pdf/Bericht_aan_de_aannemers_en_opdrachtgevers_N.pdf?v=6 | `75b4597bdebde3106f3ed150b87b139732ac42b1ae53ae79791c8c1a3755ac3b` |
+| Inhoudingsplicht via webservice (BillRetainment) | RSZ | version 2.1, notice of 27 January 2026 | https://www.socialsecurity.be/site_nl/employer/applics/30bis/introduction/webservice.htm | `789d77432490ae26d63583eef6adb722e5b0b49fec38bab7cdee12c199f77fb1` |
+| OpenAPI archive `billretainment_v2.zip` | RSZ | file `info.version` "2.0", published as 2.1 | https://www.socialsecurity.be/site_nl/employer/applics/30bis/documents/yaml/billretainment_v2.zip | `18210e158d1acf9d1405b5c875c75345ea9201f5a5d18e961761f05f7c3ee4bf` |
+| ↳ `billretainmentV2.1 extern.yaml` | RSZ | 2.0 | inside the archive | `3993212edaf2b7449d946f6ad9c65c8bd91d1fe452ed587f720bd09176372f6e` |
+| Web service REST billRetainment v2.1, testscenario's | RSZ | 2.1 of 13 March 2026 | https://www.socialsecurity.be/site_nl/employer/applics/30bis/documents/pdf/testscenario_billRetainment_v2.1_sim_N.pdf | `1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530` |
+| FAQ: consultatie, voorbereiding en betaling van de inhouding op factuur | RSZ | page | https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm | `57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849` |
+| Checkinatwork: voor wie (temporary agency workers) | RSZ | page | https://www.socialsecurity.be/site_nl/employer/applics/checkinatwork/general/who.htm | `90db7a39644ed7fceb7978830b4f02e19b2939b47ffef1428bf1b030c92d8bc8` |
+| Aanwezigheidsregistratie: vraag en antwoord (Checkinatwork) | RSZ | last changed 18 April 2025 | https://www.socialsecurity.be/site_nl/employer/applics/checkinatwork/documents/pdf/vragen_aanwezigheidsregistratie_NL.pdf | `9b050cd60a227d8b8d88878e4ee2255cd0eff8effbea044ec373e2adc9574294` |
+| Wet van 4 augustus 1996 betreffende het welzijn van de werknemers, coordinated text | FOD WASO | coordinated to the Act of 16 March 2026 (Gazette of 1 April 2026); the Programme Act of 30 May 2026 is not yet in it | https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Regelgeving/Wet_Welzijn.pdf | `5b9fec0c61197c7be291f6e11e1b613cd94cc91cfacc2ae9d8910258de4762ae` |
+| Koninklijk besluit van 11 februari 2014 tot uitvoering van de artikelen 31ter, 31quinquies, 31sexies en 31septies | FOD WASO | Gazette of 21 February 2014; the copy carries no coordination date | https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Regelgeving/KB_11_2_2014_2.pdf | `8305a39bb3115248f605028d2bcbdbbfaee78d6ed63a1d8489979db35b28dafd` |
+| KLIP-decreet van 14 maart 2008, full document | Vlaamse overheid (Vlaamse Codex open data) | texts updated to 2 December 2026; Gazette of 6 May 2008 | https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1016754/VolledigDocument | `c66b5af426278b53fcf1d0edc4baabcc76dec062c3f283a8ff065c26a9f4cb22` |
+
+Unchanged since 30 November 2026, by hash: the CIaO employer page, the CIaO OpenAPI 1.4.1 archive, the CIaO manual 1.4, the cleaning questions and answers and the procedures v5.0.
+
+Read through a fetch tool only, because a plain download still gets a CAPTCHA page, which was not bypassed; no hash exists and a person must confirm the wording:
+
+| Title | URL | What was read |
+|---|---|---|
+| Programme Act of 30 May 2026 (Justel) | https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel | Publication on 1 June 2026, an erratum of 19 June 2026, and the entry-into-force wording of articles 129 and 131 |
+| Welfare Act of 4 August 1996 (Justel, consolidated) | https://www.ejustice.just.fgov.be/eli/wet/1996/08/04/1996012650/justel | The footnotes on articles 31ter to 31septies and the items of article 31ter § 2 as amended |
+
+Later on 3 December 2026 the project owner opened the Justel page of the Programme Act of 30 May 2026 in a browser and supplied its text. That copy confirms the wording read above and adds:
+
+| What the owner's copy shows | Detail |
+|---|---|
+| Publication | Gazette of 1 June 2026, number 2026003986, page 29687; erratum in the Gazette of 19 June 2026, number 2026201633, page 32763 |
+| Articles 124 to 128 | The amendments to articles 31ter § 2 (5°: the company number of a self-employed person or helper; 6°: the time of each arrival on and each departure from the site; 7°: the identification number of the notification of works), 31quater § 2, 31quinquies, 31sexies (registration "bij elke aankomst en vertrek"; § 3 repealed; with the online application each person must have their own registration means) and 31septies of the Welfare Act |
+| Articles 129 and 131 | "op de door de Koning te bepalen datum en uiterlijk op 1 januari 2027" |
+| Justel's list of changes to the Act | "INWERKINGTREDING DOOR Koninklijk Besluit van 16-09-2026 gepubliceerd op 25-09-2026", for articles 124 to 131, with the Gazette image at https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf#Page37 |
+
+The copy is a rendering of the page, not the bytes of a download, so no hash is recorded. A plain download of the Gazette PDF of 25 September 2026 returned the site's challenge page, which was not bypassed; the project owner then downloaded the PDF in a browser and supplied it:
+
+| Title | Issuer | Version | URL | SHA-256 of the file supplied |
+|---|---|---|---|---|
+| Belgisch Staatsblad of 25 September 2026, first edition, with the Koninklijk besluit van 16 september 2026 tot wijziging van het koninklijk besluit van 11 februari 2014 (pp. 51471–51472, ref. 2026/201998) | FOD Sociale Zekerheid (publisher: FOD Justitie) | as published, 230 pages | https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf | `d76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2` |
+
+What the decree says, read directly (Dutch and French columns):
+
+- **Article 8:** "Treden in werking op 1 januari 2027: 1° Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026; 2° dit besluit." Articles 124 to 131 of the Programme Act therefore take effect on **1 January 2027**, not 1 April 2027.
+- **Articles 2, 5 and 6:** remove anticipatory registration from the Royal Decree of 11 February 2014 (article 4 loses "tegelijk" and the anticipatory registration; article 9 keeps only "onmiddellijk"; article 10 is repealed).
+- **Article 4:** the time of registration is "het tijdstip waarop de verzonden gegevens in de gegevensbank worden geregistreerd", timestamped by RSZ on receipt.
+- **Article 1:** security standards set by the Data Protection Authority become "passende technische en organisatorische maatregelen" under article 32 GDPR.
+- **Articles 3 and 7:** repeal the last sentence of article 7, 4° and article 11, 5° of the 2014 decree; the wording they repeal was not compared.
+- Article 3 of the 2014 decree, the list of registration means, is not changed.
+
+The Gazette PDF is not copied into the repository.
+
+The project owner also supplied Justel's consolidated PDF of the Welfare Act:
+
+| Title | Issuer | Version | URL | SHA-256 of the file supplied |
+|---|---|---|---|---|
+| Wet van 4 augustus 1996 betreffende het welzijn van de werknemers bij de uitvoering van hun werk, consolidated (42 pages) | Justel (FOD Justitie) | "gepubliceerd tot en met 01-06-2026", printed 8 September 2026; includes the Programme Act's changes with "Inwerkingtreding : 01-01-2027" | https://www.ejustice.just.fgov.be/img_l/pdf/1996/08/04/1996012650_N.pdf | `91451d94d48572c97ca708523b2a91245689fc924ce78f6a36d26c81a629938e` |
+
+Read directly in it, articles 31bis to 31octies:
+
+- **Confirms** the reading through the fetch tool and the FOD WASO coordination: the €500,000 threshold (art. 31bis § 2, set by the Royal Decree of 15 February 2016 from 1 March 2016, which the King may change); the "other automatic registration method" with equivalent guarantees set by the King (art. 31ter § 1, 2°); the items of art. 31ter § 2 as amended, including 6° each arrival and departure and 7° the identification number of the notification of works under article 30 of the Royal Decree of 27 December 2007; the device duty (art. 31quater § 2); registration before entering or leaving (art. 31quinquies); the employer handing each worker a means compatible with the device and, with the government's online application, each person's own means (art. 31sexies § 2); the repeal of art. 31sexies § 3; and the user's duties for agency workers (art. 31octies).
+- **Not shown in the consolidation:** article 127, 2° of the Programme Act adds "bij elke aankomst en vertrek" to art. 31sexies § 1, but the consolidated § 1 reads only "is ertoe gehouden onmiddellijk [...] zijn aanwezigheid op de bouwplaats te registreren", with "en dagelijks" removed. The duty to register each arrival and departure still follows from art. 31ter § 2, 6° and from the Programme Act itself; the gap is Justel's.
+- **Art. 31septies, 1°:** the King sets how each person may consult the database for their own presences.
+
+The Welfare Act is no longer only "read through a fetch tool": this file is its hashed source for articles 31bis to 31octies.
+
+The project owner also supplied Justel's consolidated PDF of the Act of 27 June 1969:
+
+| Title | Issuer | Version | URL | SHA-256 of the file supplied |
+|---|---|---|---|---|
+| Wet van 27 juni 1969 tot herziening van de besluitwet van 28 december 1944 betreffende de maatschappelijke zekerheid der arbeiders, consolidated (45 pages) | Justel (FOD Justitie) | "gepubliceerd tot en met 02-07-2026"; article 30bis in its current version and as "TOEKOMSTIG RECHT" | https://www.ejustice.just.fgov.be/img_l/pdf/1969/06/27/1969062710_N.pdf | `f1a6f6aadbfa16ae63706872ced0cc118035ebe058ce99d6c9f80aa5a70ee0f4` |
+
+Read directly in article 30bis (current version, last changed by the Act of 15 May 2024 with effect from 1 April 2022):
+
+- **§ 1, works:** the works of article 20, § 2 of VAT Royal Decree no. 1 and the delivery of ready-mixed concrete, with 33 agricultural and forestry activities excluded; for §§ 7 to 9 also works that need a prior notification under the Welfare Act. Principal, contractor and subcontractor are defined; a subcontractor includes one who puts workers at a contractor's disposal.
+- **§ 3, joint liability:** a principal or contractor who engages a contractor or subcontractor with social debts when the contract is concluded is jointly liable for those debts, and for debts arising during the contract, up to the total price of the works excluding VAT; 65% where the fiscal joint liability (article 54, § 4 of the Recovery Code) is also applied. § 3/1: not a debtor towards RSZ with all declarations sent to the second-last quarter and no more than €2,500 owed (for joint committee 124, the provisions of article 34bis of the Royal Decree of 28 November 1969 paid); not a debtor towards the construction sector fund with the gross wage data to the second-last quarter available and no more than €70 owed. § 3/2: liability cascades up the chain, the principal last.
+- **§ 4, withholding:** whoever pays "een deel of het geheel van de prijs" to a contractor or subcontractor with social debts **at the moment of payment** withholds 35% of the amount owed excluding VAT and pays it to RSZ, limited to the debts at that moment. Correct withholding at every payment removes the joint liability. For an invoice of €7,143 or more the payer asks the counterparty for an attestation of the debt; without it within a month, 35% of the invoice is withheld. No withholding for a contractor not established in Belgium without Belgian social debts whose workers all hold a valid posting certificate.
+- **§ 5:** a payer who does not pay over the withholding owes a surcharge equal to the amount, which RSZ may reduce to 20% or waive.
+- **§ 7, declaration:** before the works start, the contractor engaged by the principal gives RSZ the information to assess the works and identify the principal and every subcontractor; a later subcontractor is reported beforehand, through the contractor, in writing; start and end dates and a withdrawn subcontractor are reported too. A contractor who is its own principal, or works for its own account, counts as the contractor (public bodies without economic activity and certain cleaning excepted).
+- **§ 8:** 5% of the undeclared works excluding VAT; § 9: **the King sets the thresholds** below which §§ 7 and 8 do not apply, without or with one subcontractor, never for works needing a prior notification. The amounts are in the implementing decree, not the Act.
+- **§ 10:** not applicable to a natural person as principal who has the works done for private purposes only.
+- **"Toekomstig recht":** § 7/1 (Act of 15 May 2024, art. 203, in force on **1 January 2027**) has RSZ keep the declaration data at most three years after the works end, a court case ends or § 8 sums are recovered; and a change to § 9 (Act of 26 December 2022, art. 49, date "onbepaald") would deny the threshold limits to maintenance and cleaning.
+
+Partial payments are covered by "een deel of het geheel van de prijs"; advances and credit notes are not addressed in the article.
+
+Not reached by this review on 3 December 2026: the Act of 27 June 1969 on Justel (the address was not found and two attempts returned an error), FOD Financiën's withholding pages (CAPTCHA page), and Brussels and Walloon legislation. Later that day the project owner saved the Justel page of the Act of 27 June 1969 and other texts in a browser; they are listed with their hashes in [legal sources](legal-sources.md#copies-taken-on-3-december-2026).
+
 ## Adapter served
 
 | Source group | Serves |

@@ -11,6 +11,12 @@ function plannedDate(project: string): { iso: string } {
   return { iso: date.toISOString().slice(0, 10) };
 }
 
+function mondayOf(iso: string): string {
+  const date = new Date(`${iso}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+  return date.toISOString().slice(0, 10);
+}
+
 test('an administrator publishes a plan, changes it, and the worker sees what changed', async ({
   browser,
 }, testInfo) => {
@@ -54,6 +60,10 @@ test('an administrator publishes a plan, changes it, and the worker sees what ch
 
   // While the phone is offline, the administrator moves the shift and publishes again.
   await workerContext.setOffline(true);
+  // The Plan page opens on this week; the planned day falls in the next one later in the week.
+  if (mondayOf(iso) !== mondayOf(new Date().toISOString().slice(0, 10))) {
+    await admin.getByRole('button', { name: 'Next week →' }).click();
+  }
   await admin
     .getByRole('button', {
       name: new RegExp(`Remove the shift of Robin Worker \\(demo\\) on ${onDate} at 06:00`),

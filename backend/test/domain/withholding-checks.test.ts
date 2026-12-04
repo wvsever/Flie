@@ -1,0 +1,109 @@
+import { describe, expect, it } from 'vitest';
+import {
+  CHECK_OUTCOMES,
+  readCheck,
+  readInstant,
+  readStaleAfterDays,
+  sameCheck,
+} from '../../src/domain/withholding-checks';
+
+// BC3, ADR 0041: a counterparty check as the person read it from the official service.
+const NOW = '2026-12-03T10:00:00.000Z';
+const check = {
+  companyNumber: '0876.543.270',
+  counterpartyName: '  Roofing  Example (synthetic) ',
+  checkedAt: '2026-12-03T09:30:00+01:00',
+  outcome: 'no-obligation',
+  evidenceReference: 'SYNTH-CHECK-0001',
+};
+
+describe('withholding checks', () => {
+  it('reads a check, with the company number as digits and the time in UTC', () => {
+    expect(readCheck(check, NOW)).toEqual({
+      ok: true,
+      fields: {
+        companyNumber: '0876543270',
+        counterpartyName: 'Roofing Example (synthetic)',
+        checkedAt: '2026-12-03T08:30:00.000Z',
+        outcome: 'no-obligation',
+        evidenceReference: 'SYNTH-CHECK-0001',
+      },
+    });
+  });
+
+  it('knows only the outcomes the official service can report, and none that clears a payment', () => {
+    expect(CHECK_OUTCOMES).toEqual(['obligation', 'no-obligation', 'unavailable']);
+    for (const outcome of ['cleared', 'paid', '', null])
+      expect(readCheck({ ...check, outcome }, NOW)).toMatchObject({
+        field: 'outcome',
+        reason: 'unknown-outcome',
+      });
+  });
+
+  it('refuses a company number with wrong check digits, or none', () => {
+    expect(readCheck({ ...check, companyNumber: '0876543271' }, NOW)).toMatchObject({
+      field: 'companyNumber',
+      reason: 'company-number',
+    });
+    expect(readCheck({ ...check, companyNumber: undefined }, NOW)).toMatchObject({
+      field: 'companyNumber',
+      reason: 'required',
+    });
+  });
+
+  it('needs the moment of the check, not in the future and with a zone', () => {
+    expect(readCheck({ ...check, checkedAt: undefined }, NOW)).toMatchObject({
+      field: 'checkedAt',
+      reason: 'required',
+    });
+    expect(readCheck({ ...check, checkedAt: '2026-12-03T09:30' }, NOW)).toMatchObject({
+      field: 'checkedAt',
+      reason: 'instant',
+    });
+    expect(readCheck({ ...check, checkedAt: '2026-12-03T10:30:00Z' }, NOW)).toMatchObject({
+      field: 'checkedAt',
+      reason: 'future',
+    });
+    // A phone a few minutes ahead of the server is not refused.
+    expect(readCheck({ ...check, checkedAt: '2026-12-03T10:04:00Z' }, NOW)).toMatchObject({
+      ok: true,
+    });
+    expect(readCheck({ ...check, checkedAt: '1999-12-31T23:00:00Z' }, NOW)).toMatchObject({
+      field: 'checkedAt',
+      reason: 'range',
+    });
+    expect(readInstant('2026-02-30T10:00:00Z')).toBeNull();
+  });
+
+  it('takes the evidence as optional for every outcome', () => {
+    for (const outcome of ['obligation', 'no-obligation'])
+      expect(readCheck({ ...check, outcome, evidenceReference: ' ' }, NOW)).toMatchObject({
+        ok: true,
+        fields: { outcome, evidenceReference: null },
+      });
+    expect(
+      readCheck({ ...check, outcome: 'unavailable', evidenceReference: null }, NOW),
+    ).toMatchObject({ ok: true, fields: { evidenceReference: null } });
+    expect(readCheck({ ...check, evidenceReference: 'x'.repeat(201) }, NOW)).toMatchObject({
+      field: 'evidenceReference',
+      reason: 'length',
+    });
+    expect(readCheck({ ...check, counterpartyName: 'x'.repeat(121) }, NOW)).toMatchObject({
+      field: 'counterpartyName',
+      reason: 'length',
+    });
+  });
+
+  it('reads the stale period from 1 to 365 whole days', () => {
+    expect(readStaleAfterDays(1)).toBe(1);
+    expect(readStaleAfterDays(365)).toBe(365);
+    for (const bad of [0, 366, 7.5, '7', null]) expect(readStaleAfterDays(bad)).toBeNull();
+  });
+
+  it('recognises the same check sent again, and not a different one under the same id', () => {
+    const read = readCheck(check, NOW);
+    if (!read.ok) throw new Error('fixture');
+    expect(sameCheck(read.fields, read.fields)).toBe(true);
+    expect(sameCheck(read.fields, { ...read.fields, outcome: 'obligation' })).toBe(false);
+  });
+});

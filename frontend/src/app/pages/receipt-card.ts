@@ -5,11 +5,11 @@ import { Outbox } from '../offline/outbox';
 import { CARD_HEAD_STYLES } from '../shared/card-styles';
 import { Icon } from '../shared/icon';
 
-/** Where receipts wait in the outbox (BC14, ADR 0036). */
+/** Where receipts wait in the outbox (BC14, ADR 0037). */
 export const RECEIPTS_PATH = '/expense-receipts';
 
 /**
- * Today's expenses card (BC14, ADR 0036): a way to the receipts page, and how many receipts this
+ * Today's expenses card (BC14, ADR 0037): a way to the receipts page, and how many receipts this
  * phone still has to send. The page itself loads only when opened.
  */
 @Component({
@@ -37,6 +37,6 @@ export class ReceiptCard {
   protected readonly i18n = inject(I18n);
   private readonly outbox = inject(Outbox);
   protected readonly waiting = computed(
-    () => this.outbox.actions().filter((action) => action.path === RECEIPTS_PATH).length,
+    () => this.outbox.actions().filter((action) => action.path.startsWith(RECEIPTS_PATH)).length,
   );
 }

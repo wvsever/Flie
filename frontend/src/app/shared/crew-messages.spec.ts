@@ -1,115 +1,67 @@
-import {
-  confirmationCount,
-  confirmedMessageId,
-  confirmationPath,
-  messagesForToday,
-  textFor,
-  type MyCrewMessage,
-  type SiteCrewMessage,
-} from './crew-messages';
+import type { ReceivedCrewMessage } from '../api/models';
+import { confirmationCount, languageName, pickVersion, sortReceived } from './crew-messages';
 
-// BC20, ADR 0034. Invented notes.
-const message: MyCrewMessage = {
+const MESSAGE: ReceivedCrewMessage = {
   id: 'm1',
-  worksiteId: 's1',
-  worksiteLabel: 'Synthetic site',
-  date: '2031-03-10',
+  siteLabel: 'Harbour Lane 12',
+  date: '2026-06-01',
   kind: 'safety',
   originalLanguage: 'nl',
-  texts: [
-    { language: 'nl', body: 'Helm verplicht.' },
+  requiresConfirmation: true,
+  versions: [
+    { language: 'nl', body: 'Helm op.' },
     { language: 'fr', body: 'Casque obligatoire.' },
   ],
-  askConfirmation: true,
-  sentByName: 'Synthetic supervisor',
-  sentAt: '2031-03-10T06:00:00.000Z',
+  senderName: 'Sam',
+  sentAt: '2026-06-01T06:00:00.000Z',
   confirmedAt: null,
+  confirmedLanguage: null,
 };
 
-describe('the version a reader sees', () => {
-  it("shows the reader's language with the original beside it", () => {
-    expect(textFor(message, 'fr')).toEqual({
-      language: 'fr',
-      body: 'Casque obligatoire.',
-      untranslated: false,
-      suggested: false,
-      original: { language: 'nl', body: 'Helm verplicht.' },
+describe('crew messages on the phone', () => {
+  it('shows the reader’s own version, else the original marked as untranslated', () => {
+    expect(pickVersion(MESSAGE, 'fr')).toEqual({
+      version: { language: 'fr', body: 'Casque obligatoire.' },
+      translated: true,
     });
-    expect(textFor(message, 'nl')).toEqual({
-      language: 'nl',
-      body: 'Helm verplicht.',
-      untranslated: false,
-      suggested: false,
-      original: null,
+    expect(pickVersion(MESSAGE, 'pl')).toEqual({
+      version: { language: 'nl', body: 'Helm op.' },
+      translated: false,
     });
   });
 
-  it('shows the original, marked as untranslated, when there is no version', () => {
-    expect(textFor(message, 'en')).toEqual({
-      language: 'nl',
-      body: 'Helm verplicht.',
-      untranslated: true,
-      suggested: false,
-      original: null,
-    });
+  it('lets a version opened by hand win while it exists', () => {
+    expect(pickVersion(MESSAGE, 'fr', 'nl').version.language).toBe('nl');
+    expect(pickVersion(MESSAGE, 'fr', 'de').version.language).toBe('fr');
   });
-});
 
-describe('a version the browser suggested', () => {
-  it('says so, but never of the original', () => {
-    const suggested = {
-      ...message,
-      texts: [
-        { language: 'nl' as const, body: 'Helm verplicht.', suggested: true },
-        { language: 'fr' as const, body: 'Casque obligatoire.', suggested: true },
-      ],
+  it('names languages in the reader’s locale, lower case inside a French sentence', () => {
+    expect(languageName('fr', 'nl-BE')).toBe('Frans');
+    expect(languageName('pl', 'en-GB')).toBe('Polish');
+    expect(languageName('nl', 'fr-BE')).toBe('Néerlandais');
+    expect(languageName('nl', 'fr-BE', true)).toBe('néerlandais');
+  });
+
+  it('puts messages waiting for a confirmation first, then the newest', () => {
+    const read = {
+      ...MESSAGE,
+      id: 'read',
+      date: '2026-06-03',
+      confirmedAt: 'x',
+      confirmedLanguage: 'nl',
     };
-    expect(textFor(suggested, 'fr').suggested).toBe(true);
-    expect(textFor(suggested, 'nl').suggested).toBe(false);
-    expect(textFor(suggested, 'en').suggested).toBe(false);
-  });
-});
-
-describe("Today's messages", () => {
-  const at = (date: string, overrides: Partial<MyCrewMessage> = {}): MyCrewMessage => ({
-    ...message,
-    ...overrides,
-    id: `${date}-${overrides.id ?? 'x'}`,
-    date,
+    const plain = { ...MESSAGE, id: 'plain', date: '2026-06-02', requiresConfirmation: false };
+    const waiting = { ...MESSAGE, id: 'waiting', date: '2026-05-30' };
+    expect(sortReceived([plain, read, waiting]).map((m) => m.id)).toEqual([
+      'waiting',
+      'read',
+      'plain',
+    ]);
   });
 
-  it('keeps today and coming days, and earlier ones still to confirm', () => {
-    const shown = messagesForToday(
-      [
-        at('2031-03-12'),
-        at('2031-03-10'),
-        at('2031-03-08', { id: 'open' }),
-        at('2031-03-08', { id: 'done', confirmedAt: '2031-03-08T07:00:00.000Z' }),
-        at('2031-03-07', { id: 'info', askConfirmation: false }),
-        at('2031-03-09', { id: 'here' }),
-      ],
-      '2031-03-10',
-      new Set(['2031-03-09-here']),
-    );
-    expect(shown.map((m) => m.id)).toEqual(['2031-03-08-open', '2031-03-10-x', '2031-03-12-x']);
-  });
-});
-
-describe('confirmations', () => {
-  it('counts only workers who can read the message in Flie', () => {
-    const site: SiteCrewMessage = {
-      ...message,
-      recipients: [
-        { workerId: 'a', workerName: 'A', hasSignIn: true, confirmedAt: '2031-03-10T07:00:00Z' },
-        { workerId: 'b', workerName: 'B', hasSignIn: true, confirmedAt: null },
-        { workerId: 'c', workerName: 'C', hasSignIn: false, confirmedAt: null },
-      ],
-    };
-    expect(confirmationCount(site)).toEqual({ confirmed: 1, reachable: 2 });
-  });
-
-  it('recognises its own outbox actions', () => {
-    expect(confirmedMessageId(confirmationPath('m1'))).toBe('m1');
-    expect(confirmedMessageId('/work-orders/m1/actions')).toBeNull();
+  it('counts confirmations', () => {
+    expect(
+      confirmationCount({ recipients: [{ confirmedAt: 'x' }, { confirmedAt: null }] }),
+    ).toEqual({ confirmed: 1, total: 2 });
   });
 });

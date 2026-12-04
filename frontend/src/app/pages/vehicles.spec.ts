@@ -23,6 +23,9 @@ const VAN: VehicleView = {
   unit: 'km',
   state: 'active',
   version: 1,
+  fuel: 'diesel',
+  category: 'n1',
+  euroStandard: 'euro-4',
   lastReading: 1042,
   assignments: [
     {
@@ -78,6 +81,26 @@ describe('Vehicles', () => {
     expect(root.querySelector('.vehicle-assignments')?.textContent).toContain(
       'Robin Worker (demo)',
     );
+  });
+
+  it('shows and saves the emission facts the zone check reads', async () => {
+    await render([VAN]);
+    expect(root.textContent).toContain('Emissions: Diesel · Van (N1) · Euro 4');
+    type('#euro-v1', 'euro-6d-temp');
+    await settle(fixture);
+    root
+      .querySelector<HTMLButtonElement>('button[aria-label="Save the emissions of Van 1 (demo)"]')
+      ?.click();
+    const request = http.expectOne({ method: 'PATCH', url: '/api/v1/vehicles/v1' });
+    expect(request.request.body).toEqual({
+      fuel: 'diesel',
+      category: 'n1',
+      euroStandard: 'euro-6d-temp',
+      version: 1,
+    });
+    request.flush({});
+    await settle(fixture);
+    expect(root.textContent).toContain('Emissions saved.');
   });
 
   it('adds a vehicle with a fixed unit', async () => {

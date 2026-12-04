@@ -1,5 +1,10 @@
-import { expect, test, type Page } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expect, test, type Browser, type Page } from './fixtures';
+import { expectNoAxeViolations, openSettled, signInAs } from './support';
+
+// The tests are independent and each worker has its own database, so they spread over workers.
+test.describe.configure({ mode: 'parallel' });
+
+const LANGUAGES = { en: 'English', nl: 'Dutch', fr: 'French' } as const;
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const SCREENS: Readonly<
@@ -23,6 +28,7 @@ const SCREENS: Readonly<
       '/vehicles',
       '/trips',
       '/payroll',
+      '/payroll/agency-invoices',
       '/official-identifiers',
     ],
   },
@@ -34,9 +40,7 @@ const SCREENS: Readonly<
 };
 
 async function checkScreen(page: Page, path: string, label: string): Promise<void> {
-  await page.goto(path);
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.waitForLoadState('networkidle');
+  await openSettled(page, path);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );
@@ -56,25 +60,35 @@ async function checkScreen(page: Page, path: string, label: string): Promise<voi
   await expectNoAxeViolations(page);
 }
 
+// One test per role and language, so the longest ones do not hold up the run.
 for (const [role, { who, paths }] of Object.entries(SCREENS)) {
-  test(`every ${role} screen passes Axe and fits, in English, Dutch and French`, async ({
-    page,
-  }) => {
-    test.setTimeout(120_000);
-    await signInAs(page, who);
-    for (const language of ['en', 'nl', 'fr']) {
+  for (const [language, name] of Object.entries(LANGUAGES)) {
+    test(`every ${role} screen passes Axe and fits, in ${name}`, async ({ page }) => {
+      test.setTimeout(120_000);
+      await signInAs(page, who);
       await page.evaluate((lang) => {
         localStorage.setItem('flie.language', lang);
       }, language);
       for (const path of paths) await checkScreen(page, path, `${language} ${path}`);
       await expect(page.locator('html')).toHaveAttribute('lang', language);
-    }
+    });
+  }
+}
+
+const ADMIN_PATHS = SCREENS['administrator']?.paths ?? [];
+const HALF = Math.ceil(ADMIN_PATHS.length / 2);
+for (const [part, paths] of [
+  ['first', ADMIN_PATHS.slice(0, HALF)],
+  ['second', ADMIN_PATHS.slice(HALF)],
+] as const) {
+  test(`screens reflow at 320 CSS pixels (200 % zoom) with the longest labels and WCAG text spacing, ${part} half`, async ({
+    browser,
+  }) => {
+    await reflow(browser, paths);
   });
 }
 
-test('screens reflow at 320 CSS pixels (200 % zoom) with the longest labels and WCAG text spacing', async ({
-  browser,
-}) => {
+async function reflow(browser: Browser, paths: readonly string[]): Promise<void> {
   test.setTimeout(120_000);
   const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
   const page = await context.newPage();
@@ -83,7 +97,7 @@ test('screens reflow at 320 CSS pixels (200 % zoom) with the longest labels and 
   await page.evaluate(() => {
     localStorage.setItem('flie.language', 'fr');
   });
-  for (const path of SCREENS['administrator']?.paths ?? []) {
+  for (const path of paths) {
     await checkScreen(page, path, `320px ${path}`);
     // WCAG 1.4.12 text spacing: content must still fit with wider letters, words and lines.
     // DejaVu Sans, the wide fallback font of Linux CI runners, makes local runs match CI.
@@ -113,7 +127,7 @@ test('screens reflow at 320 CSS pixels (200 % zoom) with the longest labels and 
     await expectNoAxeViolations(page);
   }
   await context.close();
-});
+}
 
 test('a worker starts and stops work with the keyboard alone, and focus is always visible', async ({
   page,

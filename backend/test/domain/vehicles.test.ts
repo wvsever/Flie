@@ -22,6 +22,9 @@ const van: Vehicle = {
   unit: 'km',
   state: 'active',
   version: 1,
+  fuel: null,
+  category: null,
+  euroStandard: null,
 };
 
 const assignment = (

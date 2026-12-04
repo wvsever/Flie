@@ -486,6 +486,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — E2 (this slice; payroll mappings and reconciliation follow), BC5, BC12.
 
+**Progress, 4 December 2026** — A [proposed amendment](adr/0024-absence-requests.md#amendment-approve-and-remove-the-overlapping-shifts-in-one-step-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): approval may name the overlapping draft shifts, and the server removes them in the same versioned, audited transition, so one timeline holds without a separate trip to the plan.
+
 **Owning detail** — [ADR 0024](adr/0024-absence-requests.md)
 ## D-127da0a2-919a-4f84-937e-93c003683040
 
@@ -498,6 +500,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Alternatives considered** — GPS trip logging on the phone or a vehicle tracker, declined because it is continuous location tracking; letting workers correct their own trips, deferred until trips have a review step; a server-built CSV, not needed because no approval snapshot has to be locked.
 
 **Affected tickets** — E3; later C4 (vehicle terminals) maps to these vehicles.
+
+**Progress, 4 December 2026** — A [proposed amendment](adr/0021-vehicles-and-mileage.md#amendment-an-administrator-records-a-missed-trip-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): an administrator records a trip a worker missed past the seven days, for that worker, with a reason kept on the trip (migration 0057) and in the audit event; the reading checks are unchanged.
 
 **Owning detail** — [ADR 0021](adr/0021-vehicles-and-mileage.md)
 
@@ -512,6 +516,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Alternatives considered** — Built-in codes for named Belgian payroll providers, which Flie cannot verify and must not guess; editing a mapping in place, which would change files already handed to payroll; building the file on the server, which the frontend-first rule reserves for what must be trusted; decimal hours, which cannot show every minute exactly; dropping minutes of an unmapped kind with a warning, which would let payroll miss approved time.
 
 **Affected tickets** — E2 (this slice), T3, BC5.
+
+**Progress, 4 December 2026** — A [proposed amendment](adr/0023-payroll-mappings.md#amendment-a-missing-code-never-holds-the-file-back-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): a kind of hours without a code, or a week with no version in force, no longer blocks the download. Its lines stay in the file with an empty code, named once on the screen, so the file still reconciles to the minute; versions keep their strictly later Monday.
 
 **Owning detail** — [ADR 0023](adr/0023-payroll-mappings.md)
 
@@ -659,6 +665,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC11, BC4.
 
+**Progress, 3 December 2026** — A [proposed amendment](adr/0032-ready-to-start-check.md#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026), awaiting the owner's acceptance, changes who sees the check: supervisors see it on the Obligations page for the published plan at the sites they supervise, and the Overview counts today's and tomorrow's gaps and open questions. Both read one new endpoint, `GET /ready-check`, scoped by the server to the caller's role and assignments and returning only the dossier entries the check needs, instead of the five administrator requests; the check itself stays in the browser.
+
 **Owning detail** — [ADR 0032](adr/0032-ready-to-start-check.md)
 
 ## D-3f38b2f3-e90a-46f2-a66e-fb73019d4fbe
@@ -677,6 +685,36 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [ADR 0029](adr/0029-customer-access.md)
 
+## D-dbb2d08a-d0ad-4634-85b0-1f17fde30a50
+
+**Low-emission zones checked against planned vehicles, from rules the company records**
+
+**Status** — Accepted by the project owner, 3 December 2026, as the first slice of [BC21](belgian-construction-plan.md#ticket-bc21); implemented locally with synthetic data.
+
+**Decision and reason** — Flie ships no zone rule. Administrators record each zone the company works in and versions of its criteria from a day (per fuel and vehicle category: allowed, not allowed, or from a minimum Euro standard), each with the title and https address of the published source and the day it was read. Each vehicle gets its fuel, category and Euro standard from its papers, and a site may lie in one zone. The Plan page works out in the browser, for each planned shift whose worker holds a vehicle that day, whether the version in force lets it in; unknown is never allowed. A planner who keeps a plan against a warning gives a reason, stored with the rule version it answered, so a newer version warns again. The cities' instruments, criteria and dates are not recorded in the [regulatory register](regulations-details.md#reg-a369e077-a654-4e3f-b307-d2831aaaa87f) and change over time, so the project cannot vouch for them in every release.
+
+**Alternatives considered** — Shipping criteria for the Belgian zones in the code, which needs each instrument and date recorded and a release for every change; reading a vehicle register by plate, which needs an authorised service and personal data; refusing to plan a vehicle that may not enter, which would block a legitimate day permit; evaluating on the server, which the frontend-first rule leaves to the browser because nothing is decided that the server must trust.
+
+**Affected tickets** — BC21, E3, F1.
+
+**Owning detail** — [ADR 0035](adr/0035-low-emission-zones.md)
+
+## D-4fc4dd04-82c1-4e47-b323-3c33938d6d67
+
+**Crew messages in each worker's language, translated by people**
+
+**Status** — Accepted by the project owner, 3 December 2026, as the first slice of [BC20](belgian-construction-plan.md#ticket-bc20); implemented locally with synthetic data.
+
+**Decision and reason** — Administrators, and supervisors for the sites they supervise today, send an instruction or safety note to the workers assigned to a site today or tomorrow. The recipients are fixed when it is sent. The sender writes the original and may add up to five versions in other languages from a fixed list; Flie translates nothing, so no machine-made wording reaches a crew as if a person had checked it. The server returns every version and stores no language preference, because a language can hint at nationality; each phone picks the version in the message language chosen on that device, or shows the original marked as not translated. A recipient confirms having read it online only, so the recorded time is when Flie received it, with the language of the version shown. Sent messages are never edited; they follow plan retention, and erasure removes a person's recipient rows.
+
+**Alternatives considered** — Machine translation, which would put unreviewed wording into safety notes; a language preference stored per worker, which records more about the person than the message needs; confirming offline with the phone's time, which would let a confirmation be backdated; editing sent messages, which would change what someone already confirmed.
+
+**Amendment, 3 December 2026 (accepted)** — At the owner's request, the sender's browser may suggest a translation with its built-in, on-device translator. The sender corrects it and confirms having checked it before sending, and the crew sees that the version was suggested by a translator and checked by the sender. Nothing is translated on the server or sent to a third party. See the [ADR 0034 amendment](adr/0034-crew-messages.md#amendment-suggestions-from-the-browsers-built-in-translator-3-december-2026).
+
+**Affected tickets** — BC20.
+
+**Owning detail** — [ADR 0034](adr/0034-crew-messages.md)
+
 ## D-218b731b-c0de-4b4c-a0ff-e1a5c3ff2f05
 
 **The company's days off in planning, entered by the company with their origin**
@@ -689,27 +727,156 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC12, and later E2 and BC5 for counting days off.
 
+**Progress, 4 December 2026** — A [proposed amendment](adr/0033-company-calendar.md#amendment-a-reason-is-optional-on-a-day-off-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): a shift on a company day off is no longer refused without a reason (`company-day-off` is gone). The form warns and offers an optional reason, kept when given; the week counts shifts on a day off without a reason in a neutral notice.
+
 **Owning detail** — [ADR 0033](adr/0033-company-calendar.md)
 
-## D-dd90e146-65c5-4933-921b-3cad7fed7574
+## D-3540182e-6265-4dde-b043-b42c17a073f1
 
-**Expense receipts by photo, sent with the photo through the outbox and decided on their version**
+**Temporary agency workers under the agency as employer, with invoice hours checked against approved weeks**
 
-**Status** — Proposed, 3 December 2026; implemented locally with synthetic data at the project owner's request, awaiting the owner's acceptance.
+**Status** — Accepted by the project owner on 3 December 2026 with [ADR 0038](adr/0038-agency-workers.md); implemented locally with synthetic data as the first slice of [BC15](belgian-construction-plan.md#ticket-bc15).
 
-**Decision and reason** — BC14's first slice. A worker records a receipt's photo, amount in euro cents, day, a category from a fixed list and a site (or a work order on it) they were assigned to that day. The receipt and its photo go as one multipart request through the existing outbox with an id chosen on the phone, so a resend is a replay and the receipt never exists without its photo. The photo is a private object under the photo pipeline's rules: resized on the phone, type checked from the bytes, served only after authorisation, counted in the photo storage budget and deleted with the decided receipt after the photo retention period. A supervisor of the site or an administrator approves or rejects it on its version; a rejection keeps its reason. Costs per project and the accountant's CSV of approved receipts are made in the browser. Flie makes no VAT or reimbursement decision.
+**Decision and reason** — An employer can be marked as a temporary work agency; an agency worker is a worker whose dated engagement is with that employer, so the agency stays the legal employer and BE2 already names its number on the worker's official registrations. Administrators type, per agency and ISO week, the invoice reference and the hours per worker on the invoice; Flie keeps no copy of the invoice and receives nothing over Peppol yet. The browser compares the hours with the approved week from the payroll week; the office accepts or disputes each line, a dispute needs a note, and the server records the approved minutes the decision was made against and refuses it when the approval has changed. Lines are versioned and replay-safe, follow time-record retention, survive the end of the engagement and are seen by administrators only.
 
-**Alternatives considered** — Sending the details first and the photo later, which leaves receipts without photos when the second request is lost; a separate storage budget for receipts, which a company would have to size twice; letting the server total costs and build the file, which the phone can do from the list it already reads; editing a decided receipt, which loses what the reviewer saw.
+**Alternatives considered** — A user-company or agency column on each engagement, which would make a second source for the official employer; storing the invoice as a file, which keeps more than the comparison needs; computing the comparison on the server, which the browser can do from data it already reads; receiving invoices over Peppol now, which needs a provider and its own decision.
 
-**Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
+**Affected tickets** — BC15.
 
-**Owning detail** — [ADR 0036](adr/0036-expense-receipts.md)
+**Owning detail** — [ADR 0038](adr/0038-agency-workers.md)
+
+## D-7817a339-65d9-44a6-857f-48b6c46ad4d4
+
+**A snag list per site, tracked to acceptance and printed in the browser**
+
+**Status** — Accepted by the project owner on 3 December 2026 with [ADR 0040](adr/0040-snag-list.md), as the first slice of [BC19](belgian-construction-plan.md#ticket-bc19); implemented locally with synthetic data.
+
+**Decision and reason** — Snags are recorded per site, with where, what is wrong, an optional work order and the party to fix them: the company itself or an employer already recorded, such as a subcontractor. They go from open to fixed to accepted, and a manager can reopen them; every change carries the version it was made against and a mutation id, so offline changes from the outbox are applied once and a change against an old version is refused. Workers record and report fixed on the sites they are assigned to today; only administrators and the site's supervisor today accept or reopen. Photos reuse the work-order photo pipeline, budget and retention. Counts and the printable handover list are worked out in the browser, which keeps the server to authorisation, state rules, storage and retention. Accepted snags follow the work-order retention period.
+
+**Alternatives considered** — Snags as a kind of work order, which would mix a customer's defect list with planned work and its acceptance; a free-text responsible company, which would duplicate the employers Flie already records; a server-built PDF, which adds a dependency and server work for what a browser prints; a login for a subcontractor's supervisor, which the single-company model does not have (see [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e)).
+
+**Affected tickets** — BC19, and later BC18 for sharing the list with the customer.
+
+**Owning detail** — [ADR 0040](adr/0040-snag-list.md)
+
+## D-6e09472f-9290-49a9-b070-bdc1341b5ff8
+
+**Safety qualifications by reference, and site requirements as the company's own choice**
+
+**Status** — Accepted by the project owner on 3 December 2026 with [ADR 0039](adr/0039-safety-qualifications.md), as the first slice of [BC8](belgian-construction-plan.md#ticket-bc8); implemented locally with synthetic data.
+
+**Decision and reason** — Administrators record each worker's safety training and qualifications from a fixed list of kinds (basic safety training, working at height, scaffolding, forklift, crane, first aid, other), with issuer, certificate number and dates, or an exemption with a reason, never a copy and never medical data. Per site the company ticks which kinds it requires there; Flie ships no list, because the [regulatory register](regulations-details.md#reg-1f24a830-60a9-4314-9290-4bfaa728e3d2) records no instrument saying which training a task needs. The browser works out validity and warns on the Plan page, the site page and the ready-to-start check when a planned worker lacks a required kind; nothing blocks planning or time recording. Supervisors read validity only for their own sites; workers read their own records on Today.
+
+**Alternatives considered** — Reusing the dossier's free-named qualification documents, which have no fixed kind to compare with a site and no reader but the administrator; shipping a list of training required per activity, which would present unvalidated research as law; blocking a shift or time recording when a qualification is missing, which BC8 forbids and which would push hours off the record; storing scans of certificates, which keeps identity papers in the installation for no check Flie makes.
+
+**Affected tickets** — BC8, BC11, BC4.
+
+**Owning detail** — [ADR 0039](adr/0039-safety-qualifications.md)
+
+## D-e4a7700a-f366-4336-88dd-3e92f306e139
+
+**No subcontractor role; a read-only snag link per subcontractor instead**
+
+**Status** — Direction chosen by the project owner on 3 December 2026, answering [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e). Its design, the [ADR 0040 amendment](adr/0040-snag-list.md#amendment-a-read-only-link-per-subcontractor-accepted-3-december-2026), was accepted on 3 December 2026 and is implemented locally with synthetic data as BC19's second slice.
+
+**Decision and reason** — Flie gets no subcontractor role for now. An administrator shares, for one site and one subcontractor named on that site's snags, a read-only link that shows that company's snags there: where, what is wrong, the state, the dates and the photos, and nothing else. The link works like the read-only customer link of [ADR 0029](adr/0029-customer-access.md): a token in the URL fragment with only its hash stored, an expiry of at most 90 days, revocable at any time, openings counted. It keeps one company per installation and adds no principal, so no staff endpoint needs a new refusal. A person's company is never derived from their engagement, which would be wrong for temporary agency workers (BC15).
+
+**Alternatives considered** — A "subcontractor lead" member role tied explicitly to one employer by an administrator. It would let a subcontractor mark its snags fixed, and later act on BC4 references and BC13 deliveries, but it changes the access model of every feature. It is reconsidered only if pilots show that subcontractors must act in Flie across features, and then with its own ADR. Only the printed list, which the office already has, gives the subcontractor nothing between visits.
+
+**Affected tickets** — BC19; later BC4 and BC13 if the role is reconsidered.
+
+**Owning detail** — [ADR 0040 amendment](adr/0040-snag-list.md#amendment-a-read-only-link-per-subcontractor-accepted-3-december-2026)
+
+## D-2c7cdeae-f0df-4b54-be57-f22be8c64ba7
+
+**Agency workers in the payroll file as a company choice, left out by default**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#agency-workers-in-the-payroll-file), answering [Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d](open-questions-details.md#q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d).
+
+**Decision and reason** — How agency workers appear in the weekly payroll file is a company choice under **Settings**, because payroll offices differ: left out and listed on the payroll week as paid by the agency (the default), included and marked as agency workers, or included like any worker. The default applies to workers whose engagement that week is with an employer marked as a temporary work agency. Their approved hours stay available for the agency invoice comparison. It fails safe: an omitted line is noticed and asked about, while an extra line can be paid by mistake. Each company confirms its value with its own payroll office; before BC15 is released, one payroll office or pilot company confirms the default.
+
+**Alternatives considered** — Keeping them in the file unmarked, which risks paying hours the agency already invoices; marking them in the file, which depends on every payroll import honouring a marker.
+
+**Affected tickets** — BC15, E2.
+
+**Owning detail** — [ADR 0038](adr/0038-agency-workers.md)
+
+## D-17374edc-ec2e-496e-ad5b-818fef495b34
+
+**Customer sign-in defaults to Google or Microsoft and the read-only link; email codes are an optional recipe**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#email-code-sign-in-for-customers-in-production), answering [Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1).
+
+**Decision and reason** — For a company's first release of customer access, the documented default is a customer account through Google or Microsoft sign-in, plus the read-only link for small jobs, which costs nothing. Sign-in with a code by email, for example through Auth0 with the company's own mail service, is documented as an optional recipe once one staging run has sent a code to a synthetic address and the cost at an expected number of customers is written down. Auth0's built-in sender is not for production.
+
+**Alternatives considered** — Email codes as the default, which needs a paid or self-run mail service for every company; dropping email codes, which leaves customers without a Google or Microsoft account only the read-only link.
+
+**Affected tickets** — BC18.
+
+**Owning detail** — [ADR 0029](adr/0029-customer-access.md)
+
+## D-89f53bfd-19fa-4ede-9ef3-90b832c1f25f
+
+**A shared-device pilot in two steps, with no claim that a badge meets the official duty**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#shared-device-pilot), answering [Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8](open-questions-details.md#q-601ecc56-8305-4b13-9de9-fe1332ca4bd8).
+
+**Decision and reason** — The pilot first observes foreman entry for internal hours, then one shared device with printed QR badges, which needs no purchase and tests the screen flow NFC would reuse. NFC is decided only after that. Flie states nowhere that a company badge fulfils the official attendance duty until RSZ has answered which means a company badge is under the Royal Decree of 11 February 2014.
+
+**Alternatives considered** — Starting with NFC readers, which costs hardware before the flow is known; letting a foreman register the crew officially, which the law does not allow.
+
+**Affected tickets** — C1, C2, BE2.
+
+**Owning detail** — [belgium.md](belgium.md#crews-without-personal-phones-what-the-law-allows)
+
+## D-659ee5a9-aba1-4633-b78f-e4f390e8a727
+
+**Regional obligations stay company-filled records without rules for now**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence), answering [Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d](open-questions-details.md#q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d).
+
+**Decision and reason** — Regional and municipal obligations (BC9, BC16) stay records a company fills in, with no rule that decides a duty. A single validated rule, the KLIP plan request first, is added only when a pilot company asks for it and a specialist has validated it; full regional coverage is not pursued now. No medical or identity documents are collected for either.
+
+**Alternatives considered** — Full regional coverage across three legal systems and municipal rules, with no pilot demand measured.
+
+**Affected tickets** — BC9, BC16, BC1.
+
+**Owning detail** — [analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence)
+
+
+## D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00
+
+**Withholding and payroll rules qualified as two separate pieces of work**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification), answering [Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2](open-questions-details.md#q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2).
+
+**Decision and reason** — Withholding and payroll are qualified separately, because their evidence comes from different people. For withholding, BC3's first slice may record a person's manual check from the official service without any rule, and an accountant reviews the analysis's table before any percentage is shown as a rule. For payroll, a pilot company's social secretariat is asked for the binding agreement texts and one approved export sample.
+
+**Alternatives considered** — Qualifying both together, which waits for whichever specialist answers last.
+
+**Affected tickets** — BC3, BC5.
+
+**Owning detail** — [analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)
+
+## D-856f7767-81bf-4225-8484-2f40d524307c
+
+**Guidance that RSZ treats a temporary work agency as a subcontractor in the declaration of works**
+
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#the-agencys-company-number-on-an-agency-workers-official-registrations), answering [Q-98da0e39-f7df-4816-8979-129e392d5f4f](open-questions-details.md#q-98da0e39-f7df-4816-8979-129e392d5f4f).
+
+**Decision and reason** — Until a BE3 simulation run settles the agency's number, the project chain page and the agency invoices page tell the administrator in words, with the RSZ source, that RSZ treats the agency as a subcontractor of the user company for the declaration of works, and that registrations under the agency's number are not validated yet. It is guidance text, not a rule: nothing is checked or blocked.
+
+**Alternatives considered** — A warning computed from the chain, which would be a rule built before the official answer is known.
+
+**Affected tickets** — BC15, BC2, BE3.
+
+**Owning detail** — [ADR 0038](adr/0038-agency-workers.md)
 
 ## D-195faa81-57c5-45b9-8b27-71767d7feb0f
 
 **Municipal and road-authority permits per site, recorded by hand**
 
-**Status** — Proposed, 3 December 2026, for BC16's first slice; implemented locally with synthetic data at the project owner's request and awaiting the owner's acceptance.
+**Status** — Accepted by the project owner on 3 December 2026, for BC16's first slice; implemented locally with synthetic data.
 
 **Decision and reason** — Administrators record per site the permits a municipality or road authority issued (container, scaffold or crane on the public road, parking ban, road closure, or another with a name): who issued it, the reference, the first and last day and the conditions, never a copy of the document. A permit is extended by changing its last day, audited as an extension, or removed; the audit trail holds the site, kind and version only. The site's supervisor reads them on the site page; workers see none. The Overview reminds administrators of permits ending within a company-set number of days (14 by default), and the Plan and the ready-to-start check show shifts planned after a permit ended with no later permit of the same kind, all worked out in the browser. Flie requests no permit and says nothing for a site with no permit recorded, because the register records no rule on when one is needed.
 
@@ -717,20 +884,83 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC16, and later BC9 for regional permit conditions and the handover file.
 
-**Owning detail** — [ADR 0035](adr/0035-site-permits.md)
+**Owning detail** — [ADR 0036](adr/0036-site-permits.md)
 
-## D-7d34a7c4-dd33-4f68-abe4-afeedd63a4c2
+## D-dd90e146-65c5-4933-921b-3cad7fed7574
 
-**Crew messages in the languages a person wrote, with a replay-safe read confirmation**
+**Expense receipts by photo, sent with the photo through the outbox and decided on their version**
 
-**Status** — Proposed, 3 December 2026; implemented locally with synthetic data at the project owner's request and awaiting the owner's acceptance.
+**Status** — Accepted by the project owner on 3 December 2026; implemented locally with synthetic data.
 
-**Decision and reason** — BC20's first slice. An administrator, or a supervisor for a site they supervise, sends a site instruction or safety note to the crew of one site on one day, in an original language with optional versions in English, Dutch or French that the sender typed or checked. Flie translates nothing. Each worker's phone shows the version in its chosen language, or the original marked as not translated, keeps the messages for offline reading and sends a read confirmation through the outbox with a mutation id. The sender sees who confirmed; a worker sees only their own messages and confirmation. Messages follow the plans retention period.
+**Decision and reason** — BC14's first slice. A worker records a receipt's photo, amount in euro cents, day, a category from a fixed list and a site (or a work order on it) they were assigned to that day. The receipt and its photo go as one multipart request through the existing outbox with an id chosen on the phone, so a resend is a replay and the receipt never exists without its photo. The photo is a private object under the photo pipeline's rules: resized on the phone, type checked from the bytes, served only after authorisation, counted in the photo storage budget and deleted with the decided receipt after the photo retention period. A supervisor of the site or an administrator approves or rejects it on its version; a rejection keeps its reason. Costs per project and the accountant's CSV of approved receipts are made in the browser. Flie makes no VAT or reimbursement decision.
 
-**Alternatives considered** — Machine translation, which would put words in the sender's mouth on safety matters that no person checked; choosing the language on the server, which breaks an offline language change; a free list of recipients, which goes beyond a site's crew and needs its own access rules; a confirmation without a mutation id, which a lost answer would send twice or lose.
+**Alternatives considered** — Sending the details first and the photo later, which leaves receipts without photos when the second request is lost; a separate storage budget for receipts, which a company would have to size twice; letting the server total costs and build the file, which the phone can do from the list it already reads; editing a decided receipt, which loses what the reviewer saw.
 
-**Amendment, 3 December 2026 (proposed)** — At the owner's request, the sender's browser may suggest a version with its built-in, on-device translator. The sender corrects it and confirms having checked it before sending, and the crew sees that the version was suggested by a translator and checked by the sender. Nothing is translated on the server or sent to a third party. See the [ADR 0034 amendment](adr/0034-crew-messages.md#amendment-suggestions-from-the-browsers-built-in-translator-3-december-2026-proposed).
+**Amendment (proposed, 3 December 2026)** — The person who submitted a rejected receipt may correct it and send it again under the same id at its next version, with each rejection, its reason and what was rejected kept in a history table (migration 0054), at most five times; an approved receipt is still never edited. The phone offers any day of the past year with the sites the person worked on that day, from their own assignment periods, and the server checks the day again. Awaiting the owner's acceptance; built locally. Alternatives considered: a new receipt for the same purchase, which leaves the reviewer two records and the accountant a duplicate; overwriting the rejected receipt, which loses what was rejected and why. Detail in the [ADR 0037 amendment](adr/0037-expense-receipts.md#amendment-correcting-a-rejected-receipt-and-other-days-on-the-phone-3-december-2026).
 
-**Affected tickets** — BC20, and later BC8 for toolbox talks and safety instructions.
+**Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
 
-**Owning detail** — [ADR 0034](adr/0034-crew-messages.md)
+**Owning detail** — [ADR 0037](adr/0037-expense-receipts.md)
+
+## D-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad
+
+**Counterparty withholding checks recorded by hand, append-only, with no clearance**
+
+**Status** — Proposed, 3 December 2026, for BC3's first slice; implemented locally with synthetic data at the project owner's request and awaiting the owner's acceptance.
+
+**Decision and reason** — Administrators record that they consulted the official withholding-obligation service for a counterparty: its company number, the moment of the check, what the service reported (obligation, no obligation, or unavailable) and the evidence as copied. The member recording it is stored as the person who checked, and the server's clock as when it was stored. Checks are never changed or removed; a later check answers a mistake, and each is audited with the company number and outcome only. A page linked from the Dossier shows per counterparty, from the companies hired in a project's chain and those with a check, the latest check, its age and whether it is older than a company-set stale period (7 days by default, said to be an operating choice and not law), or **Unknown** with none. Supervisors and workers are refused. Flie consults no service, computes no amount and has no cleared state, because the register records no legal instrument, effective date, freshness requirement or validated service contract for the regime.
+
+**Alternatives considered** — Calling the BillRetainment service, which needs its validated contract, credentials and explicit authorisation; a "may be paid" state after a fresh no-obligation answer, which would be a legal conclusion Flie cannot validate; editable checks, which would let evidence be rewritten; a stale period presented as the legal one, which nothing recorded supports; storing a screenshot with the existing photo storage, whose budget and retention are shaped around site photos.
+
+**Affected tickets** — BC3, and later BC10 for invoices and payments.
+
+**Owning detail** — [ADR 0041](adr/0041-counterparty-withholding-checks.md)
+
+## D-b6a9d062-9586-458b-bd64-046363bdbd2a
+
+**Follow the Belgian rules that apply from April 2027**
+
+**Status** — Decided by the project owner on 3 December 2026.
+
+**Decision and reason** — Flie aims for a release in 2027, so it follows the newest Belgian rules, those in force when RSZ starts Check In and Out at Work for construction on 1 April 2027, rather than the rules of 2026. Where a 2027 rule is stricter and the stricter behaviour is also lawful today, Flie applies it now instead of switching on a date. The first case is CIAW: the royal decree of 16 September 2026 removes anticipatory registration from 1 January 2027, so Flie registers a daily presence for today only ([ADR 0017 amendment](adr/0017-official-attendance-ports.md#amendment-no-anticipatory-ciaw-registration-3-december-2026)). The CIaO start date stays a value each company configures; [deployment](deployment.md#official-attendance-settings) suggests 1 April 2027, RSZ's announced date. The legal entry into force is 1 January 2027, and what applies between the two dates is [question 5 for RSZ](questions-for-rsz.md#the-start-date-of-check-in-and-out-at-work).
+
+**Alternatives considered** — Switching each rule on its own legal date: more exact in 2026, but it adds dated branches that no 2027 installation would use.
+
+**Relation to [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)** — Refusing a CIAW registration for tomorrow is not a legal rule that blocks work: it is the standing exception that Flie never files an official registration it cannot support, and from 1 January 2027 the law no longer supports an anticipatory one. Planning, starting work and recording time are never stopped, and the company can still use Checkinatwork itself.
+
+**Affected tickets** — BE2, BE3, and every BC ticket that reads Belgian rules.
+
+**Owning detail** — [ADR 0017 amendment](adr/0017-official-attendance-ports.md#amendment-no-anticipatory-ciaw-registration-3-december-2026)
+
+## D-74173963-02d4-4a0b-adfe-f83b3eda837c
+
+**Declaration of works as a validated rule from art. 30bis and art. 31 of the royal decree of 27 December 2007**
+
+**Status** — Accepted by the project owner, 3 December 2026, and built locally with synthetic data. Not yet checked by a specialist.
+
+**Decision and reason** — Replace the unvalidated declaration-of-works rule with a validated version 2 from the day it ships. It reads the project's contract role and value, the subcontractors below the company in the recorded chain, and a new project fact: whether the works need a prior notice. The proposed private-client fact was dropped while building: § 10 exempts the private principal, not the contractor, and RSZ's FAQ says the contractor still declares such works ([amendment](adr/0042-declaration-of-works-rule.md#amendment-built-3-december-2026)). It says required, not applicable or unknown with the exemptions of art. 31 as amended from 1 January 2014: below €30,000 without a subcontractor, below €5,000 with one, none with two or more or for works needing a prior notice. A subcontractor is told to inform its contractor in writing before engaging a subcontractor. Unclear counting stays unknown. The instrument and effective date are now recorded in [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819).
+
+**Alternatives considered** — Applying the thresholds from 2014 to past days, which would change days version 1 decided; counting subcontracting levels instead of subcontractors, which the decree does not do; treating a missing private-client or prior-notice fact as "no", which would be a guess; treating the declaration as done once a reference is recorded, which mixes evidence with the duty.
+
+**Affected tickets** — BC1, BC2, and later BC11.
+
+**Owning detail** — [ADR 0042](adr/0042-declaration-of-works-rule.md)
+
+## D-935cac80-74d5-4432-a859-66e6421db681
+
+**Legal and regulatory rules advise and never block**
+
+**Status** — Decided by the project owner on 4 December 2026.
+
+**Decision and reason** — Flie's rules about the law, such as withholding checks, the declaration of works, the ready-to-start check, safety qualifications, permits, posted workers and official attendance duties, only inform and suggest: they show a warning, a gap, an open question or a next action, and the company decides. They never stop a person from planning, publishing, starting work, recording time, paying or any other business step. Flie cannot know every fact or exception a rule depends on, and the company, not the software, carries the legal responsibility, so a wrong rule must cost a warning, never a halted site. This does not change two kinds of refusal that are not legal judgments: the server's integrity checks (authorisation, one timeline, versions, idempotency, own and assigned records, overlapping readings), which keep records valid; and the existing rule that Flie never files, claims or backdates an official declaration or registration it cannot support, which keeps official records true rather than blocking the company's work.
+
+**Owner addition, 4 December 2026** — A corrupt database is never allowed, so the integrity checks above stay. Beyond that, Flie exists to lighten the administrative burden of overlapping Belgian, Flemish and other regional rules, and must never add to it. A legal feature is worth building only if it saves the office work: it reuses what Flie already holds instead of asking again, asks only for what a duty or the person's own job needs, explains in plain words what applies and what to do next, prefills or links to the official service rather than copying it, and adds no step, confirmation or field a person must complete before carrying on. Where a rule is unclear, Flie says so once and offers the next step, instead of making every user answer questions. A feature that would cost the office more time than it saves is not built, or is changed until it does not.
+
+**Alternatives considered** — Refusing a step when a rule answers *required* and its evidence is missing, which would turn unvalidated or incomplete rules into stoppages Flie cannot justify.
+
+**Affected tickets** — BC1–BC21, BE1–BE3 and every later rule that reads Belgian law.
+
+**Progress, 4 December 2026** — Four proposed amendments, awaiting the owner's acceptance, remove steps that blocked work without being integrity checks: a reason on a company day off is optional ([ADR 0033](adr/0033-company-calendar.md#amendment-a-reason-is-optional-on-a-day-off-4-december-2026)); a payroll kind without a code no longer holds the file back ([ADR 0023](adr/0023-payroll-mappings.md#amendment-a-missing-code-never-holds-the-file-back-4-december-2026)); an absence is approved and its overlapping draft shifts removed in one step ([ADR 0024](adr/0024-absence-requests.md#amendment-approve-and-remove-the-overlapping-shifts-in-one-step-4-december-2026)); and an administrator records a trip a worker missed ([ADR 0021](adr/0021-vehicles-and-mileage.md#amendment-an-administrator-records-a-missed-trip-4-december-2026)).
+
+**Owning detail** — [construction plan gates](belgian-construction-plan.md#implementation-gates)
+

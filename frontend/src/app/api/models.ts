@@ -88,7 +88,28 @@ export interface Employer {
   readonly id: string;
   readonly displayName: string;
   readonly ownCompany: boolean;
+  /** A temporary work agency, the legal employer of the workers it places (BC15, ADR 0038). */
+  readonly temporaryAgency: boolean;
   readonly state: RecordState;
+  readonly version: number;
+}
+
+export type AgencyDecision = 'open' | 'accepted' | 'disputed';
+
+/** The hours an agency's invoice lists for one worker and week, typed by hand (BC15, ADR 0038). */
+export interface AgencyInvoiceLine {
+  readonly id: string;
+  readonly employerId: string;
+  readonly weekStart: string;
+  readonly workerId: string;
+  readonly invoiceReference: string;
+  readonly invoicedMinutes: number;
+  readonly decision: AgencyDecision;
+  readonly decisionNote: string | null;
+  /** The approved minutes the decision was made against; null when nothing was approved. */
+  readonly decidedApprovedMinutes: number | null;
+  readonly decidedAt: string | null;
+  readonly decidedByName: string | null;
   readonly version: number;
 }
 
@@ -141,6 +162,49 @@ export interface DossierAnswer {
   }[];
 }
 
+/** Safety qualifications (BC8, ADR 0039). */
+export type SafetyKind =
+  'basic-safety' | 'work-at-height' | 'scaffolding' | 'forklift' | 'crane' | 'first-aid' | 'other';
+
+/** What anyone who may see a record's validity sees: its kind and days. */
+export interface SafetyValidity {
+  readonly kind: SafetyKind;
+  readonly obtainedOn: string;
+  readonly validUntil: string | null;
+}
+
+export interface SafetyQualification extends SafetyValidity {
+  readonly id: string;
+  readonly workerId: string;
+  readonly label: string | null;
+  readonly issuer: string | null;
+  readonly reference: string | null;
+  readonly exemptionReason: string | null;
+  readonly withdrawnOn: string | null;
+  readonly version: number;
+}
+
+export interface SafetyRequirements {
+  readonly worksiteId: string;
+  readonly kinds: readonly SafetyKind[];
+  /** 0 while none is recorded. */
+  readonly version: number;
+}
+
+export interface SafetyAnswer {
+  readonly qualifications: readonly SafetyQualification[];
+  readonly requirements: readonly SafetyRequirements[];
+}
+
+/** A site's requirements and its crew's validity, for administrators and its supervisors. */
+export interface SiteSafety extends SafetyRequirements {
+  readonly crew: readonly {
+    readonly workerId: string;
+    readonly workerName: string;
+    readonly qualifications: readonly (SafetyValidity & { readonly exempt: boolean })[];
+  }[];
+}
+
 export interface Worker {
   readonly id: string;
   readonly displayName: string;
@@ -159,6 +223,8 @@ export interface Project {
   readonly contractRole: ContractRole | null;
   /** Subcontracting levels below the company: 0, 1, or 2 for two or more. */
   readonly subcontractingLevels: number | null;
+  /** Whether the works need a prior notice under the Welfare Act; null unrecorded (ADR 0042). */
+  readonly priorNotice: boolean | null;
   readonly state: RecordState;
   readonly version: number;
 }
@@ -341,6 +407,9 @@ export type ComplianceNextAction =
   | 'record-declaration'
   | 'record-region'
   | 'configure-ciao-start'
+  | 'declare-works-before-start'
+  | 'inform-contractor-before-subcontracting'
+  | 'record-contract-and-chain'
   | 'ask-adviser';
 
 export interface ComplianceEvaluation {
@@ -354,7 +423,8 @@ export interface ComplianceEvaluation {
   readonly timing?: ComplianceTiming;
 }
 
-export type ComplianceTiming = 'before-work-each-day' | 'in-real-time';
+export type ComplianceTiming =
+  'before-work-each-day' | 'in-real-time' | 'fifteen-days-before-works-start';
 
 export interface ComplianceRule {
   readonly obligation: ObligationId;
@@ -385,6 +455,10 @@ export interface SiteCompliance {
     readonly contractValueExclVatCents?: number | null;
     readonly contractRole?: ContractRole | null;
     readonly projectSubcontractingLevels?: number | null;
+    /** From the project's chain or levels (ADR 0042); absent from older records. */
+    readonly subcontractors?: 'none' | 'one' | 'several' | 'unclear' | null;
+    readonly priorNotice?: boolean | null;
+    readonly chainRole?: ContractRole | 'client' | null;
   };
   readonly evaluations: readonly ComplianceEvaluation[];
   /** The people assigned to the site that day, supervisors first, with their own duties. */
@@ -612,13 +686,79 @@ export type OdometerUnit = 'km' | 'mi';
 export const TRIP_PURPOSES = ['site', 'supplies', 'client', 'other'] as const;
 export type TripPurpose = (typeof TRIP_PURPOSES)[number];
 
-export interface Vehicle {
+export interface Vehicle extends EmissionFacts {
   readonly id: string;
   readonly label: string;
   readonly plate: string | null;
   readonly unit: OdometerUnit;
   readonly state: RecordState;
   readonly version: number;
+}
+
+/**
+ * Low-emission zones (BC21, ADR 0035). Flie ships no zone rule: the company records each zone
+ * and versions of its criteria with their published source. Types only here; the lists and the
+ * check live in shared/low-emission.ts, which loads with the pages that use them.
+ */
+export type Fuel = 'diesel' | 'petrol' | 'gas' | 'electric' | 'hydrogen';
+/** M1 car, N1 van, N2 and N3 lorries. */
+export type VehicleCategory = 'm1' | 'n1' | 'n2' | 'n3';
+export type EuroStandard =
+  | 'euro-0'
+  | 'euro-1'
+  | 'euro-2'
+  | 'euro-3'
+  | 'euro-4'
+  | 'euro-5'
+  | 'euro-6'
+  | 'euro-6d-temp'
+  | 'euro-6d'
+  | 'euro-7';
+export type ZoneAccess = 'allowed' | 'banned' | 'minimum';
+
+/** What a vehicle's papers say; each null until an administrator records it. */
+export interface EmissionFacts {
+  readonly fuel: Fuel | null;
+  readonly category: VehicleCategory | null;
+  readonly euroStandard: EuroStandard | null;
+}
+
+export interface ZoneCriterion {
+  readonly fuel: Fuel;
+  readonly categories: readonly VehicleCategory[];
+  readonly access: ZoneAccess;
+  readonly minimumEuro: EuroStandard | null;
+}
+
+export interface ZoneRule {
+  readonly id: string;
+  readonly zoneId: string;
+  readonly effectiveFrom: string;
+  readonly sourceTitle: string;
+  readonly sourceUrl: string;
+  readonly sourceCheckedOn: string;
+  readonly criteria: readonly ZoneCriterion[];
+  readonly recordedAt: string;
+}
+
+export interface LowEmissionZone {
+  readonly id: string;
+  readonly name: string;
+  readonly state: RecordState;
+  readonly version: number;
+  readonly rules: readonly ZoneRule[];
+  readonly worksiteIds: readonly string[];
+}
+
+/** A plan kept against a "not allowed" warning, with the rule version it answered. */
+export interface ZoneException {
+  readonly id: string;
+  readonly vehicleId: string;
+  readonly worksiteId: string;
+  readonly date: string;
+  readonly ruleId: string;
+  readonly reason: string;
+  readonly recordedAt: string;
 }
 
 export interface VehicleAssignment {
@@ -682,6 +822,8 @@ export interface Trip {
   readonly recordedBy: string;
   readonly recordedAt: string;
   readonly version: number;
+  /** Why an administrator recorded the trip for the worker late; null when the worker did. */
+  readonly lateReason?: string | null;
   readonly corrections: readonly TripCorrection[];
 }
 
@@ -869,7 +1011,7 @@ export type VisitAction =
   | { readonly type: 'done' }
   | { readonly type: 'cancel' };
 
-/** Expense receipts by photo (BC14, ADR 0036). The category is a label only, never a tax rule. */
+/** Expense receipts by photo (BC14, ADR 0037). The category is a label only, never a tax rule. */
 export const EXPENSE_CATEGORIES = [
   'parking',
   'fuel',
@@ -906,6 +1048,34 @@ export interface ExpenseReceipt {
   /** The submitter's worker record: the worker reference in the accountant's file. */
   readonly workerId: string | null;
   readonly mine: boolean;
+  /** Earlier rejections its submitter corrected and sent again, oldest first (ADR 0037 amendment). */
+  readonly rejections: readonly ReceiptRejection[];
+}
+
+export interface ReceiptRejection {
+  readonly round: number;
+  readonly worksiteLabel: string;
+  readonly spentOn: string;
+  readonly amountCents: number;
+  readonly category: ExpenseCategory;
+  readonly reason: string;
+  readonly decidedByName: string | null;
+  readonly decidedAt: string;
+  readonly resubmittedAt: string;
+}
+
+/** The days on which the reader worked on each site, for a receipt (ADR 0037 amendment). */
+export interface ReceiptSitePeriod {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly from: string;
+  readonly to: string;
+}
+
+export interface ReceiptSites {
+  readonly from: string;
+  readonly to: string;
+  readonly periods: readonly ReceiptSitePeriod[];
 }
 
 export interface ExpenseReceiptReview {
@@ -913,4 +1083,58 @@ export interface ExpenseReceiptReview {
   readonly to: string;
   readonly complete: boolean;
   readonly receipts: readonly ExpenseReceipt[];
+}
+
+/** Crew messages (BC20, ADR 0034). Codes from a fixed list, as the server checks them. */
+export type CrewMessageKind = 'instruction' | 'safety';
+
+export interface CrewMessageVersion {
+  readonly language: string;
+  readonly body: string;
+  /**
+   * Suggested by the sender's browser translator and sent by the sender (ADR 0034
+   * amendment). Absent in lists cached before it.
+   */
+  readonly suggested?: boolean;
+}
+
+/** Who was asked to read a message, as its sender sees them. */
+export interface CrewMessageRecipient {
+  readonly workerId: string;
+  readonly workerName: string;
+  /** False for a worker without a login: tell them in person. */
+  readonly canRead: boolean;
+  readonly confirmedAt: string | null;
+  readonly confirmedLanguage: string | null;
+}
+
+/** A message as its sender and the site's supervisors and administrators see it. */
+export interface SentCrewMessage {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  readonly date: string;
+  readonly kind: CrewMessageKind;
+  readonly originalLanguage: string;
+  readonly requiresConfirmation: boolean;
+  /** The original first, then the translations. */
+  readonly versions: readonly CrewMessageVersion[];
+  readonly senderName: string;
+  readonly sentAt: string;
+  readonly recipients: readonly CrewMessageRecipient[];
+}
+
+/** A message as its recipient sees it: their own confirmation only. */
+export interface ReceivedCrewMessage {
+  readonly id: string;
+  readonly siteLabel: string;
+  readonly date: string;
+  readonly kind: CrewMessageKind;
+  readonly originalLanguage: string;
+  readonly requiresConfirmation: boolean;
+  readonly versions: readonly CrewMessageVersion[];
+  readonly senderName: string;
+  readonly sentAt: string;
+  readonly confirmedAt: string | null;
+  readonly confirmedLanguage: string | null;
 }

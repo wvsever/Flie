@@ -9,10 +9,14 @@ import type {
   ComplianceOverview,
   DossierDocument,
   DossierKind,
-  Worker,
+  Engagement,
+  SafetyRequirements,
+  SafetyValidity,
   Worksite,
 } from '../api/models';
+import { installationWide } from './compliance-summary';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
+import { lacking, requiredAt, type SafetyLack } from './safety-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 
 /** A planned shift as `GET /plan` returns it. */
@@ -29,11 +33,12 @@ export type ReadyCode =
   | 'posting-unknown'
   | 'posted-without'
   | 'qualification-ended'
+  | 'safety-missing'
   | 'site-closed'
   | 'no-declaration'
   | 'no-ciao-link'
   | 'obligation-unknown'
-  // A permit recorded for the site ended before the day, with no later one (BC16, ADR 0035).
+  // A permit recorded for the site ended before the day, with no later one (BC16, ADR 0036).
   | 'permit-ended';
 
 export interface ReadyItem {
@@ -48,6 +53,9 @@ export interface ReadyItem {
   readonly endedOn?: string;
   readonly reason?: string;
   readonly action?: string | null;
+  /** For safety-missing (BC8, ADR 0039): the site and the kinds the company requires there. */
+  readonly site?: string;
+  readonly lacks?: readonly SafetyLack[];
   /** The kind of permit that ended; its name, for another kind, is in `label`. */
   readonly permitKind?: SitePermitKind;
 }
@@ -60,18 +68,57 @@ export interface ReadyCheck {
   readonly readySites: readonly string[];
 }
 
+/** A planned worker as the check reads them: whether active, and the engagement on the day. */
+export interface ReadyWorker {
+  readonly id: string;
+  readonly active: boolean;
+  readonly engagements: readonly (Pick<Engagement, 'startsOn' | 'endsOn' | 'postingStatus'> & {
+    /** The company's own employees raise no posting question (amendment of 4 December 2026). */
+    readonly ownCompany?: boolean;
+  })[];
+}
+
+/** A dossier entry as the check reads it: never its reference (ADR 0032 amendment). */
+export type ReadyDocument = Pick<
+  DossierDocument,
+  'workerId' | 'kind' | 'label' | 'validFrom' | 'validUntil'
+>;
+
+/** What `GET /ready-check` returns for one day: the plan and what it names, in the caller's scope. */
+export interface ReadyCheckAnswer {
+  readonly date: string;
+  /** The draft for administrators; the published plan for a supervisor's own sites. */
+  readonly plan: 'draft' | 'published';
+  readonly unpublished: boolean;
+  readonly shifts: readonly PlannedShift[];
+  readonly workers: readonly (ReadyWorker & { readonly displayName: string })[];
+  readonly documents: readonly ReadyDocument[];
+  readonly worksites: readonly Worksite[];
+  readonly permits: readonly SitePermit[];
+  /** The planned workers' safety records (kind and days only) and the planned sites' requirements. */
+  readonly safety: ReadySafety;
+}
+
+/** What the safety gaps read (BC8, ADR 0039): never an issuer, reference or reason. */
+export interface ReadySafety {
+  readonly qualifications: readonly (SafetyValidity & { readonly workerId: string })[];
+  readonly requirements: readonly SafetyRequirements[];
+}
+
 export interface ReadyInputs {
   readonly date: string;
   readonly shifts: readonly PlannedShift[];
-  readonly workers: readonly Worker[];
-  readonly documents: readonly DossierDocument[];
-  readonly worksites: readonly Worksite[];
+  readonly workers: readonly ReadyWorker[];
+  readonly documents: readonly ReadyDocument[];
+  readonly worksites: readonly Pick<Worksite, 'id' | 'officialAttendanceUrl'>[];
   readonly compliance: ComplianceOverview;
+  /** Safety qualifications and site requirements (BC8, ADR 0039); none read, none checked. */
+  readonly safety?: ReadySafety;
   /** The permits recorded per site (BC16); absent where they could not be read. */
   readonly permits?: readonly SitePermit[];
 }
 
-const current = (document: DossierDocument, date: string): boolean => {
+const current = (document: ReadyDocument, date: string): boolean => {
   const state = validity(document, date);
   return state === 'valid' || state === 'ending';
 };
@@ -85,7 +132,7 @@ function workerItems(workerId: string, name: string, inputs: ReadyInputs): Ready
   const items: ReadyItem[] = [];
   const own = inputs.documents.filter((document) => document.workerId === workerId);
   // A qualification that ended, with no current one of the same name.
-  const ended = new Map<string, DossierDocument>();
+  const ended = new Map<string, ReadyDocument>();
   for (const document of own) {
     if (document.kind !== 'qualification' || document.label === null) continue;
     const key = document.label.toLocaleLowerCase();
@@ -101,7 +148,7 @@ function workerItems(workerId: string, name: string, inputs: ReadyInputs): Ready
       label: document.label ?? '',
       endedOn: document.validUntil ?? '',
     });
-  if (engagement.postingStatus === 'unknown')
+  if (engagement.postingStatus === 'unknown' && engagement.ownCompany !== true)
     items.push({ ...base, kind: 'unknown', code: 'posting-unknown' });
   const questions = adviserQuestions(engagement.postingStatus, own, date);
   if (questions.length > 0)
@@ -117,7 +164,13 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
     return [{ ...base, kind: 'gap', code: 'site-closed' }];
   const items: ReadyItem[] = [];
   const company = site.evaluations.filter((evaluation) => evaluation.party === 'company');
-  if (site.inputs.declarationId === null)
+  // ADR 0042: no declaration is expected where the declaration of works is not applicable, such
+  // as works below the thresholds; anything else, unknown included, leaves the gap.
+  const declaration = company.find(
+    (evaluation) => evaluation.obligation === 'declaration-of-works',
+  );
+  const notExpected = site.inputs.declarationId === null && declaration?.state === 'not-applicable';
+  if (site.inputs.declarationId === null && !notExpected)
     items.push({ ...base, kind: 'gap', code: 'no-declaration' });
   const ciao = company.some(
     (evaluation) =>
@@ -128,8 +181,15 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
   const reasons = new Set<string>();
   for (const evaluation of company) {
     if (evaluation.state !== 'unknown') continue;
+    // An unknown that comes from the installation, such as a rule not validated yet, is the same
+    // on every site and day: the Obligations page says it once (amendment of 4 December 2026).
+    if (installationWide(evaluation)) continue;
     // A missing declaration is its own gap; the declaration of works is noted once on the page.
-    if (evaluation.reason === 'activity-unknown' || evaluation.reason === 'declaration-unknown')
+    // Where none is expected, what still needs one is passed on.
+    if (
+      !notExpected &&
+      (evaluation.reason === 'activity-unknown' || evaluation.reason === 'declaration-unknown')
+    )
       continue;
     if (evaluation.obligation === 'declaration-of-works') continue;
     if (reasons.has(evaluation.reason)) continue;
@@ -157,6 +217,39 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
   return items;
 }
 
+/**
+ * A kind the company requires at a site where the worker is planned that day, with no record
+ * valid that day (BC8, ADR 0039 amendment): a gap from the company's own choice, never a rule.
+ */
+function safetyItems(
+  workerId: string,
+  name: string,
+  shifts: readonly PlannedShift[],
+  inputs: ReadyInputs,
+): ReadyItem[] {
+  const safety = inputs.safety;
+  if (safety === undefined) return [];
+  const records = safety.qualifications.filter((record) => record.workerId === workerId);
+  const items: ReadyItem[] = [];
+  const seen = new Set<string>();
+  for (const shift of shifts) {
+    if (shift.workerId !== workerId || seen.has(shift.worksiteId)) continue;
+    seen.add(shift.worksiteId);
+    const lacks = lacking(requiredAt(safety.requirements, shift.worksiteId), records, inputs.date);
+    if (lacks.length > 0)
+      items.push({
+        subject: 'worker',
+        id: workerId,
+        name,
+        kind: 'gap',
+        code: 'safety-missing',
+        site: shift.worksiteLabel,
+        lacks,
+      });
+  }
+  return items;
+}
+
 /** Each planned worker and site once, in the order first planned, with what is not ready. */
 export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const shifts = inputs.shifts.filter((shift) => shift.date === inputs.date);
@@ -170,7 +263,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const readyWorkers: string[] = [];
   const readySites: string[] = [];
   for (const [id, name] of workers) {
-    const found = workerItems(id, name, inputs);
+    const found = [...workerItems(id, name, inputs), ...safetyItems(id, name, shifts, inputs)];
     if (found.length === 0) readyWorkers.push(name);
     items.push(...found);
   }
@@ -182,4 +275,13 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
   return { date: inputs.date, items, readyWorkers, readySites };
+}
+
+/** How many gaps and open questions a check found. */
+export function readyCounts(check: ReadyCheck): {
+  readonly gaps: number;
+  readonly unknowns: number;
+} {
+  const gaps = check.items.filter((item) => item.kind === 'gap').length;
+  return { gaps, unknowns: check.items.length - gaps };
 }

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
-// BC16, ADR 0035: municipal and road-authority permits per site, recorded by hand. The office
+// BC16, ADR 0036: municipal and road-authority permits per site, recorded by hand. The office
 // records them on the site page, the site's supervisor reads them, workers see nothing, and the
 // Plan shows shifts planned after a permit ended with no later one recorded.
 
@@ -67,7 +67,9 @@ test('the office records a permit, the plan shows the Monday after it ended, and
   await permits
     .getByLabel('Kind of permit')
     .selectOption({ label: 'Container on the public road' });
-  await permits.getByLabel('Issued by', { exact: true }).fill('Exampletown road authority (demo)');
+  await permits
+    .getByLabel('Issued by (optional)', { exact: true })
+    .fill('Exampletown road authority (demo)');
   await permits.getByLabel('Reference').fill('SYNTH-PERMIT-E2E');
   await permits.getByLabel('First day').fill('2026-01-05');
   await permits.getByLabel('Last day', { exact: true }).fill(friday);

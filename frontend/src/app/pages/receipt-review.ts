@@ -7,7 +7,12 @@ import {
   type OnInit,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
-import type { ExpenseCategory, ExpenseReceipt, ExpenseReceiptReview } from '../api/models';
+import type {
+  ExpenseCategory,
+  ExpenseReceipt,
+  ExpenseReceiptReview,
+  ReceiptRejection,
+} from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
@@ -18,7 +23,22 @@ import { localToday, shiftDays } from '../shared/today';
 const REFUSALS = ['already-decided', 'version-mismatch'];
 
 /**
- * Receipts to decide and account for (BC14, ADR 0036), for supervisors and administrators: every
+ * One earlier rejection of a receipt sent again (ADR 0037 amendment), for the reviewer and the
+ * worker alike: what was claimed then, and who rejected it for what reason.
+ */
+export function rejectionLine(i18n: I18n, rejection: ReceiptRejection): string {
+  return i18n.t('expenseReceipts.history', {
+    round: rejection.round,
+    amount: formatEuro(rejection.amountCents, i18n.locale()),
+    date: i18n.formatLocalDate(rejection.spentOn),
+    site: rejection.worksiteLabel,
+    name: rejection.decidedByName ?? '',
+    reason: rejection.reason,
+  });
+}
+
+/**
+ * Receipts to decide and account for (BC14, ADR 0037), for supervisors and administrators: every
  * receipt waiting on their sites, and the decided ones paid in the period. The photo is fetched
  * only when asked for. A rejection needs a reason, which the worker sees. The cost per project and
  * the accountant's CSV file are made here from the approved receipts the server returned.
@@ -121,6 +141,17 @@ const REFUSALS = ['already-decided', 'version-mismatch'];
                   · {{ receipt.note }}
                 }
               </span>
+              @if (receipt.submittedAt) {
+                <span class="row-meta">
+                  {{ i18n.t('expenseReceipts.sentAt', { date: sentOn(receipt.submittedAt) }) }}
+                  @if (receipt.rejections.length > 0) {
+                    · <span class="badge">{{ i18n.t('expenseReceipts.resubmitted') }}</span>
+                  }
+                </span>
+              }
+              @for (rejection of receipt.rejections; track rejection.round) {
+                <span class="row-meta">{{ history(rejection) }}</span>
+              }
               @if (shown() === receipt.id) {
                 <img
                   class="receipt-image"
@@ -270,6 +301,14 @@ export class ReceiptReview implements OnInit {
     return formatEuro(cents, this.i18n.locale());
   }
 
+  protected sentOn(iso: string): string {
+    return this.i18n.formatDate(iso, this.company.timeZone(), 'short');
+  }
+
+  protected history(rejection: ReceiptRejection): string {
+    return rejectionLine(this.i18n, rejection);
+  }
+
   protected imageUrl(receipt: ExpenseReceipt): string {
     return `/api/v1/expense-receipts/${receipt.id}/image`;
   }
@@ -333,7 +372,9 @@ export class ReceiptReview implements OnInit {
   protected download(): void {
     const list = this.list();
     if (list === null) return;
-    const blob = new Blob([receiptsCsv(list.receipts)], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob([receiptsCsv(list.receipts, location.origin)], {
+      type: 'text/csv;charset=utf-8',
+    });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
