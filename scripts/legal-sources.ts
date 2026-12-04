@@ -171,6 +171,24 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'ad36e4b9e79970e6731d1c1f70bc2d0fe5f248f8bc6e45ff193c592e1d2a6ded',
   },
   {
+    id: 'royal-decree-2019-12-20',
+    title:
+      'Royal decree of 20 December 2019 executing the Code on amicable and forced recovery, arts. 4 to 6 (payment, certificate, refund), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/5b26b2a1-a42f-4f2d-b060-a6242fcbe7c6',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '82cbac863b2837f7bb48e86c6155195705540cf0d48e66036bd0fc724d3807e7',
+  },
+  {
+    id: 'income-tax-decree-art-210',
+    title:
+      'Royal decree executing the Income Tax Code 1992, art. 210 (reduced fine for a missed tax withholding), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/3de1a0b0-c721-4d60-9155-660fbb3fe2db',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'cd88e51dd4e807e462b75b20d5277cda581a94487eb8f38e62c8585ed5022668',
+  },
+  {
     id: 'income-tax-code-1992',
     title: 'Income Tax Code 1992 (arts. 400 to 408); Justel stopped updating this text in 2002',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1992/04/10/1992041050/justel',
