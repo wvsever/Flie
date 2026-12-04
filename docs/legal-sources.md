@@ -77,6 +77,8 @@ Codex Vlaanderen has an [open data API](https://codex.opendata.api.vlaanderen.be
 | `e-invoicing-act-2024-02-06` | Justel page, text updated to 20 February 2026, raw page saved again from Chrome on 4 December 2026 | browser | 23,542 | `987d3546cd6e9b1b1aa1bacbc904c641959aaa8bf9f64da521c09f46b150ff40` |
 | `vat-act-2026-02-10` | Justel page, raw page saved again from Chrome on 4 December 2026 | browser | 39,865 | `7ebe749abba7f864283644c9a0677ebc1672f9d90cb50b1c938afb48713e0a87` |
 | `late-payment-act-2002` | Justel page, text updated to 1 June 2022, raw page saved again from Chrome on 4 December 2026 | browser | 47,500 | `ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b` |
+| `programme-act-2023-12-22` | Justel page, text updated to 2 July 2026, raw page saved from Chrome on 4 December 2026 | browser | 321,423 | `b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6` |
+| `royal-decree-2024-07-17` | Justel page, raw page saved from Chrome on 4 December 2026 | browser | 27,281 | `d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b` |
 | `programme-act-2006-limosa` | [workinginbelgium.fgov.be](https://www.workinginbelgium.fgov.be/de/documents/act_mb_28122006.pdf), 7 pages | fetch | 2,114,649 | `d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378` |
 | `siod-checklist-2026` | [siod.belgie.be](https://www.siod.belgie.be/sites/default/files/2026-04/20260331%20checklist%20bouw.pdf), 6 pages | fetch | 741,855 | `a2aa44291e06acc1debeea88888b56a31ac396630d68d0dd081aac1c8a3e2d2c` |
 | `flemish-permit-decree-2014` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024690/VolledigDocument), JSON | fetch | 1,427,741 | `1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118` |
@@ -241,3 +243,14 @@ Act of 2 August 2002, as updated on Justel to 1 June 2022:
 - **Art. 4:** between companies, without an agreed date payment is due within 30 calendar days after the day following receipt of the invoice, or of the goods or services when the invoice date is uncertain or came first. An agreed term may not exceed 60 calendar days; a longer clause is deemed unwritten, unless the King allows a longer term for a sector. A contractual acceptance or verification period counts within the payment term, and the parties may not set the invoice receipt date by contract.
 - **Art. 5:** a late amount bears interest from the next day without notice, at the reference rate plus eight percentage points, rounded up to the next half point, unless agreed otherwise within art. 7, or the debtor proves the delay is not their fault.
 
+
+### RSVZ withholding (art. 15/1 of royal decree no. 38)
+
+Read on 4 December 2026 from `programme-act-2023-12-22` and `royal-decree-2024-07-17`.
+
+- **Start:** inserted by art. 65 of the Programme Act of 22 December 2023, in force 1 July 2024 (art. 77: a date set by the King, at the latest 1 July 2024); § 4 replaced by art. 142 of the Programme Act of 30 May 2026, in force 11 June 2026. No royal decree setting 30 October 2026 was found on Justel; that date is unknown.
+- **Payment** (art. 53bis/2 RD 19 December 1967): the withheld amount is paid at the same time as the payment to the contractor, only by transfer to RSVZ, with the contractor's enterprise number, the invoice date, number and amount excluding VAT, and a copy of the invoice.
+- **Assignment** (art. 53bis/3): RSVZ passes the amount to the social insurance fund or funds, pro rata when short, within 10 working days, 20 when it asks for more information.
+- **Refund** (art. 53bis/4): RSVZ notifies an unused excess within two months; it is refunded within two months of a request on RSVZ's form, not while a judicial, criminal or inspection procedure runs.
+- **Cleaning:** the report to the King names construction and cleaning. Art. 15/1 refers to the works of art. 30bis, § 1, which follow art. 20, § 2, of VAT royal decree no. 1, and that list includes cleaning buildings. No separate text was found.
+- **50% combined cap:** not found in either text, in royal decree no. 38 or in the Act of 27 June 1969.

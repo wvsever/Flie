@@ -334,6 +334,22 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b',
   },
   {
+    id: 'programme-act-2023-12-22',
+    title:
+      'Programme Act of 22 December 2023, Title 5 Chapter 1 inserts the RSVZ withholding (art. 15/1 RD no. 38)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2023/12/22/2023048600/justel',
+    how: 'browser',
+    sha256: 'b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6',
+  },
+  {
+    id: 'royal-decree-2024-07-17',
+    title:
+      'Royal decree of 17 July 2024 on paying, assigning and refunding the RSVZ withholding (arts. 53bis/1-53bis/5 RD 19 December 1967)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/07/17/2024203814/justel',
+    how: 'browser',
+    sha256: 'd117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b',
+  },
+  {
     id: 'flemish-permit-decree-2014',
     title:
       'Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data)',
