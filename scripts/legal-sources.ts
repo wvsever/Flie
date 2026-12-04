@@ -249,6 +249,22 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'd05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801',
   },
   {
+    id: 'chamber-55-3697-010',
+    title:
+      'Chamber of Representatives, DOC 55 3697/010: report on arts. 65 to 81 of the draft Programme Act (14 December 2023)',
+    url: 'https://www.lachambre.be/doc/flwb/pdf/55/3697/55K3697010.pdf',
+    how: 'browser',
+    sha256: '04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e',
+  },
+  {
+    id: 'chamber-55-3697-016',
+    title:
+      'Chamber of Representatives, DOC 55 3697/016: draft Programme Act, text adopted by the committees (18 December 2023)',
+    url: 'https://www.lachambre.be/FLWB/PDF/55/3697/55K3697016.pdf',
+    how: 'browser',
+    sha256: 'ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042',
+  },
+  {
     id: 'income-tax-code-1992',
     title: 'Income Tax Code 1992 (arts. 400 to 408); Justel stopped updating this text in 2002',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1992/04/10/1992041050/justel',
