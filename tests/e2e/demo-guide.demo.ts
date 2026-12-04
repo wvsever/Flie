@@ -113,7 +113,7 @@ test('Tom Wouters sees his sites’ facts without the contract value', async ({ 
   await expect(
     obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }).locator('.facts'),
   ).toHaveText(
-    'Gewest: Vlaanderen · Project: contractwaarde niet zichtbaar voor ploegleiders, hoofdaannemer, één niveau onderaannemers, werken met voorafgaande kennisgeving',
+    'Gewest: Vlaanderen · Project: contractwaarde niet zichtbaar voor ploegleiders, hoofdaannemer, twee of meer onderaannemers (uit de keten), werken met voorafgaande kennisgeving',
   );
   await expect(obligations).not.toContainText('1.650.000');
 });
@@ -312,7 +312,9 @@ test('Kevin Vermeulen finds a project’s contract and chain and a site’s regi
   const flats = projects.getByRole('listitem').filter({ hasText: 'Nieuwbouw appartementen' });
   await flats.getByText('Contract en keten').click();
   await expect(flats.getByLabel('Contractwaarde zonder btw (€)')).toHaveValue('1650000.00');
-  await expect(flats.getByLabel('Je bedrijf is')).toHaveValue('main-contractor');
+  // The chain marks the company, so its role and levels come from there (ADR 0030 amendment).
+  await expect(flats.locator('[data-scope="from-chain"]')).toContainText('hoofdaannemer');
+  await expect(flats.getByLabel('Je bedrijf is')).toHaveCount(0);
   await expect(
     flats.getByLabel('De werken hebben een voorafgaande kennisgeving volgens de Welzijnswet nodig'),
   ).toHaveValue('yes');

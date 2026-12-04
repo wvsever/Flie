@@ -1714,7 +1714,9 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
 
 /**
  * The chain of the flats project (BC2, ADR 0030): the client, the company as main contractor
- * and its two subcontractors, one declaration recorded and one not yet. Synthetic company
+ * with its own declaration recorded, and its two subcontractors, one declaration recorded and
+ * one not yet. Appartementen Mechelen has no site declaration, so its card starts from the
+ * company's reference and contract (ADR 0030 amendment of 4 December 2026). Synthetic company
  * numbers and references only; nothing is sent anywhere.
  */
 async function projectChain(): Promise<number> {
@@ -1730,6 +1732,10 @@ async function projectChain(): Promise<number> {
     companyNumber: '0123456749',
     ownCompany: true,
     contractValueExclVatCents: 165_000_000,
+    startsOn: weeks[0],
+    declarationStatus: 'declared',
+    declarationReference: 'SYNTHDEM00005',
+    declaredOn: weeks[0],
   });
   await add({
     role: 'subcontractor',
@@ -1738,7 +1744,7 @@ async function projectChain(): Promise<number> {
     companyNumber: '0876543270',
     contractValueExclVatCents: 18_500_000,
     declarationStatus: 'declared',
-    declarationReference: 'SYNTH-30BIS-0001',
+    declarationReference: 'SYNTH30B00001',
     declaredOn: weeks[0],
   });
   await add({
@@ -1874,6 +1880,12 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
     });
     own += 1;
   }
+  // A roofer who starts in ten days: listed already, so his documents can be recorded first.
+  await api('admin', 'POST', '/workers', {
+    displayName: text.upcomingWorker,
+    employerId: employerIds.roofer,
+    startsOn: addDays(today, 10),
+  });
   await add({
     workerId: workerOf('el1'),
     kind: 'qualification',

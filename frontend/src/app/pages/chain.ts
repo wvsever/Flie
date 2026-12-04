@@ -3,7 +3,7 @@
  * with their depth, and how many subcontracting levels sit below the company itself. The server
  * keeps the chain and checks it; this only arranges it.
  */
-import type { ChainParty } from '../api/models';
+import type { ChainParty, ChainRole, Project } from '../api/models';
 
 /**
  * RSZ's Checkinatwork page "for whom", which says a temporary work agency is a subcontractor of
@@ -61,4 +61,66 @@ export function levelsBelowOwn(parties: readonly ChainParty[]): number | null {
 /** A Belgian company number for reading: 0123.456.749. */
 export function formatCompanyNumber(digits: string): string {
   return `${digits.slice(0, 4)}.${digits.slice(4, 7)}.${digits.slice(7)}`;
+}
+
+/** RSZ's 13 characters without I or O, the rule the server applies to every reference. */
+const DECLARATION_REFERENCE = /^[A-HJ-NP-Z0-9]{13}$/;
+
+/**
+ * A declaration-of-works reference as typed, in capitals without spaces, or null. The same one
+ * rule for a site's declaration and a chain party's (ADR 0030 amendment of 4 December 2026);
+ * the server's check is the one that counts.
+ */
+export function readDeclarationReference(raw: string): string | null {
+  const reference = raw.replace(/\s+/g, '').toUpperCase();
+  return DECLARATION_REFERENCE.test(reference) ? reference : null;
+}
+
+/**
+ * What the chain says about the company, so the project need not ask it again: null without a
+ * chain; otherwise the company's role (null when the chain does not mark the company) and the
+ * subcontracting levels below it (null likewise). The server reads the same (ADR 0042).
+ */
+export function chainFacts(
+  parties: readonly ChainParty[],
+): { readonly role: ChainRole | null; readonly levels: number | null } | null {
+  if (parties.length === 0) return null;
+  return {
+    role: parties.find((party) => party.ownCompany)?.role ?? null,
+    levels: levelsBelowOwn(parties),
+  };
+}
+
+/** A site's declaration of works as far as the project and its chain already hold it. */
+export interface DeclarationPrefill {
+  readonly amountText: string;
+  readonly reference: string;
+  readonly startsOn: string;
+  readonly endsOn: string;
+  readonly levels: number | null;
+}
+
+/**
+ * The fields of a new site declaration that Flie already holds (ADR 0030 amendment of
+ * 4 December 2026): the project's contract value, and from the company's own line in the chain
+ * its declaration reference when recorded as declared, its contract's dates and the levels
+ * below it. Empty where nothing is recorded; a person checks before saving.
+ */
+export function declarationPrefill(
+  project: Pick<Project, 'contractValueExclVatCents' | 'subcontractingLevels'> | null,
+  parties: readonly ChainParty[],
+): DeclarationPrefill {
+  const own = parties.find((party) => party.ownCompany);
+  const cents = project?.contractValueExclVatCents ?? own?.contractValueExclVatCents ?? null;
+  const reference =
+    own?.declarationStatus === 'declared' && own.declarationReference !== null
+      ? (readDeclarationReference(own.declarationReference) ?? '')
+      : '';
+  return {
+    amountText: cents === null ? '' : (cents / 100).toFixed(2),
+    reference,
+    startsOn: own?.startsOn ?? '',
+    endsOn: own?.endsOn ?? '',
+    levels: parties.length > 0 ? levelsBelowOwn(parties) : (project?.subcontractingLevels ?? null),
+  };
 }

@@ -1,5 +1,12 @@
 import type { ChainParty } from '../api/models';
-import { formatCompanyNumber, levelsBelowOwn, treeOrder } from './chain';
+import {
+  chainFacts,
+  declarationPrefill,
+  formatCompanyNumber,
+  levelsBelowOwn,
+  readDeclarationReference,
+  treeOrder,
+} from './chain';
 
 const party = (over: Partial<ChainParty>): ChainParty => ({
   id: 'x',
@@ -57,5 +64,61 @@ describe('a project chain on the page', () => {
 
   it('writes a company number as it is read', () => {
     expect(formatCompanyNumber('0123456749')).toBe('0123.456.749');
+  });
+
+  it('reads a declaration reference by the one rule the server applies', () => {
+    expect(readDeclarationReference(' synth30b 0000a ')).toBe('SYNTH30B0000A');
+    for (const bad of ['SYNTH-30BIS-1', 'SYNTHI0000001', 'SYNTH000001', ''])
+      expect(readDeclarationReference(bad), bad).toBeNull();
+  });
+
+  it('says what the chain gives about the company, or nothing without a chain', () => {
+    expect(chainFacts([])).toBeNull();
+    expect(chainFacts([party({ id: 'c' })])).toEqual({ role: null, levels: null });
+    expect(
+      chainFacts([
+        party({ id: 'c' }),
+        party({ id: 'm', parentId: 'c', role: 'main-contractor', ownCompany: true }),
+        party({ id: 's', parentId: 'm', role: 'subcontractor' }),
+      ]),
+    ).toEqual({ role: 'main-contractor', levels: 1 });
+  });
+
+  it('prefills a site declaration from the project and the company’s own chain line', () => {
+    const own = party({
+      id: 'm',
+      parentId: 'c',
+      role: 'main-contractor',
+      ownCompany: true,
+      contractValueExclVatCents: 99,
+      startsOn: '2026-12-14',
+      endsOn: null,
+      declarationStatus: 'declared',
+      declarationReference: 'SYNTH30B0000A',
+      declaredOn: '2026-11-20',
+    });
+    expect(
+      declarationPrefill({ contractValueExclVatCents: 18_000_000, subcontractingLevels: 2 }, [
+        party({ id: 'c' }),
+        own,
+      ]),
+    ).toEqual({
+      amountText: '180000.00',
+      reference: 'SYNTH30B0000A',
+      startsOn: '2026-12-14',
+      endsOn: '',
+      levels: 0,
+    });
+    // A reference stored before the rule, or one not declared, is not offered.
+    expect(
+      declarationPrefill(null, [{ ...own, declarationReference: 'SYNTH-30BIS-1' }]).reference,
+    ).toBe('');
+    expect(
+      declarationPrefill(null, [{ ...own, declarationStatus: 'not-declared' }]).reference,
+    ).toBe('');
+    // Without a chain, the project's own levels.
+    expect(
+      declarationPrefill({ contractValueExclVatCents: null, subcontractingLevels: 1 }, []),
+    ).toEqual({ amountText: '', reference: '', startsOn: '', endsOn: '', levels: 1 });
   });
 });

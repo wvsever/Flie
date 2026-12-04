@@ -471,7 +471,7 @@ export const pagesFr: PageMessages = {
   'compliance.reason.contract-role-unknown':
     'Le projet n’indique pas si l’entreprise est entrepreneur principal ou sous-traitant.',
   'compliance.reason.contract-role-conflict':
-    'Le projet enregistre l’entreprise comme entrepreneur principal ou sous-traitant, et sa chaîne d’entreprises dit autre chose.',
+    'La chaîne d’entreprises désigne l’entreprise comme maître d’ouvrage ; la déclaration de travaux est un devoir d’entrepreneur. Corrigez la chaîne si c’est faux.',
   'compliance.reason.contract-value-unknown':
     'Le projet n’a pas de valeur du contrat hors TVA enregistrée.',
   'compliance.reason.subcontractors-unknown':
@@ -642,8 +642,6 @@ export const pagesFr: PageMessages = {
   'chain.title': 'Chaîne d’entreprises ({count})',
   'chain.empty': 'Aucune entreprise enregistrée. Commencez par le maître d’ouvrage.',
   'chain.own': 'notre entreprise',
-  'chain.levelsDiffer':
-    'La chaîne montre {chain} niveau(x) de sous-traitants sous l’entreprise, mais le projet indique {recorded}. Corrigez l’un des deux.',
   'chain.declaration': 'Déclaration de travaux',
   'chain.reference': 'Référence de la déclaration',
   'chain.declaredOn': 'Déclaré le',
@@ -1732,7 +1730,8 @@ export const pagesFr: PageMessages = {
   'dossier.cancel': 'Annuler',
   'dossier.askAdviser':
     'Détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un.',
-  'dossier.noWorkers': 'Personne ne travaille pour cette entreprise aujourd’hui.',
+  'dossier.noWorkers':
+    'Personne ne travaille pour cette entreprise aujourd’hui ni ne commence dans les 30 jours.',
   'dossier.noRule':
     'Renseigné à la main. Flie n’envoie rien et ne vérifie aucune référence auprès d’un service public.',
   'dossier.limosaService': 'Ouvrir Limosa',
@@ -2120,4 +2119,27 @@ export const pagesFr: PageMessages = {
   'withholding.staleHint':
     'De 1 à 365 jours. Un choix pour votre bureau : Flie ne sait pas de quand doit dater un contrôle selon la loi.',
   'withholding.settingSaved': 'Enregistré.',
+  'scope.chain.none': 'aucun sous-traitant (selon la chaîne)',
+  'scope.chain.one': 'un sous-traitant (selon la chaîne)',
+  'scope.chain.several': 'deux sous-traitants ou plus (selon la chaîne)',
+  'scope.chain.unclear': 'un sous-traitant avec ses propres sous-traitants (selon la chaîne)',
+  'projectScope.fromChain':
+    'Selon la chaîne d’entreprises ci-dessous : votre entreprise est {role}, avec {levels}. Modifiez la chaîne pour les changer.',
+  'projectScope.chainWithoutOwn':
+    'La chaîne d’entreprises ci-dessous ne désigne pas encore votre entreprise, donc les sous-traitants en dessous ne sont pas connus. Ajoutez-y votre entreprise avec « C’est notre entreprise ».',
+  'projectScope.chainClient':
+    'La chaîne d’entreprises ci-dessous désigne votre entreprise comme maître d’ouvrage. La déclaration de travaux est un devoir d’entrepreneur, elle reste donc non décidée ; corrigez la chaîne si c’est faux.',
+  'chain.refused.reference':
+    'Une référence de déclaration compte 13 chiffres ou lettres, sans I ni O.',
+  'declarations.prefilled':
+    'Rempli à partir du contrat du projet et de sa chaîne d’entreprises. Vérifiez avant d’enregistrer.',
+  'officialIds.placePrefilled':
+    'Rempli à partir de l’adresse et de la position du chantier. Vérifiez avant d’enregistrer.',
+  'officialIds.numberFromChain':
+    'Rempli à partir de la chaîne d’entreprises. Vérifiez avant d’enregistrer.',
+  'workers.numberFromChain':
+    'Enregistrer aussi le numéro d’entreprise {number} de la chaîne d’entreprises',
+  'dossier.startsOn': 'commence le {date}',
+  'dossier.withholdingLatest': 'Contrôle de retenue : {outcome}, {date}.',
+  'dossier.withholdingNone': 'Aucun contrôle de retenue enregistré.',
 };

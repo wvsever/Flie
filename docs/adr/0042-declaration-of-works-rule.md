@@ -120,3 +120,13 @@ Recorded, not changed:
 - **Lot contractors and partnerships.** Several contractors hired separately by one principal each declare (§ 7). RSZ says a partnership's partners are declared as its subcontractors, and subcontractors without staff count. A company that records itself as a lot contractor's subcontractor gets a wrong answer; the guide on **Contract and chain** does not prompt for this yet.
 - **Own-account and builder-seller contractors.** Art. 31 exempts works "die aan hen zijn toevertrouwd"; nothing is entrusted to them, so the thresholds may not apply. They should not rely on a "not applicable".
 - **`validated`** means the instrument and its date are recorded (ADR 0025). It does not mean a specialist checked the rule; the release notes must say so.
+
+## Amendment: the chain decides the role (4 December 2026)
+
+Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. Follows the owner's rule that legal rules advise and reuse what Flie holds ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+
+The AI review above made the rule unknown (`contract-role-conflict`) when the chain marks the company with another role than the project's own field. That asked the office to keep two records of one fact in step, and the project's field is now hidden once the chain marks the company ([ADR 0030 amendment](0030-project-chain.md#amendment-one-reference-rule-the-chain-decides-and-a-sites-declaration-starts-from-it-4-december-2026)), so the conflict could not be resolved on the page. Changed:
+
+- **Where the chain marks the company, its role there is the company's role.** The server no longer reads the project's role field then: the evaluation's `contractRole` input is empty and `chainRole` decides. Only where no chain marks the company does the project's role speak, as before. The rule's code and version are unchanged; what changed is which stored fact feeds it, so a record kept with both roles goes stale and can be kept again.
+- **What stays unknown.** A chain that marks the company as the client still leaves the rule unknown under `contract-role-conflict`, now worded as that case: the declaration is a contractor's duty, and the chain may be wrong. A chain that does not mark the company still leaves the subcontractor count unknown.
+- **What it can change.** A project whose field said *subcontractor* while its chain marks the company as main contractor is now evaluated as main contractor, so it can read *required* or *not applicable* where it read *unknown*. The chain is the more detailed record of the two, and the obligations card names its source (*from the chain*).

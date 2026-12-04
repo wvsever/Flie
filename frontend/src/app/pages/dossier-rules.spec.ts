@@ -1,5 +1,11 @@
 import type { DossierDocument, Engagement } from '../api/models';
-import { adviserQuestions, currentEngagement, reminderCounts, validity } from './dossier-rules';
+import {
+  adviserQuestions,
+  currentEngagement,
+  dossierEngagement,
+  reminderCounts,
+  validity,
+} from './dossier-rules';
 
 const TODAY = '2026-12-03';
 const document = (over: Partial<DossierDocument>): DossierDocument => ({
@@ -73,5 +79,23 @@ describe('the dossier on the page', () => {
       )?.id,
     ).toBe('2026-07-01');
     expect(currentEngagement([engagement('2026-01-01', '2026-06-30')], TODAY)).toBeNull();
+  });
+});
+
+describe('dossierEngagement', () => {
+  const engagement = (startsOn: string, endsOn: string | null = null) => ({ startsOn, endsOn });
+  it('lists the current engagement, or else the first starting within 30 days', () => {
+    expect(dossierEngagement([engagement('2026-01-01')], TODAY)).toEqual({
+      engagement: engagement('2026-01-01'),
+      startsLater: false,
+    });
+    expect(dossierEngagement([engagement('2026-12-30'), engagement('2026-12-10')], TODAY)).toEqual({
+      engagement: engagement('2026-12-10'),
+      startsLater: true,
+    });
+    // 30 days ahead is still listed; 31 is not yet.
+    expect(dossierEngagement([engagement('2027-01-02')], TODAY)?.startsLater).toBe(true);
+    expect(dossierEngagement([engagement('2027-01-03')], TODAY)).toBeNull();
+    expect(dossierEngagement([engagement('2026-01-01', '2026-06-30')], TODAY)).toBeNull();
   });
 });

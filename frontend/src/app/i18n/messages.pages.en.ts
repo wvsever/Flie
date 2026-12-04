@@ -457,7 +457,7 @@ export const pagesEn = {
   'compliance.reason.contract-role-unknown':
     'The project does not record whether the company is main contractor or subcontractor.',
   'compliance.reason.contract-role-conflict':
-    'The project records the company as main contractor or subcontractor, and its chain of companies says otherwise.',
+    'The chain of companies marks the company as the client; the declaration of works is a contractor’s duty. Correct the chain if that is wrong.',
   'compliance.reason.contract-value-unknown':
     'The project has no contract value excluding VAT recorded.',
   'compliance.reason.subcontractors-unknown':
@@ -623,8 +623,6 @@ export const pagesEn = {
   'chain.title': 'Chain of companies ({count})',
   'chain.empty': 'No companies recorded yet. Start with the client.',
   'chain.own': 'our company',
-  'chain.levelsDiffer':
-    'The chain shows {chain} level(s) of subcontractors below the company, but the project records {recorded}. Correct one of them.',
   'chain.declaration': 'Declaration of works',
   'chain.reference': 'Declaration reference',
   'chain.declaredOn': 'Declared on',
@@ -1683,7 +1681,7 @@ export const pagesEn = {
   'dossier.cancel': 'Cancel',
   'dossier.askAdviser':
     'Posted to Belgium, with no current {kinds} recorded. Ask your adviser whether one is needed.',
-  'dossier.noWorkers': 'Nobody works for this company today.',
+  'dossier.noWorkers': 'No one works for this company today or starts within 30 days.',
   'dossier.noRule':
     'Recorded by hand. Flie sends nothing and checks no reference with a government service.',
   'dossier.limosaService': 'Open Limosa',
@@ -2063,4 +2061,24 @@ export const pagesEn = {
   'withholding.staleHint':
     'From 1 to 365 days. An operating choice for your office: Flie does not know how recent a check the law requires.',
   'withholding.settingSaved': 'Saved.',
+  'scope.chain.none': 'no subcontractors (from the chain)',
+  'scope.chain.one': 'one subcontractor (from the chain)',
+  'scope.chain.several': 'two or more subcontractors (from the chain)',
+  'scope.chain.unclear': 'a subcontractor with its own subcontractors (from the chain)',
+  'projectScope.fromChain':
+    'From the chain of companies below: your company is {role}, with {levels}. Change the chain to change them.',
+  'projectScope.chainWithoutOwn':
+    'The chain of companies below does not mark your company yet, so the subcontractors below it are not known. Add your company to it with “This is our company”.',
+  'projectScope.chainClient':
+    'The chain of companies below marks your company as the client. The declaration of works is a contractor’s duty, so it stays not decided; correct the chain if that is wrong.',
+  'chain.refused.reference': 'A declaration reference has 13 digits or letters, without I or O.',
+  'declarations.prefilled':
+    'Filled in from the project’s contract and its chain of companies. Check before saving.',
+  'officialIds.placePrefilled':
+    'Filled in from the site’s address and position. Check before saving.',
+  'officialIds.numberFromChain': 'Filled in from the chain of companies. Check before saving.',
+  'workers.numberFromChain': 'Also record company number {number} from the chain of companies',
+  'dossier.startsOn': 'starts {date}',
+  'dossier.withholdingLatest': 'Withholding check: {outcome}, {date}.',
+  'dossier.withholdingNone': 'No withholding check recorded.',
 } as const;

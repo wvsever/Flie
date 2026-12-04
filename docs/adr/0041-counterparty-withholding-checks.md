@@ -43,3 +43,11 @@ What the texts change for this slice:
 - **Private principals.** Neither part applies to a natural person ordering works only for private purposes, so a company working only for private customers is outside the regime for those works.
 
 RSZ's guidance, read later that day, names art. 15/1 of royal decree no. 38 of 27 July 1967 as the basis of the RSVZ 15% (works in immovable property only) and describes the 50% cap as how RSZ publishes the status, hiding the RSVZ part while the debt stays owed; the fine for a missed tax withholding is double the amount (art. 393 of the Income Tax Code). Still not recorded, and still not built: the wording of art. 15/1 and whether the 50% cap is law, retention of the proof ([Q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b](../open-questions-details.md#q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b)), and any amount, payment warning or service call.
+
+## Amendment: employers' numbers, and a link from the dossier (4 December 2026)
+
+Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. Follows the owner's rule that legal features reuse what Flie holds ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+
+- **Employers with an enterprise number are counterparties.** The list held only companies hired in a project's chain. It now also holds every active employer other than the company itself with a Belgian enterprise number recorded for official attendance ([ADR 0019](0019-official-identifiers.md)), so a subcontractor known only as an employer shows as **Unknown** until checked, and its number is not typed again. A foreign VAT number is not one the service reads, so it is left out.
+- **Filled in from the dossier.** The page reads `number` and `name` from its address, as the dossier's **Record a check** link sends them ([ADR 0031 amendment](0031-subcontractor-dossier.md#amendment-before-the-first-day-and-the-latest-withholding-check-4-december-2026)), and fills in the form; a number it cannot read is ignored. Nothing is recorded until the administrator saves.
+- The same counterparties let **Official identifiers** and the **Workers** page offer a chain's company number for an employer ([ADR 0019 amendment](0019-official-identifiers.md#amendment-filled-in-from-what-flie-holds-4-december-2026)). Still administrators only.

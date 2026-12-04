@@ -6169,7 +6169,13 @@ components:
         startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         declarationStatus: { type: string, enum: [not-declared, declared, not-required] }
-        declarationReference: { type: [string, 'null'], maxLength: 40 }
+        declarationReference:
+          type: [string, 'null']
+          description: >-
+            Checked only when declarationStatus is declared: RSZ's 13 characters, digits or
+            letters without I and O, the same rule as a site's declaration. Spaces are removed and
+            letters stored in capitals. Refused with reason format otherwise (ADR 0030 amendment
+            of 4 December 2026).
         declaredOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         declarationNote: { type: [string, 'null'], maxLength: 160 }
     DossierDocumentInput:
@@ -7700,6 +7706,10 @@ components:
         checks: { type: array, items: { $ref: '#/components/schemas/WithholdingCheck' } }
         counterparties:
           type: array
+          description: >-
+            Companies the company hired in any project's chain, and every other active employer
+            with a Belgian enterprise number recorded for official attendance (ADR 0041
+            amendment of 4 December 2026).
           items:
             type: object
             required: [companyNumber, name]

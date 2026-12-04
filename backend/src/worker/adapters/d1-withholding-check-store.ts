@@ -69,13 +69,20 @@ export class D1WithholdingCheckStore implements WithholdingCheckStore {
   }
 
   async counterparties(): Promise<Counterparty[]> {
-    // The companies the company itself hired: chain parties whose parent is the own company.
+    // The companies the company itself hired: chain parties whose parent is the own company,
+    // and every other active employer with a Belgian enterprise number recorded for official
+    // attendance (ADR 0041 amendment of 4 December 2026), so a number is typed once.
     const rows = await this.db
       .prepare(
-        `SELECT p.company_number, min(p.name) AS name
-         FROM project_chain_parties p JOIN project_chain_parties parent ON parent.id = p.parent_id
-         WHERE parent.own_company = 1 AND p.own_company = 0 AND p.company_number IS NOT NULL
-         GROUP BY p.company_number ORDER BY name, p.company_number LIMIT 5000`,
+        `SELECT company_number, min(name) AS name FROM (
+           SELECT p.company_number AS company_number, p.name AS name
+           FROM project_chain_parties p JOIN project_chain_parties parent ON parent.id = p.parent_id
+           WHERE parent.own_company = 1 AND p.own_company = 0 AND p.company_number IS NOT NULL
+           UNION ALL
+           SELECT o.number AS company_number, e.display_name AS name
+           FROM employer_official_ids o JOIN employers e ON e.id = o.employer_id
+           WHERE o.kind = 'enterprise' AND e.own_company = 0 AND e.state = 'active')
+         GROUP BY company_number ORDER BY name, company_number LIMIT 5000`,
       )
       .all<{ company_number: string; name: string }>();
     return rows.results.map((r) => ({ companyNumber: r.company_number, name: r.name }));

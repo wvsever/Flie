@@ -67,11 +67,22 @@ describe('the chain of a project', () => {
         name: 'Roofing (synthetic)',
         companyNumber: 'BE 0876 543 270',
         declarationStatus: 'declared',
-        declarationReference: 'SYNTH-30BIS-1',
+        declarationReference: 'synth30b 0000a',
         declaredOn: '2026-11-02',
       }),
     );
-    expect(roofer.declarationReference).toBe('SYNTH-30BIS-1');
+    // The same 13-character rule as a site's declaration, in capitals (ADR 0030 amendment).
+    expect(roofer.declarationReference).toBe('SYNTH30B0000A');
+    const free = await add({
+      role: 'subcontractor',
+      parentId: main.id,
+      name: 'Free text (synthetic)',
+      declarationStatus: 'declared',
+      declarationReference: 'SYNTH-30BIS-1',
+      declaredOn: '2026-11-02',
+    });
+    expect(free.status).toBe(422);
+    expect(await reason(free)).toBe('format');
 
     const list = await call(`/api/v1/projects/${PROJECT}/chain`, { cookie: admin });
     expect((await json<{ parties: Party[] }>(list)).parties.map((p) => p.role)).toEqual([
@@ -159,6 +170,9 @@ describe('the chain of a project', () => {
   it('is for administrators only', async () => {
     for (const cookie of [supervisor, worker]) {
       expect((await call(`/api/v1/projects/${PROJECT}/chain`, { cookie })).status).toBe(403);
+      // Neither the chain nor the projects that prefill a site's declaration reach a supervisor,
+      // so no other site's contract or reference is ever filled in for one (ADR 0030 amendment).
+      expect((await call('/api/v1/projects', { cookie })).status).toBe(403);
       expect((await add({ role: 'client', name: 'X' }, cookie)).status).toBe(403);
     }
     expect((await call(`/api/v1/projects/${PROJECT}/chain`)).status).toBe(401);

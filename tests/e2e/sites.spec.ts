@@ -194,12 +194,77 @@ test('an administrator records the chain of companies on a project and a declara
   const roofer = row.getByRole('listitem').filter({ hasText: 'Roofing (synthetic)' });
   await roofer.getByRole('button', { name: 'Record the declaration' }).click();
   await roofer.getByLabel('Declaration of works').selectOption('declared');
+  // One rule for every declaration reference: RSZ's 13 characters (ADR 0030 amendment).
   await roofer.getByLabel('Declaration reference').fill('SYNTH-30BIS-1');
   await roofer.getByLabel('Declared on').fill('2026-11-02');
   await roofer.getByRole('button', { name: 'Save' }).click();
-  await expect(roofer).toContainText('Declared: reference SYNTH-30BIS-1');
+  await expect(row).toContainText('13 digits or letters, without I or O');
+  await roofer.getByLabel('Declaration reference').fill('SYNTH30B0000A');
+  await roofer.getByRole('button', { name: 'Save' }).click();
+  await expect(roofer).toContainText('Declared: reference SYNTH30B0000A');
   await expect(
     row.getByRole('link', { name: 'Open the official declaration service' }),
   ).toBeVisible();
+
+  // The company's own contract, declared: what a site's declaration will start from.
+  const own = row.getByRole('listitem').filter({ hasText: 'Synthetic Builders · Main contractor' });
+  await own.getByRole('button', { name: 'Record the declaration' }).click();
+  await own.getByLabel('Declaration of works').selectOption('declared');
+  await own.getByLabel('Declaration reference').fill('SYNTH30B0000B');
+  await own.getByLabel('Declared on').fill('2026-11-02');
+  await own.getByRole('button', { name: 'Save' }).click();
+  await expect(own).toContainText('Declared: reference SYNTH30B0000B');
+
+  // The project's scope shows what the chain says instead of asking it again (ADR 0042).
+  await row.getByText('Contract and chain').click();
+  await expect(row.locator('[data-scope="from-chain"]')).toContainText(
+    'your company is main contractor, with one level of subcontractors',
+  );
+  await expect(row.locator('[data-scope="role"]')).toHaveCount(0);
+  await expect(row.locator('[data-scope="levels"]')).toHaveCount(0);
   await expectNoAxeViolations(page);
+
+  // A site of this project starts its declaration and its official place from what Flie holds.
+  const siteId = await page.evaluate(async (projectLabel) => {
+    const { projects } = (await (await fetch('/api/v1/projects')).json()) as {
+      projects: { id: string; label: string }[];
+    };
+    const project = projects.find((candidate) => candidate.label === projectLabel);
+    const response = await fetch('/api/v1/worksites', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        label: `${projectLabel} site`,
+        address: 'Voorbeeldstraat 12 bus 3, 9000 Gent',
+        latitude: 51.05,
+        longitude: 3.72,
+        projectId: project?.id,
+      }),
+    });
+    return ((await response.json()) as { id: string }).id;
+  }, label);
+  await page.goto(`/sites/${siteId}`);
+  const card = page.getByRole('region', { name: 'Declaration of works' });
+  await expect(card.getByLabel('Declaration reference')).toHaveValue('SYNTH30B0000B');
+  await expect(card).toContainText('Filled in from the project’s contract and its chain');
+
+  await page.goto('/official-identifiers');
+  const places = page.getByRole('region', { name: 'Places of work' });
+  await places.getByLabel('Site').selectOption({ label: `${label} site` });
+  await expect(places.getByLabel('Post code')).toHaveValue('9000');
+  await expect(places.getByLabel('Street')).toHaveValue('Voorbeeldstraat');
+  await expectNoAxeViolations(page);
+
+  // Leave the shared demo data as the other tests expect it.
+  const archived = await page.evaluate(async (id) => {
+    const site = (await (await fetch(`/api/v1/worksites/${id}`)).json()) as { version: number };
+    return (
+      await fetch(`/api/v1/worksites/${id}`, {
+        method: 'PATCH',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ state: 'archived', version: site.version }),
+      })
+    ).status;
+  }, siteId);
+  expect(archived).toBe(200);
 });
