@@ -422,6 +422,9 @@ export const pagesNl: PageMessages = {
   'compliance.noSites': 'Geen actieve werven om na te kijken.',
   'compliance.next': 'Volgende stap:',
   'compliance.toDecide': 'Om te bepalen:',
+  'compliance.installation': 'Voor de hele installatie',
+  'compliance.installationLine':
+    'Nog niet bepaald voor de hele installatie: {obligations}. Om te bepalen: {next}.',
   'compliance.why': 'Waarom:',
   'compliance.notApplicable': 'Niet van toepassing ({count})',
   'compliance.sources': 'Regels en bronnen',
@@ -519,8 +522,6 @@ export const pagesNl: PageMessages = {
     'Registreer zelf elke aankomst en elk vertrek in Check In and Out at Work (CIaO), op het moment zelf.',
   'myDuties.action.register-start-end-breaks':
     'Registreer zelf je begin, einde en pauzes in Check In and Out at Work (CIaO).',
-  'myDuties.unknown': 'Nog niet bekend: {obligations}. Vraag het aan je ploegbaas.',
-  'myDuties.none': 'De vastgelegde regels vragen hier vandaag geen registratie van jou.',
   'myDuties.notAdvice':
     'Volgens de regels en feiten die Flie heeft vastgelegd. Flie registreert niet voor jou.',
   'myDuties.offline': 'Je plichten voor vandaag verschijnen als je online bent.',
@@ -1554,7 +1555,6 @@ export const pagesNl: PageMessages = {
   'planZones.keptDone': 'Planning behouden met je reden.',
   'planZones.notChecked': 'Niet gecontroleerd ({count})',
   'planZones.notCheckedItem': '{vehicle} bij {site} op {date}: {why}',
-  'planZones.why.no-zone': 'de werf ligt in geen ingevulde zone',
   'planZones.why.no-rule': 'op die dag geldt geen regel van {zone}',
   'planZones.why.vehicle-facts': 'de uitstoot van het voertuig is niet ingevuld',
   'planZones.why.not-covered': 'de regel van {zone} zegt niets over deze brandstof en categorie',
@@ -1803,7 +1803,8 @@ export const pagesNl: PageMessages = {
   'planSafety.allClear':
     'Iedereen die deze week gepland is, heeft wat je bedrijf op hun werven vraagt.',
   'planSafety.item': '{name} op {site} op {date}',
-  'planSafety.record': 'Vul het in in het dossier',
+  'planSafety.itemDays': '{name} op {site}: {days} geplande dagen, van {from} tot {to}',
+  'planSafety.open': 'Vul het in voor {name} in het dossier',
   'mySafety.title': 'Mijn veiligheidskwalificaties',
   'mySafety.hint':
     'Zoals je bedrijf ze invulde. Vraag het kantoor als er iets niet klopt of ontbreekt.',

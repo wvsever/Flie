@@ -92,6 +92,35 @@ describe('PlanSafety', () => {
     expect(root.textContent).toContain('A warning never blocks the plan or the hours worked.');
     // Nothing is written: a warning offers the dossier, never a block.
     expect(root.querySelector('button')).toBeNull();
-    expect(root.querySelector('a[href="/dossier"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/dossier#worker-kim"]')?.textContent).toContain(
+      'Record it for Kim (demo) in the dossier',
+    );
+  });
+
+  it('says a gap once for the planned days it covers', async () => {
+    const days = ['2026-12-08', '2026-12-09', '2026-12-10'].map((date) => ({
+      workerId: 'kim',
+      workerName: 'Kim (demo)',
+      worksiteId: 'harbour',
+      worksiteLabel: 'Harbour Lane 12 (demo)',
+      date,
+    }));
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(PlanSafety);
+    fixture.componentRef.setInput('shifts', days);
+    fixture.detectChanges();
+    await settle(fixture);
+    http.expectOne('/api/v1/safety').flush({
+      requirements: [{ worksiteId: 'harbour', kinds: ['work-at-height'], version: 1 }],
+      qualifications: [],
+    });
+    await settle(fixture);
+    root = fixture.nativeElement as HTMLElement;
+    const warnings = [...root.querySelectorAll('.warning')].map((li) => li.textContent);
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain('Kim (demo) at Harbour Lane 12 (demo): 3 planned days,');
   });
 });

@@ -177,6 +177,16 @@ export async function listWorkers(
   );
 }
 
+/**
+ * The posting status a new engagement starts with (ADR 0032, amendment of 4 December 2026): the
+ * company's own employees are employed by it here, so there is no posting question to ask about
+ * them; for any other employer it stays unknown until the office records it. An administrator can
+ * still change either in the dossier.
+ */
+function initialPosting(employer: Pick<Employer, 'ownCompany'>): 'domestic' | 'unknown' {
+  return employer.ownCompany ? 'domestic' : 'unknown';
+}
+
 export async function createWorker(
   deps: SiteDeps,
   actor: Actor | null,
@@ -212,7 +222,7 @@ export async function createWorker(
     employerId,
     startsOn: body['startsOn'],
     endsOn: null,
-    postingStatus: 'unknown',
+    postingStatus: initialPosting(employer),
     postingNote: null,
     version: 1,
   };
@@ -295,7 +305,7 @@ export async function addEngagement(
     workerId,
     employerId,
     ...range,
-    postingStatus: 'unknown',
+    postingStatus: initialPosting(employer),
     postingNote: null,
     version: 1,
   };

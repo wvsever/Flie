@@ -419,6 +419,9 @@ export const pagesEn = {
   'compliance.noSites': 'No active sites to check.',
   'compliance.next': 'Next:',
   'compliance.toDecide': 'To decide:',
+  'compliance.installation': 'For the whole installation',
+  'compliance.installationLine':
+    'Not decided yet for the whole installation: {obligations}. To decide: {next}.',
   'compliance.why': 'Why:',
   'compliance.notApplicable': 'Not applicable ({count})',
   'compliance.sources': 'Rules and sources',
@@ -515,8 +518,6 @@ export const pagesEn = {
     'Register every arrival and departure yourself in Check In and Out at Work (CIaO), when it happens.',
   'myDuties.action.register-start-end-breaks':
     'Register your start, end and breaks yourself in Check In and Out at Work (CIaO).',
-  'myDuties.unknown': 'Not known yet: {obligations}. Ask your supervisor.',
-  'myDuties.none': 'The recorded rules ask no registration of you here today.',
   'myDuties.notAdvice':
     'From the rules and facts Flie has recorded. Flie does not register for you.',
   'myDuties.offline': 'Your duties for today are shown when you are online.',
@@ -1531,7 +1532,6 @@ export const pagesEn = {
   'planZones.keptDone': 'Plan kept with your reason.',
   'planZones.notChecked': 'Not checked ({count})',
   'planZones.notCheckedItem': '{vehicle} at {site} on {date}: {why}',
-  'planZones.why.no-zone': 'the site is in no recorded zone',
   'planZones.why.no-rule': 'no rule of {zone} applies on that day',
   'planZones.why.vehicle-facts': 'the vehicle’s emissions are not recorded',
   'planZones.why.not-covered': 'the rule of {zone} does not cover this fuel and category',
@@ -1780,7 +1780,8 @@ export const pagesEn = {
   'planSafety.allClear':
     'Everyone planned this week holds what your company requires on their sites.',
   'planSafety.item': '{name} at {site} on {date}',
-  'planSafety.record': 'Record it in the dossier',
+  'planSafety.itemDays': '{name} at {site}: {days} planned days, {from} to {to}',
+  'planSafety.open': 'Record it for {name} in the dossier',
   'mySafety.title': 'My safety qualifications',
   'mySafety.hint':
     'As your company recorded them. Ask the office if something is wrong or missing.',

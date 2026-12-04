@@ -83,7 +83,7 @@ describe('the plan warnings', () => {
     ],
   };
 
-  it('warns once per worker, site and day where a required kind is missing or expired', () => {
+  it('warns where a required kind is missing or expired, never twice for one day', () => {
     const warnings = planWarnings(
       [
         shift('robin', 'harbour', '2026-12-09'),
@@ -95,9 +95,30 @@ describe('the plan warnings', () => {
       ],
       safety,
     );
-    expect(warnings.map((w) => `${w.date} ${w.workerId} ${w.lacks[0]?.why ?? ''}`)).toEqual([
+    expect(warnings.map((w) => `${w.from} ${w.workerId} ${w.lacks[0]?.why ?? ''}`)).toEqual([
       '2026-12-08 kim none',
       '2026-12-09 robin ended',
+    ]);
+  });
+
+  it('says the same gap once for the days it covers, per worker and site', () => {
+    const warnings = planWarnings(
+      [
+        shift('kim', 'harbour', '2026-12-10'),
+        shift('kim', 'harbour', '2026-12-08'),
+        shift('kim', 'harbour', '2026-12-09'),
+        shift('robin', 'harbour', '2026-12-08'),
+        shift('robin', 'harbour', '2026-12-09'),
+        shift('robin', 'harbour', '2026-12-10'),
+      ],
+      safety,
+    );
+    expect(
+      warnings.map((w) => [w.workerId, w.from, w.to, w.days, w.lacks.map((l) => l.why)]),
+    ).toEqual([
+      ['kim', '2026-12-08', '2026-12-10', 3, ['none']],
+      // Robin's record covers the 8th; the 9th and 10th lack it alike.
+      ['robin', '2026-12-09', '2026-12-10', 2, ['ended']],
     ]);
   });
 

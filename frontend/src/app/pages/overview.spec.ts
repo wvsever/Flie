@@ -220,17 +220,15 @@ describe('Overview', () => {
       return fixture.nativeElement as HTMLElement;
     }
 
-    it('counts what is not ready today and tomorrow, linking a supervisor to Obligations', async () => {
+    it('counts what is not ready, only on days with something, linking a supervisor to Obligations', async () => {
       const root = await renderAs('supervisor', true);
       expect(root.textContent).toContain('Not ready to start yet:');
       const links = [...root.querySelectorAll('a[href*="#ready"]')].map((a) => [
         a.getAttribute('href'),
         a.textContent.trim(),
       ]);
-      expect(links).toEqual([
-        ['/obligations#ready-today', 'Today: 1 gaps and 1 open questions'],
-        ['/obligations#ready', 'Tomorrow: 0 gaps and 0 open questions'],
-      ]);
+      // Tomorrow has nothing to say, so it is not listed.
+      expect(links).toEqual([['/obligations#ready-today', 'Today: 1 gaps and 1 open questions']]);
     });
 
     it('links an administrator to the Plan page, and says nothing when all is ready', async () => {

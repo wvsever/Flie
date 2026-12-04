@@ -1,6 +1,6 @@
 # ADR 0031 — A subcontractor and posted-worker dossier, recorded by hand
 
-Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC4](../belgian-construction-plan.md#ticket-bc4). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](../decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd).
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC4](../belgian-construction-plan.md#ticket-bc4). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](../decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd). The amendment of 4 December 2026 is proposed, awaiting the owner's acceptance.
 
 ## Context
 
@@ -37,3 +37,11 @@ Where the build differs in detail from the decision above, as accepted:
 - **The page lists every current document per kind**, in the order they start, so an old and a new A1 can stand side by side until the old one is withdrawn. Corrections on the page cover the reference, the last day and whether the original was seen; the API also takes a note, which the page does not offer yet.
 - **Employers are never deleted** ([ADR 0005](0005-worksite-access-and-effective-dates.md)), so an employer's documents stay while it exists; once it is archived they no longer show. A worker's documents go with the worker under ended-record retention and on erasure, and are in their personal data export.
 - **The first download** grew by about 110 bytes for the menu entry and the route, to 299.96 of 300.00 kB. An `@defer` block for the Overview line was tried and dropped: it pulled Angular's defer runtime, about 8 kB, into the main chunk.
+
+## Amendment: the company's own employees start as domestic (4 December 2026)
+
+Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681).
+
+**Context.** The decision above made *unknown* the default posting status for every new engagement and said that Flie never infers it from the employer. Since the ready-to-start check ([ADR 0032](0032-ready-to-start-check.md)) reads it, every engagement with the company itself, which is most of an installation's workers, was an open question every day until the office set each one by hand: work that saves nothing, since the company is the employer recording the engagement.
+
+**Decision.** A new engagement, with a new worker or a later one, starts as *domestic* when its employer is the one the installation marks as the company itself (`ownCompany`), and as *unknown* for any other employer. The server sets it from the stored employer record, never from the request. An administrator can still change it in the dossier. Engagements recorded before this amendment are not rewritten: no migration changes a status a person may have chosen; instead the ready-to-start check asks nothing about the posting of the company's own employees whatever their recorded status ([ADR 0032](0032-ready-to-start-check.md) amendment of the same day). For other employers nothing changes: their status stays a question for the office, and the posted-worker questions (Limosa, A1) stay as they are.

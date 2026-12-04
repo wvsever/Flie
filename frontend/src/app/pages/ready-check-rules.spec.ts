@@ -103,6 +103,49 @@ describe('readyCheck', () => {
     expect(check.readyWorkers).toEqual([]);
   });
 
+  it('asks nothing about the posting of the company’s own employees, even when recorded as unknown', () => {
+    const own: Worker = worker('w1', 'Ana (synthetic)', 'unknown');
+    const check = readyCheck(
+      inputs({
+        workers: [
+          {
+            ...own,
+            engagements: own.engagements.map((engagement) => ({
+              ...engagement,
+              ownCompany: true,
+            })),
+          },
+        ],
+      }),
+    );
+    expect(check.items).toEqual([]);
+    expect(check.readyWorkers).toEqual(['Ana (synthetic)']);
+  });
+
+  it('leaves an unknown that comes from the installation to the Obligations page', () => {
+    const check = readyCheck(
+      inputs({
+        compliance: compliance([
+          site('s1', 'Harbour Lane', 'd1', [
+            evaluation({
+              state: 'unknown',
+              reason: 'rule-not-validated',
+              nextAction: 'ask-adviser',
+            }),
+            evaluation({
+              obligation: 'attendance-ciao-construction',
+              state: 'unknown',
+              reason: 'start-date-unknown',
+              nextAction: 'configure-ciao-start',
+            }),
+          ]),
+        ]),
+      }),
+    );
+    expect(check.items).toEqual([]);
+    expect(check.readySites).toEqual(['Harbour Lane']);
+  });
+
   it('reports a qualification that ended before the day, unless a later one of the same name is current', () => {
     const check = readyCheck(
       inputs({

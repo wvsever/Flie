@@ -69,26 +69,26 @@ describe('MyDuties', () => {
     return (fixture.nativeElement as HTMLElement).textContent.replace(/\s+/g, ' ');
   }
 
-  it('says what the person registers, and what is not known yet, per site', async () => {
+  it('says what the person registers, and leaves the unknowns to the office', async () => {
     const text = await render(DUTIES);
     expect(text).toContain('My duties today');
-    expect(text).toContain('Harbour Lane 12');
     expect(text).toContain('Register every arrival and departure yourself');
     expect(text).toContain('a registration more than 10 minutes late is refused');
-    // An unknown is never shown as nothing to do.
-    expect(text).toContain('Not known yet: Arrival and departure in Check In and Out at Work');
-    expect(text).toContain('Ask your supervisor.');
+    // The unknown at the yard is the office's to settle, never a daily question to the worker
+    // (ADR 0025 amendment of 4 December 2026); with one site left, its name is not repeated.
+    expect(text).not.toContain('Not known yet');
+    expect(text).not.toContain('Harbour Lane yard');
     expect(text).toContain('Flie does not register for you.');
   });
 
-  it('says so when the rules ask nothing, and shows nothing without a site', async () => {
-    const [first] = DUTIES.sites;
-    if (first === undefined) throw new Error('fixture');
+  it('shows nothing when the rules ask nothing of the person, or without a site', async () => {
+    const [first, second] = DUTIES.sites;
+    if (first === undefined || second === undefined) throw new Error('fixture');
     const quiet = await render({
       ...DUTIES,
-      sites: [{ ...first, evaluations: [duty('attendance-ciaw', 'not-applicable', null)] }],
+      sites: [{ ...first, evaluations: [duty('attendance-ciaw', 'not-applicable', null)] }, second],
     });
-    expect(quiet).toContain('The recorded rules ask no registration of you here today.');
+    expect(quiet.trim()).toBe('');
     TestBed.resetTestingModule();
     expect((await render({ ...DUTIES, sites: [] })).trim()).toBe('');
   });

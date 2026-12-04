@@ -78,13 +78,20 @@ export interface PlannedVisit {
   readonly date: string;
 }
 
+/**
+ * What a worker lacks at one site over the days shown, said once (ADR 0039 amendment of
+ * 4 December 2026): the planned days with the same missing kinds, from the first to the last.
+ */
 export interface SafetyWarning {
   readonly key: string;
   readonly workerId: string;
   readonly workerName: string;
   readonly worksiteId: string;
   readonly worksiteLabel: string;
-  readonly date: string;
+  /** The first and last planned day it applies to, and how many planned days that is. */
+  readonly from: string;
+  readonly to: string;
+  readonly days: number;
   readonly lacks: readonly SafetyLack[];
 }
 
@@ -97,22 +104,44 @@ export function requiredAt(
 }
 
 /**
- * One warning per planned worker, site and day where the worker lacks a kind the site requires,
- * by day and then in planning order.
+ * One warning per planned worker, site and set of missing kinds, with the planned days it covers,
+ * so a week of shifts does not repeat the same gap each day; by first day, then in planning order.
  */
 export function planWarnings(
   shifts: readonly PlannedVisit[],
   safety: SafetyAnswer,
 ): SafetyWarning[] {
   const warnings = new Map<string, SafetyWarning>();
-  for (const shift of shifts) {
-    const key = `${shift.date}/${shift.workerId}/${shift.worksiteId}`;
-    if (warnings.has(key)) continue;
+  const seen = new Set<string>();
+  const ordered = [...shifts].sort((a, b) => a.date.localeCompare(b.date));
+  for (const shift of ordered) {
+    const visit = `${shift.date}/${shift.workerId}/${shift.worksiteId}`;
+    if (seen.has(visit)) continue;
+    seen.add(visit);
     const required = requiredAt(safety.requirements, shift.worksiteId);
     if (required.length === 0) continue;
     const records = safety.qualifications.filter((record) => record.workerId === shift.workerId);
     const lacks = lacking(required, records, shift.date);
-    if (lacks.length > 0) warnings.set(key, { key, ...shift, lacks });
+    if (lacks.length === 0) continue;
+    const what = lacks.map((lack) => `${lack.kind}:${lack.why}:${lack.on ?? ''}`).join(',');
+    const key = `${shift.workerId}/${shift.worksiteId}/${what}`;
+    const existing = warnings.get(key);
+    warnings.set(
+      key,
+      existing === undefined
+        ? {
+            key,
+            workerId: shift.workerId,
+            workerName: shift.workerName,
+            worksiteId: shift.worksiteId,
+            worksiteLabel: shift.worksiteLabel,
+            from: shift.date,
+            to: shift.date,
+            days: 1,
+            lacks,
+          }
+        : { ...existing, to: shift.date, days: existing.days + 1 },
+    );
   }
-  return [...warnings.values()].sort((a, b) => a.date.localeCompare(b.date));
+  return [...warnings.values()];
 }

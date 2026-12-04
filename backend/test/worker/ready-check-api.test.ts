@@ -22,7 +22,7 @@ interface Answer {
   plan: 'draft' | 'published';
   unpublished: boolean;
   shifts: { workerId: string; workerName: string; worksiteId: string; worksiteLabel: string }[];
-  workers: { id: string; engagements: { postingStatus: string }[] }[];
+  workers: { id: string; engagements: { postingStatus: string; ownCompany: boolean }[] }[];
   documents: Record<string, unknown>[];
   worksites: { id: string }[];
   permits: { worksiteId: string }[];
@@ -90,6 +90,15 @@ describe('the ready-to-start check reads', () => {
     );
     expect(answer.worksites.map((site) => site.id).sort()).toEqual(
       [SITE.harbour, SITE.yard].sort(),
+    );
+    // Kim works for the roofing subcontractor: the posting question stays open for the office.
+    expect(
+      answer.workers.map((worker) => [worker.id, worker.engagements[0]?.ownCompany]).sort(),
+    ).toEqual(
+      [
+        [KIM, false],
+        [ROBIN, true],
+      ].sort(),
     );
     await publish();
     expect((await json<Answer>(await read(admin))).unpublished).toBe(false);
@@ -164,8 +173,10 @@ describe('the ready-to-start check reads', () => {
     const text = JSON.stringify(answer);
     for (const secret of ['SYNTH-LIMOSA-0001', 'SYNTH-VCA-0001', 'SYNTH-WP-0001', 'Synthetic note'])
       expect(text).not.toContain(secret);
+    // Robin works for the company itself: recorded as unknown before new engagements started as
+    // domestic, and flagged as its own so the check asks nothing (amendment of 4 December 2026).
     expect(answer.workers[0]?.engagements).toEqual([
-      { startsOn: '2026-01-05', endsOn: null, postingStatus: 'unknown' },
+      { startsOn: '2026-01-05', endsOn: null, postingStatus: 'unknown', ownCompany: true },
     ]);
   });
 

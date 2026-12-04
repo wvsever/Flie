@@ -6,7 +6,7 @@ import {
   signal,
   type OnInit,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type {
   DossierAnswer,
@@ -123,7 +123,7 @@ interface EmployerSection {
           />
 
           @for (line of section.workers; track line.worker.id) {
-            <div class="worker">
+            <div class="worker" [id]="'worker-' + line.worker.id">
               <h3>{{ line.worker.displayName }}</h3>
               <form
                 novalidate
@@ -200,6 +200,8 @@ export class Dossier implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
+  /** A worker a link opened, such as a safety warning on the Plan page: shown once loaded. */
+  private fragment = inject(ActivatedRoute).snapshot.fragment;
 
   protected readonly limosa = LIMOSA_SERVICE;
   protected readonly kbo = KBO_SERVICE;
@@ -269,6 +271,12 @@ export class Dossier implements OnInit {
       this.dossier.set(dossier);
       this.safety.set(safety);
       this.error.set(null);
+      const target = this.fragment;
+      this.fragment = null;
+      // Angular renders the new list before the next frame's callbacks run; the browser's own
+      // scheduling keeps afterNextRender, and its weight, out of the first download.
+      if (target !== null)
+        requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView());
     } catch (error: unknown) {
       this.fail(error);
     }

@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, openFromMore, signInAs } from './support';
+import { expectNoAxeViolations, signInAs } from './support';
 
 // BC8, ADR 0039: the company requires a qualification on a site; the plan warns for a planned
 // worker who lacks it until it is recorded; a supervisor reads validity only; a worker sees their
@@ -87,9 +87,11 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   await expect(plan).toContainText('A warning never blocks the plan or the hours worked.');
   await expectNoAxeViolations(page);
 
-  // Recording the course in the dossier clears the warning.
-  await openFromMore(page, 'Dossier');
+  // The warning opens the worker in the dossier, where recording the course clears it.
+  await warning.getByRole('link', { name: `Record it for ${name} in the dossier` }).click();
+  await expect(page).toHaveURL(/\/dossier#worker-/);
   const block = page.locator('.worker').filter({ hasText: name });
+  await expect(block).toBeInViewport();
   await block.getByText('Add a safety qualification').click();
   const form = block.getByRole('form', { name: `Add a safety qualification for ${name}` });
   await form.getByLabel('Qualification').selectOption('first-aid');

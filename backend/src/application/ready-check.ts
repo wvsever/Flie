@@ -54,6 +54,12 @@ export interface ReadyWorker {
     readonly startsOn: string;
     readonly endsOn: string | null;
     readonly postingStatus: 'unknown' | 'domestic' | 'posted' | 'exempt';
+    /**
+     * Whether the employer is the company itself (amendment of 4 December 2026): its own
+     * employees raise no posting question, even on an engagement recorded before new ones
+     * started as domestic.
+     */
+    readonly ownCompany: boolean;
   }[];
 }
 
@@ -130,10 +136,11 @@ export async function readyCheckInputs(
 
   const workerIds = new Set(shifts.map((shift) => shift.workerId));
   const siteIds = [...new Set(shifts.map((shift) => shift.worksiteId))];
-  const [workers, engagements, documents, worksites, permits, records, requirements] =
+  const [workers, engagements, employers, documents, worksites, permits, records, requirements] =
     await Promise.all([
       deps.store.listWorkers(),
       deps.store.listEngagements(),
+      workerIds.size === 0 ? Promise.resolve([]) : deps.store.listEmployers(),
       workerIds.size === 0 ? Promise.resolve([]) : deps.dossier.list(),
       siteIds.length === 0 ? Promise.resolve([]) : deps.store.listWorksites(siteIds),
       siteIds.length === 0 ? Promise.resolve([]) : deps.permits.list(siteIds),
@@ -142,6 +149,7 @@ export async function readyCheckInputs(
     ]);
   const workerName = new Map(workers.map((worker) => [worker.id, worker.displayName]));
   const siteLabel = new Map(worksites.map((site) => [site.id, site.label]));
+  const own = new Set(employers.filter((employer) => employer.ownCompany).map((e) => e.id));
 
   return ok({
     date,
@@ -166,6 +174,7 @@ export async function readyCheckInputs(
             startsOn: engagement.startsOn,
             endsOn: engagement.endsOn,
             postingStatus: engagement.postingStatus ?? 'unknown',
+            ownCompany: own.has(engagement.employerId),
           })),
       })),
     documents: documents.flatMap((document) =>

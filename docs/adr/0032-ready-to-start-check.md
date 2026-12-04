@@ -1,6 +1,6 @@
 # ADR 0032 — A ready-to-start check, worked out in the browser
 
-Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d). The [amendment for a supervisor's view and a count on the Overview](#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026) is proposed, awaiting acceptance.
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d). The [amendment for a supervisor's view and a count on the Overview](#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026) is proposed, awaiting acceptance. The amendment of 4 December 2026 is proposed, awaiting the owner's acceptance.
 
 ## Context
 
@@ -62,3 +62,12 @@ Status: proposed, awaiting the project owner's acceptance. Built locally with sy
 ## Implementation note: the declaration of works as a validated rule (4 December 2026)
 
 Since [ADR 0042](0042-declaration-of-works-rule.md), the compliance catalogue decides whether the company must declare the works on a site's project. The check followed the first slice in reporting every planned site without a recorded declaration as a gap, which would now contradict that rule for works below the thresholds. A site without a recorded declaration is no longer a gap when the declaration of works is *not applicable* for the company; it stays a gap when the rule answers *required* or *unknown*, or gives no answer. Where no declaration is expected, any other rule that still lacks one is shown as an open question instead of being hidden behind the gap. This changes only which gaps are shown, for administrators and supervisors alike; the check still never states that a declaration exists.
+
+## Amendment: fewer repeated questions (4 December 2026)
+
+Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that an unclear rule is flagged once with a next step and that Flie must not add to the administrative burden.
+
+- **No posting question about the company's own employees.** `GET /ready-check` now says for each engagement whether its employer is the company itself (`ownCompany`, from the stored employer, for administrators and supervisors alike; it reveals no more than the employer the office already records). The check no longer reports *how this person is engaged is not recorded* for those engagements, so an engagement recorded as unknown before new ones started as domestic ([ADR 0031](0031-subcontractor-dossier.md) amendment of the same day) is not flagged daily either. Workers of other employers keep the question, and a posted worker without a current Limosa or A1 keeps theirs.
+- **Installation-wide unknowns are not repeated per site.** An obligation that is not decided because the project has not validated a rule or period, or because the CIaO start date is not set, is the same on every site and every day. The check leaves it out; the Obligations page says it once with its next step ([ADR 0025](0025-compliance-engine.md) amendment of the same day). Unknowns from a site's own facts stay.
+- **Only the days with something to say.** The Overview count lists today and tomorrow only when that day has a gap or an open question, so it never shows *Today: 0 gaps and 0 open questions*.
+- **Unchanged.** Gaps from the installation's own records, the scope rules, and the rule that the check never blocks planning, publishing or time recording.
