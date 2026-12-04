@@ -241,6 +241,14 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8',
   },
   {
+    id: 'rsvz-withholding',
+    title: 'RSVZ, withholding in the social status of the self-employed (guidance)',
+    url: 'https://www.rsvz-inasti.fgov.be/nl/inhoudingsplicht-het-sociaal-statuut-van-de-zelfstandigen',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796',
+  },
+  {
     id: 'royal-decree-38-1967',
     title:
       'Royal decree no. 38 of 27 July 1967 on the social status of the self-employed, consolidated to amendments published by 1 June 2026 (arts. 15/1 and 17bis)',

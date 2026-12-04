@@ -102,6 +102,7 @@ FisconetPlus keeps one document per article. `fetch` saves the article's HTML fr
 | `rsz-withholding-overview` | [RSZ](https://www.socialsecurity.be/site_nl/employer/applics/30bis/index.htm?type=freelancer), HTML page | fetch | 48,775 | `40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600` |
 | `rsz-withholding-faq-invoice` | [RSZ](https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm), HTML page | fetch | 46,261 | `57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849` |
 | `rsz-withholding-faq-other` | [RSZ](https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/answer.htm), HTML page | fetch | 28,021 | `9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8` |
+| `rsvz-withholding` | [RSVZ](https://www.rsvz-inasti.fgov.be/nl/inhoudingsplicht-het-sociaal-statuut-van-de-zelfstandigen), HTML page | fetch | 58,257 | `3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796` |
 
 A consolidated text changes when the law changes, so a different hash from `fetch` means: read what changed before relying on the copy.
 
@@ -164,9 +165,17 @@ Read on 4 December 2026 from the FisconetPlus copies above. Articles 402 to 408 
 
 **Parliamentary documents** (Chamber, DOC 55 3697/010, the committee report of 14 December 2023, and 3697/016, the text adopted by the committees on 18 December 2023, both supplied by the project owner): the adopted art. 65 matches the consolidated art. 15/1 word for word, in French "et telle que visée à l'article 55" too. The minister presented the measure as 15% of the invoice paid to RSVZ when the invoicing company has social debts above €2,500, for construction and cleaning, where almost 75% of unpaid self-employed contributions are recorded, for professionals only, not private persons or co-ownership managers. In the debate a member read the exclusion as: a subcontractor already under the RSZ **and** tax withholding is not subject to the new one; the minister did not comment on that point. The current indexed amounts were not read from an official source.
 
-**The 50% cap** is not stated anywhere. It follows from the last exclusion in § 1, 5°: the self-employed debts do not count where the contractor already has a debt under art. 30bis or 30ter **and** under art. 55, so the RSVZ 15% drops out exactly when 35% and 15% already apply, which is what RSZ's publication shows. Whether "en" there means both or either is for a person to confirm; RSZ's description fits "both".
+**RSVZ's own page** (guidance, fetched the same day, the copy `rsvz-withholding`) adds what the article does not:
 
-**Not read:** the royal decree that sets how the RSVZ part is paid and refunded (RSZ says it goes to RSZ's account "Retenue Sociale Inhoudingen"), and the extension to cleaning that the guidance mentions for 2026. Advances and credit notes are not addressed in any text read. Partial payments are covered ("een deel of het geheel van de prijs"); advances and credit notes are not addressed.
+- **Start:** the withholding applies **from 30 October 2026**, introduced in phases by the size of the combined debt, largest debts first. The article's Justel version date of 1 July 2024 is therefore not the day principals had to start withholding. The text that sets 30 October 2026 and the phases was not read.
+- **Threshold for 2026:** debts up to **€2,647.00** (reference year 2026, indexed each year) do not count.
+- **Fine:** 15% of the invoice total, capped at **€10,578.23** for 2026, indexed each year; a fine can itself turn the principal red on Check Inhoudingsplicht.
+- **The exclusion means both:** a company is not shown with self-employed debts if it is already shown with debts at RSZ **and** with tax debts at FOD Financiën. The 50% scenario (35% plus 15%) "implies there are no tax debts", and the total withheld across all regimes can never exceed 50% of the invoice excluding VAT.
+- **Status and payment:** there is no separate status; checkinhoudingsplicht.be shows the percentage to withhold under "Sociale Zekerheid" and gives the structured reference for the payment, which goes to RSVZ. A red status is valid only at the moment it is consulted; a green or grey status is valid until the next monthly update (the Friday after the last Thursday of the month), unless the obligation ends sooner. Cleaning is named alongside construction. A secured web service, Billretainment, checks many companies at once and prepares the payments.
+
+**The 50% cap** is not stated anywhere. It follows from the last exclusion in § 1, 5°: the self-employed debts do not count where the contractor already has a debt under art. 30bis or 30ter **and** under art. 55, so the RSVZ 15% drops out exactly when 35% and 15% already apply, which is what RSZ's publication shows. RSVZ's page reads it as "both" (see above); that is the administration's reading, not a court's.
+
+**Not read:** the royal decree that sets how the RSVZ part is paid and refunded (RSZ says it goes to RSZ's account "Retenue Sociale Inhoudingen"), and the text that sets the start on 30 October 2026 and the phases. RSVZ's page names cleaning with construction, but the article itself covers only the works of art. 30bis § 1, 1°, a); which text adds cleaning was not read. Advances and credit notes are not addressed in any text read. Partial payments are covered ("een deel of het geheel van de prijs"); advances and credit notes are not addressed.
 
 ### The declaration threshold
 
