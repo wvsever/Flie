@@ -18,3 +18,15 @@ Belgian construction companies plan around days the whole crew is off: public ho
 ## Consequences
 
 One new table (`calendar_entries`, migration 0043) and a nullable `day_off_reason` on shifts. Published revisions made before this change hold no reason and read as none. The Plan page links to a new **Days off** page; the Plan routes load lazily together so the first download does not grow. Not in this slice: an iCalendar import, regional calendars or calendars per site, recurring days, counting days off in holiday balances or payroll (E2, BC5), reminders, and any statement that a day is off by law.
+
+## Amendment: a reason is optional on a day off (4 December 2026)
+
+Status: proposed, awaiting the owner's acceptance. Implemented locally with synthetic data.
+
+The owner's decision [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) says rules about days off advise and never block, and that Flie adds no field a person must complete before carrying on. The decision above made the server refuse a shift on a company day off without a reason (`company-day-off`) and the form keep **Add** disabled until one was typed. Nothing in the recorded law ([legal sources](../legal-sources.md), [regulatory register](../regulations-details.md)) makes such a reason a duty: the calendar is the company's own record, and working on a public holiday or a collective rest day has its own rules (replacement days, pay) that Flie does not check. The refusal was therefore a step Flie added, not an integrity check.
+
+- **The reason is optional.** The server plans the shift whether or not a reason is given. A reason is still kept with the shift when one is given on a day off; an empty or blank one is stored as none (`dayOffReason` null). The refusal `company-day-off` is gone; the shift's other checks (engagement, assignment, overlap, absence, archived site) are unchanged.
+- **The warning stays, neutral.** Before a shift is planned on a day off, the form names the day off and offers an optional reason field (**Reason for working on the day off (optional)**). The week counts its shifts on a day off without a reason in a neutral notice ("They stay planned; check that each one is meant") instead of an error, and marks those shifts in the warning colour, not the error colour. It no longer tells the planner to remove and plan them again.
+- **No editing of an existing shift's reason.** Adding a reason to a shift already planned would need a new versioned mutation of shifts; since the reason is now optional, nothing needs it, and it is left out to keep the change small.
+
+No migration: `day_off_reason` already accepts NULL.

@@ -767,14 +767,12 @@ export const pagesFr: PageMessages = {
   'plan.calendarLink': 'Jours de congé : jours fériés, jours de repos et congés du bâtiment',
   'plan.off': 'Congé',
   'plan.dayOffWarnings':
-    "Postes de cette semaine sur un jour de congé de l'entreprise sans motif : {n}. Supprimez-les, ou planifiez-les à nouveau avec un motif.",
+    "Postes de cette semaine sur un jour de congé de l'entreprise : {n}. Ils restent planifiés ; vérifiez que chacun est voulu.",
   'plan.dayOffWarning':
-    "Le {date} est un jour de congé de l'entreprise ({names}). Vous pouvez quand même planifier un poste ; dites pourquoi.",
-  'plan.dayOffReason': 'Motif pour travailler le jour de congé',
+    "Le {date} est un jour de congé de l'entreprise ({names}). Vous pouvez quand même planifier un poste.",
+  'plan.dayOffReason': 'Motif pour travailler le jour de congé (facultatif)',
   'plan.dayOffShift': 'Jour de congé : {reason}',
-  'plan.dayOffNoReason': 'Un jour de congé ({names}), sans motif',
-  'plan.dayOffRequired':
-    "Ce jour est un jour de congé de l'entreprise. Donnez un motif pour y planifier un poste.",
+  'plan.dayOffNoReason': 'Un jour de congé ({names})',
   'calendar.back': 'Planning',
   'calendar.title': 'Jours de congé',
   'calendar.intro':
@@ -1012,7 +1010,7 @@ export const pagesFr: PageMessages = {
   'absenceReview.none': 'Aucune demande en attente.',
   'absenceReview.approvedUpcoming': 'Approuvées et pas encore terminées',
   'absenceReview.conflicts':
-    'Chevauche des prestations planifiées. Déplacez-les ou supprimez-les ci-dessous avant d’approuver :',
+    'Chevauche des prestations planifiées. Approuver les retire du planning ; pour les garder, déplacez-les d’abord dans le planning :',
   'absenceReview.published':
     'Une prestation retirée du brouillon figure encore dans le planning publié. Publiez après l’approbation pour que le travailleur voie qu’elle a disparu.',
   'absenceReview.refuseReason': 'Motif du refus (facultatif)',
@@ -1022,9 +1020,14 @@ export const pagesFr: PageMessages = {
   'absenceReview.refuse': 'Refuser',
   'absenceReview.cancel': 'Annuler l’approbation',
   'absenceReview.approveFor': 'Approuver la demande de {name}',
+  'absenceReview.approveRemove': 'Approuver et retirer les prestations',
+  'absenceReview.approveRemoveFor':
+    'Approuver la demande de {name} et retirer les prestations qui se chevauchent',
   'absenceReview.refuseFor': 'Refuser la demande de {name}',
   'absenceReview.cancelFor': 'Annuler la demande approuvée de {name}',
   'absenceReview.approved': 'Approuvé. Les jours figurent maintenant dans le planning.',
+  'absenceReview.approvedRemoved':
+    'Approuvé. Les jours figurent dans le planning et les prestations qui se chevauchaient sont retirées ; publiez le planning pour que les travailleurs le voient.',
   'absenceReview.refused': 'Refusé.',
   'absenceReview.cancelledDone': 'Approbation annulée. Les jours sont retirés du planning.',
   'error.overlapping-request': 'Vous avez déjà demandé un congé qui chevauche ces jours.',
@@ -1119,7 +1122,15 @@ export const pagesFr: PageMessages = {
     'Trop de trajets pour un export. Choisissez une période plus courte.',
   'trips.error.in-the-future': 'Un trajet ne peut pas être enregistré pour un jour à venir.',
   'trips.error.too-old':
-    'Les trajets peuvent être enregistrés jusqu’à 7 jours en arrière. Demandez à un administrateur.',
+    'Les trajets peuvent être enregistrés jusqu’à 7 jours en arrière. Un administrateur peut encore enregistrer celui-ci pour vous, dans Trajets.',
+  'trips.error.not-held': 'Ce travailleur n’avait pas ce véhicule ce jour-là.',
+  'trips.missedTitle': 'Enregistrer un trajet oublié',
+  'trips.missedIntro':
+    'Pour un trajet qu’un travailleur n’a pas pu enregistrer à temps. Vous restez indiqué comme celui qui l’a enregistré, avec votre motif.',
+  'trips.worker': 'Travailleur',
+  'trips.missedReason': 'Pourquoi il est enregistré maintenant',
+  'trips.missedSaved': 'Trajet enregistré pour {name}.',
+  'trips.recordedLate': 'Enregistré plus tard par un administrateur : {reason}',
   'trips.error.no-worker': 'Votre compte n’est pas lié à une fiche de travailleur.',
   'trips.error.before-start': 'Le relevé d’arrivée est inférieur au relevé de départ.',
   'trips.error.too-long': 'Plus de 2 000 en un trajet. Vérifiez les relevés.',
@@ -1136,11 +1147,11 @@ export const pagesFr: PageMessages = {
   'payroll.versionOption': 'Version {version}, à partir du {date}',
   'payroll.inForce': 'Correspondance version {version} ({format}), en vigueur à partir du {date}.',
   'payroll.noMapping':
-    'Aucune correspondance de paie n’est en vigueur cette semaine. Enregistrez-en une ci-dessous avant d’exporter.',
+    'Aucune correspondance de paie n’est en vigueur cette semaine, le fichier n’a donc pas de codes. Vous pouvez quand même le télécharger et compléter les codes dans votre logiciel de paie, ou enregistrer une version ci-dessous.',
   'payroll.heldBack':
     'Absents du fichier car leurs heures ne sont pas encore approuvées : {names}.',
   'payroll.missing':
-    'Ces types d’heures n’ont pas de code dans la correspondance version {version} : {kinds}. Enregistrez une nouvelle version avec un code avant d’exporter.',
+    'Ces types d’heures n’ont pas de code dans la correspondance version {version} : {kinds}. Leurs lignes sont dans le fichier avec un code vide ; complétez-le dans votre logiciel de paie.',
   'payroll.nothing': 'Rien d’approuvé à exporter cette semaine.',
   'payroll.reconciliation': 'Rapprochement',
   'payroll.person': 'Personne',

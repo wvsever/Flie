@@ -32,15 +32,31 @@ test('a worker asks for time off, an administrator approves it, and the worker s
   const admin = await adminContext.newPage();
   await signInAs(admin, /Alex Admin/);
   await admin.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Plan' }).click();
+  // A shift already planned on the first requested day: approving removes it in the same step
+  // (ADR 0024 amendment). Each browser project plans its own hour, as they share one database.
+  const hour = testInfo.project.name === 'mobile-chromium' ? '09' : '07';
+  const form = admin.getByRole('region', { name: 'Add to the plan' });
+  await form.getByLabel('Worker').selectOption({ label: 'Robin Worker (demo)' });
+  await form.getByLabel('Site').selectOption({ label: 'Harbour Lane 12 (demo)' });
+  await form.getByLabel('Date').fill(first);
+  await form.getByLabel('From').fill(`${hour}:00`);
+  await form.getByLabel('Until', { exact: true }).fill(`${hour}:30`);
+  await form.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(admin.getByRole('status').filter({ hasText: 'Shift added.' })).toBeVisible();
+  // The requests are read when the page opens.
+  await admin.reload();
   const review = admin.getByRole('region', { name: 'Time-off requests' });
   await expect(review).toContainText('Robin Worker (demo)');
   await expect(review).toContainText('Compensatory rest day');
+  const mine = review.locator('li.request').filter({ hasText: `${hour}:00–${hour}:30` });
+  await expect(mine).toContainText('Overlaps planned shifts');
   await expectNoAxeViolations(admin);
-  await review
-    .getByRole('button', { name: 'Approve the request of Robin Worker (demo)' })
-    .first()
+  await mine
+    .getByRole('button', {
+      name: 'Approve the request of Robin Worker (demo) and remove the overlapping shifts',
+    })
     .click();
-  await expect(review.getByRole('status')).toContainText('Approved. The days are now on the plan.');
+  await expect(review.getByRole('status')).toContainText('the overlapping shifts are removed');
   await expect(review).toContainText('Approved and not yet over');
 
   await worker.reload();

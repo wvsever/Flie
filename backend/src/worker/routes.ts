@@ -135,6 +135,7 @@ export type RouteId =
   | 'me.vehicles'
   | 'me.trips.create'
   | 'trips.list'
+  | 'trips.create'
   | 'trip.get'
   | 'trip.corrections.create'
   | 'lowEmissionZones.list'
@@ -395,7 +396,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
   { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },
-  { path: '/trips', methods: { GET: 'trips.list' } },
+  { path: '/trips', methods: { GET: 'trips.list', POST: 'trips.create' } },
   { path: '/trips/:id', methods: { GET: 'trip.get' } },
   { path: '/trips/:id/corrections', methods: { POST: 'trip.corrections.create' } },
   {

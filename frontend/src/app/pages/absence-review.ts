@@ -30,8 +30,9 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
 };
 
 /**
- * Administrators answer time-off requests (E2, ADR 0024). A request that overlaps a planned
- * shift cannot be approved until the shift moves; the shifts are listed so they can be found.
+ * Administrators answer time-off requests (E2, ADR 0024). A request that overlaps planned shifts
+ * lists them, and approving it removes them in the same server step (amendment of 4 December
+ * 2026); an administrator who wants to keep a shift moves it on the plan first.
  */
 @Component({
   selector: 'flie-absence-review',
@@ -112,7 +113,7 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
               </span>
             </div>
             @if (planned(request).length > 0) {
-              <div class="notice notice-error">
+              <div class="notice">
                 <p>{{ i18n.t('absenceReview.conflicts') }}</p>
                 <ul>
                   @for (conflict of planned(request); track conflict.shiftId) {
@@ -151,11 +152,24 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
               <button
                 type="button"
                 class="btn btn-primary"
-                [disabled]="busy() || planned(request).length > 0"
-                [attr.aria-label]="i18n.t('absenceReview.approveFor', { name: request.workerName })"
+                [disabled]="busy()"
+                [attr.aria-label]="
+                  i18n.t(
+                    planned(request).length > 0
+                      ? 'absenceReview.approveRemoveFor'
+                      : 'absenceReview.approveFor',
+                    { name: request.workerName }
+                  )
+                "
                 (click)="decide(request, 'approve')"
               >
-                {{ i18n.t('absenceReview.approve') }}
+                {{
+                  i18n.t(
+                    planned(request).length > 0
+                      ? 'absenceReview.approveRemove'
+                      : 'absenceReview.approve'
+                  )
+                }}
               </button>
               <button
                 type="button"
@@ -281,6 +295,9 @@ export class AbsenceReview implements OnInit {
 
   protected async decide(request: AbsenceRequest, action: Decision): Promise<void> {
     const reason = action === 'approve' ? undefined : this.reasons()[request.id];
+    // Approving removes the draft shifts the administrator saw listed, in the same server step.
+    const removeShifts =
+      action === 'approve' ? this.planned(request).map((conflict) => conflict.shiftId) : [];
     const restore = holdFocus(() => document.getElementById('review-notice'));
     this.busy.set(true);
     try {
@@ -289,8 +306,12 @@ export class AbsenceReview implements OnInit {
         mutationId: crypto.randomUUID(),
         version: request.version,
         ...(reason === undefined ? {} : { reason }),
+        ...(removeShifts.length > 0 ? { removeShifts } : {}),
       });
-      this.notice.set({ text: this.i18n.t(DONE[action]), error: false });
+      this.notice.set({
+        text: this.i18n.t(removeShifts.length > 0 ? 'absenceReview.approvedRemoved' : DONE[action]),
+        error: false,
+      });
       if (action !== 'refuse') this.changed.emit();
     } catch (error: unknown) {
       this.fail(error);

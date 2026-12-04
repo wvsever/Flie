@@ -107,6 +107,7 @@ describe('Trips', () => {
 
   it('lets an administrator correct readings with a reason, keeping the version read', async () => {
     await render('admin', { from: '2026-11-01', to: '2026-11-30', complete: true, trips: [TRIP] });
+    http.expectOne('/api/v1/vehicles').flush({ vehicles: [] });
     expect(root.textContent).toContain('Every trip recorded in the company.');
     root.querySelector<HTMLButtonElement>('button[aria-label^="Correct the readings"]')?.click();
     await settle(fixture);
@@ -163,5 +164,84 @@ describe('Trips', () => {
     expect(root.textContent).toContain('Correction saved.');
     expect(root.textContent).toContain('Recorded as 1,000 to 1,500');
     expect(root.textContent).toContain('Corrected by Alex Admin (demo): Extra digit');
+  });
+
+  it('lets an administrator record a missed trip for a worker, with a reason', async () => {
+    await render('admin', { from: '2026-11-01', to: '2026-11-30', complete: true, trips: [] });
+    http.expectOne('/api/v1/vehicles').flush({
+      vehicles: [
+        {
+          id: 'v1',
+          label: 'Van 1 (demo)',
+          plate: null,
+          unit: 'km',
+          state: 'active',
+          version: 1,
+          fuel: null,
+          category: null,
+          euroStandard: null,
+          lastReading: 1500,
+          assignments: [
+            {
+              id: 'a1',
+              vehicleId: 'v1',
+              workerId: 'w1',
+              workerName: 'Robin Worker (demo)',
+              startsOn: '2026-01-05',
+              endsOn: null,
+              version: 1,
+            },
+          ],
+        },
+      ],
+    });
+    await settle(fixture);
+    const set = (id: string, value: string, event = 'input') => {
+      const element = root.querySelector<HTMLInputElement | HTMLSelectElement>(id);
+      if (element === null) throw new Error(id);
+      element.value = value;
+      element.dispatchEvent(new Event(event));
+    };
+    const submit = () =>
+      [...root.querySelectorAll<HTMLButtonElement>('button[type="submit"]')].find((button) =>
+        button.textContent.includes('Record trip'),
+      );
+    set('#missed-vehicle', 'v1', 'change');
+    await settle(fixture);
+    set('#missed-worker', 'w1', 'change');
+    set('#missed-date', '2026-10-02');
+    set('#missed-start', '900');
+    set('#missed-end', '960');
+    await settle(fixture);
+    // A reason is needed: the record says why it came late.
+    expect(submit()?.disabled).toBe(true);
+    set('#missed-reason', 'Forgot to record it before leave');
+    await settle(fixture);
+    expect(submit()?.disabled).toBe(false);
+    submit()?.click();
+    const request = http.expectOne({ method: 'POST', url: '/api/v1/trips' });
+    expect(request.request.body).toMatchObject({
+      vehicleId: 'v1',
+      workerId: 'w1',
+      tripDate: '2026-10-02',
+      startReading: 900,
+      endReading: 960,
+      reason: 'Forgot to record it before leave',
+    });
+    request.flush({ trip: TRIP, replayed: false });
+    await settle(fixture);
+    http
+      .expectOne((r) => r.url.startsWith('/api/v1/trips?from='))
+      .flush({
+        from: '2026-11-01',
+        to: '2026-11-30',
+        complete: true,
+        trips: [{ ...TRIP, lateReason: 'Forgot to record it before leave' }],
+      });
+    await settle(fixture);
+    expect(root.textContent).toContain('Trip recorded for Robin Worker (demo).');
+    expect(root.textContent).toContain(
+      'Recorded later by an administrator: Forgot to record it before leave',
+    );
   });
 });

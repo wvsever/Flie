@@ -162,17 +162,17 @@ describe('PlanPage', () => {
     );
     expect(root.querySelector('.week-grid tbody td')?.classList).toContain('day-off');
     expect(root.querySelectorAll('.week-grid tbody td.day-off')).toHaveLength(1);
-    expect(root.textContent).toContain(
-      'Shifts this week on a company day off without a reason: 1.',
-    );
+    expect(root.textContent).toContain('Shifts this week on a company day off: 1.');
+    // Advice, not an error (D-935cac80).
+    expect(root.querySelector('.notice-error')).toBeNull();
     const entries = [...root.querySelectorAll('.week-grid .entry')];
     expect(entries[0]?.classList).toContain('entry-warning');
-    expect(entries[0]?.textContent).toContain('On a day off (Rest day), no reason given');
+    expect(entries[0]?.textContent).toContain('On a day off (Rest day)');
     expect(entries[1]?.classList).not.toContain('entry-warning');
     expect(entries[1]?.textContent).toContain('Day off: Urgent repair');
   });
 
-  it('asks for a reason before planning a shift on a day off and sends it', async () => {
+  it('warns before planning a shift on a day off and sends an optional reason', async () => {
     const { http, fixture, request, root } = await open();
     request.flush({
       shifts: [],
@@ -197,8 +197,10 @@ describe('PlanPage', () => {
     await settle(fixture);
     expect(root.textContent).toContain('is a company day off (Rest day)');
     const submit = root.querySelector<HTMLButtonElement>('.plan-form button[type="submit"]');
-    expect(submit?.disabled).toBe(true);
+    // The reason is optional: the shift can be added without one.
+    expect(submit?.disabled).toBe(false);
     const reason = root.querySelector<HTMLInputElement>('#plan-day-off-reason');
+    expect(reason?.required).toBe(false);
     if (reason === null) throw new Error('no reason field');
     reason.value = 'Concrete pour cannot wait';
     reason.dispatchEvent(new Event('input'));
@@ -215,7 +217,7 @@ describe('PlanPage', () => {
     });
   });
 
-  it('explains a refusal when the day became a day off meanwhile', async () => {
+  it('plans a shift on a day off without a reason and sends none', async () => {
     const { http, fixture, request, root } = await open();
     request.flush({
       shifts: [],
@@ -224,7 +226,9 @@ describe('PlanPage', () => {
       unpublished: false,
       calendar: [],
     });
-    http.expectOne((r) => r.url.startsWith('/api/v1/calendar?')).flush({ entries: [] });
+    const day = http.expectOne((r) => r.url.startsWith('/api/v1/calendar?'));
+    const date = new URL(day.request.url, 'http://x').searchParams.get('from') ?? '';
+    day.flush({ entries: [REST_DAY(date)] });
     await settle(fixture);
     const select = (id: string, value: string) => {
       const element = root.querySelector<HTMLSelectElement>(id);
@@ -237,17 +241,8 @@ describe('PlanPage', () => {
     await settle(fixture);
     root.querySelector<HTMLButtonElement>('.plan-form button[type="submit"]')?.click();
     await settle(fixture);
-    http.expectOne('/api/v1/plan/shifts').flush(
-      { reason: 'company-day-off' },
-      {
-        status: 409,
-        statusText: 'Conflict',
-        headers: { 'content-type': 'application/problem+json' },
-      },
-    );
-    await settle(fixture);
-    expect(root.textContent).toContain('That day is a company day off.');
-    // The form looks again, so it can ask for the reason.
-    expect(http.match((r) => r.url.startsWith('/api/v1/calendar?')).length).toBeGreaterThan(0);
+    const add = http.expectOne('/api/v1/plan/shifts');
+    expect(add.request.body).toMatchObject({ workerId: 'w1', worksiteId: 'site1', date });
+    expect(add.request.body).not.toHaveProperty('dayOffReason');
   });
 });

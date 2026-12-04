@@ -751,14 +751,12 @@ export const pagesNl: PageMessages = {
   'plan.calendarLink': 'Vrije dagen: feestdagen, rustdagen en bouwverlof',
   'plan.off': 'Vrij',
   'plan.dayOffWarnings':
-    'Shifts deze week op een vrije dag van het bedrijf zonder reden: {n}. Verwijder ze, of plan ze opnieuw met een reden.',
+    'Shifts deze week op een vrije dag van het bedrijf: {n}. Ze blijven gepland; kijk na of elk ervan zo bedoeld is.',
   'plan.dayOffWarning':
-    '{date} is een vrije dag van het bedrijf ({names}). Je kunt toch een shift plannen; zeg waarom.',
-  'plan.dayOffReason': 'Reden om op de vrije dag te werken',
+    '{date} is een vrije dag van het bedrijf ({names}). Je kunt toch een shift plannen.',
+  'plan.dayOffReason': 'Reden om op de vrije dag te werken (niet verplicht)',
   'plan.dayOffShift': 'Vrije dag: {reason}',
-  'plan.dayOffNoReason': 'Op een vrije dag ({names}), geen reden gegeven',
-  'plan.dayOffRequired':
-    'Die dag is een vrije dag van het bedrijf. Geef een reden om er een shift op te plannen.',
+  'plan.dayOffNoReason': 'Op een vrije dag ({names})',
   'calendar.back': 'Planning',
   'calendar.title': 'Vrije dagen',
   'calendar.intro':
@@ -994,7 +992,7 @@ export const pagesNl: PageMessages = {
   'absenceReview.none': 'Er wachten geen aanvragen.',
   'absenceReview.approvedUpcoming': 'Goedgekeurd en nog niet voorbij',
   'absenceReview.conflicts':
-    'Overlapt met geplande shifts. Verplaats of verwijder ze hieronder voor je goedkeurt:',
+    'Overlapt met geplande shifts. Goedkeuren verwijdert ze uit de planning; wil je ze houden, verplaats ze dan eerst in de planning:',
   'absenceReview.published':
     'Een shift die uit het ontwerp verwijderd is, staat nog in de gepubliceerde planning. Publiceer na het goedkeuren zodat de werknemer ziet dat ze weg is.',
   'absenceReview.refuseReason': 'Reden van weigering (optioneel)',
@@ -1004,9 +1002,14 @@ export const pagesNl: PageMessages = {
   'absenceReview.refuse': 'Weigeren',
   'absenceReview.cancel': 'Goedkeuring annuleren',
   'absenceReview.approveFor': 'De aanvraag van {name} goedkeuren',
+  'absenceReview.approveRemove': 'Goedkeuren en de shifts verwijderen',
+  'absenceReview.approveRemoveFor':
+    'De aanvraag van {name} goedkeuren en de overlappende shifts verwijderen',
   'absenceReview.refuseFor': 'De aanvraag van {name} weigeren',
   'absenceReview.cancelFor': 'De goedgekeurde aanvraag van {name} annuleren',
   'absenceReview.approved': 'Goedgekeurd. De dagen staan nu in de planning.',
+  'absenceReview.approvedRemoved':
+    'Goedgekeurd. De dagen staan in de planning en de overlappende shifts zijn verwijderd; publiceer de planning zodat de werknemers het zien.',
   'absenceReview.refused': 'Geweigerd.',
   'absenceReview.cancelledDone': 'Goedkeuring geannuleerd. De dagen zijn uit de planning.',
   'error.overlapping-request': 'Je hebt al verlof aangevraagd dat met deze dagen overlapt.',
@@ -1100,7 +1103,15 @@ export const pagesNl: PageMessages = {
   'trips.error.too-many-trips': 'Te veel ritten voor één export. Kies een kortere periode.',
   'trips.error.in-the-future': 'Een rit kan niet voor een latere dag geregistreerd worden.',
   'trips.error.too-old':
-    'Ritten kunnen tot 7 dagen terug geregistreerd worden. Vraag het een beheerder.',
+    'Ritten kunnen tot 7 dagen terug geregistreerd worden. Een beheerder kan deze rit nog voor je registreren, bij Ritten.',
+  'trips.error.not-held': 'Die werknemer had dit voertuig niet op die dag.',
+  'trips.missedTitle': 'Een gemiste rit registreren',
+  'trips.missedIntro':
+    'Voor een rit die een werknemer niet op tijd kon registreren. Jij blijft bewaard als wie hem registreerde, met je reden.',
+  'trips.worker': 'Werknemer',
+  'trips.missedReason': 'Waarom hij nu geregistreerd wordt',
+  'trips.missedSaved': 'Rit geregistreerd voor {name}.',
+  'trips.recordedLate': 'Later geregistreerd door een beheerder: {reason}',
   'trips.error.no-worker': 'Je account is niet aan een werknemer gekoppeld.',
   'trips.error.before-start': 'De eindstand is lager dan de beginstand.',
   'trips.error.too-long': 'Meer dan 2.000 in één rit. Controleer de standen.',
@@ -1117,10 +1128,10 @@ export const pagesNl: PageMessages = {
   'payroll.versionOption': 'Versie {version}, vanaf {date}',
   'payroll.inForce': 'Koppeling versie {version} ({format}), geldig vanaf {date}.',
   'payroll.noMapping':
-    'Voor deze week geldt geen loonkoppeling. Bewaar er hieronder een voor je exporteert.',
+    'Voor deze week geldt geen loonkoppeling, dus het bestand heeft geen codes. Je kunt het toch downloaden en de codes in je loonsoftware invullen, of hieronder een versie bewaren.',
   'payroll.heldBack': 'Niet in het bestand omdat hun uren nog niet goedgekeurd zijn: {names}.',
   'payroll.missing':
-    'Deze soorten uren hebben geen code in koppeling versie {version}: {kinds}. Bewaar een nieuwe versie met een code voor je exporteert.',
+    'Deze soorten uren hebben geen code in koppeling versie {version}: {kinds}. Hun lijnen staan in het bestand met een lege code; vul die in je loonsoftware in.',
   'payroll.nothing': 'Niets goedgekeurd om deze week te exporteren.',
   'payroll.reconciliation': 'Controle',
   'payroll.person': 'Persoon',

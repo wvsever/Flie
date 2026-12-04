@@ -43,7 +43,7 @@ test('an administrator loads a calendar file, plans on a rest day with a reason,
   await expect(admin.getByText('Source: Synthetic sector calendar (test)').first()).toBeVisible();
   await expectNoAxeViolations(admin);
 
-  // Planning on the rest day warns, and goes ahead only with a reason.
+  // Planning on the rest day warns; a reason is optional and kept when given.
   await admin.getByRole('link', { name: /Plan/ }).first().click();
   await expect(admin.getByRole('heading', { level: 1 })).toHaveText('Plan');
   const form = admin.getByRole('region', { name: 'Add to the plan' });
@@ -53,8 +53,10 @@ test('an administrator loads a calendar file, plans on a rest day with a reason,
   await form.getByLabel('From').fill('07:00');
   await form.getByLabel('Until', { exact: true }).fill('08:00');
   await expect(form).toContainText(`is a company day off (${restName})`);
-  await expect(form.getByRole('button', { name: 'Add', exact: true })).toBeDisabled();
-  await form.getByLabel('Reason for working on the day off').fill('Urgent repair (test)');
+  await expect(form.getByRole('button', { name: 'Add', exact: true })).toBeEnabled();
+  await form
+    .getByLabel('Reason for working on the day off (optional)')
+    .fill('Urgent repair (test)');
   await form.getByRole('button', { name: 'Add', exact: true }).click();
   await expect(admin.getByRole('status')).toContainText('Shift added.');
   await expectNoAxeViolations(admin);

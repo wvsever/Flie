@@ -108,29 +108,23 @@ describe('rounding to the minute', () => {
 });
 
 describe('a mismatch', () => {
-  it('lists a used kind without a code as missing and never drops its minutes silently', () => {
+  it('keeps a used kind without a code in the file with an empty code, and lists it once', () => {
     const week: PayrollWeek = {
       ...REFERENCE_WEEK,
       mapping: { ...REFERENCE_MAPPING, codes: { ...REFERENCE_MAPPING.codes, training: null } },
     };
     const file = buildPayrollFile(week);
     expect(file.missing).toEqual([{ kind: 'training', minutes: 240, workers: 1 }]);
-    const result = reconcile(file.lines, referenceRows());
-    expect(result.matches).toBe(false);
-    expect(result.rows.filter((row) => row.difference !== 0)).toEqual([
-      {
-        workerId: '00000000-0000-4000-8000-00000000000b',
-        kind: 'training',
-        expected: 240,
-        exported: 0,
-        difference: -240,
-      },
-    ]);
+    const training = file.lines.filter((line) => line.kind === 'training');
+    expect(training.map((line) => [line.code, line.minutes])).toEqual([['', 240]]);
+    // Nothing is dropped: the file still adds up to the approved figures.
+    expect(reconcile(file.lines, referenceRows()).matches).toBe(true);
+    expect(payrollCsv(week.week, week.mapping, file.lines)).toContain('"training","","240"');
   });
 
-  it('lists every used kind as missing when no mapping is in force', () => {
+  it('keeps every line with an empty code when no mapping is in force', () => {
     const file = buildPayrollFile({ ...REFERENCE_WEEK, mapping: null });
-    expect(file.lines).toEqual([]);
+    expect(file.lines.every((line) => line.code === '')).toBe(true);
     expect(file.missing.map((m) => [m.kind, m.minutes, m.workers])).toEqual([
       ['worked', 1700 + 2280, 2],
       ['holiday', 1440, 1],
@@ -138,6 +132,10 @@ describe('a mismatch', () => {
       ['family-event', 240, 1],
       ['training', 240, 1],
     ]);
+    expect(reconcile(file.lines, referenceRows()).matches).toBe(true);
+    const csv = payrollCsv(REFERENCE_WEEK.week, null, file.lines);
+    // The version and format columns are empty, like the codes.
+    expect(csv.split('\r\n')[1]).toMatch(/,"no","",""$|,"yes","",""$/);
   });
 
   it('detects a line added, changed or lost against the reference file', () => {
