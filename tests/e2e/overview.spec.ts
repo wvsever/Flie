@@ -116,15 +116,23 @@ test('each person on site sees only their own duties; the office sees everyone o
 }) => {
   const workerContext = await browser.newContext();
   const worker = await workerContext.newPage();
+  const duties = worker.waitForResponse((response) =>
+    response.url().endsWith('/api/v1/me/compliance'),
+  );
   await signInAs(worker, /Robin Worker/);
-  const mine = worker.getByRole('region', { name: 'My duties today' });
-  await expect(mine).toContainText('Flie does not register for you.');
-  // The declaration of works is the company's duty, never a person's (ADR 0042).
-  await expect(mine).not.toContainText('Declaration of works');
-  // A company's duty such as CIAW is not the worker's, and no one else is named.
-  await expect(mine).not.toContainText('Checkinatwork');
-  await expect(mine).not.toContainText('Kim Roofer');
-  await expect(mine).not.toContainText('Sam Supervisor');
+  // Robin's own answer holds only his sites and his own duties, never anyone else's.
+  const answer = await duties;
+  expect(answer.status()).toBe(200);
+  const text = JSON.stringify(await answer.json());
+  for (const other of ['Kim Roofer', 'Sam Supervisor', 'contractValue'])
+    expect(text).not.toContain(other);
+  // Harbour Lane has no declaration recorded, so his duty there is not known yet: that is the
+  // office's to settle, once, on Obligations, so Today shows him no card and no question (ADR 0025
+  // amendment of 4 December 2026).
+  expect(text).toContain('"state":"unknown"');
+  await expect(worker.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(worker.getByRole('region', { name: 'My duties today' })).toHaveCount(0);
+  await expect(worker.getByText('Not known yet')).toHaveCount(0);
   await expectNoAxeViolations(worker);
   await workerContext.close();
 

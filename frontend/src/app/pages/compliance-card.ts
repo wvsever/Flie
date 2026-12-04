@@ -20,7 +20,14 @@ import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { ComplianceEvidence } from './compliance-evidence';
 import { CompliancePeople } from './compliance-people';
-import { groupByProject, lines, scopeFacts, type ComplianceLine } from './compliance-summary';
+import {
+  groupByProject,
+  installationLines,
+  lines,
+  scopeFacts,
+  siteOwn,
+  type ComplianceLine,
+} from './compliance-summary';
 
 /** Reasons the server gives that this page has words for (domain/compliance.ts). */
 const REASONS: readonly string[] = [
@@ -109,6 +116,34 @@ const REASONS: readonly string[] = [
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) - 4px);
       background: var(--surface-2);
+    }
+    .installation {
+      display: grid;
+      gap: 0.25rem;
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 4px);
+      background: var(--surface-2);
+    }
+    .installation h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+    .installation ul {
+      margin: 0.25rem 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .installation li {
+      display: grid;
+      gap: 0.125rem;
+      justify-items: start;
+    }
+    .installation strong {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
     }
     .site h4 {
       margin: 0;
@@ -220,6 +255,25 @@ const REASONS: readonly string[] = [
             <span aria-hidden="true">→</span>
           </button>
         </div>
+        @if (installation().length > 0) {
+          <div class="installation" role="note">
+            <h3>{{ i18n.t('compliance.installation') }}</h3>
+            <ul class="attention">
+              @for (line of installation(); track line.reason + (line.nextAction ?? '')) {
+                <li>
+                  <span class="badge" data-compliance="unknown">{{ i18n.t(stateKey(line)) }}</span>
+                  <strong>{{ names(line) }}</strong>
+                  <span class="small">{{ i18n.t('compliance.why') }} {{ reasonText(line) }}</span>
+                  @if (line.nextAction; as action) {
+                    <span class="small"
+                      >{{ i18n.t('compliance.toDecide') }} {{ i18n.t(actionKey(action)) }}</span
+                    >
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
         <div class="projects">
           @for (project of projects(); track project.projectId) {
             <div class="project">
@@ -350,6 +404,12 @@ export class ComplianceCard implements OnInit {
       : groupByProject(overview.sites, new Intl.Collator(this.i18n.locale()));
   });
 
+  /** The unknowns that come from the installation, said once for every site. */
+  protected readonly installation = computed(() => {
+    const overview = this.overview();
+    return overview === null ? [] : installationLines(overview.sites);
+  });
+
   ngOnInit(): void {
     void this.load();
   }
@@ -406,9 +466,12 @@ export class ComplianceCard implements OnInit {
       : `${read.region} · ${this.i18n.t('scope.project', { facts: read.project.join(', ') })}`;
   }
 
-  /** What needs a person: unknown first, then required, one line per shared reason. */
+  /**
+   * What needs a person at the site: unknown first, then required, one line per shared reason.
+   * The installation-wide unknowns are said once above the sites.
+   */
   protected attention(site: SiteCompliance): ComplianceLine[] {
-    return lines(site.evaluations).filter((line) => line.state !== 'not-applicable');
+    return lines(siteOwn(site.evaluations)).filter((line) => line.state !== 'not-applicable');
   }
 
   protected quiet(site: SiteCompliance): readonly ComplianceEvaluation[] {

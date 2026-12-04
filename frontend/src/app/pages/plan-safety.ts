@@ -17,8 +17,9 @@ import { lacksText } from './safety-text';
 /**
  * Safety qualification warnings on the Plan page (BC8, ADR 0039). For each planned worker, site
  * and day, the browser compares the kinds the company requires at that site with the worker's
- * records valid that day. A warning never blocks the plan, publishing or the hours worked. Shown
- * only once the company has required something on a site.
+ * records valid that day, and says each gap once for the days it covers, with a link to that
+ * worker in the dossier (amendment of 4 December 2026). A warning never blocks the plan,
+ * publishing or the hours worked. Shown only once the company has required something on a site.
  */
 @Component({
   selector: 'flie-plan-safety',
@@ -55,21 +56,17 @@ import { lacksText } from './safety-text';
             @for (warning of warnings(); track warning.key) {
               <li class="warning">
                 <p>
-                  <strong>{{
-                    i18n.t('planSafety.item', {
-                      name: warning.workerName,
-                      site: warning.worksiteLabel,
-                      date: i18n.formatLocalDate(warning.date),
-                    })
-                  }}</strong>
+                  <strong>{{ title(warning) }}</strong>
                 </p>
                 <p class="small">{{ text(warning) }}</p>
+                <p class="small">
+                  <a routerLink="/dossier" [fragment]="'worker-' + warning.workerId">{{
+                    i18n.t('planSafety.open', { name: warning.workerName })
+                  }}</a>
+                </p>
               </li>
             }
           </ul>
-          <p class="small">
-            <a routerLink="/dossier">{{ i18n.t('planSafety.record') }}</a>
-          </p>
         }
       </section>
     }
@@ -95,6 +92,24 @@ export class PlanSafety implements OnInit {
     } catch (error: unknown) {
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
     }
+  }
+
+  /** The worker and site, with the day, or the first and last of the planned days. */
+  protected title(warning: SafetyWarning): string {
+    const date = (day: string): string => this.i18n.formatLocalDate(day);
+    return warning.days === 1
+      ? this.i18n.t('planSafety.item', {
+          name: warning.workerName,
+          site: warning.worksiteLabel,
+          date: date(warning.from),
+        })
+      : this.i18n.t('planSafety.itemDays', {
+          name: warning.workerName,
+          site: warning.worksiteLabel,
+          days: warning.days,
+          from: date(warning.from),
+          to: date(warning.to),
+        });
   }
 
   protected text(warning: SafetyWarning): string {

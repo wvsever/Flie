@@ -71,6 +71,7 @@ export function lines(evaluations: readonly ComplianceEvaluation[]): ComplianceL
   return [...joined.values()];
 }
 
+/** Counts per state of the sites' own evaluations, without the installation-wide unknowns. */
 export function countStates(
   sites: readonly SiteCompliance[],
 ): Readonly<Record<ComplianceState, number>> {
@@ -79,7 +80,9 @@ export function countStates(
     unknown: 0,
     'not-applicable': 0,
   };
-  for (const site of sites) for (const evaluation of site.evaluations) counts[evaluation.state]++;
+  // The installation-wide unknowns are said once on the page, not counted per site.
+  for (const site of sites)
+    for (const evaluation of siteOwn(site.evaluations)) counts[evaluation.state]++;
   return counts;
 }
 
@@ -240,4 +243,33 @@ export function personDuties(evaluations: readonly ComplianceEvaluation[]): Pers
     if (row.state === 'unknown') unknown.push(row.obligation);
   }
   return { actions, unknown };
+}
+
+/**
+ * Reasons an obligation is unknown that come from the installation, not from the site (ADR 0025
+ * amendment of 4 December 2026): a rule or period the project has not validated, or the CIaO
+ * start date nobody set. They read the same on every site and every day, so the pages say them
+ * once, with their next step, and count a site only for what the site's own facts leave open.
+ */
+const INSTALLATION_REASONS: readonly string[] = [
+  'start-date-unknown',
+  'rule-not-validated',
+  'period-not-validated',
+];
+
+export const installationWide = (row: Pick<ComplianceEvaluation, 'state' | 'reason'>): boolean =>
+  row.state === 'unknown' && INSTALLATION_REASONS.includes(row.reason);
+
+/** A site's evaluations without the installation-wide unknowns, which are said once. */
+export function siteOwn(evaluations: readonly ComplianceEvaluation[]): ComplianceEvaluation[] {
+  return evaluations.filter((row) => !installationWide(row));
+}
+
+/** The installation-wide unknowns of every site, each obligation once, one line per reason. */
+export function installationLines(sites: readonly SiteCompliance[]): ComplianceLine[] {
+  const seen = new Map<string, ComplianceEvaluation>();
+  for (const site of sites)
+    for (const row of site.evaluations)
+      if (installationWide(row)) seen.set(`${row.obligation}|${row.reason}`, row);
+  return lines([...seen.values()]);
 }

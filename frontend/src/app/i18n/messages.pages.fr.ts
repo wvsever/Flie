@@ -434,6 +434,9 @@ export const pagesFr: PageMessages = {
   'compliance.noSites': 'Aucun chantier actif à vérifier.',
   'compliance.next': 'Étape suivante :',
   'compliance.toDecide': 'Pour décider :',
+  'compliance.installation': 'Pour toute l’installation',
+  'compliance.installationLine':
+    'Pas encore déterminé pour toute l’installation : {obligations}. Pour décider : {next}.',
   'compliance.why': 'Pourquoi :',
   'compliance.notApplicable': 'Non applicables ({count})',
   'compliance.sources': 'Règles et sources',
@@ -535,9 +538,6 @@ export const pagesFr: PageMessages = {
     'Enregistrez vous-même chaque arrivée et chaque départ dans Check In and Out at Work (CIaO), au moment même.',
   'myDuties.action.register-start-end-breaks':
     'Enregistrez vous-même votre début, votre fin et vos pauses dans Check In and Out at Work (CIaO).',
-  'myDuties.unknown': 'Pas encore connu : {obligations}. Demandez à votre responsable de chantier.',
-  'myDuties.none':
-    'Les règles enregistrées ne vous demandent aucun enregistrement ici aujourd’hui.',
   'myDuties.notAdvice':
     'D’après les règles et les faits enregistrés dans Flie. Flie n’enregistre pas à votre place.',
   'myDuties.offline': 'Vos obligations du jour s’affichent lorsque vous êtes en ligne.',
@@ -1625,7 +1625,6 @@ export const pagesFr: PageMessages = {
   'planZones.keptDone': 'Planning gardé avec votre raison.',
   'planZones.notChecked': 'Non vérifié ({count})',
   'planZones.notCheckedItem': '{vehicle} pour {site} le {date} : {why}',
-  'planZones.why.no-zone': 'le chantier n’est dans aucune zone renseignée',
   'planZones.why.no-rule': 'aucune règle de {zone} ne s’applique ce jour-là',
   'planZones.why.vehicle-facts': 'les émissions du véhicule ne sont pas renseignées',
   'planZones.why.not-covered': 'la règle de {zone} ne couvre pas ce carburant et cette catégorie',
@@ -1874,7 +1873,8 @@ export const pagesFr: PageMessages = {
   'planSafety.allClear':
     'Toutes les personnes planifiées cette semaine ont ce que votre entreprise exige sur leurs chantiers.',
   'planSafety.item': '{name} à {site} le {date}',
-  'planSafety.record': 'Enregistrez-la dans le dossier',
+  'planSafety.itemDays': '{name} à {site} : {days} jours planifiés, du {from} au {to}',
+  'planSafety.open': 'Enregistrez-la pour {name} dans le dossier',
   'mySafety.title': 'Mes qualifications de sécurité',
   'mySafety.hint':
     'Telles que votre entreprise les a enregistrées. Demandez au bureau si quelque chose est faux ou manque.',

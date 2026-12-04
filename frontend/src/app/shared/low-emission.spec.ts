@@ -134,9 +134,8 @@ describe('the plan checks', () => {
     ]);
   });
 
-  it('says not checked for a site with no zone or a day before any version', () => {
-    const [noZone] = planChecks([shift({ worksiteId: 'yard' })], [vehicle('old')], [ZONE], []);
-    expect(noZone?.outcome).toMatchObject({ kind: 'unknown', why: 'no-zone' });
+  it('leaves out a site in no zone, and says not checked for a day before any version', () => {
+    expect(planChecks([shift({ worksiteId: 'yard' })], [vehicle('old')], [ZONE], [])).toEqual([]);
     const heldEarlier = vehicle('old', {
       assignments: [
         {

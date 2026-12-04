@@ -5186,12 +5186,17 @@ paths:
                           type: array
                           items:
                             type: object
-                            required: [startsOn, endsOn, postingStatus]
+                            required: [startsOn, endsOn, postingStatus, ownCompany]
                             properties:
                               startsOn: { type: string, format: date }
                               endsOn: { type: [string, 'null'], format: date }
                               postingStatus:
                                 { type: string, enum: [unknown, domestic, posted, exempt] }
+                              ownCompany:
+                                description: >-
+                                  Whether the employer is the company itself; its own employees
+                                  raise no posting question (ADR 0032, amendment of 4 December 2026).
+                                type: boolean
                   documents:
                     type: array
                     items:
@@ -5608,7 +5613,10 @@ components:
         startsOn: { $ref: '#/components/schemas/LocalDate' }
         endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         postingStatus:
-          description: Recorded by a person for the dossier (BC4, ADR 0031); Flie infers none.
+          description: >-
+            Recorded by a person for the dossier (BC4, ADR 0031). A new engagement with the
+            company itself starts as domestic, any other as unknown (ADR 0031, amendment of
+            4 December 2026); Flie infers nothing else.
           type: string
           enum: [unknown, domestic, posted, exempt]
         postingNote:

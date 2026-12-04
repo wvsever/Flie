@@ -49,8 +49,11 @@ export function ruleInForce(rules: readonly ZoneRule[], day: string): ZoneRule |
   return found;
 }
 
-/** Why a vehicle at a site could not be checked. */
-export type NotChecked = 'no-zone' | 'no-rule' | 'vehicle-facts' | 'not-covered';
+/**
+ * Why a vehicle at a site in a zone could not be checked. A site in no recorded zone has nothing
+ * to check and is not listed (ADR 0035 amendment of 4 December 2026).
+ */
+export type NotChecked = 'no-rule' | 'vehicle-facts' | 'not-covered';
 
 export type ZoneOutcome =
   | { readonly kind: 'allowed'; readonly rule: ZoneRule }
@@ -112,8 +115,8 @@ const holds = (
   (assignment.endsOn === null || assignment.endsOn >= date);
 
 /**
- * For every planned shift whose worker holds a vehicle that day, the vehicle at that site on
- * that day: allowed, not allowed or unknown. A kept exception counts only for the rule version
+ * For every planned shift at a site in a recorded zone whose worker holds a vehicle that day, the
+ * vehicle at that site on that day: allowed, not allowed or unknown. A kept exception counts only for the rule version
  * it answered, so a newer version warns again. Sorted by day, site and vehicle.
  */
 export function planChecks(
@@ -139,13 +142,11 @@ export function planChecks(
         continue;
       }
       const zone = zoneOfSite.get(shift.worksiteId) ?? null;
-      const rule = zone === null ? null : ruleInForce(zone.rules, shift.date);
+      // A site in no recorded zone has nothing to check: most sites, every day.
+      if (zone === null) continue;
+      const rule = ruleInForce(zone.rules, shift.date);
       const outcome: ZoneOutcome =
-        zone === null
-          ? { kind: 'unknown', why: 'no-zone', rule: null }
-          : rule === null
-            ? { kind: 'unknown', why: 'no-rule', rule: null }
-            : zoneAccess(vehicle, rule);
+        rule === null ? { kind: 'unknown', why: 'no-rule', rule: null } : zoneAccess(vehicle, rule);
       const kept =
         outcome.kind === 'not-allowed'
           ? (exceptions.find(
