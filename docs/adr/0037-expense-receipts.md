@@ -24,7 +24,7 @@ Not in this slice: resubmitting a rejected receipt, receipts for a site the work
 
 ## Amendment: correcting a rejected receipt and other days on the phone (3 December 2026)
 
-Status: proposed, awaiting the project owner's acceptance. Built locally with synthetic data so the owner can try it before deciding; nothing of it is deployed. Register entry: [D-dd90e146-65c5-4933-921b-3cad7fed7574](../decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574).
+Status: accepted by the project owner on 4 December 2026. Built locally with synthetic data; nothing of it is deployed. Register entry: [D-dd90e146-65c5-4933-921b-3cad7fed7574](../decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574).
 
 The first slice said that a decided receipt is never edited and that a worker who made a mistake submits a new one. In practice a rejection is usually about a typing slip (the amount, the day, the site) on a receipt the worker still has in hand, and a second receipt for the same purchase leaves the reviewer two records to compare and the accountant a duplicate to avoid. This amendment lets the worker correct a **rejected** receipt and send it again, keeping what was rejected and why. An approved receipt is still never edited.
 

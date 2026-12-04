@@ -1,6 +1,6 @@
 # ADR 0032 — A ready-to-start check, worked out in the browser
 
-Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d). The [amendment for a supervisor's view and a count on the Overview](#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026) is proposed, awaiting acceptance.
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d). The [amendment for a supervisor's view and a count on the Overview](#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026) was accepted by the project owner on 4 December 2026.
 
 ## Context
 
@@ -43,7 +43,7 @@ Accepted by the project owner on 3 December 2026 with [ADR 0036](0036-site-permi
 
 ## Amendment: a supervisor's view and a count on the Overview (3 December 2026)
 
-Status: proposed, awaiting the project owner's acceptance. Built locally with synthetic data for BC11's second slice. The decision above stays in force for administrators except where this section says otherwise.
+Status: accepted by the project owner on 4 December 2026. Built locally with synthetic data for BC11's second slice. The decision above stays in force for administrators except where this section says otherwise.
 
 **Context.** BC11 asks that a supervisor sees the check for their own scope and that the office sees at a glance whether anything is open. A supervisor could read the sites they supervise today, the obligations evaluated for a day and those sites' permits, but not the plan, the people or the dossier (`GET /plan`, `GET /workers` and `GET /dossier` answer 403). An Overview count for administrators built from the first slice's six requests would cost twelve requests for two days on every visit to Today.
 

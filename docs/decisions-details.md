@@ -643,6 +643,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Alternatives considered** — Uploading scans of the documents, which stores identity papers and needs R2; a Limosa or KBO adapter, which needs a recorded contract and authorisation; marking documents as required, which the register cannot support; e-mail reminders, left for a later slice.
 
+**Amendment (proposed, 4 December 2026)** — A [supervisor's view of validity](adr/0031-subcontractor-dossier.md#amendment-a-supervisors-view-of-validity-on-the-site-page-4-december-2026) on the site page: through `GET /worksites/:id/dossier`, a supervisor of the site today reads, for its crew and their employers, how each worker is engaged today and each current document's kind, name and days, never the reference, country, note, checker or a withdrawn document. Worked out in the browser, no writes, no rule, no migration. Awaiting the owner's acceptance; nothing is built.
+
 **Affected tickets** — BC4, BC8, BC11.
 
 **Owning detail** — [ADR 0031](adr/0031-subcontractor-dossier.md)
@@ -659,7 +661,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC11, BC4.
 
-**Progress, 3 December 2026** — A [proposed amendment](adr/0032-ready-to-start-check.md#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026), awaiting the owner's acceptance, changes who sees the check: supervisors see it on the Obligations page for the published plan at the sites they supervise, and the Overview counts today's and tomorrow's gaps and open questions. Both read one new endpoint, `GET /ready-check`, scoped by the server to the caller's role and assignments and returning only the dossier entries the check needs, instead of the five administrator requests; the check itself stays in the browser.
+**Progress, 3 December 2026** — An [amendment](adr/0032-ready-to-start-check.md#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026), accepted by the project owner on 4 December 2026, changes who sees the check: supervisors see it on the Obligations page for the published plan at the sites they supervise, and the Overview counts today's and tomorrow's gaps and open questions. Both read one new endpoint, `GET /ready-check`, scoped by the server to the caller's role and assignments and returning only the dossier entries the check needs, instead of the five administrator requests; the check itself stays in the browser.
 
 **Owning detail** — [ADR 0032](adr/0032-ready-to-start-check.md)
 
@@ -888,7 +890,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Alternatives considered** — Sending the details first and the photo later, which leaves receipts without photos when the second request is lost; a separate storage budget for receipts, which a company would have to size twice; letting the server total costs and build the file, which the phone can do from the list it already reads; editing a decided receipt, which loses what the reviewer saw.
 
-**Amendment (proposed, 3 December 2026)** — The person who submitted a rejected receipt may correct it and send it again under the same id at its next version, with each rejection, its reason and what was rejected kept in a history table (migration 0054), at most five times; an approved receipt is still never edited. The phone offers any day of the past year with the sites the person worked on that day, from their own assignment periods, and the server checks the day again. Awaiting the owner's acceptance; built locally. Alternatives considered: a new receipt for the same purchase, which leaves the reviewer two records and the accountant a duplicate; overwriting the rejected receipt, which loses what was rejected and why. Detail in the [ADR 0037 amendment](adr/0037-expense-receipts.md#amendment-correcting-a-rejected-receipt-and-other-days-on-the-phone-3-december-2026).
+**Amendment (3 December 2026, accepted by the project owner on 4 December 2026)** — The person who submitted a rejected receipt may correct it and send it again under the same id at its next version, with each rejection, its reason and what was rejected kept in a history table (migration 0054), at most five times; an approved receipt is still never edited. The phone offers any day of the past year with the sites the person worked on that day, from their own assignment periods, and the server checks the day again. Awaiting the owner's acceptance; built locally. Alternatives considered: a new receipt for the same purchase, which leaves the reviewer two records and the accountant a duplicate; overwriting the rejected receipt, which loses what was rejected and why. Detail in the [ADR 0037 amendment](adr/0037-expense-receipts.md#amendment-correcting-a-rejected-receipt-and-other-days-on-the-phone-3-december-2026).
 
 **Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
 

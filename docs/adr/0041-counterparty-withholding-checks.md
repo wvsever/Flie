@@ -1,6 +1,6 @@
 # ADR 0041 — Counterparty withholding checks, recorded by hand
 
-Status: proposed on 3 December 2026 for the first slice of ticket [BC3](../belgian-construction-plan.md#ticket-bc3). Implemented locally with synthetic data at the project owner's request; awaiting the owner's acceptance. Register entry: [D-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad](../decisions-details.md#d-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad).
+Status: proposed on 3 December 2026 for the first slice of ticket [BC3](../belgian-construction-plan.md#ticket-bc3). Implemented locally with synthetic data at the project owner's request; awaiting the owner's acceptance. On 4 December 2026 the owner chose to leave it proposed, with its open question open. Register entry: [D-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad](../decisions-details.md#d-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad).
 
 ## Context
 
