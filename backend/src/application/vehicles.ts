@@ -5,7 +5,7 @@
  * trip, supervisors their own and those linked to a site they supervise that day, workers their
  * own. Names, sorting, totals and the CSV file are the page's work.
  */
-import { isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
+import { isActiveOn, isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
 import {
   isEuroStandard,
   isFuel,
@@ -52,6 +52,11 @@ export interface Trip extends TripSpan {
   readonly recordedBy: string;
   readonly recordedAt: string;
   readonly version: number;
+  /**
+   * Why an administrator recorded the trip for the worker after the worker's own window had
+   * passed (ADR 0021, amendment of 4 December 2026); null for a trip the worker recorded.
+   */
+  readonly lateReason: string | null;
 }
 
 export interface TripCorrection extends Readings {
@@ -474,7 +479,8 @@ const sameTrip = (a: Trip, b: Trip): boolean =>
   a.recordedStartReading === b.recordedStartReading &&
   a.recordedEndReading === b.recordedEndReading &&
   a.purpose === b.purpose &&
-  a.worksiteId === b.worksiteId;
+  a.worksiteId === b.worksiteId &&
+  a.lateReason === b.lateReason;
 
 /**
  * Records one of the member's own trips on a vehicle they hold that day. The client chooses the
@@ -518,6 +524,7 @@ export async function recordTrip(
     recordedBy: actor.userId,
     recordedAt: nowIso(deps),
     version: 1,
+    lateReason: null,
   };
 
   const existing = await deps.vehicles.getTrip(id);
@@ -536,6 +543,84 @@ export async function recordTrip(
   if (worksiteId !== null) {
     const sites = await deps.store.worksiteIdsForUser(actor.userId, tripDate);
     if (!sites.includes(worksiteId)) return invalid('worksiteId', 'not-assigned-to-site');
+  }
+  const conflict = tripConflict(
+    trip,
+    await deps.vehicles.tripsAround(vehicleId, tripDate, readings, 20),
+  );
+  if (conflict !== null) return fail({ kind: 'conflict', reason: conflict });
+  const added = await deps.vehicles.addTrip(trip);
+  if (added === 'duplicate-id') return fail({ kind: 'conflict', reason: 'mutation-reused' });
+  if (added === 'overlapping-trip') return fail({ kind: 'conflict', reason: 'overlapping-trip' });
+  const stored = await deps.vehicles.getTrip(id);
+  return stored === null ? fail({ kind: 'not-found' }) : ok({ trip: stored, replayed: false });
+}
+
+/**
+ * Records a trip a worker missed, for that worker, with a reason; administrators only (ADR 0021,
+ * amendment of 4 December 2026). The worker's own window of TRIP_BACKDATE_DAYS does not apply,
+ * so a forgotten trip is never lost; the integrity checks do: no later day, a vehicle the worker
+ * held that day, a site the worker was assigned to that day, and readings that overlap no other
+ * trip of the vehicle. The administrator is recorded as who recorded it, and the reason is kept
+ * on the trip and in its audit event. The client chooses the id, so a replay is safe.
+ */
+export async function recordMissedTrip(
+  deps: VehicleDeps,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<Result<{ trip: TripView; replayed: boolean }>> {
+  const allowed = admin(actor);
+  if (!allowed.ok) return allowed;
+  const body = asBody(raw);
+  const id = body['id'];
+  if (typeof id !== 'string' || !UUID.test(id)) return invalid('id', 'uuid');
+  const vehicleId = body['vehicleId'];
+  if (typeof vehicleId !== 'string' || !UUID.test(vehicleId)) return invalid('vehicleId', 'uuid');
+  const workerId = body['workerId'];
+  if (typeof workerId !== 'string' || !UUID.test(workerId)) return invalid('workerId', 'uuid');
+  const tripDate = body['tripDate'];
+  if (!isLocalDate(tripDate)) return invalid('tripDate', 'date');
+  const readings = readReadings(body['startReading'], body['endReading']);
+  if ('reason' in readings) return invalid(readings.field, readings.reason);
+  const purpose = body['purpose'] ?? null;
+  if (purpose !== null && !isTripPurpose(purpose)) return invalid('purpose', 'unknown-purpose');
+  const worksiteId = body['worksiteId'] ?? null;
+  if (worksiteId !== null && (typeof worksiteId !== 'string' || !UUID.test(worksiteId)))
+    return invalid('worksiteId', 'uuid');
+  const reason = readReason(body['reason']);
+  if (reason === null) return invalid('reason', 'length');
+
+  const trip: Trip = {
+    id,
+    vehicleId,
+    workerId,
+    tripDate,
+    ...readings,
+    recordedStartReading: readings.startReading,
+    recordedEndReading: readings.endReading,
+    purpose,
+    worksiteId,
+    recordedBy: allowed.value.userId,
+    recordedAt: nowIso(deps),
+    version: 1,
+    lateReason: reason,
+  };
+  const existing = await deps.vehicles.getTrip(id);
+  if (existing !== null)
+    return sameTrip(existing, trip)
+      ? ok({ trip: existing, replayed: true })
+      : fail({ kind: 'conflict', reason: 'mutation-reused' });
+
+  if ((await deps.store.getWorker(workerId)) === null) return invalid('workerId', 'unknown');
+  const dateProblem = checkTripDate(tripDate, await todayIn(deps), tripDate);
+  if (dateProblem !== null) return fail({ kind: 'conflict', reason: dateProblem });
+  const assignments = await deps.vehicles.listAssignmentsForWorker(workerId);
+  if (!holdsVehicleOn(assignments, vehicleId, workerId, tripDate))
+    return fail({ kind: 'conflict', reason: 'vehicle-not-assigned' });
+  if (worksiteId !== null) {
+    const sites = await deps.store.listAssignmentsForWorker(workerId);
+    if (!sites.some((site) => site.worksiteId === worksiteId && isActiveOn(site, tripDate)))
+      return invalid('worksiteId', 'not-assigned-to-site');
   }
   const conflict = tripConflict(
     trip,

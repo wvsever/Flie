@@ -822,6 +822,8 @@ export interface Trip {
   readonly recordedBy: string;
   readonly recordedAt: string;
   readonly version: number;
+  /** Why an administrator recorded the trip for the worker late; null when the worker did. */
+  readonly lateReason?: string | null;
   readonly corrections: readonly TripCorrection[];
 }
 

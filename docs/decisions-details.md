@@ -486,6 +486,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — E2 (this slice; payroll mappings and reconciliation follow), BC5, BC12.
 
+**Progress, 4 December 2026** — A [proposed amendment](adr/0024-absence-requests.md#amendment-approve-and-remove-the-overlapping-shifts-in-one-step-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): approval may name the overlapping draft shifts, and the server removes them in the same versioned, audited transition, so one timeline holds without a separate trip to the plan.
+
 **Owning detail** — [ADR 0024](adr/0024-absence-requests.md)
 ## D-127da0a2-919a-4f84-937e-93c003683040
 
@@ -498,6 +500,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Alternatives considered** — GPS trip logging on the phone or a vehicle tracker, declined because it is continuous location tracking; letting workers correct their own trips, deferred until trips have a review step; a server-built CSV, not needed because no approval snapshot has to be locked.
 
 **Affected tickets** — E3; later C4 (vehicle terminals) maps to these vehicles.
+
+**Progress, 4 December 2026** — A [proposed amendment](adr/0021-vehicles-and-mileage.md#amendment-an-administrator-records-a-missed-trip-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): an administrator records a trip a worker missed past the seven days, for that worker, with a reason kept on the trip (migration 0057) and in the audit event; the reading checks are unchanged.
 
 **Owning detail** — [ADR 0021](adr/0021-vehicles-and-mileage.md)
 
@@ -512,6 +516,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Alternatives considered** — Built-in codes for named Belgian payroll providers, which Flie cannot verify and must not guess; editing a mapping in place, which would change files already handed to payroll; building the file on the server, which the frontend-first rule reserves for what must be trusted; decimal hours, which cannot show every minute exactly; dropping minutes of an unmapped kind with a warning, which would let payroll miss approved time.
 
 **Affected tickets** — E2 (this slice), T3, BC5.
+
+**Progress, 4 December 2026** — A [proposed amendment](adr/0023-payroll-mappings.md#amendment-a-missing-code-never-holds-the-file-back-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): a kind of hours without a code, or a week with no version in force, no longer blocks the download. Its lines stay in the file with an empty code, named once on the screen, so the file still reconciles to the minute; versions keep their strictly later Monday.
 
 **Owning detail** — [ADR 0023](adr/0023-payroll-mappings.md)
 
@@ -720,6 +726,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Alternatives considered** — Shipping each year's Belgian public holidays and sector days, which the project cannot keep current or vouch for; a warning only, with no reason kept, which leaves no record of why a crew worked on a closure day; blocking shifts on days off, which stops urgent work the company may decide to do.
 
 **Affected tickets** — BC12, and later E2 and BC5 for counting days off.
+
+**Progress, 4 December 2026** — A [proposed amendment](adr/0033-company-calendar.md#amendment-a-reason-is-optional-on-a-day-off-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): a shift on a company day off is no longer refused without a reason (`company-day-off` is gone). The form warns and offers an optional reason, kept when given; the week counts shifts on a day off without a reason in a neutral notice.
 
 **Owning detail** — [ADR 0033](adr/0033-company-calendar.md)
 
@@ -949,6 +957,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Alternatives considered** — Refusing a step when a rule answers *required* and its evidence is missing, which would turn unvalidated or incomplete rules into stoppages Flie cannot justify.
 
 **Affected tickets** — BC1–BC21, BE1–BE3 and every later rule that reads Belgian law.
+
+**Progress, 4 December 2026** — Four proposed amendments, awaiting the owner's acceptance, remove steps that blocked work without being integrity checks: a reason on a company day off is optional ([ADR 0033](adr/0033-company-calendar.md#amendment-a-reason-is-optional-on-a-day-off-4-december-2026)); a payroll kind without a code no longer holds the file back ([ADR 0023](adr/0023-payroll-mappings.md#amendment-a-missing-code-never-holds-the-file-back-4-december-2026)); an absence is approved and its overlapping draft shifts removed in one step ([ADR 0024](adr/0024-absence-requests.md#amendment-approve-and-remove-the-overlapping-shifts-in-one-step-4-december-2026)); and an administrator records a trip a worker missed ([ADR 0021](adr/0021-vehicles-and-mileage.md#amendment-an-administrator-records-a-missed-trip-4-december-2026)).
 
 **Owning detail** — [construction plan gates](belgian-construction-plan.md#implementation-gates)
 

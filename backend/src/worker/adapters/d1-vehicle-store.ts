@@ -52,6 +52,7 @@ interface TripRow {
   recorded_by: string;
   recorded_at: string;
   version: number;
+  late_reason: string | null;
   vehicle_label: string;
   plate: string | null;
   odometer_unit: OdometerUnit;
@@ -120,6 +121,7 @@ const toTrip = (r: TripRow, corrections: readonly CorrectionView[]): TripView =>
   recordedBy: r.recorded_by,
   recordedAt: r.recorded_at,
   version: r.version,
+  lateReason: r.late_reason,
   vehicleLabel: r.vehicle_label,
   plate: r.plate,
   unit: r.odometer_unit,
@@ -397,8 +399,9 @@ export class D1VehicleStore implements VehicleStore {
       this.db
         .prepare(
           `INSERT INTO vehicle_trips (id, vehicle_id, worker_id, trip_date, recorded_start_reading, recorded_end_reading,
-             start_reading, end_reading, purpose, worksite_id, recorded_by, recorded_at, version, updated_at)
-           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?5, ?6, ?7, ?8, ?9, ?10, 1, ?10
+             start_reading, end_reading, purpose, worksite_id, recorded_by, recorded_at, version, updated_at,
+             late_reason)
+           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?5, ?6, ?7, ?8, ?9, ?10, 1, ?10, ?11
            WHERE NOT ${OVERLAP('?2', '?5', '?6', '?1')}
            ON CONFLICT (id) DO NOTHING`,
         )
@@ -413,14 +416,19 @@ export class D1VehicleStore implements VehicleStore {
           trip.worksiteId,
           trip.recordedBy,
           trip.recordedAt,
+          trip.lateReason,
         ),
       this.audit(
         trip.recordedBy,
-        'trip.recorded',
+        trip.lateReason === null ? 'trip.recorded' : 'trip.recorded-for-worker',
         'trip',
         trip.id,
         trip.recordedAt,
-        { vehicleId: trip.vehicleId, workerId: trip.workerId },
+        {
+          vehicleId: trip.vehicleId,
+          workerId: trip.workerId,
+          ...(trip.lateReason === null ? {} : { reason: trip.lateReason }),
+        },
         true,
       ),
     ]);

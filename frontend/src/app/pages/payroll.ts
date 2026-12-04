@@ -29,7 +29,8 @@ import { PayrollMappingEditor } from './payroll-mapping';
 /**
  * The payroll export (E2, ADR 0023), for administrators: approved hours and approved leave of a
  * week as lines with the company's payroll codes, built and reconciled on this device, and the
- * mapping's versions. The file can be downloaded only when it matches the approved figures.
+ * mapping's versions. The file can be downloaded when it matches the approved figures; a kind of
+ * hours without a code keeps its lines with an empty code, named once above the file.
  */
 @Component({
   selector: 'flie-payroll',
@@ -97,7 +98,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
                 }}
               </p>
             } @else {
-              <p class="notice notice-error" role="alert">{{ i18n.t('payroll.noMapping') }}</p>
+              <p class="notice">{{ i18n.t('payroll.noMapping') }}</p>
             }
             <!-- The company's choice for agency workers, so the office sees which rule built the file. -->
             <p class="small">{{ i18n.t(choiceKey(data.agencyWorkers)) }}</p>
@@ -108,7 +109,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
               </p>
             }
             @if (data.mapping !== null && file().missing.length > 0) {
-              <p class="notice notice-error" role="alert">
+              <p class="notice">
                 {{
                   i18n.t('payroll.missing', {
                     version: data.mapping.version,
@@ -314,11 +315,7 @@ export class Payroll implements OnInit {
       .join(', '),
   );
   protected readonly downloadable = computed(
-    () =>
-      this.data()?.mapping != null &&
-      this.file().lines.length > 0 &&
-      this.file().missing.length === 0 &&
-      this.result().matches,
+    () => this.data() !== null && this.file().lines.length > 0 && this.result().matches,
   );
   protected readonly weekLabel = computed(() =>
     this.i18n.t('timesheets.weekOf', {
@@ -397,12 +394,12 @@ export class Payroll implements OnInit {
   /** Builds the file on this device and hands it to the browser; nothing is sent anywhere. */
   protected download(): void {
     const data = this.data();
-    if (data?.mapping == null || !this.downloadable()) return;
+    if (data === null || !this.downloadable()) return;
     const csv = payrollCsv(data.week, data.mapping, this.file().lines, data.agencyWorkers);
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = `flie-payroll-${data.week}-v${String(data.mapping.version)}.csv`;
+    link.download = `flie-payroll-${data.week}-${data.mapping === null ? 'no-mapping' : `v${String(data.mapping.version)}`}.csv`;
     document.body.append(link);
     link.click();
     link.remove();

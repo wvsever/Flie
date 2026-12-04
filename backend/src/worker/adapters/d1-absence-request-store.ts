@@ -252,8 +252,13 @@ export class D1AbsenceRequestStore implements AbsenceRequestStore {
     r: AbsenceRequestUpdate,
     expectedVersion: number,
     change: AbsenceRequestChange,
-    effect: { readonly add: readonly ApprovedAbsence[]; readonly removeAbsences: boolean },
+    effect: {
+      readonly add: readonly ApprovedAbsence[];
+      readonly removeAbsences: boolean;
+      readonly removeShifts?: readonly string[];
+    },
   ): Promise<'updated' | 'stale' | 'duplicate-id'> {
+    const removeShifts = effect.removeShifts ?? [];
     // Everything after the update runs only when the change row of this batch exists.
     const applied = (changeId: string): string =>
       `EXISTS (SELECT 1 FROM absence_request_changes WHERE id = ${changeId} AND request_id = ?1)`;
@@ -302,6 +307,30 @@ export class D1AbsenceRequestStore implements AbsenceRequestStore {
               this.db
                 .prepare(`DELETE FROM absences WHERE request_id = ?1 AND ${applied('?2')}`)
                 .bind(r.id, change.id),
+            ]
+          : []),
+        // Approve and remove the overlapping draft shifts (ADR 0024, amendment of 4 December
+        // 2026): each removal is audited as on the plan, only for the request's own worker.
+        ...removeShifts.map((shiftId) =>
+          this.db
+            .prepare(
+              `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+               SELECT ?3, ?4, 'shift.delete', 'shift', s.id, ?5, json_object('absenceRequest', ?1)
+               FROM shifts s JOIN absence_requests r ON r.id = ?1
+               WHERE s.id = ?2 AND s.worker_id = r.worker_id AND ${applied('?6')}`,
+            )
+            .bind(r.id, shiftId, this.newId(), change.actorUserId, change.occurredAt, change.id),
+        ),
+        ...(removeShifts.length > 0
+          ? [
+              this.db
+                .prepare(
+                  `DELETE FROM shifts
+                   WHERE id IN (SELECT value FROM json_each(?2))
+                     AND worker_id = (SELECT worker_id FROM absence_requests WHERE id = ?1)
+                     AND ${applied('?3')}`,
+                )
+                .bind(r.id, JSON.stringify(removeShifts), change.id),
             ]
           : []),
       ]);

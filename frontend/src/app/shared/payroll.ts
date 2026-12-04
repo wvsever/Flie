@@ -73,6 +73,7 @@ export interface PayrollLine {
   readonly workerName: string;
   readonly date: string;
   readonly kind: PayrollKind;
+  /** The mapping's code; empty when the mapping has none for the kind (listed as missing). */
   readonly code: string;
   readonly minutes: number;
   /** True for an absence that covers the whole day (00:00 to 24:00). */
@@ -87,7 +88,10 @@ export interface PayrollTotal {
   readonly minutes: number;
 }
 
-/** A kind used this week without a code in the mapping: its minutes cannot be exported. */
+/**
+ * A kind used this week without a code in the mapping: its lines are in the file with an empty
+ * code, for the payroll office to fill in (ADR 0023, amendment of 4 December 2026).
+ */
 export interface MissingKind {
   readonly kind: PayrollKind;
   readonly minutes: number;
@@ -243,9 +247,10 @@ function minutesByDay(week: PayrollWeek): DayEntry[] {
 }
 
 /**
- * The payroll lines of a week under its mapping. A kind used this week without a code is listed
- * as missing and its minutes stay out of the lines, so the reconciliation shows them as a
- * difference: they are never silently dropped. Days a temporary work agency pays follow the
+ * The payroll lines of a week under its mapping. A kind used this week without a code, or every
+ * kind when no mapping is in force, keeps its lines with an empty code and is listed as missing,
+ * so the file still adds up to the approved figures and the office sees once which codes to fill
+ * in; a missing code never holds the file back (ADR 0023, amendment of 4 December 2026). Days a temporary work agency pays follow the
  * company's choice: left out and listed, marked and listed, or included as before.
  */
 export function buildPayrollFile(week: PayrollWeek): PayrollFile {
@@ -264,14 +269,13 @@ export function buildPayrollFile(week: PayrollWeek): PayrollFile {
       seen.minutes += entry.minutes;
       seen.workers.add(entry.worker.workerId);
       missing.set(entry.kind, seen);
-      continue;
     }
     lines.push({
       workerId: entry.worker.workerId,
       workerName: entry.worker.workerName,
       date: entry.date,
       kind: entry.kind,
-      code,
+      code: code ?? '',
       minutes: entry.minutes,
       wholeDay: entry.wholeDay,
       agency: week.agencyWorkers === 'mark' ? (entry.agency?.employerName ?? null) : null,
@@ -414,13 +418,13 @@ export const PAYROLL_CSV_HEADER = [
 ] as const;
 
 /**
- * The payroll file as CSV, with the mapping version on every line so it can be built again.
- * When the company chose to mark agency days, an `agency` column at the end names the agency
+ * The payroll file as CSV, with the mapping version on every line so it can be built again; with
+ * no mapping in force the version and format columns are empty, like the codes. When the company chose to mark agency days, an `agency` column at the end names the agency
  * that pays the line's day, empty for every other line.
  */
 export function payrollCsv(
   week: string,
-  mapping: PayrollMapping,
+  mapping: PayrollMapping | null,
   lines: readonly PayrollLine[],
   choice: AgencyPayrollChoice = 'leave-out',
 ): string {
@@ -439,8 +443,8 @@ export function payrollCsv(
         line.minutes,
         hoursAndMinutes(line.minutes),
         line.wholeDay ? 'yes' : 'no',
-        mapping.version,
-        mapping.formatName,
+        mapping?.version ?? '',
+        mapping?.formatName ?? '',
         ...(marked ? [line.agency ?? ''] : []),
       ]
         .map(csvField)

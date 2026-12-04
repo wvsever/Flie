@@ -746,13 +746,11 @@ export const pagesEn = {
   'plan.calendarLink': 'Days off: public holidays, rest days and building holiday',
   'plan.off': 'Day off',
   'plan.dayOffWarnings':
-    'Shifts this week on a company day off without a reason: {n}. Remove them, or plan them again with a reason.',
-  'plan.dayOffWarning':
-    '{date} is a company day off ({names}). You can still plan a shift; say why.',
-  'plan.dayOffReason': 'Reason for working on the day off',
+    'Shifts this week on a company day off: {n}. They stay planned; check that each one is meant.',
+  'plan.dayOffWarning': '{date} is a company day off ({names}). You can still plan a shift.',
+  'plan.dayOffReason': 'Reason for working on the day off (optional)',
   'plan.dayOffShift': 'Day off: {reason}',
-  'plan.dayOffNoReason': 'On a day off ({names}), no reason given',
-  'plan.dayOffRequired': 'That day is a company day off. Give a reason to plan a shift on it.',
+  'plan.dayOffNoReason': 'On a day off ({names})',
   'calendar.back': 'Plan',
   'calendar.title': 'Days off',
   'calendar.intro':
@@ -980,7 +978,8 @@ export const pagesEn = {
   'absenceReview.pending': 'Waiting for an answer',
   'absenceReview.none': 'No requests are waiting.',
   'absenceReview.approvedUpcoming': 'Approved and not yet over',
-  'absenceReview.conflicts': 'Overlaps planned shifts. Move or remove them below before approving:',
+  'absenceReview.conflicts':
+    'Overlaps planned shifts. Approving removes them from the plan; to keep them, move them on the plan first:',
   'absenceReview.published':
     'A shift removed from the draft is still in the published plan. Publish after approving so the worker sees it gone.',
   'absenceReview.refuseReason': 'Reason for refusing (optional)',
@@ -990,9 +989,14 @@ export const pagesEn = {
   'absenceReview.refuse': 'Refuse',
   'absenceReview.cancel': 'Cancel approval',
   'absenceReview.approveFor': 'Approve the request of {name}',
+  'absenceReview.approveRemove': 'Approve and remove the shifts',
+  'absenceReview.approveRemoveFor':
+    'Approve the request of {name} and remove the overlapping shifts',
   'absenceReview.refuseFor': 'Refuse the request of {name}',
   'absenceReview.cancelFor': 'Cancel the approved request of {name}',
   'absenceReview.approved': 'Approved. The days are now on the plan.',
+  'absenceReview.approvedRemoved':
+    'Approved. The days are on the plan and the overlapping shifts are removed; publish the plan to update what workers see.',
   'absenceReview.refused': 'Refused.',
   'absenceReview.cancelledDone': 'Approval cancelled. The days are off the plan.',
   'error.overlapping-request': 'You already asked for time off that overlaps these days.',
@@ -1083,7 +1087,16 @@ export const pagesEn = {
   'trips.error.nothing-to-correct': 'The readings are unchanged.',
   'trips.error.too-many-trips': 'Too many trips for one export. Choose a shorter period.',
   'trips.error.in-the-future': 'A trip cannot be recorded for a later day.',
-  'trips.error.too-old': 'Trips can be recorded up to 7 days back. Ask an administrator.',
+  'trips.error.too-old':
+    'Trips can be recorded up to 7 days back. An administrator can still record this one for you, on Trips.',
+  'trips.error.not-held': 'That worker did not hold this vehicle on that day.',
+  'trips.missedTitle': 'Record a missed trip',
+  'trips.missedIntro':
+    'For a trip a worker could not record in time. You are kept as who recorded it, with your reason.',
+  'trips.worker': 'Worker',
+  'trips.missedReason': 'Why it is recorded now',
+  'trips.missedSaved': 'Trip recorded for {name}.',
+  'trips.recordedLate': 'Recorded later by an administrator: {reason}',
   'trips.error.no-worker': 'Your account is not linked to a worker record.',
   'trips.error.before-start': 'The end reading is below the start reading.',
   'trips.error.too-long': 'More than 2,000 in one trip. Check the readings.',
@@ -1100,10 +1113,10 @@ export const pagesEn = {
   'payroll.versionOption': 'Version {version}, from {date}',
   'payroll.inForce': 'Mapping version {version} ({format}), in force from {date}.',
   'payroll.noMapping':
-    'No payroll mapping is in force for this week. Save one below before exporting.',
+    'No payroll mapping is in force for this week, so the file has no codes. You can still download it and fill the codes in your payroll software, or save a version below.',
   'payroll.heldBack': 'Not in the file because their hours are not approved yet: {names}.',
   'payroll.missing':
-    'These kinds of hours have no code in mapping version {version}: {kinds}. Save a new version with a code before exporting.',
+    'These kinds of hours have no code in mapping version {version}: {kinds}. Their lines are in the file with an empty code; fill it in your payroll software.',
   'payroll.nothing': 'Nothing approved to export for this week.',
   'payroll.reconciliation': 'Reconciliation',
   'payroll.person': 'Person',

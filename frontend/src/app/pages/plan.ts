@@ -223,15 +223,14 @@ interface Plan {
       overflow-wrap: anywhere;
     }
     .entry-warning {
-      border-color: var(--danger);
+      border-color: var(--warn);
     }
     .entry-note {
       font-size: 0.75rem;
       overflow-wrap: anywhere;
     }
     .entry-warning .entry-note {
-      color: var(--danger);
-      font-weight: 600;
+      color: var(--warn);
     }
     .calendar-link {
       margin: 0.5rem 0 0;
@@ -420,7 +419,7 @@ interface Plan {
               </div>
             </div>
             @if (unexplained() > 0) {
-              <p class="notice notice-error" role="status">
+              <p class="notice" role="status">
                 {{ i18n.t('plan.dayOffWarnings', { n: unexplained() }) }}
               </p>
             }
@@ -720,7 +719,7 @@ interface Plan {
                   </div>
                 </div>
                 @if (kind() === 'shift' && formDaysOff().length > 0) {
-                  <p class="notice notice-error" id="plan-day-off-warning">
+                  <p class="notice" id="plan-day-off-warning">
                     {{
                       i18n.t('plan.dayOffWarning', {
                         date: i18n.formatLocalDate(date()),
@@ -734,7 +733,6 @@ interface Plan {
                     }}</label>
                     <input
                       id="plan-day-off-reason"
-                      required
                       maxlength="200"
                       aria-describedby="plan-day-off-warning"
                       [value]="dayOffReason()"
@@ -830,9 +828,7 @@ export class PlanPage implements OnInit {
       this.workerId() !== '' &&
       this.date() !== '' &&
       this.startsAt() < this.endsAt() &&
-      (this.kind() === 'absence' ||
-        (this.siteId() !== '' &&
-          (this.formDaysOff().length === 0 || this.dayOffReason().trim() !== ''))),
+      (this.kind() === 'absence' || this.siteId() !== ''),
   );
   /** Shifts this week on a day off with no reason, such as a day added after they were planned. */
   protected readonly unexplained = computed(
@@ -1010,7 +1006,7 @@ export class PlanPage implements OnInit {
           ...(shift
             ? {
                 worksiteId: this.siteId(),
-                ...(this.formDaysOff().length > 0
+                ...(this.formDaysOff().length > 0 && this.dayOffReason().trim() !== ''
                   ? { dayOffReason: this.dayOffReason().trim() }
                   : {}),
               }
@@ -1057,17 +1053,8 @@ export class PlanPage implements OnInit {
   }
 
   private fail(error: unknown, at: 'top' | 'form' = 'top'): void {
-    // The day became a day off since the form last looked: show why, and ask for the reason.
-    const dayOff = error instanceof ApiError && error.reason === 'company-day-off';
-    if (dayOff) void this.loadFormDay();
     this.notice.set({
-      text: this.i18n.t(
-        dayOff
-          ? 'plan.dayOffRequired'
-          : error instanceof ApiError
-            ? error.messageKey()
-            : 'error.generic',
-      ),
+      text: this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
       error: true,
       at,
     });

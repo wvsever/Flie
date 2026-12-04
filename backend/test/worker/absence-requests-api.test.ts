@@ -312,6 +312,91 @@ describe('approval and the plan', () => {
     ).toEqual({ n: 0 });
   });
 
+  it('approves and removes the overlapping draft shifts in one audited step, and replays', async () => {
+    const date = inDays(10);
+    const robinShift = (await json<{ shift: { id: string } }>(await planShift(date))).shift.id;
+    // Sam's shift on the same day is not part of Robin's request and must never be removed.
+    const samShift = crypto.randomUUID();
+    expect(
+      (
+        await call('/api/v1/plan/shifts', {
+          method: 'POST',
+          cookie: admin,
+          body: {
+            id: samShift,
+            workerId: '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e01',
+            worksiteId: HARBOUR,
+            date,
+            startsAt: '07:00',
+            endsAt: '15:00',
+          },
+        })
+      ).status,
+    ).toBe(201);
+    const request = await created(robin);
+
+    // A list that leaves out one of the overlapping shifts still blocks, naming them.
+    expect(
+      await problem(await act(admin, request, { action: 'approve', removeShifts: [samShift] })),
+    ).toMatchObject({ status: 409, reason: 'overlapping-shift', blockers: [robinShift] });
+    // Only an approval may remove shifts, and only by id.
+    expect(
+      await problem(await act(admin, request, { action: 'refuse', removeShifts: [robinShift] })),
+    ).toMatchObject({ status: 422, field: 'removeShifts', reason: 'not-allowed' });
+    expect(
+      await problem(await act(admin, request, { action: 'approve', removeShifts: ['x'] })),
+    ).toMatchObject({ status: 422, field: 'removeShifts' });
+    // Nobody but an administrator approves, whatever the body names.
+    expect(
+      (await act(sam, request, { action: 'approve', removeShifts: [robinShift] })).status,
+    ).toBe(404);
+    expect(
+      (await act(robin, request, { action: 'approve', removeShifts: [robinShift] })).status,
+    ).toBe(403);
+
+    const mutationId = crypto.randomUUID();
+    const body = {
+      action: 'approve',
+      mutationId,
+      version: request.version,
+      removeShifts: [robinShift, samShift],
+    };
+    const send = () =>
+      call(`/api/v1/absence-requests/${request.id}/actions`, {
+        method: 'POST',
+        cookie: admin,
+        body,
+      });
+    const approved = await send();
+    expect(approved.status).toBe(200);
+    expect((await json<{ request: Request }>(approved)).request).toMatchObject({
+      state: 'approved',
+      version: 2,
+    });
+    const left = await env.DB.prepare('SELECT id FROM shifts WHERE shift_date = ? ORDER BY id')
+      .bind(date)
+      .all<{ id: string }>();
+    expect(left.results.map((row) => row.id)).toEqual([samShift]);
+    const audit = await env.DB.prepare(
+      `SELECT resource_id AS id, json_extract(metadata, '$.absenceRequest') AS request
+       FROM audit_events WHERE action = 'shift.delete'`,
+    ).all<{ id: string; request: string }>();
+    expect(audit.results).toEqual([{ id: robinShift, request: request.id }]);
+    const absences = await env.DB.prepare('SELECT count(*) AS n FROM absences WHERE request_id = ?')
+      .bind(request.id)
+      .first<{ n: number }>();
+    expect(absences?.n).toBe(2);
+
+    // The same request again replays and changes nothing.
+    const replay = await send();
+    expect(replay.status).toBe(200);
+    expect(await json<{ replayed: boolean }>(replay)).toMatchObject({ replayed: true });
+    const after = await env.DB.prepare(
+      `SELECT count(*) AS n FROM audit_events WHERE action = 'shift.delete'`,
+    ).first<{ n: number }>();
+    expect(after?.n).toBe(1);
+  });
+
   it('lets the worker cancel a pending request, or an approved one before it starts', async () => {
     const pending = await created(robin);
     const cancelled = await act(robin, pending, { action: 'cancel' });

@@ -77,7 +77,7 @@ describe('AbsenceReview', () => {
     fixture.destroy();
   });
 
-  it('lists the shifts a request overlaps and keeps approval off until they move', async () => {
+  it('lists the shifts a request overlaps and approves while removing them in one step', async () => {
     await render([{ ...PENDING, conflicts: [CONFLICT] }]);
     expect(root.textContent).toContain('Robin Worker');
     expect(root.textContent).toContain('Holiday');
@@ -85,8 +85,18 @@ describe('AbsenceReview', () => {
     expect(root.textContent).toContain('Overlaps planned shifts');
     expect(root.textContent).toContain('07:00–15:00');
     expect(root.textContent).toContain('Harbour Lane 12');
-    expect(button('Approve the request of Robin Worker')?.disabled).toBe(true);
+    // Advice, not an error: approval stays available (D-935cac80).
+    expect(root.querySelector('.notice-error')).toBeNull();
+    expect(button('Approve the request of Robin Worker')).toBeNull();
+    const approve = button('Approve the request of Robin Worker and remove the overlapping shifts');
+    expect(approve?.disabled).toBe(false);
+    expect(approve?.textContent.trim()).toBe('Approve and remove the shifts');
     expect(button('Refuse the request of Robin Worker')?.disabled).toBe(false);
+    approve?.click();
+    const sent = await answer({ request: { ...PENDING, state: 'approved' }, replayed: false }, []);
+    expect(sent).toMatchObject({ action: 'approve', version: 1, removeShifts: ['s1'] });
+    expect(root.textContent).toContain('the overlapping shifts are removed');
+    expect(changed).toBe(1);
   });
 
   it('approves a request without conflicts and tells the plan to reload', async () => {
@@ -95,6 +105,7 @@ describe('AbsenceReview', () => {
     const sent = await answer({ request: { ...PENDING, state: 'approved' }, replayed: false }, []);
     expect(sent).toMatchObject({ action: 'approve', version: 1 });
     expect(sent).not.toHaveProperty('reason');
+    expect(sent).not.toHaveProperty('removeShifts');
     expect(root.textContent).toContain('Approved. The days are now on the plan.');
     expect(root.textContent).toContain('No requests are waiting.');
     expect(changed).toBe(1);

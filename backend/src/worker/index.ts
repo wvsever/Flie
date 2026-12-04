@@ -1211,6 +1211,11 @@ const SITE_HANDLERS = {
       ),
     (list) => list,
   ),
+  'trips.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await vehicles.recordMissedTrip(vehicleDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
   'trip.get': siteRead(
     (c) => vehicles.getTrip(vehicleDeps(c), c.actor, id(c)),
     (trip) => trip,
