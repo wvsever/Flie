@@ -281,9 +281,11 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'social-penal-code-2010',
-    title: 'Social Penal Code (Book II, chapter 5/3, ban on financial subcontracting)',
-    url: 'https://www.ejustice.just.fgov.be/eli/wet/2010/06/06/2010A09589/justel',
+    title:
+      'Social Penal Code, consolidated PDF (sanction levels, arts. 132 and 132/1 on worksite registration, art. 184/1/5 on the subcontracting ban)',
+    url: 'https://www.ejustice.just.fgov.be/img_l/pdf/2010/06/06/2010A09589_N.pdf',
     how: 'browser',
+    sha256: '099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99',
   },
   {
     id: 'subcontracting-act-2024-05-15',
