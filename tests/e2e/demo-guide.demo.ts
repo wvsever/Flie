@@ -44,16 +44,17 @@ test.describe('as a worker, on a phone', () => {
       }
     });
     await signInAs(page, 'Dries Aerts');
-    // Today lists only today's site, not the yard or Gent he goes to on other days. During working
-    // hours the running time card names the address too.
+    // Today names only today's site, not the yard or Gent he goes to on other days. On a day with
+    // one crew site the list is hidden and the time card names the address instead.
     const sites = page.getByRole('region', { name: /Je werven? vandaag/ });
-    await expect(sites.getByText('Kapucijnenvoer 41, 8000 Brugge')).toBeVisible();
+    await expect(page.getByText('Kapucijnenvoer 41, 8000 Brugge').first()).toBeVisible();
     await expect(sites.getByText('Stapelplaats Kortrijk')).toHaveCount(0);
     await expect(page.getByText(/Planningsversie 2/)).toBeVisible();
     // His two weeks vary: a Thursday in Gent and an early morning at the yard.
     const plan = page.getByRole('region', { name: 'Jouw planning' });
-    await expect(plan.getByText(/Appartementen Gent/).first()).toBeVisible();
+    // The preview shows the first few shifts; which ones depends on the weekday.
     await plan.getByRole('button', { name: /Alle \d+ shiften tonen/ }).click();
+    await expect(plan.getByText(/Appartementen Gent/).first()).toBeVisible();
     await expect(plan.getByText(/06:30–08:30 · Stapelplaats Kortrijk/)).toBeVisible();
     // The company's days off (BC12), invented for the demo.
     await expect(plan.getByRole('heading', { name: 'Vrije dagen van het bedrijf' })).toBeVisible();

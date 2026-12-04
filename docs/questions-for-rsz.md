@@ -34,7 +34,7 @@ Serves [Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8](open-questions-details.md#q-601e
 | # | Question | What is known today | Asked | Answer |
 |---|---|---|---|---|
 | 6 | Is a company's own NFC or QR badge a registration means under article 3, 3° of the Royal Decree of 11 February 2014, or part of the "other automatic registration method" of article 31ter § 1 of the Welfare Act? If so, what must it meet to be "secured against forgery"? | Article 3 lists the eID, the electronic residence card, a means set by the Crossroads Bank, a Limosa L1 receipt, and a document accepted by RSZ ([analysis](open-questions-analysis-2026-12-03.md#shared-device-pilot)). | — | — |
-| 7 | Will the Royal Decree of 11 February 2014 be amended for the 2027 regime, and when? | A search summary mentioned a draft decree submitted for advice; FOD WASO's page did not confirm it. | — | — |
+| 7 | Will the Royal Decree of 11 February 2014 be amended for the 2027 regime, and when? | **Answered without asking, 3 December 2026:** the royal decree of 16 September 2026 (Gazette of 25 September 2026) amends it from 1 January 2027. It removes anticipatory registration and makes the registration time RSZ's receipt timestamp, and leaves article 3, the list of registration means, unchanged ([sources](belgium-sources.md#sources-added-on-3-december-2026)). Do not send. | — | Not sent; answered by the Gazette |
 
 ## Temporary agency workers
 
@@ -61,7 +61,7 @@ Serves [Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2](open-questions-details.md#q-2ffb
 
 | # | Question | What is known today | Asked | Answer |
 |---|---|---|---|---|
-| 13 | How does the check and the withholding apply to a partial payment, an advance and a credit note on the same contract? | The check is due at the contract and before each payment; the sources read do not address partial payments, advances or credit notes ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)). | — | — |
+| 13 | How does the withholding apply to an advance paid before an invoice, and to a credit note on the same contract? | Article 30bis § 4, read directly, applies the 35% to each payment of "een deel of het geheel van de prijs" to a counterparty with debts at the moment of payment, so a partial payment is covered ([sources](belgium-sources.md#sources-added-on-3-december-2026)). Advances and credit notes are not addressed ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)). | — | — |
 
 ## Declaration of works
 

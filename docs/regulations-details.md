@@ -24,6 +24,8 @@
 
 **Progress:** 3 December 2026, AI review ([ADR 0042 amendment](adr/0042-declaration-of-works-rule.md#amendment-ai-review-3-december-2026)). The project owner has no human adviser; a second AI model reviewed the rule against art. 30bis, arts. 30 and 31 of the 2007 decree, the 2001 decree and RSZ's pages. This is not legal validation. Its findings were checked against the texts. Changed: an ended subcontractor keeps counting; the chain's own role must agree with the project's; the declaration is due at least 15 calendar days before the works start, as RSZ's FAQ asks; the contract value and prior-notice fields explain what to record, including asbestos removal. Still open: the literal reading of § 1, 1°, b), the counting of "één enkel onderaannemer", lot contractors and partnerships, and own-account contractors.
 
+**Progress:** 3 December 2026, later ([sources](belgium-sources.md#sources-added-on-3-december-2026)). Article 30bis as "toekomstig recht": from 1 January 2027 a new § 7/1 has RSZ keep the declaration data at most three years after the works end, a court case ends or the § 8 sums are recovered. It changes no duty of the company.
+
 ## REG-2c4bad74-a7af-4510-89b3-81d0c6065a48
 
 **CIAW and CIaO attendance**
