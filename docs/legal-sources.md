@@ -6,7 +6,7 @@
 
 Belgian official acts are not protected by copyright (Code of Economic Law, art. XI.172 § 2), so they may be downloaded and reused. Only the publication in the Belgian Official Gazette is authentic; consolidated texts on Justel are for information.
 
-Justel and the Gazette PDFs on ejustice.just.fgov.be answer automated requests with a CAPTCHA page (checked again on 3 December 2026 for the Welfare Act and the Gazette of 25 September 2026). Flie does not get around it. FOD Financiën's FisconetPlus answered plain requests on 4 December 2026, so `fetch` downloads its articles too. The repository keeps addresses and SHA-256 hashes, never the texts, so a stale copy cannot pass for the law.
+Justel and the Gazette PDFs on ejustice.just.fgov.be answer automated requests with a CAPTCHA page (checked again on 3 December 2026 for the Welfare Act and the Gazette of 25 September 2026). Flie does not get around it. FOD Financiën's FisconetPlus answered plain requests on 4 December 2026, so `fetch` downloads its articles too. Since 4 December 2026 the repository keeps the copies themselves in `legal-sources/`, next to their addresses and SHA-256 hashes. A copy is the text as retrieved on the date recorded below, not the law in force today: check the address before relying on it.
 
 ```bash
 node scripts/legal-sources.ts list
@@ -20,7 +20,7 @@ node scripts/legal-sources.ts fetch
 node scripts/legal-sources.ts add social-security-act-1969 ~/Downloads/justel-page.html
 ```
 
-`list` shows what to get and from where. `fetch` downloads the official files that do not sit behind the CAPTCHA, including the Flemish decrees from Codex Vlaanderen's open data and the Recovery Code articles from FisconetPlus, into `legal-sources/`, which git ignores, and compares them with the hashes below. For the other texts, open the address in a browser, save the page or PDF, and add it with `add`, which refuses a saved CAPTCHA page and prints the hash to record here. `verify` re-checks local copies.
+`list` shows what to get and from where. `fetch` downloads the official files that do not sit behind the CAPTCHA, including the Flemish decrees from Codex Vlaanderen's open data and the Recovery Code articles from FisconetPlus, into `legal-sources/` and compares them with the hashes below. For the other texts, open the address in a browser, save the page or PDF, and add it with `add`, which refuses a saved CAPTCHA page and prints the hash to record here. `verify` re-checks the copies. A new copy of a text is committed together with its new hash.
 
 ## Sources
 
@@ -61,8 +61,8 @@ Codex Vlaanderen has an [open data API](https://codex.opendata.api.vlaanderen.be
 
 | File id | Source | How | Bytes | SHA-256 |
 |---|---|---|---|---|
-| `welfare-act-1996` | Justel page, "tekstbijwerking tot 01-06-2026" | owner | 400,719 | `caee05d79cdf1765a709fe16ea6fe9505abcf70b6d32e58fe0f457cb89f05a24` |
-| `programme-act-2026` | Justel page | owner | 234,052 | `9c51b934b565c9076a5bc9744e556e20d0626c088ad5561911d1e6a0533b6a86` |
+| `welfare-act-1996` | Justel page, "tekstbijwerking tot 01-06-2026", raw page saved again from Chrome on 4 December 2026 | browser | 331,037 | `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a` |
+| `programme-act-2026` | Justel page, raw page saved again from Chrome on 4 December 2026 | browser | 204,808 | `65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd` |
 | `royal-decree-2026-09-16` | Gazette of 25 September 2026, first edition, 230 pages | owner | 2,577,420 | `d76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2`, the same file as in [Belgian contract sources](belgium-sources.md#sources-added-on-3-december-2026) |
 | `royal-decree-2007-12-27-gazette` | Gazette of 31 December 2007, fourth edition, 40 pages | owner | 662,236 | `026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890` |
 | `royal-decree-2007-12-27` | Justel PDF of the consolidated text, "gepubliceerd tot en met 12-02-2026", 9 pages | owner | 116,971 | `f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b` |
@@ -70,13 +70,13 @@ Codex Vlaanderen has an [open data API](https://codex.opendata.api.vlaanderen.be
 | `royal-decree-38-1967` | Justel PDF of the consolidated text, "gepubliceerd tot en met 01-06-2026", 38 pages, saved on 4 December 2026 | owner | 310,523 | `d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801` |
 | `chamber-55-3697-010` | [Chamber](https://www.lachambre.be/doc/flwb/pdf/55/3697/55K3697010.pdf), report on arts. 65 to 81 of the draft Programme Act, 19 pages, saved on 4 December 2026 | owner | 371,647 | `04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e` |
 | `chamber-55-3697-016` | [Chamber](https://www.lachambre.be/FLWB/PDF/55/3697/55K3697016.pdf), text adopted by the committees, 145 pages, saved on 4 December 2026 | owner | 1,858,514 | `ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042` |
-| `social-security-act-1969` | Justel page, text updated to 2 July 2026 | owner | 437,703 | `38de7092d48a2e3c9ebd746128c3bbdfc6ff8f470125bf5c14407d846f1a200b` |
-| `royal-decree-2014-02-11` | Justel page, text updated to 19 December 2022 | owner | 70,607 | `20b9fd284180b6ba40c6ffec1b0369ca54e2b15fa3bc8933ff65cac2ada982e4` |
-| `income-tax-code-1992` | Justel page, not updated since 2002 | owner | 131,126 | `90fad95c15f866a27ec32945942e7e6d817f31a5be52fea370b8a14bae2681ab` |
-| `subcontracting-act-2024-05-15` | Justel page | owner | 301,546 | `9b4b57f71fb99478206371a01f4f42bdf24b71570053f7120cfda1ec1a2b90d7` |
-| `e-invoicing-act-2024-02-06` | Justel page, text updated to 20 February 2026 | owner | 26,973 | `fdac900efc6be864e47f7120e1046f5ec6d844c47929d6082d001381ad53bcde` |
-| `vat-act-2026-02-10` | Justel page | owner | 45,555 | `b851e364b5796c99590095cc66b81edec8fe555324b253ca67b48d0c6f5fd4cf` |
-| `late-payment-act-2002` | Justel page, text updated to 1 June 2022 | owner | 58,749 | `447f51bfd5049f71f4d72d4da1a395b941f3cdf0e479dec4930000f82835e0ab` |
+| `social-security-act-1969` | Justel page, text updated to 2 July 2026, raw page saved again from Chrome on 4 December 2026 | browser | 373,046 | `ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882` |
+| `royal-decree-2014-02-11` | Justel page, text updated to 19 December 2022, raw page saved again from Chrome on 4 December 2026 | browser | 64,181 | `316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c` |
+| `income-tax-code-1992` | Justel page, not updated since 2002, raw page saved again from Chrome on 4 December 2026 | browser | 124,350 | `d00a164f3271f1c98929c4d26f03a489d52a9861f5d982f5cba69c0e9f05faca` |
+| `subcontracting-act-2024-05-15` | Justel page, raw page saved again from Chrome on 4 December 2026 | browser | 269,399 | `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e` |
+| `e-invoicing-act-2024-02-06` | Justel page, text updated to 20 February 2026, raw page saved again from Chrome on 4 December 2026 | browser | 23,542 | `987d3546cd6e9b1b1aa1bacbc904c641959aaa8bf9f64da521c09f46b150ff40` |
+| `vat-act-2026-02-10` | Justel page, raw page saved again from Chrome on 4 December 2026 | browser | 39,865 | `7ebe749abba7f864283644c9a0677ebc1672f9d90cb50b1c938afb48713e0a87` |
+| `late-payment-act-2002` | Justel page, text updated to 1 June 2022, raw page saved again from Chrome on 4 December 2026 | browser | 47,500 | `ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b` |
 | `programme-act-2006-limosa` | [workinginbelgium.fgov.be](https://www.workinginbelgium.fgov.be/de/documents/act_mb_28122006.pdf), 7 pages | fetch | 2,114,649 | `d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378` |
 | `siod-checklist-2026` | [siod.belgie.be](https://www.siod.belgie.be/sites/default/files/2026-04/20260331%20checklist%20bouw.pdf), 6 pages | fetch | 741,855 | `a2aa44291e06acc1debeea88888b56a31ac396630d68d0dd081aac1c8a3e2d2c` |
 | `flemish-permit-decree-2014` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024690/VolledigDocument), JSON | fetch | 1,427,741 | `1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118` |
