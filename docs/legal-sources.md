@@ -181,7 +181,7 @@ Read on 4 December 2026 from the FisconetPlus copies above. Articles 402 to 408 
 
 **The 50% cap** is not stated anywhere. It follows from the last exclusion in § 1, 5°: the self-employed debts do not count where the contractor already has a debt under art. 30bis or 30ter **and** under art. 55, so the RSVZ 15% drops out exactly when 35% and 15% already apply, which is what RSZ's publication shows. RSVZ's page reads it as "both" (see above); that is the administration's reading, not a court's.
 
-**Not read:** the royal decree that sets how the RSVZ part is paid and refunded (RSZ says it goes to RSZ's account "Retenue Sociale Inhoudingen"), and the text that sets the start on 30 October 2026 and the phases. RSVZ's page names cleaning with construction, but the article itself covers only the works of art. 30bis § 1, 1°, a); which text adds cleaning was not read. Advances and credit notes are not addressed in any text read. Partial payments are covered ("een deel of het geheel van de prijs"); advances and credit notes are not addressed.
+**Read later the same day:** the royal decree of 17 July 2024 on paying, assigning and refunding the RSVZ part, and arts. 65 to 78 of the Programme Act of 22 December 2023 (see [RSVZ withholding](#rsvz-withholding-art-151-of-royal-decree-no-38)). The payment goes to RSVZ, not to RSZ's account as RSZ's page suggests. **Still not found:** the text that sets the start on 30 October 2026 and the phases, which only RSVZ's page states. Partial payments are covered ("een deel of het geheel van de prijs"); advances and credit notes are not addressed in any text or guidance read.
 
 ### The declaration threshold
 
