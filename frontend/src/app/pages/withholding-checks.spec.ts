@@ -42,12 +42,18 @@ describe('WithholdingChecks', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  async function render(listing: WithholdingListing = LISTING): Promise<void> {
+  async function render(
+    listing: WithholdingListing = LISTING,
+    query: { number?: string; name?: string } = {},
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(WithholdingChecks);
+    // Bound from the query parameters by the router, as the dossier's link sends them.
+    if (query.number !== undefined) fixture.componentRef.setInput('number', query.number);
+    if (query.name !== undefined) fixture.componentRef.setInput('name', query.name);
     fixture.detectChanges();
     http.expectOne('/api/v1/withholding-checks').flush(listing);
     await settle(fixture);
@@ -229,5 +235,18 @@ describe('WithholdingChecks', () => {
     await settle(fixture);
     expect(text()).toContain('A check older than 30 days shows as stale');
     expect(rows()[1]).toContain('Facades Example (synthetic) Checked');
+  });
+
+  it('fills in the company from the dossier’s link, and ignores a number it cannot read', async () => {
+    await render(LISTING, { number: '0102030439', name: 'Electrics Example (synthetic)' });
+    expect(root.querySelector<HTMLInputElement>('#check-number')?.value).toBe('0102.030.439');
+    expect(root.querySelector<HTMLInputElement>('#check-name')?.value).toBe(
+      'Electrics Example (synthetic)',
+    );
+    fixture.destroy();
+    http.verify();
+    TestBed.resetTestingModule();
+    await render(LISTING, { number: '12345' });
+    expect(root.querySelector<HTMLInputElement>('#check-number')?.value).toBe('');
   });
 });

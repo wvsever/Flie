@@ -144,8 +144,13 @@ export function scopeFacts(
       : t('scope.region', { region: t(regionKey(inputs.region)) });
   if (inputs.projectId === undefined || inputs.projectId === null) return { region, project: [] };
   const value = inputs.contractValueExclVatCents ?? null;
-  const role = inputs.contractRole ?? null;
+  // Where the chain marks the company, it decides the role and the subcontractors, as on the
+  // server (ADR 0042 amendment of 4 December 2026); the project's own fields are not read then.
+  const chainRole = inputs.chainRole ?? null;
+  const fromChain = chainRole !== null && chainRole !== 'client';
+  const role = fromChain ? chainRole : (inputs.contractRole ?? null);
   const levels = inputs.projectSubcontractingLevels ?? null;
+  const subcontractors = inputs.subcontractors ?? null;
   return {
     region,
     project: [
@@ -155,7 +160,9 @@ export function scopeFacts(
           ? t('scope.noValue')
           : t('scope.value', { amount: money(value) }),
       t(role === null ? 'scope.noRole' : roleKey(role)),
-      t(levels === null ? 'scope.noLevels' : chainKey(levels)),
+      fromChain
+        ? t(subcontractors === null ? 'scope.noLevels' : `scope.chain.${subcontractors}`)
+        : t(levels === null ? 'scope.noLevels' : chainKey(levels)),
       // Absent from a record kept before ADR 0042, which did not read it.
       ...(inputs.priorNotice === undefined
         ? []

@@ -20,7 +20,7 @@ describe('the chain of companies on a project', () => {
     const declared = readParty({
       ...base,
       declarationStatus: 'declared',
-      declarationReference: 'SYNTH-30BIS-1',
+      declarationReference: 'synth30b0000a',
       declaredOn: '2026-11-02',
       declarationNote: 'ignored',
     });
@@ -29,10 +29,23 @@ describe('the chain of companies on a project', () => {
       fields: {
         name: 'Roofing Ltd',
         declarationStatus: 'declared',
-        declarationReference: 'SYNTH-30BIS-1',
+        declarationReference: 'SYNTH30B0000A',
         declarationNote: null,
       },
     });
+    // One rule with a site's declaration: 13 characters without I or O (ADR 0030 amendment).
+    expect(
+      readParty({
+        ...base,
+        declarationStatus: 'declared',
+        declarationReference: 'SYNTH-30BIS-1',
+        declaredOn: '2026-11-02',
+      }),
+    ).toMatchObject({ ok: false, field: 'declarationReference', reason: 'format' });
+    // Not checked for a contract not recorded as declared, and not kept either.
+    expect(
+      readParty({ ...base, declarationStatus: 'not-declared', declarationReference: 'free text' }),
+    ).toMatchObject({ ok: true, fields: { declarationReference: null } });
     // Why a declaration is not required is optional: no duty asks for the note.
     expect(readParty({ ...base, declarationStatus: 'not-required' })).toMatchObject({
       ok: true,

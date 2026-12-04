@@ -112,3 +112,26 @@ export function readCompanyNumber(raw: string): string | null {
 export function localInputValue(at: Date): string {
   return new Date(at.getTime() - at.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 }
+
+const comparable = (name: string): string =>
+  name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+
+/**
+ * The counterparty whose name is the given one, ignoring case, accents and spacing, so a
+ * company number already recorded in a chain need not be typed again (ADR 0019 and ADR 0041
+ * amendments of 4 December 2026). Null when none or several match.
+ */
+export function counterpartyNamed<C extends { readonly name: string }>(
+  name: string,
+  counterparties: readonly C[],
+): C | null {
+  const wanted = comparable(name);
+  if (wanted === '') return null;
+  const found = counterparties.filter((candidate) => comparable(candidate.name) === wanted);
+  return found.length === 1 ? (found[0] ?? null) : null;
+}

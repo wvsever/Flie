@@ -69,7 +69,13 @@ const document = (over: Partial<DossierDocument>): DossierDocument => ({
   ...over,
 });
 
-async function render(dossier: DossierAnswer) {
+interface Extra {
+  readonly workers?: readonly Worker[];
+  readonly numbers?: readonly { employerId: string; kind: 'enterprise'; number: string }[];
+  readonly checks?: readonly Record<string, unknown>[];
+}
+
+async function render(dossier: DossierAnswer, extra: Extra = {}) {
   TestBed.configureTestingModule({
     providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
   });
@@ -80,7 +86,7 @@ async function render(dossier: DossierAnswer) {
   const answer = () => {
     http.expectOne('/api/v1/employers').flush({ employers: [OWN, SUB] });
     http.expectOne('/api/v1/workers').flush({
-      workers: [
+      workers: extra.workers ?? [
         worker('w1', 'Piotr (synthetic)', SUB.id, 'posted'),
         worker('w2', 'Sam (synthetic)', OWN.id, 'unknown'),
       ],
@@ -89,6 +95,19 @@ async function render(dossier: DossierAnswer) {
     http.expectOne('/api/v1/safety').flush({ qualifications: [], requirements: [] });
   };
   answer();
+  // Read once, only to show each subcontractor's latest withholding check.
+  http.expectOne('/api/v1/official-identifiers').flush({
+    workers: [],
+    employers: extra.numbers ?? [],
+    sites: [],
+    canStoreNationalNumbers: true,
+  });
+  http.expectOne('/api/v1/withholding-checks').flush({
+    checks: extra.checks ?? [],
+    counterparties: [],
+    staleAfterDays: 7,
+    settingsVersion: 0,
+  });
   await settle(fixture);
   const root = fixture.nativeElement as HTMLElement;
   const text = (): string => root.textContent.replace(/\s+/g, ' ');
@@ -239,5 +258,61 @@ describe('Dossier', () => {
     for (const url of ['/api/v1/employers', '/api/v1/workers', '/api/v1/dossier', '/api/v1/safety'])
       http.expectOne(url).flush({});
     http.verify();
+  });
+
+  it('lists a worker whose engagement starts within 30 days, so documents can be recorded before work', async () => {
+    const later = (id: string, name: string, days: number): Worker => {
+      const base = worker(id, name, SUB.id, 'posted');
+      return {
+        ...base,
+        engagements: base.engagements.map((engagement) => ({
+          ...engagement,
+          startsOn: shiftDays(TODAY, days),
+        })),
+      };
+    };
+    const { text, root } = await render(
+      { documents: [], onwardSubcontracting: [] },
+      { workers: [later('w3', 'Nina (synthetic)', 12), later('w4', 'Olek (synthetic)', 45)] },
+    );
+    expect(text()).toContain('Nina (synthetic)');
+    const badge = [...root.querySelectorAll('h3 .badge')].map((b) => b.textContent.trim());
+    expect(badge).toHaveLength(1);
+    expect(badge[0]).toMatch(/^starts /);
+    // Beyond 30 days it is not listed yet.
+    expect(text()).not.toContain('Olek (synthetic)');
+    expect(
+      root.querySelector('form[aria-label="Add a safety qualification for Nina (synthetic)"]'),
+    ).not.toBeNull();
+  });
+
+  it('shows a subcontractor’s latest withholding check, with a link that fills in the company', async () => {
+    const { root, text } = await render(
+      { documents: [], onwardSubcontracting: [] },
+      {
+        numbers: [{ employerId: SUB.id, kind: 'enterprise', number: '0876543270' }],
+        checks: [
+          {
+            id: 'c1',
+            companyNumber: '0876543270',
+            counterpartyName: 'Roofing (synthetic)',
+            checkedAt: new Date().toISOString(),
+            outcome: 'no-obligation',
+            evidenceReference: 'SYNTH-1',
+            checkedBy: 'u1',
+            checkedByName: 'Office',
+            recordedAt: new Date().toISOString(),
+          },
+        ],
+      },
+    );
+    const lines = [...root.querySelectorAll('[data-withholding]')];
+    // The subcontractor only; the company itself has none.
+    expect(lines).toHaveLength(1);
+    expect(text()).toContain('Withholding check: Reported: no obligation to withhold');
+    const link = lines[0]?.querySelector('a');
+    expect(link?.getAttribute('href')).toBe(
+      '/withholding-checks?number=0876.543.270&name=Roofing%20(synthetic)',
+    );
   });
 });

@@ -470,7 +470,7 @@ export const pagesNl: PageMessages = {
   'compliance.reason.contract-role-unknown':
     'Het project legt niet vast of het bedrijf hoofdaannemer of onderaannemer is.',
   'compliance.reason.contract-role-conflict':
-    'Het project legt het bedrijf vast als hoofdaannemer of onderaannemer, en de keten van bedrijven zegt iets anders.',
+    'De keten van bedrijven duidt het bedrijf aan als opdrachtgever; de aangifte van werken is een plicht van een aannemer. Pas de keten aan als dat niet klopt.',
   'compliance.reason.contract-value-unknown':
     'Het project heeft geen contractwaarde zonder btw vastgelegd.',
   'compliance.reason.subcontractors-unknown':
@@ -634,8 +634,6 @@ export const pagesNl: PageMessages = {
   'chain.title': 'Keten van bedrijven ({count})',
   'chain.empty': 'Nog geen bedrijven vastgelegd. Begin met de opdrachtgever.',
   'chain.own': 'ons bedrijf',
-  'chain.levelsDiffer':
-    'De keten toont {chain} niveau(s) onderaannemers onder het bedrijf, maar het project vermeldt {recorded}. Pas er een aan.',
   'chain.declaration': 'Aangifte van werken',
   'chain.reference': 'Referentie van de aangifte',
   'chain.declaredOn': 'Aangegeven op',
@@ -1752,7 +1750,8 @@ export const pagesNl: PageMessages = {
   'dossier.cancel': 'Annuleren',
   'dossier.askAdviser':
     'Gedetacheerd naar België, zonder geldige {kinds} ingevuld. Vraag je adviseur of die nodig is.',
-  'dossier.noWorkers': 'Vandaag werkt niemand voor dit bedrijf.',
+  'dossier.noWorkers':
+    'Vandaag werkt niemand voor dit bedrijf en binnen 30 dagen begint er niemand.',
   'dossier.noRule':
     'Met de hand ingevuld. Flie verstuurt niets en controleert geen referentie bij een overheidsdienst.',
   'dossier.limosaService': 'Limosa openen',
@@ -2140,4 +2139,25 @@ export const pagesNl: PageMessages = {
   'withholding.staleHint':
     'Van 1 tot 365 dagen. De wet kijkt naar de dag van elke betaling, dus 1 dag past voor de meeste kantoren.',
   'withholding.settingSaved': 'Opgeslagen.',
+  'scope.chain.none': 'geen onderaannemers (uit de keten)',
+  'scope.chain.one': 'één onderaannemer (uit de keten)',
+  'scope.chain.several': 'twee of meer onderaannemers (uit de keten)',
+  'scope.chain.unclear': 'een onderaannemer met eigen onderaannemers (uit de keten)',
+  'projectScope.fromChain':
+    'Uit de keten van bedrijven hieronder: je bedrijf is {role}, met {levels}. Pas de keten aan om dat te wijzigen.',
+  'projectScope.chainWithoutOwn':
+    'De keten van bedrijven hieronder duidt je bedrijf nog niet aan, dus de onderaannemers eronder zijn niet bekend. Voeg je bedrijf eraan toe met “Dit is ons bedrijf”.',
+  'projectScope.chainClient':
+    'De keten van bedrijven hieronder duidt je bedrijf aan als opdrachtgever. De aangifte van werken is een plicht van een aannemer, dus ze blijft onbeslist; pas de keten aan als dat niet klopt.',
+  'chain.refused.reference': 'Een aangiftereferentie heeft 13 cijfers of letters, zonder I of O.',
+  'declarations.prefilled':
+    'Ingevuld uit het contract van het project en de keten van bedrijven. Controleer voor je opslaat.',
+  'officialIds.placePrefilled':
+    'Ingevuld uit het adres en de positie van de werf. Controleer voor je opslaat.',
+  'officialIds.numberFromChain': 'Ingevuld uit de keten van bedrijven. Controleer voor je opslaat.',
+  'workers.numberFromChain':
+    'Ook ondernemingsnummer {number} uit de keten van bedrijven vastleggen',
+  'dossier.startsOn': 'begint {date}',
+  'dossier.withholdingLatest': 'Controle inhoudingsplicht: {outcome}, {date}.',
+  'dossier.withholdingNone': 'Geen controle inhoudingsplicht vastgelegd.',
 };

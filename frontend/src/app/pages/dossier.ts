@@ -14,6 +14,7 @@ import type {
   DossierKind,
   Employer,
   Engagement,
+  OfficialIdentifiers,
   PostingStatus,
   SafetyAnswer,
   SafetyQualification,
@@ -25,14 +26,21 @@ import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import { DossierDocuments } from './dossier-documents';
 import { SafetyQualifications } from './safety-qualifications';
+import { formatCompanyNumber } from './chain';
 import {
   adviserQuestions,
-  currentEngagement,
+  dossierEngagement,
   EMPLOYER_KINDS,
   POSTING_STATUSES,
   reminderCounts,
   WORKER_KINDS,
 } from './dossier-rules';
+import {
+  counterpartyLines,
+  counterpartyNamed,
+  type CounterpartyLine,
+  type WithholdingListing,
+} from './withholding-check-rules';
 
 /** Official services a person opens to check or file; Flie fetches nothing from them. */
 export const LIMOSA_SERVICE = 'https://www.workinginbelgium.be/en/limosa.html';
@@ -41,6 +49,8 @@ export const KBO_SERVICE = 'https://kbopub.economie.fgov.be/';
 interface WorkerLine {
   readonly worker: Worker;
   readonly engagement: Engagement;
+  /** The engagement starts within 30 days rather than covering today (ADR 0031 amendment). */
+  readonly startsLater: boolean;
   readonly documents: readonly DossierDocument[];
   readonly questions: readonly DossierKind[];
   /** Safety qualifications (BC8, ADR 0039). */
@@ -49,15 +59,24 @@ interface WorkerLine {
 
 interface EmployerSection {
   readonly employer: Employer;
+  /** Its latest withholding check, by its recorded number or its name in a chain. */
+  readonly withholding: WithholdingLine | null;
   readonly documents: readonly DossierDocument[];
   readonly onward: readonly string[];
   readonly workers: readonly WorkerLine[];
 }
 
+interface WithholdingLine {
+  /** The company's number, when recorded; the link fills it in. */
+  readonly companyNumber: string | null;
+  readonly line: CounterpartyLine | null;
+}
+
 /**
  * The subcontractor and posted-worker dossier, recorded by hand by administrators (BC4, ADR
- * 0031): per employer its documents and the workers it engages today, each with how they are
- * engaged and their documents. Flie keeps references and dates, never copies, and says nothing
+ * 0031): per employer its documents and the workers it engages today or from within 30 days,
+ * each with how they are engaged and their documents, and for a subcontractor its latest
+ * withholding check with a link to record one (ADR 0031 amendment of 4 December 2026). Flie keeps references and dates, never copies, and says nothing
  * about what is required; no rule reads it.
  */
 @Component({
@@ -108,6 +127,31 @@ interface EmployerSection {
               <span class="badge">{{ i18n.t('dossier.own') }}</span>
             }
           </h2>
+          @if (section.withholding; as withholding) {
+            <p class="small" data-withholding>
+              @if (withholding.line?.latest; as latest) {
+                {{
+                  i18n.t('dossier.withholdingLatest', {
+                    outcome: i18n.t(outcomeKey(latest.outcome)),
+                    date: i18n.formatLocalDate(latest.checkedAt.slice(0, 10)),
+                  })
+                }}
+                <span class="badge" [attr.data-status]="freshnessStatus(withholding.line)">{{
+                  i18n.t(freshnessKey(withholding.line))
+                }}</span>
+              } @else {
+                {{ i18n.t('dossier.withholdingNone') }}
+              }
+              <a
+                routerLink="/withholding-checks"
+                [queryParams]="withholdingQuery(section.employer, withholding)"
+                [attr.aria-label]="
+                  i18n.t('withholding.recordFor', { name: section.employer.displayName })
+                "
+                >{{ i18n.t('withholding.record') }}</a
+              >
+            </p>
+          }
           @if (section.onward.length > 0) {
             <p class="notice small" role="note">
               {{ i18n.t('dossier.onward', { projects: section.onward.join(', ') }) }}
@@ -124,7 +168,16 @@ interface EmployerSection {
 
           @for (line of section.workers; track line.worker.id) {
             <div class="worker" [id]="'worker-' + line.worker.id">
-              <h3>{{ line.worker.displayName }}</h3>
+              <h3>
+                {{ line.worker.displayName }}
+                @if (line.startsLater) {
+                  <span class="badge" data-status="pending">{{
+                    i18n.t('dossier.startsOn', {
+                      date: i18n.formatLocalDate(line.engagement.startsOn),
+                    })
+                  }}</span>
+                }
+              </h3>
               <form
                 novalidate
                 (submit)="savePosting($event, line.engagement)"
@@ -214,6 +267,9 @@ export class Dossier implements OnInit {
   private readonly workers = signal<Worker[]>([]);
   private readonly dossier = signal<DossierAnswer>({ documents: [], onwardSubcontracting: [] });
   private readonly safety = signal<SafetyAnswer>({ qualifications: [], requirements: [] });
+  /** Employers' recorded numbers and the withholding checks; empty when they cannot be read. */
+  private readonly numbers = signal<OfficialIdentifiers['employers']>([]);
+  private readonly checks = signal<WithholdingListing | null>(null);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   /** Posting choices not yet saved, by engagement. */
@@ -231,22 +287,33 @@ export class Dossier implements OnInit {
     const active = this.employers().filter((employer) => employer.state === 'active');
     // Subcontractors first; the company's own workers last.
     active.sort((a, b) => Number(a.ownCompany) - Number(b.ownCompany));
+    const checks = this.checks();
+    const lines = checks === null ? [] : counterpartyLines(checks, new Date());
     return active.map((employer) => ({
       employer,
+      withholding:
+        employer.ownCompany || checks === null ? null : this.withholding(employer, lines),
       documents: documents.filter((document) => document.employerId === employer.id),
       onward: onwardSubcontracting
         .filter((link) => link.employerId === employer.id)
         .map((link) => link.projectLabel),
       workers: this.workers().flatMap((worker) => {
-        const engagement = worker.active ? currentEngagement(worker.engagements, today) : null;
-        if (engagement?.employerId !== employer.id) return [];
+        const listed = worker.active ? dossierEngagement(worker.engagements, today) : null;
+        if (listed?.engagement.employerId !== employer.id) return [];
+        const { engagement, startsLater } = listed;
         const own = documents.filter((document) => document.workerId === worker.id);
         return [
           {
             worker,
             engagement,
+            startsLater,
             documents: own,
-            questions: adviserQuestions(engagement.postingStatus, own, today),
+            // For work not started yet, what will hold on its first day.
+            questions: adviserQuestions(
+              engagement.postingStatus,
+              own,
+              startsLater ? engagement.startsOn : today,
+            ),
             safety: this.safety().qualifications.filter((record) => record.workerId === worker.id),
           },
         ];
@@ -256,6 +323,62 @@ export class Dossier implements OnInit {
 
   ngOnInit(): void {
     void this.reload();
+    void this.loadChecks();
+  }
+
+  /**
+   * The employers' numbers and the withholding checks, read once: only to show each
+   * subcontractor's latest check here. Without them the dossier works as before.
+   */
+  private async loadChecks(): Promise<void> {
+    try {
+      const [ids, checks] = await Promise.all([
+        this.api.get<OfficialIdentifiers>('/official-identifiers'),
+        this.api.get<WithholdingListing>('/withholding-checks'),
+      ]);
+      this.numbers.set(ids.employers);
+      this.checks.set(checks);
+    } catch {
+      this.checks.set(null);
+    }
+  }
+
+  /** An employer's line among the counterparties, by its enterprise number or else its name. */
+  private withholding(employer: Employer, lines: readonly CounterpartyLine[]): WithholdingLine {
+    const recorded = this.numbers().find(
+      (entry) => entry.employerId === employer.id && entry.kind === 'enterprise',
+    );
+    const named = counterpartyNamed(
+      employer.displayName,
+      lines.map((line) => ({ ...line, name: line.name ?? '' })),
+    );
+    const companyNumber = recorded?.number ?? named?.companyNumber ?? null;
+    return {
+      companyNumber,
+      line: lines.find((line) => line.companyNumber === companyNumber) ?? null,
+    };
+  }
+
+  protected withholdingQuery(
+    employer: Employer,
+    withholding: WithholdingLine,
+  ): Record<string, string> {
+    return withholding.companyNumber === null
+      ? { name: employer.displayName }
+      : { number: formatCompanyNumber(withholding.companyNumber), name: employer.displayName };
+  }
+
+  protected outcomeKey(outcome: string): MessageKey {
+    return `withholding.outcome.${outcome}` as MessageKey;
+  }
+
+  protected freshnessKey(line: CounterpartyLine | null): MessageKey {
+    return `withholding.freshness.${line?.freshness ?? 'unknown'}` as MessageKey;
+  }
+
+  protected freshnessStatus(line: CounterpartyLine | null): string {
+    const freshness = line?.freshness ?? 'unknown';
+    return freshness === 'fresh' ? 'active' : freshness === 'stale' ? 'pending' : 'expired';
   }
 
   async reload(): Promise<void> {

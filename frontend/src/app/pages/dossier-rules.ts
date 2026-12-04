@@ -87,6 +87,28 @@ export function currentEngagement<E extends Pick<Engagement, 'startsOn' | 'endsO
   );
 }
 
+/** How far ahead an engagement that has not started yet is listed (ADR 0031 amendment). */
+export const UPCOMING_DAYS = 30;
+
+/**
+ * The engagement the dossier lists for a worker: the one covering today or, failing that, the
+ * first one starting within the next 30 days, so a Limosa declaration, an A1 certificate or a
+ * safety qualification can be recorded before work starts (ADR 0031 amendment of 4 December
+ * 2026). `startsLater` is true for the second.
+ */
+export function dossierEngagement<E extends Pick<Engagement, 'startsOn' | 'endsOn'>>(
+  engagements: readonly E[],
+  today: string,
+): { readonly engagement: E; readonly startsLater: boolean } | null {
+  const current = currentEngagement(engagements, today);
+  if (current !== null) return { engagement: current, startsLater: false };
+  const horizon = shiftDays(today, UPCOMING_DAYS);
+  const next = engagements
+    .filter((engagement) => engagement.startsOn > today && engagement.startsOn <= horizon)
+    .sort((a, b) => a.startsOn.localeCompare(b.startsOn))[0];
+  return next === undefined ? null : { engagement: next, startsLater: true };
+}
+
 /**
  * For a worker posted to Belgium, the kinds with no document valid today among the Limosa
  * declaration and the A1 certificate: a question for the adviser, not a breach.

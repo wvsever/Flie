@@ -17,6 +17,9 @@ import type {
 } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { formatCompanyNumber } from './chain';
+import { placeDraft } from './official-place';
+import { counterpartyNamed, type WithholdingListing } from './withholding-check-rules';
 
 /** The same checks as the server's, for a quick answer; the server's are the ones that count. */
 export function nationalNumberLooksValid(typed: string): boolean {
@@ -46,7 +49,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
 /**
  * The identifiers an official registration needs (BE2, ADR 0019), for administrators: workers'
  * national numbers, employers' official numbers and sites' places of work. A national number is
- * never shown back, only whether it is set and its last four digits.
+ * never shown back, only whether it is set and its last four digits. A site's place starts from
+ * its address and position, and an employer's number from the chain of companies, so neither is
+ * typed again (ADR 0019 amendment of 4 December 2026).
  */
 @Component({
   selector: 'flie-official-identifiers',
@@ -186,7 +191,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                 <label class="field-label" for="ids-employer">{{
                   i18n.t('workers.employer')
                 }}</label>
-                <select id="ids-employer" (change)="employerId.set($any($event.target).value)">
+                <select id="ids-employer" (change)="chooseEmployer($any($event.target).value)">
                   <option value="" [selected]="employerId() === ''" disabled>—</option>
                   @for (employer of activeEmployers(); track employer.id) {
                     <option [value]="employer.id" [selected]="employer.id === employerId()">
@@ -225,6 +230,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                 />
               </div>
             </div>
+            @if (numberFromChain()) {
+              <p class="muted small" data-prefilled="employer">
+                {{ i18n.t('officialIds.numberFromChain') }}
+              </p>
+            }
             <button
               type="submit"
               class="btn btn-primary"
@@ -252,7 +262,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
             <div class="form-row">
               <div class="field grow">
                 <label class="field-label" for="ids-site">{{ i18n.t('officialIds.site') }}</label>
-                <select id="ids-site" (change)="siteId.set($any($event.target).value)">
+                <select id="ids-site" (change)="chooseSite($any($event.target).value)">
                   <option value="" [selected]="siteId() === ''" disabled>—</option>
                   @for (site of activeSites(); track site.id) {
                     <option [value]="site.id" [selected]="site.id === siteId()">
@@ -366,6 +376,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                 </div>
               </div>
             }
+            @if (placePrefilled()) {
+              <p class="muted small" data-prefilled="place">
+                {{ i18n.t('officialIds.placePrefilled') }}
+              </p>
+            }
             <button type="submit" class="btn btn-primary" [disabled]="busy() || siteId() === ''">
               {{ i18n.t('common.save') }}
             </button>
@@ -400,6 +415,10 @@ export class OfficialIdentifiers implements OnInit {
   protected readonly boxNumber = signal('');
   protected readonly latitude = signal('');
   protected readonly longitude = signal('');
+  /** The companies in the chains with their numbers, to offer an employer's number. */
+  private readonly counterparties = signal<WithholdingListing['counterparties']>([]);
+  protected readonly numberFromChain = signal(false);
+  protected readonly placePrefilled = signal(false);
 
   protected readonly activeWorkers = computed(() => this.workers().filter((w) => w.active));
   protected readonly activeEmployers = computed(() =>
@@ -418,6 +437,45 @@ export class OfficialIdentifiers implements OnInit {
       this.employers.set(employers.employers);
       this.sites.set(sites.worksites);
     });
+    // Only to save typing: without it, the number is typed as before.
+    void this.api
+      .get<WithholdingListing>('/withholding-checks')
+      .then((listing) => {
+        this.counterparties.set(listing.counterparties);
+      })
+      .catch(() => undefined);
+  }
+
+  /** Chooses an employer; without a number yet, offers the one its chain line records. */
+  protected chooseEmployer(employerId: string): void {
+    this.employerId.set(employerId);
+    this.numberFromChain.set(false);
+    const recorded = this.summary()?.employers.some((e) => e.employerId === employerId) ?? false;
+    const employer = this.employers().find((candidate) => candidate.id === employerId);
+    if (recorded || employer === undefined) return;
+    const match = counterpartyNamed(employer.displayName, this.counterparties());
+    if (match === null) return;
+    this.employerKind.set('enterprise');
+    this.employerNumberText.set(formatCompanyNumber(match.companyNumber));
+    this.numberFromChain.set(true);
+  }
+
+  /** Chooses a site and fills in its place: as recorded, or from its address and position. */
+  protected chooseSite(siteId: string): void {
+    this.siteId.set(siteId);
+    const site = this.sites().find((candidate) => candidate.id === siteId);
+    if (site === undefined) return;
+    const recorded = this.summary()?.sites.find((s) => s.worksiteId === siteId)?.place ?? null;
+    const draft = placeDraft(site, recorded);
+    this.placeKind.set(draft.kind);
+    this.postCode.set(draft.postCode);
+    this.municipality.set(draft.municipality);
+    this.street.set(draft.street);
+    this.houseNumber.set(draft.houseNumber);
+    this.boxNumber.set(draft.boxNumber);
+    this.latitude.set(draft.latitude);
+    this.longitude.set(draft.longitude);
+    this.placePrefilled.set(recorded === null && (draft.street !== '' || draft.latitude !== ''));
   }
 
   private async load(): Promise<void> {
@@ -491,6 +549,7 @@ export class OfficialIdentifiers implements OnInit {
         number: this.employerNumberText(),
       });
       this.employerNumberText.set('');
+      this.numberFromChain.set(false);
       this.message.set({ text: this.i18n.t('officialIds.saved'), error: false });
     });
   }
@@ -514,6 +573,7 @@ export class OfficialIdentifiers implements OnInit {
           };
     await this.run(async () => {
       await this.api.send('PUT', `/worksites/${this.siteId()}/official-place`, body);
+      this.placePrefilled.set(false);
       this.message.set({ text: this.i18n.t('officialIds.saved'), error: false });
     });
   }

@@ -151,6 +151,26 @@ describe('compliance summary', () => {
     });
   });
 
+  it('names the role and subcontractors from the chain where it marks the company', () => {
+    // ADR 0042 amendment of 4 December 2026: the chain decides; the project's levels are not read.
+    const facts = scopeFacts(
+      {
+        ...base,
+        contractRole: null,
+        projectSubcontractingLevels: 0,
+        chainRole: 'main-contractor',
+        subcontractors: 'several',
+      },
+      t,
+      money,
+    );
+    expect(facts.project).toEqual([
+      'scope.noValue',
+      'scope.role.main-contractor',
+      'scope.chain.several',
+    ]);
+  });
+
   it('lists what changed since a record was kept, skipping facts it never read', () => {
     expect(changedFactKeys(base, base)).toEqual([]);
     expect(

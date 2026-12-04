@@ -50,3 +50,49 @@ test('an administrator records a posted worker’s A1 and sees what to ask the a
   await worker.getByRole('button', { name: 'Withdraw A1 certificate' }).click();
   await expect(worker).not.toContainText('SYNTH-A1-E2E');
 });
+
+test('a worker who starts within 30 days is listed, and a subcontractor links to its withholding check', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  // ADR 0031 amendment of 4 December 2026: documents before the first day of work.
+  const name = `Nina ${test.info().project.name} ${String(Date.now())} (demo)`;
+  const startsOn = new Date(Date.now() + 12 * 86_400_000).toISOString().slice(0, 10);
+  const status = await page.evaluate(
+    async ([displayName, employerId, day]) => {
+      // The roofer's enterprise number, recorded once for official attendance.
+      await fetch(`/api/v1/employers/${employerId}/official-number`, {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ kind: 'enterprise', number: '0876543270' }),
+      });
+      return (
+        await fetch('/api/v1/workers', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ displayName, employerId, startsOn: day }),
+        })
+      ).status;
+    },
+    [name, ROOFING, startsOn] as const,
+  );
+  expect(status).toBe(201);
+
+  await openFromMore(page, 'Dossier');
+  const worker = page.locator('.worker').filter({ hasText: name });
+  await expect(worker.locator('h3 .badge')).toContainText('starts');
+  await worker.getByText('Add a safety qualification', { exact: true }).click();
+  await expect(
+    worker.getByRole('form', { name: `Add a safety qualification for ${name}` }),
+  ).toBeVisible();
+  await expectNoAxeViolations(page);
+
+  const roofing = page.locator('section.card').filter({
+    has: page.getByRole('heading', { name: 'Example Roofing Subcontractor (demo)' }),
+  });
+  await roofing
+    .getByRole('link', { name: 'Record a check for Example Roofing Subcontractor (demo)' })
+    .click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Withholding checks');
+  await expect(page.getByLabel('Company number')).toHaveValue('0876.543.270');
+});

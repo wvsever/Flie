@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   inject,
+  input,
   signal,
   type OnInit,
 } from '@angular/core';
@@ -256,7 +257,7 @@ const STATUS: Readonly<Record<Freshness, string>> = {
               i18n.t('withholding.evidenceHint')
             }}</span>
           </div>
-          @if (companyNumber().trim() !== '' && number() === null) {
+          @if (companyNumber().trim() !== '' && typedNumber() === null) {
             <p class="small notice-error" role="status">
               {{ i18n.t('withholding.badCompanyNumber') }}
             </p>
@@ -318,6 +319,12 @@ export class WithholdingChecks implements OnInit {
   private readonly company = inject(CompanyProfile);
   protected readonly service = WITHHOLDING_SERVICE;
   protected readonly outcomes = CHECK_OUTCOMES;
+  /**
+   * A company to record a check for, from the link on the dossier (ADR 0041 amendment of
+   * 4 December 2026): bound from the query parameters, only to fill in the form.
+   */
+  readonly number = input<string | undefined>(undefined);
+  readonly name = input<string | undefined>(undefined);
 
   protected readonly listing = signal<WithholdingListing | null>(null);
   protected readonly error = signal<string | null>(null);
@@ -348,10 +355,17 @@ export class WithholdingChecks implements OnInit {
   protected readonly unknownCount = computed(
     () => this.lines().filter((line) => line.freshness === 'unknown').length,
   );
-  protected readonly number = computed(() => readCompanyNumber(this.companyNumber()));
-  protected readonly complete = computed(() => this.number() !== null && this.checkedAt() !== '');
+  protected readonly typedNumber = computed(() => readCompanyNumber(this.companyNumber()));
+  /** Evidence is optional for every outcome (ADR 0041 amendment of 4 December 2026). */
+  protected readonly complete = computed(
+    () => this.typedNumber() !== null && this.checkedAt() !== '',
+  );
 
   ngOnInit(): void {
+    const number = readCompanyNumber(this.number() ?? '');
+    if (number !== null) this.companyNumber.set(formatCompanyNumber(number));
+    const name = (this.name() ?? '').trim().slice(0, 120);
+    if (name !== '') this.counterpartyName.set(name);
     void this.load();
   }
 
@@ -461,7 +475,7 @@ export class WithholdingChecks implements OnInit {
 
   protected async record(event: Event): Promise<void> {
     event.preventDefault();
-    const number = this.number();
+    const number = this.typedNumber();
     if (number === null || !this.complete()) return;
     this.busy.set(true);
     this.message.set(null);

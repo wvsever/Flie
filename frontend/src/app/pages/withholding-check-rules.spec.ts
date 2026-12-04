@@ -1,6 +1,7 @@
 import {
   ageInDays,
   counterpartyLines,
+  counterpartyNamed,
   freshness,
   readCompanyNumber,
   type WithholdingCheck,
@@ -76,5 +77,23 @@ describe('withholding check rules', () => {
     expect(readCompanyNumber('BE 0876.543.270')).toBe('0876543270');
     expect(readCompanyNumber('0876543271')).toBeNull();
     expect(readCompanyNumber('123')).toBeNull();
+  });
+});
+
+describe('counterpartyNamed', () => {
+  const companies = [
+    { companyNumber: '0876543270', name: 'Dakwerken Voorbeeld (synthetisch)' },
+    { companyNumber: '0102030439', name: 'Électricité Exemple' },
+    { companyNumber: '0417497106', name: 'Twice' },
+    { companyNumber: '0123456749', name: 'twice' },
+  ];
+  it('matches a name ignoring case, accents and spacing, and only one company', () => {
+    expect(
+      counterpartyNamed(' dakwerken  voorbeeld (synthetisch) ', companies)?.companyNumber,
+    ).toBe('0876543270');
+    expect(counterpartyNamed('Electricite exemple', companies)?.companyNumber).toBe('0102030439');
+    expect(counterpartyNamed('Twice', companies)).toBeNull();
+    expect(counterpartyNamed('', companies)).toBeNull();
+    expect(counterpartyNamed('Other', companies)).toBeNull();
   });
 });

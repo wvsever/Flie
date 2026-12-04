@@ -35,11 +35,13 @@ const party = (over: Partial<ChainParty>): ChainParty => ({
   ...over,
 });
 
-async function render(parties: ChainParty[]) {
+async function render(parties: ChainParty[], project: Project = PROJECT) {
   TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
   const http = TestBed.inject(HttpTestingController);
   const fixture = TestBed.createComponent(ProjectChain);
-  fixture.componentRef.setInput('project', PROJECT);
+  fixture.componentRef.setInput('project', project);
+  const read: (readonly ChainParty[])[] = [];
+  fixture.componentInstance.chainRead.subscribe((value) => read.push(value));
   fixture.detectChanges();
   const root = fixture.nativeElement as HTMLElement;
   const details = root.querySelector('details');
@@ -53,12 +55,12 @@ async function render(parties: ChainParty[]) {
   const text = (): string => root.textContent.replace(/\s+/g, ' ');
   const button = (name: string) =>
     [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === name);
-  return { fixture, http, root, text, button };
+  return { fixture, http, root, text, button, read };
 }
 
 describe('ProjectChain', () => {
   it('reads the chain only when opened, and shows it as a tree with what is declared', async () => {
-    const { text } = await render([
+    const { text, read } = await render([
       party({}),
       party({
         id: 'm',
@@ -75,16 +77,18 @@ describe('ProjectChain', () => {
         role: 'subcontractor',
         name: 'Roofing',
         declarationStatus: 'declared',
-        declarationReference: 'SYNTH-30BIS-1',
+        declarationReference: 'SYNTH30B0000A',
         declaredOn: '2026-11-02',
       }),
     ]);
     expect(text()).toContain('Chain of companies (3)');
     expect(text()).toContain('Synthetic Builders · Main contractor · our company · 0123.456.749');
-    expect(text()).toContain('Declared: reference SYNTH-30BIS-1, on 2 Nov 2026.');
-    // One level below the company in the chain, none recorded on the project.
-    expect(text()).toContain('The chain shows 1 level(s) of subcontractors below the company');
+    expect(text()).toContain('Declared: reference SYNTH30B0000A, on 2 Nov 2026.');
+    // The chain decides the levels now, so there is nothing to reconcile with the project.
+    expect(text()).not.toContain('level(s)');
     expect(text()).toContain('Flie sends nothing');
+    // Handed to the project's scope, which shows what the chain says instead of asking.
+    expect(read.map((parties) => parties.length)).toEqual([3]);
   });
 
   it('starts with the client, then adds contractors under who hired them', async () => {
@@ -128,5 +132,43 @@ describe('ProjectChain', () => {
       .flush({ reason: 'unknown-parent' }, { status: 409, statusText: 'Conflict' });
     await settle(fixture);
     expect(text()).toContain('Choose who hired this company.');
+  });
+
+  it('fills in the project’s contract value when the company itself is added', async () => {
+    const { fixture, root } = await render([party({})], {
+      ...PROJECT,
+      contractValueExclVatCents: 165_000_000,
+    });
+    const own = root.querySelector<HTMLInputElement>('input[name=own]');
+    if (own === null) throw new Error('no checkbox');
+    own.checked = true;
+    own.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    expect(root.querySelector<HTMLInputElement>('input[name=value]')?.value).toBe('1650000.00');
+  });
+
+  it('words a malformed declaration reference with the one rule', async () => {
+    const { fixture, http, button, text } = await render([
+      party({}),
+      party({
+        id: 'm',
+        parentId: 'c',
+        role: 'main-contractor',
+        name: 'Synthetic Builders',
+        declarationStatus: 'not-declared',
+      }),
+    ]);
+    button('Record the declaration')?.click();
+    await settle(fixture);
+    button('Save')?.click();
+    await settle(fixture);
+    http
+      .expectOne((r) => r.method === 'PATCH')
+      .flush(
+        { field: 'declarationReference', reason: 'format' },
+        { status: 422, statusText: 'Unprocessable' },
+      );
+    await settle(fixture);
+    expect(text()).toContain('13 digits or letters, without I or O');
   });
 });

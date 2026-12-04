@@ -220,6 +220,32 @@ describe('withholding checks', () => {
     expect(malformed.status).toBe(422);
   });
 
+  it('lists employers with an enterprise number as counterparties, not the own company', async () => {
+    // ADR 0041 amendment of 4 December 2026: a number recorded once for official attendance.
+    const SUB_EMPLOYER = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02';
+    const OWN_EMPLOYER = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
+    for (const [employer, number] of [
+      [SUB_EMPLOYER, ROOFER],
+      [OWN_EMPLOYER, OWN],
+    ] as const) {
+      const saved = await call(`/api/v1/employers/${employer}/official-number`, {
+        method: 'PUT',
+        cookie: admin,
+        body: { kind: 'enterprise', number },
+      });
+      expect(saved.status).toBe(200);
+    }
+    const listing = await json<Listing>(
+      await call('/api/v1/withholding-checks', { cookie: admin }),
+    );
+    expect(listing.counterparties).toEqual([
+      { companyNumber: ROOFER, name: 'Example Roofing Subcontractor (demo)' },
+    ]);
+    // Supervisors and workers never see them.
+    for (const cookie of [supervisor, employee])
+      expect((await call('/api/v1/withholding-checks', { cookie })).status).toBe(403);
+  });
+
   it('answers a replay with the stored check and refuses an id reused for another check', async () => {
     const id = crypto.randomUUID();
     const body = { ...roofer, checkedAt: ago(5) };

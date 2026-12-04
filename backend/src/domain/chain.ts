@@ -6,6 +6,7 @@
  */
 import type { Subcontractors } from './compliance';
 import { isLocalDate, type LocalDate } from './dates';
+import { readDeclarationReference } from './declarations';
 
 export const CHAIN_ROLES = ['client', 'main-contractor', 'subcontractor'] as const;
 export type ChainRole = (typeof CHAIN_ROLES)[number];
@@ -142,11 +143,18 @@ export function readParty(
   if (typeof status !== 'string' || !(DECLARATION_STATUSES as readonly string[]).includes(status))
     return bad('declarationStatus', 'unknown-status');
   const declarationStatus = status as DeclarationStatus;
-  const reference =
-    body['declarationReference'] === undefined
-      ? (current?.declarationReference ?? null)
-      : text(body['declarationReference'], 40);
-  if (reference === undefined) return bad('declarationReference', 'length');
+  // The same 13-character rule as a site's declaration (ADR 0030 amendment of 4 December
+  // 2026), checked only when the contract is recorded as declared; a reference stored before
+  // the rule is kept until it is typed again.
+  let reference = current?.declarationReference ?? null;
+  const typed = body['declarationReference'];
+  if (typed !== undefined) {
+    if (typed !== null && typeof typed !== 'string') return bad('declarationReference', 'format');
+    const read = typed === null || typed.trim() === '' ? null : readDeclarationReference(typed);
+    if (read === null && typed !== null && typed.trim() !== '' && declarationStatus === 'declared')
+      return bad('declarationReference', 'format');
+    reference = read;
+  }
   const declared = date('declaredOn', current?.declaredOn ?? null);
   if (!declared.valid) return bad('declaredOn', 'date');
   const declaredOn = declared.value;

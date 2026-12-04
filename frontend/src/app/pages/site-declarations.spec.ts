@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import type { SiteOfficialStatus } from '../api/models';
+import type { ChainParty, Project, SiteOfficialStatus } from '../api/models';
 import { settle } from '../testing/settle';
 import { SiteDeclarations } from './site-declarations';
 
@@ -80,7 +80,8 @@ describe('SiteDeclarations', () => {
     const request = http.expectOne({ method: 'POST', url: '/api/v1/worksites/s1/declarations' });
     expect(request.request.body).toEqual({
       activity: 'cleaning',
-      declarationReference: '1y1synthetxc0',
+      // Sent as the one rule reads it: capitals, no spaces (ADR 0030 amendment).
+      declarationReference: '1Y1SYNTHETXC0',
       amountExclVatEur: 40_000,
       subcontractingLevels: 0,
       startsOn: '2024-09-01',
@@ -163,5 +164,58 @@ describe('SiteDeclarations', () => {
     expect(root.querySelector('.notice-error')?.textContent).toContain(
       'Another declaration of this site covers some of these days.',
     );
+  });
+
+  it('starts a new declaration from the project’s contract value and its chain', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(SiteDeclarations);
+    fixture.componentRef.setInput('siteId', 's1');
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.detectChanges();
+    root = fixture.nativeElement as HTMLElement;
+    http.expectOne('/api/v1/worksites/s1/official').flush(EMPTY);
+    const project: Project = {
+      id: 'p1',
+      label: 'Harbour Lane',
+      contractValueExclVatCents: 18_000_000,
+      contractRole: 'main-contractor',
+      subcontractingLevels: null,
+      priorNotice: null,
+      state: 'active',
+      version: 1,
+    };
+    const own: ChainParty = {
+      id: 'm',
+      projectId: 'p1',
+      parentId: 'c',
+      role: 'main-contractor',
+      name: 'Synthetic Builders',
+      companyNumber: null,
+      ownCompany: true,
+      contractValueExclVatCents: null,
+      startsOn: '2026-12-14',
+      endsOn: '2027-06-30',
+      declarationStatus: 'declared',
+      declarationReference: 'SYNTH30B0000A',
+      declaredOn: '2026-11-20',
+      declarationNote: null,
+      version: 1,
+    };
+    // Another project's contract is never used.
+    http.expectOne('/api/v1/projects').flush({
+      projects: [{ ...project, id: 'p2', contractValueExclVatCents: 1 }, project],
+    });
+    http.expectOne('/api/v1/projects/p1/chain').flush({ parties: [own] });
+    await settle(fixture);
+    const value = (selector: string): string =>
+      root.querySelector<HTMLInputElement>(selector)?.value ?? '';
+    expect(value('#declaration-amount')).toBe('180000.00');
+    expect(value('#declaration-reference')).toBe('SYNTH30B0000A');
+    expect(value('#declaration-start')).toBe('2026-12-14');
+    expect(value('#declaration-end')).toBe('2027-06-30');
+    expect(root.querySelector('[data-prefilled]')?.textContent).toContain('Check before saving');
   });
 });

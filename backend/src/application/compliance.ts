@@ -213,6 +213,10 @@ function siteFacts(
         ? subcontractorsIn(chain)
         : subcontractorsFromLevels(project.subcontractingLevels);
   const chainRole = project === null ? null : ownRoleIn(chain);
+  // Where the chain records the company, its role there is the company's role: the project's
+  // own field is hidden then and not read, so a value left in it is not a conflict (ADR 0042
+  // amendment of 4 December 2026). Only without the company in the chain does it speak.
+  const contractRole = project === null || chainRole !== null ? null : project.contractRole;
   const declaration = declarationOn(
     declarations.filter((candidate) => candidate.worksiteId === site.id),
     date,
@@ -227,7 +231,7 @@ function siteFacts(
     region: site.region,
     projectId: project?.id ?? null,
     contractValueExclVatCents: project?.contractValueExclVatCents ?? null,
-    contractRole: project?.contractRole ?? null,
+    contractRole,
     projectSubcontractingLevels: project?.subcontractingLevels ?? null,
     subcontractors,
     priorNotice: project?.priorNotice ?? null,
@@ -248,7 +252,7 @@ function siteFacts(
         project === null || project.contractValueExclVatCents === null
           ? null
           : project.contractValueExclVatCents / 100,
-      contractRole: project?.contractRole ?? null,
+      contractRole,
       projectSubcontractingLevels: project?.subcontractingLevels ?? null,
       subcontractors,
       priorNotice: inputs.priorNotice ?? null,
