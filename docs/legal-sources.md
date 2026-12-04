@@ -79,6 +79,7 @@ Codex Vlaanderen has an [open data API](https://codex.opendata.api.vlaanderen.be
 | `late-payment-act-2002` | Justel page, text updated to 1 June 2022, raw page saved again from Chrome on 4 December 2026 | browser | 47,500 | `ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b` |
 | `programme-act-2023-12-22` | Justel page, text updated to 2 July 2026, raw page saved from Chrome on 4 December 2026 | browser | 321,423 | `b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6` |
 | `royal-decree-2024-07-17` | Justel page, raw page saved from Chrome on 4 December 2026 | browser | 27,281 | `d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b` |
+| `fod-withholding-summary` | FOD Financiën guidance page, rendered page saved from Chrome on 4 December 2026 | browser | 65,741 | `eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389` |
 | `programme-act-2006-limosa` | [workinginbelgium.fgov.be](https://www.workinginbelgium.fgov.be/de/documents/act_mb_28122006.pdf), 7 pages | fetch | 2,114,649 | `d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378` |
 | `siod-checklist-2026` | [siod.belgie.be](https://www.siod.belgie.be/sites/default/files/2026-04/20260331%20checklist%20bouw.pdf), 6 pages | fetch | 741,855 | `a2aa44291e06acc1debeea88888b56a31ac396630d68d0dd081aac1c8a3e2d2c` |
 | `flemish-permit-decree-2014` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024690/VolledigDocument), JSON | fetch | 1,427,741 | `1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118` |
@@ -254,3 +255,4 @@ Read on 4 December 2026 from `programme-act-2023-12-22` and `royal-decree-2024-0
 - **Refund** (art. 53bis/4): RSVZ notifies an unused excess within two months; it is refunded within two months of a request on RSVZ's form, not while a judicial, criminal or inspection procedure runs.
 - **Cleaning:** the report to the King names construction and cleaning. Art. 15/1 refers to the works of art. 30bis, § 1, which follow art. 20, § 2, of VAT royal decree no. 1, and that list includes cleaning buildings. No separate text was found.
 - **50% combined cap:** not found in either text, in royal decree no. 38 or in the Act of 27 June 1969.
+- **FOD Financiën summary** (`fod-withholding-summary`): covers construction including ready-mixed concrete, security services and the meat sector; points to checkinhoudingsplicht.be. It says nothing on advance payments or credit notes.

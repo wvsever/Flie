@@ -350,6 +350,13 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'd117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b',
   },
   {
+    id: 'fod-withholding-summary',
+    title: 'FOD Financiën: summary of the tax withholding (guidance, not law)',
+    url: 'https://financien.belgium.be/nl/ondernemingen/inhoudingsplicht/samenvatting',
+    how: 'browser',
+    sha256: 'eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389',
+  },
+  {
     id: 'flemish-permit-decree-2014',
     title:
       'Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data)',
