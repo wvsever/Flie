@@ -936,3 +936,19 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [ADR 0042](adr/0042-declaration-of-works-rule.md)
 
+## D-935cac80-74d5-4432-a859-66e6421db681
+
+**Legal and regulatory rules advise and never block**
+
+**Status** — Decided by the project owner on 4 December 2026.
+
+**Decision and reason** — Flie's rules about the law, such as withholding checks, the declaration of works, the ready-to-start check, safety qualifications, permits, posted workers and official attendance duties, only inform and suggest: they show a warning, a gap, an open question or a next action, and the company decides. They never stop a person from planning, publishing, starting work, recording time, paying or any other business step. Flie cannot know every fact or exception a rule depends on, and the company, not the software, carries the legal responsibility, so a wrong rule must cost a warning, never a halted site. This does not change two kinds of refusal that are not legal judgments: the server's integrity checks (authorisation, one timeline, versions, idempotency, own and assigned records, overlapping readings), which keep records valid; and the existing rule that Flie never files, claims or backdates an official declaration or registration it cannot support, which keeps official records true rather than blocking the company's work.
+
+**Owner addition, 4 December 2026** — A corrupt database is never allowed, so the integrity checks above stay. Beyond that, Flie exists to lighten the administrative burden of overlapping Belgian, Flemish and other regional rules, and must never add to it. A legal feature is worth building only if it saves the office work: it reuses what Flie already holds instead of asking again, asks only for what a duty or the person's own job needs, explains in plain words what applies and what to do next, prefills or links to the official service rather than copying it, and adds no step, confirmation or field a person must complete before carrying on. Where a rule is unclear, Flie says so once and offers the next step, instead of making every user answer questions. A feature that would cost the office more time than it saves is not built, or is changed until it does not.
+
+**Alternatives considered** — Refusing a step when a rule answers *required* and its evidence is missing, which would turn unvalidated or incomplete rules into stoppages Flie cannot justify.
+
+**Affected tickets** — BC1–BC21, BE1–BE3 and every later rule that reads Belgian law.
+
+**Owning detail** — [construction plan gates](belgian-construction-plan.md#implementation-gates)
+
