@@ -413,6 +413,20 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f',
   },
   {
+    id: 'regulation-883-2004',
+    title: 'Regulation (EC) No 883/2004 on the coordination of social security systems, consolidated to 31 July 2019, Dutch text (arts. 12-13: posting, work in several states)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02004R0883-20190731',
+    how: 'browser',
+    sha256: '3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb',
+  },
+  {
+    id: 'regulation-987-2009',
+    title: 'Regulation (EC) No 987/2009 implementing Regulation 883/2004, Dutch text (arts. 15-19: applicable legislation, A1)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32009R0987',
+    how: 'browser',
+    sha256: '92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839',
+  },
+  {
     id: 'flemish-permit-decree-2014',
     title:
       'Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data)',

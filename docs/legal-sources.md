@@ -88,6 +88,8 @@ Codex Vlaanderen has an [open data API](https://codex.opendata.api.vlaanderen.be
 | `dimona-royal-decree-2002` | Justel page, text updated to 31 March 2022, saved from Chrome on 4 December 2026 | browser | 72,376 | `7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32` |
 | `royal-decree-2025-01-07` | Justel page, saved from Chrome on 4 December 2026 | browser | 13,637 | `ddb910d0d21f2bea15e4111969ba3c8ec11ae29204e0adacd611c06093f86253` |
 | `gdpr-2016-679` | EUR-Lex HTML, Dutch, as published, saved from Chrome on 4 December 2026 | browser | 838,413 | `6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f` |
+| `regulation-883-2004` | EUR-Lex HTML, Dutch, consolidated to 31 July 2019, saved from Chrome on 4 December 2026 | browser | 470,705 | `3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb` |
+| `regulation-987-2009` | EUR-Lex HTML, Dutch, as published, saved from Chrome on 4 December 2026 | browser | 375,902 | `92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839` |
 | `programme-act-2006-limosa` | [workinginbelgium.fgov.be](https://www.workinginbelgium.fgov.be/de/documents/act_mb_28122006.pdf), 7 pages | fetch | 2,114,649 | `d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378` |
 | `siod-checklist-2026` | [siod.belgie.be](https://www.siod.belgie.be/sites/default/files/2026-04/20260331%20checklist%20bouw.pdf), 6 pages | fetch | 741,855 | `a2aa44291e06acc1debeea88888b56a31ac396630d68d0dd081aac1c8a3e2d2c` |
 | `flemish-permit-decree-2014` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024690/VolledigDocument), JSON | fetch | 1,427,741 | `1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118` |
