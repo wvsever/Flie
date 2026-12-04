@@ -1753,7 +1753,7 @@ async function projectChain(): Promise<number> {
 
 /**
  * Counterparty withholding checks (BC3, ADR 0041), recorded by hand as if the office had read
- * them from the official service: the roofer checked two days ago with no obligation reported,
+ * them from the official service: the roofer checked this morning with no obligation reported,
  * after an earlier attempt when the service gave no answer; an invented facade company, paid
  * without a project chain, checked three weeks ago with an obligation reported, so it shows as
  * stale; the electrician never checked, so it shows as unknown. Synthetic company numbers and
@@ -1773,7 +1773,7 @@ async function withholdingChecks(): Promise<{ checks: number; counterparties: nu
     {
       companyNumber: '0876543270',
       counterpartyName: text.roofer,
-      checkedAt: daysAgo(2, 2),
+      checkedAt: daysAgo(0, 2),
       outcome: 'no-obligation',
       evidenceReference: 'SYNTH-WITHHOLDING-0001',
     },

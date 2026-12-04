@@ -23,7 +23,7 @@ export interface SitePermit {
   readonly worksiteId: string;
   readonly kind: SitePermitKind;
   readonly label: string | null;
-  readonly authority: string;
+  readonly authority: string | null;
   readonly reference: string | null;
   readonly validFrom: string;
   readonly validUntil: string;

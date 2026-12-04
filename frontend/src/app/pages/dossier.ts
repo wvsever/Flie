@@ -339,13 +339,10 @@ export class Dossier implements OnInit {
 
   private fail(error: unknown): void {
     const reason = error instanceof ApiError ? error.reason : null;
-    const field = error instanceof ApiError ? error.field : null;
     this.error.set(
       reason === 'stale-version'
         ? this.i18n.t('dossier.refused.stale-version')
-        : field === 'postingNote'
-          ? this.i18n.t('dossier.refused.postingNote')
-          : this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+        : this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
     );
   }
 }

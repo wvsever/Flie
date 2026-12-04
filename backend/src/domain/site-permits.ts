@@ -28,7 +28,8 @@ export interface SitePermit {
   readonly kind: SitePermitKind;
   /** The name of another kind of permit; null for the listed kinds. */
   readonly label: string | null;
-  readonly authority: string;
+  /** Who issued it, as the office typed it; null when not given (no duty asks for it). */
+  readonly authority: string | null;
   readonly reference: string | null;
   readonly validFrom: LocalDate;
   readonly validUntil: LocalDate;
@@ -93,7 +94,6 @@ export function readSitePermit(
     return bad('label', known === 'other' ? 'required' : 'not-allowed');
   const authority = pick('authority', (raw) => line(raw, 80));
   if (authority === undefined) return bad('authority', 'length');
-  if (authority === null) return bad('authority', 'required');
   const reference = pick('reference', (raw) => line(raw, 40));
   if (reference === undefined) return bad('reference', 'length');
   const conditions = pick('conditions', (raw) => block(raw, 500));

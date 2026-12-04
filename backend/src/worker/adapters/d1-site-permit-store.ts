@@ -6,7 +6,7 @@ interface Row {
   worksite_id: string;
   kind: SitePermitKind;
   label: string | null;
-  authority: string;
+  authority: string | null;
   reference: string | null;
   valid_from: string;
   valid_until: string;

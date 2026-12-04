@@ -85,10 +85,16 @@ export const RECEIPT_CSV_COLUMNS = [
   'approvedBy',
   'approvedAt',
   'receiptId',
+  'receiptImage',
 ] as const;
 
-/** Approved receipts only, by day; one header line; CRLF line ends as RFC 4180 asks. */
-export function receiptsCsv(receipts: readonly ExpenseReceipt[]): string {
+/**
+ * Approved receipts only, by day; one header line; CRLF line ends as RFC 4180 asks. The last
+ * column links to the receipt's photo in Flie while it is kept (ADR 0037 amendment of 4 December
+ * 2026): the link opens only for someone signed in who may see the receipt, so the file exposes
+ * no image; it is empty once retention has deleted the photo.
+ */
+export function receiptsCsv(receipts: readonly ExpenseReceipt[], origin = ''): string {
   const approved = receipts
     .filter((receipt) => receipt.state === 'approved')
     .sort((a, b) => a.spentOn.localeCompare(b.spentOn) || a.id.localeCompare(b.id));
@@ -109,6 +115,7 @@ export function receiptsCsv(receipts: readonly ExpenseReceipt[]): string {
         receipt.decidedByName ?? '',
         receipt.decidedAt ?? '',
         receipt.id,
+        receipt.hasImage ? `${origin}/api/v1/expense-receipts/${receipt.id}/image` : '',
       ]
         .map(csvField)
         .join(','),

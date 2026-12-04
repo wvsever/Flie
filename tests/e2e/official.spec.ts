@@ -40,7 +40,9 @@ test('an administrator declares covered cleaning, and the worker registers an ar
   // Offline, the tap is refused, never kept to send later.
   await workerContext.setOffline(true);
   await expect(official.getByRole('button', { name: 'Register arrival' })).toBeDisabled();
-  await expect(official).toContainText('An official registration needs a connection.');
+  await expect(official).toContainText(
+    'An official registration needs a connection, and nothing is sent later.',
+  );
   await workerContext.setOffline(false);
   await expect(official.getByRole('button', { name: 'Register arrival' })).toBeEnabled();
 

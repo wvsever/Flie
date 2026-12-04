@@ -160,6 +160,13 @@ describe('withholding checks', () => {
     expect(metadata).toEqual({ companyNumber: ROOFER, outcome: 'no-obligation' });
   });
 
+  it('records a one-tap check that reported an answer without evidence', async () => {
+    const check = await created(
+      await record({ ...roofer, outcome: 'obligation', evidenceReference: null }),
+    );
+    expect(check).toMatchObject({ outcome: 'obligation', evidenceReference: null });
+  });
+
   it('takes who checked from the session, never from the body', async () => {
     const check = await created(
       await record({ ...roofer, checkedBy: DEMO.supervisor, recordedAt: '2020-01-01T00:00:00Z' }),
@@ -191,7 +198,8 @@ describe('withholding checks', () => {
     const listing = await json<Listing>(
       await call('/api/v1/withholding-checks', { cookie: admin }),
     );
-    expect(listing.staleAfterDays).toBe(7);
+    // The law looks at the day of payment, so the default marks a check stale after one day.
+    expect(listing.staleAfterDays).toBe(1);
     expect(listing.settingsVersion).toBe(0);
     expect(listing.checks.map((c) => c.id)).toEqual([newest.id]);
     // The companies the company hired; not the client, not itself, not a sub-subcontractor.
@@ -227,12 +235,12 @@ describe('withholding checks', () => {
     expect(count?.n).toBe(1);
   });
 
-  it('refuses invalid checks: company number, future time, missing evidence, unknown outcome', async () => {
+  it('refuses invalid checks: company number, future time, unknown outcome', async () => {
     const cases: [Record<string, unknown>, string, string][] = [
       [{ companyNumber: '0876543271' }, 'companyNumber', 'company-number'],
       [{ checkedAt: new Date(Date.now() + 3_600_000).toISOString() }, 'checkedAt', 'future'],
       [{ checkedAt: '2026-12-03 10:00' }, 'checkedAt', 'instant'],
-      [{ evidenceReference: null }, 'evidenceReference', 'required'],
+      [{ evidenceReference: 'x'.repeat(201) }, 'evidenceReference', 'length'],
       [{ outcome: 'cleared' }, 'outcome', 'unknown-outcome'],
     ];
     for (const [change, field, why] of cases) {
@@ -273,7 +281,7 @@ describe('withholding checks', () => {
   it('saves the stale period against its version, audited', async () => {
     const path = '/api/v1/withholding-check-settings';
     expect(await json(await call(path, { cookie: admin }))).toEqual({
-      staleAfterDays: 7,
+      staleAfterDays: 1,
       version: 0,
     });
     const saved = await call(path, {

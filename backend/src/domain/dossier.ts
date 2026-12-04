@@ -182,7 +182,7 @@ export function readDocument(
   };
 }
 
-/** Reads an engagement's posting status and its note, which only an exemption needs. */
+/** Reads an engagement's posting status and its optional note, kept only for an exemption. */
 export function readPosting(
   body: Readonly<Record<string, unknown>>,
 ):
@@ -193,7 +193,5 @@ export function readPosting(
     return { ok: false, field: 'postingStatus', reason: 'unknown-status' };
   const note = body['postingNote'] === undefined ? null : text(body['postingNote'], 160);
   if (note === undefined) return { ok: false, field: 'postingNote', reason: 'length' };
-  if (status === 'exempt' && note === null)
-    return { ok: false, field: 'postingNote', reason: 'required' };
   return { ok: true, status: status as PostingStatus, note: status === 'exempt' ? note : null };
 }

@@ -57,7 +57,7 @@ describe('CalendarPage', () => {
     expect(root.textContent).toContain('Rest day removed.');
   });
 
-  it('adds a closure by hand only with where its dates come from, then shows its year', async () => {
+  it('adds a closure by hand, where its dates come from being optional, then shows its year', async () => {
     const { http, fixture, root } = await open();
     type(root, '#calendar-kind', 'building-holiday');
     type(root, '#calendar-name', 'Summer closure');
@@ -65,7 +65,8 @@ describe('CalendarPage', () => {
     type(root, '#calendar-until', '2031-08-01');
     await settle(fixture);
     const add = root.querySelector<HTMLButtonElement>('#calendar-add ~ form button[type="submit"]');
-    expect(add?.disabled).toBe(true);
+    expect(add?.disabled).toBe(false);
+    expect(root.querySelector<HTMLInputElement>('#calendar-origin')?.required).toBe(false);
     type(root, '#calendar-origin', 'Company decision (synthetic)');
     await settle(fixture);
     add?.click();
@@ -88,6 +89,43 @@ describe('CalendarPage', () => {
     http.expectOne('/api/v1/calendar?from=2031-01-01&to=2031-12-31').flush({ entries: [] });
     await settle(fixture);
     expect(root.textContent).toContain('Day off added.');
+  });
+
+  it("offers Belgium's ten public holidays of the year in one tap, with their legal source", async () => {
+    const { http, fixture, root } = await open();
+    const year = new Date().getFullYear();
+    expect(root.textContent).toContain(`Add the 10 public holidays of ${String(year)}`);
+    const add = [...root.querySelectorAll<HTMLButtonElement>('button')].find((b) =>
+      b.textContent.includes('public holidays of'),
+    );
+    add?.click();
+    await settle(fixture);
+    const request = http.expectOne('/api/v1/calendar/entries');
+    const { entries } = request.request.body as {
+      entries: { kind: string; name: string; startsOn: string; endsOn: string; origin: string }[];
+    };
+    expect(entries).toHaveLength(10);
+    expect(entries.every((entry) => entry.kind === 'public-holiday')).toBe(true);
+    expect(entries.map((entry) => entry.startsOn)).toContain(`${String(year)}-12-25`);
+    expect(entries.find((entry) => entry.name === 'National Day')?.startsOn).toBe(
+      `${String(year)}-07-21`,
+    );
+    expect(entries[0]?.origin).toContain('Royal decree of 18 April 1974, art. 1');
+    request.flush({ entries: [], replayed: false }, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    const y = String(year);
+    http.expectOne(`/api/v1/calendar?from=${y}-01-01&to=${y}-12-31`).flush({
+      entries: [{ ...ENTRY, kind: 'public-holiday', startsOn: `${y}-01-01`, endsOn: `${y}-12-31` }],
+    });
+    await settle(fixture);
+    expect(root.textContent).toContain('Public holidays added: 10.');
+    // Every holiday is now covered: no offer left.
+    expect(root.textContent).not.toContain('public holidays of');
+  });
+
+  it('shows no source line for an entry without one', async () => {
+    const { root } = await open([{ ...ENTRY, origin: null }]);
+    expect(root.textContent).not.toContain('Source:');
   });
 
   it('refuses an end before the start before anything is sent', async () => {

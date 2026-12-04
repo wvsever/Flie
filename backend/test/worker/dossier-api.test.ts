@@ -230,9 +230,9 @@ describe('the dossier', () => {
     expect(robin?.postingStatus).toBe('unknown');
     const version = robin?.version ?? 0;
 
-    const missing = await put({ version, postingStatus: 'exempt' });
-    expect(missing.status).toBe(422);
-    expect(await json(missing)).toMatchObject({ field: 'postingNote' });
+    const tooLong = await put({ version, postingStatus: 'exempt', postingNote: 'x'.repeat(161) });
+    expect(tooLong.status).toBe(422);
+    expect(await json(tooLong)).toMatchObject({ field: 'postingNote', reason: 'length' });
     expect((await put({ version, postingStatus: 'sideways' })).status).toBe(422);
 
     const exempt = await put({
@@ -250,6 +250,10 @@ describe('the dossier', () => {
       postingNote: 'ignored',
     });
     expect(await json(posted)).toMatchObject({ postingStatus: 'posted', postingNote: null });
+    // No duty asks for the adviser's reason: an exemption without a note is kept.
+    const bare = await put({ version: version + 2, postingStatus: 'exempt' });
+    expect(bare.status).toBe(200);
+    expect(await json(bare)).toMatchObject({ postingStatus: 'exempt', postingNote: null });
   });
 
   it('shows an employer that hires further subcontractors on a project', async () => {

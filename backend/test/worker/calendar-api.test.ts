@@ -103,13 +103,15 @@ describe('the company calendar', () => {
     ).toBe(2);
   });
 
-  it('refuses entries without an origin, with an unknown kind or with impossible dates', async () => {
+  it('refuses entries with a too long origin, an unknown kind or impossible dates', async () => {
     const field = async (body: unknown): Promise<string | undefined> => {
       const response = await post('/calendar/entries', body);
       expect(response.status).toBe(422);
       return (await json<{ field?: string }>(response)).field;
     };
-    expect(await field({ entries: [entry({ origin: ' ' })] })).toBe('entries[0].origin');
+    expect(await field({ entries: [entry({ origin: 'x'.repeat(201) })] })).toBe(
+      'entries[0].origin',
+    );
     expect(await field({ entries: [entry(), entry({ kind: 'holiday' })] })).toBe('entries[1].kind');
     expect(await field({ entries: [entry({ endsOn: addDays(restDay(), -1) })] })).toBe(
       'entries[0].endsOn',
@@ -134,6 +136,13 @@ describe('the company calendar', () => {
     };
     expect((await post('/calendar/entries', { entries: [single] })).status).toBe(201);
     expect((await plan(restDay(), restDay())).calendar[0]?.endsOn).toBe(restDay());
+    // Where the dates come from is optional: no duty asks the company to name it.
+    const bare = { ...single, id: crypto.randomUUID(), name: 'No origin', origin: ' ' };
+    expect((await post('/calendar/entries', { entries: [bare] })).status).toBe(201);
+    const stored = await env.DB.prepare('SELECT origin FROM calendar_entries WHERE id = ?')
+      .bind(bare.id)
+      .first<{ origin: string | null }>();
+    expect(stored?.origin).toBeNull();
   });
 
   it('is for administrators only', async () => {

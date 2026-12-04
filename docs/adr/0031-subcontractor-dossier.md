@@ -37,3 +37,9 @@ Where the build differs in detail from the decision above, as accepted:
 - **The page lists every current document per kind**, in the order they start, so an old and a new A1 can stand side by side until the old one is withdrawn. Corrections on the page cover the reference, the last day and whether the original was seen; the API also takes a note, which the page does not offer yet.
 - **Employers are never deleted** ([ADR 0005](0005-worksite-access-and-effective-dates.md)), so an employer's documents stay while it exists; once it is archived they no longer show. A worker's documents go with the worker under ended-record retention and on erasure, and are in their personal data export.
 - **The first download** grew by about 110 bytes for the menu entry and the route, to 299.96 of 300.00 kB. An `@defer` block for the Overview line was tried and dropped: it pulled Angular's defer runtime, about 8 kB, into the main chunk.
+
+## Amendment: the exemption's reason is optional (4 December 2026)
+
+Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+
+Recording a worker as *exempt according to an adviser* no longer requires the adviser's reason: no duty asks Flie to hold it, and the field is labelled optional. The server keeps the reason when one is given (up to 160 characters) and still drops it for any other status. No migration: the column was already nullable.

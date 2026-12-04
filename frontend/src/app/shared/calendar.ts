@@ -17,8 +17,8 @@ export interface DayOff {
 }
 
 export interface CalendarEntry extends DayOff {
-  /** Where the dates come from: the company's decision or a published source. */
-  readonly origin: string;
+  /** Where the dates come from: the company's decision or a published source; null when not given. */
+  readonly origin: string | null;
 }
 
 /** The server's limits, repeated so a file is checked before anything is sent. */

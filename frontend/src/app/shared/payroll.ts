@@ -4,6 +4,7 @@
  * server, so the same week and mapping always give the same file.
  */
 import { ABSENCE_CATEGORIES, type AbsenceCategory } from './absences';
+import { mondayOf, shiftDays } from './today';
 
 export const PAYROLL_KINDS = ['worked', ...ABSENCE_CATEGORIES] as const;
 export type PayrollKind = (typeof PAYROLL_KINDS)[number];
@@ -451,4 +452,59 @@ export function payrollCsv(
         .join(','),
     );
   return `${rows.join('\r\n')}\r\n`;
+}
+
+/** The Mondays of the weeks that overlap a month (`YYYY-MM`), in order. */
+export function weeksOfMonth(month: string): string[] {
+  const first = `${month}-01`;
+  const [year, number] = month.split('-').map(Number);
+  const last = new Date(Date.UTC(year ?? 1970, number ?? 1, 0)).toISOString().slice(0, 10);
+  const weeks: string[] = [];
+  for (let monday = mondayOf(first); monday <= last; monday = shiftDays(monday, 7))
+    weeks.push(monday);
+  return weeks;
+}
+
+export interface MonthFile {
+  /** The CSV of the month's lines, or null when a week is not ready or nothing is approved. */
+  readonly csv: string | null;
+  /** Weeks whose totals differ from the approved figures; the month waits for them. */
+  readonly notReady: readonly string[];
+  /** Weeks with a kind without a code, or no mapping in force: in the file with empty codes. */
+  readonly withoutCode: readonly string[];
+  readonly lines: number;
+}
+
+/**
+ * The payroll file of a month, built from its weeks with the weekly builder: each week is
+ * checked as on its own (totals that match to the minute; a missing code leaves its lines with an
+ * empty code, ADR 0023 amendment of 4 December 2026), and only the days inside the month are kept, so a week that straddles two months is cut at the
+ * edge and each of its lines keeps its week's mapping version.
+ */
+export function monthPayrollFile(month: string, weeks: readonly PayrollWeek[]): MonthFile {
+  const notReady: string[] = [];
+  const withoutCode: string[] = [];
+  const parts: string[] = [];
+  let header: string | null = null;
+  let count = 0;
+  for (const week of weeks) {
+    const file = buildPayrollFile(week);
+    if (!reconcile(file.lines, expectedTotals(week)).matches) {
+      notReady.push(week.week);
+      continue;
+    }
+    const lines = file.lines.filter((line) => line.date.startsWith(`${month}-`));
+    if (lines.length === 0) continue;
+    if (week.mapping === null || lines.some((line) => line.code === ''))
+      withoutCode.push(week.week);
+    count += lines.length;
+    const [head, ...rows] = payrollCsv(week.week, week.mapping, lines, week.agencyWorkers)
+      .trimEnd()
+      .split('\r\n');
+    header ??= head ?? null;
+    parts.push(...rows);
+  }
+  const csv =
+    notReady.length > 0 || header === null ? null : `${[header, ...parts].join('\r\n')}\r\n`;
+  return { csv, notReady, withoutCode, lines: count };
 }

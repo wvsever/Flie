@@ -36,7 +36,9 @@ test('an administrator loads a calendar file, plans on a rest day with a reason,
     ),
   });
   await expect(file).toContainText('Days or periods read from the file: 2.');
-  await file.getByLabel('Where the dates come from').fill('Synthetic sector calendar (test)');
+  await file
+    .getByLabel('Where the dates come from (optional)')
+    .fill('Synthetic sector calendar (test)');
   await file.getByRole('button', { name: 'Add from the file (2)' }).click();
   await expect(admin.getByRole('status')).toContainText('Added from the file: 2.');
   await expect(admin.getByText(restName)).toBeVisible();
@@ -88,4 +90,28 @@ test('an administrator loads a calendar file, plans on a rest day with a reason,
   await expect(plan).not.toContainText('Company days off');
   await adminContext.close();
   await workerContext.close();
+});
+
+test("an administrator adds Belgium's public holidays of a year in one tap, with their legal source", async ({
+  page,
+}, testInfo) => {
+  // A year far ahead that no other test plans in, one per browser project (one database).
+  const ahead = testInfo.project.name === 'mobile-chromium' ? 20 : 21;
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/plan');
+  await page.getByRole('link', { name: /^Days off/ }).click();
+  const heading = page.getByRole('heading', { level: 2, name: /^Days off in \d{4}$/ });
+  const first = Number(((await heading.textContent()) ?? '').replace(/\D/g, ''));
+  const year = first + ahead;
+  for (let shown = first; shown < year; shown++)
+    await page.getByRole('button', { name: `${String(shown + 1)} →` }).click();
+  await expect(heading).toHaveText(`Days off in ${String(year)}`);
+  await page.getByRole('button', { name: `Add the 10 public holidays of ${String(year)}` }).click();
+  await expect(page.getByRole('status')).toContainText('Public holidays added: 10.');
+  await expect(page.getByText('National Day')).toBeVisible();
+  await expect(
+    page.getByText('Source: Royal decree of 18 April 1974, art. 1').first(),
+  ).toBeVisible();
+  await expect(page.getByRole('button', { name: /public holidays of/ })).toHaveCount(0);
+  await expectNoAxeViolations(page);
 });

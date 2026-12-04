@@ -105,6 +105,29 @@ describe('SitePermits', () => {
     expect(text()).toContain('Permit recorded.');
   });
 
+  it('records a permit without who issued it, since no duty asks for it', async () => {
+    await render(true, []);
+    type('#permit-from', '2026-12-01');
+    type('#permit-until', '2026-12-04');
+    await settle(fixture);
+    const submit = root.querySelector<HTMLButtonElement>('form button[type="submit"]');
+    expect(submit?.disabled).toBe(false);
+    submit?.click();
+    const request = http.expectOne({ method: 'POST', url: '/api/v1/site-permits' });
+    expect(request.request.body).toMatchObject({ kind: 'container', authority: null });
+    request.flush(
+      { permit: { ...CONTAINER, authority: null }, replayed: false },
+      { status: 201, statusText: 'Created' },
+    );
+    await settle(fixture);
+    http.expectOne('/api/v1/site-permits?worksiteId=s1').flush({
+      permits: [{ ...CONTAINER, authority: null }],
+      reminderDays: 14,
+    });
+    await settle(fixture);
+    expect(root.querySelector('ul.rows')?.textContent).not.toContain('Issued by');
+  });
+
   it('extends a permit by changing its last day against its version', async () => {
     await render(true, [CONTAINER]);
     root.querySelector<HTMLButtonElement>('.row-actions button')?.click();

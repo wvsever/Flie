@@ -116,6 +116,8 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 
 **Scope:** GDPR, employment privacy, purpose limitation, minimisation and lawful retention. Company establishes applicable basis, access and retention by record class, including litigation/inspection holds. Location remains user-initiated on-device suggestion for internal time; statutory channel data only where required. **Evidence:** policy/version, audit trail, rights requests and retention/hold approvals. **Sources:** [Belgian Data Protection Authority](https://www.dataprotectionauthority.be/), [Flie security](../SECURITY.md). **Tests:** scope, exported documents, erasure with mandatory retention, shared device logout and restore. **Status:** extend existing privacy inventory before new stores.
 
+**Progress:** 4 December 2026. Receipt photos and the receipts they belong to are deleted after the photo retention period (730 days by default), while bookkeeping supporting documents are probably kept longer; the period is not recorded. Open question and next step: [Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb).
+
 ## REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d
 
 **Customer signatures on completed work**

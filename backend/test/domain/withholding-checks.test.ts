@@ -75,11 +75,11 @@ describe('withholding checks', () => {
     expect(readInstant('2026-02-30T10:00:00Z')).toBeNull();
   });
 
-  it('needs evidence when the service answered, and not when it was unavailable', () => {
+  it('takes the evidence as optional for every outcome', () => {
     for (const outcome of ['obligation', 'no-obligation'])
       expect(readCheck({ ...check, outcome, evidenceReference: ' ' }, NOW)).toMatchObject({
-        field: 'evidenceReference',
-        reason: 'required',
+        ok: true,
+        fields: { outcome, evidenceReference: null },
       });
     expect(
       readCheck({ ...check, outcome: 'unavailable', evidenceReference: null }, NOW),

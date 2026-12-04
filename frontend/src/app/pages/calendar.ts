@@ -23,6 +23,7 @@ import {
   type CalendarKind,
   type FileReading,
 } from '../shared/calendar';
+import { belgianPublicHolidays, type PublicHoliday } from '../shared/belgian-holidays';
 import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
 
@@ -51,6 +52,12 @@ import { localToday } from '../shared/today';
     }
     .origin {
       overflow-wrap: anywhere;
+    }
+    .suggestion {
+      display: grid;
+      gap: 0.5rem;
+      justify-items: start;
+      margin-top: 0.75rem;
     }
     .problems {
       margin: 0.25rem 0 0;
@@ -111,9 +118,11 @@ import { localToday } from '../shared/today';
                   }}</span>
                 </span>
                 <span class="row-meta">{{ period(entry) }}</span>
-                <span class="row-meta origin">{{
-                  i18n.t('calendar.originShown', { origin: entry.origin })
-                }}</span>
+                @if (entry.origin !== null) {
+                  <span class="row-meta origin">{{
+                    i18n.t('calendar.originShown', { origin: entry.origin })
+                  }}</span>
+                }
               </div>
               <div class="row-actions">
                 <button
@@ -133,6 +142,27 @@ import { localToday } from '../shared/today';
             <li class="muted">{{ i18n.t('calendar.none', { year: year() }) }}</li>
           }
         </ul>
+        @if (missingHolidays().length > 0) {
+          <div class="suggestion">
+            <p class="small">
+              {{
+                i18n.t('calendar.holidaysOffer', {
+                  year: year(),
+                  names: holidayNames(missingHolidays()),
+                })
+              }}
+            </p>
+            <p class="small muted">{{ i18n.t('calendar.holidaysSourceHint') }}</p>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              [disabled]="busy()"
+              (click)="addHolidays()"
+            >
+              {{ i18n.t('calendar.holidaysAdd', { n: missingHolidays().length, year: year() }) }}
+            </button>
+          </div>
+        }
       </section>
 
       <section class="card" aria-labelledby="calendar-add">
@@ -189,7 +219,6 @@ import { localToday } from '../shared/today';
             <label class="field-label" for="calendar-origin">{{ i18n.t('calendar.origin') }}</label>
             <input
               id="calendar-origin"
-              required
               [attr.maxlength]="MAX_ORIGIN"
               aria-describedby="calendar-origin-hint"
               [value]="origin()"
@@ -256,7 +285,6 @@ import { localToday } from '../shared/today';
             }}</label>
             <input
               id="calendar-file-origin"
-              required
               [attr.maxlength]="MAX_ORIGIN"
               aria-describedby="calendar-file-origin-hint"
               [value]="fileOrigin()"
@@ -305,11 +333,7 @@ export class CalendarPage implements OnInit {
       : null;
   });
   protected readonly canAddOne = computed(
-    () =>
-      this.name().trim() !== '' &&
-      this.origin().trim() !== '' &&
-      this.startsOn() !== '' &&
-      this.oneProblem() === null,
+    () => this.name().trim() !== '' && this.startsOn() !== '' && this.oneProblem() === null,
   );
 
   protected readonly reading = signal<FileReading | null>(null);
@@ -320,13 +344,49 @@ export class CalendarPage implements OnInit {
       reading !== null &&
       reading.header &&
       reading.problems.length === 0 &&
-      reading.entries.length > 0 &&
-      this.fileOrigin().trim() !== ''
+      reading.entries.length > 0
     );
   });
 
+  /** Belgium's public holidays of the year shown that no public-holiday entry covers yet. */
+  protected readonly missingHolidays = computed(() =>
+    belgianPublicHolidays(this.year()).filter(
+      ({ date }) =>
+        !this.entries().some(
+          (entry) =>
+            entry.kind === 'public-holiday' && entry.startsOn <= date && date <= entry.endsOn,
+        ),
+    ),
+  );
+
   ngOnInit(): void {
     void this.load();
+  }
+
+  protected holidayName(holiday: PublicHoliday): string {
+    return this.i18n.t(`calendar.holiday.${holiday}`);
+  }
+
+  protected holidayNames(list: readonly { holiday: PublicHoliday }[]): string {
+    return list.map(({ holiday }) => this.holidayName(holiday)).join(', ');
+  }
+
+  /** One tap: the missing public holidays of the year shown, with their legal source. */
+  protected async addHolidays(): Promise<void> {
+    const origin = this.i18n.t('calendar.holidaysSource');
+    const entries = this.missingHolidays().map(({ holiday, date }) => ({
+      id: crypto.randomUUID(),
+      kind: 'public-holiday' as const,
+      name: this.holidayName(holiday),
+      startsOn: date,
+      endsOn: date,
+      origin,
+    }));
+    if (entries.length === 0) return;
+    await this.run(async () => {
+      await this.api.send('POST', '/calendar/entries', { entries });
+      return this.i18n.t('calendar.holidaysAdded', { n: entries.length });
+    });
   }
 
   protected kindLabel(kind: CalendarKind): string {
@@ -378,7 +438,7 @@ export class CalendarPage implements OnInit {
       name: this.name().trim(),
       startsOn,
       endsOn: this.endsOn() === '' ? startsOn : this.endsOn(),
-      origin: this.origin().trim(),
+      origin: this.origin().trim() === '' ? null : this.origin().trim(),
     };
     await this.run(async () => {
       await this.api.send('POST', '/calendar/entries', { entries: [entry] });
@@ -397,7 +457,7 @@ export class CalendarPage implements OnInit {
   protected async addFile(): Promise<void> {
     const reading = this.reading();
     if (reading === null) return;
-    const origin = this.fileOrigin().trim();
+    const origin = this.fileOrigin().trim() === '' ? null : this.fileOrigin().trim();
     const entries = reading.entries.map((entry) => ({ id: crypto.randomUUID(), ...entry, origin }));
     await this.run(async () => {
       for (let i = 0; i < entries.length; i += ENTRIES_PER_REQUEST)

@@ -18,3 +18,9 @@ BC2 asks Flie to follow the declaration of works (aangifte van werken, art. 30bi
 ## Consequences
 
 One new table (`project_chain_parties`, migration 0038), where each party's row also holds its contract with the party above it and what is known of that contract's declaration, and a **Chain of companies** section in each active project's row on the Sites page, read only when opened. At most 100 parties per project. The declaration of works can later be evaluated per contract from these facts. Not in this slice: any rule, a Catena or 30bis adapter, deadlines for declarations, the posted-worker dossier (BC4), and withholding checks (BC3).
+
+## Amendment: why a declaration is not required is optional (4 December 2026)
+
+Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+
+A contract marked *not required* no longer needs the reason typed with it: no duty asks Flie for it, and the field is labelled optional. A reason given is kept and shown; without one the line says *Not required.* The declared status still needs its reference and day, which are the declaration's own record. No migration: the column was already nullable.
