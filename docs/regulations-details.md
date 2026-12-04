@@ -36,6 +36,8 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 
 **Progress:** 3 December 2026, later ([legal sources](legal-sources.md)). A copy of the royal decree of 11 February 2014 was saved from Justel; Justel's text is updated only to 19 December 2022 and does not yet show the decree of 16 September 2026. Its art. 3 matches the wording read from FOD WASO's copy. No rule version changes.
 
+**Progress:** 4 December 2026 ([legal sources](legal-sources.md#sanctions-in-the-social-penal-code)). The Social Penal Code was read in Justel's consolidated PDF supplied by the project owner: a person who does not register is liable to level 1 (art. 132/1, "bij elke aankomst en elk vertrek" from 1 January 2027), and the employer, contractors and the party in charge of execution who break articles 31ter to 31sexies to level 3 per person concerned, level 4 after harm or an accident (art. 132). Flie shows what is at stake and computes no fine.
+
 ## REG-d2071c64-671b-403c-ba2f-cf46b0781181
 
 **Invoice withholding and joint liability**
@@ -57,6 +59,8 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 **Progress:** 3 December 2026 ([legal sources](legal-sources.md)). The SIOD construction checklist of 31 March 2026, read that day, places the ban on financial subcontracting in Book II, chapter 5/3 of the Social Penal Code with a level 4 sanction, and lists the questions an inspector asks: whether a subcontractor performs part of the contract itself or passed on all of it, keeping only coordination, and whether the activity counts as subcontracting at all. Law-firm summaries attribute the ban to the Act of 15 May 2024 (Gazette 21 June 2024), from 1 January 2025, excluding the main contractor; that act's wording was not read at that point (read later that day, next note). A copy of the Limosa chapter of the Programme Act (I) of 27 December 2006 as published in the Gazette was taken from workinginbelgium.fgov.be; later amendments are not in it. Status unchanged: no rule.
 
 **Progress:** 3 December 2026, later ([legal sources](legal-sources.md#the-ban-on-passing-on-a-whole-subcontract)). The Act of 15 May 2024 (Gazette 21 June 2024) was read on Justel: art. 147 forbids a subcontractor in construction, meat processing or removals to subcontract the whole performance of its contract or to keep only coordination; the contractor engaged directly by the principal is not a subcontractor under art. 145. The three-level limit of art. 148 applies to removals only. Art. 178 makes it a level 4 offence (Social Penal Code art. 184/1/5); art. 179 brings it into force on a date set by the King, at the latest 1 January 2025. The decree setting the date was not read. A rule could warn when a recorded subcontractor passes on a whole contract, but whether a contract was passed on whole is a fact the company records, not something Flie can infer. Status unchanged: no rule.
+
+**Progress:** 4 December 2026 ([legal sources](legal-sources.md#sanctions-in-the-social-penal-code)). Art. 184/1/5 was read in the Social Penal Code itself: level 4 (prison of six months to three years, or a criminal fine of €4,800 to €56,000, or an administrative fine of €2,400 to €28,000), in force on 1 January 2025 according to Justel.
 
 ## REG-f8914123-76ae-408a-ad42-755998d8c635
 
