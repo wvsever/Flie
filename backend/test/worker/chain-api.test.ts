@@ -108,6 +108,18 @@ describe('the chain of a project', () => {
     ).all<{ metadata: string }>();
     expect(audit.results).toHaveLength(4);
     expect(JSON.stringify(audit.results)).not.toContain('Roofing');
+
+    // The reason is the office's own note: emptying it keeps the status.
+    const bare = await call(`/api/v1/chain-parties/${roofer.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { version: 2, declarationStatus: 'not-required', declarationNote: '' },
+    });
+    expect(bare.status, await bare.clone().text()).toBe(200);
+    expect(await json<Party>(bare)).toMatchObject({
+      declarationStatus: 'not-required',
+      declarationNote: null,
+    });
   });
 
   it('keeps the chain a tree, and refuses bad numbers and declarations without their facts', async () => {

@@ -13,8 +13,12 @@ import { readCompanyNumber } from './chain';
 export const CHECK_OUTCOMES = ['obligation', 'no-obligation', 'unavailable'] as const;
 export type CheckOutcome = (typeof CHECK_OUTCOMES)[number];
 
-/** A check counts as stale after this many days until the company sets its own period. */
-export const DEFAULT_STALE_AFTER_DAYS = 7;
+/**
+ * A check counts as stale after this many days until the company sets its own period. The law
+ * looks at the counterparty's debts on the day of each payment (art. 30bis §§ 4–5 of the Act of
+ * 27 June 1969, art. 55 of the Recovery Code), so the default is one day: check on the day you pay.
+ */
+export const DEFAULT_STALE_AFTER_DAYS = 1;
 export const STALE_AFTER_DAYS_RANGE = [1, 365] as const;
 /** Clocks differ a little between a phone and the server; a check up to this far ahead is now. */
 export const CLOCK_SKEW_MS = 5 * 60_000;
@@ -30,7 +34,7 @@ export interface WithholdingCheck {
   /** When the person consulted the official service, as an ISO instant. */
   readonly checkedAt: string;
   readonly outcome: CheckOutcome;
-  /** The official evidence: the reference or text the service gave, as copied. */
+  /** The official evidence: the reference or text the service gave, as copied; null when none. */
   readonly evidenceReference: string | null;
   /** The member who recorded the check and vouches for it; set by the server. */
   readonly checkedBy: string;
@@ -77,8 +81,8 @@ export function readInstant(raw: unknown): string | null {
 
 /**
  * Reads a check as the browser sent it. `now` is the server's clock: a check cannot have been
- * made in the future. Evidence is required whenever the service answered; for an unavailable
- * service it is optional, since there may be nothing to copy.
+ * made in the future. Evidence is optional: no duty asks Flie to hold it, and the person who
+ * recorded the check vouches for what they read (D-935cac80-74d5-4432-a859-66e6421db681).
  */
 export function readCheck(
   body: Readonly<Record<string, unknown>>,
@@ -111,8 +115,6 @@ export function readCheck(
 
   const evidenceReference = line(body['evidenceReference'], 200);
   if (evidenceReference === undefined) return bad('evidenceReference', 'length');
-  if (evidenceReference === null && outcome !== 'unavailable')
-    return bad('evidenceReference', 'required');
 
   return {
     ok: true,

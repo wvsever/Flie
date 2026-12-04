@@ -150,7 +150,10 @@ describe('site permits', () => {
     expect(early.status).toBe(422);
     expect(await reason(early)).toBe('before-start');
     expect((await add({ ...container, kind: 'other' })).status).toBe(422);
-    expect((await add({ ...container, authority: '' })).status).toBe(422);
+    expect((await add({ ...container, authority: 'x'.repeat(81) })).status).toBe(422);
+    // No duty asks who issued the permit: it is kept without one (migration 0060).
+    const bare = await permit(await add({ ...container, authority: '' }));
+    expect(bare.authority).toBeNull();
     expect((await add({ ...container, validUntil: undefined })).status).toBe(422);
   });
 

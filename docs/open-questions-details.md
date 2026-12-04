@@ -353,3 +353,14 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Evidence that closes it** — RSZ's written answer to [question 14](questions-for-rsz.md#declaration-of-works), or a social secretariat's or labour lawyer's reading with its source. Until then the case stays unknown below €5,000; from €5,000 both readings require the declaration.
 
+## Q-a60cf873-cba4-479e-a0d7-af88cf7784fb
+
+**How long receipt photos must be kept as bookkeeping supporting documents**
+
+**Question** — Flie deletes a decided expense receipt, with its photo and history, once the company's photo retention period has passed since the decision: 730 days unless an administrator changes it in **Settings** ([ADR 0037](adr/0037-expense-receipts.md)). A receipt is likely a supporting document for the company's bookkeeping and tax returns, which are probably kept for several years, longer than 730 days. Neither the bookkeeping nor the tax retention period, nor whether a photo kept in Flie can be the kept copy, is recorded in the [legal sources](legal-sources.md); this is a research note, not law. No user step is added: the receipt flow and the retention run are unchanged.
+
+**Status** — Open, recorded on 4 December 2026. **Owner** — Product lead. **Milestone** — Before expense receipts are used in production.
+
+**Next step** — Record the instrument and article that set how long bookkeeping supporting documents and tax records are kept, with their effective dates, and an accountant's answer on whether a digital photo replaces the paper receipt. Until then, the company keeps its originals with its accountant as before, or sets a longer photo retention in **Settings**. If the period proves longer than photos need, decide in an ADR amendment whether receipts get a retention of their own instead of sharing the photos' period.
+
+**Evidence that closes it** — The recorded instruments and the accountant's or tax administration's reading, linked from [REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd](regulations-details.md#reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd).

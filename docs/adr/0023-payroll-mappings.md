@@ -22,3 +22,10 @@ A company hands approved hours and approved leave to its payroll provider, which
 One table (`payroll_mappings`) and an index on absence days by date (migration 0028). Reading a payroll week costs a fixed number of D1 calls whatever the crew size: the weekly review's, plus the mapping list, the week's approvals and the absence days. The file and its check run on the administrator's device, so the server holds no provider format code. A provider that needs decimal hours, another column order or other line keys is not served yet: such formats would be added as named file layouts in the browser, still from the same reconciled lines.
 
 Not in this slice: a traceable adjustment line after a correction to an already exported week (the feature's acceptance scenario), pay rules, overtime, allowances and the joint-committee mappings of PC 124 ([BC5](../belgian-construction-plan.md#ticket-bc5)), leave balances, and sending anything to a payroll provider.
+
+## Amendment: a whole month's file, and a next step when totals differ (4 December 2026)
+
+Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+
+- **A whole month.** Under the weekly file, **Whole month** reads each week that overlaps the chosen month through the existing week route, builds and reconciles each one in the browser with the weekly builder, and keeps only the lines dated inside the month, each with its week and its mapping version. It is downloaded only when every week has a mapping, a code for every kind used and totals that match to the minute; otherwise it names the weeks to open. No server change and no new format: the columns are the weekly file's.
+- **A next step.** When totals differ, the page now says to reload and, if a total still differs, to open the week in **Hours** and check the rows in bold.

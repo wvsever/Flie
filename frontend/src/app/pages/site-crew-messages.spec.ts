@@ -126,7 +126,8 @@ describe('SiteCrewMessages', () => {
       kind: 'instruction',
       originalLanguage: 'nl',
       body: 'Helm op.',
-      requiresConfirmation: true,
+      // An instruction does not ask for confirmation unless the sender ticks it.
+      requiresConfirmation: false,
       translations: [{ language: 'fr', body: 'Casque obligatoire.' }],
     });
     request.flush(SENT);
@@ -134,6 +135,33 @@ describe('SiteCrewMessages', () => {
     http.expectOne('/api/v1/worksites/s1/crew-messages').flush({ messages: [SENT] });
     await settle(fixture);
     expect(root.textContent).toContain('Sent to 3 people.');
+  });
+
+  it('asks for confirmation by default for a safety note only, and the sender can change it', async () => {
+    await render([]);
+    const ask = (): HTMLInputElement =>
+      must(
+        [...root.querySelectorAll<HTMLInputElement>('input[type=checkbox]')].find((box) =>
+          box.parentElement?.textContent.includes('Ask each person to confirm'),
+        ) ?? null,
+      );
+    expect(ask().checked).toBe(false);
+    type('#crew-message-kind', 'safety');
+    await settle(fixture);
+    expect(ask().checked).toBe(true);
+    type('#crew-message-kind', 'instruction');
+    await settle(fixture);
+    expect(ask().checked).toBe(false);
+  });
+
+  it("offers the languages of the site's last message first for a new version", async () => {
+    await render([SENT]);
+    // SENT was in Dutch and French; Dutch is the original here, so French comes first.
+    type('#crew-message-original', 'nl');
+    await settle(fixture);
+    button('Add a version in another language').click();
+    await settle(fixture);
+    expect(must(root.querySelector<HTMLSelectElement>('.translation select')).value).toBe('fr');
   });
 
   describe("with the browser's built-in translator", () => {
@@ -160,7 +188,7 @@ describe('SiteCrewMessages', () => {
       delete (globalThis as { Translator?: unknown }).Translator;
     });
 
-    it('suggests a translation on the device, asks the sender to check it, and sends the mark', async () => {
+    it('suggests a translation on the device, notes it is a suggestion, and sends the mark', async () => {
       await render([]);
       type('#crew-message-original', 'nl');
       type('#crew-message-body', 'Helm op.');
@@ -182,15 +210,10 @@ describe('SiteCrewMessages', () => {
       );
       expect(root.textContent).toContain("Suggested by this browser's translator, on this device.");
 
-      // Not sent before the sender says they read it.
-      button('Send to the crew').click();
-      await settle(fixture);
-      http.expectNone((r) => r.method === 'POST');
-      expect(root.textContent).toContain('Read the suggested versions and confirm');
+      // No extra checkbox: the note says the crew sees it was suggested.
+      expect(root.querySelector('input[name=checkedSuggestions]')).toBeNull();
+      expect(root.textContent).toContain('the crew sees that it was suggested');
       type(`#${bodyId}`, 'Casque obligatoire.');
-      const check = must(root.querySelector<HTMLInputElement>('input[name=checkedSuggestions]'));
-      check.checked = true;
-      check.dispatchEvent(new Event('change'));
       await settle(fixture);
       button('Send to the crew').click();
       await settle(fixture);

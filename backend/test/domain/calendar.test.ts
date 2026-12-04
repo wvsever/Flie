@@ -33,7 +33,9 @@ describe('calendar entries', () => {
     expect(problem({ id: 'x' })).toEqual({ field: 'id', reason: 'uuid' });
     expect(problem({ kind: 'strike' })).toEqual({ field: 'kind', reason: 'unknown' });
     expect(problem({ name: '' })).toEqual({ field: 'name', reason: 'required' });
-    expect(problem({ origin: undefined })).toEqual({ field: 'origin', reason: 'required' });
+    // Where the dates come from is optional.
+    expect(problem({ origin: undefined })).toBeNull();
+    expect(problem({ origin: '  ' })).toBeNull();
     expect(problem({ origin: 'x'.repeat(201) })).toEqual({ field: 'origin', reason: 'too-long' });
     expect(problem({ startsOn: '2031-02-29' })).toEqual({ field: 'startsOn', reason: 'date' });
     expect(problem({ endsOn: '2031-07-13' })).toEqual({ field: 'endsOn', reason: 'before-start' });

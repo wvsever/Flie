@@ -69,7 +69,7 @@ interface CalendarRow {
   name: string;
   starts_on: string;
   ends_on: string;
-  origin: string;
+  origin: string | null;
 }
 const toEntry = (r: CalendarRow): CalendarEntry => ({
   id: r.id,

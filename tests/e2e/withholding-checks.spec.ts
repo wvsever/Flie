@@ -2,7 +2,7 @@ import { expect, test } from './fixtures';
 import { expectNoAxeViolations, openFromMore, signInAs } from './support';
 
 // BC3, ADR 0041: counterparty withholding checks recorded by hand. The office records what the
-// official service reported, with its evidence; supervisors and workers are refused. Flie
+// official service reported, with optional evidence; supervisors and workers are refused. Flie
 // consults no service, computes no amount and never says a payment is cleared.
 
 /** A valid synthetic company number of its own, so the browser projects do not meet. */
@@ -51,6 +51,14 @@ test('an administrator records a check from the dossier and sees it as checked, 
   await expect(row.getByRole('list', { name: `Earlier checks of ${name}` })).toContainText(
     'SYNTH-CHECK-E2E',
   );
+
+  // After consulting the service on the day of payment, one tap records it for now.
+  await row
+    .getByRole('button', { name: `The service reported no obligation today for ${name}` })
+    .click();
+  await expect(page.getByText(`Check recorded for ${name}, now.`)).toBeVisible();
+  await expect(row).toContainText('Reported: no obligation to withhold');
+  await expect(row).toContainText('less than a day ago');
 });
 
 test('supervisors and workers are refused, on the page and by the server', async ({ browser }) => {

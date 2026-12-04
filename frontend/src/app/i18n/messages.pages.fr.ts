@@ -94,15 +94,16 @@ export const pagesFr: PageMessages = {
   'official.arrival': 'Enregistrer l’arrivée',
   'official.departure': 'Enregistrer le départ',
   'official.offline':
-    'Un enregistrement officiel demande une connexion. Sans connexion, rien n’est enregistré ni envoyé plus tard.',
+    'Un enregistrement officiel demande une connexion, et rien n’est envoyé plus tard. Une fois connecté, enregistrez-vous ici ou avec le lien officiel ou le code QR du chantier.',
   'official.noAnswer':
     'Aucune réponse n’est arrivée : l’enregistrement a peut-être eu lieu, peut-être pas. Réessayez maintenant : le même enregistrement est envoyé, jamais un second.',
   'official.retry': 'Réessayer',
   'official.tooOld':
-    'Trop tard : un enregistrement officiel doit parvenir au service dans les 10 minutes. Rien n’a été enregistré.',
+    'Trop tard : un enregistrement officiel doit parvenir au service dans les 10 minutes, donc rien n’a été enregistré. Enregistrez-vous avec le lien officiel ou le code QR du chantier et prévenez votre responsable.',
   'official.notPlanned':
-    'Vous n’êtes pas planifié sur ce chantier aujourd’hui. Rien n’a été enregistré.',
-  'official.notEnabled': 'Aucun service officiel n’est connecté. Rien n’a été enregistré.',
+    'Vous n’êtes pas planifié sur ce chantier aujourd’hui, donc Flie n’a rien enregistré. Enregistrez-vous avec le lien officiel ou le code QR du chantier et prévenez votre responsable.',
+  'official.notEnabled':
+    'Aucun service officiel n’est connecté à Flie, donc rien n’a été enregistré. Enregistrez-vous avec le lien officiel ou le code QR du chantier.',
   'official.todayList': 'Vos enregistrements officiels aujourd’hui',
   'official.state.prepared': 'Préparé, pas encore envoyé',
   'official.state.dispatching': 'En cours d’envoi',
@@ -147,7 +148,7 @@ export const pagesFr: PageMessages = {
   'officialIds.workersHint':
     'Conservé chiffré et jamais réaffiché, seulement ses quatre derniers chiffres. Reprenez-le des documents du travailleur.',
   'officialIds.noKey':
-    'Cette installation n’a pas de clé pour les numéros de registre national (OFFICIAL_ID_KEY) : ils ne peuvent pas être enregistrés.',
+    'Flie ne peut pas encore enregistrer les numéros de registre national : demandez à la personne qui gère Flie d’ajouter la clé prévue pour eux.',
   'officialIds.notSet': 'Non renseigné',
   'officialIds.setEnding': 'Renseigné, se terminant par {last4}',
   'officialIds.removeNumberOf': 'Supprimer le numéro de registre national de {name}',
@@ -277,6 +278,10 @@ export const pagesFr: PageMessages = {
   'timesheets.hoursFor': 'Heures travaillées par {name} par jour',
   'timesheets.total': 'Total',
   'timesheets.approve': 'Approuver la semaine',
+  'timesheets.approveAll': 'Approuver toutes les semaines prêtes ({n})',
+  'timesheets.approvedAll': 'Semaines approuvées : {n}.',
+  'timesheets.approvedSome':
+    'Semaines approuvées : {n} sur {total}. Les autres ont changé entre-temps ; vérifiez-les ci-dessous.',
   'timesheets.reopen': 'Rouvrir',
   'timesheets.reopenReason': 'Pourquoi rouvrir la semaine de {name} ? (au moins 3 caractères)',
   'timesheets.state.draft': 'Non remise',
@@ -418,7 +423,7 @@ export const pagesFr: PageMessages = {
   'compliance.todayTitle': 'Obligations aujourd’hui',
   'compliance.openPage': 'Raisons, prochaines étapes et preuves',
   'compliance.intro':
-    'Ce que les règles enregistrées disent pour chaque chantier. « Pas encore déterminé » signifie qu’il manque une donnée ou une règle vérifiée, si bien que Flie ne peut pas dire si l’obligation s’applique. Considérez-la comme peut-être obligatoire tant que ce n’est pas réglé.',
+    'Ce que les règles enregistrées disent pour chaque chantier. « Pas encore déterminé » signifie que Flie ne peut pas encore le dire, faute d’une donnée ou d’une règle vérifiée ; la ligne indique quoi compléter ou à qui demander.',
   'compliance.date': 'Pour le {date}, pour l’entreprise.',
   'compliance.dayNav': 'Jour affiché',
   'compliance.previousDay': 'Jour précédent',
@@ -647,7 +652,7 @@ export const pagesFr: PageMessages = {
   'chain.declaration': 'Déclaration de travaux',
   'chain.reference': 'Référence de la déclaration',
   'chain.declaredOn': 'Déclaré le',
-  'chain.note': 'Pourquoi non requise (conseiller)',
+  'chain.note': 'Pourquoi non requise (facultatif)',
   'chain.save': 'Enregistrer',
   'chain.cancel': 'Annuler',
   'chain.recordDeclaration': 'Enregistrer la déclaration',
@@ -665,6 +670,7 @@ export const pagesFr: PageMessages = {
   'chain.valueInvalid': 'Indiquez un montant en euros, avec deux décimales au plus.',
   'chain.declaredText': 'Déclaré : référence {reference}, le {date}.',
   'chain.notRequiredText': 'Non requise, selon le conseiller : {note}',
+  'chain.notRequiredPlain': 'Non requise.',
   'chain.role.client': 'Maître d’ouvrage',
   'chain.role.main-contractor': 'Entrepreneur principal',
   'chain.role.subcontractor': 'Sous-traitant',
@@ -778,10 +784,27 @@ export const pagesFr: PageMessages = {
   'calendar.back': 'Planning',
   'calendar.title': 'Jours de congé',
   'calendar.intro':
-    "Les jours fériés, les jours de repos collectifs du secteur et les congés du bâtiment. Flie ne contient aucune date : saisissez les jours de chaque année depuis votre propre calendrier ou une source publiée, et indiquez d'où ils viennent. Le planning marque ces jours et demande un motif avant d'y planifier un poste.",
+    'Jours fériés, jours de repos collectifs du secteur et congés du bâtiment. Flie propose les dix jours fériés belges ; saisissez les autres jours d’après votre calendrier ou une source publiée. Le planning marque ces jours et demande une raison avant d’y planifier un poste.',
   'calendar.year': 'Jours de congé en {year}',
   'calendar.none': 'Aucun jour de congé saisi pour {year}.',
   'calendar.originShown': 'Source : {origin}',
+  'calendar.holidaysOffer': 'Jours fériés belges pas encore dans {year} : {names}.',
+  'calendar.holidaysSourceHint':
+    'D’après l’arrêté royal du 18 avril 1974 relatif aux jours fériés. Quand l’un tombe un dimanche ou un autre jour habituel de repos, ajoutez vous-même le jour de remplacement choisi.',
+  'calendar.holidaysAdd': 'Ajouter les {n} jours fériés de {year}',
+  'calendar.holidaysAdded': 'Jours fériés ajoutés : {n}.',
+  'calendar.holidaysSource':
+    'Arrêté royal du 18 avril 1974, art. 1er, d’exécution de la loi du 4 janvier 1974 relative aux jours fériés',
+  'calendar.holiday.new-year': 'Jour de l’An',
+  'calendar.holiday.easter-monday': 'Lundi de Pâques',
+  'calendar.holiday.labour-day': 'Fête du Travail',
+  'calendar.holiday.ascension': 'Ascension',
+  'calendar.holiday.whit-monday': 'Lundi de Pentecôte',
+  'calendar.holiday.national-day': 'Fête nationale',
+  'calendar.holiday.assumption': 'Assomption',
+  'calendar.holiday.all-saints': 'Toussaint',
+  'calendar.holiday.armistice': 'Armistice',
+  'calendar.holiday.christmas': 'Noël',
   'calendar.remove': 'Supprimer',
   'calendar.removeOne': 'Supprimer {name}, {period}',
   'calendar.removed': '{name} supprimé. Les postes déjà planifiés ce jour-là gardent leur motif.',
@@ -794,7 +817,7 @@ export const pagesFr: PageMessages = {
   'calendar.from': 'Du',
   'calendar.until': 'Au (facultatif)',
   'calendar.untilHint': 'Laissez vide pour un seul jour. Au plus {days} jours.',
-  'calendar.origin': "D'où viennent les dates",
+  'calendar.origin': 'D’où viennent les dates (facultatif)',
   'calendar.originHint':
     "Par exemple une décision de l'entreprise elle-même, ou le titre et la date du calendrier sectoriel publié.",
   'calendar.addButton': 'Ajouter',
@@ -1151,10 +1174,19 @@ export const pagesFr: PageMessages = {
   'payroll.rowMatches': 'concorde',
   'payroll.matches': 'Le fichier concorde à la minute près avec les heures et congés approuvés.',
   'payroll.differs':
-    'Totaux qui s’écartent des chiffres approuvés : {count}. Le fichier ne peut pas être téléchargé.',
+    'Totaux différents des chiffres approuvés : {count}. Le fichier ne peut pas encore être téléchargé. Rechargez la page ; si un total diffère encore, ouvrez la semaine dans Heures et vérifiez les lignes en gras.',
   'payroll.download': 'Télécharger le fichier de paie',
   'payroll.downloadHint':
     'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne.',
+  'payroll.monthTitle': 'Mois entier',
+  'payroll.monthField': 'Mois',
+  'payroll.monthDownload': 'Télécharger le fichier du mois',
+  'payroll.monthHint':
+    'Construit sur cet appareil à partir de chaque semaine du mois, chaque semaine vérifiée comme ci-dessus. Une semaine qui déborde sur le mois précédent ou suivant est coupée au bord du mois.',
+  'payroll.monthNotReady':
+    'Pas encore prêt : les semaines commençant le {weeks}. Ouvrez chacune de ces semaines ci-dessus pour voir ce qui manque.',
+  'payroll.monthEmpty': 'Pas encore d’heures ni de congés approuvés ce mois-ci.',
+  'payroll.monthReady': 'Fichier construit avec {n} lignes.',
   'payroll.agencyLink':
     'Factures des agences d’intérim : les heures facturées à côté des heures approuvées',
   'agency.title': 'Factures des agences d’intérim',
@@ -1281,7 +1313,7 @@ export const pagesFr: PageMessages = {
   'projectScope.valueHint':
     'Le total de tous vos contrats pour les travaux de ce chantier, hors TVA ; pour des travaux continus sans fin fixée, le montant annuel. Ne divisez pas une même commande en plusieurs projets.',
   'projectScope.priorNoticeHint':
-    'Oui si le chantier dure plus de 30 jours ouvrables avec plus de 20 travailleurs en même temps, ou compte plus de 500 hommes-jours, ou comporte pendant plus de cinq jours ouvrables des travaux à risque accru (comme des tranchées de plus de 1,20 m, une chute de 5 m ou plus, des explosifs), ou enlève de l’amiante. En cas de doute : laissez-le non enregistré.',
+    'Oui pour un chantier de plus de 30 jours ouvrables avec plus de 20 travailleurs en même temps, ou de plus de 500 hommes-jours, pour des travaux à risque accru pendant plus de cinq jours ouvrables, ou pour un enlèvement d’amiante. En cas de doute : laissez-le non enregistré.',
   'projectScope.role': 'Votre entreprise est',
   'projectScope.levels': 'Sous-traitance sous votre entreprise',
   'projectScope.priorNotice':
@@ -1727,7 +1759,7 @@ export const pagesFr: PageMessages = {
   'dossier.posting.domestic': 'Occupé en Belgique',
   'dossier.posting.posted': 'Détaché en Belgique',
   'dossier.posting.exempt': 'Dispensé, selon le conseiller',
-  'dossier.postingNote': 'Pourquoi dispensé (conseiller)',
+  'dossier.postingNote': 'Pourquoi dispensé (facultatif)',
   'dossier.save': 'Enregistrer',
   'dossier.cancel': 'Annuler',
   'dossier.askAdviser':
@@ -1776,7 +1808,6 @@ export const pagesFr: PageMessages = {
   'dossier.refused.validFrom': 'Indiquez le premier jour de validité.',
   'dossier.refused.validUntil': 'Le dernier jour ne peut pas précéder le premier.',
   'dossier.refused.field': 'Vérifiez les champs et réessayez.',
-  'dossier.refused.postingNote': 'Indiquez la raison de la dispense donnée par le conseiller.',
   'safety.title': 'Qualifications de sécurité',
   'safety.none': 'Aucune qualification de sécurité enregistrée.',
   'safety.add': 'Ajouter une qualification de sécurité',
@@ -1900,7 +1931,7 @@ export const pagesFr: PageMessages = {
   'sitePermits.referenceShown': 'référence {reference}',
   'sitePermits.kindField': 'Type d’autorisation',
   'sitePermits.label': 'Nom de l’autorisation',
-  'sitePermits.authority': 'Délivrée par',
+  'sitePermits.authority': 'Délivrée par (facultatif)',
   'sitePermits.authorityHint': 'La commune ou le gestionnaire de voirie, comme sur l’autorisation.',
   'sitePermits.reference': 'Référence',
   'sitePermits.validFrom': 'Premier jour',
@@ -2062,24 +2093,22 @@ export const pagesFr: PageMessages = {
   'crewMessages.suggest': 'Proposer une traduction',
   'crewMessages.suggesting': 'Traduction sur cet appareil…',
   'crewMessages.suggestedNote':
-    'Proposée par le traducteur de ce navigateur, sur cet appareil. Relisez-la et corrigez-la avant l’envoi.',
+    'Proposée par le traducteur de ce navigateur, sur cet appareil. Relisez-la et corrigez-la avant l’envoi ; l’équipe voit qu’elle a été proposée.',
   'crewMessages.suggestFailed':
     'Ce navigateur n’a pas pu proposer de traduction. Rédigez la version vous-même.',
-  'crewMessages.checkSuggested':
-    'J’ai relu les versions proposées et elles disent ce que je veux dire.',
-  'crewMessages.checkSuggestedFirst':
-    'Relisez les versions proposées et confirmez qu’elles disent ce que vous voulez dire.',
-  'crewMessages.suggestedShown': 'Traduction proposée par un traducteur et vérifiée par {name}.',
+  'crewMessages.suggestedShown': 'Traduction proposée par un traducteur et envoyée par {name}.',
   // Contrôles de l’obligation de retenue (BC3, ADR 0041).
   'withholding.title': 'Contrôles de retenue',
   'withholding.hint':
-    'Enregistrez ce que le service officiel de l’obligation de retenue a indiqué pour une entreprise que vous payez, avec la preuve. Un contrôle n’est jamais modifié : enregistrez-en un nouveau pour corriger une erreur.',
+    'Enregistrez ce que le service officiel de l’obligation de retenue a indiqué pour une entreprise que vous payez. Un contrôle n’est jamais modifié : enregistrez-en un nouveau pour corriger une erreur.',
   'withholding.never':
     'Flie ne consulte pas le service, ne calcule aucun montant à retenir et ne dit pas qu’un paiement peut être fait. Il montre ce qui a été enregistré ici et depuis quand.',
   'withholding.service': 'Ouvrir le service officiel de l’obligation de retenue',
   'withholding.counterparties': 'Entreprises que vous payez',
   'withholding.staleRule':
-    'Un contrôle de plus de {days} jours est périmé. C’est un réglage de votre entreprise, pas un délai légal.',
+    'La loi regarde les dettes de l’entreprise le jour de chaque paiement : contrôlez donc le jour où vous payez. Un contrôle de plus de {days} jours est périmé ; vous pouvez le changer plus bas.',
+  'withholding.unknownLine':
+    'Entreprises sans contrôle : {count}. Flie ne sait pas s’il faut retenir pour elles ; consultez le service officiel le jour où vous payez.',
   'withholding.companyNumber': 'Numéro d’entreprise {number}',
   'withholding.freshness.unknown': 'Inconnu',
   'withholding.freshness.fresh': 'Contrôlé',
@@ -2092,32 +2121,37 @@ export const pagesFr: PageMessages = {
   'withholding.age.one': 'il y a 1 jour',
   'withholding.age.many': 'il y a {count} jours',
   'withholding.evidenceShown': 'Preuve : {evidence}',
-  'withholding.noneRecorded': 'Aucun contrôle enregistré : on ne sait pas s’il faut retenir.',
+  'withholding.noneRecorded': 'Aucun contrôle enregistré.',
   'withholding.noCounterparties':
     'Aucune entreprise pour l’instant. Les entreprises engagées dans la chaîne d’un projet apparaissent ici, comme toute entreprise pour laquelle vous enregistrez un contrôle.',
   'withholding.record': 'Enregistrer un contrôle',
   'withholding.recordFor': 'Enregistrer un contrôle pour {name}',
+  'withholding.noObligationToday': 'Pas d’obligation aujourd’hui',
+  'withholding.noObligationTodayFor':
+    'Le service n’indique pas d’obligation aujourd’hui pour {name}',
+  'withholding.obligationToday': 'Obligation aujourd’hui',
+  'withholding.obligationTodayFor': 'Le service indique une obligation aujourd’hui pour {name}',
+  'withholding.quickSaved': 'Contrôle enregistré pour {name}, maintenant.',
   'withholding.history': 'Contrôles précédents',
   'withholding.historyOf': 'Contrôles précédents de {name}',
   'withholding.recordedAt': 'enregistré le {when}',
   'withholding.recordTitle': 'Enregistrer un contrôle',
   'withholding.recordHint':
-    'Saisissez ce que le service officiel affichait quand vous l’avez consulté, tel qu’il l’affichait. Vous êtes enregistré comme la personne qui a contrôlé.',
+    'Saisissez ce que le service officiel affichait quand vous l’avez consulté. Vous êtes enregistré comme la personne qui a contrôlé.',
   'withholding.numberField': 'Numéro d’entreprise',
   'withholding.nameField': 'Nom de l’entreprise (facultatif)',
   'withholding.checkedAt': 'Contrôlé le',
   'withholding.outcome': 'Ce que le service a indiqué',
-  'withholding.evidence': 'Preuve officielle',
+  'withholding.evidence': 'Preuve officielle (facultatif)',
   'withholding.evidenceHint':
-    'La référence ou le texte donné par le service. Obligatoire, sauf si le service était indisponible.',
+    'La référence ou le texte donné par le service, si vous voulez le garder ici.',
   'withholding.save': 'Enregistrer le contrôle',
   'withholding.saved': 'Contrôle enregistré.',
   'withholding.badCompanyNumber': 'Ce n’est pas un numéro d’entreprise belge valide.',
   'withholding.future': 'Un contrôle ne peut pas être dans le futur.',
-  'withholding.evidenceNeeded': 'Recopiez la preuve donnée par le service.',
   'withholding.settingTitle': 'Quand un contrôle est périmé',
   'withholding.staleDays': 'Périmé après (jours)',
   'withholding.staleHint':
-    'De 1 à 365 jours. Un choix pour votre bureau : Flie ne sait pas de quand doit dater un contrôle selon la loi.',
+    'De 1 à 365 jours. La loi regarde le jour de chaque paiement : 1 jour convient à la plupart des bureaux.',
   'withholding.settingSaved': 'Enregistré.',
 };

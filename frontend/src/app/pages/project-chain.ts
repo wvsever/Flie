@@ -327,7 +327,9 @@ export class ProjectChain {
         date: party.declaredOn === null ? '' : this.i18n.formatLocalDate(party.declaredOn),
       });
     if (party.declarationStatus === 'not-required')
-      return this.i18n.t('chain.notRequiredText', { note: party.declarationNote ?? '' });
+      return party.declarationNote === null
+        ? this.i18n.t('chain.notRequiredPlain')
+        : this.i18n.t('chain.notRequiredText', { note: party.declarationNote });
     return this.i18n.t('chain.status.not-declared');
   }
 

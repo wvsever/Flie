@@ -216,6 +216,60 @@ describe('Payroll', () => {
       );
     });
   });
+
+  it('builds the whole month from its weeks on this device, or names the weeks not ready', async () => {
+    await render(REFERENCE_WEEK);
+    const month = root.querySelector<HTMLInputElement>('#payroll-month');
+    if (month === null) throw new Error('no month field');
+    month.value = '2026-06';
+    month.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    let written: Blob | null = null;
+    vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+      written = blob as Blob;
+      return 'blob:payroll';
+    });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    const button = [...root.querySelectorAll<HTMLButtonElement>('button')].find((b) =>
+      b.textContent.includes('Download the file for the month'),
+    );
+    button?.click();
+    await settle(fixture);
+    const asked = http.match((req) => req.url.startsWith('/api/v1/payroll/week?week='));
+    expect(asked.map((req) => req.request.url)).toEqual([
+      '/api/v1/payroll/week?week=2026-06-01',
+      '/api/v1/payroll/week?week=2026-06-08',
+      '/api/v1/payroll/week?week=2026-06-15',
+      '/api/v1/payroll/week?week=2026-06-22',
+      '/api/v1/payroll/week?week=2026-06-29',
+    ]);
+    asked.forEach((req, index) => {
+      req.flush(
+        index === 0
+          ? REFERENCE_WEEK
+          : { ...REFERENCE_WEEK, week: req.request.url.slice(-10), workers: [] },
+      );
+    });
+    await settle(fixture);
+    expect(root.textContent).toContain('File built with');
+    const csv = await (written as Blob | null)?.text();
+    expect(csv).toContain('"Ana Example","2026-06-04","holiday","EX-200"');
+
+    button?.click();
+    await settle(fixture);
+    http
+      .match((req) => req.url.startsWith('/api/v1/payroll/week?week='))
+      .forEach((req, index) => {
+        req.flush({
+          ...REFERENCE_WEEK,
+          week: req.request.url.slice(-10),
+          mapping: index === 1 ? null : REFERENCE_MAPPING,
+          workers: index === 1 ? REFERENCE_WEEK.workers : [],
+        });
+      });
+    await settle(fixture);
+    expect(root.textContent).toContain('Not ready yet: the weeks starting');
+  });
 });
 
 describe('PayrollMappingEditor through the page', () => {

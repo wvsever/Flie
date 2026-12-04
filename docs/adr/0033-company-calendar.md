@@ -18,3 +18,12 @@ Belgian construction companies plan around days the whole crew is off: public ho
 ## Consequences
 
 One new table (`calendar_entries`, migration 0043) and a nullable `day_off_reason` on shifts. Published revisions made before this change hold no reason and read as none. The Plan page links to a new **Days off** page; the Plan routes load lazily together so the first download does not grow. Not in this slice: an iCalendar import, regional calendars or calendars per site, recurring days, counting days off in holiday balances or payroll (E2, BC5), reminders, and any statement that a day is off by law.
+
+## Amendment: public holidays as a suggestion, and an optional source (4 December 2026)
+
+Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+
+- **Belgium's ten public holidays in one tap.** Art. 1 of the royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (Gazette 24 April 1974) lists ten public holidays, read on Justel on 4 December 2026 and recorded in the [legal sources](../legal-sources.md). The **Days off** page computes them in the browser for the year shown (fixed dates, and Easter Monday, Ascension Day and Whit Monday from Easter Sunday) and, while any of them is not yet covered by a public-holiday entry, offers **Add the 10 public holidays of …** with their names and the decree as their source. The administrator adds them with one tap through the existing route; nothing is added on its own. Replacement days for a holiday on a Sunday or another usual day off depend on the company and its sector and are not suggested.
+- **The source is optional.** Where a date comes from is no longer required, by hand or from a file: no duty asks for it, and the suggested holidays carry their source already. Migration 0060 makes `calendar_entries.origin` nullable, rebuilding the small table with its checks and index; existing rows keep their source. An entry without one shows none.
+
+The first decision's "Flie ships no calendar, no default dates" changes only in that Flie now suggests the ten statutory dates for the company to add. Not changed: a shift planned on a day off still needs a reason; whether that reason should become optional under the same owner's rule is left for the owner.

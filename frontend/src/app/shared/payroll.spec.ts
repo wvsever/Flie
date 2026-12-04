@@ -5,8 +5,10 @@ import {
   buildPayrollFile,
   expectedTotals,
   hoursAndMinutes,
+  monthPayrollFile,
   payrollCsv,
   reconcile,
+  weeksOfMonth,
   type PayrollKind,
   type PayrollWeek,
 } from './payroll';
@@ -310,5 +312,51 @@ describe('agency workers in the payroll file (ADR 0038, amendment of 3 December 
       expect(file.agency).toEqual([]);
       expect(reconcile(file.lines, expectedTotals(data)).matches).toBe(true);
     }
+  });
+});
+
+describe('the payroll file of a whole month', () => {
+  it('lists the Mondays of the weeks that overlap the month', () => {
+    expect(weeksOfMonth('2026-06')).toEqual([
+      '2026-06-01',
+      '2026-06-08',
+      '2026-06-15',
+      '2026-06-22',
+      '2026-06-29',
+    ]);
+    // February 2027 starts on a Monday and ends on a Sunday.
+    expect(weeksOfMonth('2027-02')).toEqual([
+      '2027-02-01',
+      '2027-02-08',
+      '2027-02-15',
+      '2027-02-22',
+    ]);
+    expect(weeksOfMonth('2026-11')[0]).toBe('2026-10-26');
+  });
+
+  it('joins the weekly files under one header, each line with its week and mapping', () => {
+    const empty: PayrollWeek = { ...REFERENCE_WEEK, week: '2026-06-08', workers: [] };
+    const month = monthPayrollFile('2026-06', [REFERENCE_WEEK, empty]);
+    const weekly = payrollCsv(
+      REFERENCE_WEEK.week,
+      REFERENCE_MAPPING,
+      buildPayrollFile(REFERENCE_WEEK).lines,
+    );
+    expect(month.notReady).toEqual([]);
+    expect(month.csv).toBe(weekly);
+    expect(month.lines).toBe(weekly.trimEnd().split('\r\n').length - 1);
+  });
+
+  it('keeps only the days of the month, and names the weeks that are not ready', () => {
+    expect(monthPayrollFile('2026-05', [REFERENCE_WEEK])).toEqual({
+      csv: null,
+      notReady: [],
+      lines: 0,
+    });
+    const unmapped: PayrollWeek = { ...REFERENCE_WEEK, week: '2026-06-08', mapping: null };
+    expect(monthPayrollFile('2026-06', [REFERENCE_WEEK, unmapped])).toMatchObject({
+      csv: null,
+      notReady: ['2026-06-08'],
+    });
   });
 });

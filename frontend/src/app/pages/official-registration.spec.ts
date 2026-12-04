@@ -109,7 +109,9 @@ describe('OfficialRegistration', () => {
     window.dispatchEvent(new Event('offline'));
     await settle(fixture);
     expect(button('Register arrival')?.disabled).toBe(true);
-    expect(root.textContent).toContain('An official registration needs a connection.');
+    expect(root.textContent).toContain(
+      'An official registration needs a connection, and nothing is sent later.',
+    );
     online = true;
     window.dispatchEvent(new Event('online'));
     await settle(fixture);

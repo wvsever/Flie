@@ -33,8 +33,10 @@ describe('the chain of companies on a project', () => {
         declarationNote: null,
       },
     });
+    // Why a declaration is not required is optional: no duty asks for the note.
     expect(readParty({ ...base, declarationStatus: 'not-required' })).toMatchObject({
-      field: 'declarationNote',
+      ok: true,
+      fields: { declarationStatus: 'not-required', declarationNote: null },
     });
     expect(readParty({ ...base, companyNumber: '0123456748' })).toMatchObject({
       field: 'companyNumber',

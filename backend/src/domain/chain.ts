@@ -158,8 +158,7 @@ export function readParty(
   // What each status needs, and nothing it does not.
   if (declarationStatus === 'declared' && (reference === null || declaredOn === null))
     return bad(reference === null ? 'declarationReference' : 'declaredOn', 'required');
-  if (declarationStatus === 'not-required' && note === null)
-    return bad('declarationNote', 'required');
+  // Why a declaration is not required is the office's own note, optional: no duty asks for it.
   const parentId = body['parentId'] ?? current?.parentId;
   if (typeof parentId !== 'string') return bad('parentId', 'required');
   return {

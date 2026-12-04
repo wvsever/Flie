@@ -1,7 +1,7 @@
 /**
  * The company's calendar of days off (BC12, ADR 0033): public holidays, the sector's collective
  * rest days and the building holiday. Each entry is an inclusive range of local dates. Flie ships
- * no dates: every entry comes from the company, with where its dates come from.
+ * no dates: every entry comes from the company, optionally with where its dates come from.
  */
 import { isLocalDate } from './dates';
 import { addDays } from './timesheets';
@@ -15,7 +15,8 @@ export interface CalendarEntry {
   readonly name: string;
   readonly startsOn: string;
   readonly endsOn: string;
-  readonly origin: string;
+  /** Where the dates come from, as a person named it; null when not given (ADR 0033 amendment). */
+  readonly origin: string | null;
 }
 
 /** The longest entry: a summer building holiday is about three weeks. */
@@ -33,7 +34,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export type EntryProblem =
   | { readonly field: 'id'; readonly reason: 'uuid' }
   | { readonly field: 'kind'; readonly reason: 'unknown' }
-  | { readonly field: 'name' | 'origin'; readonly reason: 'required' | 'too-long' }
+  | { readonly field: 'name'; readonly reason: 'required' | 'too-long' }
+  | { readonly field: 'origin'; readonly reason: 'too-long' }
   | { readonly field: 'startsOn' | 'endsOn'; readonly reason: 'date' }
   | { readonly field: 'endsOn'; readonly reason: 'before-start' | 'too-long' };
 
@@ -53,15 +55,16 @@ export function readCalendarEntry(
     return { ok: false, problem: { field: 'id', reason: 'uuid' } };
   const kind = body['kind'];
   if (!isKind(kind)) return { ok: false, problem: { field: 'kind', reason: 'unknown' } };
-  const text = (field: 'name' | 'origin', max: number): string | EntryProblem => {
-    const value = body[field];
-    if (typeof value !== 'string' || value.trim() === '') return { field, reason: 'required' };
-    return value.trim().length > max ? { field, reason: 'too-long' } : value.trim();
-  };
-  const name = text('name', MAX_NAME);
-  if (typeof name !== 'string') return { ok: false, problem: name };
-  const origin = text('origin', MAX_ORIGIN);
-  if (typeof origin !== 'string') return { ok: false, problem: origin };
+  const rawName = body['name'];
+  if (typeof rawName !== 'string' || rawName.trim() === '')
+    return { ok: false, problem: { field: 'name', reason: 'required' } };
+  const name = rawName.trim();
+  if (name.length > MAX_NAME) return { ok: false, problem: { field: 'name', reason: 'too-long' } };
+  // Where the dates come from is optional: no duty asks the company to name it.
+  const rawOrigin = body['origin'];
+  const origin = typeof rawOrigin === 'string' && rawOrigin.trim() !== '' ? rawOrigin.trim() : null;
+  if (origin !== null && origin.length > MAX_ORIGIN)
+    return { ok: false, problem: { field: 'origin', reason: 'too-long' } };
   const startsOn = body['startsOn'];
   if (!isLocalDate(startsOn)) return { ok: false, problem: { field: 'startsOn', reason: 'date' } };
   const endsOn = body['endsOn'] ?? startsOn;

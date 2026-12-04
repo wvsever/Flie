@@ -31,7 +31,6 @@ export const WITHHOLDING_SERVICE =
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'companyNumber:company-number': 'withholding.badCompanyNumber',
   'checkedAt:future': 'withholding.future',
-  'evidenceReference:required': 'withholding.evidenceNeeded',
 };
 
 const STATUS: Readonly<Record<Freshness, string>> = {
@@ -72,6 +71,11 @@ const STATUS: Readonly<Record<Freshness, string>> = {
           <p class="small muted">
             {{ i18n.t('withholding.staleRule', { days: listing.staleAfterDays }) }}
           </p>
+          @if (unknownCount() > 0) {
+            <p class="small">
+              {{ i18n.t('withholding.unknownLine', { count: unknownCount() }) }}
+            </p>
+          }
           <ul class="rows">
             @for (line of lines(); track line.companyNumber) {
               <li class="row">
@@ -127,6 +131,28 @@ const STATUS: Readonly<Record<Freshness, string>> = {
                   <button
                     type="button"
                     class="btn btn-secondary"
+                    [disabled]="busy()"
+                    [attr.aria-label]="
+                      i18n.t('withholding.noObligationTodayFor', { name: label(line) })
+                    "
+                    (click)="quick(line, 'no-obligation')"
+                  >
+                    {{ i18n.t('withholding.noObligationToday') }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [disabled]="busy()"
+                    [attr.aria-label]="
+                      i18n.t('withholding.obligationTodayFor', { name: label(line) })
+                    "
+                    (click)="quick(line, 'obligation')"
+                  >
+                    {{ i18n.t('withholding.obligationToday') }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
                     [attr.aria-label]="i18n.t('withholding.recordFor', { name: label(line) })"
                     (click)="prefill(line)"
                   >
@@ -149,6 +175,11 @@ const STATUS: Readonly<Record<Freshness, string>> = {
               <li class="muted">{{ i18n.t('withholding.noCounterparties') }}</li>
             }
           </ul>
+          @if (quickMessage(); as message) {
+            <p class="notice" [class.notice-error]="message.error" role="status">
+              {{ message.text }}
+            </p>
+          }
         </section>
 
         <form class="card form" aria-labelledby="record-heading" (submit)="record($event)">
@@ -218,7 +249,6 @@ const STATUS: Readonly<Record<Freshness, string>> = {
               maxlength="200"
               spellcheck="false"
               aria-describedby="check-evidence-hint"
-              [required]="outcome() !== 'unavailable'"
               [value]="evidence()"
               (input)="evidence.set($any($event.target).value)"
             />
@@ -293,6 +323,7 @@ export class WithholdingChecks implements OnInit {
   protected readonly error = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
+  protected readonly quickMessage = signal<{ text: string; error: boolean } | null>(null);
   protected readonly settingMessage = signal<{ text: string; error: boolean } | null>(null);
   protected readonly history = signal<{
     number: string | null;
@@ -304,7 +335,7 @@ export class WithholdingChecks implements OnInit {
   protected readonly checkedAt = signal(localInputValue(new Date()));
   protected readonly outcome = signal<CheckOutcome>('no-obligation');
   protected readonly evidence = signal('');
-  protected readonly staleDays = signal(7);
+  protected readonly staleDays = signal(1);
   /** Today's last minute here; the server refuses a check in its future. */
   protected readonly maxAt = `${localInputValue(new Date()).slice(0, 10)}T23:59`;
 
@@ -313,13 +344,12 @@ export class WithholdingChecks implements OnInit {
     const listing = this.listing();
     return listing === null ? [] : counterpartyLines(listing, this.now());
   });
-  protected readonly number = computed(() => readCompanyNumber(this.companyNumber()));
-  protected readonly complete = computed(
-    () =>
-      this.number() !== null &&
-      this.checkedAt() !== '' &&
-      (this.outcome() === 'unavailable' || this.evidence().trim() !== ''),
+  /** Companies with no check at all, named once at the top instead of on every row. */
+  protected readonly unknownCount = computed(
+    () => this.lines().filter((line) => line.freshness === 'unknown').length,
   );
+  protected readonly number = computed(() => readCompanyNumber(this.companyNumber()));
+  protected readonly complete = computed(() => this.number() !== null && this.checkedAt() !== '');
 
   ngOnInit(): void {
     void this.load();
@@ -379,8 +409,39 @@ export class WithholdingChecks implements OnInit {
     this.companyNumber.set(formatCompanyNumber(line.companyNumber));
     this.counterpartyName.set(line.name ?? '');
     this.checkedAt.set(localInputValue(new Date()));
+    this.outcome.set('no-obligation');
+    this.evidence.set('');
     this.message.set(null);
     document.getElementById('check-at')?.focus();
+  }
+
+  /** One tap: what the service reported for this company, consulted now, without evidence. */
+  protected async quick(line: CounterpartyLine, outcome: CheckOutcome): Promise<void> {
+    this.busy.set(true);
+    this.quickMessage.set(null);
+    try {
+      await this.api.send('POST', '/withholding-checks', {
+        id: crypto.randomUUID(),
+        companyNumber: line.companyNumber,
+        counterpartyName: line.name,
+        checkedAt: new Date().toISOString(),
+        outcome,
+        evidenceReference: null,
+      });
+      this.history.set({ number: null, checks: [] });
+      this.quickMessage.set({
+        text: this.i18n.t('withholding.quickSaved', { name: this.label(line) }),
+        error: false,
+      });
+      await this.load();
+    } catch (error: unknown) {
+      this.quickMessage.set({
+        text: this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+        error: true,
+      });
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   protected async toggleHistory(line: CounterpartyLine): Promise<void> {

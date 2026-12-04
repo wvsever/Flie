@@ -15,8 +15,10 @@ import {
   buildPayrollFile,
   expectedTotals,
   hoursAndMinutes,
+  monthPayrollFile,
   payrollCsv,
   reconcile,
+  weeksOfMonth,
   type AgencyPayrollChoice,
   type AgencyWorker,
   type PayrollKind,
@@ -233,6 +235,41 @@ import { PayrollMappingEditor } from './payroll-mapping';
               </button>
             </p>
             <p class="muted small">{{ i18n.t('payroll.downloadHint') }}</p>
+
+            <h3 class="small" id="payroll-month-heading">{{ i18n.t('payroll.monthTitle') }}</h3>
+            <form
+              class="form"
+              aria-labelledby="payroll-month-heading"
+              (submit)="$event.preventDefault(); downloadMonth()"
+            >
+              <div class="field">
+                <label class="field-label" for="payroll-month">{{
+                  i18n.t('payroll.monthField')
+                }}</label>
+                <input
+                  id="payroll-month"
+                  type="month"
+                  required
+                  [value]="month()"
+                  (input)="month.set($any($event.target).value)"
+                />
+              </div>
+              <p>
+                <button
+                  type="submit"
+                  class="btn btn-secondary"
+                  [disabled]="monthBusy() || !validMonth()"
+                >
+                  {{ i18n.t('payroll.monthDownload') }}
+                </button>
+              </p>
+              <p class="muted small">{{ i18n.t('payroll.monthHint') }}</p>
+              @if (monthMessage(); as message) {
+                <p class="notice" [class.notice-error]="message.error" role="status">
+                  {{ message.text }}
+                </p>
+              }
+            </form>
           }
         </section>
       </div>
@@ -320,6 +357,11 @@ export class Payroll implements OnInit {
       this.file().missing.length === 0 &&
       this.result().matches,
   );
+  /** The month of the whole-month file, `YYYY-MM`; the month of the week shown at first. */
+  protected readonly month = signal(this.week().slice(0, 7));
+  protected readonly validMonth = computed(() => /^\d{4}-(0[1-9]|1[0-2])$/.test(this.month()));
+  protected readonly monthBusy = signal(false);
+  protected readonly monthMessage = signal<{ text: string; error: boolean } | null>(null);
   protected readonly weekLabel = computed(() =>
     this.i18n.t('timesheets.weekOf', {
       from: this.i18n.formatLocalDate(this.week()),
@@ -394,15 +436,64 @@ export class Payroll implements OnInit {
       : this.i18n.t('payroll.agencyOnly');
   }
 
+  /**
+   * The whole month's file: reads each week of the month as the weekly view does, builds and
+   * checks each one on this device with the weekly builder, and keeps the days of the month.
+   */
+  protected async downloadMonth(): Promise<void> {
+    const month = this.month();
+    if (!this.validMonth()) return;
+    this.monthBusy.set(true);
+    this.monthMessage.set(null);
+    const version = this.chosen();
+    try {
+      const weeks = await Promise.all(
+        weeksOfMonth(month).map((week) =>
+          this.api.get<PayrollWeek>(
+            `/payroll/week?week=${week}${version === null ? '' : `&version=${String(version)}`}`,
+          ),
+        ),
+      );
+      const result = monthPayrollFile(month, weeks);
+      if (result.notReady.length > 0)
+        this.monthMessage.set({
+          text: this.i18n.t('payroll.monthNotReady', {
+            weeks: result.notReady.map((week) => this.i18n.formatLocalDate(week)).join(', '),
+          }),
+          error: true,
+        });
+      else if (result.csv === null)
+        this.monthMessage.set({ text: this.i18n.t('payroll.monthEmpty'), error: false });
+      else {
+        this.save(result.csv, `flie-payroll-${month}.csv`);
+        this.monthMessage.set({
+          text: this.i18n.t('payroll.monthReady', { n: result.lines }),
+          error: false,
+        });
+      }
+    } catch (error: unknown) {
+      this.monthMessage.set({
+        text: this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+        error: true,
+      });
+    } finally {
+      this.monthBusy.set(false);
+    }
+  }
+
   /** Builds the file on this device and hands it to the browser; nothing is sent anywhere. */
   protected download(): void {
     const data = this.data();
     if (data?.mapping == null || !this.downloadable()) return;
     const csv = payrollCsv(data.week, data.mapping, this.file().lines, data.agencyWorkers);
+    this.save(csv, `flie-payroll-${data.week}-v${String(data.mapping.version)}.csv`);
+  }
+
+  private save(csv: string, name: string): void {
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = `flie-payroll-${data.week}-v${String(data.mapping.version)}.csv`;
+    link.download = name;
     document.body.append(link);
     link.click();
     link.remove();

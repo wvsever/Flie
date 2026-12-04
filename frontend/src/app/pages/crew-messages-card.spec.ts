@@ -80,7 +80,7 @@ describe('CrewMessagesCard', () => {
     expect(root.textContent).not.toContain('Not translated');
   });
 
-  it('says when a version was suggested by a translator and checked by the sender', async () => {
+  it('says when a version was suggested by a translator and who sent it', async () => {
     const suggested: ReceivedCrewMessage = {
       ...NOTE,
       versions: [
@@ -91,7 +91,7 @@ describe('CrewMessagesCard', () => {
     const { root } = await render([suggested]);
     expect(root.textContent).toContain('Wear a harness from level 3.');
     expect(root.textContent).toContain(
-      'Translation suggested by a translator and checked by Sam Supervisor.',
+      'Translation suggested by a translator and sent by Sam Supervisor.',
     );
   });
 

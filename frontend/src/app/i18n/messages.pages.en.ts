@@ -95,14 +95,16 @@ export const pagesEn = {
   'official.arrival': 'Register arrival',
   'official.departure': 'Register departure',
   'official.offline':
-    'An official registration needs a connection. Without one nothing is registered, and nothing is sent later.',
+    'An official registration needs a connection, and nothing is sent later. When you are connected, register here or with the site’s official link or QR code.',
   'official.noAnswer':
     'No answer arrived, so it may or may not be registered. Try again now: the same registration is sent, never a second one.',
   'official.retry': 'Try again',
   'official.tooOld':
-    'Too late: an official registration must reach the service within 10 minutes. Nothing was registered.',
-  'official.notPlanned': 'You are not planned on this site today. Nothing was registered.',
-  'official.notEnabled': 'No official service is connected. Nothing was registered.',
+    'Too late: an official registration must reach the service within 10 minutes, so nothing was registered. Register with the site’s official link or QR code, and tell your supervisor.',
+  'official.notPlanned':
+    'You are not planned on this site today, so Flie registered nothing. Register with the site’s official link or QR code, and tell your supervisor.',
+  'official.notEnabled':
+    'No official service is connected to Flie, so nothing was registered. Register with the site’s official link or QR code.',
   'official.todayList': 'Your official registrations today',
   'official.state.prepared': 'Prepared, not sent yet',
   'official.state.dispatching': 'Being sent',
@@ -147,7 +149,7 @@ export const pagesEn = {
   'officialIds.workersHint':
     'Stored encrypted and never shown again, only its last four digits. Enter it from the worker’s own documents.',
   'officialIds.noKey':
-    'This installation has no key for national numbers (OFFICIAL_ID_KEY), so they cannot be stored.',
+    'Flie cannot store national numbers yet: ask whoever runs Flie to add the key for them.',
   'officialIds.notSet': 'Not set',
   'officialIds.setEnding': 'Set, ending in {last4}',
   'officialIds.removeNumberOf': 'Remove the national number of {name}',
@@ -270,6 +272,10 @@ export const pagesEn = {
   'timesheets.hoursFor': 'Hours worked by {name} per day',
   'timesheets.total': 'Total',
   'timesheets.approve': 'Approve week',
+  'timesheets.approveAll': 'Approve all ready weeks ({n})',
+  'timesheets.approvedAll': 'Weeks approved: {n}.',
+  'timesheets.approvedSome':
+    'Weeks approved: {n} of {total}. The others changed meanwhile; check them below.',
   'timesheets.reopen': 'Reopen',
   'timesheets.reopenReason': 'Why reopen the week of {name}? (at least 3 characters)',
   'timesheets.state.draft': 'Not handed in',
@@ -408,7 +414,7 @@ export const pagesEn = {
   'compliance.todayTitle': 'Obligations today',
   'compliance.openPage': 'Reasons, next steps and evidence',
   'compliance.intro':
-    'What the recorded rules say for each site. “Not decided yet” means a fact or a checked rule is missing, so Flie cannot say whether the obligation applies. Treat it as possibly required until it is settled.',
+    'What the recorded rules say for each site. “Not decided yet” means Flie can’t tell yet, because a fact or a checked rule is missing; the line says what to fill in or whom to ask.',
   'compliance.date': 'For {date}, for the company.',
   'compliance.dayNav': 'Day shown',
   'compliance.previousDay': 'Previous day',
@@ -628,7 +634,7 @@ export const pagesEn = {
   'chain.declaration': 'Declaration of works',
   'chain.reference': 'Declaration reference',
   'chain.declaredOn': 'Declared on',
-  'chain.note': 'Why not required (adviser)',
+  'chain.note': 'Why not required (optional)',
   'chain.save': 'Save',
   'chain.cancel': 'Cancel',
   'chain.recordDeclaration': 'Record the declaration',
@@ -646,6 +652,7 @@ export const pagesEn = {
   'chain.valueInvalid': 'Enter an amount in euro, with at most two decimals.',
   'chain.declaredText': 'Declared: reference {reference}, on {date}.',
   'chain.notRequiredText': 'Not required, according to the adviser: {note}',
+  'chain.notRequiredPlain': 'Not required.',
   'chain.role.client': 'Client',
   'chain.role.main-contractor': 'Main contractor',
   'chain.role.subcontractor': 'Subcontractor',
@@ -756,10 +763,27 @@ export const pagesEn = {
   'calendar.back': 'Plan',
   'calendar.title': 'Days off',
   'calendar.intro':
-    "Public holidays, the sector's collective rest days and the building holiday. Flie comes with no dates: enter each year's days from your own calendar or a published source, and say where they come from. The plan marks these days and asks for a reason before a shift is planned on one.",
+    "Public holidays, the sector's collective rest days and the building holiday. Flie suggests Belgium's ten public holidays; enter the other days from your own calendar or a published source. The plan marks these days and asks for a reason before a shift is planned on one.",
   'calendar.year': 'Days off in {year}',
   'calendar.none': 'No days off entered for {year}.',
   'calendar.originShown': 'Source: {origin}',
+  'calendar.holidaysOffer': "Belgium's public holidays not yet in {year}: {names}.",
+  'calendar.holidaysSourceHint':
+    'From the royal decree of 18 April 1974 on public holidays. When one falls on a Sunday or another usual day off, add the replacement day you choose yourself.',
+  'calendar.holidaysAdd': 'Add the {n} public holidays of {year}',
+  'calendar.holidaysAdded': 'Public holidays added: {n}.',
+  'calendar.holidaysSource':
+    'Royal decree of 18 April 1974, art. 1, executing the Act of 4 January 1974 on public holidays',
+  'calendar.holiday.new-year': "New Year's Day",
+  'calendar.holiday.easter-monday': 'Easter Monday',
+  'calendar.holiday.labour-day': 'Labour Day',
+  'calendar.holiday.ascension': 'Ascension Day',
+  'calendar.holiday.whit-monday': 'Whit Monday',
+  'calendar.holiday.national-day': 'National Day',
+  'calendar.holiday.assumption': 'Assumption Day',
+  'calendar.holiday.all-saints': "All Saints' Day",
+  'calendar.holiday.armistice': 'Armistice Day',
+  'calendar.holiday.christmas': 'Christmas Day',
   'calendar.remove': 'Remove',
   'calendar.removeOne': 'Remove {name}, {period}',
   'calendar.removed': '{name} removed. Shifts already planned on it keep their reason.',
@@ -772,7 +796,7 @@ export const pagesEn = {
   'calendar.from': 'From',
   'calendar.until': 'Until (optional)',
   'calendar.untilHint': 'Leave empty for one day. At most {days} days.',
-  'calendar.origin': 'Where the dates come from',
+  'calendar.origin': 'Where the dates come from (optional)',
   'calendar.originHint':
     "For example the company's own decision, or the title and date of the published sector calendar.",
   'calendar.addButton': 'Add',
@@ -1114,10 +1138,19 @@ export const pagesEn = {
   'payroll.rowMatches': 'matches',
   'payroll.matches': 'The file matches the approved hours and leave to the minute.',
   'payroll.differs':
-    'Totals that differ from the approved figures: {count}. The file cannot be downloaded.',
+    'Totals that differ from the approved figures: {count}. The file cannot be downloaded yet. Reload the page; if a total still differs, open the week in Hours and check the rows in bold.',
   'payroll.download': 'Download payroll file',
   'payroll.downloadHint':
     'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line.',
+  'payroll.monthTitle': 'Whole month',
+  'payroll.monthField': 'Month',
+  'payroll.monthDownload': 'Download the file for the month',
+  'payroll.monthHint':
+    "Built on this device from each week of the month, every week checked as above. A week that runs into the next or previous month is cut at the month's edge.",
+  'payroll.monthNotReady':
+    'Not ready yet: the weeks starting {weeks}. Open each of those weeks above to see what is missing.',
+  'payroll.monthEmpty': 'No approved hours or leave in this month yet.',
+  'payroll.monthReady': 'File built with {n} lines.',
   'payroll.agencyLink':
     'Agency invoices: compare the hours agencies invoice with the approved hours',
   'agency.title': 'Agency invoices',
@@ -1241,7 +1274,7 @@ export const pagesEn = {
   'projectScope.valueHint':
     'The total of every contract you have for the works on this site, excluding VAT; for ongoing work without a fixed end, the yearly amount. Do not split one job into several projects.',
   'projectScope.priorNoticeHint':
-    'Yes if the site lasts more than 30 working days with more than 20 workers at once, or more than 500 man-days, or has high-risk work (such as trenches over 1.20 m, falls of 5 m or more, demolition with explosives) for more than five working days, or removes asbestos. Not sure: leave it not recorded.',
+    'Yes for a site of more than 30 working days with more than 20 workers at once, or more than 500 man-days, for high-risk work over more than five working days, or for asbestos removal. Not sure: leave it not recorded.',
   'projectScope.role': 'Your company is',
   'projectScope.levels': 'Subcontracting below your company',
   'projectScope.priorNotice': 'The works need a prior notice under the Welfare Act',
@@ -1678,7 +1711,7 @@ export const pagesEn = {
   'dossier.posting.domestic': 'Employed in Belgium',
   'dossier.posting.posted': 'Posted to Belgium',
   'dossier.posting.exempt': 'Exempt, according to the adviser',
-  'dossier.postingNote': 'Why exempt (adviser)',
+  'dossier.postingNote': 'Why exempt (optional)',
   'dossier.save': 'Save',
   'dossier.cancel': 'Cancel',
   'dossier.askAdviser':
@@ -1727,7 +1760,6 @@ export const pagesEn = {
   'dossier.refused.validFrom': 'Enter the first day it is valid.',
   'dossier.refused.validUntil': 'The last day cannot come before the first.',
   'dossier.refused.field': 'Check the fields and try again.',
-  'dossier.refused.postingNote': 'Give the adviser’s reason for the exemption.',
   'safety.title': 'Safety qualifications',
   'safety.none': 'No safety qualifications recorded.',
   'safety.add': 'Add a safety qualification',
@@ -1848,7 +1880,7 @@ export const pagesEn = {
   'sitePermits.referenceShown': 'reference {reference}',
   'sitePermits.kindField': 'Kind of permit',
   'sitePermits.label': 'Name of the permit',
-  'sitePermits.authority': 'Issued by',
+  'sitePermits.authority': 'Issued by (optional)',
   'sitePermits.authorityHint': 'The municipality or road authority, as on the permit.',
   'sitePermits.reference': 'Reference',
   'sitePermits.validFrom': 'First day',
@@ -2006,23 +2038,22 @@ export const pagesEn = {
   'crewMessages.suggest': 'Suggest a translation',
   'crewMessages.suggesting': 'Translating on this device…',
   'crewMessages.suggestedNote':
-    "Suggested by this browser's translator, on this device. Read it and correct it before sending.",
+    "Suggested by this browser's translator, on this device. Read it and correct it before sending; the crew sees that it was suggested.",
   'crewMessages.suggestFailed':
     'This browser could not suggest a translation. Write the version yourself.',
-  'crewMessages.checkSuggested': 'I read the suggested versions and they say what I mean.',
-  'crewMessages.checkSuggestedFirst':
-    'Read the suggested versions and confirm that they say what you mean.',
-  'crewMessages.suggestedShown': 'Translation suggested by a translator and checked by {name}.',
+  'crewMessages.suggestedShown': 'Translation suggested by a translator and sent by {name}.',
   // Counterparty withholding checks (BC3, ADR 0041).
   'withholding.title': 'Withholding checks',
   'withholding.hint':
-    'Record what the official withholding-obligation service reported for a company you pay, with its evidence. Checks are never changed: record a new one to correct a mistake.',
+    'Record what the official withholding-obligation service reported for a company you pay. Checks are never changed: record a new one to correct a mistake.',
   'withholding.never':
     'Flie does not consult the service, compute an amount to withhold or say that a payment may be made. It shows what was recorded here and how old it is.',
   'withholding.service': 'Open the official withholding service',
   'withholding.counterparties': 'Companies you pay',
   'withholding.staleRule':
-    'A check older than {days} days shows as stale. This is your company’s own setting, not a legal period.',
+    'The law looks at the company’s debts on the day of each payment, so check on the day you pay. A check older than {days} days shows as stale; you can change that below.',
+  'withholding.unknownLine':
+    'Companies without a check: {count}. Flie can’t tell whether you must withhold for them; check the official service on the day you pay.',
   'withholding.companyNumber': 'Company number {number}',
   'withholding.freshness.unknown': 'Unknown',
   'withholding.freshness.fresh': 'Checked',
@@ -2035,32 +2066,36 @@ export const pagesEn = {
   'withholding.age.one': '1 day ago',
   'withholding.age.many': '{count} days ago',
   'withholding.evidenceShown': 'Evidence: {evidence}',
-  'withholding.noneRecorded': 'No check recorded: whether you must withhold is unknown.',
+  'withholding.noneRecorded': 'No check recorded.',
   'withholding.noCounterparties':
     'No company yet. Companies you hired in a project’s chain appear here, and so does any company you record a check for.',
   'withholding.record': 'Record a check',
   'withholding.recordFor': 'Record a check for {name}',
+  'withholding.noObligationToday': 'No obligation today',
+  'withholding.noObligationTodayFor': 'The service reported no obligation today for {name}',
+  'withholding.obligationToday': 'Obligation today',
+  'withholding.obligationTodayFor': 'The service reported an obligation today for {name}',
+  'withholding.quickSaved': 'Check recorded for {name}, now.',
   'withholding.history': 'Earlier checks',
   'withholding.historyOf': 'Earlier checks of {name}',
   'withholding.recordedAt': 'recorded {when}',
   'withholding.recordTitle': 'Record a check',
   'withholding.recordHint':
-    'Enter what the official service showed when you consulted it, as it showed it. You are recorded as the person who checked.',
+    'Enter what the official service showed when you consulted it. You are recorded as the person who checked.',
   'withholding.numberField': 'Company number',
   'withholding.nameField': 'Company name (optional)',
   'withholding.checkedAt': 'Checked at',
   'withholding.outcome': 'What the service reported',
-  'withholding.evidence': 'Official evidence',
+  'withholding.evidence': 'Official evidence (optional)',
   'withholding.evidenceHint':
-    'The reference or text the service gave. Required unless the service was unavailable.',
+    'The reference or text the service gave, if you want to keep it here.',
   'withholding.save': 'Save the check',
   'withholding.saved': 'Check recorded.',
   'withholding.badCompanyNumber': 'This is not a valid Belgian company number.',
   'withholding.future': 'A check cannot be in the future.',
-  'withholding.evidenceNeeded': 'Copy the evidence the service gave.',
   'withholding.settingTitle': 'When a check is stale',
   'withholding.staleDays': 'Stale after (days)',
   'withholding.staleHint':
-    'From 1 to 365 days. An operating choice for your office: Flie does not know how recent a check the law requires.',
+    'From 1 to 365 days. The law looks at the day of each payment, so 1 day fits most offices.',
   'withholding.settingSaved': 'Saved.',
 } as const;

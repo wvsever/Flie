@@ -98,6 +98,7 @@ describe('OfficialIdentifiers', () => {
 
   it('says plainly when the installation cannot store national numbers', async () => {
     await render({ ...SUMMARY, workers: [], canStoreNationalNumbers: false });
-    expect(root.textContent).toContain('This installation has no key for national numbers');
+    expect(root.textContent).toContain('ask whoever runs Flie to add the key');
+    expect(root.textContent).not.toContain('OFFICIAL_ID_KEY');
   });
 });

@@ -36,3 +36,10 @@ The first slice said that a decided receipt is never edited and that a worker wh
 - **Retention, export and erasure.** The history goes with its receipt: deleted with it once the photo retention period has passed since its final decision, and never on its own. A site named in an earlier rejection is kept as long as that history is. The person's data export lists their earlier rejections in a section of their own. Erasure deletes the history of all their receipts, approved ones included, since it says what the person once claimed and why it was refused.
 
 Not in this amendment: correcting an approved receipt, a reviewer changing a receipt, withdrawing a waiting receipt, the photo in the accountant's file, reimbursement (BC5) and purchase matching (BC13).
+
+## Amendment: a link to each photo in the accountant's file, and the retention question (4 December 2026)
+
+Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+
+- **Photo links.** The accountant's CSV gains a last column, `receiptImage`, with the address of the receipt's photo in Flie (`/api/v1/expense-receipts/{id}/image` on the installation's own address) while the photo is kept, and empty once retention has deleted it. The file holds no image and no token: the address opens only for someone signed in whom the server lets see that receipt, as on the review page, so nothing private is exposed by sharing the file. An accountant without an account sees nothing behind it.
+- **Retention.** Decided receipts are deleted with their photos after the photo retention period, 730 days by default, while bookkeeping supporting documents are probably kept longer. That is recorded once as an open question with its next step, [Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](../open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb); nothing changes in the flow.
