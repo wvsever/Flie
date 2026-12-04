@@ -241,6 +241,14 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8',
   },
   {
+    id: 'royal-decree-38-1967',
+    title:
+      'Royal decree no. 38 of 27 July 1967 on the social status of the self-employed, consolidated to amendments published by 1 June 2026 (arts. 15/1 and 17bis)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1967/07/27/1967072702/justel',
+    how: 'browser',
+    sha256: 'd05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801',
+  },
+  {
     id: 'income-tax-code-1992',
     title: 'Income Tax Code 1992 (arts. 400 to 408); Justel stopped updating this text in 2002',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1992/04/10/1992041050/justel',
