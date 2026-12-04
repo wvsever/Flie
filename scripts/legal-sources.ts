@@ -38,7 +38,7 @@ interface LegalSource {
    * document: the JSON answer's key order varies, so the article's HTML inside it is saved
    * and hashed.
    */
-  readonly ext?: 'pdf' | 'json' | 'fisconet';
+  readonly ext?: 'pdf' | 'json' | 'html' | 'fisconet';
   /** SHA-256 of the copy recorded in docs/legal-sources.md, if one was taken. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -187,6 +187,58 @@ const SOURCES: readonly LegalSource[] = [
     how: 'fetch',
     ext: 'fisconet',
     sha256: 'cd88e51dd4e807e462b75b20d5277cda581a94487eb8f38e62c8585ed5022668',
+  },
+  {
+    id: 'income-tax-code-art-393',
+    title:
+      'Income Tax Code 1992, art. 393 (the fine for a missed tax withholding), version "inkomsten 2027", FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/346cdb77-cbec-4cf1-8ecd-76953531fba4',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'be36f871192d03e57f8ce801cc3c63c9a6bfed6447794f71aaa2c20f63c94f68',
+  },
+  {
+    id: 'vat-royal-decree-1-art-20',
+    title:
+      'VAT royal decree no. 1 of 29 December 1992, art. 20 (works in immovable property, current text from 1 January 2024), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/136d803b-a3ab-4699-ad50-c2b27d107efc',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a',
+  },
+  {
+    id: 'circular-2024-c-88',
+    title:
+      'FOD Financiën circular 2024/C/88 on the Code on amicable and forced recovery (administrative guidance), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e6de8118-205a-4cb6-b13b-c454be450011',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1',
+  },
+  {
+    id: 'rsz-withholding-overview',
+    title:
+      'RSZ, withholding on invoices: legal bases and the social, RSVZ and tax parts (guidance)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/30bis/index.htm?type=freelancer',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600',
+  },
+  {
+    id: 'rsz-withholding-faq-invoice',
+    title: 'RSZ, FAQ on checking, preparing and paying the withholding (guidance)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849',
+  },
+  {
+    id: 'rsz-withholding-faq-other',
+    title: 'RSZ, FAQ on other questions: the 50% cap and paying the RSVZ part (guidance)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/answer.htm',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8',
   },
   {
     id: 'income-tax-code-1992',
