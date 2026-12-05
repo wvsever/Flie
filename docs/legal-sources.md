@@ -407,7 +407,7 @@ Read on 5 December 2026 from `contractor-recognition-act-1991` (text to 6 Octobe
 Read on 5 December 2026 from `programme-act-2022-12-26` (text to 1 April 2026).
 
 - **What is covered** (art. 22, 2°): cleaning and maintenance that is work in immovable property and subject to the declaration of works, whatever the company's joint committee.
-- **Start** (art. 48): "Dit hoofdstuk treedt in werking op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024." The decree setting the date was not read. Flie's cleaning rule uses 1 September 2024, a date for which no instrument is recorded ([Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89)).
+- **Start** (art. 48): "Dit hoofdstuk treedt in werking op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024." The decree setting the date was not read. Flie's cleaning rule uses 1 September 2024. An official deliberation of the Information Security Committee (no. 14/056, as amended on 5 November 2024) names the royal decree of 15 May 2024 executing arts. 24, 25, 31 and 37 of this Act, and a secondary source puts it in the Gazette of 3 June 2024; the decree itself is not read, so the instrument is identified but not yet recorded ([analysis](open-questions-analysis-2026-12-05.md#the-start-of-the-cleaning-registration), [Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89)).
 - **Who registers what** (art. 38): each worker the start, end and breaks; since 11 April 2026 (Act of 16 March 2026, art. 60), employers and contractors working on site themselves register their arrival and departure.
 - **Agency workers** (art. 39): the user bears the employer's duties.
 
