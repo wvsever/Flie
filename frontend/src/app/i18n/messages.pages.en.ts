@@ -1066,6 +1066,16 @@ export const pagesEn = {
   'absence.reason.worker-asked': 'At the worker’s request',
   'absence.reason.entered-in-error': 'Entered in error',
   'absence.reason.other': 'Other reason',
+  'absence.notHolidayDays':
+    "Public holidays, the days that replace them, the sector's rest days, Sundays and your usual days off inside the period are not counted as holiday days. Flie does not count holiday days; the company and its payroll office do.",
+  'absence.namedDays':
+    'In the company calendar inside this period, not counted as holiday days: {days}.',
+  'absence.namedDay.public-holiday': '{date}: {name} (public holiday)',
+  'absence.namedDay.rest-day': '{date}: {name} (collective rest day)',
+  'absence.halfDays':
+    'Holiday is taken in whole days, except a half day joined to half a usual day off or to half a day of supplementary holiday, and three days of the fourth week that you may ask to take as half days, which the company may refuse if it disturbs the work (royal decree of 30 March 1967, art. 64, 6°). The text knows half days only. Flie cannot tell whether one of these applies to this request.',
+  'absence.illnessDuringHoliday':
+    'A day of illness during a holiday is not a holiday day. Tell the office at once and hand in a medical certificate, with the address where you are staying if you are not at home, as the company’s work rules describe. Flie records nothing about illness.',
   'absenceReview.title': 'Time-off requests',
   'absenceReview.pending': 'Waiting for an answer',
   'absenceReview.none': 'No requests are waiting.',
@@ -1091,6 +1101,18 @@ export const pagesEn = {
     'Approved. The days are on the plan and the overlapping shifts are removed; publish the plan to update what workers see.',
   'absenceReview.refused': 'Refused.',
   'absenceReview.cancelledDone': 'Approval cancelled. The days are off the plan.',
+  'absenceReview.namedDays': 'In the company calendar, not counted as holiday days: {days}.',
+  'absenceReview.rowTitle': 'Holiday in a row, {year}',
+  'absenceReview.noWeek':
+    'Flie sees no approved holiday of 7 calendar days in a row in {year} for: {names}.',
+  'absenceReview.noSummer':
+    'Flie sees no approved holiday of 14 calendar days in a row between 1 May and 31 October {year} for: {names}.',
+  'absenceReview.rowAll':
+    'Flie sees an approved holiday of 7 calendar days in a row in {year}, and one of 14 between 1 May and 31 October, for everyone on the plan.',
+  'absenceReview.rowHint':
+    'A holiday of one week in a row is guaranteed, and between 1 May and 31 October one of two weeks, or three for a worker under 18 at the end of last year, unless the worker asks otherwise (royal decree of 30 March 1967, art. 64). Flie records no date of birth, so it names both lengths. Counting a week as 7 calendar days is Flie’s choice, not the decree’s: Saturdays, Sundays and company days off between holiday days do not break the row, the building holiday counts as holiday, and parts of days do not count. Holiday agreed outside Flie, a worker’s own wish and a worker with fewer days all look the same here. An AI reading of the texts, not legal advice.',
+  'absenceReview.yearEnd':
+    'The year’s holiday is taken by 31 December. Days not taken because of illness, an accident, maternity rest or another cause listed in art. 64, 1°/1 can be taken within 24 months after the end of the holiday year.',
   'error.overlapping-request': 'You already asked for time off that overlaps these days.',
   'error.from-request': 'This absence comes from an approved request. Cancel the request instead.',
   'error.already-started': 'This time off has started. Ask an administrator to change it.',
@@ -1223,6 +1245,10 @@ export const pagesEn = {
   'payroll.download': 'Download payroll file',
   'payroll.downloadHint':
     'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line.',
+  'payroll.daysOffHint':
+    'A day of an approved holiday that the company calendar marks as a public holiday gets a public-holiday line, and a collective rest day gets a rest-day line for a worker marked as a PC 124 blue-collar worker, with the same minutes; the day_off column names the day. A building-holiday day stays a holiday line. The minutes are the time asked for, not counted holiday days.',
+  'payroll.restDaysKept':
+    'Collective rest days inside the approved holiday of a worker not marked as a PC 124 blue-collar worker stay holiday lines, named in the day_off column, for your payroll office to decide: {days}.',
   'payroll.monthTitle': 'Whole month',
   'payroll.monthField': 'Month',
   'payroll.monthDownload': 'Download the file for the month',
@@ -1307,6 +1333,8 @@ export const pagesEn = {
   'agency.refused.withdrawn': 'This line was withdrawn.',
   'agency.refused.own-company': 'Your own company cannot be a temporary work agency.',
   'payroll.kind.worked': 'Hours worked',
+  'payroll.kind.public-holiday': 'Public holiday inside a holiday',
+  'payroll.kind.rest-day': 'Rest day inside a holiday (PC 124)',
   'payroll.mappingTitle': 'Payroll mapping',
   'payroll.mappingIntro':
     "Enter the code your payroll provider uses for each kind of hours; Flie knows no provider's codes. A saved version never changes: to change a code, save a new version from a later Monday.",

@@ -18,11 +18,14 @@ import { hasPermission } from '../domain/roles';
 import { addDays, isWeekStart } from '../domain/timesheets';
 import type { Actor } from './identity-ports';
 import type { PayrollMapping, PayrollStore } from './payroll-ports';
+import type { DayOff } from './planning';
+import type { PlanningStore } from './planning-ports';
 import { fail, ok, type Result } from './result';
 import { listTimesheets, type TimesheetDeps } from './timesheets';
 
 export interface PayrollDeps extends TimesheetDeps {
   readonly payroll: PayrollStore;
+  readonly planning: Pick<PlanningStore, 'calendarBetween'>;
 }
 
 export interface MappingOutcome {
@@ -139,6 +142,12 @@ export interface PayrollWorker {
   readonly absences: readonly PayrollAbsenceDay[];
   /** Engagements overlapping the week, ended ones included, oldest first. */
   readonly engagements: readonly PayrollEngagement[];
+  /**
+   * Whether the company marked the worker as a blue-collar worker of a PC 124 employer (ADR
+   * 0039), as recorded now: a collective rest day inside their approved holiday becomes a
+   * rest-day line (ADR 0024 amendment). The company's mark; Flie decides no coverage.
+   */
+  readonly pc124BlueCollar: boolean;
 }
 
 export interface PayrollWeek {
@@ -149,6 +158,8 @@ export interface PayrollWeek {
   /** The company's choice for agency workers, read now: the file is built under it. */
   readonly agencyWorkers: AgencyPayrollChoice;
   readonly workers: readonly PayrollWorker[];
+  /** The company's days off that touch the week, without their origin (ADR 0033). */
+  readonly daysOff: readonly DayOff[];
 }
 
 interface Snapshot {
@@ -181,15 +192,19 @@ export async function payrollWeek(
   }
 
   const range = { startsOn: week, endsOn: addDays(week, 6) };
-  const [rows, records, absenceDays, timeZone, engagements, employers, policy] = await Promise.all([
-    listTimesheets(deps, actor, week),
-    deps.timesheets.listWeek(week),
-    deps.payroll.approvedAbsenceDays(week, range.endsOn),
-    deps.companyTimeZone(),
-    deps.store.listEngagements(),
-    deps.store.listEmployers(),
-    deps.payroll.getPolicy(),
-  ]);
+  const [rows, records, absenceDays, timeZone, engagements, employers, policy, calendar, marked] =
+    await Promise.all([
+      listTimesheets(deps, actor, week),
+      deps.timesheets.listWeek(week),
+      deps.payroll.approvedAbsenceDays(week, range.endsOn),
+      deps.companyTimeZone(),
+      deps.store.listEngagements(),
+      deps.store.listEmployers(),
+      deps.payroll.getPolicy(),
+      deps.planning.calendarBetween(week, range.endsOn),
+      deps.payroll.pc124Workers(),
+    ]);
+  const pc124 = new Set(marked);
   if (!rows.ok) return rows;
   const employerOf = new Map(employers.map((employer) => [employer.id, employer]));
   const engaged = (workerId: string): PayrollEngagement[] =>
@@ -234,6 +249,7 @@ export async function payrollWeek(
       totalMs: snapshot.totalMs ?? 0,
       absences: absent(record.workerId),
       engagements: engaged(record.workerId),
+      pc124BlueCollar: pc124.has(record.workerId),
     });
   }
   for (const row of rows.value) {
@@ -250,6 +266,7 @@ export async function payrollWeek(
       totalMs: null,
       absences,
       engagements: engaged(row.workerId),
+      pc124BlueCollar: pc124.has(row.workerId),
     });
   }
   // A worker with approved absence days but no engagement listed this week is still exported.
@@ -265,6 +282,7 @@ export async function payrollWeek(
       totalMs: null,
       absences: absent(day.workerId),
       engagements: engaged(day.workerId),
+      pc124BlueCollar: pc124.has(day.workerId),
     });
   }
   return ok({
@@ -273,6 +291,13 @@ export async function payrollWeek(
     mapping,
     agencyWorkers: (policy ?? DEFAULT_PAYROLL_POLICY).agencyWorkers,
     workers: [...workers.values()].sort((a, b) => a.workerId.localeCompare(b.workerId)),
+    daysOff: calendar.map(({ id, kind, name, startsOn, endsOn }) => ({
+      id,
+      kind,
+      name,
+      startsOn,
+      endsOn,
+    })),
   });
 }
 

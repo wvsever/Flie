@@ -26,6 +26,7 @@ interface PayrollWorker {
   totalMs: number | null;
   revision: string | null;
   absences: { requestId: string; date: string; category: string; minutes: number }[];
+  pc124BlueCollar: boolean;
 }
 
 interface PayrollWeek {
@@ -33,6 +34,7 @@ interface PayrollWeek {
   timeZone: string;
   mapping: Mapping | null;
   workers: PayrollWorker[];
+  daysOff: Record<string, unknown>[];
 }
 
 let admin = '';
@@ -383,5 +385,109 @@ describe('the agency-worker choice (ADR 0038, amendment of 3 December 2026)', ()
     await policy(admin, { agencyWorkers: 'include', version: 0 });
     const second = await json<{ agencyWorkers: string }>(await week(`week=${WEEK}`));
     expect(second.agencyWorkers).toBe('include');
+  });
+});
+
+// ADR 0024 and ADR 0023, amendments of 5 December 2026: public holidays and rest days inside a
+// holiday. The server sends the calendar and the PC 124 mark; the browser decides each line.
+describe('days that are not holiday days', () => {
+  const dayOff = (kind: string, name: string, date: string) => ({
+    id: crypto.randomUUID(),
+    kind,
+    name,
+    startsOn: date,
+    endsOn: date,
+    origin: 'Synthetic calendar (test)',
+  });
+
+  it('sends the week’s company days off without their origin, and each worker’s PC 124 mark', async () => {
+    await insertRequest(WORKER.robin, 'approved', 'holiday', [
+      ['2026-06-04', '00:00', '24:00', 1440],
+      ['2026-06-05', '00:00', '24:00', 1440],
+    ]);
+    await insertRequest(WORKER.kim, 'approved', 'holiday', [
+      ['2026-06-05', '00:00', '24:00', 1440],
+    ]);
+    const added = await call('/api/v1/calendar/entries', {
+      method: 'POST',
+      cookie: admin,
+      body: {
+        entries: [
+          dayOff('public-holiday', 'Example holiday', '2026-06-04'),
+          dayOff('rest-day', 'Example rest day', '2026-06-05'),
+          dayOff('rest-day', 'Next week', '2026-06-08'),
+        ],
+      },
+    });
+    expect(added.status).toBe(201);
+    const marked = await call(`/api/v1/workers/${WORKER.robin}/safety-profile`, {
+      method: 'PUT',
+      cookie: admin,
+      body: { pc124BlueCollar: true },
+    });
+    expect(marked.status).toBe(200);
+
+    const read = await json<PayrollWeek>(await week(`week=${WEEK}`));
+    expect(read.daysOff.map(({ kind, name, startsOn }) => [kind, name, startsOn])).toEqual([
+      ['public-holiday', 'Example holiday', '2026-06-04'],
+      ['rest-day', 'Example rest day', '2026-06-05'],
+    ]);
+    expect(read.daysOff.every((entry) => !('origin' in entry))).toBe(true);
+    const byId = new Map(read.workers.map((w) => [w.workerId, w]));
+    expect(byId.get(WORKER.robin)?.pc124BlueCollar).toBe(true);
+    expect(byId.get(WORKER.kim)?.pc124BlueCollar).toBe(false);
+    // The stored days keep their category: the browser moves a day to its line kind.
+    expect(byId.get(WORKER.robin)?.absences.map((day) => day.category)).toEqual([
+      'holiday',
+      'holiday',
+    ]);
+    // Still for administrators only.
+    for (const cookie of [await signIn(DEMO.supervisor), await signIn(DEMO.employee)])
+      expect((await week(`week=${WEEK}`, cookie)).status).toBe(403);
+  });
+
+  it('saves codes for the public-holiday and rest-day kinds and replays the same save', async () => {
+    const body = mapping({
+      codes: {
+        worked: 'EX-WORK',
+        holiday: 'EX-HOL',
+        'public-holiday': 'EX-PH',
+        'rest-day': 'EX-RD',
+      },
+    });
+    const first = await saved(body);
+    expect(first.codes).toMatchObject({
+      holiday: 'EX-HOL',
+      'public-holiday': 'EX-PH',
+      'rest-day': 'EX-RD',
+      training: null,
+    });
+    const again = await save(admin, body);
+    expect(again.status).toBe(200);
+    expect(await json(again)).toMatchObject({ mapping: { version: 1 }, replayed: true });
+    expect(
+      await problem(
+        await save(admin, { ...body, codes: { worked: 'EX-WORK', 'rest-day': 'EX-OTHER' } }),
+      ),
+    ).toMatchObject({ status: 409, reason: 'mutation-reused' });
+    expect(
+      await problem(await save(admin, mapping({ codes: { 'rest-day': '=SUM(A1)' } }))),
+    ).toMatchObject({ status: 422, field: 'codes.rest-day' });
+  });
+
+  it('reads a version saved before the new kinds existed as leaving them unmapped', async () => {
+    await env.DB.prepare(
+      `INSERT INTO payroll_mappings (version, effective_from, format_name, codes, mutation_id, created_at)
+       VALUES (1, '2026-05-25', 'Older format', ?, ?, '2026-05-20T09:00:00.000Z')`,
+    )
+      .bind(JSON.stringify({ worked: 'EX-WORK', holiday: 'EX-HOL' }), crypto.randomUUID())
+      .run();
+    const read = await json<PayrollWeek>(await week(`week=${WEEK}`));
+    expect(read.mapping?.codes).toMatchObject({
+      worked: 'EX-WORK',
+      holiday: 'EX-HOL',
+      'public-holiday': null,
+      'rest-day': null,
+    });
   });
 });

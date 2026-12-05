@@ -1616,7 +1616,25 @@ async function timeOffRequests(): Promise<number> {
       });
     }
   }
-  return asked.length;
+  // A holiday over the company's collective rest day, approved (ADR 0024, amendment "days that
+  // are not holiday days"): the form and the list name the rest day, and the payroll file keeps it
+  // a holiday line with the day named, since this worker is not marked as PC 124 blue-collar.
+  const overRest = await api<{ request: { id: string; version: number } }>(
+    'e3',
+    'POST',
+    '/me/absence-requests',
+    {
+      id: randomUUID(),
+      category: 'holiday',
+      days: [{ date: addDays(restDay, -1) }, { date: restDay }],
+    },
+  );
+  await api('admin', 'POST', `/absence-requests/${overRest.request.id}/actions`, {
+    mutationId: randomUUID(),
+    version: overRest.request.version,
+    action: 'approve',
+  });
+  return asked.length + 1;
 }
 
 /** A payroll mapping from the first week of history, and a second version from two weeks ago. */
@@ -2762,6 +2780,25 @@ async function main(): Promise<void> {
           worker.engagements.every((engagement) => engagement.temporaryAgency),
       );
 
+    // The rest day's payroll week: the calendar and the PC 124 mark the browser needs to keep the
+    // holiday over it a holiday line for a worker not marked (ADR 0024 amendment).
+    const restWeek = await api<{
+      daysOff: { kind: string; startsOn: string }[];
+      workers: {
+        workerId: string;
+        pc124BlueCollar: boolean;
+        absences: { date: string; category: string }[];
+      }[];
+    }>('admin', 'GET', `/payroll/week?week=${addDays(thisMonday, 14)}`);
+    const restDayHoliday =
+      restWeek.daysOff.some((day) => day.kind === 'rest-day' && day.startsOn === restDay) &&
+      restWeek.workers.some(
+        (worker) =>
+          worker.workerId === workerOf('e3') &&
+          !worker.pc124BlueCollar &&
+          worker.absences.some((day) => day.date === restDay && day.category === 'holiday'),
+      );
+
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
@@ -2790,6 +2827,10 @@ async function main(): Promise<void> {
           safe.profiles === 2,
       ],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
+      [
+        'a holiday over the rest day, kept as a holiday line with the day named for a worker not marked PC 124',
+        restDayHoliday,
+      ],
       ['site permits, one ending this Friday before planned work', permits === 3],
       [
         'the own crew employed in Belgium, for the ready-to-start check',

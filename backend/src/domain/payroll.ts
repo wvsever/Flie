@@ -7,7 +7,19 @@
 import { ABSENCE_CATEGORIES } from './absence-requests';
 import { isWeekStart } from './timesheets';
 
-export const PAYROLL_KINDS = ['worked', ...ABSENCE_CATEGORIES] as const;
+/**
+ * `public-holiday` and `rest-day` are days of an approved holiday that the company calendar marks
+ * as such: art. 68 of the royal decree of 30 March 1967 does not count them as holiday days, and
+ * payroll tells them apart by code (ADR 0024 and ADR 0023, amendments of 5 December 2026). The
+ * browser decides which line a day gets; versions saved before these kinds existed read as
+ * leaving them unmapped.
+ */
+export const PAYROLL_KINDS = [
+  'worked',
+  ...ABSENCE_CATEGORIES,
+  'public-holiday',
+  'rest-day',
+] as const;
 export type PayrollKind = (typeof PAYROLL_KINDS)[number];
 
 /** Each kind's code, or null when the company has not mapped it. */

@@ -1099,6 +1099,16 @@ export const pagesFr: PageMessages = {
   'absence.reason.worker-asked': 'À la demande du travailleur',
   'absence.reason.entered-in-error': 'Saisi par erreur',
   'absence.reason.other': 'Autre motif',
+  'absence.notHolidayDays':
+    'Les jours fériés, les jours qui les remplacent, les jours de repos du secteur, les dimanches et vos jours habituels d’inactivité compris dans la période ne comptent pas comme jours de vacances. Flie ne compte pas les jours de vacances ; l’entreprise et son secrétariat social le font.',
+  'absence.namedDays':
+    'Dans le calendrier de l’entreprise pendant cette période, non comptés comme jours de vacances : {days}.',
+  'absence.namedDay.public-holiday': '{date} : {name} (jour férié)',
+  'absence.namedDay.rest-day': '{date} : {name} (jour de repos collectif)',
+  'absence.halfDays':
+    'Les vacances se prennent par jours entiers, sauf une demi-journée jointe à une demi-journée habituelle d’inactivité ou à une demi-journée de vacances supplémentaires, et trois jours de la quatrième semaine que vous pouvez demander à prendre par demi-journées, ce que l’entreprise peut refuser si cela perturbe le travail (arrêté royal du 30 mars 1967, art. 64, 6°). Le texte ne connaît que les demi-journées. Flie ne peut pas savoir si l’une de ces exceptions s’applique à cette demande.',
+  'absence.illnessDuringHoliday':
+    'Un jour de maladie pendant les vacances n’est pas un jour de vacances. Prévenez le bureau tout de suite et remettez un certificat médical, avec l’adresse où vous séjournez si vous n’êtes pas chez vous, comme le décrit le règlement de travail de l’entreprise. Flie n’enregistre rien sur la maladie.',
   'absenceReview.title': 'Demandes de congé',
   'absenceReview.pending': 'En attente de réponse',
   'absenceReview.none': 'Aucune demande en attente.',
@@ -1124,6 +1134,19 @@ export const pagesFr: PageMessages = {
     'Approuvé. Les jours figurent dans le planning et les prestations qui se chevauchaient sont retirées ; publiez le planning pour que les travailleurs le voient.',
   'absenceReview.refused': 'Refusé.',
   'absenceReview.cancelledDone': 'Approbation annulée. Les jours sont retirés du planning.',
+  'absenceReview.namedDays':
+    'Dans le calendrier de l’entreprise, non comptés comme jours de vacances : {days}.',
+  'absenceReview.rowTitle': 'Vacances d’affilée, {year}',
+  'absenceReview.noWeek':
+    'Flie ne voit pas de vacances approuvées de 7 jours civils d’affilée en {year} pour : {names}.',
+  'absenceReview.noSummer':
+    'Flie ne voit pas de vacances approuvées de 14 jours civils d’affilée entre le 1er mai et le 31 octobre {year} pour : {names}.',
+  'absenceReview.rowAll':
+    'Flie voit des vacances approuvées de 7 jours civils d’affilée en {year}, et de 14 entre le 1er mai et le 31 octobre, pour tous les travailleurs du planning.',
+  'absenceReview.rowHint':
+    'Une période ininterrompue de vacances d’une semaine est garantie, et entre le 1er mai et le 31 octobre une période de deux semaines, ou de trois pour un travailleur de moins de 18 ans à la fin de l’année passée, sauf demande contraire du travailleur (arrêté royal du 30 mars 1967, art. 64). Flie n’enregistre pas de date de naissance et cite donc les deux durées. Compter une semaine comme 7 jours civils est un choix de Flie, pas de l’arrêté : les samedis, dimanches et jours de fermeture de l’entreprise entre des jours de vacances n’interrompent pas la suite, les congés du bâtiment comptent comme vacances et les parties de jour ne comptent pas. Des vacances convenues hors de Flie, un souhait du travailleur et un travailleur ayant moins de jours se présentent ici de la même façon. Une lecture des textes par une IA, pas un avis juridique.',
+  'absenceReview.yearEnd':
+    'Les vacances de l’année se prennent au plus tard le 31 décembre. Les jours non pris pour cause de maladie, d’accident, de repos de maternité ou d’une autre cause citée à l’art. 64, 1°/1 peuvent être pris dans les 24 mois qui suivent la fin de l’année de vacances.',
   'error.overlapping-request': 'Vous avez déjà demandé un congé qui chevauche ces jours.',
   'error.from-request':
     'Cette absence provient d’une demande approuvée. Annulez plutôt la demande.',
@@ -1260,6 +1283,10 @@ export const pagesFr: PageMessages = {
   'payroll.download': 'Télécharger le fichier de paie',
   'payroll.downloadHint':
     'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne.',
+  'payroll.daysOffHint':
+    'Un jour de vacances approuvées que le calendrier de l’entreprise indique comme jour férié reçoit une ligne jour férié, et un jour de repos collectif une ligne jour de repos pour un travailleur indiqué comme ouvrier d’un employeur de la CP 124, avec les mêmes minutes ; la colonne day_off nomme le jour. Un jour des congés du bâtiment reste une ligne de vacances. Les minutes sont le temps demandé, pas des jours de vacances comptés.',
+  'payroll.restDaysKept':
+    'Les jours de repos collectifs pendant les vacances approuvées d’un travailleur non indiqué comme ouvrier d’un employeur de la CP 124 restent des lignes de vacances, nommées dans la colonne day_off, pour que votre secrétariat social décide : {days}.',
   'payroll.monthTitle': 'Mois entier',
   'payroll.monthField': 'Mois',
   'payroll.monthDownload': 'Télécharger le fichier du mois',
@@ -1347,6 +1374,8 @@ export const pagesFr: PageMessages = {
   'agency.refused.withdrawn': 'Cette ligne a été retirée.',
   'agency.refused.own-company': 'Votre propre entreprise ne peut pas être une agence d’intérim.',
   'payroll.kind.worked': 'Heures travaillées',
+  'payroll.kind.public-holiday': 'Jour férié pendant des vacances',
+  'payroll.kind.rest-day': 'Jour de repos pendant des vacances (CP 124)',
   'payroll.mappingTitle': 'Correspondance de paie',
   'payroll.mappingIntro':
     'Saisissez le code que votre prestataire de paie utilise pour chaque type d’heures ; Flie ne connaît les codes d’aucun prestataire. Une version enregistrée ne change jamais : pour modifier un code, enregistrez une nouvelle version à partir d’un lundi ultérieur.',

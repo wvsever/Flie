@@ -25,12 +25,14 @@ import {
   periodPayrollFile,
   reconcile,
   weeksOfPeriod,
+  payrollKindLabel,
   type AgencyPayrollChoice,
   type AgencyWorker,
   type PayrollKind,
   type PayPeriod,
   type PayrollMapping,
   type PayrollWeek,
+  type RestDayKept,
 } from '../shared/payroll';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 import { PayrollMappingEditor } from './payroll-mapping';
@@ -185,6 +187,11 @@ import { PayrollMappingEditor } from './payroll-mapping';
                 </table>
               </div>
             }
+            @if (file().restDaysKept.length > 0) {
+              <p class="notice">
+                {{ i18n.t('payroll.restDaysKept', { days: restDaysText(file().restDaysKept) }) }}
+              </p>
+            }
             @if (data.agencyWorkers === 'leave-out' && file().agency.length > 0) {
               <p class="muted small">{{ i18n.t('payroll.agencyLeftOut') }}</p>
             }
@@ -243,6 +250,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
               </button>
             </p>
             <p class="muted small">{{ i18n.t('payroll.downloadHint') }}</p>
+            <p class="muted small">{{ i18n.t('payroll.daysOffHint') }}</p>
 
             <h3 class="small" id="payroll-month-heading">{{ i18n.t('payroll.monthTitle') }}</h3>
             <form
@@ -417,7 +425,7 @@ export class Payroll implements OnInit {
   protected readonly file = computed(() => {
     const data = this.data();
     return data === null
-      ? { lines: [], missing: [], heldBack: [], agency: [] }
+      ? { lines: [], restDaysKept: [], missing: [], heldBack: [], agency: [] }
       : buildPayrollFile(data);
   });
   protected readonly result = computed(() => {
@@ -517,7 +525,14 @@ export class Payroll implements OnInit {
   }
 
   protected kindLabel(kind: PayrollKind): string {
-    return this.i18n.t(kind === 'worked' ? 'payroll.kind.worked' : `absence.category.${kind}`);
+    return this.i18n.t(payrollKindLabel(kind));
+  }
+
+  /** "Name, date (rest day)" once per kept rest day, for the payroll office to decide. */
+  protected restDaysText(days: readonly RestDayKept[]): string {
+    return days
+      .map((day) => `${day.workerName}, ${this.i18n.formatLocalDate(day.date)} (${day.name})`)
+      .join('; ');
   }
 
   protected hours(minutes: number): string {
@@ -614,14 +629,18 @@ export class Payroll implements OnInit {
       else {
         this.save(result.csv, name);
         const ready = this.i18n.t('payroll.monthReady', { n: result.lines });
+        const withoutCode =
+          result.withoutCode.length === 0
+            ? ready
+            : `${ready} ${this.i18n.t('payroll.monthWithoutCode', {
+                weeks: result.withoutCode.map((week) => this.i18n.formatLocalDate(week)).join(', '),
+              })}`;
         message.set({
           text:
-            result.withoutCode.length === 0
-              ? ready
-              : `${ready} ${this.i18n.t('payroll.monthWithoutCode', {
-                  weeks: result.withoutCode
-                    .map((week) => this.i18n.formatLocalDate(week))
-                    .join(', '),
+            result.restDaysKept.length === 0
+              ? withoutCode
+              : `${withoutCode} ${this.i18n.t('payroll.restDaysKept', {
+                  days: this.restDaysText(result.restDaysKept),
                 })}`,
           error: false,
         });
