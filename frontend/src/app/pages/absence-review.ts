@@ -330,7 +330,8 @@ export class AbsenceReview implements OnInit {
 
   /**
    * The company calendar from 1 January of the year to the last day of a listed request, in reads
-   * of a year and a bit, for the notes only: a calendar that cannot be read leaves them out.
+   * of a year and a bit, for the notes only. A calendar that cannot be read leaves the notes out
+   * rather than show a row Flie cannot count.
    */
   private async loadCalendar(year: number, requests: readonly AbsenceRequest[]): Promise<void> {
     const end = requests.reduce(
@@ -347,6 +348,7 @@ export class AbsenceReview implements OnInit {
       this.daysOff.set([...byId.values()]);
     } catch {
       this.daysOff.set([]);
+      this.holidayYear.set(null);
     }
   }
 
