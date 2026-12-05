@@ -427,6 +427,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#the-start-of-the-cleaning-registration): an official deliberation of the Information Security Committee names the royal decree of 15 May 2024 executing arts. 24, 25, 31 and 37 of the Programme Act; the decree itself is not read and its Gazette date (3 June 2024) comes from a secondary source. The analysis proposes that the owner saves the Gazette copy and then closes the question; that awaits the owner.
 
+**Progress, 5 December 2026, later** — The project owner saved the royal decree of 15 May 2024 (`cleaning-attendance-royal-decree-2024`, Gazette of 3 June 2024, no. 2024200512). Its art. 13 brings it into force on 1 September 2024, the date Flie's cleaning rule uses, so no code change is needed. It executes arts. 24, 25, 31 and 37 (the means of registration, the data and their timing), not art. 48, so it records when the registration could be made as the Act requires rather than a date set under art. 48 ([legal sources](legal-sources.md#cleaning-presence-registration-programme-act-of-26-december-2022)). The question stays open for the owner's decision D-D ([checklist item 56](owner-decisions.md#3-decisions-from-the-open-questions-analysis)) and a specialist's confirmation.
+
 ## Q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d
 
 **Where invoices may be stored**
