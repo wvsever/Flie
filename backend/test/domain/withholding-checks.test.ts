@@ -27,8 +27,30 @@ describe('withholding checks', () => {
         checkedAt: '2026-12-03T08:30:00.000Z',
         outcome: 'no-obligation',
         evidenceReference: 'SYNTH-CHECK-0001',
+        projectId: null,
       },
     });
+  });
+
+  it('takes the project as optional, and refuses one that is not an identifier', () => {
+    // ADR 0041 update of 5 December 2026: the project justifies the consultation; whether it
+    // exists is the application's check against the store.
+    const project = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+    expect(readCheck({ ...check, projectId: project }, NOW)).toMatchObject({
+      ok: true,
+      fields: { projectId: project },
+    });
+    for (const none of [undefined, null, ''])
+      expect(readCheck({ ...check, projectId: none }, NOW)).toMatchObject({
+        ok: true,
+        fields: { projectId: null },
+      });
+    for (const bad of [42, 'two words', 'x'.repeat(65), ['a']])
+      expect(readCheck({ ...check, projectId: bad }, NOW)).toEqual({
+        ok: false,
+        field: 'projectId',
+        reason: 'format',
+      });
   });
 
   it('knows only the outcomes the official service can report, and none that clears a payment', () => {
@@ -105,5 +127,6 @@ describe('withholding checks', () => {
     if (!read.ok) throw new Error('fixture');
     expect(sameCheck(read.fields, read.fields)).toBe(true);
     expect(sameCheck(read.fields, { ...read.fields, outcome: 'obligation' })).toBe(false);
+    expect(sameCheck(read.fields, { ...read.fields, projectId: 'another-project' })).toBe(false);
   });
 });

@@ -1,0 +1,207 @@
+/**
+ * Replacement days for public holidays (BC12 extension, ADR 0033 update of 5 December 2026).
+ * The Act of 4 January 1974 on public holidays replaces a holiday that falls on a Sunday or a
+ * usual day off by a usual working day (art. 6); without a decision of the joint committee, the
+ * works council or the workers (arts. 7 and 8), it is the first usual working day of the company
+ * after the holiday (art. 9). Employers post a signed and dated notice of the replacement days
+ * before 15 December of the year before (art. 13). Flie points out which holidays need one and
+ * suggests that default; the administrator adds a replacement day as a public-holiday entry of
+ * the company calendar, so it behaves as every other day off. Nothing is added on its own and
+ * nothing decides a day. Pure functions.
+ */
+import { belgianPublicHolidays, type PublicHoliday } from './belgian-holidays';
+import { entriesOn, type CalendarEntry } from './calendar';
+import { shiftDays } from './today';
+
+/** Days of the week as `Date.getUTCDay()` counts them: 0 is Sunday, 6 is Saturday. */
+export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+export const SUNDAY: Weekday = 0;
+/** The weekdays an administrator may mark as usual days off besides Sunday, Monday first. */
+export const OTHER_WEEKDAYS: readonly Weekday[] = [1, 2, 3, 4, 5, 6];
+/** Most construction companies work Monday to Friday: Saturday is the usual day off by default. */
+export const DEFAULT_USUAL_DAYS_OFF: readonly Weekday[] = [6];
+
+/** How far after a holiday a suggestion is looked for; past it, no day is suggested. */
+const SEARCH_DAYS = 31;
+
+export function weekday(date: string): Weekday {
+  return new Date(`${date}T00:00:00Z`).getUTCDay() as Weekday;
+}
+
+export interface HolidayReplacement {
+  readonly holiday: PublicHoliday;
+  readonly date: string;
+  /** Why the holiday needs a replacement. */
+  readonly falls: 'sunday' | 'usual-day-off';
+  /** The replacement day the company already added, if any. */
+  readonly replacedBy: CalendarEntry | null;
+  /** The first usual working day after the holiday that is not already off; null if none found. */
+  readonly suggested: string | null;
+  /** A day an unofficial page names for the sector, shown as information only; never picked. */
+  readonly unofficial: string | null;
+}
+
+/**
+ * Replacement days for PC 124 that an unofficial payroll page names for 2027
+ * (`securex-construction-calendar-2027` in legal-sources/, news page of 28 October 2026): 1 May by
+ * Friday 7 May, 15 August by Friday 13 August, Christmas by Monday 27 December. No official text
+ * for them is saved; a joint committee's replacement day takes effect only once a royal decree
+ * makes it binding (Act of 4 January 1974, art. 7). Shown as information, marked unofficial and
+ * not binding; Flie never suggests or adds them.
+ */
+export const UNOFFICIAL_REPLACEMENTS: Readonly<Record<string, string>> = {
+  '2027-05-01': '2027-05-07',
+  '2027-08-15': '2027-08-13',
+  '2027-12-25': '2027-12-27',
+};
+
+/**
+ * The marker a replacement entry carries in its source: the replaced holiday's date as
+ * YYYY-MM-DD, the same in every language, so the page can tell which holiday an entry replaces.
+ */
+export function replacesHoliday(entry: CalendarEntry, holidayDate: string): boolean {
+  return (
+    entry.kind === 'public-holiday' &&
+    entry.startsOn !== holidayDate &&
+    entry.origin !== null &&
+    entry.origin.includes(holidayDate)
+  );
+}
+
+/**
+ * The public holidays of `year` that fall on a Sunday or on one of the company's usual days off,
+ * each with the replacement day already added or the default one suggested. A suggestion skips
+ * Sundays, usual days off, other public holidays, every day the calendar already marks off and
+ * the days already taken by another replacement.
+ */
+export function holidayReplacements(
+  year: number,
+  usualDaysOff: readonly Weekday[],
+  entries: readonly CalendarEntry[],
+): HolidayReplacement[] {
+  const off = new Set<Weekday>([SUNDAY, ...usualDaysOff]);
+  const statutory = new Set(
+    [year, year + 1].flatMap((y) => belgianPublicHolidays(y).map(({ date }) => date)),
+  );
+  const needing = belgianPublicHolidays(year).filter(({ date }) => off.has(weekday(date)));
+  const replaced = needing.map(
+    ({ date }) => entries.find((entry) => replacesHoliday(entry, date)) ?? null,
+  );
+  const taken = new Set(replaced.flatMap((entry) => (entry === null ? [] : [entry.startsOn])));
+  return needing.map(({ holiday, date }, index) => {
+    const replacedBy = replaced[index] ?? null;
+    let suggested: string | null = null;
+    if (replacedBy === null) {
+      for (let day = shiftDays(date, 1), n = 0; n < SEARCH_DAYS; day = shiftDays(day, 1), n++) {
+        const free =
+          !off.has(weekday(day)) &&
+          !statutory.has(day) &&
+          !taken.has(day) &&
+          entriesOn(entries, day).length === 0;
+        if (free) {
+          suggested = day;
+          taken.add(day);
+          break;
+        }
+      }
+    }
+    return {
+      holiday,
+      date,
+      falls: weekday(date) === SUNDAY ? 'sunday' : 'usual-day-off',
+      replacedBy,
+      suggested,
+      unofficial: UNOFFICIAL_REPLACEMENTS[date] ?? null,
+    };
+  });
+}
+
+/** True when `date` is a Sunday, a usual day off or already a day off in the calendar. */
+export function isOffDay(
+  date: string,
+  usualDaysOff: readonly Weekday[],
+  entries: readonly CalendarEntry[],
+): boolean {
+  const day = weekday(date);
+  return day === SUNDAY || usualDaysOff.includes(day) || entriesOn(entries, date).length > 0;
+}
+
+/**
+ * The last day the notice of `year`'s replacement days may be posted: art. 13 says before
+ * 15 December of each year, so for the holidays of `year` by 14 December of the year before.
+ */
+export function noticeDeadline(year: number): string {
+  return `${String(year - 1)}-12-14`;
+}
+
+/**
+ * Rest days of blue-collar workers of PC 124 (construction) under royal decree no. 213, set by the
+ * royal decree of 4 October 2026 (Gazette 13 October 2026, in force 23 October 2026), arts. 2 and
+ * 3, saved as `pc124-rest-days-royal-decree-2026-10-04` in legal-sources/. Offered as a suggestion
+ * with that decree as source.
+ */
+export const DECREE_REST_DAYS: Readonly<Record<number, readonly string[]>> = {
+  2027: ['2027-11-02', '2027-11-03', '2027-11-04', '2027-11-05', '2027-11-12', '2027-12-24'],
+  2028: ['2028-01-04', '2028-01-05', '2028-01-06', '2028-01-07', '2028-05-26', '2028-10-30'],
+};
+
+/**
+ * Further rest days of the PC 124 collective agreement of 2 July 2026 on rest days
+ * (no. 200903/CO/124), art. 6: one list for 2028. No royal decree making this agreement binding
+ * was found, so they are offered as not shown to be binding. The 2027 days depend on the
+ * company's regime (art. 3) and are not suggested.
+ */
+export const AGREEMENT_REST_DAYS: Readonly<Record<number, readonly string[]>> = {
+  2028: ['2028-10-31', '2028-11-02', '2028-11-03', '2028-12-27', '2028-12-28', '2028-12-29'],
+};
+
+function uncovered(dates: readonly string[], entries: readonly CalendarEntry[]): string[] {
+  return dates.filter(
+    (date) => !entriesOn(entries, date).some((entry) => entry.kind === 'rest-day'),
+  );
+}
+
+/** The royal decree's rest days of `year` that no rest-day entry covers yet. */
+export function missingDecreeRestDays(
+  year: number,
+  entries: readonly CalendarEntry[],
+): readonly string[] {
+  return uncovered(DECREE_REST_DAYS[year] ?? [], entries);
+}
+
+/**
+ * The agreement's rest days of `year` that no rest-day entry covers yet, leaving out any day the
+ * royal decree also lists, so a day both lists contain is offered once.
+ */
+export function missingAgreementRestDays(
+  year: number,
+  entries: readonly CalendarEntry[],
+): readonly string[] {
+  const decree = DECREE_REST_DAYS[year] ?? [];
+  return uncovered(
+    (AGREEMENT_REST_DAYS[year] ?? []).filter((date) => !decree.includes(date)),
+    entries,
+  );
+}
+
+const STORAGE_KEY = 'flie.calendar.usualDaysOff';
+
+/** The usual days off this browser remembers for the page, or the default. */
+export function storedUsualDaysOff(): Weekday[] {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as unknown;
+    if (Array.isArray(stored))
+      return OTHER_WEEKDAYS.filter((day) => (stored as unknown[]).includes(day));
+  } catch {
+    // An unreadable value falls back to the default.
+  }
+  return [...DEFAULT_USUAL_DAYS_OFF];
+}
+
+export function storeUsualDaysOff(days: readonly Weekday[]): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(days));
+  } catch {
+    // Storage can be full or blocked; the choice then lasts for the page only.
+  }
+}

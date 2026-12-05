@@ -159,6 +159,12 @@ describe('retention of ended and archived records', () => {
       env.DB.prepare(
         `INSERT INTO worksite_safety_requirements (worksite_id, kinds, updated_at) VALUES (?, '["basic-safety"]', ?)`,
       ).bind(old.site, at),
+      env.DB.prepare(
+        "INSERT INTO worksite_temporary_mobile (worksite_id, answer, updated_at) VALUES (?, 'yes', ?)",
+      ).bind(old.site, at),
+      env.DB.prepare(
+        'INSERT INTO worker_safety_profiles (worker_id, pc124_blue_collar, sector_entry_on, updated_at) VALUES (?, 1, NULL, ?)',
+      ).bind(old.worker, at),
     ]);
     await runMaintenance();
     expect(
@@ -375,6 +381,26 @@ describe('retention of ended and archived records', () => {
     await runMaintenance();
     expect(await exists('workers', old.worker)).toBe(false);
     expect(await exists('worksites', old.site)).toBe(true);
+    expect(await exists('projects', old.project)).toBe(true);
+  });
+
+  it('keeps an archived project that a kept withholding check names as its purpose', async () => {
+    // ADR 0041 update of 5 December 2026: checks are kept, and so is the project they justify.
+    await setEndedYears(admin, 1);
+    const old = await former(addDays(cutoff(), -10));
+    await env.DB.prepare(
+      "INSERT INTO withholding_checks (id, company_number, checked_at, outcome, project_id, checked_by, recorded_at) VALUES (?, '0876543270', ?, 'no-obligation', ?, ?, ?)",
+    )
+      .bind(
+        crypto.randomUUID(),
+        on(addDays(cutoff(), -40)),
+        old.project,
+        DEMO.admin,
+        on(addDays(cutoff(), -40)),
+      )
+      .run();
+    await runMaintenance();
+    expect(await exists('worksites', old.site)).toBe(false);
     expect(await exists('projects', old.project)).toBe(true);
   });
 

@@ -7,6 +7,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { ChainDeclarationStatus, ChainParty, ChainRole, Project } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
@@ -27,6 +28,7 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
  */
 @Component({
   selector: 'flie-project-chain',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -77,6 +79,24 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
             }
             @if (line.party.contractValueExclVatCents !== null) {
               · {{ money(line.party.contractValueExclVatCents) }}
+            }
+            @if (
+              line.party.companyNumber !== null &&
+              !line.party.ownCompany &&
+              line.party.role !== 'client'
+            ) {
+              <!-- The check names this project as its purpose (ADR 0041 update, 5 December 2026). -->
+              ·
+              <a
+                routerLink="/withholding-checks"
+                [queryParams]="{
+                  number: format(line.party.companyNumber),
+                  name: line.party.name,
+                  project: project().id,
+                }"
+                [attr.aria-label]="i18n.t('withholding.recordFor', { name: line.party.name })"
+                >{{ i18n.t('withholding.record') }}</a
+              >
             }
             @if (line.party.declarationStatus; as recorded) {
               <br />

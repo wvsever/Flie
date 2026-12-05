@@ -1760,12 +1760,19 @@ async function projectChain(): Promise<number> {
 /**
  * Counterparty withholding checks (BC3, ADR 0041), recorded by hand as if the office had read
  * them from the official service: the roofer checked this morning with no obligation reported,
- * after an earlier attempt when the service gave no answer; an invented facade company, paid
+ * for the flats project whose chain holds it (the purpose a consultation needs from 1 January
+ * 2027, ADR 0041 update of 5 December 2026), after an earlier attempt when the service gave no
+ * answer and no project was named; an invented facade company, paid
  * without a project chain, checked three weeks ago with an obligation reported, so it shows as
  * stale; the electrician never checked, so it shows as unknown. Synthetic company numbers and
  * references only; no service is consulted and no amount is computed.
  */
-async function withholdingChecks(): Promise<{ checks: number; counterparties: number }> {
+async function withholdingChecks(): Promise<{
+  checks: number;
+  counterparties: number;
+  linked: number;
+  named: number;
+}> {
   const daysAgo = (days: number, hour: number): string =>
     new Date(now - days * 86_400_000 - hour * 3_600_000).toISOString();
   const checks: Record<string, unknown>[] = [
@@ -1782,6 +1789,7 @@ async function withholdingChecks(): Promise<{ checks: number; counterparties: nu
       checkedAt: daysAgo(0, 2),
       outcome: 'no-obligation',
       evidenceReference: 'SYNTH-WITHHOLDING-0001',
+      projectId: projectIds.flats,
     },
     {
       companyNumber: '0203040596',
@@ -1793,12 +1801,16 @@ async function withholdingChecks(): Promise<{ checks: number; counterparties: nu
   ];
   for (const check of checks)
     await api('admin', 'POST', '/withholding-checks', { id: randomUUID(), ...check });
-  const listing = await api<{ checks: unknown[]; counterparties: unknown[] }>(
-    'admin',
-    'GET',
-    '/withholding-checks',
-  );
-  return { checks: listing.checks.length, counterparties: listing.counterparties.length };
+  const listing = await api<{
+    checks: { projectId: string | null }[];
+    counterparties: { projectIds: string[] }[];
+  }>('admin', 'GET', '/withholding-checks');
+  return {
+    checks: listing.checks.length,
+    counterparties: listing.counterparties.length,
+    linked: listing.counterparties.filter((c) => c.projectIds.length > 0).length,
+    named: listing.checks.filter((c) => c.projectId !== null).length,
+  };
 }
 
 /**
@@ -1961,10 +1973,24 @@ async function agencyInvoices(): Promise<{ readonly lines: number; readonly open
  * Safety qualifications (BC8, ADR 0039): Rijwoning Brugge requires basic safety training and
  * working at height, as the company's own choice. Dries holds both, his height training ending
  * in three weeks; one roofer's height training ended last month; the other roofer is exempt from
- * basic safety training on the adviser's word and has no height training recorded, so the plan
- * warns for both roofers. The electrician holds first aid. Synthetic references only.
+ * basic safety training with a reason from the decree and has no height training recorded, so
+ * the plan warns for both roofers. The electrician holds first aid. Synthetic references only.
+ *
+ * Amendment of 5 December 2026: the site's supervisor recorded that Rijwoning Brugge is a
+ * temporary or mobile construction site, so the site page shows that the royal decree asks for
+ * basic safety training there, with its source. The roofer who starts in ten days is on the
+ * site's crew from his first day with a height course and no basic safety training: site
+ * information before the first day and training within a month of it, advice and not a gap. The
+ * exempt roofer's ground comes from the decree and needs proof. Dries and the exempt roofer are
+ * marked as PC 124 blue-collar workers, so the dossier shows Dries's refresher-due date and, for
+ * the roofer without a day of entry into the sector, that the first refresher is unknown.
  */
-async function safety(): Promise<{ records: number; warned: number }> {
+async function safety(): Promise<{
+  records: number;
+  warned: number;
+  temporaryMobile: string;
+  profiles: number;
+}> {
   let records = 0;
   const add = async (key: PersonKey, body: Record<string, unknown>): Promise<void> => {
     await api('admin', 'POST', '/safety-qualifications', {
@@ -2013,6 +2039,15 @@ async function safety(): Promise<{ records: number; warned: number }> {
     kind: 'basic-safety',
     obtainedOn: setupDate,
     exemptionReason: text.safety.exemption,
+    exemptionGround: 'other-training',
+  });
+  await api('admin', 'PUT', `/workers/${workerOf('e1')}/safety-profile`, {
+    pc124BlueCollar: true,
+    sectorEntryOn: addDays(setupDate, -4000),
+  });
+  await api('admin', 'PUT', `/workers/${workerOf('r2')}/safety-profile`, {
+    pc124BlueCollar: true,
+    sectorEntryOn: null,
   });
   await add('el1', {
     kind: 'first-aid',
@@ -2021,12 +2056,42 @@ async function safety(): Promise<{ records: number; warned: number }> {
     obtainedOn: setupDate,
     validUntil: addDays(today, 400),
   });
-  const site = await api<{ crew: { qualifications: unknown[] }[]; kinds: string[] }>(
+  await api('sup1', 'PUT', `/worksites/${siteIds.bruges}/temporary-mobile`, { answer: 'yes' });
+  const { workers } = await api<{ workers: { id: string; displayName: string }[] }>(
     'admin',
     'GET',
-    `/worksites/${siteIds.bruges}/safety`,
+    '/workers',
   );
-  return { records, warned: site.kinds.length === 2 ? site.crew.length : 0 };
+  const upcoming = workers.find((worker) => worker.displayName === text.upcomingWorker);
+  if (upcoming === undefined) throw new Error('no upcoming roofer');
+  const starts = addDays(today, 10);
+  await api('admin', 'POST', `/worksites/${siteIds.bruges}/assignments`, {
+    workerId: upcoming.id,
+    siteRole: 'crew',
+    startsOn: starts,
+  });
+  await api('admin', 'POST', '/safety-qualifications', {
+    id: randomUUID(),
+    workerId: upcoming.id,
+    kind: 'work-at-height',
+    issuer,
+    reference: 'SYNTH-H-UP1',
+    obtainedOn: setupDate,
+    validUntil: addDays(today, 700),
+  });
+  records += 1;
+  const site = await api<{
+    crew: { qualifications: unknown[] }[];
+    kinds: string[];
+    temporaryMobile: string;
+  }>('admin', 'GET', `/worksites/${siteIds.bruges}/safety`);
+  const { profiles } = await api<{ profiles: unknown[] }>('admin', 'GET', '/safety');
+  return {
+    records,
+    warned: site.kinds.length === 2 ? site.crew.length : 0,
+    temporaryMobile: site.temporaryMobile,
+    profiles: profiles.length,
+  };
 }
 
 /**
@@ -2414,6 +2479,8 @@ const DATE_COLUMNS = new Set([
   'withdrawn_on',
   // Safety qualifications (BC8).
   'obtained_on',
+  // The day a PC 124 blue-collar worker entered the construction sector (ADR 0039 amendment).
+  'sector_entry_on',
   // Customer visits (BC18) and their history.
   'visit_date',
   // Read-only snag links (BC19): the last day a link works.
@@ -2702,8 +2769,11 @@ async function main(): Promise<void> {
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
       [
-        'withholding checks: one fresh, one stale and a hired company never checked',
-        withholding.checks === 2 && withholding.counterparties === 2,
+        'withholding checks: one fresh for the flats project, one stale and a hired company never checked, both hired companies linked by a project',
+        withholding.checks === 2 &&
+          withholding.counterparties === 2 &&
+          withholding.linked === 2 &&
+          withholding.named === 1,
       ],
       ['an invented low-emission zone with a kept plan', zones === 1],
       ['a dossier with an A1 ending next week', dossierDocuments === 7],
@@ -2713,8 +2783,11 @@ async function main(): Promise<void> {
       ],
       ['an agency worker left out of last week’s payroll file', agencyPaid],
       [
-        'safety qualifications, with a site that requires two kinds and its crew',
-        safe.records === 8 && safe.warned > 0,
+        'safety qualifications, with a site that requires two kinds and its crew, recorded as a temporary or mobile site, and two PC 124 blue-collar workers',
+        safe.records === 9 &&
+          safe.warned > 0 &&
+          safe.temporaryMobile === 'yes' &&
+          safe.profiles === 2,
       ],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
       ['site permits, one ending this Friday before planned work', permits === 3],

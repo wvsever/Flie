@@ -780,13 +780,13 @@ export const pagesFr: PageMessages = {
   'calendar.back': 'Planning',
   'calendar.title': 'Jours de congé',
   'calendar.intro':
-    'Jours fériés, jours de repos collectifs du secteur et congés du bâtiment. Flie propose les dix jours fériés belges ; saisissez les autres jours d’après votre calendrier ou une source publiée. Le planning marque ces jours et demande une raison avant d’y planifier un poste.',
+    'Jours fériés, jours de repos collectifs du secteur et congés du bâtiment. Flie propose les dix jours fériés belges, leurs jours de remplacement et les jours de repos publiés de la construction ; saisissez les autres jours d’après votre calendrier ou une source publiée. Le planning marque ces jours et avertit avant d’y planifier un poste.',
   'calendar.year': 'Jours de congé en {year}',
   'calendar.none': 'Aucun jour de congé saisi pour {year}.',
   'calendar.originShown': 'Source : {origin}',
   'calendar.holidaysOffer': 'Jours fériés belges pas encore dans {year} : {names}.',
   'calendar.holidaysSourceHint':
-    'D’après l’arrêté royal du 18 avril 1974 relatif aux jours fériés. Quand l’un tombe un dimanche ou un autre jour habituel de repos, ajoutez vous-même le jour de remplacement choisi.',
+    'D’après l’arrêté royal du 18 avril 1974 relatif aux jours fériés. Quand l’un tombe un dimanche ou un autre jour habituel de repos, Flie propose un jour de remplacement plus bas.',
   'calendar.holidaysAdd': 'Ajouter les {n} jours fériés de {year}',
   'calendar.holidaysAdded': 'Jours fériés ajoutés : {n}.',
   'calendar.holidaysSource':
@@ -801,6 +801,72 @@ export const pagesFr: PageMessages = {
   'calendar.holiday.all-saints': 'Toussaint',
   'calendar.holiday.armistice': 'Armistice',
   'calendar.holiday.christmas': 'Noël',
+  'calendar.restDays.decree.offer':
+    'Jours de repos de la construction en {year} selon l’arrêté royal n° 213, pas encore encodés : {dates}.',
+  'calendar.restDays.decree.hint':
+    'Pour les ouvriers de la commission paritaire 124 (construction), fixés par l’arrêté royal du 4 octobre 2026. Vérifiez qu’ils s’appliquent à votre entreprise avant de les ajouter.',
+  'calendar.restDays.decree.add': 'Ajouter les {n} jours de repos de {year} (arrêté royal)',
+  'calendar.restDays.decree.source':
+    'Arrêté royal du 4 octobre 2026 fixant les jours de repos des ouvriers de la commission paritaire 124 en vertu de l’arrêté royal n° 213 (Moniteur belge 13 octobre 2026), art. 2 et 3',
+  'calendar.restDays.decree.name': 'Jour de repos (arrêté royal n° 213)',
+  'calendar.restDays.agreement.offer':
+    'Jours de repos supplémentaires de {year} dans la CCT du 2 juillet 2026 du secteur, pas encore encodés : {dates}.',
+  'calendar.restDays.agreement.hint':
+    'Caractère obligatoire non établi : aucun arrêté royal rendant obligatoire la CCT du 2 juillet 2026 n’a été trouvé. Ajoutez-les si votre entreprise applique la CCT.',
+  'calendar.restDays.agreement.add': 'Ajouter les {n} jours de repos de la CCT en {year}',
+  'calendar.restDays.agreement.source':
+    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6 ; caractère obligatoire non établi',
+  'calendar.restDays.agreement.name': 'Jour de repos (CCT du 2 juillet 2026)',
+  'calendar.restDaysAdded': 'Jours de repos ajoutés : {n}.',
+  'replacement.jointCommittee':
+    'Une commission paritaire peut fixer d’autres jours de remplacement ; ils ne produisent leurs effets qu’une fois rendus obligatoires par arrêté royal (art. 7). Flie ne connaît un tel arrêté royal pour aucun secteur.',
+  'replacement.unofficial':
+    'Non officiel et non contraignant : la page web d’un secrétariat social cite le {date} pour la construction ; aucun texte officiel ne le confirme.',
+  'replacement.title': 'Jours fériés à remplacer en {year}',
+  'replacement.intro':
+    'Un jour férié qui tombe un dimanche ou un jour habituel d’inactivité est remplacé par un jour habituel d’activité. Sauf si la commission paritaire, le conseil d’entreprise ou les travailleurs ont choisi un autre jour, c’est le premier jour habituel d’activité qui suit le jour férié (loi du 4 janvier 1974 relative aux jours fériés, art. 6 à 9). Flie propose ce jour ; vous l’ajoutez, ou un autre jour, et le planning le traite comme un jour de congé.',
+  'replacement.usualDaysOff': 'Jours habituels d’inactivité en plus du dimanche',
+  'replacement.onSunday': '{date}, un dimanche',
+  'replacement.onUsualDayOff': '{date}, un jour habituel d’inactivité',
+  'replacement.replacedBy': 'Remplacé par {date}',
+  'replacement.day': 'Jour de remplacement de {name}',
+  'replacement.add': 'Ajouter le jour de remplacement',
+  'replacement.none':
+    'Aucun jour férié de {year} ne tombe un dimanche ou un jour habituel d’inactivité.',
+  'replacement.suggested': 'Le premier jour habituel d’activité après le jour férié.',
+  'replacement.otherDay':
+    'Un autre jour que le premier jour habituel d’activité après le jour férié : conservez la décision qui le fixe.',
+  'replacement.notWorkingDay':
+    'Ce jour est un dimanche, un jour habituel d’inactivité ou déjà un jour de congé. Vous pouvez quand même l’ajouter.',
+  'replacement.beforeHoliday':
+    'Ce jour ne suit pas le jour férié. Vous pouvez quand même l’ajouter.',
+  'replacement.noSuggestion':
+    'Aucun jour ouvrable libre trouvé dans le mois qui suit ; choisissez un jour.',
+  'replacement.name': 'Jour de remplacement de {name}',
+  'replacement.origin':
+    'Remplace le jour férié du {date} (loi du 4 janvier 1974 relative aux jours fériés, art. 6 à 9)',
+  'replacement.added':
+    'Jour de remplacement de {name} ajouté le {date}. Le planning l’affiche comme jour de congé.',
+  'replacement.noticeTitle': 'Avis des jours de remplacement',
+  'replacement.deadline':
+    'Signez, datez et affichez l’avis dans l’entreprise au plus tard le {date}, avant le 15 décembre (loi du 4 janvier 1974, art. 13), et joignez-en une copie au règlement de travail.',
+  'replacement.deadlinePassed':
+    'L’avis devait être affiché au plus tard le {date} (avant le 15 décembre, art. 13). Vous pouvez encore l’imprimer et l’afficher.',
+  'replacement.noticeOpen':
+    'Jours fériés encore sans jour de remplacement : {n}. L’avis laisse leur ligne vide.',
+  'replacement.print': 'Imprimer l’avis',
+  'replacement.noticeHeading': 'Jours fériés et jours de remplacement {year}',
+  'replacement.noticeLaw':
+    'Avis prévu à l’art. 13 de la loi du 4 janvier 1974 relative aux jours fériés.',
+  'replacement.noticeHoliday': 'Jour férié',
+  'replacement.noticeDate': 'Date',
+  'replacement.noticeReplacement': 'Jour de remplacement',
+  'replacement.noticeNotChosen': '……………………',
+  'replacement.noticeCatchUp':
+    'Repos compensatoire après un travail un jour férié (art. 11) : ……………………………………………………',
+  'replacement.noticeSignedOn': 'Date : ……………………',
+  'replacement.noticeSignature': 'Signature : ……………………',
+  'replacement.noticePost': 'Affiché avant le 15 décembre, au plus tard le {date}.',
   'calendar.remove': 'Supprimer',
   'calendar.removeOne': 'Supprimer {name}, {period}',
   'calendar.removed': '{name} supprimé. Les postes déjà planifiés ce jour-là gardent leur motif.',
@@ -862,9 +928,16 @@ export const pagesFr: PageMessages = {
   'settings.records': 'Durées de conservation',
   'settings.recordYears': 'Conserver les relevés de temps',
   'settings.recordNotSet': 'Non défini : tout conserver',
+  'settings.receiptYears': 'Conserver les notes de frais décidées',
+  'settings.receiptHint':
+    'Compté à partir de l’année de la décision, jusqu’au 31 décembre : avec sept ans, un ticket décidé en 2026 est conservé jusqu’au 31 décembre 2033. Les tickets en attente de décision ne sont jamais supprimés. Les photos ont leur propre durée sous Stockage des photos.',
+  'settings.receiptLaw':
+    'Les textes fiscaux et comptables belges font conserver les factures, contrats, documents de livraison et de paiement et autres pièces justificatives sept ans, comptés jusqu’à la fin d’une année : un document de 2026 jusqu’au 31 décembre 2033 au moins. Les documents relatifs à un bâtiment qui vous appartient et sur lequel vous avez déduit la TVA sont conservés quinze ou vingt-cinq ans, comptés à partir de l’année suivant le document ou de l’année de mise en usage du bâtiment. Flie ne sait pas lesquelles de ses données sont de tels documents. Demandez à votre comptable, et conservez ces documents dans votre propre comptabilité avant que Flie ne les supprime. Ceci est une lecture des textes, pas un avis juridique.',
+  'settings.receiptReference':
+    'Flie conserve une copie de travail d’un ticket. Ce n’est pas votre archive de factures : gardez le papier ou l’original avec votre comptabilité, comme avant. Si votre exercice comptable ne correspond pas à l’année civile, choisissez huit ans. Les tickets relatifs à un bâtiment qui vous appartient peuvent devoir être conservés quinze ou vingt-cinq ans ; remettez-les à votre comptable avant que Flie ne les supprime.',
   'settings.recordYearsOption': '{years} an(s)',
   'settings.recordUnsetHint':
-    "Rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
+    "Hormis les notes de frais, rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
   'settings.recordHint':
     "Les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n'est jamais supprimée. Choisissez cette durée selon votre obligation légale de conserver le temps de travail.",
   'settings.planYears': 'Conserver les plannings passés',
@@ -1198,6 +1271,22 @@ export const pagesFr: PageMessages = {
   'payroll.monthWithoutCode':
     'Les lignes sans code, dans les semaines commençant le {weeks}, ont un code vide : complétez-le dans votre outil de paie.',
   'payroll.monthReady': 'Fichier construit avec {n} lignes.',
+  'payroll.periodTitle': 'Période de paie',
+  'payroll.periodPresets': 'Choix rapides',
+  'payroll.periodFirst': 'Du 1er au 15 du mois',
+  'payroll.periodSecond': 'Du 16 à la fin du mois',
+  'payroll.periodFrom': 'Premier jour de la période',
+  'payroll.periodTo': 'Dernier jour de la période',
+  'payroll.periodRange': 'Du {from} au {to} : {n} jours.',
+  'payroll.periodInvalid': 'Choisissez un premier jour et un dernier jour égal ou postérieur.',
+  'payroll.periodGap':
+    'Cette période dépasse {max} jours ; le fichier est tout de même construit. Les paiements aux travailleurs autres que les employés sont espacés de seize jours au plus (loi du 12 avril 1965, art. 9). Un acompte avec un décompte mensuel est une façon d’y répondre. Le jour de paie découle d’une convention collective ou, comme le laissent les accords de la CP 124 lus ici, du règlement de travail de l’entreprise, pour lequel la loi fixe comme limite le septième jour ouvrable après la période. Flie n’enregistre aucune date de paiement et ne vérifie donc ni l’intervalle ni le jour de paie.',
+  'payroll.periodDownload': 'Télécharger le fichier de la période de paie',
+  'payroll.periodHint':
+    'Construit sur cet appareil à partir de chaque semaine qui touche la période, chaque semaine vérifiée comme ci-dessus ; une semaine à cheval sur le bord de la période ne donne que ses jours dans la période.',
+  'payroll.periodCatchUp':
+    'Les minutes restent sur le jour où elles ont été prestées. Les heures qu’un travailleur prend en repos compensatoire sont payées lorsque le repos est accordé (arrêté royal n° 213, art. 7) ; votre secrétariat social l’applique.',
+  'payroll.periodEmpty': 'Pas encore d’heures ni de congés approuvés dans cette période.',
   'payroll.agencyLink':
     'Factures des agences d’intérim : les heures facturées à côté des heures approuvées',
   'agency.title': 'Factures des agences d’intérim',
@@ -1842,9 +1931,53 @@ export const pagesFr: PageMessages = {
   'safety.obtainedOn': 'Obtenu le',
   'safety.exemptFrom': 'Dispensé à partir du',
   'safety.validUntil': 'Valable jusqu’au (facultatif)',
+  'safety.noFixedValidity':
+    'Pas de date fixe dans l’arrêté royal ; à répéter régulièrement, sauf si l’employeur peut montrer que les connaissances restent à jour. Laissez le dernier jour vide, sauf si l’attestation en indique un.',
+  'safety.exemptionChoice': 'Motif (facultatif)',
+  'safety.exemptionChoice.own': 'Mes propres mots',
+  'safety.exemptionChoice.other-training':
+    'Attestation d’une autre formation au contenu identique (art. 50bis, § 2), preuve nécessaire',
+  'safety.exemptionChoice.experience':
+    'Cinq ans d’expérience sur chantier au cours des dix dernières années (art. 50bis, § 2), preuve nécessaire',
+  'safety.exemptionChoice.established-abroad':
+    'Employeur ou indépendant établi dans un autre État membre de l’UE aux conditions comparables (art. 50septies), preuve nécessaire',
+  'safety.law.citation':
+    'Arrêté royal du 25 janvier 2001, art. 50bis à 50septies, insérés par l’arrêté royal du 7 avril 2023, en vigueur le 15 avril 2023',
   'safety.lack.none': '{kind} : non enregistré',
   'safety.lack.ended': '{kind} : expiré le {date}',
   'safety.lack.future': '{kind} : valable seulement à partir du {date}',
+  'safety.lack.due':
+    '{kind} : formation à suivre au plus tard le {date}, dans le mois qui suit le premier jour sur un chantier',
+  'safety.lack.dueFirst':
+    '{kind} : informations sur le chantier nécessaires avant le premier jour ; formation à suivre dans le mois qui suit le premier jour sur un chantier, si possible avant le début',
+  'siteSafety.decreeAsks':
+    'L’arrêté royal le demande sur un chantier temporaire ou mobile : {kind} ({citation}). Lecture par IA du texte enregistré, pas un avis juridique. Un avertissement ne bloque jamais.',
+  'safety.refresher.source':
+    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 ; son extension par arrêté royal n’est pas enregistrée ; lecture par IA, pas un avis juridique.',
+  'safety.refresher.past': 'Recyclage CP 124 à suivre depuis le {date}.',
+  'safety.refresher.soon': 'Recyclage CP 124 à suivre dans les 30 jours, au plus tard le {date}.',
+  'safety.refresher.later': 'Recyclage CP 124 à suivre au plus tard le {date}.',
+  'safety.refresher.unknown-entry':
+    'Premier recyclage CP 124 à suivre : inconnu, dépend de la date d’entrée dans le secteur.',
+  'safety.refresher.not-known': 'Recyclage CP 124 : pas connu comme applicable.',
+  'safety.sectorEntry': 'Entré dans le secteur de la construction le (facultatif)',
+  'safety.pc124': 'Ouvrier relevant de la CP 124',
+  'safety.profileHint':
+    'Indiquez un ouvrier relevant de la CP 124 pour voir quand le recyclage du secteur est à suivre. Une donnée de votre entreprise ; Flie ne la vérifie pas.',
+  'safety.profile': 'Recyclage CP 124',
+  'safety.exemptionChoice.sector-experience':
+    'Cinq ans dans le secteur au cours des dix dernières années (CCT CP 124, art. 6), preuve nécessaire',
+  'safety.exemptionChoice.constructiv':
+    'Attestation de Constructiv ou formation validée (CCT CP 124, art. 6), preuve nécessaire',
+  'safety.exemptionChoice.vca-certificate':
+    'Certificat VCA (CCT CP 124, art. 6), preuve nécessaire',
+  'safety.attestationDate': 'Indiquez la date de l’attestation comme jour d’obtention.',
+  'safety.noFixedDate':
+    'pas de date fixe dans l’arrêté royal ; à répéter régulièrement, sauf si l’employeur peut montrer que les connaissances restent à jour',
+  'safety.lack.infoFirst':
+    '{kind} : dispensé, mais informations sur le chantier nécessaires avant le premier jour',
+  'safety.lack.info':
+    '{kind} : dispensé, mais informations sur le chantier nécessaires avant le premier jour ({date})',
   'safety.refused.too-many':
     'Ce travailleur a déjà 30 enregistrements de sécurité en cours. Retirez-en un d’abord.',
   'safety.refused.label': 'Donnez un nom à la formation.',
@@ -1852,7 +1985,7 @@ export const pagesFr: PageMessages = {
   'safety.refused.exemptionReason': 'Indiquez le motif de la dispense.',
   'siteSafety.title': 'Qualifications de sécurité sur ce chantier',
   'siteSafety.hint':
-    'Choisissez les qualifications que votre entreprise exige ici. C’est le choix de votre entreprise : Flie ne sait pas quelle formation la loi exige pour ce travail. Le planning avertit quand un travailleur planifié n’en a pas ; les heures peuvent toujours être enregistrées.',
+    'Choisissez les qualifications que votre entreprise exige ici. C’est le choix de votre entreprise : En dehors de la formation de base en sécurité affichée plus bas, Flie ne dit pas quelle formation la loi exige pour ce travail. Le planning avertit quand un travailleur planifié n’en a pas ; les heures peuvent toujours être enregistrées.',
   'siteSafety.readHint':
     'Ce que votre entreprise exige sur ce chantier, et où en est l’équipe aujourd’hui. Demandez au bureau d’enregistrer ce qui manque.',
   'siteSafety.required': 'Exigé ici par votre entreprise',
@@ -1866,6 +1999,14 @@ export const pagesFr: PageMessages = {
   'siteSafety.lacks': 'Manque',
   'siteSafety.noCrew': 'Personne n’est affecté à ce chantier.',
   'siteSafety.record': 'Enregistrer les qualifications dans le dossier',
+  'siteSafety.temporaryMobile': 'Chantier temporaire ou mobile ?',
+  'siteSafety.temporaryMobile.yes': 'Oui',
+  'siteSafety.temporaryMobile.no': 'Non',
+  'siteSafety.temporaryMobile.unknown': 'Inconnu',
+  'siteSafety.temporaryMobileHint': 'Une donnée sur ce chantier. Un seul geste l’enregistre.',
+  'siteSafety.lawUnknown':
+    'Indiquez s’il s’agit d’un chantier temporaire ou mobile, pour savoir si l’arrêté royal demande la formation de base en sécurité.',
+  'siteSafety.due': 'À suivre',
   'siteDossier.title': 'Documents au dossier',
   'siteDossier.hint':
     'Le bureau tient le dossier. Les références et les copies ne sont pas affichées ici. Demandez au bureau d’enregistrer ou de corriger un document.',
@@ -2180,6 +2321,17 @@ export const pagesFr: PageMessages = {
   'withholding.staleHint':
     'De 1 à 365 jours. La loi regarde le jour de chaque paiement : 1 jour convient à la plupart des bureaux.',
   'withholding.settingSaved': 'Enregistré.',
+  'withholding.linkedProjects': 'Projet : {projects}',
+  'withholding.noProjectLink':
+    'Aucun projet ne relie cette entreprise. Un contrôle n’est permis que pour une entreprise avec laquelle vous avez ou envisagez un contrat.',
+  'withholding.forProject': 'pour {project}',
+  'withholding.projectField': 'Projet (facultatif)',
+  'withholding.noProjectOption': 'Aucun projet',
+  'withholding.projectHint':
+    'Le contrat pour lequel vous contrôlez, ou un contrat que vous envisagez.',
+  'withholding.projectAdvice':
+    'À partir du 1er janvier 2027, vous devez pouvoir justifier chaque consultation : indiquez le projet.',
+  'withholding.unknownProject': 'Ce projet n’existe plus. Choisissez-en un autre.',
   'scope.chain.none': 'aucun sous-traitant (selon la chaîne)',
   'scope.chain.one': 'un sous-traitant (selon la chaîne)',
   'scope.chain.several': 'deux sous-traitants ou plus (selon la chaîne)',

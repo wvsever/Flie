@@ -22,7 +22,7 @@ import { addDays } from '../domain/timesheets';
 import type { DossierStore } from './dossier';
 import type { Actor } from './identity-ports';
 import type { PlanningStore } from './planning-ports';
-import type { SafetyStore, SiteRequirements } from './safety';
+import type { FirstSiteDay, SafetyStore, SiteRequirements, SiteTemporaryMobile } from './safety';
 import { fail, ok, type Result } from './result';
 import type { SitePermitStore } from './site-permits';
 import { today, type SiteDeps } from './sites';
@@ -94,6 +94,10 @@ export interface ReadyCheckAnswer {
   readonly safety: {
     readonly qualifications: readonly ReadySafetyRecord[];
     readonly requirements: readonly SiteRequirements[];
+    /** The planned sites' temporary or mobile answers (ADR 0039, amendment of 5 December 2026). */
+    readonly temporaryMobile: readonly SiteTemporaryMobile[];
+    /** The planned workers' first day on a construction site, for the first month. */
+    readonly firstSiteDays: readonly FirstSiteDay[];
   };
 }
 
@@ -136,17 +140,29 @@ export async function readyCheckInputs(
 
   const workerIds = new Set(shifts.map((shift) => shift.workerId));
   const siteIds = [...new Set(shifts.map((shift) => shift.worksiteId))];
-  const [workers, engagements, employers, documents, worksites, permits, records, requirements] =
-    await Promise.all([
-      deps.store.listWorkers(),
-      deps.store.listEngagements(),
-      workerIds.size === 0 ? Promise.resolve([]) : deps.store.listEmployers(),
-      workerIds.size === 0 ? Promise.resolve([]) : deps.dossier.list(),
-      siteIds.length === 0 ? Promise.resolve([]) : deps.store.listWorksites(siteIds),
-      siteIds.length === 0 ? Promise.resolve([]) : deps.permits.list(siteIds),
-      workerIds.size === 0 ? Promise.resolve([]) : deps.safety.listForWorkers([...workerIds]),
-      siteIds.length === 0 ? Promise.resolve([]) : deps.safety.listRequirements(),
-    ]);
+  const [
+    workers,
+    engagements,
+    employers,
+    documents,
+    worksites,
+    permits,
+    records,
+    requirements,
+    answers,
+    firstSiteDays,
+  ] = await Promise.all([
+    deps.store.listWorkers(),
+    deps.store.listEngagements(),
+    workerIds.size === 0 ? Promise.resolve([]) : deps.store.listEmployers(),
+    workerIds.size === 0 ? Promise.resolve([]) : deps.dossier.list(),
+    siteIds.length === 0 ? Promise.resolve([]) : deps.store.listWorksites(siteIds),
+    siteIds.length === 0 ? Promise.resolve([]) : deps.permits.list(siteIds),
+    workerIds.size === 0 ? Promise.resolve([]) : deps.safety.listForWorkers([...workerIds]),
+    siteIds.length === 0 ? Promise.resolve([]) : deps.safety.listRequirements(),
+    siteIds.length === 0 ? Promise.resolve([]) : deps.safety.listTemporaryMobile(),
+    workerIds.size === 0 ? Promise.resolve([]) : deps.safety.firstSiteDays([...workerIds]),
+  ]);
   const workerName = new Map(workers.map((worker) => [worker.id, worker.displayName]));
   const siteLabel = new Map(worksites.map((site) => [site.id, site.label]));
   const own = new Set(employers.filter((employer) => employer.ownCompany).map((e) => e.id));
@@ -200,6 +216,8 @@ export async function readyCheckInputs(
         validUntil: record.validUntil,
       })),
       requirements: requirements.filter((entry) => siteIds.includes(entry.worksiteId)),
+      temporaryMobile: answers.filter((entry) => siteIds.includes(entry.worksiteId)),
+      firstSiteDays,
     },
   });
 }

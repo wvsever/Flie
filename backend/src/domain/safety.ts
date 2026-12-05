@@ -21,6 +21,25 @@ export const SAFETY_KINDS = [
 ] as const;
 export type SafetyKind = (typeof SAFETY_KINDS)[number];
 
+/**
+ * The grounds a company may pick for an exemption from basic safety training (ADR 0039,
+ * amendment of 5 December 2026): from the royal decree of 25 January 2001 (art. 50bis, § 2, and
+ * art. 50septies) and from the PC 124 agreement of 12 May 2022 (art. 6). Each needs proof the
+ * company keeps; Flie records the choice and does not judge it.
+ */
+export const EXEMPTION_GROUNDS = [
+  'other-training',
+  'experience',
+  'established-abroad',
+  'vca-certificate',
+  'constructiv',
+  'sector-experience',
+] as const;
+export type ExemptionGround = (typeof EXEMPTION_GROUNDS)[number];
+
+export const isExemptionGround = (value: unknown): value is ExemptionGround =>
+  typeof value === 'string' && (EXEMPTION_GROUNDS as readonly string[]).includes(value);
+
 /** Current (not withdrawn) records per worker. */
 export const QUALIFICATIONS_PER_WORKER = 30;
 
@@ -37,6 +56,8 @@ export interface SafetyQualification {
   readonly validUntil: LocalDate | null;
   /** Set for an exemption: why the worker is exempt, as the company recorded it. */
   readonly exemptionReason: string | null;
+  /** For an exemption from basic safety training: the ground the company picked, if any. */
+  readonly exemptionGround: ExemptionGround | null;
   readonly withdrawnOn: LocalDate | null;
   readonly version: number;
 }
@@ -50,6 +71,7 @@ export type QualificationFields = Pick<
   | 'obtainedOn'
   | 'validUntil'
   | 'exemptionReason'
+  | 'exemptionGround'
   | 'withdrawnOn'
 >;
 
@@ -112,6 +134,19 @@ export function readQualification(
   if (exemption.value !== null && (issuer.value !== null || reference.value !== null))
     return bad(issuer.value !== null ? 'issuer' : 'reference', 'not-allowed');
 
+  // A ground belongs to an exemption from basic safety training, and to nothing else.
+  const rawGround = body['exemptionGround'];
+  const ground: unknown =
+    rawGround === undefined
+      ? (current?.exemptionGround ?? null)
+      : rawGround === ''
+        ? null
+        : rawGround;
+  if (ground !== null && !isExemptionGround(ground))
+    return bad('exemptionGround', 'unknown-ground');
+  if (ground !== null && (exemption.value === null || kind !== 'basic-safety'))
+    return bad('exemptionGround', 'not-allowed');
+
   const obtained = date('obtainedOn');
   if (!obtained.valid || obtained.value === null) return bad('obtainedOn', 'date');
   const until = date('validUntil');
@@ -130,6 +165,7 @@ export function readQualification(
       obtainedOn: obtained.value,
       validUntil: until.value,
       exemptionReason: exemption.value,
+      exemptionGround: ground,
       withdrawnOn: withdrawn.value,
     },
   };
@@ -150,3 +186,13 @@ export function readRequiredKinds(
     return { ok: false, field: 'kinds', reason: 'repeated' };
   return { ok: true, kinds: SAFETY_KINDS.filter((kind) => values.includes(kind)) };
 }
+
+/**
+ * Whether a site is a temporary or mobile construction site (ADR 0039, amendment of 5 December
+ * 2026): a fact an administrator or the site's supervisor records, unknown until then.
+ */
+export const TEMPORARY_MOBILE_ANSWERS = ['yes', 'no', 'unknown'] as const;
+export type TemporaryMobile = (typeof TEMPORARY_MOBILE_ANSWERS)[number];
+
+export const isTemporaryMobile = (value: unknown): value is TemporaryMobile =>
+  typeof value === 'string' && (TEMPORARY_MOBILE_ANSWERS as readonly string[]).includes(value);

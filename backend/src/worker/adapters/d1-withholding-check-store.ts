@@ -1,4 +1,5 @@
 import type {
+  CheckProject,
   Counterparty,
   WithholdingCheckSettings,
   WithholdingCheckStore,
@@ -12,6 +13,7 @@ interface Row {
   checked_at: string;
   outcome: CheckOutcome;
   evidence_reference: string | null;
+  project_id: string | null;
   checked_by: string;
   checked_by_name: string;
   recorded_at: string;
@@ -24,6 +26,7 @@ const toCheck = (r: Row): WithholdingCheck => ({
   checkedAt: r.checked_at,
   outcome: r.outcome,
   evidenceReference: r.evidence_reference,
+  projectId: r.project_id,
   checkedBy: r.checked_by,
   checkedByName: r.checked_by_name,
   recordedAt: r.recorded_at,
@@ -71,21 +74,43 @@ export class D1WithholdingCheckStore implements WithholdingCheckStore {
   async counterparties(): Promise<Counterparty[]> {
     // The companies the company itself hired: chain parties whose parent is the own company,
     // and every other active employer with a Belgian enterprise number recorded for official
-    // attendance (ADR 0041 amendment of 4 December 2026), so a number is typed once.
+    // attendance (ADR 0041 amendment of 4 December 2026), so a number is typed once. With each,
+    // the active projects whose chain holds it other than as the client, which a check can name
+    // as its purpose (ADR 0041 update of 5 December 2026).
     const rows = await this.db
       .prepare(
-        `SELECT company_number, min(name) AS name FROM (
+        `SELECT company_number, min(name) AS name,
+           (SELECT group_concat(DISTINCT q.project_id)
+            FROM project_chain_parties q JOIN projects pr ON pr.id = q.project_id
+            WHERE q.company_number = counterparty.company_number AND q.own_company = 0
+              AND q.role <> 'client' AND pr.state = 'active') AS project_ids
+         FROM (
            SELECT p.company_number AS company_number, p.name AS name
            FROM project_chain_parties p JOIN project_chain_parties parent ON parent.id = p.parent_id
            WHERE parent.own_company = 1 AND p.own_company = 0 AND p.company_number IS NOT NULL
            UNION ALL
            SELECT o.number AS company_number, e.display_name AS name
            FROM employer_official_ids o JOIN employers e ON e.id = o.employer_id
-           WHERE o.kind = 'enterprise' AND e.own_company = 0 AND e.state = 'active')
+           WHERE o.kind = 'enterprise' AND e.own_company = 0 AND e.state = 'active') AS counterparty
          GROUP BY company_number ORDER BY name, company_number LIMIT 5000`,
       )
-      .all<{ company_number: string; name: string }>();
-    return rows.results.map((r) => ({ companyNumber: r.company_number, name: r.name }));
+      .all<{ company_number: string; name: string; project_ids: string | null }>();
+    return rows.results.map((r) => ({
+      companyNumber: r.company_number,
+      name: r.name,
+      projectIds: r.project_ids === null ? [] : r.project_ids.split(',').sort(),
+    }));
+  }
+
+  async projects(): Promise<CheckProject[]> {
+    const rows = await this.db
+      .prepare('SELECT id, label, state FROM projects ORDER BY label, id LIMIT 5000')
+      .all<{ id: string; label: string; state: string }>();
+    return rows.results.map((r) => ({ id: r.id, label: r.label, active: r.state === 'active' }));
+  }
+
+  async projectExists(id: string): Promise<boolean> {
+    return (await this.db.prepare('SELECT 1 FROM projects WHERE id = ?').bind(id).first()) !== null;
   }
 
   async create(check: WithholdingCheck): Promise<'created' | 'duplicate'> {
@@ -94,8 +119,8 @@ export class D1WithholdingCheckStore implements WithholdingCheckStore {
         this.db
           .prepare(
             `INSERT INTO withholding_checks (id, company_number, counterparty_name, checked_at,
-               outcome, evidence_reference, checked_by, recorded_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+               outcome, evidence_reference, project_id, checked_by, recorded_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           )
           .bind(
             check.id,
@@ -104,15 +129,17 @@ export class D1WithholdingCheckStore implements WithholdingCheckStore {
             check.checkedAt,
             check.outcome,
             check.evidenceReference,
+            check.projectId,
             check.checkedBy,
             check.recordedAt,
           ),
-        // The company number and the outcome; never the evidence, the name or the times.
+        // The company number, the outcome and the project that justifies the consultation;
+        // never the evidence, the name or the times.
         this.db
           .prepare(
             `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
              SELECT ?, ?, 'withholding-check.recorded', 'withholding-check', ?, ?,
-               json_object('companyNumber', ?, 'outcome', ?)
+               json_object('companyNumber', ?, 'outcome', ?, 'projectId', ?)
              WHERE changes() = 1`,
           )
           .bind(
@@ -122,6 +149,7 @@ export class D1WithholdingCheckStore implements WithholdingCheckStore {
             check.recordedAt,
             check.companyNumber,
             check.outcome,
+            check.projectId,
           ),
       ]);
       return 'created';

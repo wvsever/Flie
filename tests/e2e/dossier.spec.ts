@@ -95,4 +95,6 @@ test('a worker who starts within 30 days is listed, and a subcontractor links to
     .click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Withholding checks');
   await expect(page.getByLabel('Company number')).toHaveValue('0876.543.270');
+  // No project's chain holds the roofer here, so none is filled in (ADR 0041 update).
+  await expect(page.getByLabel('Project (optional)')).toHaveValue('');
 });

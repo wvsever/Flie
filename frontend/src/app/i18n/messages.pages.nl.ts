@@ -766,13 +766,13 @@ export const pagesNl: PageMessages = {
   'calendar.back': 'Planning',
   'calendar.title': 'Vrije dagen',
   'calendar.intro':
-    'Feestdagen, de collectieve rustdagen van de sector en het bouwverlof. Flie stelt de tien Belgische feestdagen voor; vul de andere dagen in uit je eigen kalender of een gepubliceerde bron. De planning toont deze dagen en vraagt een reden voor je er een shift op plant.',
+    'Feestdagen, de collectieve rustdagen van de sector en het bouwverlof. Flie stelt de tien Belgische feestdagen, hun vervangingsdagen en de gepubliceerde rustdagen van de bouw voor; vul de andere dagen in uit je eigen kalender of een gepubliceerde bron. De planning toont deze dagen en waarschuwt voor je er een shift op plant.',
   'calendar.year': 'Vrije dagen in {year}',
   'calendar.none': 'Geen vrije dagen ingevoerd voor {year}.',
   'calendar.originShown': 'Bron: {origin}',
   'calendar.holidaysOffer': 'Belgische feestdagen die nog niet in {year} staan: {names}.',
   'calendar.holidaysSourceHint':
-    'Uit het koninklijk besluit van 18 april 1974 over de feestdagen. Valt er een op een zondag of een andere gewone rustdag, voeg dan zelf de vervangingsdag toe die je kiest.',
+    'Uit het koninklijk besluit van 18 april 1974 over de feestdagen. Valt er een op een zondag of een andere gewone rustdag, dan stelt Flie hieronder een vervangingsdag voor.',
   'calendar.holidaysAdd': 'De {n} feestdagen van {year} toevoegen',
   'calendar.holidaysAdded': 'Feestdagen toegevoegd: {n}.',
   'calendar.holidaysSource':
@@ -787,6 +787,69 @@ export const pagesNl: PageMessages = {
   'calendar.holiday.all-saints': 'Allerheiligen',
   'calendar.holiday.armistice': 'Wapenstilstand',
   'calendar.holiday.christmas': 'Kerstmis',
+  'calendar.restDays.decree.offer':
+    'Rustdagen van de bouwsector in {year} volgens koninklijk besluit nr. 213 die nog niet zijn ingevoerd: {dates}.',
+  'calendar.restDays.decree.hint':
+    'Voor arbeiders van paritair comité 124 (bouw), vastgesteld bij koninklijk besluit van 4 oktober 2026. Ga na of ze voor je bedrijf gelden voor je ze toevoegt.',
+  'calendar.restDays.decree.add': 'De {n} rustdagen van {year} toevoegen (koninklijk besluit)',
+  'calendar.restDays.decree.source':
+    'Koninklijk besluit van 4 oktober 2026 tot vaststelling van de rustdagen van de werklieden van paritair comité 124 volgens koninklijk besluit nr. 213 (BS 13 oktober 2026), art. 2 en 3',
+  'calendar.restDays.decree.name': 'Rustdag (koninklijk besluit nr. 213)',
+  'calendar.restDays.agreement.offer':
+    'Bijkomende rustdagen van {year} in de cao van 2 juli 2026 van de sector die nog niet zijn ingevoerd: {dates}.',
+  'calendar.restDays.agreement.hint':
+    'Niet aangetoond dat ze bindend zijn: er is geen koninklijk besluit gevonden dat de cao van 2 juli 2026 algemeen verbindend verklaart. Voeg ze toe als je bedrijf de cao toepast.',
+  'calendar.restDays.agreement.add': 'De {n} rustdagen van de cao in {year} toevoegen',
+  'calendar.restDays.agreement.source':
+    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6; niet aangetoond dat ze bindend is',
+  'calendar.restDays.agreement.name': 'Rustdag (cao van 2 juli 2026)',
+  'calendar.restDaysAdded': 'Rustdagen toegevoegd: {n}.',
+  'replacement.jointCommittee':
+    'Een paritair comité kan andere vervangingsdagen vastleggen; die gelden pas als een koninklijk besluit ze algemeen verbindend verklaart (art. 7). Flie kent zo’n koninklijk besluit voor geen enkele sector.',
+  'replacement.unofficial':
+    'Niet officieel en niet bindend: de webpagina van een sociaal secretariaat noemt {date} voor de bouwsector; geen officiële tekst bevestigt dat.',
+  'replacement.title': 'Feestdagen die een vervangingsdag nodig hebben in {year}',
+  'replacement.intro':
+    'Een feestdag op een zondag of een gewone inactiviteitsdag wordt vervangen door een gewone activiteitsdag. Tenzij het paritair comité, de ondernemingsraad of de werknemers een andere dag kozen, is dat de eerste gewone activiteitsdag na de feestdag (wet van 4 januari 1974 betreffende de feestdagen, art. 6 tot 9). Flie stelt die dag voor; je voegt hem toe, of een andere dag, en de planning behandelt hem als vrije dag.',
+  'replacement.usualDaysOff': 'Gewone inactiviteitsdagen naast zondag',
+  'replacement.onSunday': '{date}, een zondag',
+  'replacement.onUsualDayOff': '{date}, een gewone inactiviteitsdag',
+  'replacement.replacedBy': 'Vervangen door {date}',
+  'replacement.day': 'Vervangingsdag voor {name}',
+  'replacement.add': 'Vervangingsdag toevoegen',
+  'replacement.none': 'Geen feestdag van {year} valt op een zondag of een gewone inactiviteitsdag.',
+  'replacement.suggested': 'De eerste gewone activiteitsdag na de feestdag.',
+  'replacement.otherDay':
+    'Een andere dag dan de eerste gewone activiteitsdag na de feestdag: bewaar de beslissing die hem vastlegt.',
+  'replacement.notWorkingDay':
+    'Deze dag is een zondag, een gewone inactiviteitsdag of al een vrije dag. Je kunt hem toch toevoegen.',
+  'replacement.beforeHoliday': 'Deze dag valt niet na de feestdag. Je kunt hem toch toevoegen.',
+  'replacement.noSuggestion': 'Geen vrije werkdag gevonden in de maand erna; kies een dag.',
+  'replacement.name': 'Vervangingsdag voor {name}',
+  'replacement.origin':
+    'Vervangt de feestdag van {date} (wet van 4 januari 1974 betreffende de feestdagen, art. 6 tot 9)',
+  'replacement.added':
+    'Vervangingsdag voor {name} toegevoegd op {date}. De planning toont hem als vrije dag.',
+  'replacement.noticeTitle': 'Bericht van de vervangingsdagen',
+  'replacement.deadline':
+    'Onderteken en dagteken het bericht en hang het uit in de onderneming uiterlijk op {date}, vóór 15 december (wet van 4 januari 1974, art. 13); voeg een kopie bij het arbeidsreglement.',
+  'replacement.deadlinePassed':
+    'Het bericht moest uithangen uiterlijk op {date} (vóór 15 december, art. 13). Je kunt het nog afdrukken en uithangen.',
+  'replacement.noticeOpen':
+    'Feestdagen nog zonder vervangingsdag: {n}. Het bericht laat hun regel leeg.',
+  'replacement.print': 'Het bericht afdrukken',
+  'replacement.noticeHeading': 'Feestdagen en vervangingsdagen {year}',
+  'replacement.noticeLaw':
+    'Bericht volgens art. 13 van de wet van 4 januari 1974 betreffende de feestdagen.',
+  'replacement.noticeHoliday': 'Feestdag',
+  'replacement.noticeDate': 'Datum',
+  'replacement.noticeReplacement': 'Vervangingsdag',
+  'replacement.noticeNotChosen': '……………………',
+  'replacement.noticeCatchUp':
+    'Inhaalrust na arbeid op een feestdag (art. 11): ……………………………………………………',
+  'replacement.noticeSignedOn': 'Datum: ……………………',
+  'replacement.noticeSignature': 'Handtekening: ……………………',
+  'replacement.noticePost': 'Uitgehangen vóór 15 december, uiterlijk op {date}.',
   'calendar.remove': 'Verwijderen',
   'calendar.removeOne': '{name} verwijderen, {period}',
   'calendar.removed': '{name} verwijderd. Shifts die er al op gepland zijn, behouden hun reden.',
@@ -848,9 +911,16 @@ export const pagesNl: PageMessages = {
   'settings.records': 'Bewaartermijnen',
   'settings.recordYears': 'Tijdsregistraties bewaren',
   'settings.recordNotSet': 'Niet ingesteld: alles bewaren',
+  'settings.receiptYears': 'Besliste onkostenbonnen bewaren',
+  'settings.receiptHint':
+    'Geteld vanaf het jaar van de beslissing, tot 31 december: met zeven jaar blijft een bonnetje dat in 2026 beslist is bewaard tot 31 december 2033. Bonnetjes die op een beslissing wachten, worden nooit verwijderd. Foto’s hebben hun eigen termijn onder Fotoruimte.',
+  'settings.receiptLaw':
+    'Belgische fiscale en boekhoudkundige teksten bewaren facturen, contracten, leverings- en betalingsstukken en andere verantwoordingsstukken zeven jaar, geteld tot het einde van een jaar: een stuk van 2026 tot minstens 31 december 2033. Stukken over een eigen gebouw waarop je btw hebt afgetrokken, worden vijftien of vijfentwintig jaar bewaard, geteld vanaf het jaar na het stuk of vanaf het jaar waarin het gebouw in gebruik werd genomen. Flie weet niet welke van zijn gegevens zulke stukken zijn. Vraag het je boekhouder en bewaar die stukken in je eigen boekhouding voor Flie ze verwijdert. Dit is een lezing van de teksten, geen juridisch advies.',
+  'settings.receiptReference':
+    'Flie bewaart een werkkopie van een bonnetje. Het is niet je factuurarchief: bewaar het papier of het origineel zoals voorheen bij je boekhouding. Valt je boekjaar niet samen met het kalenderjaar, kies dan acht jaar. Bonnetjes voor een eigen gebouw moeten soms vijftien of vijfentwintig jaar bewaard worden; geef die aan je boekhouder voor Flie ze verwijdert.',
   'settings.recordYearsOption': '{years} jaar',
   'settings.recordUnsetHint':
-    'Er wordt niets verwijderd tot je een termijn kiest. Kies elke termijn op basis van je wettelijke plichten en eigen noden; gegevens worden elke nacht verwijderd zodra hun hele termijn voorbij is.',
+    'Behalve onkostenbonnen wordt er niets verwijderd tot je een termijn kiest. Kies elke termijn op basis van je wettelijke plichten en eigen noden; gegevens worden elke nacht verwijderd zodra hun hele termijn voorbij is.',
   'settings.recordHint':
     'Goedgekeurde weken die langer geleden eindigden, worden verwijderd met hun correcties en goedkeuringen. Een week die niet is goedgekeurd, wordt nooit verwijderd. Kies dit op basis van je wettelijke plicht om arbeidstijd te bewaren.',
   'settings.planYears': 'Vroegere planning bewaren',
@@ -1180,6 +1250,22 @@ export const pagesNl: PageMessages = {
   'payroll.monthWithoutCode':
     'Regels zonder code, in de weken vanaf {weeks}, hebben een lege code: vul die in je loonprogramma in.',
   'payroll.monthReady': 'Bestand gemaakt met {n} regels.',
+  'payroll.periodTitle': 'Betaalperiode',
+  'payroll.periodPresets': 'Snelle keuzes',
+  'payroll.periodFirst': '1 tot 15 van de maand',
+  'payroll.periodSecond': '16 tot het einde van de maand',
+  'payroll.periodFrom': 'Eerste dag van de periode',
+  'payroll.periodTo': 'Laatste dag van de periode',
+  'payroll.periodRange': 'Van {from} tot {to}: {n} dagen.',
+  'payroll.periodInvalid': 'Kies een eerste dag en een laatste dag op of na die dag.',
+  'payroll.periodGap':
+    'Deze periode is langer dan {max} dagen; het bestand wordt toch gemaakt. Betalingen aan werknemers die geen bedienden zijn, liggen hoogstens zestien dagen uit elkaar (wet van 12 april 1965, art. 9). Een voorschot met een maandelijkse afrekening is een manier om dat te doen. De betaaldag volgt uit een collectieve arbeidsovereenkomst of, zoals de hier gelezen akkoorden van PC 124 het laten, uit het arbeidsreglement van het bedrijf, waarvoor de wet als uiterste grens de zevende werkdag na de periode stelt. Flie houdt geen betaaldata bij en controleert dus noch de tussenpoos noch de betaaldag.',
+  'payroll.periodDownload': 'Het bestand voor de betaalperiode downloaden',
+  'payroll.periodHint':
+    'Op dit toestel gemaakt uit elke week die de periode raakt, elke week nagekeken zoals hierboven; een week over de rand van de periode geeft alleen haar dagen binnen de periode.',
+  'payroll.periodCatchUp':
+    'Minuten blijven op de dag waarop ze gewerkt zijn. Uren die een werknemer als inhaalrust neemt, worden betaald wanneer de rust wordt toegekend (koninklijk besluit nr. 213, art. 7); je loonbureau past dat toe.',
+  'payroll.periodEmpty': 'Nog geen goedgekeurde uren of verlof in deze periode.',
   'payroll.agencyLink': 'Facturen van uitzendkantoren: de gefactureerde uren naast de goedgekeurde',
   'agency.title': 'Facturen van uitzendkantoren',
   'agency.hint':
@@ -1818,9 +1904,50 @@ export const pagesNl: PageMessages = {
   'safety.obtainedOn': 'Behaald op',
   'safety.exemptFrom': 'Vrijgesteld vanaf',
   'safety.validUntil': 'Geldig tot (optioneel)',
+  'safety.noFixedValidity':
+    'Geen vaste datum in het koninklijk besluit; regelmatig herhalen, tenzij de werkgever kan aantonen dat de kennis actueel blijft. Laat de laatste dag leeg, tenzij het attest er een vermeldt.',
+  'safety.exemptionChoice': 'Grond (optioneel)',
+  'safety.exemptionChoice.own': 'Eigen woorden',
+  'safety.exemptionChoice.other-training':
+    'Attest van een andere opleiding met dezelfde inhoud (art. 50bis § 2), bewijs nodig',
+  'safety.exemptionChoice.experience':
+    'Vijf jaar ervaring op bouwplaatsen in de laatste tien jaar (art. 50bis § 2), bewijs nodig',
+  'safety.exemptionChoice.established-abroad':
+    'Werkgever of zelfstandige gevestigd in een andere EU-lidstaat met vergelijkbare voorwaarden (art. 50septies), bewijs nodig',
+  'safety.law.citation':
+    'Koninklijk besluit van 25 januari 2001, art. 50bis tot 50septies, ingevoegd bij het koninklijk besluit van 7 april 2023, in werking op 15 april 2023',
   'safety.lack.none': '{kind}: niet ingevuld',
   'safety.lack.ended': '{kind}: afgelopen op {date}',
   'safety.lack.future': '{kind}: pas geldig vanaf {date}',
+  'safety.lack.due':
+    '{kind}: opleiding te volgen tegen {date}, binnen een maand na de eerste dag op een bouwplaats',
+  'safety.lack.dueFirst':
+    '{kind}: werfinformatie nodig vóór de eerste dag; opleiding te volgen binnen een maand na de eerste dag op een bouwplaats, zo mogelijk vóór de start',
+  'siteSafety.decreeAsks':
+    'Het koninklijk besluit vraagt dit op een tijdelijke of mobiele bouwplaats: {kind} ({citation}). AI-lezing van de bewaarde tekst, geen juridisch advies. Een waarschuwing blokkeert nooit.',
+  'safety.refresher.source':
+    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026; of ze algemeen verbindend is verklaard, is niet vastgelegd; AI-lezing, geen juridisch advies.',
+  'safety.refresher.past': 'Opfrissing PC 124 te volgen sinds {date}.',
+  'safety.refresher.soon': 'Opfrissing PC 124 te volgen binnen 30 dagen, tegen {date}.',
+  'safety.refresher.later': 'Opfrissing PC 124 te volgen tegen {date}.',
+  'safety.refresher.unknown-entry':
+    'Eerste opfrissing PC 124 te volgen: onbekend, hangt af van wanneer de werknemer in de sector startte.',
+  'safety.refresher.not-known': 'Opfrissing PC 124: niet bekend dat ze geldt.',
+  'safety.sectorEntry': 'In de bouwsector gestart op (optioneel)',
+  'safety.pc124': 'Arbeider onder PC 124',
+  'safety.profileHint':
+    'Duid een arbeider onder PC 124 aan om te zien wanneer de opfrissing van de sector te volgen is. Een gegeven van uw bedrijf; Flie controleert het niet.',
+  'safety.profile': 'Opfrissing PC 124',
+  'safety.exemptionChoice.sector-experience':
+    'Vijf jaar in de sector in de laatste tien jaar (cao PC 124, art. 6), bewijs nodig',
+  'safety.exemptionChoice.constructiv':
+    'Attest van Constructiv of gevalideerde opleiding (cao PC 124, art. 6), bewijs nodig',
+  'safety.exemptionChoice.vca-certificate': 'VCA-certificaat (cao PC 124, art. 6), bewijs nodig',
+  'safety.attestationDate': 'Vul de datum van het attest in als dag behaald.',
+  'safety.noFixedDate':
+    'geen vaste datum in het koninklijk besluit; regelmatig herhalen, tenzij de werkgever kan aantonen dat de kennis actueel blijft',
+  'safety.lack.infoFirst': '{kind}: vrijgesteld, maar werfinformatie nodig vóór de eerste dag',
+  'safety.lack.info': '{kind}: vrijgesteld, maar werfinformatie nodig vóór de eerste dag ({date})',
   'safety.refused.too-many':
     'Deze werknemer heeft al 30 geldige veiligheidsgegevens. Trek er eerst een in.',
   'safety.refused.label': 'Geef de opleiding een naam.',
@@ -1828,7 +1955,7 @@ export const pagesNl: PageMessages = {
   'safety.refused.exemptionReason': 'Geef de reden van de vrijstelling.',
   'siteSafety.title': 'Veiligheidskwalificaties op deze werf',
   'siteSafety.hint':
-    'Kies welke kwalificaties je bedrijf hier vraagt. Dat is de keuze van je bedrijf: Flie weet niet welke opleiding de wet voor dit werk vraagt. De planning waarschuwt als een geplande werknemer er een mist; uren kunnen altijd geregistreerd worden.',
+    'Kies welke kwalificaties je bedrijf hier vraagt. Dat is de keuze van je bedrijf: Behalve de basisveiligheidsopleiding hieronder zegt Flie niet welke opleiding de wet voor dit werk vraagt. De planning waarschuwt als een geplande werknemer er een mist; uren kunnen altijd geregistreerd worden.',
   'siteSafety.readHint':
     'Wat je bedrijf op deze werf vraagt, en hoe de ploeg er vandaag voor staat. Vraag het kantoor om in te vullen wat ontbreekt.',
   'siteSafety.required': 'Hier gevraagd door je bedrijf',
@@ -1841,6 +1968,14 @@ export const pagesNl: PageMessages = {
   'siteSafety.lacks': 'Ontbreekt',
   'siteSafety.noCrew': 'Niemand is aan deze werf toegewezen.',
   'siteSafety.record': 'Kwalificaties invullen in het dossier',
+  'siteSafety.temporaryMobile': 'Tijdelijke of mobiele bouwplaats?',
+  'siteSafety.temporaryMobile.yes': 'Ja',
+  'siteSafety.temporaryMobile.no': 'Nee',
+  'siteSafety.temporaryMobile.unknown': 'Onbekend',
+  'siteSafety.temporaryMobileHint': 'Een gegeven over deze werf. Eén tik bewaart het.',
+  'siteSafety.lawUnknown':
+    'Vul in of dit een tijdelijke of mobiele bouwplaats is, om te zien of het koninklijk besluit de basisveiligheidsopleiding vraagt.',
+  'siteSafety.due': 'Te volgen',
   'siteDossier.title': 'Papieren in het dossier',
   'siteDossier.hint':
     'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',
@@ -2153,6 +2288,17 @@ export const pagesNl: PageMessages = {
   'withholding.staleHint':
     'Van 1 tot 365 dagen. De wet kijkt naar de dag van elke betaling, dus 1 dag past voor de meeste kantoren.',
   'withholding.settingSaved': 'Opgeslagen.',
+  'withholding.linkedProjects': 'Project: {projects}',
+  'withholding.noProjectLink':
+    'Geen project verbindt dit bedrijf. Een controle mag alleen voor een bedrijf waarmee je een contract hebt of overweegt.',
+  'withholding.forProject': 'voor {project}',
+  'withholding.projectField': 'Project (optioneel)',
+  'withholding.noProjectOption': 'Geen project',
+  'withholding.projectHint':
+    'Het contract waarvoor je controleert, of een contract dat je overweegt.',
+  'withholding.projectAdvice':
+    'Vanaf 1 januari 2027 moet je elke raadpleging kunnen verantwoorden: kies het project.',
+  'withholding.unknownProject': 'Dit project bestaat niet meer. Kies een ander project.',
   'scope.chain.none': 'geen onderaannemers (uit de keten)',
   'scope.chain.one': 'één onderaannemer (uit de keten)',
   'scope.chain.several': 'twee of meer onderaannemers (uit de keten)',

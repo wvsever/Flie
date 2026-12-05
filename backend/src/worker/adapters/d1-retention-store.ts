@@ -1,3 +1,4 @@
+import { RECEIPT_YEARS_DEFAULT } from '../../domain/expense-receipts';
 import type { LocalDate } from '../../domain/dates';
 import {
   AUDIT_OCCURRENCE_ACTIONS,
@@ -76,6 +77,7 @@ interface PolicyRow {
   ended_record_years: number | null;
   official_submission_years: number | null;
   mileage_years: number | null;
+  receipt_years: number;
   version: number;
 }
 
@@ -206,9 +208,15 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
   },
-  // Their safety qualifications (BC8, ADR 0039) go the same way.
+  // Their safety qualifications (BC8, ADR 0039) go the same way, with their safety profile.
   {
     sql: `DELETE FROM safety_qualifications WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM worker_safety_profiles WHERE worker_id IN (
      SELECT w.id FROM workers w
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
@@ -221,6 +229,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
      LIMIT ?3)`,
   },
   // Customer visits go before their site: flags and history first, then the visit.
@@ -266,6 +275,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
   },
+  // Whether it was a temporary or mobile construction site (BC8) goes with it.
+  {
+    sql: `DELETE FROM worksite_temporary_mobile WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  },
   {
     count: 'worksites',
     sql: `DELETE FROM worksites WHERE id IN (
@@ -275,6 +291,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM site_official_places t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_zone_sites t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM worksite_safety_requirements t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM worksite_temporary_mobile t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_permits t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   },
@@ -324,6 +341,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
   {
@@ -339,6 +357,9 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
        -- Its chain went just before; one not reached in this run waits for the next.
        AND NOT EXISTS (SELECT 1 FROM project_chain_parties t WHERE t.project_id = p.id)
+       -- A withholding check names it as the purpose of the consultation, and checks are kept
+       -- (ADR 0041 update of 5 December 2026), so the project and its chain stay with them.
+       AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
   // Vehicle assignments (E3) ended before the cutoff, once no trip of that worker on that
@@ -383,7 +404,7 @@ export class D1RetentionStore implements RetentionStore {
     const row = (
       await this.db
         .prepare(
-          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, mileage_years, version FROM retention_policy WHERE id = 1',
+          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, mileage_years, receipt_years, version FROM retention_policy WHERE id = 1',
         )
         .all<PolicyRow>()
     ).results[0];
@@ -396,6 +417,7 @@ export class D1RetentionStore implements RetentionStore {
           endedRecordYears: null,
           officialSubmissionYears: null,
           mileageYears: null,
+          receiptYears: RECEIPT_YEARS_DEFAULT,
           version: 0,
         }
       : {
@@ -406,6 +428,7 @@ export class D1RetentionStore implements RetentionStore {
           endedRecordYears: row.ended_record_years,
           officialSubmissionYears: row.official_submission_years,
           mileageYears: row.mileage_years,
+          receiptYears: row.receipt_years,
           version: row.version,
         };
   }
@@ -424,20 +447,22 @@ export class D1RetentionStore implements RetentionStore {
       years.endedRecordYears,
       years.officialSubmissionYears,
       years.mileageYears,
+      years.receiptYears,
     ];
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
               `INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, ended_record_years,
-                 official_submission_years, mileage_years, version, updated_by, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+                 official_submission_years, mileage_years, receipt_years, version, updated_by, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...values, actorId, at)
         : this.db
             .prepare(
               `UPDATE retention_policy SET time_record_years = ?, plan_years = ?, work_order_years = ?, audit_years = ?,
-                 ended_record_years = ?, official_submission_years = ?, mileage_years = ?, version = version + 1,
+                 ended_record_years = ?, official_submission_years = ?, mileage_years = ?, receipt_years = ?,
+                 version = version + 1,
                  updated_by = ?, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -449,7 +474,8 @@ export class D1RetentionStore implements RetentionStore {
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'retention-policy.update', 'retention-policy', '1', ?,
              json_object('timeRecordYears', ?, 'planYears', ?, 'workOrderYears', ?, 'auditYears', ?,
-               'endedRecordYears', ?, 'officialSubmissionYears', ?, 'mileageYears', ?)
+               'endedRecordYears', ?, 'officialSubmissionYears', ?, 'mileageYears', ?,
+               'receiptYears', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, at, ...values),

@@ -11,7 +11,13 @@ import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { SafetyAnswer } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
-import { planWarnings, type PlannedVisit, type SafetyWarning } from './safety-rules';
+import {
+  anyRequired,
+  isAdvice,
+  planWarnings,
+  type PlannedVisit,
+  type SafetyWarning,
+} from './safety-rules';
 import { lacksText } from './safety-text';
 
 /**
@@ -20,6 +26,8 @@ import { lacksText } from './safety-text';
  * records valid that day, and says each gap once for the days it covers, with a link to that
  * worker in the dossier (amendment of 4 December 2026). A warning never blocks the plan,
  * publishing or the hours worked. Shown only once the company has required something on a site.
+ * Basic safety training missing in a worker's first month on a construction site is shown as due
+ * by a day, not as a gap (amendment of 5 December 2026).
  */
 @Component({
   selector: 'flie-plan-safety',
@@ -37,12 +45,15 @@ import { lacksText } from './safety-text';
       border-left: 4px solid var(--danger);
       padding: 0.25rem 0 0.25rem 0.75rem;
     }
+    .warning.due {
+      border-left-color: var(--warn);
+    }
     .warning p {
       margin: 0;
     }
   `,
   template: `
-    @if (safety().requirements.length > 0 || error() !== null) {
+    @if (required() || error() !== null) {
       <section class="card" aria-labelledby="plan-safety-heading">
         <h2 id="plan-safety-heading">{{ i18n.t('planSafety.title') }}</h2>
         <p class="muted small">{{ i18n.t('planSafety.hint') }}</p>
@@ -54,7 +65,7 @@ import { lacksText } from './safety-text';
         } @else {
           <ul class="warnings">
             @for (warning of warnings(); track warning.key) {
-              <li class="warning">
+              <li class="warning" [class.due]="dueOnly(warning)">
                 <p>
                   <strong>{{ title(warning) }}</strong>
                 </p>
@@ -78,7 +89,14 @@ export class PlanSafety implements OnInit {
   /** The week's planned shifts, as the Plan page shows them. */
   readonly shifts = input.required<readonly PlannedVisit[]>();
 
-  protected readonly safety = signal<SafetyAnswer>({ qualifications: [], requirements: [] });
+  protected readonly safety = signal<SafetyAnswer>({
+    qualifications: [],
+    requirements: [],
+    temporaryMobile: [],
+    firstSiteDays: [],
+    profiles: [],
+  });
+  protected readonly required = computed(() => anyRequired(this.safety()));
   protected readonly error = signal<string | null>(null);
   protected readonly warnings = computed(() => planWarnings(this.shifts(), this.safety()));
 
@@ -110,6 +128,11 @@ export class PlanSafety implements OnInit {
           from: date(warning.from),
           to: date(warning.to),
         });
+  }
+
+  /** Only basic safety training still due in the worker's first month: advice, not a gap. */
+  protected dueOnly(warning: SafetyWarning): boolean {
+    return warning.lacks.every(isAdvice);
   }
 
   protected text(warning: SafetyWarning): string {

@@ -4,6 +4,11 @@ import type { RecordYears, RetentionEvent } from '../domain/retention';
 export interface RetentionPolicy extends RecordYears {
   /** Null until an administrator chooses; then nothing older is kept. */
   readonly timeRecordYears: number | null;
+  /**
+   * Decided expense receipts, in whole years after the year of the decision (ADR 0037 amendment).
+   * Always set: seven until an administrator chooses another period.
+   */
+  readonly receiptYears: number;
   /** 0 before the first save. */
   readonly version: number;
 }

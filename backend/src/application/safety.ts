@@ -6,17 +6,21 @@
  * - a supervisor reads, for a site they supervise today, the requirements and how each worker on
  *   the site's crew stands: the kind and the days, never the issuer, reference or reason;
  * - every member reads their own records in full;
+ * - an administrator, or a supervisor of the site today, records whether it is a temporary or
+ *   mobile construction site (amendment of 5 December 2026), a fact and not a person's data;
  * - anything else answers forbidden for the role, or not-found for an id outside its scope.
  * Validity is worked out in the browser. Nothing here blocks time recording or planning.
  */
 import {
   QUALIFICATIONS_PER_WORKER,
+  isTemporaryMobile,
   readQualification,
   readRequiredKinds,
   type SafetyKind,
   type SafetyQualification,
+  type TemporaryMobile,
 } from '../domain/safety';
-import type { LocalDate } from '../domain/dates';
+import { isLocalDate, type LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
@@ -27,6 +31,32 @@ export interface SiteRequirements {
   readonly kinds: readonly SafetyKind[];
   /** 0 while the company has recorded none for the site. */
   readonly version: number;
+}
+
+/** A site's recorded answer; a site without one is unknown and is not listed. */
+export interface SiteTemporaryMobile {
+  readonly worksiteId: string;
+  readonly answer: Exclude<TemporaryMobile, 'unknown'>;
+}
+
+/**
+ * A worker's first planned or recorded day on a construction site (ADR 0039, amendment of
+ * 5 December 2026): at a site recorded as temporary or mobile, or where the company requires
+ * basic safety training. The browser counts the first month from it.
+ */
+export interface FirstSiteDay {
+  readonly workerId: string;
+  readonly firstDay: LocalDate;
+}
+
+/**
+ * Whether the company marked a worker as a blue-collar worker of a PC 124 employer, and when
+ * they entered the construction sector, if known: what the PC 124 refresher-due date reads.
+ */
+export interface SafetyProfile {
+  readonly workerId: string;
+  readonly pc124BlueCollar: boolean;
+  readonly sectorEntryOn: LocalDate | null;
 }
 
 export interface SafetyStore {
@@ -60,6 +90,22 @@ export interface SafetyStore {
     expectedVersion: number,
     now: string,
   ): Promise<boolean>;
+  /** The answers recorded for active sites. */
+  listTemporaryMobile(): Promise<SiteTemporaryMobile[]>;
+  getTemporaryMobile(worksiteId: string): Promise<TemporaryMobile>;
+  /** Writes and audits only a change; 'unknown' removes the answer. */
+  setTemporaryMobile(
+    actorId: string,
+    worksiteId: string,
+    answer: TemporaryMobile,
+    now: string,
+  ): Promise<void>;
+  /** The first day of each worker given, or of every worker with null; one row per worker. */
+  firstSiteDays(workerIds: readonly string[] | null): Promise<FirstSiteDay[]>;
+  /** The profiles of active workers; a worker without one is not marked. */
+  listProfiles(): Promise<SafetyProfile[]>;
+  /** Writes and audits only a change. */
+  setProfile(actorId: string, profile: SafetyProfile, now: string): Promise<void>;
 }
 
 export interface SafetyDeps extends SiteDeps {
@@ -75,9 +121,12 @@ export interface QualificationValidity {
 }
 
 export interface SiteSafety extends SiteRequirements {
+  readonly temporaryMobile: TemporaryMobile;
   readonly crew: readonly {
     readonly workerId: string;
     readonly workerName: string;
+    /** Null while the worker has no planned or recorded day on a construction site. */
+    readonly firstSiteDay: LocalDate | null;
     readonly qualifications: readonly QualificationValidity[];
   }[];
 }
@@ -101,15 +150,22 @@ export async function readSafety(
   Result<{
     readonly qualifications: SafetyQualification[];
     readonly requirements: SiteRequirements[];
+    readonly temporaryMobile: SiteTemporaryMobile[];
+    readonly firstSiteDays: FirstSiteDay[];
+    readonly profiles: SafetyProfile[];
   }>
 > {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
-  const [qualifications, requirements] = await Promise.all([
-    deps.safety.list(),
-    deps.safety.listRequirements(),
-  ]);
-  return ok({ qualifications, requirements });
+  const [qualifications, requirements, temporaryMobile, firstSiteDays, profiles] =
+    await Promise.all([
+      deps.safety.list(),
+      deps.safety.listRequirements(),
+      deps.safety.listTemporaryMobile(),
+      deps.safety.firstSiteDays(null),
+      deps.safety.listProfiles(),
+    ]);
+  return ok({ qualifications, requirements, temporaryMobile, firstSiteDays, profiles });
 }
 
 /** Adds a record; the id is chosen by the browser, so the same request again returns it. */
@@ -242,15 +298,21 @@ export async function readSiteSafety(
   for (const assignment of await deps.store.listAssignmentsForWorksite(worksiteId))
     if (assignment.endsOn === null || assignment.endsOn >= date)
       names.set(assignment.workerId, assignment.workerName);
-  const [requirements, held] = await Promise.all([
+  const workerIds = [...names.keys()];
+  const [requirements, held, temporaryMobile, firstDays] = await Promise.all([
     deps.safety.getRequirements(worksiteId),
-    deps.safety.listForWorkers([...names.keys()]),
+    deps.safety.listForWorkers(workerIds),
+    deps.safety.getTemporaryMobile(worksiteId),
+    workerIds.length === 0 ? Promise.resolve([]) : deps.safety.firstSiteDays(workerIds),
   ]);
+  const first = new Map(firstDays.map((entry) => [entry.workerId, entry.firstDay]));
   return ok({
     ...requirements,
+    temporaryMobile,
     crew: [...names].map(([workerId, workerName]) => ({
       workerId,
       workerName,
+      firstSiteDay: first.get(workerId) ?? null,
       qualifications: held
         .filter((qualification) => qualification.workerId === workerId)
         .map((qualification) => ({
@@ -261,6 +323,72 @@ export async function readSiteSafety(
         })),
     })),
   });
+}
+
+/**
+ * Records whether a site is a temporary or mobile construction site (amendment of 5 December
+ * 2026): an administrator for any site, a supervisor for a site they supervise today; anyone
+ * else is refused. Sending the stored answer again changes nothing and answers it again.
+ */
+export async function setTemporaryMobile(
+  deps: SafetyDeps,
+  actor: Actor | null,
+  worksiteId: string,
+  raw: unknown,
+): Promise<Result<{ readonly worksiteId: string; readonly answer: TemporaryMobile }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
+  if (site === null) return fail({ kind: 'not-found' });
+  if (!admin) {
+    const supervised = await deps.store.worksiteIdsForUser(
+      actor.userId,
+      await today(deps),
+      'supervisor',
+    );
+    if (!supervised.includes(worksiteId)) return fail({ kind: 'forbidden' });
+  }
+  const answer = asBody(raw)['answer'];
+  if (!isTemporaryMobile(answer))
+    return fail({ kind: 'invalid', field: 'answer', reason: 'answer' });
+  if ((await deps.safety.getTemporaryMobile(worksiteId)) === answer)
+    return ok({ worksiteId, answer });
+  if (site.state !== 'active') return fail({ kind: 'conflict', reason: 'site-archived' });
+  await deps.safety.setTemporaryMobile(actor.userId, worksiteId, answer, deps.clock.now());
+  return ok({ worksiteId, answer });
+}
+
+/**
+ * Marks whether a worker is a blue-collar worker of a PC 124 employer, with the day they entered
+ * the construction sector if known; administrators only. Nobody has to fill it in. Sending the
+ * stored profile again changes nothing.
+ */
+export async function setSafetyProfile(
+  deps: SafetyDeps,
+  actor: Actor | null,
+  workerId: string,
+  raw: unknown,
+): Promise<Result<SafetyProfile>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  if (!UUID.test(workerId) || (await deps.store.getWorker(workerId)) === null)
+    return fail({ kind: 'not-found' });
+  const body = asBody(raw);
+  const marked = body['pc124BlueCollar'];
+  if (typeof marked !== 'boolean')
+    return fail({ kind: 'invalid', field: 'pc124BlueCollar', reason: 'required' });
+  const entry = body['sectorEntryOn'] ?? null;
+  if (entry !== null && entry !== '' && !isLocalDate(entry))
+    return fail({ kind: 'invalid', field: 'sectorEntryOn', reason: 'date' });
+  const profile: SafetyProfile = {
+    workerId,
+    pc124BlueCollar: marked,
+    sectorEntryOn: entry === '' || entry === null ? null : entry,
+  };
+  await deps.safety.setProfile(allowed.value.userId, profile, deps.clock.now());
+  return ok(profile);
 }
 
 /** The signed-in member's own current records, in full; none without a worker record. */

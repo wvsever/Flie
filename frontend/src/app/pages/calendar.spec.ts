@@ -183,4 +183,176 @@ describe('CalendarPage', () => {
     await settle(fixture);
     expect(root.textContent).toContain('Added from the file: 31.');
   });
+
+  /** Moves the page to `target` with the year buttons, answering each read with `entries`. */
+  async function goTo(
+    http: HttpTestingController,
+    fixture: { detectChanges(): void },
+    root: HTMLElement,
+    target: number,
+    entries: object[] = [],
+  ) {
+    for (;;) {
+      const shown = Number(/Days off in (\d{4})/.exec(root.textContent)?.[1]);
+      if (shown === target) return;
+      const label = String(shown < target ? shown + 1 : shown - 1);
+      [...root.querySelectorAll<HTMLButtonElement>('.year-head button')]
+        .find((b) => b.textContent.includes(label))
+        ?.click();
+      await settle(fixture as never);
+      const y = label;
+      http
+        .expectOne(`/api/v1/calendar?from=${y}-01-01&to=${y}-12-31`)
+        .flush({ entries: Number(y) === target ? entries : [] });
+      await settle(fixture as never);
+    }
+  }
+
+  // BC12 extension, ADR 0033 update of 5 December 2026: Act of 4 January 1974, arts. 6 to 9, 13.
+  it('lists the 2027 holidays needing a replacement and adds the suggested day in one tap', async () => {
+    const { http, fixture, root } = await open();
+    await goTo(http, fixture, root, 2027);
+    const section = root.querySelector<HTMLElement>('.replacement-days');
+    expect(section?.textContent).toContain('Holidays that need a replacement day in 2027');
+    expect(root.querySelector<HTMLInputElement>('#replacement-2027-05-01')?.value).toBe(
+      '2027-05-03',
+    );
+    expect(root.querySelector<HTMLInputElement>('#replacement-2027-08-15')?.value).toBe(
+      '2027-08-16',
+    );
+    expect(root.querySelector<HTMLInputElement>('#replacement-2027-12-25')?.value).toBe(
+      '2027-12-27',
+    );
+    // The notice shows the deadline before 15 December of the year before.
+    expect(section?.textContent).toContain('by Monday, 14 December 2026');
+    expect(section?.textContent).toContain('Public holidays and replacement days 2027');
+    expect(section?.textContent).toContain('Holidays without a replacement day yet: 3.');
+
+    // The administrator picks another day for 1 May: allowed, with a neutral note.
+    type(root, '#replacement-2027-05-01', '2027-05-04');
+    await settle(fixture);
+    expect(section?.textContent).toContain('Another day than the first usual working day');
+    const add = root
+      .querySelector('#replacement-2027-05-01')
+      ?.closest('.pick')
+      ?.querySelector<HTMLButtonElement>('button');
+    add?.click();
+    await settle(fixture);
+    const request = http.expectOne('/api/v1/calendar/entries');
+    const body = request.request.body as { entries: Record<string, unknown>[] };
+    expect(body.entries).toEqual([
+      {
+        id: expect.any(String) as string,
+        kind: 'public-holiday',
+        name: 'Replacement day for Labour Day',
+        startsOn: '2027-05-04',
+        endsOn: '2027-05-04',
+        origin: expect.stringContaining('2027-05-01') as string,
+      },
+    ]);
+    request.flush({ entries: body.entries, replayed: false });
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/calendar?from=2027-01-01&to=2027-12-31')
+      .flush({ entries: [{ ...body.entries[0] }] });
+    await settle(fixture);
+    expect(root.textContent).toContain('Replacement day for Labour Day added on 4 May 2027.');
+    expect(root.querySelector('#replacement-2027-05-01')).toBeNull();
+    expect(section?.textContent).toContain('Replaced by Tuesday, 4 May 2027');
+    expect(section?.textContent).toContain('Holidays without a replacement day yet: 2.');
+  });
+
+  it('counts Saturday as a working day when it is unticked, and prints only the notice', async () => {
+    const { http, fixture, root } = await open();
+    await goTo(http, fixture, root, 2027);
+    const saturday = [...root.querySelectorAll<HTMLLabelElement>('.replacement-days label')]
+      .find((label) => label.textContent.includes('Saturday'))
+      ?.querySelector('input');
+    expect(saturday?.checked).toBe(true);
+    saturday?.click();
+    await settle(fixture);
+    expect(root.querySelector('#replacement-2027-05-01')).toBeNull();
+    expect(root.querySelector('#replacement-2027-08-15')).not.toBeNull();
+    expect(localStorage.getItem('flie.calendar.usualDaysOff')).toBe('[]');
+
+    const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+    [...root.querySelectorAll<HTMLButtonElement>('button')]
+      .find((b) => b.textContent.includes('Print the notice'))
+      ?.click();
+    expect(print).toHaveBeenCalled();
+    expect(document.body.classList.contains('printing-notice')).toBe(true);
+    window.dispatchEvent(new Event('afterprint'));
+    expect(document.body.classList.contains('printing-notice')).toBe(false);
+    print.mockRestore();
+  });
+
+  it('offers the 2028 rest days of the royal decree and, apart, those of the agreement', async () => {
+    const { http, fixture, root } = await open();
+    await goTo(http, fixture, root, 2028);
+    const decree = root.querySelector<HTMLElement>('[data-rest-days="decree"]');
+    const agreement = root.querySelector<HTMLElement>('[data-rest-days="agreement"]');
+    expect(decree?.textContent).toContain('royal decree of 4 October 2026');
+    expect(agreement?.textContent).toContain('Not shown to be binding');
+    const send = async (block: HTMLElement | null) => {
+      block?.querySelector<HTMLButtonElement>('button')?.click();
+      await settle(fixture);
+      const request = http.expectOne('/api/v1/calendar/entries');
+      const { entries } = request.request.body as {
+        entries: { kind: string; name: string; startsOn: string; origin: string }[];
+      };
+      request.flush({ entries: [], replayed: false });
+      await settle(fixture);
+      http.expectOne('/api/v1/calendar?from=2028-01-01&to=2028-12-31').flush({ entries: [] });
+      await settle(fixture);
+      return entries;
+    };
+    const fromDecree = await send(decree);
+    expect(fromDecree.map((e) => e.startsOn)).toEqual([
+      '2028-01-04',
+      '2028-01-05',
+      '2028-01-06',
+      '2028-01-07',
+      '2028-05-26',
+      '2028-10-30',
+    ]);
+    expect(fromDecree.every((e) => e.kind === 'rest-day')).toBe(true);
+    expect(fromDecree[0]?.origin).toContain('Royal decree of 4 October 2026');
+    expect(fromDecree[0]?.name).toBe('Rest day (royal decree no. 213)');
+    expect(root.textContent).toContain('Rest days added: 6.');
+
+    const fromAgreement = await send(
+      root.querySelector<HTMLElement>('[data-rest-days="agreement"]'),
+    );
+    expect(fromAgreement.map((e) => e.startsOn)).toEqual([
+      '2028-10-31',
+      '2028-11-02',
+      '2028-11-03',
+      '2028-12-27',
+      '2028-12-28',
+      '2028-12-29',
+    ]);
+    expect(fromAgreement[0]?.origin).toContain('Collective agreement of 2 July 2026');
+    expect(fromAgreement[0]?.origin).toContain('not shown to be binding');
+  });
+
+  it('shows the unofficial 2027 sector days as information beside the suggestion', async () => {
+    const { http, fixture, root } = await open();
+    await goTo(http, fixture, root, 2027);
+    const section = root.querySelector<HTMLElement>('.replacement-days');
+    expect(section?.textContent).toContain(
+      'take effect only once a royal decree makes them binding',
+    );
+    expect(section?.textContent).toContain(
+      "Unofficial and not binding: a payroll office's web page names Friday, 7 May 2027",
+    );
+    // The suggestion stays the first usual working day after the holiday.
+    expect(root.querySelector<HTMLInputElement>('#replacement-2027-05-01')?.value).toBe(
+      '2027-05-03',
+    );
+    expect(root.querySelector<HTMLInputElement>('#replacement-2027-08-15')?.value).toBe(
+      '2027-08-16',
+    );
+    expect(root.querySelector('[data-rest-days="decree"]')?.textContent).toContain('2 Nov 2027');
+    expect(root.querySelector('[data-rest-days="agreement"]')).toBeNull();
+  });
 });

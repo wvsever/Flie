@@ -142,6 +142,7 @@ describe('retention periods for plans, work orders and audit events', () => {
       endedRecordYears: null,
       officialSubmissionYears: null,
       mileageYears: null,
+      receiptYears: 7,
       version: 0,
     });
     await setPeriods(admin, { timeRecordYears: 7 });
@@ -155,6 +156,7 @@ describe('retention periods for plans, work orders and audit events', () => {
       endedRecordYears: null,
       officialSubmissionYears: null,
       mileageYears: null,
+      receiptYears: 7,
       version: 3,
     });
     await setPeriods(admin, { planYears: null });
@@ -170,6 +172,7 @@ describe('retention periods for plans, work orders and audit events', () => {
       endedRecordYears: null,
       officialSubmissionYears: null,
       mileageYears: null,
+      receiptYears: 7,
     });
   });
 
@@ -181,6 +184,7 @@ describe('retention periods for plans, work orders and audit events', () => {
       'endedRecordYears',
       'officialSubmissionYears',
       'mileageYears',
+      'receiptYears',
     ])
       for (const value of [0, 31, 1.5, '2', true]) {
         const response = await call('/api/v1/retention-policy', {

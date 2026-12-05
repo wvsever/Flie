@@ -7,6 +7,7 @@ import {
   recordCutoffs,
   TIME_RECORD_YEARS_RANGE,
 } from '../domain/retention';
+import { isReceiptYears } from '../domain/expense-receipts';
 import { hasPermission } from '../domain/roles';
 import { weekStart } from '../domain/timesheets';
 import type { Actor, Clock } from './identity-ports';
@@ -52,7 +53,9 @@ export async function updateRetentionPolicy(
     unknown
   >;
   const current = await deps.retention.getPolicy();
-  const years: { -readonly [K in keyof RetentionYears]: number | null } = {
+  const years: {
+    -readonly [K in Exclude<keyof RetentionYears, 'receiptYears'>]: number | null;
+  } = {
     timeRecordYears: current.timeRecordYears,
     planYears: current.planYears,
     workOrderYears: current.workOrderYears,
@@ -62,7 +65,7 @@ export async function updateRetentionPolicy(
     mileageYears: current.mileageYears,
   };
   // A field left out keeps its saved value, so a client that sets one period leaves the others.
-  for (const field of Object.keys(years) as (keyof RetentionYears)[]) {
+  for (const field of Object.keys(years) as (keyof typeof years)[]) {
     if (!(field in body)) continue;
     const value = body[field];
     if (
@@ -75,11 +78,18 @@ export async function updateRetentionPolicy(
       return fail({ kind: 'invalid', field, reason: 'range' });
     years[field] = value;
   }
+  // Decided receipts always have a period (ADR 0037 amendment): 1 to 30 years, never unset.
+  let receiptYears = current.receiptYears;
+  if ('receiptYears' in body) {
+    if (!isReceiptYears(body['receiptYears']))
+      return fail({ kind: 'invalid', field: 'receiptYears', reason: 'range' });
+    receiptYears = body['receiptYears'];
+  }
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isInteger(version) || version < 0)
     return fail({ kind: 'invalid', field: 'version', reason: 'integer' });
   const saved = await deps.retention.savePolicy(
-    years,
+    { ...years, receiptYears },
     version,
     actor.userId,
     new Date(deps.clock.now()).toISOString(),

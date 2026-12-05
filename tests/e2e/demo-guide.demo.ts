@@ -496,6 +496,18 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
   await expect(roofer).toContainText('Bewijs: SYNTH-WITHHOLDING-0001');
   await roofer.getByRole('button', { name: /^Eerdere controles/ }).click();
   await expect(roofer).toContainText('Dienst niet beschikbaar, geen antwoord');
+  // The project each check is for, and which companies a project links (ADR 0041 update).
+  await expect(roofer).toContainText('Project: Nieuwbouw appartementen');
+  await expect(roofer).toContainText('voor Nieuwbouw appartementen');
+  await expect(card(page, 'Gevelwerken Voorbeeld')).toContainText(
+    'Geen project verbindt dit bedrijf',
+  );
+  await card(page, 'Dakwerken Voorbeeld')
+    .getByRole('button', { name: /^Controle vastleggen/ })
+    .click();
+  await expect(page.getByLabel('Project (optioneel)').locator('option:checked')).toContainText(
+    'Nieuwbouw appartementen',
+  );
 
   const tom = await browser.newPage();
   await signInAs(tom, 'Tom Wouters');

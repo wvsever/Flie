@@ -19,6 +19,8 @@ export interface WithholdingCheck {
   readonly checkedAt: string;
   readonly outcome: CheckOutcome;
   readonly evidenceReference: string | null;
+  /** The project the check is for; null for checks without one. */
+  readonly projectId: string | null;
   readonly checkedBy: string;
   readonly checkedByName: string;
   readonly recordedAt: string;
@@ -26,9 +28,22 @@ export interface WithholdingCheck {
 
 export interface WithholdingListing {
   readonly checks: readonly WithholdingCheck[];
-  readonly counterparties: readonly { readonly companyNumber: string; readonly name: string }[];
+  readonly counterparties: readonly {
+    readonly companyNumber: string;
+    readonly name: string;
+    /** The active projects whose chain holds this company; empty when none. */
+    readonly projectIds: readonly string[];
+  }[];
+  /** Every project, so a check can name one and earlier checks show theirs. */
+  readonly projects: readonly CheckProject[];
   readonly staleAfterDays: number;
   readonly settingsVersion: number;
+}
+
+export interface CheckProject {
+  readonly id: string;
+  readonly label: string;
+  readonly active: boolean;
 }
 
 /** No check recorded, a check within the stale period, or one older than it. */
@@ -41,6 +56,8 @@ export interface CounterpartyLine {
   /** Whole days since the latest check; null without one. */
   readonly ageDays: number | null;
   readonly freshness: Freshness;
+  /** The active projects whose chain holds this company; empty when no project links it. */
+  readonly projectIds: readonly string[];
 }
 
 const DAY_MS = 86_400_000;
@@ -77,6 +94,7 @@ export function counterpartyLines(listing: WithholdingListing, now: Date): Count
       latest.set(check.companyNumber, check);
   }
   const names = new Map(listing.counterparties.map((c) => [c.companyNumber, c.name]));
+  const projects = new Map(listing.counterparties.map((c) => [c.companyNumber, c.projectIds]));
   const numbers = new Set([...names.keys(), ...latest.keys()]);
   const order: Readonly<Record<Freshness, number>> = { unknown: 0, stale: 1, fresh: 2 };
   return [...numbers]
@@ -88,6 +106,7 @@ export function counterpartyLines(listing: WithholdingListing, now: Date): Count
         latest: check,
         ageDays: check === null ? null : ageInDays(check.checkedAt, now),
         freshness: freshness(check, now, listing.staleAfterDays),
+        projectIds: projects.get(companyNumber) ?? [],
       };
     })
     .sort(
@@ -134,4 +153,34 @@ export function counterpartyNamed<C extends { readonly name: string }>(
   if (wanted === '') return null;
   const found = counterparties.filter((candidate) => comparable(candidate.name) === wanted);
   return found.length === 1 ? (found[0] ?? null) : null;
+}
+
+/**
+ * From this instant, midnight of 1 January 2027 in Belgium, each consultation of RSZ's debt data
+ * must be justifiable: only about a company the company has or is considering a contract with
+ * (Act of 27 June 1969, art. 12 § 4, inserted by the Act of 15 May 2024, art. 202).
+ */
+export const PURPOSE_FROM = Date.parse('2026-12-31T23:00:00Z');
+
+/**
+ * Whether to advise naming the project: a check made from 1 January 2027 without one (ADR 0041
+ * update of 5 December 2026). Advice only; the check is saved either way.
+ */
+export function adviseProject(checkedAt: Date, projectId: string | null): boolean {
+  return projectId === null && checkedAt.getTime() >= PURPOSE_FROM;
+}
+
+/**
+ * The project to fill in for a company: the one asked for when it exists and is active, else
+ * the only active project whose chain holds the company, else none.
+ */
+export function suggestedProject(
+  asked: string | null,
+  linked: readonly string[],
+  projects: readonly CheckProject[],
+): string | null {
+  const active = new Set(projects.filter((project) => project.active).map((p) => p.id));
+  if (asked !== null && active.has(asked)) return asked;
+  const usable = linked.filter((id) => active.has(id));
+  return usable.length === 1 ? (usable[0] ?? null) : null;
 }
