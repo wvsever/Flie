@@ -92,7 +92,13 @@ async function render(dossier: DossierAnswer, extra: Extra = {}) {
       ],
     });
     http.expectOne('/api/v1/dossier').flush(dossier);
-    http.expectOne('/api/v1/safety').flush({ qualifications: [], requirements: [] });
+    http.expectOne('/api/v1/safety').flush({
+      qualifications: [],
+      requirements: [],
+      temporaryMobile: [],
+      firstSiteDays: [],
+      profiles: [],
+    });
   };
   answer();
   // Read once, only to show each subcontractor's latest withholding check.

@@ -67,6 +67,9 @@ const BADGE: Readonly<Record<Validity, string>> = {
       gap: 0.5rem;
       align-items: center;
     }
+    summary {
+      padding: 0.6rem 0;
+    }
   `,
   template: `
     <h4 class="small">{{ i18n.t('safety.title') }}</h4>
