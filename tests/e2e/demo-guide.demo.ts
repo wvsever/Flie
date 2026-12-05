@@ -135,6 +135,28 @@ test('Tom Wouters finds the handover snags at Rijwoning Brugge, one to accept', 
   await expect(snags.locator('.snag-handover tbody tr')).toHaveCount(3);
 });
 
+test('Tom Wouters reads the validity of the papers on file at Rijwoning Brugge', async ({
+  page,
+}) => {
+  await signInAs(page, 'Tom Wouters');
+  await page.goto('/sites');
+  await page.getByRole('link', { name: /Rijwoning Brugge/ }).click();
+  const papers = page.getByRole('region', { name: 'Papieren in het dossier' });
+  const sofie = papers.getByRole('listitem').filter({ hasText: 'Sofie Janssens' }).first();
+  await expect(sofie).toContainText('Tewerkgesteld als: Gedetacheerd naar België.');
+  const own = sofie.getByRole('list', { name: /Papieren van Sofie Janssens/ });
+  await expect(own.getByRole('listitem').filter({ hasText: 'A1-attest' })).toContainText(
+    'Loopt binnenkort af',
+  );
+  await expect(sofie).toContainText('Limosa-melding');
+  const roofer = papers.getByRole('list', { name: /Papieren van Dakwerken Voorbeeld/ });
+  await expect(
+    roofer.getByRole('listitem').filter({ hasText: 'Arbeidsongevallenverzekering' }),
+  ).toContainText('Afgelopen');
+  await expect(papers.getByRole('link')).toHaveCount(0);
+  await expect(papers.getByRole('button')).toHaveCount(0);
+});
+
 test('Kevin Vermeulen sees the revoked snag link the roofer opened twice', async ({ page }) => {
   await signInAs(page, 'Kevin Vermeulen');
   await page.goto('/sites');

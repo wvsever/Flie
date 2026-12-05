@@ -78,6 +78,15 @@ export interface SiteStore {
   ): Promise<boolean | 'conflict'>;
 
   listEngagements(workerId?: string): Promise<Engagement[]>;
+  /**
+   * The given workers, all their engagements and the employers of those engagements, read by id
+   * so that no list limit applies (BC4's site dossier, ADR 0031).
+   */
+  crewRecords(workerIds: readonly string[]): Promise<{
+    readonly workers: Worker[];
+    readonly engagements: Engagement[];
+    readonly employers: Employer[];
+  }>;
   getEngagement(id: string): Promise<Engagement | null>;
   createEngagement(actorId: string, engagement: Engagement, now: string): Promise<void>;
   endEngagement(

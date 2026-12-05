@@ -313,6 +313,39 @@ describe("a site's papers on the site page", () => {
     expect(nia?.engagement).toBeNull();
   });
 
+  it('keeps the crew whole when the installation has more workers and engagements than a list holds', async () => {
+    // 1,200 older workers with four engagements each, named and dated to sort before the crew.
+    await run(
+      `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 1200)
+       INSERT INTO workers (id, display_name, active, created_at, updated_at)
+       SELECT printf('f0000000-0000-4000-8000-%012d', i), printf('Aaa filler %04d (demo)', i), 1, ?, ?
+       FROM n`,
+      STAMP,
+      STAMP,
+    );
+    await run(
+      `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 4800)
+       INSERT INTO engagements (id, worker_id, employer_id, starts_on, ends_on, created_at, updated_at)
+       SELECT printf('e0000000-0000-4000-8000-%012d', i),
+              printf('f0000000-0000-4000-8000-%012d', (i - 1) % 1200 + 1), ?, '2000-01-01', '2000-12-31', ?, ?
+       FROM n`,
+      EMPLOYER.own,
+      STAMP,
+      STAMP,
+    );
+    const site = await answer(SITE.harbour, supervisor);
+    expect(site.crew.map((member) => member.workerId).sort()).toEqual(
+      [WORKER.sam, WORKER.robin, WORKER.kim, WORKER.jo, WORKER.pat, WORKER.nia].sort(),
+    );
+    expect(site.crew.find((member) => member.workerId === WORKER.kim)?.engagement).toMatchObject({
+      employerId: EMPLOYER.roofing,
+      postingStatus: 'posted',
+    });
+    expect(site.crew.find((member) => member.workerId === WORKER.pat)?.engagement?.startsOn).toBe(
+      addDays(today, 10),
+    );
+  });
+
   it('never carries a reference, country, note, checker or document id', async () => {
     const response = await read(SITE.harbour, supervisor);
     const text = await response.clone().text();
