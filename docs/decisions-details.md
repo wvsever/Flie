@@ -1069,3 +1069,23 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — All BC tickets, from the third reading of 5 December 2026 on.
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#cross-cutting-user-experience)
+
+## D-dd972594-b1a3-4bd2-a663-0ae1940626e5
+
+**Flie also uses the law to the company's advantage: entitlements, protections and client proofs**
+
+**Status** — Decided by the project owner on 5 December 2026. Complements [D-12e7a390-6c44-4374-8d12-bb8707892302](#d-12e7a390-6c44-4374-8d12-bb8707892302) (administrative burden).
+
+**Decision and reason** — The texts Flie reads impose duties, and they also give the company rights that small companies often miss. Where a text read gives such a right, Flie surfaces it at the moment it applies, from data it already holds:
+
+- **Money to claim or keep:** compensations, fund refunds, reduced rates and premiums, with who claims from whom and the deadline.
+- **Protections:** payment terms and late-payment interest, price revision, limits on liability, exemptions and lighter regimes the company qualifies for, and time limits that run against the other side.
+- **Proofs that win work:** documents a client needs for a premium, a tax rate or a permit, prepared from the job's records so the company can hand them over.
+
+**Conditions** — Within the same rules as every legal feature: a right is shown only when its instrument, article and effective date are recorded; Flie shows a suggestion or a reminder with its source and never claims, files, invoices or pays on the company's behalf ([D-bf59c872-9df9-4bde-b484-8a3a0a404375](#d-bf59c872-9df9-4bde-b484-8a3a0a404375)); nothing is validated by a specialist, and the company or its advisers decide. Proposals carry a rough yearly value as a stated estimate, or unknown.
+
+**Alternatives considered** — Treating legal texts only as duties to comply with.
+
+**Affected tickets** — All BC tickets, from the third reading of 5 December 2026 on.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#cross-cutting-user-experience)
