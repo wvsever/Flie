@@ -464,10 +464,17 @@ export interface PayPeriod {
 }
 
 /**
- * The longest pay period Flie builds: blue-collar workers are paid at least twice a month, at most
- * sixteen days apart (Act of 12 April 1965, art. 9; ADR 0023, amendment of 5 December 2026).
+ * The longest gap between two payments to workers other than white-collar employees: at least
+ * twice a month, at most sixteen days apart (Act of 12 April 1965, art. 9). It is a gap between
+ * payments, not a period length: a longer period still builds, with a note (ADR 0023, amendment
+ * of 5 December 2026). Flie records no payment dates and checks neither the gap nor the pay day.
  */
-export const MAX_PERIOD_DAYS = 16;
+export const PAYMENT_GAP_DAYS = 16;
+
+/** The number of days in a period, first and last day included. */
+export function periodLength(period: PayPeriod): number {
+  return Math.round((Date.parse(period.to) - Date.parse(period.from)) / 86_400_000) + 1;
+}
 
 /** The last day of a month (`YYYY-MM`). */
 function lastOfMonth(month: string): string {
@@ -488,14 +495,15 @@ export function halfMonthPeriods(month: string): readonly [PayPeriod, PayPeriod]
   ];
 }
 
+const isDate = (date: string): boolean =>
+  /^\d{4}-\d{2}-\d{2}$/.test(date) && shiftDays(date, 0) === date;
+
 /**
- * A company-set period: `days` days from `start`, the first day included. Null when the start is
- * not a real date or the length is not a whole number from 1 to 16.
+ * A period the company sets, from its first to its last day, of any length. Null only when a date
+ * is not a real date or the last day is before the first.
  */
-export function customPeriod(start: string, days: number): PayPeriod | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || shiftDays(start, 0) !== start) return null;
-  if (!Number.isInteger(days) || days < 1 || days > MAX_PERIOD_DAYS) return null;
-  return { from: start, to: shiftDays(start, days - 1) };
+export function customPeriod(from: string, to: string): PayPeriod | null {
+  return isDate(from) && isDate(to) && from <= to ? { from, to } : null;
 }
 
 /** The Mondays of the weeks that overlap a period, in order. */

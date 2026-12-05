@@ -1,6 +1,6 @@
 # ADR 0018 — CIaO adapter
 
-Status: proposed for ticket BE2, 30 November 2026. Register entry: [D-032031c5-a4cf-482f-a475-f20ff84d2984](../decisions-details.md#d-032031c5-a4cf-482f-a475-f20ff84d2984). Builds on [ADR 0017](0017-official-attendance-ports.md). Not exercised against RSZ: acceptance in simulation is BE3.
+Status: proposed for ticket BE2, 30 November 2026, and accepted by the project owner on 5 December 2026. Register entry: [D-032031c5-a4cf-482f-a475-f20ff84d2984](../decisions-details.md#d-032031c5-a4cf-482f-a475-f20ff84d2984). Builds on [ADR 0017](0017-official-attendance-ports.md). Not exercised against RSZ: acceptance in simulation is BE3.
 
 ## Context
 

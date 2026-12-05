@@ -123,7 +123,7 @@ Recorded, not changed:
 
 ## Amendment: the chain decides the role (4 December 2026)
 
-Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data. Follows the owner's rule that legal rules advise and reuse what Flie holds ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data. Follows the owner's rule that legal rules advise and reuse what Flie holds ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
 
 The AI review above made the rule unknown (`contract-role-conflict`) when the chain marks the company with another role than the project's own field. That asked the office to keep two records of one fact in step, and the project's field is now hidden once the chain marks the company ([ADR 0030 amendment](0030-project-chain.md#amendment-one-reference-rule-the-chain-decides-and-a-sites-declaration-starts-from-it-4-december-2026)), so the conflict could not be resolved on the page. Changed:
 

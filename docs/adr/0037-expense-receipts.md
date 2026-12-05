@@ -24,7 +24,7 @@ Not in this slice: resubmitting a rejected receipt, receipts for a site the work
 
 ## Amendment: correcting a rejected receipt and other days on the phone (3 December 2026)
 
-Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data so the owner can try it before deciding; nothing of it is deployed. Register entry: [D-dd90e146-65c5-4933-921b-3cad7fed7574](../decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574).
+Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data; nothing of it is deployed. Register entry: [D-dd90e146-65c5-4933-921b-3cad7fed7574](../decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574).
 
 The first slice said that a decided receipt is never edited and that a worker who made a mistake submits a new one. In practice a rejection is usually about a typing slip (the amount, the day, the site) on a receipt the worker still has in hand, and a second receipt for the same purchase leaves the reviewer two records to compare and the accountant a duplicate to avoid. This amendment lets the worker correct a **rejected** receipt and send it again, keeping what was rejected and why. An approved receipt is still never edited.
 
@@ -39,13 +39,43 @@ Not in this amendment: correcting an approved receipt, a reviewer changing a rec
 
 ## Amendment: a link to each photo in the accountant's file, and the retention question (4 December 2026)
 
-Status: proposed on 4 December 2026, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+Status: proposed on 4 December 2026 and accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
 
 - **Photo links.** The accountant's CSV gains a last column, `receiptImage`, with the address of the receipt's photo in Flie (`/api/v1/expense-receipts/{id}/image` on the installation's own address) while the photo is kept, and empty once retention has deleted it. The file holds no image and no token: the address opens only for someone signed in whom the server lets see that receipt, as on the review page, so nothing private is exposed by sharing the file. An accountant without an account sees nothing behind it.
 - **Retention.** Decided receipts are deleted with their photos after the photo retention period, 730 days by default, while bookkeeping supporting documents are probably kept longer. That is recorded once as an open question with its next step, [Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](../open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb); nothing changes in the flow.
 
 ## Proposed amendment: a retention setting for decided receipts (5 December 2026)
 
-Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance. Nothing is built. The decision above stays in force; nothing here has been validated by a specialist.
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day; corrected on 5 December 2026 after an AI second reading. Nothing is built yet, and the decision above applies until it is. Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
 
-Receipts are bookkeeping supporting documents that Belgian texts keep seven years (VAT Code art. 60, Economic Law Code art. III.86, Income Tax Code art. 315; [legal sources](../legal-sources.md#retention-of-invoices-and-supporting-documents-vat-code-economic-law-code-income-tax-code)), while a decided receipt is deleted after the photo retention period, 730 days by default. Proposal: decided receipts get a retention setting of their own, separate from work-order photos, so a company can keep receipts seven years without keeping every site photo as long, with the reference text of the [ADR 0012 proposal](0012-record-retention.md#proposed-amendment-the-periods-read-in-the-law-shown-next-to-each-setting-5-december-2026) beside it. Its default, and whether the storage budget counts receipts, are for the owner; whether a receipt photo is a kept document is for the company's accountant.
+This is an AI reading of the saved texts, not legal validation. The project has no legal adviser.
+
+**Why.** A decided receipt is deleted with its photo after the photo retention period, 730 days by default. Three texts keep such documents seven years ([legal sources](../legal-sources.md#retention-of-invoices-and-supporting-documents-vat-code-economic-law-code-income-tax-code)):
+
+- **Economic Law Code art. III.86:** supporting documents are "zeven jaar bewaard, in origineel of in afschrift".
+- **VAT Code art. 60, § 3:** invoices are kept "gedurende zeven jaar te rekenen vanaf 1 januari van het jaar volgend op de datum van uitreiking".
+- **Income Tax Code art. 315:** books and documents are kept "tot het verstrijken van het zevende jaar of boekjaar volgend op het belastbaar tijdperk".
+
+**The setting.** Decided receipts get a retention setting of their own under **Settings → Record retention**, separate from work-order photos. A company can then keep receipts seven years without keeping every site photo as long.
+
+- **Whole years, counted to the end of a year.** The setting is a number of years from 1 to 30, as for time records ([ADR 0012](0012-record-retention.md)). A receipt is deleted, with its photo and audit events, after 31 December of that many years after the year it was decided. Nothing is counted in days.
+- **Default: seven.** A receipt approved in 2026 is kept until 31 December 2033.
+- **Why the year of the decision.** Art. 315 counts from the taxable period the cost belongs to, not from the receipt's date. Flie does not know that period. A worker may hand in a receipt up to 366 days after the expense, so the cost may be booked a year after its date. The decision is never earlier than the receipt, so counting from its year covers both the VAT count and a cost booked in the year it was approved. It may keep a receipt one year longer than needed.
+- **A financial year that is not the calendar year** can end later than 31 December of the seventh year. The reference text suggests eight years for that case.
+- **Nothing blocks.** The administrator may save a shorter or longer period, and each change is audited. A waiting receipt is still never deleted by age.
+- **Storage.** Receipts keep counting in the photo storage budget ([ADR 0010](0010-work-order-photos.md)) unless the owner decides otherwise when this is built. Kept longer, they use more of it; the storage estimate has not been measured.
+
+**No default of fifteen or twenty-five years.** Royal decree no. 3, art. 11, § 4, read on 5 December 2026, sets longer periods for one group only: "de belastingplichtige die de aftrek van de belasting geheven van onroerende bedrijfsmiddelen heeft verricht". That person keeps the documents on those transactions "gedurende vijftien jaar", and "die termijn bedraagt vijfentwintig jaar" for the transactions of art. 9, § 3 of the decree. The period can start as late as "1 januari van het jaar waarin het bedrijfsmiddel in gebruik werd genomen".
+
+- **Most receipts are outside it.** Parking, fuel, tolls, tickets, meals and material used on a customer's site are not costs of a building the company owns. A receipt for a tool is about a movable good. Art. 11, § 4 names only immovable investment goods, and no longer period was read for tools, vans or machines.
+- **One case may be inside it.** A crew that builds or renovates the company's own depot, workshop or office may hand in receipts for that site. If the company deducts that VAT, those receipts could be documents kept fifteen or twenty-five years. Whether a till receipt counts at all is the accountant's question.
+- **Flie cannot tell.** It does not know which site is the company's own building, whether VAT was deducted or when the building was taken into use. It adds no field to ask. Art. 9 of the decree, which says which transactions carry which period, was not read.
+- **So the default stays seven.** Keeping every receipt twenty-five years for a rare case would hold workers' names and photos far longer than the other texts ask. The reference text names the longer periods instead and tells the company to keep those documents in its own accounts.
+
+**Reference text.** The setting shows the reference text of the [ADR 0012 amendment](0012-record-retention.md#proposed-amendment-the-periods-read-in-the-law-shown-next-to-each-setting-5-december-2026), with three lines of its own:
+
+> Flie keeps a working copy of a receipt. It is not your invoice archive: keep the paper or the original with your accounts as before. If your financial year is not the calendar year, set eight years. Receipts for a building of your own may need fifteen or twenty-five years; give those to your accountant before Flie deletes them.
+
+**Paper and photo.** VAT Code art. 60, § 5 asks that "de authenticiteit van de herkomst, de integriteit van de inhoud, en de leesbaarheid van de factuur" stay guaranteed until the period ends. Whether a phone photo meets that, and so may replace the paper, stays the accountant's question. The page never suggests throwing the paper away.
+
+**Still unknown.** Whether a receipt photo in Flie is the company's kept copy; royal decree no. 3, arts. 6 and 9; and the points listed as not read in the ADR 0012 amendment.

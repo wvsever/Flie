@@ -36,7 +36,7 @@ Three tools were weighed: the browser's built-in, on-device translator (the Tran
 
 ## Amendment: fewer steps for the sender (4 December 2026)
 
-Status: proposed on 4 December 2026, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+Status: proposed on 4 December 2026 and accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
 
 - **Confirmation by default only for safety notes.** **Ask each person to confirm they read it** starts off for an instruction and on for a safety note, and follows the kind when the sender changes it; the sender can still tick or untick it. The server is unchanged: it records what the sender chose.
 - **No checkbox for suggested versions.** The form no longer asks the sender to tick **I read the suggested versions and they say what I mean** before sending. The version keeps its `suggested` mark, which the crew sees with the text, and a plain note under the version says it was suggested and asks the sender to read it. The worker's card now says the translation was suggested and *sent* by the sender, not *checked*, since Flie no longer records a separate check.

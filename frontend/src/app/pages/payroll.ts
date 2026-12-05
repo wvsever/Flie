@@ -18,9 +18,10 @@ import {
   expectedTotals,
   halfMonthPeriods,
   hoursAndMinutes,
-  MAX_PERIOD_DAYS,
+  PAYMENT_GAP_DAYS,
   monthPeriod,
   payrollCsv,
+  periodLength,
   periodPayrollFile,
   reconcile,
   weeksOfPeriod,
@@ -284,76 +285,58 @@ import { PayrollMappingEditor } from './payroll-mapping';
               aria-labelledby="payroll-period-heading"
               (submit)="$event.preventDefault(); downloadPeriod()"
             >
-              <div class="field">
-                <label class="field-label" for="payroll-period">{{
-                  i18n.t('payroll.periodChoice')
-                }}</label>
-                <select id="payroll-period" (change)="periodKind.set($any($event.target).value)">
-                  <option value="first" [selected]="periodKind() === 'first'">
-                    {{ i18n.t('payroll.periodFirst') }}
-                  </option>
-                  <option value="second" [selected]="periodKind() === 'second'">
-                    {{ i18n.t('payroll.periodSecond') }}
-                  </option>
-                  <option value="own" [selected]="periodKind() === 'own'">
-                    {{ i18n.t('payroll.periodOwn', { max: maxDays }) }}
-                  </option>
-                </select>
+              <div
+                class="payroll-presets"
+                role="group"
+                [attr.aria-label]="i18n.t('payroll.periodPresets')"
+              >
+                <button type="button" class="btn btn-secondary" (click)="preset(0)">
+                  {{ i18n.t('payroll.periodFirst') }}
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="preset(1)">
+                  {{ i18n.t('payroll.periodSecond') }}
+                </button>
               </div>
-              @if (periodKind() === 'own') {
-                <div class="field">
-                  <label class="field-label" for="payroll-period-start">{{
-                    i18n.t('payroll.periodStart')
-                  }}</label>
-                  <input
-                    id="payroll-period-start"
-                    type="date"
-                    required
-                    [value]="periodStart()"
-                    (input)="periodStart.set($any($event.target).value)"
-                  />
-                </div>
-                <div class="field">
-                  <label class="field-label" for="payroll-period-days">{{
-                    i18n.t('payroll.periodDays', { max: maxDays })
-                  }}</label>
-                  <input
-                    id="payroll-period-days"
-                    type="number"
-                    inputmode="numeric"
-                    min="1"
-                    [max]="maxDays"
-                    step="1"
-                    required
-                    [value]="periodDays()"
-                    (input)="periodDays.set(+$any($event.target).value)"
-                  />
-                </div>
-              } @else {
-                <div class="field">
-                  <label class="field-label" for="payroll-period-month">{{
-                    i18n.t('payroll.periodMonth')
-                  }}</label>
-                  <input
-                    id="payroll-period-month"
-                    type="month"
-                    required
-                    [value]="periodMonth()"
-                    (input)="periodMonth.set($any($event.target).value)"
-                  />
-                </div>
-              }
+              <div class="field">
+                <label class="field-label" for="payroll-period-from">{{
+                  i18n.t('payroll.periodFrom')
+                }}</label>
+                <input
+                  id="payroll-period-from"
+                  type="date"
+                  required
+                  [value]="periodFrom()"
+                  (input)="periodFrom.set($any($event.target).value)"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label" for="payroll-period-to">{{
+                  i18n.t('payroll.periodTo')
+                }}</label>
+                <input
+                  id="payroll-period-to"
+                  type="date"
+                  required
+                  [value]="periodTo()"
+                  (input)="periodTo.set($any($event.target).value)"
+                />
+              </div>
               @if (period(); as period) {
                 <p class="small">
                   {{
                     i18n.t('payroll.periodRange', {
                       from: i18n.formatLocalDate(period.from),
                       to: i18n.formatLocalDate(period.to),
+                      n: periodDays(),
                     })
                   }}
                 </p>
+                <!-- A note, never a block: a longer period still builds (ADR 0023, amendment of 5 December 2026). -->
+                @if (periodDays() > gapDays) {
+                  <p class="notice">{{ i18n.t('payroll.periodGap', { max: gapDays }) }}</p>
+                }
               } @else {
-                <p class="small">{{ i18n.t('payroll.periodInvalid', { max: maxDays }) }}</p>
+                <p class="small">{{ i18n.t('payroll.periodInvalid') }}</p>
               }
               <p>
                 <button
@@ -364,7 +347,8 @@ import { PayrollMappingEditor } from './payroll-mapping';
                   {{ i18n.t('payroll.periodDownload') }}
                 </button>
               </p>
-              <p class="muted small">{{ i18n.t('payroll.periodHint', { max: maxDays }) }}</p>
+              <p class="muted small">{{ i18n.t('payroll.periodHint') }}</p>
+              <p class="muted small">{{ i18n.t('payroll.periodCatchUp') }}</p>
               @if (periodMessage(); as message) {
                 <p class="notice" [class.notice-error]="message.error" role="status">
                   {{ message.text }}
@@ -398,6 +382,11 @@ import { PayrollMappingEditor } from './payroll-mapping';
       text-align: left;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
+    }
+    .payroll-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
     .payroll-differs td,
     .payroll-differs th {
@@ -460,20 +449,19 @@ export class Payroll implements OnInit {
   protected readonly monthBusy = signal(false);
   protected readonly monthMessage = signal<{ text: string; error: boolean } | null>(null);
   /**
-   * The pay-period file (ADR 0023, amendment of 5 December 2026): the 1st to the 15th or the 16th
-   * to the end of a month, or a period the company sets of at most 16 days.
+   * The pay-period file (ADR 0023, amendment of 5 December 2026): any first and last day, with
+   * presets for the 1st to the 15th and the 16th to the end of the month. A period longer than
+   * the 16 days the Act allows between payments still builds, with a note.
    */
-  protected readonly maxDays = MAX_PERIOD_DAYS;
-  protected readonly periodKind = signal<'first' | 'second' | 'own'>('first');
-  protected readonly periodMonth = signal(this.week().slice(0, 7));
-  protected readonly periodStart = signal(this.week());
-  protected readonly periodDays = signal(14);
-  protected readonly period = computed((): PayPeriod | null => {
-    const kind = this.periodKind();
-    if (kind === 'own') return customPeriod(this.periodStart(), this.periodDays());
-    const month = this.periodMonth();
-    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return null;
-    return halfMonthPeriods(month)[kind === 'first' ? 0 : 1];
+  protected readonly gapDays = PAYMENT_GAP_DAYS;
+  protected readonly periodFrom = signal(halfMonthPeriods(this.week().slice(0, 7))[0].from);
+  protected readonly periodTo = signal(halfMonthPeriods(this.week().slice(0, 7))[0].to);
+  protected readonly period = computed((): PayPeriod | null =>
+    customPeriod(this.periodFrom(), this.periodTo()),
+  );
+  protected readonly periodDays = computed(() => {
+    const period = this.period();
+    return period === null ? 0 : periodLength(period);
   });
   protected readonly periodBusy = signal(false);
   protected readonly periodMessage = signal<{ text: string; error: boolean } | null>(null);
@@ -565,6 +553,17 @@ export class Payroll implements OnInit {
       this.monthBusy,
       this.monthMessage,
     );
+  }
+
+  /** Fills the dates with a half of the month of the first day chosen (or of the week shown). */
+  protected preset(half: 0 | 1): void {
+    const from = this.periodFrom();
+    const month = /^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(from)
+      ? from.slice(0, 7)
+      : this.week().slice(0, 7);
+    const period = halfMonthPeriods(month)[half];
+    this.periodFrom.set(period.from);
+    this.periodTo.set(period.to);
   }
 
   /** The pay period's file, built like the month's from the weeks that overlap the period. */

@@ -1199,19 +1199,20 @@ export const pagesFr: PageMessages = {
     'Les lignes sans code, dans les semaines commençant le {weeks}, ont un code vide : complétez-le dans votre outil de paie.',
   'payroll.monthReady': 'Fichier construit avec {n} lignes.',
   'payroll.periodTitle': 'Période de paie',
-  'payroll.periodChoice': 'Période',
+  'payroll.periodPresets': 'Choix rapides',
   'payroll.periodFirst': 'Du 1er au 15 du mois',
   'payroll.periodSecond': 'Du 16 à la fin du mois',
-  'payroll.periodOwn': 'Période propre de {max} jours au plus',
-  'payroll.periodMonth': 'Mois de la période',
-  'payroll.periodStart': 'Premier jour de la période',
-  'payroll.periodDays': 'Nombre de jours (1 à {max})',
-  'payroll.periodRange': 'Du {from} au {to}.',
-  'payroll.periodInvalid':
-    'Choisissez un mois, ou un premier jour et une durée de 1 à {max} jours.',
+  'payroll.periodFrom': 'Premier jour de la période',
+  'payroll.periodTo': 'Dernier jour de la période',
+  'payroll.periodRange': 'Du {from} au {to} : {n} jours.',
+  'payroll.periodInvalid': 'Choisissez un premier jour et un dernier jour égal ou postérieur.',
+  'payroll.periodGap':
+    'Cette période dépasse {max} jours ; le fichier est tout de même construit. Les paiements aux travailleurs autres que les employés sont espacés de seize jours au plus (loi du 12 avril 1965, art. 9). Un acompte avec un décompte mensuel est une façon d’y répondre. Le jour de paie découle d’une convention collective ou, comme le laissent les accords de la CP 124 lus ici, du règlement de travail de l’entreprise, pour lequel la loi fixe comme limite le septième jour ouvrable après la période. Flie n’enregistre aucune date de paiement et ne vérifie donc ni l’intervalle ni le jour de paie.',
   'payroll.periodDownload': 'Télécharger le fichier de la période de paie',
   'payroll.periodHint':
-    'Les ouvriers sont payés au moins deux fois par mois, à {max} jours d’intervalle au plus. Construit sur cet appareil à partir de chaque semaine qui touche la période, chaque semaine vérifiée comme ci-dessus ; une semaine à cheval sur le bord de la période ne donne que ses jours dans la période.',
+    'Construit sur cet appareil à partir de chaque semaine qui touche la période, chaque semaine vérifiée comme ci-dessus ; une semaine à cheval sur le bord de la période ne donne que ses jours dans la période.',
+  'payroll.periodCatchUp':
+    'Les minutes restent sur le jour où elles ont été prestées. Les heures qu’un travailleur prend en repos compensatoire sont payées lorsque le repos est accordé (arrêté royal n° 213, art. 7) ; votre secrétariat social l’applique.',
   'payroll.periodEmpty': 'Pas encore d’heures ni de congés approuvés dans cette période.',
   'payroll.agencyLink':
     'Factures des agences d’intérim : les heures facturées à côté des heures approuvées',

@@ -81,23 +81,37 @@ test('an administrator maps payroll codes, and approved leave exports as a recon
   );
   expect(csv).toContain(`"Robin Worker (demo)","${day}","holiday","EX-200"`);
 
-  // The pay period of the holiday: the half of the month it falls in, at most 16 days.
-  const half = Number(day.slice(8, 10)) <= 15 ? 'first' : 'second';
+  // The pay period of the holiday: the half of the month it falls in, from a preset.
+  const second = Number(day.slice(8, 10)) > 15;
   const period = exportCard.getByRole('form', { name: 'Pay period' });
-  await period.getByLabel('Period', { exact: true }).selectOption(half);
-  await period.getByLabel('Month of the period').fill(day.slice(0, 7));
-  await expect(period).toContainText(/From .+ to .+\./);
+  await period.getByLabel('First day of the period').fill(day);
+  await period
+    .getByRole('button', {
+      name: second ? '16th to the end of the month' : '1st to 15th of the month',
+    })
+    .click();
+  const from = `${day.slice(0, 7)}-${second ? '16' : '01'}`;
+  await expect(period.getByLabel('First day of the period')).toHaveValue(from);
+  await expect(period).toContainText(/From .+ to .+: \d+ days\./);
+  await expect(period).toContainText('catch-up rest');
   const [periodDownload] = await Promise.all([
     admin.waitForEvent('download'),
     period.getByRole('button', { name: 'Download the file for the pay period' }).click(),
   ]);
-  const from = half === 'first' ? `${day.slice(0, 7)}-01` : `${day.slice(0, 7)}-16`;
   expect(periodDownload.suggestedFilename()).toMatch(
     new RegExp(`^flie-payroll-${from}-to-${day.slice(0, 7)}-\\d{2}\\.csv$`),
   );
   const periodCsv = await readFile(await periodDownload.path(), 'utf8');
   expect(periodCsv).toContain(`"Robin Worker (demo)","${day}","holiday","EX-200"`);
   await expect(period.getByRole('status')).toContainText('File built with');
+
+  // A period longer than 16 days is not refused: it builds, with a note on the gap between payments.
+  await period.getByLabel('First day of the period').fill(`${day.slice(0, 7)}-01`);
+  await period.getByLabel('Last day of the period').fill(`${day.slice(0, 7)}-28`);
+  await expect(period).toContainText('This period is longer than 16 days');
+  await expect(
+    period.getByRole('button', { name: 'Download the file for the pay period' }),
+  ).toBeEnabled();
   await expectNoAxeViolations(admin);
   await adminContext.close();
 });

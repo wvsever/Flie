@@ -6,7 +6,8 @@ import {
   customPeriod,
   expectedTotals,
   halfMonthPeriods,
-  MAX_PERIOD_DAYS,
+  PAYMENT_GAP_DAYS,
+  periodLength,
   hoursAndMinutes,
   monthPayrollFile,
   payrollCsv,
@@ -14,7 +15,6 @@ import {
   reconcile,
   weeksOfMonth,
   weeksOfPeriod,
-  type PayPeriod,
   type PayrollKind,
   type PayrollWeek,
 } from './payroll';
@@ -408,10 +408,8 @@ function csvLines(
     });
 }
 
-describe('the payroll file of a pay period of at most 16 days (ADR 0023, amendment of 5 December 2026)', () => {
-  it('cuts every month into the 1st to the 15th and the 16th to its last day, never longer than 16 days', () => {
-    const length = (period: PayPeriod): number =>
-      (Date.parse(period.to) - Date.parse(period.from)) / 86_400_000 + 1;
+describe('the payroll file of a pay period (ADR 0023, amendment of 5 December 2026)', () => {
+  it('cuts every month into the 1st to the 15th and the 16th to its last day', () => {
     const cases: [string, string, number][] = [
       ['2027-02', '2027-02-28', 13],
       ['2028-02', '2028-02-29', 14],
@@ -422,21 +420,29 @@ describe('the payroll file of a pay period of at most 16 days (ADR 0023, amendme
       const [first, rest] = halfMonthPeriods(month);
       expect(first).toEqual({ from: `${month}-01`, to: `${month}-15` });
       expect(rest).toEqual({ from: `${month}-16`, to: last });
-      expect(length(first)).toBe(15);
-      expect(length(rest)).toBe(second);
-      expect(length(rest)).toBeLessThanOrEqual(MAX_PERIOD_DAYS);
+      expect(periodLength(first)).toBe(15);
+      expect(periodLength(rest)).toBe(second);
+      // Sixteen days is the gap between payments, which every half month stays within.
+      expect(periodLength(rest)).toBeLessThanOrEqual(PAYMENT_GAP_DAYS);
     }
   });
 
-  it('takes a company-set period of 1 to 16 days from a real start date, and refuses anything else', () => {
-    expect(customPeriod('2026-12-24', 16)).toEqual({ from: '2026-12-24', to: '2027-01-08' });
-    expect(customPeriod('2026-06-15', 1)).toEqual({ from: '2026-06-15', to: '2026-06-15' });
-    expect(customPeriod('2028-02-20', 10)).toEqual({ from: '2028-02-20', to: '2028-02-29' });
-    expect(customPeriod('2026-06-15', 17)).toBeNull();
-    expect(customPeriod('2026-06-15', 0)).toBeNull();
-    expect(customPeriod('2026-06-15', 2.5)).toBeNull();
-    expect(customPeriod('2026-02-30', 5)).toBeNull();
-    expect(customPeriod('', 5)).toBeNull();
+  it('takes any company-set first and last day, longer than 16 days too, and refuses only impossible dates', () => {
+    expect(customPeriod('2026-12-24', '2027-01-08')).toEqual({
+      from: '2026-12-24',
+      to: '2027-01-08',
+    });
+    expect(customPeriod('2026-06-15', '2026-06-15')).toEqual({
+      from: '2026-06-15',
+      to: '2026-06-15',
+    });
+    const long = customPeriod('2026-06-01', '2026-07-31');
+    expect(long).toEqual({ from: '2026-06-01', to: '2026-07-31' });
+    expect(long === null ? 0 : periodLength(long)).toBe(61);
+    expect(customPeriod('2028-02-20', '2028-02-29')).not.toBeNull();
+    expect(customPeriod('2026-06-15', '2026-06-14')).toBeNull();
+    expect(customPeriod('2026-02-30', '2026-03-05')).toBeNull();
+    expect(customPeriod('', '2026-06-15')).toBeNull();
   });
 
   it('reads every week that overlaps the period', () => {
@@ -503,6 +509,10 @@ describe('the payroll file of a pay period of at most 16 days (ADR 0023, amendme
     expect(ana?.exported).toBe(1700 * 3);
     // The month's file holds the same lines as its two halves.
     expect(csvLines(monthPayrollFile('2026-06', weeks).csv)).toHaveLength(lines.length);
+    // A company-set period longer than 16 days still builds: June as one period is the month file.
+    expect(periodPayrollFile({ from: '2026-06-01', to: '2026-06-30' }, weeks).csv).toBe(
+      monthPayrollFile('2026-06', weeks).csv,
+    );
   });
 
   it('lists a week whose totals differ and one without a code, and never drops their lines silently', () => {

@@ -1166,18 +1166,20 @@ export const pagesEn = {
     'Lines without a code, in the weeks starting {weeks}, have an empty code: fill it in your payroll tool.',
   'payroll.monthReady': 'File built with {n} lines.',
   'payroll.periodTitle': 'Pay period',
-  'payroll.periodChoice': 'Period',
+  'payroll.periodPresets': 'Presets',
   'payroll.periodFirst': '1st to 15th of the month',
   'payroll.periodSecond': '16th to the end of the month',
-  'payroll.periodOwn': 'Own period of at most {max} days',
-  'payroll.periodMonth': 'Month of the period',
-  'payroll.periodStart': 'First day of the period',
-  'payroll.periodDays': 'Number of days (1 to {max})',
-  'payroll.periodRange': 'From {from} to {to}.',
-  'payroll.periodInvalid': 'Choose a month, or a first day and a length of 1 to {max} days.',
+  'payroll.periodFrom': 'First day of the period',
+  'payroll.periodTo': 'Last day of the period',
+  'payroll.periodRange': 'From {from} to {to}: {n} days.',
+  'payroll.periodInvalid': 'Choose a first day and a last day on or after it.',
+  'payroll.periodGap':
+    "This period is longer than {max} days; the file still builds. Payments to workers other than white-collar employees are at most sixteen days apart (Act of 12 April 1965, art. 9). An advance with a monthly settlement is one way to meet this. The pay day comes from a collective agreement or, as the PC 124 agreements read here leave it, from the company's work rules, for which the Act sets a ceiling of the seventh working day after the period. Flie records no payment dates, so it does not check the gap or the pay day.",
   'payroll.periodDownload': 'Download the file for the pay period',
   'payroll.periodHint':
-    "Blue-collar workers are paid at least twice a month, at most {max} days apart. Built on this device from each week that overlaps the period, every week checked as above; a week that crosses the period's edge gives only its days inside the period.",
+    "Built on this device from each week that overlaps the period, every week checked as above; a week that crosses the period's edge gives only its days inside the period.",
+  'payroll.periodCatchUp':
+    'Minutes stay on the day they were worked. Hours a worker takes as catch-up rest are paid when the rest is granted (royal decree no. 213, art. 7); your payroll office applies this.',
   'payroll.periodEmpty': 'No approved hours or leave in this period yet.',
   'payroll.agencyLink':
     'Agency invoices: compare the hours agencies invoice with the approved hours',
