@@ -10,15 +10,7 @@ Items 1 to 25, the amendments already built and tested, were accepted by the pro
 
 ## 2. From the reading of 5 December 2026, not built
 
-Items 27, 32, 33, 35 and 43 were accepted by the project owner on 5 December 2026; their ADRs and construction-plan rows record them as they are built.
-
-Proposed changes to accepted designs, grounded in the texts in `legal-sources/`. Accepting one makes it part of the design for the next slice of its ticket.
-
-- [ ] **26.** ADR 0012: [the periods read in the law, shown next to each setting](adr/0012-record-retention.md#proposed-amendment-the-periods-read-in-the-law-shown-next-to-each-setting-5-december-2026)
-- [ ] **28.** ADR 0024: [days that are not holiday days](adr/0024-absence-requests.md#proposed-amendment-days-that-are-not-holiday-days-5-december-2026)
-- [ ] **29.** ADR 0032: [next action for a posted worker without a Limosa reference](adr/0032-ready-to-start-check.md#proposed-amendment-next-action-for-a-posted-worker-without-a-limosa-reference-5-december-2026)
-- [ ] **30.** ADR 0035: [day passes, weight classes and estimated standards](adr/0035-low-emission-zones.md#proposed-amendment-day-passes-weight-classes-and-estimated-standards-5-december-2026)
-- [ ] **31.** ADR 0036: [the crew reads the site's permits on Today](adr/0036-site-permits.md#proposed-amendment-the-crew-reads-the-sites-permits-on-today-5-december-2026)
+Items 26 to 33, the amendments to ADRs 0012, 0023, 0024, 0032, 0035, 0036, 0037 and 0039, were accepted by the project owner on 5 December 2026 ([D-f0be888f-bab7-47b0-828a-bc6b86b3f780](decisions-details.md#d-f0be888f-bab7-47b0-828a-bc6b86b3f780)) and are not built. An [AI second reading](legal-sources.md#ai-second-reading-5-december-2026) corrected them under each amendment; it is not legal validation. Items 35 and 43 were accepted by the owner the same day; their construction-plan rows record them as they are built.
 
 Extensions proposed in the [construction plan](belgian-construction-plan.md#delivery-queue) rows, marked *From the 5 December 2026 reading (proposed)*:
 
@@ -61,13 +53,7 @@ Full texts in the [analysis](open-questions-analysis-2026-12-05.md#decisions-rea
 
 ## 4. Older designs still marked proposed
 
-Built earlier and in use locally; their main decision was never formally accepted.
-
-- [ ] **67.** [ADR 0001 — Initial platform](adr/0001-initial-platform.md)
-- [ ] **68.** [ADR 0017 — Official attendance ports, policy and submission lifecycle](adr/0017-official-attendance-ports.md)
-- [ ] **69.** [ADR 0018 — CIaO adapter](adr/0018-ciao-adapter.md)
-- [ ] **70.** [ADR 0019 — Restricted official identifiers](adr/0019-official-identifiers.md)
-- [ ] **71.** [ADR 0041 — Counterparty withholding checks, recorded by hand](adr/0041-counterparty-withholding-checks.md)
+Items 67 to 71, ADRs 0001, 0017, 0018, 0019 and 0041, were accepted by the project owner on 5 December 2026 ([D-f0be888f-bab7-47b0-828a-bc6b86b3f780](decisions-details.md#d-f0be888f-bab7-47b0-828a-bc6b86b3f780)). ADR 0001 still needs A3's measurements and ADR 0018 still needs BE3.
 
 ## 5. Gates you may want to change
 
@@ -75,10 +61,23 @@ Built earlier and in use locally; their main decision was never formally accepte
 
 ## 6. Things only the owner can do
 
-Items 73, 75, 76 and 77 are done: the texts are saved in `legal-sources/` (`cleaning-attendance-royal-decree-2024`, `flemish-energy-decree-2009`, `vat-rates-royal-decree-20-coordinated`, the PC 124 scales A and B of 1 February 2026 and the wage scales of 19 March 2026).
+Items 73 to 77 are done: the texts are saved in `legal-sources/` (`cleaning-attendance-royal-decree-2024`, `civil-code-book-7-act-2026`, `flemish-energy-decree-2009`, `vat-rates-royal-decree-20-coordinated`, the PC 124 scales A and B of 1 February 2026 and the wage scales of 19 March 2026).
 
 Not decisions, but nothing else can replace them. Save each text from a browser and upload it, or commit it under `legal-sources/`.
 
-- [ ] **74.** Save the Law of 22 July 2026 (Gazette of 23 September 2026) on special contracts. Needed for D-N.
 - [ ] **78.** Save Chamber documents DOC 53 3053/001 and DOC 56 0743/009, which the analysis used from a temporary folder.
 - [ ] **79.** Optionally send question R6 (shared devices and badges) to RSZ; the analysis has it in Dutch and English.
+
+Texts still missing after the second readings of 5 December 2026 (the readings are in each ADR's 5 December amendment). Save each from Justel, the Gazette, FisconetPlus, the FOD WASO agreement search or EUR-Lex. Items marked *from memory* are the AI's recollection and need checking that they exist.
+
+- [x] **80.** Holidays (ADR 0024): the royal decrees of 8 February 2023 and 28 September 2023 amending the royal decree of 30 March 1967, a current consolidated copy of that decree, and the Act of 17 July 2023 inserting art. 31/2 in the Employment Contracts Act. *Saved 5 December 2026:* the Act of 17 July 2023; Justel already shows the 2023 change in the consolidated 1967 decree. Both amending decrees were saved later the same day.
+- [ ] **81.** Construction rest days (ADR 0024, BC12): the royal decrees under art. 2 of royal decree no. 213 setting the 2026 to 2028 dates, the royal decrees making the PC 124 rest-day agreements binding, any PC 124 decision on the building holiday or replacement days, and a current consolidated royal decree no. 213 (the copy stops at January 2022). *Saved 5 December 2026:* the decree-213 dates for 2023 to 2028 and the royal decrees making the agreements of 10 February 2022 and 28 October 2025 binding. Still missing: a binding decree for the agreement of 2 July 2026, any PC 124 decision on the building holiday or replacement days (an unofficial page says there is none), and a consolidated royal decree no. 213 after January 2022.
+- [ ] **82.** Pay (ADR 0023, BC5): the royal decree under art. 19 of the Labour Act, at PC 124's request, on travel time (it decides the 5-minute loading exception); the PC 124 wage-scales amendments of 2015 to 2023; the royal decrees making the agreements of 2011, 2014 and 2019 binding; PC 124 working-time agreements; the deposited baremas A and B; NAR agreement no. 164 (bicycle allowance).
+- [ ] **83.** Retention (ADRs 0012, 0037): royal decree no. 3 on VAT deductions, arts. 6, 9 and 10; VAT Code arts. 48 and 49; the Act of 18 December 2025 (Numac 2025009647), arts. 91, 96 and 97.
+- [ ] **84.** Limosa (ADR 0032): the royal decrees setting up the joint committees named in art. 3 of the decree of 20 March 2007 (4 March 1975, 18 May 1973, 5 July 1978, 13 March 1985, 9 February 1971); RSZ's and RSVZ's instructions for the company's own report. *Saved 5 December 2026:* all five royal decrees. Still missing: the RSZ and RSVZ instructions.
+- [ ] **85.** Brussels low-emission zone (ADR 0035): the Code of Air, Climate and Energy Management (ordinance of 2 May 2013, arts. 3.2.16 to 3.2.26 and 3.4.1/1); the ordinance postponing the 2025 stage and any Constitutional Court rulings on it (*from memory*); the decree of 17 September 2026 (Gazette 30 November 2026) and a re-saved consolidated copy. *Saved 5 December 2026:* the code, consolidated to 28 March 2025. The postponement ordinance of 17 October 2024, the ordinance of 21 March 2025 and rulings 115/2025 and 174/2025 were saved later. Still missing: the decree of 17 September 2026 and a Code copy later than the annulment.
+- [ ] **86.** Vehicles (ADR 0035): royal decree of 15 March 1968, art. 1 (categories, mobile crane); royal decree of 2 June 2010 on exceptional vehicles; Regulations (EC) No 715/2007 and No 595/2009. *Saved 5 December 2026:* the 1968 decree and both EU regulations. The 2010 decree in Dutch was saved later. Still missing: the Brussels text replacing the 2010 decree there from 1 March 2024, and the Commission regulations defining 6d-TEMP, 6d, VId and VIe.
+- [ ] **87.** Flemish and Walloon zones (ADR 0035): the municipal LEZ regulations of Antwerp and Ghent; the annex and latest amendment of the Flemish government decree of 2016; the French text of the Walloon decree of 17 January 2019 and any zone decision. *Saved 5 December 2026:* the Ghent regulation with both annexes, the Antwerp regulation of December 2023, the Flemish annex and its amendment of 28 November 2025, and the French Walloon decree with its 2024 amendment. Still missing: Antwerp's current text, both cities' fee regulations, any Walloon zone decision and the Council of State outcome on the Flemish amendment.
+- [ ] **88.** Permits (ADR 0036): the Vlaamse Codex Ruimtelijke Ordening; the Kaderdecreet Vlaamse Handhaving of 14 July 2023; municipal rules on occupying the public road (*inname openbaar domein*) of a pilot municipality; the ministerial decree of 7 May 1999 on signalling road works (*from memory*); the Brussels implementing decrees of COBAT art. 194/2 and of the road-works ordinance; the authentic French CoDT with its regulatory part. *Saved 5 December 2026:* the Kaderdecreet. Still missing: the rest.
+- [ ] **89.** Safety training (ADR 0039): the royal decrees making the PC 124 agreements of 2022, 2023 and 2026 binding, if any; the PC 124 agency-work agreement of 4 December 2014 (125614/CO/124); the agreement of 16 December 2021 (170940/CO/124); Constructiv's list of recognised basic safety trainings.
+- [x] **90.** General: the Act of 5 December 1968 on collective agreements; the Act of 6 April 1960 on construction works; the royal decree of 10 June 2001 on working-time definitions; a current Public Holidays Act of 4 January 1974; guidance of the National Office for Annual Holidays on counting a holiday week. *Saved 5 December 2026:* the Acts of 1968 and 1960 and the 2001 decree; the saved Public Holidays Act is already Justel's latest. The holiday office page on days per week was saved later; it does not say how a continuous week is counted.

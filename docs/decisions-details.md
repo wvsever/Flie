@@ -20,7 +20,7 @@ For a new entry, record the trigger, alternatives considered, rationale, status,
 
 **Cloudflare and portable hosting**
 
-**Status** — Proposed pending validation
+**Status** — Accepted by the project owner on 5 December 2026 ([ADR 0001](adr/0001-initial-platform.md)); Phase 0 validation (A3) is still pending
 
 **Decision and reason** — Qualify Cloudflare first and a portable Node.js deployment separately. Account-wide quotas, storage growth and recovery costs determine what an installation costs. Each company decides what it accepts ([D-617450fd-c57e-4347-8a6c-b8f609c3e3a5](decisions-details.md#d-617450fd-c57e-4347-8a6c-b8f609c3e3a5)).
 
@@ -384,9 +384,9 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 ## D-1259376f-2cbf-4a29-86a3-a89d3179f875
 
-**Official attendance ports, policy and submission lifecycle (proposed)**
+**Official attendance ports, policy and submission lifecycle**
 
-**Status** — Proposed, implemented locally with a mock provider on 30 November 2026; needs the owner's acceptance
+**Status** — Implemented locally with a mock provider on 30 November 2026; accepted by the project owner on 5 December 2026
 
 **Decision and reason** — One pure resolver decides whether a registration goes to no provider, CIAW, CIaO or a person's review, from the activity, the declaration amount, the Brussels day and a configured CIaO start date. A submission is stored before it is sent, sent once under a dispatch lease, received only with a positive receipt, and never re-sent when its outcome is unknown. No provider is enabled by default, and internal time never creates a submission. This keeps Flie from guessing applicability, sending twice or showing success it cannot prove.
 
@@ -398,9 +398,9 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 ## D-032031c5-a4cf-482f-a475-f20ff84d2984
 
-**CIaO adapter built against synthetic fixtures, off until fully configured (proposed)**
+**CIaO adapter built against synthetic fixtures, off until fully configured**
 
-**Status** — Proposed, implemented locally on 30 November 2026 and tested only against invented fixtures; needs the owner's acceptance and BE3 in simulation
+**Status** — Implemented locally on 30 November 2026 and tested only against invented fixtures; accepted by the project owner on 5 December 2026; still needs BE3 in simulation
 
 **Decision and reason** — The CIaO adapter follows the published OpenAPI 1.4.1. Each submission is sent as one item with its id as the custom reference, so a lost answer can be found by search instead of being sent again. Tokens come from the client credentials grant with a signed JWT assertion through `oauth4webapi`, so Flie writes no signing code. National and employer numbers and the place of work come from a separate restricted mapping, never from `official_submissions`. The adapter is off unless its flag, environment, client id, key and that mapping are all present; the mapping does not exist yet, so no installation can enable it.
 
@@ -412,9 +412,9 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 ## D-8733233b-d639-40c4-bf70-1748586c6856
 
-**Restricted official identifiers, national numbers sealed at rest (proposed)**
+**Restricted official identifiers, national numbers sealed at rest**
 
-**Status** — Proposed, implemented locally on 30 November 2026; needs the owner's acceptance
+**Status** — Implemented locally on 30 November 2026; accepted by the project owner on 5 December 2026
 
 **Decision and reason** — Workers' national numbers, employers' official numbers and sites' places of work live in their own tables, entered by administrators only. The national number is sealed with AES-256-GCM under a Worker secret and shown back only by its last four digits. The official attendance adapter alone decrypts it, when it sends. A national number is a national identification number under Article 87 of the GDPR, and only an official registration the law requires needs it.
 
@@ -896,7 +896,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Alternatives considered** — Sending the details first and the photo later, which leaves receipts without photos when the second request is lost; a separate storage budget for receipts, which a company would have to size twice; letting the server total costs and build the file, which the phone can do from the list it already reads; editing a decided receipt, which loses what the reviewer saw.
 
-**Amendment (proposed, 3 December 2026)** — The person who submitted a rejected receipt may correct it and send it again under the same id at its next version, with each rejection, its reason and what was rejected kept in a history table (migration 0054), at most five times; an approved receipt is still never edited. The phone offers any day of the past year with the sites the person worked on that day, from their own assignment periods, and the server checks the day again. Awaiting the owner's acceptance; built locally. Alternatives considered: a new receipt for the same purchase, which leaves the reviewer two records and the accountant a duplicate; overwriting the rejected receipt, which loses what was rejected and why. Detail in the [ADR 0037 amendment](adr/0037-expense-receipts.md#amendment-correcting-a-rejected-receipt-and-other-days-on-the-phone-3-december-2026).
+**Amendment (3 December 2026, accepted by the owner on 5 December 2026)** — The person who submitted a rejected receipt may correct it and send it again under the same id at its next version, with each rejection, its reason and what was rejected kept in a history table (migration 0054), at most five times; an approved receipt is still never edited. The phone offers any day of the past year with the sites the person worked on that day, from their own assignment periods, and the server checks the day again. Awaiting the owner's acceptance; built locally. Alternatives considered: a new receipt for the same purchase, which leaves the reviewer two records and the accountant a duplicate; overwriting the rejected receipt, which loses what was rejected and why. Detail in the [ADR 0037 amendment](adr/0037-expense-receipts.md#amendment-correcting-a-rejected-receipt-and-other-days-on-the-phone-3-december-2026).
 
 **Affected tickets** — BC14, and later BC5 for paying expenses and BC13 for matching purchases.
 
@@ -906,7 +906,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Counterparty withholding checks recorded by hand, append-only, with no clearance**
 
-**Status** — Proposed, 3 December 2026, for BC3's first slice; implemented locally with synthetic data at the project owner's request and awaiting the owner's acceptance.
+**Status** — Proposed, 3 December 2026, for BC3's first slice; implemented locally with synthetic data at the project owner's request; accepted by the project owner on 5 December 2026.
 
 **Decision and reason** — Administrators record that they consulted the official withholding-obligation service for a counterparty: its company number, the moment of the check, what the service reported (obligation, no obligation, or unavailable) and the evidence as copied. The member recording it is stored as the person who checked, and the server's clock as when it was stored. Checks are never changed or removed; a later check answers a mistake, and each is audited with the company number and outcome only. A page linked from the Dossier shows per counterparty, from the companies hired in a project's chain and those with a check, the latest check, its age and whether it is older than a company-set stale period (7 days by default, said to be an operating choice and not law), or **Unknown** with none. Supervisors and workers are refused. Flie consults no service, computes no amount and has no cleared state, because the register records no legal instrument, effective date, freshness requirement or validated service contract for the regime.
 
@@ -979,6 +979,22 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC22 to BC28.
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#delivery-queue)
+
+## D-f0be888f-bab7-47b0-828a-bc6b86b3f780
+
+**The owner accepts the open ADRs and amendments of 30 November to 5 December 2026**
+
+**Status** — Decided by the project owner on 5 December 2026.
+
+**Decision and reason** — The owner accepts every ADR and amendment that was awaiting their acceptance: ADRs [0001](adr/0001-initial-platform.md), [0017](adr/0017-official-attendance-ports.md), [0018](adr/0018-ciao-adapter.md), [0019](adr/0019-official-identifiers.md) and [0041](adr/0041-counterparty-withholding-checks.md); the amendments of 3 and 4 December 2026, already built locally, in ADRs 0008, 0019, 0021, 0023, 0024, 0025, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037, 0039, 0041 and 0042; and the amendments proposed on 5 December 2026 from the reading of the texts in `legal-sources/`, in ADRs 0012, 0023, 0024, 0032, 0035, 0036, 0037 and 0039. Each ADR's status line names what it accepted.
+
+**Conditions** — Acceptance changes no fact about the work. The 5 December 2026 amendments are not built; each is built as its own slice under the [implementation gates](belgian-construction-plan.md#implementation-gates) and [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681). ADR 0001 still needs the A3 measurements, and ADR 0018 still needs BE3 in simulation. Nothing is validated by a specialist: the project owner has no human adviser, so a second AI model reads the legal claims against the saved texts, as for [ADR 0042](adr/0042-declaration-of-works-rule.md#amendment-ai-review-3-december-2026). That reading is recorded in [legal sources](legal-sources.md#ai-second-reading-5-december-2026) and is not legal validation; the release notes must keep saying so. The extensions proposed in earlier BC rows are not covered by this decision.
+
+**Alternatives considered** — Accepting only the built amendments and waiting for a human specialist before the legal-reading ones. Declined by the owner, who has no specialist; the reading stays advice and never blocks, so an error costs a wrong warning, not a halted site.
+
+**Affected tickets** — A3, BE2, BE3, BC1, BC2, BC3, BC4, BC8, BC11, BC12, BC14, BC16, BC20, BC21, E2, E3, T3.
+
+**Owning detail** — the status line of each ADR listed above
 
 ## D-a3ed2802-fc60-4789-a6de-92a02ebc42f4
 

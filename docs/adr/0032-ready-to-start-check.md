@@ -1,6 +1,6 @@
 # ADR 0032 — A ready-to-start check, worked out in the browser
 
-Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d). The [amendment for a supervisor's view and a count on the Overview](#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026) is proposed, awaiting acceptance. The amendment of 4 December 2026 is proposed, awaiting the owner's acceptance.
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d). The [amendment for a supervisor's view and a count on the Overview](#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026) and the amendment of 4 December 2026 were accepted by the owner on 5 December 2026.
 
 ## Context
 
@@ -43,7 +43,7 @@ Accepted by the project owner on 3 December 2026 with [ADR 0036](0036-site-permi
 
 ## Amendment: a supervisor's view and a count on the Overview (3 December 2026)
 
-Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data for BC11's second slice. The decision above stays in force for administrators except where this section says otherwise.
+Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data for BC11's second slice. The decision above stays in force for administrators except where this section says otherwise.
 
 **Context.** BC11 asks that a supervisor sees the check for their own scope and that the office sees at a glance whether anything is open. A supervisor could read the sites they supervise today, the obligations evaluated for a day and those sites' permits, but not the plan, the people or the dossier (`GET /plan`, `GET /workers` and `GET /dossier` answer 403). An Overview count for administrators built from the first slice's six requests would cost twelve requests for two days on every visit to Today.
 
@@ -65,7 +65,7 @@ Since [ADR 0042](0042-declaration-of-works-rule.md), the compliance catalogue de
 
 ## Amendment: fewer repeated questions (4 December 2026)
 
-Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that an unclear rule is flagged once with a next step and that Flie must not add to the administrative burden.
+Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that an unclear rule is flagged once with a next step and that Flie must not add to the administrative burden.
 
 - **No posting question about the company's own employees.** `GET /ready-check` now says for each engagement whether its employer is the company itself (`ownCompany`, from the stored employer, for administrators and supervisors alike; it reveals no more than the employer the office already records). The check no longer reports *how this person is engaged is not recorded* for those engagements, so an engagement recorded as unknown before new ones started as domestic ([ADR 0031](0031-subcontractor-dossier.md) amendment of the same day) is not flagged daily either. Workers of other employers keep the question, and a posted worker without a current Limosa or A1 keeps theirs.
 - **Installation-wide unknowns are not repeated per site.** An obligation that is not decided because the project has not validated a rule or period, or because the CIaO start date is not set, is the same on every site and every day. The check leaves it out; the Obligations page says it once with its next step ([ADR 0025](0025-compliance-engine.md) amendment of the same day). Unknowns from a site's own facts stay.
@@ -74,6 +74,52 @@ Status: proposed, accepted by the project owner on 5 December 2026. Built locall
 
 ## Proposed amendment: next action for a posted worker without a Limosa reference (5 December 2026)
 
-Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance. Nothing is built. The decision above stays in force; nothing here has been validated by a specialist.
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day; corrected on 5 December 2026 after an AI second reading. Nothing is built yet, and the decision above applies until it is. Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
 
-The next action *ask your adviser whether one applies, and record the reference in the Dossier* becomes: *ask the employer for the Limosa receipt before the first day; if it is not shown, your company reports the worker in Limosa itself before work starts (Programme Act (I) of 27 December 2006, art. 141). Record the reference in the Dossier, and ask your adviser about exemptions.* It stays an open question, never a gap or a breach ([legal sources](../legal-sources.md#limosa-programme-act-i-of-27-december-2006)).
+This is an AI reading of the saved texts, not legal validation. The project owner has no human legal adviser. The texts read are the Programme Act (I) of 27 December 2006, arts. 137 to 141 and 153 to 156 (`programme-act-2006-12-27`, text to 4 June 2024), its royal decree of 20 March 2007 (`limosa-royal-decree-2007-03-20`, text to 10 November 2022) and the Social Penal Code, arts. 182 and 183 (`social-penal-code-2010`). A later change to any of them is unknown.
+
+**What changes.** Only the next action of one open question: a planned worker recorded as *posted to Belgium* with no Limosa declaration current that day. Today it reads *ask your adviser whether one applies, and record the reference in the Dossier*. It stays an open question, never a gap, a breach or a block, and it still clears when a current Limosa reference is recorded. The A1 item keeps its own wording, and an A1 certificate never clears the Limosa question: the check lists each missing document separately (`dossier-rules.ts`).
+
+**The new wording.** Flie does not record whether a person is an employee or self-employed, and it adds no field to ask. So one item covers both, and a note under the list says the rest once.
+
+- **On the item, for a worker of another employer:** *Ask for this person's Limosa receipt before the first day, and record its reference in the Dossier. If no receipt is shown before work starts, your company reports this person's identity data itself.*
+- **On the item, where the employer is the company itself (`ownCompany`):** *Your company is this person's employer. Make the Limosa declaration before the work starts, and record its reference in the Dossier.*
+- **Once under the list, for an employee:** *The employer makes the Limosa declaration. If the worker cannot show the receipt, your company reports the worker's identity data to RSZ, electronically, before work starts. This also covers workers of subcontractors further down. Your report does not replace the employer's declaration.*
+- **Once under the list, for a self-employed person:** *A self-employed person makes the declaration personally. Construction and cleaning work are risk sectors, so the same applies, with RSVZ in place of RSZ. For other work, such as design or advice, Limosa may not apply: check before relying on it.*
+- **Once under the list, on exemptions:** *A short visit may be exempt, for example an urgent repair of a machine by its supplier's technician, for at most 5 days in a calendar month: check the conditions. The 8-day exemption for installing delivered goods does not cover construction work. If you have checked that an exemption applies, set the engagement to exempt in the Dossier.*
+
+Flie never writes *not required*, and never writes that a declaration exists, was accepted or is in order.
+
+**What the texts say about the duty.**
+
+- **The employer declares** (art. 139): before a posted worker starts, "moet zijn werkgever of een aangestelde of zijn lasthebber bij de Rijksdienst voor Sociale Zekerheid een elektronische melding doen". A longer posting needs a new declaration "voorafgaand aan het einde van de gemelde duur". Flie already shows the question again when the recorded declaration has ended.
+- **The company reports identity data** (art. 141): every person "bij wie of voor wie" posted workers work, "rechtstreeks of via onderaanneming", reports, "voorafgaand aan het begin van de tewerkstelling", "de identiteitsgegevens van deze personen die niet in de mogelijkheid zijn het ontvangstbewijs [...] voor te leggen". This is not the employer's declaration. So the wording says *reports this person's identity data* and never suggests that the posting is then in order.
+- **What the report holds** (decree, art. 7): the declarant, the posted person and the worker's employer. A company number, or the person's national register or Crossroads Bank number, "volstaat". The report is made in the official service, not in Flie, so Flie asks for none of this.
+- **Self-employed** (arts. 153 and 155): the self-employed person declares to RSVZ, and the company has the same reporting duty towards RSVZ. Since 1 January 2019 this covers only self-employed activities "behorende tot de in punt 6° beoogde risicosectoren" (art. 137, 8°).
+- **Sanction** (Social Penal Code, art. 183): a company that does not report is punished "met een sanctie van niveau 3", multiplied by the number of persons. Flie shows no amount.
+- **The company is never exempt itself** (decree, art. 8): the only person freed from the reporting duty is a natural person, where the work is "voor strikt private doeleinden". A company that plans workers in Flie is not that person.
+
+**Which exemptions exist** (decree, arts. 1 and 2, under art. 138 of the Act). The decree defines "activiteiten in de bouwsector" widely (art. 10): everything on immovable property that aims at "de verwezenlijking, het herstel, het onderhoud, de wijziging of de vernietiging van bouwwerken", including assembly of prefabricated parts, fitting out, renovation, repair, maintenance, painting and cleaning.
+
+- **Initial assembly or first installation of delivered goods, at most eight days** (art. 1, 2° for employees; art. 2, 1° for self-employed). "Deze afwijking geldt evenwel niet voor activiteiten in de bouwsector". The text is unambiguous, so Flie says that this exemption does not cover construction work.
+- **Urgent repair or maintenance of a machine by its supplier** (art. 1, 3°; art. 2, 2°): specialised technicians doing "dringende onderhoudswerken of dringende reparatiewerken" on "machines of apparatuur die door hun werkgever geleverd werden" to the Belgian company where the repair takes place, with a stay of "niet meer dan 5 dagen per kalendermaand". The text has no construction exclusion. This is the one exemption a construction office may meet, for example a technician of a foreign machine supplier.
+- **Meetings in a limited circle** (art. 1, 5°; art. 2, 4°): at most 60 days a calendar year and 20 consecutive days a meeting. It covers attending a meeting, not work on a site.
+- **Self-employed only:** "de zakenlui" whose stay is at most 5 days a calendar month (art. 2, 8°), and company directors attending board or general meetings (art. 2, 9°). The decree does not define "zakenlui". Flie does not treat a planned site worker as one.
+- **Not relevant to a site crew:** international transport other than cabotage (art. 1, 1°), scientific congresses (4°), public servants (6°), international institutions (7°), diplomatic staff (8°), sports (9°), artists (10°) and researchers (11°).
+- **No yearly declaration in construction** (art. 5): the declaration for up to 12 months, for people who work regularly in Belgium and elsewhere, does "niet voor activiteiten in de bouwsector of in de sector van de uitzendarbeid".
+
+**Can Flie suggest an exemption from what it holds? No.** Flie holds the posting status, the employer, the planned days and the site. Every exemption above turns on facts it does not hold: whether the employer supplied the machine, whether the repair is urgent, whether the person is a specialised technician, how long the stay in Belgium is (a stay is not the same as planned shifts), and whether the task is construction work as art. 10 defines it. Asking for these facts would add questions that no duty of the company needs. So Flie works out no exemption and makes no suggestion per person. It names the repair exemption once, as *may be exempt: check the conditions*, and the office records the outcome with the existing status *exempt according to the adviser* ([ADR 0031](0031-subcontractor-dossier.md)), which a person sets and which ends the question. Flie makes one firm statement, and it narrows an exemption instead of widening one: the assembly exemption does not cover construction work.
+
+**Which risk sectors apply to the self-employed** (decree, art. 3). There are three: construction, meat and cleaning. They are defined by the activity and by the scope of joint committees, not by NACE codes.
+
+- **Construction** (art. 3, 1°): the works listed in art. 20, § 2 of royal decree no. 1 of 29 December 1992 (work in immovable state and the works treated like it, saved as `vat-royal-decree-1-art-20`), "voor zover deze activiteit ook binnen het toepassingsgebied van één van de volgende bepalingen valt". Those provisions are the scope articles of four decrees that set up joint committees: 18 May 1973 (upholstery and woodworking), 4 March 1975 (construction, which art. 4 of the decree calls "het Paritair Comité voor het bouwbedrijf nr. 124"), 5 July 1978, art. 1, § 1, 1), and 13 March 1985, art. 1, 1) (sub-committees for sectors related to metal, machine and electrical construction). The decree gives no committee number for the other three, and those four decrees are not saved, so their exact scope is not read.
+- **Cleaning** (art. 3, 3°): the works in art. 1, § 1, fifth paragraph of the royal decree of 9 February 1971. Not saved either.
+- **Meat** (art. 3, 2°): not relevant here.
+
+A self-employed person has no joint committee, so the test is whether the activity falls in a committee's scope. Flie cannot decide that. For a person planned on a construction company's site it is likely to be met, so the note says that construction and cleaning work are risk sectors and that the same steps apply through RSVZ. For other work it says *Limosa may not apply: check*, never *not required*.
+
+**Unchanged.** The check adds no rule of its own and reads nothing from a government service. The question is shown once per person per day, to administrators with a link to the Dossier and to supervisors without one. It blocks nothing: planning, publishing and time recording go on. No table, migration or new field.
+
+**Not read, so still unknown.** The four joint-committee decrees and the cleaning decree named above; the official RSZ and RSVZ instructions on how the company makes its own report and what the receipt looks like; any change to the decree after 10 November 2022 or to the Act after 4 June 2024. The wording above names no screen, form or document number of the official service for that reason.
+
+**New in this correction, for the owner to confirm.** The separate wording where the company itself is the employer, and the three notes shown once under the list. The owner accepted the earlier, shorter wording.
