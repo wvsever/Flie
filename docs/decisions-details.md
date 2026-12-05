@@ -649,6 +649,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Alternatives considered** — Uploading scans of the documents, which stores identity papers and needs R2; a Limosa or KBO adapter, which needs a recorded contract and authorisation; marking documents as required, which the register cannot support; e-mail reminders, left for a later slice.
 
+**Amendment (proposed 4 December 2026, accepted by the project owner on 5 December 2026)** — A [supervisor's view of validity](adr/0031-subcontractor-dossier.md#amendment-a-supervisors-view-of-validity-on-the-site-page-4-december-2026) on the site page: through `GET /worksites/:id/dossier`, a supervisor of the site today reads, for its crew and their employers, how each worker is engaged today and each current document's kind, name and days, never the reference, country, note, checker or a withdrawn document. Worked out in the browser, no writes, no rule, no migration.
+
 **Affected tickets** — BC4, BC8, BC11.
 
 **Owning detail** — [ADR 0031](adr/0031-subcontractor-dossier.md)

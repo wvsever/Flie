@@ -115,6 +115,7 @@ import { D1ChainStore } from './adapters/d1-chain-store';
 import {
   addDocument,
   readDossier,
+  readSiteDossier,
   setPosting,
   updateDocument,
   type DossierDeps,
@@ -630,6 +631,10 @@ const SITE_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
   'dossierDocument.update': siteMutation((c, b) => updateDocument(c.sites, c.actor, id(c), b)),
+  'worksite.dossier.get': siteRead(
+    (c) => readSiteDossier(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
   'engagement.posting.set': siteMutation((c, b) => setPosting(c.sites, c.actor, id(c), b)),
   'agencyInvoices.get': siteRead(
     (c) => readAgencyWeek(c.sites, c.actor, c.url.searchParams.get('week')),

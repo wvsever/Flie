@@ -2,18 +2,27 @@
  * The subcontractor and posted-worker dossier (BC4, ADR 0031), for administrators only. Recorded
  * by hand: no copies of documents, nothing sent to an authority, and no rule reads it yet. Every
  * change is audited without the values.
+ *
+ * A supervisor reads, on the site page of a site they supervise today, how the site's crew is
+ * engaged and the kind and days of the current documents of the crew and their employers
+ * (amendment of 4 December 2026); never a reference, country, note, who checked it or a
+ * withdrawn document.
  */
+import type { LocalDate } from '../domain/dates';
 import {
   DOCUMENTS_PER_SUBJECT,
   readDocument,
   readPosting,
+  type DocumentKind,
   type DossierDocument,
+  type PostingStatus,
 } from '../domain/dossier';
 import { hasPermission } from '../domain/roles';
 import type { Engagement } from '../domain/sites';
+import { addDays } from '../domain/timesheets';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
-import type { SiteDeps } from './sites';
+import { today, type SiteDeps } from './sites';
 
 /** A company in a project's chain that hired further subcontractors, matched by its number. */
 export interface OnwardSubcontracting {
@@ -41,6 +50,42 @@ export interface DossierStore {
     now: string,
   ): Promise<boolean>;
   onwardSubcontracting(): Promise<OnwardSubcontracting[]>;
+  /**
+   * Current documents of the given workers and employers, leaving out inactive workers and
+   * archived employers, in one read.
+   */
+  listCurrentFor(subjects: {
+    readonly workerIds: readonly string[];
+    readonly employerIds: readonly string[];
+  }): Promise<DossierDocument[]>;
+}
+
+/** How long ahead an engagement that has not started yet is shown, as on the Dossier page. */
+export const UPCOMING_DAYS = 30;
+
+/** What a site's supervisor reads about the crew's papers (ADR 0031 amendment, 4 December 2026). */
+export interface SiteDossier {
+  readonly worksiteId: string;
+  readonly date: LocalDate;
+  readonly crew: readonly {
+    readonly workerId: string;
+    readonly workerName: string;
+    readonly engagement: {
+      readonly employerId: string;
+      readonly employerName: string;
+      readonly startsOn: LocalDate;
+      readonly endsOn: LocalDate | null;
+      readonly postingStatus: PostingStatus;
+    } | null;
+  }[];
+  readonly documents: readonly {
+    readonly workerId: string | null;
+    readonly employerId: string | null;
+    readonly kind: DocumentKind;
+    readonly label: string | null;
+    readonly validFrom: LocalDate;
+    readonly validUntil: LocalDate | null;
+  }[];
 }
 
 export interface DossierDeps extends SiteDeps {
@@ -196,5 +241,113 @@ export async function setPosting(
     postingStatus: read.status,
     postingNote: read.note,
     version: current.version + 1,
+  });
+}
+
+/**
+ * The engagement shown for a worker: the one covering the day or, failing that, the first one
+ * starting within the next 30 days, as the Dossier page lists it.
+ */
+function shownEngagement(engagements: readonly Engagement[], date: LocalDate): Engagement | null {
+  const current = engagements.find(
+    (engagement) =>
+      engagement.startsOn <= date && (engagement.endsOn === null || engagement.endsOn >= date),
+  );
+  if (current !== undefined) return current;
+  const horizon = addDays(date, UPCOMING_DAYS);
+  return (
+    engagements
+      .filter((engagement) => engagement.startsOn > date && engagement.startsOn <= horizon)
+      .sort((a, b) => a.startsOn.localeCompare(b.startsOn))[0] ?? null
+  );
+}
+
+/**
+ * How a site's crew is engaged and the current documents of the crew and their employers, for an
+ * administrator or a supervisor of the site today. The crew is every active worker with an
+ * assignment there that has not ended before today. Validity is worked out in the browser.
+ */
+export async function readSiteDossier(
+  deps: DossierDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<SiteDossier>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
+  if (site === null) return fail({ kind: 'not-found' });
+  const date = await today(deps);
+  if (!admin) {
+    const supervised = await deps.store.worksiteIdsForUser(actor.userId, date, 'supervisor');
+    if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
+  }
+
+  const [assignments, workers, engagements, employers] = await Promise.all([
+    deps.store.listAssignmentsForWorksite(worksiteId),
+    deps.store.listWorkers(),
+    deps.store.listEngagements(),
+    deps.store.listEmployers(),
+  ]);
+  const active = new Set(workers.filter((worker) => worker.active).map((worker) => worker.id));
+  const names = new Map<string, string>();
+  for (const assignment of assignments)
+    if (
+      (assignment.endsOn === null || assignment.endsOn >= date) &&
+      active.has(assignment.workerId)
+    )
+      names.set(assignment.workerId, assignment.workerName);
+  const employerById = new Map(employers.map((employer) => [employer.id, employer]));
+
+  const crew = [...names].map(([workerId, workerName]) => {
+    const shown = shownEngagement(
+      engagements.filter((engagement) => engagement.workerId === workerId),
+      date,
+    );
+    const employer = shown === null ? undefined : employerById.get(shown.employerId);
+    return {
+      workerId,
+      workerName,
+      engagement:
+        shown === null || employer === undefined
+          ? null
+          : {
+              employerId: shown.employerId,
+              employerName: employer.displayName,
+              startsOn: shown.startsOn,
+              endsOn: shown.endsOn,
+              postingStatus: shown.postingStatus ?? 'unknown',
+            },
+    };
+  });
+  // An archived employer may still be named on a crew row, but its documents are not read.
+  const employerIds = [
+    ...new Set(
+      crew.flatMap((member) =>
+        member.engagement !== null &&
+        employerById.get(member.engagement.employerId)?.state === 'active'
+          ? [member.engagement.employerId]
+          : [],
+      ),
+    ),
+  ];
+  const documents =
+    names.size === 0
+      ? []
+      : await deps.dossier.listCurrentFor({ workerIds: [...names.keys()], employerIds });
+
+  return ok({
+    worksiteId,
+    date,
+    crew,
+    documents: documents.map((document) => ({
+      workerId: document.workerId,
+      employerId: document.employerId,
+      kind: document.kind,
+      label: document.label,
+      validFrom: document.validFrom,
+      validUntil: document.validUntil,
+    })),
   });
 }

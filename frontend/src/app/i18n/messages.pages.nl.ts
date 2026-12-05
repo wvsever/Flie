@@ -1927,6 +1927,20 @@ export const pagesNl: PageMessages = {
   'siteSafety.lacks': 'Ontbreekt',
   'siteSafety.noCrew': 'Niemand is aan deze werf toegewezen.',
   'siteSafety.record': 'Kwalificaties invullen in het dossier',
+  'siteDossier.title': 'Papieren in het dossier',
+  'siteDossier.hint':
+    'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',
+  'siteDossier.asOf': 'Geldigheid op {date}.',
+  'siteDossier.crew': 'Ploeg',
+  'siteDossier.employers': 'Werkgevers',
+  'siteDossier.noCrew': 'Niemand is aan deze werf toegewezen.',
+  'siteDossier.engagement': 'Werkgever: {employer}. Tewerkgesteld als: {posting}.',
+  'siteDossier.noEngagement': 'Geen tewerkstelling ingevuld.',
+  'siteDossier.papersOf': 'Papieren van {name}',
+  'siteDossier.notRecorded': 'Niet ingevuld: {kinds}.',
+  'siteDossier.askOffice':
+    'Gedetacheerd naar België, maar geen geldige {kinds} ingevuld. Vraag het aan het kantoor.',
+  'siteDossier.noPapers': 'Geen papieren ingevuld.',
   'planSafety.title': 'Veiligheidskwalificaties',
   'planSafety.hint':
     'Geplande werknemers die een kwalificatie missen die je bedrijf die dag op die werf vraagt. Een waarschuwing houdt de planning of de gewerkte uren nooit tegen.',
