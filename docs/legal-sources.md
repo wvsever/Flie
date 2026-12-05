@@ -453,7 +453,7 @@ Read on 5 December 2026 from `labour-act-1971` (text to 1 June 2026), `public-ho
 - **Limits** (Labour Act): 8 hours a day and 40 a week (art. 19); never more than 11 a day or 50 a week except for accidents and urgent repairs (art. 27); overtime pay at least 50% more, 100% on Sundays and public holidays (art. 29); voluntary overtime on the worker's written request (art. 25bis).
 - **Rest:** 11 consecutive hours a day (art. 38ter); a break after 6 hours (art. 38quater); night work is 20:00 to 06:00 (art. 35).
 - **Public holidays:** a holiday on a Sunday or a usual day off is replaced by a working day (Public Holidays Act, art. 6). Employers post a signed, dated notice with the replacement days before 15 December each year (art. 13). Work on a holiday gives catch-up rest within six weeks (art. 11).
-- **Pay timing:** blue-collar pay at least twice a month, at most 16 days apart (Wage Protection Act, art. 9).
+- **Pay timing:** wages other than those of *bedienden* are paid at least twice a month, at most 16 days apart; an advance close to the net wage with one final monthly payment also complies; a joint-committee decision made binding may depart from it (Wage Protection Act, art. 9). Extra hours taken as catch-up rest are paid when the rest is granted (royal decree no. 213, art. 7).
 - **Weather** (Employment Contracts Act): bad weather suspends the contract only when work is impossible and the worker was told not to come (art. 50); a worker who cannot start or continue for a cause beyond their control keeps the day's pay (art. 27); suspension only once all full catch-up rest days owed are granted (art. 51bis).
 
 ### Annual holidays (coordinated laws of 28 June 1971)
