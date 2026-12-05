@@ -73,6 +73,8 @@ interface Extra {
   readonly workers?: readonly Worker[];
   readonly numbers?: readonly { employerId: string; kind: 'enterprise'; number: string }[];
   readonly checks?: readonly Record<string, unknown>[];
+  readonly counterparties?: readonly Record<string, unknown>[];
+  readonly projects?: readonly Record<string, unknown>[];
 }
 
 async function render(dossier: DossierAnswer, extra: Extra = {}) {
@@ -104,7 +106,8 @@ async function render(dossier: DossierAnswer, extra: Extra = {}) {
   });
   http.expectOne('/api/v1/withholding-checks').flush({
     checks: extra.checks ?? [],
-    counterparties: [],
+    counterparties: extra.counterparties ?? [],
+    projects: extra.projects ?? [],
     staleAfterDays: 7,
     settingsVersion: 0,
   });
@@ -313,6 +316,24 @@ describe('Dossier', () => {
     const link = lines[0]?.querySelector('a');
     expect(link?.getAttribute('href')).toBe(
       '/withholding-checks?number=0876.543.270&name=Roofing%20(synthetic)',
+    );
+  });
+
+  it('carries the project to the check when exactly one project’s chain holds the company', async () => {
+    // ADR 0041 update of 5 December 2026: the project justifies the consultation.
+    const { root } = await render(
+      { documents: [], onwardSubcontracting: [] },
+      {
+        numbers: [{ employerId: SUB.id, kind: 'enterprise', number: '0876543270' }],
+        counterparties: [
+          { companyNumber: '0876543270', name: 'Roofing (synthetic)', projectIds: ['p1'] },
+        ],
+        projects: [{ id: 'p1', label: 'Flats (synthetic)', active: true }],
+      },
+    );
+    const link = root.querySelector('[data-withholding] a');
+    expect(link?.getAttribute('href')).toBe(
+      '/withholding-checks?number=0876.543.270&name=Roofing%20(synthetic)&project=p1',
     );
   });
 });

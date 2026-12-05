@@ -36,6 +36,12 @@ export interface WithholdingCheck {
   readonly outcome: CheckOutcome;
   /** The official evidence: the reference or text the service gave, as copied; null when none. */
   readonly evidenceReference: string | null;
+  /**
+   * The project the check is for, a contract the company has or is considering with the
+   * counterparty; null when not named. From 1 January 2027 it justifies the consultation
+   * (Act of 27 June 1969, art. 12 § 4); Flie advises naming it and never requires it.
+   */
+  readonly projectId: string | null;
   /** The member who recorded the check and vouches for it; set by the server. */
   readonly checkedBy: string;
   readonly checkedByName: string;
@@ -45,9 +51,12 @@ export interface WithholdingCheck {
 
 export type CheckFields = Pick<
   WithholdingCheck,
-  'companyNumber' | 'counterpartyName' | 'checkedAt' | 'outcome' | 'evidenceReference'
+  'companyNumber' | 'counterpartyName' | 'checkedAt' | 'outcome' | 'evidenceReference' | 'projectId'
 >;
 export type CheckProblem = { readonly field: string; readonly reason: string };
+
+/** A project's identifier as Flie stores them: no spaces, at most 64 characters. */
+const PROJECT_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
 /** One line of text: trimmed, inner whitespace collapsed; undefined when not a string or too long. */
 const line = (raw: unknown, max: number): string | null | undefined => {
@@ -116,6 +125,15 @@ export function readCheck(
   const evidenceReference = line(body['evidenceReference'], 200);
   if (evidenceReference === undefined) return bad('evidenceReference', 'length');
 
+  // The project is optional: whether it exists is the application's check, against the store.
+  const rawProject = body['projectId'];
+  let projectId: string | null = null;
+  if (rawProject !== undefined && rawProject !== null && rawProject !== '') {
+    if (typeof rawProject !== 'string' || !PROJECT_ID.test(rawProject))
+      return bad('projectId', 'format');
+    projectId = rawProject;
+  }
+
   return {
     ok: true,
     fields: {
@@ -124,6 +142,7 @@ export function readCheck(
       checkedAt,
       outcome: outcome as CheckOutcome,
       evidenceReference,
+      projectId,
     },
   };
 }
@@ -141,6 +160,7 @@ export function sameCheck(stored: CheckFields, fields: CheckFields): boolean {
     stored.checkedAt === fields.checkedAt &&
     stored.outcome === fields.outcome &&
     stored.evidenceReference === fields.evidenceReference &&
-    stored.counterpartyName === fields.counterpartyName
+    stored.counterpartyName === fields.counterpartyName &&
+    stored.projectId === fields.projectId
   );
 }

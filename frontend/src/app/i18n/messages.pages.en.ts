@@ -2197,6 +2197,16 @@ export const pagesEn = {
   'withholding.staleHint':
     'From 1 to 365 days. The law looks at the day of each payment, so 1 day fits most offices.',
   'withholding.settingSaved': 'Saved.',
+  'withholding.linkedProjects': 'Project: {projects}',
+  'withholding.noProjectLink':
+    'No project links this company. A check is only allowed for a company you have or are considering a contract with.',
+  'withholding.forProject': 'for {project}',
+  'withholding.projectField': 'Project (optional)',
+  'withholding.noProjectOption': 'No project',
+  'withholding.projectHint': 'The contract this check is for, or one you are considering.',
+  'withholding.projectAdvice':
+    'From 1 January 2027 you must be able to justify each consultation: name the project.',
+  'withholding.unknownProject': 'This project no longer exists. Choose another one.',
   'scope.chain.none': 'no subcontractors (from the chain)',
   'scope.chain.one': 'one subcontractor (from the chain)',
   'scope.chain.several': 'two or more subcontractors (from the chain)',

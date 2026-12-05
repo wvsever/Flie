@@ -2225,6 +2225,17 @@ export const pagesNl: PageMessages = {
   'withholding.staleHint':
     'Van 1 tot 365 dagen. De wet kijkt naar de dag van elke betaling, dus 1 dag past voor de meeste kantoren.',
   'withholding.settingSaved': 'Opgeslagen.',
+  'withholding.linkedProjects': 'Project: {projects}',
+  'withholding.noProjectLink':
+    'Geen project verbindt dit bedrijf. Een controle mag alleen voor een bedrijf waarmee je een contract hebt of overweegt.',
+  'withholding.forProject': 'voor {project}',
+  'withholding.projectField': 'Project (optioneel)',
+  'withholding.noProjectOption': 'Geen project',
+  'withholding.projectHint':
+    'Het contract waarvoor je controleert, of een contract dat je overweegt.',
+  'withholding.projectAdvice':
+    'Vanaf 1 januari 2027 moet je elke raadpleging kunnen verantwoorden: kies het project.',
+  'withholding.unknownProject': 'Dit project bestaat niet meer. Kies een ander project.',
   'scope.chain.none': 'geen onderaannemers (uit de keten)',
   'scope.chain.one': 'één onderaannemer (uit de keten)',
   'scope.chain.several': 'twee of meer onderaannemers (uit de keten)',

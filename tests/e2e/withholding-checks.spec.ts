@@ -22,7 +22,9 @@ test('an administrator records a check from the dossier and sees it as checked, 
   await page.getByRole('link', { name: 'Withholding checks' }).click();
   await expect(page).toHaveURL(/\/withholding-checks$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Withholding checks' })).toBeVisible();
-  await expect(page.getByRole('note')).toContainText(
+  await expect(
+    page.getByRole('note').filter({ hasText: 'Flie does not consult the service' }),
+  ).toContainText(
     'Flie does not consult the service, compute an amount to withhold or say that a payment may be made.',
   );
 
@@ -59,6 +61,58 @@ test('an administrator records a check from the dossier and sees it as checked, 
   await expect(page.getByText(`Check recorded for ${name}, now.`)).toBeVisible();
   await expect(row).toContainText('Reported: no obligation to withhold');
   await expect(row).toContainText('less than a day ago');
+});
+
+test('a check names the project it is for, filled in from the link, and is advised about without one from 2027', async ({
+  page,
+}) => {
+  // ADR 0041 update of 5 December 2026, accepted the same day: art. 12 § 4 of the Act of
+  // 27 June 1969 asks that each consultation from 1 January 2027 can be justified.
+  await signInAs(page, /Alex Admin/);
+  const number = companyNumber();
+  const name = `Gutters ${test.info().project.name} ${number} (demo)`;
+  const query = new URLSearchParams({
+    number,
+    name,
+    project: '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01',
+  });
+  await page.goto(`/withholding-checks?${query.toString()}`);
+  const form = page.getByRole('form', { name: 'Record a check' });
+  const project = form.getByLabel('Project (optional)');
+  await expect(project).toHaveValue('7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01');
+  // The archived project cannot be chosen.
+  await expect(project.locator('option')).toHaveText([
+    'No project',
+    'Harbour Lane renovation (demo)',
+  ]);
+  await form.getByRole('button', { name: 'Save the check' }).click();
+  await expect(form.getByRole('status')).toContainText('Check recorded.');
+
+  const row = page.getByRole('listitem').filter({ hasText: name });
+  // No chain holds this company: listed all the same, with the note.
+  await expect(row).toContainText(
+    'No project links this company. A check is only allowed for a company you have or are considering a contract with.',
+  );
+  await row.getByRole('button', { name: `Earlier checks of ${name}` }).click();
+  await expect(row.getByRole('list', { name: `Earlier checks of ${name}` })).toContainText(
+    'for Harbour Lane renovation (demo)',
+  );
+  await expectNoAxeViolations(page);
+
+  // From 1 January 2027, a check without a project gets one line of advice and still saves.
+  await page.clock.setFixedTime(new Date('2027-01-04T09:00:00+01:00'));
+  await page.goto('/withholding-checks');
+  await expect(form.getByLabel('Project (optional)')).toHaveValue('');
+  await form.getByLabel('Company number').fill(number);
+  const advice = form.getByText(
+    'From 1 January 2027 you must be able to justify each consultation: name the project.',
+  );
+  await expect(advice).toHaveCount(1);
+  await expect(form.getByRole('button', { name: 'Save the check' })).toBeEnabled();
+  await form
+    .getByLabel('Project (optional)')
+    .selectOption({ label: 'Harbour Lane renovation (demo)' });
+  await expect(advice).toHaveCount(0);
 });
 
 test('supervisors and workers are refused, on the page and by the server', async ({ browser }) => {

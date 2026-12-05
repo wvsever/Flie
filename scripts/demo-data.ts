@@ -1760,12 +1760,19 @@ async function projectChain(): Promise<number> {
 /**
  * Counterparty withholding checks (BC3, ADR 0041), recorded by hand as if the office had read
  * them from the official service: the roofer checked this morning with no obligation reported,
- * after an earlier attempt when the service gave no answer; an invented facade company, paid
+ * for the flats project whose chain holds it (the purpose a consultation needs from 1 January
+ * 2027, ADR 0041 update of 5 December 2026), after an earlier attempt when the service gave no
+ * answer and no project was named; an invented facade company, paid
  * without a project chain, checked three weeks ago with an obligation reported, so it shows as
  * stale; the electrician never checked, so it shows as unknown. Synthetic company numbers and
  * references only; no service is consulted and no amount is computed.
  */
-async function withholdingChecks(): Promise<{ checks: number; counterparties: number }> {
+async function withholdingChecks(): Promise<{
+  checks: number;
+  counterparties: number;
+  linked: number;
+  named: number;
+}> {
   const daysAgo = (days: number, hour: number): string =>
     new Date(now - days * 86_400_000 - hour * 3_600_000).toISOString();
   const checks: Record<string, unknown>[] = [
@@ -1782,6 +1789,7 @@ async function withholdingChecks(): Promise<{ checks: number; counterparties: nu
       checkedAt: daysAgo(0, 2),
       outcome: 'no-obligation',
       evidenceReference: 'SYNTH-WITHHOLDING-0001',
+      projectId: projectIds.flats,
     },
     {
       companyNumber: '0203040596',
@@ -1793,12 +1801,16 @@ async function withholdingChecks(): Promise<{ checks: number; counterparties: nu
   ];
   for (const check of checks)
     await api('admin', 'POST', '/withholding-checks', { id: randomUUID(), ...check });
-  const listing = await api<{ checks: unknown[]; counterparties: unknown[] }>(
-    'admin',
-    'GET',
-    '/withholding-checks',
-  );
-  return { checks: listing.checks.length, counterparties: listing.counterparties.length };
+  const listing = await api<{
+    checks: { projectId: string | null }[];
+    counterparties: { projectIds: string[] }[];
+  }>('admin', 'GET', '/withholding-checks');
+  return {
+    checks: listing.checks.length,
+    counterparties: listing.counterparties.length,
+    linked: listing.counterparties.filter((c) => c.projectIds.length > 0).length,
+    named: listing.checks.filter((c) => c.projectId !== null).length,
+  };
 }
 
 /**
@@ -2698,8 +2710,11 @@ async function main(): Promise<void> {
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
       [
-        'withholding checks: one fresh, one stale and a hired company never checked',
-        withholding.checks === 2 && withholding.counterparties === 2,
+        'withholding checks: one fresh for the flats project, one stale and a hired company never checked, both hired companies linked by a project',
+        withholding.checks === 2 &&
+          withholding.counterparties === 2 &&
+          withholding.linked === 2 &&
+          withholding.named === 1,
       ],
       ['an invented low-emission zone with a kept plan', zones === 1],
       ['a dossier with an A1 ending next week', dossierDocuments === 7],

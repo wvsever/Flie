@@ -17,13 +17,15 @@ interface Check {
   checkedAt: string;
   outcome: string;
   evidenceReference: string | null;
+  projectId: string | null;
   checkedBy: string;
   checkedByName: string;
   recordedAt: string;
 }
 interface Listing {
   checks: Check[];
-  counterparties: { companyNumber: string; name: string }[];
+  counterparties: { companyNumber: string; name: string; projectIds: string[] }[];
+  projects: { id: string; label: string; active: boolean }[];
   staleAfterDays: number;
   settingsVersion: number;
 }
@@ -143,6 +145,7 @@ describe('withholding checks', () => {
         'evidenceReference',
         'id',
         'outcome',
+        'projectId',
         'recordedAt',
       ].sort(),
     );
@@ -157,7 +160,7 @@ describe('withholding checks', () => {
       resource_id: check.id,
     });
     const metadata = JSON.parse(audit.results[0]?.metadata ?? '{}') as Record<string, unknown>;
-    expect(metadata).toEqual({ companyNumber: ROOFER, outcome: 'no-obligation' });
+    expect(metadata).toEqual({ companyNumber: ROOFER, outcome: 'no-obligation', projectId: null });
   });
 
   it('records a one-tap check that reported an answer without evidence', async () => {
@@ -203,10 +206,14 @@ describe('withholding checks', () => {
     expect(listing.settingsVersion).toBe(0);
     expect(listing.checks.map((c) => c.id)).toEqual([newest.id]);
     // The companies the company hired; not the client, not itself, not a sub-subcontractor.
+    // With each, the project whose chain holds it, which a check can name as its purpose.
     expect(listing.counterparties).toEqual([
-      { companyNumber: ELECTRICIAN, name: 'Electrics Example (synthetic)' },
-      { companyNumber: ROOFER, name: 'Roofing Example (synthetic)' },
+      { companyNumber: ELECTRICIAN, name: 'Electrics Example (synthetic)', projectIds: [PROJECT] },
+      { companyNumber: ROOFER, name: 'Roofing Example (synthetic)', projectIds: [PROJECT] },
     ]);
+    expect(listing.projects.find((project) => project.id === PROJECT)).toMatchObject({
+      active: true,
+    });
 
     const history = await json<Listing>(
       await call(`/api/v1/withholding-checks?companyNumber=${ROOFER}`, { cookie: admin }),
@@ -238,12 +245,57 @@ describe('withholding checks', () => {
     const listing = await json<Listing>(
       await call('/api/v1/withholding-checks', { cookie: admin }),
     );
+    // Known only as an employer: no project links it, which the page notes.
     expect(listing.counterparties).toEqual([
-      { companyNumber: ROOFER, name: 'Example Roofing Subcontractor (demo)' },
+      { companyNumber: ROOFER, name: 'Example Roofing Subcontractor (demo)', projectIds: [] },
     ]);
     // Supervisors and workers never see them.
     for (const cookie of [supervisor, employee])
       expect((await call('/api/v1/withholding-checks', { cookie })).status).toBe(403);
+  });
+
+  it('records the project a check is for, which must exist, and audits it', async () => {
+    // ADR 0041 update of 5 December 2026: from 1 January 2027 a consultation must be justified.
+    const check = await created(await record({ ...roofer, projectId: PROJECT }));
+    expect(check.projectId).toBe(PROJECT);
+    const audit = await env.DB.prepare('SELECT metadata FROM audit_events WHERE resource_id = ?')
+      .bind(check.id)
+      .first<{ metadata: string }>();
+    expect(JSON.parse(audit?.metadata ?? '{}')).toMatchObject({ projectId: PROJECT });
+    const listing = await json<Listing>(
+      await call(`/api/v1/withholding-checks?companyNumber=${ROOFER}`, { cookie: admin }),
+    );
+    expect(listing.checks[0]?.projectId).toBe(PROJECT);
+
+    // An unknown project is refused as an invalid field, and nothing is stored.
+    const unknown = await record({ ...roofer, projectId: crypto.randomUUID() });
+    expect(unknown.status).toBe(422);
+    expect(await json(unknown)).toMatchObject({ field: 'projectId', reason: 'unknown' });
+    const malformed = await record({ ...roofer, projectId: 'not a project' });
+    expect(malformed.status).toBe(422);
+    expect(await json(malformed)).toMatchObject({ field: 'projectId', reason: 'format' });
+
+    // Without a project, a check is still recorded: advice, never a block.
+    expect((await created(await record({ ...roofer, projectId: null }))).projectId).toBeNull();
+    const count = await env.DB.prepare('SELECT count(*) AS n FROM withholding_checks').first<{
+      n: number;
+    }>();
+    expect(count?.n).toBe(2);
+  });
+
+  it('answers a replay with its project, and refuses the same id for another project', async () => {
+    const id = crypto.randomUUID();
+    const body = { ...roofer, checkedAt: ago(5), projectId: PROJECT };
+    const first = await created(await record(body, admin, id));
+    const again = await created(await record(body, admin, id), 200);
+    expect(again).toEqual(first);
+    const without = await record({ ...body, projectId: null }, admin, id);
+    expect(without.status).toBe(409);
+    expect(await reason(without)).toBe('mutation-reused');
+    const count = await env.DB.prepare(
+      "SELECT count(*) AS n FROM audit_events WHERE action = 'withholding-check.recorded'",
+    ).first<{ n: number }>();
+    expect(count?.n).toBe(1);
   });
 
   it('answers a replay with the stored check and refuses an id reused for another check', async () => {
@@ -349,6 +401,11 @@ describe('withholding checks', () => {
           'POST',
           '/api/v1/withholding-checks',
           { ...roofer, id: crypto.randomUUID(), checkedAt: ago(1) },
+        ],
+        [
+          'POST',
+          '/api/v1/withholding-checks',
+          { ...roofer, id: crypto.randomUUID(), checkedAt: ago(1), projectId: PROJECT },
         ],
         // Replaying another member's check id is refused like any other write.
         [

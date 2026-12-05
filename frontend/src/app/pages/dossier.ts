@@ -38,6 +38,7 @@ import {
 import {
   counterpartyLines,
   counterpartyNamed,
+  suggestedProject,
   type CounterpartyLine,
   type WithholdingListing,
 } from './withholding-check-rules';
@@ -363,9 +364,19 @@ export class Dossier implements OnInit {
     employer: Employer,
     withholding: WithholdingLine,
   ): Record<string, string> {
-    return withholding.companyNumber === null
-      ? { name: employer.displayName }
-      : { number: formatCompanyNumber(withholding.companyNumber), name: employer.displayName };
+    if (withholding.companyNumber === null) return { name: employer.displayName };
+    // The only active project whose chain holds the company: the check's purpose (ADR 0041
+    // update of 5 December 2026).
+    const project = suggestedProject(
+      null,
+      withholding.line?.projectIds ?? [],
+      this.checks()?.projects ?? [],
+    );
+    return {
+      number: formatCompanyNumber(withholding.companyNumber),
+      name: employer.displayName,
+      ...(project === null ? {} : { project }),
+    };
   }
 
   protected outcomeKey(outcome: string): MessageKey {
