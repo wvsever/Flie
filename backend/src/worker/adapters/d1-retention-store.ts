@@ -324,6 +324,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
   {
@@ -339,6 +340,9 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
        -- Its chain went just before; one not reached in this run waits for the next.
        AND NOT EXISTS (SELECT 1 FROM project_chain_parties t WHERE t.project_id = p.id)
+       -- A withholding check names it as the purpose of the consultation, and checks are kept
+       -- (ADR 0041 update of 5 December 2026), so the project and its chain stay with them.
+       AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
   // Vehicle assignments (E3) ended before the cutoff, once no trip of that worker on that

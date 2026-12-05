@@ -2166,6 +2166,17 @@ export const pagesFr: PageMessages = {
   'withholding.staleHint':
     'De 1 à 365 jours. La loi regarde le jour de chaque paiement : 1 jour convient à la plupart des bureaux.',
   'withholding.settingSaved': 'Enregistré.',
+  'withholding.linkedProjects': 'Projet : {projects}',
+  'withholding.noProjectLink':
+    'Aucun projet ne relie cette entreprise. Un contrôle n’est permis que pour une entreprise avec laquelle vous avez ou envisagez un contrat.',
+  'withholding.forProject': 'pour {project}',
+  'withholding.projectField': 'Projet (facultatif)',
+  'withholding.noProjectOption': 'Aucun projet',
+  'withholding.projectHint':
+    'Le contrat pour lequel vous contrôlez, ou un contrat que vous envisagez.',
+  'withholding.projectAdvice':
+    'À partir du 1er janvier 2027, vous devez pouvoir justifier chaque consultation : indiquez le projet.',
+  'withholding.unknownProject': 'Ce projet n’existe plus. Choisissez-en un autre.',
   'scope.chain.none': 'aucun sous-traitant (selon la chaîne)',
   'scope.chain.one': 'un sous-traitant (selon la chaîne)',
   'scope.chain.several': 'deux sous-traitants ou plus (selon la chaîne)',

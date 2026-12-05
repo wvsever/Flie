@@ -267,4 +267,22 @@ test('an administrator records the chain of companies on a project and a declara
     ).status;
   }, siteId);
   expect(archived).toBe(200);
+
+  // A hired company with a number links to a withholding check for this project, which the
+  // check names as its purpose (ADR 0041 update of 5 December 2026).
+  await page.goto('/sites');
+  await row.getByText(/Chain of companies \(\d+\)/).click();
+  // The chain is read on opening; choose the role once it is there.
+  await expect(row).toContainText('Roofing (synthetic)');
+  await add.getByLabel('Role').selectOption('subcontractor');
+  await add.getByLabel('Hired by').selectOption({ label: 'Synthetic Builders' });
+  await add.getByLabel('Name').fill('Electrics (synthetic)');
+  await add.getByLabel('Company number (optional)').fill('0102.030.439');
+  await add.getByRole('button', { name: 'Add a company' }).click();
+  await row.getByRole('link', { name: 'Record a check for Electrics (synthetic)' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Withholding checks');
+  await expect(page.getByLabel('Company number')).toHaveValue('0102.030.439');
+  await expect(page.getByLabel('Project (optional)').locator('option:checked')).toHaveText(label);
+  const electrics = page.getByRole('listitem').filter({ hasText: 'Electrics (synthetic)' });
+  await expect(electrics).toContainText(`Project: ${label}`);
 });

@@ -14,6 +14,7 @@ const ROOFER: WithholdingCheck = {
   checkedAt: at(2),
   outcome: 'no-obligation',
   evidenceReference: 'SYNTH-CHECK-0001',
+  projectId: 'p1',
   checkedBy: 'u1',
   checkedByName: 'Alex Admin (demo)',
   recordedAt: at(2),
@@ -26,12 +27,18 @@ const FACADES: WithholdingCheck = {
   checkedAt: at(20),
   outcome: 'obligation',
   evidenceReference: 'SYNTH-CHECK-0002',
+  projectId: null,
 };
 const LISTING: WithholdingListing = {
   checks: [ROOFER, FACADES],
   counterparties: [
-    { companyNumber: '0876543270', name: 'Roofing Example (synthetic)' },
-    { companyNumber: '0102030439', name: 'Electrics Example (synthetic)' },
+    { companyNumber: '0876543270', name: 'Roofing Example (synthetic)', projectIds: ['p1'] },
+    { companyNumber: '0102030439', name: 'Electrics Example (synthetic)', projectIds: [] },
+  ],
+  projects: [
+    { id: 'p1', label: 'Flats (synthetic)', active: true },
+    { id: 'p2', label: 'School (synthetic)', active: true },
+    { id: 'p0', label: 'Old shed (synthetic)', active: false },
   ],
   staleAfterDays: 7,
   settingsVersion: 0,
@@ -44,7 +51,7 @@ describe('WithholdingChecks', () => {
 
   async function render(
     listing: WithholdingListing = LISTING,
-    query: { number?: string; name?: string } = {},
+    query: { number?: string; name?: string; project?: string } = {},
   ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
@@ -54,6 +61,7 @@ describe('WithholdingChecks', () => {
     // Bound from the query parameters by the router, as the dossier's link sends them.
     if (query.number !== undefined) fixture.componentRef.setInput('number', query.number);
     if (query.name !== undefined) fixture.componentRef.setInput('name', query.name);
+    if (query.project !== undefined) fixture.componentRef.setInput('project', query.project);
     fixture.detectChanges();
     http.expectOne('/api/v1/withholding-checks').flush(listing);
     await settle(fixture);
@@ -131,6 +139,8 @@ describe('WithholdingChecks', () => {
       checkedAt: new Date('2026-12-02T09:30').toISOString(),
       outcome: 'obligation',
       evidenceReference: 'SYNTH-CHECK-0003',
+      // No project links the electrician, so none is filled in.
+      projectId: null,
     });
     expect(Object.keys(request.request.body as object)).not.toContain('checkedBy');
     request.flush({ check: ROOFER, replayed: false }, { status: 201, statusText: 'Created' });
@@ -177,6 +187,7 @@ describe('WithholdingChecks', () => {
       counterpartyName: 'Electrics Example (synthetic)',
       outcome: 'obligation',
       evidenceReference: null,
+      projectId: null,
     });
     expect(Date.parse(body['checkedAt'] ?? '')).toBeGreaterThanOrEqual(before - 1000);
     request.flush({ check: ROOFER, replayed: false }, { status: 201, statusText: 'Created' });
@@ -248,5 +259,99 @@ describe('WithholdingChecks', () => {
     TestBed.resetTestingModule();
     await render(LISTING, { number: '12345' });
     expect(root.querySelector<HTMLInputElement>('#check-number')?.value).toBe('');
+  });
+
+  it('labels the companies a project links, and notes the others without hiding them', async () => {
+    await render();
+    const [electrics, facades, roofer] = rows();
+    expect(roofer).toContain('Project: Flats (synthetic)');
+    const note =
+      'No project links this company. A check is only allowed for a company you have or are considering a contract with.';
+    expect(electrics).toContain(note);
+    // Known only from its checks: still listed, with the note.
+    expect(facades).toContain(note);
+    expect(root.querySelectorAll('[data-no-project-link]')).toHaveLength(2);
+    // Only active projects can be chosen.
+    const options = [...root.querySelectorAll('#check-project option')].map((o) =>
+      o.textContent.trim(),
+    );
+    expect(options).toEqual(['No project', 'Flats (synthetic)', 'School (synthetic)']);
+  });
+
+  it('preselects the only project whose chain holds the company, and sends it', async () => {
+    await render();
+    root
+      .querySelector<HTMLButtonElement>(
+        'button[aria-label="Record a check for Roofing Example (synthetic)"]',
+      )
+      ?.click();
+    await settle(fixture);
+    expect(root.querySelector<HTMLSelectElement>('#check-project')?.value).toBe('p1');
+    submit()?.click();
+    const request = http.expectOne({ method: 'POST', url: '/api/v1/withholding-checks' });
+    expect(request.request.body).toMatchObject({ companyNumber: '0876543270', projectId: 'p1' });
+    request.flush({ check: ROOFER, replayed: false }, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    http.expectOne('/api/v1/withholding-checks').flush(LISTING);
+    await settle(fixture);
+    // A one-tap check names the same project.
+    root
+      .querySelector<HTMLButtonElement>(
+        'button[aria-label="The service reported no obligation today for Roofing Example (synthetic)"]',
+      )
+      ?.click();
+    const quick = http.expectOne({ method: 'POST', url: '/api/v1/withholding-checks' });
+    expect(quick.request.body).toMatchObject({ outcome: 'no-obligation', projectId: 'p1' });
+    quick.flush({ check: ROOFER, replayed: false }, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    http.expectOne('/api/v1/withholding-checks').flush(LISTING);
+    await settle(fixture);
+  });
+
+  it('fills in the project from the link, and ignores one that is unknown or archived', async () => {
+    await render(LISTING, { number: '0102030439', project: 'p2' });
+    expect(root.querySelector<HTMLSelectElement>('#check-project')?.value).toBe('p2');
+    fixture.destroy();
+    http.verify();
+    TestBed.resetTestingModule();
+    // An archived project falls back to the only one the chain links.
+    await render(LISTING, { number: '0876543270', project: 'p0' });
+    expect(root.querySelector<HTMLSelectElement>('#check-project')?.value).toBe('p1');
+  });
+
+  it('advises naming the project for a check from 1 January 2027, once, and still saves', async () => {
+    await render();
+    type('#check-number', '0102030439');
+    type('#check-at', '2026-12-31T10:00');
+    await settle(fixture);
+    expect(root.querySelector('[data-project-advice]')).toBeNull();
+    type('#check-at', '2027-01-04T09:00');
+    await settle(fixture);
+    const advice = root.querySelectorAll('[data-project-advice]');
+    expect(advice).toHaveLength(1);
+    expect(advice[0]?.textContent.trim()).toBe(
+      'From 1 January 2027 you must be able to justify each consultation: name the project.',
+    );
+    // Advice, never a block.
+    expect(submit()?.disabled).toBe(false);
+    type('#check-project', 'p2');
+    await settle(fixture);
+    expect(root.querySelector('[data-project-advice]')).toBeNull();
+  });
+
+  it('explains a project the server no longer knows', async () => {
+    await render();
+    type('#check-number', '0102030439');
+    type('#check-project', 'p2');
+    await settle(fixture);
+    submit()?.click();
+    http
+      .expectOne({ method: 'POST', url: '/api/v1/withholding-checks' })
+      .flush(
+        { status: 422, title: 'Invalid', field: 'projectId', reason: 'unknown' },
+        { status: 422, statusText: 'Unprocessable Entity' },
+      );
+    await settle(fixture);
+    expect(text()).toContain('This project no longer exists. Choose another one.');
   });
 });

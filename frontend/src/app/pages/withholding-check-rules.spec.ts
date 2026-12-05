@@ -1,9 +1,11 @@
 import {
+  adviseProject,
   ageInDays,
   counterpartyLines,
   counterpartyNamed,
   freshness,
   readCompanyNumber,
+  suggestedProject,
   type WithholdingCheck,
   type WithholdingListing,
 } from './withholding-check-rules';
@@ -16,6 +18,7 @@ const check = (overrides: Partial<WithholdingCheck>): WithholdingCheck => ({
   checkedAt: '2026-12-01T09:00:00.000Z',
   outcome: 'no-obligation',
   evidenceReference: 'SYNTH-CHECK-0001',
+  projectId: null,
   checkedBy: 'u1',
   checkedByName: 'Alex Admin (demo)',
   recordedAt: '2026-12-01T09:05:00.000Z',
@@ -25,7 +28,13 @@ const listing = (
   checks: WithholdingCheck[],
   counterparties: WithholdingListing['counterparties'] = [],
   staleAfterDays = 7,
-): WithholdingListing => ({ checks, counterparties, staleAfterDays, settingsVersion: 0 });
+): WithholdingListing => ({
+  checks,
+  counterparties,
+  projects: [],
+  staleAfterDays,
+  settingsVersion: 0,
+});
 
 describe('withholding check rules', () => {
   it('counts whole days since a check, never below zero', () => {
@@ -58,8 +67,8 @@ describe('withholding check rules', () => {
           }),
         ],
         [
-          { companyNumber: '0876543270', name: 'Roofing Example (synthetic)' },
-          { companyNumber: '0102030439', name: 'Electrics Example (synthetic)' },
+          { companyNumber: '0876543270', name: 'Roofing Example (synthetic)', projectIds: ['p1'] },
+          { companyNumber: '0102030439', name: 'Electrics Example (synthetic)', projectIds: [] },
         ],
       ),
       NOW,
@@ -71,6 +80,29 @@ describe('withholding check rules', () => {
     ]);
     expect(lines[0]?.ageDays).toBeNull();
     expect(lines[2]?.ageDays).toBe(1);
+    // Which companies a project links; one known only from its checks has none.
+    expect(lines.map((line) => line.projectIds)).toEqual([[], [], ['p1']]);
+  });
+
+  it('advises naming the project only for a check from 1 January 2027 without one', () => {
+    // Midnight in Belgium is 23:00 UTC on 31 December.
+    expect(adviseProject(new Date('2026-12-31T22:59:00Z'), null)).toBe(false);
+    expect(adviseProject(new Date('2026-12-31T23:00:00Z'), null)).toBe(true);
+    expect(adviseProject(new Date('2027-03-01T10:00:00Z'), 'p1')).toBe(false);
+  });
+
+  it('fills in the project asked for, or the only active project linking the company', () => {
+    const projects = [
+      { id: 'p1', label: 'Flats', active: true },
+      { id: 'p2', label: 'School', active: true },
+      { id: 'old', label: 'Old', active: false },
+    ];
+    expect(suggestedProject('p2', ['p1'], projects)).toBe('p2');
+    expect(suggestedProject('unknown', ['p1'], projects)).toBe('p1');
+    expect(suggestedProject(null, ['p1', 'old'], projects)).toBe('p1');
+    expect(suggestedProject(null, ['p1', 'p2'], projects)).toBeNull();
+    expect(suggestedProject('old', [], projects)).toBeNull();
+    expect(suggestedProject(null, [], projects)).toBeNull();
   });
 
   it('reads a company number as typed, with the mod-97 check', () => {

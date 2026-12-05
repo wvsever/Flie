@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import type { ChainParty, Project } from '../api/models';
 import { settle } from '../testing/settle';
 import { ProjectChain } from './project-chain';
@@ -36,7 +37,9 @@ const party = (over: Partial<ChainParty>): ChainParty => ({
 });
 
 async function render(parties: ChainParty[], project: Project = PROJECT) {
-  TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+  TestBed.configureTestingModule({
+    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+  });
   const http = TestBed.inject(HttpTestingController);
   const fixture = TestBed.createComponent(ProjectChain);
   fixture.componentRef.setInput('project', project);
@@ -59,6 +62,43 @@ async function render(parties: ChainParty[], project: Project = PROJECT) {
 }
 
 describe('ProjectChain', () => {
+  it('links each hired company with a number to a withholding check for this project', async () => {
+    // ADR 0041 update of 5 December 2026: the chain carries the project as the check's purpose.
+    const { root } = await render([
+      party({ companyNumber: '0202239951' }),
+      party({
+        id: 'm',
+        parentId: 'c',
+        role: 'main-contractor',
+        name: 'Synthetic Builders',
+        ownCompany: true,
+        companyNumber: '0123456749',
+        declarationStatus: 'not-declared',
+      }),
+      party({
+        id: 'r',
+        parentId: 'm',
+        role: 'subcontractor',
+        name: 'Roofing',
+        companyNumber: '0876543270',
+        declarationStatus: 'not-declared',
+      }),
+      party({
+        id: 'e',
+        parentId: 'm',
+        role: 'subcontractor',
+        name: 'Electrics',
+        declarationStatus: 'not-declared',
+      }),
+    ]);
+    const links = [...root.querySelectorAll('a[href^="/withholding-checks"]')];
+    // Not the client, not the company itself, not a company without a number.
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/withholding-checks?number=0876.543.270&name=Roofing&project=p1',
+    ]);
+    expect(links[0]?.getAttribute('aria-label')).toBe('Record a check for Roofing');
+  });
+
   it('reads the chain only when opened, and shows it as a tree with what is declared', async () => {
     const { text, read } = await render([
       party({}),

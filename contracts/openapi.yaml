@@ -5272,8 +5272,10 @@ paths:
         The browser chooses the id; the same id with the same check answers 200 with the stored check, and an id reused
         for another check is 409 mutation-reused. checkedAt is when the person consulted the service and may not be in
         the server's future; who checked and recordedAt come from the session and the server's clock. Evidence is
-        required unless the outcome is unavailable. There is no route to change or remove a check: a later check
-        answers a mistake. Audited with the company number and outcome, never the evidence or the name.
+        optional for every outcome. projectId names the project the check is for (ADR 0041 update of 5 December
+        2026): optional, so a check without one is recorded, and a named project must exist (422 projectId unknown).
+        There is no route to change or remove a check: a later check answers a mistake. Audited with the company
+        number, outcome and project, never the evidence or the name.
       requestBody:
         required: true
         content:
@@ -5293,6 +5295,12 @@ paths:
                 checkedAt: { type: string, format: date-time }
                 outcome: { $ref: '#/components/schemas/WithholdingCheckOutcome' }
                 evidenceReference: { type: [string, 'null'], maxLength: 200 }
+                projectId:
+                  {
+                    type: [string, 'null'],
+                    maxLength: 64,
+                    description: The project the check is for; it must exist.,
+                  }
       responses:
         '200':
           description: A replay.
@@ -7745,6 +7753,7 @@ components:
           checkedAt,
           outcome,
           evidenceReference,
+          projectId,
           checkedBy,
           checkedByName,
           recordedAt,
@@ -7757,6 +7766,11 @@ components:
           { type: string, format: date-time, description: When the person consulted the service. }
         outcome: { $ref: '#/components/schemas/WithholdingCheckOutcome' }
         evidenceReference: { type: [string, 'null'] }
+        projectId:
+          {
+            type: [string, 'null'],
+            description: The project the check is for; null for checks without one.,
+          }
         checkedBy: { type: string, format: uuid, description: The member who recorded it. }
         checkedByName: { type: string }
         recordedAt: { type: string, format: date-time, description: When Flie stored it. }
@@ -7768,7 +7782,7 @@ components:
         replayed: { type: boolean }
     WithholdingCheckListing:
       type: object
-      required: [checks, counterparties, staleAfterDays, settingsVersion]
+      required: [checks, counterparties, projects, staleAfterDays, settingsVersion]
       properties:
         checks: { type: array, items: { $ref: '#/components/schemas/WithholdingCheck' } }
         counterparties:
@@ -7779,10 +7793,26 @@ components:
             amendment of 4 December 2026).
           items:
             type: object
-            required: [companyNumber, name]
+            required: [companyNumber, name, projectIds]
             properties:
               companyNumber: { type: string, pattern: '^[01][0-9]{9}$' }
               name: { type: string }
+              projectIds:
+                type: array
+                items: { type: string }
+                description: >-
+                  The active projects whose chain holds this company other than as the client; empty
+                  when none.
+        projects:
+          type: array
+          description: Every project, active or archived, by label, so a check can name one.
+          items:
+            type: object
+            required: [id, label, active]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              active: { type: boolean }
         staleAfterDays: { type: integer, minimum: 1, maximum: 365 }
         settingsVersion: { type: integer, description: 0 until first saved. }
     WithholdingCheckSettings:

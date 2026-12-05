@@ -378,6 +378,26 @@ describe('retention of ended and archived records', () => {
     expect(await exists('projects', old.project)).toBe(true);
   });
 
+  it('keeps an archived project that a kept withholding check names as its purpose', async () => {
+    // ADR 0041 update of 5 December 2026: checks are kept, and so is the project they justify.
+    await setEndedYears(admin, 1);
+    const old = await former(addDays(cutoff(), -10));
+    await env.DB.prepare(
+      "INSERT INTO withholding_checks (id, company_number, checked_at, outcome, project_id, checked_by, recorded_at) VALUES (?, '0876543270', ?, 'no-obligation', ?, ?, ?)",
+    )
+      .bind(
+        crypto.randomUUID(),
+        on(addDays(cutoff(), -40)),
+        old.project,
+        DEMO.admin,
+        on(addDays(cutoff(), -40)),
+      )
+      .run();
+    await runMaintenance();
+    expect(await exists('worksites', old.site)).toBe(false);
+    expect(await exists('projects', old.project)).toBe(true);
+  });
+
   it('is safe to repeat: a second run finds nothing more', async () => {
     await setEndedYears(admin, 1);
     await former(addDays(cutoff(), -5));
