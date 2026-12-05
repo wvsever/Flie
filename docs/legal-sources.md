@@ -199,6 +199,7 @@ The checklist calls the code "Sociaal Strafwetboek van 2 juni 2010". Justel's li
 | `vat-rates-royal-decree-20-coordinated` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/52d3e79e-132b-4ac6-8ce6-fb79b9634d59), coordinated text HTML from the JSON answer | fetch | 655,207 | `dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc` |
 | `flemish-energy-decree-2009` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1018092/VolledigDocument), JSON | fetch | 2,026,288 | `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c` |
 | `pc124-minimum-wages-2026` | [minimumlonen.be](https://www.minimumlonen.be/document.html?jcId=c206d961982d4ec6b997c7a485e0bf32&date=05%2F12%2F2026), wage scales on 5 December 2026, HTML page | fetch | 110,922 | `bf2f82f9346a3bb599aca5fa63af440b07eb5a3a49d2872a672ca2a763f1de16` |
+| `cleaning-attendance-royal-decree-2024` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/2024/05/15/2024200512/justel), consolidated text, HTML page | fetch | 30,607 | `d728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0` |
 
 ## What the texts say
 

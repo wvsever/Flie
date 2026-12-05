@@ -918,6 +918,14 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: 'bf2f82f9346a3bb599aca5fa63af440b07eb5a3a49d2872a672ca2a763f1de16',
   },
+  {
+    id: 'cleaning-attendance-royal-decree-2024',
+    title: 'Royal decree of 15 May 2024 implementing articles 24, 25, 31 and 37 of the Programme Act of 26 December 2022 (registration of presence for cleaning, in force 1 September 2024), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/05/15/2024200512/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'd728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
