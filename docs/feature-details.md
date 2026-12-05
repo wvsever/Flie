@@ -428,7 +428,7 @@ An administrator stores the official Check In and Out at Work link of a worksite
 
 **Status** — Partly implemented in BC1's first slice ([ADR 0025](adr/0025-compliance-engine.md), accepted), locally with synthetic data. Rule versions record their instruments, jurisdiction and the days they decide. The server evaluates each active site from its stored declaration as required, not applicable or unknown, for the company. The Overview lists the result per project and site in three languages with reasons, next actions and sources. Covered: the CIAW daily presence and CIaO for construction and for cleaning. From 3 December 2026 the declaration of works is evaluated too, from the project's role, contract value, prior-notice fact and the subcontractors in its chain, with the exemptions of art. 31 of the royal decree of 27 December 2007. It stays unknown where a fact is missing or the law is unclear, and has not been checked by a specialist ([ADR 0042](adr/0042-declaration-of-works-rule.md), accepted, built locally). Before that day it stays unknown, as version 1 decided. An administrator keeps an evaluation as evidence with the facts and rule version it used. Kept records never change and are marked stale when that day evaluates differently. A person records confirmed, remarks or refused on a required one with an optional reference, and the card moves to earlier days to show what was kept then ([amendment](adr/0025-compliance-engine.md#amendment-kept-evaluations-30-november-2026)). Administrators record a site's region and a project's contract value, place in the chain and subcontracting levels. The card names them under each site or says they are not recorded, and a kept record turns stale when one changes, saying which ([second amendment](adr/0025-compliance-engine.md#amendment-site-region-and-project-scope-2-december-2026), accepted). Regional rules stay unknown without a region; the declaration of works reads the project facts. Each company decides under **Settings** whether supervisors see the contract value and whether a person's data export lists the kept evaluations they recorded; both are off by default ([company choices](adr/0025-compliance-engine.md#amendment-company-choices-2-december-2026)). Each person assigned to a site that day is evaluated for the duties the rules give the person on site, from the site's stored facts: administrators see everyone under each site, supervisors the people of their own sites, and each person their own duties today on Today's **My duties today** card, with no other person or site fact ([fourth amendment](adr/0025-compliance-engine.md#amendment-duties-per-person-on-site-2-december-2026), accepted). A required duty names its recorded deadline: CIAW each working day before work begins, CIaO in real time ([deadlines amendment](adr/0025-compliance-engine.md#amendment-deadlines-2-december-2026), accepted). Not yet: regional rules, declaration-of-works deadlines beyond "before the works start", a specialist's check, facts about a person and kept evaluations per person. Since 4 December 2026 ([amendment](adr/0025-compliance-engine.md#amendment-unknowns-said-once-and-none-to-a-worker-4-december-2026), accepted): an obligation the installation as a whole cannot decide is said once above the sites with its next step and not counted per site, and **My duties today** shows only what a person must do, hidden when nothing. From 4 December 2026 (accepted amendments to [ADR 0030](adr/0030-project-chain.md#amendment-one-reference-rule-the-chain-decides-and-a-sites-declaration-starts-from-it-4-december-2026) and [ADR 0042](adr/0042-declaration-of-works-rule.md#amendment-the-chain-decides-the-role-4-december-2026)), once a chain marks the company its role and levels come from the chain and the project no longer asks for them, and a site's declaration of works starts from the project's contract value and the company's own line in the chain.
 
-Evaluate versioned applicability by region, date, role, activity, value and chain. States required/not applicable/unknown, pending/confirmed/remarks/refused and stale; show evidence and next action. Frontend previews; server enforces recorded rule versions and trusted evidence. No AI legal decisions.
+Evaluate versioned applicability by region, date, role, activity, value and chain. States required/not applicable/unknown, pending/confirmed/remarks/refused and stale; show evidence and next action. Frontend previews; server enforces recorded rule versions and trusted evidence. No AI legal decisions. *Law check, 5 December 2026:* the exemptions in the status above are verified (royal decree of 27 December 2007, art. 31: below €30,000 excluding VAT without a subcontractor, below €5,000 with a single one). The CIaO deadline "in real time" is incomplete: the royal decree of 11 February 2014, art. 4, allows an immediate registration at the workplace or an anticipatory one. The CIAW deadline "each working day before work begins" is not verified: it is not in a saved text.
 
 **Delivery tickets** [BC1](belgian-construction-plan.md#ticket-bc1).
 
@@ -694,7 +694,7 @@ Record each vehicle's emission class and each site's low-emission zone, if any. 
 
 **Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
 
-From recorded and approved time and the plan, show each worker's hours against the Labour Act limits (11 hours a day and 50 a week, 11 hours' rest, a break after six hours, Sunday, public-holiday and night work) and the sector's yearly counts of extra and Saturday hours, with the article each note comes from. Keep a ledger of catch-up rest owed with its due day, marked granted when a rest day is planned, which each worker sees for themselves on Today. The derogations the company relies on are company choices that change the wording. Warnings only: nothing is refused, no pay is computed and nothing is filed.
+From recorded and approved time and the plan, show each worker's hours against the Labour Act limits (11 hours a day and 50 a week, art. 27, § 1; 11 hours' rest, art. 38ter; a break after six hours, art. 38quater; catch-up rest within the six days after a Sunday, art. 16; Sunday, public-holiday and night work) and the sector's yearly counts of extra and Saturday hours, with the article each note comes from. Keep a ledger of catch-up rest owed with its due day, marked granted when a rest day is planned, which each worker sees for themselves on Today. The derogations the company relies on are company choices that change the wording. Warnings only: nothing is refused, no pay is computed and nothing is filed.
 
 **Delivery tickets** [BC22](belgian-construction-plan.md#ticket-bc22).
 
@@ -706,7 +706,7 @@ From recorded and approved time and the plan, show each worker's hours against t
 
 **Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
 
-Per site, record the facts that decide a prior notice and a safety coordinator (surface, risk activities, the notice sent, the coordinator appointed), count planned days, peak crew, man-days and companies on site from the plan and the chain, and advise when a prior notice is likely needed and by which day to send and post it, whether a coordinator is needed before work starts and who appoints one, and which safety records the company keeps. Advice only; missing facts show unknown.
+Per site, record the facts that decide a prior notice and a safety coordinator (surface, risk activities, the notice sent, the coordinator appointed), count planned days, peak crew, man-days and companies on site from the plan and the chain, and advise when a prior notice is likely needed and by which day to send and post it (royal decree of 25 January 2001, arts. 45 and 46: sent at least 15 calendar days and posted at least 10 calendar days before the works start), whether a coordinator is needed before work starts and who appoints one (art. 4decies), and which safety records the company keeps. Advice only; missing facts show unknown.
 
 **Delivery tickets** [BC23](belgian-construction-plan.md#ticket-bc23).
 
@@ -718,7 +718,7 @@ Per site, record the facts that decide a prior notice and a safety coordinator (
 
 **Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
 
-For a private customer's quotation, show the ten-year liability insurance mention filled in from company settings, the Breyne Act checklist with each item present or missing, a warning when a deposit or a claim exceeds what the Act allows, the doorstep withdrawal information where it applies and the earliest final acceptance. Three optional project facts, each yes, no or ask the adviser, drive what is shown. Advice only; the quotation can always be sent.
+For a private customer's quotation, show the ten-year liability insurance mention filled in from company settings, the Breyne Act checklist with each item present or missing, a warning when a deposit or a claim exceeds what the Act allows (a deposit at most 5% of the total price: Breyne Act art. 10), the doorstep withdrawal information where it applies (not for contracts for the construction of new buildings or the substantial conversion of existing ones: Economic Law Code art. VI.73, 14°) and the earliest final acceptance. Three optional project facts, each yes, no or ask the adviser, drive what is shown. Advice only; the quotation can always be sent.
 
 **Delivery tickets** [BC24](belgian-construction-plan.md#ticket-bc24).
 
@@ -730,7 +730,7 @@ For a private customer's quotation, show the ten-year liability insurance mentio
 
 **Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
 
-For a public contract, record the claim, the authority's record, the invoice and the payment with their days, and show the invoice and processing deadlines, days late with the interest rule cited, the acceptance windows, the end of the warranty and which half of the guarantee is due back. Flie files nothing on a government portal and moves no money.
+For a public contract, record the claim, the authority's record, the invoice and the payment with their days, and show the invoice and processing deadlines, days late with the interest rule cited, the acceptance windows, the end of the warranty and which half of the guarantee is due back (royal decree of 14 January 2013, arts. 69, 93 and 95; the invoice is asked within five days of the authority's record, art. 95, § 2, 2°). Flie files nothing on a government portal and moves no money.
 
 **Delivery tickets** [BC25](belgian-construction-plan.md#ticket-bc25).
 
@@ -766,7 +766,7 @@ Record per work order whether mechanical ground works are planned, the KLIP plan
 
 **Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
 
-Mark a site as outside Belgium with its country, and show on the plan and the ready-to-start check when an own worker planned there has no A1 recorded, how many months they have been planned and worked in that country against the 24-month limit, and when a posting would replace another posted worker. Questions only; Flie requests no A1.
+Mark a site as outside Belgium with its country, and show on the plan and the ready-to-start check when an own worker planned there has no A1 recorded, how many months they have been planned and worked in that country against the 24-month limit on the expected duration, and when a posting would replace another posted worker (Regulation 883/2004, art. 12, § 1). Questions only; Flie requests no A1.
 
 **Delivery tickets** [BC28](belgian-construction-plan.md#ticket-bc28).
 
@@ -790,7 +790,7 @@ Record, with a "from" date, the joint committee the company's social secretariat
 
 **Status** — Planned: proposed on 5 December 2026 from a second reading of the texts in `legal-sources/`, awaiting the owner; nothing built and nothing validated by a specialist.
 
-Keep one list of the collective agreements behind Flie's suggested amounts and dates, with registration number, dates, Gazette notice and any royal decree making it generally binding. Each rate or date table points to its agreement; the browser shows from when it binds, flags ended agreements and lists exported periods a later decree or version covers, without changing kept suggestions. Flie computes no pay and fetches nothing.
+Keep one list of the collective agreements behind Flie's suggested amounts and dates, with registration number, dates, Gazette notice and any royal decree making it generally binding. Each rate or date table points to its agreement; the browser shows from when it binds (15 days after the Gazette notice: Act of 5 December 1968, arts. 25 and 26), flags ended agreements and lists exported periods a later decree or version covers, without changing kept suggestions. Flie computes no pay and fetches nothing.
 
 **Delivery tickets** [BC30](belgian-construction-plan.md#ticket-bc30).
 
@@ -802,7 +802,7 @@ Keep one list of the collective agreements behind Flie's suggested amounts and d
 
 **Status** — Planned: proposed on 5 December 2026 from a second reading of the texts in `legal-sources/`, awaiting the owner; nothing built and nothing validated by a specialist.
 
-Record the company's contractor recognitions, and on a public project show the class the contract value needs, each subcontractor's recorded recognition, the chain's depth against the allowed levels, and a printable list of subcontractors for the office to send to the authority. Advice only: Flie queries no official list, sends nothing and blocks no subcontractor.
+Record the company's contractor recognitions, and on a public project show the class the contract value needs (royal decree of 26 September 1991, art. 3), each subcontractor's recorded recognition, the chain's depth against the allowed levels (royal decree of 14 January 2013, art. 12/3, § 2), and a printable list of subcontractors for the office to send to the authority at the latest when execution starts (art. 12/1). Advice only: Flie queries no official list, sends nothing and blocks no subcontractor.
 
 **Delivery tickets** [BC31](belgian-construction-plan.md#ticket-bc31).
 
@@ -814,7 +814,7 @@ Record the company's contractor recognitions, and on a public project show the c
 
 **Status** — Planned: proposed on 5 December 2026 from a third reading of the texts in `legal-sources/`, awaiting the owner; nothing built and nothing validated by a specialist.
 
-An administrator may type the work rules' hours once, as fixed hours or as the framework the work rules may state since 1 June 2026 (Act of 18 May 2026, art. 2). The plan then shows a quiet note on a shift outside those hours, and a one-time suggestion of the framework the last months' shifts fit. It saves the office checking shifts against the work rules by hand (estimate: 15 to 20 minutes a month for a 10-worker company) and adds one optional form. Advice only: Flie judges no work rules, files nothing and refuses no shift.
+An administrator may type the work rules' hours once, as fixed hours or as the framework the work rules may state since 1 June 2026 (Act of 18 May 2026, art. 2). The plan then shows a quiet note on a shift outside those hours, and a one-time suggestion of the framework the last months' shifts fit. It reminds the office of the hours or framework the work rules state (Work Rules Act art. 6, § 1, 1°) and adds one optional form. Advice only: Flie judges no work rules, files nothing and refuses no shift.
 
 **Delivery tickets** [BC32](belgian-construction-plan.md#ticket-bc32).
 
