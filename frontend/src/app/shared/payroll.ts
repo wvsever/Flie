@@ -454,34 +454,93 @@ export function payrollCsv(
   return `${rows.join('\r\n')}\r\n`;
 }
 
-/** The Mondays of the weeks that overlap a month (`YYYY-MM`), in order. */
-export function weeksOfMonth(month: string): string[] {
-  const first = `${month}-01`;
+/**
+ * A run of days the payroll file covers, first and last day included (`YYYY-MM-DD`): a whole
+ * month, half a month, or a period the company sets.
+ */
+export interface PayPeriod {
+  readonly from: string;
+  readonly to: string;
+}
+
+/**
+ * The longest gap between two payments to workers other than white-collar employees: at least
+ * twice a month, at most sixteen days apart (Act of 12 April 1965, art. 9). It is a gap between
+ * payments, not a period length: a longer period still builds, with a note (ADR 0023, amendment
+ * of 5 December 2026). Flie records no payment dates and checks neither the gap nor the pay day.
+ */
+export const PAYMENT_GAP_DAYS = 16;
+
+/** The number of days in a period, first and last day included. */
+export function periodLength(period: PayPeriod): number {
+  return Math.round((Date.parse(period.to) - Date.parse(period.from)) / 86_400_000) + 1;
+}
+
+/** The last day of a month (`YYYY-MM`). */
+function lastOfMonth(month: string): string {
   const [year, number] = month.split('-').map(Number);
-  const last = new Date(Date.UTC(year ?? 1970, number ?? 1, 0)).toISOString().slice(0, 10);
+  return new Date(Date.UTC(year ?? 1970, number ?? 1, 0)).toISOString().slice(0, 10);
+}
+
+/** A whole month (`YYYY-MM`) as a period. */
+export function monthPeriod(month: string): PayPeriod {
+  return { from: `${month}-01`, to: lastOfMonth(month) };
+}
+
+/** The two halves of a month (`YYYY-MM`): the 1st to the 15th, and the 16th to the last day. */
+export function halfMonthPeriods(month: string): readonly [PayPeriod, PayPeriod] {
+  return [
+    { from: `${month}-01`, to: `${month}-15` },
+    { from: `${month}-16`, to: lastOfMonth(month) },
+  ];
+}
+
+const isDate = (date: string): boolean =>
+  /^\d{4}-\d{2}-\d{2}$/.test(date) && shiftDays(date, 0) === date;
+
+/**
+ * A period the company sets, from its first to its last day, of any length. Null only when a date
+ * is not a real date or the last day is before the first.
+ */
+export function customPeriod(from: string, to: string): PayPeriod | null {
+  return isDate(from) && isDate(to) && from <= to ? { from, to } : null;
+}
+
+/** The Mondays of the weeks that overlap a period, in order. */
+export function weeksOfPeriod(period: PayPeriod): string[] {
   const weeks: string[] = [];
-  for (let monday = mondayOf(first); monday <= last; monday = shiftDays(monday, 7))
+  for (let monday = mondayOf(period.from); monday <= period.to; monday = shiftDays(monday, 7))
     weeks.push(monday);
   return weeks;
 }
 
-export interface MonthFile {
-  /** The CSV of the month's lines, or null when a week is not ready or nothing is approved. */
+/** The Mondays of the weeks that overlap a month (`YYYY-MM`), in order. */
+export function weeksOfMonth(month: string): string[] {
+  return weeksOfPeriod(monthPeriod(month));
+}
+
+export interface PeriodFile {
+  /** The CSV of the period's lines, or null when a week is not ready or nothing is approved. */
   readonly csv: string | null;
-  /** Weeks whose totals differ from the approved figures; the month waits for them. */
+  /** Weeks whose totals differ from the approved figures; the period waits for them. */
   readonly notReady: readonly string[];
   /** Weeks with a kind without a code, or no mapping in force: in the file with empty codes. */
   readonly withoutCode: readonly string[];
   readonly lines: number;
 }
 
+/** The month's file has the same shape as any period's. */
+export type MonthFile = PeriodFile;
+
 /**
- * The payroll file of a month, built from its weeks with the weekly builder: each week is
+ * The payroll file of a period, built from its weeks with the weekly builder: each week is
  * checked as on its own (totals that match to the minute; a missing code leaves its lines with an
- * empty code, ADR 0023 amendment of 4 December 2026), and only the days inside the month are kept, so a week that straddles two months is cut at the
- * edge and each of its lines keeps its week's mapping version.
+ * empty code, ADR 0023 amendment of 4 December 2026), and only the days inside the period are
+ * kept, so a week that crosses either edge contributes only its days within the period and each
+ * of its lines keeps its week's mapping version. Worked minutes are allocated over the whole week
+ * before it is cut, so the periods of a week add up to its approved total.
  */
-export function monthPayrollFile(month: string, weeks: readonly PayrollWeek[]): MonthFile {
+export function periodPayrollFile(period: PayPeriod, weeks: readonly PayrollWeek[]): PeriodFile {
   const notReady: string[] = [];
   const withoutCode: string[] = [];
   const parts: string[] = [];
@@ -493,7 +552,7 @@ export function monthPayrollFile(month: string, weeks: readonly PayrollWeek[]): 
       notReady.push(week.week);
       continue;
     }
-    const lines = file.lines.filter((line) => line.date.startsWith(`${month}-`));
+    const lines = file.lines.filter((line) => line.date >= period.from && line.date <= period.to);
     if (lines.length === 0) continue;
     if (week.mapping === null || lines.some((line) => line.code === ''))
       withoutCode.push(week.week);
@@ -507,4 +566,9 @@ export function monthPayrollFile(month: string, weeks: readonly PayrollWeek[]): 
   const csv =
     notReady.length > 0 || header === null ? null : `${[header, ...parts].join('\r\n')}\r\n`;
   return { csv, notReady, withoutCode, lines: count };
+}
+
+/** The payroll file of a whole month (`YYYY-MM`): the period from its first to its last day. */
+export function monthPayrollFile(month: string, weeks: readonly PayrollWeek[]): MonthFile {
+  return periodPayrollFile(monthPeriod(month), weeks);
 }

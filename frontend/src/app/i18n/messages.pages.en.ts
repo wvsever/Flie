@@ -1227,6 +1227,22 @@ export const pagesEn = {
   'payroll.monthWithoutCode':
     'Lines without a code, in the weeks starting {weeks}, have an empty code: fill it in your payroll tool.',
   'payroll.monthReady': 'File built with {n} lines.',
+  'payroll.periodTitle': 'Pay period',
+  'payroll.periodPresets': 'Presets',
+  'payroll.periodFirst': '1st to 15th of the month',
+  'payroll.periodSecond': '16th to the end of the month',
+  'payroll.periodFrom': 'First day of the period',
+  'payroll.periodTo': 'Last day of the period',
+  'payroll.periodRange': 'From {from} to {to}: {n} days.',
+  'payroll.periodInvalid': 'Choose a first day and a last day on or after it.',
+  'payroll.periodGap':
+    "This period is longer than {max} days; the file still builds. Payments to workers other than white-collar employees are at most sixteen days apart (Act of 12 April 1965, art. 9). An advance with a monthly settlement is one way to meet this. The pay day comes from a collective agreement or, as the PC 124 agreements read here leave it, from the company's work rules, for which the Act sets a ceiling of the seventh working day after the period. Flie records no payment dates, so it does not check the gap or the pay day.",
+  'payroll.periodDownload': 'Download the file for the pay period',
+  'payroll.periodHint':
+    "Built on this device from each week that overlaps the period, every week checked as above; a week that crosses the period's edge gives only its days inside the period.",
+  'payroll.periodCatchUp':
+    'Minutes stay on the day they were worked. Hours a worker takes as catch-up rest are paid when the rest is granted (royal decree no. 213, art. 7); your payroll office applies this.',
+  'payroll.periodEmpty': 'No approved hours or leave in this period yet.',
   'payroll.agencyLink':
     'Agency invoices: compare the hours agencies invoice with the approved hours',
   'agency.title': 'Agency invoices',

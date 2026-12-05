@@ -275,6 +275,87 @@ describe('Payroll', () => {
     expect(root.textContent).toContain('File built with');
     expect(root.textContent).toContain('have an empty code');
   });
+
+  it('builds a pay period from presets or any dates, and only notes a period longer than 16 days', async () => {
+    await render(REFERENCE_WEEK);
+    const from = root.querySelector<HTMLInputElement>('#payroll-period-from');
+    const to = root.querySelector<HTMLInputElement>('#payroll-period-to');
+    if (from === null || to === null) throw new Error('no pay-period fields');
+    const buttonNamed = (text: string): HTMLButtonElement | undefined =>
+      [...root.querySelectorAll<HTMLButtonElement>('button')].find((b) =>
+        b.textContent.includes(text),
+      );
+    expect(root.textContent).toContain('Hours a worker takes as catch-up rest are paid when');
+    from.value = '2026-05-03';
+    from.dispatchEvent(new Event('input'));
+    buttonNamed('16th to the end of the month')?.click();
+    await settle(fixture);
+    expect(from.value).toBe('2026-05-16');
+    expect(to.value).toBe('2026-05-31');
+    expect(root.textContent).toContain(': 16 days.');
+    expect(root.textContent).not.toContain('This period is longer than 16 days');
+    let written: Blob | null = null;
+    let name = '';
+    vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+      written = blob as Blob;
+      return 'blob:payroll';
+    });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      name = this.download;
+    });
+    const button = buttonNamed('Download the file for the pay period');
+    button?.click();
+    await settle(fixture);
+    const asked = http.match((req) => req.url.startsWith('/api/v1/payroll/week?week='));
+    expect(asked.map((req) => req.request.url)).toEqual([
+      '/api/v1/payroll/week?week=2026-05-11',
+      '/api/v1/payroll/week?week=2026-05-18',
+      '/api/v1/payroll/week?week=2026-05-25',
+    ]);
+    asked.forEach((req) => {
+      req.flush({ ...REFERENCE_WEEK, week: req.request.url.slice(-10), workers: [] });
+    });
+    await settle(fixture);
+    expect(root.textContent).toContain('No approved hours or leave in this period yet.');
+    expect(written).toBeNull();
+
+    // A last day before the first is the one thing that cannot build.
+    from.value = '2026-06-10';
+    from.dispatchEvent(new Event('input'));
+    to.value = '2026-06-09';
+    to.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    expect(button?.disabled).toBe(true);
+    expect(root.textContent).toContain('Choose a first day and a last day on or after it.');
+
+    // A company-set period longer than 16 days still builds, with the note once.
+    from.value = '2026-06-01';
+    from.dispatchEvent(new Event('input'));
+    to.value = '2026-06-30';
+    to.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    expect(button?.disabled).toBe(false);
+    expect(root.textContent.split('This period is longer than 16 days')).toHaveLength(2);
+    expect(root.textContent).toContain('the seventh working day after the period');
+    button?.click();
+    await settle(fixture);
+    http
+      .match((req) => req.url.startsWith('/api/v1/payroll/week?week='))
+      .forEach((req, index) => {
+        req.flush(
+          index === 0
+            ? REFERENCE_WEEK
+            : { ...REFERENCE_WEEK, week: req.request.url.slice(-10), workers: [] },
+        );
+      });
+    await settle(fixture);
+    expect(name).toBe('flie-payroll-2026-06-01-to-2026-06-30.csv');
+    const csv = (await (written as Blob | null)?.text()) ?? '';
+    expect(csv).toContain('"Ana Example","2026-06-04","holiday","EX-200"');
+    expect(root.textContent).toContain('File built with');
+  });
 });
 
 describe('PayrollMappingEditor through the page', () => {
