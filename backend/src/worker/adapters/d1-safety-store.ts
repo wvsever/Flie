@@ -1,5 +1,25 @@
-import type { SafetyStore, SiteRequirements } from '../../application/safety';
-import { isSafetyKind, type SafetyKind, type SafetyQualification } from '../../domain/safety';
+import type {
+  FirstSiteDay,
+  SafetyStore,
+  SiteRequirements,
+  SiteTemporaryMobile,
+} from '../../application/safety';
+import { localDateIn } from '../../domain/dates';
+import {
+  isSafetyKind,
+  type SafetyKind,
+  type SafetyQualification,
+  type TemporaryMobile,
+} from '../../domain/safety';
+
+/**
+ * The sites that count as a construction site for a worker's first day (ADR 0039, amendment of
+ * 5 December 2026): recorded as temporary or mobile, or where the company requires basic safety
+ * training.
+ */
+const CONSTRUCTION_SITES = `SELECT worksite_id FROM worksite_temporary_mobile WHERE answer = 'yes'
+  UNION SELECT r.worksite_id FROM worksite_safety_requirements r, json_each(r.kinds) k
+  WHERE k.value = 'basic-safety'`;
 
 interface Row {
   id: string;
@@ -234,5 +254,92 @@ export class D1SafetyStore implements SafetyStore {
         .bind(this.newId(), actorId, worksiteId, now, json, expectedVersion + 1),
     ]);
     return (written?.meta.changes ?? 0) === 1;
+  }
+
+  async listTemporaryMobile(): Promise<SiteTemporaryMobile[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT t.worksite_id, t.answer FROM worksite_temporary_mobile t
+         JOIN worksites s ON s.id = t.worksite_id AND s.state = 'active'
+         ORDER BY t.worksite_id LIMIT 2000`,
+      )
+      .all<{ worksite_id: string; answer: 'yes' | 'no' }>();
+    return rows.results.map((r) => ({ worksiteId: r.worksite_id, answer: r.answer }));
+  }
+
+  async getTemporaryMobile(worksiteId: string): Promise<TemporaryMobile> {
+    const row = await this.db
+      .prepare('SELECT answer FROM worksite_temporary_mobile WHERE worksite_id = ?')
+      .bind(worksiteId)
+      .first<{ answer: 'yes' | 'no' }>();
+    return row?.answer ?? 'unknown';
+  }
+
+  async setTemporaryMobile(
+    actorId: string,
+    worksiteId: string,
+    answer: TemporaryMobile,
+    now: string,
+  ): Promise<void> {
+    await this.db.batch([
+      answer === 'unknown'
+        ? this.db
+            .prepare('DELETE FROM worksite_temporary_mobile WHERE worksite_id = ?')
+            .bind(worksiteId)
+        : this.db
+            .prepare(
+              `INSERT INTO worksite_temporary_mobile (worksite_id, answer, updated_at) VALUES (?1, ?2, ?3)
+               ON CONFLICT (worksite_id) DO UPDATE SET answer = excluded.answer, updated_at = excluded.updated_at
+               WHERE worksite_temporary_mobile.answer IS NOT excluded.answer`,
+            )
+            .bind(worksiteId, answer, now),
+      // A fact about the site, not about a person: the answer is in the trail.
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?, ?, 'safety.temporary-mobile-set', 'worksite', ?, ?, json_object('answer', ?)
+           WHERE changes() = 1`,
+        )
+        .bind(this.newId(), actorId, worksiteId, now, answer),
+    ]);
+  }
+
+  async firstSiteDays(workerIds: readonly string[] | null): Promise<FirstSiteDay[]> {
+    const workers = workerIds === null ? null : JSON.stringify(workerIds);
+    const scope = '(?1 IS NULL OR worker_id IN (SELECT value FROM json_each(?1)))';
+    const [planned, recorded] = await this.db.batch<{
+      worker_id: string;
+      first: string;
+      timezone: string | null;
+    }>([
+      this.db
+        .prepare(
+          `SELECT worker_id, MIN(shift_date) AS first, NULL AS timezone FROM shifts
+           WHERE worksite_id IN (${CONSTRUCTION_SITES}) AND ${scope}
+           GROUP BY worker_id LIMIT 5000`,
+        )
+        .bind(workers),
+      // A start without a site counts at the site a person later linked it to.
+      this.db
+        .prepare(
+          `SELECT e.worker_id, MIN(e.occurred_at) AS first, s.timezone FROM (
+             SELECT worker_id, occurred_at, COALESCE((SELECT c.worksite_id FROM time_corrections c
+               WHERE c.event_id = time_events.id AND c.kind = 'link-site'), worksite_id) AS site
+             FROM time_events WHERE event_type = 'start' AND ${scope}) e
+           JOIN worksites s ON s.id = e.site
+           WHERE e.site IN (${CONSTRUCTION_SITES})
+           GROUP BY e.worker_id, e.site LIMIT 5000`,
+        )
+        .bind(workers),
+    ]);
+    const first = new Map<string, string>();
+    const keep = (workerId: string, day: string): void => {
+      const known = first.get(workerId);
+      if (known === undefined || day < known) first.set(workerId, day);
+    };
+    for (const row of planned?.results ?? []) keep(row.worker_id, row.first);
+    for (const row of recorded?.results ?? [])
+      keep(row.worker_id, localDateIn(new Date(row.first), row.timezone ?? 'UTC'));
+    return [...first].map(([workerId, firstDay]) => ({ workerId, firstDay }));
   }
 }

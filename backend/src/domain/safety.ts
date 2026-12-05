@@ -150,3 +150,13 @@ export function readRequiredKinds(
     return { ok: false, field: 'kinds', reason: 'repeated' };
   return { ok: true, kinds: SAFETY_KINDS.filter((kind) => values.includes(kind)) };
 }
+
+/**
+ * Whether a site is a temporary or mobile construction site (ADR 0039, amendment of 5 December
+ * 2026): a fact an administrator or the site's supervisor records, unknown until then.
+ */
+export const TEMPORARY_MOBILE_ANSWERS = ['yes', 'no', 'unknown'] as const;
+export type TemporaryMobile = (typeof TEMPORARY_MOBILE_ANSWERS)[number];
+
+export const isTemporaryMobile = (value: unknown): value is TemporaryMobile =>
+  typeof value === 'string' && (TEMPORARY_MOBILE_ANSWERS as readonly string[]).includes(value);

@@ -1818,9 +1818,23 @@ export const pagesNl: PageMessages = {
   'safety.obtainedOn': 'Behaald op',
   'safety.exemptFrom': 'Vrijgesteld vanaf',
   'safety.validUntil': 'Geldig tot (optioneel)',
+  'safety.noFixedValidity':
+    'Het besluit legt geen vaste geldigheid op voor de basisveiligheidsopleiding: laat de laatste dag leeg, tenzij het attest er een vermeldt.',
+  'safety.exemptionChoice': 'Reden uit het besluit (optioneel)',
+  'safety.exemptionChoice.own': 'Eigen woorden',
+  'safety.exemptionChoice.other-training':
+    'Attest van een andere opleiding met dezelfde inhoud (art. 50bis § 2)',
+  'safety.exemptionChoice.experience':
+    'Vijf jaar ervaring op bouwplaatsen in de laatste tien jaar (art. 50bis § 2)',
+  'safety.exemptionChoice.established-abroad':
+    'Werkgever of zelfstandige gevestigd in een andere EU-lidstaat met vergelijkbare voorwaarden (art. 50septies)',
+  'safety.law.citation':
+    'Koninklijk besluit van 25 januari 2001, art. 50bis tot 50septies, ingevoegd bij het koninklijk besluit van 7 april 2023, in werking op 15 april 2023',
   'safety.lack.none': '{kind}: niet ingevuld',
   'safety.lack.ended': '{kind}: afgelopen op {date}',
   'safety.lack.future': '{kind}: pas geldig vanaf {date}',
+  'safety.lack.due': '{kind}: te volgen tegen {date}',
+  'safety.lack.dueFirst': '{kind}: te volgen binnen een maand na de eerste dag op een bouwplaats',
   'safety.refused.too-many':
     'Deze werknemer heeft al 30 geldige veiligheidsgegevens. Trek er eerst een in.',
   'safety.refused.label': 'Geef de opleiding een naam.',
@@ -1828,7 +1842,7 @@ export const pagesNl: PageMessages = {
   'safety.refused.exemptionReason': 'Geef de reden van de vrijstelling.',
   'siteSafety.title': 'Veiligheidskwalificaties op deze werf',
   'siteSafety.hint':
-    'Kies welke kwalificaties je bedrijf hier vraagt. Dat is de keuze van je bedrijf: Flie weet niet welke opleiding de wet voor dit werk vraagt. De planning waarschuwt als een geplande werknemer er een mist; uren kunnen altijd geregistreerd worden.',
+    'Kies welke kwalificaties je bedrijf hier vraagt. Dat is de keuze van je bedrijf: Behalve de basisveiligheidsopleiding hieronder zegt Flie niet welke opleiding de wet voor dit werk vraagt. De planning waarschuwt als een geplande werknemer er een mist; uren kunnen altijd geregistreerd worden.',
   'siteSafety.readHint':
     'Wat je bedrijf op deze werf vraagt, en hoe de ploeg er vandaag voor staat. Vraag het kantoor om in te vullen wat ontbreekt.',
   'siteSafety.required': 'Hier gevraagd door je bedrijf',
@@ -1841,6 +1855,17 @@ export const pagesNl: PageMessages = {
   'siteSafety.lacks': 'Ontbreekt',
   'siteSafety.noCrew': 'Niemand is aan deze werf toegewezen.',
   'siteSafety.record': 'Kwalificaties invullen in het dossier',
+  'siteSafety.temporaryMobile': 'Tijdelijke of mobiele bouwplaats?',
+  'siteSafety.temporaryMobile.yes': 'Ja',
+  'siteSafety.temporaryMobile.no': 'Nee',
+  'siteSafety.temporaryMobile.unknown': 'Onbekend',
+  'siteSafety.temporaryMobileHint': 'Een gegeven over deze werf. Eén tik bewaart het.',
+  'siteSafety.lawApplies': 'Geldt volgens de wet: {kind}. Bron: {citation}.',
+  'siteSafety.lawNotValidated':
+    'Op een tijdelijke of mobiele bouwplaats geldt volgens de wet de basisveiligheidsopleiding ({citation}). Een preventieadviseur heeft deze regel nog niet gevalideerd, dus Flie toont ze ter informatie en vraagt er niets mee.',
+  'siteSafety.lawUnknown':
+    'Vul in of dit een tijdelijke of mobiele bouwplaats is, om te zien of de basisveiligheidsopleiding volgens de wet geldt.',
+  'siteSafety.due': 'Te volgen',
   'planSafety.title': 'Veiligheidskwalificaties',
   'planSafety.hint':
     'Geplande werknemers die een kwalificatie missen die je bedrijf die dag op die werf vraagt. Een waarschuwing houdt de planning of de gewerkte uren nooit tegen.',

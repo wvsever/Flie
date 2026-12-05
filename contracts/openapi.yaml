@@ -1435,12 +1435,16 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [qualifications, requirements]
+                required: [qualifications, requirements, temporaryMobile, firstSiteDays]
                 properties:
                   qualifications:
                     { type: array, items: { $ref: '#/components/schemas/SafetyQualification' } }
                   requirements:
                     { type: array, items: { $ref: '#/components/schemas/SafetyRequirements' } }
+                  temporaryMobile:
+                    { type: array, items: { $ref: '#/components/schemas/SiteTemporaryMobile' } }
+                  firstSiteDays:
+                    { type: array, items: { $ref: '#/components/schemas/FirstSiteDay' } }
         '403': { $ref: '#/components/responses/Problem' }
   /safety-qualifications:
     post:
@@ -4428,16 +4432,22 @@ paths:
                 allOf:
                   - $ref: '#/components/schemas/SafetyRequirements'
                   - type: object
-                    required: [crew]
+                    required: [temporaryMobile, crew]
                     properties:
+                      temporaryMobile: { $ref: '#/components/schemas/TemporaryMobile' }
                       crew:
                         type: array
                         items:
                           type: object
-                          required: [workerId, workerName, qualifications]
+                          required: [workerId, workerName, firstSiteDay, qualifications]
                           properties:
                             workerId: { type: string, format: uuid }
                             workerName: { type: string }
+                            firstSiteDay:
+                              description: >-
+                                The first planned or recorded day at a temporary or mobile construction site, or
+                                at a site where the company requires basic safety training.
+                              oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
                             qualifications:
                               type: array
                               items:
@@ -4478,6 +4488,40 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/SafetyRequirements' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/temporary-mobile:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setWorksiteTemporaryMobile
+      summary: Records whether a site is a temporary or mobile construction site (BC8, ADR 0039 amendment of 5 December 2026).
+      description: >-
+        Administrators, or a supervisor of the site today; a supervisor of another site and a worker answer 403, an
+        unknown site 404. 'unknown' removes the answer. Sending the stored answer again changes nothing; an
+        archived site answers 409 site-archived for a change.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answer]
+              properties:
+                answer: { $ref: '#/components/schemas/TemporaryMobile' }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [worksiteId, answer]
+                properties:
+                  worksiteId: { type: string, format: uuid }
+                  answer: { $ref: '#/components/schemas/TemporaryMobile' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
@@ -5215,8 +5259,12 @@ paths:
                     description: >-
                       The planned workers' current safety records, kind and days only (never the issuer, reference or
                       reason for an exemption), and the required kinds of the planned sites (BC8, ADR 0039).
-                    required: [qualifications, requirements]
+                    required: [qualifications, requirements, temporaryMobile, firstSiteDays]
                     properties:
+                      temporaryMobile:
+                        { type: array, items: { $ref: '#/components/schemas/SiteTemporaryMobile' } }
+                      firstSiteDays:
+                        { type: array, items: { $ref: '#/components/schemas/FirstSiteDay' } }
                       qualifications:
                         type: array
                         items:
@@ -6260,6 +6308,25 @@ components:
     SafetyKind:
       type: string
       enum: [basic-safety, work-at-height, scaffolding, forklift, crane, first-aid, other]
+    TemporaryMobile:
+      description: Whether a site is a temporary or mobile construction site; unknown until recorded.
+      type: string
+      enum: ['yes', 'no', unknown]
+    SiteTemporaryMobile:
+      type: object
+      required: [worksiteId, answer]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        answer: { type: string, enum: ['yes', 'no'] }
+    FirstSiteDay:
+      description: >-
+        A worker's first planned or recorded day at a temporary or mobile construction site, or at a site where the
+        company requires basic safety training (ADR 0039 amendment of 5 December 2026).
+      type: object
+      required: [workerId, firstDay]
+      properties:
+        workerId: { type: string, format: uuid }
+        firstDay: { $ref: '#/components/schemas/LocalDate' }
     SafetyQualificationInput:
       type: object
       properties:

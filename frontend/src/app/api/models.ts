@@ -191,16 +191,38 @@ export interface SafetyRequirements {
   readonly version: number;
 }
 
+/** Whether a site is a temporary or mobile construction site (ADR 0039, 5 December 2026). */
+export type TemporaryMobile = 'yes' | 'no' | 'unknown';
+
+/** A site's recorded answer; a site without one is unknown and not listed. */
+export interface SiteTemporaryMobile {
+  readonly worksiteId: string;
+  readonly answer: Exclude<TemporaryMobile, 'unknown'>;
+}
+
+/**
+ * A worker's first planned or recorded day at a temporary or mobile construction site, or at a
+ * site where the company requires basic safety training.
+ */
+export interface FirstSiteDay {
+  readonly workerId: string;
+  readonly firstDay: string;
+}
+
 export interface SafetyAnswer {
   readonly qualifications: readonly SafetyQualification[];
   readonly requirements: readonly SafetyRequirements[];
+  readonly temporaryMobile: readonly SiteTemporaryMobile[];
+  readonly firstSiteDays: readonly FirstSiteDay[];
 }
 
 /** A site's requirements and its crew's validity, for administrators and its supervisors. */
 export interface SiteSafety extends SafetyRequirements {
+  readonly temporaryMobile: TemporaryMobile;
   readonly crew: readonly {
     readonly workerId: string;
     readonly workerName: string;
+    readonly firstSiteDay: string | null;
     readonly qualifications: readonly (SafetyValidity & { readonly exempt: boolean })[];
   }[];
 }

@@ -1796,9 +1796,23 @@ export const pagesEn = {
   'safety.obtainedOn': 'Obtained on',
   'safety.exemptFrom': 'Exempt from',
   'safety.validUntil': 'Valid until (optional)',
+  'safety.noFixedValidity':
+    'The decree sets no fixed validity for basic safety training: leave the last day empty unless the certificate gives one.',
+  'safety.exemptionChoice': 'Reason from the decree (optional)',
+  'safety.exemptionChoice.own': 'Own wording',
+  'safety.exemptionChoice.other-training':
+    'Certificate of another training with the same content (art. 50bis § 2)',
+  'safety.exemptionChoice.experience':
+    'Five years of site experience in the last ten (art. 50bis § 2)',
+  'safety.exemptionChoice.established-abroad':
+    'Employer or self-employed established in another EU state with comparable conditions (art. 50septies)',
+  'safety.law.citation':
+    'Royal decree of 25 January 2001, arts. 50bis to 50septies, inserted by the royal decree of 7 April 2023, in force 15 April 2023',
   'safety.lack.none': '{kind}: not recorded',
   'safety.lack.ended': '{kind}: ended on {date}',
   'safety.lack.future': '{kind}: valid only from {date}',
+  'safety.lack.due': '{kind}: due by {date}',
+  'safety.lack.dueFirst': '{kind}: due within a month of the first day on a construction site',
   'safety.refused.too-many':
     'This worker already has 30 current safety records. Withdraw one first.',
   'safety.refused.label': 'Give the course a name.',
@@ -1806,7 +1820,7 @@ export const pagesEn = {
   'safety.refused.exemptionReason': 'Give the reason for the exemption.',
   'siteSafety.title': 'Safety qualifications on this site',
   'siteSafety.hint':
-    'Choose which qualifications your company requires here. This is your company’s choice: Flie does not know which training the law requires for this work. The plan warns when a planned worker lacks one; hours can always be recorded.',
+    'Choose which qualifications your company requires here. This is your company’s choice: Apart from basic safety training shown below, Flie does not say which training the law requires for this work. The plan warns when a planned worker lacks one; hours can always be recorded.',
   'siteSafety.readHint':
     'What your company requires on this site, and how the crew stands today. Ask the office to record what is missing.',
   'siteSafety.required': 'Required here by your company',
@@ -1819,6 +1833,17 @@ export const pagesEn = {
   'siteSafety.lacks': 'Missing',
   'siteSafety.noCrew': 'Nobody is assigned to this site.',
   'siteSafety.record': 'Record qualifications in the dossier',
+  'siteSafety.temporaryMobile': 'Temporary or mobile construction site?',
+  'siteSafety.temporaryMobile.yes': 'Yes',
+  'siteSafety.temporaryMobile.no': 'No',
+  'siteSafety.temporaryMobile.unknown': 'Unknown',
+  'siteSafety.temporaryMobileHint': 'A fact about this site. One tap saves it.',
+  'siteSafety.lawApplies': 'Applies by law: {kind}. Source: {citation}.',
+  'siteSafety.lawNotValidated':
+    'Basic safety training applies by law on a temporary or mobile construction site ({citation}). This rule is not yet validated by a safety professional, so Flie shows it as information and requires nothing from it.',
+  'siteSafety.lawUnknown':
+    'Record whether this is a temporary or mobile construction site, to see whether basic safety training applies by law.',
+  'siteSafety.due': 'Due',
   'planSafety.title': 'Safety qualifications',
   'planSafety.hint':
     'Planned workers who lack a qualification your company requires on that site that day. A warning never blocks the plan or the hours worked.',

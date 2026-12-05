@@ -266,7 +266,12 @@ export class Dossier implements OnInit {
   private readonly employers = signal<Employer[]>([]);
   private readonly workers = signal<Worker[]>([]);
   private readonly dossier = signal<DossierAnswer>({ documents: [], onwardSubcontracting: [] });
-  private readonly safety = signal<SafetyAnswer>({ qualifications: [], requirements: [] });
+  private readonly safety = signal<SafetyAnswer>({
+    qualifications: [],
+    requirements: [],
+    temporaryMobile: [],
+    firstSiteDays: [],
+  });
   /** Employers' recorded numbers and the withholding checks; empty when they cannot be read. */
   private readonly numbers = signal<OfficialIdentifiers['employers']>([]);
   private readonly checks = signal<WithholdingListing | null>(null);

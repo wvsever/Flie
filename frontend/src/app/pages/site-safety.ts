@@ -9,11 +9,18 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { SafetyKind, SiteSafety } from '../api/models';
+import type { SafetyKind, SiteSafety, TemporaryMobile } from '../api/models';
+import type { MessageKey } from '../i18n/messages';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
-import { lacking, REQUIRABLE_KINDS } from './safety-rules';
+import {
+  basicSafetyByLaw,
+  lacking,
+  REQUIRABLE_KINDS,
+  requiredKinds,
+  type LawStatus,
+} from './safety-rules';
 import { lacksText, safetyKindKey } from './safety-text';
 
 /**
@@ -21,6 +28,12 @@ import { lacksText, safetyKindKey } from './safety-text';
  * company requires here, a company choice and not a rule Flie ships; the plan then warns when a
  * planned worker lacks one. A site's supervisor reads the same list and how the crew stands
  * today: validity only, never references. A warning never blocks hours.
+ *
+ * Both record in one tap whether the site is a temporary or mobile construction site (amendment
+ * of 5 December 2026). On such a site basic safety training applies by law, but Flie requires it
+ * only once a safety professional's validation of the rule is recorded; until then the source is
+ * shown as information, said once. A crew member without it is due within a month of their
+ * first day on a construction site, not missing.
  */
 @Component({
   selector: 'flie-site-safety',
@@ -40,6 +53,11 @@ import { lacksText, safetyKindKey } from './safety-text';
       align-items: center;
       min-height: 44px;
     }
+    .answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
   `,
   template: `
     @if (safety(); as safety) {
@@ -48,6 +66,51 @@ import { lacksText, safetyKindKey } from './safety-text';
         <p class="muted small">
           {{ i18n.t(canManage() ? 'siteSafety.hint' : 'siteSafety.readHint') }}
         </p>
+        <div role="group" aria-labelledby="site-temporary-mobile">
+          <p class="field-label" id="site-temporary-mobile">
+            {{ i18n.t('siteSafety.temporaryMobile') }}
+          </p>
+          <div class="answers">
+            @for (answer of answers; track answer) {
+              <button
+                type="button"
+                class="btn"
+                [class.btn-primary]="safety.temporaryMobile === answer"
+                [class.btn-secondary]="safety.temporaryMobile !== answer"
+                [attr.aria-pressed]="safety.temporaryMobile === answer"
+                [disabled]="!open() || busy()"
+                (click)="answer !== safety.temporaryMobile && setTemporaryMobile(answer)"
+              >
+                {{ i18n.t(answerKey(answer)) }}
+              </button>
+            }
+          </div>
+          @if (open()) {
+            <p class="small muted">{{ i18n.t('siteSafety.temporaryMobileHint') }}</p>
+          }
+        </div>
+        @switch (law()) {
+          @case ('applies') {
+            <p>
+              {{
+                i18n.t('siteSafety.lawApplies', {
+                  kind: i18n.t('safety.kind.basic-safety'),
+                  citation: i18n.t('safety.law.citation'),
+                })
+              }}
+            </p>
+          }
+          @case ('not-validated') {
+            <p class="small muted">
+              {{
+                i18n.t('siteSafety.lawNotValidated', { citation: i18n.t('safety.law.citation') })
+              }}
+            </p>
+          }
+          @case ('unknown') {
+            <p class="small">{{ i18n.t('siteSafety.lawUnknown') }}</p>
+          }
+        }
         @if (canManage()) {
           <form class="form" (submit)="$event.preventDefault(); save()">
             <fieldset>
@@ -82,7 +145,8 @@ import { lacksText, safetyKindKey } from './safety-text';
         }
         @if (safety.kinds.length === 0) {
           <p class="small muted">{{ i18n.t('siteSafety.noneRequired') }}</p>
-        } @else {
+        }
+        @if (required().length > 0) {
           <h3 class="small">
             {{ i18n.t('siteSafety.crew', { date: i18n.formatLocalDate(today()) }) }}
           </h3>
@@ -96,6 +160,11 @@ import { lacksText, safetyKindKey } from './safety-text';
                       <span class="badge" data-status="active">{{
                         i18n.t('siteSafety.allHeld')
                       }}</span>
+                    } @else if (line.dueOnly) {
+                      <span class="badge" data-status="pending">{{
+                        i18n.t('siteSafety.due')
+                      }}</span>
+                      {{ line.lacks }}
                     } @else {
                       <span class="badge" data-status="expired">{{
                         i18n.t('siteSafety.lacks')
@@ -126,8 +195,11 @@ export class SiteSafetyCard {
   readonly siteId = input.required<string>();
   /** An administrator on an open site may change what it requires. */
   readonly canManage = input(false);
+  /** An open site: whoever reads the card may record whether it is temporary or mobile. */
+  readonly open = input(false);
 
   protected readonly kinds = REQUIRABLE_KINDS;
+  protected readonly answers: readonly TemporaryMobile[] = ['yes', 'no', 'unknown'];
   protected readonly kindKey = safetyKindKey;
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly safety = signal<SiteSafety | null>(null);
@@ -139,18 +211,45 @@ export class SiteSafetyCard {
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
 
-  /** Each crew member with the required kinds they lack today, worded, or '' when none. */
+  /** What the law says about basic safety training here; nothing until the card loads. */
+  protected readonly law = computed<LawStatus>(() => {
+    const safety = this.safety();
+    return safety === null ? 'not-applicable' : basicSafetyByLaw(safety.temporaryMobile);
+  });
+
+  /** The company's choice, with basic safety training where a validated law applies. */
+  protected readonly required = computed(() => {
+    const safety = this.safety();
+    if (safety === null) return [];
+    const answer = safety.temporaryMobile;
+    return requiredKinds(
+      [safety],
+      answer === 'unknown' ? [] : [{ worksiteId: safety.worksiteId, answer }],
+      safety.worksiteId,
+    );
+  });
+
+  /**
+   * Each crew member with the required kinds they lack today, worded, or '' when none, and
+   * whether all of it is only due in their first month.
+   */
   protected readonly crew = computed(() => {
     const safety = this.safety();
     if (safety === null) return [];
-    return safety.crew.map((member) => ({
-      workerId: member.workerId,
-      workerName: member.workerName,
-      lacks: (() => {
-        const lacks = lacking(safety.kinds, member.qualifications, this.today());
-        return lacks.length === 0 ? '' : lacksText(this.i18n, lacks);
-      })(),
-    }));
+    return safety.crew.map((member) => {
+      const lacks = lacking(
+        this.required(),
+        member.qualifications,
+        this.today(),
+        member.firstSiteDay,
+      );
+      return {
+        workerId: member.workerId,
+        workerName: member.workerName,
+        lacks: lacks.length === 0 ? '' : lacksText(this.i18n, lacks),
+        dueOnly: lacks.length > 0 && lacks.every((lack) => lack.why === 'due'),
+      };
+    });
   });
 
   constructor() {
@@ -167,6 +266,24 @@ export class SiteSafetyCard {
       if (!(error instanceof ApiError && (error.status === 403 || error.status === 404)))
         this.fail(error);
     }
+  }
+
+  protected answerKey(answer: TemporaryMobile): MessageKey {
+    return `siteSafety.temporaryMobile.${answer}` as MessageKey;
+  }
+
+  /** One tap: the server keeps the answer; the same answer again changes nothing. */
+  protected async setTemporaryMobile(answer: TemporaryMobile): Promise<void> {
+    this.busy.set(true);
+    try {
+      await this.api.send('PUT', `/worksites/${this.siteId()}/temporary-mobile`, { answer });
+      this.message.set({ text: this.i18n.t('siteSafety.saved'), error: false });
+    } catch (error: unknown) {
+      this.fail(error);
+    } finally {
+      this.busy.set(false);
+    }
+    await this.load(this.siteId());
   }
 
   protected kindList(kinds: readonly SafetyKind[]): string {

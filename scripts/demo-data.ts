@@ -1957,10 +1957,16 @@ async function agencyInvoices(): Promise<{ readonly lines: number; readonly open
  * Safety qualifications (BC8, ADR 0039): Rijwoning Brugge requires basic safety training and
  * working at height, as the company's own choice. Dries holds both, his height training ending
  * in three weeks; one roofer's height training ended last month; the other roofer is exempt from
- * basic safety training on the adviser's word and has no height training recorded, so the plan
- * warns for both roofers. The electrician holds first aid. Synthetic references only.
+ * basic safety training with a reason from the decree and has no height training recorded, so
+ * the plan warns for both roofers. The electrician holds first aid. Synthetic references only.
+ *
+ * Amendment of 5 December 2026: the site's supervisor recorded that Rijwoning Brugge is a
+ * temporary or mobile construction site, so the site page shows basic safety training's legal
+ * source as information, not yet validated. The roofer who starts in ten days is on the site's
+ * crew from his first day with a height course and no basic safety training: due within a month
+ * of his first day, not missing.
  */
-async function safety(): Promise<{ records: number; warned: number }> {
+async function safety(): Promise<{ records: number; warned: number; temporaryMobile: string }> {
   let records = 0;
   const add = async (key: PersonKey, body: Record<string, unknown>): Promise<void> => {
     await api('admin', 'POST', '/safety-qualifications', {
@@ -2017,12 +2023,40 @@ async function safety(): Promise<{ records: number; warned: number }> {
     obtainedOn: setupDate,
     validUntil: addDays(today, 400),
   });
-  const site = await api<{ crew: { qualifications: unknown[] }[]; kinds: string[] }>(
+  await api('sup1', 'PUT', `/worksites/${siteIds.bruges}/temporary-mobile`, { answer: 'yes' });
+  const { workers } = await api<{ workers: { id: string; displayName: string }[] }>(
     'admin',
     'GET',
-    `/worksites/${siteIds.bruges}/safety`,
+    '/workers',
   );
-  return { records, warned: site.kinds.length === 2 ? site.crew.length : 0 };
+  const upcoming = workers.find((worker) => worker.displayName === text.upcomingWorker);
+  if (upcoming === undefined) throw new Error('no upcoming roofer');
+  const starts = addDays(today, 10);
+  await api('admin', 'POST', `/worksites/${siteIds.bruges}/assignments`, {
+    workerId: upcoming.id,
+    siteRole: 'crew',
+    startsOn: starts,
+  });
+  await api('admin', 'POST', '/safety-qualifications', {
+    id: randomUUID(),
+    workerId: upcoming.id,
+    kind: 'work-at-height',
+    issuer,
+    reference: 'SYNTH-H-UP1',
+    obtainedOn: setupDate,
+    validUntil: addDays(today, 700),
+  });
+  records += 1;
+  const site = await api<{
+    crew: { qualifications: unknown[] }[];
+    kinds: string[];
+    temporaryMobile: string;
+  }>('admin', 'GET', `/worksites/${siteIds.bruges}/safety`);
+  return {
+    records,
+    warned: site.kinds.length === 2 ? site.crew.length : 0,
+    temporaryMobile: site.temporaryMobile,
+  };
 }
 
 /**
@@ -2709,8 +2743,8 @@ async function main(): Promise<void> {
       ],
       ['an agency worker left out of last week’s payroll file', agencyPaid],
       [
-        'safety qualifications, with a site that requires two kinds and its crew',
-        safe.records === 8 && safe.warned > 0,
+        'safety qualifications, with a site that requires two kinds and its crew, recorded as a temporary or mobile site',
+        safe.records === 9 && safe.warned > 0 && safe.temporaryMobile === 'yes',
       ],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
       ['site permits, one ending this Friday before planned work', permits === 3],

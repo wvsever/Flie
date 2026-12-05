@@ -1,10 +1,24 @@
-import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import type { SafetyKind, SafetyQualification } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import type { Validity } from './dossier-rules';
-import { SAFETY_KINDS, safetyValidity } from './safety-rules';
+import {
+  SAFETY_KINDS,
+  exemptionReasonsFor,
+  hasFixedValidity,
+  safetyValidity,
+  type BasicSafetyExemption,
+} from './safety-rules';
 import { safetyKindKey } from './safety-text';
 
 const BADGE: Readonly<Record<Validity, string>> = {
@@ -17,7 +31,9 @@ const BADGE: Readonly<Record<Validity, string>> = {
 /**
  * One worker's safety qualifications and exemptions in the dossier, for administrators (BC8,
  * ADR 0039): each with how it stands today, a form to correct its last day or withdraw it, and a
- * form to add one. References and dates only; no copies of certificates.
+ * form to add one. References and dates only; no copies of certificates. For basic safety
+ * training the form offers the decree's exemption reasons as an optional choice, with no evidence
+ * asked, and says that the decree sets no fixed validity (amendment of 5 December 2026).
  */
 @Component({
   selector: 'flie-safety-qualifications',
@@ -139,6 +155,19 @@ const BADGE: Readonly<Record<Validity, string>> = {
           />
           {{ i18n.t('safety.exemption') }}
         </label>
+        @if (exempt() && reasons().length > 0) {
+          <label class="small">
+            <span>{{ i18n.t('safety.exemptionChoice') }}</span>
+            <select name="exemptionChoice" (change)="chooseReason($event)">
+              <option value="" [selected]="reason() === ''">
+                {{ i18n.t('safety.exemptionChoice.own') }}
+              </option>
+              @for (choice of reasons(); track choice) {
+                <option [value]="choice">{{ i18n.t(reasonKey(choice)) }}</option>
+              }
+            </select>
+          </label>
+        }
         @if (exempt()) {
           <label class="small">
             <span>{{ i18n.t('safety.exemptionReason') }}</span>
@@ -187,6 +216,9 @@ const BADGE: Readonly<Record<Validity, string>> = {
             (input)="newValidUntil.set(value($event))"
           />
         </label>
+        @if (!fixedValidity()) {
+          <p class="small muted">{{ i18n.t('safety.noFixedValidity') }}</p>
+        }
         <div class="row-actions">
           <button type="submit" class="btn btn-secondary" [disabled]="busy()">
             {{ i18n.t('dossier.addButton') }}
@@ -223,6 +255,20 @@ export class SafetyQualifications {
   protected readonly newValidUntil = signal('');
 
   protected readonly kindKey = safetyKindKey;
+  /** The decree's exemption reasons for the chosen kind; none for most kinds. */
+  protected readonly reasons = computed(() => exemptionReasonsFor(this.kind()));
+  protected readonly fixedValidity = computed(() => hasFixedValidity(this.kind()));
+
+  protected reasonKey(choice: BasicSafetyExemption): MessageKey {
+    return `safety.exemptionChoice.${choice}` as MessageKey;
+  }
+
+  /** A reason from the decree fills in the reason, which the office may still change. */
+  protected chooseReason(event: Event): void {
+    const value = this.value(event);
+    const choice = this.reasons().find((reason) => reason === value);
+    this.reason.set(choice === undefined ? '' : this.i18n.t(this.reasonKey(choice)));
+  }
 
   protected value(event: Event): string {
     return (event.target as HTMLInputElement).value;

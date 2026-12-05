@@ -661,6 +661,9 @@ const SITE_HANDLERS = {
   'worksite.safetyRequirements.set': siteMutation((c, b) =>
     safety.setSiteRequirements(c.sites, c.actor, id(c), b),
   ),
+  'worksite.temporaryMobile.set': siteMutation((c, b) =>
+    safety.setTemporaryMobile(c.sites, c.actor, id(c), b),
+  ),
   'me.safety': siteRead(
     (c) => safety.readMySafety(c.sites, c.actor),
     (qualifications) => ({ qualifications }),

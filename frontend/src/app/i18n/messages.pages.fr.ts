@@ -1842,9 +1842,23 @@ export const pagesFr: PageMessages = {
   'safety.obtainedOn': 'Obtenu le',
   'safety.exemptFrom': 'Dispensé à partir du',
   'safety.validUntil': 'Valable jusqu’au (facultatif)',
+  'safety.noFixedValidity':
+    'L’arrêté ne fixe pas de durée de validité pour la formation de base en sécurité : laissez le dernier jour vide, sauf si l’attestation en indique un.',
+  'safety.exemptionChoice': 'Motif tiré de l’arrêté (facultatif)',
+  'safety.exemptionChoice.own': 'Mes propres mots',
+  'safety.exemptionChoice.other-training':
+    'Attestation d’une autre formation au contenu identique (art. 50bis, § 2)',
+  'safety.exemptionChoice.experience':
+    'Cinq ans d’expérience sur chantier au cours des dix dernières années (art. 50bis, § 2)',
+  'safety.exemptionChoice.established-abroad':
+    'Employeur ou indépendant établi dans un autre État membre de l’UE aux conditions comparables (art. 50septies)',
+  'safety.law.citation':
+    'Arrêté royal du 25 janvier 2001, art. 50bis à 50septies, insérés par l’arrêté royal du 7 avril 2023, en vigueur le 15 avril 2023',
   'safety.lack.none': '{kind} : non enregistré',
   'safety.lack.ended': '{kind} : expiré le {date}',
   'safety.lack.future': '{kind} : valable seulement à partir du {date}',
+  'safety.lack.due': '{kind} : à suivre au plus tard le {date}',
+  'safety.lack.dueFirst': '{kind} : à suivre dans le mois qui suit le premier jour sur un chantier',
   'safety.refused.too-many':
     'Ce travailleur a déjà 30 enregistrements de sécurité en cours. Retirez-en un d’abord.',
   'safety.refused.label': 'Donnez un nom à la formation.',
@@ -1852,7 +1866,7 @@ export const pagesFr: PageMessages = {
   'safety.refused.exemptionReason': 'Indiquez le motif de la dispense.',
   'siteSafety.title': 'Qualifications de sécurité sur ce chantier',
   'siteSafety.hint':
-    'Choisissez les qualifications que votre entreprise exige ici. C’est le choix de votre entreprise : Flie ne sait pas quelle formation la loi exige pour ce travail. Le planning avertit quand un travailleur planifié n’en a pas ; les heures peuvent toujours être enregistrées.',
+    'Choisissez les qualifications que votre entreprise exige ici. C’est le choix de votre entreprise : En dehors de la formation de base en sécurité affichée plus bas, Flie ne dit pas quelle formation la loi exige pour ce travail. Le planning avertit quand un travailleur planifié n’en a pas ; les heures peuvent toujours être enregistrées.',
   'siteSafety.readHint':
     'Ce que votre entreprise exige sur ce chantier, et où en est l’équipe aujourd’hui. Demandez au bureau d’enregistrer ce qui manque.',
   'siteSafety.required': 'Exigé ici par votre entreprise',
@@ -1866,6 +1880,17 @@ export const pagesFr: PageMessages = {
   'siteSafety.lacks': 'Manque',
   'siteSafety.noCrew': 'Personne n’est affecté à ce chantier.',
   'siteSafety.record': 'Enregistrer les qualifications dans le dossier',
+  'siteSafety.temporaryMobile': 'Chantier temporaire ou mobile ?',
+  'siteSafety.temporaryMobile.yes': 'Oui',
+  'siteSafety.temporaryMobile.no': 'Non',
+  'siteSafety.temporaryMobile.unknown': 'Inconnu',
+  'siteSafety.temporaryMobileHint': 'Une donnée sur ce chantier. Un seul geste l’enregistre.',
+  'siteSafety.lawApplies': 'S’applique selon la loi : {kind}. Source : {citation}.',
+  'siteSafety.lawNotValidated':
+    'Sur un chantier temporaire ou mobile, la formation de base en sécurité s’applique selon la loi ({citation}). Un conseiller en prévention n’a pas encore validé cette règle : Flie l’affiche pour information et n’en exige rien.',
+  'siteSafety.lawUnknown':
+    'Indiquez s’il s’agit d’un chantier temporaire ou mobile, pour savoir si la formation de base en sécurité s’applique selon la loi.',
+  'siteSafety.due': 'À suivre',
   'planSafety.title': 'Qualifications de sécurité',
   'planSafety.hint':
     'Travailleurs planifiés à qui il manque une qualification que votre entreprise exige ce jour-là sur ce chantier. Un avertissement ne bloque jamais le planning ni les heures prestées.',

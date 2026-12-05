@@ -343,3 +343,24 @@ describe('readyCheck', () => {
     expect(check.readySites).toEqual(['Harbour Lane']);
   });
 });
+
+// ADR 0039, amendment of 5 December 2026: basic safety training in a worker's first month on a
+// construction site is due, not a gap; after it, the company's own requirement is a gap again.
+describe('readyCheck and the first month', () => {
+  const safety = (firstDay: string): ReadyInputs['safety'] => ({
+    qualifications: [],
+    requirements: [{ worksiteId: 's1', kinds: ['basic-safety'], version: 1 }],
+    temporaryMobile: [{ worksiteId: 's1', answer: 'yes' }],
+    firstSiteDays: [{ workerId: 'w1', firstDay }],
+  });
+
+  it('lists no gap within the month and a gap after it', () => {
+    const within = readyCheck(inputs({ safety: safety(DAY) }));
+    expect(within.items).toEqual([]);
+    expect(within.readyWorkers).toEqual(['Ana (synthetic)']);
+    const after = readyCheck(inputs({ safety: safety('2026-01-02') }));
+    expect(after.items.map((item) => [item.code, item.lacks])).toEqual([
+      ['safety-missing', [{ kind: 'basic-safety', why: 'none', on: null }]],
+    ]);
+  });
+});
