@@ -1050,7 +1050,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'collective-agreements-act-1968',
-    title: 'Act of 5 December 1968 on collective labour agreements and joint committees, consolidated',
+    title:
+      'Act of 5 December 1968 on collective labour agreements and joint committees, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1968/12/05/1968120503/justel',
     how: 'fetch',
     ext: 'html',
@@ -1066,7 +1067,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'holiday-illness-act-2023-07-17',
-    title: 'Act of 17 July 2023 amending the Employment Contracts Act and the Work Rules Act on annual holiday and incapacity (art. 31/2)',
+    title:
+      'Act of 17 July 2023 amending the Employment Contracts Act and the Work Rules Act on annual holiday and incapacity (art. 31/2)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2023/07/17/2023203842/justel',
     how: 'fetch',
     ext: 'html',
@@ -1074,7 +1076,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'working-time-definitions-royal-decree-2001',
-    title: 'Royal decree of 10 June 2001 on uniform definitions of working-time data for social security',
+    title:
+      'Royal decree of 10 June 2001 on uniform definitions of working-time data for social security',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2001/06/10/2001022461/justel',
     how: 'fetch',
     ext: 'html',
@@ -1082,7 +1085,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'vehicle-technical-royal-decree-1968',
-    title: 'Royal decree of 15 March 1968, general regulation on technical requirements for motor vehicles (art. 1: categories, mobile crane), consolidated',
+    title:
+      'Royal decree of 15 March 1968, general regulation on technical requirements for motor vehicles (art. 1: categories, mobile crane), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1968/03/15/1968031501/justel',
     how: 'fetch',
     ext: 'html',
@@ -1090,7 +1094,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'brussels-air-climate-energy-code-2013',
-    title: 'Ordinance of 2 May 2013, Brussels Code of Air, Climate and Energy Management (arts. 3.2.16 to 3.2.26, 3.4.1/1), consolidated',
+    title:
+      'Ordinance of 2 May 2013, Brussels Code of Air, Climate and Energy Management (arts. 3.2.16 to 3.2.26, 3.4.1/1), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2013/05/02/2013031357/justel',
     how: 'fetch',
     ext: 'html',
@@ -1098,7 +1103,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'joint-committee-pc124-royal-decree-1975',
-    title: 'Royal decree of 4 March 1975 setting up the Joint Committee for construction (PC 124), art. 1',
+    title:
+      'Royal decree of 4 March 1975 setting up the Joint Committee for construction (PC 124), art. 1',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1975/03/04/1975030401/justel',
     how: 'fetch',
     ext: 'html',
@@ -1106,7 +1112,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'joint-committee-royal-decree-1973-05-18',
-    title: 'Royal decree of 18 May 1973 setting up the Joint Committee for upholstery and woodworking',
+    title:
+      'Royal decree of 18 May 1973 setting up the Joint Committee for upholstery and woodworking',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1973/05/18/1973051807/justel',
     how: 'fetch',
     ext: 'html',
@@ -1122,7 +1129,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'joint-subcommittees-royal-decree-1985-03-13',
-    title: 'Royal decree of 13 March 1985 setting up joint sub-committees for sectors related to metal, machine and electrical construction',
+    title:
+      'Royal decree of 13 March 1985 setting up joint sub-committees for sectors related to metal, machine and electrical construction',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1985/03/13/1985012194/justel',
     how: 'fetch',
     ext: 'html',
@@ -1138,7 +1146,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'flemish-enforcement-framework-decree-2023',
-    title: 'Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), consolidated',
+    title:
+      'Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel',
     how: 'fetch',
     ext: 'html',
@@ -1146,7 +1155,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'eu-regulation-715-2007',
-    title: 'Regulation (EC) No 715/2007 on type approval for emissions of light vehicles (Euro 5 and 6), consolidated Dutch text',
+    title:
+      'Regulation (EC) No 715/2007 on type approval for emissions of light vehicles (Euro 5 and 6), consolidated Dutch text',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02007R0715-20200901',
     how: 'fetch',
     ext: 'html',
@@ -1154,7 +1164,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'eu-regulation-595-2009',
-    title: 'Regulation (EC) No 595/2009 on type approval for emissions of heavy-duty vehicles (Euro VI), consolidated Dutch text',
+    title:
+      'Regulation (EC) No 595/2009 on type approval for emissions of heavy-duty vehicles (Euro VI), consolidated Dutch text',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32009R0595',
     how: 'fetch',
     ext: 'html',
@@ -1162,7 +1173,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'holiday-royal-decree-2023-02-08',
-    title: 'Royal decree of 8 February 2023 amending the royal decree of 30 March 1967 on annual holidays of employees',
+    title:
+      'Royal decree of 8 February 2023 amending the royal decree of 30 March 1967 on annual holidays of employees',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2023/02/08/justel',
     how: 'fetch',
     ext: 'html',
@@ -1170,7 +1182,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'holiday-royal-decree-2023-09-28',
-    title: 'Royal decree of 28 September 2023 amending arts. 46, 48 and 49 of the royal decree of 30 March 1967 on annual holidays of employees',
+    title:
+      'Royal decree of 28 September 2023 amending arts. 46, 48 and 49 of the royal decree of 30 March 1967 on annual holidays of employees',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2023/09/28/justel',
     how: 'fetch',
     ext: 'html',
@@ -1186,7 +1199,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'brussels-lez-postponement-ordinance-2024-10-17',
-    title: 'Brussels ordinance of 17 October 2024 moving the next Brussels LEZ stage to 1 January 2027',
+    title:
+      'Brussels ordinance of 17 October 2024 moving the next Brussels LEZ stage to 1 January 2027',
     url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2024/10/17/justel',
     how: 'fetch',
     ext: 'html',
@@ -1194,7 +1208,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'brussels-lez-ordinance-2025-03-21',
-    title: 'Brussels ordinance of 21 March 2025 allowing certain vehicles in the Brussels LEZ until 31 December 2026 (annulled by Constitutional Court ruling 174/2025)',
+    title:
+      'Brussels ordinance of 21 March 2025 allowing certain vehicles in the Brussels LEZ until 31 December 2026 (annulled by Constitutional Court ruling 174/2025)',
     url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2025/03/21/justel',
     how: 'fetch',
     ext: 'html',
@@ -1202,7 +1217,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'pc124-rest-days-royal-decree-2022-05-18',
-    title: 'Royal decree of 18 May 2022 fixing the rest days granted as working-time reduction to PC 124 workers',
+    title:
+      'Royal decree of 18 May 2022 fixing the rest days granted as working-time reduction to PC 124 workers',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/05/18/justel',
     how: 'fetch',
     ext: 'html',
@@ -1210,7 +1226,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'pc124-rest-days-royal-decree-2025-12-19',
-    title: 'Royal decree of 19 December 2025 amending the royal decree of 18 May 2022 on PC 124 rest days (2026 dates)',
+    title:
+      'Royal decree of 19 December 2025 amending the royal decree of 18 May 2022 on PC 124 rest days (2026 dates)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/19/justel',
     how: 'fetch',
     ext: 'html',
@@ -1226,7 +1243,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'pc124-rest-days-cao-binding-2023-01-08',
-    title: 'Royal decree of 8 January 2023 making binding the PC 124 CAO of 10 February 2022 on working-time reduction (rest days), Official Gazette of 30 March 2023',
+    title:
+      'Royal decree of 8 January 2023 making binding the PC 124 CAO of 10 February 2022 on working-time reduction (rest days), Official Gazette of 30 March 2023',
     url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2022034349&pd_search=2023-03-30&lg_txt=N&caller=list&page=1',
     how: 'fetch',
     ext: 'html',
@@ -1234,7 +1252,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'pc124-rest-days-cao-binding-2026-03-05',
-    title: 'Royal decree of 5 March 2026 making binding the PC 124 CAO of 28 October 2025 amending the CAO of 10 February 2022 on working-time reduction (rest days 2026), Official Gazette of 17 March 2026',
+    title:
+      'Royal decree of 5 March 2026 making binding the PC 124 CAO of 28 October 2025 amending the CAO of 10 February 2022 on working-time reduction (rest days 2026), Official Gazette of 17 March 2026',
     url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2026200374&pd_search=2026-03-17&lg_txt=N&caller=list&page=1',
     how: 'fetch',
     ext: 'html',
@@ -1242,7 +1261,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'constitutional-court-2025-115',
-    title: 'Constitutional Court ruling 115/2025 of 11 September 2025 suspending the Brussels ordinance of 21 March 2025 on the LEZ',
+    title:
+      'Constitutional Court ruling 115/2025 of 11 September 2025 suspending the Brussels ordinance of 21 March 2025 on the LEZ',
     url: 'https://nl.const-court.be/public/n/2025/2025-115n.pdf',
     how: 'fetch',
     ext: 'pdf',
@@ -1250,7 +1270,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'constitutional-court-2025-174',
-    title: 'Constitutional Court ruling 174/2025 of 11 December 2025 annulling the Brussels ordinance of 21 March 2025 on the LEZ',
+    title:
+      'Constitutional Court ruling 174/2025 of 11 December 2025 annulling the Brussels ordinance of 21 March 2025 on the LEZ',
     url: 'https://nl.const-court.be/public/n/2025/2025-174n.pdf',
     how: 'fetch',
     ext: 'pdf',
@@ -1258,7 +1279,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'flemish-lez-annex-gazette-2017-05-09',
-    title: 'Belgian Official Gazette of 9 May 2017 with the annex to the Flemish government decree of 26 February 2016 on low-emission zones (never amended since)',
+    title:
+      'Belgian Official Gazette of 9 May 2017 with the annex to the Flemish government decree of 26 February 2016 on low-emission zones (never amended since)',
     url: 'https://www.ejustice.just.fgov.be/mopdf/2017/05/09_1.pdf',
     how: 'fetch',
     ext: 'pdf',
@@ -1266,7 +1288,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'walloon-lez-decree-2019-fr',
-    title: 'Walloon decree of 17 January 2019 on air pollution from vehicle traffic (low-emission zones), French, consolidated to 16 September 2024',
+    title:
+      'Walloon decree of 17 January 2019 on air pollution from vehicle traffic (low-emission zones), French, consolidated to 16 September 2024',
     url: 'https://www.ejustice.just.fgov.be/eli/decret/2019/01/17/2019200758/justel',
     how: 'fetch',
     ext: 'html',
@@ -1274,7 +1297,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'walloon-lez-decree-2024-04-29',
-    title: 'Walloon decree of 29 April 2024 repealing arts. 2, 3 and 17 and amending art. 4 of the decree of 17 January 2019 (end of the region-wide low-emission zone), French',
+    title:
+      'Walloon decree of 29 April 2024 repealing arts. 2, 3 and 17 and amending art. 4 of the decree of 17 January 2019 (end of the region-wide low-emission zone), French',
     url: 'https://www.ejustice.just.fgov.be/eli/decret/2024/04/29/2024204584/justel',
     how: 'fetch',
     ext: 'html',
@@ -1282,7 +1306,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'ghent-lez-regulation-2026',
-    title: 'Ghent municipal regulation on the low-emission zone, as amended by the council on 17 December 2025, valid from 1 January 2026',
+    title:
+      'Ghent municipal regulation on the low-emission zone, as amended by the council on 17 December 2025, valid from 1 January 2026',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/c3f17cde-01da-4ddf-97fa-47d20907250c',
     how: 'fetch',
     ext: 'pdf',
@@ -1306,14 +1331,16 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'antwerp-lez-regulation-2023-12-18',
-    title: 'Antwerp municipal regulation on the low-emission zone, coordinated text as amended by the council on 18 December 2023 (decision 2023_GR_00845), the latest change to the regulation itself',
+    title:
+      'Antwerp municipal regulation on the low-emission zone, coordinated text as amended by the council on 18 December 2023 (decision 2023_GR_00845), the latest change to the regulation itself',
     url: 'https://ebesluit.antwerpen.be/zittingen/22.1025.4387.5877/agendapunten/23.1208.7445.9803',
     how: 'browser',
     sha256: '42ca882e13c811d7b9d0753d6f5bb6a954b888f53f4b3f7560af1d306f8ec06f',
   },
   {
     id: 'holiday-office-days-per-week',
-    title: 'National Office for Annual Holidays: calculation of holiday days, maximum 24 days in a six-day week or four weeks of holiday in any regime, with the days-per-week table',
+    title:
+      'National Office for Annual Holidays: calculation of holiday days, maximum 24 days in a six-day week or four weeks of holiday in any regime, with the days-per-week table',
     url: 'https://www.onva-rjv.fgov.be/nl/arbeiders/vakantieduur/berekening-vakantiedagen',
     how: 'fetch',
     ext: 'html',
@@ -1321,7 +1348,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'flemish-lez-government-decree-2025-11-28',
-    title: 'Flemish government decree of 28 November 2025 amending the decree of 26 February 2016 on low-emission zones, access rules (Codex Vlaanderen open data)',
+    title:
+      'Flemish government decree of 28 November 2025 amending the decree of 26 February 2016 on low-emission zones, access rules (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041547/VolledigDocument',
     how: 'fetch',
     ext: 'json',
@@ -1329,10 +1357,101 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'securex-construction-calendar-2027',
-    title: 'Securex news on the construction calendar 2027 (unofficial): building holiday dates are recommendations of the social partners, binding only once in the work rules, plus the 2027 replacement days',
+    title:
+      'Securex news on the construction calendar 2027 (unofficial): building holiday dates are recommendations of the social partners, binding only once in the work rules, plus the 2027 replacement days',
     url: 'https://www.securex.be/nl/lex4you/werkgever/nieuws/bouwkalender-2027-is-bekend',
     how: 'browser',
     sha256: 'a2f5a8404b8a9a45aa0e3727de336b40ef0d0fc1d2fbd45fbb383f841243f659',
+  },
+  {
+    id: 'accident-declaration-royal-decree-2003',
+    title:
+      'Royal decree of 12 March 2003 on the manner and period of declaring an accident at work, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2003/03/12/2003022292/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'b1a64dc5afb9335955591f642a9119e5c2383f8a47fe5d1ebb6eb31784afa3f3',
+  },
+  {
+    id: 'unemployment-royal-decree-1991',
+    title:
+      'Royal decree of 25 November 1991 on unemployment rules, consolidated (temporary unemployment, notices by construction employers)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1991/11/25/1991013192/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01',
+  },
+  {
+    id: 'contractor-recognition-royal-decree-1991',
+    title:
+      'Royal decree of 26 September 1991 implementing the Act of 20 March 1991 on the recognition of contractors, consolidated (classes and amounts)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1991/09/26/1991914350/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '65b34f43a4f5ba81a69b063751ac008c73f71ddcfbc3be809bb6c68ca12350b1',
+  },
+  {
+    id: 'breyne-royal-decree-1971',
+    title:
+      'Royal decree of 21 October 1971 implementing the Breyne Act of 9 July 1971, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1971/10/21/1971102106/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '9aa6d3838c429792d332828c3a2b88e0a36d40bbf75a8159c5bf56f0e3a0d551',
+  },
+  {
+    id: 'e-invoicing-public-procurement-royal-decree-2022',
+    title:
+      'Royal decree of 9 March 2022 on the e-invoicing obligation of economic operators in public procurement, consolidated (3000 euro threshold)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/09/2022020506/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '44f7b4c95b36e04dfb8f8abaeecb7bd8a7e39163b7e52399a49ebaf57060f338',
+  },
+  {
+    id: 'flemish-foreign-workers-government-decree-2018',
+    title:
+      'Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreign workers (Codex Vlaanderen open data), incl. chapter 11/1 on the due-diligence duty',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1030031/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'd66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c',
+  },
+  {
+    id: 'flemish-klip-government-decree-2009',
+    title:
+      'Flemish government decree of 20 March 2009 implementing the KLIP decree of 14 March 2008, registration rules (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1017863/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'c0250e067d4f441ca4dadb26ba06cef78aa18104ae79ac52aabbad68ef8bd3d0',
+  },
+  {
+    id: 'flemish-gipod-government-decree-2016',
+    title:
+      'Flemish government decree of 9 December 2016 implementing the GIPOD decree of 4 April 2014 (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1027794/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49',
+  },
+  {
+    id: 'flemish-housing-code-government-decree-2021',
+    title:
+      'Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), incl. Mijn VerbouwPremie in art. 5.186 onwards',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1033919/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f',
+  },
+  {
+    id: 'brussels-renovation-premiums-annex-1-2023',
+    title:
+      'Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 2022 replacing annex I (eligible works) of the ministerial decree of 31 March 2022, page 124 onwards',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2023/01/20_2.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'd4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9',
   },
 ];
 
