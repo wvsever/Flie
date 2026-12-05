@@ -1062,7 +1062,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 - **Prepared, not filed:** Flie pre-fills forms, registers, notices and exports for a person to check, print, sign or upload, and reminds before a deadline; it never files or pays (with [D-bf59c872-9df9-4bde-b484-8a3a0a404375](#d-bf59c872-9df9-4bde-b484-8a3a0a404375)).
 - **No burden of its own:** no new mandatory field, register or approval step unless a text requires it; sensible defaults, optional fields and one confirmation instead of forms. A proposal that adds data entry says so and why it is worth it.
 
-**Conditions** — Within the existing rules: advice never blocks ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)), only proportionate personal data, no live filing without authorisation. Proposals are ranked by the office time they save, as a stated estimate, not a measurement.
+**Conditions** — Within the existing rules: advice never blocks ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)), only proportionate personal data, no live filing without authorisation. Proposals say which steps, documents and retyping they remove, as read in the text; they carry no time or money estimate ([D-9250cb00-9bef-487c-ad5d-1c6dd9ae7621](#d-9250cb00-9bef-487c-ad5d-1c6dd9ae7621)).
 
 **Alternatives considered** — Ranking BC work by legal coverage alone, which can add registers a small company never keeps up.
 
@@ -1082,10 +1082,26 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 - **Protections:** payment terms and late-payment interest, price revision, limits on liability, exemptions and lighter regimes the company qualifies for, and time limits that run against the other side.
 - **Proofs that win work:** documents a client needs for a premium, a tax rate or a permit, prepared from the job's records so the company can hand them over.
 
-**Conditions** — Within the same rules as every legal feature: a right is shown only when its instrument, article and effective date are recorded; Flie shows a suggestion or a reminder with its source and never claims, files, invoices or pays on the company's behalf ([D-bf59c872-9df9-4bde-b484-8a3a0a404375](#d-bf59c872-9df9-4bde-b484-8a3a0a404375)); nothing is validated by a specialist, and the company or its advisers decide. Proposals carry a rough yearly value as a stated estimate, or unknown.
+**Conditions** — Within the same rules as every legal feature: a right is shown only when its instrument, article and effective date are recorded; Flie shows a suggestion or a reminder with its source and never claims, files, invoices or pays on the company's behalf ([D-bf59c872-9df9-4bde-b484-8a3a0a404375](#d-bf59c872-9df9-4bde-b484-8a3a0a404375)); nothing is validated by a specialist, and the company or its advisers decide. Proposals name the right, its article and its deadline as read in the text, with no estimated value ([D-9250cb00-9bef-487c-ad5d-1c6dd9ae7621](#d-9250cb00-9bef-487c-ad5d-1c6dd9ae7621)).
 
 **Alternatives considered** — Treating legal texts only as duties to comply with.
 
 **Affected tickets** — All BC tickets, from the third reading of 5 December 2026 on.
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#cross-cutting-user-experience)
+
+## D-9250cb00-9bef-487c-ad5d-1c6dd9ae7621
+
+**Every legal statement is checked in a saved text; no assumptions**
+
+**Status** — Decided by the project owner on 5 December 2026. Applies to [D-12e7a390-6c44-4374-8d12-bb8707892302](#d-12e7a390-6c44-4374-8d12-bb8707892302) and [D-dd972594-b1a3-4bd2-a663-0ae1940626e5](#d-dd972594-b1a3-4bd2-a663-0ae1940626e5), whose estimates it removes.
+
+**Decision and reason** — A statement in the documentation or the application about what a law, decree, collective agreement, code or official contract says (a duty, scope, threshold, amount, rate, deadline, date, exemption, penalty or binding status) stands only when it is found in a copy saved under `legal-sources/` and cites its article and source. A statement that cannot be found there is removed or shown as *not verified*, with the text that would settle it. Nothing is stated from memory, from a secondary source or by inference beyond the text; a guidance page is cited as the authority's page, never as the law. Office-time and money estimates built on assumptions are not used to rank or justify work.
+
+**Conditions** — Checking a statement against the saved text is not a legal validation by a specialist, and the documents keep saying so. A saved copy can be out of date; its consolidation date is recorded with it.
+
+**Alternatives considered** — Keeping unverified statements marked as AI readings, and ranking work by estimated time saved.
+
+**Affected tickets** — All legal statements in `docs/` and the application's legal texts; checked in full on 5 December 2026 (law check).
+
+**Owning detail** — [legal sources](legal-sources.md)
