@@ -154,6 +154,28 @@ test('records are kept until an administrator chooses each period, which can be 
   await expect(form().getByRole('status')).toContainText('Retention settings saved.');
 });
 
+test('the periods read in the law are shown next to accepted work orders and photos, as advice only', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/settings');
+  const law =
+    /seven years, counted to the end of a year: a document of 2026 until 31 December 2033 at least\..*fifteen or twenty-five years.*Flie does not know which of its records are such documents\..*not legal advice\./;
+  const form = page.getByRole('form', { name: 'Record retention' });
+  const orders = form.getByLabel('Keep accepted work orders for');
+  await expect(orders).toHaveAccessibleDescription(/Open work is never deleted\./);
+  await expect(orders).toHaveAccessibleDescription(law);
+  await expect(form.getByLabel('Keep decided expense receipts for')).toHaveAccessibleDescription(
+    law,
+  );
+  // The other periods keep their own hint alone, and nothing changed their "not set" default.
+  await expect(form.getByLabel('Keep past plans for')).not.toHaveAccessibleDescription(law);
+  await expect(orders).toHaveValue('');
+  const photos = page.getByRole('form', { name: 'Photo storage' });
+  await expect(photos.getByLabel('Keep photos for (days)')).toHaveAccessibleDescription(law);
+  await expectNoAxeViolations(page);
+});
+
 test('an administrator downloads everything Flie holds about a worker', async ({ page }) => {
   await signInAs(page, /Alex Admin/);
   await page.goto('/workers');

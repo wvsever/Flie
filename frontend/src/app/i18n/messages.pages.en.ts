@@ -905,7 +905,7 @@ export const pagesEn = {
   'settings.receiptYears': 'Keep decided expense receipts for',
   'settings.receiptHint':
     'Counted from the year it was decided, to 31 December: with seven years, a receipt decided in 2026 is kept until 31 December 2033. Receipts waiting for a decision are never deleted. Photos have their own period under Photo storage.',
-  'settings.receiptLaw':
+  'settings.retentionLaw':
     'Belgian tax and bookkeeping texts keep invoices, contracts, delivery and payment documents and other supporting documents seven years, counted to the end of a year: a document of 2026 until 31 December 2033 at least. Documents about a building of your own on which you deducted VAT are kept fifteen or twenty-five years, counted from the year after the document or from the year the building was taken into use. Flie does not know which of its records are such documents. Ask your accountant, and keep those documents in your own accounts before Flie deletes them. This is a reading of the texts, not legal advice.',
   'settings.receiptReference':
     'Flie keeps a working copy of a receipt. It is not your invoice archive: keep the paper or the original with your accounts as before. If your financial year is not the calendar year, set eight years. Receipts for a building of your own may need fifteen or twenty-five years; give those to your accountant before Flie deletes them.',

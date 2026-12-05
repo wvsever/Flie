@@ -160,6 +160,8 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 
 **Progress:** 5 December 2026. Accepted by the owner and built locally ([ADR 0037 amendment](adr/0037-expense-receipts.md#proposed-amendment-a-retention-setting-for-decided-receipts-5-december-2026)): decided receipts have their own retention setting under **Settings → Record retention**, whole years from 1 to 30, seven by default and counted to 31 December after the year of the decision, with a reference text that keeps the paper with the accounts and leaves to the accountant whether a photo is a kept document; work-order photos keep 730 days.
 
+**Progress:** 5 December 2026. Accepted by the owner and built locally ([ADR 0012 amendment](adr/0012-record-retention.md#proposed-amendment-the-periods-read-in-the-law-shown-next-to-each-setting-5-december-2026)): the same reference text is shown as advice under accepted work orders and photo retention. No default changes and nothing blocks; whether those records are documents under VAT Code art. 60, § 4 stays with the accountant.
+
 ## REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d
 
 **Customer signatures on completed work**

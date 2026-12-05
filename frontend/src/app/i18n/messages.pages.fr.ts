@@ -931,7 +931,7 @@ export const pagesFr: PageMessages = {
   'settings.receiptYears': 'Conserver les notes de frais décidées',
   'settings.receiptHint':
     'Compté à partir de l’année de la décision, jusqu’au 31 décembre : avec sept ans, un ticket décidé en 2026 est conservé jusqu’au 31 décembre 2033. Les tickets en attente de décision ne sont jamais supprimés. Les photos ont leur propre durée sous Stockage des photos.',
-  'settings.receiptLaw':
+  'settings.retentionLaw':
     'Les textes fiscaux et comptables belges font conserver les factures, contrats, documents de livraison et de paiement et autres pièces justificatives sept ans, comptés jusqu’à la fin d’une année : un document de 2026 jusqu’au 31 décembre 2033 au moins. Les documents relatifs à un bâtiment qui vous appartient et sur lequel vous avez déduit la TVA sont conservés quinze ou vingt-cinq ans, comptés à partir de l’année suivant le document ou de l’année de mise en usage du bâtiment. Flie ne sait pas lesquelles de ses données sont de tels documents. Demandez à votre comptable, et conservez ces documents dans votre propre comptabilité avant que Flie ne les supprime. Ceci est une lecture des textes, pas un avis juridique.',
   'settings.receiptReference':
     'Flie conserve une copie de travail d’un ticket. Ce n’est pas votre archive de factures : gardez le papier ou l’original avec votre comptabilité, comme avant. Si votre exercice comptable ne correspond pas à l’année civile, choisissez huit ans. Les tickets relatifs à un bâtiment qui vous appartient peuvent devoir être conservés quinze ou vingt-cinq ans ; remettez-les à votre comptable avant que Flie ne les supprime.',

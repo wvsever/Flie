@@ -914,7 +914,7 @@ export const pagesNl: PageMessages = {
   'settings.receiptYears': 'Besliste onkostenbonnen bewaren',
   'settings.receiptHint':
     'Geteld vanaf het jaar van de beslissing, tot 31 december: met zeven jaar blijft een bonnetje dat in 2026 beslist is bewaard tot 31 december 2033. Bonnetjes die op een beslissing wachten, worden nooit verwijderd. Foto’s hebben hun eigen termijn onder Fotoruimte.',
-  'settings.receiptLaw':
+  'settings.retentionLaw':
     'Belgische fiscale en boekhoudkundige teksten bewaren facturen, contracten, leverings- en betalingsstukken en andere verantwoordingsstukken zeven jaar, geteld tot het einde van een jaar: een stuk van 2026 tot minstens 31 december 2033. Stukken over een eigen gebouw waarop je btw hebt afgetrokken, worden vijftien of vijfentwintig jaar bewaard, geteld vanaf het jaar na het stuk of vanaf het jaar waarin het gebouw in gebruik werd genomen. Flie weet niet welke van zijn gegevens zulke stukken zijn. Vraag het je boekhouder en bewaar die stukken in je eigen boekhouding voor Flie ze verwijdert. Dit is een lezing van de teksten, geen juridisch advies.',
   'settings.receiptReference':
     'Flie bewaart een werkkopie van een bonnetje. Het is niet je factuurarchief: bewaar het papier of het origineel zoals voorheen bij je boekhouding. Valt je boekjaar niet samen met het kalenderjaar, kies dan acht jaar. Bonnetjes voor een eigen gebouw moeten soms vijftien of vijfentwintig jaar bewaard worden; geef die aan je boekhouder voor Flie ze verwijdert.',
