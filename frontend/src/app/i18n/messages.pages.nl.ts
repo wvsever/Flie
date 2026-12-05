@@ -766,13 +766,13 @@ export const pagesNl: PageMessages = {
   'calendar.back': 'Planning',
   'calendar.title': 'Vrije dagen',
   'calendar.intro':
-    'Feestdagen, de collectieve rustdagen van de sector en het bouwverlof. Flie stelt de tien Belgische feestdagen voor; vul de andere dagen in uit je eigen kalender of een gepubliceerde bron. De planning toont deze dagen en vraagt een reden voor je er een shift op plant.',
+    'Feestdagen, de collectieve rustdagen van de sector en het bouwverlof. Flie stelt de tien Belgische feestdagen, hun vervangingsdagen en de gepubliceerde rustdagen van de bouw voor; vul de andere dagen in uit je eigen kalender of een gepubliceerde bron. De planning toont deze dagen en waarschuwt voor je er een shift op plant.',
   'calendar.year': 'Vrije dagen in {year}',
   'calendar.none': 'Geen vrije dagen ingevoerd voor {year}.',
   'calendar.originShown': 'Bron: {origin}',
   'calendar.holidaysOffer': 'Belgische feestdagen die nog niet in {year} staan: {names}.',
   'calendar.holidaysSourceHint':
-    'Uit het koninklijk besluit van 18 april 1974 over de feestdagen. Valt er een op een zondag of een andere gewone rustdag, voeg dan zelf de vervangingsdag toe die je kiest.',
+    'Uit het koninklijk besluit van 18 april 1974 over de feestdagen. Valt er een op een zondag of een andere gewone rustdag, dan stelt Flie hieronder een vervangingsdag voor.',
   'calendar.holidaysAdd': 'De {n} feestdagen van {year} toevoegen',
   'calendar.holidaysAdded': 'Feestdagen toegevoegd: {n}.',
   'calendar.holidaysSource':
@@ -787,6 +787,57 @@ export const pagesNl: PageMessages = {
   'calendar.holiday.all-saints': 'Allerheiligen',
   'calendar.holiday.armistice': 'Wapenstilstand',
   'calendar.holiday.christmas': 'Kerstmis',
+  'calendar.restDaysOffer':
+    'Collectieve rustdagen van de bouwsector in {year} die nog niet zijn ingevoerd: {dates}.',
+  'calendar.restDaysSourceHint':
+    'Voor arbeiders van paritair comité 124 (bouw), uit de cao van 2 juli 2026 over de rustdagen, art. 6. Ga na of ze voor je bedrijf gelden voor je ze toevoegt.',
+  'calendar.restDaysAdd': 'De {n} rustdagen van de sector in {year} toevoegen',
+  'calendar.restDaysAdded': 'Rustdagen van de sector toegevoegd: {n}.',
+  'calendar.restDaysSource':
+    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6',
+  'calendar.restDayName': 'Collectieve rustdag (bouw)',
+  'replacement.title': 'Feestdagen die een vervangingsdag nodig hebben in {year}',
+  'replacement.intro':
+    'Een feestdag op een zondag of een gewone inactiviteitsdag wordt vervangen door een gewone activiteitsdag. Tenzij het paritair comité, de ondernemingsraad of de werknemers een andere dag kozen, is dat de eerste gewone activiteitsdag na de feestdag (wet van 4 januari 1974 betreffende de feestdagen, art. 6 tot 9). Flie stelt die dag voor; je voegt hem toe, of een andere dag, en de planning behandelt hem als vrije dag.',
+  'replacement.usualDaysOff': 'Gewone inactiviteitsdagen naast zondag',
+  'replacement.onSunday': '{date}, een zondag',
+  'replacement.onUsualDayOff': '{date}, een gewone inactiviteitsdag',
+  'replacement.replacedBy': 'Vervangen door {date}',
+  'replacement.day': 'Vervangingsdag voor {name}',
+  'replacement.add': 'Vervangingsdag toevoegen',
+  'replacement.none': 'Geen feestdag van {year} valt op een zondag of een gewone inactiviteitsdag.',
+  'replacement.suggested': 'De eerste gewone activiteitsdag na de feestdag.',
+  'replacement.otherDay':
+    'Een andere dag dan de eerste gewone activiteitsdag na de feestdag: bewaar de beslissing die hem vastlegt.',
+  'replacement.notWorkingDay':
+    'Deze dag is een zondag, een gewone inactiviteitsdag of al een vrije dag. Je kunt hem toch toevoegen.',
+  'replacement.beforeHoliday': 'Deze dag valt niet na de feestdag. Je kunt hem toch toevoegen.',
+  'replacement.noSuggestion': 'Geen vrije werkdag gevonden in de maand erna; kies een dag.',
+  'replacement.name': 'Vervangingsdag voor {name}',
+  'replacement.origin':
+    'Vervangt de feestdag van {date} (wet van 4 januari 1974 betreffende de feestdagen, art. 6 tot 9)',
+  'replacement.added':
+    'Vervangingsdag voor {name} toegevoegd op {date}. De planning toont hem als vrije dag.',
+  'replacement.noticeTitle': 'Bericht van de vervangingsdagen',
+  'replacement.deadline':
+    'Onderteken en dagteken het bericht en hang het uit in de onderneming uiterlijk op {date}, vóór 15 december (wet van 4 januari 1974, art. 13); voeg een kopie bij het arbeidsreglement.',
+  'replacement.deadlinePassed':
+    'Het bericht moest uithangen uiterlijk op {date} (vóór 15 december, art. 13). Je kunt het nog afdrukken en uithangen.',
+  'replacement.noticeOpen':
+    'Feestdagen nog zonder vervangingsdag: {n}. Het bericht laat hun regel leeg.',
+  'replacement.print': 'Het bericht afdrukken',
+  'replacement.noticeHeading': 'Feestdagen en vervangingsdagen {year}',
+  'replacement.noticeLaw':
+    'Bericht volgens art. 13 van de wet van 4 januari 1974 betreffende de feestdagen.',
+  'replacement.noticeHoliday': 'Feestdag',
+  'replacement.noticeDate': 'Datum',
+  'replacement.noticeReplacement': 'Vervangingsdag',
+  'replacement.noticeNotChosen': '……………………',
+  'replacement.noticeCatchUp':
+    'Inhaalrust na arbeid op een feestdag (art. 11): ……………………………………………………',
+  'replacement.noticeSignedOn': 'Datum: ……………………',
+  'replacement.noticeSignature': 'Handtekening: ……………………',
+  'replacement.noticePost': 'Uitgehangen vóór 15 december, uiterlijk op {date}.',
   'calendar.remove': 'Verwijderen',
   'calendar.removeOne': '{name} verwijderen, {period}',
   'calendar.removed': '{name} verwijderd. Shifts die er al op gepland zijn, behouden hun reden.',

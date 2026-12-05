@@ -760,13 +760,13 @@ export const pagesEn = {
   'calendar.back': 'Plan',
   'calendar.title': 'Days off',
   'calendar.intro':
-    "Public holidays, the sector's collective rest days and the building holiday. Flie suggests Belgium's ten public holidays; enter the other days from your own calendar or a published source. The plan marks these days and asks for a reason before a shift is planned on one.",
+    "Public holidays, the sector's collective rest days and the building holiday. Flie suggests Belgium's ten public holidays, their replacement days and the construction sector's published rest days; enter the other days from your own calendar or a published source. The plan marks these days and warns before a shift is planned on one.",
   'calendar.year': 'Days off in {year}',
   'calendar.none': 'No days off entered for {year}.',
   'calendar.originShown': 'Source: {origin}',
   'calendar.holidaysOffer': "Belgium's public holidays not yet in {year}: {names}.",
   'calendar.holidaysSourceHint':
-    'From the royal decree of 18 April 1974 on public holidays. When one falls on a Sunday or another usual day off, add the replacement day you choose yourself.',
+    'From the royal decree of 18 April 1974 on public holidays. When one falls on a Sunday or another usual day off, Flie suggests a replacement day below.',
   'calendar.holidaysAdd': 'Add the {n} public holidays of {year}',
   'calendar.holidaysAdded': 'Public holidays added: {n}.',
   'calendar.holidaysSource':
@@ -781,6 +781,56 @@ export const pagesEn = {
   'calendar.holiday.all-saints': "All Saints' Day",
   'calendar.holiday.armistice': 'Armistice Day',
   'calendar.holiday.christmas': 'Christmas Day',
+  'calendar.restDaysOffer':
+    "The construction sector's collective rest days of {year} not yet entered: {dates}.",
+  'calendar.restDaysSourceHint':
+    'For blue-collar workers of joint committee 124 (construction), from its collective agreement of 2 July 2026 on rest days, art. 6. Check that it applies to your company before adding them.',
+  'calendar.restDaysAdd': 'Add the {n} sector rest days of {year}',
+  'calendar.restDaysAdded': 'Sector rest days added: {n}.',
+  'calendar.restDaysSource':
+    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6',
+  'calendar.restDayName': 'Collective rest day (construction)',
+  'replacement.title': 'Holidays that need a replacement day in {year}',
+  'replacement.intro':
+    'A public holiday on a Sunday or on a usual day off is replaced by a usual working day. Unless the joint committee, the works council or the workers decided another day, it is the first usual working day after the holiday (Act of 4 January 1974 on public holidays, arts. 6 to 9). Flie suggests that day; you add it, or another day, and the plan treats it as a day off.',
+  'replacement.usualDaysOff': 'Usual days off besides Sunday',
+  'replacement.onSunday': '{date}, a Sunday',
+  'replacement.onUsualDayOff': '{date}, a usual day off',
+  'replacement.replacedBy': 'Replaced by {date}',
+  'replacement.day': 'Replacement day for {name}',
+  'replacement.add': 'Add replacement day',
+  'replacement.none': 'No public holiday of {year} falls on a Sunday or a usual day off.',
+  'replacement.suggested': 'The first usual working day after the holiday.',
+  'replacement.otherDay':
+    'Another day than the first usual working day after the holiday: keep the decision that sets it.',
+  'replacement.notWorkingDay':
+    'This day is a Sunday, a usual day off or already a day off. You can still add it.',
+  'replacement.beforeHoliday': 'This day is not after the holiday. You can still add it.',
+  'replacement.noSuggestion': 'No free working day found in the month after; choose a day.',
+  'replacement.name': 'Replacement day for {name}',
+  'replacement.origin':
+    'Replaces the public holiday of {date} (Act of 4 January 1974 on public holidays, arts. 6 to 9)',
+  'replacement.added':
+    'Replacement day for {name} added on {date}. The plan shows it as a day off.',
+  'replacement.noticeTitle': 'Notice of replacement days',
+  'replacement.deadline':
+    'Sign, date and post the notice in the workplace by {date}, before 15 December (Act of 4 January 1974, art. 13), and attach a copy to the work rules.',
+  'replacement.deadlinePassed':
+    'The notice was due by {date} (before 15 December, art. 13). You can still print and post it.',
+  'replacement.noticeOpen':
+    'Holidays without a replacement day yet: {n}. The notice leaves their line blank.',
+  'replacement.print': 'Print the notice',
+  'replacement.noticeHeading': 'Public holidays and replacement days {year}',
+  'replacement.noticeLaw': 'Notice under art. 13 of the Act of 4 January 1974 on public holidays.',
+  'replacement.noticeHoliday': 'Public holiday',
+  'replacement.noticeDate': 'Date',
+  'replacement.noticeReplacement': 'Replacement day',
+  'replacement.noticeNotChosen': '……………………',
+  'replacement.noticeCatchUp':
+    'Catch-up rest for work on a public holiday (art. 11): ……………………………………………………',
+  'replacement.noticeSignedOn': 'Date: ……………………',
+  'replacement.noticeSignature': 'Signature: ……………………',
+  'replacement.noticePost': 'Posted before 15 December, by {date}.',
   'calendar.remove': 'Remove',
   'calendar.removeOne': 'Remove {name}, {period}',
   'calendar.removed': '{name} removed. Shifts already planned on it keep their reason.',

@@ -780,13 +780,13 @@ export const pagesFr: PageMessages = {
   'calendar.back': 'Planning',
   'calendar.title': 'Jours de congé',
   'calendar.intro':
-    'Jours fériés, jours de repos collectifs du secteur et congés du bâtiment. Flie propose les dix jours fériés belges ; saisissez les autres jours d’après votre calendrier ou une source publiée. Le planning marque ces jours et demande une raison avant d’y planifier un poste.',
+    'Jours fériés, jours de repos collectifs du secteur et congés du bâtiment. Flie propose les dix jours fériés belges, leurs jours de remplacement et les jours de repos publiés de la construction ; saisissez les autres jours d’après votre calendrier ou une source publiée. Le planning marque ces jours et avertit avant d’y planifier un poste.',
   'calendar.year': 'Jours de congé en {year}',
   'calendar.none': 'Aucun jour de congé saisi pour {year}.',
   'calendar.originShown': 'Source : {origin}',
   'calendar.holidaysOffer': 'Jours fériés belges pas encore dans {year} : {names}.',
   'calendar.holidaysSourceHint':
-    'D’après l’arrêté royal du 18 avril 1974 relatif aux jours fériés. Quand l’un tombe un dimanche ou un autre jour habituel de repos, ajoutez vous-même le jour de remplacement choisi.',
+    'D’après l’arrêté royal du 18 avril 1974 relatif aux jours fériés. Quand l’un tombe un dimanche ou un autre jour habituel de repos, Flie propose un jour de remplacement plus bas.',
   'calendar.holidaysAdd': 'Ajouter les {n} jours fériés de {year}',
   'calendar.holidaysAdded': 'Jours fériés ajoutés : {n}.',
   'calendar.holidaysSource':
@@ -801,6 +801,60 @@ export const pagesFr: PageMessages = {
   'calendar.holiday.all-saints': 'Toussaint',
   'calendar.holiday.armistice': 'Armistice',
   'calendar.holiday.christmas': 'Noël',
+  'calendar.restDaysOffer':
+    'Jours de repos collectifs de la construction en {year} pas encore encodés : {dates}.',
+  'calendar.restDaysSourceHint':
+    'Pour les ouvriers de la commission paritaire 124 (construction), selon sa CCT du 2 juillet 2026 sur les jours de repos, art. 6. Vérifiez qu’ils s’appliquent à votre entreprise avant de les ajouter.',
+  'calendar.restDaysAdd': 'Ajouter les {n} jours de repos du secteur en {year}',
+  'calendar.restDaysAdded': 'Jours de repos du secteur ajoutés : {n}.',
+  'calendar.restDaysSource':
+    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6',
+  'calendar.restDayName': 'Jour de repos collectif (construction)',
+  'replacement.title': 'Jours fériés à remplacer en {year}',
+  'replacement.intro':
+    'Un jour férié qui tombe un dimanche ou un jour habituel d’inactivité est remplacé par un jour habituel d’activité. Sauf si la commission paritaire, le conseil d’entreprise ou les travailleurs ont choisi un autre jour, c’est le premier jour habituel d’activité qui suit le jour férié (loi du 4 janvier 1974 relative aux jours fériés, art. 6 à 9). Flie propose ce jour ; vous l’ajoutez, ou un autre jour, et le planning le traite comme un jour de congé.',
+  'replacement.usualDaysOff': 'Jours habituels d’inactivité en plus du dimanche',
+  'replacement.onSunday': '{date}, un dimanche',
+  'replacement.onUsualDayOff': '{date}, un jour habituel d’inactivité',
+  'replacement.replacedBy': 'Remplacé par {date}',
+  'replacement.day': 'Jour de remplacement de {name}',
+  'replacement.add': 'Ajouter le jour de remplacement',
+  'replacement.none':
+    'Aucun jour férié de {year} ne tombe un dimanche ou un jour habituel d’inactivité.',
+  'replacement.suggested': 'Le premier jour habituel d’activité après le jour férié.',
+  'replacement.otherDay':
+    'Un autre jour que le premier jour habituel d’activité après le jour férié : conservez la décision qui le fixe.',
+  'replacement.notWorkingDay':
+    'Ce jour est un dimanche, un jour habituel d’inactivité ou déjà un jour de congé. Vous pouvez quand même l’ajouter.',
+  'replacement.beforeHoliday':
+    'Ce jour ne suit pas le jour férié. Vous pouvez quand même l’ajouter.',
+  'replacement.noSuggestion':
+    'Aucun jour ouvrable libre trouvé dans le mois qui suit ; choisissez un jour.',
+  'replacement.name': 'Jour de remplacement de {name}',
+  'replacement.origin':
+    'Remplace le jour férié du {date} (loi du 4 janvier 1974 relative aux jours fériés, art. 6 à 9)',
+  'replacement.added':
+    'Jour de remplacement de {name} ajouté le {date}. Le planning l’affiche comme jour de congé.',
+  'replacement.noticeTitle': 'Avis des jours de remplacement',
+  'replacement.deadline':
+    'Signez, datez et affichez l’avis dans l’entreprise au plus tard le {date}, avant le 15 décembre (loi du 4 janvier 1974, art. 13), et joignez-en une copie au règlement de travail.',
+  'replacement.deadlinePassed':
+    'L’avis devait être affiché au plus tard le {date} (avant le 15 décembre, art. 13). Vous pouvez encore l’imprimer et l’afficher.',
+  'replacement.noticeOpen':
+    'Jours fériés encore sans jour de remplacement : {n}. L’avis laisse leur ligne vide.',
+  'replacement.print': 'Imprimer l’avis',
+  'replacement.noticeHeading': 'Jours fériés et jours de remplacement {year}',
+  'replacement.noticeLaw':
+    'Avis prévu à l’art. 13 de la loi du 4 janvier 1974 relative aux jours fériés.',
+  'replacement.noticeHoliday': 'Jour férié',
+  'replacement.noticeDate': 'Date',
+  'replacement.noticeReplacement': 'Jour de remplacement',
+  'replacement.noticeNotChosen': '……………………',
+  'replacement.noticeCatchUp':
+    'Repos compensatoire après un travail un jour férié (art. 11) : ……………………………………………………',
+  'replacement.noticeSignedOn': 'Date : ……………………',
+  'replacement.noticeSignature': 'Signature : ……………………',
+  'replacement.noticePost': 'Affiché avant le 15 décembre, au plus tard le {date}.',
   'calendar.remove': 'Supprimer',
   'calendar.removeOne': 'Supprimer {name}, {period}',
   'calendar.removed': '{name} supprimé. Les postes déjà planifiés ce jour-là gardent leur motif.',
