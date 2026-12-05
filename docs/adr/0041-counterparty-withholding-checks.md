@@ -1,6 +1,6 @@
 # ADR 0041 — Counterparty withholding checks, recorded by hand
 
-Status: proposed on 3 December 2026 for the first slice of ticket [BC3](../belgian-construction-plan.md#ticket-bc3). Implemented locally with synthetic data at the project owner's request; awaiting the owner's acceptance. Register entry: [D-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad](../decisions-details.md#d-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad).
+Status: proposed on 3 December 2026 for the first slice of ticket [BC3](../belgian-construction-plan.md#ticket-bc3). Implemented locally with synthetic data at the project owner's request; accepted by the project owner on 5 December 2026. Register entry: [D-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad](../decisions-details.md#d-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad).
 
 ## Context
 
@@ -46,7 +46,7 @@ RSZ's guidance, read later that day, names art. 15/1 of royal decree no. 38 of 2
 
 ## Amendment: check on the day of payment, in one tap (4 December 2026)
 
-Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+Status: proposed on 4 December 2026 and accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
 
 The texts read on 4 December 2026 (the update above) look at the counterparty's debts at the moment of each payment: art. 30bis §§ 4 and 5 of the Act of 27 June 1969 for the social part and art. 55 of the Recovery Code for the tax part, with both withholdings paid at the same moment as the payment ([legal sources](../legal-sources.md#the-tax-withholding-recovery-code-articles-53-to-59)). The first slice asked for the evidence text whenever the service answered, which no duty asks Flie to hold, and said Flie did not know how recent a check must be.
 
@@ -61,7 +61,7 @@ RSZ's guidance, read later that day, names art. 15/1 of royal decree no. 38 of 2
 
 ## Amendment: employers' numbers, and a link from the dossier (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. Follows the owner's rule that legal features reuse what Flie holds ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data. Follows the owner's rule that legal features reuse what Flie holds ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
 
 - **Employers with an enterprise number are counterparties.** The list held only companies hired in a project's chain. It now also holds every active employer other than the company itself with a Belgian enterprise number recorded for official attendance ([ADR 0019](0019-official-identifiers.md)), so a subcontractor known only as an employer shows as **Unknown** until checked, and its number is not typed again. A foreign VAT number is not one the service reads, so it is left out.
 - **Filled in from the dossier.** The page reads `number` and `name` from its address, as the dossier's **Record a check** link sends them ([ADR 0031 amendment](0031-subcontractor-dossier.md#amendment-before-the-first-day-and-the-latest-withholding-check-4-december-2026)), and fills in the form; a number it cannot read is ignored. Nothing is recorded until the administrator saves.

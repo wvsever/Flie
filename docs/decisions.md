@@ -33,9 +33,9 @@
 | [D-4b541b21-7cac-4b86-93c8-41f119841016](decisions-details.md#d-4b541b21-7cac-4b86-93c8-41f119841016) | Effective-dated deterministic Belgian compliance (proposed) |
 | [D-1b6afc88-11fe-4da5-87e9-9cbb5e391da0](decisions-details.md#d-1b6afc88-11fe-4da5-87e9-9cbb5e391da0) | Government links first, qualified adapters second (proposed) |
 | [D-5194dbd6-40ba-46de-9c65-3f7f357e9aa3](decisions-details.md#d-5194dbd6-40ba-46de-9c65-3f7f357e9aa3) | Public demo mode with one-click roles |
-| [D-1259376f-2cbf-4a29-86a3-a89d3179f875](decisions-details.md#d-1259376f-2cbf-4a29-86a3-a89d3179f875) | Official attendance ports, policy and submission lifecycle (proposed) |
-| [D-032031c5-a4cf-482f-a475-f20ff84d2984](decisions-details.md#d-032031c5-a4cf-482f-a475-f20ff84d2984) | CIaO adapter built against synthetic fixtures, off until fully configured (proposed) |
-| [D-8733233b-d639-40c4-bf70-1748586c6856](decisions-details.md#d-8733233b-d639-40c4-bf70-1748586c6856) | Restricted official identifiers, national numbers sealed at rest (proposed) |
+| [D-1259376f-2cbf-4a29-86a3-a89d3179f875](decisions-details.md#d-1259376f-2cbf-4a29-86a3-a89d3179f875) | Official attendance ports, policy and submission lifecycle |
+| [D-032031c5-a4cf-482f-a475-f20ff84d2984](decisions-details.md#d-032031c5-a4cf-482f-a475-f20ff84d2984) | CIaO adapter built against synthetic fixtures, off until fully configured |
+| [D-8733233b-d639-40c4-bf70-1748586c6856](decisions-details.md#d-8733233b-d639-40c4-bf70-1748586c6856) | Restricted official identifiers, national numbers sealed at rest |
 | [D-79544ca0-6f91-4515-acf6-3f96215f2bbf](decisions-details.md#d-79544ca0-6f91-4515-acf6-3f96215f2bbf) | No CIAW adapter; official Checkinatwork route until the CIaO start date |
 | [D-2d3bbb36-63b3-407e-b5c1-d575f04266e8](decisions-details.md#d-2d3bbb36-63b3-407e-b5c1-d575f04266e8) | Flie serves Belgian construction companies as fully as it can |
 | [D-3a9722da-0993-46f9-ab21-ba75ac04c46b](decisions-details.md#d-3a9722da-0993-46f9-ab21-ba75ac04c46b) | Peppol through the company's own provider, in three steps |
@@ -73,3 +73,4 @@
 | [D-74173963-02d4-4a0b-adfe-f83b3eda837c](decisions-details.md#d-74173963-02d4-4a0b-adfe-f83b3eda837c) | Declaration of works as a validated rule from art. 30bis and art. 31 of the royal decree of 27 December 2007 |
 | [D-935cac80-74d5-4432-a859-66e6421db681](decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) | Legal and regulatory rules advise and never block, and lighten the administrative burden instead of adding to it |
 | [D-0359eb14-84ab-4728-8281-2b058bb3f0fe](decisions-details.md#d-0359eb14-84ab-4728-8281-2b058bb3f0fe) | BC22 to BC28 join the Belgian construction scope |
+| [D-f0be888f-bab7-47b0-828a-bc6b86b3f780](decisions-details.md#d-f0be888f-bab7-47b0-828a-bc6b86b3f780) | The owner accepts the open ADRs and amendments of 30 November to 5 December 2026 |

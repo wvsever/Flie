@@ -21,13 +21,13 @@ One new table (`project_chain_parties`, migration 0038), where each party's row 
 
 ## Amendment: why a declaration is not required is optional (4 December 2026)
 
-Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+Status: proposed on 4 December 2026 and accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
 
 A contract marked *not required* no longer needs the reason typed with it: no duty asks Flie for it, and the field is labelled optional. A reason given is kept and shown; without one the line says *Not required.* The declared status still needs its reference and day, which are the declaration's own record. No migration: the column was already nullable.
 
 ## Amendment: one reference rule, the chain decides, and a site's declaration starts from it (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. Follows the owner's rule that legal features reuse what Flie holds instead of asking again ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data. Follows the owner's rule that legal features reuse what Flie holds instead of asking again ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
 
 The same facts of a declaration of works could be typed in three places: the project's **Contract and chain** (contract value, the company's role, subcontracting levels), this chain (role, contract values, each contract's declaration reference and day) and a site's **Declaration of works** card (amount, levels, reference, start, nothing filled in). Changed:
 

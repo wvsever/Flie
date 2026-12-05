@@ -1,6 +1,6 @@
 # ADR 0039 — Safety qualifications, and what the company requires on a site
 
-Status: accepted by the project owner on 3 December 2026, and implemented locally as the first slice of ticket [BC8](../belgian-construction-plan.md#ticket-bc8), with synthetic data only. Register entry: [D-6e09472f-9290-49a9-b070-bdc1341b5ff8](../decisions-details.md#d-6e09472f-9290-49a9-b070-bdc1341b5ff8). The amendment of 4 December 2026 is proposed, awaiting the owner's acceptance.
+Status: accepted by the project owner on 3 December 2026, and implemented locally as the first slice of ticket [BC8](../belgian-construction-plan.md#ticket-bc8), with synthetic data only. Register entry: [D-6e09472f-9290-49a9-b070-bdc1341b5ff8](../decisions-details.md#d-6e09472f-9290-49a9-b070-bdc1341b5ff8). The amendment of 4 December 2026 was accepted by the owner on 5 December 2026.
 
 ## Context
 
@@ -34,13 +34,13 @@ Not in this slice, each for a later slice with its own decision: toolbox talks p
 
 ## Amendment: one warning per gap, linked to the worker (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that Flie must not add to the administrative burden.
+Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that Flie must not add to the administrative burden.
 
 The Plan page listed one warning per worker, site and day, so a worker planned all week at a site lacking one course gave five identical warnings. The **Safety qualifications** section now gives one warning per worker, site and set of missing kinds, with the planned days it covers (*Kim at Harbour Lane: 3 planned days, 8 to 10 December*); a gap that changes during the week, such as a course that ends on Wednesday, is its own warning from the first day it applies. Each warning links to that worker on the Dossier page (`/dossier#worker-…`), where the course is recorded, instead of to the top of the page. Warnings still never block planning, publishing or the hours worked; the ready-to-start check, which reads one day, is unchanged.
 
 ## Proposed amendment: sourced kinds, advice only (5 December 2026)
 
-Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance. Nothing is built. The decision above stays in force; nothing here has been validated by a specialist.
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day. Nothing is built yet, and the decision above applies until it is. Nothing here has been validated by a specialist; an AI second reading is recorded in [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
 
 Basic safety training now has an instrument: the royal decree of 25 January 2001, arts. 50bis to 50septies, inserted by the royal decree of 7 April 2023, in force 15 April 2023, with 15 April 2024 for workers already on sites; at least eight hours, if possible before starting and at the latest one month after ([legal sources](../legal-sources.md#basic-safety-training-royal-decree-of-7-april-2023)). Proposal:
 

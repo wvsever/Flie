@@ -26,7 +26,7 @@ Not in this slice: payroll mappings and the reconciliation of exported totals (E
 
 ## Amendment: approve and remove the overlapping shifts in one step (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Implemented locally with synthetic data.
+Status: accepted by the project owner on 5 December 2026. Implemented locally with synthetic data.
 
 The decision above refused approval while a draft shift overlapped the request and told the administrator to move or remove it first, but the list offered no action and the administrator had to find each shift on the plan below. One timeline stays an integrity rule: a worker is never both planned and on approved leave at the same time. What added work was the extra round trip, which the owner's decision [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) asks Flie to remove.
 
@@ -36,6 +36,6 @@ The decision above refused approval while a draft shift overlapped the request a
 
 ## Proposed amendment: days that are not holiday days (5 December 2026)
 
-Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance. Nothing is built. The decision above stays in force; nothing here has been validated by a specialist.
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day. Nothing is built yet, and the decision above applies until it is. Nothing here has been validated by a specialist; an AI second reading is recorded in [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
 
 Public holidays, their replacement days and rest days imposed by working-time rules are not annual holiday days, and holiday is not taken in half days except in listed cases (royal decree of 30 March 1967, arts. 64 and 68; [legal sources](../legal-sources.md#working-time-public-holidays-and-pay-timing-labour-act-of-16-march-1971-and-related-acts)). Proposal: when a holiday request covers a day in the company calendar ([ADR 0033](0033-company-calendar.md)), the form and the administrator's list say so, and the payroll file exports that day under the calendar's kind, not as holiday; a half-day request shows a neutral note; and the office sees whether each worker has two continuous weeks planned between 1 May and 31 October (art. 64). Nothing is refused.

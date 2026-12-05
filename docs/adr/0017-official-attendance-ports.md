@@ -1,6 +1,6 @@
 # ADR 0017 — Official attendance ports, policy and submission lifecycle
 
-Status: proposed and implemented locally for BE2 on 30 November 2026, with a mock provider only. Register entry: [D-1259376f-2cbf-4a29-86a3-a89d3179f875](../decisions-details.md#d-1259376f-2cbf-4a29-86a3-a89d3179f875). Builds on [D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec](../decisions-details.md#d-c6725738-dbf8-4fc3-b344-2e4d1ae609ec) (both adapters) and the findings in [Belgian statutory attendance](../belgium.md).
+Status: proposed and implemented locally for BE2 on 30 November 2026, with a mock provider only, and accepted by the project owner on 5 December 2026. Register entry: [D-1259376f-2cbf-4a29-86a3-a89d3179f875](../decisions-details.md#d-1259376f-2cbf-4a29-86a3-a89d3179f875). Builds on [D-c6725738-dbf8-4fc3-b344-2e4d1ae609ec](../decisions-details.md#d-c6725738-dbf8-4fc3-b344-2e4d1ae609ec) (both adapters) and the findings in [Belgian statutory attendance](../belgium.md).
 
 ## Context
 

@@ -1,6 +1,6 @@
 # ADR 0019 — Restricted official identifiers
 
-Status: proposed for ticket BE2, 30 November 2026. Register entry: [D-8733233b-d639-40c4-bf70-1748586c6856](../decisions-details.md#d-8733233b-d639-40c4-bf70-1748586c6856). Builds on [ADR 0017](0017-official-attendance-ports.md) and [ADR 0018](0018-ciao-adapter.md).
+Status: proposed for ticket BE2, 30 November 2026, and accepted by the project owner on 5 December 2026. Register entry: [D-8733233b-d639-40c4-bf70-1748586c6856](../decisions-details.md#d-8733233b-d639-40c4-bf70-1748586c6856). Builds on [ADR 0017](0017-official-attendance-ports.md) and [ADR 0018](0018-ciao-adapter.md).
 
 ## Context
 
@@ -50,7 +50,7 @@ A national number is a national identification number under Article 87 of the GD
 
 ## Amendment: filled in from what Flie holds (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. Follows the owner's rule that legal features reuse what Flie holds instead of asking again ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data. Follows the owner's rule that legal features reuse what Flie holds instead of asking again ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
 
 - **A site's place of work.** The form started empty although the site holds an address and often a position. Choosing a site now fills the form with its recorded place, or else with its address when it reads as a Belgian one (street, number, box, four-digit post code, municipality) and its position for the coordinates choice; with an address it cannot read, it starts on the coordinates. The page says it was filled in and asks to check it; CIaO asks for an address without abbreviations, which Flie does not check. Nothing is saved until the administrator saves, and the server checks the place as before.
 - **An employer's number.** A company number could be typed for a chain party, again for the employer here, and a third time for a withholding check. Choosing an employer without a number now fills in the number of the chain party with the same name, ignoring case, accents and spacing, when exactly one matches. Creating an employer on the **Workers** page offers the names of the chain's companies and, when the name matches one, records its number for the new employer unless the administrator unticks it. The withholding page lists employers with a number ([ADR 0041 amendment](0041-counterparty-withholding-checks.md#amendment-employers-numbers-and-a-link-from-the-dossier-4-december-2026)).

@@ -1,6 +1,6 @@
 # ADR 0035 — Low-emission zones checked against planned vehicles, from rules the company records
 
-Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC21](../belgian-construction-plan.md#ticket-bc21). Implemented locally with synthetic data. Register entry: [D-dbb2d08a-d0ad-4634-85b0-1f17fde30a50](../decisions-details.md#d-dbb2d08a-d0ad-4634-85b0-1f17fde30a50). The amendment of 4 December 2026 is proposed, awaiting the owner's acceptance.
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC21](../belgian-construction-plan.md#ticket-bc21). Implemented locally with synthetic data. Register entry: [D-dbb2d08a-d0ad-4634-85b0-1f17fde30a50](../decisions-details.md#d-dbb2d08a-d0ad-4634-85b0-1f17fde30a50). The amendment of 4 December 2026 was accepted by the owner on 5 December 2026.
 
 ## Context
 
@@ -26,12 +26,12 @@ One migration (`0045`, after the numbers other open tickets have taken) adds thr
 
 ## Amendment: sites in no zone are not listed (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that Flie must not add to the administrative burden.
+Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that Flie must not add to the administrative burden.
 
 The decision says that a site with no zone recorded is not checked, but the Plan page listed every such vehicle, site and day under **Not checked** with the reason *the site is in no recorded zone*. For a company with one zone that was nearly every shift every week, a list nobody can act on. Such shifts are now left out of the check entirely; **Not checked** lists only shifts at a site in a recorded zone where the version in force, a vehicle fact or a criterion is missing, each of which the office can fix. Nothing else changes.
 
 ## Proposed amendment: day passes, weight classes and estimated standards (5 December 2026)
 
-Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance. Nothing is built. The decision above stays in force; nothing here has been validated by a specialist.
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day. Nothing is built yet, and the decision above applies until it is. Nothing here has been validated by a specialist; an AI second reading is recorded in [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
 
 The instruments of all three regions are now recorded in the [register](../regulations-details.md#reg-a369e077-a654-4e3f-b307-d2831aaaa87f) ([legal sources](../legal-sources.md#low-emission-zones-flemish-brussels-and-walloon-decrees)). Proposal: day passes as records with a yearly count per vehicle (Flanders at most 12, Brussels at most 24); an Euro standard estimated from the first registration date, marked as estimated; an optional N1 weight class (I, II or III) and an "N2 above 2,610 kg" fact, which Brussels' table needs; "mobile crane" as a vehicle kind; and an optional hybrid CO₂ below 50 g/km for Wallonia. Criteria still ship only after a specialist validates them; the remaining blockers are each Flemish municipality's regulation and whether any Walloon zone is in force.
