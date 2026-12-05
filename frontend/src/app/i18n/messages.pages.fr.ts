@@ -1800,6 +1800,14 @@ export const pagesFr: PageMessages = {
   'planZones.error.dayPassExists':
     'Un pass journalier est déjà enregistré pour ce véhicule, cette zone et ce jour.',
   'planZones.error.reference': 'Limitez la référence à 100 caractères.',
+  'planZones.withdraw': 'Retirer le pass journalier',
+  'planZones.withdrawHint':
+    'Retirez un pass enregistré par erreur. Il ne compte plus pour cette année et l’avertissement réapparaît. Flie le garde dans l’historique d’audit.',
+  'planZones.withdrawReason': 'Raison (facultatif)',
+  'planZones.withdrawSave': 'Retirer',
+  'planZones.withdrawDone': 'Pass journalier retiré.',
+  'planZones.error.withdrawn': 'Ce pass journalier est déjà retiré.',
+  'planZones.error.withdrawReason': 'Limitez la raison à 200 caractères.',
   'crewMessages.title': 'Messages pour l’équipe',
   'crewMessages.waiting': '{count} à confirmer',
   'crewMessages.offline': 'Pas de connexion : voici les messages de votre dernière visite.',

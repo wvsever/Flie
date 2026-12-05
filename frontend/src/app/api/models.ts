@@ -851,6 +851,9 @@ export interface DayPass {
   readonly date: string;
   readonly reference: string | null;
   readonly recordedAt: string;
+  /** Set once an administrator withdrew the pass; the list holds passes not withdrawn only. */
+  readonly withdrawnAt?: string | null;
+  readonly withdrawalReason?: string | null;
 }
 
 export interface VehicleAssignment {

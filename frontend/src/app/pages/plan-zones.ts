@@ -22,7 +22,9 @@ import { categoryKey, estimateText, euroLabel, fuelKey, whyKey } from './low-emi
  * the planner assigns another vehicle, records a day pass the company bought, or keeps the plan
  * with a reason, which the server keeps with the rule version it answered. A warning that rests
  * on a standard estimated from the first registration date says so (ADR 0035 amendment of
- * 5 December 2026). Shown only once the company has recorded a zone.
+ * 5 December 2026). A pass recorded by mistake is withdrawn, with an optional reason; the warning
+ * then shows again (ADR 0035 implementation note of 5 December 2026). Shown only once the company
+ * has recorded a zone.
  */
 @Component({
   selector: 'flie-plan-zones',
@@ -117,6 +119,45 @@ import { categoryKey, estimateText, euroLabel, fuelKey, whyKey } from './low-emi
                         : i18n.t('planZones.dayPassRef', { reference: dayPass.reference })
                     }}
                   </p>
+                  @if (withdrawing() === dayPass.id) {
+                    <form class="form" (submit)="$event.preventDefault(); withdrawPass(dayPass)">
+                      <p class="muted small">{{ i18n.t('planZones.withdrawHint') }}</p>
+                      <div class="field">
+                        <label class="field-label" [for]="'withdraw-' + dayPass.id">{{
+                          i18n.t('planZones.withdrawReason')
+                        }}</label>
+                        <input
+                          [id]="'withdraw-' + dayPass.id"
+                          maxlength="200"
+                          autocomplete="off"
+                          [value]="withdrawReason()"
+                          (input)="withdrawReason.set($any($event.target).value)"
+                        />
+                      </div>
+                      <div class="row-actions">
+                        <button type="submit" class="btn btn-primary" [disabled]="busy()">
+                          {{ i18n.t('planZones.withdrawSave') }}
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-secondary"
+                          (click)="withdrawing.set(null)"
+                        >
+                          {{ i18n.t('common.cancel') }}
+                        </button>
+                      </div>
+                    </form>
+                  } @else {
+                    <div class="row-actions">
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        (click)="startWithdrawing(dayPass)"
+                      >
+                        {{ i18n.t('planZones.withdraw') }}
+                      </button>
+                    </div>
+                  }
                 } @else if (check.kept; as kept) {
                   <p class="small">{{ i18n.t('planZones.kept', { reason: kept.reason }) }}</p>
                 } @else if (passing() === check.key) {
@@ -233,6 +274,9 @@ export class PlanZones {
   /** The warning whose "record a day pass" form is open. */
   protected readonly passing = signal<string | null>(null);
   protected readonly reference = signal('');
+  /** The day pass whose "withdraw" form is open. */
+  protected readonly withdrawing = signal<string | null>(null);
+  protected readonly withdrawReason = signal('');
 
   private readonly checks = computed(() =>
     planChecks(this.shifts(), this.vehicles(), this.zones(), this.exceptions(), this.dayPasses()),
@@ -336,6 +380,7 @@ export class PlanZones {
     this.reason.set('');
     this.message.set(null);
     this.passing.set(null);
+    this.withdrawing.set(null);
     this.keeping.set(check.key);
   }
 
@@ -343,7 +388,40 @@ export class PlanZones {
     this.reference.set('');
     this.message.set(null);
     this.keeping.set(null);
+    this.withdrawing.set(null);
     this.passing.set(check.key);
+  }
+
+  protected startWithdrawing(dayPass: DayPass): void {
+    this.withdrawReason.set('');
+    this.message.set(null);
+    this.keeping.set(null);
+    this.passing.set(null);
+    this.withdrawing.set(dayPass.id);
+  }
+
+  /**
+   * Withdraws a pass recorded by mistake, with an optional reason. It no longer counts in the
+   * year and the warning shows again; the server keeps it for the audit trail.
+   */
+  protected async withdrawPass(dayPass: DayPass): Promise<void> {
+    const restore = holdFocus(() => document.getElementById('plan-zones-notice'));
+    this.busy.set(true);
+    try {
+      const reason = this.withdrawReason().trim();
+      await this.api.send('PATCH', `/low-emission-day-passes/${dayPass.id}`, {
+        withdrawn: true,
+        reason: reason === '' ? null : reason,
+      });
+      this.withdrawing.set(null);
+      this.message.set({ text: this.i18n.t('planZones.withdrawDone'), error: false });
+    } catch (error: unknown) {
+      this.fail(error);
+    } finally {
+      this.busy.set(false);
+    }
+    await this.load(this.from(), this.to());
+    restore();
   }
 
   /** Records a day pass the company bought; never refused for the yearly number. */
@@ -401,13 +479,17 @@ export class PlanZones {
         ? 'planZones.error.stale'
         : error instanceof ApiError && error.reason === 'day-pass-exists'
           ? 'planZones.error.dayPassExists'
-          : error instanceof ApiError && error.field === 'reference'
-            ? 'planZones.error.reference'
-            : error instanceof ApiError && error.field === 'reason'
-              ? 'planZones.error.reason'
-              : error instanceof ApiError
-                ? error.messageKey()
-                : 'error.generic';
+          : error instanceof ApiError && error.reason === 'withdrawn'
+            ? 'planZones.error.withdrawn'
+            : error instanceof ApiError && error.field === 'reference'
+              ? 'planZones.error.reference'
+              : error instanceof ApiError && error.field === 'reason'
+                ? this.withdrawing() === null
+                  ? 'planZones.error.reason'
+                  : 'planZones.error.withdrawReason'
+                : error instanceof ApiError
+                  ? error.messageKey()
+                  : 'error.generic';
     this.message.set({ text: this.i18n.t(key), error: true });
   }
 }

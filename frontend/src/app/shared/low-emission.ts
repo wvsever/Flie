@@ -304,8 +304,8 @@ const holds = (
  * For every planned shift at a site in a recorded zone whose worker holds a vehicle that day, the
  * vehicle at that site on that day: allowed, not allowed or unknown. A kept exception counts only
  * for the rule version it answered, so a newer version warns again. A recorded day pass answers a
- * warning for its vehicle, zone and day, and is counted per calendar year. Sorted by day, site and
- * vehicle.
+ * warning for its vehicle, zone and day, and is counted per calendar year; a withdrawn pass does neither.
+ * Sorted by day, site and vehicle.
  */
 export function planChecks(
   shifts: readonly PlannedVisit[],
@@ -352,7 +352,12 @@ export function planChecks(
       const passes =
         warned === null
           ? []
-          : dayPasses.filter((pass) => pass.vehicleId === vehicle.id && pass.zoneId === zone.id);
+          : dayPasses.filter(
+              (pass) =>
+                pass.vehicleId === vehicle.id &&
+                pass.zoneId === zone.id &&
+                (pass.withdrawnAt ?? null) === null,
+            );
       const year = shift.date.slice(0, 4);
       checks.set(key, {
         key,

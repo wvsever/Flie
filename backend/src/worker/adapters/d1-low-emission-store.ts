@@ -42,6 +42,8 @@ interface DayPassRow {
   reference: string | null;
   recorded_by: string;
   recorded_at: string;
+  withdrawn_at: string | null;
+  withdrawal_reason: string | null;
 }
 
 interface ExceptionRow {
@@ -96,6 +98,8 @@ const toDayPass = (r: DayPassRow): DayPass => ({
   reference: r.reference,
   recordedBy: r.recorded_by,
   recordedAt: r.recorded_at,
+  withdrawnAt: r.withdrawn_at,
+  withdrawalReason: r.withdrawal_reason,
 });
 
 const changes = (result: D1Result | undefined): number => result?.meta.changes ?? 0;
@@ -382,7 +386,8 @@ export class D1LowEmissionStore implements ZoneStore {
   async listDayPasses(from: LocalDate, to: LocalDate, limit: number): Promise<DayPass[]> {
     const rows = await this.db
       .prepare(
-        'SELECT * FROM low_emission_day_passes WHERE day BETWEEN ? AND ? ORDER BY day, recorded_at LIMIT ?',
+        `SELECT * FROM low_emission_day_passes WHERE day BETWEEN ? AND ? AND withdrawn_at IS NULL
+         ORDER BY day, recorded_at LIMIT ?`,
       )
       .bind(from, to, limit)
       .all<DayPassRow>();
@@ -399,7 +404,7 @@ export class D1LowEmissionStore implements ZoneStore {
 
   async addDayPass(pass: DayPass): Promise<'added' | 'duplicate-id' | 'duplicate-day'> {
     const [result] = await this.db.batch([
-      // Neither a second id nor a second pass for the vehicle, zone and day is stored.
+      // Neither a second id nor a second pass not withdrawn for the vehicle, zone and day.
       this.db
         .prepare(
           `INSERT INTO low_emission_day_passes (id, vehicle_id, zone_id, day, reference, recorded_by,
@@ -428,5 +433,28 @@ export class D1LowEmissionStore implements ZoneStore {
     ]);
     if (changes(result) === 1) return 'added';
     return (await this.getDayPass(pass.id)) === null ? 'duplicate-day' : 'duplicate-id';
+  }
+
+  async withdrawDayPass(pass: DayPass, actorId: string): Promise<boolean> {
+    const at = pass.withdrawnAt ?? new Date().toISOString();
+    const [result] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE low_emission_day_passes SET withdrawn_at = ?, withdrawal_reason = ?
+           WHERE id = ? AND withdrawn_at IS NULL`,
+        )
+        .bind(at, pass.withdrawalReason, pass.id),
+      // The reason stays in its row; the audit trail names the records only.
+      this.audit(
+        actorId,
+        'low-emission-day-pass.withdrawn',
+        'low-emission-day-pass',
+        pass.id,
+        at,
+        { vehicleId: pass.vehicleId, zoneId: pass.zoneId, day: pass.date },
+        true,
+      ),
+    ]);
+    return changes(result) === 1;
   }
 }

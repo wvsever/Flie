@@ -50,6 +50,8 @@ export const EXCEPTION_REASON_RANGE = [3, 500] as const;
 /** Day passes per vehicle and calendar year, as the office read the number in the source. */
 export const DAY_PASSES_MAX = 366;
 export const DAY_PASS_REFERENCE_MAX = 100;
+/** The longest reason a day pass is withdrawn for; the reason is optional. */
+export const DAY_PASS_WITHDRAWAL_REASON_MAX = 200;
 /** No vehicle on the road was first registered before this day. */
 export const FIRST_REGISTRATION_MIN = '1900-01-01';
 
@@ -248,6 +250,15 @@ export function readDayPassReference(value: unknown): { readonly value: string |
   const text = value.trim();
   if (text === '') return { value: null };
   return text.length > DAY_PASS_REFERENCE_MAX ? null : { value: text };
+}
+
+/** An optional reason a day pass is withdrawn: trimmed, 1 to 200 characters, or null when empty. */
+export function readWithdrawalReason(value: unknown): { readonly value: string | null } | null {
+  if (value === undefined || value === null) return { value: null };
+  if (typeof value !== 'string') return null;
+  const text = value.trim();
+  if (text === '') return { value: null };
+  return text.length > DAY_PASS_WITHDRAWAL_REASON_MAX ? null : { value: text };
 }
 
 /** A first registration date: absent leaves it, null clears it; a day from 1900 to today. */

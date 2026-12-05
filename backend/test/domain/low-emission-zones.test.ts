@@ -8,6 +8,7 @@ import {
   readFact,
   readFirstRegistration,
   readSourceUrl,
+  readWithdrawalReason,
   ruleInForce,
   isFuel,
   type ZoneRule,
@@ -227,6 +228,16 @@ describe('day passes and the first registration', () => {
     expect(readDayPassReference(' DP-1 ')).toEqual({ value: 'DP-1' });
     expect(readDayPassReference('x'.repeat(101))).toBeNull();
     expect(readDayPassReference(5)).toBeNull();
+  });
+
+  it('takes an optional withdrawal reason of at most 200 characters', () => {
+    expect(readWithdrawalReason(undefined)).toEqual({ value: null });
+    expect(readWithdrawalReason(null)).toEqual({ value: null });
+    expect(readWithdrawalReason('   ')).toEqual({ value: null });
+    expect(readWithdrawalReason(' Wrong van ')).toEqual({ value: 'Wrong van' });
+    expect(readWithdrawalReason('x'.repeat(200))).toEqual({ value: 'x'.repeat(200) });
+    expect(readWithdrawalReason('x'.repeat(201))).toBeNull();
+    expect(readWithdrawalReason(true)).toBeNull();
   });
 
   it('takes a first registration from 1900 to today', () => {

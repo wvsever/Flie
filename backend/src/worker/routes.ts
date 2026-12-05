@@ -150,6 +150,7 @@ export type RouteId =
   | 'lowEmissionExceptions.create'
   | 'lowEmissionDayPasses.list'
   | 'lowEmissionDayPasses.create'
+  | 'lowEmissionDayPass.withdraw'
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
@@ -423,6 +424,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/low-emission-day-passes',
     methods: { GET: 'lowEmissionDayPasses.list', POST: 'lowEmissionDayPasses.create' },
   },
+  // A pass recorded by mistake is withdrawn, never deleted (ADR 0035 note of 5 December 2026).
+  { path: '/low-emission-day-passes/:id', methods: { PATCH: 'lowEmissionDayPass.withdraw' } },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },

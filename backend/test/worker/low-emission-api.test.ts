@@ -108,6 +108,18 @@ async function pass(body: Record<string, unknown>, cookie = admin) {
   return call('/api/v1/low-emission-day-passes', { method: 'POST', cookie, body });
 }
 
+async function withdraw(id: string, body: Record<string, unknown>, cookie = admin) {
+  return call(`/api/v1/low-emission-day-passes/${id}`, { method: 'PATCH', cookie, body });
+}
+
+async function passIds(): Promise<string[]> {
+  const response = await call('/api/v1/low-emission-day-passes?from=2026-01-01&to=2027-12-31', {
+    cookie: admin,
+  });
+  expect(response.status).toBe(200);
+  return (await json<{ dayPasses: { id: string }[] }>(response)).dayPasses.map((p) => p.id);
+}
+
 const reason = async (response: Response): Promise<string | undefined> =>
   (await json<{ reason?: string }>(response)).reason;
 
@@ -434,6 +446,114 @@ describe('day passes', () => {
     });
     expect(response.status).toBe(422);
     expect(await reason(response)).toBe('too-long');
+  });
+});
+
+describe('withdrawing a day pass', () => {
+  async function recorded() {
+    const created = await zone();
+    const vehicleId = await van();
+    const body = {
+      id: crypto.randomUUID(),
+      vehicleId,
+      zoneId: created.id,
+      date: '2026-12-08',
+      reference: 'DP-0002 (synthetic)',
+    };
+    expect((await pass(body)).status).toBe(201);
+    return { created, vehicleId, body };
+  }
+
+  it('takes the pass out of the count, audits it once and answers a replay with the stored pass', async () => {
+    const { body } = await recorded();
+    const other = { ...body, id: crypto.randomUUID(), date: '2026-12-09' };
+    expect((await pass(other)).status).toBe(201);
+    expect(await passIds()).toEqual([body.id, other.id]);
+
+    const first = await withdraw(body.id, {
+      withdrawn: true,
+      reason: '  Typed for the wrong van  ',
+    });
+    expect(first.status).toBe(200);
+    const stored = await json<{ withdrawnAt: string | null; withdrawalReason: string }>(first);
+    expect(stored).toMatchObject({ id: body.id, withdrawalReason: 'Typed for the wrong van' });
+    expect(stored.withdrawnAt).not.toBeNull();
+    expect(stored).not.toHaveProperty('recordedBy');
+    // The year's count now holds the other pass only.
+    expect(await passIds()).toEqual([other.id]);
+
+    const replay = await withdraw(body.id, { withdrawn: true, reason: 'Typed for the wrong van' });
+    expect(replay.status).toBe(200);
+    expect(await json(replay)).toEqual(stored);
+    const otherReason = await withdraw(body.id, { withdrawn: true, reason: 'Something else' });
+    expect(otherReason.status).toBe(409);
+    expect(await reason(otherReason)).toBe('withdrawn');
+
+    // Withdrawn once, audited once, by identifiers only.
+    const audit = await env.DB.prepare(
+      "SELECT actor_user_id AS actor, metadata FROM audit_events WHERE action = 'low-emission-day-pass.withdrawn'",
+    ).all<{ actor: string; metadata: string }>();
+    expect(audit.results).toHaveLength(1);
+    expect(audit.results[0]?.metadata).not.toContain('wrong van');
+    expect(JSON.parse(audit.results[0]?.metadata ?? '{}')).toEqual({
+      vehicleId: body.vehicleId,
+      zoneId: body.zoneId,
+      day: body.date,
+    });
+
+    // Replaying the original record does not bring the pass back.
+    const recordAgain = await pass(body);
+    expect(recordAgain.status).toBe(409);
+    expect(await reason(recordAgain)).toBe('withdrawn');
+  });
+
+  it('needs no reason, and lets the same vehicle, zone and day have a new pass afterwards', async () => {
+    const { body } = await recorded();
+    const withdrawn = await withdraw(body.id, { withdrawn: true });
+    expect(withdrawn.status).toBe(200);
+    expect(await json(withdrawn)).toMatchObject({ withdrawalReason: null });
+    expect(await json(await withdraw(body.id, { withdrawn: true, reason: '' }))).toMatchObject({
+      id: body.id,
+    });
+
+    const again = { ...body, id: crypto.randomUUID(), reference: 'DP-0003 (synthetic)' };
+    const recordedAgain = await pass(again);
+    expect(recordedAgain.status).toBe(201);
+    expect(await passIds()).toEqual([again.id]);
+    // Still one pass not withdrawn per vehicle, zone and day.
+    const third = await pass({ ...again, id: crypto.randomUUID() });
+    expect(third.status).toBe(409);
+    expect(await reason(third)).toBe('day-pass-exists');
+  });
+
+  it('answers 404 for an unknown pass and refuses a malformed request', async () => {
+    const { body } = await recorded();
+    const unknown = await withdraw(UNKNOWN, { withdrawn: true });
+    expect(unknown.status).toBe(404);
+    expect((await withdraw('not-a-uuid', { withdrawn: true })).status).toBe(404);
+    const missing = await withdraw(body.id, {});
+    expect(missing.status).toBe(422);
+    expect(await json(missing)).toMatchObject({ field: 'withdrawn', reason: 'only-true' });
+    const long = await withdraw(body.id, { withdrawn: true, reason: 'x'.repeat(201) });
+    expect(await json(long)).toMatchObject({ field: 'reason', reason: 'length' });
+    expect(await passIds()).toEqual([body.id]);
+  });
+
+  it('is refused for supervisors and workers, and leaves the pass counted', async () => {
+    const { body } = await recorded();
+    for (const cookie of [supervisor, worker]) {
+      expect((await withdraw(body.id, { withdrawn: true }, cookie)).status).toBe(403);
+      expect((await withdraw(UNKNOWN, { withdrawn: true }, cookie)).status).toBe(403);
+    }
+    expect(
+      (
+        await call(`/api/v1/low-emission-day-passes/${body.id}`, {
+          method: 'PATCH',
+          body: { withdrawn: true },
+        })
+      ).status,
+    ).toBe(401);
+    expect(await passIds()).toEqual([body.id]);
   });
 });
 
