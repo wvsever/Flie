@@ -202,8 +202,6 @@ The checklist calls the code "Sociaal Strafwetboek van 2 juni 2010". Justel's li
 | `cleaning-attendance-royal-decree-2024` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/2024/05/15/2024200512/justel), consolidated text, HTML page | fetch | 30,607 | `d728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0` |
 | `threshold-royal-decree-2016-02-15` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/2016/02/15/2016022061/justel), consolidated text, HTML page | fetch | 14,325 | `47b5d4b99062bd676e21d1b3267ced76d2c631df6f1a1e2abe2f36fb28b5a7d6` |
 | `vat-code-art-53` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/773cb22d-053e-4d4d-ae1f-7ddadab87d78), article HTML from the JSON answer | fetch | 232,109 | `d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca` |
-| `self-employed-statute-royal-decree-38-1967` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/1967/07/27/1967072702/justel), consolidated text, HTML page | fetch | 326,461 | `b4e2db503b93247e484e760dfa1a476cad2e8d8bc5b813afae34b95349291dee` |
-
 ## What the texts say
 
 Read on 3 December 2026 from the copies above; sections added later give their own reading date. This records wording for the register; it is not legal advice, nothing here has been validated by a specialist, and it builds no rule.

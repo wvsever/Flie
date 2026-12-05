@@ -942,14 +942,6 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'fisconet',
     sha256: 'd3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca',
   },
-  {
-    id: 'self-employed-statute-royal-decree-38-1967',
-    title: 'Royal decree no. 38 of 27 July 1967 on the social statute of the self-employed (incl. art. 15/1 RSVZ withholding), Justel consolidated text',
-    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1967/07/27/1967072702/justel',
-    how: 'fetch',
-    ext: 'html',
-    sha256: 'b4e2db503b93247e484e760dfa1a476cad2e8d8bc5b813afae34b95349291dee',
-  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
