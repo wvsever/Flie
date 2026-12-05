@@ -1048,3 +1048,24 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC3, BC5, BC10, BC22, and the payroll export of [ADR 0023](adr/0023-payroll-mappings.md). Replaces the sentence of [D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00](#d-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00) that an accountant reviews the withholding table before a rule: a rule now needs its recorded instruments, and its suggestions are labelled as not validated.
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#implementation-gates)
+
+## D-12e7a390-6c44-4374-8d12-bb8707892302
+
+**Flie minimises the office's administrative burden; every BC is judged by the work it removes**
+
+**Status** — Decided by the project owner on 5 December 2026.
+
+**Decision and reason** — Small construction companies have no staff to spare for paperwork. Each BC ticket, ADR and register proposal states the administrative work it removes and any it adds, and is designed to remove as much as it can:
+
+- **Enter once, reuse everywhere:** a fact already recorded (a worker, a site, a contract, a time entry, a vehicle, a qualification) fills every list, form, export and notice that needs it; nobody retypes it.
+- **At the moment it happens:** a fact is captured where it arises, on the phone on site, in one tap where possible, rather than collected later by the office.
+- **Prepared, not filed:** Flie pre-fills forms, registers, notices and exports for a person to check, print, sign or upload, and reminds before a deadline; it never files or pays (with [D-bf59c872-9df9-4bde-b484-8a3a0a404375](#d-bf59c872-9df9-4bde-b484-8a3a0a404375)).
+- **No burden of its own:** no new mandatory field, register or approval step unless a text requires it; sensible defaults, optional fields and one confirmation instead of forms. A proposal that adds data entry says so and why it is worth it.
+
+**Conditions** — Within the existing rules: advice never blocks ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)), only proportionate personal data, no live filing without authorisation. Proposals are ranked by the office time they save, as a stated estimate, not a measurement.
+
+**Alternatives considered** — Ranking BC work by legal coverage alone, which can add registers a small company never keeps up.
+
+**Affected tickets** — All BC tickets, from the third reading of 5 December 2026 on.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#cross-cutting-user-experience)
