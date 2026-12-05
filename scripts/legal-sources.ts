@@ -1873,6 +1873,33 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: 'b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca',
   },
+  {
+    id: 'electrical-installations-book-1-v07-2026',
+    title:
+      'AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 07 of 15 September 2026',
+    url: 'https://economie.fgov.be/sites/default/files/Files/Publications/files/AREI-Bijlage-Boek-1-installaties-op-laagspanning-en-op-zeer-lage-spanning-2026.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: '339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335',
+  },
+  {
+    id: 'fluvius-gas-connection-guide-low-pressure-2019',
+    title:
+      'Fluvius connection guide for high-capacity gas installations on the low-pressure network with outdoor meter, version 20 May 2019 (network operator rule, not law)',
+    url: 'https://www.fluvius.be/sites/fluvius/files/2019-12/fluvius-aansluitgids-gas-hoog-vermogen-aansluiting-lagedruk-buitenopstelling-1.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: '240aa24b47c09e164047be18ac6a7c1c55b307d4ac298f58f8a41317514ec8e4',
+  },
+  {
+    id: 'fluvius-gas-connection-guide-medium-pressure-2021',
+    title:
+      'Fluvius connection guide for high and very high capacity gas installations on the medium-pressure network, version 14 January 2021 (network operator rule, not law)',
+    url: 'https://www.fluvius.be/sites/fluvius/files/2021-01/aansluitgids-gas-hoog-en-zeer-hoog-vermogen-aansluiting-middendruk-buitenopstelling.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: 'b632e0141a947b43f6185e7240bca557a0b4328e66bc5338ec384d63539b864b',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
