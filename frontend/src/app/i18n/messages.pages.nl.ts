@@ -1904,9 +1904,50 @@ export const pagesNl: PageMessages = {
   'safety.obtainedOn': 'Behaald op',
   'safety.exemptFrom': 'Vrijgesteld vanaf',
   'safety.validUntil': 'Geldig tot (optioneel)',
+  'safety.noFixedValidity':
+    'Geen vaste datum in het koninklijk besluit; regelmatig herhalen, tenzij de werkgever kan aantonen dat de kennis actueel blijft. Laat de laatste dag leeg, tenzij het attest er een vermeldt.',
+  'safety.exemptionChoice': 'Grond (optioneel)',
+  'safety.exemptionChoice.own': 'Eigen woorden',
+  'safety.exemptionChoice.other-training':
+    'Attest van een andere opleiding met dezelfde inhoud (art. 50bis § 2), bewijs nodig',
+  'safety.exemptionChoice.experience':
+    'Vijf jaar ervaring op bouwplaatsen in de laatste tien jaar (art. 50bis § 2), bewijs nodig',
+  'safety.exemptionChoice.established-abroad':
+    'Werkgever of zelfstandige gevestigd in een andere EU-lidstaat met vergelijkbare voorwaarden (art. 50septies), bewijs nodig',
+  'safety.law.citation':
+    'Koninklijk besluit van 25 januari 2001, art. 50bis tot 50septies, ingevoegd bij het koninklijk besluit van 7 april 2023, in werking op 15 april 2023',
   'safety.lack.none': '{kind}: niet ingevuld',
   'safety.lack.ended': '{kind}: afgelopen op {date}',
   'safety.lack.future': '{kind}: pas geldig vanaf {date}',
+  'safety.lack.due':
+    '{kind}: opleiding te volgen tegen {date}, binnen een maand na de eerste dag op een bouwplaats',
+  'safety.lack.dueFirst':
+    '{kind}: werfinformatie nodig vóór de eerste dag; opleiding te volgen binnen een maand na de eerste dag op een bouwplaats, zo mogelijk vóór de start',
+  'siteSafety.decreeAsks':
+    'Het koninklijk besluit vraagt dit op een tijdelijke of mobiele bouwplaats: {kind} ({citation}). AI-lezing van de bewaarde tekst, geen juridisch advies. Een waarschuwing blokkeert nooit.',
+  'safety.refresher.source':
+    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026; of ze algemeen verbindend is verklaard, is niet vastgelegd; AI-lezing, geen juridisch advies.',
+  'safety.refresher.past': 'Opfrissing PC 124 te volgen sinds {date}.',
+  'safety.refresher.soon': 'Opfrissing PC 124 te volgen binnen 30 dagen, tegen {date}.',
+  'safety.refresher.later': 'Opfrissing PC 124 te volgen tegen {date}.',
+  'safety.refresher.unknown-entry':
+    'Eerste opfrissing PC 124 te volgen: onbekend, hangt af van wanneer de werknemer in de sector startte.',
+  'safety.refresher.not-known': 'Opfrissing PC 124: niet bekend dat ze geldt.',
+  'safety.sectorEntry': 'In de bouwsector gestart op (optioneel)',
+  'safety.pc124': 'Arbeider onder PC 124',
+  'safety.profileHint':
+    'Duid een arbeider onder PC 124 aan om te zien wanneer de opfrissing van de sector te volgen is. Een gegeven van uw bedrijf; Flie controleert het niet.',
+  'safety.profile': 'Opfrissing PC 124',
+  'safety.exemptionChoice.sector-experience':
+    'Vijf jaar in de sector in de laatste tien jaar (cao PC 124, art. 6), bewijs nodig',
+  'safety.exemptionChoice.constructiv':
+    'Attest van Constructiv of gevalideerde opleiding (cao PC 124, art. 6), bewijs nodig',
+  'safety.exemptionChoice.vca-certificate': 'VCA-certificaat (cao PC 124, art. 6), bewijs nodig',
+  'safety.attestationDate': 'Vul de datum van het attest in als dag behaald.',
+  'safety.noFixedDate':
+    'geen vaste datum in het koninklijk besluit; regelmatig herhalen, tenzij de werkgever kan aantonen dat de kennis actueel blijft',
+  'safety.lack.infoFirst': '{kind}: vrijgesteld, maar werfinformatie nodig vóór de eerste dag',
+  'safety.lack.info': '{kind}: vrijgesteld, maar werfinformatie nodig vóór de eerste dag ({date})',
   'safety.refused.too-many':
     'Deze werknemer heeft al 30 geldige veiligheidsgegevens. Trek er eerst een in.',
   'safety.refused.label': 'Geef de opleiding een naam.',
@@ -1914,7 +1955,7 @@ export const pagesNl: PageMessages = {
   'safety.refused.exemptionReason': 'Geef de reden van de vrijstelling.',
   'siteSafety.title': 'Veiligheidskwalificaties op deze werf',
   'siteSafety.hint':
-    'Kies welke kwalificaties je bedrijf hier vraagt. Dat is de keuze van je bedrijf: Flie weet niet welke opleiding de wet voor dit werk vraagt. De planning waarschuwt als een geplande werknemer er een mist; uren kunnen altijd geregistreerd worden.',
+    'Kies welke kwalificaties je bedrijf hier vraagt. Dat is de keuze van je bedrijf: Behalve de basisveiligheidsopleiding hieronder zegt Flie niet welke opleiding de wet voor dit werk vraagt. De planning waarschuwt als een geplande werknemer er een mist; uren kunnen altijd geregistreerd worden.',
   'siteSafety.readHint':
     'Wat je bedrijf op deze werf vraagt, en hoe de ploeg er vandaag voor staat. Vraag het kantoor om in te vullen wat ontbreekt.',
   'siteSafety.required': 'Hier gevraagd door je bedrijf',
@@ -1927,6 +1968,14 @@ export const pagesNl: PageMessages = {
   'siteSafety.lacks': 'Ontbreekt',
   'siteSafety.noCrew': 'Niemand is aan deze werf toegewezen.',
   'siteSafety.record': 'Kwalificaties invullen in het dossier',
+  'siteSafety.temporaryMobile': 'Tijdelijke of mobiele bouwplaats?',
+  'siteSafety.temporaryMobile.yes': 'Ja',
+  'siteSafety.temporaryMobile.no': 'Nee',
+  'siteSafety.temporaryMobile.unknown': 'Onbekend',
+  'siteSafety.temporaryMobileHint': 'Een gegeven over deze werf. Eén tik bewaart het.',
+  'siteSafety.lawUnknown':
+    'Vul in of dit een tijdelijke of mobiele bouwplaats is, om te zien of het koninklijk besluit de basisveiligheidsopleiding vraagt.',
+  'siteSafety.due': 'Te volgen',
   'siteDossier.title': 'Papieren in het dossier',
   'siteDossier.hint':
     'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',

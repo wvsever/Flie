@@ -159,6 +159,12 @@ describe('retention of ended and archived records', () => {
       env.DB.prepare(
         `INSERT INTO worksite_safety_requirements (worksite_id, kinds, updated_at) VALUES (?, '["basic-safety"]', ?)`,
       ).bind(old.site, at),
+      env.DB.prepare(
+        "INSERT INTO worksite_temporary_mobile (worksite_id, answer, updated_at) VALUES (?, 'yes', ?)",
+      ).bind(old.site, at),
+      env.DB.prepare(
+        'INSERT INTO worker_safety_profiles (worker_id, pc124_blue_collar, sector_entry_on, updated_at) VALUES (?, 1, NULL, ?)',
+      ).bind(old.worker, at),
     ]);
     await runMaintenance();
     expect(

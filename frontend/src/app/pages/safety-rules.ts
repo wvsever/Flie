@@ -1,10 +1,27 @@
 /**
  * Reading safety qualifications on the page (BC8, ADR 0039): whether a record is valid on a day,
  * and which kinds the company requires at a planned site that a worker does not hold that day.
- * The requirement is the company's own choice per site, never a rule Flie ships, and a warning
+ * The requirement is the company's own choice per site. Since the amendment of 5 December 2026
+ * (as corrected after the AI second reading) basic safety training is also shown as a duty in the
+ * royal decree of 25 January 2001, art. 50bis, on a site recorded as temporary or mobile: the
+ * decree asks for it, never "required here for certain". A worker without it needs the site
+ * information before the first day and the training within a month of that day, and is a gap
+ * only after the month. For a worker the company marked as a PC 124 blue-collar worker, a
+ * refresher-due date is worked out from the PC 124 agreements. All of it is advice: a warning
  * never blocks planning or time recording. The server keeps the records; this only reads them.
  */
-import type { SafetyAnswer, SafetyKind, SafetyRequirements, SafetyValidity } from '../api/models';
+import type {
+  ExemptionGround,
+  FirstSiteDay,
+  SafetyAnswer,
+  SafetyKind,
+  SafetyProfile,
+  SafetyQualification,
+  SafetyRequirements,
+  SafetyValidity,
+  SiteTemporaryMobile,
+  TemporaryMobile,
+} from '../api/models';
 import { ENDING_DAYS, type Validity } from './dossier-rules';
 import { shiftDays } from '../shared/today';
 
@@ -35,25 +52,131 @@ const covers = (record: SafetyValidity, day: string): boolean => {
   return state === 'valid' || state === 'ending';
 };
 
+/**
+ * Basic safety training on a temporary or mobile construction site: the royal decree of
+ * 25 January 2001, arts. 50bis to 50septies, inserted by the royal decree of 7 April 2023, in
+ * force 15 April 2023. Accepted by the owner from an AI reading of the saved text, not a legal
+ * validation (REG-1f24a830, D-f0be888f); shown as what the decree asks, never as certain.
+ */
+export const BASIC_SAFETY_DECREE = {
+  kind: 'basic-safety',
+  register: 'REG-1f24a830-60a9-4314-9290-4bfaa728e3d2',
+} as const;
+
+/**
+ * What the decree says about basic safety training on a site: it asks for it on a temporary or
+ * mobile site, the site fact is unknown, or the site is recorded as not being one.
+ */
+export type DecreeStatus = 'asks' | 'unknown' | 'not-applicable';
+
+export function basicSafetyByDecree(answer: TemporaryMobile): DecreeStatus {
+  if (answer === 'yes') return 'asks';
+  return answer === 'unknown' ? 'unknown' : 'not-applicable';
+}
+
+/** A site's recorded answer, unknown without one. */
+export function temporaryMobileAt(
+  answers: readonly SiteTemporaryMobile[] | undefined,
+  worksiteId: string,
+): TemporaryMobile {
+  return answers?.find((entry) => entry.worksiteId === worksiteId)?.answer ?? 'unknown';
+}
+
+/**
+ * The grounds offered when the company records an exemption from basic safety training, each
+ * needing proof the company keeps: the decree's (art. 50bis, § 2, and art. 50septies) for
+ * everyone, and the PC 124 agreement's (art. 6) for a worker marked as a PC 124 blue-collar
+ * worker. Flie records the ground picked and does not judge it.
+ */
+export const DECREE_GROUNDS: readonly ExemptionGround[] = [
+  'other-training',
+  'experience',
+  'established-abroad',
+];
+export const PC124_GROUNDS: readonly ExemptionGround[] = [
+  'vca-certificate',
+  'constructiv',
+  'sector-experience',
+];
+
+/** The grounds offered for a kind: none but for basic safety training. */
+export function exemptionReasonsFor(kind: SafetyKind, pc124 = false): readonly ExemptionGround[] {
+  if (kind !== 'basic-safety') return [];
+  return pc124 ? [...DECREE_GROUNDS, ...PC124_GROUNDS] : DECREE_GROUNDS;
+}
+
+/**
+ * Whether Flie may suggest an end date for a kind: never for basic safety training, which the
+ * decree gives no fixed date (repeated regularly, art. 50bis, § 3); the office enters one only
+ * when the certificate states it. The PC 124 refresher date is not an end date.
+ */
+export const hasFixedValidity = (kind: SafetyKind): boolean => kind !== 'basic-safety';
+
+/**
+ * The last day of a worker's first month on a construction site: the same day a month later,
+ * or the month's last day when it has none (31 January gives 28 or 29 February).
+ */
+export function firstMonthEnds(firstDay: string): string {
+  const [year = 1970, month = 1, day = 1] = firstDay.split('-').map(Number);
+  const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(year, month, Math.min(day, last))).toISOString().slice(0, 10);
+}
+
+/** A worker's first day on a construction site, as the server worked it out; null without one. */
+export function firstSiteDayOf(
+  days: readonly FirstSiteDay[] | undefined,
+  workerId: string,
+): string | null {
+  return days?.find((entry) => entry.workerId === workerId)?.firstDay ?? null;
+}
+
 /** A required kind a worker does not hold on a day, and why. */
 export interface SafetyLack {
   readonly kind: SafetyKind;
-  /** none: nothing recorded; ended: the newest ended on `on`; future: valid only from `on`. */
-  readonly why: 'none' | 'ended' | 'future';
+  /**
+   * none: nothing recorded; ended: the newest ended on `on`; future: valid only from `on`;
+   * due: basic safety training in the worker's first month, due by `on` (null while the worker
+   * has no first day on a construction site), with the site information before the first day;
+   * info: exempt under art. 50septies, but the site information is still needed before the
+   * first day, `on` (art. 50bis, § 4). `due` and `info` are advice, never a gap.
+   */
+  readonly why: 'none' | 'ended' | 'future' | 'due' | 'info';
   readonly on: string | null;
 }
 
-/** The required kinds not covered on the day by a record or an exemption, in the fixed order. */
+/** A record as the rules read it; the ground is known to administrators only. */
+export type SafetyRecord = SafetyValidity & { readonly exemptionGround?: ExemptionGround | null };
+
+/** Whether advice is due, not a gap: in the first month, or site information only. */
+export const isAdvice = (lack: SafetyLack): boolean => lack.why === 'due' || lack.why === 'info';
+
+/**
+ * The required kinds not covered on the day by a record or an exemption, in the fixed order.
+ * With a first day on a construction site (null while there is none yet), basic safety training
+ * not yet obtained is due, not lacking, until a month after it; and a worker exempt only under
+ * art. 50septies still needs the site information up to that day. Left out, neither applies.
+ */
 export function lacking(
   required: readonly SafetyKind[],
-  records: readonly SafetyValidity[],
+  records: readonly SafetyRecord[],
   day: string,
+  firstDay?: string | null,
 ): SafetyLack[] {
   const lacks: SafetyLack[] = [];
   for (const kind of SAFETY_KINDS) {
     if (!required.includes(kind)) continue;
     const own = records.filter((record) => record.kind === kind);
-    if (own.some((record) => covers(record, day))) continue;
+    const covering = own.filter((record) => covers(record, day));
+    if (covering.length > 0) {
+      if (
+        kind === 'basic-safety' &&
+        firstDay !== undefined &&
+        (firstDay === null || day <= firstDay) &&
+        covering.every((record) => record.exemptionGround === 'established-abroad')
+      )
+        lacks.push({ kind, why: 'info', on: firstDay });
+      continue;
+    }
     const ended = own
       .map((record) => record.validUntil)
       .filter((until): until is string => until !== null && until < day)
@@ -63,6 +186,12 @@ export function lacking(
       .filter((from) => from > day)
       .sort();
     if (ended.length > 0) lacks.push({ kind, why: 'ended', on: ended[ended.length - 1] ?? null });
+    else if (
+      kind === 'basic-safety' &&
+      firstDay !== undefined &&
+      (firstDay === null || day <= firstMonthEnds(firstDay))
+    )
+      lacks.push({ kind, why: 'due', on: firstDay === null ? null : firstMonthEnds(firstDay) });
     else if (later.length > 0) lacks.push({ kind, why: 'future', on: later[0] ?? null });
     else lacks.push({ kind, why: 'none', on: null });
   }
@@ -104,6 +233,82 @@ export function requiredAt(
 }
 
 /**
+ * What a site asks for: the company's choice, with basic safety training added on a site
+ * recorded as temporary or mobile, where the decree asks for it. Never from an unknown fact.
+ */
+export function requiredKinds(
+  requirements: readonly SafetyRequirements[],
+  answers: readonly SiteTemporaryMobile[] | undefined,
+  worksiteId: string,
+): readonly SafetyKind[] {
+  const own = requiredAt(requirements, worksiteId);
+  const kind = BASIC_SAFETY_DECREE.kind;
+  if (own.includes(kind)) return own;
+  if (basicSafetyByDecree(temporaryMobileAt(answers, worksiteId)) !== 'asks') return own;
+  return SAFETY_KINDS.filter((candidate) => candidate === kind || own.includes(candidate));
+}
+
+/** Whether any site asks for anything, by the company's choice or by the decree. */
+export function anyRequired(safety: SafetyAnswer): boolean {
+  return (
+    safety.requirements.some((entry) => entry.kinds.length > 0) ||
+    safety.temporaryMobile.some((entry) => entry.answer === 'yes')
+  );
+}
+
+/** The same day some years later, the 28th for 29 February in a common year. */
+export function addYears(date: string, years: number): string {
+  const [year = 1970, month = 1, day = 1] = date.split('-').map(Number);
+  const last = new Date(Date.UTC(year + years, month, 0)).getUTCDate();
+  return new Date(Date.UTC(year + years, month - 1, Math.min(day, last)))
+    .toISOString()
+    .slice(0, 10);
+}
+
+/** The PC 124 agreement's refresher started for those already in the sector on this day. */
+const PC124_REFRESHER_FROM = '2026-04-01';
+/** Their first refresher is due by this day at the latest (art. 11/1, § 3). */
+const PC124_FIRST_BY = '2035-12-31';
+
+/**
+ * The PC 124 refresher-due date for one worker (agreement of 12 May 2022, art. 11/1, added by
+ * the agreement of 19 March 2026): shown only for a worker the company marked as a PC 124
+ * blue-collar worker and who has a basic safety training record. From a training record, ten
+ * years after the latest day obtained; from an exemption only, 31 December 2035 for someone in
+ * the sector before 1 April 2026, or ten years after entry when later, unknown without the day of
+ * entry. It is advice and not an end date.
+ */
+export type Refresher =
+  | { readonly state: 'not-known' }
+  | { readonly state: 'unknown-entry' }
+  | { readonly state: 'later' | 'soon' | 'past'; readonly on: string };
+
+export function pc124Refresher(
+  records: readonly Pick<SafetyQualification, 'kind' | 'obtainedOn' | 'exemptionReason'>[],
+  profile: Pick<SafetyProfile, 'pc124BlueCollar' | 'sectorEntryOn'> | null,
+  today: string,
+): Refresher | null {
+  const basic = records.filter((record) => record.kind === 'basic-safety');
+  if (basic.length === 0) return null;
+  if (profile?.pc124BlueCollar !== true) return { state: 'not-known' };
+  const trained = basic
+    .filter((record) => record.exemptionReason === null)
+    .map((record) => record.obtainedOn)
+    .sort();
+  let on: string;
+  const latest = trained[trained.length - 1];
+  if (latest !== undefined) on = addYears(latest, 10);
+  else if (profile.sectorEntryOn === null) return { state: 'unknown-entry' };
+  else
+    on =
+      profile.sectorEntryOn < PC124_REFRESHER_FROM
+        ? PC124_FIRST_BY
+        : addYears(profile.sectorEntryOn, 10);
+  if (on < today) return { state: 'past', on };
+  return { state: on <= shiftDays(today, ENDING_DAYS) ? 'soon' : 'later', on };
+}
+
+/**
  * One warning per planned worker, site and set of missing kinds, with the planned days it covers,
  * so a week of shifts does not repeat the same gap each day; by first day, then in planning order.
  */
@@ -114,14 +319,25 @@ export function planWarnings(
   const warnings = new Map<string, SafetyWarning>();
   const seen = new Set<string>();
   const ordered = [...shifts].sort((a, b) => a.date.localeCompare(b.date));
+  const required = (worksiteId: string): readonly SafetyKind[] =>
+    requiredKinds(safety.requirements, safety.temporaryMobile, worksiteId);
+  // A shift shown at a site requiring basic safety training is a day on a construction site,
+  // even before the server has counted it.
+  const firstDays = new Map<string, string>();
+  for (const day of safety.firstSiteDays) firstDays.set(day.workerId, day.firstDay);
+  for (const shift of ordered) {
+    const known = firstDays.get(shift.workerId);
+    if (required(shift.worksiteId).includes('basic-safety') && (known ?? '9') > shift.date)
+      firstDays.set(shift.workerId, shift.date);
+  }
   for (const shift of ordered) {
     const visit = `${shift.date}/${shift.workerId}/${shift.worksiteId}`;
     if (seen.has(visit)) continue;
     seen.add(visit);
-    const required = requiredAt(safety.requirements, shift.worksiteId);
-    if (required.length === 0) continue;
+    const kinds = required(shift.worksiteId);
+    if (kinds.length === 0) continue;
     const records = safety.qualifications.filter((record) => record.workerId === shift.workerId);
-    const lacks = lacking(required, records, shift.date);
+    const lacks = lacking(kinds, records, shift.date, firstDays.get(shift.workerId) ?? null);
     if (lacks.length === 0) continue;
     const what = lacks.map((lack) => `${lack.kind}:${lack.why}:${lack.on ?? ''}`).join(',');
     const key = `${shift.workerId}/${shift.worksiteId}/${what}`;

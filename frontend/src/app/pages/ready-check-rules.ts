@@ -10,13 +10,15 @@ import type {
   DossierDocument,
   DossierKind,
   Engagement,
+  FirstSiteDay,
   SafetyRequirements,
   SafetyValidity,
+  SiteTemporaryMobile,
   Worksite,
 } from '../api/models';
 import { installationWide } from './compliance-summary';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
-import { lacking, requiredAt, type SafetyLack } from './safety-rules';
+import { firstSiteDayOf, isAdvice, lacking, requiredKinds, type SafetyLack } from './safety-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 
 /** A planned shift as `GET /plan` returns it. */
@@ -103,6 +105,10 @@ export interface ReadyCheckAnswer {
 export interface ReadySafety {
   readonly qualifications: readonly (SafetyValidity & { readonly workerId: string })[];
   readonly requirements: readonly SafetyRequirements[];
+  /** The planned sites' temporary or mobile answers (ADR 0039, amendment of 5 December 2026). */
+  readonly temporaryMobile?: readonly SiteTemporaryMobile[];
+  /** The planned workers' first day on a construction site, for the first month. */
+  readonly firstSiteDays?: readonly FirstSiteDay[];
 }
 
 export interface ReadyInputs {
@@ -235,7 +241,10 @@ function safetyItems(
   for (const shift of shifts) {
     if (shift.workerId !== workerId || seen.has(shift.worksiteId)) continue;
     seen.add(shift.worksiteId);
-    const lacks = lacking(requiredAt(safety.requirements, shift.worksiteId), records, inputs.date);
+    const required = requiredKinds(safety.requirements, safety.temporaryMobile, shift.worksiteId);
+    // Basic safety training in the worker's first month, and site information, are advice.
+    const first = firstSiteDayOf(safety.firstSiteDays, workerId) ?? inputs.date;
+    const lacks = lacking(required, records, inputs.date, first).filter((lack) => !isAdvice(lack));
     if (lacks.length > 0)
       items.push({
         subject: 'worker',

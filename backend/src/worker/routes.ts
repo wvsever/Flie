@@ -54,6 +54,8 @@ export type RouteId =
   | 'safetyQualification.update'
   | 'worksite.safety.get'
   | 'worksite.safetyRequirements.set'
+  | 'worksite.temporaryMobile.set'
+  | 'worker.safetyProfile.set'
   | 'me.safety'
   | 'project.update'
   | 'worksites.list'
@@ -318,6 +320,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/safety-requirements',
     methods: { PUT: 'worksite.safetyRequirements.set' },
   },
+  { path: '/worksites/:id/temporary-mobile', methods: { PUT: 'worksite.temporaryMobile.set' } },
+  { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },
   { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
   { path: '/projects/:id', methods: { PATCH: 'project.update' } },

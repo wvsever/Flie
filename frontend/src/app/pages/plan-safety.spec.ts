@@ -44,6 +44,7 @@ const record = (workerId: string, validUntil: string | null) => ({
   obtainedOn: '2024-01-01',
   validUntil,
   exemptionReason: null,
+  exemptionGround: null,
   withdrawnOn: null,
   version: 1,
 });
@@ -73,13 +74,22 @@ describe('PlanSafety', () => {
   });
 
   it('shows nothing while the company requires nothing on any site', async () => {
-    await render({ requirements: [], qualifications: [record('robin', '2020-01-01')] });
+    await render({
+      requirements: [],
+      temporaryMobile: [],
+      firstSiteDays: [],
+      profiles: [],
+      qualifications: [record('robin', '2020-01-01')],
+    });
     expect(root.textContent.trim()).toBe('');
   });
 
   it('warns for a missing and an expired qualification, not for a valid one', async () => {
     await render({
       requirements: [{ worksiteId: 'harbour', kinds: ['work-at-height'], version: 1 }],
+      temporaryMobile: [],
+      firstSiteDays: [],
+      profiles: [],
       qualifications: [record('robin', '2026-06-30'), record('sam', null)],
     });
     const warnings = [...root.querySelectorAll('.warning')].map((li) => li.textContent);
@@ -115,6 +125,9 @@ describe('PlanSafety', () => {
     await settle(fixture);
     http.expectOne('/api/v1/safety').flush({
       requirements: [{ worksiteId: 'harbour', kinds: ['work-at-height'], version: 1 }],
+      temporaryMobile: [],
+      firstSiteDays: [],
+      profiles: [],
       qualifications: [],
     });
     await settle(fixture);
