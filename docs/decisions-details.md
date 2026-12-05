@@ -1098,3 +1098,19 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC5, BC6, E2.
 
 **Owning detail** — [ADR 0023](adr/0023-payroll-mappings.md#proposed-amendment-kinds-named-after-the-royal-decree-of-10-june-2001-5-december-2026-second-reading)
+
+## D-1205e871-1967-4cdf-8be0-ba8a820e740e
+
+**BC32 to BC40 turn the owner's development priorities into tickets**
+
+**Status** — Decided by the project owner on 5 December 2026.
+
+**Decision and reason** — The owner asked for one ticket per priority in their list of recommended development priorities: P0 the obligation inventory and coverage matrix (BC32), Catena and CIaO qualification (BC33) and the pre-payment withholding workflow (BC34); P1 PC 124 employment, mobility and payroll rules (BC35), subcontractor and foreign-worker obligations (BC36), safety administration and inspection dossiers (BC37) and Peppol and Belgian invoicing (BC38); P2 regional environmental and permit obligations (BC39) and technical certificates and handover dossiers (BC40). Most priorities are already partly covered by earlier tickets, so each new ticket gathers their remaining slices in dependency order and adds only what they do not hold, which keeps the owner's priority visible without moving scope out of the tickets that own it.
+
+**Conditions** — Adding the tickets accepts no design. Each needs its own ADR, accepted by the owner, before it is built, and follows the [implementation gates](belgian-construction-plan.md#implementation-gates) and [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): advice, never a block. What the tickets add comes from knowledge of how contractors work, not from a reading of the law; a rule is built only after its instrument and dates are recorded. Earlier tickets keep their scope and status.
+
+**Alternatives considered** — Renaming or re-prioritising the earlier tickets, which would lose their history and acceptance scenarios; or keeping the priorities only as a list, which gives no acceptance scenario to build against.
+
+**Affected tickets** — BC32 to BC40; their remaining slices come from BC1–BC10, BC13, BC15, BC16, BC18, BC19, BC21–BC31, BE1–BE3, B3 and B4.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#ticket-bc32)

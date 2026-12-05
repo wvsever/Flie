@@ -1749,6 +1749,157 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: 'd3e12bf0341223e30710c4262b63bce20a8db03a716bf1ff5e23d00a18fe2718',
   },
+  {
+    id: 'electrical-installations-royal-decree-2019',
+    title:
+      'Royal decree of 8 September 2019 establishing Book 1 (low and very low voltage), Book 2 (high voltage) and Book 3 (transmission and distribution) of the electrical installations rules (AREI/RGIE), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2019/09/08/2019014633/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'fb5635a8c5b69589357265e6742da709e5e7c4daa35e81bbfa98c3a96d946a71',
+  },
+  {
+    id: 'fire-safety-royal-decree-1994',
+    title:
+      'Royal decree of 7 July 1994 setting the basic fire and explosion prevention standards for new buildings, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1994/07/07/1995000380/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf',
+  },
+  {
+    id: 'construction-liability-insurance-act-2019',
+    title:
+      'Act of 9 May 2019 on the compulsory professional liability insurance of architects, surveyors, safety and health coordinators and other construction service providers, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2019/05/09/2019013002/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'd91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829',
+  },
+  {
+    id: 'brussels-waste-ordinance-2012',
+    title: 'Brussels ordinance of 14 June 2012 on waste, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2012/06/14/2012031319/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78',
+  },
+  {
+    id: 'brussels-brudalex-2016',
+    title:
+      'Brussels government decree of 1 December 2016 on waste management (Brudalex), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2016/12/01/2016031801/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463',
+  },
+  {
+    id: 'walloon-soil-decree-2018',
+    title: 'Walloon decree of 1 March 2018 on soil management and remediation, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2018/03/01/2018070014/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6',
+  },
+  {
+    id: 'walloon-soil-traceability-decree-2018',
+    title:
+      'Walloon government decree of 5 July 2018 on the management and traceability of excavated soil (Walterre), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2018/07/05/2018014221/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'bd8c307f677b191409df3da736289f3dd1d1cf14f382411a49075a0f8e1d3bbf',
+  },
+  {
+    id: 'walloon-peb-decree-2013',
+    title:
+      'Walloon decree of 28 November 2013 on the energy performance of buildings (PEB), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2013/11/28/2013207272/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'e0e4eb091cda2c7dc776e257c73f6b9350dde5ee1e40885e09142833e9049bd8',
+  },
+  {
+    id: 'walloon-heritage-code-2023',
+    title:
+      'Walloon Heritage Code (CoPat) of 28 September 2023, decretal part, consolidated; replaces the code of 26 April 2018',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&lg_txt=n&type=&sort=&numac_search=&cn_search=2023092829&caller=eli&&view_numac=2023092829nl',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '797ea42a86d6b0d08b021ae8e46ec75fb0c611bfeaefa101a4704a724a4dd4a6',
+  },
+  {
+    id: 'tachograph-royal-decree-2016',
+    title:
+      'Royal decree of 17 October 2016 on the tachograph and driving and rest times, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2016/10/17/2016014165/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425',
+  },
+  {
+    id: 'dangerous-goods-royal-decree-2009',
+    title:
+      'Royal decree of 28 June 2009 on the transport of dangerous goods by road or rail, except explosive and radioactive substances, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2009/06/28/2009014168/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab',
+  },
+  {
+    id: 'electrical-installations-book-1-v05-2024',
+    title:
+      'AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 05 of 28 October 2024 (unofficial copy hosted by Volta)',
+    url: 'https://volta-org.be/media/lizdradw/arei-bijlage-boek-1-installaties-op-laagspanning-en-op-zeer-lage-spanning-2025.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f',
+  },
+  {
+    id: 'electrical-installations-amendment-royal-decree-2025',
+    title:
+      'Royal decree of 6 October 2025 amending parts of Books 1 and 2 of the electrical installations rules (AREI/RGIE)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/10/06/2025007676/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670',
+  },
+  {
+    id: 'synergrid-g6-02-gas-non-conformity-2005',
+    title:
+      'Synergrid G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the gas installation of the end user (network operator rule, not law)',
+    url: 'https://www.synergrid.be/images/downloads/g6-02-nl-procedure-niet-conformiteit-gasinstallatie-eindafnemer-v200504.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: 'b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca',
+  },
+  {
+    id: 'electrical-installations-book-1-v07-2026',
+    title:
+      'AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 07 of 15 September 2026',
+    url: 'https://economie.fgov.be/sites/default/files/Files/Publications/files/AREI-Bijlage-Boek-1-installaties-op-laagspanning-en-op-zeer-lage-spanning-2026.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: '339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335',
+  },
+  {
+    id: 'fluvius-gas-connection-guide-low-pressure-2019',
+    title:
+      'Fluvius connection guide for high-capacity gas installations on the low-pressure network with outdoor meter, version 20 May 2019 (network operator rule, not law)',
+    url: 'https://www.fluvius.be/sites/fluvius/files/2019-12/fluvius-aansluitgids-gas-hoog-vermogen-aansluiting-lagedruk-buitenopstelling-1.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: '240aa24b47c09e164047be18ac6a7c1c55b307d4ac298f58f8a41317514ec8e4',
+  },
+  {
+    id: 'fluvius-gas-connection-guide-medium-pressure-2021',
+    title:
+      'Fluvius connection guide for high and very high capacity gas installations on the medium-pressure network, version 14 January 2021 (network operator rule, not law)',
+    url: 'https://www.fluvius.be/sites/fluvius/files/2021-01/aansluitgids-gas-hoog-en-zeer-hoog-vermogen-aansluiting-middendruk-buitenopstelling.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: 'b632e0141a947b43f6185e7240bca557a0b4328e66bc5338ec384d63539b864b',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');

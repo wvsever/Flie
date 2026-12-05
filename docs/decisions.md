@@ -80,3 +80,4 @@
 | [D-77d4c828-59f9-4b07-99e7-8f5228b28db8](decisions-details.md#d-77d4c828-59f9-4b07-99e7-8f5228b28db8) | A rest day or public holiday inside an approved holiday is exported under its own kind for a worker the company marked as covered |
 | [D-f7c4af95-289d-4999-aaf3-792c8f543e82](decisions-details.md#d-f7c4af95-289d-4999-aaf3-792c8f543e82) | Advice is shown without waiting for a specialist: estimated Euro standard per zone region, Limosa notes, no safety-professional gate |
 | [D-d61894fa-dda4-4bf3-9634-c68298e78de4](decisions-details.md#d-d61894fa-dda4-4bf3-9634-c68298e78de4) | Payroll kinds named after the royal decree of 10 June 2001, filled only from recorded weather stops; BC5 columns keep factual names |
+| [D-1205e871-1967-4cdf-8be0-ba8a820e740e](decisions-details.md#d-1205e871-1967-4cdf-8be0-ba8a820e740e) | BC32 to BC40 turn the owner's development priorities into tickets |
