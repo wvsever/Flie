@@ -53,6 +53,45 @@ Accepted by the project owner on 3 December 2026 with [ADR 0036](0036-site-permi
 
 ## Proposed amendment: the periods read in the law, shown next to each setting (5 December 2026)
 
-Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance. Nothing is built. The decision above stays in force; nothing here has been validated by a specialist.
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day; corrected on 5 December 2026 after an AI second reading. Nothing is built yet, and the decision above applies until it is. Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
 
-Three texts read on 5 December 2026 keep business records seven years: invoices, contracts and order, delivery and payment documents (VAT Code art. 60), bookkeeping supporting documents, in original or copy (Economic Law Code art. III.86), and books and documents until the end of the seventh year after the taxable period (Income Tax Code art. 315) ([legal sources](../legal-sources.md#retention-of-invoices-and-supporting-documents-vat-code-economic-law-code-income-tax-code)). Flie's default of 730 days for photos is far shorter. Proposal: **Settings → Record retention** shows one line of reference text under accepted work orders and under photos naming these periods and saying that whether a record in Flie is such a document is for the company's accountant. No default changes and nothing blocks. The separate setting for decided expense receipts is proposed in [ADR 0037](0037-expense-receipts.md#proposed-amendment-a-retention-setting-for-decided-receipts-5-december-2026). This answers the first half of [Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](../open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb); the owner decides.
+This is an AI reading of the saved texts, not legal validation. The project has no legal adviser. It answers the first half of [Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](../open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb).
+
+**What changes.** **Settings → Record retention** shows a short reference text under accepted work orders and under photos. It names the periods read in the law and says what Flie cannot know. No default changes, no field is added and nothing blocks ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)). Photos keep their default of 730 days, which is far shorter than the periods below. Decided expense receipts get a setting of their own in [ADR 0037](0037-expense-receipts.md#proposed-amendment-a-retention-setting-for-decided-receipts-5-december-2026).
+
+**Seven years, in three texts** ([legal sources](../legal-sources.md#retention-of-invoices-and-supporting-documents-vat-code-economic-law-code-income-tax-code)).
+
+- **VAT Code art. 60, § 3:** invoices issued and received are kept "gedurende zeven jaar te rekenen vanaf 1 januari van het jaar volgend op de datum van uitreiking". § 4 gives the same seven years, from 1 January after their date, for other documents, and names "de contracten, de stukken met betrekking tot de bestelling van goederen en diensten, tot de verzending, tot de afgifte en tot de levering van goederen" and "de betalingsstukken".
+- **Economic Law Code art. III.86:** bookkeeping supporting documents are "zeven jaar bewaard, in origineel of in afschrift". Documents "die niet strekken tot bewijs jegens derden" are kept three years. This article names no starting day.
+- **Income Tax Code art. 315:** books and documents are kept "tot het verstrijken van het zevende jaar of boekjaar volgend op het belastbaar tijdperk".
+
+**How the seven years are counted.** Never from the document's date. A document of January 2026 is kept until 31 December 2033 at least. The reference text says so and never suggests 2,555 days. Under art. 315 the count follows the taxable period, so a financial year that is not the calendar year can end later. The reference text refers that case to the accountant.
+
+**Longer periods: only the company's own buildings.** Royal decree no. 3, art. 11, § 4, read on 5 December 2026, lengthens the period for one group. It binds "de belastingplichtige die de aftrek van de belasting geheven van onroerende bedrijfsmiddelen heeft verricht": the taxable person who deducted VAT on immovable investment goods.
+
+- That person keeps the books, invoices, contracts, bank statements and other documents of VAT Code art. 60, §§ 1 and 4 on those transactions "gedurende vijftien jaar".
+- "Die termijn bedraagt vijfentwintig jaar" for the transactions listed in art. 9, § 3 of the decree.
+- Both run from 1 January after the document's date. They run "vanaf 1 januari van het jaar waarin het bedrijfsmiddel in gebruik werd genomen" when that is later.
+- A document of 2026 is then kept until 31 December 2041 (fifteen years) or 31 December 2051 (twenty-five years) at least, and later if the building is taken into use later.
+
+This corrects the earlier reading, which said "documents on investment goods" in general. Art. 11, § 4 names only immovable investment goods. No longer period was read for vans, machines or tools; on the texts read, their documents follow the seven years.
+
+**What this means for the records Flie holds.**
+
+- **Work for customers.** Accepted work orders and their photos record work the company did for someone else. The fifteen and twenty-five years bind the person who deducted the VAT on the building. In the usual case that is the customer, for the customer's own papers. As read, art. 11 does not lengthen the company's own period for this work; the seven years apply if the record is such a document at all.
+- **Work on the company's own building.** A construction company may build or renovate its own depot, workshop or office and deduct the VAT. Work orders, photos and receipts on that site could then be documents on an immovable investment good, kept fifteen or twenty-five years. Flie does not know which site is the company's own, or when a building was taken into use, and asks neither.
+- **Whether a record counts.** Whether an accepted work order or a photo is a document under art. 60, § 4, and whether Flie's copy is the kept copy, stay questions for the company's accountant.
+- **Not held by Flie.** The table of investment goods of art. 11, § 5, kept ten years after the revision period ends, belongs in the company's accounts. Flie is not the company's invoice archive.
+
+**Reference text.** The page shows, in plain words in the user's language, something like:
+
+> Belgian tax and bookkeeping texts keep invoices, contracts, delivery and payment documents and other supporting documents seven years, counted to the end of a year: a document of 2026 until 31 December 2033 at least. Documents about a building of your own on which you deducted VAT are kept fifteen or twenty-five years, counted from the year after the document or from the year the building was taken into use. Flie does not know which of its records are such documents. Ask your accountant, and keep those documents in your own accounts before Flie deletes them. This is a reading of the texts, not legal advice.
+
+The text is advice. An administrator may save any period the setting allows, shorter or longer.
+
+**Not read, and therefore unknown.**
+
+- Royal decree no. 3, arts. 6 and 9: what an investment good is, which transactions carry fifteen years and which twenty-five. Art. 11 only points to them. The reference text therefore gives both numbers and names no cases.
+- VAT Code arts. 48 and 49 on the revision of deductions, and any rule the Minister of Finance made under art. 11, § 6.
+- The Act of 18 December 2025. The copies show only in their history lines that it put seven years back in place of ten, retroactive to 1 January 2023.
+- Any shorter period allowed for documents other than invoices and books (VAT Code art. 60, § 4, last paragraph).
