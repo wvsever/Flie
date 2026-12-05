@@ -1435,8 +1435,9 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [qualifications, requirements, temporaryMobile, firstSiteDays]
+                required: [qualifications, requirements, temporaryMobile, firstSiteDays, profiles]
                 properties:
+                  profiles: { type: array, items: { $ref: '#/components/schemas/SafetyProfile' } }
                   qualifications:
                     { type: array, items: { $ref: '#/components/schemas/SafetyQualification' } }
                   requirements:
@@ -4526,6 +4527,35 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /workers/{id}/safety-profile:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setWorkerSafetyProfile
+      summary: Marks a worker as a blue-collar worker of a PC 124 employer, with the day they entered the sector (BC8, ADR 0039 amendment of 5 December 2026).
+      description: >-
+        Administrators only (403 otherwise); an unknown worker 404. Optional for the company: it only lets the
+        browser show the PC 124 refresher-due date. Sending the stored profile again changes nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pc124BlueCollar]
+              properties:
+                pc124BlueCollar: { type: boolean }
+                sectorEntryOn:
+                  { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SafetyProfile' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /me/safety-qualifications:
     get:
       operationId: getMySafetyQualifications
@@ -6327,6 +6357,28 @@ components:
       properties:
         workerId: { type: string, format: uuid }
         firstDay: { $ref: '#/components/schemas/LocalDate' }
+    ExemptionGround:
+      description: >-
+        The ground the company picked for an exemption from basic safety training: the royal decree of 25 January
+        2001 (art. 50bis, § 2; art. 50septies) or the PC 124 agreement of 12 May 2022 (art. 6). Each needs proof the
+        company keeps; Flie does not judge it.
+      type: string
+      enum:
+        [
+          other-training,
+          experience,
+          established-abroad,
+          vca-certificate,
+          constructiv,
+          sector-experience,
+        ]
+    SafetyProfile:
+      type: object
+      required: [workerId, pc124BlueCollar, sectorEntryOn]
+      properties:
+        workerId: { type: string, format: uuid }
+        pc124BlueCollar: { type: boolean }
+        sectorEntryOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
     SafetyQualificationInput:
       type: object
       properties:
@@ -6337,6 +6389,9 @@ components:
         obtainedOn: { $ref: '#/components/schemas/LocalDate' }
         validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         exemptionReason: { type: [string, 'null'], maxLength: 160 }
+        exemptionGround:
+          description: Only on an exemption from basic safety training (422 otherwise).
+          oneOf: [{ $ref: '#/components/schemas/ExemptionGround' }, { type: 'null' }]
         withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
     SafetyQualification:
       type: object
@@ -6351,6 +6406,7 @@ components:
           obtainedOn,
           validUntil,
           exemptionReason,
+          exemptionGround,
           withdrawnOn,
           version,
         ]
@@ -6364,6 +6420,8 @@ components:
         obtainedOn: { $ref: '#/components/schemas/LocalDate' }
         validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         exemptionReason: { type: [string, 'null'] }
+        exemptionGround:
+          oneOf: [{ $ref: '#/components/schemas/ExemptionGround' }, { type: 'null' }]
         withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         version: { type: integer }
     SafetyRequirements:

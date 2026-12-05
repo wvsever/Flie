@@ -11,6 +11,8 @@ export function lackText(i18n: I18n, lack: SafetyLack): string {
   const kind = i18n.t(safetyKindKey(lack.kind));
   // Due with no first day yet: within a month of the first day on a construction site.
   if (lack.why === 'due' && lack.on === null) return i18n.t('safety.lack.dueFirst', { kind });
+  // Exempt under art. 50septies: the site information is still needed before the first day.
+  if (lack.why === 'info' && lack.on === null) return i18n.t('safety.lack.infoFirst', { kind });
   return i18n.t(`safety.lack.${lack.why}` as MessageKey, {
     kind,
     date: lack.on === null ? '' : i18n.formatLocalDate(lack.on),

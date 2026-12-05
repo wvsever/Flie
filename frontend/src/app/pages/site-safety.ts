@@ -15,11 +15,12 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import {
-  basicSafetyByLaw,
+  basicSafetyByDecree,
+  isAdvice,
   lacking,
   REQUIRABLE_KINDS,
   requiredKinds,
-  type LawStatus,
+  type DecreeStatus,
 } from './safety-rules';
 import { lacksText, safetyKindKey } from './safety-text';
 
@@ -30,10 +31,10 @@ import { lacksText, safetyKindKey } from './safety-text';
  * today: validity only, never references. A warning never blocks hours.
  *
  * Both record in one tap whether the site is a temporary or mobile construction site (amendment
- * of 5 December 2026). On such a site basic safety training applies by law, but Flie requires it
- * only once a safety professional's validation of the rule is recorded; until then the source is
- * shown as information, said once. A crew member without it is due within a month of their
- * first day on a construction site, not missing.
+ * of 5 December 2026). On such a site the royal decree asks for basic safety training, shown
+ * with its source as what the decree asks, never as certain. A crew member without it needs the
+ * site information before the first day and the training within a month of it: advice, not a
+ * gap, and never a block.
  */
 @Component({
   selector: 'flie-site-safety',
@@ -89,21 +90,14 @@ import { lacksText, safetyKindKey } from './safety-text';
             <p class="small muted">{{ i18n.t('siteSafety.temporaryMobileHint') }}</p>
           }
         </div>
-        @switch (law()) {
-          @case ('applies') {
+        @switch (decree()) {
+          @case ('asks') {
             <p>
               {{
-                i18n.t('siteSafety.lawApplies', {
+                i18n.t('siteSafety.decreeAsks', {
                   kind: i18n.t('safety.kind.basic-safety'),
                   citation: i18n.t('safety.law.citation'),
                 })
-              }}
-            </p>
-          }
-          @case ('not-validated') {
-            <p class="small muted">
-              {{
-                i18n.t('siteSafety.lawNotValidated', { citation: i18n.t('safety.law.citation') })
               }}
             </p>
           }
@@ -211,13 +205,13 @@ export class SiteSafetyCard {
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
 
-  /** What the law says about basic safety training here; nothing until the card loads. */
-  protected readonly law = computed<LawStatus>(() => {
+  /** What the decree says about basic safety training here; nothing until the card loads. */
+  protected readonly decree = computed<DecreeStatus>(() => {
     const safety = this.safety();
-    return safety === null ? 'not-applicable' : basicSafetyByLaw(safety.temporaryMobile);
+    return safety === null ? 'not-applicable' : basicSafetyByDecree(safety.temporaryMobile);
   });
 
-  /** The company's choice, with basic safety training where a validated law applies. */
+  /** The company's choice, with basic safety training where the decree asks for it. */
   protected readonly required = computed(() => {
     const safety = this.safety();
     if (safety === null) return [];
@@ -247,7 +241,7 @@ export class SiteSafetyCard {
         workerId: member.workerId,
         workerName: member.workerName,
         lacks: lacks.length === 0 ? '' : lacksText(this.i18n, lacks),
-        dueOnly: lacks.length > 0 && lacks.every((lack) => lack.why === 'due'),
+        dueOnly: lacks.length > 0 && lacks.every(isAdvice),
       };
     });
   });

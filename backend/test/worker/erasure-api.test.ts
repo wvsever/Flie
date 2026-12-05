@@ -172,6 +172,11 @@ describe('erasing a person', () => {
     )
       .bind(crypto.randomUUID(), person.workerId)
       .run();
+    await env.DB.prepare(
+      "INSERT INTO worker_safety_profiles (worker_id, pc124_blue_collar, sector_entry_on, updated_at) VALUES (?, 1, NULL, '2026-03-03T07:00:00.000Z')",
+    )
+      .bind(person.workerId)
+      .run();
     const response = await erase(admin, {
       workerId: person.workerId,
       confirmName: ` ${NAME.toUpperCase()} `,
@@ -200,6 +205,7 @@ describe('erasing a person', () => {
     expect(await count('worker_official_ids WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('dossier_documents WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('safety_qualifications WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('worker_safety_profiles WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('work_order_photos WHERE uploader_user_id = ?', person.userId)).toBe(0);
     // Minutes their changes hit a rate limit go; another member's stay.
     expect(await count('rate_limit_refusals WHERE subject = ?', person.userId)).toBe(0);

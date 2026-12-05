@@ -18,7 +18,7 @@ import type {
 } from '../api/models';
 import { installationWide } from './compliance-summary';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
-import { firstSiteDayOf, lacking, requiredKinds, type SafetyLack } from './safety-rules';
+import { firstSiteDayOf, isAdvice, lacking, requiredKinds, type SafetyLack } from './safety-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 
 /** A planned shift as `GET /plan` returns it. */
@@ -242,11 +242,9 @@ function safetyItems(
     if (shift.workerId !== workerId || seen.has(shift.worksiteId)) continue;
     seen.add(shift.worksiteId);
     const required = requiredKinds(safety.requirements, safety.temporaryMobile, shift.worksiteId);
-    // Basic safety training in the worker's first month is due, not a gap.
+    // Basic safety training in the worker's first month, and site information, are advice.
     const first = firstSiteDayOf(safety.firstSiteDays, workerId) ?? inputs.date;
-    const lacks = lacking(required, records, inputs.date, first).filter(
-      (lack) => lack.why !== 'due',
-    );
+    const lacks = lacking(required, records, inputs.date, first).filter((lack) => !isAdvice(lack));
     if (lacks.length > 0)
       items.push({
         subject: 'worker',

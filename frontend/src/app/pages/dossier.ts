@@ -17,6 +17,7 @@ import type {
   OfficialIdentifiers,
   PostingStatus,
   SafetyAnswer,
+  SafetyProfile,
   SafetyQualification,
   Worker,
 } from '../api/models';
@@ -55,6 +56,8 @@ interface WorkerLine {
   readonly questions: readonly DossierKind[];
   /** Safety qualifications (BC8, ADR 0039). */
   readonly safety: readonly SafetyQualification[];
+  /** Whether the company marked the worker as a PC 124 blue-collar worker, if it did. */
+  readonly profile: SafetyProfile | null;
 }
 
 interface EmployerSection {
@@ -224,6 +227,7 @@ interface WithholdingLine {
               />
               <flie-safety-qualifications
                 [records]="line.safety"
+                [profile]="line.profile"
                 [workerId]="line.worker.id"
                 [workerName]="line.worker.displayName"
                 [today]="today()"
@@ -271,6 +275,7 @@ export class Dossier implements OnInit {
     requirements: [],
     temporaryMobile: [],
     firstSiteDays: [],
+    profiles: [],
   });
   /** Employers' recorded numbers and the withholding checks; empty when they cannot be read. */
   private readonly numbers = signal<OfficialIdentifiers['employers']>([]);
@@ -320,6 +325,8 @@ export class Dossier implements OnInit {
               startsLater ? engagement.startsOn : today,
             ),
             safety: this.safety().qualifications.filter((record) => record.workerId === worker.id),
+            profile:
+              this.safety().profiles.find((profile) => profile.workerId === worker.id) ?? null,
           },
         ];
       }),

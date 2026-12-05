@@ -407,7 +407,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     upcomingWorker: 'Dries Hermans',
     safety: {
       issuer: 'Opleidingscentrum Voorbeeld (demo)',
-      exemption: 'Attest van een andere opleiding met dezelfde inhoud (art. 50bis § 2) (demo)',
+      exemption:
+        'Attest van een andere opleiding met dezelfde inhoud (art. 50bis § 2), bewijs nodig (demo)',
     },
     homeowner: {
       email: 'els.maes@example.invalid',
@@ -566,7 +567,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     upcomingWorker: 'Quentin Lemaire',
     safety: {
       issuer: 'Centre de formation Exemple (démo)',
-      exemption: 'Attestation d’une autre formation au contenu identique (art. 50bis, § 2) (démo)',
+      exemption:
+        'Attestation d’une autre formation au contenu identique (art. 50bis, § 2), preuve nécessaire (démo)',
     },
     homeowner: {
       email: 'claire.dubois@example.invalid',

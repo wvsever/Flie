@@ -288,8 +288,17 @@ const SECTIONS: readonly {
     name: 'safetyQualifications',
     by: 'worker',
     sql: `SELECT id, kind, label, issuer, reference, obtained_on AS obtainedOn,
-            valid_until AS validUntil, exemption_reason AS exemptionReason, withdrawn_on AS withdrawnOn
+            valid_until AS validUntil, exemption_reason AS exemptionReason,
+            exemption_ground AS exemptionGround, withdrawn_on AS withdrawnOn
           FROM safety_qualifications WHERE worker_id = ?1 ORDER BY obtained_on`,
+  },
+  {
+    // Whether the company marked them a PC 124 blue-collar worker, and when they entered the
+    // sector (ADR 0039, amendment of 5 December 2026).
+    name: 'safetyProfile',
+    by: 'worker',
+    sql: `SELECT pc124_blue_collar AS pc124BlueCollar, sector_entry_on AS sectorEntryOn
+          FROM worker_safety_profiles WHERE worker_id = ?1`,
   },
   {
     name: 'auditEvents',
@@ -582,6 +591,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Photos of snags they took (BC19, ADR 0040); the snags themselves stay, signed by the label.
       snagPhotos,
       this.db.prepare('DELETE FROM safety_qualifications WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM worker_safety_profiles WHERE worker_id = ?1').bind(w),
       // Expense receipts (BC14, ADR 0037): an approved one stays a project cost under the label,
       // without its photo or note; the others go, with their audit events. Earlier rejections
       // of any of them go too: they say what the person once claimed and why it was refused.

@@ -4,9 +4,10 @@ import { expectNoAxeViolations, signInAs } from './support';
 // BC8, ADR 0039: the company requires a qualification on a site; the plan warns for a planned
 // worker who lacks it until it is recorded; a supervisor reads validity only; a worker sees their
 // own records on Today. Amendment of 5 December 2026: the site's supervisor records in one tap
-// that it is a temporary or mobile construction site; basic safety training is then shown as
-// applying by law only as information, since no safety professional's validation is recorded;
-// the dossier offers the decree's exemption reasons and derives no end date.
+// that it is a temporary or mobile construction site; basic safety training is then shown as what
+// the royal decree asks, with its source, never as certain and never as a block; the dossier
+// offers grounds that need proof, derives no end date, and shows the PC 124 refresher only for a
+// worker the company marked as a PC 124 blue-collar worker.
 
 const OWN = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -102,19 +103,32 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   await form.getByRole('button', { name: 'Add' }).click();
   await expect(block.locator('flie-safety-qualifications')).toContainText('First aid');
 
-  // An exemption from basic safety training, with a reason from the decree and no evidence.
+  // An exemption from basic safety training, with a ground from the decree that needs proof.
   await form.getByLabel('Qualification').selectOption('basic-safety');
-  await expect(form).toContainText('The decree sets no fixed validity for basic safety training');
+  await expect(form).toContainText('No fixed date in the royal decree');
   await form.getByLabel('This is an exemption').check();
-  await form.getByLabel('Reason from the decree (optional)').selectOption('experience');
+  await form.getByLabel('Ground (optional)').selectOption('experience');
   await expect(form.getByLabel('Why exempt')).toHaveValue(
-    'Five years of site experience in the last ten (art. 50bis § 2)',
+    'Five years of site experience in the last ten (art. 50bis § 2), needs proof',
   );
   await form.getByLabel('Exempt from').fill('2026-02-01');
   await form.getByRole('button', { name: 'Add' }).click();
-  await expect(block.locator('flie-safety-qualifications')).toContainText(
-    'exempt: Five years of site experience in the last ten (art. 50bis § 2)',
+  const records = block.locator('flie-safety-qualifications');
+  await expect(records).toContainText(
+    'exempt: Five years of site experience in the last ten (art. 50bis § 2), needs proof',
   );
+  // Not marked as a PC 124 blue-collar worker: the sector's refresher is not known to apply.
+  await expect(records).toContainText('PC 124 refresher: not known to apply.');
+  await records.getByText('PC 124 refresher', { exact: true }).click();
+  const profile = records
+    .locator('form')
+    .filter({ has: page.getByLabel('PC 124 blue-collar worker') });
+  await profile.getByLabel('PC 124 blue-collar worker').check();
+  await profile.getByRole('button', { name: 'Save' }).click();
+  await expect(records).toContainText(
+    'First PC 124 refresher due: unknown, depends on when the worker entered the sector.',
+  );
+  await expectNoAxeViolations(page);
   await page.goto('/plan');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Plan');
   const after = page.getByRole('region', { name: 'Safety qualifications' });
@@ -142,10 +156,11 @@ test('a missing qualification warns on the plan until it is recorded, and never 
     'true',
   );
   await expect(samSite).toContainText(
-    'This rule is not yet validated by a safety professional, so Flie shows it as information and requires nothing from it.',
+    'The royal decree asks for this on a temporary or mobile construction site: Basic safety training',
   );
   await expect(samSite).toContainText('Royal decree of 25 January 2001, arts. 50bis to 50septies');
-  await expect(samSite).not.toContainText('Applies by law');
+  await expect(samSite).toContainText('AI reading of the saved text, not legal advice.');
+  await expect(samSite).not.toContainText('required here for certain');
   await expectNoAxeViolations(sam);
   const refused = await sam.evaluate(
     async ([yard]) => [

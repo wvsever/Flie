@@ -1961,12 +1961,20 @@ async function agencyInvoices(): Promise<{ readonly lines: number; readonly open
  * the plan warns for both roofers. The electrician holds first aid. Synthetic references only.
  *
  * Amendment of 5 December 2026: the site's supervisor recorded that Rijwoning Brugge is a
- * temporary or mobile construction site, so the site page shows basic safety training's legal
- * source as information, not yet validated. The roofer who starts in ten days is on the site's
- * crew from his first day with a height course and no basic safety training: due within a month
- * of his first day, not missing.
+ * temporary or mobile construction site, so the site page shows that the royal decree asks for
+ * basic safety training there, with its source. The roofer who starts in ten days is on the
+ * site's crew from his first day with a height course and no basic safety training: site
+ * information before the first day and training within a month of it, advice and not a gap. The
+ * exempt roofer's ground comes from the decree and needs proof. Dries and the exempt roofer are
+ * marked as PC 124 blue-collar workers, so the dossier shows Dries's refresher-due date and, for
+ * the roofer without a day of entry into the sector, that the first refresher is unknown.
  */
-async function safety(): Promise<{ records: number; warned: number; temporaryMobile: string }> {
+async function safety(): Promise<{
+  records: number;
+  warned: number;
+  temporaryMobile: string;
+  profiles: number;
+}> {
   let records = 0;
   const add = async (key: PersonKey, body: Record<string, unknown>): Promise<void> => {
     await api('admin', 'POST', '/safety-qualifications', {
@@ -2015,6 +2023,15 @@ async function safety(): Promise<{ records: number; warned: number; temporaryMob
     kind: 'basic-safety',
     obtainedOn: setupDate,
     exemptionReason: text.safety.exemption,
+    exemptionGround: 'other-training',
+  });
+  await api('admin', 'PUT', `/workers/${workerOf('e1')}/safety-profile`, {
+    pc124BlueCollar: true,
+    sectorEntryOn: addDays(setupDate, -4000),
+  });
+  await api('admin', 'PUT', `/workers/${workerOf('r2')}/safety-profile`, {
+    pc124BlueCollar: true,
+    sectorEntryOn: null,
   });
   await add('el1', {
     kind: 'first-aid',
@@ -2052,10 +2069,12 @@ async function safety(): Promise<{ records: number; warned: number; temporaryMob
     kinds: string[];
     temporaryMobile: string;
   }>('admin', 'GET', `/worksites/${siteIds.bruges}/safety`);
+  const { profiles } = await api<{ profiles: unknown[] }>('admin', 'GET', '/safety');
   return {
     records,
     warned: site.kinds.length === 2 ? site.crew.length : 0,
     temporaryMobile: site.temporaryMobile,
+    profiles: profiles.length,
   };
 }
 
@@ -2444,6 +2463,8 @@ const DATE_COLUMNS = new Set([
   'withdrawn_on',
   // Safety qualifications (BC8).
   'obtained_on',
+  // The day a PC 124 blue-collar worker entered the construction sector (ADR 0039 amendment).
+  'sector_entry_on',
   // Customer visits (BC18) and their history.
   'visit_date',
   // Read-only snag links (BC19): the last day a link works.
@@ -2743,8 +2764,11 @@ async function main(): Promise<void> {
       ],
       ['an agency worker left out of last week’s payroll file', agencyPaid],
       [
-        'safety qualifications, with a site that requires two kinds and its crew, recorded as a temporary or mobile site',
-        safe.records === 9 && safe.warned > 0 && safe.temporaryMobile === 'yes',
+        'safety qualifications, with a site that requires two kinds and its crew, recorded as a temporary or mobile site, and two PC 124 blue-collar workers',
+        safe.records === 9 &&
+          safe.warned > 0 &&
+          safe.temporaryMobile === 'yes' &&
+          safe.profiles === 2,
       ],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
       ['site permits, one ending this Friday before planned work', permits === 3],

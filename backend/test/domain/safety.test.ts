@@ -22,6 +22,7 @@ describe('reading a safety qualification (BC8, ADR 0039)', () => {
         obtainedOn: '2026-01-10',
         validUntil: '2031-01-09',
         exemptionReason: null,
+        exemptionGround: null,
         withdrawnOn: null,
       },
     });
@@ -35,6 +36,25 @@ describe('reading a safety qualification (BC8, ADR 0039)', () => {
       field: 'reference',
       reason: 'not-allowed',
     });
+  });
+
+  it('reads the ground of a basic safety training exemption, and refuses it elsewhere', () => {
+    const exempt = { kind: 'basic-safety', obtainedOn: '2026-01-10', exemptionReason: 'VCA' };
+    const read = readQualification({ ...exempt, exemptionGround: 'vca-certificate' });
+    expect(read.ok && read.fields.exemptionGround).toBe('vca-certificate');
+    expect(readQualification({ ...exempt, exemptionGround: 'adviser' })).toMatchObject({
+      field: 'exemptionGround',
+      reason: 'unknown-ground',
+    });
+    expect(
+      readQualification({ ...exempt, exemptionReason: null, exemptionGround: 'experience' }),
+    ).toMatchObject({ field: 'exemptionGround', reason: 'not-allowed' });
+    expect(
+      readQualification({ ...base, exemptionReason: 'x', exemptionGround: 'experience' }),
+    ).toMatchObject({ field: 'exemptionGround', reason: 'not-allowed' });
+    // An empty ground clears it.
+    const cleared = readQualification({ ...exempt, exemptionGround: '' });
+    expect(cleared.ok && cleared.fields.exemptionGround).toBeNull();
   });
 
   it('refuses unknown kinds, a nameless other, bad dates and long text', () => {

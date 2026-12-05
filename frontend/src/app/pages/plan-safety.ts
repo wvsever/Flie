@@ -11,7 +11,13 @@ import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { SafetyAnswer } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
-import { anyRequired, planWarnings, type PlannedVisit, type SafetyWarning } from './safety-rules';
+import {
+  anyRequired,
+  isAdvice,
+  planWarnings,
+  type PlannedVisit,
+  type SafetyWarning,
+} from './safety-rules';
 import { lacksText } from './safety-text';
 
 /**
@@ -88,6 +94,7 @@ export class PlanSafety implements OnInit {
     requirements: [],
     temporaryMobile: [],
     firstSiteDays: [],
+    profiles: [],
   });
   protected readonly required = computed(() => anyRequired(this.safety()));
   protected readonly error = signal<string | null>(null);
@@ -125,7 +132,7 @@ export class PlanSafety implements OnInit {
 
   /** Only basic safety training still due in the worker's first month: advice, not a gap. */
   protected dueOnly(warning: SafetyWarning): boolean {
-    return warning.lacks.every((lack) => lack.why === 'due');
+    return warning.lacks.every(isAdvice);
   }
 
   protected text(warning: SafetyWarning): string {

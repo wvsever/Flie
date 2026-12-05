@@ -435,3 +435,67 @@ describe('temporary or mobile construction site', () => {
     expect(all.firstSiteDays).toEqual([{ workerId: WORKER.robin, firstDay: today }]);
   });
 });
+
+// Amendment of 5 December 2026, points 4 and 5: the ground picked for an exemption from basic
+// safety training, and whether the company marked a worker as a PC 124 blue-collar worker.
+describe('exemption grounds and the PC 124 profile', () => {
+  const exemption = {
+    workerId: WORKER.kim,
+    kind: 'basic-safety',
+    obtainedOn: '2026-01-05',
+    exemptionReason: 'Five years of site experience in the last ten',
+  };
+  const profile = (id: string, body: Record<string, unknown>, cookie = admin) =>
+    call(`/api/v1/workers/${id}/safety-profile`, { method: 'PUT', cookie, body });
+  const profiles = async () =>
+    (await json<{ profiles: unknown[] }>(await call('/api/v1/safety', { cookie: admin }))).profiles;
+  const audits = () =>
+    env.DB.prepare(
+      "SELECT count(*) AS n FROM audit_events WHERE action = 'safety.profile-set'",
+    ).first('n');
+
+  it('records the ground of an exemption, and refuses an unknown one or one without an exemption', async () => {
+    const record = await created(await add({ ...exemption, exemptionGround: 'experience' }));
+    expect(record).toMatchObject({ exemptionGround: 'experience' });
+    const invalid = async (body: Record<string, unknown>) => {
+      const response = await add(body);
+      expect(response.status).toBe(422);
+      return (await json<{ field?: string }>(response)).field;
+    };
+    expect(await invalid({ ...exemption, exemptionGround: 'adviser-says-so' })).toBe(
+      'exemptionGround',
+    );
+    expect(await invalid({ ...height, exemptionGround: 'experience' })).toBe('exemptionGround');
+    expect(await invalid({ ...exemption, kind: 'first-aid', exemptionGround: 'experience' })).toBe(
+      'exemptionGround',
+    );
+    // A record without a ground keeps none.
+    const plain = await created(await add({ ...exemption, workerId: WORKER.robin }));
+    expect(plain).toMatchObject({ exemptionGround: null });
+  });
+
+  it('marks a worker as PC 124 blue-collar for administrators only, idempotently', async () => {
+    expect(await profiles()).toEqual([]);
+    const marked = { pc124BlueCollar: true, sectorEntryOn: '2012-09-03' };
+    const set = await profile(WORKER.robin, marked);
+    expect(set.status).toBe(200);
+    expect(await json(set)).toEqual({ workerId: WORKER.robin, ...marked });
+    expect((await profile(WORKER.robin, marked)).status).toBe(200);
+    expect(await audits()).toBe(1);
+    expect(await profiles()).toEqual([{ workerId: WORKER.robin, ...marked }]);
+    // The day of entry is optional.
+    const without = await profile(WORKER.robin, { pc124BlueCollar: true, sectorEntryOn: '' });
+    expect(without.status).toBe(200);
+    expect(await audits()).toBe(2);
+
+    const bad = { pc124BlueCollar: true, sectorEntryOn: '3 May' };
+    expect((await profile(WORKER.robin, { pc124BlueCollar: 'yes' })).status).toBe(422);
+    expect((await profile(WORKER.robin, bad)).status).toBe(422);
+    expect((await profile(UNKNOWN, { pc124BlueCollar: true })).status).toBe(404);
+    expect((await profile(WORKER.robin, { pc124BlueCollar: false }, supervisor)).status).toBe(403);
+    expect((await profile(WORKER.robin, { pc124BlueCollar: false }, worker)).status).toBe(403);
+    expect(await profiles()).toEqual([
+      { workerId: WORKER.robin, pc124BlueCollar: true, sectorEntryOn: null },
+    ]);
+  });
+});

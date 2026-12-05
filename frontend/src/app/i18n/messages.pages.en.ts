@@ -1797,22 +1797,50 @@ export const pagesEn = {
   'safety.exemptFrom': 'Exempt from',
   'safety.validUntil': 'Valid until (optional)',
   'safety.noFixedValidity':
-    'The decree sets no fixed validity for basic safety training: leave the last day empty unless the certificate gives one.',
-  'safety.exemptionChoice': 'Reason from the decree (optional)',
+    'No fixed date in the royal decree; repeat regularly unless the employer can show knowledge stays current. Leave the last day empty unless the certificate gives one.',
+  'safety.exemptionChoice': 'Ground (optional)',
   'safety.exemptionChoice.own': 'Own wording',
   'safety.exemptionChoice.other-training':
-    'Certificate of another training with the same content (art. 50bis § 2)',
+    'Certificate of another training with the same content (art. 50bis § 2), needs proof',
   'safety.exemptionChoice.experience':
-    'Five years of site experience in the last ten (art. 50bis § 2)',
+    'Five years of site experience in the last ten (art. 50bis § 2), needs proof',
   'safety.exemptionChoice.established-abroad':
-    'Employer or self-employed established in another EU state with comparable conditions (art. 50septies)',
+    'Employer or self-employed established in another EU member state with comparable conditions (art. 50septies), needs proof',
   'safety.law.citation':
     'Royal decree of 25 January 2001, arts. 50bis to 50septies, inserted by the royal decree of 7 April 2023, in force 15 April 2023',
   'safety.lack.none': '{kind}: not recorded',
   'safety.lack.ended': '{kind}: ended on {date}',
   'safety.lack.future': '{kind}: valid only from {date}',
-  'safety.lack.due': '{kind}: due by {date}',
-  'safety.lack.dueFirst': '{kind}: due within a month of the first day on a construction site',
+  'safety.lack.due':
+    '{kind}: training due by {date}, within a month of the first day on a construction site',
+  'safety.lack.dueFirst':
+    '{kind}: site information needed before the first day; training due within one month of the first day on a construction site, before the start if possible',
+  'siteSafety.decreeAsks':
+    'The royal decree asks for this on a temporary or mobile construction site: {kind} ({citation}). AI reading of the saved text, not legal advice. A warning never blocks.',
+  'safety.refresher.source':
+    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026; whether it is made generally binding is not recorded; AI reading, not legal advice.',
+  'safety.refresher.past': 'PC 124 refresher due since {date}.',
+  'safety.refresher.soon': 'PC 124 refresher due within 30 days, by {date}.',
+  'safety.refresher.later': 'PC 124 refresher due by {date}.',
+  'safety.refresher.unknown-entry':
+    'First PC 124 refresher due: unknown, depends on when the worker entered the sector.',
+  'safety.refresher.not-known': 'PC 124 refresher: not known to apply.',
+  'safety.sectorEntry': 'Entered the construction sector on (optional)',
+  'safety.pc124': 'PC 124 blue-collar worker',
+  'safety.profileHint':
+    'Mark a PC 124 blue-collar worker to see when the sector’s refresher is due. Your company’s record; Flie does not check it.',
+  'safety.profile': 'PC 124 refresher',
+  'safety.exemptionChoice.sector-experience':
+    'Five years in the sector in the last ten (PC 124 agreement, art. 6), needs proof',
+  'safety.exemptionChoice.constructiv':
+    'Constructiv attestation or validated training (PC 124 agreement, art. 6), needs proof',
+  'safety.exemptionChoice.vca-certificate':
+    'VCA certificate (PC 124 agreement, art. 6), needs proof',
+  'safety.attestationDate': 'Enter the date on the attestation as the day obtained.',
+  'safety.noFixedDate':
+    'no fixed date in the royal decree; repeat regularly unless the employer can show knowledge stays current',
+  'safety.lack.infoFirst': '{kind}: exempt, but site information needed before the first day',
+  'safety.lack.info': '{kind}: exempt, but site information needed before the first day ({date})',
   'safety.refused.too-many':
     'This worker already has 30 current safety records. Withdraw one first.',
   'safety.refused.label': 'Give the course a name.',
@@ -1838,11 +1866,8 @@ export const pagesEn = {
   'siteSafety.temporaryMobile.no': 'No',
   'siteSafety.temporaryMobile.unknown': 'Unknown',
   'siteSafety.temporaryMobileHint': 'A fact about this site. One tap saves it.',
-  'siteSafety.lawApplies': 'Applies by law: {kind}. Source: {citation}.',
-  'siteSafety.lawNotValidated':
-    'Basic safety training applies by law on a temporary or mobile construction site ({citation}). This rule is not yet validated by a safety professional, so Flie shows it as information and requires nothing from it.',
   'siteSafety.lawUnknown':
-    'Record whether this is a temporary or mobile construction site, to see whether basic safety training applies by law.',
+    'Record whether this is a temporary or mobile construction site, to see whether the royal decree asks for basic safety training.',
   'siteSafety.due': 'Due',
   'planSafety.title': 'Safety qualifications',
   'planSafety.hint':

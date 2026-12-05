@@ -20,7 +20,7 @@ import {
   type SafetyQualification,
   type TemporaryMobile,
 } from '../domain/safety';
-import type { LocalDate } from '../domain/dates';
+import { isLocalDate, type LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
@@ -47,6 +47,16 @@ export interface SiteTemporaryMobile {
 export interface FirstSiteDay {
   readonly workerId: string;
   readonly firstDay: LocalDate;
+}
+
+/**
+ * Whether the company marked a worker as a blue-collar worker of a PC 124 employer, and when
+ * they entered the construction sector, if known: what the PC 124 refresher-due date reads.
+ */
+export interface SafetyProfile {
+  readonly workerId: string;
+  readonly pc124BlueCollar: boolean;
+  readonly sectorEntryOn: LocalDate | null;
 }
 
 export interface SafetyStore {
@@ -92,6 +102,10 @@ export interface SafetyStore {
   ): Promise<void>;
   /** The first day of each worker given, or of every worker with null; one row per worker. */
   firstSiteDays(workerIds: readonly string[] | null): Promise<FirstSiteDay[]>;
+  /** The profiles of active workers; a worker without one is not marked. */
+  listProfiles(): Promise<SafetyProfile[]>;
+  /** Writes and audits only a change. */
+  setProfile(actorId: string, profile: SafetyProfile, now: string): Promise<void>;
 }
 
 export interface SafetyDeps extends SiteDeps {
@@ -138,17 +152,20 @@ export async function readSafety(
     readonly requirements: SiteRequirements[];
     readonly temporaryMobile: SiteTemporaryMobile[];
     readonly firstSiteDays: FirstSiteDay[];
+    readonly profiles: SafetyProfile[];
   }>
 > {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
-  const [qualifications, requirements, temporaryMobile, firstSiteDays] = await Promise.all([
-    deps.safety.list(),
-    deps.safety.listRequirements(),
-    deps.safety.listTemporaryMobile(),
-    deps.safety.firstSiteDays(null),
-  ]);
-  return ok({ qualifications, requirements, temporaryMobile, firstSiteDays });
+  const [qualifications, requirements, temporaryMobile, firstSiteDays, profiles] =
+    await Promise.all([
+      deps.safety.list(),
+      deps.safety.listRequirements(),
+      deps.safety.listTemporaryMobile(),
+      deps.safety.firstSiteDays(null),
+      deps.safety.listProfiles(),
+    ]);
+  return ok({ qualifications, requirements, temporaryMobile, firstSiteDays, profiles });
 }
 
 /** Adds a record; the id is chosen by the browser, so the same request again returns it. */
@@ -341,6 +358,37 @@ export async function setTemporaryMobile(
   if (site.state !== 'active') return fail({ kind: 'conflict', reason: 'site-archived' });
   await deps.safety.setTemporaryMobile(actor.userId, worksiteId, answer, deps.clock.now());
   return ok({ worksiteId, answer });
+}
+
+/**
+ * Marks whether a worker is a blue-collar worker of a PC 124 employer, with the day they entered
+ * the construction sector if known; administrators only. Nobody has to fill it in. Sending the
+ * stored profile again changes nothing.
+ */
+export async function setSafetyProfile(
+  deps: SafetyDeps,
+  actor: Actor | null,
+  workerId: string,
+  raw: unknown,
+): Promise<Result<SafetyProfile>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  if (!UUID.test(workerId) || (await deps.store.getWorker(workerId)) === null)
+    return fail({ kind: 'not-found' });
+  const body = asBody(raw);
+  const marked = body['pc124BlueCollar'];
+  if (typeof marked !== 'boolean')
+    return fail({ kind: 'invalid', field: 'pc124BlueCollar', reason: 'required' });
+  const entry = body['sectorEntryOn'] ?? null;
+  if (entry !== null && entry !== '' && !isLocalDate(entry))
+    return fail({ kind: 'invalid', field: 'sectorEntryOn', reason: 'date' });
+  const profile: SafetyProfile = {
+    workerId,
+    pc124BlueCollar: marked,
+    sectorEntryOn: entry === '' || entry === null ? null : entry,
+  };
+  await deps.safety.setProfile(allowed.value.userId, profile, deps.clock.now());
+  return ok(profile);
 }
 
 /** The signed-in member's own current records, in full; none without a worker record. */

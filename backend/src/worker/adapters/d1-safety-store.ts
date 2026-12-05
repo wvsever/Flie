@@ -1,5 +1,6 @@
 import type {
   FirstSiteDay,
+  SafetyProfile,
   SafetyStore,
   SiteRequirements,
   SiteTemporaryMobile,
@@ -7,6 +8,7 @@ import type {
 import { localDateIn } from '../../domain/dates';
 import {
   isSafetyKind,
+  type ExemptionGround,
   type SafetyKind,
   type SafetyQualification,
   type TemporaryMobile,
@@ -31,6 +33,7 @@ interface Row {
   obtained_on: string;
   valid_until: string | null;
   exemption_reason: string | null;
+  exemption_ground: ExemptionGround | null;
   withdrawn_on: string | null;
   version: number;
 }
@@ -45,6 +48,7 @@ const toQualification = (r: Row): SafetyQualification => ({
   obtainedOn: r.obtained_on,
   validUntil: r.valid_until,
   exemptionReason: r.exemption_reason,
+  exemptionGround: r.exemption_ground,
   withdrawnOn: r.withdrawn_on,
   version: r.version,
 });
@@ -57,6 +61,7 @@ const COLUMNS = [
   'obtained_on',
   'valid_until',
   'exemption_reason',
+  'exemption_ground',
   'withdrawn_on',
 ];
 const values = (q: SafetyQualification): unknown[] => [
@@ -67,6 +72,7 @@ const values = (q: SafetyQualification): unknown[] => [
   q.obtainedOn,
   q.validUntil,
   q.exemptionReason,
+  q.exemptionGround,
   q.withdrawnOn,
 ];
 
@@ -341,5 +347,43 @@ export class D1SafetyStore implements SafetyStore {
     for (const row of recorded?.results ?? [])
       keep(row.worker_id, localDateIn(new Date(row.first), row.timezone ?? 'UTC'));
     return [...first].map(([workerId, firstDay]) => ({ workerId, firstDay }));
+  }
+
+  async listProfiles(): Promise<SafetyProfile[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT p.worker_id, p.pc124_blue_collar, p.sector_entry_on FROM worker_safety_profiles p
+         JOIN workers w ON w.id = p.worker_id WHERE w.active = 1
+         ORDER BY p.worker_id LIMIT 2000`,
+      )
+      .all<{ worker_id: string; pc124_blue_collar: number; sector_entry_on: string | null }>();
+    return rows.results.map((r) => ({
+      workerId: r.worker_id,
+      pc124BlueCollar: r.pc124_blue_collar === 1,
+      sectorEntryOn: r.sector_entry_on,
+    }));
+  }
+
+  async setProfile(actorId: string, profile: SafetyProfile, now: string): Promise<void> {
+    await this.db.batch([
+      this.db
+        .prepare(
+          `INSERT INTO worker_safety_profiles (worker_id, pc124_blue_collar, sector_entry_on, updated_at)
+           VALUES (?1, ?2, ?3, ?4)
+           ON CONFLICT (worker_id) DO UPDATE SET pc124_blue_collar = excluded.pc124_blue_collar,
+             sector_entry_on = excluded.sector_entry_on, updated_at = excluded.updated_at
+           WHERE worker_safety_profiles.pc124_blue_collar IS NOT excluded.pc124_blue_collar
+             OR worker_safety_profiles.sector_entry_on IS NOT excluded.sector_entry_on`,
+        )
+        .bind(profile.workerId, profile.pc124BlueCollar ? 1 : 0, profile.sectorEntryOn, now),
+      // Personal data: the trail names the change, never the values.
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?, ?, 'safety.profile-set', 'worker', ?, ?, json_object()
+           WHERE changes() = 1`,
+        )
+        .bind(this.newId(), actorId, profile.workerId, now),
+    ]);
   }
 }

@@ -2,13 +2,20 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   output,
   signal,
+  untracked,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
-import type { SafetyKind, SafetyQualification } from '../api/models';
+import type {
+  ExemptionGround,
+  SafetyKind,
+  SafetyProfile,
+  SafetyQualification,
+} from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import type { Validity } from './dossier-rules';
@@ -16,8 +23,9 @@ import {
   SAFETY_KINDS,
   exemptionReasonsFor,
   hasFixedValidity,
+  pc124Refresher,
   safetyValidity,
-  type BasicSafetyExemption,
+  type Refresher,
 } from './safety-rules';
 import { safetyKindKey } from './safety-text';
 
@@ -32,8 +40,10 @@ const BADGE: Readonly<Record<Validity, string>> = {
  * One worker's safety qualifications and exemptions in the dossier, for administrators (BC8,
  * ADR 0039): each with how it stands today, a form to correct its last day or withdraw it, and a
  * form to add one. References and dates only; no copies of certificates. For basic safety
- * training the form offers the decree's exemption reasons as an optional choice, with no evidence
- * asked, and says that the decree sets no fixed validity (amendment of 5 December 2026).
+ * training the form offers the decree's exemption grounds, and the PC 124 agreement's for a
+ * worker marked as a PC 124 blue-collar worker, each saying it needs proof; it says the decree
+ * sets no fixed date; and, for a marked worker, it shows the PC 124 refresher-due date with its
+ * source (ADR 0039, amendment of 5 December 2026). Marking a worker is optional.
  */
 @Component({
   selector: 'flie-safety-qualifications',
@@ -125,6 +135,43 @@ const BADGE: Readonly<Record<Validity, string>> = {
         <li class="row small muted">{{ i18n.t('safety.none') }}</li>
       }
     </ul>
+    @if (refresher(); as refresher) {
+      <p class="small" [class.notice]="refresher.state === 'soon' || refresher.state === 'past'">
+        {{ refresherText(refresher) }}
+        @if (refresher.state !== 'not-known') {
+          <span class="muted">{{ i18n.t('safety.refresher.source') }}</span>
+        }
+      </p>
+    }
+    <details>
+      <summary class="small">{{ i18n.t('safety.profile') }}</summary>
+      <form novalidate (submit)="saveProfile($event)">
+        <p class="small muted">{{ i18n.t('safety.profileHint') }}</p>
+        <label class="check small">
+          <input
+            type="checkbox"
+            name="pc124"
+            [checked]="pc124()"
+            (change)="pc124.set(isChecked($event))"
+          />
+          {{ i18n.t('safety.pc124') }}
+        </label>
+        <label class="small">
+          <span>{{ i18n.t('safety.sectorEntry') }}</span>
+          <input
+            type="date"
+            name="sectorEntryOn"
+            [value]="sectorEntry()"
+            (input)="sectorEntry.set(value($event))"
+          />
+        </label>
+        <div class="row-actions">
+          <button type="submit" class="btn btn-secondary" [disabled]="busy()">
+            {{ i18n.t('dossier.save') }}
+          </button>
+        </div>
+      </form>
+    </details>
     <details>
       <summary class="small">{{ i18n.t('safety.add') }}</summary>
       <form
@@ -159,11 +206,13 @@ const BADGE: Readonly<Record<Validity, string>> = {
           <label class="small">
             <span>{{ i18n.t('safety.exemptionChoice') }}</span>
             <select name="exemptionChoice" (change)="chooseReason($event)">
-              <option value="" [selected]="reason() === ''">
+              <option value="" [selected]="ground() === null">
                 {{ i18n.t('safety.exemptionChoice.own') }}
               </option>
               @for (choice of reasons(); track choice) {
-                <option [value]="choice">{{ i18n.t(reasonKey(choice)) }}</option>
+                <option [value]="choice" [selected]="ground() === choice">
+                  {{ i18n.t(reasonKey(choice)) }}
+                </option>
               }
             </select>
           </label>
@@ -216,6 +265,9 @@ const BADGE: Readonly<Record<Validity, string>> = {
             (input)="newValidUntil.set(value($event))"
           />
         </label>
+        @if (kind() === 'basic-safety' && !exempt()) {
+          <p class="small muted">{{ i18n.t('safety.attestationDate') }}</p>
+        }
         @if (!fixedValidity()) {
           <p class="small muted">{{ i18n.t('safety.noFixedValidity') }}</p>
         }
@@ -232,6 +284,8 @@ export class SafetyQualifications {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   readonly records = input.required<readonly SafetyQualification[]>();
+  /** Whether the company marked the worker as a PC 124 blue-collar worker; null when not. */
+  readonly profile = input<SafetyProfile | null>(null);
   readonly workerId = input.required<string>();
   readonly workerName = input.required<string>();
   readonly today = input.required<string>();
@@ -256,10 +310,47 @@ export class SafetyQualifications {
 
   protected readonly kindKey = safetyKindKey;
   /** The decree's exemption reasons for the chosen kind; none for most kinds. */
-  protected readonly reasons = computed(() => exemptionReasonsFor(this.kind()));
+  protected readonly reasons = computed(() =>
+    exemptionReasonsFor(this.kind(), this.profile()?.pc124BlueCollar === true),
+  );
   protected readonly fixedValidity = computed(() => hasFixedValidity(this.kind()));
+  protected readonly ground = signal<ExemptionGround | null>(null);
+  protected readonly refresher = computed(() =>
+    pc124Refresher(this.records(), this.profile(), this.today()),
+  );
+  /** The profile form, set from what is stored whenever it is read again. */
+  protected readonly pc124 = signal(false);
+  protected readonly sectorEntry = signal('');
 
-  protected reasonKey(choice: BasicSafetyExemption): MessageKey {
+  constructor() {
+    effect(() => {
+      const profile = this.profile();
+      untracked(() => {
+        this.pc124.set(profile?.pc124BlueCollar ?? false);
+        this.sectorEntry.set(profile?.sectorEntryOn ?? '');
+      });
+    });
+  }
+
+  protected refresherText(refresher: Refresher): string {
+    if (refresher.state === 'not-known') return this.i18n.t('safety.refresher.not-known');
+    if (refresher.state === 'unknown-entry') return this.i18n.t('safety.refresher.unknown-entry');
+    return this.i18n.t(`safety.refresher.${refresher.state}` as MessageKey, {
+      date: this.i18n.formatLocalDate(refresher.on),
+    });
+  }
+
+  protected async saveProfile(event: Event): Promise<void> {
+    event.preventDefault();
+    await this.send(() =>
+      this.api.send('PUT', `/workers/${this.workerId()}/safety-profile`, {
+        pc124BlueCollar: this.pc124(),
+        sectorEntryOn: this.sectorEntry() === '' ? null : this.sectorEntry(),
+      }),
+    );
+  }
+
+  protected reasonKey(choice: ExemptionGround): MessageKey {
     return `safety.exemptionChoice.${choice}` as MessageKey;
   }
 
@@ -267,6 +358,7 @@ export class SafetyQualifications {
   protected chooseReason(event: Event): void {
     const value = this.value(event);
     const choice = this.reasons().find((reason) => reason === value);
+    this.ground.set(choice ?? null);
     this.reason.set(choice === undefined ? '' : this.i18n.t(this.reasonKey(choice)));
   }
 
@@ -303,6 +395,13 @@ export class SafetyQualifications {
     if (record.issuer !== null) parts.push(record.issuer);
     if (record.reference !== null) parts.push(record.reference);
     const from = this.i18n.formatLocalDate(record.obtainedOn);
+    // Point 6 of the amendment: no fixed date in the decree, never "valid for good".
+    if (
+      record.kind === 'basic-safety' &&
+      record.validUntil === null &&
+      record.exemptionReason === null
+    )
+      parts.push(this.i18n.t('safety.noFixedDate'));
     parts.push(
       record.validUntil === null
         ? this.i18n.t('dossier.fromOpen', { from })
@@ -344,6 +443,9 @@ export class SafetyQualifications {
       this.error.set(this.i18n.t('safety.refused.exemptionReason'));
       return;
     }
+    // The ground picked, if it is still one offered for the kind and the worker.
+    const ground = this.ground();
+    const offered = exempt && ground !== null && this.reasons().includes(ground);
     await this.send(async () => {
       await this.api.send('POST', '/safety-qualifications', {
         id: crypto.randomUUID(),
@@ -353,6 +455,7 @@ export class SafetyQualifications {
         issuer: exempt ? null : this.issuer(),
         reference: exempt ? null : this.reference(),
         exemptionReason: exempt ? this.reason() : null,
+        exemptionGround: offered ? ground : null,
         obtainedOn: this.obtainedOn(),
         validUntil: this.newValidUntil(),
       });
@@ -366,6 +469,7 @@ export class SafetyQualifications {
       ])
         field.set('');
       this.exempt.set(false);
+      this.ground.set(null);
     });
   }
 

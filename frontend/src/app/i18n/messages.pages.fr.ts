@@ -1843,22 +1843,52 @@ export const pagesFr: PageMessages = {
   'safety.exemptFrom': 'Dispensé à partir du',
   'safety.validUntil': 'Valable jusqu’au (facultatif)',
   'safety.noFixedValidity':
-    'L’arrêté ne fixe pas de durée de validité pour la formation de base en sécurité : laissez le dernier jour vide, sauf si l’attestation en indique un.',
-  'safety.exemptionChoice': 'Motif tiré de l’arrêté (facultatif)',
+    'Pas de date fixe dans l’arrêté royal ; à répéter régulièrement, sauf si l’employeur peut montrer que les connaissances restent à jour. Laissez le dernier jour vide, sauf si l’attestation en indique un.',
+  'safety.exemptionChoice': 'Motif (facultatif)',
   'safety.exemptionChoice.own': 'Mes propres mots',
   'safety.exemptionChoice.other-training':
-    'Attestation d’une autre formation au contenu identique (art. 50bis, § 2)',
+    'Attestation d’une autre formation au contenu identique (art. 50bis, § 2), preuve nécessaire',
   'safety.exemptionChoice.experience':
-    'Cinq ans d’expérience sur chantier au cours des dix dernières années (art. 50bis, § 2)',
+    'Cinq ans d’expérience sur chantier au cours des dix dernières années (art. 50bis, § 2), preuve nécessaire',
   'safety.exemptionChoice.established-abroad':
-    'Employeur ou indépendant établi dans un autre État membre de l’UE aux conditions comparables (art. 50septies)',
+    'Employeur ou indépendant établi dans un autre État membre de l’UE aux conditions comparables (art. 50septies), preuve nécessaire',
   'safety.law.citation':
     'Arrêté royal du 25 janvier 2001, art. 50bis à 50septies, insérés par l’arrêté royal du 7 avril 2023, en vigueur le 15 avril 2023',
   'safety.lack.none': '{kind} : non enregistré',
   'safety.lack.ended': '{kind} : expiré le {date}',
   'safety.lack.future': '{kind} : valable seulement à partir du {date}',
-  'safety.lack.due': '{kind} : à suivre au plus tard le {date}',
-  'safety.lack.dueFirst': '{kind} : à suivre dans le mois qui suit le premier jour sur un chantier',
+  'safety.lack.due':
+    '{kind} : formation à suivre au plus tard le {date}, dans le mois qui suit le premier jour sur un chantier',
+  'safety.lack.dueFirst':
+    '{kind} : informations sur le chantier nécessaires avant le premier jour ; formation à suivre dans le mois qui suit le premier jour sur un chantier, si possible avant le début',
+  'siteSafety.decreeAsks':
+    'L’arrêté royal le demande sur un chantier temporaire ou mobile : {kind} ({citation}). Lecture par IA du texte enregistré, pas un avis juridique. Un avertissement ne bloque jamais.',
+  'safety.refresher.source':
+    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 ; son extension par arrêté royal n’est pas enregistrée ; lecture par IA, pas un avis juridique.',
+  'safety.refresher.past': 'Recyclage CP 124 à suivre depuis le {date}.',
+  'safety.refresher.soon': 'Recyclage CP 124 à suivre dans les 30 jours, au plus tard le {date}.',
+  'safety.refresher.later': 'Recyclage CP 124 à suivre au plus tard le {date}.',
+  'safety.refresher.unknown-entry':
+    'Premier recyclage CP 124 à suivre : inconnu, dépend de la date d’entrée dans le secteur.',
+  'safety.refresher.not-known': 'Recyclage CP 124 : pas connu comme applicable.',
+  'safety.sectorEntry': 'Entré dans le secteur de la construction le (facultatif)',
+  'safety.pc124': 'Ouvrier relevant de la CP 124',
+  'safety.profileHint':
+    'Indiquez un ouvrier relevant de la CP 124 pour voir quand le recyclage du secteur est à suivre. Une donnée de votre entreprise ; Flie ne la vérifie pas.',
+  'safety.profile': 'Recyclage CP 124',
+  'safety.exemptionChoice.sector-experience':
+    'Cinq ans dans le secteur au cours des dix dernières années (CCT CP 124, art. 6), preuve nécessaire',
+  'safety.exemptionChoice.constructiv':
+    'Attestation de Constructiv ou formation validée (CCT CP 124, art. 6), preuve nécessaire',
+  'safety.exemptionChoice.vca-certificate':
+    'Certificat VCA (CCT CP 124, art. 6), preuve nécessaire',
+  'safety.attestationDate': 'Indiquez la date de l’attestation comme jour d’obtention.',
+  'safety.noFixedDate':
+    'pas de date fixe dans l’arrêté royal ; à répéter régulièrement, sauf si l’employeur peut montrer que les connaissances restent à jour',
+  'safety.lack.infoFirst':
+    '{kind} : dispensé, mais informations sur le chantier nécessaires avant le premier jour',
+  'safety.lack.info':
+    '{kind} : dispensé, mais informations sur le chantier nécessaires avant le premier jour ({date})',
   'safety.refused.too-many':
     'Ce travailleur a déjà 30 enregistrements de sécurité en cours. Retirez-en un d’abord.',
   'safety.refused.label': 'Donnez un nom à la formation.',
@@ -1885,11 +1915,8 @@ export const pagesFr: PageMessages = {
   'siteSafety.temporaryMobile.no': 'Non',
   'siteSafety.temporaryMobile.unknown': 'Inconnu',
   'siteSafety.temporaryMobileHint': 'Une donnée sur ce chantier. Un seul geste l’enregistre.',
-  'siteSafety.lawApplies': 'S’applique selon la loi : {kind}. Source : {citation}.',
-  'siteSafety.lawNotValidated':
-    'Sur un chantier temporaire ou mobile, la formation de base en sécurité s’applique selon la loi ({citation}). Un conseiller en prévention n’a pas encore validé cette règle : Flie l’affiche pour information et n’en exige rien.',
   'siteSafety.lawUnknown':
-    'Indiquez s’il s’agit d’un chantier temporaire ou mobile, pour savoir si la formation de base en sécurité s’applique selon la loi.',
+    'Indiquez s’il s’agit d’un chantier temporaire ou mobile, pour savoir si l’arrêté royal demande la formation de base en sécurité.',
   'siteSafety.due': 'À suivre',
   'planSafety.title': 'Qualifications de sécurité',
   'planSafety.hint':

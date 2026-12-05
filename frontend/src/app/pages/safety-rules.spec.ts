@@ -1,17 +1,18 @@
 import type { SafetyAnswer, SafetyQualification } from '../api/models';
 import {
-  BASIC_SAFETY_LAW,
+  addYears,
   anyRequired,
-  basicSafetyByLaw,
+  basicSafetyByDecree,
   exemptionReasonsFor,
+  isAdvice,
   firstMonthEnds,
   hasFixedValidity,
   lacking,
+  pc124Refresher,
   planWarnings,
   requiredKinds,
   safetyValidity,
   type PlannedVisit,
-  type SafetyLaw,
 } from './safety-rules';
 
 // BC8, ADR 0039: how a safety record stands on a day, and the plan's warnings, from synthetic data.
@@ -26,6 +27,7 @@ const record = (overrides: Partial<SafetyQualification>): SafetyQualification =>
   obtainedOn: '2024-01-01',
   validUntil: null,
   exemptionReason: null,
+  exemptionGround: null,
   withdrawnOn: null,
   version: 1,
   ...overrides,
@@ -92,6 +94,7 @@ describe('the plan warnings', () => {
     requirements: [{ worksiteId: 'harbour', kinds: ['work-at-height'], version: 1 }],
     temporaryMobile: [],
     firstSiteDays: [],
+    profiles: [],
     qualifications: [
       record({ workerId: 'robin', validUntil: '2026-12-08' }),
       record({ workerId: 'sam', validUntil: null }),
@@ -143,6 +146,7 @@ describe('the plan warnings', () => {
         requirements: [],
         temporaryMobile: [],
         firstSiteDays: [],
+        profiles: [],
         qualifications: [],
       }),
     ).toEqual([]);
@@ -150,40 +154,37 @@ describe('the plan warnings', () => {
 });
 
 // ADR 0039, amendment of 5 December 2026: basic safety training, sourced and advice only.
-describe('basic safety training by law', () => {
-  const validated: SafetyLaw = { ...BASIC_SAFETY_LAW, validated: true };
-  const none = { requirements: [], temporaryMobile: [], firstSiteDays: [], qualifications: [] };
+describe('basic safety training in the royal decree', () => {
+  const none: SafetyAnswer = {
+    requirements: [],
+    temporaryMobile: [],
+    firstSiteDays: [],
+    profiles: [],
+    qualifications: [],
+  };
+  const yes = [{ worksiteId: 'harbour', answer: 'yes' as const }];
 
-  it('is not validated yet, so it adds no requirement on a temporary or mobile site', () => {
-    expect(BASIC_SAFETY_LAW.validated).toBe(false);
-    expect(basicSafetyByLaw('yes')).toBe('not-validated');
-    expect(requiredKinds([], [{ worksiteId: 'harbour', answer: 'yes' }], 'harbour')).toEqual([]);
-    expect(
-      anyRequired({ ...none, temporaryMobile: [{ worksiteId: 'harbour', answer: 'yes' }] }),
-    ).toBe(false);
-  });
-
-  it('applies once validated, on a yes site only, next to the company’s own choice', () => {
-    const yes = [{ worksiteId: 'harbour', answer: 'yes' as const }];
-    expect(basicSafetyByLaw('yes', validated)).toBe('applies');
-    expect(basicSafetyByLaw('no', validated)).toBe('not-applicable');
+  it('is asked for on a yes site only, next to the company’s own choice', () => {
+    expect(basicSafetyByDecree('yes')).toBe('asks');
+    expect(basicSafetyByDecree('no')).toBe('not-applicable');
+    expect(requiredKinds([], yes, 'harbour')).toEqual(['basic-safety']);
+    expect(anyRequired({ ...none, temporaryMobile: yes })).toBe(true);
     const own = [{ worksiteId: 'harbour', kinds: ['work-at-height' as const], version: 1 }];
-    expect(requiredKinds(own, yes, 'harbour', validated)).toEqual([
-      'basic-safety',
+    expect(requiredKinds(own, yes, 'harbour')).toEqual(['basic-safety', 'work-at-height']);
+    expect(requiredKinds(own, [{ worksiteId: 'harbour', answer: 'no' }], 'harbour')).toEqual([
       'work-at-height',
     ]);
-    expect(
-      requiredKinds(own, [{ worksiteId: 'harbour', answer: 'no' }], 'harbour', validated),
-    ).toEqual(['work-at-height']);
+    // Another site's answer says nothing here.
+    expect(requiredKinds([], yes, 'mill')).toEqual([]);
   });
 
   it('stays unknown on a site whose fact is not recorded, and derives nothing from it', () => {
-    expect(basicSafetyByLaw('unknown', validated)).toBe('unknown');
-    expect(requiredKinds([], [], 'harbour', validated)).toEqual([]);
-    expect(anyRequired(none, validated)).toBe(false);
+    expect(basicSafetyByDecree('unknown')).toBe('unknown');
+    expect(requiredKinds([], [], 'harbour')).toEqual([]);
+    expect(anyRequired(none)).toBe(false);
   });
 
-  it('derives no end date: the decree sets no fixed validity', () => {
+  it('derives no end date: the decree sets no fixed date', () => {
     expect(hasFixedValidity('basic-safety')).toBe(false);
     expect(hasFixedValidity('first-aid')).toBe(true);
     const held = record({ kind: 'basic-safety', obtainedOn: '2015-03-02', validUntil: null });
@@ -232,6 +233,7 @@ describe('the first month on a construction site', () => {
       requirements: [{ worksiteId: 'harbour', kinds: ['basic-safety' as const], version: 1 }],
       temporaryMobile: [],
       firstSiteDays: [{ workerId: 'kim', firstDay: '2026-11-09' }],
+      profiles: [],
       qualifications: [],
     };
     const warnings = planWarnings(
@@ -249,20 +251,29 @@ describe('the first month on a construction site', () => {
 });
 
 describe('exemptions from basic safety training', () => {
-  it('offers the decree’s three reasons for basic safety training only', () => {
+  it('offers the decree’s grounds, and the PC 124 agreement’s for a PC 124 blue-collar worker', () => {
     expect(exemptionReasonsFor('basic-safety')).toEqual([
       'other-training',
       'experience',
       'established-abroad',
     ]);
-    expect(exemptionReasonsFor('work-at-height')).toEqual([]);
+    expect(exemptionReasonsFor('basic-safety', true)).toEqual([
+      'other-training',
+      'experience',
+      'established-abroad',
+      'vca-certificate',
+      'constructiv',
+      'sector-experience',
+    ]);
+    expect(exemptionReasonsFor('work-at-height', true)).toEqual([]);
   });
 
-  it('counts an exemption with a decree reason as held, from its day, with no evidence', () => {
+  it('counts an exemption with a ground as held, from its day, with no evidence', () => {
     const exempt = record({
       kind: 'basic-safety',
       obtainedOn: '2026-12-01',
       exemptionReason: 'Five years of site experience in the last ten (art. 50bis § 2)',
+      exemptionGround: 'experience',
     });
     expect(exempt.issuer).toBeNull();
     expect(exempt.reference).toBeNull();
@@ -271,5 +282,81 @@ describe('exemptions from basic safety training', () => {
     expect(lacking(['basic-safety'], [exempt], '2026-11-20', '2026-10-01')).toEqual([
       { kind: 'basic-safety', why: 'future', on: '2026-12-01' },
     ]);
+  });
+
+  it('still asks for site information before the first day under art. 50septies', () => {
+    const abroad = record({
+      kind: 'basic-safety',
+      obtainedOn: '2026-01-01',
+      exemptionReason: 'Established in another member state',
+      exemptionGround: 'established-abroad',
+    });
+    const info = lacking(['basic-safety'], [abroad], '2026-12-07', '2026-12-07');
+    expect(info).toEqual([{ kind: 'basic-safety', why: 'info', on: '2026-12-07' }]);
+    expect(info.every(isAdvice)).toBe(true);
+    expect(lacking(['basic-safety'], [abroad], '2026-12-07', null)).toEqual([
+      { kind: 'basic-safety', why: 'info', on: null },
+    ]);
+    // After the first day, nothing is left to do.
+    expect(lacking(['basic-safety'], [abroad], '2026-12-08', '2026-12-07')).toEqual([]);
+    // Another ground needs no extra step.
+    const experienced = { ...abroad, exemptionGround: 'experience' as const };
+    expect(lacking(['basic-safety'], [experienced], '2026-12-07', '2026-12-07')).toEqual([]);
+  });
+});
+
+describe('the PC 124 refresher', () => {
+  const pc124 = { pc124BlueCollar: true, sectorEntryOn: null };
+  const trained = record({ kind: 'basic-safety', obtainedOn: '2020-03-02' });
+  const exempt = record({
+    kind: 'basic-safety',
+    obtainedOn: '2026-01-05',
+    exemptionReason: 'VCA',
+    exemptionGround: 'vca-certificate',
+  });
+
+  it('is not known to apply to a worker not marked as PC 124 blue-collar', () => {
+    expect(pc124Refresher([trained], null, '2026-12-08')).toEqual({ state: 'not-known' });
+    expect(
+      pc124Refresher([trained], { pc124BlueCollar: false, sectorEntryOn: null }, '2026-12-08'),
+    ).toEqual({ state: 'not-known' });
+    // Nothing to show without a basic safety record.
+    expect(pc124Refresher([], pc124, '2026-12-08')).toBeNull();
+  });
+
+  it('is due ten years after the latest training, within 30 days, then since that day', () => {
+    expect(pc124Refresher([trained], pc124, '2026-12-08')).toEqual({
+      state: 'later',
+      on: '2030-03-02',
+    });
+    expect(pc124Refresher([trained], pc124, '2030-02-01')).toEqual({
+      state: 'soon',
+      on: '2030-03-02',
+    });
+    expect(pc124Refresher([trained], pc124, '2030-03-03')).toEqual({
+      state: 'past',
+      on: '2030-03-02',
+    });
+    // A later refresher is a new record, counted from its own day.
+    const refreshed = record({ kind: 'basic-safety', obtainedOn: '2030-02-20' });
+    expect(pc124Refresher([trained, refreshed], pc124, '2030-03-03')).toEqual({
+      state: 'later',
+      on: '2040-02-20',
+    });
+  });
+
+  it('counts an exemption from the day of entry into the sector, unknown without it', () => {
+    expect(pc124Refresher([exempt], pc124, '2026-12-08')).toEqual({ state: 'unknown-entry' });
+    expect(
+      pc124Refresher([exempt], { ...pc124, sectorEntryOn: '2010-09-01' }, '2026-12-08'),
+    ).toEqual({ state: 'later', on: '2035-12-31' });
+    expect(
+      pc124Refresher([exempt], { ...pc124, sectorEntryOn: '2026-04-01' }, '2026-12-08'),
+    ).toEqual({ state: 'later', on: '2036-04-01' });
+  });
+
+  it('keeps the day when adding years, and 28 February for 29 February', () => {
+    expect(addYears('2016-02-29', 10)).toBe('2026-02-28');
+    expect(addYears('2024-12-31', 10)).toBe('2034-12-31');
   });
 });
