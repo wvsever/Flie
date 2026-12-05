@@ -48,7 +48,8 @@ interface LegalSource {
 const SOURCES: readonly LegalSource[] = [
   {
     id: 'welfare-act-1996',
-    title: 'Act of 4 August 1996 on well-being at work, consolidated (arts. 31bis to 31octies)',
+    title:
+      'Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octies)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1996/08/04/1996012650/justel',
     how: 'browser',
     sha256: '8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a',
@@ -877,6 +878,175 @@ const SOURCES: readonly LegalSource[] = [
     how: 'fetch',
     ext: 'html',
     sha256: '8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e',
+  },
+  {
+    id: 'civil-code-book-7-act-2026',
+    title:
+      'Act of 22 July 2026 inserting Book 7 special contracts into the Civil Code and amending the Breyne Act, the ten-year liability insurance Act and other acts (Belgian Official Gazette 23 September 2026, in force 1 September 2027), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/07/22/2026005775/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66',
+  },
+  {
+    id: 'civil-code-book-7-2026',
+    title:
+      'Civil Code Book 7 special contracts (incl. title 4 service and building contracts), in force 1 September 2027, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/07/22/2026A05775/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e',
+  },
+  {
+    id: 'vat-rates-royal-decree-20-coordinated',
+    title:
+      'Royal decree no. 20 of 20 July 1970 on VAT rates, articles and annex, unofficial coordination no. 39 (last amended by RD of 14 February 2026), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/52d3e79e-132b-4ac6-8ce6-fb79b9634d59',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc',
+  },
+  {
+    id: 'flemish-energy-decree-2009',
+    title:
+      'Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1018092/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c',
+  },
+  {
+    id: 'pc124-minimum-wages-2026',
+    title:
+      'Joint committee 124 (construction) minimum hourly wages by category, in force on 5 December 2026 (FOD WASO minimumlonen.be)',
+    url: 'https://www.minimumlonen.be/document.html?jcId=c206d961982d4ec6b997c7a485e0bf32&date=05%2F12%2F2026',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'bf2f82f9346a3bb599aca5fa63af440b07eb5a3a49d2872a672ca2a763f1de16',
+  },
+  {
+    id: 'cleaning-attendance-royal-decree-2024',
+    title:
+      'Royal decree of 15 May 2024 implementing articles 24, 25, 31 and 37 of the Programme Act of 26 December 2022 (registration of presence for cleaning, in force 1 September 2024), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/05/15/2024200512/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'd728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0',
+  },
+  {
+    id: 'threshold-royal-decree-2016-02-15',
+    title:
+      'Royal decree of 15 February 2016 executing art. 31bis, para. 2 of the Welfare Act of 4 August 1996 (EUR 500,000 attendance registration threshold, in force 1 March 2016), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2016/02/15/2016022061/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '47b5d4b99062bd676e21d1b3267ced76d2c631df6f1a1e2abe2f36fb28b5a7d6',
+  },
+  {
+    id: 'vat-code-art-53',
+    title: 'VAT Code art. 53 (incl. para. 2bis structured electronic invoices), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/773cb22d-053e-4d4d-ae1f-7ddadab87d78',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'd3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca',
+  },
+  {
+    id: 'pc124-barema-a-2026-02-01',
+    title:
+      'PC 124 barema A (workers travelling by train): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)',
+    url: 'https://www.accg.be/sites/default/files/kb_articles/019fada1-b8a4-48e3-98a5-c51a1bc67da2/nl/01.02.2026%20-Bar%C3%A8me%20A%20-mobilit%C3%A9%20transport.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d',
+  },
+  {
+    id: 'pc124-barema-b-2026-02-01',
+    title:
+      'PC 124 barema B (workers travelling by other means): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)',
+    url: 'https://www.accg.be/sites/default/files/kb_articles/01a13938-d85b-4361-941d-ba663f5ea637/fr/BAREME%20B.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328',
+  },
+  {
+    id: 'vat-royal-decree-3-art-11',
+    title:
+      'VAT royal decree no. 3 of 10 December 1969 on deductions, art. 11: books and documents on investment goods kept 15 years (buildings, art. 9, para. 2) or 25 years (art. 9, para. 3), and the table of investment goods (FisconetPlus, current version)',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/550be805-7f38-46a9-a501-a91d0cb3cf64',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '602b908235cc9ae33b25cce7c7194cca795c456f17f2c25964096efb95b24c44',
+  },
+  {
+    id: 'limosa-royal-decree-2007-03-20',
+    title:
+      'Royal decree of 20 March 2007 executing chapter 8 of title IV of the Programme Act (I) of 27 December 2006 (Limosa): exempted categories of posted workers and self-employed, and the risk sectors for posted self-employed, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/03/20/2007022443/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa',
+  },
+  {
+    id: 'brussels-lez-gazette-2022-07-11',
+    title:
+      'Belgian Official Gazette of 11 July 2022 with the Brussels government decree of 30 June 2022 amending the LEZ decree of 25 January 2018, including the full text of annexes 1 and 2 as replaced (Justel shows them as images)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2022/07/11_1.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c',
+  },
+  {
+    id: 'brussels-lez-decree-2024-03-14',
+    title:
+      'Brussels government decree of 14 March 2024 amending the LEZ decree of 25 January 2018; art. 7 changes one cell of annex 1 (Euro Ve to Euro VIe)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/03/14/2024002730/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e',
+  },
+  {
+    id: 'flemish-permit-government-decree-2015',
+    title:
+      'Flemish government decree of 27 November 2015 implementing the environmental permit decree of 25 April 2014 (Omgevingsvergunningsbesluit) (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1026496/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e',
+  },
+  {
+    id: 'pc124-cao-2022-05-12-basic-safety',
+    title: 'PC 124 CAO of 12 May 2022 on basic safety training (deposit 174204)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2022-010029.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108',
+  },
+  {
+    id: 'pc124-cao-2023-09-14-basic-safety',
+    title:
+      'PC 124 CAO of 14 September 2023 amending the CAO of 12 May 2022 on basic safety training (deposit 183496)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-014162.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be',
+  },
+  {
+    id: 'pc124-cao-2026-03-19-safety-refresher',
+    title:
+      'PC 124 CAO of 19 March 2026 amending the CAO of 12 May 2022: mandatory refresher of basic safety training every 10 years (deposit 199090)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-004236.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '1b89caa90c16cf9520912900d704c3a108e15440cebd6a0470ea776880ec0f00',
+  },
+  {
+    id: 'pc124-cao-2011-10-13-conditions',
+    title:
+      'PC 124 CAO of 13 October 2011 on working conditions (deposit 106851, open-ended): pay before the end of the pay day, without prejudice to the Act of 12 April 1965',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2011-008985.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'b3d9be2263ecc37c4c0d8c31b06861c75a9e316175b534bc2ae71f07561a6602',
   },
 ];
 

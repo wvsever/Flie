@@ -10,21 +10,19 @@ Items 1 to 25, the amendments already built and tested, were accepted by the pro
 
 ## 2. From the reading of 5 December 2026, not built
 
+Items 27, 32, 33, 35 and 43 were accepted by the project owner on 5 December 2026; their ADRs and construction-plan rows record them as they are built.
+
 Proposed changes to accepted designs, grounded in the texts in `legal-sources/`. Accepting one makes it part of the design for the next slice of its ticket.
 
 - [ ] **26.** ADR 0012: [the periods read in the law, shown next to each setting](adr/0012-record-retention.md#proposed-amendment-the-periods-read-in-the-law-shown-next-to-each-setting-5-december-2026)
-- [ ] **27.** ADR 0023: [a pay-period file of at most 16 days](adr/0023-payroll-mappings.md#proposed-amendment-a-pay-period-file-of-at-most-16-days-5-december-2026)
 - [ ] **28.** ADR 0024: [days that are not holiday days](adr/0024-absence-requests.md#proposed-amendment-days-that-are-not-holiday-days-5-december-2026)
 - [ ] **29.** ADR 0032: [next action for a posted worker without a Limosa reference](adr/0032-ready-to-start-check.md#proposed-amendment-next-action-for-a-posted-worker-without-a-limosa-reference-5-december-2026)
 - [ ] **30.** ADR 0035: [day passes, weight classes and estimated standards](adr/0035-low-emission-zones.md#proposed-amendment-day-passes-weight-classes-and-estimated-standards-5-december-2026)
 - [ ] **31.** ADR 0036: [the crew reads the site's permits on Today](adr/0036-site-permits.md#proposed-amendment-the-crew-reads-the-sites-permits-on-today-5-december-2026)
-- [ ] **32.** ADR 0037: [a retention setting for decided receipts](adr/0037-expense-receipts.md#proposed-amendment-a-retention-setting-for-decided-receipts-5-december-2026)
-- [ ] **33.** ADR 0039: [sourced kinds, advice only](adr/0039-safety-qualifications.md#proposed-amendment-sourced-kinds-advice-only-5-december-2026)
 
 Extensions proposed in the [construction plan](belgian-construction-plan.md#delivery-queue) rows, marked *From the 5 December 2026 reading (proposed)*:
 
 - [ ] **34.** [BC2](belgian-construction-plan.md#ticket-bc2): joint liability down the chain, shown as information
-- [ ] **35.** [BC3](belgian-construction-plan.md#ticket-bc3): from 1 January 2027 a check names the project it is for
 - [ ] **36.** [BC4](belgian-construction-plan.md#ticket-bc4): Limosa receipt seen, or the company's own art. 141 report; Flemish statement per direct subcontractor; ten-year insurance as a document kind; safety clause in subcontracts
 - [ ] **37.** [BC5](belgian-construction-plan.md#ticket-bc5): mobility per worker and day, the monthly km detail and the 28,500 km count
 - [ ] **38.** [BC6](belgian-construction-plan.md#ticket-bc6): told not to come or stopped after arrival, and the monthly notice as a next action
@@ -32,7 +30,6 @@ Extensions proposed in the [construction plan](belgian-construction-plan.md#deli
 - [ ] **40.** [BC9](belgian-construction-plan.md#ticket-bc9): provisional and final acceptance dates
 - [ ] **41.** [BC10](belgian-construction-plan.md#ticket-bc10): VAT treatment per invoice line, the renovation rate's statement, reverse-charge wording
 - [ ] **42.** [BC11](belgian-construction-plan.md#ticket-bc11): Dimona at the latest at the start; the Limosa next action
-- [ ] **43.** [BC12](belgian-construction-plan.md#ticket-bc12): replacement days for public holidays and the notice due before 15 December
 - [ ] **44.** [BC15](belgian-construction-plan.md#ticket-bc15): what an agency worker may not replace, as guidance text
 - [ ] **45.** [BC16](belgian-construction-plan.md#ticket-bc16): start notices, the must-start-by date and permits on site
 - [ ] **46.** [BC17](belgian-construction-plan.md#ticket-bc17): the invoice and attestation fields per region
@@ -78,12 +75,10 @@ Built earlier and in use locally; their main decision was never formally accepte
 
 ## 6. Things only the owner can do
 
+Items 73, 75, 76 and 77 are done: the texts are saved in `legal-sources/` (`cleaning-attendance-royal-decree-2024`, `flemish-energy-decree-2009`, `vat-rates-royal-decree-20-coordinated`, the PC 124 scales A and B of 1 February 2026 and the wage scales of 19 March 2026).
+
 Not decisions, but nothing else can replace them. Save each text from a browser and upload it, or commit it under `legal-sources/`.
 
-- [ ] **73.** Save the royal decree of 15 May 2024 (cleaning presence registration) from Justel. Needed for D-D.
 - [ ] **74.** Save the Law of 22 July 2026 (Gazette of 23 September 2026) on special contracts. Needed for D-N.
-- [ ] **75.** Save the Energiedecreet of 8 May 2009 (Codex Vlaanderen); the copy held is the Energiebesluit.
-- [ ] **76.** Save royal decree no. 20 of 20 July 1970 on VAT rates with its articles; the copy held lists only amending acts.
-- [ ] **77.** Save the PC 124 travel scales (barema A and B) and the current wage scales.
 - [ ] **78.** Save Chamber documents DOC 53 3053/001 and DOC 56 0743/009, which the analysis used from a temporary folder.
 - [ ] **79.** Optionally send question R6 (shared devices and badges) to RSZ; the analysis has it in Dutch and English.
