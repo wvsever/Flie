@@ -1801,3 +1801,23 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** with `CHECK_PORT_OFFSET=300` on a machine shared with three other checks, `npm run check` passed build, lint, type checks, format, repository checks, workload, the backup rehearsal and the demo walk, but stopped on 5-second timeouts in unrelated tests (`customer-privacy-api.test.ts`, `erasure-api.test.ts`, `today.spec.ts`). Run alone, step by step: backend 402 unit tests, 770 in workerd and 21 on Node.js passed; frontend 550 tests passed; the demo walk's 20 tests, the bootstrap and Node.js host rehearsals, the smoke test and the bundle check passed. The browser tests first failed 12 of 212 under that load: 11 timed out and passed alone, and the new dossier test looked for a form inside a closed disclosure. Fixed to open it, a full `npm run e2e` then passed all 212 on mobile and desktop in 4.0 min.
 - **Not proven:** CIaO's check digit, whose algorithm is not recorded; physical phones; a deployed installation; the owner's acceptance of the amendments.
 
+## EV-18787110-b1a9-4b9c-a51b-b0c50902b5cd
+
+**Working-time advice**
+
+**Gate** — BC22 ([ADR 0044](adr/0044-working-time-advice.md), proposed 5 December 2026)
+
+**Required evidence** — Notes against the Labour Act's limits, rest, breaks, Sunday, public-holiday and night work worked out from the recorded entries in the company's time zone, each with its article and a next step; derogations shown as unknown once; nothing refused, stored or filed; a supervisor sees notes only for weeks the server already lets them read.
+
+**Owner** — Engineering
+
+**Results: first slice, 5 December 2026** — [ADR 0044](adr/0044-working-time-advice.md), proposed. Local only, synthetic entries; no API or migration change. Linux container, Node 22, merged with `origin/main` at `1c64672`.
+
+- **Rules:** `frontend/src/app/shared/working-time.spec.ts`, 13 tests: 10 h Monday to Thursday and 6 h Friday give 46 h above 40 and four days above 8 but no ceiling; an extra Saturday of 6 h gives 52 h above the 50-hour ceiling; 11:30 without a break gives the 11-hour ceiling and the six-hour break note; a shift to 22:00 then one at 07:00 gives 9 h of rest and night work; the rest before Monday from the week before; two shifts on one day are split work; a Sunday shift gives catch-up rest by the next Saturday, a full day above four hours; a public holiday gives catch-up rest within six weeks; an open session is named and not counted; a shift across midnight counts on its first day; the row summary from daily totals.
+- **Screen:** `frontend/src/app/pages/working-time-notes.spec.ts`, 2 tests: short rest, Sunday work with its due day and night work listed with no button; an ordinary week reads *No notes for this week*.
+- **Browser:** `tests/e2e/timesheets.spec.ts` finds the notes beside the corrections with the week still approvable and passes Axe; `tests/e2e/demo-guide.demo.ts` finds, in Dutch, the Gent worker's 11-hour ceiling and night-work notes for last week.
+- **Demo:** `npm run demo:snapshot` passed every self-check: 4,024 rows in 76 tables as 66 statements.
+- **First download:** 298.95 of 300.00 kB, unchanged; the code is in the lazily loaded timesheets page.
+- **Full check:** the first `CHECK_PORT_OFFSET=820 npm run check` stopped at the repository checks because the feature's Status line did not start with *Partly* and the release notes did not list it; fixed in this change, then run again (results below).
+- **Not proven:** the company's derogations, the catch-up rest ledger, the yearly counts, a specialist's reading, physical phones and a deployed installation.
+
