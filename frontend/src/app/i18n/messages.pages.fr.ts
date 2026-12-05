@@ -2069,6 +2069,18 @@ export const pagesFr: PageMessages = {
     'la façon dont cette personne est occupée n’est pas renseignée. Renseignez-la dans le dossier.',
   'ready.code.posted-without':
     'détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un, et renseignez la référence dans le dossier.',
+  // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.limosa-missing':
+    'détaché en Belgique, sans déclaration Limosa valable renseignée. Demandez le récépissé Limosa de cette personne avant le premier jour, et renseignez sa référence dans le dossier. Si aucun récépissé n’est présenté avant le début du travail, votre entreprise déclare elle-même les données d’identification de cette personne.',
+  'ready.code.limosa-own':
+    'détaché en Belgique, sans déclaration Limosa valable renseignée. Votre entreprise est l’employeur de cette personne. Faites la déclaration Limosa avant le début du travail, et renseignez sa référence dans le dossier.',
+  'ready.limosa.notes': 'À propos de Limosa :',
+  'ready.limosa.employee':
+    'Pour un salarié, cela vaut aussi pour les travailleurs des sous-traitants plus loin dans la chaîne. Votre déclaration ne remplace pas celle de l’employeur.',
+  'ready.limosa.selfEmployed':
+    'Un indépendant, ou son mandataire, fait la déclaration. La construction et le nettoyage sont des secteurs à risque, donc la même chose s’applique, auprès de l’INASTI au lieu de l’ONSS. Pour d’autres travaux, Limosa peut ne pas s’appliquer : vérifiez avant de vous y fier.',
+  'ready.limosa.exemptions':
+    'La dispense de 8 jours pour l’installation de biens livrés ne couvre pas les travaux de construction. Les autres dispenses sont étroites, par exemple un technicien d’un fournisseur étranger qui fait une réparation urgente sur une machine livrée par ce fournisseur, avec un séjour d’au plus 5 jours par mois civil : vérifiez les conditions, puis indiquez l’engagement comme dispensé dans le dossier.',
   'ready.code.qualification-ended':
     'la qualification {label} a expiré le {date}. Renseignez la nouvelle, ou vérifiez avec le travailleur.',
   'ready.code.safety-missing':

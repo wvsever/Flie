@@ -64,3 +64,120 @@ test('a worker reads nothing of the check', async ({ page }) => {
   });
   expect(status).toBe(403);
 });
+
+// ADR 0032 amendment of 5 December 2026: the next action for a posted worker without a Limosa
+// reference, and the notes said once under the list. Synthetic answers, served to the page.
+test('an administrator reads the next step for a posted worker without a Limosa reference', async ({
+  page,
+}) => {
+  await page.route('**/api/v1/ready-check?date=*', (route) => {
+    const date = new URL(route.request().url()).searchParams.get('date') ?? '';
+    const engagement = (ownCompany: boolean) => ({
+      startsOn: '2026-01-01',
+      endsOn: null,
+      postingStatus: 'posted',
+      ownCompany,
+    });
+    const shift = (workerId: string, workerName: string) => ({
+      workerId,
+      workerName,
+      worksiteId: 's1',
+      worksiteLabel: 'Harbour Lane (synthetic)',
+      date,
+    });
+    const a1 = (workerId: string) => ({
+      workerId,
+      kind: 'a1',
+      label: null,
+      validFrom: '2026-01-01',
+      validUntil: null,
+    });
+    return route.fulfill({
+      json: {
+        date,
+        plan: 'draft',
+        unpublished: false,
+        shifts: [shift('w1', 'Piotr (synthetic)'), shift('w2', 'Ana (synthetic)')],
+        workers: [
+          {
+            id: 'w1',
+            displayName: 'Piotr (synthetic)',
+            active: true,
+            engagements: [engagement(false)],
+          },
+          {
+            id: 'w2',
+            displayName: 'Ana (synthetic)',
+            active: true,
+            engagements: [engagement(true)],
+          },
+        ],
+        documents: [a1('w1'), a1('w2')],
+        worksites: [
+          {
+            id: 's1',
+            projectId: null,
+            label: 'Harbour Lane (synthetic)',
+            address: 'Example Street 1, 1000 Example City',
+            timezone: 'Europe/Brussels',
+            latitude: null,
+            longitude: null,
+            officialAttendanceUrl: null,
+            region: 'flanders',
+            state: 'active',
+            version: 1,
+          },
+        ],
+        permits: [],
+        safety: { qualifications: [], requirements: [] },
+      },
+    });
+  });
+  await page.route('**/api/v1/compliance?date=*', (route) => {
+    const date = new URL(route.request().url()).searchParams.get('date') ?? '';
+    return route.fulfill({
+      json: {
+        date,
+        evaluatedAt: `${date}T06:00:00Z`,
+        rules: [],
+        sites: [
+          {
+            worksiteId: 's1',
+            worksiteLabel: 'Harbour Lane (synthetic)',
+            projectId: null,
+            projectLabel: null,
+            inputs: {
+              declarationId: 'd1',
+              declarationVersion: 1,
+              activity: 'construction',
+              amountExclVatCents: null,
+              subcontractingLevels: null,
+              ciaoStartDate: null,
+            },
+            evaluations: [],
+            people: [],
+            kept: [],
+          },
+        ],
+        contractValueShown: true,
+      },
+    });
+  });
+  await signInAs(page, /Alex Admin/);
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Plan' }).click();
+  const section = page.getByRole('region', { name: 'Ready to start' });
+  await section.getByText('Ready to start').click();
+  await expect(section.getByRole('status')).toContainText('0 gaps and 2 open questions');
+  const items = section.locator('.items li');
+  await expect(items.filter({ hasText: 'Piotr (synthetic)' })).toContainText(
+    'Ask for this person’s Limosa receipt before the first day',
+  );
+  await expect(items.filter({ hasText: 'Ana (synthetic)' })).toContainText(
+    'Your company is this person’s employer. Make the Limosa declaration before the work starts',
+  );
+  await expect(section.getByRole('link', { name: 'Open the dossier' })).toHaveCount(2);
+  await expect(section.locator('.notes li')).toHaveCount(3);
+  await expect(section).toContainText('does not cover construction work');
+  await expect(section).not.toContainText('not required');
+  await expectNoAxeViolations(page);
+});

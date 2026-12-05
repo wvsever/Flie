@@ -2014,6 +2014,18 @@ export const pagesEn = {
     'how this person is engaged is not recorded. Record it in the dossier.',
   'ready.code.posted-without':
     'posted to Belgium, with no current {kinds} recorded. Ask your adviser whether one applies, and record the reference in the dossier.',
+  // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.limosa-missing':
+    'posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt before the first day, and record its reference in the dossier. If no receipt is shown before work starts, your company reports this person’s identity data itself.',
+  'ready.code.limosa-own':
+    'posted to Belgium, with no current Limosa declaration recorded. Your company is this person’s employer. Make the Limosa declaration before the work starts, and record its reference in the dossier.',
+  'ready.limosa.notes': 'About Limosa:',
+  'ready.limosa.employee':
+    'For an employee, this also covers workers of subcontractors further down. Your report does not replace the employer’s declaration.',
+  'ready.limosa.selfEmployed':
+    'A self-employed person, or their agent, makes the declaration. Construction and cleaning work are risk sectors, so the same applies, with RSVZ in place of RSZ. For other work Limosa may not apply: check before relying on it.',
+  'ready.limosa.exemptions':
+    'The 8-day exemption for installing delivered goods does not cover construction work. Other exemptions are narrow, for example a technician of a foreign supplier doing an urgent repair on a machine that supplier delivered, staying at most 5 days in a calendar month: check the conditions, then set the engagement to exempt in the dossier.',
   'ready.code.qualification-ended':
     'the qualification {label} ended on {date}. Record the new one, or check with the worker.',
   'ready.code.safety-missing':
