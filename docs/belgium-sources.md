@@ -71,7 +71,7 @@ The UDDI link on the English CIAW page (`/portal/web7/registrysocsec/uddi/...pre
 
 ## Sources added on 3 December 2026
 
-Retrieved on 3 December 2026 for the [open questions analysis](open-questions-analysis-2026-12-03.md), from public pages only, without login, and with nothing sent to any simulation or production service. As above, this is a manifest: no official document is copied into the repository.
+Retrieved on 3 December 2026 for the [open questions analysis](open-questions-analysis-2026-12-03.md), from public pages only, without login, and with nothing sent to any simulation or production service. As above, RSZ's documents and contracts are listed, not copied. Legal acts are different: Belgian official acts are not protected by copyright, so their copies are kept in `legal-sources/`, listed in [legal sources](legal-sources.md).
 
 | Title | Issuer | Version | URL | SHA-256 of the download |
 |---|---|---|---|---|
@@ -126,7 +126,7 @@ What the decree says, read directly (Dutch and French columns):
 - **Articles 3 and 7:** repeal the last sentence of article 7, 4° and article 11, 5° of the 2014 decree; the wording they repeal was not compared.
 - Article 3 of the 2014 decree, the list of registration means, is not changed.
 
-The Gazette PDF is not copied into the repository.
+The Gazette PDF is kept as `legal-sources/royal-decree-2026-09-16.pdf`, with the same hash ([legal sources](legal-sources.md)).
 
 The project owner also supplied Justel's consolidated PDF of the Welfare Act:
 
