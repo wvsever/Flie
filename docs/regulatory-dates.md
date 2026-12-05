@@ -28,7 +28,7 @@ The legal start and RSZ's service start are three months apart. In law, the CIaO
 
 ## EU dates still to read
 
-These come from the [research candidates of 5 December 2026](regulations-details.md#research-candidates-added-on-5-december-2026). Several apply in stages, and none has been read. The dates column stays empty until each regulation's own application article is read.
+These come from the [research candidates of 5 December 2026](regulations-details.md#research-candidates-added-on-5-december-2026). Several apply in stages. Their copies were saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)), but none has been read. The dates column stays empty until each regulation's own application article is read.
 
 | Instrument | Stages to record | Owning entry |
 |---|---|---|

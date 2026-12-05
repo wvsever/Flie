@@ -1749,6 +1749,125 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: 'd3e12bf0341223e30710c4262b63bce20a8db03a716bf1ff5e23d00a18fe2718',
   },
+  {
+    id: 'eu-construction-products-regulation-2024-3110',
+    title: 'Regulation (EU) 2024/3110, construction products, Dutch text as published',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32024R3110',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17',
+  },
+  {
+    id: 'eu-construction-products-regulation-305-2011',
+    title:
+      'Regulation (EU) No 305/2011, construction products, Dutch consolidated text of 29 May 2026',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02011R0305-20260529',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97',
+  },
+  {
+    id: 'eu-reach-regulation-1907-2006',
+    title: 'Regulation (EC) No 1907/2006 (REACH), Dutch consolidated text of 22 June 2026',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02006R1907-20260622',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093',
+  },
+  {
+    id: 'eu-f-gas-regulation-2024-573',
+    title:
+      'Regulation (EU) 2024/573, fluorinated greenhouse gases, Dutch consolidated text of 20 February 2024',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02024R0573-20240220',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964',
+  },
+  {
+    id: 'eu-driving-times-regulation-561-2006',
+    title:
+      'Regulation (EC) No 561/2006, driving times and rest periods, Dutch consolidated text of 31 December 2024',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02006R0561-20241231',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb',
+  },
+  {
+    id: 'eu-tachograph-regulation-165-2014',
+    title: 'Regulation (EU) No 165/2014, tachographs, Dutch consolidated text of 31 December 2024',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02014R0165-20241231',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b',
+  },
+  {
+    id: 'eu-machinery-regulation-2023-1230',
+    title: 'Regulation (EU) 2023/1230, machinery, Dutch consolidated text of 27 July 2026',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02023R1230-20260727',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d',
+  },
+  {
+    id: 'eu-machinery-directive-2006-42',
+    title: 'Directive 2006/42/EC, machinery, Dutch consolidated text of 30 May 2026',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02006L0042-20260530',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690',
+  },
+  {
+    id: 'eu-ai-act-regulation-2024-1689',
+    title: 'Regulation (EU) 2024/1689 (AI Act), Dutch consolidated text of 27 July 2026',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02024R1689-20260727',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0',
+  },
+  {
+    id: 'eu-cyber-resilience-act-2024-2847',
+    title:
+      'Regulation (EU) 2024/2847 (Cyber Resilience Act), Dutch consolidated text of 20 November 2024',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02024R2847-20241120',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51',
+  },
+  {
+    id: 'flemish-soil-decree-2006',
+    title:
+      'Flemish decree of 27 October 2006 on soil remediation and soil protection (Soil Decree), Codex Vlaanderen open data',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1015384/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc',
+  },
+  {
+    id: 'flemish-vlarebo-2007',
+    title:
+      'Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1016744/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad',
+  },
+  {
+    id: 'flemish-heritage-decree-2013',
+    title: 'Flemish decree of 12 July 2013 on immovable heritage, Codex Vlaanderen open data',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1023317/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71',
+  },
+  {
+    id: 'flemish-heritage-government-decree-2014',
+    title:
+      'Flemish government decree of 16 May 2014 executing the Immovable Heritage Decree, Codex Vlaanderen open data',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024695/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
