@@ -486,7 +486,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — E2 (this slice; payroll mappings and reconciliation follow), BC5, BC12.
 
-**Progress, 4 December 2026** — A [proposed amendment](adr/0024-absence-requests.md#amendment-approve-and-remove-the-overlapping-shifts-in-one-step-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): approval may name the overlapping draft shifts, and the server removes them in the same versioned, audited transition, so one timeline holds without a separate trip to the plan.
+**Progress, 4 December 2026** — An [amendment](adr/0024-absence-requests.md#amendment-approve-and-remove-the-overlapping-shifts-in-one-step-4-december-2026), accepted by the owner on 5 December 2026, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): approval may name the overlapping draft shifts, and the server removes them in the same versioned, audited transition, so one timeline holds without a separate trip to the plan.
 
 **Owning detail** — [ADR 0024](adr/0024-absence-requests.md)
 ## D-127da0a2-919a-4f84-937e-93c003683040
@@ -501,7 +501,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — E3; later C4 (vehicle terminals) maps to these vehicles.
 
-**Progress, 4 December 2026** — A [proposed amendment](adr/0021-vehicles-and-mileage.md#amendment-an-administrator-records-a-missed-trip-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): an administrator records a trip a worker missed past the seven days, for that worker, with a reason kept on the trip (migration 0057) and in the audit event; the reading checks are unchanged.
+**Progress, 4 December 2026** — An [amendment](adr/0021-vehicles-and-mileage.md#amendment-an-administrator-records-a-missed-trip-4-december-2026), accepted by the owner on 5 December 2026, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): an administrator records a trip a worker missed past the seven days, for that worker, with a reason kept on the trip (migration 0057) and in the audit event; the reading checks are unchanged.
 
 **Owning detail** — [ADR 0021](adr/0021-vehicles-and-mileage.md)
 
@@ -517,7 +517,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — E2 (this slice), T3, BC5.
 
-**Progress, 4 December 2026** — A [proposed amendment](adr/0023-payroll-mappings.md#amendment-a-missing-code-never-holds-the-file-back-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): a kind of hours without a code, or a week with no version in force, no longer blocks the download. Its lines stay in the file with an empty code, named once on the screen, so the file still reconciles to the minute; versions keep their strictly later Monday.
+**Progress, 4 December 2026** — An [amendment](adr/0023-payroll-mappings.md#amendment-a-missing-code-never-holds-the-file-back-4-december-2026), accepted by the owner on 5 December 2026, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): a kind of hours without a code, or a week with no version in force, no longer blocks the download. Its lines stay in the file with an empty code, named once on the screen, so the file still reconciles to the minute; versions keep their strictly later Monday.
 
 **Owning detail** — [ADR 0023](adr/0023-payroll-mappings.md)
 
@@ -665,7 +665,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC11, BC4.
 
-**Progress, 3 December 2026** — A [proposed amendment](adr/0032-ready-to-start-check.md#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026), awaiting the owner's acceptance, changes who sees the check: supervisors see it on the Obligations page for the published plan at the sites they supervise, and the Overview counts today's and tomorrow's gaps and open questions. Both read one new endpoint, `GET /ready-check`, scoped by the server to the caller's role and assignments and returning only the dossier entries the check needs, instead of the five administrator requests; the check itself stays in the browser.
+**Progress, 3 December 2026** — An [amendment](adr/0032-ready-to-start-check.md#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026), accepted by the owner on 5 December 2026, changes who sees the check: supervisors see it on the Obligations page for the published plan at the sites they supervise, and the Overview counts today's and tomorrow's gaps and open questions. Both read one new endpoint, `GET /ready-check`, scoped by the server to the caller's role and assignments and returning only the dossier entries the check needs, instead of the five administrator requests; the check itself stays in the browser.
 
 **Owning detail** — [ADR 0032](adr/0032-ready-to-start-check.md)
 
@@ -727,7 +727,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC12, and later E2 and BC5 for counting days off.
 
-**Progress, 4 December 2026** — A [proposed amendment](adr/0033-company-calendar.md#amendment-a-reason-is-optional-on-a-day-off-4-december-2026), awaiting the owner's acceptance, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): a shift on a company day off is no longer refused without a reason (`company-day-off` is gone). The form warns and offers an optional reason, kept when given; the week counts shifts on a day off without a reason in a neutral notice.
+**Progress, 4 December 2026** — An [amendment](adr/0033-company-calendar.md#amendment-a-reason-is-optional-on-a-day-off-4-december-2026), accepted by the owner on 5 December 2026, applies [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): a shift on a company day off is no longer refused without a reason (`company-day-off` is gone). The form warns and offers an optional reason, kept when given; the week counts shifts on a day off without a reason in a neutral notice.
 
 **Owning detail** — [ADR 0033](adr/0033-company-calendar.md)
 
@@ -960,7 +960,36 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BC1–BC21, BE1–BE3 and every later rule that reads Belgian law.
 
-**Progress, 4 December 2026** — Four proposed amendments, awaiting the owner's acceptance, remove steps that blocked work without being integrity checks: a reason on a company day off is optional ([ADR 0033](adr/0033-company-calendar.md#amendment-a-reason-is-optional-on-a-day-off-4-december-2026)); a payroll kind without a code no longer holds the file back ([ADR 0023](adr/0023-payroll-mappings.md#amendment-a-missing-code-never-holds-the-file-back-4-december-2026)); an absence is approved and its overlapping draft shifts removed in one step ([ADR 0024](adr/0024-absence-requests.md#amendment-approve-and-remove-the-overlapping-shifts-in-one-step-4-december-2026)); and an administrator records a trip a worker missed ([ADR 0021](adr/0021-vehicles-and-mileage.md#amendment-an-administrator-records-a-missed-trip-4-december-2026)).
+**Progress, 4 December 2026** — Four amendments, accepted by the owner on 5 December 2026, remove steps that blocked work without being integrity checks: a reason on a company day off is optional ([ADR 0033](adr/0033-company-calendar.md#amendment-a-reason-is-optional-on-a-day-off-4-december-2026)); a payroll kind without a code no longer holds the file back ([ADR 0023](adr/0023-payroll-mappings.md#amendment-a-missing-code-never-holds-the-file-back-4-december-2026)); an absence is approved and its overlapping draft shifts removed in one step ([ADR 0024](adr/0024-absence-requests.md#amendment-approve-and-remove-the-overlapping-shifts-in-one-step-4-december-2026)); and an administrator records a trip a worker missed ([ADR 0021](adr/0021-vehicles-and-mileage.md#amendment-an-administrator-records-a-missed-trip-4-december-2026)).
 
 **Owning detail** — [construction plan gates](belgian-construction-plan.md#implementation-gates)
 
+## D-0359eb14-84ab-4728-8281-2b058bb3f0fe
+
+**BC22 to BC28 join the Belgian construction scope**
+
+**Status** — Decided by the project owner on 5 December 2026.
+
+**Decision and reason** — The seven tickets proposed from the 5 December 2026 reading of the texts in `legal-sources/` are part of the delivery queue: working-time advice and catch-up rest (BC22), prior notice and safety coordination per site (BC23), private-customer quotation and contract checks (BC24), public works claims, deadlines and acceptances (BC25), working with another company's crew (BC26), ground works and utility plans (BC27) and Belgian crews working abroad (BC28). Each rests on articles read and recorded in [legal sources](legal-sources.md#what-the-texts-say) and saves the office work it does today by hand.
+
+**Conditions** — Acceptance adds the tickets to the scope; it accepts no design. Each needs its own ADR, accepted by the owner, before it is built, and follows the [implementation gates](belgian-construction-plan.md#implementation-gates) and [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): advice, never a block. Nothing in them is validated by a specialist. The extensions proposed in earlier BC rows and the proposed ADR amendments from the same reading are not covered by this decision.
+
+**Alternatives considered** — Folding them into existing tickets as slices, which would hide new legal sources and acceptance scenarios inside unrelated tickets.
+
+**Affected tickets** — BC22 to BC28.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#delivery-queue)
+
+## D-a3ed2802-fc60-4789-a6de-92a02ebc42f4
+
+**A Catena adapter, off by default, reading first, qualified by a company**
+
+**Status** — Decided by the project owner on 5 December 2026, for BC2. Nothing is built.
+
+**Decision and reason** — Flie builds a Catena adapter from RSZ's published contract (REST `enterpriseWorkContractChain` v1, OpenAPI 1.2.0), with invented test data, off unless a company configures it. It first reads the company's declarations, contracts, subcontracting relationships and remarks and shows them beside the chain typed in Flie, copying only what the administrator chooses; then it lets the declaring contractor declare on an explicit action. An unknown answer is never sent again and is found by search. Flie is open source and each company runs its own installation with its own AI agent, so a company can qualify the adapter in RSZ's simulation with its own access and fix or improve it.
+
+**Alternatives considered** — No integration, with the reference typed by hand (the first wording of D-B in the [5 December analysis](open-questions-analysis-2026-12-05.md#catena-transition-and-migration)); writing before reading.
+
+**Affected tickets** — BC2, and BE3 for qualification.
+
+**Owning detail** — [ADR 0043](adr/0043-catena-adapter.md)

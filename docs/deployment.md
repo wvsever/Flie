@@ -109,7 +109,7 @@ To offer several providers ([ADR 0014](adr/0014-several-sign-in-providers.md)), 
 
 The `id` uses lowercase letters, digits and hyphens. The `name` appears on the button, as in **Sign in with First ID**. Put the client secrets in one secret with `npx wrangler secret put OIDC_CLIENT_SECRETS --env <target>`, as a JSON object keyed by provider id, for example `{ "first": "<secret>" }`. If the list or the secrets cannot be read, the installation offers no provider and the sign-in page says sign-in is not set up. A member signs in with the provider they accepted their invitation with; to change provider, deactivate the member and invite them again.
 
-Account providers that follow the standard, such as Google and Microsoft personal accounts, can be listed directly. Sign in with Apple and Facebook's web login are not supported directly; a company that wants them uses a broker service that presents one standard issuer. No real provider has been tested yet.
+Account providers that follow the standard, such as Google and Microsoft personal accounts, can be listed directly. Sign in with Apple and Facebook's web login are not supported directly; a company that wants them uses a broker service that presents one standard issuer. On the hosted demo, Google, a personal Microsoft account and a code by email through Auth0 signed in on 2 December 2026 ([evidence](test-and-release-evidence-details.md#ev-c6322b48-19aa-4e89-ad15-395f5e37f8f7)); a Microsoft work or school account and a company's own production installation have not been tested.
 
 The first administrator must exist before anyone can invite. Create them with the bootstrap command, which prints a one-time invitation link:
 

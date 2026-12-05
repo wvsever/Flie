@@ -80,3 +80,9 @@ The agency invoice comparison still compares an invoice with the whole approved 
 ### Before release
 
 Confirm the default and the `mark` column with one payroll office or pilot company, as the open question's criterion asks; until then the release notes list it as not confirmed.
+
+## Update, 5 December 2026: the Act of 24 July 1987
+
+A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
+
+An agency worker may not replace a worker on temporary unemployment for bad weather or economic reasons as a replacement (art. 1 § 2, 1°); the user company bears working time, work rules and presence registration during the assignment (art. 19, and art. 39 of the Programme Act of 26 December 2022, which matches art. 31octies for construction); instructions to another employer's workers need a written contract listing them (art. 31). Dimona for an agency worker names the user's RSZ number and the assignment dates (royal decree of 5 November 2002, art. 6), which is context for [Q-98da0e39-f7df-4816-8979-129e392d5f4f](../open-questions-details.md#q-98da0e39-f7df-4816-8979-129e392d5f4f) but does not answer it ([legal sources](../legal-sources.md#lending-workers-and-agency-work-act-of-24-july-1987)).

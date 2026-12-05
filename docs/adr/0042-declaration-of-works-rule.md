@@ -123,10 +123,16 @@ Recorded, not changed:
 
 ## Amendment: the chain decides the role (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. Follows the owner's rule that legal rules advise and reuse what Flie holds ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data. Follows the owner's rule that legal rules advise and reuse what Flie holds ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
 
 The AI review above made the rule unknown (`contract-role-conflict`) when the chain marks the company with another role than the project's own field. That asked the office to keep two records of one fact in step, and the project's field is now hidden once the chain marks the company ([ADR 0030 amendment](0030-project-chain.md#amendment-one-reference-rule-the-chain-decides-and-a-sites-declaration-starts-from-it-4-december-2026)), so the conflict could not be resolved on the page. Changed:
 
 - **Where the chain marks the company, its role there is the company's role.** The server no longer reads the project's role field then: the evaluation's `contractRole` input is empty and `chainRole` decides. Only where no chain marks the company does the project's role speak, as before. The rule's code and version are unchanged; what changed is which stored fact feeds it, so a record kept with both roles goes stale and can be kept again.
 - **What stays unknown.** A chain that marks the company as the client still leaves the rule unknown under `contract-role-conflict`, now worded as that case: the declaration is a contractor's duty, and the chain may be wrong. A chain that does not mark the company still leaves the subcontractor count unknown.
 - **What it can change.** A project whose field said *subcontractor* while its chain marks the company as main contractor is now evaluated as main contractor, so it can read *required* or *not applicable* where it read *unknown*. The chain is the more detailed record of the two, and the obligations card names its source (*from the chain*).
+
+## Update, 5 December 2026: the Welfare Act's prior notice is art. 6ter
+
+A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
+
+The Welfare Act's *voorafgaande aangifte* is art. 6ter (from 1 January 2014): a declaration through the art. 30bis channel whose third paragraph lets the King name the cases where it is required for safety and health; art. 30 of the royal decree of 27 December 2007 refers to its implementing decrees. None was among the texts read. The fact *needs a prior notice* (royal decree of 25 January 2001, art. 45) may therefore not be what art. 30bis § 1, 1°, b) means. The rule's reading stays, because it can only say *required* more often; the specialist question now names art. 6ter ([legal sources](../legal-sources.md#safety-coordination-and-the-post-intervention-file-royal-decree-of-25-january-2001)).

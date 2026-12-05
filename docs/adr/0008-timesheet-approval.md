@@ -33,6 +33,6 @@ Approved figures are reproducible, and every change is visible in the audit trai
 
 ## Amendment: approve all ready weeks (4 December 2026)
 
-Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+Status: proposed on 4 December 2026, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
 
 When two or more people's weeks can be approved as they are (nothing running, nothing without a site, nothing outside the reviewer's scope, time recorded), the review page offers **Approve all ready weeks (n)**. It sends, one after another, the same request as each row's **Approve week**, with the revision the reviewer sees, so the server checks every week exactly as before; a week that changed meanwhile is refused for its own revision and stays as it was, and the page says how many were approved. No server change.

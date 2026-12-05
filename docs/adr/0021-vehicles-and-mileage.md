@@ -24,10 +24,16 @@ Mileage is as accurate as the readings people type; the checks catch overlaps an
 
 ## Amendment: an administrator records a missed trip (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Implemented locally with synthetic data.
+Status: proposed, accepted by the project owner on 5 December 2026. Implemented locally with synthetic data.
 
 A worker records a trip up to seven days back, and the message for an older day said to ask an administrator, but administrators could only correct existing trips, not add one, so a forgotten trip was lost for good. The seven days are Flie's own limit on what a worker may backdate, not law; under the owner's decision [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) Flie must not leave a step the office cannot finish.
 
 - **`POST /trips`, administrators only.** An administrator records a trip for a named worker on any day up to today, with a reason of 3 to 500 characters (**Record a missed trip** on the Trips page). The integrity checks of a worker's own trip apply to that worker: the vehicle must be theirs that day, a site must be one they are assigned to that day, and the readings may not overlap or go back against another trip of the vehicle, re-checked inside the insert. No later day.
 - **Who and why stay on the record.** The administrator is `recordedBy`; the reason is kept on the trip (`late_reason`, migration `0057`, NULL for every trip a worker recorded), shown under the trip as *Recorded later by an administrator*, included in the worker's data export, and written in the audit event `trip.recorded-for-worker` with the worker and vehicle. The client chooses the id, so a replay returns the stored trip and the same id with other values is `mutation-reused`. Supervisors and workers are refused (403); a worker's own seven-day window is unchanged.
 - **Message.** The worker's refusal for an older day now says an administrator can still record the trip, on Trips.
+
+## Update, 5 December 2026: trips measure a vehicle, not a worker's mobility
+
+A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
+
+E3's odometer trips measure a vehicle. The PC 124 travel agreement counts each worker's total daily distance by the company's own method, with different rates for passengers, drivers alone and drivers carrying staff ([legal sources](../legal-sources.md#pc-124-travel-and-mobility-amounts-collective-agreements-of-2019-2023-and-2026)). [BC5](../belgian-construction-plan.md#ticket-bc5) therefore needs a separate mobility record per worker and day; E3's trips could prefill the driver's kilometres on days the driver drives an assigned vehicle. This decision is unchanged.

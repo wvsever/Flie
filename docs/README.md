@@ -23,6 +23,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Project decisions and their status | [docs/decisions.md](decisions.md) |
 | Open questions, owners and resolution criteria | [docs/open-questions.md](open-questions.md) |
 | Open questions: analysis of 3 December 2026 (evidence, options and recommendations) | [docs/open-questions-analysis-2026-12-03.md](open-questions-analysis-2026-12-03.md) |
+| Open questions: analysis of 5 December 2026 (options at no cost, decisions awaiting the owner, questions ready to send) | [docs/open-questions-analysis-2026-12-05.md](open-questions-analysis-2026-12-05.md) |
+| Decisions awaiting the owner: one checklist | [docs/owner-decisions.md](owner-decisions.md) |
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
 | Delivery and operational risks | [docs/risks.md](risks.md) |
@@ -59,6 +61,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Expense receipts decision | [docs/adr/0037-expense-receipts.md](adr/0037-expense-receipts.md) |
 | Counterparty withholding checks decision | [docs/adr/0041-counterparty-withholding-checks.md](adr/0041-counterparty-withholding-checks.md) |
 | Declaration of works rule decision | [docs/adr/0042-declaration-of-works-rule.md](adr/0042-declaration-of-works-rule.md) |
+| Catena adapter decision | [docs/adr/0043-catena-adapter.md](adr/0043-catena-adapter.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |
@@ -71,7 +74,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Contribution workflow | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | Branch rules and required reviews | [docs/repository-protection.md](repository-protection.md) |
 | Pull request checklist | [.github/pull_request_template.md](../.github/pull_request_template.md) |
-| Belgian construction expansion (BC1–BC21) | [docs/belgian-construction-plan.md](belgian-construction-plan.md) |
+| Belgian construction expansion (BC1–BC28) | [docs/belgian-construction-plan.md](belgian-construction-plan.md) |
 | Belgian market evidence and pilot hypotheses | [docs/market-research.md](market-research.md) |
 | Competitor review and discovery | [docs/competitors.md](competitors.md) |
 | Belgian regulatory applicability and research | [docs/regulations.md](regulations.md) |

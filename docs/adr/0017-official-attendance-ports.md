@@ -60,3 +60,10 @@ BE1 showed that both Belgian services can be signed for in a Worker. Before any 
 - **Decision.** `timingProblem` takes a CIAW presence for the company's today only; tomorrow and past days are refused with `date-not-allowed`. The official attendance page offers **Register presence** for today only. The rule applies at once rather than from 1 January 2027: registering today was always allowed, so nothing lawful is lost.
 - **Consequences.** An administrator can no longer register tomorrow's crew the evening before. Until the CIaO start date, the day's presence must be registered on the day itself, before work begins.
 
+## Update, 5 December 2026: the CIaO start's instrument and the cleaning start date
+
+A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
+
+- **Construction start.** The royal decree of 16 September 2026 (Gazette of 25 September 2026), art. 8, brings arts. 124 to 131 of the Programme Act of 30 May 2026 into force on 1 January 2027. No text read names 1 April 2027, which is in RSZ's notice only. The instrument is now recorded; the start stays the configured `CIAO_START_DATE`, and Flie claims no tolerance RSZ may announce ([legal sources](../legal-sources.md#cleaning-presence-registration-programme-act-of-26-december-2022)).
+- **Cleaning start.** The Programme Act of 26 December 2022, art. 48, brings the cleaning presence registration into force on a date the King sets "and at the latest on 1 January 2024". The 1 September 2024 used in the Decision above and in the cleaning rule version has no recorded instrument. It is an open question, not a code change, until a person records the royal decree or other source. Art. 49 of the same act, on a date still to be set, removes the thresholds for cleaning; a new rule version would apply from that date.
+- Since 11 April 2026, a contractor or employer who registers themself records arrival and departure only (art. 38, second paragraph, as amended by the Act of 16 March 2026).

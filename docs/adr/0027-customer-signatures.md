@@ -30,3 +30,9 @@ Proposed on 2 December 2026 and accepted by the project owner on 3 December 2026
 - **Nothing new on the server.** The copy is made in the browser from what the server already returns for the order, its material and its signatures. Flie sends no e-mail, stores no file and adds no service, so it stays free on a demo.
 - **Only the current signature.** The copy is offered for the signature that covers the order's last completion, so its content is the content signed. An earlier signature shows no copy.
 - **Not in this amendment:** e-mailing the copy, a server-made PDF, and a copy of an earlier version.
+
+## Update, 5 December 2026: the eIDAS Regulation
+
+A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
+
+Art. 25(1) of Regulation (EU) No 910/2014 says an electronic signature may not be denied legal effect or admissibility solely because it is electronic or not qualified; recital 49 leaves its effect to national law; art. 26 sets the tests for an advanced signature, which a signature drawn with a finger does not meet ([legal sources](../legal-sources.md#eidas-and-the-customers-signature-regulation-eu-no-9102014)). Flie presents its signature as neither advanced nor qualified, and "Flie claims no legal effect" stands. Belgian evidence law and the amendments by Regulation (EU) 2024/1183 were not read.

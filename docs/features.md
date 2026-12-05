@@ -63,4 +63,11 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-10962736-98ef-49d7-98f7-f708036e137d](feature-details.md#feat-10962736-98ef-49d7-98f7-f708036e137d) | Snag list at handover |
 | [FEAT-ba0de658-1a49-4851-a35d-363c67174b8f](feature-details.md#feat-ba0de658-1a49-4851-a35d-363c67174b8f) | Multilingual crew messages |
 | [FEAT-0be340a2-436a-47e5-a7f8-27ea430e5779](feature-details.md#feat-0be340a2-436a-47e5-a7f8-27ea430e5779) | Low-emission zone check for vehicles |
+| [FEAT-efc81121-e139-4548-b4bd-d2f8aec2e05b](feature-details.md#feat-efc81121-e139-4548-b4bd-d2f8aec2e05b) | Working-time advice and catch-up rest |
+| [FEAT-fec030f5-4c9a-45bd-afae-897fa5947227](feature-details.md#feat-fec030f5-4c9a-45bd-afae-897fa5947227) | Prior notice and safety coordination per site |
+| [FEAT-ddc05538-49b8-4f64-9f32-c2fb45ed9a5c](feature-details.md#feat-ddc05538-49b8-4f64-9f32-c2fb45ed9a5c) | Private-customer quotation and contract checks |
+| [FEAT-90c56f52-e469-4ad2-ab2e-ee552b723048](feature-details.md#feat-90c56f52-e469-4ad2-ab2e-ee552b723048) | Public works claims, deadlines and acceptances |
+| [FEAT-457e4686-f17b-42f7-88e3-576eefad0a45](feature-details.md#feat-457e4686-f17b-42f7-88e3-576eefad0a45) | Working with another company's crew |
+| [FEAT-66a7f551-9e76-4549-9673-01c9322f1074](feature-details.md#feat-66a7f551-9e76-4549-9673-01c9322f1074) | Ground works and utility plans |
+| [FEAT-3a312cde-7c7c-4aca-852e-51a884673801](feature-details.md#feat-3a312cde-7c7c-4aca-852e-51a884673801) | Belgian crews working abroad |
 | [FEAT-ef99d59c-91d3-4194-8db8-c0dd48dcf426](feature-details.md#feat-ef99d59c-91d3-4194-8db8-c0dd48dcf426) | Authenticated demo reviewer and persona switching |

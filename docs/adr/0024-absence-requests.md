@@ -26,10 +26,16 @@ Not in this slice: payroll mappings and the reconciliation of exported totals (E
 
 ## Amendment: approve and remove the overlapping shifts in one step (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Implemented locally with synthetic data.
+Status: proposed, accepted by the project owner on 5 December 2026. Implemented locally with synthetic data.
 
 The decision above refused approval while a draft shift overlapped the request and told the administrator to move or remove it first, but the list offered no action and the administrator had to find each shift on the plan below. One timeline stays an integrity rule: a worker is never both planned and on approved leave at the same time. What added work was the extra round trip, which the owner's decision [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) asks Flie to remove.
 
 - **One server transition.** The approval may name the overlapping draft shifts in `removeShifts`. When it names every draft shift of the worker that overlaps the requested time, the server approves the request, adds its absence days and deletes those shifts in the same D1 batch, guarded by the request's version and the change row, so either all of it happens or none. Each removed shift gets a `shift.delete` audit event by the approving administrator, with the request's id in its metadata. A list that leaves out an overlapping shift is still `overlapping-shift` with the shift ids; ids that are not the worker's overlapping draft shifts are ignored and never deleted; `removeShifts` on a refusal or cancellation is 422 `not-allowed`. A replayed mutation id replays the approval and changes nothing more.
 - **On the screen.** A pending request with overlapping shifts lists them in a neutral notice that says approving removes them, and that a shift to keep should be moved on the plan first. Its button reads **Approve and remove the shifts**; after it, the notice asks to publish the plan so workers see the change. Published-only overlaps work as before.
 - **Unchanged.** Who may approve, self-approval, versions, the published plan and its revisions: a removed shift leaves the published plan only at the next publish.
+
+## Proposed amendment: days that are not holiday days (5 December 2026)
+
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance. Nothing is built. The decision above stays in force; nothing here has been validated by a specialist.
+
+Public holidays, their replacement days and rest days imposed by working-time rules are not annual holiday days, and holiday is not taken in half days except in listed cases (royal decree of 30 March 1967, arts. 64 and 68; [legal sources](../legal-sources.md#working-time-public-holidays-and-pay-timing-labour-act-of-16-march-1971-and-related-acts)). Proposal: when a holiday request covers a day in the company calendar ([ADR 0033](0033-company-calendar.md)), the form and the administrator's list say so, and the payroll file exports that day under the calendar's kind, not as holiday; a half-day request shows a neutral note; and the office sees whether each worker has two continuous weeks planned between 1 May and 31 October (art. 64). Nothing is refused.
