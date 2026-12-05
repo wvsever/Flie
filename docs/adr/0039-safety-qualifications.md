@@ -40,7 +40,7 @@ The Plan page listed one warning per worker, site and day, so a worker planned a
 
 ## Proposed amendment: sourced kinds, advice only (5 December 2026)
 
-Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day; corrected on 5 December 2026 after an AI second reading. Nothing is built yet, and the decision above applies until it is. Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day; corrected on 5 December 2026 after an AI second reading. Nothing is built yet, and the decision above applies until it is. Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026). On 5 December 2026 the owner decided that the line does not wait for a safety professional's validation, which the project cannot obtain; it is shown as advice with its source ([D-f7c4af95-289d-4999-aaf3-792c8f543e82](../decisions-details.md#d-f7c4af95-289d-4999-aaf3-792c8f543e82)).
 
 This section is an AI reading of the saved texts, not legal validation. The project owner has no human legal adviser. Under [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) everything below is advice: it never blocks planning, publishing or recording hours, and it adds no field a person must fill in. Flie never says that a training is valid or that nothing is required. It says what is recorded, what a text says, and what is unknown.
 

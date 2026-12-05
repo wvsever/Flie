@@ -1060,3 +1060,21 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — E2 and BC5 (payroll file), BC8 (the worker field, shared with the PC 124 refresher date), BC12 (calendar).
 
 **Owning detail** — [ADR 0024 amendment](adr/0024-absence-requests.md#proposed-amendment-days-that-are-not-holiday-days-5-december-2026)
+
+## D-f7c4af95-289d-4999-aaf3-792c8f543e82
+
+**Advice is shown without waiting for a specialist: estimated Euro standard per zone region, Limosa notes, no safety-professional gate**
+
+**Status** — Decided by the project owner on 5 December 2026, on recommendations from an AI reading of the saved texts (not legal validation). Not built.
+
+**Decision and reason** — The owner has no lawyer or safety professional, so a condition that waits for one would hold advice back for good; [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681) prefers advice shown with its source and its unknowns.
+
+- **Low-emission zones** ([ADR 0035](adr/0035-low-emission-zones.md#proposed-amendment-day-passes-weight-classes-and-estimated-standards-5-december-2026)): where the regional tables differ, Flie estimates a Euro standard with the table of the zone's own region, when the administrator has recorded that region in an optional field; otherwise, and for cells the saved copies leave in doubt, it gives none. Each region's instrument tells its authority to fall back on the first registration date, and Antwerp and Ghent adopt the Flemish decree. An estimate still never counts as allowed. The dates ship as an AI reading with their source.
+- **Limosa** ([ADR 0032](adr/0032-ready-to-start-check.md)): the `ownCompany` item stays (art. 139 puts the declaration on the employer); the note on employees is cut to subcontractors further down; the self-employed note says the person or their agent declares (art. 153) and drops an example found in no text; the exemptions note leads with the statement the decree settles (art. 1, 2°) and gives the repair exemption its conditions (art. 1, 3°).
+- **Safety training** ([ADR 0039](adr/0039-safety-qualifications.md)): the dropped condition that waited for a safety professional's validation does not return; the line keeps saying *the decree asks for this* with its article, never *required here for certain*.
+
+**Alternatives considered** — No estimate where the regions differ; the second reading's notes left out or kept as they were; the validation condition restored.
+
+**Affected tickets** — BC21, BC11, BC8.
+
+**Owning detail** — the ADRs linked above.

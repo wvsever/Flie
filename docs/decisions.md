@@ -78,3 +78,4 @@
 | [D-e93d06d7-c357-412e-bac6-2054e437c246](decisions-details.md#d-e93d06d7-c357-412e-bac6-2054e437c246) | The BC tickets are built to their full depth, not stopped at the manual step |
 | [D-bf59c872-9df9-4bde-b484-8a3a0a404375](decisions-details.md#d-bf59c872-9df9-4bde-b484-8a3a0a404375) | Flie may suggest withholding and pay amounts, never pay or file them |
 | [D-77d4c828-59f9-4b07-99e7-8f5228b28db8](decisions-details.md#d-77d4c828-59f9-4b07-99e7-8f5228b28db8) | A rest day or public holiday inside an approved holiday is exported under its own kind for a worker the company marked as covered |
+| [D-f7c4af95-289d-4999-aaf3-792c8f543e82](decisions-details.md#d-f7c4af95-289d-4999-aaf3-792c8f543e82) | Advice is shown without waiting for a specialist: estimated Euro standard per zone region, Limosa notes, no safety-professional gate |
