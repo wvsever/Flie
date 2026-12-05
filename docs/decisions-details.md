@@ -1044,3 +1044,19 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC3, BC5, BC10, BC22, and the payroll export of [ADR 0023](adr/0023-payroll-mappings.md). Replaces the sentence of [D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00](#d-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00) that an accountant reviews the withholding table before a rule: a rule now needs its recorded instruments, and its suggestions are labelled as not validated.
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#implementation-gates)
+
+## D-77d4c828-59f9-4b07-99e7-8f5228b28db8
+
+**A rest day or public holiday inside an approved holiday is exported under its own kind for a worker the company marked as covered**
+
+**Status** — Decided by the project owner on 5 December 2026 (option C). Settles the open question in the [ADR 0024 amendment](adr/0024-absence-requests.md#proposed-amendment-days-that-are-not-holiday-days-5-december-2026) and accepts the optional worker field proposed in the [ADR 0039 amendment](adr/0039-safety-qualifications.md). Not built.
+
+**Decision and reason** — Payroll tells these days apart by code: the PC 124 rest-day agreements declare rest days under code 12 and holiday days under codes 2 and 3 (agreement of 10 February 2022, art. 10, 2°; agreement of 28 October 2025, art. 14, 2°), and a public holiday or rest day may not be counted as a holiday day (royal decree of 30 March 1967, art. 68). A payroll file that keeps such a day as a holiday line would, once mapped, give it the holiday code. So, in the payroll file of [ADR 0023](adr/0023-payroll-mappings.md), a day of an approved holiday that is a public holiday in the company calendar, or a collective rest day there for a worker the company has marked as a blue-collar worker of a PC 124 employer, is exported as a public-holiday or rest-day line with the same approved minutes, and the version's mapping gives its code. A building-holiday day stays a holiday line, since it is annual holiday. For a worker not so marked, a rest day stays a holiday line, with the column naming the day and the screen pointing it out.
+
+**Conditions** — Flie decides no coverage: the mark is the company's, optional and editable, and the company calendar holds the company's own regime. Flie counts no holiday balance and computes no amount. The minutes move between kinds only, so the file still reconciles to the minute. A kind without a code in the version in force keeps an empty code, as for every other kind. AI reading of the texts, not legal validation.
+
+**Alternatives considered** — A: every day stays a holiday line with a column naming it, which an automated import would book as holiday. B: every calendar day moves to the calendar's kind, which would give white-collar staff and workers of the other regime a rest-day code on a working day.
+
+**Affected tickets** — E2 and BC5 (payroll file), BC8 (the worker field, shared with the PC 124 refresher date), BC12 (calendar).
+
+**Owning detail** — [ADR 0024 amendment](adr/0024-absence-requests.md#proposed-amendment-days-that-are-not-holiday-days-5-december-2026)
