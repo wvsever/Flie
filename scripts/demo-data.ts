@@ -1802,8 +1802,9 @@ async function withholdingChecks(): Promise<{ checks: number; counterparties: nu
 }
 
 /**
- * The dossier (BC4, ADR 0031): the roofer's insurance ending soon, one roofer posted to Belgium
- * with an A1 that ends next week and no Limosa recorded, the other exempt on the adviser's word,
+ * The dossier (BC4, ADR 0031): the roofer's liability insurance ending soon and its accident
+ * insurance ended, one roofer posted to Belgium with an A1 that ends next week and no Limosa
+ * recorded, the other exempt on the adviser's word,
  * the electrician's worker employed in Belgium with a qualification, the electrician's
  * insurance ended, and the company's own crew employed in Belgium. Synthetic references only; nothing is checked with any service.
  */
@@ -1847,6 +1848,9 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
     kind: 'accident-insurance',
     reference: 'SYNTH-POLICY-0002',
     validFrom: setupDate,
+    // Ended last week, so Tom Wouters sees it on Rijwoning Brugge's Papers on file, next to the
+    // posted roofer's A1 ending next week (ADR 0031 amendment of 4 December 2026).
+    validUntil: addDays(today, -4),
   });
   await add({
     employerId: employerIds.electrician,

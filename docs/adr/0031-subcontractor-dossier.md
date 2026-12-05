@@ -90,3 +90,13 @@ Status: proposed on 4 December 2026, accepted by the project owner on 5 December
 **Alternatives considered.** A **Dossier** entry in the supervisor's menu covering all their sites at once: a supervisor has four tabs, so a fifth fits the tab bar, but it adds a route and a menu entry to the first download, which has under a kilobyte left, and repeats each person per site. Widening `GET /ready-check`: it only covers planned shifts on two days and is shaped for the check. Leaving work permits out: more cautious, since a work permit hints that a person is not from the EU, but a supervisor would then not learn that a permit has ended.
 
 **Not in this slice.** References, copies, notes or who checked; any change by a supervisor; a count or reminder for supervisors, and reminders by e-mail; KBO working partners and helpers; Dimona references; a worker's view of their own documents (they have them in their personal data export).
+
+### Implementation notes (5 December 2026)
+
+Built locally with synthetic data. Where the build differs in detail from the amendment, as accepted:
+
+- **The engagement shown** is the one that covers today, or else the earliest that starts within the next 30 days, so that a person assigned ahead of their first day is not shown as having no engagement; the page then says when it starts and works out the posted question from that day, as the Dossier page does.
+- **An archived employer** is still named on its worker's row, but its papers are not read or shown.
+- **The section** also tells the supervisor to ask the office to record or correct a paper, and names the day validity is worked out for. A worker kind with no entry is listed once per person as *Not recorded*.
+- **The read** uses the existing lists of workers, engagements and employers, one query each, and one query for the documents with the ids passed as one JSON parameter, so D1's parameter limit does not apply. The first download stays at 298.95 kB; the site page's lazily loaded chunk grew by about 7 kB.
+

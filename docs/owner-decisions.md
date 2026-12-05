@@ -6,7 +6,7 @@ Everything that waits for the project owner's decision, in one place, as of 5 De
 
 ## 1. Already built and tested (decided)
 
-Items 1 to 25, the amendments already built and tested, were accepted by the project owner on 5 December 2026 and are recorded in their ADRs. The numbers of the items below stay as they were. Item 80, the [ADR 0031 amendment](adr/0031-subcontractor-dossier.md#amendment-a-supervisors-view-of-validity-on-the-site-page-4-december-2026) for a supervisor's view of dossier validity on the site page, was accepted the same day and is being built.
+Items 1 to 25, the amendments already built and tested, were accepted by the project owner on 5 December 2026 and are recorded in their ADRs. The numbers of the items below stay as they were. Item 80, the [ADR 0031 amendment](adr/0031-subcontractor-dossier.md#amendment-a-supervisors-view-of-validity-on-the-site-page-4-december-2026) for a supervisor's view of dossier validity on the site page, was accepted the same day and is built locally.
 
 ## 2. From the reading of 5 December 2026, not built
 
