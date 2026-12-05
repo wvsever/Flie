@@ -878,6 +878,46 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e',
   },
+  {
+    id: 'civil-code-book-7-act-2026',
+    title: 'Act of 22 July 2026 inserting Book 7 special contracts into the Civil Code and amending the Breyne Act, the ten-year liability insurance Act and other acts (Belgian Official Gazette 23 September 2026, in force 1 September 2027), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/07/22/2026005775/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66',
+  },
+  {
+    id: 'civil-code-book-7-2026',
+    title: 'Civil Code Book 7 special contracts (incl. title 4 service and building contracts), in force 1 September 2027, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/07/22/2026A05775/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e',
+  },
+  {
+    id: 'vat-rates-royal-decree-20-coordinated',
+    title: 'Royal decree no. 20 of 20 July 1970 on VAT rates, articles and annex, unofficial coordination no. 39 (last amended by RD of 14 February 2026), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/52d3e79e-132b-4ac6-8ce6-fb79b9634d59',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc',
+  },
+  {
+    id: 'flemish-energy-decree-2009',
+    title: 'Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1018092/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c',
+  },
+  {
+    id: 'pc124-minimum-wages-2026',
+    title: 'Joint committee 124 (construction) minimum hourly wages by category, in force on 5 December 2026 (FOD WASO minimumlonen.be)',
+    url: 'https://www.minimumlonen.be/document.html?jcId=c206d961982d4ec6b997c7a485e0bf32&date=05%2F12%2F2026',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'bf2f82f9346a3bb599aca5fa63af440b07eb5a3a49d2872a672ca2a763f1de16',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');

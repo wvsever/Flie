@@ -194,6 +194,11 @@ The checklist calls the code "Sociaal Strafwetboek van 2 juni 2010". Justel's li
 | `brussels-renovation-premiums-ministerial-decree-2022` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022032301/justel), Justel consolidated text, saved from Chrome, text updated to 20 January 2023 | browser | 16,555 | `1bc4d0d318af55935c9c3db11f31dc09e6440daab1bc724b15211a64920bcd28` |
 | `walloon-road-works-decree-2009` | [Wallex](https://wallex.wallonie.be/eli/loi-decret/2009/04/30/2009202577), consolidated text, French, HTML page | fetch | 181,989 | `95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b` |
 | `walloon-housing-premiums-decree-2019` | [Wallex](https://wallex.wallonie.be/eli/arrete/2019/04/04/2019203007), consolidated text, French, HTML page | fetch | 119,350 | `8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e` |
+| `civil-code-book-7-act-2026` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2026/07/22/2026005775/justel), act as published, HTML page | fetch | 206,344 | `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66` |
+| `civil-code-book-7-2026` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2026/07/22/2026A05775/justel), consolidated text, HTML page | fetch | 172,380 | `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e` |
+| `vat-rates-royal-decree-20-coordinated` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/52d3e79e-132b-4ac6-8ce6-fb79b9634d59), coordinated text HTML from the JSON answer | fetch | 655,207 | `dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc` |
+| `flemish-energy-decree-2009` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1018092/VolledigDocument), JSON | fetch | 2,026,288 | `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c` |
+| `pc124-minimum-wages-2026` | [minimumlonen.be](https://www.minimumlonen.be/document.html?jcId=c206d961982d4ec6b997c7a485e0bf32&date=05%2F12%2F2026), wage scales on 5 December 2026, HTML page | fetch | 110,922 | `bf2f82f9346a3bb599aca5fa63af440b07eb5a3a49d2872a672ca2a763f1de16` |
 
 ## What the texts say
 
