@@ -60,6 +60,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Expense receipts decision | [docs/adr/0037-expense-receipts.md](adr/0037-expense-receipts.md) |
 | Counterparty withholding checks decision | [docs/adr/0041-counterparty-withholding-checks.md](adr/0041-counterparty-withholding-checks.md) |
 | Declaration of works rule decision | [docs/adr/0042-declaration-of-works-rule.md](adr/0042-declaration-of-works-rule.md) |
+| Catena adapter decision (proposed) | [docs/adr/0043-catena-adapter.md](adr/0043-catena-adapter.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |
