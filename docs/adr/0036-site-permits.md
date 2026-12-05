@@ -31,7 +31,7 @@ Not in this slice: uploading the document, reminders by e-mail or push, a worker
 
 ## Amendment: who issued a permit is optional (4 December 2026)
 
-Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+Status: proposed on 4 December 2026, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
 
 **Issued by** is no longer required: the office records the permit's kind and days, and adds the municipality or road authority when it helps. Migration 0060 makes `site_permits.authority` nullable by rebuilding the small table with the same checks and index; existing permits keep their authority. A permit without one shows none.
 

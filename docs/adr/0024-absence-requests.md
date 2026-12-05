@@ -26,7 +26,7 @@ Not in this slice: payroll mappings and the reconciliation of exported totals (E
 
 ## Amendment: approve and remove the overlapping shifts in one step (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Implemented locally with synthetic data.
+Status: proposed, accepted by the project owner on 5 December 2026. Implemented locally with synthetic data.
 
 The decision above refused approval while a draft shift overlapped the request and told the administrator to move or remove it first, but the list offered no action and the administrator had to find each shift on the plan below. One timeline stays an integrity rule: a worker is never both planned and on approved leave at the same time. What added work was the extra round trip, which the owner's decision [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) asks Flie to remove.
 

@@ -43,7 +43,7 @@ Accepted by the project owner on 3 December 2026 with [ADR 0036](0036-site-permi
 
 ## Amendment: a supervisor's view and a count on the Overview (3 December 2026)
 
-Status: proposed, awaiting the project owner's acceptance. Built locally with synthetic data for BC11's second slice. The decision above stays in force for administrators except where this section says otherwise.
+Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data for BC11's second slice. The decision above stays in force for administrators except where this section says otherwise.
 
 **Context.** BC11 asks that a supervisor sees the check for their own scope and that the office sees at a glance whether anything is open. A supervisor could read the sites they supervise today, the obligations evaluated for a day and those sites' permits, but not the plan, the people or the dossier (`GET /plan`, `GET /workers` and `GET /dossier` answer 403). An Overview count for administrators built from the first slice's six requests would cost twelve requests for two days on every visit to Today.
 
@@ -65,7 +65,7 @@ Since [ADR 0042](0042-declaration-of-works-rule.md), the compliance catalogue de
 
 ## Amendment: fewer repeated questions (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that an unclear rule is flagged once with a next step and that Flie must not add to the administrative burden.
+Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that an unclear rule is flagged once with a next step and that Flie must not add to the administrative burden.
 
 - **No posting question about the company's own employees.** `GET /ready-check` now says for each engagement whether its employer is the company itself (`ownCompany`, from the stored employer, for administrators and supervisors alike; it reveals no more than the employer the office already records). The check no longer reports *how this person is engaged is not recorded* for those engagements, so an engagement recorded as unknown before new ones started as domestic ([ADR 0031](0031-subcontractor-dossier.md) amendment of the same day) is not flagged daily either. Workers of other employers keep the question, and a posted worker without a current Limosa or A1 keeps theirs.
 - **Installation-wide unknowns are not repeated per site.** An obligation that is not decided because the project has not validated a rule or period, or because the CIaO start date is not set, is the same on every site and every day. The check leaves it out; the Obligations page says it once with its next step ([ADR 0025](0025-compliance-engine.md) amendment of the same day). Unknowns from a site's own facts stay.

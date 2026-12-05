@@ -34,7 +34,7 @@ Not in this slice, each for a later slice with its own decision: toolbox talks p
 
 ## Amendment: one warning per gap, linked to the worker (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that Flie must not add to the administrative burden.
+Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that Flie must not add to the administrative burden.
 
 The Plan page listed one warning per worker, site and day, so a worker planned all week at a site lacking one course gave five identical warnings. The **Safety qualifications** section now gives one warning per worker, site and set of missing kinds, with the planned days it covers (*Kim at Harbour Lane: 3 planned days, 8 to 10 December*); a gap that changes during the week, such as a course that ends on Wednesday, is its own warning from the first day it applies. Each warning links to that worker on the Dossier page (`/dossier#worker-…`), where the course is recorded, instead of to the top of the page. Warnings still never block planning, publishing or the hours worked; the ready-to-start check, which reads one day, is unchanged.
 

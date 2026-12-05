@@ -21,7 +21,7 @@ One new table (`calendar_entries`, migration 0043) and a nullable `day_off_reaso
 
 ## Amendment: a reason is optional on a day off (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Implemented locally with synthetic data.
+Status: proposed, accepted by the project owner on 5 December 2026. Implemented locally with synthetic data.
 
 The owner's decision [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) says rules about days off advise and never block, and that Flie adds no field a person must complete before carrying on. The decision above made the server refuse a shift on a company day off without a reason (`company-day-off`) and the form keep **Add** disabled until one was typed. Nothing in the recorded law ([legal sources](../legal-sources.md), [regulatory register](../regulations-details.md)) makes such a reason a duty: the calendar is the company's own record, and working on a public holiday or a collective rest day has its own rules (replacement days, pay) that Flie does not check. The refusal was therefore a step Flie added, not an integrity check.
 
@@ -33,7 +33,7 @@ No migration: `day_off_reason` already accepts NULL.
 
 ## Amendment: public holidays as a suggestion, and an optional source (4 December 2026)
 
-Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+Status: proposed on 4 December 2026, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
 
 - **Belgium's ten public holidays in one tap.** Art. 1 of the royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (Gazette 24 April 1974) lists ten public holidays, read on Justel on 4 December 2026 and recorded in the [legal sources](../legal-sources.md). The **Days off** page computes them in the browser for the year shown (fixed dates, and Easter Monday, Ascension Day and Whit Monday from Easter Sunday) and, while any of them is not yet covered by a public-holiday entry, offers **Add the 10 public holidays of …** with their names and the decree as their source. The administrator adds them with one tap through the existing route; nothing is added on its own. Replacement days for a holiday on a Sunday or another usual day off depend on the company and its sector and are not suggested.
 - **The source is optional.** Where a date comes from is no longer required, by hand or from a file: no duty asks for it, and the suggested holidays carry their source already. Migration 0060 makes `calendar_entries.origin` nullable, rebuilding the small table with its checks and index; existing rows keep their source. An entry without one shows none.

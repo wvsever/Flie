@@ -24,7 +24,7 @@ Not in this slice: resubmitting a rejected receipt, receipts for a site the work
 
 ## Amendment: correcting a rejected receipt and other days on the phone (3 December 2026)
 
-Status: proposed, awaiting the project owner's acceptance. Built locally with synthetic data so the owner can try it before deciding; nothing of it is deployed. Register entry: [D-dd90e146-65c5-4933-921b-3cad7fed7574](../decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574).
+Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data so the owner can try it before deciding; nothing of it is deployed. Register entry: [D-dd90e146-65c5-4933-921b-3cad7fed7574](../decisions-details.md#d-dd90e146-65c5-4933-921b-3cad7fed7574).
 
 The first slice said that a decided receipt is never edited and that a worker who made a mistake submits a new one. In practice a rejection is usually about a typing slip (the amount, the day, the site) on a receipt the worker still has in hand, and a second receipt for the same purchase leaves the reviewer two records to compare and the accountant a duplicate to avoid. This amendment lets the worker correct a **rejected** receipt and send it again, keeping what was rejected and why. An approved receipt is still never edited.
 
@@ -39,7 +39,7 @@ Not in this amendment: correcting an approved receipt, a reviewer changing a rec
 
 ## Amendment: a link to each photo in the accountant's file, and the retention question (4 December 2026)
 
-Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+Status: proposed on 4 December 2026, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
 
 - **Photo links.** The accountant's CSV gains a last column, `receiptImage`, with the address of the receipt's photo in Flie (`/api/v1/expense-receipts/{id}/image` on the installation's own address) while the photo is kept, and empty once retention has deleted it. The file holds no image and no token: the address opens only for someone signed in whom the server lets see that receipt, as on the review page, so nothing private is exposed by sharing the file. An accountant without an account sees nothing behind it.
 - **Retention.** Decided receipts are deleted with their photos after the photo retention period, 730 days by default, while bookkeeping supporting documents are probably kept longer. That is recorded once as an open question with its next step, [Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](../open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb); nothing changes in the flow.

@@ -2,37 +2,11 @@
 
 [Back to the documentation index](README.md) · [Decision index](decisions.md) · [Open questions analysis of 5 December 2026](open-questions-analysis-2026-12-05.md)
 
-Everything that waits for the project owner's decision, in one place, as of 5 December 2026. Nothing here blocks starting a BC; each item shapes how a ticket is built. Tick an item by telling Claude its number, for example "accept 1 to 26", "accept 40, reject 41" or "change 52: …". Claude then records the decision in the ADR or register that owns it and removes the item here. Nothing on this page is legal advice or validated by a specialist.
+Everything that waits for the project owner's decision, in one place, as of 5 December 2026. Nothing here blocks starting a BC; each item shapes how a ticket is built. Tick an item by telling Claude its number, for example "accept 1 to 26", "accept 40, reject 41" or "change 52: …". Claude then records the decision in the ADR or register that owns it and removes the item here; the remaining numbers do not change. Nothing on this page is legal advice or validated by a specialist.
 
-## 1. Already built and tested, still marked proposed
+## 1. Already built and tested (decided)
 
-These amendments are in the code, with synthetic data and tests. Most apply the rule that legal features advise and never block ([D-935cac80-74d5-4432-a859-66e6421db681](decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)). Accepting them changes nothing in the code; rejecting one means undoing it.
-
-- [ ] **1.** ADR 0008: [approve all ready weeks](adr/0008-timesheet-approval.md#amendment-approve-all-ready-weeks-4-december-2026)
-- [ ] **2.** ADR 0019: [filled in from what Flie holds](adr/0019-official-identifiers.md#amendment-filled-in-from-what-flie-holds-4-december-2026)
-- [ ] **3.** ADR 0021: [an administrator records a missed trip](adr/0021-vehicles-and-mileage.md#amendment-an-administrator-records-a-missed-trip-4-december-2026)
-- [ ] **4.** ADR 0023: [a missing code never holds the file back](adr/0023-payroll-mappings.md#amendment-a-missing-code-never-holds-the-file-back-4-december-2026)
-- [ ] **5.** ADR 0023: [a whole month's file, and a next step when totals differ](adr/0023-payroll-mappings.md#amendment-a-whole-months-file-and-a-next-step-when-totals-differ-4-december-2026)
-- [ ] **6.** ADR 0024: [approve and remove the overlapping shifts in one step](adr/0024-absence-requests.md#amendment-approve-and-remove-the-overlapping-shifts-in-one-step-4-december-2026)
-- [ ] **7.** ADR 0025: [unknowns said once, and none to a worker](adr/0025-compliance-engine.md#amendment-unknowns-said-once-and-none-to-a-worker-4-december-2026)
-- [ ] **8.** ADR 0030: [why a declaration is not required is optional](adr/0030-project-chain.md#amendment-why-a-declaration-is-not-required-is-optional-4-december-2026)
-- [ ] **9.** ADR 0030: [one reference rule, the chain decides, and a site's declaration starts from it](adr/0030-project-chain.md#amendment-one-reference-rule-the-chain-decides-and-a-sites-declaration-starts-from-it-4-december-2026)
-- [ ] **10.** ADR 0031: [the exemption's reason is optional](adr/0031-subcontractor-dossier.md#amendment-the-exemptions-reason-is-optional-4-december-2026)
-- [ ] **11.** ADR 0031: [the company's own employees start as domestic](adr/0031-subcontractor-dossier.md#amendment-the-companys-own-employees-start-as-domestic-4-december-2026)
-- [ ] **12.** ADR 0031: [before the first day, and the latest withholding check](adr/0031-subcontractor-dossier.md#amendment-before-the-first-day-and-the-latest-withholding-check-4-december-2026)
-- [ ] **13.** ADR 0032: [a supervisor's view and a count on the Overview](adr/0032-ready-to-start-check.md#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026)
-- [ ] **14.** ADR 0032: [fewer repeated questions](adr/0032-ready-to-start-check.md#amendment-fewer-repeated-questions-4-december-2026)
-- [ ] **15.** ADR 0033: [a reason is optional on a day off](adr/0033-company-calendar.md#amendment-a-reason-is-optional-on-a-day-off-4-december-2026)
-- [ ] **16.** ADR 0033: [public holidays as a suggestion, and an optional source](adr/0033-company-calendar.md#amendment-public-holidays-as-a-suggestion-and-an-optional-source-4-december-2026)
-- [ ] **17.** ADR 0034: [fewer steps for the sender](adr/0034-crew-messages.md#amendment-fewer-steps-for-the-sender-4-december-2026)
-- [ ] **18.** ADR 0035: [sites in no zone are not listed](adr/0035-low-emission-zones.md#amendment-sites-in-no-zone-are-not-listed-4-december-2026)
-- [ ] **19.** ADR 0036: [who issued a permit is optional](adr/0036-site-permits.md#amendment-who-issued-a-permit-is-optional-4-december-2026)
-- [ ] **20.** ADR 0037: [correcting a rejected receipt and other days on the phone](adr/0037-expense-receipts.md#amendment-correcting-a-rejected-receipt-and-other-days-on-the-phone-3-december-2026)
-- [ ] **21.** ADR 0037: [a link to each photo in the accountant's file, and the retention question](adr/0037-expense-receipts.md#amendment-a-link-to-each-photo-in-the-accountants-file-and-the-retention-question-4-december-2026)
-- [ ] **22.** ADR 0039: [one warning per gap, linked to the worker](adr/0039-safety-qualifications.md#amendment-one-warning-per-gap-linked-to-the-worker-4-december-2026)
-- [ ] **23.** ADR 0041: [check on the day of payment, in one tap](adr/0041-counterparty-withholding-checks.md#amendment-check-on-the-day-of-payment-in-one-tap-4-december-2026)
-- [ ] **24.** ADR 0041: [employers' numbers, and a link from the dossier](adr/0041-counterparty-withholding-checks.md#amendment-employers-numbers-and-a-link-from-the-dossier-4-december-2026)
-- [ ] **25.** ADR 0042: [the chain decides the role](adr/0042-declaration-of-works-rule.md#amendment-the-chain-decides-the-role-4-december-2026)
+Items 1 to 25, the amendments already built and tested, were accepted by the project owner on 5 December 2026 and are recorded in their ADRs. The numbers of the items below stay as they were.
 
 ## 2. From the reading of 5 December 2026, not built
 

@@ -24,7 +24,7 @@ Mileage is as accurate as the readings people type; the checks catch overlaps an
 
 ## Amendment: an administrator records a missed trip (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Implemented locally with synthetic data.
+Status: proposed, accepted by the project owner on 5 December 2026. Implemented locally with synthetic data.
 
 A worker records a trip up to seven days back, and the message for an older day said to ask an administrator, but administrators could only correct existing trips, not add one, so a forgotten trip was lost for good. The seven days are Flie's own limit on what a worker may backdate, not law; under the owner's decision [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) Flie must not leave a step the office cannot finish.
 

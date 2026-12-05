@@ -25,7 +25,7 @@ Not in this slice: a traceable adjustment line after a correction to an already 
 
 ## Amendment: a missing code never holds the file back (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Implemented locally with synthetic data.
+Status: proposed, accepted by the project owner on 5 December 2026. Implemented locally with synthetic data.
 
 The decision above refused the download while any kind of hours used in the week had no code, and allowed a new version only from a Monday strictly after the latest version's. Together they could hold a week's file back for good: a week governed by an earlier version, or by the latest version from its own first Monday, could never get the missing code, so its approved hours and leave could not leave Flie. A payroll code is the company's and its provider's choice, not a legal or integrity rule, so under the owner's decision [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) it must advise, not block.
 
@@ -35,7 +35,7 @@ The decision above refused the download while any kind of hours used in the week
 
 ## Amendment: a whole month's file, and a next step when totals differ (4 December 2026)
 
-Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+Status: proposed on 4 December 2026, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
 
 - **A whole month.** Under the weekly file, **Whole month** reads each week that overlaps the chosen month through the existing week route, builds and reconciles each one in the browser with the weekly builder, and keeps only the lines dated inside the month, each with its week and its mapping version. As in the weekly file (amendment above), a kind without a code keeps its lines with an empty code and the weeks concerned are named once; the month waits only for a week whose totals differ from the approved figures, and names it. No server change and no new format: the columns are the weekly file's.
 - **A next step.** When totals differ, the page now says to reload and, if a total still differs, to open the week in **Hours** and check the rows in bold.

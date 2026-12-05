@@ -26,7 +26,7 @@ One migration (`0045`, after the numbers other open tickets have taken) adds thr
 
 ## Amendment: sites in no zone are not listed (4 December 2026)
 
-Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that Flie must not add to the administrative burden.
+Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that Flie must not add to the administrative burden.
 
 The decision says that a site with no zone recorded is not checked, but the Plan page listed every such vehicle, site and day under **Not checked** with the reason *the site is in no recorded zone*. For a company with one zone that was nearly every shift every week, a list nobody can act on. Such shifts are now left out of the check entirely; **Not checked** lists only shifts at a site in a recorded zone where the version in force, a vehicle fact or a criterion is missing, each of which the office can fix. Nothing else changes.
 
