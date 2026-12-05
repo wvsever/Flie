@@ -185,3 +185,142 @@ describe('photo retention', () => {
     expect(await exists(justInside.id)).toBe(true);
   });
 });
+
+/** A decided receipt with its stored photo and one audit event, decided at `decidedAt`. */
+async function decidedReceipt(
+  decidedAt: string,
+  state: 'approved' | 'rejected' = 'approved',
+): Promise<{ id: string; key: string }> {
+  const id = crypto.randomUUID();
+  const key = `receipts/${crypto.randomUUID()}`;
+  await env.FILES.put(key, JPEG);
+  await env.DB.batch([
+    env.DB.prepare(
+      "INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category, object_key, content_type, size_bytes, sha256, state, decision_reason, decided_by, decided_at, created_at, submitted_at) VALUES (?, ?, ?, ?, 1250, 'parking', ?, 'image/jpeg', ?, ?, ?, ?, ?, ?, ?, ?)",
+    ).bind(
+      id,
+      DEMO.employee,
+      HARBOUR,
+      decidedAt.slice(0, 10),
+      key,
+      JPEG.byteLength,
+      'c'.repeat(64),
+      state,
+      state === 'rejected' ? 'Not a company cost (demo)' : null,
+      DEMO.admin,
+      decidedAt,
+      decidedAt,
+      decidedAt,
+    ),
+    env.DB.prepare(
+      "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at) VALUES (?, ?, 'expense-receipt.approved', 'expense-receipt', ?, ?)",
+    ).bind(crypto.randomUUID(), DEMO.admin, id, decidedAt),
+  ]);
+  return { id, key };
+}
+
+const receiptExists = async (id: string): Promise<boolean> =>
+  (await env.DB.prepare('SELECT id FROM expense_receipts WHERE id = ?').bind(id).first()) !== null;
+
+const receiptAudit = async (id: string): Promise<number> =>
+  (await env.DB.prepare(
+    "SELECT count(*) AS n FROM audit_events WHERE resource_type = 'expense-receipt' AND resource_id = ?",
+  )
+    .bind(id)
+    .first<number>('n')) ?? 0;
+
+describe('receipt retention under Record retention (ADR 0037 amendment of 5 December 2026)', () => {
+  const putPolicy = (cookie: string, body: Record<string, unknown>): Promise<Response> =>
+    call('/api/v1/retention-policy', { method: 'PUT', cookie, body });
+
+  it('is seven years by default; only an administrator changes it, to 1 to 30 whole years, audited', async () => {
+    expect(await json(await call('/api/v1/retention-policy', { cookie: admin }))).toMatchObject({
+      receiptYears: 7,
+      version: 0,
+    });
+    for (const userId of [DEMO.supervisor, DEMO.employee])
+      expect((await putPolicy(await signIn(userId), { receiptYears: 1, version: 0 })).status).toBe(
+        403,
+      );
+    expect((await putPolicy('', { receiptYears: 1, version: 0 })).status).toBe(401);
+    for (const value of [0, 31, 7.5, '7', null, true]) {
+      const refused = await putPolicy(admin, { receiptYears: value, version: 0 });
+      expect(refused.status).toBe(422);
+      expect(await json(refused)).toMatchObject({ field: 'receiptYears' });
+    }
+    expect(await env.DB.prepare('SELECT count(*) AS n FROM retention_policy').first('n')).toBe(0);
+
+    // Nothing blocks: the shortest and the longest period are saved.
+    expect(await json(await putPolicy(admin, { receiptYears: 1, version: 0 }))).toMatchObject({
+      receiptYears: 1,
+      timeRecordYears: null,
+      version: 1,
+    });
+    expect(await json(await putPolicy(admin, { receiptYears: 30, version: 1 }))).toMatchObject({
+      receiptYears: 30,
+      version: 2,
+    });
+    // Setting another period keeps the receipt period.
+    expect(await json(await putPolicy(admin, { planYears: 2, version: 2 }))).toMatchObject({
+      planYears: 2,
+      receiptYears: 30,
+      version: 3,
+    });
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'retention-policy.update' ORDER BY rowid",
+    ).all<{ metadata: string }>();
+    expect(
+      audit.results.map(
+        (row) => (JSON.parse(row.metadata) as { receiptYears: number }).receiptYears,
+      ),
+    ).toEqual([1, 30, 30]);
+  });
+
+  it('deletes receipts after 31 December of the receipt period, and photos after the photo period', async () => {
+    const year = Number(localDateIn(new Date(), 'Europe/Brussels').slice(0, 4));
+    const accepted = await order('accepted');
+    // Photo period: 730 days by default.
+    const oldPhoto = await storedPhoto(accepted, 731);
+    const youngPhoto = await storedPhoto(accepted, 729);
+    // Receipt period: seven years after the year of the decision, in Brussels time.
+    const pastPeriod = await decidedReceipt(`${String(year - 8)}-12-31T12:00:00.000Z`);
+    const rejectedPastPeriod = await decidedReceipt(
+      `${String(year - 8)}-06-01T12:00:00.000Z`,
+      'rejected',
+    );
+    // 23:30 UTC on 31 December is already 1 January in Brussels: kept to the end of this year.
+    const newYearInBrussels = await decidedReceipt(`${String(year - 8)}-12-31T23:30:00.000Z`);
+    const lastYearKept = await decidedReceipt(`${String(year - 7)}-01-01T12:00:00.000Z`);
+    const pastPhotoPeriod = await decidedReceipt(new Date(Date.now() - 731 * DAY).toISOString());
+
+    await runMaintenance();
+    expect(await exists(oldPhoto.id)).toBe(false);
+    expect(await env.FILES.head(oldPhoto.key)).toBeNull();
+    expect(await exists(youngPhoto.id)).toBe(true);
+    for (const gone of [pastPeriod, rejectedPastPeriod]) {
+      expect(await receiptExists(gone.id)).toBe(false);
+      expect(await env.FILES.head(gone.key)).toBeNull();
+      expect(await receiptAudit(gone.id)).toBe(0);
+    }
+    for (const kept of [newYearInBrussels, lastYearKept, pastPhotoPeriod]) {
+      expect(await receiptExists(kept.id)).toBe(true);
+      expect(await env.FILES.head(kept.key)).not.toBeNull();
+      expect(await receiptAudit(kept.id)).toBe(1);
+    }
+
+    // One year: a receipt decided last year goes, this year's stays; photos keep their own period.
+    await call('/api/v1/retention-policy', {
+      method: 'PUT',
+      cookie: admin,
+      body: { receiptYears: 1, version: 0 },
+    });
+    const lastYear = await decidedReceipt(`${String(year - 1)}-07-01T12:00:00.000Z`);
+    const twoYearsAgo = await decidedReceipt(`${String(year - 2)}-07-01T12:00:00.000Z`);
+    const thisYear = await decidedReceipt(`${String(year)}-01-01T12:00:00.000Z`);
+    await runMaintenance();
+    expect(await receiptExists(twoYearsAgo.id)).toBe(false);
+    expect(await receiptExists(lastYear.id)).toBe(true);
+    expect(await receiptExists(thisYear.id)).toBe(true);
+    expect(await exists(youngPhoto.id)).toBe(true);
+  });
+});

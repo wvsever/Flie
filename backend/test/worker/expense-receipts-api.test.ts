@@ -642,7 +642,7 @@ describe('resubmitting a rejected receipt (ADR 0037 amendment)', () => {
 
     await decide(sam, sent, 'approve');
     await env.DB.prepare('UPDATE expense_receipts SET decided_at = ? WHERE id = ?')
-      .bind(new Date(Date.now() - 731 * DAY).toISOString(), rejected.id)
+      .bind(new Date(Date.now() - 2923 * DAY).toISOString(), rejected.id)
       .run();
     await worker.scheduled(
       { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
@@ -718,7 +718,7 @@ describe('retention and erasure', () => {
     await worker.scheduled(controller, workerEnv());
   }
 
-  it('deletes a decided receipt and its photo once the photo period has passed', async () => {
+  it('deletes a decided receipt and its photo once the receipt period has passed', async () => {
     const decided = await created(await submit(robin));
     await decide(sam, decided, 'approve');
     const waiting = await created(await submit(robin));
@@ -729,7 +729,7 @@ describe('retention and erasure', () => {
           .first<{ object_key: string }>()
       )?.object_key ?? null;
     const decidedKey = await key(decided.id);
-    const old = new Date(Date.now() - 731 * DAY).toISOString();
+    const old = new Date(Date.now() - 2923 * DAY).toISOString();
     await env.DB.batch([
       env.DB.prepare('UPDATE expense_receipts SET decided_at = ? WHERE id = ?').bind(
         old,

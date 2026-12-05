@@ -142,6 +142,8 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 
 **Progress:** 5 December 2026 ([legal sources](legal-sources.md#retention-of-invoices-and-supporting-documents-vat-code-economic-law-code-income-tax-code)). Read: seven years for invoices, contracts, order, delivery and payment documents (VAT Code art. 60), for bookkeeping supporting documents, original or copy (Economic Law Code art. III.86), and for tax records (Income Tax Code art. 315), all longer than the 730-day photo default that decided receipts follow. Also read: GDPR arts. 5(1)(e), 12(3), 17(3)(b) and (e) and 20, which support the existing design of company-set retention, erasure that keeps records needed for a legal obligation or claims, and a structured export. A separate retention for receipts is proposed to the owner; nothing changes until decided ([Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb)).
 
+**Progress:** 5 December 2026. Accepted by the owner and built locally ([ADR 0037 amendment](adr/0037-expense-receipts.md#proposed-amendment-a-retention-setting-for-decided-receipts-5-december-2026)): decided receipts have their own retention setting under **Settings → Record retention**, whole years from 1 to 30, seven by default and counted to 31 December after the year of the decision, with a reference text that keeps the paper with the accounts and leaves to the accountant whether a photo is a kept document; work-order photos keep 730 days.
+
 ## REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d
 
 **Customer signatures on completed work**

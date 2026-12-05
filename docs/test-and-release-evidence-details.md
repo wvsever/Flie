@@ -1683,6 +1683,31 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `npm run check` passed every step but the browser tests in 313 s with 4 jobs: format, lint, type checks, repository checks, backend 969 tests in workerd and 21 on Node.js, Angular 422 in 75 files, workloads 2, build, bundle, smoke 14/14, backup rehearsal 18/18 over 61 tables, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15 and demo browser tests 12. Its browser step could not start because another checkout's browser tests held port 8810 on the same machine; `E2E_PORT=8930 npm run e2e` then passed 166 of 166.
 - **Not proven:** physical phones with camera photos, a receipt's photo larger than a test image, and a deployed installation.
 
+**Results: a retention setting for decided receipts, 5 December 2026** — [ADR 0037 amendment](adr/0037-expense-receipts.md#proposed-amendment-a-retention-setting-for-decided-receipts-5-december-2026), accepted by the owner on 5 December 2026 (checklist item 32) and corrected after the AI second reading, migration `0063`. Whole years under **Settings → Record retention**, seven by default. Local only, synthetic people, sites and receipts; nothing reaches a live service. Linux container shared with four other checks (load average about 30 to 45 during the browser step).
+
+- **Domain:** `backend/test/domain/expense-receipts.test.ts` gained 4 tests (15 in all):
+  - the default of seven years;
+  - whole years from 1 to 30 only;
+  - a receipt decided on 2 January or 31 December 2026 is kept until 31 December 2033 and deleted on 1 January 2034, while one of 1 January 2027 is still kept that day;
+  - a waiting receipt or a reservation is never deleted by age.
+- **API:** `backend/test/worker/photo-retention.test.ts` gained 2 tests.
+  - `receiptYears` reads 7 by default. A supervisor or worker gets 403, and no session gets 401. The values 0, 31, 7.5, a string, null and true are 422 on `receiptYears`; 1 and 30 are saved. Saving another period keeps it, and each change is audited with it.
+  - A nightly run with the defaults deletes a 731-day-old work-order photo and approved and rejected receipts decided eight years back, each with its object and audit event. It keeps a receipt decided at 23:30 UTC on 31 December eight years back, which is 1 January in Brussels, one decided on 1 January seven years back, and one 731 days old.
+  - With one year, last year's receipt stays and the one from two years back goes, while photos keep their own period.
+  - `retention-api`, `retention-records-api` and the Angular `retention-settings.spec.ts` expect the new field. The Angular spec also checks the seven-year default, the absence of a *not set* choice, the reference text and saving eight.
+- **Migration:** applied with `node:sqlite` to minimal copies of the two tables it reads. No rows stay none. A 730-day photo period gives 7 years. Photo periods of 2,556, 3,000 and 3,650 days give 8, 9 and 10 years; where `retention_policy` had no row, one is created at version 1.
+- **Browser:** `people.spec.ts` passed on mobile and desktop. It checks the field at seven years, a reference text that keeps the paper with the accounts, suggests eight years for another financial year and names fifteen or twenty-five years. It saves eight and keeps it after a reload, passes Axe, and resets to seven.
+- **Demo:** the demo company keeps the default, so its data and snapshot did not change and `npm run demo:snapshot` was not run. The demo guide names the setting.
+- **First download:** 298.95 of 300.00 kB (80.76 kB with Brotli). The field is on the lazily loaded settings page.
+- **Full check:** the last `CHECK_PORT_OFFSET=300 npm run check` on the merged branch passed every step but the browser tests:
+  - Passed: format, lint, type checks, repository checks and the build.
+  - Passed: backend 406 unit tests, 777 in workerd and 21 on Node.js; Angular 573.
+  - Passed: workloads 2, bundle and smoke, the backup, bootstrap and Node.js host rehearsals, and the demo browser tests 18/18.
+  - Browser tests: 181 passed, 29 failed and 4 did not run, all in unchanged flows and nearly all at sign-in (no heading within 5 s).
+  - Rerun on their own, 44 of 48 passed at once. Three more passed on a second run, and the official attendance test passed alone.
+  - An earlier run failed only on formatting, for a scratch file outside the change.
+- **Not proven:** whether a receipt photo kept in Flie is the company's kept copy (each company's accountant); the default, until the owner decides D-K; a deployed installation.
+
 ## EV-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e
 
 **Counterparty withholding checks**

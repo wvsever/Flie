@@ -561,7 +561,7 @@ Read on 5 December 2026 from `vat-code-art-60`, `economic-law-code-2013` (text t
 - **Economic Law Code, art. III.86:** each bookkeeping entry rests on a dated supporting document, kept seven years "in origineel of in afschrift"; documents that prove nothing towards third parties three years.
 - **Income Tax Code, art. 315:** books and documents until the end of the seventh year after the taxable period.
 
-Flie deletes decided expense receipts after the photo retention period, 730 days by default, which is shorter than all three ([Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb)).
+Flie deleted decided expense receipts after the photo retention period, 730 days by default, which is shorter than all three ([Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb)). Since 5 December 2026 they have a retention setting of their own in whole years, seven by default, counted to 31 December after the year of the decision ([ADR 0037 amendment](adr/0037-expense-receipts.md#proposed-amendment-a-retention-setting-for-decided-receipts-5-december-2026)).
 
 ### Consumer information, withdrawal and reminders (Economic Law Code)
 
