@@ -1749,6 +1749,103 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: 'd3e12bf0341223e30710c4262b63bce20a8db03a716bf1ff5e23d00a18fe2718',
   },
+  {
+    id: 'electrical-installations-royal-decree-2019',
+    title:
+      'Royal decree of 8 September 2019 establishing Book 1 (low and very low voltage), Book 2 (high voltage) and Book 3 (transmission and distribution) of the electrical installations rules (AREI/RGIE), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2019/09/08/2019014633/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'fb5635a8c5b69589357265e6742da709e5e7c4daa35e81bbfa98c3a96d946a71',
+  },
+  {
+    id: 'fire-safety-royal-decree-1994',
+    title:
+      'Royal decree of 7 July 1994 setting the basic fire and explosion prevention standards for new buildings, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1994/07/07/1995000380/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf',
+  },
+  {
+    id: 'construction-liability-insurance-act-2019',
+    title:
+      'Act of 9 May 2019 on the compulsory professional liability insurance of architects, surveyors, safety and health coordinators and other construction service providers, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2019/05/09/2019013002/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'd91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829',
+  },
+  {
+    id: 'brussels-waste-ordinance-2012',
+    title: 'Brussels ordinance of 14 June 2012 on waste, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2012/06/14/2012031319/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78',
+  },
+  {
+    id: 'brussels-brudalex-2016',
+    title:
+      'Brussels government decree of 1 December 2016 on waste management (Brudalex), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2016/12/01/2016031801/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463',
+  },
+  {
+    id: 'walloon-soil-decree-2018',
+    title: 'Walloon decree of 1 March 2018 on soil management and remediation, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2018/03/01/2018070014/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6',
+  },
+  {
+    id: 'walloon-soil-traceability-decree-2018',
+    title:
+      'Walloon government decree of 5 July 2018 on the management and traceability of excavated soil (Walterre), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2018/07/05/2018014221/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'bd8c307f677b191409df3da736289f3dd1d1cf14f382411a49075a0f8e1d3bbf',
+  },
+  {
+    id: 'walloon-peb-decree-2013',
+    title:
+      'Walloon decree of 28 November 2013 on the energy performance of buildings (PEB), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2013/11/28/2013207272/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'e0e4eb091cda2c7dc776e257c73f6b9350dde5ee1e40885e09142833e9049bd8',
+  },
+  {
+    id: 'walloon-heritage-code-2023',
+    title:
+      'Walloon Heritage Code (CoPat) of 28 September 2023, decretal part, consolidated; replaces the code of 26 April 2018',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&lg_txt=n&type=&sort=&numac_search=&cn_search=2023092829&caller=eli&&view_numac=2023092829nl',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '797ea42a86d6b0d08b021ae8e46ec75fb0c611bfeaefa101a4704a724a4dd4a6',
+  },
+  {
+    id: 'tachograph-royal-decree-2016',
+    title:
+      'Royal decree of 17 October 2016 on the tachograph and driving and rest times, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2016/10/17/2016014165/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425',
+  },
+  {
+    id: 'dangerous-goods-royal-decree-2009',
+    title:
+      'Royal decree of 28 June 2009 on the transport of dangerous goods by road or rail, except explosive and radioactive substances, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2009/06/28/2009014168/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
