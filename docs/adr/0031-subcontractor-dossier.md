@@ -1,6 +1,6 @@
 # ADR 0031 — A subcontractor and posted-worker dossier, recorded by hand
 
-Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC4](../belgian-construction-plan.md#ticket-bc4). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](../decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd). The [amendment for a supervisor's view of validity on the site page](#amendment-a-supervisors-view-of-validity-on-the-site-page-4-december-2026) was accepted by the project owner on 5 December 2026, as were the other amendments below.
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC4](../belgian-construction-plan.md#ticket-bc4). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](../decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd). The amendments of 4 December 2026, including the [supervisor's view of validity on the site page](#amendment-a-supervisors-view-of-validity-on-the-site-page-4-december-2026), were accepted by the owner on 5 December 2026.
 
 ## Context
 
@@ -40,13 +40,13 @@ Where the build differs in detail from the decision above, as accepted:
 
 ## Amendment: the exemption's reason is optional (4 December 2026)
 
-Status: proposed on 4 December 2026, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+Status: proposed on 4 December 2026 and accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
 
 Recording a worker as *exempt according to an adviser* no longer requires the adviser's reason: no duty asks Flie to hold it, and the field is labelled optional. The server keeps the reason when one is given (up to 160 characters) and still drops it for any other status. No migration: the column was already nullable.
 
 ## Amendment: the company's own employees start as domestic (4 December 2026)
 
-Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681).
+Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681).
 
 **Context.** The decision above made *unknown* the default posting status for every new engagement and said that Flie never infers it from the employer. Since the ready-to-start check ([ADR 0032](0032-ready-to-start-check.md)) reads it, every engagement with the company itself, which is most of an installation's workers, was an open question every day until the office set each one by hand: work that saves nothing, since the company is the employer recording the engagement.
 
@@ -54,7 +54,7 @@ Status: proposed, accepted by the project owner on 5 December 2026. Built locall
 
 ## Amendment: before the first day, and the latest withholding check (4 December 2026)
 
-Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data. Follows the owner's rule that legal features lighten the office's work ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data. Follows the owner's rule that legal features lighten the office's work ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
 
 - **Engagements that have not started yet.** The page listed only engagements covering today, so a Limosa declaration, an A1 certificate or a safety qualification could not be recorded before the first day, when the office most needs them. It now also lists, for a worker without a current engagement, the first engagement starting within the next 30 days, labelled *starts* with its date. The question for the adviser is then worked out for that first day. The server already allowed it: documents, posting status and safety qualifications are recorded per worker or engagement, whatever its dates.
 - **The latest withholding check per subcontractor.** Each employer other than the company itself shows its latest withholding check ([ADR 0041](0041-counterparty-withholding-checks.md)), its outcome, day and label (*Checked*, *Stale*, *Unknown*), and a **Record a check** link that opens the withholding page with its company number and name filled in. The employer is matched by its enterprise number recorded for official attendance ([ADR 0019](0019-official-identifiers.md)), or else by its name in a chain. The page reads the identifiers and the checks once; without them it works as before.
@@ -63,7 +63,7 @@ Status: proposed, accepted by the project owner on 5 December 2026. Built locall
 
 A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
 
-- **Limosa.** Programme Act (I) of 27 December 2006, arts. 137 to 141, in force 1 April 2007. If a posted worker cannot show the Limosa receipt before starting, the company where or for which the work is done reports the worker's identity to RSZ itself (art. 141; for posted self-employed persons in risk sectors, to RSVZ, art. 155). A declaration is renewed before its declared end (art. 139). Exemptions (art. 138) are not read, so Flie still says *not recorded*, never *missing* or *required*.
+- **Limosa.** Programme Act (I) of 27 December 2006, arts. 137 to 141, in force 1 April 2007. If a posted worker cannot show the Limosa receipt before starting, the company where or for which the work is done reports the worker's identity to RSZ itself (art. 141; for posted self-employed persons in risk sectors, to RSVZ, art. 155). A declaration is renewed before its declared end (art. 139). Exemptions (art. 138) are now read (royal decree of 20 March 2007; see [ADR 0032](0032-ready-to-start-check.md#proposed-amendment-next-action-for-a-posted-worker-without-a-limosa-reference-5-december-2026)); Flie still says *not recorded*, never *missing* or *required*.
 - **A1.** The statement of art. 19(2) of Regulation (EC) No 987/2009 binds other states' institutions while it is not withdrawn (art. 5), for a foreseen posting of up to 24 months that does not replace another posted person (Regulation (EC) No 883/2004, art. 12).
 - **Flemish Region.** A contractor needs a written statement from each direct subcontractor that it employs no illegally staying third-country nationals (Act of 30 April 1999, Flemish art. 12/4, from 1 January 2025); the data list the Flemish Government sets is not read.
 
@@ -99,4 +99,3 @@ Built locally with synthetic data. Where the build differs in detail from the am
 - **An archived employer** is still named on its worker's row, but its papers are not read or shown.
 - **The section** also tells the supervisor to ask the office to record or correct a paper, and names the day validity is worked out for. A worker kind with no entry is listed once per person as *Not recorded*.
 - **The read** uses the existing lists of workers, engagements and employers, one query each, and one query for the documents with the ids passed as one JSON parameter, so D1's parameter limit does not apply. The first download stays at 298.95 kB; the site page's lazily loaded chunk grew by about 7 kB.
-
