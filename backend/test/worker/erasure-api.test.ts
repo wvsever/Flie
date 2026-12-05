@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
+import { mentions } from '../support/mentions';
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const EMPLOYER = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
@@ -110,24 +111,6 @@ async function count(sql: string, ...values: unknown[]): Promise<number> {
         .first<{ n: number }>()
     )?.n ?? 0
   );
-}
-
-/** Every row that mentions a person's name, anywhere in the database. */
-async function mentions(name: string): Promise<number> {
-  const tables = (
-    await env.DB.prepare(
-      "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name <> 'd1_migrations'",
-    ).all<{ name: string }>()
-  ).results.map((row) => row.name);
-  let total = 0;
-  for (const table of tables) {
-    const columns = (
-      await env.DB.prepare(`SELECT name FROM pragma_table_info('${table}')`).all<{ name: string }>()
-    ).results.map((row) => row.name);
-    const where = columns.map((column) => `CAST("${column}" AS TEXT) LIKE ?1`).join(' OR ');
-    total += await count(`"${table}" WHERE ${where}`, `%${name}%`);
-  }
-  return total;
 }
 
 let admin = '';

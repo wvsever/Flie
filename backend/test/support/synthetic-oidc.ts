@@ -8,6 +8,20 @@ export const SYNTHETIC_ISSUER = 'https://id.example.invalid';
 export const SYNTHETIC_CLIENT_ID = 'flie-test-client';
 export const SYNTHETIC_REDIRECT = 'http://127.0.0.1:8787/api/v1/auth/callback';
 
+let signingKey: ReturnType<typeof generateKeyPair> | undefined;
+
+/**
+ * The RSA key every synthetic provider in a test file signs with, made once per file. Making an
+ * RSA key searches for large primes: tens to hundreds of milliseconds, varying from key to key,
+ * and many times that on a busy machine, where tests that made a key per provider passed their
+ * time limit. No test relies on two providers holding different keys: what they refuse is
+ * another issuer, audience, nonce or subject, which the claims carry.
+ */
+export function syntheticSigningKey(): ReturnType<typeof generateKeyPair> {
+  signingKey ??= generateKeyPair('RS256');
+  return signingKey;
+}
+
 interface PendingCode {
   readonly nonce: string;
   readonly subject: string;
@@ -21,7 +35,7 @@ interface PendingCode {
  */
 export async function syntheticProvider() {
   const base = SYNTHETIC_ISSUER;
-  const { privateKey, publicKey } = await generateKeyPair('RS256');
+  const { privateKey, publicKey } = await syntheticSigningKey();
   const jwk = { ...(await exportJWK(publicKey)), kid: 'test-key', alg: 'RS256', use: 'sig' };
   const codes = new Map<string, PendingCode>();
   let nextSubject = 'synthetic-subject-1';

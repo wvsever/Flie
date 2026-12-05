@@ -41,13 +41,21 @@ async function count(table: string, where = '1 = 1', ...values: unknown[]): Prom
   return row?.n ?? 0;
 }
 
+function auditStatement(
+  auditId: string,
+  action: string,
+  type: string,
+  id: string,
+  at: string,
+): D1PreparedStatement {
+  return env.DB.prepare(
+    "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES (?, ?, ?, ?, ?, ?, '{}')",
+  ).bind(auditId, DEMO.admin, action, type, id, at);
+}
+
 async function audit(action: string, type: string, id: string, at: string): Promise<string> {
   const auditId = crypto.randomUUID();
-  await env.DB.prepare(
-    "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES (?, ?, ?, ?, ?, ?, '{}')",
-  )
-    .bind(auditId, DEMO.admin, action, type, id, at)
-    .run();
+  await auditStatement(auditId, action, type, id, at).run();
   return auditId;
 }
 
@@ -400,22 +408,37 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     const open = await workOrder('completed', addDays(cutoff(), -400));
     const at = on(addDays(cutoff(), -1));
     // 13 bookings, each reversed, with their audit events: 26 rows, more than one night's 12.
+    // Written in one batch: a call to the database per row made 78 calls in a row.
+    const rows: D1PreparedStatement[] = [];
     for (const order of [old.id, open.id]) {
       for (let index = 0; index < 13; index += 1) {
         const booked = crypto.randomUUID();
         const reversal = crypto.randomUUID();
-        await env.DB.batch([
+        rows.push(
           env.DB.prepare(
             "INSERT INTO work_order_materials (id, work_order_id, item, quantity_thousandths, unit, reverses_id, booked_by, booked_at) VALUES (?, ?, 'Tile adhesive (demo)', 2000, 'bag', NULL, ?, ?)",
           ).bind(booked, order, DEMO.employee, at),
           env.DB.prepare(
             "INSERT INTO work_order_materials (id, work_order_id, item, quantity_thousandths, unit, reverses_id, booked_by, booked_at) VALUES (?, ?, 'Tile adhesive (demo)', -2000, 'bag', ?, ?, ?)",
           ).bind(reversal, order, booked, DEMO.employee, at),
-        ]);
-        await audit('work-order.material', 'work-order-material', booked, at);
-        await audit('work-order.material-reversal', 'work-order-material', reversal, at);
+          auditStatement(
+            crypto.randomUUID(),
+            'work-order.material',
+            'work-order-material',
+            booked,
+            at,
+          ),
+          auditStatement(
+            crypto.randomUUID(),
+            'work-order.material-reversal',
+            'work-order-material',
+            reversal,
+            at,
+          ),
+        );
       }
     }
+    await env.DB.batch(rows);
     await setPeriods(admin, { workOrderYears: 1 });
 
     // An installation may set its own nightly amount: 5 rows here.

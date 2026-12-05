@@ -1,5 +1,11 @@
 import { expect, test, type Page } from './fixtures';
-import { collectProblems, expectNoAxeViolations, openFromMore, signInAs } from './support';
+import {
+  FIRST_SCREEN_TIMEOUT_MS,
+  collectProblems,
+  expectNoAxeViolations,
+  openFromMore,
+  signInAs,
+} from './support';
 
 /** Harbour Lane renovation (demo) and its main site, from database/seed/demo.sql. */
 const HARBOUR_PROJECT = 'Harbour Lane renovation (demo)';
@@ -61,7 +67,9 @@ async function signInAsCustomer(page: Page, customerId: string): Promise<void> {
   }, customerId);
   expect(status).toBe(204);
   await page.goto('/customer');
-  await expect(page.getByRole('heading', { level: 1, name: 'Your visits' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Your visits' })).toBeVisible({
+    timeout: FIRST_SCREEN_TIMEOUT_MS,
+  });
 }
 
 test('an administrator gives a customer a project, and the customer follows the visits', async ({

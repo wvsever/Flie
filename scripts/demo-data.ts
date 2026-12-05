@@ -21,7 +21,7 @@
  *   node scripts/demo-data.ts --snapshot database/seed/demo-company.sql
  *                                          (the public demo's company: no photos, no live clock-ins)
  */
-import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -425,30 +425,48 @@ const q = (value: string | number | null): string =>
       : `'${value.replaceAll("'", "''")}'`;
 const row = (...values: (string | number | null)[]): string => `(${values.map(q).join(', ')})`;
 
-function wrangler(args: readonly string[]): string {
-  const run = spawnSync(wranglerBin, [...args, '--local', '--persist-to', persistDir], {
-    cwd: backend,
-    env,
-    encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
+/**
+ * Runs a wrangler command without blocking the event loop, as scripts/smoke-local.ts does. A
+ * synchronous child process froze undici's 4 s keep-alive timer while it ran (the receipts of
+ * `--snapshot` are written this way while the local server is up, and each run takes seconds on a
+ * busy machine); the idle socket from the previous request then stayed pooled although the local
+ * dev server had already closed it, and the next fetch failed with "other side closed".
+ */
+function wrangler(args: readonly string[]): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(wranglerBin, [...args, '--local', '--persist-to', persistDir], {
+      cwd: backend,
+      env,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    const stdout: Buffer[] = [];
+    const stderr: Buffer[] = [];
+    child.stdout.on('data', (chunk: Buffer) => stdout.push(chunk));
+    child.stderr.on('data', (chunk: Buffer) => stderr.push(chunk));
+    child.once('error', reject);
+    child.once('close', (status: number | null) => {
+      const output = Buffer.concat(stdout).toString('utf8');
+      if (status === 0) {
+        resolve(output);
+        return;
+      }
+      const errors = Buffer.concat(stderr).toString('utf8');
+      reject(new Error(`wrangler ${args.join(' ')} failed:\n${output}${errors}`));
+    });
   });
-  if (run.status !== 0) {
-    throw new Error(`wrangler ${args.join(' ')} failed:\n${run.stdout}${run.stderr}`);
-  }
-  return run.stdout;
 }
 
-function executeSql(name: string, statements: readonly string[]): void {
+async function executeSql(name: string, statements: readonly string[]): Promise<void> {
   const dir = workDir ?? mkdtempSync(join(tmpdir(), 'flie-demo-sql-'));
   const file = join(dir, `${name}.sql`);
   writeFileSync(file, statements.join('\n'));
-  wrangler(['d1', 'execute', 'DB', '--file', file]);
+  await wrangler(['d1', 'execute', 'DB', '--file', file]);
   if (workDir === null) rmSync(dir, { recursive: true, force: true });
 }
 
-function existingUsers(): number {
+async function existingUsers(): Promise<number> {
   try {
-    const output = wrangler([
+    const output = await wrangler([
       'd1',
       'execute',
       'DB',
@@ -1558,7 +1576,7 @@ async function expenseReceipts(): Promise<number> {
       }
     } else {
       const at = new Date(now - (back * 24 - 2) * 3_600_000).toISOString();
-      executeSql(`receipt-${String(receipts)}`, [
+      await executeSql(`receipt-${String(receipts)}`, [
         `INSERT INTO expense_receipts (id, submitted_by, worksite_id, work_order_id, spent_on, amount_cents, category, note, state, version, created_at, submitted_at) VALUES ${row(id, userOf(key), siteIds[site], null, spentOn, amountCents, category, text.receipts[note], 'submitted', 1, at, at)};`,
       ]);
     }
@@ -2584,10 +2602,10 @@ const DATE_LIKE = /\d{4}-\d{2}-\d{2}/;
 
 type Cell = string | number | null;
 
-function writeSnapshot(file: string): string {
+async function writeSnapshot(file: string): Promise<string> {
   const tableNames = (
     JSON.parse(
-      wrangler([
+      await wrangler([
         'd1',
         'execute',
         'DB',
@@ -2605,7 +2623,7 @@ function writeSnapshot(file: string): string {
         `SELECT json_group_array(name) AS columns FROM (SELECT name FROM pragma_table_info('${t}') ORDER BY cid); SELECT * FROM "${t}" ORDER BY 1;`,
     )
     .join(' ');
-  const parts = JSON.parse(wrangler(['d1', 'execute', 'DB', '--json', '--command', sql])) as {
+  const parts = JSON.parse(await wrangler(['d1', 'execute', 'DB', '--json', '--command', sql])) as {
     results: Record<string, Cell>[];
   }[];
 
@@ -2728,17 +2746,17 @@ async function main(): Promise<void> {
   if (!throwaway) {
     if (options.reset) {
       rmSync(persistDir, { recursive: true, force: true });
-    } else if (existingUsers() > 0) {
+    } else if ((await existingUsers()) > 0) {
       throw new Error('The local database already has data. Run again with --reset to replace it.');
     }
   }
   // A throwaway database starts as a copy of the cached migrated one; the developer's own
   // database gets only the migrations it lacks.
   if (throwaway) freshLocalDatabase(persistDir, false);
-  else wrangler(['d1', 'migrations', 'apply', 'DB']);
-  executeSql('base', baseStatements());
-  executeSql('history', historyStatements());
-  executeSql('agency', agencyStatements());
+  else await wrangler(['d1', 'migrations', 'apply', 'DB']);
+  await executeSql('base', baseStatements());
+  await executeSql('history', historyStatements());
+  await executeSql('agency', agencyStatements());
 
   const dev = await startServer();
   try {
@@ -2967,7 +2985,7 @@ async function main(): Promise<void> {
     if (checks.some(([, ok]) => !ok)) return;
 
     if (snapshotFile !== undefined) {
-      const written = writeSnapshot(snapshotFile);
+      const written = await writeSnapshot(snapshotFile);
       console.log(`  Snapshot written to ${snapshotFile}: ${written}.`);
     }
     if (!throwaway) {

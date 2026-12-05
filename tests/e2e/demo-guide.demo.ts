@@ -1,4 +1,5 @@
 import { devices, expect, test, type Page } from '@playwright/test';
+import { FIRST_SCREEN_TIMEOUT_MS } from './support';
 
 /**
  * Every person and promise the demo guide (docs/demo-guide.md) names, checked in the Dutch
@@ -9,9 +10,10 @@ import { devices, expect, test, type Page } from '@playwright/test';
 async function signInAs(page: Page, name: string): Promise<void> {
   await page.goto('/sign-in');
   await page.getByRole('button', { name: new RegExp(name) }).click();
+  // The first signed-in screen of a fresh browser context: see FIRST_SCREEN_TIMEOUT_MS.
   await expect(
     page.getByRole('heading', { name: `Hallo, ${name.split(' ')[0] ?? name}` }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: FIRST_SCREEN_TIMEOUT_MS });
 }
 
 function card(page: Page, text: string): ReturnType<Page['getByRole']> {
