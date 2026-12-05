@@ -942,6 +942,22 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'fisconet',
     sha256: 'd3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca',
   },
+  {
+    id: 'pc124-barema-a-2026-02-01',
+    title: 'PC 124 barema A (workers travelling by train): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)',
+    url: 'https://www.accg.be/sites/default/files/kb_articles/019fada1-b8a4-48e3-98a5-c51a1bc67da2/nl/01.02.2026%20-Bar%C3%A8me%20A%20-mobilit%C3%A9%20transport.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d',
+  },
+  {
+    id: 'pc124-barema-b-2026-02-01',
+    title: 'PC 124 barema B (workers travelling by other means): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)',
+    url: 'https://www.accg.be/sites/default/files/kb_articles/01a13938-d85b-4361-941d-ba663f5ea637/fr/BAREME%20B.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
