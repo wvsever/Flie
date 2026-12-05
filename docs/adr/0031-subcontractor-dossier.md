@@ -1,6 +1,6 @@
 # ADR 0031 — A subcontractor and posted-worker dossier, recorded by hand
 
-Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC4](../belgian-construction-plan.md#ticket-bc4). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](../decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd). The [amendment for a supervisor's view of validity on the site page](#amendment-a-supervisors-view-of-validity-on-the-site-page-4-december-2026) is proposed, awaiting the owner's acceptance; the other amendments below were accepted on 5 December 2026.
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC4](../belgian-construction-plan.md#ticket-bc4). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](../decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd). The [amendment for a supervisor's view of validity on the site page](#amendment-a-supervisors-view-of-validity-on-the-site-page-4-december-2026) was accepted by the project owner on 5 December 2026, as were the other amendments below.
 
 ## Context
 
@@ -71,7 +71,7 @@ The optional "receipt seen on" day, the company's own report, the subcontractor'
 
 ## Amendment: a supervisor's view of validity on the site page (4 December 2026)
 
-Status: proposed on 4 December 2026, awaiting the project owner's acceptance. Nothing of it is built. Register entry: [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](../decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd). The decision above stays in force except where this section says otherwise.
+Status: proposed on 4 December 2026, accepted by the project owner on 5 December 2026. Register entry: [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](../decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd). The decision above stays in force except where this section says otherwise.
 
 **Context.** BC4 asks that the dossier exposes no data to unrelated crew, and the first slice kept it for administrators. A supervisor runs the site and is the first to notice who turns up, but cannot see whether the papers recorded for the people there are still valid: `GET /dossier` answers 403. Since the [ADR 0032 amendment](0032-ready-to-start-check.md#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026) a supervisor reads a few dossier entries through the ready-to-start check, but only for the people *planned* today or tomorrow and only the kinds that check uses. Under [ADR 0039](0039-safety-qualifications.md) a supervisor already reads, on the site page, the kind and days of each crew member's safety records. This amendment adds the same kind of view for the dossier. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise and never block. It adds no rule: nothing in it depends on the RSVZ, the RSZ, tax withholding, Limosa or posting law, and what is required stays unknown.
 

@@ -6,7 +6,7 @@ Everything that waits for the project owner's decision, in one place, as of 5 De
 
 ## 1. Already built and tested (decided)
 
-Items 1 to 25, the amendments already built and tested, were accepted by the project owner on 5 December 2026 and are recorded in their ADRs. The numbers of the items below stay as they were.
+Items 1 to 25, the amendments already built and tested, were accepted by the project owner on 5 December 2026 and are recorded in their ADRs. The numbers of the items below stay as they were. Item 80, the [ADR 0031 amendment](adr/0031-subcontractor-dossier.md#amendment-a-supervisors-view-of-validity-on-the-site-page-4-december-2026) for a supervisor's view of dossier validity on the site page, was accepted the same day and is being built.
 
 ## 2. From the reading of 5 December 2026, not built
 
@@ -87,7 +87,3 @@ Not decisions, but nothing else can replace them. Save each text from a browser 
 - [ ] **77.** Save the PC 124 travel scales (barema A and B) and the current wage scales.
 - [ ] **78.** Save Chamber documents DOC 53 3053/001 and DOC 56 0743/009, which the analysis used from a temporary folder.
 - [ ] **79.** Optionally send question R6 (shared devices and badges) to RSZ; the analysis has it in Dutch and English.
-
-## 7. New designs to accept before building
-
-- [ ] **80.** [ADR 0031 amendment — a supervisor's view of dossier validity on the site page](adr/0031-subcontractor-dossier.md#amendment-a-supervisors-view-of-validity-on-the-site-page-4-december-2026) (BC4, proposed 4 December 2026): kind, name and days only, for the crew of a site the supervisor supervises today and their employers; no references or documents, no writes, no migration.
