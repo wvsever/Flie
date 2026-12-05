@@ -34,12 +34,35 @@ export interface SitePermit {
   readonly validFrom: LocalDate;
   readonly validUntil: LocalDate;
   readonly conditions: string | null;
+  /**
+   * Three optional dates the office types for its own follow-up (ADR 0036 amendment of
+   * 5 December 2026): when the notice was posted, when the start letter was sent, and the day
+   * the works must start by. Flie counts no term from them and nothing depends on them.
+   */
+  readonly noticePostedOn: LocalDate | null;
+  readonly startLetterSentOn: LocalDate | null;
+  readonly mustStartBy: LocalDate | null;
   readonly version: number;
 }
 
 export type SitePermitFields = Pick<
   SitePermit,
-  'kind' | 'label' | 'authority' | 'reference' | 'validFrom' | 'validUntil' | 'conditions'
+  | 'kind'
+  | 'label'
+  | 'authority'
+  | 'reference'
+  | 'validFrom'
+  | 'validUntil'
+  | 'conditions'
+  | 'noticePostedOn'
+  | 'startLetterSentOn'
+  | 'mustStartBy'
+>;
+
+/** What the crew on a site that day reads: no authority, no office dates, no version. */
+export type CrewSitePermit = Pick<
+  SitePermit,
+  'id' | 'worksiteId' | 'kind' | 'label' | 'reference' | 'validFrom' | 'validUntil' | 'conditions'
 >;
 export type PermitProblem = { readonly field: string; readonly reason: string };
 
@@ -104,6 +127,15 @@ export function readSitePermit(
   const until = pick('validUntil', (raw) => (isLocalDate(raw) ? raw : undefined));
   if (until === undefined || until === null) return bad('validUntil', 'date');
   if (until < from) return bad('validUntil', 'before-start');
+  // The office's own dates: optional, in any order, and never checked against a term.
+  const optionalDate = (raw: unknown): LocalDate | null | undefined =>
+    raw === null || raw === '' ? null : isLocalDate(raw) ? raw : undefined;
+  const noticePostedOn = pick('noticePostedOn', optionalDate);
+  if (noticePostedOn === undefined) return bad('noticePostedOn', 'date');
+  const startLetterSentOn = pick('startLetterSentOn', optionalDate);
+  if (startLetterSentOn === undefined) return bad('startLetterSentOn', 'date');
+  const mustStartBy = pick('mustStartBy', optionalDate);
+  if (mustStartBy === undefined) return bad('mustStartBy', 'date');
   return {
     ok: true,
     fields: {
@@ -114,8 +146,30 @@ export function readSitePermit(
       validFrom: from,
       validUntil: until,
       conditions,
+      noticePostedOn,
+      startLetterSentOn,
+      mustStartBy,
     },
   };
+}
+
+/**
+ * The permits the crew on a site reads on `today`: those not ended yet, without who issued
+ * them or the office's dates. An ended permit helps nobody on site.
+ */
+export function crewPermits(permits: readonly SitePermit[], today: LocalDate): CrewSitePermit[] {
+  return permits
+    .filter((permit) => permit.validUntil >= today)
+    .map(({ id, worksiteId, kind, label, reference, validFrom, validUntil, conditions }) => ({
+      id,
+      worksiteId,
+      kind,
+      label,
+      reference,
+      validFrom,
+      validUntil,
+      conditions,
+    }));
 }
 
 /** The number of days before a permit's last day the office is reminded. */

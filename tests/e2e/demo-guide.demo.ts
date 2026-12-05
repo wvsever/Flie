@@ -180,6 +180,12 @@ test('Lien Martin reads the safety note in French, and Polish falls back to the 
   await messages.getByLabel('Berichten tonen in').selectOption('pl');
   await expect(note).toContainText('Niet vertaald in het Pools');
   await expect(note.getByRole('button', { name: 'Ik heb dit gelezen' })).toBeEnabled();
+  // Her site's permits on Today (ADR 0036 amendment): the parking ban, never who issued it.
+  const permits = page.getByRole('region', { name: 'Vergunningen voor deze werf' });
+  await expect(permits).toContainText('Parkeerverbod');
+  await expect(permits).toContainText('Borden 48 uur vooraf plaatsen');
+  await expect(permits).toContainText('Dit scherm is niet de vergunning');
+  await expect(permits).not.toContainText('Wegbeheerder');
 });
 
 test('Jan Renard sees who confirmed his safety note at Basisschool Leuven', async ({ page }) => {
@@ -478,6 +484,14 @@ test('Kevin Vermeulen sees a permit ending before planned work, and Tom Wouters 
     'Container op de openbare weg',
   );
   await expect(tom.getByRole('button', { name: /verlengen/ })).toHaveCount(0);
+  // Gent's planning permit, with the office's dates on the site page and the note on Today.
+  await tom.goto('/sites');
+  await tom.getByRole('link', { name: 'Appartementen Gent' }).click();
+  await expect(tom.getByRole('region', { name: 'Vergunningen' })).toContainText('aanplakking op');
+  await tom.goto('/');
+  const today = tom.getByRole('region', { name: 'Vergunningen voor deze werf' });
+  await expect(today).toContainText('Omgevingsvergunning (demo)');
+  await expect(today).toContainText('Voor een stedenbouwkundige vergunning');
   await tom.close();
 });
 

@@ -2098,10 +2098,19 @@ async function safety(): Promise<{
  * Site permits (BC16, ADR 0036): a container on the road at the Mechelen flats that ends this
  * Friday while work is planned there next week, so the Plan shows the gap and the Overview
  * reminds the office; a scaffold in Ghent valid for weeks; a parking ban in Leuven, which the
- * other supervisor reads. Invented references only; nothing is requested from any authority.
+ * other supervisor reads; and a planning permit in Ghent with the office's follow-up dates. The
+ * crew of each site reads its permits on Today. Invented references only; nothing is requested
+ * from any authority.
  */
 async function sitePermits(): Promise<number> {
-  const { authority, containerConditions, scaffoldConditions } = text.sitePermits;
+  const {
+    authority,
+    containerConditions,
+    scaffoldConditions,
+    parkingConditions,
+    planningLabel,
+    planningConditions,
+  } = text.sitePermits;
   const permits: Record<string, unknown>[] = [
     {
       worksiteId: siteIds.mechelen,
@@ -2125,7 +2134,22 @@ async function sitePermits(): Promise<number> {
       reference: 'SYNTH-PERMIT-0003',
       validFrom: addDays(thisMonday, -7),
       validUntil: addDays(thisMonday, 20),
-      conditions: null,
+      conditions: parkingConditions,
+    },
+    // A planning permit recorded as another kind, with the office's follow-up dates (ADR 0036
+    // amendment of 5 December 2026); its crew reads it on Today with the note on keeping one.
+    {
+      worksiteId: siteIds.ghent,
+      kind: 'other',
+      label: planningLabel,
+      // Granted by the municipal college, not the road authority: left out, as it is optional.
+      authority: null,
+      reference: 'SYNTH-PERMIT-0004',
+      validFrom: addDays(thisMonday, -63),
+      validUntil: addDays(thisMonday, 21 * 7),
+      conditions: planningConditions,
+      noticePostedOn: addDays(thisMonday, -60),
+      mustStartBy: addDays(thisMonday, 96 * 7),
     },
   ];
   for (const permit of permits)
@@ -2488,6 +2512,10 @@ const DATE_COLUMNS = new Set([
   'moved_from_date',
   'date_before',
   'date_after',
+  // The office's follow-up dates of a site permit (ADR 0036 amendment of 5 December 2026).
+  'notice_posted_on',
+  'start_letter_sent_on',
+  'must_start_by',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -2790,7 +2818,7 @@ async function main(): Promise<void> {
           safe.profiles === 2,
       ],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
-      ['site permits, one ending this Friday before planned work', permits === 3],
+      ['site permits, one ending this Friday before planned work', permits === 4],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         domestic ===

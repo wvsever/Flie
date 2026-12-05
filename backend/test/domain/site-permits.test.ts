@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   changeAction,
+  crewPermits,
   readReminderDays,
   readSitePermit,
+  type SitePermit,
   type SitePermitFields,
 } from '../../src/domain/site-permits';
 
@@ -29,6 +31,9 @@ describe('reading a site permit', () => {
         validFrom: '2026-11-30',
         validUntil: '2026-12-04',
         conditions: 'Weekdays only.\n\nKeep the footpath free.',
+        noticePostedOn: null,
+        startLetterSentOn: null,
+        mustStartBy: null,
       },
     });
   });
@@ -90,6 +95,96 @@ describe('reading a site permit', () => {
       ok: true,
       fields: { authority: container.authority, reference: null, validUntil: '2026-12-11' },
     });
+  });
+});
+
+describe("the office's own dates (ADR 0036 amendment of 5 December 2026)", () => {
+  it('reads three optional dates in any order, and checks none against a term', () => {
+    const read = readSitePermit({
+      ...container,
+      noticePostedOn: '2026-12-20',
+      startLetterSentOn: '2026-11-01',
+      mustStartBy: '2028-11-15',
+    });
+    expect(read).toMatchObject({
+      ok: true,
+      fields: {
+        noticePostedOn: '2026-12-20',
+        startLetterSentOn: '2026-11-01',
+        mustStartBy: '2028-11-15',
+      },
+    });
+    expect(readSitePermit({ ...container, noticePostedOn: '' })).toMatchObject({
+      ok: true,
+      fields: { noticePostedOn: null },
+    });
+  });
+
+  it('refuses a date that is not a calendar day, and keeps stored dates a change leaves out', () => {
+    expect(readSitePermit({ ...container, noticePostedOn: '2026-02-30' })).toMatchObject({
+      field: 'noticePostedOn',
+      reason: 'date',
+    });
+    expect(readSitePermit({ ...container, startLetterSentOn: 5 })).toMatchObject({
+      field: 'startLetterSentOn',
+    });
+    expect(readSitePermit({ ...container, mustStartBy: 'soon' })).toMatchObject({
+      field: 'mustStartBy',
+    });
+    const stored = readSitePermit({ ...container, mustStartBy: '2028-11-15' });
+    if (!stored.ok) throw new Error('fixture');
+    expect(readSitePermit({ validUntil: '2026-12-11' }, stored.fields)).toMatchObject({
+      fields: { mustStartBy: '2028-11-15' },
+    });
+    expect(readSitePermit({ mustStartBy: null }, stored.fields)).toMatchObject({
+      fields: { mustStartBy: null },
+    });
+  });
+});
+
+describe("the crew's view", () => {
+  const stored = (over: Partial<SitePermit>): SitePermit => ({
+    id: 'p',
+    worksiteId: 's',
+    kind: 'container',
+    label: null,
+    authority: 'Exampletown road authority',
+    reference: 'SYNTH-1',
+    validFrom: '2026-11-30',
+    validUntil: '2026-12-04',
+    conditions: 'Weekdays only.',
+    noticePostedOn: '2026-11-20',
+    startLetterSentOn: '2026-11-21',
+    mustStartBy: '2028-11-15',
+    version: 3,
+    ...over,
+  });
+
+  it('keeps permits not ended yet, today included, and leaves out ended ones', () => {
+    const permits = [
+      stored({ id: 'ended', validUntil: '2026-12-03' }),
+      stored({ id: 'last-day', validUntil: '2026-12-04' }),
+      stored({ id: 'later', validFrom: '2026-12-10', validUntil: '2026-12-20' }),
+    ];
+    expect(crewPermits(permits, '2026-12-04').map((permit) => permit.id)).toEqual([
+      'last-day',
+      'later',
+    ]);
+  });
+
+  it('shows the kind, reference, days and conditions, never who issued it or the office dates', () => {
+    expect(crewPermits([stored({})], '2026-12-01')).toEqual([
+      {
+        id: 'p',
+        worksiteId: 's',
+        kind: 'container',
+        label: null,
+        reference: 'SYNTH-1',
+        validFrom: '2026-11-30',
+        validUntil: '2026-12-04',
+        conditions: 'Weekdays only.',
+      },
+    ]);
   });
 });
 

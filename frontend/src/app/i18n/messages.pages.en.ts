@@ -2091,6 +2091,31 @@ export const pagesEn = {
     'How many days before a permit’s last day the Overview reminds the office.',
   'sitePermits.reminderDays': 'Days before the last day',
   'sitePermits.settingsSaved': 'Reminder saved.',
+  // The office's follow-up dates and the crew's view on Today (ADR 0036 amendment, 5 December 2026).
+  'sitePermits.officeDates': 'Dates for your own follow-up (optional)',
+  'sitePermits.officeDatesHint':
+    'Useful for a planning or environmental permit, recorded as another permit. The notes below are an AI reading of the regional texts, not legal advice. Flie counts no term from these dates, never says a permit may be used, and an empty date warns of nothing.',
+  'sitePermits.noticePostedOn': 'Notice posted on',
+  'sitePermits.noticePostedHint':
+    'Brussels and Wallonia: on site before the works start, for their whole duration. Flanders: within ten days of receiving the decision, for thirty days, and the date goes into the omgevingsloket; the permit may normally be used only once thirty-five days have passed after the first day of posting without notice of a suspending appeal. Keep a dated photo of the poster.',
+  'sitePermits.startLetterSentOn': 'Start letter sent on',
+  'sitePermits.startLetterHint':
+    'Brussels: at least eight days before the start, by registered letter. Wallonia: fifteen days before the start. Flanders: none found in the texts read.',
+  'sitePermits.mustStartBy': 'Must start by',
+  'sitePermits.mustStartHint':
+    'Flanders: the permit lapses when works do not start within two years of the final permit. Brussels: without a clear start within three years. Wallonia: when works are not finished within five years. Type the day yourself.',
+  'sitePermits.noticePostedShown': 'notice posted on {date}',
+  'sitePermits.startLetterShown': 'start letter sent on {date}',
+  'sitePermits.mustStartShown': 'must start by {date}',
+  'sitePermits.editDates': 'Follow-up dates',
+  'sitePermits.editDatesOne': 'Follow-up dates of “{name}”',
+  'sitePermits.saveDates': 'Save the dates',
+  'sitePermits.datesSaved': 'Dates saved.',
+  'crewPermits.title': 'Permits for this site',
+  'crewPermits.notThePermit':
+    'Copied by the office so you know the conditions. This screen is not the permit, its file or a certified copy; ask the office for the permit itself.',
+  'crewPermits.note':
+    'For a planning permit: in Brussels and Wallonia the permit and its whole file, or a certified copy, must be at the place of works. A Brussels road-works permit is shown on request with its changes, special conditions and start notice. For Flanders no such duty was found in the texts read; the permit’s conditions or other rules may still ask for it.',
   'ready.code.permit-ended':
     'the permit “{name}” recorded for this site ended on {date} and no later one is recorded. Extend the permit on the site page, or move the shift.',
   // Expense receipts by photo (BC14, ADR 0037).

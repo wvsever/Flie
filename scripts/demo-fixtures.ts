@@ -295,6 +295,11 @@ export interface DemoText {
     readonly authority: string;
     readonly containerConditions: string;
     readonly scaffoldConditions: string;
+    /** What the crew must keep in mind for the parking ban, shown on their Today. */
+    readonly parkingConditions: string;
+    /** A planning permit recorded as another kind, with the office's follow-up dates. */
+    readonly planningLabel: string;
+    readonly planningConditions: string;
   };
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
@@ -460,6 +465,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       authority: 'Wegbeheerder van de gemeente (demo)',
       containerConditions: 'Alleen op werkdagen. Voetpad vrijhouden en signalisatie plaatsen.',
       scaffoldConditions: 'Doorgang van 1,5 m voor voetgangers. Verlichting bij duisternis.',
+      parkingConditions:
+        'Borden 48 uur vooraf plaatsen. Alleen laden en lossen tussen 7 en 16 uur.',
+      planningLabel: 'Omgevingsvergunning (demo)',
+      planningConditions: 'Werfafsluiting langs de straatkant. Geen werken op zon- en feestdagen.',
     },
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     receipts: {
@@ -621,6 +630,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       containerConditions:
         'Uniquement en semaine. Laisser le trottoir libre et placer la signalisation.',
       scaffoldConditions: 'Passage de 1,5 m pour les piétons. Éclairage la nuit.',
+      parkingConditions:
+        'Placer les panneaux 48 heures avant. Chargement et déchargement de 7 à 16 heures.',
+      planningLabel: 'Permis d’urbanisme (démo)',
+      planningConditions:
+        'Clôture de chantier côté rue. Pas de travaux les dimanches et jours fériés.',
     },
     withholdingFacades: 'Façades Exemple (démo)',
     receipts: {

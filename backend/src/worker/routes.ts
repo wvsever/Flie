@@ -216,6 +216,7 @@ export type RouteId =
   | 'sitePermit.remove'
   | 'sitePermitSettings.get'
   | 'sitePermitSettings.update'
+  | 'me.sitePermits'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
@@ -505,6 +506,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/site-permits/:id',
     methods: { PATCH: 'sitePermit.update', DELETE: 'sitePermit.remove' },
   },
+  // The crew's view of today's sites' permits (ADR 0036 amendment of 5 December 2026).
+  { path: '/me/site-permits', methods: { GET: 'me.sitePermits' } },
   {
     path: '/site-permit-settings',
     methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },
