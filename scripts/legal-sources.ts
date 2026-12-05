@@ -1846,6 +1846,24 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab',
   },
+  {
+    id: 'electrical-installations-book-1-v05-2024',
+    title:
+      'AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 05 of 28 October 2024 (unofficial copy hosted by Volta)',
+    url: 'https://volta-org.be/media/lizdradw/arei-bijlage-boek-1-installaties-op-laagspanning-en-op-zeer-lage-spanning-2025.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f',
+  },
+  {
+    id: 'electrical-installations-amendment-royal-decree-2025',
+    title:
+      'Royal decree of 6 October 2025 amending parts of Books 1 and 2 of the electrical installations rules (AREI/RGIE)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/10/06/2025007676/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
