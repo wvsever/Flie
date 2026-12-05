@@ -1,6 +1,6 @@
 # ADR 0036 — Municipal and road-authority permits per site, recorded by hand
 
-Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC16](../belgian-construction-plan.md#ticket-bc16). Implemented locally with synthetic data. Register entry: [D-195faa81-57c5-45b9-8b27-71767d7feb0f](../decisions-details.md#d-195faa81-57c5-45b9-8b27-71767d7feb0f).
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC16](../belgian-construction-plan.md#ticket-bc16). Implemented locally with synthetic data. Register entry: [D-195faa81-57c5-45b9-8b27-71767d7feb0f](../decisions-details.md#d-195faa81-57c5-45b9-8b27-71767d7feb0f). The [amendment of 5 December 2026](#proposed-amendment-the-crew-reads-the-sites-permits-on-today-5-december-2026) lets the crew read their site's permits on Today and adds three optional office dates; it is built locally.
 
 ## Context
 
@@ -37,7 +37,7 @@ Status: proposed on 4 December 2026 and accepted by the project owner on 5 Decem
 
 ## Proposed amendment: the crew reads the site's permits on Today (5 December 2026)
 
-Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day; corrected on 5 December 2026 after an AI second reading. Nothing is built yet, and the decision above applies until it is. Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-f0be888f-bab7-47b0-828a-bc6b86b3f780](../decisions-details.md#d-f0be888f-bab7-47b0-828a-bc6b86b3f780)); corrected on 5 December 2026 after an AI second reading. **Built locally with synthetic data on 5 December 2026**; see the implementation note at the end of this amendment. Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
 
 The project owner has no human legal adviser. Everything below is an AI reading of the saved copies, not legal validation. Flemish and Brussels quotes are in Dutch, as saved. The Walloon copy is the Dutch translation, not the authentic French text, and the Brussels and Walloon copies lose accented characters. Check each quote against the Gazette before it is shown to a user.
 
@@ -72,6 +72,16 @@ The project owner has no human legal adviser. Everything below is an AI reading 
 - Everything is advice. Nothing here stops planning, publishing a shift, starting work or recording time ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)). An empty date shows no warning.
 
 **Still unknown.** The municipal rules for permits on the public road. For Flanders: the Flemish planning code, the enforcement framework decree of 14 July 2023 and the terms set under the GIPOD decree. For Brussels and Wallonia: the government decrees that set the form of the notice. Wallonia's implantation marking and the start letters stay with the BC16 advice ([legal sources](../legal-sources.md#regional-permits-and-road-works-flanders-brussels-and-wallonia)).
+
+**Implementation note (5 December 2026).** Built as specified, with these choices:
+
+- **Who reads, and what.** `GET /me/site-permits` answers, for the member in the session, the permits of the open sites they are assigned to today (the same assignments as `/me/day`, so a supervisor assigned to a site reads them too). It returns each permit not ended yet with its kind, name for another kind, reference, first and last day and conditions; never who issued it, the office's dates or the version. An ended permit helps nobody on site and is left out. With `worksiteId`, one of those sites; an unassigned site, another worker's site, an archived site, a site assigned only from tomorrow and an unknown identifier all answer 404. The office listing `GET /site-permits` still refuses workers with 403, and every change stays with administrators.
+- **On Today.** A card **Permits for this site** lists them by site, with the site's name when the person is on more than one, and says that the screen is not the permit, its file or a certified copy, and to ask the office for the permit itself. It is hidden while there is none, has no button, and shows this phone's last copy when offline, without permits that have ended since. The fixed note on keeping a planning permit on site appears only when a permit of another kind is listed, which may be one; the five listed kinds are municipal permits for the road, for which no rule was read, so they show the record and no legal note. Workers see no unknowns: the Flemish line reads "not found in the texts read".
+- **The office's dates.** Migration 0069 adds `notice_posted_on`, `start_letter_sent_on` and `must_start_by`, each optional, to `site_permits`. Administrators type them when recording a permit or under **Follow-up dates** on the site page; each field carries the regional explanation of this amendment as text, with the Flemish thirty-five days and the dated photo of the poster under "notice posted". The site page shows the dates that are filled in; an empty date shows nothing. Flie counts no term, never says a permit may be used, and audits a change of dates as a change without the dates.
+- **Never blocks.** Nothing in planning, publishing, starting work, recording time or the ready-to-start check reads the three dates or the crew's view ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+- **Cost and size.** Today makes one more read for a member with a site that day. The card is a small component in Today's lazily loaded page and its text is in the page messages, so the first download stays at 298.95 kB of 300 kB.
+- **Demo.** The parking ban in Leuven now has conditions for the crew, and Ghent has a planning permit recorded as another kind with its notice date and must-start date; their crews read them on Today.
+- **Not built.** The GIPOD reference of the second reading ([BC16](../belgian-construction-plan.md#ticket-bc16)) awaits the owner, and storing the document stays with the upload slice.
 
 ## Update, 5 December 2026 (second reading): GIPOD terms
 

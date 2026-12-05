@@ -1,6 +1,7 @@
 /**
  * Municipal and road-authority permits per site (BC16, ADR 0036). Administrators record, extend
- * and remove them; a supervisor reads the permits of the sites they supervise; workers see none.
+ * and remove them; a supervisor reads the permits of the sites they supervise; the crew of a site
+ * reads a narrower view of its permits on Today, for the sites they are assigned to that day.
  * Recorded by hand: no copies of documents, nothing requested from an authority, and no rule
  * reads them. The reminder and the plan's gaps are worked out in the browser. Every change is
  * audited without the reference, the authority or the conditions.
@@ -9,14 +10,16 @@ import {
   DEFAULT_REMINDER_DAYS,
   PERMITS_PER_SITE,
   changeAction,
+  crewPermits,
   readReminderDays,
   readSitePermit,
+  type CrewSitePermit,
   type SitePermit,
 } from '../domain/site-permits';
 import { hasPermission } from '../domain/roles';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
-import { getWorksite, listWorksites, type SiteDeps } from './sites';
+import { getWorksite, listWorksites, myDay, type SiteDeps } from './sites';
 
 export interface SitePermitSettings {
   readonly reminderDays: number;
@@ -110,6 +113,29 @@ export async function listSitePermits(
     settingsOrDefault(deps),
   ]);
   return ok({ permits, reminderDays: settings.reminderDays });
+}
+
+/**
+ * The permits of the sites the signed-in member is assigned to today, as the crew reads them on
+ * Today (ADR 0036 amendment of 5 December 2026): kind, reference, dates and conditions of each
+ * permit not ended yet, never who issued it or the office's own dates. Any role reads only its
+ * own day's sites, from the session; with `worksiteId`, one of those sites, and any other site,
+ * known or not, answers 404. Reading changes nothing.
+ */
+export async function listMySitePermits(
+  deps: SitePermitDeps,
+  actor: Actor | null,
+  worksiteId: string | null,
+): Promise<Result<{ readonly date: string; readonly permits: CrewSitePermit[] }>> {
+  if (worksiteId !== null && !UUID.test(worksiteId))
+    return fail({ kind: 'invalid', field: 'worksiteId', reason: 'uuid' });
+  const day = await myDay(deps, actor);
+  if (!day.ok) return day;
+  const sites = [...new Set(day.value.assignments.map((assignment) => assignment.worksite.id))];
+  if (worksiteId !== null && !sites.includes(worksiteId)) return fail({ kind: 'not-found' });
+  const scope = worksiteId === null ? sites : [worksiteId];
+  const permits = scope.length === 0 ? [] : await deps.permits.list(scope);
+  return ok({ date: day.value.date, permits: crewPermits(permits, day.value.date) });
 }
 
 /** Records a permit; the id is chosen by the browser, so the same request again returns it. */

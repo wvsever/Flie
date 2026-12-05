@@ -2,8 +2,9 @@ import { expect, test, type Page } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
 // BC16, ADR 0036: municipal and road-authority permits per site, recorded by hand. The office
-// records them on the site page, the site's supervisor reads them, workers see nothing, and the
-// Plan shows shifts planned after a permit ended with no later one recorded.
+// records them on the site page, the site's supervisor reads them, workers see none there but
+// read their own day's sites' permits on Today, and the Plan shows shifts planned after a
+// permit ended with no later one recorded.
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
@@ -159,4 +160,80 @@ test("the site's supervisor reads its permits; another site's are refused; a wor
   await worker.goto(`/sites/${HARBOUR}`);
   await expect(worker.getByText('Container on the public road')).toHaveCount(0);
   await context.close();
+});
+
+// The ADR 0036 amendment of 5 December 2026: the crew assigned to a site that day reads its
+// permits on Today, without who issued them or the office's own dates, and changes nothing.
+test("the crew reads today's site permits on Today, and nothing of another site", async ({
+  page,
+  browser,
+}) => {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+    new Date(),
+  );
+  const day = (offset: number): string =>
+    new Date(Date.parse(`${today}T12:00:00Z`) + offset * 86_400_000).toISOString().slice(0, 10);
+  await signInAs(page, /Alex Admin/);
+  const permit = {
+    worksiteId: HARBOUR,
+    kind: 'parking-ban',
+    authority: 'Exampletown road authority (demo)',
+    reference: 'SYNTH-PERMIT-CREW',
+    validFrom: day(-1),
+    validUntil: day(10),
+    conditions: 'Signs up 48 hours before.\nKeep the driveway free.',
+    noticePostedOn: day(-20),
+    mustStartBy: day(700),
+  };
+  expect(
+    await send(page, 'POST', '/api/v1/site-permits', { id: crypto.randomUUID(), ...permit }),
+  ).toBe(201);
+  // The yard's permit: Robin is not assigned there.
+  const yardPermit = crypto.randomUUID();
+  expect(
+    await send(page, 'POST', '/api/v1/site-permits', {
+      id: yardPermit,
+      ...permit,
+      worksiteId: YARD,
+      reference: 'SYNTH-PERMIT-YARD',
+    }),
+  ).toBe(201);
+
+  // A new context takes the project's device, a phone in the mobile project.
+  const context = await browser.newContext();
+  const worker = await context.newPage();
+  try {
+    await signInAs(worker, /Robin Worker/);
+    await worker.goto('/');
+    const card = worker.getByRole('region', { name: 'Permits for this site' });
+    await expect(card).toContainText('Parking ban');
+    await expect(card).toContainText('reference SYNTH-PERMIT-CREW');
+    await expect(card).toContainText('Keep the driveway free.');
+    await expect(card).toContainText('This screen is not the permit');
+    await expect(card).not.toContainText('Exampletown road authority');
+    await expect(card).not.toContainText('SYNTH-PERMIT-YARD');
+    await expect(card).not.toContainText('notice posted');
+    await expect(card.getByRole('button')).toHaveCount(0);
+    await expectNoAxeViolations(worker);
+    const statuses = await worker.evaluate(
+      async (yard) =>
+        Promise.all(
+          [
+            `/api/v1/me/site-permits?worksiteId=${yard}`,
+            `/api/v1/site-permits?worksiteId=${yard}`,
+          ].map(async (url) => (await fetch(url)).status),
+        ),
+      YARD,
+    );
+    expect(statuses).toEqual([404, 403]);
+  } finally {
+    await context.close();
+    await page.evaluate(async (id) => {
+      await fetch(`/api/v1/site-permits/${id}`, {
+        method: 'DELETE',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ version: 1 }),
+      });
+    }, yardPermit);
+  }
 });

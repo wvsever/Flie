@@ -2105,6 +2105,31 @@ export const pagesNl: PageMessages = {
     'Hoeveel dagen voor de laatste dag van een vergunning het Overzicht het kantoor eraan herinnert.',
   'sitePermits.reminderDays': 'Dagen voor de laatste dag',
   'sitePermits.settingsSaved': 'Herinnering opgeslagen.',
+  // De opvolgdata van het kantoor en de weergave voor de ploeg op Vandaag (ADR 0036-wijziging, 5 december 2026).
+  'sitePermits.officeDates': 'Data voor je eigen opvolging (optioneel)',
+  'sitePermits.officeDatesHint':
+    'Nuttig voor een omgevings- of stedenbouwkundige vergunning, ingevuld als andere vergunning. De uitleg hieronder is een AI-lezing van de gewestelijke teksten, geen juridisch advies. Flie rekent geen termijn uit deze data, zegt nooit dat een vergunning gebruikt mag worden, en een lege datum geeft geen waarschuwing.',
+  'sitePermits.noticePostedOn': 'Aanplakking op',
+  'sitePermits.noticePostedHint':
+    'Brussel en Wallonië: op de werf vóór de start van de werken en tijdens de hele duur ervan. Vlaanderen: binnen tien dagen na ontvangst van de beslissing, gedurende dertig dagen, en de datum wordt in het omgevingsloket ingevoerd; de vergunning mag normaal pas gebruikt worden als binnen vijfendertig dagen na de eerste dag van de aanplakking geen schorsend beroep is gemeld. Bewaar een gedateerde foto van de affiche.',
+  'sitePermits.startLetterSentOn': 'Startbrief verstuurd op',
+  'sitePermits.startLetterHint':
+    'Brussel: minstens acht dagen vóór de start, per aangetekende brief. Wallonië: vijftien dagen vóór de start. Vlaanderen: niet gevonden in de gelezen teksten.',
+  'sitePermits.mustStartBy': 'Starten uiterlijk op',
+  'sitePermits.mustStartHint':
+    'Vlaanderen: de vergunning vervalt als de werken niet starten binnen twee jaar na de definitieve vergunning. Brussel: zonder duidelijke start binnen drie jaar. Wallonië: als de werken niet binnen vijf jaar af zijn. Vul de dag zelf in.',
+  'sitePermits.noticePostedShown': 'aanplakking op {date}',
+  'sitePermits.startLetterShown': 'startbrief verstuurd op {date}',
+  'sitePermits.mustStartShown': 'starten uiterlijk op {date}',
+  'sitePermits.editDates': 'Opvolgdata',
+  'sitePermits.editDatesOne': 'Opvolgdata van “{name}”',
+  'sitePermits.saveDates': 'Data opslaan',
+  'sitePermits.datesSaved': 'Data opgeslagen.',
+  'crewPermits.title': 'Vergunningen voor deze werf',
+  'crewPermits.notThePermit':
+    'Overgenomen door het kantoor zodat je de voorwaarden kent. Dit scherm is niet de vergunning, het dossier of een gewaarmerkt afschrift; vraag de vergunning zelf aan het kantoor.',
+  'crewPermits.note':
+    'Voor een stedenbouwkundige vergunning: in Brussel en Wallonië moeten de vergunning en het hele dossier, of een gewaarmerkt afschrift, op de plaats van de werken liggen. Een Brusselse vergunning voor werken op de openbare weg wordt op verzoek getoond met haar wijzigingen, bijzondere voorwaarden en bericht van opstarting. Voor Vlaanderen is zo’n plicht niet gevonden in de gelezen teksten; de voorwaarden van de vergunning of andere regels kunnen het toch vragen.',
   'ready.code.permit-ended':
     'de vergunning “{name}” die voor deze werf is ingevuld, liep af op {date} en er is geen latere ingevuld. Verleng de vergunning op de werfpagina, of verplaats de shift.',
   // Expense receipts by photo (BC14, ADR 0037).

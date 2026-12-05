@@ -5150,7 +5150,7 @@ paths:
       summary: Municipal and road-authority permits per site, with the reminder setting (BC16, ADR 0036).
       description: >-
         Administrators read the permits of every active site; a supervisor those of the sites they supervise today;
-        workers get 403. With worksiteId, one site's permits; a site the member may not see answers 404 like an unknown
+        workers get 403 here and read their own sites' permits at /me/site-permits. With worksiteId, one site's permits; a site the member may not see answers 404 like an unknown
         one. References and dates only, never a copy of the document. Flie requests no permit and decides no permit duty.
       parameters:
         - { name: worksiteId, in: query, required: false, schema: { type: string, format: uuid } }
@@ -5200,6 +5200,9 @@ paths:
                 validUntil:
                   { type: string, format: date, description: Inclusive; not before validFrom. }
                 conditions: { type: [string, 'null'], maxLength: 500 }
+                noticePostedOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
+                startLetterSentOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
+                mustStartBy: { $ref: '#/components/schemas/SitePermitOfficeDate' }
       responses:
         '200':
           description: A replay.
@@ -5239,6 +5242,9 @@ paths:
                 validFrom: { type: string, format: date }
                 validUntil: { type: string, format: date }
                 conditions: { type: [string, 'null'], maxLength: 500 }
+                noticePostedOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
+                startLetterSentOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
+                mustStartBy: { $ref: '#/components/schemas/SitePermitOfficeDate' }
       responses:
         '200':
           description: The permit as stored.
@@ -5258,6 +5264,31 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/site-permits:
+    get:
+      operationId: listMySitePermits
+      summary: The permits of the sites the member is assigned to today, as the crew reads them on Today (ADR 0036 amendment).
+      description: >-
+        Any member with a worker record reads the permits not ended yet of the open sites they are assigned to today,
+        from the session: kind, reference, days and conditions, never who issued them or the office's dates. With
+        worksiteId, one of those sites; any other site, known or not, answers 404. A member without a worker record or a
+        site today gets an empty list. The view is not the permit, its file or a certified copy.
+      parameters:
+        - { name: worksiteId, in: query, required: false, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Today's date in the company's zone and the permits, by site and last day.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [date, permits]
+                properties:
+                  date: { type: string, format: date }
+                  permits: { type: array, items: { $ref: '#/components/schemas/CrewSitePermit' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /site-permit-settings:
     get:
@@ -7927,6 +7958,9 @@ components:
           validFrom,
           validUntil,
           conditions,
+          noticePostedOn,
+          startLetterSentOn,
+          mustStartBy,
           version,
         ]
       properties:
@@ -7934,13 +7968,38 @@ components:
         worksiteId: { type: string, format: uuid }
         kind: { $ref: '#/components/schemas/SitePermitKind' }
         label: { type: [string, 'null'], description: The name of another kind of permit. }
-        authority: { type: string, description: The municipality or road authority that issued it. }
+        authority:
+          {
+            type: [string, 'null'],
+            description: The municipality or road authority that issued it; optional.,
+          }
         reference: { type: [string, 'null'] }
         validFrom: { type: string, format: date }
         validUntil:
           { type: string, format: date, description: The last day it is valid, inclusive. }
         conditions: { type: [string, 'null'] }
+        noticePostedOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
+        startLetterSentOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
+        mustStartBy: { $ref: '#/components/schemas/SitePermitOfficeDate' }
         version: { type: integer }
+    SitePermitOfficeDate:
+      type: [string, 'null']
+      format: date
+      description: >-
+        A follow-up date the office types (notice posted, start letter sent, must start by; ADR 0036 amendment). Optional;
+        Flie counts no term from it and nothing depends on it.
+    CrewSitePermit:
+      type: object
+      required: [id, worksiteId, kind, label, reference, validFrom, validUntil, conditions]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/SitePermitKind' }
+        label: { type: [string, 'null'] }
+        reference: { type: [string, 'null'] }
+        validFrom: { type: string, format: date }
+        validUntil: { type: string, format: date }
+        conditions: { type: [string, 'null'] }
     SitePermitAnswer:
       type: object
       required: [permit, replayed]

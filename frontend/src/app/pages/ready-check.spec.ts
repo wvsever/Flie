@@ -159,6 +159,9 @@ describe('ReadyCheckSection', () => {
       validFrom: shiftDays(TOMORROW, -10),
       validUntil: shiftDays(TOMORROW, -3),
       conditions: null,
+      noticePostedOn: null,
+      startLetterSentOn: null,
+      mustStartBy: null,
       version: 1,
     };
     answer(TOMORROW, [a1], undefined, [container]);

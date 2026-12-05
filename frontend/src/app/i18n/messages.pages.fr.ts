@@ -2137,6 +2137,31 @@ export const pagesFr: PageMessages = {
     'Combien de jours avant le dernier jour d’une autorisation la Vue d’ensemble le rappelle au bureau.',
   'sitePermits.reminderDays': 'Jours avant le dernier jour',
   'sitePermits.settingsSaved': 'Rappel enregistré.',
+  // Les dates de suivi du bureau et la vue de l’équipe sur Aujourd’hui (modification de l’ADR 0036, 5 décembre 2026).
+  'sitePermits.officeDates': 'Dates pour votre propre suivi (facultatif)',
+  'sitePermits.officeDatesHint':
+    'Utile pour un permis d’urbanisme ou d’environnement, renseigné comme autre autorisation. Les explications ci-dessous sont une lecture par IA des textes régionaux, pas un avis juridique. Flie ne calcule aucun délai à partir de ces dates, ne dit jamais qu’un permis peut être utilisé, et une date vide ne donne aucun avertissement.',
+  'sitePermits.noticePostedOn': 'Avis affiché le',
+  'sitePermits.noticePostedHint':
+    'Bruxelles et Wallonie : sur le chantier avant le début des travaux et pendant toute leur durée. Flandre : dans les dix jours de la réception de la décision, pendant trente jours, et la date est encodée dans l’omgevingsloket ; le permis ne peut normalement être utilisé qu’après trente-cinq jours à compter du premier jour d’affichage sans notification d’un recours suspensif. Gardez une photo datée de l’affiche.',
+  'sitePermits.startLetterSentOn': 'Lettre de début envoyée le',
+  'sitePermits.startLetterHint':
+    'Bruxelles : au moins huit jours avant le début, par lettre recommandée. Wallonie : quinze jours avant le début. Flandre : rien trouvé dans les textes lus.',
+  'sitePermits.mustStartBy': 'Commencer au plus tard le',
+  'sitePermits.mustStartHint':
+    'Flandre : le permis est périmé si les travaux ne commencent pas dans les deux ans du permis définitif. Bruxelles : sans début significatif dans les trois ans. Wallonie : si les travaux ne sont pas achevés dans les cinq ans. Saisissez le jour vous-même.',
+  'sitePermits.noticePostedShown': 'avis affiché le {date}',
+  'sitePermits.startLetterShown': 'lettre de début envoyée le {date}',
+  'sitePermits.mustStartShown': 'commencer au plus tard le {date}',
+  'sitePermits.editDates': 'Dates de suivi',
+  'sitePermits.editDatesOne': 'Dates de suivi de « {name} »',
+  'sitePermits.saveDates': 'Enregistrer les dates',
+  'sitePermits.datesSaved': 'Dates enregistrées.',
+  'crewPermits.title': 'Autorisations pour ce chantier',
+  'crewPermits.notThePermit':
+    'Recopiées par le bureau pour que vous connaissiez les conditions. Cet écran n’est ni l’autorisation, ni son dossier, ni une copie certifiée conforme ; demandez l’autorisation elle-même au bureau.',
+  'crewPermits.note':
+    'Pour un permis d’urbanisme : à Bruxelles et en Wallonie, le permis et tout son dossier, ou une copie certifiée conforme, doivent se trouver sur le lieu des travaux. Un permis bruxellois de chantier sur la voie publique est présenté sur demande avec ses modifications, ses conditions particulières et l’avis de démarrage. Pour la Flandre, aucune obligation de ce type n’a été trouvée dans les textes lus ; les conditions du permis ou d’autres règles peuvent tout de même l’exiger.',
   'ready.code.permit-ended':
     'l’autorisation « {name} » renseignée pour ce chantier a expiré le {date} et aucune autorisation ultérieure n’est renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez le poste.',
   // Expense receipts by photo (BC14, ADR 0037).

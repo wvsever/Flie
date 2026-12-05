@@ -1301,6 +1301,15 @@ const SITE_PERMIT_HANDLERS = {
   'sitePermit.remove': siteMutation((c, b) =>
     sitePermits.removeSitePermit(sitePermitDeps(c), c.actor, id(c), b),
   ),
+  'me.sitePermits': siteRead(
+    (c) =>
+      sitePermits.listMySitePermits(
+        sitePermitDeps(c),
+        c.actor,
+        c.url.searchParams.get('worksiteId'),
+      ),
+    (value) => value,
+  ),
   'sitePermitSettings.get': siteRead(
     (c) => sitePermits.getSitePermitSettings(sitePermitDeps(c), c.actor),
     (value) => value,
