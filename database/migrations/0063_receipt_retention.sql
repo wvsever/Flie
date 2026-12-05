@@ -1,12 +1,22 @@
--- Migration 0063: decided expense receipts get a retention period of their own, apart from
--- work-order photos (ADR 0037 amendment, accepted 5 December 2026). Bookkeeping supporting
--- documents are kept seven years (VAT Code art. 60, Economic Law Code art. III.86), counted to the
--- end of the seventh year after the taxable period (Income Tax Code art. 315), so the default is
--- eight years, 2,922 days. An installation that already saved its photo settings gets the default
--- here; one that never did has no row, and the default in backend/src/domain/expense-receipts.ts
--- applies. The administrator changes it under Settings → Photo storage.
-ALTER TABLE photo_policy ADD COLUMN receipt_retention_days INTEGER NOT NULL DEFAULT 2922
-  CHECK (receipt_retention_days BETWEEN 30 AND 3650);
--- A company that already kept photos, and so receipts, longer than eight years keeps its period:
--- no receipt is deleted earlier than before this migration.
-UPDATE photo_policy SET receipt_retention_days = retention_days WHERE retention_days > 2922;
+-- Migration 0063: decided expense receipts get a retention period of their own, in whole years,
+-- apart from work-order photos (ADR 0037 amendment, accepted 5 December 2026). A receipt is deleted
+-- after 31 December of that many years after the year it was decided. Seven by default: VAT Code
+-- art. 60, Economic Law Code art. III.86 and Income Tax Code art. 315 keep such documents seven
+-- years. Without a retention_policy row the default in backend/src/domain/expense-receipts.ts
+-- applies; an administrator changes it under Settings → Record retention.
+ALTER TABLE retention_policy ADD COLUMN receipt_years INTEGER NOT NULL DEFAULT 7
+  CHECK (receipt_years BETWEEN 1 AND 30);
+
+-- Receipts used to follow the photo period in days. An installation whose photo period is longer
+-- than seven years keeps receipts at least as long: the photo period in whole years, rounded up
+-- and capped at 30, so no receipt is deleted earlier than before this migration.
+UPDATE retention_policy
+SET receipt_years = (
+  SELECT min(30, (p.retention_days + 364) / 365) FROM photo_policy p WHERE p.id = 1)
+WHERE EXISTS (SELECT 1 FROM photo_policy p WHERE p.id = 1 AND p.retention_days > 7 * 365);
+
+INSERT INTO retention_policy (id, receipt_years, version, updated_by, updated_at)
+SELECT 1, min(30, (p.retention_days + 364) / 365), 1, p.updated_by, p.updated_at
+FROM photo_policy p
+WHERE p.id = 1 AND p.retention_days > 7 * 365
+  AND NOT EXISTS (SELECT 1 FROM retention_policy WHERE id = 1);

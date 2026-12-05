@@ -1,3 +1,4 @@
+import { RECEIPT_YEARS_DEFAULT } from '../../domain/expense-receipts';
 import type { LocalDate } from '../../domain/dates';
 import {
   AUDIT_OCCURRENCE_ACTIONS,
@@ -76,6 +77,7 @@ interface PolicyRow {
   ended_record_years: number | null;
   official_submission_years: number | null;
   mileage_years: number | null;
+  receipt_years: number;
   version: number;
 }
 
@@ -383,7 +385,7 @@ export class D1RetentionStore implements RetentionStore {
     const row = (
       await this.db
         .prepare(
-          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, mileage_years, version FROM retention_policy WHERE id = 1',
+          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, mileage_years, receipt_years, version FROM retention_policy WHERE id = 1',
         )
         .all<PolicyRow>()
     ).results[0];
@@ -396,6 +398,7 @@ export class D1RetentionStore implements RetentionStore {
           endedRecordYears: null,
           officialSubmissionYears: null,
           mileageYears: null,
+          receiptYears: RECEIPT_YEARS_DEFAULT,
           version: 0,
         }
       : {
@@ -406,6 +409,7 @@ export class D1RetentionStore implements RetentionStore {
           endedRecordYears: row.ended_record_years,
           officialSubmissionYears: row.official_submission_years,
           mileageYears: row.mileage_years,
+          receiptYears: row.receipt_years,
           version: row.version,
         };
   }
@@ -424,20 +428,22 @@ export class D1RetentionStore implements RetentionStore {
       years.endedRecordYears,
       years.officialSubmissionYears,
       years.mileageYears,
+      years.receiptYears,
     ];
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
               `INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, ended_record_years,
-                 official_submission_years, mileage_years, version, updated_by, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+                 official_submission_years, mileage_years, receipt_years, version, updated_by, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...values, actorId, at)
         : this.db
             .prepare(
               `UPDATE retention_policy SET time_record_years = ?, plan_years = ?, work_order_years = ?, audit_years = ?,
-                 ended_record_years = ?, official_submission_years = ?, mileage_years = ?, version = version + 1,
+                 ended_record_years = ?, official_submission_years = ?, mileage_years = ?, receipt_years = ?,
+                 version = version + 1,
                  updated_by = ?, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -449,7 +455,8 @@ export class D1RetentionStore implements RetentionStore {
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'retention-policy.update', 'retention-policy', '1', ?,
              json_object('timeRecordYears', ?, 'planYears', ?, 'workOrderYears', ?, 'auditYears', ?,
-               'endedRecordYears', ?, 'officialSubmissionYears', ?, 'mileageYears', ?)
+               'endedRecordYears', ?, 'officialSubmissionYears', ?, 'mileageYears', ?,
+               'receiptYears', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, at, ...values),

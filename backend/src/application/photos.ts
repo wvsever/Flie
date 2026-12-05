@@ -14,7 +14,6 @@ import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
 import type { Photo, PhotoStore } from './photo-ports';
 import type { ObjectStore, StoredObject } from './ports';
-import { isReceiptRetentionDays } from '../domain/expense-receipts';
 import { hasPermission } from '../domain/roles';
 import { fail, ok, type Result } from './result';
 import { visibleOrder, type WorkOrderDeps } from './work-orders';
@@ -209,17 +208,11 @@ export async function updatePhotoPolicy(
     mib > BUDGET_MIB_RANGE[1]
   )
     return fail({ kind: 'invalid', field: 'budgetMb', reason: 'range' });
-  // Decided receipts have their own period (ADR 0037 amendment). A form that does not send it
-  // keeps the stored value, so an older screen cannot reset it.
-  const receiptDays = body['receiptRetentionDays'];
-  if (receiptDays !== undefined && !isReceiptRetentionDays(receiptDays))
-    return fail({ kind: 'invalid', field: 'receiptRetentionDays', reason: 'range' });
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isInteger(version) || version < 0)
     return fail({ kind: 'invalid', field: 'version', reason: 'integer' });
-  const receiptRetentionDays = receiptDays ?? (await currentPolicy(deps)).receiptRetentionDays;
   const saved = await deps.photos.savePolicy(
-    { retentionDays: days, budgetBytes: mib * 1024 * 1024, receiptRetentionDays, version },
+    { retentionDays: days, budgetBytes: mib * 1024 * 1024, version },
     version,
     actor.userId,
     new Date(deps.clock.now()).toISOString(),

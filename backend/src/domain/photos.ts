@@ -1,5 +1,3 @@
-import { RECEIPT_RETENTION_DAYS_DEFAULT } from './expense-receipts';
-
 /**
  * Work-order photos (ticket F2). The device resizes before upload, so a photo
  * is small; the server still checks the real type from the bytes, never from
@@ -34,8 +32,6 @@ export function sniffPhotoType(bytes: Uint8Array): PhotoType | null {
 export interface PhotoPolicy {
   readonly retentionDays: number;
   readonly budgetBytes: number;
-  /** Decided expense receipts, kept apart from work-order photos (ADR 0037 amendment). */
-  readonly receiptRetentionDays: number;
   readonly version: number;
 }
 
@@ -47,7 +43,6 @@ const MIB = 1024 * 1024;
 export const DEFAULT_PHOTO_POLICY: PhotoPolicy = {
   retentionDays: 730,
   budgetBytes: 8 * 1024 * MIB,
-  receiptRetentionDays: RECEIPT_RETENTION_DAYS_DEFAULT,
   version: 0,
 };
 export const RETENTION_DAYS_RANGE = [30, 3650] as const;

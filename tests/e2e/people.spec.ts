@@ -102,17 +102,12 @@ test('an administrator sees photo storage use and changes how long photos are ke
   const photos = page.getByRole('form', { name: 'Photo storage' });
   await expect(photos).toContainText(/MB of \d[\d,.]* MB used/);
   await photos.getByLabel('Keep photos for (days)').fill('365');
-  // Decided expense receipts have their own period, eight years by default, with the legal reference.
-  const receipts = photos.getByLabel('Keep decided expense receipts for (days)');
-  await expect(receipts).toHaveValue('2922');
-  await expect(receipts).toHaveAccessibleDescription(/Income Tax Code art\. 315.*accountant/);
-  await receipts.fill('3000');
   await photos.getByRole('button', { name: 'Save' }).click();
   await expect(photos.getByRole('status')).toContainText('Photo settings saved.');
   await page.reload();
-  const reloaded = page.getByRole('form', { name: 'Photo storage' });
-  await expect(reloaded.getByLabel('Keep photos for (days)')).toHaveValue('365');
-  await expect(reloaded.getByLabel('Keep decided expense receipts for (days)')).toHaveValue('3000');
+  await expect(
+    page.getByRole('form', { name: 'Photo storage' }).getByLabel('Keep photos for (days)'),
+  ).toHaveValue('365');
   await expectNoAxeViolations(page);
 });
 
@@ -129,21 +124,32 @@ test('records are kept until an administrator chooses each period, which can be 
     'Keep audit history for',
   ];
   for (const label of labels) await expect(form().getByLabel(label)).toHaveValue('');
-  await expect(form()).toContainText('Nothing is deleted until you choose a period.');
+  await expect(form()).toContainText(
+    'Apart from expense receipts, nothing is deleted until you choose a period.',
+  );
   await expect(form()).toContainText('A week that is not approved is never deleted.');
   await expect(form()).toContainText('Open work is never deleted.');
+  // Decided expense receipts have a period of their own, seven years, with the reference text.
+  const receipts = () => form().getByLabel('Keep decided expense receipts for');
+  await expect(receipts()).toHaveValue('7');
+  await expect(receipts()).toHaveAccessibleDescription(
+    /kept until 31 December 2033.*It is not your invoice archive: keep the paper or the original with your accounts as before\..*set eight years\..*fifteen or twenty-five years/,
+  );
   await form().getByLabel('Keep time records for').selectOption({ label: '30 year(s)' });
   await form().getByLabel('Keep accepted work orders for').selectOption({ label: '29 year(s)' });
+  await receipts().selectOption({ label: '8 year(s)' });
   await form().getByRole('button', { name: 'Save' }).click();
   await expect(form().getByRole('status')).toContainText('Retention settings saved.');
   await page.reload();
   await expect(form().getByLabel('Keep time records for')).toHaveValue('30');
   await expect(form().getByLabel('Keep accepted work orders for')).toHaveValue('29');
   await expect(form().getByLabel('Keep past plans for')).toHaveValue('');
+  await expect(receipts()).toHaveValue('8');
   await expectNoAxeViolations(page);
-  // Leave the shared database as it was: unset, so nothing is ever deleted.
+  // Leave the shared database as it was: unset, so nothing is ever deleted, and receipts at seven.
   for (const label of labels)
     await form().getByLabel(label).selectOption({ label: 'Not set: keep everything' });
+  await receipts().selectOption({ label: '7 year(s)' });
   await form().getByRole('button', { name: 'Save' }).click();
   await expect(form().getByRole('status')).toContainText('Retention settings saved.');
 });

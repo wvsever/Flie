@@ -4822,18 +4822,18 @@ paths:
   /photo-policy:
     get:
       operationId: getPhotoPolicy
-      summary: Photo and receipt retention and the storage budget, with current usage (administrators).
+      summary: Photo retention and storage budget, with current usage (administrators).
       responses:
         '200':
-          description: The policy; defaults (photos 730 days, decided receipts 2922 days, 8 GiB) until an administrator saves one.
+          description: The policy; defaults (730 days, 8 GiB) until an administrator saves one.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/PhotoPolicy' }
         '403': { $ref: '#/components/responses/Problem' }
     put:
       operationId: updatePhotoPolicy
-      summary: Change photo and receipt retention and the storage budget (administrators).
-      description: version is the one read (0 before the first save); otherwise 409 version-mismatch. Without receiptRetentionDays the stored receipt period is kept.
+      summary: Change photo retention and the storage budget (administrators).
+      description: version is the one read (0 before the first save); otherwise 409 version-mismatch.
       requestBody:
         required: true
         content:
@@ -4844,7 +4844,6 @@ paths:
               properties:
                 retentionDays: { type: integer, minimum: 30, maximum: 3650 }
                 budgetMb: { type: integer, minimum: 100, maximum: 1048576 }
-                receiptRetentionDays: { type: integer, minimum: 30, maximum: 3650 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -4915,7 +4914,7 @@ paths:
       summary: How long time records, plans, accepted work orders and audit events are kept (administrators).
       responses:
         '200':
-          description: The policy. Each period is null until an administrator chooses it, and while it is null nothing of that kind is deleted.
+          description: The policy. Each period is null until an administrator chooses it, and while it is null nothing of that kind is deleted; receiptYears is always set, 7 until changed.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RetentionPolicy' }
@@ -4932,7 +4931,10 @@ paths:
         assignments that ended more than that many years ago, archived worksites and projects, and deactivated workers
         without a login, each only once no kept record refers to it. With officialSubmissionYears it deletes received and rejected official
         submissions last changed more than that many years ago, with their audit events; an unsettled one is never deleted. With mileageYears it deletes
-        vehicle trips dated more than that many years ago, with their corrections and audit events. null stops deletion of that kind. A field left out
+        vehicle trips dated more than that many years ago, with their corrections and audit events. With receiptYears (1 to 30, never null, 7 by
+        default) it deletes approved and rejected expense receipts after 31 December of the year that many years after the year of their decision,
+        in the company's time zone, with their photo, rejection history and audit events; a waiting receipt is never deleted by age.
+        null stops deletion of that kind. A field left out
         keeps its saved value. version is the one read (0 before the first save); otherwise 409 version-mismatch.
       requestBody:
         required: true
@@ -4949,6 +4951,7 @@ paths:
                 endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 mileageYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+                receiptYears: { type: integer, minimum: 1, maximum: 30 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -6809,12 +6812,10 @@ components:
         publishedAt: { type: string, format: date-time }
     PhotoPolicy:
       type: object
-      required: [retentionDays, budgetBytes, receiptRetentionDays, version, storedBytes, photoCount]
+      required: [retentionDays, budgetBytes, version, storedBytes, photoCount]
       properties:
         retentionDays: { type: integer }
         budgetBytes: { type: integer }
-        receiptRetentionDays:
-          { type: integer, description: Days a decided expense receipt is kept after its decision. }
         version: { type: integer, minimum: 0 }
         storedBytes: { type: integer, description: Photos stored or being uploaded. }
         photoCount: { type: integer }
@@ -7021,6 +7022,7 @@ components:
           endedRecordYears,
           officialSubmissionYears,
           mileageYears,
+          receiptYears,
           version,
         ]
       properties:
@@ -7031,6 +7033,13 @@ components:
         endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         mileageYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+        receiptYears:
+          {
+            type: integer,
+            minimum: 1,
+            maximum: 30,
+            description: Whole years after the year a receipt was decided; 7 until an administrator changes it.,
+          }
         version: { type: integer, minimum: 0 }
     OdometerUnit:
       type: string

@@ -2,19 +2,19 @@ import { describe, expect, it } from 'vitest';
 import {
   assignedPeriods,
   decidable,
-  isReceiptRetentionDays,
+  isReceiptYears,
   readDecision,
   readReceiptDetails,
   readResubmission,
-  RECEIPT_RETENTION_DAYS_DEFAULT,
+  RECEIPT_YEARS_DEFAULT,
+  receiptCutoffDay,
   receiptHasExpired,
-  receiptRetentionCutoff,
+  receiptKeptUntil,
   resubmissionFingerprint,
   resubmittable,
   sameDetails,
   stateAfter,
 } from '../../src/domain/expense-receipts';
-import { DEFAULT_PHOTO_POLICY } from '../../src/domain/photos';
 
 // BC14 first slice, ADR 0037.
 
@@ -202,35 +202,40 @@ describe('the days a receipt may be for', () => {
 });
 
 describe('receipt retention (ADR 0037 amendment of 5 December 2026)', () => {
-  const NOW = '2034-12-05T03:17:00.000Z';
-  const decidedDaysAgo = (days: number): string =>
-    new Date(Date.parse(NOW) - days * 86_400_000).toISOString();
-
-  it('defaults to eight years, apart from the two years of work-order photos', () => {
-    expect(RECEIPT_RETENTION_DAYS_DEFAULT).toBe(2922);
-    expect(DEFAULT_PHOTO_POLICY.receiptRetentionDays).toBe(2922);
-    expect(DEFAULT_PHOTO_POLICY.retentionDays).toBe(730);
+  it('defaults to seven whole years, from 1 to 30', () => {
+    expect(RECEIPT_YEARS_DEFAULT).toBe(7);
+    for (const years of [1, 7, 8, 30]) expect(isReceiptYears(years)).toBe(true);
+    for (const years of [0, 31, -1, 7.5, Number.NaN, '7', null, undefined])
+      expect(isReceiptYears(years)).toBe(false);
   });
 
-  it('accepts whole days from 30 to 3650 only', () => {
-    for (const days of [30, 730, 2922, 3650]) expect(isReceiptRetentionDays(days)).toBe(true);
-    for (const days of [29, 3651, 0, -1, 2922.5, Number.NaN, '2922', null, undefined])
-      expect(isReceiptRetentionDays(days)).toBe(false);
+  it('keeps a receipt to 31 December of the year that many years after its decision', () => {
+    expect(receiptKeptUntil('2026-01-02', 7)).toBe('2033-12-31');
+    expect(receiptKeptUntil('2026-12-31', 7)).toBe('2033-12-31');
+    expect(receiptKeptUntil('2026-06-15', 1)).toBe('2027-12-31');
+    expect(receiptCutoffDay('2034-01-01', 7)).toBe('2027-01-01');
+    expect(receiptCutoffDay('2033-12-31', 7)).toBe('2026-01-01');
   });
 
-  it('deletes a decided receipt only once the whole period has passed since the decision', () => {
-    for (const state of ['approved', 'rejected'] as const) {
-      expect(receiptHasExpired({ state, decidedAt: decidedDaysAgo(2923) }, NOW, 2922)).toBe(true);
-      expect(receiptHasExpired({ state, decidedAt: decidedDaysAgo(2922) }, NOW, 2922)).toBe(false);
-      expect(receiptHasExpired({ state, decidedAt: decidedDaysAgo(731) }, NOW, 2922)).toBe(false);
-      expect(receiptHasExpired({ state, decidedAt: decidedDaysAgo(731) }, NOW, 730)).toBe(true);
-    }
-    expect(receiptRetentionCutoff(NOW, 2922)).toBe(decidedDaysAgo(2922));
+  it('deletes an approved or rejected receipt of 2026 on 1 January 2034, not a day before', () => {
+    for (const state of ['approved', 'rejected'] as const)
+      for (const decidedOn of ['2026-01-01', '2026-12-31']) {
+        expect(receiptHasExpired({ state, decidedOn }, '2033-12-31', 7)).toBe(false);
+        expect(receiptHasExpired({ state, decidedOn }, '2034-01-01', 7)).toBe(true);
+      }
+    // A receipt of 1 January 2027 is still kept on 1 January 2034.
+    expect(receiptHasExpired({ state: 'approved', decidedOn: '2027-01-01' }, '2034-01-01', 7)).toBe(
+      false,
+    );
+    // Eight years, for a financial year that is not the calendar year.
+    expect(receiptHasExpired({ state: 'approved', decidedOn: '2026-03-01' }, '2034-06-01', 8)).toBe(
+      false,
+    );
   });
 
   it('never deletes a receipt waiting for a decision, or a reservation, by age', () => {
     for (const state of ['submitted', 'reserved'] as const)
-      expect(receiptHasExpired({ state, decidedAt: decidedDaysAgo(4000) }, NOW, 30)).toBe(false);
-    expect(receiptHasExpired({ state: 'approved', decidedAt: null }, NOW, 30)).toBe(false);
+      expect(receiptHasExpired({ state, decidedOn: '2000-01-01' }, '2034-01-01', 1)).toBe(false);
+    expect(receiptHasExpired({ state: 'approved', decidedOn: null }, '2034-01-01', 1)).toBe(false);
   });
 });

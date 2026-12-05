@@ -23,7 +23,7 @@ import {
   readDecision,
   readReceiptDetails,
   readResubmission,
-  receiptRetentionCutoff,
+  receiptCutoffDay,
   RESUBMISSIONS_MAX,
   resubmissionFingerprint,
   resubmittable,
@@ -34,12 +34,13 @@ import {
   type ExpenseReceiptState,
   type ReceiptDetails,
 } from '../domain/expense-receipts';
-import { isLocalDate, type LocalDate } from '../domain/dates';
+import { isLocalDate, localDateIn, startOfLocalDay, type LocalDate } from '../domain/dates';
 import { addDays } from '../domain/timesheets';
 import { hasPermission } from '../domain/roles';
 import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
 import type { PhotoDeps } from './photos';
+import type { RetentionStore } from './retention-ports';
 import type { StoredObject } from './ports';
 import { fail, ok, type Result } from './result';
 import { today } from './sites';
@@ -160,6 +161,8 @@ export interface ResubmissionChange {
 
 export interface ExpenseReceiptDeps extends PhotoDeps {
   readonly expenseReceipts: ExpenseReceiptStore;
+  /** The company's retention settings; decided receipts have a period of their own there. */
+  readonly retention: Pick<RetentionStore, 'getPolicy'>;
 }
 
 /** What clients see of a receipt; the object key and checksum stay on the server. */
@@ -654,18 +657,22 @@ export async function sweepReceiptReservations(
 }
 
 /**
- * Deletes decided receipts, image and record, once the receipt retention period (its own
- * setting, not the photos') has passed since the decision. A receipt waiting for a decision is
- * never deleted here. Objects go first, so a failure leaves the records for the next run. Safe to
- * repeat.
+ * Deletes decided receipts, image and record, after 31 December of the year that is the
+ * receipt period (its own setting under Record retention, not the photos') after the year of the
+ * decision, in the company's time zone. A receipt waiting for a decision is never deleted here.
+ * Objects go first, so a failure leaves the records for the next run. Safe to repeat.
  */
 export async function sweepExpiredReceipts(
   deps: ExpenseReceiptDeps,
   now: string,
   maxPerRun = 200,
 ): Promise<number> {
-  const policy = (await deps.photos.getPolicy()) ?? DEFAULT_PHOTO_POLICY;
-  const before = receiptRetentionCutoff(now, policy.receiptRetentionDays);
+  const [policy, timeZone] = await Promise.all([
+    deps.retention.getPolicy(),
+    deps.companyTimeZone(),
+  ]);
+  const cutoff = receiptCutoffDay(localDateIn(new Date(now), timeZone), policy.receiptYears);
+  const before = startOfLocalDay(cutoff, timeZone);
   let removed = 0;
   while (removed < maxPerRun) {
     const batch = await deps.expenseReceipts.expired(before, Math.min(100, maxPerRun - removed));

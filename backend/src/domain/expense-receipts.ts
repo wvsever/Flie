@@ -31,42 +31,54 @@ export const SPENT_ON_MAX_AGE_DAYS = 366;
 export const OPEN_RECEIPTS_PER_PERSON = 50;
 
 /**
- * How long a decided receipt and its photo are kept after the decision (ADR 0037 amendment of
- * 5 December 2026). Eight years by default: bookkeeping supporting documents are kept seven years
- * (VAT Code art. 60, Economic Law Code art. III.86), and the Income Tax Code (art. 315) counts to
- * the end of the seventh year after the taxable period. Whether a receipt photo is such a document
- * is for the company's accountant; the administrator changes the period in Settings.
+ * How long a decided receipt and its photo are kept (ADR 0037 amendment of 5 December 2026): whole
+ * years, counted to the end of a year from the year of the decision, as for time records (ADR 0012).
+ * Seven by default: VAT Code art. 60, Economic Law Code art. III.86 and Income Tax Code art. 315
+ * keep such documents seven years. Whether a receipt photo is such a document is for the company's
+ * accountant; an administrator may save any period in the range, and nothing blocks.
  */
-export const RECEIPT_RETENTION_DAYS_DEFAULT = 2922;
-export const RECEIPT_RETENTION_DAYS_RANGE = [30, 3650] as const;
+export const RECEIPT_YEARS_DEFAULT = 7;
+export const RECEIPT_YEARS_RANGE = [1, 30] as const;
 
-/** True for a whole number of days the administrator may choose for decided receipts. */
-export function isReceiptRetentionDays(value: unknown): value is number {
+/** True for a whole number of years the administrator may choose for decided receipts. */
+export function isReceiptYears(value: unknown): value is number {
   return (
     typeof value === 'number' &&
     Number.isInteger(value) &&
-    value >= RECEIPT_RETENTION_DAYS_RANGE[0] &&
-    value <= RECEIPT_RETENTION_DAYS_RANGE[1]
+    value >= RECEIPT_YEARS_RANGE[0] &&
+    value <= RECEIPT_YEARS_RANGE[1]
   );
 }
 
-/** Receipts decided before this instant have passed their retention period at `now`. */
-export function receiptRetentionCutoff(now: string, retentionDays: number): string {
-  return new Date(Date.parse(now) - retentionDays * 86_400_000).toISOString();
+const yearOf = (day: LocalDate): number => Number(day.slice(0, 4));
+const padYear = (year: number): string => String(year).padStart(4, '0');
+
+/** The last day a receipt decided on `decidedOn` is kept: 31 December, `years` years later. */
+export function receiptKeptUntil(decidedOn: LocalDate, years: number): LocalDate {
+  return `${padYear(yearOf(decidedOn) + years)}-12-31`;
 }
 
 /**
- * Whether the nightly cleanup deletes this receipt at `now`: only a decided one, and only once
- * the period has passed since its decision. A receipt waiting for a decision is never deleted by age.
+ * Receipts decided before this day, in the company's time zone, are past their period on `today`.
+ * With seven years, on any day of 2034 that is 1 January 2027: a receipt of 2026 goes on 1 January 2034.
+ */
+export function receiptCutoffDay(today: LocalDate, years: number): LocalDate {
+  return `${padYear(yearOf(today) - years)}-01-01`;
+}
+
+/**
+ * Whether the nightly cleanup deletes this receipt on `today`: only a decided one, and only after
+ * 31 December of the year `years` years after its decision. A waiting receipt is never deleted by
+ * age. The store's query applies the same rule through `receiptCutoffDay`.
  */
 export function receiptHasExpired(
-  receipt: { readonly state: ExpenseReceiptState; readonly decidedAt: string | null },
-  now: string,
-  retentionDays: number,
+  receipt: { readonly state: ExpenseReceiptState; readonly decidedOn: LocalDate | null },
+  today: LocalDate,
+  years: number,
 ): boolean {
   if (receipt.state !== 'approved' && receipt.state !== 'rejected') return false;
-  if (receipt.decidedAt === null) return false;
-  return receipt.decidedAt < receiptRetentionCutoff(now, retentionDays);
+  if (receipt.decidedOn === null) return false;
+  return receiptKeptUntil(receipt.decidedOn, years) < today;
 }
 
 export function isExpenseCategory(value: unknown): value is ExpenseCategory {
