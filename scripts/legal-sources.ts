@@ -365,42 +365,48 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'royal-decree-1974-04-18',
-    title: 'Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays)',
+    title:
+      'Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1974/04/18/1974041801/justel',
     how: 'browser',
     sha256: '98784cc59c8c49039e5fafa07a6aa667d15148b061b1d2cf15da4ecc732b4598',
   },
   {
     id: 'programme-act-2022-12-26',
-    title: 'Programme Act (I) of 26 December 2022, Title 4 Chapter 1: presence registration for maintenance and cleaning activities',
+    title:
+      'Programme Act (I) of 26 December 2022, Title 4 Chapter 1: presence registration for maintenance and cleaning activities',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/12/26/2022043127/justel',
     how: 'browser',
     sha256: '2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee',
   },
   {
     id: 'temporary-work-act-1987',
-    title: 'Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users',
+    title:
+      'Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1987/07/24/1987012597/justel',
     how: 'browser',
     sha256: 'feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323',
   },
   {
     id: 'programme-act-2006-12-27',
-    title: 'Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting',
+    title:
+      'Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2006/12/27/2006021362/justel',
     how: 'browser',
     sha256: 'bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5',
   },
   {
     id: 'dimona-royal-decree-2002',
-    title: 'Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona)',
+    title:
+      'Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2002/11/05/2002022901/justel',
     how: 'browser',
     sha256: '7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32',
   },
   {
     id: 'royal-decree-2025-01-07',
-    title: 'Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025',
+    title:
+      'Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/01/07/2024206073/justel',
     how: 'browser',
     sha256: 'ddb910d0d21f2bea15e4111969ba3c8ec11ae29204e0adacd611c06093f86253',
@@ -414,91 +420,104 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'regulation-883-2004',
-    title: 'Regulation (EC) No 883/2004 on the coordination of social security systems, consolidated to 31 July 2019, Dutch text (arts. 12-13: posting, work in several states)',
+    title:
+      'Regulation (EC) No 883/2004 on the coordination of social security systems, consolidated to 31 July 2019, Dutch text (arts. 12-13: posting, work in several states)',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02004R0883-20190731',
     how: 'browser',
     sha256: '3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb',
   },
   {
     id: 'regulation-987-2009',
-    title: 'Regulation (EC) No 987/2009 implementing Regulation 883/2004, Dutch text (arts. 15-19: applicable legislation, A1)',
+    title:
+      'Regulation (EC) No 987/2009 implementing Regulation 883/2004, Dutch text (arts. 15-19: applicable legislation, A1)',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32009R0987',
     how: 'browser',
     sha256: '92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839',
   },
   {
     id: 'royal-decree-2023-04-07',
-    title: 'Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel consolidated text',
+    title:
+      'Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2023/04/07/2023201732/justel',
     how: 'browser',
     sha256: '596d185d4d3c14fd555540f1a71a0e05e7f06474e496d6fb4914286b5649d948',
   },
   {
     id: 'foreign-workers-act-1999',
-    title: 'Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (repealed in part by the regions)',
+    title:
+      'Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (repealed in part by the regions)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1999/04/30/1999012338/justel',
     how: 'browser',
     sha256: 'e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189',
   },
   {
     id: 'breyne-act-1971',
-    title: 'Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text',
+    title:
+      'Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1971/07/09/1971070904/justel',
     how: 'browser',
     sha256: 'c0272ae829b56724d0b0863b4f86bb2d5435698a8798906707bf101db07142c9',
   },
   {
     id: 'employment-contracts-act-1978',
-    title: 'Act of 3 July 1978 on employment contracts, Justel consolidated text (art. 50: bad weather)',
+    title:
+      'Act of 3 July 1978 on employment contracts, Justel consolidated text (art. 50: bad weather)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1978/07/03/1978070303/justel',
     how: 'browser',
     sha256: '9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4',
   },
   {
     id: 'economic-law-code-2013',
-    title: 'Code of Economic Law of 28 February 2013, Justel consolidated text (art. III.86: keeping of books and records)',
+    title:
+      'Code of Economic Law of 28 February 2013, Justel consolidated text (art. III.86: keeping of books and records)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2013/02/28/2013A11134/justel',
     how: 'browser',
     sha256: '1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349',
   },
   {
     id: 'pc124-cao-2022-02-10-rest-days',
-    title: 'PC 124 collective agreement of 10 February 2022 on reduction of working time, 6 rest days a year 2023-2026 (172954/CO/124)',
+    title:
+      'PC 124 collective agreement of 10 February 2022 on reduction of working time, 6 rest days a year 2023-2026 (172954/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2022-002443.pdf',
     how: 'fetch',
     sha256: '58b9889acde3efab1e41b8a1f51ef4d8f8787b77e8cf46fdb48f41d7f00778aa',
   },
   {
     id: 'pc124-cao-2025-10-28-rest-days-2026',
-    title: 'PC 124 collective agreement of 28 October 2025 amending the agreement of 10 February 2022, rest days 2026 (196413/CO/124)',
+    title:
+      'PC 124 collective agreement of 28 October 2025 amending the agreement of 10 February 2022, rest days 2026 (196413/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2025-014107.pdf',
     how: 'fetch',
     sha256: 'de99ba052de681329ff0560767967aeceab998adfa713e5e4242d90cd0e7d4dd',
   },
   {
     id: 'pc124-cao-2026-07-02-rest-days',
-    title: 'PC 124 collective agreement of 2 July 2026 on reduction of working time, rest days 2027-2028 (200903/CO/124, corrected 24 November 2026)',
+    title:
+      'PC 124 collective agreement of 2 July 2026 on reduction of working time, rest days 2027-2028 (200903/CO/124, corrected 24 November 2026)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-013533.pdf',
     how: 'fetch',
     sha256: 'a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077',
   },
   {
     id: 'pc124-cao-2019-09-30-travel',
-    title: 'PC 124 collective agreement of 30 September 2019 on travel cost allowance (156421/CO/124)',
+    title:
+      'PC 124 collective agreement of 30 September 2019 on travel cost allowance (156421/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-013357.pdf',
     how: 'fetch',
     sha256: '8a2a95b41f3dedf42a963ae9ab1075d7c4e1ce3fdac0b5c8c6cdf91b38ef4d7f',
   },
   {
     id: 'pc124-cao-2023-06-26-travel',
-    title: 'PC 124 collective agreement of 26 June 2023 amending the travel cost agreement of 30 September 2019 (181686/CO/124)',
+    title:
+      'PC 124 collective agreement of 26 June 2023 amending the travel cost agreement of 30 September 2019 (181686/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011886.pdf',
     how: 'fetch',
     sha256: 'db370d29d99025e3aaa085a3d889ed015615d4e9b33b16f635aff83629536659',
   },
   {
     id: 'pc124-cao-2026-02-05-travel',
-    title: 'PC 124 collective agreement of 5 February 2026 amending the travel cost agreement of 30 September 2019 (198496/CO/124)',
+    title:
+      'PC 124 collective agreement of 5 February 2026 amending the travel cost agreement of 30 September 2019 (198496/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-002578.pdf',
     how: 'fetch',
     sha256: 'b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a',
@@ -512,14 +531,16 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'pc124-cao-2026-03-19-wage-scales',
-    title: 'PC 124 collective agreement of 19 March 2026 amending the wage scale agreement of 12 June 2014 (199089/CO/124)',
+    title:
+      'PC 124 collective agreement of 19 March 2026 amending the wage scale agreement of 12 June 2014 (199089/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-004234.pdf',
     how: 'fetch',
     sha256: '371bd140826ddfae852fbb248bc71fb4506624f18ff796c05731f653433561ed',
   },
   {
     id: 'pc124-cao-2019-02-14-stamps',
-    title: 'PC 124 collective agreement of 14 February 2019 on loyalty stamps and bad-weather stamps (151099/CO/124)',
+    title:
+      'PC 124 collective agreement of 14 February 2019 on loyalty stamps and bad-weather stamps (151099/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-002082.pdf',
     how: 'fetch',
     sha256: '55e204f49a03884039f776648a52105e45aaba9e0598dbac56d390dc9ed83e3c',
@@ -544,28 +565,32 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'labour-act-1971',
-    title: 'Labour Act of 16 March 1971 (working time, overtime, Sunday and night work), Justel consolidated text',
+    title:
+      'Labour Act of 16 March 1971 (working time, overtime, Sunday and night work), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1971/03/16/1971031602/justel',
     how: 'browser',
     sha256: 'd63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee',
   },
   {
     id: 'royal-decree-213-1983',
-    title: 'Royal decree no. 213 of 26 September 1983 on working time in companies under the Joint Committee for Construction, Justel consolidated text',
+    title:
+      'Royal decree no. 213 of 26 September 1983 on working time in companies under the Joint Committee for Construction, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1983/09/26/1983021152/justel',
     how: 'browser',
     sha256: '537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813',
   },
   {
     id: 'annual-holidays-laws-1971',
-    title: 'Laws on the annual holidays of employees, coordinated on 28 June 1971, Justel consolidated text',
+    title:
+      'Laws on the annual holidays of employees, coordinated on 28 June 1971, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1971/06/28/1971062850/justel',
     how: 'browser',
     sha256: '16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8',
   },
   {
     id: 'annual-holidays-royal-decree-1967',
-    title: 'Royal decree of 30 March 1967 on the general implementing rules of the annual holidays laws, Justel consolidated text',
+    title:
+      'Royal decree of 30 March 1967 on the general implementing rules of the annual holidays laws, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1967/03/30/1967033001/justel',
     how: 'browser',
     sha256: '738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c',
@@ -593,21 +618,24 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'social-documents-royal-decree-5-1978',
-    title: 'Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text',
+    title:
+      'Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1978/10/23/1978102310/justel',
     how: 'browser',
     sha256: 'ebc64b7c59328c07396a5207ec404f6debdcf4ad3834e2e458e458036e421496',
   },
   {
     id: 'social-documents-royal-decree-1980',
-    title: 'Royal decree of 8 August 1980 on keeping social documents (individual account, personnel register rules), Justel consolidated text',
+    title:
+      'Royal decree of 8 August 1980 on keeping social documents (individual account, personnel register rules), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1980/08/08/1980080803/justel',
     how: 'browser',
     sha256: '89e075dbda2a8a0065b68cca1114f6e74a265a60fcd011d1912d114b4c76b349',
   },
   {
     id: 'posting-act-2002',
-    title: 'Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolidated text',
+    title:
+      'Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2002/03/05/2002012455/justel',
     how: 'browser',
     sha256: '9666986e4942dc6b37413d7a2aa4fd0564f64fe41406fd324f300218125840f5',
@@ -621,14 +649,16 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'ten-year-liability-insurance-act-2017',
-    title: 'Act of 31 May 2017 on compulsory insurance of the ten-year civil liability of contractors, architects and other construction service providers, Justel consolidated text',
+    title:
+      'Act of 31 May 2017 on compulsory insurance of the ten-year civil liability of contractors, architects and other construction service providers, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2017/05/31/2017030353/justel',
     how: 'browser',
     sha256: 'da2461a6dbb2264cd9877a3230cdcab4552b2b483a356782d7e98f0acc09b81c',
   },
   {
     id: 'contractor-recognition-act-1991',
-    title: 'Act of 20 March 1991 on the recognition of contractors of works, Justel consolidated text',
+    title:
+      'Act of 20 March 1991 on the recognition of contractors of works, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1991/03/20/1991014096/justel',
     how: 'browser',
     sha256: 'b94bafeed87e5cf66920b69f4960f3a90104cf6474198eaaa8b9c8fa73429d71',
@@ -642,28 +672,32 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'procurement-execution-rules-2013',
-    title: 'Royal decree of 14 January 2013 on the general execution rules of public procurement contracts, Justel consolidated text',
+    title:
+      'Royal decree of 14 January 2013 on the general execution rules of public procurement contracts, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/01/14/2013021005/justel',
     how: 'browser',
     sha256: '5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd',
   },
   {
     id: 'rsz-royal-decree-1969',
-    title: 'Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, construction), Justel consolidated text',
+    title:
+      'Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, construction), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1969/11/28/1969112813/justel',
     how: 'browser',
     sha256: '8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593',
   },
   {
     id: 'eidas-regulation-910-2014',
-    title: 'Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch text as published (art. 25: electronic signatures)',
+    title:
+      'Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch text as published (art. 25: electronic signatures)',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32014R0910',
     how: 'browser',
     sha256: '72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0',
   },
   {
     id: 'flemish-klip-decree-2008',
-    title: 'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',
+    title:
+      'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1016754/VolledigDocument',
     how: 'fetch',
     ext: 'json',
@@ -671,7 +705,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'flemish-materials-decree-2011',
-    title: 'Flemish decree of 23 December 2011 on sustainable management of material cycles and waste (Codex Vlaanderen open data)',
+    title:
+      'Flemish decree of 23 December 2011 on sustainable management of material cycles and waste (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1021295/VolledigDocument',
     how: 'fetch',
     ext: 'json',
@@ -679,7 +714,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'flemish-vlarema-2012',
-    title: 'Flemish government decree of 17 February 2012 establishing VLAREMA (Codex Vlaanderen open data)',
+    title:
+      'Flemish government decree of 17 February 2012 establishing VLAREMA (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1021756/VolledigDocument',
     how: 'fetch',
     ext: 'json',
@@ -687,21 +723,24 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'wellbeing-at-work-code-2017',
-    title: 'Codex on well-being at work of 28 April 2017 (Books I to X, incl. Book V title 2 temporary or mobile construction sites), Justel consolidated text',
+    title:
+      'Codex on well-being at work of 28 April 2017 (Books I to X, incl. Book V title 2 temporary or mobile construction sites), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2017/04/28/2017A10461/justel',
     how: 'browser',
     sha256: '797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d',
   },
   {
     id: 'civil-code-1804-contracts-part',
-    title: 'Old Civil Code, Book III titles VI to XIII (art. 1582-2010), incl. art. 1792 ten-year liability and art. 1798-1799 subcontractor direct claim, Justel consolidated text',
+    title:
+      'Old Civil Code, Book III titles VI to XIII (art. 1582-2010), incl. art. 1792 ten-year liability and art. 1798-1799 subcontractor direct claim, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1804/03/21/1804032154/justel',
     how: 'browser',
     sha256: '010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d',
   },
   {
     id: 'vat-rates-royal-decree-20-1970',
-    title: 'Royal decree no. 20 of 20 July 1970 on VAT rates (articles only; the rate tables of the annex are not in the Justel text), Justel consolidated text',
+    title:
+      'Royal decree no. 20 of 20 July 1970 on VAT rates (articles only; the rate tables of the annex are not in the Justel text), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1970/07/20/1970072012/justel',
     how: 'browser',
     sha256: '44d554d7d3b2288082fc5c27dcdb36842abd45488f145357603be5a1c4a2edb0',
@@ -722,21 +761,24 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'walloon-planning-code-codt-2016',
-    title: 'Walloon Code of Territorial Development (CoDT) of 20 July 2016, Justel consolidated text',
+    title:
+      'Walloon Code of Territorial Development (CoDT) of 20 July 2016, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2016/07/20/2016A05561/justel',
     how: 'browser',
     sha256: 'be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7',
   },
   {
     id: 'walloon-lez-decree-2019',
-    title: 'Walloon decree of 17 January 2019 on air pollution from vehicle traffic (low-emission zones), Justel consolidated text',
+    title:
+      'Walloon decree of 17 January 2019 on air pollution from vehicle traffic (low-emission zones), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2019/01/17/2019200758/justel',
     how: 'browser',
     sha256: '7e1eff116eb045fc94186257aa78ddcdae8885361b0730c282787325762a373b',
   },
   {
     id: 'brussels-lez-decree-2018',
-    title: 'Brussels government decree of 25 January 2018 establishing a low-emission zone, Justel consolidated text',
+    title:
+      'Brussels government decree of 25 January 2018 establishing a low-emission zone, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2018/01/25/2018030279/justel',
     how: 'browser',
     sha256: '2305d759a8375bf80c80f980fcb68b40c577163e8bcd73330bf4162deb7674c7',
@@ -751,7 +793,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'flemish-lez-government-decree-2016',
-    title: 'Flemish government decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)',
+    title:
+      'Flemish government decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1026568/VolledigDocument',
     how: 'fetch',
     ext: 'json',
@@ -759,7 +802,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'flemish-energy-decree-2010',
-    title: 'Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)',
+    title:
+      'Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1019755/VolledigDocument',
     how: 'fetch',
     ext: 'json',
@@ -775,7 +819,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'income-tax-code-art-315',
-    title: 'Income Tax Code 1992 art. 315 (producing books and documents on request), income 2026, FisconetPlus',
+    title:
+      'Income Tax Code 1992 art. 315 (producing books and documents on request), income 2026, FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e1db746b-7884-46ca-b1a3-4554d2617568',
     how: 'fetch',
     ext: 'fisconet',
@@ -783,7 +828,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'vat-rates-table-a-xxxi',
-    title: 'RD no. 20 on VAT rates, annex table A, rubric XXXI (6% for work on private homes at least ten years old), FisconetPlus',
+    title:
+      'RD no. 20 on VAT rates, annex table A, rubric XXXI (6% for work on private homes at least ten years old), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8f627871-6578-4c8c-b940-90254775d040',
     how: 'fetch',
     ext: 'fisconet',
@@ -791,7 +837,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'vat-rates-table-a-xxxvii',
-    title: 'RD no. 20 on VAT rates, annex table A, rubric XXXVII (demolition and rebuilding of homes), FisconetPlus',
+    title:
+      'RD no. 20 on VAT rates, annex table A, rubric XXXVII (demolition and rebuilding of homes), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/7fbae3da-acd4-441f-abdf-1f5d0a2e50ea',
     how: 'fetch',
     ext: 'fisconet',
@@ -799,21 +846,24 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'brussels-renovation-premiums-decree-2022',
-    title: 'Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION premiums), Justel consolidated text',
+    title:
+      'Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION premiums), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022031617/justel',
     how: 'browser',
     sha256: '6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3',
   },
   {
     id: 'brussels-renovation-premiums-ministerial-decree-2022',
-    title: 'Ministerial decree of 31 March 2022 implementing the Brussels decree on premiums for improving the housing environment, Justel consolidated text',
+    title:
+      'Ministerial decree of 31 March 2022 implementing the Brussels decree on premiums for improving the housing environment, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022032301/justel',
     how: 'browser',
     sha256: '1bc4d0d318af55935c9c3db11f31dc09e6440daab1bc724b15211a64920bcd28',
   },
   {
     id: 'walloon-road-works-decree-2009',
-    title: 'Walloon decree of 30 April 2009 on information, coordination and organisation of works under, on or above roads and watercourses, Wallex consolidated text (French)',
+    title:
+      'Walloon decree of 30 April 2009 on information, coordination and organisation of works under, on or above roads and watercourses, Wallex consolidated text (French)',
     url: 'https://wallex.wallonie.be/eli/loi-decret/2009/04/30/2009202577',
     how: 'fetch',
     ext: 'html',
@@ -821,7 +871,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'walloon-housing-premiums-decree-2019',
-    title: 'Walloon government decree of 4 April 2019 on premiums for an energy audit, follow-up reports and energy-saving and renovation investments in a home, Wallex consolidated text (French)',
+    title:
+      'Walloon government decree of 4 April 2019 on premiums for an energy audit, follow-up reports and energy-saving and renovation investments in a home, Wallex consolidated text (French)',
     url: 'https://wallex.wallonie.be/eli/arrete/2019/04/04/2019203007',
     how: 'fetch',
     ext: 'html',

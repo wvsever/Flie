@@ -1,10 +1,10 @@
 # Questions for RSZ
 
-Status, 3 December 2026: none of these questions has been sent. Each one comes from an [open question](open-questions.md) that stays open until RSZ answers it or a simulation run shows the answer. Flie builds no rule on any of them in the meantime and shows what depends on them as unknown.
+Status, 3 December 2026, with questions 15 to 18 added on 5 December 2026: none of these questions has been sent. Each one comes from an [open question](open-questions.md) that stays open until RSZ answers it or a simulation run shows the answer. Flie builds no rule on any of them in the meantime and shows what depends on them as unknown.
 
 ## How to ask
 
-- **Who asks.** A registered company's access manager, through the contact link on the [CIaO web service page](https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/index.htm) or the [Catena web service page](https://www.socialsecurity.be/site_nl/employer/applics/ddt/introduction/webservice.htm). The simulation questions (1 to 4) can only be answered for a registered company. The project maintainer may ask the general ones (5 to 13), with no company or person named.
+- **Who asks.** A registered company's access manager, through the contact link on the [CIaO web service page](https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/index.htm) or the [Catena web service page](https://www.socialsecurity.be/site_nl/employer/applics/ddt/introduction/webservice.htm). The simulation questions (1 to 4) can only be answered for a registered company. The project maintainer may ask the general ones (5 to 18), with no company or person named; question 18 goes to RSVZ.
 - **What to send.** One question per message, with the source the question rests on, so the answer can be recorded against it. Never send real workers' data, national numbers or a company's credentials.
 - **Recording the answer.** Add the date asked, the date answered and the answer to the row, link the answer's document in the [source manifest](belgium-sources.md), and add a progress note to the open question. An answer by e-mail is official guidance, not the law. Close the open question only when its own evidence criterion is met.
 
@@ -25,7 +25,7 @@ Serves [Q-a3193671-d875-40d7-b64e-74d1e3040143](open-questions-details.md#q-a319
 
 | # | Question | What is known today | Asked | Answer |
 |---|---|---|---|---|
-| 5 | The royal decree of 16 September 2026 brings the new registration duty into force on 1 January 2027, but RSZ announces CIaO for construction from 1 April 2027. Between 1 January and 31 March 2027, must a construction company keep registering through Checkinatwork, register each arrival and departure some other way, or does a tolerance apply? | Article 8 of the decree (Gazette of 25 September 2026, p. 51472), read directly: "Treden in werking op 1 januari 2027: 1° Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026; 2° dit besluit" ([sources](belgium-sources.md#sources-added-on-3-december-2026)). Only the RSZ notice of 30 July 2026 names 1 April 2027, and it cites no instrument. Flie keeps the date a configured value chosen by the company. | — | — |
+| 5 | The royal decree of 16 September 2026 brings the new registration duty into force on 1 January 2027, but RSZ announces CIaO for construction from 1 April 2027. Between 1 January and 31 March 2027, must a construction company keep registering through Checkinatwork, register each arrival and departure some other way, or does a tolerance apply? | Article 8 of the decree (Gazette of 25 September 2026, p. 51472), read directly: "Treden in werking op 1 januari 2027: 1° Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026; 2° dit besluit" ([sources](belgium-sources.md#sources-added-on-3-december-2026)). Only the RSZ notice of 30 July 2026 names 1 April 2027, and it cites no instrument. Flie keeps the date a configured value chosen by the company. On 5 December 2026 the whole table of contents of that Gazette was read: no other act concerns attendance registration, and no text read names 1 April 2027. Flie claims no tolerance until RSZ answers. | — | — |
 
 ## Registration means on a shared device
 
@@ -62,6 +62,8 @@ Serves [Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2](open-questions-details.md#q-2ffb
 | # | Question | What is known today | Asked | Answer |
 |---|---|---|---|---|
 | 13 | How does the withholding apply to an advance paid before an invoice, and to a credit note on the same contract? | Article 30bis § 4, read directly, applies the 35% to each payment of "een deel of het geheel van de prijs" to a counterparty with debts at the moment of payment, so a partial payment is covered ([sources](belgium-sources.md#sources-added-on-3-december-2026)). Advances and credit notes are not addressed ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)). | — | — |
+| 17 | From 1 January 2027, art. 12, § 4 of the Act of 27 June 1969 lets a party consult the debt database only about a company it has or considers a contract with, and each consultation must be justifiable. What should the consulting company keep to justify a consultation, and for how long? | RSZ keeps the login data for five years (art. 12, § 4, future law); art. 42 gives RSZ's own limitation, not the company's retention ([legal sources](legal-sources.md#joint-liability-up-the-chain-act-of-27-june-1969)). Serves [Q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b](open-questions-details.md#q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b). | — | — |
+| 18 | **For RSVZ, not RSZ.** Which text sets the start of the self-employed withholding on 30 October 2026 and its introduction in phases? | Only RSVZ's own page states that date; art. 15/1 of royal decree no. 38 is in force from 1 July 2024 and no royal decree setting 30 October 2026 was found ([legal sources](legal-sources.md#rsvz-withholding-art-151-of-royal-decree-no-38)). Ask through RSVZ's contact page. | — | — |
 
 ## Declaration of works
 
@@ -71,3 +73,18 @@ Serves [Q-411eada9-d388-4d58-9c13-15f98b6c0d40](open-questions-details.md#q-411e
 |---|---|---|---|---|
 | 14 | For the exemption of art. 31 of the royal decree of 27 December 2007 below €5,000 with "één enkel onderaannemer": when the contractor's only subcontractor hires a subcontractor of its own, does the exemption still apply? | Art. 31 as amended by the royal decree of 21 December 2013 from 1 January 2014; art. 30bis, § 9, allows no exemption with more subcontractors ([legal sources](legal-sources.md#the-declaration-threshold)). | — | — |
 
+## Cleaning
+
+Serves [Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89) (the start date of the cleaning presence registration).
+
+| # | Question | What is known today | Asked | Answer |
+|---|---|---|---|---|
+| 15 | Which royal decree set the start of the presence registration for cleaning and maintenance, and from which date did it apply? Is a royal decree bringing art. 49 of the same act (no declaration thresholds for cleaning) into force planned? | Art. 48 of the Programme Act of 26 December 2022: "op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024". Flie's rule uses 1 September 2024, for which no instrument is recorded. Art. 49 has no date on Justel ([legal sources](legal-sources.md#cleaning-presence-registration-programme-act-of-26-december-2022)). | — | — |
+
+## Posted workers
+
+Serves [REG-780d9ef1-f339-41fe-8732-1c158757b304](regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304) (posted workers, subcontracting and KBO).
+
+| # | Question | What is known today | Asked | Answer |
+|---|---|---|---|---|
+| 16 | Under art. 141 of the Programme Act (I) of 27 December 2006, a company reports to RSZ a posted worker who cannot show the Limosa receipt before the worker starts. Which online service takes that report, which data does it need, and does seeing the Limosa (L1) receipt on the worker's phone or on paper count as "showing" it? | Art. 141 as amended from 1 July 2013; the King may exempt persons, and that decree was not read ([legal sources](legal-sources.md#limosa-programme-act-i-of-27-december-2006)). | — | — |

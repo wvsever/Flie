@@ -79,6 +79,8 @@ An administrator can erase a former worker or member from **Workers → Erase**,
 - **Not rewritten:** free text others wrote, such as crew messages, work-order descriptions, completion notes, shift notes, correction reasons and trip correction reasons. Review it after an erasure.
 - **Backups:** copies made before the erasure keep the name until they are deleted.
 
+Why some records stay: the GDPR does not require erasure where keeping data is needed to meet a legal obligation or for legal claims (art. 17(3)(b) and (e), read on 5 December 2026 from `gdpr-2016-679`); the company decides which records that covers. It answers a person's request within one month, which can be extended by two months (art. 12(3)).
+
 ## Not yet done
 
 - A person's own self-service download.

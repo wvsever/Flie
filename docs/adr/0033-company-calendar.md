@@ -39,3 +39,9 @@ Status: proposed on 4 December 2026, awaiting the owner's acceptance. Built loca
 - **The source is optional.** Where a date comes from is no longer required, by hand or from a file: no duty asks for it, and the suggested holidays carry their source already. Migration 0060 makes `calendar_entries.origin` nullable, rebuilding the small table with its checks and index; existing rows keep their source. An entry without one shows none.
 
 The first decision's "Flie ships no calendar, no default dates" changes only in that Flie now suggests the ten statutory dates for the company to add. The reason for a shift planned on a day off is optional under the amendment above.
+
+## Update, 5 December 2026: replacement days have a default
+
+A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
+
+The Act of 4 January 1974 replaces a public holiday that falls on a Sunday or a usual day off by a working day, and without a decision it becomes the first usual working day after (arts. 6 to 9); employers post a signed and dated notice of the replacement days before 15 December each year (art. 13). The 2027–2028 sector rest-day agreement of 2 July 2026 sets six 2028 days (art. 6). So Flie could point out which holidays need a replacement and suggest the default and the 2028 days, still added only by the administrator; that is proposed in [BC12](../belgian-construction-plan.md#ticket-bc12), not decided here ([legal sources](../legal-sources.md#working-time-public-holidays-and-pay-timing-labour-act-of-16-march-1971-and-related-acts)).

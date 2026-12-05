@@ -45,13 +45,25 @@ Status: **copy taken** (downloaded or saved, and hashed below), **address confir
 | Company calendar (BC12) | Royal decree of 18 April 1974 setting the general manner of execution of the Act of 4 January 1974 on public holidays (Gazette 24 April 1974, p. 5840, numac 1974041801), art. 1 | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/1974/04/18/1974041801/justel) | read online on 4 December 2026 through a fetch tool; copy kept as `royal-decree-1974-04-18`: art. 1 lists ten public holidays, New Year's Day (1 January), Easter Monday, 1 May, Ascension Day, Whit Monday, 21 July, Assumption, All Saints' Day, 11 November and Christmas, and notes that Ascension Day was replaced by 2 May for 2008. Replacement days for a holiday on a Sunday or a usual day off were not read. Flie suggests these ten dates and the company adds them ([ADR 0033](adr/0033-company-calendar.md#amendment-public-holidays-as-a-suggestion-and-an-optional-source-4-december-2026)) |
 | Unfair competition and chains | Social Penal Code of 6 June 2010 (Gazette 1 July 2010), Book II, chapter 5/3, art. 184/1/5: a level 4 sanction for breaking the ban | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2010/06/06/2010A09589/justel) | copy taken (consolidated PDF, amendments published to 1 June 2026); wording read, see [sanctions](#sanctions-in-the-social-penal-code) |
 | Unfair competition and chains | Act of 15 May 2024 amending social criminal law and various labour law provisions (Gazette 21 June 2024, erratum 19 July 2024), chapter 11 | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2024/05/15/2024202958/justel) | copy taken; arts. 145 to 148, 178 and 179 read, [below](#the-ban-on-passing-on-a-whole-subcontract) ([REG-780d9ef1-f339-41fe-8732-1c158757b304](regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304)) |
-| Unfair competition, posted workers | Programme Act (I) of 27 December 2006, chapter VIII, arts. 137 ff. (Limosa) | [Gazette extract, 28 December 2006, ed. 3, p. 75201](https://www.workinginbelgium.fgov.be/de/documents/act_mb_28122006.pdf) on workinginbelgium.fgov.be | copy taken; as published in 2006, later amendments not included |
+| Unfair competition, posted workers | Programme Act (I) of 27 December 2006, chapter VIII, arts. 137 ff. (Limosa) | [Gazette extract, 28 December 2006, ed. 3, p. 75201](https://www.workinginbelgium.fgov.be/de/documents/act_mb_28122006.pdf) on workinginbelgium.fgov.be | copy taken; as published in 2006, later amendments not included. Since 5 December 2026 also the consolidated Justel text (`programme-act-2006-12-27`, text to 4 June 2024), arts. 137 to 141, 153, 155 and 156 read, [below](#limosa-programme-act-i-of-27-december-2006) ([REG-780d9ef1-f339-41fe-8732-1c158757b304](regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304)) |
 | Inspection evidence ([MKT-8a38381f-677e-4421-b633-0a8317cb9e25](market-research-details.md#mkt-8a38381f-677e-4421-b633-0a8317cb9e25)) | SIOD construction checklist, version 31 March 2026, under the fair competition plan of 21 February 2024. Guidance, not law | [siod.belgie.be](https://www.siod.belgie.be/sites/default/files/2026-04/20260331%20checklist%20bouw.pdf) | copy taken; read |
 | E-invoicing ([MKT-ab8c84dd-0afb-4cc0-8596-4d0b4e563449](market-research-details.md#mkt-ab8c84dd-0afb-4cc0-8596-4d0b4e563449)) | Act of 6 February 2024 amending the VAT Code and the Income Tax Code 1992 to introduce mandatory e-invoicing (Gazette 20 February 2024, in force 1 January 2026) | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2024/02/06/2024001635/justel) | copy taken; art. 3 read, [below](#e-invoicing) ([REG-019a5498-2f02-43db-8529-6529811af2ee](regulations-details.md#reg-019a5498-2f02-43db-8529-6529811af2ee)) |
-| E-invoicing | Act of 10 February 2026 with various provisions on VAT (Gazette 20 February 2026, in force 2 March 2026), arts. 4 and 6 | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2026/02/10/2026001291/justel) | copy taken; arts. 4 and 6 read |
+| E-invoicing | Act of 10 February 2026 with various provisions on VAT (Gazette 20 February 2026), arts. 4 and 6; art. 4 in force on publication, 20 February 2026 (art. 22), most other articles, art. 6 included, on 2 March 2026 | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2026/02/10/2026001291/justel) | copy taken; arts. 4, 6 and 22 read |
 | Late payment ([MKT-26ff8d22-21f0-4173-8d3b-4d0341cf6617](market-research-details.md#mkt-26ff8d22-21f0-4173-8d3b-4d0341cf6617)) | Act of 2 August 2002 on late payment in commercial transactions (Gazette 7 August 2002) | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2002/08/02/2002009716/justel) | copy taken (text updated to 1 June 2022); arts. 4 and 5 read, [below](#late-payment) |
 | Permits and road occupation ([MKT-68e2f047-798b-45a7-b01e-89eaa9a323a4](market-research-details.md#mkt-68e2f047-798b-45a7-b01e-89eaa9a323a4)) | Flemish decree of 25 April 2014 on the environmental permit (Gazette 23 October 2014, numac 2014036510, in force from 23 February 2017) | [Codex Vlaanderen open data, document 1024690](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024690) | copy taken ([REG-21d350fa-36ce-433c-9ee8-9e67afa27362](regulations-details.md#reg-21d350fa-36ce-433c-9ee8-9e67afa27362)) |
 | Permits and road occupation | Flemish GIPOD decree of 4 April 2014 on exchanging information about occupying the public domain (Gazette 7 July 2014, numac 2014035450, in force from 1 July 2016) | [Codex Vlaanderen open data, document 1024277](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024277) | copy taken; whether to occupy the road at all is decided by each municipality's own regulation |
+
+Texts read on 5 December 2026 from the copies taken that day and on 4 December 2026. Each row names the section below that records the wording.
+
+| Topic | Instruments | Copies | Status |
+|---|---|---|---|
+| Chains, posting and registration of workers (BC2, BC4, BC11, BC15) | Act of 27 June 1969, arts. 12, 22quater, 30bis §§ 3/1 and 3/2, 30ter, 42; Act of 5 March 2002 on posted workers; Regulations (EC) No 883/2004 and 987/2009; royal decree of 5 November 2002 (Dimona); Act of 24 July 1987 (agency work and lending workers); Act of 30 April 1999 (foreign workers, Flemish version); Act of 20 March 1991 (contractor recognition) | `social-security-act-1969`, `rsz-royal-decree-1969`, `posting-act-2002`, `regulation-883-2004`, `regulation-987-2009`, `dimona-royal-decree-2002`, `temporary-work-act-1987`, `foreign-workers-act-1999`, `contractor-recognition-act-1991` | read, from [joint liability up the chain](#joint-liability-up-the-chain-act-of-27-june-1969) to [contractor recognition](#contractor-recognition-act-of-20-march-1991) |
+| Cleaning presence registration | Programme Act of 26 December 2022, arts. 22 to 52 | `programme-act-2022-12-26` | read, [below](#cleaning-presence-registration-programme-act-of-26-december-2022) |
+| Social documents and work rules | Royal decree no. 5 of 23 October 1978; royal decree of 8 August 1980; Act of 8 April 1965 | `social-documents-royal-decree-5-1978`, `social-documents-royal-decree-1980`, `work-rules-act-1965` | read as noted, [below](#social-documents-and-work-rules) |
+| Working time, pay and holidays (BC5, BC6, BC12) | Labour Act of 16 March 1971; royal decree no. 213 of 26 September 1983; Act of 4 January 1974 on public holidays; coordinated laws of 28 June 1971 and royal decree of 30 March 1967 on annual holidays; Act of 12 April 1965 on the protection of pay; Act of 3 July 1978 on employment contracts; PC 124 travel and wage-scale agreements | `labour-act-1971`, `royal-decree-213-1983`, `public-holidays-act-1974`, `annual-holidays-laws-1971`, `annual-holidays-royal-decree-1967`, `wage-protection-act-1965`, `employment-contracts-act-1978`, the `pc124-cao-*` copies | read, from [PC 124 travel](#pc-124-travel-and-mobility-amounts-collective-agreements-of-2019-2023-and-2026) to [annual holidays](#annual-holidays-coordinated-laws-of-28-june-1971) |
+| Contracts, VAT and retention (BC9, BC10, BC19) | Breyne Act of 9 July 1971; Civil Code arts. 1787 to 1799; Act of 31 May 2017 on ten-year liability insurance; Economic Law Code; VAT Code art. 60; royal decree no. 20, table A, rubrics XXXI and XXXVII; Income Tax Code art. 315; Public Procurement Act of 17 June 2016; royal decree of 14 January 2013; Regulation (EU) No 910/2014; GDPR | `breyne-act-1971`, `civil-code-1804-contracts-part`, `ten-year-liability-insurance-act-2017`, `economic-law-code-2013`, `vat-code-art-60`, `vat-rates-table-a-xxxi`, `vat-rates-table-a-xxxvii`, `income-tax-code-art-315`, `public-procurement-act-2016`, `procurement-execution-rules-2013`, `eidas-regulation-910-2014`, `gdpr-2016-679` | read, from [housing contracts](#housing-contracts-and-ten-year-insurance-breyne-act-civil-code-act-of-31-may-2017) to [eIDAS](#eidas-and-the-customers-signature-regulation-eu-no-9102014) |
+| Safety (BC8) | Royal decree of 7 April 2023 (basic safety training); royal decree of 25 January 2001 (coordination); Welfare Act of 4 August 1996; Welfare at Work Code of 28 April 2017; Accidents at Work Act of 10 April 1971; royal decree of 11 February 2014, arts. 12 to 16 | `royal-decree-2023-04-07`, `royal-decree-2001-01-25`, `welfare-act-1996`, `wellbeing-at-work-code-2017`, `accidents-at-work-act-1971`, `royal-decree-2014-02-11` | read, from [basic safety training](#basic-safety-training-royal-decree-of-7-april-2023) to [registration clauses](#registration-clauses-royal-decree-of-11-february-2014) ([REG-1f24a830-60a9-4314-9290-4bfaa728e3d2](regulations-details.md#reg-1f24a830-60a9-4314-9290-4bfaa728e3d2)) |
+| Regional rules (BC16, BC17, BC21) | KLIP, GIPOD and environmental permit decrees; VLAREMA and the Materials decree; Flemish, Brussels and Walloon low-emission zone texts; Brussels Planning Code and road works ordinance; Walloon Code of Spatial Development and road works decree; Brussels and Walloon renovation premiums; Flemish *Energiebesluit* | the `flemish-*`, `brussels-*` and `walloon-*` copies | read, from [regional permits](#regional-permits-and-road-works-flanders-brussels-and-wallonia) to [renovation premiums](#renovation-premiums-what-the-contractor-supplies-brussels-wallonia-flanders) |
 
 Codex Vlaanderen has an [open data API](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024690) that serves consolidated Flemish texts as JSON without a CAPTCHA, so `fetch` downloads those. Its search parameters were not found; the documents above were found by listing all 39,985 documents and filtering on date and type. The list pages 200 documents at a time with `?skip=<n>`; on 5 December 2026 the gateway answered 403 after about 100 requests in parallel, so page slowly.
 
@@ -92,7 +104,7 @@ Codex Vlaanderen has an [open data API](https://codex.opendata.api.vlaanderen.be
 | `regulation-987-2009` | EUR-Lex HTML, Dutch, as published, saved from Chrome on 4 December 2026 | browser | 375,902 | `92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839` |
 | `royal-decree-2023-04-07` | Justel consolidated text, saved from Chrome on 4 December 2026 | browser | 23,472 | `596d185d4d3c14fd555540f1a71a0e05e7f06474e496d6fb4914286b5649d948` |
 | `foreign-workers-act-1999` | Justel consolidated text, updated to 9 July 2026, saved from Chrome on 4 December 2026 | browser | 184,784 | `e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189` |
-| `breyne-act-1971` | Justel consolidated text, saved from Chrome on 4 December 2026 | browser | 38,909 | `c0272ae829b56724d0b0863b4f86bb2d5435698a8798906707bf101db07142c9` |
+| `breyne-act-1971` | Justel consolidated text (text to 21 March 2024), saved from Chrome on 4 December 2026. Justel lists the Law of 22 July 2026 (Gazette 23 September 2026), not in this copy | browser | 38,909 | `c0272ae829b56724d0b0863b4f86bb2d5435698a8798906707bf101db07142c9` |
 | `employment-contracts-act-1978` | Justel consolidated text, updated to 15 June 2026, saved from Chrome on 4 December 2026 | browser | 435,069 | `9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4` |
 | `economic-law-code-2013` | Justel consolidated text, updated to 4 August 2026, saved from Chrome on 4 December 2026 | browser | 6,683,060 | `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349` |
 | `pc124-cao-2022-02-10-rest-days` | [werk.belgie.be](https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2022-002443.pdf), FOD WASO CAO search, PDF | fetch | 529,336 | `58b9889acde3efab1e41b8a1f51ef4d8f8787b77e8cf46fdb48f41d7f00778aa` |
@@ -154,7 +166,7 @@ The checklist calls the code "Sociaal Strafwetboek van 2 juni 2010". Justel's li
 | `social-documents-royal-decree-1980` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/1980/08/08/1980080803/justel), Justel consolidated text, saved from Chrome, text updated to 29 July 2019 | browser | 64,339 | `89e075dbda2a8a0065b68cca1114f6e74a265a60fcd011d1912d114b4c76b349` |
 | `posting-act-2002` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2002/03/05/2002012455/justel), Justel consolidated text, saved from Chrome, text updated to 11 July 2022 | browser | 73,878 | `9666986e4942dc6b37413d7a2aa4fd0564f64fe41406fd324f300218125840f5` |
 | `accidents-at-work-act-1971` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/1971/04/10/1971041001/justel), Justel consolidated text, saved from Chrome, text updated to 5 June 2024 | browser | 363,700 | `1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd` |
-| `ten-year-liability-insurance-act-2017` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2017/05/31/2017030353/justel), Justel consolidated text, saved from Chrome, text updated to 21 March 2024 | browser | 71,572 | `da2461a6dbb2264cd9877a3230cdcab4552b2b483a356782d7e98f0acc09b81c` |
+| `ten-year-liability-insurance-act-2017` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2017/05/31/2017030353/justel), Justel consolidated text, saved from Chrome, text updated to 21 March 2024. Justel lists the Law of 22 July 2026 (Gazette 23 September 2026), not in this copy | browser | 71,572 | `da2461a6dbb2264cd9877a3230cdcab4552b2b483a356782d7e98f0acc09b81c` |
 | `contractor-recognition-act-1991` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/1991/03/20/1991014096/justel), Justel consolidated text, saved from Chrome, text updated to 6 October 2017 | browser | 57,367 | `b94bafeed87e5cf66920b69f4960f3a90104cf6474198eaaa8b9c8fa73429d71` |
 | `public-procurement-act-2016` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2016/06/17/2016021053/justel), Justel consolidated text, saved from Chrome, text updated to 16 February 2026 | browser | 540,484 | `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48` |
 | `procurement-execution-rules-2013` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/2013/01/14/2013021005/justel), Justel consolidated text, saved from Chrome, text updated to 16 September 2024 | browser | 751,482 | `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd` |
@@ -164,8 +176,8 @@ The checklist calls the code "Sociaal Strafwetboek van 2 juni 2010". Justel's li
 | `flemish-materials-decree-2011` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1021295/VolledigDocument), JSON | fetch | 379,064 | `5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398` |
 | `flemish-vlarema-2012` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1021756/VolledigDocument), JSON | fetch | 3,256,293 | `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a` |
 | `wellbeing-at-work-code-2017` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2017/04/28/2017A10461/justel), Justel consolidated text, saved from Chrome, text updated to 3 June 2026 | browser | 2,249,768 | `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d` |
-| `civil-code-1804-contracts-part` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/1804/03/21/1804032154/justel), Justel consolidated text, saved from Chrome, text updated to 28 May 2024 | browser | 350,954 | `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d` |
-| `vat-rates-royal-decree-20-1970` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/1970/07/20/1970072012/justel), Justel consolidated text, saved from Chrome | browser | 25,492 | `44d554d7d3b2288082fc5c27dcdb36842abd45488f145357603be5a1c4a2edb0` |
+| `civil-code-1804-contracts-part` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/1804/03/21/1804032154/justel), Justel consolidated text, saved from Chrome, text updated to 28 May 2024. Justel lists the Law of 22 July 2026 (Gazette 23 September 2026), not in this copy | browser | 350,954 | `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d` |
+| `vat-rates-royal-decree-20-1970` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/1970/07/20/1970072012/justel), Justel page saved from Chrome; it holds the list of amendments only, no article text, so the rate percentages were not read | browser | 25,492 | `44d554d7d3b2288082fc5c27dcdb36842abd45488f145357603be5a1c4a2edb0` |
 | `brussels-public-road-works-ordinance-2018` | [Justel](https://www.ejustice.just.fgov.be/eli/ordonnantie/2018/05/03/2018012008/justel), Justel consolidated text, saved from Chrome | browser | 146,185 | `4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb` |
 | `brussels-planning-code-cobat-2004` | [Justel](https://www.ejustice.just.fgov.be/eli/ordonnantie/2004/04/09/2004A31182/justel), Justel consolidated text, saved from Chrome, text updated to 27 October 2026 | browser | 1,177,212 | `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9` |
 | `walloon-planning-code-codt-2016` | [Justel](https://www.ejustice.just.fgov.be/eli/decreet/2016/07/20/2016A05561/justel), Justel consolidated text, saved from Chrome, text updated to 13 August 2026 | browser | 1,917,795 | `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7` |
@@ -173,7 +185,7 @@ The checklist calls the code "Sociaal Strafwetboek van 2 juni 2010". Justel's li
 | `brussels-lez-decree-2018` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/2018/01/25/2018030279/justel), Justel consolidated text, saved from Chrome, text updated to 9 July 2026 | browser | 101,581 | `2305d759a8375bf80c80f980fcb68b40c577163e8bcd73330bf4162deb7674c7` |
 | `flemish-lez-decree-2015` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1026220/VolledigDocument), JSON | fetch | 60,760 | `fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76` |
 | `flemish-lez-government-decree-2016` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1026568/VolledigDocument), JSON | fetch | 52,730 | `17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1` |
-| `flemish-energy-decree-2010` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1019755/VolledigDocument), JSON | fetch | 4,599,495 | `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a` |
+| `flemish-energy-decree-2010` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1019755/VolledigDocument), JSON. Despite the file id, this is the Flemish Government's *Energiebesluit* of 19 November 2010 (Gazette 8 December 2010, numac 2010035890), not the *Energiedecreet* of 8 May 2009, which holds the EPB declaration duties and is not copied | fetch | 4,599,495 | `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a` |
 | `vat-code-art-60` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/a3bb9145-231a-407d-9502-b1a50db14299), article HTML from the JSON answer | fetch | 119,177 | `85a090d24d55868484f38f9645e0fd298d19ee8565b33e97e4caabcb70ed32d2` |
 | `income-tax-code-art-315` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e1db746b-7884-46ca-b1a3-4554d2617568), article HTML from the JSON answer | fetch | 2,512 | `98aab22e9847d6f77a9540d97655d88a9ee02b1f92a74a43d7fa09f934099f08` |
 | `vat-rates-table-a-xxxi` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8f627871-6578-4c8c-b940-90254775d040), article HTML from the JSON answer | fetch | 206,583 | `b9d3c3f658302d04692c7abd9d536d51bcc528fea49047e8d24ff19ed7af32c0` |
@@ -185,7 +197,7 @@ The checklist calls the code "Sociaal Strafwetboek van 2 juni 2010". Justel's li
 
 ## What the texts say
 
-Read on 3 December 2026 from the copies above. This records wording for the register; it is not legal advice and builds no rule.
+Read on 3 December 2026 from the copies above; sections added later give their own reading date. This records wording for the register; it is not legal advice, nothing here has been validated by a specialist, and it builds no rule.
 
 ### Article 30bis of the Act of 27 June 1969
 
@@ -281,6 +293,7 @@ Royal decree of 25 January 2001 on temporary or mobile construction sites, in th
   - a site whose expected size is that of art. 26, § 2: more than 30 working days with more than 20 workers at the same time at some moment, or more than 500 man-days. Related works under one continuous contract or package count as one site.
 - **Urgent works** (art. 47): when the works are unforeseen and urgent, or the time between the order and the start does not allow 15 days, a communication with the same data replaces it, at the latest on the day the works start.
 - **The link with the declaration of works.** Art. 30bis, § 1, 1°, b), of the Act of 27 June 1969 adds to §§ 7 to 9 "de andere werken die het voorwerp moeten zijn van een voorafgaande aangifte" under the Welfare Act, and § 9 keeps the exemptions away from those works. The decree speaks of a *voorafgaande kennisgeving*; the Act of a *voorafgaande aangifte*. Read literally, b) covers works not already in a), so construction works that need a prior notice may keep the exemption below €30,000 and €5,000. Flie's rule assumes the opposite, which can only say "required" more often; a specialist has to settle it.
+- **Welfare Act, art. 6ter** (read on 5 December 2026, in force 1 January 2014): the works of art. 30bis are the subject of a *voorafgaande aangifte*, made under art. 30bis and its decrees, and "De Koning kan eveneens bepalen in welke gevallen de aangifte met het oog op de veiligheid en gezondheid van de werknemers vereist is". Art. 30 of the royal decree of 27 December 2007 refers to the decrees executing art. 6ter. So the "other works" of art. 30bis, § 1, 1°, b), may be the cases a decree under art. 6ter names, not the sites that need a prior notice under art. 45 of the 2001 decree. No such decree was among the texts read ([Q-98f06965-9fd5-424c-9d6c-6769fd087803](open-questions-details.md#q-98f06965-9fd5-424c-9d6c-6769fd087803)).
 
 ### The ban on passing on a whole subcontract
 
@@ -300,10 +313,12 @@ Read on 4 December 2026 in Justel's consolidated PDF (amendments published to 1 
 - **The worker's own registration** (art. 132/1): level 1 for a person on a covered site who does not register immediately. Today's text says "dagelijks"; the version Justel marks as future law, from the Programme Act of 30 May 2026, art. 130, in force on **1 January 2027**, says "bij elke aankomst en elk vertrek".
 - **The employer's and the chain's duties** (art. 132, first paragraph, 9° to 11°, in force since 1 May 2016): level 3 for the party in charge of execution, a contractor or subcontractor, or an employer who breaks articles 31ter, 31quater, 31quinquies or 31sexies, § 2 of the Welfare Act, the fine multiplied by the number of persons concerned; level 4 if a worker suffers harm to health or a work accident. The article still cites art. 31sexies, § 3, which the Programme Act repeals from 1 January 2027; the consolidation does not yet show an amendment to art. 132.
 - **The subcontracting ban** (art. 184/1/5, in force 1 January 2025): level 4 for a subcontractor who subcontracts the whole of its contract or keeps only the coordination; a second paragraph concerns removals only.
+- **Well-being** (read on 5 December 2026): level 3 for an employer who breaks the Welfare Act or its decrees, which covers the Codex and the royal decree of 25 January 2001, and level 4 after harm to health or an accident (art. 127). Level 3 also for breaking the cooperation duties on a shared workplace (art. 129), the duties towards outside companies and agency workers (art. 130), the principal's and the design coordinator's duties (art. 131), and the duties on temporary or mobile sites of the principal, the managements, contractors, subcontractors, the self-employed and the execution coordinator, including the safety clause in contracts under art. 29 (art. 132, 1° to 8° and 12°), level 4 after harm or an accident.
+- **Accident declaration** (art. 223, § 1, 3°): not declaring an accident to the insurer in the manner and within the terms the King sets is level 3 since 1 July 2024, and level 4 when intentional from 1 September 2026; the fine is multiplied by the number of workers concerned.
 
 ### E-invoicing
 
-Act of 6 February 2024, art. 3, inserting art. 53, § 2bis, in the VAT Code, in force 1 January 2026 (art. 6): a taxable person established in Belgium issues a structured electronic invoice for supplies that are not exempt under art. 44 to a customer identified for VAT in Belgium, also for advance payments. Excluded as issuers: taxable persons under the small-business exemption (art. 56) and bankrupt taxpayers for the bankrupt activity. The format follows the King's standards, or another one by agreement that meets the European standard; a correcting document uses the same format as the invoice; the recipient must be able to receive it. The Act of 10 February 2026, art. 4, in force 2 March 2026, narrows the customers covered (removes the reference to identification under art. 50, § 1, 3°) and refers to the European standard and its syntaxes under Directive 2014/55/EU, and adds that no structured invoice is required when the recipient is technically unable to receive one, in which case an ordinary invoice under § 2 is still issued; art. 6 repeals the second paragraph of art. 6 of the 2024 Act.
+Act of 6 February 2024, art. 3, inserting art. 53, § 2bis, in the VAT Code, in force 1 January 2026 (art. 6): a taxable person established in Belgium issues a structured electronic invoice for supplies that are not exempt under art. 44 to a customer identified for VAT in Belgium, also for advance payments. Excluded as issuers: taxable persons under the small-business exemption (art. 56) and bankrupt taxpayers for the bankrupt activity. The format follows the King's standards, or another one by agreement that meets the European standard; a correcting document uses the same format as the invoice; the recipient must be able to receive it. The Act of 10 February 2026, art. 4, in force on its publication on 20 February 2026 (art. 22; corrected on 5 December 2026, earlier versions of this page said 2 March 2026), narrows the customers covered (removes the reference to identification under art. 50, § 1, 3°) and refers to the European standard and its syntaxes under Directive 2014/55/EU, and adds that no structured invoice is required when the recipient is technically unable to receive one, in which case an ordinary invoice under § 2 is still issued; art. 6, in force 2 March 2026 under the general rule, repeals the second paragraph of art. 6 of the 2024 Act.
 
 ### Late payment
 
@@ -330,6 +345,224 @@ Read on 4 December 2026 from `programme-act-2023-12-22` and `royal-decree-2024-0
 
 - Rest days: blue-collar workers in PC 124 get 6 rest days a year on top of those under royal decree no. 213 (`pc124-cao-2022-02-10-rest-days`, art. 2). Work on them is banned with exceptions and gives catch-up rest (arts. 3-4). Constructiv pays the allowance (art. 5).
 - 2026 (`pc124-cao-2025-10-28-rest-days-2026`): regime A (Flemish Region and German-speaking municipalities) 7-8 April and 28-31 December; regime B (Walloon Region) 29-30 April and 28-31 December. Brussels companies choose a regime; a company may switch under art. 2/1.
-- 2027 (`pc124-cao-2026-07-02-rest-days`, art. 3): regime A 30-31 March, regime B 4-5 May, both 28-31 December 2027. The agreement grants 6 days for 2027-2028 but sets no 2028 dates.
+- 2027 (`pc124-cao-2026-07-02-rest-days`, art. 3): regime A 30-31 March, regime B 4-5 May, both 28-31 December 2027. 2028 (art. 6), one list for all: 31 October, 2 and 3 November, 27, 28 and 29 December 2028. The agreement runs from 1 November 2026 to 31 December 2028 (art. 19). Corrected on 5 December 2026: earlier versions of this page said it set no 2028 dates.
 - The building holiday (bouwverlof) is not a collective agreement in the FOD WASO register; no source holds its dates.
 - Travel costs: `pc124-cao-2019-09-30-travel`, amended 2023 and 2026. Wage scales: `pc124-cao-2014-06-12-wage-scales`, amended 19 March 2026; the indexed hourly amounts are not in these texts. Bad-weather and loyalty stamps: `pc124-cao-2019-02-14-stamps`.
+
+### Joint liability up the chain (Act of 27 June 1969)
+
+Read on 5 December 2026 from `social-security-act-1969` (text to 2 July 2026) and `rsz-royal-decree-1969` (text to 17 July 2026). This adds to [article 30bis](#article-30bis-of-the-act-of-27-june-1969) above.
+
+- **Not a debtor in construction** (art. 30bis, § 3/1): for an employer in the construction joint committee (PC 124), the condition of owing at most €2,500 is replaced by having paid the advances of art. 34bis of the royal decree of 28 November 1969. Towards the construction fund, a PC 124 employer is not a debtor when its wage data up to the second-last quarter are available and it owes at most €70 for the loyalty and bad-weather stamps.
+- **Up the chain** (§ 3/2): when a subcontractor does not pay what is claimed from it under joint liability, the contractor that hired it is liable first; then, each time 30 days after a registered notice pass without payment, every earlier contractor in turn, and the principal last.
+- **Who may consult RSZ's database** (art. 12, § 4, future law from 1 January 2027): only a party that can be held jointly liable, about a company it has or considers a contract with; each consultation must be justifiable; RSZ keeps the login data for five years; a private person ordering for private purposes may not consult.
+- **Missing Dimona** (art. 22quater): a solidarity contribution of at least €2,500, indexed, per worker found without a Dimona.
+- **Limitation** (art. 42): RSZ's claims lapse after three years, ten after fraud or false or deliberately incomplete declarations. This is RSZ's limitation, not how long a company keeps its records.
+- **Future law** (Programme Act of 26 December 2022, art. 49, date still to be set by the King): the declaration-of-works thresholds will not apply to cleaning and maintenance.
+
+### Limosa (Programme Act (I) of 27 December 2006)
+
+Read on 5 December 2026 from `programme-act-2006-12-27` (Justel, text to 4 June 2024).
+
+- **Before work** (art. 139): the foreign employer declares a posted worker to RSZ before the work starts and receives a receipt; a longer posting is declared again before the declared end.
+- **The user's own report** (art. 141): the company where or for which a posted worker works, directly or through subcontracting, reports to RSZ, electronically and before the worker starts, the identity of each posted worker who cannot show the receipt. The King may exempt persons; that decree was not read.
+- **Self-employed** (arts. 153 and 155): the same for posted self-employed persons in risk sectors set by royal decree, reported to RSVZ. The risk-sector decree was not read.
+
+### Posting conditions (Act of 5 March 2002)
+
+Read on 5 December 2026 from `posting-act-2002` (text to 11 July 2022). These are the foreign employer's duties.
+
+- **Belgian conditions** (art. 5): criminally sanctioned rules and generally binding collective agreements apply from the first day; after 12 months of actual posting nearly all Belgian conditions apply, after 18 months with a motivated notice. A replacement doing the same task at the same place adds to the count.
+- **Documents** (arts. 7/1 and 7/2): the contract, time records of each working day and proof of pay, on request, translated, for one year after the posting; a liaison person named before the posting starts.
+
+### A1 certificates (Regulations 883/2004 and 987/2009)
+
+Read on 5 December 2026 from `regulation-883-2004` (consolidated to 31 July 2019) and `regulation-987-2009` (as published in 2009; later amendments not in the copy).
+
+- **Who stays insured at home** (883/2004, art. 12): a posted worker for up to 24 months of foreseen work, not sent to replace another posted person; a self-employed person doing similar work, up to 24 months.
+- **Notice and statement** (987/2009, arts. 15 and 19): the employer informs the home institution, if possible beforehand; on request the institution states which legislation applies and until when. Such a document binds the other states' institutions until withdrawn (art. 5).
+
+### Dimona (royal decree of 5 November 2002)
+
+Read on 5 December 2026 from `dimona-royal-decree-2002` (text to 31 March 2022). The start is declared at the latest when the worker starts; the end at the latest on the first working day after it (arts. 8 and 9). For an agency worker the agency gives the user's number and the assignment dates (art. 6).
+
+### Lending workers and agency work (Act of 24 July 1987)
+
+Read on 5 December 2026 from `temporary-work-act-1987` (text to 1 June 2026).
+
+- **Instructions to another company's workers** (art. 31): forbidden as exercising the employer's authority, except well-being duties and instructions listed expressly and in detail in a written contract between the two companies. In breach, the user and the workers are deemed bound by an open-ended contract, and both companies are jointly liable for pay and contributions.
+- **Lending own workers** (art. 32): with prior permission, or without it in two narrow cases (cooperation within one economic and financial entity, short specialised tasks) with a notice by the user at least 24 hours before; a signed writing before the lending starts.
+- **Agency workers** (arts. 1 and 19): not to replace a worker on temporary unemployment for bad weather or economic reasons; the user applies working time and work rules.
+
+### Third-country nationals in the chain (Act of 30 April 1999, Flemish version)
+
+Read on 5 December 2026 from `foreign-workers-act-1999` (text to 9 July 2026). The federal text is repealed except for au pairs; regional versions remain. Flemish art. 12/4, from 1 January 2025: a contractor is punished for its direct subcontractor's employment of illegally staying third-country nationals unless it holds a written statement from that subcontractor and had it provide the data the Flemish Government lists (the list was not read). The data are kept at most ten years after the subcontract ends. Indirect subcontractors and the principal are liable only with prior knowledge (art. 12/7). Justel marks a future version that adds the principal; which version applies today was not established.
+
+### Contractor recognition (Act of 20 March 1991)
+
+Read on 5 December 2026 from `contractor-recognition-act-1991` (text to 6 October 2017). Recognition per category and class is needed for public works and for works at least 25% subsidised by public bodies, above an amount set by a royal decree that was not read (arts. 2 and 3); temporary partnerships qualify through a recognised partner (art. 8).
+
+### Cleaning presence registration (Programme Act of 26 December 2022)
+
+Read on 5 December 2026 from `programme-act-2022-12-26` (text to 1 April 2026).
+
+- **What is covered** (art. 22, 2°): cleaning and maintenance that is work in immovable property and subject to the declaration of works, whatever the company's joint committee.
+- **Start** (art. 48): "Dit hoofdstuk treedt in werking op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024." The decree setting the date was not read. Flie's cleaning rule uses 1 September 2024, a date for which no instrument is recorded ([Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89)).
+- **Who registers what** (art. 38): each worker the start, end and breaks; since 11 April 2026 (Act of 16 March 2026, art. 60), employers and contractors working on site themselves register their arrival and departure.
+- **Agency workers** (art. 39): the user bears the employer's duties.
+
+### Social documents and work rules
+
+Read on 5 December 2026 from `social-documents-royal-decree-5-1978`, `social-documents-royal-decree-1980` and `work-rules-act-1965`.
+
+- **Staff registers** (royal decree of 8 August 1980, arts. 3 and 11): an employer that makes Dimona declarations keeps no general staff register; the special staff register is not needed for construction works under art. 1 of the Act of 6 April 1960 (not read).
+- **Individual account** (arts. 21 and 25): a copy to the worker after the year and after the contract ends; kept five years.
+- **Work rules** (Act of 8 April 1965, arts. 6 and 15): state working hours and collective holiday dates; a copy is kept at every place where the employer employs workers.
+
+### PC 124 travel and mobility amounts (collective agreements of 2019, 2023 and 2026)
+
+Read on 5 December 2026 from `pc124-cao-2019-09-30-travel`, `pc124-cao-2023-06-26-travel` and `pc124-cao-2026-02-05-travel`.
+
+- **Mobility allowance** per worker and day on all km when the total daily distance is at least 10 km (2019, art. 5). Rates per km by total daily distance: passengers and other own means from €0.0619 (0–59 km) to €0.0868 (260 km and more), not amended in these copies (§ 3); a driver alone at the employer's request from €0.1000 to €0.1261, from 1 September 2023 (§ 4); a driver carrying staff outside working hours €0.1316, or €0.1579 once a royal decree raises the RSZ ceiling, which was not checked (§ 5). Train €0.0870 per km.
+- **Bicycle:** €0.32 per km, or the amount of national collective agreement 164 if higher, from 1 October 2026.
+- **Monthly detail** of the km per day and the amount, with the pay slip, unless waived (2019, art. 9).
+- **Mobility day:** one paid day after 28,500 km in a calendar year from 1 January 2026 (30,000 from 1 September 2023), taken by 31 March of the next year (art. 10).
+- **Not found:** any 2026 amount for the distance bands or the train rate, the refund scales "barema A" and "barema B", and whether any amount is indexed by another text.
+
+### PC 124 working time and wages (royal decree no. 213 and the wage-scales agreements)
+
+Read on 5 December 2026 from `royal-decree-213-1983`, `pc124-cao-2014-06-12-wage-scales`, `pc124-cao-2026-03-19-wage-scales` and `pc124-cao-2022-02-10-rest-days`.
+
+- **Extra hours** (royal decree no. 213, art. 7, § 1): up to 180 hours a year above the Labour Act's limits in summer or intense activity, at most 1h30 a day; the worker chooses catch-up rest or a 20% premium, catch-up rest by default within 12 months.
+- **Saturday** (art. 7, § 2): up to 96 hours a year for listed kinds of work, voluntary, 50% premium, in a written agreement kept on the site.
+- **Travel between sites** on the employer's order is paid as working time (wage-scales agreement, art. 8).
+- **Wages:** the hourly minimums are set for 1 July 2014 and indexed each quarter; the current amounts are not in these texts.
+- **Rest days:** work on them only in listed cases, with catch-up rest (2022 agreement, arts. 3 and 4).
+
+### Working time, public holidays and pay timing (Labour Act of 16 March 1971 and related acts)
+
+Read on 5 December 2026 from `labour-act-1971` (text to 1 June 2026), `public-holidays-act-1974`, `wage-protection-act-1965` and `employment-contracts-act-1978`.
+
+- **Limits** (Labour Act): 8 hours a day and 40 a week (art. 19); never more than 11 a day or 50 a week except for accidents and urgent repairs (art. 27); overtime pay at least 50% more, 100% on Sundays and public holidays (art. 29); voluntary overtime on the worker's written request (art. 25bis).
+- **Rest:** 11 consecutive hours a day (art. 38ter); a break after 6 hours (art. 38quater); night work is 20:00 to 06:00 (art. 35).
+- **Public holidays:** a holiday on a Sunday or a usual day off is replaced by a working day (Public Holidays Act, art. 6). Employers post a signed, dated notice with the replacement days before 15 December each year (art. 13). Work on a holiday gives catch-up rest within six weeks (art. 11).
+- **Pay timing:** blue-collar pay at least twice a month, at most 16 days apart (Wage Protection Act, art. 9).
+- **Weather** (Employment Contracts Act): bad weather suspends the contract only when work is impossible and the worker was told not to come (art. 50); a worker who cannot start or continue for a cause beyond their control keeps the day's pay (art. 27); suspension only once all full catch-up rest days owed are granted (art. 51bis).
+
+### Annual holidays (coordinated laws of 28 June 1971)
+
+Read on 5 December 2026 from `annual-holidays-laws-1971` and `annual-holidays-royal-decree-1967`. Blue-collar holiday pay is paid by a holiday fund, not the employer (laws, art. 12). Catch-up rest days in construction count as worked days (royal decree, art. 36). Public holidays and rest days imposed by working-time rules are not holiday days (art. 68). A joint committee may set collective holiday dates (art. 63); the PC 124 building-holiday decision was not found.
+
+### Housing contracts and ten-year insurance (Breyne Act, Civil Code, Act of 31 May 2017)
+
+Read on 5 December 2026 from `breyne-act-1971` (text to 21 March 2024), `civil-code-1804-contracts-part` (text to 28 May 2024) and `ten-year-liability-insurance-act-2017` (text to 21 March 2024). Justel lists a Law of 22 July 2026 (Gazette 23 September 2026) that amends Civil Code arts. 1787 to 1799, Breyne arts. 5 and 6 and the insurance Act's arts. 3 and 7. None of these copies includes it, so what follows may be out of date ([Q-ffecc6f5-561d-4cf0-9a89-9155f2253d13](open-questions-details.md#q-ffecc6f5-561d-4cf0-9a89-9155f2253d13)).
+
+- **Breyne Act scope** (art. 1): contracts to build or supply a dwelling where the client pays before completion; renovation too above a minimum price set by a royal decree that was not read.
+- **Contract content** (art. 7): among others the land owner, the permit, a precise description with plans and specifications, the total price and payment method with the revision clause, start date, term and delay compensation, how acceptance happens, and the nullity right in a separate bold paragraph.
+- **Payments** (art. 10): a deposit of at most 5%; partial payments never above the value of the works done. Final acceptance at least one year after provisional (art. 9).
+- **Fines** (art. 14/6, from 31 March 2024): up to €10,000 or 4% of turnover, and up to €50,000 or 6% for arts. 10 and 12.
+- **Civil Code:** ten-year liability for a building that perishes through a construction defect (art. 1792); no price increase on a fixed-price contract without written consent (art. 1793); a subcontractor's direct claim against the principal (art. 1798).
+- **Ten-year insurance** (in force 1 July 2018): for works on dwellings that need an architect (art. 2). Every contractual document names the insurer, its enterprise number and the policy number (art. 12, § 1/1); a certificate goes to the owner and the architect before work starts and can be shown on site (art. 12, §§ 1 and 3). Fine €26 to €10,000 (art. 14, § 5).
+
+### VAT rates and reverse charge in construction (royal decrees no. 20 and no. 1)
+
+Read on 5 December 2026 from `vat-rates-table-a-xxxi` (text from 29 July 2025), `vat-rates-table-a-xxxvii` (text from 2 March 2026) and `vat-royal-decree-1-art-20`. `vat-rates-royal-decree-20-1970` holds no article text, so the reduced rate's percentage was not read.
+
+- **Renovation of a private home** (rubric XXXI): renovation, repair or maintenance, not cleaning, of a dwelling first occupied at least ten years before the first invoice, used mainly as a private home, invoiced to an end consumer. Since 1 January 2022 the invoice and its copy carry a fixed statement instead of an attestation; the customer who does not contest in writing within a month is deemed to confirm the facts. Never at the reduced rate: gardens, fences, pools and saunas, and since 29 July 2025 the fossil-fuel-specific parts of central heating.
+- **Demolition and rebuilding** (rubric XXXVII): the owner sends a declaration to FOD Financiën before VAT is due and gives the contractor a copy; the invoices refer to it.
+- **Reverse charge** (art. 20, royal decree no. 1): the invoice shows no rate and no VAT amount and carries the fixed "Verlegging van heffing" statement.
+
+### Retention of invoices and supporting documents (VAT Code, Economic Law Code, Income Tax Code)
+
+Read on 5 December 2026 from `vat-code-art-60`, `economic-law-code-2013` (text to 4 August 2026) and `income-tax-code-art-315`.
+
+- **VAT Code, art. 60:** invoices issued and received, seven years from 1 January after their date (§ 3); contracts, order, delivery and payment documents also seven years (§ 4); stored in Belgium unless kept electronically with full online access from Belgium (§ 2).
+- **Economic Law Code, art. III.86:** each bookkeeping entry rests on a dated supporting document, kept seven years "in origineel of in afschrift"; documents that prove nothing towards third parties three years.
+- **Income Tax Code, art. 315:** books and documents until the end of the seventh year after the taxable period.
+
+Flie deletes decided expense receipts after the photo retention period, 730 days by default, which is shorter than all three ([Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb)).
+
+### Consumer information, withdrawal and reminders (Economic Law Code)
+
+Read on 5 December 2026 from `economic-law-code-2013`.
+
+- **Information** (arts. III.74 to III.78): name, address, enterprise number, general terms and, for a compulsory insurance, the insurer and cover, before the contract.
+- **Off-premises contracts** (arts. VI.64 to VI.73): 14 days to withdraw, twelve months more if the information was missing. No withdrawal for urgent repairs the consumer asked for at home, or for the construction of new buildings and substantial conversions.
+- **Consumer debts** (arts. XIX.2 to XIX.4, from 1 September 2023): a free first reminder giving at least 14 days before any damages; afterwards capped interest and flat fees.
+
+### Public works: claims, payment and acceptance (royal decree of 14 January 2013)
+
+Read on 5 December 2026 from `public-procurement-act-2016` (text to 16 February 2026) and `procurement-execution-rules-2013` (text to 16 September 2024). The contract's own documents may change many defaults.
+
+- **E-invoices** (Act, art. 14/1, from 1 March 2024): invoices to contracting authorities are electronic; the threshold is set by a royal decree not read.
+- **Claims and payment** (royal decree, art. 95, from 1 January 2025): a dated, signed claim with a detailed statement of the works; check and payment within 30 days; interest and €40 when late (art. 69).
+- **Changes** (art. 80): in writing; an oral order counts if confirmed within 48 hours.
+- **Guarantee and acceptance** (arts. 25, 92, 93): a 5% guarantee released half at provisional and half at final acceptance; a provisional acceptance record within 15 days of completion; one year's warranty unless the documents say otherwise.
+
+### eIDAS and the customer's signature (Regulation (EU) No 910/2014)
+
+Read on 5 December 2026 from `eidas-regulation-910-2014` (as published; the 2024/1183 amendments are not in the copy). An electronic signature cannot be denied legal effect only because it is electronic (art. 25(1)); only a qualified one equals a handwritten signature (art. 25(2)); national law sets the effect of the others (recital 49). An advanced signature must be uniquely linked to the signer, made with data under the signer's sole control and reveal later changes (art. 26); Flie's finger-drawn signature claims none of these.
+
+### Basic safety training (royal decree of 7 April 2023)
+
+Read on 5 December 2026 from `royal-decree-2023-04-07` and `royal-decree-2001-01-25`. The decree of 7 April 2023 (Gazette 14 April 2023) inserts arts. 50bis to 50septies in the royal decree of 25 January 2001, in force 15 April 2023.
+
+- **Who** (art. 50bis, § 1): every contractor, for its employees on a temporary or mobile construction site; self-employed people and employers working on site follow it too (art. 50sexies).
+- **What and when** (§§ 1 and 3): at least eight hours; "indien mogelijk" before work starts and "in elk geval, binnen een termijn van één maand" after the worker starts. Repeated at regular intervals; no fixed validity period.
+- **Presumed trained** (§ 2): a certificate of another training covering the same knowledge, or five years of experience on such sites in the last ten years.
+- **Exempt** (art. 50septies): employers and self-employed established in another EU member state who meet comparable conditions there.
+- **Transition** (decree of 2023, art. 3): people already working on such sites on 15 April 2023 had until 15 April 2024.
+
+### Safety coordination and the post-intervention file (royal decree of 25 January 2001)
+
+Read on 5 December 2026 from `royal-decree-2001-01-25` (consolidated to 14 April 2023).
+
+- **Coordinator:** needed with two or more contractors, at the same time or one after the other. Below 500 m², the execution coordinator is appointed by the party controlling execution or, failing that, by the contractor in charge of execution (art. 4decies), and works may not start before (art. 4undecies). From 500 m², or for the works of annex V such as bridges, towers and chimneys, the principal appoints (art. 15).
+- **Records:** a safety and health plan (art. 26, simplified or a written agreement on small sites, art. 29), a coordination journal (arts. 31 to 33) and a post-intervention file (arts. 34 and 43), which is required on single-contractor sites too and handed over at provisional acceptance.
+
+### Accidents and first aid (Welfare Act, Welfare at Work Code, Accidents at Work Act)
+
+Read on 5 December 2026 from `welfare-act-1996`, `wellbeing-at-work-code-2017` (text to 3 June 2026) and `accidents-at-work-act-1971`.
+
+- **Serious accident:** reported to the inspection immediately (Welfare Act, art. 94nonies; Codex, art. I.6-3), with a detailed report within ten days (art. 94ter).
+- **Four or more days of incapacity:** an accident sheet, kept at least ten years (Codex, art. I.6-12). Every first-aid intervention goes in a register (art. I.5-6, § 3); no retention period was found.
+- **Insurer:** every accident is declared to the insurer within terms set by a royal decree that was not read (Accidents at Work Act, art. 62).
+
+### Other training in the Codex (Welfare at Work Code)
+
+Read on 5 December 2026 from `wellbeing-at-work-code-2017`. Scaffold work only by trained workers (arts. IV.5-14 and IV.5-15); self-propelled mobile equipment only by trained drivers (art. IV.3-7); first aiders at least 15 hours with a yearly refresher (arts. I.5-9 and I.5-10); asbestos training yearly with a certificate, and a listed course for removal workers, from 22 December 2025 (arts. VI.3-37 and VI.3-67). Equipment checks are written down, and equipment used outside the company carries proof of its last check (art. IV.2-14).
+
+### Registration clauses (royal decree of 11 February 2014)
+
+Read on 5 December 2026 from `royal-decree-2014-02-11` (text to 19 December 2022) and `royal-decree-2026-09-16`. Contractors who engage a subcontractor on a covered site remind it by contract of its duty to register presence (art. 12); each contractor can consult who is registered on the site (art. 14); the contractor that gives the notification makes sure the principal, architect and safety coordinator have a compatible registration means (art. 15); each party tells its co-contractor by contract which registration means can be used on site (art. 16). The decree of 16 September 2026 leaves these articles unchanged. The whole table of contents of the Gazette of 25 September 2026 was read: that decree is its only act on attendance registration, and no text read names 1 April 2027.
+
+### Regional permits and road works (Flanders, Brussels and Wallonia)
+
+Read on 5 December 2026 from `flemish-klip-decree-2008`, `flemish-gipod-decree-2014`, `flemish-permit-decree-2014`, `brussels-planning-code-cobat-2004`, `brussels-public-road-works-ordinance-2018`, `walloon-planning-code-codt-2016` and `walloon-road-works-decree-2009`. The Brussels and Walloon Justel copies replace accented characters with a placeholder; check quotes against the Gazette before relying on them.
+
+- **Utility plans in Flanders** (KLIP decree): whoever will do ground works asks for the plans at the earliest 40 working days before (art. 8); the plans arrive by the seventh working day (art. 11, § 1); works may start only once the plans are received (art. 11, § 2, in the version from 1 January 2016 in this copy). In the version of art. 17 from 8 September 2026, breaking art. 11, § 2 is an offence of its own (3°/1), with a fine of up to €800,000. How long an answer stays valid is not in the decree.
+- **Road occupation in Flanders** (GIPOD decree): the *initiatiefnemer* is whoever carries out the occupation or has it carried out (art. 3, 7°); ground works are entered before they start, within terms set by an implementing decree that was not read (art. 8).
+- **Permit lapse:** Flanders after 2 years without a start, 3 years of interruption or 5 years without being wind-tight (permit decree, art. 99); Brussels after 3 years without a clear start or 1 year of interruption (COBAT, art. 101); Wallonia for works not finished within 5 years (CoDT, art. D.IV.84).
+- **Notice and start letter** (permit holder's duty): Brussels, a notice on site for the whole works and a registered start letter at least 8 days before (COBAT, art. 194/2); Wallonia, a notice on site and a start letter 15 days before (CoDT, arts. D.IV.70 and D.IV.71). The Flemish posting rules are in an implementing decree that was not read.
+- **Brussels road works** (ordinance of 3 May 2018): whoever carries out the works is a *verzoeker* (art. 2); a start notice 5 working days before (art. 56), residents informed 3 working days before (art. 57), photos of the road before the start (art. 90), the permit shown on site on request (art. 61).
+- **Walloon road works** (decree of 30 April 2009): whoever carries out the works and finds a cable or pipe not on the plans, or not where shown, tells the client, the coordinator and the permit holder within 24 hours (art. 34).
+
+### Construction waste and asbestos in Flanders (VLAREMA and the Materials decree)
+
+Read on 5 December 2026 from `flemish-vlarema-2012` and `flemish-materials-decree-2011`. Above set volumes (1,000 m³ non-residential, 5,000 m³ mainly residential other than single-family houses, 250 m³ infrastructure), a demolition follow-up plan is drawn up for the permit applicant (VLAREMA, art. 4.3.3) and the contractor has a waste management and demolition plan ready before the start (art. 4.3.3/1). Before handover the contractor sends the transfer receipts for hazardous and asbestos-suspect waste and gives the demolition certificate to the permit holder (art. 4.3.3, § 4). Owners, not contractors, hold an asbestos inventory certificate by 31 December 2031 (Materials decree, arts. 33/9 and 33/14).
+
+### Low-emission zones (Flemish, Brussels and Walloon decrees)
+
+Read on 5 December 2026 from `flemish-lez-decree-2015`, `flemish-lez-government-decree-2016`, `brussels-lez-decree-2018` and `walloon-lez-decree-2019`. Flie ships no criteria ([ADR 0035](adr/0035-low-emission-zones.md)).
+
+- **Flanders:** municipalities create zones by regulation (decree, art. 3); since 1 January 2020 diesel at least Euro 5 and petrol at least Euro 2 are always allowed (government decree, art. 2); stricter rules are the municipality's; a day pass for at most 12 days a year (art. 3).
+- **Brussels:** the whole region except the Ring, with a table of criteria by category from 2025 to 2036 (art. 5); a day pass at €35 or €50, at most 24 a year (art. 6).
+- **Wallonia:** criteria for 2020, 2022 and 2025 (art. 4); zones need a government decision or an approved municipal regulation, none read (arts. 7 and 9).
+
+### Renovation premiums: what the contractor supplies (Brussels, Wallonia, Flanders)
+
+Read on 5 December 2026 from `brussels-renovation-premiums-decree-2022`, `brussels-renovation-premiums-ministerial-decree-2022`, `walloon-housing-premiums-decree-2019` and `flemish-energy-decree-2010` ([REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b](regulations-details.md#reg-4a1509f9-2516-49f2-b35a-2d54b5d1a01b)).
+
+- **Brussels** (decree of 31 March 2022): the detailed invoice in the applicant's name shows the site address, date and number, the contractor's name, legal form, VAT and enterprise numbers, account and address, each item's quantity and kind, unit prices excluding VAT, the VAT rate and amount, the total and the date of delivery (art. 1, 9°); a separate contractor's attestation on the administration's model (art. 1, 4°); the application within 12 months of the final invoice, with proof of payment (arts. 12 and 13). The annex with eligible works and amounts is an image missing from the copy.
+- **Wallonia** (government decree of 4 April 2019, art. 9, § 2): a technical annex completed and signed by the contractor, the quotation, invoices in the applicant's name and photos. In the copy, works and applications end on 30 September 2026; a newer version may exist.
+- **Flanders** (*Energiebesluit*): the network operator premiums read cover applications up to 28 February 2026 (art. 6.4.1/1); later Flemish premiums were not read.

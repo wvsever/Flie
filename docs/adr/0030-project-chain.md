@@ -37,3 +37,9 @@ The same facts of a declaration of works could be typed in three places: the pro
 - **Adding the company itself** to the chain fills in the project's contract value.
 
 No migration and no new route. The API's chain refusal for a malformed reference is now `format` instead of `length`, recorded in the OpenAPI contract.
+
+## Update, 5 December 2026: the chain and joint liability
+
+A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
+
+Art. 30bis of the Act of 27 June 1969 makes liability run down the chain: when a subcontractor does not pay sums claimed from it under joint liability, the contractor that hired it is liable first, then each earlier contractor in turn and the principal last, each after 30 days from a registered notice (§ 3/2). The partners of a temporary partnership are jointly liable (§ 6), and the article applies in bankruptcy (§ 11) ([legal sources](../legal-sources.md#joint-liability-up-the-chain-act-of-27-june-1969)). The recorded chain is what a later slice would read to show, as information, which companies below the own company it could answer for ([BC2](../belgian-construction-plan.md#ticket-bc2)).

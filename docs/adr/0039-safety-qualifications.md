@@ -37,3 +37,17 @@ Not in this slice, each for a later slice with its own decision: toolbox talks p
 Status: proposed, awaiting the owner's acceptance. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that Flie must not add to the administrative burden.
 
 The Plan page listed one warning per worker, site and day, so a worker planned all week at a site lacking one course gave five identical warnings. The **Safety qualifications** section now gives one warning per worker, site and set of missing kinds, with the planned days it covers (*Kim at Harbour Lane: 3 planned days, 8 to 10 December*); a gap that changes during the week, such as a course that ends on Wednesday, is its own warning from the first day it applies. Each warning links to that worker on the Dossier page (`/dossier#worker-…`), where the course is recorded, instead of to the top of the page. Warnings still never block planning, publishing or the hours worked; the ready-to-start check, which reads one day, is unchanged.
+
+## Proposed amendment: sourced kinds, advice only (5 December 2026)
+
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance. Nothing is built. The decision above stays in force; nothing here has been validated by a specialist.
+
+Basic safety training now has an instrument: the royal decree of 25 January 2001, arts. 50bis to 50septies, inserted by the royal decree of 7 April 2023, in force 15 April 2023, with 15 April 2024 for workers already on sites; at least eight hours, if possible before starting and at the latest one month after ([legal sources](../legal-sources.md#basic-safety-training-royal-decree-of-7-april-2023)). Proposal:
+
+1. A site fact *temporary or mobile construction site*: yes, no or unknown.
+2. On a *yes* site, basic safety training is shown as *applies by law* next to the company's own choice, with its source, once the safety professional's validation the register requires is recorded.
+3. A worker without it is *due within one month of their first day on a construction site*, and a gap after that; never a block.
+4. Exemption reasons offered from the decree: another training's certificate or five years' site experience in the last ten (art. 50bis § 2), or an employer or self-employed person established in another EU state with comparable conditions (art. 50septies).
+5. No end date is derived, since the decree sets no fixed validity.
+
+Scaffolding, self-propelled mobile equipment, first aid and asbestos keep the company's choice, with their Codex articles shown as information (arts. IV.5-15, IV.3-7, I.5-9, VI.3-37 and VI.3-67); a first-aid record may carry its last refresher and the page says when 12 months have passed. The Flemish certificate of competence under the Energiebesluit (art. 8.5.1, valid seven years) would fit as another kind.

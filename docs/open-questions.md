@@ -26,3 +26,7 @@
 | [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e) | A subcontractor's own view of the snags assigned to its company (closed) |
 | [Q-411eada9-d388-4d58-9c13-15f98b6c0d40](open-questions-details.md#q-411eada9-d388-4d58-9c13-15f98b6c0d40) | What "one single subcontractor" counts in the declaration-of-works exemption |
 | [Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb) | How long receipt photos must be kept as bookkeeping supporting documents |
+| [Q-ffecc6f5-561d-4cf0-9a89-9155f2253d13](open-questions-details.md#q-ffecc6f5-561d-4cf0-9a89-9155f2253d13) | What the Law of 22 July 2026 changes in building contracts |
+| [Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89) | The start date of the cleaning presence registration |
+| [Q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d](open-questions-details.md#q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d) | Where invoices may be stored |
+| [Q-98f06965-9fd5-424c-9d6c-6769fd087803](open-questions-details.md#q-98f06965-9fd5-424c-9d6c-6769fd087803) | Which works the Welfare Act's prior declaration covers |

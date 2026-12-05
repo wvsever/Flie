@@ -71,3 +71,9 @@ Status: proposed, awaiting the owner's acceptance. Built locally with synthetic 
 - **Installation-wide unknowns are not repeated per site.** An obligation that is not decided because the project has not validated a rule or period, or because the CIaO start date is not set, is the same on every site and every day. The check leaves it out; the Obligations page says it once with its next step ([ADR 0025](0025-compliance-engine.md) amendment of the same day). Unknowns from a site's own facts stay.
 - **Only the days with something to say.** The Overview count lists today and tomorrow only when that day has a gap or an open question, so it never shows *Today: 0 gaps and 0 open questions*.
 - **Unchanged.** Gaps from the installation's own records, the scope rules, and the rule that the check never blocks planning, publishing or time recording.
+
+## Proposed amendment: next action for a posted worker without a Limosa reference (5 December 2026)
+
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance. Nothing is built. The decision above stays in force; nothing here has been validated by a specialist.
+
+The next action *ask your adviser whether one applies, and record the reference in the Dossier* becomes: *ask the employer for the Limosa receipt before the first day; if it is not shown, your company reports the worker in Limosa itself before work starts (Programme Act (I) of 27 December 2006, art. 141). Record the reference in the Dossier, and ask your adviser about exemptions.* It stays an open question, never a gap or a breach ([legal sources](../legal-sources.md#limosa-programme-act-i-of-27-december-2006)).

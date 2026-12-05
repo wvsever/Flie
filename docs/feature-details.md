@@ -688,6 +688,90 @@ Record each vehicle's emission class and each site's low-emission zone, if any. 
 
 **Acceptance scenario** — Plan an older van for a site marked as inside a zone. The planner sees a warning and can choose another vehicle or keep the plan with a reason. A site with no zone or a zone without a validated rule gives no warning and says the rule is unknown.
 
+## FEAT-efc81121-e139-4548-b4bd-d2f8aec2e05b
+
+**Working-time advice and catch-up rest**
+
+**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+
+From recorded and approved time and the plan, show each worker's hours against the Labour Act limits (11 hours a day and 50 a week, 11 hours' rest, a break after six hours, Sunday, public-holiday and night work) and the sector's yearly counts of extra and Saturday hours, with the article each note comes from. Keep a ledger of catch-up rest owed with its due day, marked granted when a rest day is planned, which each worker sees for themselves on Today. The derogations the company relies on are company choices that change the wording. Warnings only: nothing is refused, no pay is computed and nothing is filed.
+
+**Delivery tickets** [BC22](belgian-construction-plan.md#ticket-bc22).
+
+**Acceptance scenario** — A worker with approved 10 h Monday to Thursday and 6 h Friday sees "above 40 h" and "above 9 h on 4 days"; an extra Saturday of 6 h shows "above the 50-hour ceiling"; a Sunday shift adds a catch-up rest line due within six days, and planning a rest day marks it granted. The export still downloads.
+
+## FEAT-fec030f5-4c9a-45bd-afae-897fa5947227
+
+**Prior notice and safety coordination per site**
+
+**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+
+Per site, record the facts that decide a prior notice and a safety coordinator (surface, risk activities, the notice sent, the coordinator appointed), count planned days, peak crew, man-days and companies on site from the plan and the chain, and advise when a prior notice is likely needed and by which day to send and post it, whether a coordinator is needed before work starts and who appoints one, and which safety records the company keeps. Advice only; missing facts show unknown.
+
+**Delivery tickets** [BC23](belgian-construction-plan.md#ticket-bc23).
+
+**Acceptance scenario** — A 180 m² site with roof work over a 6 m fall for 8 days, one subcontractor and a first shift on 20 January shows on 3 January "send the prior notice by 5 January, post it by 10 January" and "coordinator needed before 20 January"; recording both clears them.
+
+## FEAT-ddc05538-49b8-4f64-9f32-c2fb45ed9a5c
+
+**Private-customer quotation and contract checks**
+
+**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+
+For a private customer's quotation, show the ten-year liability insurance mention filled in from company settings, the Breyne Act checklist with each item present or missing, a warning when a deposit or a claim exceeds what the Act allows, the doorstep withdrawal information where it applies and the earliest final acceptance. Three optional project facts, each yes, no or ask the adviser, drive what is shown. Advice only; the quotation can always be sent.
+
+**Delivery tickets** [BC24](belgian-construction-plan.md#ticket-bc24).
+
+**Acceptance scenario** — A quotation for a private customer marked Breyne, architect required and signed at the customer's home shows the insurance mention, lists the regional subsidies annex as missing, warns that a 10% deposit exceeds 5% and shows the withdrawal text; marking the works a substantial renovation removes the withdrawal text and says why.
+
+## FEAT-90c56f52-e469-4ad2-ab2e-ee552b723048
+
+**Public works claims, deadlines and acceptances**
+
+**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+
+For a public contract, record the claim, the authority's record, the invoice and the payment with their days, and show the invoice and processing deadlines, days late with the interest rule cited, the acceptance windows, the end of the warranty and which half of the guarantee is due back. Flie files nothing on a government portal and moves no money.
+
+**Delivery tickets** [BC25](belgian-construction-plan.md#ticket-bc25).
+
+**Acceptance scenario** — A €250,000 municipal contract with a 5% guarantee: a claim on 2 March and the authority's record on 20 March show the invoice due by 25 March; with no payment recorded after the deadline the project shows "late by 1 day"; provisional acceptance on 1 September shows €6,250 of guarantee due back. A supervisor sees dates but no amounts.
+
+## FEAT-457e4686-f17b-42f7-88e3-576eefad0a45
+
+**Working with another company's crew**
+
+**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+
+Point out, from what Flie holds, when the company gives instructions to another employer's workers without a written contract listing them, and when an own worker is planned on another company's project, which may be lending. One note or question each, with the article; nothing is blocked or filed.
+
+**Delivery tickets** [BC26](belgian-construction-plan.md#ticket-bc26).
+
+**Acceptance scenario** — A crew message to a subcontractor's two workers on a shared site shows the note once; ticking the clause on the chain removes it. Planning an own employee on a project without the own company in its chain shows the lending question, and the plan still publishes.
+
+## FEAT-66a7f551-9e76-4549-9673-01c9322f1074
+
+**Ground works and utility plans**
+
+**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+
+Record per work order whether mechanical ground works are planned, the KLIP plan request and the day the plans arrived, and let a worker record offline a cable or pipe the plans did not show, with photos and whom the office told. Flanders first. The ready-to-start gap and regional deadlines are added only when a pilot company asks and a specialist validates them; until then these are records without a rule.
+
+**Delivery tickets** [BC27](belgian-construction-plan.md#ticket-bc27).
+
+**Acceptance scenario** — A Flemish work order flagged as ground works for tomorrow with no plans received appears on the ready-to-start check once the rule is validated, and typing the receipt day clears it. A worker records an unmapped water pipe offline with two photos; back online the administrator sees it and records whom they told, and a replay creates no duplicate.
+
+## FEAT-3a312cde-7c7c-4aca-852e-51a884673801
+
+**Belgian crews working abroad**
+
+**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+
+Mark a site as outside Belgium with its country, and show on the plan and the ready-to-start check when an own worker planned there has no A1 recorded, how many months they have been planned and worked in that country against the 24-month limit, and when a posting would replace another posted worker. Questions only; Flie requests no A1.
+
+**Delivery tickets** [BC28](belgian-construction-plan.md#ticket-bc28).
+
+**Acceptance scenario** — Two workers planned tomorrow on a site in a Dutch town, one with a Belgian A1 valid that day: the office sees one open question, and recording the second A1 clears it. Nothing blocks planning.
+
 ## FEAT-ef99d59c-91d3-4194-8db8-c0dd48dcf426
 
 **Authenticated demo reviewer and persona switching**
