@@ -108,10 +108,84 @@ test("an administrator adds Belgium's public holidays of a year in one tap, with
   await expect(heading).toHaveText(`Days off in ${String(year)}`);
   await page.getByRole('button', { name: `Add the 10 public holidays of ${String(year)}` }).click();
   await expect(page.getByRole('status')).toContainText('Public holidays added: 10.');
-  await expect(page.getByText('National Day')).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: `Days off in ${String(year)}` }).getByText('National Day'),
+  ).toBeVisible();
   await expect(
     page.getByText('Source: Royal decree of 18 April 1974, art. 1').first(),
   ).toBeVisible();
   await expect(page.getByRole('button', { name: /public holidays of/ })).toHaveCount(0);
+  await expectNoAxeViolations(page);
+});
+
+test('an administrator adds the suggested replacement day for a holiday on a weekend and prints the notice', async ({
+  page,
+}, testInfo) => {
+  // BC12 extension, ADR 0033 update of 5 December 2026. A year far ahead, one per browser project.
+  const ahead = testInfo.project.name === 'mobile-chromium' ? 22 : 23;
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/plan/calendar');
+  const heading = page.getByRole('heading', { level: 2, name: /^Days off in \d{4}$/ });
+  const first = Number(((await heading.textContent()) ?? '').replace(/\D/g, ''));
+  const year = first + ahead;
+  for (let shown = first; shown < year; shown++)
+    await page.getByRole('button', { name: `${String(shown + 1)} →` }).click();
+  await expect(heading).toHaveText(`Days off in ${String(year)}`);
+
+  // Every year has a public holiday on a Saturday or a Sunday; the first one is suggested.
+  const section = page.getByRole('region', { name: /replacement day in/ });
+  await expect(section).toContainText(`Holidays that need a replacement day in ${String(year)}`);
+  const days = section.getByLabel(/^Replacement day for /);
+  expect(await days.first().inputValue()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  const before = await days.count();
+  await section.getByRole('button', { name: 'Add replacement day' }).first().click();
+  await expect(page.getByRole('status')).toContainText(/Replacement day for .+ added on/);
+  await expect(days).toHaveCount(before - 1);
+  await expect(section).toContainText('Replaced by');
+  // It is a public-holiday entry of the calendar, so the plan treats it as any other day off.
+  await expect(
+    page
+      .getByRole('region', { name: `Days off in ${String(year)}` })
+      .getByRole('listitem')
+      .filter({ hasText: /^\s*Replacement day for .+Public holiday/ }),
+  ).toBeVisible();
+  await expectNoAxeViolations(page);
+
+  // The notice shows the deadline and prints alone.
+  await expect(section).toContainText(`14 December ${String(year - 1)}`);
+  await page.evaluate(() => {
+    window.print = () => undefined;
+  });
+  await section.getByRole('button', { name: 'Print the notice' }).click();
+  await expect(page.locator('body')).toHaveClass(/printing-notice/);
+});
+
+test('the page shows the unofficial 2027 sector days as information and offers the 2028 rest days by source', async ({
+  page,
+}) => {
+  // Read only: nothing is added, so no other test sees these days.
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/plan/calendar');
+  const heading = page.getByRole('heading', { level: 2, name: /^Days off in \d{4}$/ });
+  const first = Number(((await heading.textContent()) ?? '').replace(/\D/g, ''));
+  test.skip(first > 2027, 'The 2027 and 2028 texts are in the past');
+  for (let shown = first; shown < 2027; shown++)
+    await page.getByRole('button', { name: `${String(shown + 1)} →` }).click();
+  await expect(heading).toHaveText('Days off in 2027');
+  const section = page.getByRole('region', { name: /replacement day in 2027/ });
+  await expect(section).toContainText('take effect only once a royal decree makes them binding');
+  await expect(section).toContainText(/Unofficial and not binding: .* Friday, 7 May 2027/);
+  await expect(
+    page.getByRole('button', { name: /rest days of 2027 \(royal decree\)/ }),
+  ).toBeVisible();
+
+  await page.getByRole('button', { name: '2028 →' }).click();
+  await expect(heading).toHaveText('Days off in 2028');
+  await expect(
+    page.getByRole('button', { name: /rest days of 2028 \(royal decree\)/ }),
+  ).toBeVisible();
+  await expect(page.getByText(/^Not shown to be binding/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /agreement rest days of 2028/ })).toBeVisible();
+  await expect(page.getByText(/Unofficial and not binding/)).toHaveCount(0);
   await expectNoAxeViolations(page);
 });

@@ -7,6 +7,7 @@ import {
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CalendarReplacements, type ReplacementToAdd } from './calendar-replacements';
 import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
@@ -25,7 +26,10 @@ import {
 } from '../shared/calendar';
 import { belgianPublicHolidays, type PublicHoliday } from '../shared/belgian-holidays';
 import { holdFocus } from '../shared/focus';
+import { missingAgreementRestDays, missingDecreeRestDays } from '../shared/replacement-days';
 import { localToday } from '../shared/today';
+
+type RestDaySource = 'decree' | 'agreement';
 
 /**
  * The company's days off for planning (BC12, ADR 0033), for administrators. Flie ships no dates:
@@ -34,7 +38,7 @@ import { localToday } from '../shared/today';
  */
 @Component({
   selector: 'flie-calendar',
-  imports: [RouterLink],
+  imports: [RouterLink, CalendarReplacements],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .year-head {
@@ -163,7 +167,35 @@ import { localToday } from '../shared/today';
             </button>
           </div>
         }
+        @for (offer of restDayOffers(); track offer.source) {
+          <div class="suggestion" [attr.data-rest-days]="offer.source">
+            <p class="small">
+              {{
+                i18n.t(restKey(offer.source, 'offer'), {
+                  year: year(),
+                  dates: restDayDates(offer.dates),
+                })
+              }}
+            </p>
+            <p class="small muted">{{ i18n.t(restKey(offer.source, 'hint')) }}</p>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              [disabled]="busy()"
+              (click)="addRestDays(offer.source, offer.dates)"
+            >
+              {{ i18n.t(restKey(offer.source, 'add'), { n: offer.dates.length, year: year() }) }}
+            </button>
+          </div>
+        }
       </section>
+
+      <flie-calendar-replacements
+        [year]="year()"
+        [entries]="entries()"
+        [busy]="busy()"
+        (added)="addReplacement($event)"
+      />
 
       <section class="card" aria-labelledby="calendar-add">
         <h2 id="calendar-add">{{ i18n.t('calendar.add') }}</h2>
@@ -359,6 +391,20 @@ export class CalendarPage implements OnInit {
     ),
   );
 
+  /**
+   * PC 124 rest days of the year shown that no rest-day entry covers: those of the royal decree of
+   * 4 October 2026, then those of the agreement of 2 July 2026 not shown to be binding, a day both
+   * lists contain offered once.
+   */
+  protected readonly restDayOffers = computed(() =>
+    (
+      [
+        { source: 'decree', dates: missingDecreeRestDays(this.year(), this.entries()) },
+        { source: 'agreement', dates: missingAgreementRestDays(this.year(), this.entries()) },
+      ] as const
+    ).filter((offer) => offer.dates.length > 0),
+  );
+
   ngOnInit(): void {
     void this.load();
   }
@@ -386,6 +432,47 @@ export class CalendarPage implements OnInit {
     await this.run(async () => {
       await this.api.send('POST', '/calendar/entries', { entries });
       return this.i18n.t('calendar.holidaysAdded', { n: entries.length });
+    });
+  }
+
+  protected restDayDates(dates: readonly string[]): string {
+    return dates.map((date) => this.i18n.formatLocalDate(date)).join(', ');
+  }
+
+  protected restKey(
+    source: RestDaySource,
+    part: 'offer' | 'hint' | 'add' | 'source' | 'name',
+  ): MessageKey {
+    return `calendar.restDays.${source}.${part}`;
+  }
+
+  /** One tap: the offered rest days of the year shown, with the text they come from. */
+  protected async addRestDays(source: RestDaySource, dates: readonly string[]): Promise<void> {
+    const origin = this.i18n.t(this.restKey(source, 'source'));
+    const name = this.i18n.t(this.restKey(source, 'name'));
+    const entries = dates.map((date) => ({
+      id: crypto.randomUUID(),
+      kind: 'rest-day' as const,
+      name,
+      startsOn: date,
+      endsOn: date,
+      origin,
+    }));
+    if (entries.length === 0) return;
+    await this.run(async () => {
+      await this.api.send('POST', '/calendar/entries', { entries });
+      return this.i18n.t('calendar.restDaysAdded', { n: entries.length });
+    });
+  }
+
+  /** One tap per holiday: the replacement day the administrator chose, as a public holiday. */
+  protected async addReplacement({ entry, holidayName }: ReplacementToAdd): Promise<void> {
+    await this.run(async () => {
+      await this.api.send('POST', '/calendar/entries', { entries: [entry] });
+      return this.i18n.t('replacement.added', {
+        name: holidayName,
+        date: this.i18n.formatLocalDate(entry.startsOn),
+      });
     });
   }
 
