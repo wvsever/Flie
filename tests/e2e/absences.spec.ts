@@ -97,3 +97,66 @@ test('the time-off form fits a narrow phone: date and time boxes stay inside the
   expect(overflow).toBeLessThanOrEqual(0);
   await context.close();
 });
+
+test('a holiday over a company day off names the day for the worker and the administrator, as advice only', async ({
+  browser,
+}, testInfo) => {
+  // ADR 0024, amendment "days that are not holiday days". Invented names; dates per project.
+  const project = testInfo.project.name;
+  const offset = project === 'mobile-chromium' ? 80 : 90;
+  const day = (n: number): string =>
+    new Date(Date.now() + (offset + n) * 86_400_000).toISOString().slice(0, 10);
+  const [first, off, last] = [day(0), day(1), day(2)];
+  const name = `Example holiday (${project})`;
+
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto('/plan/calendar');
+  const file = admin.getByRole('region', { name: 'Add from a file' });
+  await file.getByLabel('Calendar file').setInputFiles({
+    name: 'calendar.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(`start;end;kind;name\n${off};;public-holiday;${name}\n`),
+  });
+  await file.getByRole('button', { name: 'Add from the file (1)' }).click();
+  await expect(admin.getByRole('status')).toContainText('Added from the file: 1.');
+
+  const workerContext = await browser.newContext();
+  const worker = await workerContext.newPage();
+  await signInAs(worker, /Robin Worker/);
+  const timeOff = worker.getByRole('region', { name: 'Time off' });
+  await timeOff.getByRole('button', { name: 'Ask for time off' }).click();
+  await timeOff.getByLabel('Reason').selectOption({ label: 'Holiday' });
+  await timeOff.getByLabel('First day').fill(first);
+  await timeOff.getByLabel('Last day').fill(last);
+  await expect(timeOff).toContainText(`${name} (public holiday)`);
+  await expect(timeOff).toContainText('Flie does not count holiday days');
+  await expect(timeOff).toContainText('A day of illness during a holiday is not a holiday day');
+  await expectNoAxeViolations(worker);
+  // Nothing holds the request back.
+  await timeOff.getByRole('button', { name: 'Send request' }).click();
+  await expect(timeOff.getByRole('status')).toContainText('Request sent.');
+
+  await admin.goto('/plan');
+  const review = admin.getByRole('region', { name: 'Time-off requests' });
+  const mine = review.locator('li.request').filter({ hasText: name });
+  await expect(mine).toContainText('not counted as holiday days');
+  await expect(review.getByRole('heading', { name: /^Holiday in a row, \d{4}$/ })).toBeVisible();
+  await expect(review).toContainText('or three for a worker under 18');
+  await expectNoAxeViolations(admin);
+
+  // Clean up: the request is refused and the day off removed, for the other tests.
+  await mine.getByRole('button', { name: 'Refuse the request of Robin Worker (demo)' }).click();
+  await expect(review.getByRole('status')).toContainText('Refused.');
+  await admin.goto('/plan/calendar');
+  const year = off.slice(0, 4);
+  if (year !== String(new Date().getFullYear()))
+    await admin.getByRole('button', { name: `${year} →` }).click();
+  await admin
+    .getByRole('button', { name: new RegExp(`^Remove ${name.replace(/[()]/g, '\\$&')}`) })
+    .click();
+  await expect(admin.getByRole('status')).toContainText(`${name} removed.`);
+  await adminContext.close();
+  await workerContext.close();
+});

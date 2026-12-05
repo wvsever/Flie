@@ -1374,8 +1374,10 @@ interface TripOutcome {
 
 /**
  * Three vehicles: two vans with drivers who logged last week's trips, and one in the pool. The
- * vans' emission facts are recorded (BC21): an older diesel and a newer one; the pick-up's are
- * not, so the zone check says it was not checked.
+ * vans' emission facts are recorded (BC21): an older diesel and a newer one. The pick-up's papers
+ * give its weight class and first registration but no Euro standard, so once it is planned in
+ * the zone the check warns on a standard estimated from that date (ADR 0035 amendment of
+ * 5 December 2026).
  */
 async function vehicles(): Promise<number> {
   const drivers: [PersonKey, string, number, string][] = [
@@ -1429,19 +1431,28 @@ async function vehicles(): Promise<number> {
       trips += 1;
     }
   }
-  await api('admin', 'POST', '/vehicles', { label: text.vehicles.pickup, unit: 'km' });
+  await api('admin', 'POST', '/vehicles', {
+    label: text.vehicles.pickup,
+    unit: 'km',
+    fuel: 'diesel',
+    category: 'n1',
+    n1Class: 'iii',
+    firstRegisteredOn: '2013-03-04',
+  });
   return trips;
 }
 
 /**
  * An invented low-emission zone (BC21, ADR 0035) around the Brugge site, with a rule that keeps
  * diesel cars and vans below Euro 6 out. Its name and source say it is made up: the demo claims
- * nothing about a real city. Van 1's driver works there, so the Plan page warns; the first of
- * those days is kept with a reason.
+ * nothing about a real city. The zone follows the Flemish table for estimates and its rule holds
+ * an invented number of day passes per year. Van 1's driver works there, so the Plan page warns;
+ * the first of those days is kept with a reason and the second has a day pass.
  */
 async function lowEmissionZone(): Promise<number> {
   const zone = await api<{ id: string }>('admin', 'POST', '/low-emission-zones', {
     name: text.zone.name,
+    region: 'flanders',
   });
   const rule = await api<{ id: string }>('admin', 'POST', `/low-emission-zones/${zone.id}/rules`, {
     effectiveFrom: setupDate,
@@ -1453,6 +1464,7 @@ async function lowEmissionZone(): Promise<number> {
       { fuel: 'petrol', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-2' },
       { fuel: 'electric', categories: ['m1', 'n1', 'n2', 'n3'], access: 'allowed' },
     ],
+    dayPassesPerYear: 12,
   });
   await api('admin', 'PUT', `/worksites/${siteIds.bruges}/low-emission-zone`, { zoneId: zone.id });
   const { vehicles: list } = await api<{ vehicles: { id: string; label: string }[] }>(
@@ -1468,11 +1480,15 @@ async function lowEmissionZone(): Promise<number> {
     'GET',
     `/plan?from=${today}&to=${addDays(today, 13)}`,
   );
-  const day = planned.shifts
-    .filter((shift) => shift.workerId === workerOf('e1') && shift.worksiteId === siteIds.bruges)
-    .map((shift) => shift.date)
-    .sort()[0];
-  if (day === undefined) throw new Error('Dries has no shift in Brugge in the next two weeks.');
+  const [day, second] = [
+    ...new Set(
+      planned.shifts
+        .filter((shift) => shift.workerId === workerOf('e1') && shift.worksiteId === siteIds.bruges)
+        .map((shift) => shift.date),
+    ),
+  ].sort();
+  if (day === undefined || second === undefined)
+    throw new Error('Dries has fewer than two days in Brugge in the next two weeks.');
   await api('admin', 'POST', '/low-emission-exceptions', {
     id: randomUUID(),
     vehicleId: van.id,
@@ -1480,6 +1496,14 @@ async function lowEmissionZone(): Promise<number> {
     date: day,
     ruleId: rule.id,
     reason: text.zone.kept,
+  });
+  // A day pass the office bought for the second day; Flie only records it.
+  await api('admin', 'POST', '/low-emission-day-passes', {
+    id: randomUUID(),
+    vehicleId: van.id,
+    zoneId: zone.id,
+    date: second,
+    reference: text.zone.passReference,
   });
   return 1;
 }
@@ -1616,7 +1640,25 @@ async function timeOffRequests(): Promise<number> {
       });
     }
   }
-  return asked.length;
+  // A holiday over the company's collective rest day, approved (ADR 0024, amendment "days that
+  // are not holiday days"): the form and the list name the rest day, and the payroll file keeps it
+  // a holiday line with the day named, since this worker is not marked as PC 124 blue-collar.
+  const overRest = await api<{ request: { id: string; version: number } }>(
+    'e3',
+    'POST',
+    '/me/absence-requests',
+    {
+      id: randomUUID(),
+      category: 'holiday',
+      days: [{ date: addDays(restDay, -1) }, { date: restDay }],
+    },
+  );
+  await api('admin', 'POST', `/absence-requests/${overRest.request.id}/actions`, {
+    mutationId: randomUUID(),
+    version: overRest.request.version,
+    action: 'approve',
+  });
+  return asked.length + 1;
 }
 
 /** A payroll mapping from the first week of history, and a second version from two weeks ago. */
@@ -2098,10 +2140,19 @@ async function safety(): Promise<{
  * Site permits (BC16, ADR 0036): a container on the road at the Mechelen flats that ends this
  * Friday while work is planned there next week, so the Plan shows the gap and the Overview
  * reminds the office; a scaffold in Ghent valid for weeks; a parking ban in Leuven, which the
- * other supervisor reads. Invented references only; nothing is requested from any authority.
+ * other supervisor reads; and a planning permit in Ghent with the office's follow-up dates. The
+ * crew of each site reads its permits on Today. Invented references only; nothing is requested
+ * from any authority.
  */
 async function sitePermits(): Promise<number> {
-  const { authority, containerConditions, scaffoldConditions } = text.sitePermits;
+  const {
+    authority,
+    containerConditions,
+    scaffoldConditions,
+    parkingConditions,
+    planningLabel,
+    planningConditions,
+  } = text.sitePermits;
   const permits: Record<string, unknown>[] = [
     {
       worksiteId: siteIds.mechelen,
@@ -2125,7 +2176,22 @@ async function sitePermits(): Promise<number> {
       reference: 'SYNTH-PERMIT-0003',
       validFrom: addDays(thisMonday, -7),
       validUntil: addDays(thisMonday, 20),
-      conditions: null,
+      conditions: parkingConditions,
+    },
+    // A planning permit recorded as another kind, with the office's follow-up dates (ADR 0036
+    // amendment of 5 December 2026); its crew reads it on Today with the note on keeping one.
+    {
+      worksiteId: siteIds.ghent,
+      kind: 'other',
+      label: planningLabel,
+      // Granted by the municipal college, not the road authority: left out, as it is optional.
+      authority: null,
+      reference: 'SYNTH-PERMIT-0004',
+      validFrom: addDays(thisMonday, -63),
+      validUntil: addDays(thisMonday, 21 * 7),
+      conditions: planningConditions,
+      noticePostedOn: addDays(thisMonday, -60),
+      mustStartBy: addDays(thisMonday, 96 * 7),
     },
   ];
   for (const permit of permits)
@@ -2481,6 +2547,9 @@ const DATE_COLUMNS = new Set([
   'obtained_on',
   // The day a PC 124 blue-collar worker entered the construction sector (ADR 0039 amendment).
   'sector_entry_on',
+  // A vehicle's first registration (ADR 0035 amendment): moved with the rest, years from any
+  // date in the estimate tables.
+  'first_registered_on',
   // Customer visits (BC18) and their history.
   'visit_date',
   // Read-only snag links (BC19): the last day a link works.
@@ -2488,6 +2557,10 @@ const DATE_COLUMNS = new Set([
   'moved_from_date',
   'date_before',
   'date_after',
+  // The office's follow-up dates of a site permit (ADR 0036 amendment of 5 December 2026).
+  'notice_posted_on',
+  'start_letter_sent_on',
+  'must_start_by',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -2762,6 +2835,25 @@ async function main(): Promise<void> {
           worker.engagements.every((engagement) => engagement.temporaryAgency),
       );
 
+    // The rest day's payroll week: the calendar and the PC 124 mark the browser needs to keep the
+    // holiday over it a holiday line for a worker not marked (ADR 0024 amendment).
+    const restWeek = await api<{
+      daysOff: { kind: string; startsOn: string }[];
+      workers: {
+        workerId: string;
+        pc124BlueCollar: boolean;
+        absences: { date: string; category: string }[];
+      }[];
+    }>('admin', 'GET', `/payroll/week?week=${addDays(thisMonday, 14)}`);
+    const restDayHoliday =
+      restWeek.daysOff.some((day) => day.kind === 'rest-day' && day.startsOn === restDay) &&
+      restWeek.workers.some(
+        (worker) =>
+          worker.workerId === workerOf('e3') &&
+          !worker.pc124BlueCollar &&
+          worker.absences.some((day) => day.date === restDay && day.category === 'holiday'),
+      );
+
     const checks: [string, boolean][] = [
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
@@ -2790,7 +2882,11 @@ async function main(): Promise<void> {
           safe.profiles === 2,
       ],
       ['a rest day and a building holiday in the company calendar', daysOff === 2],
-      ['site permits, one ending this Friday before planned work', permits === 3],
+      [
+        'a holiday over the rest day, kept as a holiday line with the day named for a worker not marked PC 124',
+        restDayHoliday,
+      ],
+      ['site permits, one ending this Friday before planned work', permits === 4],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         domestic ===

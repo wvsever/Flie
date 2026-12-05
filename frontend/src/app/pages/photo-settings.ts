@@ -19,7 +19,10 @@ interface PhotoPolicy {
 
 const MIB = 1024 * 1024;
 
-/** Photo retention and the storage budget, with how much is used now. */
+/**
+ * Photo retention and the storage budget, with how much is used now. The periods read in the law
+ * are shown under the setting as advice; any period the field allows can be saved.
+ */
 @Component({
   selector: 'flie-photo-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -64,6 +67,7 @@ const MIB = 1024 * 1024;
               min="30"
               max="3650"
               required
+              aria-describedby="photo-hint photo-retention-reference"
               [value]="days()"
               (input)="days.set(+$any($event.target).value)"
             />
@@ -83,7 +87,11 @@ const MIB = 1024 * 1024;
             />
           </div>
         </div>
-        <p class="muted small">{{ i18n.t('settings.photoHint') }}</p>
+        <p id="photo-hint" class="muted small">{{ i18n.t('settings.photoHint') }}</p>
+        <!-- The periods read in the law (ADR 0012 amendment of 5 December 2026): advice only. -->
+        <p id="photo-retention-reference" class="muted small">
+          {{ i18n.t('settings.retentionLaw') }}
+        </p>
       }
       @if (message(); as message) {
         <p

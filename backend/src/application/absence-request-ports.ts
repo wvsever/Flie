@@ -62,6 +62,11 @@ export interface AbsenceRequestStore {
   listForWorker(workerId: string): Promise<AbsenceRequest[]>;
   /** Pending requests, and approved ones whose last day is on or after `from`, at most 200. */
   listOpen(from: string): Promise<AbsenceRequest[]>;
+  /**
+   * Approved holiday requests that touch the dates, of every worker, at most 1000: the
+   * administrator's list reads a year's holiday to note continuous weeks (ADR 0024 amendment).
+   */
+  approvedHolidaysBetween(from: string, to: string): Promise<AbsenceRequest[]>;
   /** The worker's pending and approved requests that touch the dates. */
   openForWorkerBetween(workerId: string, from: string, to: string): Promise<AbsenceRequest[]>;
   /** Draft shifts of these workers between the dates, at most 2000. */

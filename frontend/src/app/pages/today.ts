@@ -16,6 +16,7 @@ import { AccountCache } from '../offline/account-cache';
 import { Session } from '../session/session.service';
 import { AdminCard } from './admin-card';
 import { CrewMessagesCard } from './crew-messages-card';
+import { CrewPermits } from './crew-permits';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
 import { MySafety } from './my-safety';
@@ -41,6 +42,7 @@ import { MyWorkOrders } from './work-orders';
   imports: [
     AdminCard,
     CrewMessagesCard,
+    CrewPermits,
     HealthStatus,
     MyAbsences,
     MySafety,
@@ -220,6 +222,8 @@ import { MyWorkOrders } from './work-orders';
               @if (hasWorker()) {
                 <!-- Messages to the person's crew; the card stays hidden while there are none. -->
                 <flie-crew-messages />
+                <!-- The permits of today's sites, as the office recorded them (BC16). -->
+                <flie-crew-permits [day]="day()" />
                 <flie-official-registration [day]="day()" />
                 <!-- A supervisor's duties cover several sites; they go with the work instead. -->
                 @if (!reviewer()) {

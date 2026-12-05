@@ -35,6 +35,41 @@ const STATUS: Readonly<Record<PermitState, string>> = {
   ended: 'expired',
 };
 
+type OfficeDateKey = 'noticePostedOn' | 'startLetterSentOn' | 'mustStartBy';
+type OfficeDates = Readonly<Record<OfficeDateKey, string>>;
+const NO_DATES: OfficeDates = { noticePostedOn: '', startLetterSentOn: '', mustStartBy: '' };
+const DATE_FIELDS: readonly {
+  key: OfficeDateKey;
+  label: MessageKey;
+  hint: MessageKey;
+  shown: MessageKey;
+}[] = [
+  {
+    key: 'noticePostedOn',
+    label: 'sitePermits.noticePostedOn',
+    hint: 'sitePermits.noticePostedHint',
+    shown: 'sitePermits.noticePostedShown',
+  },
+  {
+    key: 'startLetterSentOn',
+    label: 'sitePermits.startLetterSentOn',
+    hint: 'sitePermits.startLetterHint',
+    shown: 'sitePermits.startLetterShown',
+  },
+  {
+    key: 'mustStartBy',
+    label: 'sitePermits.mustStartBy',
+    hint: 'sitePermits.mustStartHint',
+    shown: 'sitePermits.mustStartShown',
+  },
+];
+/** An empty date is sent as none. */
+const datesBody = (dates: OfficeDates): Record<OfficeDateKey, string | null> => ({
+  noticePostedOn: dates.noticePostedOn === '' ? null : dates.noticePostedOn,
+  startLetterSentOn: dates.startLetterSentOn === '' ? null : dates.startLetterSentOn,
+  mustStartBy: dates.mustStartBy === '' ? null : dates.mustStartBy,
+});
+
 /** The name a permit goes by: its kind, or the name given to another kind. */
 export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'>): string {
   return permit.kind === 'other' && permit.label !== null
@@ -44,8 +79,9 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
 
 /**
  * A site's municipal and road-authority permits (BC16, ADR 0036) on its page: administrators
- * record, extend and remove them; the site's supervisor reads them. The reference and dates,
- * never a copy of the document. A site with no permit recorded says only that.
+ * record, extend and remove them, and type three optional follow-up dates with a short regional
+ * explanation; the site's supervisor reads them. The reference and dates, never a copy of the
+ * document. A site with no permit recorded says only that.
  */
 @Component({
   selector: 'flie-site-permits',
@@ -53,6 +89,16 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
   styles: `
     .conditions {
       white-space: pre-line;
+    }
+    fieldset {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    fieldset p {
+      margin: 0;
     }
   `,
   template: `
@@ -87,10 +133,42 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
                 @if (permit.conditions !== null) {
                   <span class="row-meta conditions">{{ permit.conditions }}</span>
                 }
+                @if (followUp(permit); as followUp) {
+                  <span class="row-meta">{{ followUp }}</span>
+                }
               </div>
               @if (canManage()) {
                 <div class="row-actions">
-                  @if (extending() === permit.id) {
+                  @if (dating() === permit.id) {
+                    <form class="form" (submit)="saveDates($event, permit)">
+                      <p class="field-label">
+                        {{ i18n.t('sitePermits.editDatesOne', { name: name(permit) }) }}
+                      </p>
+                      <div class="form-row">
+                        @for (field of dateFields; track field.key) {
+                          <div class="field grow">
+                            <label class="field-label" [for]="field.key + '-' + permit.id">{{
+                              i18n.t(field.label)
+                            }}</label>
+                            <input
+                              [id]="field.key + '-' + permit.id"
+                              type="date"
+                              [value]="edited()[field.key]"
+                              (input)="editDate(field.key, $any($event.target).value)"
+                            />
+                          </div>
+                        }
+                      </div>
+                      <div class="form-row">
+                        <button type="submit" class="btn btn-primary" [disabled]="busy()">
+                          {{ i18n.t('sitePermits.saveDates') }}
+                        </button>
+                        <button type="button" class="btn btn-secondary" (click)="dating.set(null)">
+                          {{ i18n.t('common.cancel') }}
+                        </button>
+                      </div>
+                    </form>
+                  } @else if (extending() === permit.id) {
                     <form class="form" (submit)="extend($event, permit)">
                       <label class="field-label" [for]="'permit-until-' + permit.id">{{
                         i18n.t('sitePermits.extendLabel', { name: name(permit) })
@@ -129,6 +207,15 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
                       (click)="startExtending(permit)"
                     >
                       {{ i18n.t('sitePermits.extend') }}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      [attr.aria-label]="i18n.t('sitePermits.editDatesOne', { name: name(permit) })"
+                      (click)="startDating(permit)"
+                    >
+                      {{ i18n.t('sitePermits.editDates') }}
                     </button>
                     <button
                       type="button"
@@ -252,6 +339,27 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
               i18n.t('sitePermits.conditionsHint')
             }}</span>
           </div>
+          <fieldset>
+            <legend class="field-label">{{ i18n.t('sitePermits.officeDates') }}</legend>
+            <p class="muted small">{{ i18n.t('sitePermits.officeDatesHint') }}</p>
+            @for (field of dateFields; track field.key) {
+              <div class="field">
+                <label class="field-label" [for]="'permit-' + field.key">{{
+                  i18n.t(field.label)
+                }}</label>
+                <input
+                  [id]="'permit-' + field.key"
+                  type="date"
+                  [attr.aria-describedby]="'permit-' + field.key + '-hint'"
+                  [value]="added()[field.key]"
+                  (input)="addDate(field.key, $any($event.target).value)"
+                />
+                <span [id]="'permit-' + field.key + '-hint'" class="muted small">{{
+                  i18n.t(field.hint)
+                }}</span>
+              </div>
+            }
+          </fieldset>
           <button type="submit" class="btn btn-primary" [disabled]="busy() || !complete()">
             {{ i18n.t('sitePermits.save') }}
           </button>
@@ -285,6 +393,11 @@ export class SitePermits implements OnInit {
   protected readonly validUntil = signal('');
   protected readonly conditions = signal('');
   protected readonly extending = signal<string | null>(null);
+  /** The office's own follow-up dates, typed and never counted (ADR 0036 amendment). */
+  protected readonly dateFields = DATE_FIELDS;
+  protected readonly added = signal<OfficeDates>(NO_DATES);
+  protected readonly dating = signal<string | null>(null);
+  protected readonly edited = signal<OfficeDates>(NO_DATES);
   protected readonly newUntil = signal('');
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly complete = computed(
@@ -330,7 +443,49 @@ export class SitePermits implements OnInit {
     return STATUS[this.state(permit)];
   }
 
+  /** The office dates recorded for a permit, on one line; null when there are none. */
+  protected followUp(permit: SitePermit): string | null {
+    const parts = DATE_FIELDS.flatMap((field) => {
+      const date = permit[field.key];
+      return date === null
+        ? []
+        : [this.i18n.t(field.shown, { date: this.i18n.formatLocalDate(date) })];
+    });
+    return parts.length === 0 ? null : parts.join(' · ');
+  }
+
+  protected addDate(key: OfficeDateKey, value: string): void {
+    this.added.update((dates) => ({ ...dates, [key]: value }));
+  }
+
+  protected editDate(key: OfficeDateKey, value: string): void {
+    this.edited.update((dates) => ({ ...dates, [key]: value }));
+  }
+
+  protected startDating(permit: SitePermit): void {
+    this.extending.set(null);
+    this.edited.set({
+      noticePostedOn: permit.noticePostedOn ?? '',
+      startLetterSentOn: permit.startLetterSentOn ?? '',
+      mustStartBy: permit.mustStartBy ?? '',
+    });
+    this.dating.set(permit.id);
+  }
+
+  protected async saveDates(event: Event, permit: SitePermit): Promise<void> {
+    event.preventDefault();
+    await this.run(async () => {
+      await this.api.send('PATCH', `/site-permits/${permit.id}`, {
+        ...datesBody(this.edited()),
+        version: permit.version,
+      });
+      this.dating.set(null);
+      this.message.set({ text: this.i18n.t('sitePermits.datesSaved'), error: false });
+    });
+  }
+
   protected startExtending(permit: SitePermit): void {
+    this.dating.set(null);
     this.newUntil.set(permit.validUntil);
     this.extending.set(permit.id);
   }
@@ -349,7 +504,9 @@ export class SitePermits implements OnInit {
         validFrom: this.validFrom(),
         validUntil: this.validUntil(),
         conditions: optional(this.conditions()),
+        ...datesBody(this.added()),
       });
+      this.added.set(NO_DATES);
       this.label.set('');
       this.reference.set('');
       this.validFrom.set('');

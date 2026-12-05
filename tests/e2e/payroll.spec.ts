@@ -77,7 +77,7 @@ test('an administrator maps payroll codes, and approved leave exports as a recon
   expect(download.suggestedFilename()).toMatch(/^flie-payroll-\d{4}-\d{2}-\d{2}-v\d+\.csv$/);
   const csv = await readFile(await download.path(), 'utf8');
   expect(csv.split('\r\n')[0]).toBe(
-    '"week_start","worker_id","worker_name","date","kind","code","minutes","hours","whole_day","mapping_version","format_name"',
+    '"week_start","worker_id","worker_name","date","kind","code","minutes","hours","whole_day","mapping_version","format_name","day_off"',
   );
   expect(csv).toContain(`"Robin Worker (demo)","${day}","holiday","EX-200"`);
 

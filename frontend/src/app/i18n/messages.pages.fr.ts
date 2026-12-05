@@ -931,7 +931,7 @@ export const pagesFr: PageMessages = {
   'settings.receiptYears': 'Conserver les notes de frais décidées',
   'settings.receiptHint':
     'Compté à partir de l’année de la décision, jusqu’au 31 décembre : avec sept ans, un ticket décidé en 2026 est conservé jusqu’au 31 décembre 2033. Les tickets en attente de décision ne sont jamais supprimés. Les photos ont leur propre durée sous Stockage des photos.',
-  'settings.receiptLaw':
+  'settings.retentionLaw':
     'Les textes fiscaux et comptables belges font conserver les factures, contrats, documents de livraison et de paiement et autres pièces justificatives sept ans, comptés jusqu’à la fin d’une année : un document de 2026 jusqu’au 31 décembre 2033 au moins. Les documents relatifs à un bâtiment qui vous appartient et sur lequel vous avez déduit la TVA sont conservés quinze ou vingt-cinq ans, comptés à partir de l’année suivant le document ou de l’année de mise en usage du bâtiment. Flie ne sait pas lesquelles de ses données sont de tels documents. Demandez à votre comptable, et conservez ces documents dans votre propre comptabilité avant que Flie ne les supprime. Ceci est une lecture des textes, pas un avis juridique.',
   'settings.receiptReference':
     'Flie conserve une copie de travail d’un ticket. Ce n’est pas votre archive de factures : gardez le papier ou l’original avec votre comptabilité, comme avant. Si votre exercice comptable ne correspond pas à l’année civile, choisissez huit ans. Les tickets relatifs à un bâtiment qui vous appartient peuvent devoir être conservés quinze ou vingt-cinq ans ; remettez-les à votre comptable avant que Flie ne les supprime.',
@@ -1099,6 +1099,16 @@ export const pagesFr: PageMessages = {
   'absence.reason.worker-asked': 'À la demande du travailleur',
   'absence.reason.entered-in-error': 'Saisi par erreur',
   'absence.reason.other': 'Autre motif',
+  'absence.notHolidayDays':
+    'Les jours fériés, les jours qui les remplacent, les jours de repos du secteur, les dimanches et vos jours habituels d’inactivité compris dans la période ne comptent pas comme jours de vacances. Flie ne compte pas les jours de vacances ; l’entreprise et son secrétariat social le font.',
+  'absence.namedDays':
+    'Dans le calendrier de l’entreprise pendant cette période, non comptés comme jours de vacances : {days}.',
+  'absence.namedDay.public-holiday': '{date} : {name} (jour férié)',
+  'absence.namedDay.rest-day': '{date} : {name} (jour de repos collectif)',
+  'absence.halfDays':
+    'Les vacances se prennent par jours entiers, sauf une demi-journée jointe à une demi-journée habituelle d’inactivité ou à une demi-journée de vacances supplémentaires, et trois jours de la quatrième semaine que vous pouvez demander à prendre par demi-journées, ce que l’entreprise peut refuser si cela perturbe le travail (arrêté royal du 30 mars 1967, art. 64, 6°). Le texte ne connaît que les demi-journées. Flie ne peut pas savoir si l’une de ces exceptions s’applique à cette demande.',
+  'absence.illnessDuringHoliday':
+    'Un jour de maladie pendant les vacances n’est pas un jour de vacances. Prévenez le bureau tout de suite et remettez un certificat médical, avec l’adresse où vous séjournez si vous n’êtes pas chez vous, comme le décrit le règlement de travail de l’entreprise. Flie n’enregistre rien sur la maladie.',
   'absenceReview.title': 'Demandes de congé',
   'absenceReview.pending': 'En attente de réponse',
   'absenceReview.none': 'Aucune demande en attente.',
@@ -1124,6 +1134,19 @@ export const pagesFr: PageMessages = {
     'Approuvé. Les jours figurent dans le planning et les prestations qui se chevauchaient sont retirées ; publiez le planning pour que les travailleurs le voient.',
   'absenceReview.refused': 'Refusé.',
   'absenceReview.cancelledDone': 'Approbation annulée. Les jours sont retirés du planning.',
+  'absenceReview.namedDays':
+    'Dans le calendrier de l’entreprise, non comptés comme jours de vacances : {days}.',
+  'absenceReview.rowTitle': 'Vacances d’affilée, {year}',
+  'absenceReview.noWeek':
+    'Flie ne voit pas de vacances approuvées de 7 jours civils d’affilée en {year} pour : {names}.',
+  'absenceReview.noSummer':
+    'Flie ne voit pas de vacances approuvées de 14 jours civils d’affilée entre le 1er mai et le 31 octobre {year} pour : {names}.',
+  'absenceReview.rowAll':
+    'Flie voit des vacances approuvées de 7 jours civils d’affilée en {year}, et de 14 entre le 1er mai et le 31 octobre, pour tous les travailleurs du planning.',
+  'absenceReview.rowHint':
+    'Une période ininterrompue de vacances d’une semaine est garantie, et entre le 1er mai et le 31 octobre une période de deux semaines, ou de trois pour un travailleur de moins de 18 ans à la fin de l’année passée, sauf demande contraire du travailleur (arrêté royal du 30 mars 1967, art. 64). Flie n’enregistre pas de date de naissance et cite donc les deux durées. Compter une semaine comme 7 jours civils est un choix de Flie, pas de l’arrêté : les samedis, dimanches et jours de fermeture de l’entreprise entre des jours de vacances n’interrompent pas la suite, les congés du bâtiment comptent comme vacances et les parties de jour ne comptent pas. Des vacances convenues hors de Flie, un souhait du travailleur et un travailleur ayant moins de jours se présentent ici de la même façon. Une lecture des textes par une IA, pas un avis juridique.',
+  'absenceReview.yearEnd':
+    'Les vacances de l’année se prennent au plus tard le 31 décembre. Les jours non pris pour cause de maladie, d’accident, de repos de maternité ou d’une autre cause citée à l’art. 64, 1°/1 peuvent être pris dans les 24 mois qui suivent la fin de l’année de vacances.',
   'error.overlapping-request': 'Vous avez déjà demandé un congé qui chevauche ces jours.',
   'error.from-request':
     'Cette absence provient d’une demande approuvée. Annulez plutôt la demande.',
@@ -1260,6 +1283,10 @@ export const pagesFr: PageMessages = {
   'payroll.download': 'Télécharger le fichier de paie',
   'payroll.downloadHint':
     'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne.',
+  'payroll.daysOffHint':
+    'Un jour de vacances approuvées que le calendrier de l’entreprise indique comme jour férié reçoit une ligne jour férié, et un jour de repos collectif une ligne jour de repos pour un travailleur indiqué comme ouvrier d’un employeur de la CP 124, avec les mêmes minutes ; la colonne day_off nomme le jour. Un jour des congés du bâtiment reste une ligne de vacances. Les minutes sont le temps demandé, pas des jours de vacances comptés.',
+  'payroll.restDaysKept':
+    'Les jours de repos collectifs pendant les vacances approuvées d’un travailleur non indiqué comme ouvrier d’un employeur de la CP 124 restent des lignes de vacances, nommées dans la colonne day_off, pour que votre secrétariat social décide : {days}.',
   'payroll.monthTitle': 'Mois entier',
   'payroll.monthField': 'Mois',
   'payroll.monthDownload': 'Télécharger le fichier du mois',
@@ -1347,6 +1374,8 @@ export const pagesFr: PageMessages = {
   'agency.refused.withdrawn': 'Cette ligne a été retirée.',
   'agency.refused.own-company': 'Votre propre entreprise ne peut pas être une agence d’intérim.',
   'payroll.kind.worked': 'Heures travaillées',
+  'payroll.kind.public-holiday': 'Jour férié pendant des vacances',
+  'payroll.kind.rest-day': 'Jour de repos pendant des vacances (CP 124)',
   'payroll.mappingTitle': 'Correspondance de paie',
   'payroll.mappingIntro':
     'Saisissez le code que votre prestataire de paie utilise pour chaque type d’heures ; Flie ne connaît les codes d’aucun prestataire. Une version enregistrée ne change jamais : pour modifier un code, enregistrez une nouvelle version à partir d’un lundi ultérieur.',
@@ -1717,6 +1746,60 @@ export const pagesFr: PageMessages = {
   'planZones.why.not-covered': 'la règle de {zone} ne couvre pas ce carburant et cette catégorie',
   'planZones.error.stale': 'La règle de la zone a changé. Vérifiez à nouveau l’avertissement.',
   'planZones.error.reason': 'Donnez une raison de 3 à 500 caractères.',
+  'emissions.classShort': 'classe {n1Class}',
+  'emissions.registeredShort': 'première immatriculation {date}',
+  'emissions.n1Class': 'Classe de poids (camionnette)',
+  'emissions.n1ClassOption': 'Classe {n1Class}',
+  'emissions.firstRegistered': 'Première immatriculation',
+  'emissions.estimateHint':
+    'Sans norme Euro, la page Planning en estime une à partir de la date de première immatriculation. Une estimation peut avertir, mais ne compte jamais comme autorisée.',
+  'region.flanders': 'Flandre',
+  'region.brussels': 'Bruxelles',
+  'region.wallonia': 'Wallonie',
+  'zones.region': 'Région dont la zone suit les règles',
+  'zones.regionUnknown': 'Non renseignée',
+  'zones.noRegion':
+    'Région non renseignée : aucune norme Euro n’est estimée là où les tableaux des régions diffèrent.',
+  'zones.regionIs': 'Région : {region}',
+  'zones.regionSaved': 'Région enregistrée.',
+  'zones.classes': 'classe {classes}',
+  'zones.n1Classes': 'Classes de poids des camionnettes',
+  'zones.passesPerYear': 'Pass journaliers par véhicule et année civile : {count}',
+  'zones.passesUnknown': 'Pass journaliers par véhicule et année : non renseigné',
+  'zones.dayPasses': 'Pass journaliers par véhicule et année civile (facultatif)',
+  'zones.dayPassesHint':
+    'Tel que vous le lisez dans la source. Laissez vide si la source ne donne pas de nombre : Flie affiche alors la limite comme inconnue.',
+  'zones.error.passes': 'Indiquez un nombre de pass journaliers de 0 à 366, ou laissez vide.',
+  'planZones.estimate': 'estimé {euro} d’après sa date de première immatriculation ({table})',
+  'planZones.estimate.allRegions': 'les tableaux des trois régions concordent',
+  'planZones.estimate.flanders': 'tableau flamand',
+  'planZones.estimate.brussels': 'tableau bruxellois',
+  'planZones.estimate.wallonia': 'tableau wallon',
+  'planZones.readCertificate':
+    'Ceci repose sur une estimation. Lisez la norme Euro sur le certificat d’immatriculation et enregistrez-la.',
+  'planZones.passes':
+    'Pass journaliers enregistrés dans {zone} cette année civile : {count} sur les {limit} de la source.',
+  'planZones.passesReached':
+    'Pass journaliers enregistrés dans {zone} cette année civile : {count}. Les {limit} de la source sont atteints.',
+  'planZones.passesUnknown':
+    'Pass journaliers enregistrés dans {zone} cette année civile : {count}. Le nombre autorisé n’est pas renseigné.',
+  'planZones.recordDayPass': 'Enregistrer un pass journalier',
+  'planZones.dayPassHint':
+    'Enregistrez un pass après l’avoir acheté auprès de l’autorité. Flie n’achète rien et ne vérifie pas que le pass est valable. Le compte ne couvre que les pass enregistrés ici.',
+  'planZones.dayPassReference': 'Référence (facultatif)',
+  'planZones.dayPassSave': 'Enregistrer le pass journalier',
+  'planZones.dayPass': 'Pass journalier enregistré.',
+  'planZones.dayPassRef': 'Pass journalier enregistré : {reference}',
+  'planZones.dayPassDone': 'Pass journalier enregistré.',
+  'planZones.why.n1-class':
+    'la règle de {zone} distingue les camionnettes par classe de poids et la classe du véhicule n’est pas renseignée',
+  'planZones.why.no-estimate':
+    'la norme Euro n’est pas renseignée et ne peut pas être estimée pour {zone} d’après la date de première immatriculation ; lisez-la sur le certificat d’immatriculation',
+  'planZones.why.estimated':
+    '{estimate} permettrait l’accès, mais une estimation ne compte jamais ; lisez la norme Euro sur le certificat d’immatriculation',
+  'planZones.error.dayPassExists':
+    'Un pass journalier est déjà enregistré pour ce véhicule, cette zone et ce jour.',
+  'planZones.error.reference': 'Limitez la référence à 100 caractères.',
   'crewMessages.title': 'Messages pour l’équipe',
   'crewMessages.waiting': '{count} à confirmer',
   'crewMessages.offline': 'Pas de connexion : voici les messages de votre dernière visite.',
@@ -2069,6 +2152,18 @@ export const pagesFr: PageMessages = {
     'la façon dont cette personne est occupée n’est pas renseignée. Renseignez-la dans le dossier.',
   'ready.code.posted-without':
     'détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un, et renseignez la référence dans le dossier.',
+  // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.limosa-missing':
+    'détaché en Belgique, sans déclaration Limosa valable renseignée. Demandez le récépissé Limosa de cette personne avant le premier jour, et renseignez sa référence dans le dossier. Si aucun récépissé n’est présenté avant le début du travail, votre entreprise déclare elle-même les données d’identification de cette personne.',
+  'ready.code.limosa-own':
+    'détaché en Belgique, sans déclaration Limosa valable renseignée. Votre entreprise est l’employeur de cette personne. Faites la déclaration Limosa avant le début du travail, et renseignez sa référence dans le dossier.',
+  'ready.limosa.notes': 'À propos de Limosa :',
+  'ready.limosa.employee':
+    'Pour un salarié, cela vaut aussi pour les travailleurs des sous-traitants plus loin dans la chaîne. Votre déclaration ne remplace pas celle de l’employeur.',
+  'ready.limosa.selfEmployed':
+    'Un indépendant, ou son mandataire, fait la déclaration. La construction et le nettoyage sont des secteurs à risque, donc la même chose s’applique, auprès de l’INASTI au lieu de l’ONSS. Pour d’autres travaux, Limosa peut ne pas s’appliquer : vérifiez avant de vous y fier.',
+  'ready.limosa.exemptions':
+    'La dispense de 8 jours pour l’installation de biens livrés ne couvre pas les travaux de construction. Les autres dispenses sont étroites, par exemple un technicien d’un fournisseur étranger qui fait une réparation urgente sur une machine livrée par ce fournisseur, avec un séjour d’au plus 5 jours par mois civil : vérifiez les conditions, puis indiquez l’engagement comme dispensé dans le dossier.',
   'ready.code.qualification-ended':
     'la qualification {label} a expiré le {date}. Renseignez la nouvelle, ou vérifiez avec le travailleur.',
   'ready.code.safety-missing':
@@ -2137,6 +2232,31 @@ export const pagesFr: PageMessages = {
     'Combien de jours avant le dernier jour d’une autorisation la Vue d’ensemble le rappelle au bureau.',
   'sitePermits.reminderDays': 'Jours avant le dernier jour',
   'sitePermits.settingsSaved': 'Rappel enregistré.',
+  // Les dates de suivi du bureau et la vue de l’équipe sur Aujourd’hui (modification de l’ADR 0036, 5 décembre 2026).
+  'sitePermits.officeDates': 'Dates pour votre propre suivi (facultatif)',
+  'sitePermits.officeDatesHint':
+    'Utile pour un permis d’urbanisme ou d’environnement, renseigné comme autre autorisation. Les explications ci-dessous sont une lecture par IA des textes régionaux, pas un avis juridique. Flie ne calcule aucun délai à partir de ces dates, ne dit jamais qu’un permis peut être utilisé, et une date vide ne donne aucun avertissement.',
+  'sitePermits.noticePostedOn': 'Avis affiché le',
+  'sitePermits.noticePostedHint':
+    'Bruxelles et Wallonie : sur le chantier avant le début des travaux et pendant toute leur durée. Flandre : dans les dix jours de la réception de la décision, pendant trente jours, et la date est encodée dans l’omgevingsloket ; le permis ne peut normalement être utilisé qu’après trente-cinq jours à compter du premier jour d’affichage sans notification d’un recours suspensif. Gardez une photo datée de l’affiche.',
+  'sitePermits.startLetterSentOn': 'Lettre de début envoyée le',
+  'sitePermits.startLetterHint':
+    'Bruxelles : au moins huit jours avant le début, par lettre recommandée. Wallonie : quinze jours avant le début. Flandre : rien trouvé dans les textes lus.',
+  'sitePermits.mustStartBy': 'Commencer au plus tard le',
+  'sitePermits.mustStartHint':
+    'Flandre : le permis est périmé si les travaux ne commencent pas dans les deux ans du permis définitif. Bruxelles : sans début significatif dans les trois ans. Wallonie : si les travaux ne sont pas achevés dans les cinq ans. Saisissez le jour vous-même.',
+  'sitePermits.noticePostedShown': 'avis affiché le {date}',
+  'sitePermits.startLetterShown': 'lettre de début envoyée le {date}',
+  'sitePermits.mustStartShown': 'commencer au plus tard le {date}',
+  'sitePermits.editDates': 'Dates de suivi',
+  'sitePermits.editDatesOne': 'Dates de suivi de « {name} »',
+  'sitePermits.saveDates': 'Enregistrer les dates',
+  'sitePermits.datesSaved': 'Dates enregistrées.',
+  'crewPermits.title': 'Autorisations pour ce chantier',
+  'crewPermits.notThePermit':
+    'Recopiées par le bureau pour que vous connaissiez les conditions. Cet écran n’est ni l’autorisation, ni son dossier, ni une copie certifiée conforme ; demandez l’autorisation elle-même au bureau.',
+  'crewPermits.note':
+    'Pour un permis d’urbanisme : à Bruxelles et en Wallonie, le permis et tout son dossier, ou une copie certifiée conforme, doivent se trouver sur le lieu des travaux. Un permis bruxellois de chantier sur la voie publique est présenté sur demande avec ses modifications, ses conditions particulières et l’avis de démarrage. Pour la Flandre, aucune obligation de ce type n’a été trouvée dans les textes lus ; les conditions du permis ou d’autres règles peuvent tout de même l’exiger.',
   'ready.code.permit-ended':
     'l’autorisation « {name} » renseignée pour ce chantier a expiré le {date} et aucune autorisation ultérieure n’est renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez le poste.',
   // Expense receipts by photo (BC14, ADR 0037).

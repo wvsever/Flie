@@ -59,7 +59,8 @@ describe('RetentionSettings', () => {
     ]) {
       const field = select(label);
       expect(field.value).toBe('');
-      const hint = root.querySelector(`#${field.getAttribute('aria-describedby') ?? ''}`);
+      const hint = root.querySelector(`#${field.id}-hint`);
+      expect(field.getAttribute('aria-describedby')?.split(' ')).toContain(`${field.id}-hint`);
       expect(hint?.textContent.trim().length).toBeGreaterThan(20);
     }
     expect(root.textContent).toContain(
@@ -140,5 +141,37 @@ describe('RetentionSettings', () => {
     request.flush({ ...UNSET, receiptYears: 8, version: 2 });
     await settle(fixture);
     expect(select('Keep decided expense receipts for').value).toBe('8');
+  });
+
+  it('shows the periods read in the law under accepted work orders, and saves a shorter period', async () => {
+    await render({ ...UNSET, version: 5 });
+    const orders = select('Keep accepted work orders for');
+    const ids = (orders.getAttribute('aria-describedby') ?? '').split(' ');
+    expect(ids).toEqual(['work-order-years-hint', 'work-order-years-reference']);
+    const reference = root.querySelector('#work-order-years-reference')?.textContent ?? '';
+    expect(reference).toContain('seven years, counted to the end of a year');
+    expect(reference).toContain('a document of 2026 until 31 December 2033 at least');
+    expect(reference).toContain('fifteen or twenty-five years');
+    expect(reference).toContain('Flie does not know which of its records are such documents.');
+    expect(reference).toContain('This is a reading of the texts, not legal advice.');
+    // Never a day count: the years run to the end of a calendar year.
+    expect(reference).not.toMatch(/2[,.]?555/);
+    // The same text is reused for receipts, not written twice.
+    expect(root.querySelector('#receipt-years-reference')?.textContent).toContain(reference.trim());
+    // Only the settings it concerns carry it; the others keep their own hint alone.
+    expect(select('Keep time records for').getAttribute('aria-describedby')).toBe(
+      'record-years-hint',
+    );
+    // Advice only: a period far shorter than seven years is saved as chosen.
+    orders.value = '1';
+    orders.dispatchEvent(new Event('change'));
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/retention-policy' });
+    expect(request.request.body).toMatchObject({ workOrderYears: 1, version: 5 });
+    request.flush({ ...UNSET, workOrderYears: 1, version: 6 });
+    await settle(fixture);
+    expect(root.querySelector('[role="alert"]')).toBeNull();
+    expect(select('Keep accepted work orders for').value).toBe('1');
   });
 });

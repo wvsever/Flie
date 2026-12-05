@@ -1038,7 +1038,7 @@ const SITE_HANDLERS = {
   ),
   'me.absenceRequests': siteRead(
     (c) => absenceRequests.myAbsenceRequests(c.sites, c.actor),
-    (requests) => ({ requests }),
+    (mine) => mine,
   ),
   'me.absenceRequests.create': (c) =>
     withJson(c, async (body) => {
@@ -1048,7 +1048,7 @@ const SITE_HANDLERS = {
     }),
   'absenceRequests.list': siteRead(
     (c) => absenceRequests.openAbsenceRequests(c.sites, c.actor),
-    (requests) => ({ requests }),
+    (open) => open,
   ),
   'absenceRequest.get': siteRead(
     (c) => absenceRequests.getAbsenceRequest(c.sites, c.actor, id(c)),
@@ -1267,6 +1267,22 @@ const SITE_HANDLERS = {
       // A replay answers 200 with the stored exception, so a retried request is safe.
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
+  'lowEmissionDayPasses.list': siteRead(
+    (c) =>
+      zones.listDayPasses(
+        zoneDeps(c),
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (list) => ({ dayPasses: list }),
+  ),
+  'lowEmissionDayPasses.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await zones.recordDayPass(zoneDeps(c), c.actor, body);
+      // A replay answers 200 with the stored pass, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 /** Low-emission zones (BC21, ADR 0035). */
@@ -1300,6 +1316,15 @@ const SITE_PERMIT_HANDLERS = {
   ),
   'sitePermit.remove': siteMutation((c, b) =>
     sitePermits.removeSitePermit(sitePermitDeps(c), c.actor, id(c), b),
+  ),
+  'me.sitePermits': siteRead(
+    (c) =>
+      sitePermits.listMySitePermits(
+        sitePermitDeps(c),
+        c.actor,
+        c.url.searchParams.get('worksiteId'),
+      ),
+    (value) => value,
   ),
   'sitePermitSettings.get': siteRead(
     (c) => sitePermits.getSitePermitSettings(sitePermitDeps(c), c.actor),

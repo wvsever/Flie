@@ -1,11 +1,23 @@
-import type { SiteZone, ZoneException, ZoneStore } from '../../application/low-emission-zones';
+import type {
+  DayPass,
+  SiteZone,
+  ZoneException,
+  ZonePatch,
+  ZoneStore,
+} from '../../application/low-emission-zones';
 import type { LocalDate } from '../../domain/dates';
-import type { LowEmissionZone, ZoneCriterion, ZoneRule } from '../../domain/low-emission-zones';
+import type {
+  LowEmissionZone,
+  Region,
+  ZoneCriterion,
+  ZoneRule,
+} from '../../domain/low-emission-zones';
 
 interface ZoneRow {
   id: string;
   name: string;
   state: 'active' | 'archived';
+  region: Region | null;
   version: number;
 }
 
@@ -17,6 +29,17 @@ interface RuleRow {
   source_url: string;
   source_checked_on: string;
   criteria: string;
+  day_passes_per_year: number | null;
+  recorded_by: string;
+  recorded_at: string;
+}
+
+interface DayPassRow {
+  id: string;
+  vehicle_id: string;
+  zone_id: string;
+  day: string;
+  reference: string | null;
   recorded_by: string;
   recorded_at: string;
 }
@@ -36,6 +59,7 @@ const toZone = (r: ZoneRow): LowEmissionZone => ({
   id: r.id,
   name: r.name,
   state: r.state,
+  region: r.region,
   version: r.version,
 });
 
@@ -48,6 +72,7 @@ const toRule = (r: RuleRow): ZoneRule => ({
   sourceCheckedOn: r.source_checked_on,
   // Written only by addRule from criteria the server checked.
   criteria: JSON.parse(r.criteria) as ZoneCriterion[],
+  dayPassesPerYear: r.day_passes_per_year,
   recordedBy: r.recorded_by,
   recordedAt: r.recorded_at,
 });
@@ -59,6 +84,16 @@ const toException = (r: ExceptionRow): ZoneException => ({
   date: r.day,
   ruleId: r.rule_id,
   reason: r.reason,
+  recordedBy: r.recorded_by,
+  recordedAt: r.recorded_at,
+});
+
+const toDayPass = (r: DayPassRow): DayPass => ({
+  id: r.id,
+  vehicleId: r.vehicle_id,
+  zoneId: r.zone_id,
+  date: r.day,
+  reference: r.reference,
   recordedBy: r.recorded_by,
   recordedAt: r.recorded_at,
 });
@@ -75,7 +110,7 @@ export class D1LowEmissionStore implements ZoneStore {
   private audit(
     actorId: string,
     action: string,
-    type: 'low-emission-zone' | 'low-emission-exception' | 'worksite',
+    type: 'low-emission-zone' | 'low-emission-exception' | 'low-emission-day-pass' | 'worksite',
     id: string,
     at: string,
     metadata: Readonly<Record<string, string | number | null>> = {},
@@ -92,7 +127,7 @@ export class D1LowEmissionStore implements ZoneStore {
   async listZones(): Promise<LowEmissionZone[]> {
     const rows = await this.db
       .prepare(
-        'SELECT id, name, state, version FROM low_emission_zones ORDER BY state, name LIMIT 200',
+        'SELECT id, name, state, region, version FROM low_emission_zones ORDER BY state, name LIMIT 200',
       )
       .all<ZoneRow>();
     return rows.results.map(toZone);
@@ -100,7 +135,7 @@ export class D1LowEmissionStore implements ZoneStore {
 
   async getZone(id: string): Promise<LowEmissionZone | null> {
     const row = await this.db
-      .prepare('SELECT id, name, state, version FROM low_emission_zones WHERE id = ?')
+      .prepare('SELECT id, name, state, region, version FROM low_emission_zones WHERE id = ?')
       .bind(id)
       .first<ZoneRow>();
     return row === null ? null : toZone(row);
@@ -110,23 +145,23 @@ export class D1LowEmissionStore implements ZoneStore {
     await this.db.batch([
       this.db
         .prepare(
-          `INSERT INTO low_emission_zones (id, name, state, version, created_at, updated_at)
-           VALUES (?, ?, 'active', 1, ?, ?)`,
+          `INSERT INTO low_emission_zones (id, name, state, region, version, created_at, updated_at)
+           VALUES (?, ?, 'active', ?, 1, ?, ?)`,
         )
-        .bind(zone.id, zone.name, now, now),
+        .bind(zone.id, zone.name, zone.region, now, now),
       this.audit(actorId, 'low-emission-zone.created', 'low-emission-zone', zone.id, now),
     ]);
   }
 
   async updateZone(
     id: string,
-    patch: { readonly name?: string; readonly state?: LowEmissionZone['state'] },
+    patch: ZonePatch,
     version: number,
     actorId: string,
     now: string,
   ): Promise<boolean> {
     const sets: string[] = [];
-    const values: string[] = [];
+    const values: (string | null)[] = [];
     if (patch.name !== undefined) {
       sets.push('name = ?');
       values.push(patch.name);
@@ -134,6 +169,10 @@ export class D1LowEmissionStore implements ZoneStore {
     if (patch.state !== undefined) {
       sets.push('state = ?');
       values.push(patch.state);
+    }
+    if (patch.region !== undefined) {
+      sets.push('region = ?');
+      values.push(patch.region);
     }
     const [result] = await this.db.batch([
       this.db
@@ -189,8 +228,8 @@ export class D1LowEmissionStore implements ZoneStore {
       this.db
         .prepare(
           `INSERT INTO low_emission_zone_rules (id, zone_id, effective_from, source_title, source_url,
-             source_checked_on, criteria, recorded_by, recorded_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+             source_checked_on, criteria, day_passes_per_year, recorded_by, recorded_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .bind(
           rule.id,
@@ -200,6 +239,7 @@ export class D1LowEmissionStore implements ZoneStore {
           rule.sourceUrl,
           rule.sourceCheckedOn,
           JSON.stringify(rule.criteria),
+          rule.dayPassesPerYear,
           rule.recordedBy,
           rule.recordedAt,
         ),
@@ -337,5 +377,56 @@ export class D1LowEmissionStore implements ZoneStore {
       ),
     ]);
     return changes(result) === 1 ? 'added' : 'duplicate-id';
+  }
+
+  async listDayPasses(from: LocalDate, to: LocalDate, limit: number): Promise<DayPass[]> {
+    const rows = await this.db
+      .prepare(
+        'SELECT * FROM low_emission_day_passes WHERE day BETWEEN ? AND ? ORDER BY day, recorded_at LIMIT ?',
+      )
+      .bind(from, to, limit)
+      .all<DayPassRow>();
+    return rows.results.map(toDayPass);
+  }
+
+  async getDayPass(id: string): Promise<DayPass | null> {
+    const row = await this.db
+      .prepare('SELECT * FROM low_emission_day_passes WHERE id = ?')
+      .bind(id)
+      .first<DayPassRow>();
+    return row === null ? null : toDayPass(row);
+  }
+
+  async addDayPass(pass: DayPass): Promise<'added' | 'duplicate-id' | 'duplicate-day'> {
+    const [result] = await this.db.batch([
+      // Neither a second id nor a second pass for the vehicle, zone and day is stored.
+      this.db
+        .prepare(
+          `INSERT INTO low_emission_day_passes (id, vehicle_id, zone_id, day, reference, recorded_by,
+             recorded_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING`,
+        )
+        .bind(
+          pass.id,
+          pass.vehicleId,
+          pass.zoneId,
+          pass.date,
+          pass.reference,
+          pass.recordedBy,
+          pass.recordedAt,
+        ),
+      // The reference stays in its row; the audit trail names the records only.
+      this.audit(
+        pass.recordedBy,
+        'low-emission-day-pass.recorded',
+        'low-emission-day-pass',
+        pass.id,
+        pass.recordedAt,
+        { vehicleId: pass.vehicleId, zoneId: pass.zoneId, day: pass.date },
+        true,
+      ),
+    ]);
+    if (changes(result) === 1) return 'added';
+    return (await this.getDayPass(pass.id)) === null ? 'duplicate-day' : 'duplicate-id';
   }
 }
