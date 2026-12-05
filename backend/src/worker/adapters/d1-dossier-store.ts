@@ -80,6 +80,27 @@ export class D1DossierStore implements DossierStore {
     return rows.results.map(toDocument);
   }
 
+  async listCurrentFor(subjects: {
+    readonly workerIds: readonly string[];
+    readonly employerIds: readonly string[];
+  }): Promise<DossierDocument[]> {
+    if (subjects.workerIds.length === 0 && subjects.employerIds.length === 0) return [];
+    // Each list is one JSON parameter, so its length never meets D1's bound-parameter limit.
+    const rows = await this.db
+      .prepare(
+        `SELECT d.* FROM dossier_documents d
+         LEFT JOIN workers w ON w.id = d.worker_id
+         LEFT JOIN employers e ON e.id = d.employer_id
+         WHERE d.withdrawn_on IS NULL
+           AND ((w.active = 1 AND d.worker_id IN (SELECT value FROM json_each(?)))
+             OR (e.state = 'active' AND d.employer_id IN (SELECT value FROM json_each(?))))
+         ORDER BY d.valid_from, d.id LIMIT 4000`,
+      )
+      .bind(JSON.stringify(subjects.workerIds), JSON.stringify(subjects.employerIds))
+      .all<Row>();
+    return rows.results.map(toDocument);
+  }
+
   async get(id: string): Promise<DossierDocument | null> {
     const row = await this.db
       .prepare('SELECT * FROM dossier_documents WHERE id = ?')

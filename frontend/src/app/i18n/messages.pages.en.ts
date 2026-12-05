@@ -1869,6 +1869,19 @@ export const pagesEn = {
   'siteSafety.lawUnknown':
     'Record whether this is a temporary or mobile construction site, to see whether the royal decree asks for basic safety training.',
   'siteSafety.due': 'Due',
+  'siteDossier.title': 'Papers on file',
+  'siteDossier.hint':
+    'The office keeps the dossier. References and copies are not shown here. Ask the office to record or correct a paper.',
+  'siteDossier.asOf': 'Validity on {date}.',
+  'siteDossier.crew': 'Crew',
+  'siteDossier.employers': 'Employers',
+  'siteDossier.noCrew': 'No one is assigned to this site.',
+  'siteDossier.engagement': 'Employer: {employer}. Engaged as: {posting}.',
+  'siteDossier.noEngagement': 'No engagement recorded.',
+  'siteDossier.papersOf': 'Papers of {name}',
+  'siteDossier.notRecorded': 'Not recorded: {kinds}.',
+  'siteDossier.askOffice': 'Posted to Belgium, but no current {kinds} recorded. Ask the office.',
+  'siteDossier.noPapers': 'No papers recorded.',
   'planSafety.title': 'Safety qualifications',
   'planSafety.hint':
     'Planned workers who lack a qualification your company requires on that site that day. A warning never blocks the plan or the hours worked.',

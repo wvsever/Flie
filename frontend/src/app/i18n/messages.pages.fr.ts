@@ -1918,6 +1918,20 @@ export const pagesFr: PageMessages = {
   'siteSafety.lawUnknown':
     'Indiquez s’il s’agit d’un chantier temporaire ou mobile, pour savoir si l’arrêté royal demande la formation de base en sécurité.',
   'siteSafety.due': 'À suivre',
+  'siteDossier.title': 'Documents au dossier',
+  'siteDossier.hint':
+    'Le bureau tient le dossier. Les références et les copies ne sont pas affichées ici. Demandez au bureau d’enregistrer ou de corriger un document.',
+  'siteDossier.asOf': 'Validité le {date}.',
+  'siteDossier.crew': 'Équipe',
+  'siteDossier.employers': 'Employeurs',
+  'siteDossier.noCrew': 'Personne n’est affecté à ce chantier.',
+  'siteDossier.engagement': 'Employeur : {employer}. Occupé comme : {posting}.',
+  'siteDossier.noEngagement': 'Aucune occupation renseignée.',
+  'siteDossier.papersOf': 'Documents de {name}',
+  'siteDossier.notRecorded': 'Non renseigné : {kinds}.',
+  'siteDossier.askOffice':
+    'Détaché en Belgique, mais sans {kinds} valable renseigné. Demandez au bureau.',
+  'siteDossier.noPapers': 'Aucun document renseigné.',
   'planSafety.title': 'Qualifications de sécurité',
   'planSafety.hint':
     'Travailleurs planifiés à qui il manque une qualification que votre entreprise exige ce jour-là sur ce chantier. Un avertissement ne bloque jamais le planning ni les heures prestées.',

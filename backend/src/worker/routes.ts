@@ -43,6 +43,7 @@ export type RouteId =
   | 'dossier.get'
   | 'dossierDocuments.create'
   | 'dossierDocument.update'
+  | 'worksite.dossier.get'
   | 'agencyInvoices.get'
   | 'agencyInvoiceLines.create'
   | 'agencyInvoiceLine.update'
@@ -306,6 +307,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/dossier', methods: { GET: 'dossier.get' } },
   { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
   { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },
+  { path: '/worksites/:id/dossier', methods: { GET: 'worksite.dossier.get' } },
   { path: '/agency-invoices', methods: { GET: 'agencyInvoices.get' } },
   { path: '/agency-invoice-lines', methods: { POST: 'agencyInvoiceLines.create' } },
   { path: '/agency-invoice-lines/:id', methods: { PATCH: 'agencyInvoiceLine.update' } },

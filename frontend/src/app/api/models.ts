@@ -162,6 +162,37 @@ export interface DossierAnswer {
   }[];
 }
 
+/**
+ * A site's crew and the validity of their dossier papers, for its supervisors and administrators
+ * (BC4, ADR 0031 amendment of 4 December 2026): kind and days only, never a reference, country,
+ * note or who checked it.
+ */
+export interface SiteDossier {
+  readonly worksiteId: string;
+  /** The company's today, from which validity is worked out. */
+  readonly date: string;
+  readonly crew: readonly SiteDossierMember[];
+  readonly documents: readonly SiteDossierDocument[];
+}
+
+export interface SiteDossierMember {
+  readonly workerId: string;
+  readonly workerName: string;
+  /** The engagement covering the date, else the first starting within 30 days, else null. */
+  readonly engagement: {
+    readonly employerId: string;
+    readonly employerName: string;
+    readonly startsOn: string;
+    readonly endsOn: string | null;
+    readonly postingStatus: PostingStatus;
+  } | null;
+}
+
+export type SiteDossierDocument = Pick<
+  DossierDocument,
+  'workerId' | 'employerId' | 'kind' | 'label' | 'validFrom' | 'validUntil'
+>;
+
 /** Safety qualifications (BC8, ADR 0039). */
 export type SafetyKind =
   'basic-safety' | 'work-at-height' | 'scaffolding' | 'forklift' | 'crane' | 'first-aid' | 'other';

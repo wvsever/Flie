@@ -26,6 +26,7 @@ import { ProjectVisits } from './project-visits';
 import { SnagLinks } from './snag-links';
 import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
+import { SiteDossierCard } from './site-dossier';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
 import { SiteZoneCard } from './site-zone';
@@ -43,6 +44,7 @@ import { localToday } from '../shared/today';
     ProjectVisits,
     SnagLinks,
     SiteDeclarations,
+    SiteDossierCard,
     SiteCrewMessages,
     SiteQr,
     SiteRegionCard,
@@ -111,6 +113,8 @@ import { localToday } from '../shared/today';
             [canManage]="admin() && site.state === 'active'"
             [open]="site.state === 'active'"
           />
+
+          <flie-site-dossier [siteId]="site.id" />
 
           <flie-site-work-orders
             [siteId]="site.id"

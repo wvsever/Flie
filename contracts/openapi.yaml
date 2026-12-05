@@ -4463,6 +4463,83 @@ paths:
                                   exempt: { type: boolean }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/dossier:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getWorksiteDossier
+      summary: How a site's crew is engaged and the days of their current papers (BC4, ADR 0031 amendment).
+      description: >-
+        Administrators, or a supervisor of the site today; another site and an unknown id answer 404 and a worker
+        403. The crew is every active worker with an assignment there that has not ended before today, with the
+        engagement covering today or else the first one starting within 30 days. Documents are the current ones of
+        the crew and of their employers, leaving out archived employers: the kind, the name of a qualification or
+        other document and the first and last day, never a reference, issuing country, note, who checked it or a
+        withdrawn document. Read-only and not audited.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [worksiteId, date, crew, documents]
+                properties:
+                  worksiteId: { type: string, format: uuid }
+                  date: { $ref: '#/components/schemas/LocalDate' }
+                  crew:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, workerName, engagement]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        workerName: { type: string }
+                        engagement:
+                          oneOf:
+                            - type: 'null'
+                            - type: object
+                              required: [employerId, employerName, startsOn, endsOn, postingStatus]
+                              properties:
+                                employerId: { type: string, format: uuid }
+                                employerName: { type: string }
+                                startsOn: { $ref: '#/components/schemas/LocalDate' }
+                                endsOn:
+                                  oneOf:
+                                    [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+                                postingStatus:
+                                  type: string
+                                  enum: [unknown, domestic, posted, exempt]
+                  documents:
+                    type: array
+                    items:
+                      type: object
+                      description: Exactly one of workerId and employerId is set.
+                      required: [workerId, employerId, kind, label, validFrom, validUntil]
+                      properties:
+                        workerId: { type: [string, 'null'], format: uuid }
+                        employerId: { type: [string, 'null'], format: uuid }
+                        kind:
+                          type: string
+                          enum:
+                            [
+                              limosa,
+                              a1,
+                              work-permit,
+                              qualification,
+                              liability-insurance,
+                              accident-insurance,
+                              other,
+                            ]
+                        label:
+                          description: Only for a qualification or an other document.
+                          type: [string, 'null']
+                        validFrom: { $ref: '#/components/schemas/LocalDate' }
+                        validUntil:
+                          oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/safety-requirements:
     parameters:
       - $ref: '#/components/parameters/Id'

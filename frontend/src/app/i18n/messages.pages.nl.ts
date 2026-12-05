@@ -1890,6 +1890,20 @@ export const pagesNl: PageMessages = {
   'siteSafety.lawUnknown':
     'Vul in of dit een tijdelijke of mobiele bouwplaats is, om te zien of het koninklijk besluit de basisveiligheidsopleiding vraagt.',
   'siteSafety.due': 'Te volgen',
+  'siteDossier.title': 'Papieren in het dossier',
+  'siteDossier.hint':
+    'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',
+  'siteDossier.asOf': 'Geldigheid op {date}.',
+  'siteDossier.crew': 'Ploeg',
+  'siteDossier.employers': 'Werkgevers',
+  'siteDossier.noCrew': 'Niemand is aan deze werf toegewezen.',
+  'siteDossier.engagement': 'Werkgever: {employer}. Tewerkgesteld als: {posting}.',
+  'siteDossier.noEngagement': 'Geen tewerkstelling ingevuld.',
+  'siteDossier.papersOf': 'Papieren van {name}',
+  'siteDossier.notRecorded': 'Niet ingevuld: {kinds}.',
+  'siteDossier.askOffice':
+    'Gedetacheerd naar België, maar geen geldige {kinds} ingevuld. Vraag het aan het kantoor.',
+  'siteDossier.noPapers': 'Geen papieren ingevuld.',
   'planSafety.title': 'Veiligheidskwalificaties',
   'planSafety.hint':
     'Geplande werknemers die een kwalificatie missen die je bedrijf die dag op die werf vraagt. Een waarschuwing houdt de planning of de gewerkte uren nooit tegen.',
