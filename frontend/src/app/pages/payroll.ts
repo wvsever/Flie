@@ -5,6 +5,7 @@ import {
   inject,
   signal,
   type OnInit,
+  type WritableSignal,
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
@@ -13,15 +14,20 @@ import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import {
   buildPayrollFile,
+  customPeriod,
   expectedTotals,
+  halfMonthPeriods,
   hoursAndMinutes,
-  monthPayrollFile,
+  MAX_PERIOD_DAYS,
+  monthPeriod,
   payrollCsv,
+  periodPayrollFile,
   reconcile,
-  weeksOfMonth,
+  weeksOfPeriod,
   type AgencyPayrollChoice,
   type AgencyWorker,
   type PayrollKind,
+  type PayPeriod,
   type PayrollMapping,
   type PayrollWeek,
 } from '../shared/payroll';
@@ -271,6 +277,100 @@ import { PayrollMappingEditor } from './payroll-mapping';
                 </p>
               }
             </form>
+
+            <h3 class="small" id="payroll-period-heading">{{ i18n.t('payroll.periodTitle') }}</h3>
+            <form
+              class="form"
+              aria-labelledby="payroll-period-heading"
+              (submit)="$event.preventDefault(); downloadPeriod()"
+            >
+              <div class="field">
+                <label class="field-label" for="payroll-period">{{
+                  i18n.t('payroll.periodChoice')
+                }}</label>
+                <select id="payroll-period" (change)="periodKind.set($any($event.target).value)">
+                  <option value="first" [selected]="periodKind() === 'first'">
+                    {{ i18n.t('payroll.periodFirst') }}
+                  </option>
+                  <option value="second" [selected]="periodKind() === 'second'">
+                    {{ i18n.t('payroll.periodSecond') }}
+                  </option>
+                  <option value="own" [selected]="periodKind() === 'own'">
+                    {{ i18n.t('payroll.periodOwn', { max: maxDays }) }}
+                  </option>
+                </select>
+              </div>
+              @if (periodKind() === 'own') {
+                <div class="field">
+                  <label class="field-label" for="payroll-period-start">{{
+                    i18n.t('payroll.periodStart')
+                  }}</label>
+                  <input
+                    id="payroll-period-start"
+                    type="date"
+                    required
+                    [value]="periodStart()"
+                    (input)="periodStart.set($any($event.target).value)"
+                  />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="payroll-period-days">{{
+                    i18n.t('payroll.periodDays', { max: maxDays })
+                  }}</label>
+                  <input
+                    id="payroll-period-days"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    [max]="maxDays"
+                    step="1"
+                    required
+                    [value]="periodDays()"
+                    (input)="periodDays.set(+$any($event.target).value)"
+                  />
+                </div>
+              } @else {
+                <div class="field">
+                  <label class="field-label" for="payroll-period-month">{{
+                    i18n.t('payroll.periodMonth')
+                  }}</label>
+                  <input
+                    id="payroll-period-month"
+                    type="month"
+                    required
+                    [value]="periodMonth()"
+                    (input)="periodMonth.set($any($event.target).value)"
+                  />
+                </div>
+              }
+              @if (period(); as period) {
+                <p class="small">
+                  {{
+                    i18n.t('payroll.periodRange', {
+                      from: i18n.formatLocalDate(period.from),
+                      to: i18n.formatLocalDate(period.to),
+                    })
+                  }}
+                </p>
+              } @else {
+                <p class="small">{{ i18n.t('payroll.periodInvalid', { max: maxDays }) }}</p>
+              }
+              <p>
+                <button
+                  type="submit"
+                  class="btn btn-secondary"
+                  [disabled]="periodBusy() || period() === null"
+                >
+                  {{ i18n.t('payroll.periodDownload') }}
+                </button>
+              </p>
+              <p class="muted small">{{ i18n.t('payroll.periodHint', { max: maxDays }) }}</p>
+              @if (periodMessage(); as message) {
+                <p class="notice" [class.notice-error]="message.error" role="status">
+                  {{ message.text }}
+                </p>
+              }
+            </form>
           }
         </section>
       </div>
@@ -359,6 +459,24 @@ export class Payroll implements OnInit {
   protected readonly validMonth = computed(() => /^\d{4}-(0[1-9]|1[0-2])$/.test(this.month()));
   protected readonly monthBusy = signal(false);
   protected readonly monthMessage = signal<{ text: string; error: boolean } | null>(null);
+  /**
+   * The pay-period file (ADR 0023, amendment of 5 December 2026): the 1st to the 15th or the 16th
+   * to the end of a month, or a period the company sets of at most 16 days.
+   */
+  protected readonly maxDays = MAX_PERIOD_DAYS;
+  protected readonly periodKind = signal<'first' | 'second' | 'own'>('first');
+  protected readonly periodMonth = signal(this.week().slice(0, 7));
+  protected readonly periodStart = signal(this.week());
+  protected readonly periodDays = signal(14);
+  protected readonly period = computed((): PayPeriod | null => {
+    const kind = this.periodKind();
+    if (kind === 'own') return customPeriod(this.periodStart(), this.periodDays());
+    const month = this.periodMonth();
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return null;
+    return halfMonthPeriods(month)[kind === 'first' ? 0 : 1];
+  });
+  protected readonly periodBusy = signal(false);
+  protected readonly periodMessage = signal<{ text: string; error: boolean } | null>(null);
   protected readonly weekLabel = computed(() =>
     this.i18n.t('timesheets.weekOf', {
       from: this.i18n.formatLocalDate(this.week()),
@@ -440,31 +558,64 @@ export class Payroll implements OnInit {
   protected async downloadMonth(): Promise<void> {
     const month = this.month();
     if (!this.validMonth()) return;
-    this.monthBusy.set(true);
-    this.monthMessage.set(null);
+    await this.downloadDays(
+      monthPeriod(month),
+      `flie-payroll-${month}.csv`,
+      'payroll.monthEmpty',
+      this.monthBusy,
+      this.monthMessage,
+    );
+  }
+
+  /** The pay period's file, built like the month's from the weeks that overlap the period. */
+  protected async downloadPeriod(): Promise<void> {
+    const period = this.period();
+    if (period === null) return;
+    await this.downloadDays(
+      period,
+      `flie-payroll-${period.from}-to-${period.to}.csv`,
+      'payroll.periodEmpty',
+      this.periodBusy,
+      this.periodMessage,
+    );
+  }
+
+  /**
+   * Reads each week that overlaps the days, builds and checks each one on this device with the
+   * weekly builder, keeps the days inside, and downloads the file. A week whose totals differ is
+   * named and the file waits; weeks with empty codes are named and the file is still built.
+   */
+  private async downloadDays(
+    period: PayPeriod,
+    name: string,
+    empty: MessageKey,
+    busy: WritableSignal<boolean>,
+    message: WritableSignal<{ text: string; error: boolean } | null>,
+  ): Promise<void> {
+    busy.set(true);
+    message.set(null);
     const version = this.chosen();
     try {
       const weeks = await Promise.all(
-        weeksOfMonth(month).map((week) =>
+        weeksOfPeriod(period).map((week) =>
           this.api.get<PayrollWeek>(
             `/payroll/week?week=${week}${version === null ? '' : `&version=${String(version)}`}`,
           ),
         ),
       );
-      const result = monthPayrollFile(month, weeks);
+      const result = periodPayrollFile(period, weeks);
       if (result.notReady.length > 0)
-        this.monthMessage.set({
+        message.set({
           text: this.i18n.t('payroll.monthNotReady', {
             weeks: result.notReady.map((week) => this.i18n.formatLocalDate(week)).join(', '),
           }),
           error: true,
         });
-      else if (result.csv === null)
-        this.monthMessage.set({ text: this.i18n.t('payroll.monthEmpty'), error: false });
+      else if (result.csv === null) message.set({ text: this.i18n.t(empty), error: false });
       else {
-        this.save(result.csv, `flie-payroll-${month}.csv`);
+        this.save(result.csv, name);
         const ready = this.i18n.t('payroll.monthReady', { n: result.lines });
-        this.monthMessage.set({
+        message.set({
           text:
             result.withoutCode.length === 0
               ? ready
@@ -477,12 +628,12 @@ export class Payroll implements OnInit {
         });
       }
     } catch (error: unknown) {
-      this.monthMessage.set({
+      message.set({
         text: this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
         error: true,
       });
     } finally {
-      this.monthBusy.set(false);
+      busy.set(false);
     }
   }
 

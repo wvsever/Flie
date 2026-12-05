@@ -3,12 +3,18 @@ import { REFERENCE_MAPPING, REFERENCE_WEEK } from '../testing/payroll-week';
 import {
   allocateMinutes,
   buildPayrollFile,
+  customPeriod,
   expectedTotals,
+  halfMonthPeriods,
+  MAX_PERIOD_DAYS,
   hoursAndMinutes,
   monthPayrollFile,
   payrollCsv,
+  periodPayrollFile,
   reconcile,
   weeksOfMonth,
+  weeksOfPeriod,
+  type PayPeriod,
   type PayrollKind,
   type PayrollWeek,
 } from './payroll';
@@ -358,5 +364,166 @@ describe('the payroll file of a whole month', () => {
     expect(month.notReady).toEqual([]);
     expect(month.withoutCode).toEqual([REFERENCE_WEEK.week]);
     expect(month.csv).toBe(payrollCsv(REFERENCE_WEEK.week, null, buildPayrollFile(unmapped).lines));
+  });
+});
+
+/** The reference week moved by whole weeks, its absences with it. */
+function referenceWeekAt(monday: string): PayrollWeek {
+  const days = Math.round((Date.parse(monday) - Date.parse(REFERENCE_WEEK.week)) / 86_400_000);
+  const shift = (date: string): string =>
+    new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
+  return {
+    ...REFERENCE_WEEK,
+    week: monday,
+    workers: REFERENCE_WEEK.workers.map((worker) => ({
+      ...worker,
+      absences: worker.absences.map((day) => ({ ...day, date: shift(day.date) })),
+    })),
+  };
+}
+
+const emptyWeek = (monday: string): PayrollWeek => ({
+  ...REFERENCE_WEEK,
+  week: monday,
+  workers: [],
+});
+
+/** The lines of a payroll CSV as worker, date, kind and minutes. */
+function csvLines(
+  csv: string | null,
+): { workerId: string; date: string; kind: PayrollKind; minutes: number }[] {
+  if (csv === null) return [];
+  return csv
+    .trimEnd()
+    .split('\r\n')
+    .slice(1)
+    .map((row) => {
+      const fields = row.slice(1, -1).split('","');
+      return {
+        workerId: fields[1] ?? '',
+        date: fields[3] ?? '',
+        kind: (fields[4] ?? '') as PayrollKind,
+        minutes: Number(fields[6]),
+      };
+    });
+}
+
+describe('the payroll file of a pay period of at most 16 days (ADR 0023, amendment of 5 December 2026)', () => {
+  it('cuts every month into the 1st to the 15th and the 16th to its last day, never longer than 16 days', () => {
+    const length = (period: PayPeriod): number =>
+      (Date.parse(period.to) - Date.parse(period.from)) / 86_400_000 + 1;
+    const cases: [string, string, number][] = [
+      ['2027-02', '2027-02-28', 13],
+      ['2028-02', '2028-02-29', 14],
+      ['2026-06', '2026-06-30', 15],
+      ['2026-12', '2026-12-31', 16],
+    ];
+    for (const [month, last, second] of cases) {
+      const [first, rest] = halfMonthPeriods(month);
+      expect(first).toEqual({ from: `${month}-01`, to: `${month}-15` });
+      expect(rest).toEqual({ from: `${month}-16`, to: last });
+      expect(length(first)).toBe(15);
+      expect(length(rest)).toBe(second);
+      expect(length(rest)).toBeLessThanOrEqual(MAX_PERIOD_DAYS);
+    }
+  });
+
+  it('takes a company-set period of 1 to 16 days from a real start date, and refuses anything else', () => {
+    expect(customPeriod('2026-12-24', 16)).toEqual({ from: '2026-12-24', to: '2027-01-08' });
+    expect(customPeriod('2026-06-15', 1)).toEqual({ from: '2026-06-15', to: '2026-06-15' });
+    expect(customPeriod('2028-02-20', 10)).toEqual({ from: '2028-02-20', to: '2028-02-29' });
+    expect(customPeriod('2026-06-15', 17)).toBeNull();
+    expect(customPeriod('2026-06-15', 0)).toBeNull();
+    expect(customPeriod('2026-06-15', 2.5)).toBeNull();
+    expect(customPeriod('2026-02-30', 5)).toBeNull();
+    expect(customPeriod('', 5)).toBeNull();
+  });
+
+  it('reads every week that overlaps the period', () => {
+    const [first, second] = halfMonthPeriods('2026-06');
+    expect(weeksOfPeriod(first)).toEqual(['2026-06-01', '2026-06-08', '2026-06-15']);
+    expect(weeksOfPeriod(second)).toEqual(['2026-06-15', '2026-06-22', '2026-06-29']);
+    expect(weeksOfPeriod({ from: '2026-11-30', to: '2026-12-06' })).toEqual(['2026-11-30']);
+  });
+
+  it('splits a week that crosses the 15th: each period has only its own days', () => {
+    const week = referenceWeekAt('2026-06-15');
+    const [first, second] = halfMonthPeriods('2026-06');
+    const before = csvLines(periodPayrollFile(first, [week]).csv);
+    const after = csvLines(periodPayrollFile(second, [week]).csv);
+    expect(before.every((line) => line.date === '2026-06-15')).toBe(true);
+    expect(before.map((line) => [line.kind, line.minutes])).toEqual([
+      ['worked', 480],
+      ['worked', 456],
+      ['compensatory-rest', 1440],
+    ]);
+    expect(after.every((line) => line.date >= '2026-06-16' && line.date <= '2026-06-21')).toBe(
+      true,
+    );
+    // Together the two periods are the week's file, to the line and to the minute.
+    expect(reconcile([...before, ...after], expectedTotals(week)).matches).toBe(true);
+    expect(before.length + after.length).toBe(buildPayrollFile(week).lines.length);
+  });
+
+  it('cuts a week that runs into the next month at the month edge, and the next period takes the rest', () => {
+    const week = referenceWeekAt('2026-06-29');
+    const [, june] = halfMonthPeriods('2026-06');
+    const [july] = halfMonthPeriods('2026-07');
+    const end = csvLines(periodPayrollFile(june, [week]).csv);
+    const start = csvLines(periodPayrollFile(july, [week]).csv);
+    expect(end.length).toBeGreaterThan(0);
+    expect(end.every((line) => line.date === '2026-06-29' || line.date === '2026-06-30')).toBe(
+      true,
+    );
+    expect(start.every((line) => line.date.startsWith('2026-07-'))).toBe(true);
+    expect(reconcile([...end, ...start], expectedTotals(week)).matches).toBe(true);
+  });
+
+  it('adds up, over both halves of a month, to the approved minutes of its weeks', () => {
+    const weeks = [
+      REFERENCE_WEEK,
+      emptyWeek('2026-06-08'),
+      referenceWeekAt('2026-06-15'),
+      referenceWeekAt('2026-06-22'),
+      emptyWeek('2026-06-29'),
+    ];
+    const lines = halfMonthPeriods('2026-06').flatMap((period) =>
+      csvLines(
+        periodPayrollFile(
+          period,
+          weeks.filter((week) => weeksOfPeriod(period).includes(week.week)),
+        ).csv,
+      ),
+    );
+    const result = reconcile(lines, weeks.flatMap(expectedTotals));
+    expect(result.matches).toBe(true);
+    const ana = result.rows.find(
+      (row) => row.kind === 'worked' && row.workerId === workerAt(0).workerId,
+    );
+    expect(ana?.exported).toBe(1700 * 3);
+    // The month's file holds the same lines as its two halves.
+    expect(csvLines(monthPayrollFile('2026-06', weeks).csv)).toHaveLength(lines.length);
+  });
+
+  it('lists a week whose totals differ and one without a code, and never drops their lines silently', () => {
+    const differs: PayrollWeek = {
+      ...referenceWeekAt('2026-06-15'),
+      workers: [{ ...workerAt(0), totalMs: (workerAt(0).totalMs ?? 0) - 600_000, absences: [] }],
+    };
+    const [first, second] = halfMonthPeriods('2026-06');
+    expect(periodPayrollFile(second, [differs, emptyWeek('2026-06-22')])).toEqual({
+      csv: null,
+      notReady: ['2026-06-15'],
+      withoutCode: [],
+      lines: 0,
+    });
+    const unmapped: PayrollWeek = { ...referenceWeekAt('2026-06-08'), mapping: null };
+    const file = periodPayrollFile(first, [REFERENCE_WEEK, unmapped]);
+    expect(file.notReady).toEqual([]);
+    expect(file.withoutCode).toEqual(['2026-06-08']);
+    expect(file.lines).toBe(
+      buildPayrollFile(REFERENCE_WEEK).lines.length + buildPayrollFile(unmapped).lines.length,
+    );
+    expect(file.csv).toContain('"2026-06-08","00000000-0000-4000-8000-00000000000a"');
   });
 });

@@ -1165,6 +1165,20 @@ export const pagesEn = {
   'payroll.monthWithoutCode':
     'Lines without a code, in the weeks starting {weeks}, have an empty code: fill it in your payroll tool.',
   'payroll.monthReady': 'File built with {n} lines.',
+  'payroll.periodTitle': 'Pay period',
+  'payroll.periodChoice': 'Period',
+  'payroll.periodFirst': '1st to 15th of the month',
+  'payroll.periodSecond': '16th to the end of the month',
+  'payroll.periodOwn': 'Own period of at most {max} days',
+  'payroll.periodMonth': 'Month of the period',
+  'payroll.periodStart': 'First day of the period',
+  'payroll.periodDays': 'Number of days (1 to {max})',
+  'payroll.periodRange': 'From {from} to {to}.',
+  'payroll.periodInvalid': 'Choose a month, or a first day and a length of 1 to {max} days.',
+  'payroll.periodDownload': 'Download the file for the pay period',
+  'payroll.periodHint':
+    "Blue-collar workers are paid at least twice a month, at most {max} days apart. Built on this device from each week that overlaps the period, every week checked as above; a week that crosses the period's edge gives only its days inside the period.",
+  'payroll.periodEmpty': 'No approved hours or leave in this period yet.',
   'payroll.agencyLink':
     'Agency invoices: compare the hours agencies invoice with the approved hours',
   'agency.title': 'Agency invoices',

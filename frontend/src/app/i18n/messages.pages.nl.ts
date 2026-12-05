@@ -1180,6 +1180,20 @@ export const pagesNl: PageMessages = {
   'payroll.monthWithoutCode':
     'Regels zonder code, in de weken vanaf {weeks}, hebben een lege code: vul die in je loonprogramma in.',
   'payroll.monthReady': 'Bestand gemaakt met {n} regels.',
+  'payroll.periodTitle': 'Betaalperiode',
+  'payroll.periodChoice': 'Periode',
+  'payroll.periodFirst': '1 tot 15 van de maand',
+  'payroll.periodSecond': '16 tot het einde van de maand',
+  'payroll.periodOwn': 'Eigen periode van hoogstens {max} dagen',
+  'payroll.periodMonth': 'Maand van de periode',
+  'payroll.periodStart': 'Eerste dag van de periode',
+  'payroll.periodDays': 'Aantal dagen (1 tot {max})',
+  'payroll.periodRange': 'Van {from} tot {to}.',
+  'payroll.periodInvalid': 'Kies een maand, of een eerste dag en een lengte van 1 tot {max} dagen.',
+  'payroll.periodDownload': 'Het bestand voor de betaalperiode downloaden',
+  'payroll.periodHint':
+    'Arbeiders worden minstens twee keer per maand betaald, met hoogstens {max} dagen ertussen. Op dit toestel gemaakt uit elke week die de periode raakt, elke week nagekeken zoals hierboven; een week over de rand van de periode geeft alleen haar dagen binnen de periode.',
+  'payroll.periodEmpty': 'Nog geen goedgekeurde uren of verlof in deze periode.',
   'payroll.agencyLink': 'Facturen van uitzendkantoren: de gefactureerde uren naast de goedgekeurde',
   'agency.title': 'Facturen van uitzendkantoren',
   'agency.hint':

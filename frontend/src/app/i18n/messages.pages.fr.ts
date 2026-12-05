@@ -1198,6 +1198,21 @@ export const pagesFr: PageMessages = {
   'payroll.monthWithoutCode':
     'Les lignes sans code, dans les semaines commençant le {weeks}, ont un code vide : complétez-le dans votre outil de paie.',
   'payroll.monthReady': 'Fichier construit avec {n} lignes.',
+  'payroll.periodTitle': 'Période de paie',
+  'payroll.periodChoice': 'Période',
+  'payroll.periodFirst': 'Du 1er au 15 du mois',
+  'payroll.periodSecond': 'Du 16 à la fin du mois',
+  'payroll.periodOwn': 'Période propre de {max} jours au plus',
+  'payroll.periodMonth': 'Mois de la période',
+  'payroll.periodStart': 'Premier jour de la période',
+  'payroll.periodDays': 'Nombre de jours (1 à {max})',
+  'payroll.periodRange': 'Du {from} au {to}.',
+  'payroll.periodInvalid':
+    'Choisissez un mois, ou un premier jour et une durée de 1 à {max} jours.',
+  'payroll.periodDownload': 'Télécharger le fichier de la période de paie',
+  'payroll.periodHint':
+    'Les ouvriers sont payés au moins deux fois par mois, à {max} jours d’intervalle au plus. Construit sur cet appareil à partir de chaque semaine qui touche la période, chaque semaine vérifiée comme ci-dessus ; une semaine à cheval sur le bord de la période ne donne que ses jours dans la période.',
+  'payroll.periodEmpty': 'Pas encore d’heures ni de congés approuvés dans cette période.',
   'payroll.agencyLink':
     'Factures des agences d’intérim : les heures facturées à côté des heures approuvées',
   'agency.title': 'Factures des agences d’intérim',

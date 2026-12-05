@@ -80,5 +80,24 @@ test('an administrator maps payroll codes, and approved leave exports as a recon
     '"week_start","worker_id","worker_name","date","kind","code","minutes","hours","whole_day","mapping_version","format_name"',
   );
   expect(csv).toContain(`"Robin Worker (demo)","${day}","holiday","EX-200"`);
+
+  // The pay period of the holiday: the half of the month it falls in, at most 16 days.
+  const half = Number(day.slice(8, 10)) <= 15 ? 'first' : 'second';
+  const period = exportCard.getByRole('form', { name: 'Pay period' });
+  await period.getByLabel('Period', { exact: true }).selectOption(half);
+  await period.getByLabel('Month of the period').fill(day.slice(0, 7));
+  await expect(period).toContainText(/From .+ to .+\./);
+  const [periodDownload] = await Promise.all([
+    admin.waitForEvent('download'),
+    period.getByRole('button', { name: 'Download the file for the pay period' }).click(),
+  ]);
+  const from = half === 'first' ? `${day.slice(0, 7)}-01` : `${day.slice(0, 7)}-16`;
+  expect(periodDownload.suggestedFilename()).toMatch(
+    new RegExp(`^flie-payroll-${from}-to-${day.slice(0, 7)}-\\d{2}\\.csv$`),
+  );
+  const periodCsv = await readFile(await periodDownload.path(), 'utf8');
+  expect(periodCsv).toContain(`"Robin Worker (demo)","${day}","holiday","EX-200"`);
+  await expect(period.getByRole('status')).toContainText('File built with');
+  await expectNoAxeViolations(admin);
   await adminContext.close();
 });
