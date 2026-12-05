@@ -10,7 +10,7 @@ Items 1 to 25, the amendments already built and tested, were accepted by the pro
 
 ## 2. From the reading of 5 December 2026, not built
 
-Items 26 to 33, the amendments to ADRs 0012, 0023, 0024, 0032, 0035, 0036, 0037 and 0039, were accepted by the project owner on 5 December 2026 ([D-f0be888f-bab7-47b0-828a-bc6b86b3f780](decisions-details.md#d-f0be888f-bab7-47b0-828a-bc6b86b3f780)) and are not built. An [AI second reading](legal-sources.md#ai-second-reading-5-december-2026) corrected them under each amendment; it is not legal validation. Items 35 and 43 were accepted by the owner the same day; their construction-plan rows record them as they are built.
+Items 26 to 33, the amendments to ADRs 0012, 0023, 0024, 0032, 0035, 0036, 0037 and 0039, were accepted by the project owner on 5 December 2026 ([D-f0be888f-bab7-47b0-828a-bc6b86b3f780](decisions-details.md#d-f0be888f-bab7-47b0-828a-bc6b86b3f780)); items 27, 32 and 33 are built locally, and items 26, 28, 29, 30 and 31 are being built. An [AI second reading](legal-sources.md#ai-second-reading-5-december-2026) corrected them under each amendment; it is not legal validation. Items 35 and 43 were accepted by the owner the same day; their construction-plan rows record them as they are built.
 
 Extensions proposed in the [construction plan](belgian-construction-plan.md#delivery-queue) rows, marked *From the 5 December 2026 reading (proposed)*:
 
@@ -34,7 +34,6 @@ Proposed later on 5 December 2026 from a second AI reading of further texts ([le
 - [ ] **92.** [BC5](belgian-construction-plan.md#ticket-bc5): joint committee and agreement source from BC29 and BC30; a weather day the worker could not start marked for the payroll office
 - [ ] **93.** [BC6](belgian-construction-plan.md#ticket-bc6): the corrected first weather day (half the normal wage described for PC 124 workers, no pay figure), a month sheet for the employer's certificate, and a Today note on the electronic control duties
 - [ ] **94.** [BC8](belgian-construction-plan.md#ticket-bc8): the insurer's declaration within eight days, the light-accident choice and "worsened on"
-- [ ] **95.** [BC12](belgian-construction-plan.md#ticket-bc12): replace the accepted "not shown to be binding" wording for the 2028 agreement days with when an agreement binds
 - [ ] **96.** [BC16](belgian-construction-plan.md#ticket-bc16): an optional GIPOD reference per Flemish permit, with the terms as help text
 - [ ] **97.** [BC17](belgian-construction-plan.md#ticket-bc17): Brussels annex codes and Flemish Mijn VerbouwPremie categories per invoice line, with warnings
 - [ ] **98.** [BC22](belgian-construction-plan.md#ticket-bc22): construction catch-up rest as its own kind; the Act of 6 April 1960 on Saturday, Sunday and public-holiday work, with "work rules available on site" and "notified on"
@@ -42,8 +41,9 @@ Proposed later on 5 December 2026 from a second AI reading of further texts ([le
 - [ ] **100.** [BC25](belgian-construction-plan.md#ticket-bc25): estimated value and date, and "e-invoice in EN 16931 expected" above €3,000
 - [ ] **101.** [BC27](belgian-construction-plan.md#ticket-bc27): a help line on the suspension of a professional KLIP registration
 - [ ] **102.** [ADR 0023](adr/0023-payroll-mappings.md#proposed-amendment-kinds-named-after-the-royal-decree-of-10-june-2001-5-december-2026-second-reading) and [ADR 0024](adr/0024-absence-requests.md#proposed-amendment-construction-catch-up-rest-as-its-own-reason-5-december-2026-second-reading): payroll kinds named after the royal decree of 10 June 2001; construction catch-up rest as its own reason
-- [ ] **103.** [ADR 0039](adr/0039-safety-qualifications.md#update-5-december-2026-second-reading-whom-the-agreements-bind): the refresher line's source note says when the agreement binds
 - [ ] **104.** Accept [BC29](belgian-construction-plan.md#ticket-bc29) (joint committee and worker category), [BC30](belgian-construction-plan.md#ticket-bc30) (collective-agreement sources) and [BC31](belgian-construction-plan.md#ticket-bc31) (public contract recognition and chain advice) into the queue
+
+Items 95 and 103 were accepted by the project owner on 5 December 2026 and are built locally: the 2028 agreement rest days and the PC 124 refresher's source line say when a sector agreement binds.
 
 The updates to ADRs 0030, 0031, 0032 and 0036 from the same reading are research notes and change no decision.
 

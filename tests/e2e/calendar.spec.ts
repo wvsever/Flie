@@ -184,7 +184,7 @@ test('the page shows the unofficial 2027 sector days as information and offers t
   await expect(
     page.getByRole('button', { name: /rest days of 2028 \(royal decree\)/ }),
   ).toBeVisible();
-  await expect(page.getByText(/^Not shown to be binding/)).toBeVisible();
+  await expect(page.getByText(/^An agreement made in joint committee 124 binds/)).toBeVisible();
   await expect(page.getByRole('button', { name: /agreement rest days of 2028/ })).toBeVisible();
   await expect(page.getByText(/Unofficial and not binding/)).toHaveCount(0);
   await expectNoAxeViolations(page);

@@ -393,7 +393,7 @@ export class CalendarPage implements OnInit {
 
   /**
    * PC 124 rest days of the year shown that no rest-day entry covers: those of the royal decree of
-   * 4 October 2026, then those of the agreement of 2 July 2026 not shown to be binding, a day both
+   * 4 October 2026, then those of the agreement of 2 July 2026 (binding fifteen days after its Gazette notice), a day both
    * lists contain offered once.
    */
   protected readonly restDayOffers = computed(() =>
