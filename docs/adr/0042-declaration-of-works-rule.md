@@ -136,3 +136,9 @@ The AI review above made the rule unknown (`contract-role-conflict`) when the ch
 A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
 
 The Welfare Act's *voorafgaande aangifte* is art. 6ter (from 1 January 2014): a declaration through the art. 30bis channel whose third paragraph lets the King name the cases where it is required for safety and health; art. 30 of the royal decree of 27 December 2007 refers to its implementing decrees. None was among the texts read. The fact *needs a prior notice* (royal decree of 25 January 2001, art. 45) may therefore not be what art. 30bis § 1, 1°, b) means. The rule's reading stays, because it can only say *required* more often; the specialist question now names art. 6ter ([legal sources](../legal-sources.md#safety-coordination-and-the-post-intervention-file-royal-decree-of-25-january-2001)).
+
+## Update, 5 December 2026 (third reading): the Flemish chain check reuses this rule
+
+A research note. It records facts and changes no decision; nothing here has been validated by a specialist.
+
+The Flemish government decision of 4 September 2026, art. 2, limits construction as a risk sector for Flemish chain liability to works subject to the declaration of art. 30bis, § 7, within the § 9 thresholds, "om de wetgeving zoveel als mogelijk af te stemmen op bestaande verplichtingen" ([legal sources](../legal-sources.md#flemish-chain-liability-read-5-december-2026-third-reading)). The proposed chain check in [BC4](../belgian-construction-plan.md#ticket-bc4) would therefore read this rule's result for a Flemish site rather than ask a new question. Any later change to this rule's thresholds or unknowns changes that check too. The start date of the Flemish written-statement duty is unresolved ([ADR 0031](0031-subcontractor-dossier.md#update-5-december-2026-third-reading-who-is-liable-from-when-and-what-to-keep)).

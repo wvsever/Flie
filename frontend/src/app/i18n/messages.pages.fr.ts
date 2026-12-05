@@ -1953,7 +1953,7 @@ export const pagesFr: PageMessages = {
   'siteSafety.decreeAsks':
     'L’arrêté royal le demande sur un chantier temporaire ou mobile : {kind} ({citation}). Lecture par IA du texte enregistré, pas un avis juridique. Un avertissement ne bloque jamais.',
   'safety.refresher.source':
-    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 ; son extension par arrêté royal n’est pas enregistrée ; lecture par IA, pas un avis juridique.',
+    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 ; rendue obligatoire par arrêté royal du 3 septembre 2026, à partir du 1er avril 2026 ; lecture par IA, pas un avis juridique.',
   'safety.refresher.past': 'Recyclage CP 124 à suivre depuis le {date}.',
   'safety.refresher.soon': 'Recyclage CP 124 à suivre dans les 30 jours, au plus tard le {date}.',
   'safety.refresher.later': 'Recyclage CP 124 à suivre au plus tard le {date}.',

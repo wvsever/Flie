@@ -75,6 +75,20 @@ A research note. It records facts and changes no decision; nothing here has been
 
 The Flemish government decree of 7 December 2018, arts. 79/1 to 79/3 (art. 79/2 from 1 January 2026, arts. 79/1 and 79/3 from 16 October 2026), lists the data that the update above recorded as not read ([legal sources](../legal-sources.md#flemish-due-diligence-in-the-chain-flemish-government-decree-of-7-december-2018)). The principal is named alongside the contractor and the intermediate contractor; the evidence concerns third-country nationals only; construction is a risk sector only for works under the declaration of works (art. 30bis, § 7, within § 9). How a contractor learns which workers are third-country nationals without asking anyone's nationality, which this ADR does not record, is unknown. A checklist recorded as dates, never documents, is proposed in [BC4](../belgian-construction-plan.md#ticket-bc4) and awaits the owner.
 
+## Update, 5 December 2026 (third reading): who is liable, from when, and what to keep
+
+A research note. It records facts and changes no decision; nothing here has been validated by a specialist.
+
+The Flemish government decisions of 26 April 2024, 28 November 2025 and 4 September 2026 and the vlaanderen.be guidance page are read ([legal sources](../legal-sources.md#flemish-chain-liability-read-5-december-2026-third-reading)).
+
+- **Start date unresolved.** The update above says the written statement is needed from 1 January 2025, following a Justel footnote. The decision of 26 April 2024, art. 2, puts the same article 6 of the decree of 27 October 2023 into force on 1 January 2026. Both dates are past, so the conflict matters only for contracts of 2025; Flie shows both until it is resolved ([open question](../open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf)).
+- **The principal and private customers.** The version of art. 12/4 that Justel calls future is in force: it names the principal from 1 January 2026, exempts a private customer unless it had prior knowledge, and limits due diligence to direct (sub)contractors in risk sectors from 19 July 2026. Construction counts only for works under the declaration of works within its thresholds (decision of 4 September 2026, art. 2), which is what [ADR 0042](0042-declaration-of-works-rule.md) already works out.
+- **The passport** is no longer asked for since 16 October 2026 (decision of 4 September 2026, art. 1).
+- **Keeping.** The guidance advises keeping the documents five years after the cooperation; the Act allows at most ten. A dates-only checklist would follow five years by default.
+- **Advice, not duty.** The guidance calls due diligence "niet verplicht, maar wordt sterk aangeraden", which matches [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681). How a contractor learns which workers are third-country nationals stays open: the guidance leaves it to the subcontractor's statement.
+
+The checklist derived from facts already recorded is proposed in [BC4](../belgian-construction-plan.md#ticket-bc4) and awaits the owner.
+
 ## Amendment: a supervisor's view of validity on the site page (4 December 2026)
 
 Status: proposed on 4 December 2026, accepted by the project owner on 5 December 2026. Register entry: [D-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd](../decisions-details.md#d-248b86cb-09bc-4dfd-a82e-6ccbfd71e3fd). The decision above stays in force except where this section says otherwise.

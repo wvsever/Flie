@@ -808,6 +808,18 @@ Record the company's contractor recognitions, and on a public project show the c
 
 **Acceptance scenario** — A synthetic €400,000 contract in category D with a class 2 recognition recorded shows "class 3 or higher needed"; recording class 3 clears it. A third-level sub-subcontractor under a subcategory shows the chain as deeper than allowed without the authority's consent. A worker gets 404.
 
+## FEAT-286aefdc-830f-4a97-853d-85b3ccfbfdff
+
+**Working hours from the work rules in planning**
+
+**Status** — Planned: proposed on 5 December 2026 from a third reading of the texts in `legal-sources/`, awaiting the owner; nothing built and nothing validated by a specialist.
+
+An administrator may type the work rules' hours once, as fixed hours or as the framework the work rules may state since 1 June 2026 (Act of 18 May 2026, art. 2). The plan then shows a quiet note on a shift outside those hours, and a one-time suggestion of the framework the last months' shifts fit. It saves the office checking shifts against the work rules by hand (estimate: 15 to 20 minutes a month for a 10-worker company) and adds one optional form. Advice only: Flie judges no work rules, files nothing and refuses no shift.
+
+**Delivery tickets** [BC32](belgian-construction-plan.md#ticket-bc32).
+
+**Acceptance scenario** — A synthetic company records "Mon–Fri, 06:00–19:00, 4–9 h a day, 40/45 h a week". A Tuesday shift 05:30–14:00 shows "starts before 06:00", a Saturday shift shows "outside your work rules" and a 10-hour day shows "above 9 h"; the plan still publishes, and clearing the settings removes every note. A worker sees none of the notes.
+
 ## FEAT-ef99d59c-91d3-4194-8db8-c0dd48dcf426
 
 **Authenticated demo reviewer and persona switching**

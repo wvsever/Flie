@@ -248,6 +248,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Progress, 5 December 2026, second reading** — [legal sources](legal-sources.md#collective-agreements-and-joint-committees-act-of-5-december-1968): two parts of the resolution are now read. CBA effective dates: an agreement made in the joint committee binds every employer in its scope fifteen days after its Gazette notice, unless a written individual contract departs from it, and a royal decree making it generally binding reaches back at most one year (Act of 5 December 1968, arts. 26 and 32). Non-PC 124 scope: the construction committee covers manual workers in the listed trades, and electricians, metal joinery, woodworking and cleaning have their own committees ([joint committee scopes](legal-sources.md#joint-committee-scopes-royal-decrees-of-4-march-1975-18-may-1973-5-july-1978-13-march-1985-and-9-february-1971)). The Gazette notice dates and the committee for white-collar staff are not recorded; [BC29](belgian-construction-plan.md#ticket-bc29) and [BC30](belgian-construction-plan.md#ticket-bc30) are proposed. Status unchanged.
 
+**Progress, 5 December 2026, third reading** — [legal sources](legal-sources.md#pc-124-wage-scales-made-binding-royal-decree-of-15-september-2026): the wage-scales agreement of 19 March 2026 and the three basic safety agreements are made generally binding, so their effective dates follow art. 32 of the Act of 5 December 1968 (1 April 2026 for the wage scales). Non-PC 124 scope: office staff fall under the auxiliary joint committee for employees unless a committee of their own applies (royal decree of 4 November 1974, art. 1). The bad-weather day is read in the royal decree of 16 December 1981; its open part is [Q-a22aa6df-29c0-48ee-ac27-cb830168ff0c](#q-a22aa6df-29c0-48ee-ac27-cb830168ff0c). The question stays open.
+
 ## Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d
 
 **Regional scope, permits and inspection evidence**
@@ -263,6 +265,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#regional-scope-permits-and-inspection-evidence): the analysis proposes closing the question on the owner's decision of 3 December 2026 (records, no rule) and opening a narrow question only when a pilot asks for one rule; the proposal awaits the owner.
 
 **Progress, 5 December 2026, second reading** — [legal sources](legal-sources.md#gipod-terms-flemish-government-decree-of-9-december-2016): the Flemish implementing decrees now read answer part of the regional evidence: the GIPOD terms (four weeks before category 2 ground works and works on the road with hindrance, the working day before category 3, the first working day after urgent ones), the KLIP implementing decree (registration only; plan validity and keeping plans on site still unread), the Flemish due-diligence data list and Mijn VerbouwPremie, and the Brussels premium annex from the Gazette images. Specialist validation is still missing. Status unchanged.
+
+**Progress, 5 December 2026, third reading** — [legal sources](legal-sources.md#works-near-transport-pipelines-royal-decree-of-21-september-1988): the federal pipelines decree of 21 September 1988 applies in all regions; the Road Code's signalling article and the 1999 signalling decree are read but repealed for Brussels and Wallonia (from 1 September 2026 and 1 March 2021), whose replacements are not saved; the Flemish chain-liability decisions and guidance are read, with the start date of the written-statement duty unresolved ([Q-f3643870-6cd7-4451-992a-17dfcad015cf](#q-f3643870-6cd7-4451-992a-17dfcad015cf)); Fedris's accident form is read. The question stays open.
 
 ## Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879
 
@@ -464,3 +468,27 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 **Evidence that closes it** — The decree and its effective date, or a specialist's written reading that none exists, recorded in [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819).
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#works-covered-by-the-welfare-acts-prior-declaration): the explanatory memorandum of the Act of 8 December 2013 (Chamber DOC 53 3053/001) names the notices meant: hyperbaric work, ionising radiation in a controlled zone, hydrogen cyanide and asbestos, and listed biological agents. No decree titled as executing art. 6ter was found. The analysis proposes closing on that reading; the proposal awaits the owner.
+
+## Q-f3643870-6cd7-4451-992a-17dfcad015cf
+
+**The start date of the Flemish written-statement duty in the chain**
+
+**Question** — Flemish art. 12/4 of the Act of 30 April 1999, inserted by art. 6 of the decree of 27 October 2023, makes a contractor liable for its direct subcontractor's illegal employment of third-country nationals unless it holds a written statement. Justel's consolidated Act gives 1 January 2025 for art. 6; the Flemish government decision of 26 April 2024, art. 2, puts the same article into force on 1 January 2026 ([legal sources](legal-sources.md#flemish-chain-liability-read-5-december-2026-third-reading)). Which date applies?
+
+**Status** — Open, recorded on 5 December 2026. **Owner** — Compliance lead. **Milestone** — Before [BC4](belgian-construction-plan.md#ticket-bc4)'s Flemish chain check shows a start date; until then Flie shows both.
+
+**Next step** — Read the decree of 27 October 2023 as published, its own entry-into-force article, and the Flemish Social Inspection's guidance, or ask the inspection.
+
+**Evidence that closes it** — The text that fixes the date, recorded in [REG-780d9ef1-f339-41fe-8732-1c158757b304](regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304). Both dates are past, so only contracts of 2025 are affected.
+
+## Q-a22aa6df-29c0-48ee-ac27-cb830168ff0c
+
+**The construction bad-weather day: once per stop, and how the fund pays its half**
+
+**Question** — The royal decree of 16 December 1981 lets the employer pay half the normal wage for the hours lost on a day a worker started and was then stopped by bad weather, when the construction workers' Fonds voor Bestaanszekerheid pays the complement (arts. 1bis and 2). The royal decree of 10 June 2001, art. 23, 3°, calls it the "first day of bad weather"; the 1981 decree does not say "first day" ([legal sources](legal-sources.md#bad-weather-wages-in-construction-royal-decree-of-16-december-1981)). Does it apply once per stop or on each such day, how does the fund pay the complement, and how does a mixed-activity company know whether its normal activity is on the decree's list?
+
+**Status** — Open, recorded on 5 December 2026. **Owner** — Payroll lead with the social secretariat. **Milestone** — Before [BC6](belgian-construction-plan.md#ticket-bc6)'s payroll label is built.
+
+**Next step** — Save the fund's statutes and rules and the PC 124 agreement on the bad-weather allowance (FOD WASO agreement search, Constructiv), and the implementing decree Justel lists for the 1981 decree.
+
+**Evidence that closes it** — Those texts read and recorded in [REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd](regulations-details.md#reg-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd), or a payroll office's written practice. Until then Flie labels the day for the payroll office and shows no amount.

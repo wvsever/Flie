@@ -144,6 +144,8 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Risk** — False compliance, penalties or payroll errors. **Mitigation** — Version, provenance, effective dates, unknown state, review, boundary tests and release gates; recheck sources before activation. **Residual** — Legal interpretation and authority changes. **Owner** — Compliance lead.
 
+**Progress, 5 December 2026, third reading** — The third reading found three ways a consolidated copy can mislead: Justel's date for the Flemish written-statement duty (1 January 2025) conflicts with the Flemish decision that sets 1 January 2026 ([Q-f3643870-6cd7-4451-992a-17dfcad015cf](open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf)); the Road Code is repealed for Brussels and Wallonia from 1 September 2026, so a national reading would be stale there; and a source description named an amending Act as the consolidated Labour Act ([legal sources](legal-sources.md#act-of-18-may-2026-on-various-labour-provisions)). Mitigation applied: each reading records the version and date of the copy, shows conflicting dates side by side, and limits a note to the regions whose text is in force and saved.
+
 ## K-e4388a39-6011-44fc-a3f5-0c915df7d8ae
 
 **Sensitive subcontractor and inspection evidence exposure**

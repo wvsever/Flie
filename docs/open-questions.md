@@ -30,3 +30,5 @@
 | [Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89) | The start date of the cleaning presence registration |
 | [Q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d](open-questions-details.md#q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d) | Where invoices may be stored |
 | [Q-98f06965-9fd5-424c-9d6c-6769fd087803](open-questions-details.md#q-98f06965-9fd5-424c-9d6c-6769fd087803) | Which works the Welfare Act's prior declaration covers |
+| [Q-f3643870-6cd7-4451-992a-17dfcad015cf](open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf) | The start date of the Flemish written-statement duty in the chain |
+| [Q-a22aa6df-29c0-48ee-ac27-cb830168ff0c](open-questions-details.md#q-a22aa6df-29c0-48ee-ac27-cb830168ff0c) | The construction bad-weather day: once per stop, and how the fund pays its half |

@@ -73,4 +73,5 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-2d6e445e-65e1-4c11-9b9b-6788f1c30d52](feature-details.md#feat-2d6e445e-65e1-4c11-9b9b-6788f1c30d52) | Joint committee and worker category per engagement |
 | [FEAT-85091cbf-513c-4ffd-acc7-4ddcec016715](feature-details.md#feat-85091cbf-513c-4ffd-acc7-4ddcec016715) | Collective-agreement sources for rates and dates |
 | [FEAT-8b5da61b-3ee3-45d4-abfb-a47706cf4a50](feature-details.md#feat-8b5da61b-3ee3-45d4-abfb-a47706cf4a50) | Public contract recognition and subcontracting chain advice |
+| [FEAT-286aefdc-830f-4a97-853d-85b3ccfbfdff](feature-details.md#feat-286aefdc-830f-4a97-853d-85b3ccfbfdff) | Working hours from the work rules in planning |
 | [FEAT-ef99d59c-91d3-4194-8db8-c0dd48dcf426](feature-details.md#feat-ef99d59c-91d3-4194-8db8-c0dd48dcf426) | Authenticated demo reviewer and persona switching |
