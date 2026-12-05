@@ -83,7 +83,15 @@ test('Tom Wouters reviews weeks, the approval history and work to accept', async
 
   await page.goto('/timesheets');
   await page.getByRole('button', { name: 'Vorige week' }).click();
-  await expect(card(page, 'Ruben François').getByText('Niet ingediend')).toBeVisible();
+  const ruben = card(page, 'Ruben François');
+  await expect(ruben.getByText('Niet ingediend')).toBeVisible();
+  // He stayed until 21:30 on Thursday: working-time notes, advice only (BC22, ADR 0044).
+  await expect(ruben.getByTestId('working-time-hint')).toBeVisible();
+  await ruben.getByRole('button', { name: 'Corrigeren' }).click();
+  const notes = ruben.getByRole('region', { name: 'Opmerkingen over arbeidstijd' });
+  await expect(notes).toContainText('boven de grens van 11 uur (art. 27)');
+  await expect(notes).toContainText('Arbeid tussen 20 en 6 uur');
+  await ruben.getByRole('button', { name: 'Corrigeren' }).click();
   await expect(card(page, 'Wim Hermans').getByText('Ingediend', { exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'Vorige week' }).click();

@@ -286,6 +286,37 @@ export const pagesEn = {
     'Part of this week is at sites you do not supervise; an administrator approves it.',
   'time.handIn': 'Hand in this week',
   'time.handedIn': 'Week handed in for review.',
+  'workingTime.hint': 'Working-time notes from the daily totals: {count}',
+  'workingTime.title': 'Working-time notes',
+  'workingTime.intro':
+    'Advice from the recorded time against the Labour Act. Nothing is refused, paid or filed, and Flie does not know which derogations the company relies on.',
+  'workingTime.none': 'No notes for this week.',
+  'workingTime.source':
+    'Labour Act of 16 March 1971 and Public Holidays Act of 4 January 1974, as read by the project; not checked by a specialist.',
+  'workingTime.dayCeiling': '{day}: {hours}, above the 11-hour ceiling (art. 27)',
+  'workingTime.weekCeiling': '{hours} this week, above the 50-hour ceiling (art. 27)',
+  'workingTime.dayNormal': 'Above 8 hours on {count} days: {days} (art. 19)',
+  'workingTime.weekNormal': '{hours} this week, above 40 hours (art. 19)',
+  'workingTime.shortRest':
+    '{day}: {hours} of rest before the first start, less than 11 hours (art. 38ter)',
+  'workingTime.noBreak': '{day}: {hours} without a break (art. 38quater)',
+  'workingTime.sunday': '{day}: {hours} of Sunday work (art. 11)',
+  'workingTime.holiday': '{day}: {hours} of work on {name}',
+  'workingTime.night': 'Work between 20:00 and 06:00 on {days} (art. 35)',
+  'workingTime.open': '{day}: a session is still open, so its time is not counted',
+  'workingTime.next.ceiling': 'Allowed only for an accident or urgent work. Check the entries.',
+  'workingTime.next.derogation':
+    'Check whether a derogation applies, such as a sector agreement or the work rules.',
+  'workingTime.next.break': 'A break is due once work goes beyond six hours. Check the entries.',
+  'workingTime.next.sundayFull':
+    'Sunday work is allowed only in the cases the Act lists; if one applies, a full day of catch-up rest is due by {date} (art. 16).',
+  'workingTime.next.sundayHalf':
+    'Sunday work is allowed only in the cases the Act lists; if one applies, at least half a day of catch-up rest is due by {date} (art. 16).',
+  'workingTime.next.holiday':
+    'Catch-up rest is due within six weeks, by {date} (Public Holidays Act, art. 11).',
+  'workingTime.next.night':
+    'Night work is allowed only in the cases the Act lists. Check whether one applies.',
+  'workingTime.next.open': 'Add the missing stop below, or ask the worker to stop the session.',
   'corrections.open': 'Correct',
   'corrections.entries': 'Entries this week',
   'corrections.added': 'added by a reviewer',
