@@ -59,6 +59,8 @@ Demo data records the roofer's latest check this morning, so it shows as checked
 
 RSZ's guidance, read later that day, names art. 15/1 of royal decree no. 38 of 27 July 1967 as the basis of the RSVZ 15% (works in immovable property only) and describes the 50% cap as how RSZ publishes the status, hiding the RSVZ part while the debt stays owed; the fine for a missed tax withholding is double the amount (art. 393 of the Income Tax Code). Still not recorded, and still not built: the wording of art. 15/1 and whether the 50% cap is law, retention of the proof ([Q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b](../open-questions-details.md#q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b)), and any amount, payment warning or service call.
 
+Correction, 5 December 2026 (law check): the paragraph above is out of date. Art. 15/1 has since been read (see the update above): no saved text sets a 50% cap as such; the cap follows from the exclusion RSZ and RSVZ describe. The RSVZ start on 30 October 2026 and its phasing come from RSVZ's page only; no saved text sets them. The fine of double the missed tax withholding is verified (Income Tax Code, art. 393).
+
 ## Amendment: employers' numbers, and a link from the dossier (4 December 2026)
 
 Status: accepted by the project owner on 5 December 2026. Built locally with synthetic data. Follows the owner's rule that legal features reuse what Flie holds ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
