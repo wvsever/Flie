@@ -75,3 +75,4 @@
 | [D-0359eb14-84ab-4728-8281-2b058bb3f0fe](decisions-details.md#d-0359eb14-84ab-4728-8281-2b058bb3f0fe) | BC22 to BC28 join the Belgian construction scope |
 | [D-a3ed2802-fc60-4789-a6de-92a02ebc42f4](decisions-details.md#d-a3ed2802-fc60-4789-a6de-92a02ebc42f4) | A Catena adapter, off by default, reading first, qualified by a company |
 | [D-e93d06d7-c357-412e-bac6-2054e437c246](decisions-details.md#d-e93d06d7-c357-412e-bac6-2054e437c246) | The BC tickets are built to their full depth, not stopped at the manual step |
+| [D-bf59c872-9df9-4bde-b484-8a3a0a404375](decisions-details.md#d-bf59c872-9df9-4bde-b484-8a3a0a404375) | Flie may suggest withholding and pay amounts, never pay or file them |

@@ -1009,3 +1009,22 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC1 to BC28 and BE1 to BE3. D-A and D-C of the same analysis, which applied D-P to official attendance and to agency and posted workers, are to be read against this decision.
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#implementation-gates)
+
+## D-bf59c872-9df9-4bde-b484-8a3a0a404375
+
+**Flie may suggest withholding and pay amounts, never pay or file them**
+
+**Status** — Decided by the project owner on 5 December 2026. Declines D-H and D-I of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner); follows [D-e93d06d7-c357-412e-bac6-2054e437c246](#d-e93d06d7-c357-412e-bac6-2054e437c246) (full depth).
+
+**Decision and reason** — Flie may work out and show a suggested amount where the law gives one, so the office does not compute it by hand:
+
+- **Withholding (BC3, BC10):** a suggested amount to withhold on an invoice or payment, from the outcome of the official service recorded for the counterparty (by hand or, later, by an adapter) and the rates, caps and certificates of the texts read (art. 30bis of the Act of 27 June 1969, arts. 53 to 59 of the Recovery Code, art. 15/1 of royal decree no. 38; [legal sources](legal-sources.md#what-the-texts-say)), with the 50% total and the regimes' exclusions.
+- **Pay (BC5, BC22):** suggested statutory amounts and rates, such as PC 124 travel and mobility allowances or overtime counts, from versioned tables that each carry their source (the collective agreement, its registration number and effective dates) for the payroll export.
+
+**Conditions** — A suggestion is shown as a suggestion, with the rule version, inputs and source it came from, and the office confirms or changes it; the confirmed figure is what is kept. Flie never moves money, makes a payment, files a declaration or sends pay to anyone. A rate or amount ships only when its instrument and effective date are recorded; where a table is missing (for example PC 124 hourly wages or the A and B travel scales, not yet saved), the suggestion says unknown and the company may enter its own value with its date. Nothing is validated by a specialist; the payroll office and the company's accountant remain responsible for what is paid. A kept suggestion never changes when a rule version changes later.
+
+**Alternatives considered** — D-H and D-I: no amount at all, leaving every figure to the official service and the payroll office.
+
+**Affected tickets** — BC3, BC5, BC10, BC22, and the payroll export of [ADR 0023](adr/0023-payroll-mappings.md). Replaces the sentence of [D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00](#d-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00) that an accountant reviews the withholding table before a rule: a rule now needs its recorded instruments, and its suggestions are labelled as not validated.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#implementation-gates)
