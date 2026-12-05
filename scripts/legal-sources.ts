@@ -48,7 +48,7 @@ interface LegalSource {
 const SOURCES: readonly LegalSource[] = [
   {
     id: 'welfare-act-1996',
-    title: 'Act of 4 August 1996 on well-being at work, consolidated (arts. 31bis to 31octies)',
+    title: 'Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octies)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1996/08/04/1996012650/justel',
     how: 'browser',
     sha256: '8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a',
@@ -925,6 +925,30 @@ const SOURCES: readonly LegalSource[] = [
     how: 'fetch',
     ext: 'html',
     sha256: 'd728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0',
+  },
+  {
+    id: 'threshold-royal-decree-2016-02-15',
+    title: 'Royal decree of 15 February 2016 executing art. 31bis, para. 2 of the Welfare Act of 4 August 1996 (EUR 500,000 attendance registration threshold, in force 1 March 2016), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2016/02/15/2016022061/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '47b5d4b99062bd676e21d1b3267ced76d2c631df6f1a1e2abe2f36fb28b5a7d6',
+  },
+  {
+    id: 'vat-code-art-53',
+    title: 'VAT Code art. 53 (incl. para. 2bis structured electronic invoices), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/773cb22d-053e-4d4d-ae1f-7ddadab87d78',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'd3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca',
+  },
+  {
+    id: 'self-employed-statute-royal-decree-38-1967',
+    title: 'Royal decree no. 38 of 27 July 1967 on the social statute of the self-employed (incl. art. 15/1 RSVZ withholding), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1967/07/27/1967072702/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'b4e2db503b93247e484e760dfa1a476cad2e8d8bc5b813afae34b95349291dee',
   },
 ];
 
