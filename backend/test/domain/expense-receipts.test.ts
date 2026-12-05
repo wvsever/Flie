@@ -2,14 +2,19 @@ import { describe, expect, it } from 'vitest';
 import {
   assignedPeriods,
   decidable,
+  isReceiptRetentionDays,
   readDecision,
   readReceiptDetails,
   readResubmission,
+  RECEIPT_RETENTION_DAYS_DEFAULT,
+  receiptHasExpired,
+  receiptRetentionCutoff,
   resubmissionFingerprint,
   resubmittable,
   sameDetails,
   stateAfter,
 } from '../../src/domain/expense-receipts';
+import { DEFAULT_PHOTO_POLICY } from '../../src/domain/photos';
 
 // BC14 first slice, ADR 0037.
 
@@ -193,5 +198,39 @@ describe('the days a receipt may be for', () => {
         TODAY,
       ),
     ).toEqual([]);
+  });
+});
+
+describe('receipt retention (ADR 0037 amendment of 5 December 2026)', () => {
+  const NOW = '2034-12-05T03:17:00.000Z';
+  const decidedDaysAgo = (days: number): string =>
+    new Date(Date.parse(NOW) - days * 86_400_000).toISOString();
+
+  it('defaults to eight years, apart from the two years of work-order photos', () => {
+    expect(RECEIPT_RETENTION_DAYS_DEFAULT).toBe(2922);
+    expect(DEFAULT_PHOTO_POLICY.receiptRetentionDays).toBe(2922);
+    expect(DEFAULT_PHOTO_POLICY.retentionDays).toBe(730);
+  });
+
+  it('accepts whole days from 30 to 3650 only', () => {
+    for (const days of [30, 730, 2922, 3650]) expect(isReceiptRetentionDays(days)).toBe(true);
+    for (const days of [29, 3651, 0, -1, 2922.5, Number.NaN, '2922', null, undefined])
+      expect(isReceiptRetentionDays(days)).toBe(false);
+  });
+
+  it('deletes a decided receipt only once the whole period has passed since the decision', () => {
+    for (const state of ['approved', 'rejected'] as const) {
+      expect(receiptHasExpired({ state, decidedAt: decidedDaysAgo(2923) }, NOW, 2922)).toBe(true);
+      expect(receiptHasExpired({ state, decidedAt: decidedDaysAgo(2922) }, NOW, 2922)).toBe(false);
+      expect(receiptHasExpired({ state, decidedAt: decidedDaysAgo(731) }, NOW, 2922)).toBe(false);
+      expect(receiptHasExpired({ state, decidedAt: decidedDaysAgo(731) }, NOW, 730)).toBe(true);
+    }
+    expect(receiptRetentionCutoff(NOW, 2922)).toBe(decidedDaysAgo(2922));
+  });
+
+  it('never deletes a receipt waiting for a decision, or a reservation, by age', () => {
+    for (const state of ['submitted', 'reserved'] as const)
+      expect(receiptHasExpired({ state, decidedAt: decidedDaysAgo(4000) }, NOW, 30)).toBe(false);
+    expect(receiptHasExpired({ state: 'approved', decidedAt: null }, NOW, 30)).toBe(false);
   });
 });

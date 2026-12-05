@@ -23,6 +23,7 @@ import {
   readDecision,
   readReceiptDetails,
   readResubmission,
+  receiptRetentionCutoff,
   RESUBMISSIONS_MAX,
   resubmissionFingerprint,
   resubmittable,
@@ -653,9 +654,10 @@ export async function sweepReceiptReservations(
 }
 
 /**
- * Deletes decided receipts, image and record, once the photo retention period has passed since
- * the decision. A receipt waiting for a decision is never deleted here. Objects go first, so a
- * failure leaves the records for the next run. Safe to repeat.
+ * Deletes decided receipts, image and record, once the receipt retention period (its own
+ * setting, not the photos') has passed since the decision. A receipt waiting for a decision is
+ * never deleted here. Objects go first, so a failure leaves the records for the next run. Safe to
+ * repeat.
  */
 export async function sweepExpiredReceipts(
   deps: ExpenseReceiptDeps,
@@ -663,7 +665,7 @@ export async function sweepExpiredReceipts(
   maxPerRun = 200,
 ): Promise<number> {
   const policy = (await deps.photos.getPolicy()) ?? DEFAULT_PHOTO_POLICY;
-  const before = new Date(Date.parse(now) - policy.retentionDays * 86_400_000).toISOString();
+  const before = receiptRetentionCutoff(now, policy.receiptRetentionDays);
   let removed = 0;
   while (removed < maxPerRun) {
     const batch = await deps.expenseReceipts.expired(before, Math.min(100, maxPerRun - removed));

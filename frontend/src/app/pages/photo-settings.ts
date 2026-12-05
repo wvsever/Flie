@@ -12,6 +12,7 @@ import { I18n } from '../i18n/i18n.service';
 interface PhotoPolicy {
   readonly retentionDays: number;
   readonly budgetBytes: number;
+  readonly receiptRetentionDays: number;
   readonly version: number;
   readonly storedBytes: number;
   readonly photoCount: number;
@@ -19,7 +20,10 @@ interface PhotoPolicy {
 
 const MIB = 1024 * 1024;
 
-/** Photo retention and the storage budget, with how much is used now. */
+/**
+ * Photo retention, the storage budget with how much is used now, and how long decided expense
+ * receipts are kept (their own period, ADR 0037 amendment of 5 December 2026).
+ */
 @Component({
   selector: 'flie-photo-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -84,6 +88,24 @@ const MIB = 1024 * 1024;
           </div>
         </div>
         <p class="muted small">{{ i18n.t('settings.photoHint') }}</p>
+        <div class="field">
+          <label class="field-label" for="receipt-retention">{{
+            i18n.t('settings.receiptRetention')
+          }}</label>
+          <input
+            id="receipt-retention"
+            type="number"
+            min="30"
+            max="3650"
+            required
+            aria-describedby="receipt-retention-reference"
+            [value]="receiptDays()"
+            (input)="receiptDays.set(+$any($event.target).value)"
+          />
+          <span id="receipt-retention-reference" class="muted small">{{
+            i18n.t('settings.receiptRetentionReference')
+          }}</span>
+        </div>
       }
       @if (message(); as message) {
         <p
@@ -106,6 +128,7 @@ export class PhotoSettings implements OnInit {
   protected readonly policy = signal<PhotoPolicy | null>(null);
   protected readonly days = signal(730);
   protected readonly budgetMb = signal(8192);
+  protected readonly receiptDays = signal(2922);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   protected readonly percent = computed(() => {
@@ -129,6 +152,7 @@ export class PhotoSettings implements OnInit {
     this.policy.set(policy);
     this.days.set(policy.retentionDays);
     this.budgetMb.set(Math.round(policy.budgetBytes / MIB));
+    this.receiptDays.set(policy.receiptRetentionDays);
   }
 
   private async load(): Promise<void> {
@@ -151,6 +175,7 @@ export class PhotoSettings implements OnInit {
         await this.api.send<PhotoPolicy>('PUT', '/photo-policy', {
           retentionDays: this.days(),
           budgetMb: this.budgetMb(),
+          receiptRetentionDays: this.receiptDays(),
           version: current.version,
         }),
       );

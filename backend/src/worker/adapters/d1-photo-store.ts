@@ -275,12 +275,24 @@ export class D1PhotoStore implements PhotoStore {
 
   async getPolicy(): Promise<PhotoPolicy | null> {
     const rows = await this.db
-      .prepare('SELECT retention_days, budget_bytes, version FROM photo_policy WHERE id = 1')
-      .all<{ retention_days: number; budget_bytes: number; version: number }>();
+      .prepare(
+        'SELECT retention_days, budget_bytes, receipt_retention_days, version FROM photo_policy WHERE id = 1',
+      )
+      .all<{
+        retention_days: number;
+        budget_bytes: number;
+        receipt_retention_days: number;
+        version: number;
+      }>();
     const row = rows.results[0];
     return row === undefined
       ? null
-      : { retentionDays: row.retention_days, budgetBytes: row.budget_bytes, version: row.version };
+      : {
+          retentionDays: row.retention_days,
+          budgetBytes: row.budget_bytes,
+          receiptRetentionDays: row.receipt_retention_days,
+          version: row.version,
+        };
   }
 
   async savePolicy(
@@ -293,25 +305,47 @@ export class D1PhotoStore implements PhotoStore {
       expectedVersion === 0
         ? this.db
             .prepare(
-              `INSERT INTO photo_policy (id, retention_days, budget_bytes, version, updated_by, updated_at)
-               VALUES (1, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+              `INSERT INTO photo_policy (id, retention_days, budget_bytes, receipt_retention_days, version, updated_by, updated_at)
+               VALUES (1, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
             )
-            .bind(policy.retentionDays, policy.budgetBytes, actorId, at)
+            .bind(
+              policy.retentionDays,
+              policy.budgetBytes,
+              policy.receiptRetentionDays,
+              actorId,
+              at,
+            )
         : this.db
             .prepare(
-              `UPDATE photo_policy SET retention_days = ?, budget_bytes = ?, version = version + 1, updated_by = ?, updated_at = ?
+              `UPDATE photo_policy SET retention_days = ?, budget_bytes = ?, receipt_retention_days = ?,
+                 version = version + 1, updated_by = ?, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
-            .bind(policy.retentionDays, policy.budgetBytes, actorId, at, expectedVersion);
+            .bind(
+              policy.retentionDays,
+              policy.budgetBytes,
+              policy.receiptRetentionDays,
+              actorId,
+              at,
+              expectedVersion,
+            );
     const [result] = await this.db.batch([
       write,
       this.db
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
-           SELECT ?, ?, 'photo-policy.update', 'photo-policy', '1', ?, json_object('retentionDays', ?, 'budgetBytes', ?)
+           SELECT ?, ?, 'photo-policy.update', 'photo-policy', '1', ?,
+             json_object('retentionDays', ?, 'budgetBytes', ?, 'receiptRetentionDays', ?)
            WHERE changes() = 1`,
         )
-        .bind(this.newId(), actorId, at, policy.retentionDays, policy.budgetBytes),
+        .bind(
+          this.newId(),
+          actorId,
+          at,
+          policy.retentionDays,
+          policy.budgetBytes,
+          policy.receiptRetentionDays,
+        ),
     ]);
     return (result?.meta.changes ?? 0) === 1;
   }

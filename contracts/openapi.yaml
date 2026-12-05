@@ -4822,18 +4822,18 @@ paths:
   /photo-policy:
     get:
       operationId: getPhotoPolicy
-      summary: Photo retention and storage budget, with current usage (administrators).
+      summary: Photo and receipt retention and the storage budget, with current usage (administrators).
       responses:
         '200':
-          description: The policy; defaults (730 days, 8 GiB) until an administrator saves one.
+          description: The policy; defaults (photos 730 days, decided receipts 2922 days, 8 GiB) until an administrator saves one.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/PhotoPolicy' }
         '403': { $ref: '#/components/responses/Problem' }
     put:
       operationId: updatePhotoPolicy
-      summary: Change photo retention and the storage budget (administrators).
-      description: version is the one read (0 before the first save); otherwise 409 version-mismatch.
+      summary: Change photo and receipt retention and the storage budget (administrators).
+      description: version is the one read (0 before the first save); otherwise 409 version-mismatch. Without receiptRetentionDays the stored receipt period is kept.
       requestBody:
         required: true
         content:
@@ -4844,6 +4844,7 @@ paths:
               properties:
                 retentionDays: { type: integer, minimum: 30, maximum: 3650 }
                 budgetMb: { type: integer, minimum: 100, maximum: 1048576 }
+                receiptRetentionDays: { type: integer, minimum: 30, maximum: 3650 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -6808,10 +6809,12 @@ components:
         publishedAt: { type: string, format: date-time }
     PhotoPolicy:
       type: object
-      required: [retentionDays, budgetBytes, version, storedBytes, photoCount]
+      required: [retentionDays, budgetBytes, receiptRetentionDays, version, storedBytes, photoCount]
       properties:
         retentionDays: { type: integer }
         budgetBytes: { type: integer }
+        receiptRetentionDays:
+          { type: integer, description: Days a decided expense receipt is kept after its decision. }
         version: { type: integer, minimum: 0 }
         storedBytes: { type: integer, description: Photos stored or being uploaded. }
         photoCount: { type: integer }

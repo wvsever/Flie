@@ -845,6 +845,9 @@ export const pagesNl: PageMessages = {
   'settings.photoHint':
     'Uploads worden geweigerd voor het budget bereikt is. Foto’s van aanvaarde werkbonnen ouder dan de termijn worden ’s nachts verwijderd; foto’s van open werk nooit.',
   'settings.photoSaved': 'Foto-instellingen opgeslagen.',
+  'settings.receiptRetention': 'Besliste onkostenbonnen bewaren (dagen)',
+  'settings.receiptRetentionReference':
+    'Boekhoudkundige verantwoordingsstukken worden 7 jaar bewaard (Btw-wetboek art. 60, Wetboek van economisch recht art. III.86), tot het einde van het 7de jaar na het belastbaar tijdperk (WIB 92 art. 315). Uw boekhouder beslist of een foto van een bon een te bewaren stuk is.',
   'settings.records': 'Bewaartermijnen',
   'settings.recordYears': 'Tijdsregistraties bewaren',
   'settings.recordNotSet': 'Niet ingesteld: alles bewaren',

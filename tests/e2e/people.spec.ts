@@ -102,12 +102,17 @@ test('an administrator sees photo storage use and changes how long photos are ke
   const photos = page.getByRole('form', { name: 'Photo storage' });
   await expect(photos).toContainText(/MB of \d[\d,.]* MB used/);
   await photos.getByLabel('Keep photos for (days)').fill('365');
+  // Decided expense receipts have their own period, eight years by default, with the legal reference.
+  const receipts = photos.getByLabel('Keep decided expense receipts for (days)');
+  await expect(receipts).toHaveValue('2922');
+  await expect(receipts).toHaveAccessibleDescription(/Income Tax Code art\. 315.*accountant/);
+  await receipts.fill('3000');
   await photos.getByRole('button', { name: 'Save' }).click();
   await expect(photos.getByRole('status')).toContainText('Photo settings saved.');
   await page.reload();
-  await expect(
-    page.getByRole('form', { name: 'Photo storage' }).getByLabel('Keep photos for (days)'),
-  ).toHaveValue('365');
+  const reloaded = page.getByRole('form', { name: 'Photo storage' });
+  await expect(reloaded.getByLabel('Keep photos for (days)')).toHaveValue('365');
+  await expect(reloaded.getByLabel('Keep decided expense receipts for (days)')).toHaveValue('3000');
   await expectNoAxeViolations(page);
 });
 

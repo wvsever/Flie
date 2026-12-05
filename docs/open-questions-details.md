@@ -399,6 +399,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#how-long-receipt-photos-are-kept): the copies show that seven years was restored by the Act of 18 December 2025 after ten years from 1 January 2023. The analysis proposes a separate receipts retention of 8 years by default and leaving whether the photo is the kept copy to a pilot's accountant; the proposal awaits the owner.
 
+**Progress, 5 December 2026 (setting built)** — The owner accepted a retention setting of its own for decided receipts ([ADR 0037 amendment](adr/0037-expense-receipts.md#proposed-amendment-a-retention-setting-for-decided-receipts-5-december-2026), checklist item 32), built locally: **Settings → Photo storage** has **Keep decided expense receipts for (days)**, 30 to 3,650, 8 years (2,922 days) by default, with one line naming VAT Code art. 60, Economic Law Code art. III.86 and Income Tax Code art. 315 and saying that the company's accountant decides whether a receipt photo is a kept document. The nightly run deletes decided receipts only after that period; work-order photos keep their own (migration `0063`). This answers the question of a separate period. It stays open only for the default, which follows the owner's decision on D-K; whether a photo is the kept copy stays with each company's accountant.
+
 ## Q-ffecc6f5-561d-4cf0-9a89-9155f2253d13
 
 **What the Law of 22 July 2026 changes in building contracts**

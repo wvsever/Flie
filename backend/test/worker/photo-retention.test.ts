@@ -85,6 +85,7 @@ describe('photo policy', () => {
     const before = await json<{
       retentionDays: number;
       budgetBytes: number;
+      receiptRetentionDays: number;
       version: number;
       storedBytes: number;
       photoCount: number;
@@ -92,6 +93,7 @@ describe('photo policy', () => {
     expect(before).toEqual({
       retentionDays: 730,
       budgetBytes: 8 * 1024 ** 3,
+      receiptRetentionDays: 2922,
       version: 0,
       storedBytes: 1000,
       photoCount: 1,
@@ -104,6 +106,8 @@ describe('photo policy', () => {
     expect(await json(saved)).toMatchObject({
       retentionDays: 365,
       budgetBytes: 500 * 1024 ** 2,
+      // A form that does not send the receipt period keeps it.
+      receiptRetentionDays: 2922,
       version: 1,
     });
     const stale = await call('/api/v1/photo-policy', {
@@ -183,5 +187,136 @@ describe('photo retention', () => {
     ).first<{ n: number }>();
     expect(again?.n).toBe(1);
     expect(await exists(justInside.id)).toBe(true);
+  });
+});
+
+/** A decided receipt with its stored photo, decided `ageDays` ago. */
+async function decidedReceipt(
+  ageDays: number,
+  state: 'approved' | 'rejected' = 'approved',
+): Promise<{ id: string; key: string }> {
+  const id = crypto.randomUUID();
+  const key = `receipts/${crypto.randomUUID()}`;
+  const at = new Date(Date.now() - ageDays * DAY).toISOString();
+  await env.FILES.put(key, JPEG);
+  await env.DB.prepare(
+    "INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category, object_key, content_type, size_bytes, sha256, state, decision_reason, decided_by, decided_at, created_at, submitted_at) VALUES (?, ?, ?, ?, 1250, 'parking', ?, 'image/jpeg', ?, ?, ?, ?, ?, ?, ?, ?)",
+  )
+    .bind(
+      id,
+      DEMO.employee,
+      HARBOUR,
+      at.slice(0, 10),
+      key,
+      JPEG.byteLength,
+      'c'.repeat(64),
+      state,
+      state === 'rejected' ? 'Not a company cost (demo)' : null,
+      DEMO.admin,
+      at,
+      at,
+      at,
+    )
+    .run();
+  return { id, key };
+}
+
+const receiptExists = async (id: string): Promise<boolean> =>
+  (await env.DB.prepare('SELECT id FROM expense_receipts WHERE id = ?').bind(id).first()) !== null;
+
+describe('receipt retention setting (ADR 0037 amendment of 5 December 2026)', () => {
+  it('only an administrator changes it, within 30 to 3650 whole days, and the change is audited', async () => {
+    const put = (cookie: string, receiptRetentionDays: unknown, version: number) =>
+      call('/api/v1/photo-policy', {
+        method: 'PUT',
+        cookie,
+        body: { retentionDays: 730, budgetMb: 8192, receiptRetentionDays, version },
+      });
+    for (const userId of [DEMO.supervisor, DEMO.employee])
+      expect((await put(await signIn(userId), 30, 0)).status).toBe(403);
+    expect((await put('', 30, 0)).status).toBe(401);
+    for (const days of [29, 3651, 2922.5, '2922', null]) {
+      const refused = await put(admin, days, 0);
+      expect(refused.status).toBe(422);
+      expect(await json(refused)).toMatchObject({ field: 'receiptRetentionDays' });
+    }
+    expect(await env.DB.prepare('SELECT count(*) AS n FROM photo_policy').first('n')).toBe(0);
+
+    expect(await json(await put(admin, 30, 0))).toMatchObject({
+      retentionDays: 730,
+      receiptRetentionDays: 30,
+      version: 1,
+    });
+    expect(await json(await put(admin, 3650, 1))).toMatchObject({
+      receiptRetentionDays: 3650,
+      version: 2,
+    });
+    // Saving the photo settings without the receipt period keeps it.
+    const kept = await call('/api/v1/photo-policy', {
+      method: 'PUT',
+      cookie: admin,
+      body: { retentionDays: 400, budgetMb: 8192, version: 2 },
+    });
+    expect(await json(kept)).toMatchObject({ retentionDays: 400, receiptRetentionDays: 3650 });
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'photo-policy.update' ORDER BY occurred_at, rowid",
+    ).all<{ metadata: string }>();
+    expect(
+      audit.results.map(
+        (row) =>
+          (JSON.parse(row.metadata) as { receiptRetentionDays: number }).receiptRetentionDays,
+      ),
+    ).toEqual([30, 3650, 3650]);
+  });
+
+  it('an installation that saved photo settings before migration 0063 keeps receipts eight years', async () => {
+    await env.DB.prepare(
+      "INSERT INTO photo_policy (id, retention_days, budget_bytes, version, updated_by, updated_at) VALUES (1, 365, 104857600, 1, ?, '2026-01-05T08:00:00Z')",
+    )
+      .bind(DEMO.admin)
+      .run();
+    expect(await json(await call('/api/v1/photo-policy', { cookie: admin }))).toMatchObject({
+      retentionDays: 365,
+      receiptRetentionDays: 2922,
+    });
+  });
+
+  it('the cleanup deletes receipts only after the receipt period, and photos after the photo period', async () => {
+    const accepted = await order('accepted');
+    // Defaults: photos 730 days, receipts 2,922 days.
+    const oldPhoto = await storedPhoto(accepted, 731);
+    const youngPhoto = await storedPhoto(accepted, 729);
+    const pastPhotoPeriod = await decidedReceipt(731);
+    const rejectedPastPhotoPeriod = await decidedReceipt(2000, 'rejected');
+    const pastReceiptPeriod = await decidedReceipt(2923);
+    const rejectedPastReceiptPeriod = await decidedReceipt(2923, 'rejected');
+    const justInside = await decidedReceipt(2921);
+
+    await runMaintenance();
+    expect(await exists(oldPhoto.id)).toBe(false);
+    expect(await env.FILES.head(oldPhoto.key)).toBeNull();
+    expect(await exists(youngPhoto.id)).toBe(true);
+    for (const kept of [pastPhotoPeriod, rejectedPastPhotoPeriod, justInside]) {
+      expect(await receiptExists(kept.id)).toBe(true);
+      expect(await env.FILES.head(kept.key)).not.toBeNull();
+    }
+    for (const gone of [pastReceiptPeriod, rejectedPastReceiptPeriod]) {
+      expect(await receiptExists(gone.id)).toBe(false);
+      expect(await env.FILES.head(gone.key)).toBeNull();
+    }
+
+    // A shorter receipt period than the photos': receipts go first, photos stay.
+    await call('/api/v1/photo-policy', {
+      method: 'PUT',
+      cookie: admin,
+      body: { retentionDays: 3650, budgetMb: 8192, receiptRetentionDays: 30, version: 0 },
+    });
+    const recent = await decidedReceipt(29);
+    await runMaintenance();
+    expect(await receiptExists(pastPhotoPeriod.id)).toBe(false);
+    expect(await env.FILES.head(pastPhotoPeriod.key)).toBeNull();
+    expect(await receiptExists(justInside.id)).toBe(false);
+    expect(await receiptExists(recent.id)).toBe(true);
+    expect(await exists(youngPhoto.id)).toBe(true);
   });
 });

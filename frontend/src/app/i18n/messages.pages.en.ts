@@ -837,6 +837,9 @@ export const pagesEn = {
   'settings.photoHint':
     'Uploads are refused before the budget is reached. Photos of accepted work orders older than the period are deleted each night; photos of open work are never deleted.',
   'settings.photoSaved': 'Photo settings saved.',
+  'settings.receiptRetention': 'Keep decided expense receipts for (days)',
+  'settings.receiptRetentionReference':
+    'Bookkeeping supporting documents are kept 7 years (VAT Code art. 60, Economic Law Code art. III.86), until the end of the 7th year after the taxable period (Income Tax Code art. 315). Your accountant decides whether a receipt photo is a kept document.',
   'settings.records': 'Record retention',
   'settings.recordYears': 'Keep time records for',
   'settings.recordNotSet': 'Not set: keep everything',

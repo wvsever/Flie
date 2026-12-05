@@ -859,6 +859,9 @@ export const pagesFr: PageMessages = {
   'settings.photoHint':
     'Les envois sont refusés avant d’atteindre le budget. Les photos des bons acceptés plus anciennes que la période sont supprimées chaque nuit ; celles du travail en cours jamais.',
   'settings.photoSaved': 'Paramètres photo enregistrés.',
+  'settings.receiptRetention': 'Conserver les justificatifs de frais décidés (jours)',
+  'settings.receiptRetentionReference':
+    'Les pièces justificatives comptables sont conservées 7 ans (Code TVA art. 60, Code de droit économique art. III.86), jusqu’à la fin de la 7e année suivant la période imposable (CIR 92 art. 315). Votre comptable décide si la photo d’un justificatif est une pièce à conserver.',
   'settings.records': 'Durées de conservation',
   'settings.recordYears': 'Conserver les relevés de temps',
   'settings.recordNotSet': 'Non défini : tout conserver',

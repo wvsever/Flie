@@ -30,6 +30,45 @@ export const SPENT_ON_MAX_AGE_DAYS = 366;
 /** Receipts waiting for a decision that one person may hold at once, so a phone cannot flood the review. */
 export const OPEN_RECEIPTS_PER_PERSON = 50;
 
+/**
+ * How long a decided receipt and its photo are kept after the decision (ADR 0037 amendment of
+ * 5 December 2026). Eight years by default: bookkeeping supporting documents are kept seven years
+ * (VAT Code art. 60, Economic Law Code art. III.86), and the Income Tax Code (art. 315) counts to
+ * the end of the seventh year after the taxable period. Whether a receipt photo is such a document
+ * is for the company's accountant; the administrator changes the period in Settings.
+ */
+export const RECEIPT_RETENTION_DAYS_DEFAULT = 2922;
+export const RECEIPT_RETENTION_DAYS_RANGE = [30, 3650] as const;
+
+/** True for a whole number of days the administrator may choose for decided receipts. */
+export function isReceiptRetentionDays(value: unknown): value is number {
+  return (
+    typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= RECEIPT_RETENTION_DAYS_RANGE[0] &&
+    value <= RECEIPT_RETENTION_DAYS_RANGE[1]
+  );
+}
+
+/** Receipts decided before this instant have passed their retention period at `now`. */
+export function receiptRetentionCutoff(now: string, retentionDays: number): string {
+  return new Date(Date.parse(now) - retentionDays * 86_400_000).toISOString();
+}
+
+/**
+ * Whether the nightly cleanup deletes this receipt at `now`: only a decided one, and only once
+ * the period has passed since its decision. A receipt waiting for a decision is never deleted by age.
+ */
+export function receiptHasExpired(
+  receipt: { readonly state: ExpenseReceiptState; readonly decidedAt: string | null },
+  now: string,
+  retentionDays: number,
+): boolean {
+  if (receipt.state !== 'approved' && receipt.state !== 'rejected') return false;
+  if (receipt.decidedAt === null) return false;
+  return receipt.decidedAt < receiptRetentionCutoff(now, retentionDays);
+}
+
 export function isExpenseCategory(value: unknown): value is ExpenseCategory {
   return typeof value === 'string' && (EXPENSE_CATEGORIES as readonly string[]).includes(value);
 }
