@@ -228,7 +228,7 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Questions for RSZ** — 3 December 2026: what only RSZ can answer for this question is listed as questions 11 and 12 in [questions for RSZ](questions-for-rsz.md), not sent yet. The question stays open until RSZ answers or a simulation run shows the answer.
 
-**Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#catena-transition-and-migration): the desk part is answered on paper. The analysis first proposed no Catena integration; at the owner's request D-B was rewritten the same day as an adapter that is off by default and qualified by a company in simulation ([ADR 0043](adr/0043-catena-adapter.md), proposed, awaiting the owner). The question narrows to what that run must show: the token endpoint, the scope on the technical user, real errors, and whether a migrated declaration keeps its number.
+**Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#catena-transition-and-migration): the desk part is answered on paper. The analysis first proposed no Catena integration; at the owner's request D-B was rewritten the same day as an adapter that is off by default and qualified by a company in simulation ([ADR 0043](adr/0043-catena-adapter.md), accepted by the owner the same day). The question narrows to what that run must show: the token endpoint, the scope on the technical user, real errors, and whether a migrated declaration keeps its number.
 
 ## Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2
 

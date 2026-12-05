@@ -1,6 +1,6 @@
 # ADR 0043 — Catena adapter
 
-Status: proposed on 5 December 2026 for ticket [BC2](../belgian-construction-plan.md#ticket-bc2), awaiting the project owner's acceptance. Nothing is built. Register entry: [D-a3ed2802-fc60-4789-a6de-92a02ebc42f4](../decisions-details.md#d-a3ed2802-fc60-4789-a6de-92a02ebc42f4). Builds on [ADR 0030](0030-project-chain.md) (the chain by hand) and follows the pattern of [ADR 0018](0018-ciao-adapter.md) (the CIaO adapter). Not exercised against RSZ: that needs a company with its own RSZ access.
+Status: proposed on 5 December 2026 for ticket [BC2](../belgian-construction-plan.md#ticket-bc2) and accepted by the project owner the same day. Nothing is built. Register entry: [D-a3ed2802-fc60-4789-a6de-92a02ebc42f4](../decisions-details.md#d-a3ed2802-fc60-4789-a6de-92a02ebc42f4). Builds on [ADR 0030](0030-project-chain.md) (the chain by hand) and follows the pattern of [ADR 0018](0018-ciao-adapter.md) (the CIaO adapter). Not exercised against RSZ: that needs a company with its own RSZ access.
 
 ## Context
 
