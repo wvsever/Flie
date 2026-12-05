@@ -1319,6 +1319,21 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '6ac5ace57dbdfb4e936a63354c8d73961f59f301d7ca5d4298362f2881502d21',
   },
+  {
+    id: 'flemish-lez-government-decree-2025-11-28',
+    title: 'Flemish government decree of 28 November 2025 amending the decree of 26 February 2016 on low-emission zones, access rules (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041547/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404',
+  },
+  {
+    id: 'securex-construction-calendar-2027',
+    title: 'Securex news on the construction calendar 2027 (unofficial): building holiday dates are recommendations of the social partners, binding only once in the work rules, plus the 2027 replacement days',
+    url: 'https://www.securex.be/nl/lex4you/werkgever/nieuws/bouwkalender-2027-is-bekend',
+    how: 'browser',
+    sha256: 'a2f5a8404b8a9a45aa0e3727de336b40ef0d0fc1d2fbd45fbb383f841243f659',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
