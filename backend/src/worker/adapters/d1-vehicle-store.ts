@@ -7,7 +7,7 @@ import type {
   VehicleStore,
 } from '../../application/vehicles';
 import type { LocalDate } from '../../domain/dates';
-import type { EuroStandard, Fuel, VehicleCategory } from '../../domain/low-emission-zones';
+import type { EuroStandard, Fuel, N1Class, VehicleCategory } from '../../domain/low-emission-zones';
 import type {
   OdometerUnit,
   Readings,
@@ -27,6 +27,8 @@ interface VehicleRow {
   fuel: Fuel | null;
   vehicle_category: VehicleCategory | null;
   euro_standard: EuroStandard | null;
+  n1_class: N1Class | null;
+  first_registered_on: string | null;
 }
 
 interface AssignmentRow {
@@ -83,6 +85,8 @@ const toVehicle = (r: VehicleRow): Vehicle => ({
   fuel: r.fuel,
   category: r.vehicle_category,
   euroStandard: r.euro_standard,
+  n1Class: r.n1_class,
+  firstRegisteredOn: r.first_registered_on,
 });
 
 const toAssignment = (r: AssignmentRow): VehicleAssignment => ({
@@ -192,8 +196,8 @@ export class D1VehicleStore implements VehicleStore {
       this.db
         .prepare(
           `INSERT INTO vehicles (id, label, plate, odometer_unit, state, version, created_at, updated_at,
-             fuel, vehicle_category, euro_standard)
-           VALUES (?, ?, ?, ?, 'active', 1, ?, ?, ?, ?, ?)`,
+             fuel, vehicle_category, euro_standard, n1_class, first_registered_on)
+           VALUES (?, ?, ?, ?, 'active', 1, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .bind(
           vehicle.id,
@@ -205,6 +209,8 @@ export class D1VehicleStore implements VehicleStore {
           vehicle.fuel,
           vehicle.category,
           vehicle.euroStandard,
+          vehicle.n1Class,
+          vehicle.firstRegisteredOn,
         ),
       this.audit(actorId, 'vehicle.created', 'vehicle', vehicle.id, now, { unit: vehicle.unit }),
     ]);
@@ -235,6 +241,8 @@ export class D1VehicleStore implements VehicleStore {
       ['fuel', patch.fuel],
       ['vehicle_category', patch.category],
       ['euro_standard', patch.euroStandard],
+      ['n1_class', patch.n1Class],
+      ['first_registered_on', patch.firstRegisteredOn],
     ] as const) {
       if (value === undefined) continue;
       sets.push(`${column} = ?`);

@@ -148,6 +148,8 @@ export type RouteId =
   | 'worksite.lowEmissionZone.set'
   | 'lowEmissionExceptions.list'
   | 'lowEmissionExceptions.create'
+  | 'lowEmissionDayPasses.list'
+  | 'lowEmissionDayPasses.create'
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
@@ -415,6 +417,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/low-emission-exceptions',
     methods: { GET: 'lowEmissionExceptions.list', POST: 'lowEmissionExceptions.create' },
+  },
+  {
+    path: '/low-emission-day-passes',
+    methods: { GET: 'lowEmissionDayPasses.list', POST: 'lowEmissionDayPasses.create' },
   },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },

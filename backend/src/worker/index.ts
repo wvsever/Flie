@@ -1267,6 +1267,22 @@ const SITE_HANDLERS = {
       // A replay answers 200 with the stored exception, so a retried request is safe.
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
+  'lowEmissionDayPasses.list': siteRead(
+    (c) =>
+      zones.listDayPasses(
+        zoneDeps(c),
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (list) => ({ dayPasses: list }),
+  ),
+  'lowEmissionDayPasses.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await zones.recordDayPass(zoneDeps(c), c.actor, body);
+      // A replay answers 200 with the stored pass, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 /** Low-emission zones (BC21, ADR 0035). */

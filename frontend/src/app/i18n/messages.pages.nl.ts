@@ -1690,6 +1690,60 @@ export const pagesNl: PageMessages = {
   'planZones.why.not-covered': 'de regel van {zone} zegt niets over deze brandstof en categorie',
   'planZones.error.stale': 'De regel van de zone is gewijzigd. Bekijk de waarschuwing opnieuw.',
   'planZones.error.reason': 'Geef een reden van 3 tot 500 tekens.',
+  'emissions.classShort': 'klasse {n1Class}',
+  'emissions.registeredShort': 'eerste inschrijving {date}',
+  'emissions.n1Class': 'Gewichtsklasse (bestelwagen)',
+  'emissions.n1ClassOption': 'Klasse {n1Class}',
+  'emissions.firstRegistered': 'Eerste inschrijving',
+  'emissions.estimateHint':
+    'Zonder euronorm schat de Planning-pagina er een uit de datum van eerste inschrijving. Een schatting kan waarschuwen, maar telt nooit als toegelaten.',
+  'region.flanders': 'Vlaanderen',
+  'region.brussels': 'Brussel',
+  'region.wallonia': 'Wallonië',
+  'zones.region': 'Gewest waarvan de zone de regels volgt',
+  'zones.regionUnknown': 'Niet ingevuld',
+  'zones.noRegion':
+    'Gewest niet ingevuld: er wordt geen euronorm geschat waar de tabellen van de gewesten verschillen.',
+  'zones.regionIs': 'Gewest: {region}',
+  'zones.regionSaved': 'Gewest opgeslagen.',
+  'zones.classes': 'klasse {classes}',
+  'zones.n1Classes': 'Gewichtsklassen van bestelwagens',
+  'zones.passesPerYear': 'Dagpassen per voertuig en kalenderjaar: {count}',
+  'zones.passesUnknown': 'Dagpassen per voertuig en jaar: niet ingevuld',
+  'zones.dayPasses': 'Dagpassen per voertuig en kalenderjaar (optioneel)',
+  'zones.dayPassesHint':
+    'Zoals u het in de bron leest. Laat leeg als de bron geen aantal geeft: Flie toont de grens dan als onbekend.',
+  'zones.error.passes': 'Geef een aantal dagpassen van 0 tot 366, of laat het leeg.',
+  'planZones.estimate': 'geschat {euro} uit de datum van eerste inschrijving ({table})',
+  'planZones.estimate.allRegions': 'de tabellen van de drie gewesten komen overeen',
+  'planZones.estimate.flanders': 'Vlaamse tabel',
+  'planZones.estimate.brussels': 'Brusselse tabel',
+  'planZones.estimate.wallonia': 'Waalse tabel',
+  'planZones.readCertificate':
+    'Dit steunt op een schatting. Lees de euronorm van het inschrijvingsbewijs en vul ze in.',
+  'planZones.passes':
+    'Dagpassen ingevuld in {zone} dit kalenderjaar: {count} van de {limit} in de bron.',
+  'planZones.passesReached':
+    'Dagpassen ingevuld in {zone} dit kalenderjaar: {count}. De {limit} uit de bron zijn bereikt.',
+  'planZones.passesUnknown':
+    'Dagpassen ingevuld in {zone} dit kalenderjaar: {count}. Het toegelaten aantal is niet ingevuld.',
+  'planZones.recordDayPass': 'Dagpas invullen',
+  'planZones.dayPassHint':
+    'Vul een pas in nadat u hem bij de overheid kocht. Flie koopt niets en controleert niet of de pas geldig is. De telling omvat alleen de passen die hier zijn ingevuld.',
+  'planZones.dayPassReference': 'Referentie (optioneel)',
+  'planZones.dayPassSave': 'Dagpas opslaan',
+  'planZones.dayPass': 'Dagpas ingevuld.',
+  'planZones.dayPassRef': 'Dagpas ingevuld: {reference}',
+  'planZones.dayPassDone': 'Dagpas ingevuld.',
+  'planZones.why.n1-class':
+    'de regel van {zone} deelt bestelwagens op per gewichtsklasse en de klasse van het voertuig is niet ingevuld',
+  'planZones.why.no-estimate':
+    'de euronorm is niet ingevuld en kan voor {zone} niet geschat worden uit de datum van eerste inschrijving; lees ze van het inschrijvingsbewijs',
+  'planZones.why.estimated':
+    '{estimate} zou toegang geven, maar een schatting telt nooit; lees de euronorm van het inschrijvingsbewijs',
+  'planZones.error.dayPassExists':
+    'Voor dit voertuig, deze zone en deze dag is al een dagpas ingevuld.',
+  'planZones.error.reference': 'Houd de referentie op hoogstens 100 tekens.',
   'crewMessages.title': 'Berichten voor de ploeg',
   'crewMessages.waiting': '{count} te bevestigen',
   'crewMessages.offline': 'Geen verbinding: dit zijn de berichten van je vorige bezoek.',

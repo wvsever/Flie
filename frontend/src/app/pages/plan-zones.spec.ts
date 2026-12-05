@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import type { LowEmissionZone, VehicleView, ZoneException } from '../api/models';
+import type { DayPass, LowEmissionZone, VehicleView, ZoneException } from '../api/models';
 import type { PlannedVisit } from '../shared/low-emission';
 import { settle } from '../testing/settle';
 import { PlanZones } from './plan-zones';
@@ -13,6 +13,7 @@ const ZONE: LowEmissionZone = {
   id: 'z1',
   name: 'Exampletown (synthetic)',
   state: 'active',
+  region: null,
   version: 1,
   worksiteIds: ['harbour'],
   rules: [
@@ -26,6 +27,7 @@ const ZONE: LowEmissionZone = {
       criteria: [
         { fuel: 'diesel', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-6' },
       ],
+      dayPassesPerYear: null,
       recordedAt: '2026-11-02T09:00:00.000Z',
     },
   ],
@@ -41,6 +43,8 @@ const van = (id: string, euro: VehicleView['euroStandard']): VehicleView => ({
   fuel: 'diesel',
   category: 'n1',
   euroStandard: euro,
+  n1Class: null,
+  firstRegisteredOn: null,
   lastReading: null,
   assignments: [
     {
@@ -84,7 +88,14 @@ describe('PlanZones', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  async function render(zones: LowEmissionZone[], exceptions: ZoneException[] = []): Promise<void> {
+  const PASSES = '/api/v1/low-emission-day-passes?from=2026-01-01&to=2026-12-31';
+
+  async function render(
+    zones: LowEmissionZone[],
+    exceptions: ZoneException[] = [],
+    dayPasses: DayPass[] = [],
+    vehicles: VehicleView[] = [van('old', 'euro-4'), van('new', 'euro-6d')],
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -98,12 +109,11 @@ describe('PlanZones', () => {
     http.expectOne('/api/v1/low-emission-zones').flush({ zones });
     await settle(fixture);
     if (zones.length > 0) {
-      http
-        .expectOne('/api/v1/vehicles')
-        .flush({ vehicles: [van('old', 'euro-4'), van('new', 'euro-6d')] });
+      http.expectOne('/api/v1/vehicles').flush({ vehicles });
       http
         .expectOne('/api/v1/low-emission-exceptions?from=2026-12-07&to=2026-12-13')
         .flush({ exceptions });
+      http.expectOne(PASSES).flush({ dayPasses });
       await settle(fixture);
     }
     root = fixture.nativeElement as HTMLElement;
@@ -170,10 +180,96 @@ describe('PlanZones', () => {
         },
       ],
     });
+    http.expectOne(PASSES).flush({ dayPasses: [] });
     await settle(fixture);
     expect(root.textContent).toContain('Plan kept with your reason.');
     expect(root.querySelector('.warning.kept')?.textContent).toContain(
       'Kept: Day permit DP-0001 (synthetic)',
+    );
+  });
+
+  // ADR 0035 amendment of 5 December 2026: day passes and estimated standards.
+  const pass = (id: string, date: string): DayPass => ({
+    id,
+    vehicleId: 'old',
+    zoneId: 'z1',
+    date,
+    reference: null,
+    recordedAt: '2026-12-03T10:00:00.000Z',
+  });
+
+  it('records a day pass for a warning, and never refuses one for the yearly number', async () => {
+    const limited = {
+      ...ZONE,
+      rules: ZONE.rules.map((rule) => ({ ...rule, dayPassesPerYear: 2 })),
+    };
+    await render([limited], [], [pass('p1', '2026-03-02')]);
+    expect(root.querySelector('.warning')?.textContent).toContain(
+      'Day passes recorded in Exampletown (synthetic) this calendar year: 1 of the 2 in the source.',
+    );
+    [...root.querySelectorAll<HTMLButtonElement>('.warning button')]
+      .find((button) => button.textContent.trim() === 'Record a day pass')
+      ?.click();
+    await settle(fixture);
+    const input = root.querySelector<HTMLInputElement>('.warning input');
+    if (input === null) throw new Error('no reference field');
+    input.value = ' DP-0002 (synthetic) ';
+    input.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    root.querySelector<HTMLButtonElement>('.warning button[type="submit"]')?.click();
+    const request = http.expectOne({ method: 'POST', url: '/api/v1/low-emission-day-passes' });
+    expect(request.request.body).toMatchObject({
+      vehicleId: 'old',
+      zoneId: 'z1',
+      date: '2026-12-08',
+      reference: 'DP-0002 (synthetic)',
+    });
+    request.flush({ dayPass: {}, replayed: false }, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    http.expectOne('/api/v1/low-emission-zones').flush({ zones: [limited] });
+    await settle(fixture);
+    http.expectOne('/api/v1/vehicles').flush({ vehicles: [van('old', 'euro-4')] });
+    http
+      .expectOne('/api/v1/low-emission-exceptions?from=2026-12-07&to=2026-12-13')
+      .flush({ exceptions: [] });
+    http.expectOne(PASSES).flush({
+      dayPasses: [pass('p1', '2026-03-02'), { ...pass('p2', '2026-12-08'), reference: 'DP-0002' }],
+    });
+    await settle(fixture);
+    const warning = root.querySelector('.warning.kept')?.textContent ?? '';
+    expect(warning).toContain('Day pass recorded: DP-0002');
+    expect(warning).toContain('this calendar year: 2. The 2 in the source are reached.');
+  });
+
+  it('shows the limit as unknown when the version records no number', async () => {
+    await render([ZONE]);
+    expect(root.querySelector('.warning')?.textContent).toContain(
+      'this calendar year: 0. The number allowed is not recorded.',
+    );
+  });
+
+  it('warns on an estimated standard and says so, and never counts an estimate as allowed', async () => {
+    const flemish = { ...ZONE, region: 'flanders' as const };
+    const estimated = (id: string, firstRegisteredOn: string): VehicleView => ({
+      ...van(id, null),
+      n1Class: 'iii',
+      firstRegisteredOn,
+    });
+    await render(
+      [flemish],
+      [],
+      [],
+      [estimated('old', '2013-05-12'), estimated('new', '2023-02-01')],
+    );
+    const warnings = [...root.querySelectorAll('.warning')].map((li) => li.textContent);
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain(
+      'this vehicle is estimated Euro 5 from its first registration date (Flemish table).',
+    );
+    expect(warnings[0]).toContain('Read the Euro standard from the registration certificate');
+    // Estimated Euro 6d would let the newer van in, but it stays under Not checked.
+    expect(root.querySelector('details')?.textContent).toContain(
+      'estimated Euro 6d from its first registration date (Flemish table) would let it in',
     );
   });
 });

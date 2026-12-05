@@ -1069,7 +1069,7 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Advice is shown without waiting for a specialist: estimated Euro standard per zone region, Limosa notes, no safety-professional gate**
 
-**Status** — Decided by the project owner on 5 December 2026, on recommendations from an AI reading of the saved texts (not legal validation). Not built.
+**Status** — Decided by the project owner on 5 December 2026, on recommendations from an AI reading of the saved texts (not legal validation). The low-emission part is built locally on 5 December 2026 ([ADR 0035 amendment](adr/0035-low-emission-zones.md#proposed-amendment-day-passes-weight-classes-and-estimated-standards-5-december-2026), migration `0065`); the rest is not built.
 
 **Decision and reason** — The owner has no lawyer or safety professional, so a condition that waits for one would hold advice back for good; [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681) prefers advice shown with its source and its unknowns.
 

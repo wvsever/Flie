@@ -1668,6 +1668,59 @@ export const pagesEn = {
   'planZones.why.not-covered': 'the rule of {zone} does not cover this fuel and category',
   'planZones.error.stale': 'The zone’s rule has changed. Check the warning again.',
   'planZones.error.reason': 'Give a reason of 3 to 500 characters.',
+  'emissions.classShort': 'class {n1Class}',
+  'emissions.registeredShort': 'first registered {date}',
+  'emissions.n1Class': 'Weight class (van)',
+  'emissions.n1ClassOption': 'Class {n1Class}',
+  'emissions.firstRegistered': 'First registration',
+  'emissions.estimateHint':
+    'Without a Euro standard, the Plan page estimates one from the first registration date. An estimate can warn, but never counts as allowed.',
+  'region.flanders': 'Flanders',
+  'region.brussels': 'Brussels',
+  'region.wallonia': 'Wallonia',
+  'zones.region': 'Region whose rules the zone follows',
+  'zones.regionUnknown': 'Not recorded',
+  'zones.noRegion':
+    'Region not recorded: no Euro standard is estimated where the regions’ tables differ.',
+  'zones.regionIs': 'Region: {region}',
+  'zones.regionSaved': 'Region saved.',
+  'zones.classes': 'class {classes}',
+  'zones.n1Classes': 'Van weight classes',
+  'zones.passesPerYear': 'Day passes per vehicle and calendar year: {count}',
+  'zones.passesUnknown': 'Day passes per vehicle and year: not recorded',
+  'zones.dayPasses': 'Day passes per vehicle and calendar year (optional)',
+  'zones.dayPassesHint':
+    'As you read it in the source. Leave it empty when the source gives no number: Flie then shows the limit as unknown.',
+  'zones.error.passes': 'Give a number of day passes from 0 to 366, or leave it empty.',
+  'planZones.estimate': 'estimated {euro} from its first registration date ({table})',
+  'planZones.estimate.allRegions': 'the three regions’ tables agree',
+  'planZones.estimate.flanders': 'Flemish table',
+  'planZones.estimate.brussels': 'Brussels table',
+  'planZones.estimate.wallonia': 'Walloon table',
+  'planZones.readCertificate':
+    'This rests on an estimate. Read the Euro standard from the registration certificate and record it.',
+  'planZones.passes':
+    'Day passes recorded in {zone} this calendar year: {count} of the {limit} in the source.',
+  'planZones.passesReached':
+    'Day passes recorded in {zone} this calendar year: {count}. The {limit} in the source are reached.',
+  'planZones.passesUnknown':
+    'Day passes recorded in {zone} this calendar year: {count}. The number allowed is not recorded.',
+  'planZones.recordDayPass': 'Record a day pass',
+  'planZones.dayPassHint':
+    'Record a pass after buying it from the authority. Flie buys nothing and does not check that the pass is valid. The count covers only passes recorded here.',
+  'planZones.dayPassReference': 'Reference (optional)',
+  'planZones.dayPassSave': 'Record the day pass',
+  'planZones.dayPass': 'Day pass recorded.',
+  'planZones.dayPassRef': 'Day pass recorded: {reference}',
+  'planZones.dayPassDone': 'Day pass recorded.',
+  'planZones.why.n1-class':
+    'the rule of {zone} splits vans by weight class and the vehicle’s class is not recorded',
+  'planZones.why.no-estimate':
+    'the Euro standard is not recorded and cannot be estimated from the first registration date for {zone}; read it from the registration certificate',
+  'planZones.why.estimated':
+    '{estimate} would let it in, but an estimate never counts; read the Euro standard from the registration certificate',
+  'planZones.error.dayPassExists': 'A day pass is already recorded for this vehicle, zone and day.',
+  'planZones.error.reference': 'Keep the reference to 100 characters.',
   'crewMessages.title': 'Messages for the crew',
   'crewMessages.waiting': '{count} to confirm',
   'crewMessages.offline': 'No connection: these are the messages from your last visit.',

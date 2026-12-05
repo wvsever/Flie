@@ -1717,6 +1717,60 @@ export const pagesFr: PageMessages = {
   'planZones.why.not-covered': 'la règle de {zone} ne couvre pas ce carburant et cette catégorie',
   'planZones.error.stale': 'La règle de la zone a changé. Vérifiez à nouveau l’avertissement.',
   'planZones.error.reason': 'Donnez une raison de 3 à 500 caractères.',
+  'emissions.classShort': 'classe {n1Class}',
+  'emissions.registeredShort': 'première immatriculation {date}',
+  'emissions.n1Class': 'Classe de poids (camionnette)',
+  'emissions.n1ClassOption': 'Classe {n1Class}',
+  'emissions.firstRegistered': 'Première immatriculation',
+  'emissions.estimateHint':
+    'Sans norme Euro, la page Planning en estime une à partir de la date de première immatriculation. Une estimation peut avertir, mais ne compte jamais comme autorisée.',
+  'region.flanders': 'Flandre',
+  'region.brussels': 'Bruxelles',
+  'region.wallonia': 'Wallonie',
+  'zones.region': 'Région dont la zone suit les règles',
+  'zones.regionUnknown': 'Non renseignée',
+  'zones.noRegion':
+    'Région non renseignée : aucune norme Euro n’est estimée là où les tableaux des régions diffèrent.',
+  'zones.regionIs': 'Région : {region}',
+  'zones.regionSaved': 'Région enregistrée.',
+  'zones.classes': 'classe {classes}',
+  'zones.n1Classes': 'Classes de poids des camionnettes',
+  'zones.passesPerYear': 'Pass journaliers par véhicule et année civile : {count}',
+  'zones.passesUnknown': 'Pass journaliers par véhicule et année : non renseigné',
+  'zones.dayPasses': 'Pass journaliers par véhicule et année civile (facultatif)',
+  'zones.dayPassesHint':
+    'Tel que vous le lisez dans la source. Laissez vide si la source ne donne pas de nombre : Flie affiche alors la limite comme inconnue.',
+  'zones.error.passes': 'Indiquez un nombre de pass journaliers de 0 à 366, ou laissez vide.',
+  'planZones.estimate': 'estimé {euro} d’après sa date de première immatriculation ({table})',
+  'planZones.estimate.allRegions': 'les tableaux des trois régions concordent',
+  'planZones.estimate.flanders': 'tableau flamand',
+  'planZones.estimate.brussels': 'tableau bruxellois',
+  'planZones.estimate.wallonia': 'tableau wallon',
+  'planZones.readCertificate':
+    'Ceci repose sur une estimation. Lisez la norme Euro sur le certificat d’immatriculation et enregistrez-la.',
+  'planZones.passes':
+    'Pass journaliers enregistrés dans {zone} cette année civile : {count} sur les {limit} de la source.',
+  'planZones.passesReached':
+    'Pass journaliers enregistrés dans {zone} cette année civile : {count}. Les {limit} de la source sont atteints.',
+  'planZones.passesUnknown':
+    'Pass journaliers enregistrés dans {zone} cette année civile : {count}. Le nombre autorisé n’est pas renseigné.',
+  'planZones.recordDayPass': 'Enregistrer un pass journalier',
+  'planZones.dayPassHint':
+    'Enregistrez un pass après l’avoir acheté auprès de l’autorité. Flie n’achète rien et ne vérifie pas que le pass est valable. Le compte ne couvre que les pass enregistrés ici.',
+  'planZones.dayPassReference': 'Référence (facultatif)',
+  'planZones.dayPassSave': 'Enregistrer le pass journalier',
+  'planZones.dayPass': 'Pass journalier enregistré.',
+  'planZones.dayPassRef': 'Pass journalier enregistré : {reference}',
+  'planZones.dayPassDone': 'Pass journalier enregistré.',
+  'planZones.why.n1-class':
+    'la règle de {zone} distingue les camionnettes par classe de poids et la classe du véhicule n’est pas renseignée',
+  'planZones.why.no-estimate':
+    'la norme Euro n’est pas renseignée et ne peut pas être estimée pour {zone} d’après la date de première immatriculation ; lisez-la sur le certificat d’immatriculation',
+  'planZones.why.estimated':
+    '{estimate} permettrait l’accès, mais une estimation ne compte jamais ; lisez la norme Euro sur le certificat d’immatriculation',
+  'planZones.error.dayPassExists':
+    'Un pass journalier est déjà enregistré pour ce véhicule, cette zone et ce jour.',
+  'planZones.error.reference': 'Limitez la référence à 100 caractères.',
   'crewMessages.title': 'Messages pour l’équipe',
   'crewMessages.waiting': '{count} à confirmer',
   'crewMessages.offline': 'Pas de connexion : voici les messages de votre dernière visite.',

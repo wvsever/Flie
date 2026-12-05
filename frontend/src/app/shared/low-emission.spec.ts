@@ -1,5 +1,11 @@
-import type { LowEmissionZone, VehicleView, ZoneException, ZoneRule } from '../api/models';
-import { planChecks, ruleInForce, zoneAccess, type PlannedVisit } from './low-emission';
+import type { DayPass, LowEmissionZone, VehicleView, ZoneException, ZoneRule } from '../api/models';
+import {
+  estimateEuro,
+  planChecks,
+  ruleInForce,
+  zoneAccess,
+  type PlannedVisit,
+} from './low-emission';
 
 // BC21, ADR 0035: the browser's check of planned vehicles against the zone rules a company
 // recorded. Synthetic zone, sites and vehicles.
@@ -21,6 +27,7 @@ const RULE: ZoneRule = {
       minimumEuro: null,
     },
   ],
+  dayPassesPerYear: null,
   recordedAt: '2026-11-02T09:00:00.000Z',
 };
 
@@ -28,6 +35,7 @@ const ZONE: LowEmissionZone = {
   id: 'zone',
   name: 'Exampletown (synthetic)',
   state: 'active',
+  region: null,
   version: 1,
   rules: [RULE],
   worksiteIds: ['harbour'],
@@ -43,6 +51,8 @@ const vehicle = (id: string, overrides: Partial<VehicleView> = {}): VehicleView 
   fuel: 'diesel',
   category: 'n1',
   euroStandard: 'euro-4',
+  n1Class: null,
+  firstRegisteredOn: null,
   lastReading: null,
   assignments: [
     {
@@ -206,5 +216,158 @@ describe('the plan checks', () => {
       rules: [RULE, { ...RULE, id: 'rule-dec', effectiveFrom: '2026-12-01' }],
     };
     expect(planChecks([shift()], [vehicle('old')], [newer], [kept])[0]?.kept).toBeNull();
+  });
+});
+
+// ADR 0035 amendment of 5 December 2026: weight classes, estimated standards and day passes.
+describe('N1 weight classes', () => {
+  const SPLIT: ZoneRule = {
+    ...RULE,
+    criteria: [
+      {
+        fuel: 'diesel',
+        categories: ['n1'],
+        access: 'minimum',
+        minimumEuro: 'euro-6',
+        n1Classes: ['i'],
+      },
+      {
+        fuel: 'diesel',
+        categories: ['n1'],
+        access: 'minimum',
+        minimumEuro: 'euro-5',
+        n1Classes: ['ii', 'iii'],
+      },
+    ],
+  };
+  const van = (n1Class: 'i' | 'ii' | 'iii' | null) => ({
+    fuel: 'diesel' as const,
+    category: 'n1' as const,
+    euroStandard: 'euro-5' as const,
+    n1Class,
+    firstRegisteredOn: null,
+  });
+
+  it('checks a van against the criterion for its class', () => {
+    expect(zoneAccess(van('i'), SPLIT).kind).toBe('not-allowed');
+    expect(zoneAccess(van('iii'), SPLIT).kind).toBe('allowed');
+  });
+
+  it('is not checked when the version splits by class and the class is not recorded', () => {
+    expect(zoneAccess(van(null), SPLIT)).toMatchObject({ kind: 'unknown', why: 'n1-class' });
+    // A version that does not split by class needs no class.
+    expect(zoneAccess(van(null), RULE).kind).toBe('not-allowed');
+  });
+});
+
+describe('a Euro standard estimated from the first registration date', () => {
+  const facts = (
+    category: 'm1' | 'n1' | 'n2' | 'n3',
+    firstRegisteredOn: string,
+    n1Class: 'i' | 'ii' | 'iii' | null = null,
+  ) => ({ fuel: 'diesel' as const, category, euroStandard: null, n1Class, firstRegisteredOn });
+
+  it('reads cars and class I vans the same in every region, and without a region', () => {
+    expect(estimateEuro(facts('m1', '2015-08-31'), null)).toEqual({
+      standard: 'euro-5',
+      region: null,
+    });
+    expect(estimateEuro(facts('m1', '2015-09-01'), 'wallonia')).toEqual({
+      standard: 'euro-6',
+      region: 'wallonia',
+    });
+    expect(estimateEuro(facts('n1', '2001-06-01', 'i'), null)?.standard).toBe('euro-3');
+    expect(estimateEuro(facts('m1', '2021-01-01'), 'brussels')?.standard).toBe('euro-6d');
+  });
+
+  it('gives no estimate for vehicles older than Euro 1, except in Brussels', () => {
+    expect(estimateEuro(facts('m1', '1990-01-01'), 'flanders')).toBeNull();
+    expect(estimateEuro(facts('m1', '1990-01-01'), null)).toBeNull();
+    expect(estimateEuro(facts('m1', '1990-01-01'), 'brussels')?.standard).toBe('euro-0');
+  });
+
+  it('reads class II and III vans only with a region, and not from the Walloon cell in doubt', () => {
+    expect(estimateEuro(facts('n1', '2013-05-12', 'iii'), null)).toBeNull();
+    expect(estimateEuro(facts('n1', '2013-05-12', 'iii'), 'flanders')?.standard).toBe('euro-5');
+    expect(estimateEuro(facts('n1', '2021-06-01', 'ii'), 'flanders')?.standard).toBe(
+      'euro-6d-temp',
+    );
+    expect(estimateEuro(facts('n1', '2021-06-01', 'ii'), 'wallonia')).toBeNull();
+    expect(estimateEuro(facts('n1', '2020-10-01', 'ii'), 'wallonia')?.standard).toBe(
+      'euro-6d-temp',
+    );
+    // A van without a class cannot be read.
+    expect(estimateEuro(facts('n1', '2013-05-12'), 'flanders')).toBeNull();
+  });
+
+  it('reads lorries over 12 t by region, leaving out the misprinted and later Brussels rows', () => {
+    expect(estimateEuro(facts('n3', '2015-01-01'), 'flanders')?.standard).toBe('euro-6');
+    expect(estimateEuro(facts('n3', '2020-01-01'), 'flanders')?.standard).toBe('euro-6');
+    expect(estimateEuro(facts('n3', '2020-01-01'), 'brussels')).toBeNull();
+    expect(estimateEuro(facts('n3', '1998-01-01'), 'brussels')).toBeNull();
+    expect(estimateEuro(facts('n3', '1998-01-01'), 'wallonia')?.standard).toBe('euro-2');
+    expect(estimateEuro(facts('n3', '2015-01-01'), null)).toBeNull();
+    // N2 splits at a reference mass Flie does not record.
+    expect(estimateEuro(facts('n2', '2015-01-01'), 'flanders')).toBeNull();
+  });
+
+  it('is never used when a standard is recorded', () => {
+    expect(
+      estimateEuro({ ...facts('m1', '2010-01-01'), euroStandard: 'euro-6' }, 'flanders'),
+    ).toBeNull();
+  });
+
+  it('may warn, but an estimate that would let the vehicle in is only not checked', () => {
+    expect(zoneAccess(facts('m1', '2010-01-01'), RULE, 'flanders')).toMatchObject({
+      kind: 'not-allowed',
+      estimate: { standard: 'euro-4', region: 'flanders' },
+    });
+    expect(zoneAccess(facts('m1', '2022-01-01'), RULE, 'flanders')).toMatchObject({
+      kind: 'unknown',
+      why: 'estimated',
+      estimate: { standard: 'euro-6d' },
+    });
+    expect(zoneAccess(facts('n1', '2013-05-12', 'iii'), RULE, null)).toMatchObject({
+      kind: 'unknown',
+      why: 'no-estimate',
+    });
+    expect(
+      zoneAccess({ ...facts('m1', '2010-01-01'), firstRegisteredOn: null }, RULE, 'flanders'),
+    ).toMatchObject({ kind: 'unknown', why: 'vehicle-facts' });
+  });
+});
+
+describe('day passes on the plan', () => {
+  const pass = (id: string, date: string, zoneId = 'zone'): DayPass => ({
+    id,
+    vehicleId: 'old',
+    zoneId,
+    date,
+    reference: null,
+    recordedAt: '2026-12-01T09:00:00.000Z',
+  });
+
+  it('answers a warning on its day and counts the passes of that calendar year in that zone', () => {
+    const zone = { ...ZONE, rules: [{ ...RULE, dayPassesPerYear: 12 }] };
+    const [check] = planChecks(
+      [shift()],
+      [vehicle('old')],
+      [zone],
+      [],
+      [
+        pass('p1', '2026-12-08'),
+        pass('p2', '2026-03-02'),
+        pass('p3', '2025-12-30'),
+        pass('p4', '2026-05-05', 'elsewhere'),
+      ],
+    );
+    expect(check?.dayPass?.id).toBe('p1');
+    expect(check?.passes).toEqual({ used: 2, limit: 12 });
+  });
+
+  it('shows no count for a vehicle that is let in', () => {
+    const [check] = planChecks([shift()], [vehicle('new', { euroStandard: 'euro-6' })], [ZONE], []);
+    expect(check?.passes).toBeNull();
+    expect(check?.dayPass).toBeNull();
   });
 });
