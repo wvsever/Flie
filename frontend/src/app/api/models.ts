@@ -204,6 +204,22 @@ export interface SafetyValidity {
   readonly validUntil: string | null;
 }
 
+/** The ground the company picked for an exemption from basic safety training (ADR 0039). */
+export type ExemptionGround =
+  | 'other-training'
+  | 'experience'
+  | 'established-abroad'
+  | 'vca-certificate'
+  | 'constructiv'
+  | 'sector-experience';
+
+/** Whether the company marked a worker as a PC 124 blue-collar worker, and their sector entry. */
+export interface SafetyProfile {
+  readonly workerId: string;
+  readonly pc124BlueCollar: boolean;
+  readonly sectorEntryOn: string | null;
+}
+
 export interface SafetyQualification extends SafetyValidity {
   readonly id: string;
   readonly workerId: string;
@@ -211,6 +227,7 @@ export interface SafetyQualification extends SafetyValidity {
   readonly issuer: string | null;
   readonly reference: string | null;
   readonly exemptionReason: string | null;
+  readonly exemptionGround: ExemptionGround | null;
   readonly withdrawnOn: string | null;
   readonly version: number;
 }
@@ -222,16 +239,39 @@ export interface SafetyRequirements {
   readonly version: number;
 }
 
+/** Whether a site is a temporary or mobile construction site (ADR 0039, 5 December 2026). */
+export type TemporaryMobile = 'yes' | 'no' | 'unknown';
+
+/** A site's recorded answer; a site without one is unknown and not listed. */
+export interface SiteTemporaryMobile {
+  readonly worksiteId: string;
+  readonly answer: Exclude<TemporaryMobile, 'unknown'>;
+}
+
+/**
+ * A worker's first planned or recorded day at a temporary or mobile construction site, or at a
+ * site where the company requires basic safety training.
+ */
+export interface FirstSiteDay {
+  readonly workerId: string;
+  readonly firstDay: string;
+}
+
 export interface SafetyAnswer {
   readonly qualifications: readonly SafetyQualification[];
   readonly requirements: readonly SafetyRequirements[];
+  readonly temporaryMobile: readonly SiteTemporaryMobile[];
+  readonly firstSiteDays: readonly FirstSiteDay[];
+  readonly profiles: readonly SafetyProfile[];
 }
 
 /** A site's requirements and its crew's validity, for administrators and its supervisors. */
 export interface SiteSafety extends SafetyRequirements {
+  readonly temporaryMobile: TemporaryMobile;
   readonly crew: readonly {
     readonly workerId: string;
     readonly workerName: string;
+    readonly firstSiteDay: string | null;
     readonly qualifications: readonly (SafetyValidity & { readonly exempt: boolean })[];
   }[];
 }

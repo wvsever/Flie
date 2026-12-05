@@ -203,7 +203,8 @@ export interface DemoText {
   readonly upcomingWorker: string;
   /**
    * Safety qualifications (BC8, ADR 0039): who issued the demo's training and why one roofer is
-   * exempt from basic safety training; invented, like the references.
+   * exempt from basic safety training, one of the decree's reasons (art. 50bis, § 2); invented,
+   * like the references.
    */
   readonly safety: { readonly issuer: string; readonly exemption: string };
   /**
@@ -406,7 +407,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     upcomingWorker: 'Dries Hermans',
     safety: {
       issuer: 'Opleidingscentrum Voorbeeld (demo)',
-      exemption: 'Gelijkwaardige opleiding in het buitenland, volgens de adviseur (demo)',
+      exemption:
+        'Attest van een andere opleiding met dezelfde inhoud (art. 50bis § 2), bewijs nodig (demo)',
     },
     homeowner: {
       email: 'els.maes@example.invalid',
@@ -565,7 +567,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     upcomingWorker: 'Quentin Lemaire',
     safety: {
       issuer: 'Centre de formation Exemple (démo)',
-      exemption: 'Formation équivalente à l’étranger, selon le conseiller (démo)',
+      exemption:
+        'Attestation d’une autre formation au contenu identique (art. 50bis, § 2), preuve nécessaire (démo)',
     },
     homeowner: {
       email: 'claire.dubois@example.invalid',

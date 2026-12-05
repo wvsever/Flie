@@ -3,7 +3,11 @@ import { expectNoAxeViolations, signInAs } from './support';
 
 // BC8, ADR 0039: the company requires a qualification on a site; the plan warns for a planned
 // worker who lacks it until it is recorded; a supervisor reads validity only; a worker sees their
-// own records on Today.
+// own records on Today. Amendment of 5 December 2026: the site's supervisor records in one tap
+// that it is a temporary or mobile construction site; basic safety training is then shown as what
+// the royal decree asks, with its source, never as certain and never as a block; the dossier
+// offers grounds that need proof, derives no end date, and shows the PC 124 refresher only for a
+// worker the company marked as a PC 124 blue-collar worker.
 
 const OWN = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -67,7 +71,7 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   // The company requires first aid at Harbour Lane: its own choice, not a rule from Flie.
   await page.goto(`/sites/${HARBOUR}`);
   const site = page.getByRole('region', { name: 'Safety qualifications on this site' });
-  await expect(site).toContainText('Flie does not know which training the law requires');
+  await expect(site).toContainText('Flie does not say which training the law requires');
   // The other browser project shares this database and may have saved the choice already.
   const firstAid = site.getByLabel('First aid');
   if (!(await firstAid.isChecked())) {
@@ -98,6 +102,33 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   await form.getByLabel('Obtained on').fill('2026-02-01');
   await form.getByRole('button', { name: 'Add' }).click();
   await expect(block.locator('flie-safety-qualifications')).toContainText('First aid');
+
+  // An exemption from basic safety training, with a ground from the decree that needs proof.
+  await form.getByLabel('Qualification').selectOption('basic-safety');
+  await expect(form).toContainText('No fixed date in the royal decree');
+  await form.getByLabel('This is an exemption').check();
+  await form.getByLabel('Ground (optional)').selectOption('experience');
+  await expect(form.getByLabel('Why exempt')).toHaveValue(
+    'Five years of site experience in the last ten (art. 50bis § 2), needs proof',
+  );
+  await form.getByLabel('Exempt from').fill('2026-02-01');
+  await form.getByRole('button', { name: 'Add' }).click();
+  const records = block.locator('flie-safety-qualifications');
+  await expect(records).toContainText(
+    'exempt: Five years of site experience in the last ten (art. 50bis § 2), needs proof',
+  );
+  // Not marked as a PC 124 blue-collar worker: the sector's refresher is not known to apply.
+  await expect(records).toContainText('PC 124 refresher: not known to apply.');
+  await records.getByText('PC 124 refresher', { exact: true }).click();
+  const profile = records
+    .locator('form')
+    .filter({ has: page.getByLabel('PC 124 blue-collar worker') });
+  await profile.getByLabel('PC 124 blue-collar worker').check();
+  await profile.getByRole('button', { name: 'Save' }).click();
+  await expect(records).toContainText(
+    'First PC 124 refresher due: unknown, depends on when the worker entered the sector.',
+  );
+  await expectNoAxeViolations(page);
   await page.goto('/plan');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Plan');
   const after = page.getByRole('region', { name: 'Safety qualifications' });
@@ -116,16 +147,39 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   );
   await expect(samSite.getByRole('checkbox')).toHaveCount(0);
   await expect(samSite).not.toContainText('SYNTH');
+  // One tap records that Harbour Lane is a temporary or mobile construction site. The other
+  // browser project may have done so already; the same answer again changes nothing.
+  const answers = samSite.getByRole('group', { name: 'Temporary or mobile construction site?' });
+  await answers.getByRole('button', { name: 'Yes' }).click();
+  await expect(answers.getByRole('button', { name: 'Yes' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(samSite).toContainText(
+    'The royal decree asks for this on a temporary or mobile construction site: Basic safety training',
+  );
+  await expect(samSite).toContainText('Royal decree of 25 January 2001, arts. 50bis to 50septies');
+  await expect(samSite).toContainText('AI reading of the saved text, not legal advice.');
+  await expect(samSite).not.toContainText('required here for certain');
+  await expectNoAxeViolations(sam);
   const refused = await sam.evaluate(
-    async ([yard]) =>
-      Promise.all(
+    async ([yard]) => [
+      ...(await Promise.all(
         [`/api/v1/worksites/${yard}/safety`, '/api/v1/safety'].map(
           async (url) => (await fetch(url)).status,
         ),
-      ),
+      )),
+      (
+        await fetch(`/api/v1/worksites/${yard}/temporary-mobile`, {
+          method: 'PUT',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ answer: 'yes' }),
+        })
+      ).status,
+    ],
     [YARD] as const,
   );
-  expect(refused).toEqual([404, 403]);
+  expect(refused).toEqual([404, 403, 403]);
   await samContext.close();
 
   // Robin sees his own course on Today.

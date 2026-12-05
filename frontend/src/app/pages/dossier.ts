@@ -17,6 +17,7 @@ import type {
   OfficialIdentifiers,
   PostingStatus,
   SafetyAnswer,
+  SafetyProfile,
   SafetyQualification,
   Worker,
 } from '../api/models';
@@ -38,6 +39,7 @@ import {
 import {
   counterpartyLines,
   counterpartyNamed,
+  suggestedProject,
   type CounterpartyLine,
   type WithholdingListing,
 } from './withholding-check-rules';
@@ -55,6 +57,8 @@ interface WorkerLine {
   readonly questions: readonly DossierKind[];
   /** Safety qualifications (BC8, ADR 0039). */
   readonly safety: readonly SafetyQualification[];
+  /** Whether the company marked the worker as a PC 124 blue-collar worker, if it did. */
+  readonly profile: SafetyProfile | null;
 }
 
 interface EmployerSection {
@@ -224,6 +228,7 @@ interface WithholdingLine {
               />
               <flie-safety-qualifications
                 [records]="line.safety"
+                [profile]="line.profile"
                 [workerId]="line.worker.id"
                 [workerName]="line.worker.displayName"
                 [today]="today()"
@@ -266,7 +271,13 @@ export class Dossier implements OnInit {
   private readonly employers = signal<Employer[]>([]);
   private readonly workers = signal<Worker[]>([]);
   private readonly dossier = signal<DossierAnswer>({ documents: [], onwardSubcontracting: [] });
-  private readonly safety = signal<SafetyAnswer>({ qualifications: [], requirements: [] });
+  private readonly safety = signal<SafetyAnswer>({
+    qualifications: [],
+    requirements: [],
+    temporaryMobile: [],
+    firstSiteDays: [],
+    profiles: [],
+  });
   /** Employers' recorded numbers and the withholding checks; empty when they cannot be read. */
   private readonly numbers = signal<OfficialIdentifiers['employers']>([]);
   private readonly checks = signal<WithholdingListing | null>(null);
@@ -315,6 +326,8 @@ export class Dossier implements OnInit {
               startsLater ? engagement.startsOn : today,
             ),
             safety: this.safety().qualifications.filter((record) => record.workerId === worker.id),
+            profile:
+              this.safety().profiles.find((profile) => profile.workerId === worker.id) ?? null,
           },
         ];
       }),
@@ -363,9 +376,19 @@ export class Dossier implements OnInit {
     employer: Employer,
     withholding: WithholdingLine,
   ): Record<string, string> {
-    return withholding.companyNumber === null
-      ? { name: employer.displayName }
-      : { number: formatCompanyNumber(withholding.companyNumber), name: employer.displayName };
+    if (withholding.companyNumber === null) return { name: employer.displayName };
+    // The only active project whose chain holds the company: the check's purpose (ADR 0041
+    // update of 5 December 2026).
+    const project = suggestedProject(
+      null,
+      withholding.line?.projectIds ?? [],
+      this.checks()?.projects ?? [],
+    );
+    return {
+      number: formatCompanyNumber(withholding.companyNumber),
+      name: employer.displayName,
+      ...(project === null ? {} : { project }),
+    };
   }
 
   protected outcomeKey(outcome: string): MessageKey {

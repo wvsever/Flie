@@ -31,6 +31,18 @@ export interface WithholdingCheckSettings {
 export interface Counterparty {
   readonly companyNumber: string;
   readonly name: string;
+  /**
+   * The active projects whose chain holds this company other than as the client: the contracts
+   * a check can name as its purpose (ADR 0041 update of 5 December 2026). Empty when none.
+   */
+  readonly projectIds: readonly string[];
+}
+
+/** A project a check can name, or names, by its label. */
+export interface CheckProject {
+  readonly id: string;
+  readonly label: string;
+  readonly active: boolean;
 }
 
 /** At most this many checks of one counterparty are returned, newest first. */
@@ -44,6 +56,10 @@ export interface WithholdingCheckStore {
   get(id: string): Promise<WithholdingCheck | null>;
   /** Companies hired by the company itself in any chain, and other employers with a number. */
   counterparties(): Promise<Counterparty[]>;
+  /** Every project, active or archived, by label. */
+  projects(): Promise<CheckProject[]>;
+  /** Whether a project with this id exists, active or archived. */
+  projectExists(id: string): Promise<boolean>;
   /** 'duplicate' when the id exists. Writes the record and its audit event together. */
   create(check: WithholdingCheck): Promise<'created' | 'duplicate'>;
   settings(): Promise<WithholdingCheckSettings | null>;
@@ -81,6 +97,8 @@ async function settingsOrDefault(deps: WithholdingCheckDeps): Promise<Withholdin
 export interface WithholdingCheckListing {
   readonly checks: WithholdingCheck[];
   readonly counterparties: Counterparty[];
+  /** The projects a check can name, and the ones earlier checks name. */
+  readonly projects: CheckProject[];
   readonly staleAfterDays: number;
   readonly settingsVersion: number;
 }
@@ -102,14 +120,16 @@ export async function listWithholdingChecks(
     if (number === null)
       return fail({ kind: 'invalid', field: 'companyNumber', reason: 'company-number' });
   }
-  const [checks, counterparties, settings] = await Promise.all([
+  const [checks, counterparties, projects, settings] = await Promise.all([
     number === null ? deps.checks.latest() : deps.checks.history(number, HISTORY_LIMIT),
     deps.checks.counterparties(),
+    deps.checks.projects(),
     settingsOrDefault(deps),
   ]);
   return ok({
     checks,
     counterparties,
+    projects,
     staleAfterDays: settings.staleAfterDays,
     settingsVersion: settings.version,
   });
@@ -140,6 +160,12 @@ export async function recordWithholdingCheck(
     return existing.checkedBy === allowed.value.userId && sameCheck(existing, read.fields)
       ? ok({ check: existing, replayed: true })
       : fail({ kind: 'conflict', reason: 'mutation-reused' });
+
+  // The project the check is for must exist; without one the check is still recorded, and the
+  // browser advises naming it from 1 January 2027 (ADR 0041 update of 5 December 2026).
+  const { projectId } = read.fields;
+  if (projectId !== null && !(await deps.checks.projectExists(projectId)))
+    return fail({ kind: 'invalid', field: 'projectId', reason: 'unknown' });
 
   const checkedByName = (await deps.checks.memberName(allowed.value.userId)) ?? '';
   const check: WithholdingCheck = {

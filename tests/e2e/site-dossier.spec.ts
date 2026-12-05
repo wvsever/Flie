@@ -109,6 +109,47 @@ test('a supervisor sees the papers on file for the crew of their site, and no on
   expect(overflow).toBeLessThanOrEqual(0);
   await expectNoAxeViolations(sam);
 
+  // By keyboard: the section holds nothing to focus, and Tab passes it to what follows.
+  await sam.evaluate(() => {
+    (document.activeElement as HTMLElement | null)?.blur();
+  });
+  let after = false;
+  for (let step = 0; step < 150 && !after; step += 1) {
+    await sam.keyboard.press('Tab');
+    const where = await sam.evaluate(() => {
+      const region = [...document.querySelectorAll('section')].find(
+        (section) => section.querySelector('h2')?.textContent.trim() === 'Papers on file',
+      );
+      const focused = document.activeElement;
+      if (region === undefined || focused === null || focused === document.body) return 'none';
+      if (region.contains(focused)) return 'inside';
+      return region.compareDocumentPosition(focused) & Node.DOCUMENT_POSITION_FOLLOWING
+        ? 'after'
+        : 'before';
+    });
+    expect(where, 'focus inside Papers on file').not.toBe('inside');
+    after = where === 'after';
+  }
+  expect(after, 'Tab reaches the content after Papers on file').toBe(true);
+
+  // In Dutch and French the section and its validity read in that language.
+  for (const [language, title, ending, ended] of [
+    ['nl', 'Papieren in het dossier', 'Loopt binnenkort af', 'Afgelopen'],
+    ['fr', 'Documents au dossier', 'Expire bientôt', 'Expiré'],
+  ] as const) {
+    await sam.evaluate((lang) => {
+      localStorage.setItem('flie.language', lang);
+    }, language);
+    await sam.reload();
+    const translated = sam.getByRole('region', { name: title });
+    const member = translated.getByRole('listitem').filter({ hasText: worker }).first();
+    await expect(member).toContainText(ending);
+    await expect(translated).toContainText(ended);
+    await expect(translated).not.toContainText('SYNTH');
+    await expect(sam.locator('html')).toHaveAttribute('lang', language);
+    await expectNoAxeViolations(sam);
+  }
+
   // Another site answers 404 to Sam, whatever he asks for.
   const other = await sam.evaluate(
     async ([yard]) => (await fetch(`/api/v1/worksites/${yard}/dossier`)).status,

@@ -12,6 +12,7 @@ const UNSET = {
   endedRecordYears: null,
   officialSubmissionYears: null,
   mileageYears: null,
+  receiptYears: 7,
   version: 0,
 };
 
@@ -61,7 +62,9 @@ describe('RetentionSettings', () => {
       const hint = root.querySelector(`#${field.getAttribute('aria-describedby') ?? ''}`);
       expect(hint?.textContent.trim().length).toBeGreaterThan(20);
     }
-    expect(root.textContent).toContain('Nothing is deleted until you choose a period.');
+    expect(root.textContent).toContain(
+      'Apart from expense receipts, nothing is deleted until you choose a period.',
+    );
   });
 
   it('saves every period with the version read, and shows what the server kept', async () => {
@@ -88,6 +91,7 @@ describe('RetentionSettings', () => {
       endedRecordYears: 10,
       officialSubmissionYears: null,
       mileageYears: null,
+      receiptYears: 7,
       version: 3,
     });
     request.flush({
@@ -98,11 +102,43 @@ describe('RetentionSettings', () => {
       endedRecordYears: 10,
       officialSubmissionYears: null,
       mileageYears: null,
+      receiptYears: 7,
       version: 4,
     });
     await settle(fixture);
     expect(root.querySelector('[role="status"]')?.textContent).toContain(
       'Retention settings saved.',
     );
+  });
+
+  it('keeps decided receipts seven years by default, with the reference text, and saves a change', async () => {
+    await render({ ...UNSET, version: 1 });
+    const receipts = select('Keep decided expense receipts for');
+    expect(receipts.value).toBe('7');
+    // Always a period: there is no "not set" choice.
+    expect([...receipts.options].map((option) => option.value)).not.toContain('');
+    expect(receipts.options).toHaveLength(30);
+    const described = (receipts.getAttribute('aria-describedby') ?? '')
+      .split(' ')
+      .map((id) => root.querySelector(`#${id}`)?.textContent ?? '')
+      .join(' ');
+    expect(described).toContain('kept until 31 December 2033');
+    expect(described).toContain(
+      'Flie keeps a working copy of a receipt. It is not your invoice archive: keep the paper or the original with your accounts as before.',
+    );
+    expect(described).toContain(
+      'If your financial year is not the calendar year, set eight years.',
+    );
+    expect(described).toContain('fifteen or twenty-five years');
+    expect(described).not.toMatch(/throw|discard/i);
+    receipts.value = '8';
+    receipts.dispatchEvent(new Event('change'));
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/retention-policy' });
+    expect(request.request.body).toMatchObject({ receiptYears: 8, version: 1 });
+    request.flush({ ...UNSET, receiptYears: 8, version: 2 });
+    await settle(fixture);
+    expect(select('Keep decided expense receipts for').value).toBe('8');
   });
 });

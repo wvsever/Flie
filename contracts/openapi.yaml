@@ -1435,12 +1435,17 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [qualifications, requirements]
+                required: [qualifications, requirements, temporaryMobile, firstSiteDays, profiles]
                 properties:
+                  profiles: { type: array, items: { $ref: '#/components/schemas/SafetyProfile' } }
                   qualifications:
                     { type: array, items: { $ref: '#/components/schemas/SafetyQualification' } }
                   requirements:
                     { type: array, items: { $ref: '#/components/schemas/SafetyRequirements' } }
+                  temporaryMobile:
+                    { type: array, items: { $ref: '#/components/schemas/SiteTemporaryMobile' } }
+                  firstSiteDays:
+                    { type: array, items: { $ref: '#/components/schemas/FirstSiteDay' } }
         '403': { $ref: '#/components/responses/Problem' }
   /safety-qualifications:
     post:
@@ -4428,16 +4433,22 @@ paths:
                 allOf:
                   - $ref: '#/components/schemas/SafetyRequirements'
                   - type: object
-                    required: [crew]
+                    required: [temporaryMobile, crew]
                     properties:
+                      temporaryMobile: { $ref: '#/components/schemas/TemporaryMobile' }
                       crew:
                         type: array
                         items:
                           type: object
-                          required: [workerId, workerName, qualifications]
+                          required: [workerId, workerName, firstSiteDay, qualifications]
                           properties:
                             workerId: { type: string, format: uuid }
                             workerName: { type: string }
+                            firstSiteDay:
+                              description: >-
+                                The first planned or recorded day at a temporary or mobile construction site, or
+                                at a site where the company requires basic safety training.
+                              oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
                             qualifications:
                               type: array
                               items:
@@ -4558,6 +4569,69 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/temporary-mobile:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setWorksiteTemporaryMobile
+      summary: Records whether a site is a temporary or mobile construction site (BC8, ADR 0039 amendment of 5 December 2026).
+      description: >-
+        Administrators, or a supervisor of the site today; a supervisor of another site and a worker answer 403, an
+        unknown site 404. 'unknown' removes the answer. Sending the stored answer again changes nothing; an
+        archived site answers 409 site-archived for a change.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answer]
+              properties:
+                answer: { $ref: '#/components/schemas/TemporaryMobile' }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [worksiteId, answer]
+                properties:
+                  worksiteId: { type: string, format: uuid }
+                  answer: { $ref: '#/components/schemas/TemporaryMobile' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /workers/{id}/safety-profile:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setWorkerSafetyProfile
+      summary: Marks a worker as a blue-collar worker of a PC 124 employer, with the day they entered the sector (BC8, ADR 0039 amendment of 5 December 2026).
+      description: >-
+        Administrators only (403 otherwise); an unknown worker 404. Optional for the company: it only lets the
+        browser show the PC 124 refresher-due date. Sending the stored profile again changes nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pc124BlueCollar]
+              properties:
+                pc124BlueCollar: { type: boolean }
+                sectorEntryOn:
+                  { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SafetyProfile' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /me/safety-qualifications:
     get:
@@ -4991,7 +5065,7 @@ paths:
       summary: How long time records, plans, accepted work orders and audit events are kept (administrators).
       responses:
         '200':
-          description: The policy. Each period is null until an administrator chooses it, and while it is null nothing of that kind is deleted.
+          description: The policy. Each period is null until an administrator chooses it, and while it is null nothing of that kind is deleted; receiptYears is always set, 7 until changed.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RetentionPolicy' }
@@ -5008,7 +5082,10 @@ paths:
         assignments that ended more than that many years ago, archived worksites and projects, and deactivated workers
         without a login, each only once no kept record refers to it. With officialSubmissionYears it deletes received and rejected official
         submissions last changed more than that many years ago, with their audit events; an unsettled one is never deleted. With mileageYears it deletes
-        vehicle trips dated more than that many years ago, with their corrections and audit events. null stops deletion of that kind. A field left out
+        vehicle trips dated more than that many years ago, with their corrections and audit events. With receiptYears (1 to 30, never null, 7 by
+        default) it deletes approved and rejected expense receipts after 31 December of the year that many years after the year of their decision,
+        in the company's time zone, with their photo, rejection history and audit events; a waiting receipt is never deleted by age.
+        null stops deletion of that kind. A field left out
         keeps its saved value. version is the one read (0 before the first save); otherwise 409 version-mismatch.
       requestBody:
         required: true
@@ -5025,6 +5102,7 @@ paths:
                 endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 mileageYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+                receiptYears: { type: integer, minimum: 1, maximum: 30 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -5292,8 +5370,12 @@ paths:
                     description: >-
                       The planned workers' current safety records, kind and days only (never the issuer, reference or
                       reason for an exemption), and the required kinds of the planned sites (BC8, ADR 0039).
-                    required: [qualifications, requirements]
+                    required: [qualifications, requirements, temporaryMobile, firstSiteDays]
                     properties:
+                      temporaryMobile:
+                        { type: array, items: { $ref: '#/components/schemas/SiteTemporaryMobile' } }
+                      firstSiteDays:
+                        { type: array, items: { $ref: '#/components/schemas/FirstSiteDay' } }
                       qualifications:
                         type: array
                         items:
@@ -5349,8 +5431,10 @@ paths:
         The browser chooses the id; the same id with the same check answers 200 with the stored check, and an id reused
         for another check is 409 mutation-reused. checkedAt is when the person consulted the service and may not be in
         the server's future; who checked and recordedAt come from the session and the server's clock. Evidence is
-        required unless the outcome is unavailable. There is no route to change or remove a check: a later check
-        answers a mistake. Audited with the company number and outcome, never the evidence or the name.
+        optional for every outcome. projectId names the project the check is for (ADR 0041 update of 5 December
+        2026): optional, so a check without one is recorded, and a named project must exist (422 projectId unknown).
+        There is no route to change or remove a check: a later check answers a mistake. Audited with the company
+        number, outcome and project, never the evidence or the name.
       requestBody:
         required: true
         content:
@@ -5370,6 +5454,12 @@ paths:
                 checkedAt: { type: string, format: date-time }
                 outcome: { $ref: '#/components/schemas/WithholdingCheckOutcome' }
                 evidenceReference: { type: [string, 'null'], maxLength: 200 }
+                projectId:
+                  {
+                    type: [string, 'null'],
+                    maxLength: 64,
+                    description: The project the check is for; it must exist.,
+                  }
       responses:
         '200':
           description: A replay.
@@ -6337,6 +6427,47 @@ components:
     SafetyKind:
       type: string
       enum: [basic-safety, work-at-height, scaffolding, forklift, crane, first-aid, other]
+    TemporaryMobile:
+      description: Whether a site is a temporary or mobile construction site; unknown until recorded.
+      type: string
+      enum: ['yes', 'no', unknown]
+    SiteTemporaryMobile:
+      type: object
+      required: [worksiteId, answer]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        answer: { type: string, enum: ['yes', 'no'] }
+    FirstSiteDay:
+      description: >-
+        A worker's first planned or recorded day at a temporary or mobile construction site, or at a site where the
+        company requires basic safety training (ADR 0039 amendment of 5 December 2026).
+      type: object
+      required: [workerId, firstDay]
+      properties:
+        workerId: { type: string, format: uuid }
+        firstDay: { $ref: '#/components/schemas/LocalDate' }
+    ExemptionGround:
+      description: >-
+        The ground the company picked for an exemption from basic safety training: the royal decree of 25 January
+        2001 (art. 50bis, § 2; art. 50septies) or the PC 124 agreement of 12 May 2022 (art. 6). Each needs proof the
+        company keeps; Flie does not judge it.
+      type: string
+      enum:
+        [
+          other-training,
+          experience,
+          established-abroad,
+          vca-certificate,
+          constructiv,
+          sector-experience,
+        ]
+    SafetyProfile:
+      type: object
+      required: [workerId, pc124BlueCollar, sectorEntryOn]
+      properties:
+        workerId: { type: string, format: uuid }
+        pc124BlueCollar: { type: boolean }
+        sectorEntryOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
     SafetyQualificationInput:
       type: object
       properties:
@@ -6347,6 +6478,9 @@ components:
         obtainedOn: { $ref: '#/components/schemas/LocalDate' }
         validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         exemptionReason: { type: [string, 'null'], maxLength: 160 }
+        exemptionGround:
+          description: Only on an exemption from basic safety training (422 otherwise).
+          oneOf: [{ $ref: '#/components/schemas/ExemptionGround' }, { type: 'null' }]
         withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
     SafetyQualification:
       type: object
@@ -6361,6 +6495,7 @@ components:
           obtainedOn,
           validUntil,
           exemptionReason,
+          exemptionGround,
           withdrawnOn,
           version,
         ]
@@ -6374,6 +6509,8 @@ components:
         obtainedOn: { $ref: '#/components/schemas/LocalDate' }
         validUntil: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         exemptionReason: { type: [string, 'null'] }
+        exemptionGround:
+          oneOf: [{ $ref: '#/components/schemas/ExemptionGround' }, { type: 'null' }]
         withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         version: { type: integer }
     SafetyRequirements:
@@ -7095,6 +7232,7 @@ components:
           endedRecordYears,
           officialSubmissionYears,
           mileageYears,
+          receiptYears,
           version,
         ]
       properties:
@@ -7105,6 +7243,13 @@ components:
         endedRecordYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
         mileageYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
+        receiptYears:
+          {
+            type: integer,
+            minimum: 1,
+            maximum: 30,
+            description: Whole years after the year a receipt was decided; 7 until an administrator changes it.,
+          }
         version: { type: integer, minimum: 0 }
     OdometerUnit:
       type: string
@@ -7822,6 +7967,7 @@ components:
           checkedAt,
           outcome,
           evidenceReference,
+          projectId,
           checkedBy,
           checkedByName,
           recordedAt,
@@ -7834,6 +7980,11 @@ components:
           { type: string, format: date-time, description: When the person consulted the service. }
         outcome: { $ref: '#/components/schemas/WithholdingCheckOutcome' }
         evidenceReference: { type: [string, 'null'] }
+        projectId:
+          {
+            type: [string, 'null'],
+            description: The project the check is for; null for checks without one.,
+          }
         checkedBy: { type: string, format: uuid, description: The member who recorded it. }
         checkedByName: { type: string }
         recordedAt: { type: string, format: date-time, description: When Flie stored it. }
@@ -7845,7 +7996,7 @@ components:
         replayed: { type: boolean }
     WithholdingCheckListing:
       type: object
-      required: [checks, counterparties, staleAfterDays, settingsVersion]
+      required: [checks, counterparties, projects, staleAfterDays, settingsVersion]
       properties:
         checks: { type: array, items: { $ref: '#/components/schemas/WithholdingCheck' } }
         counterparties:
@@ -7856,10 +8007,26 @@ components:
             amendment of 4 December 2026).
           items:
             type: object
-            required: [companyNumber, name]
+            required: [companyNumber, name, projectIds]
             properties:
               companyNumber: { type: string, pattern: '^[01][0-9]{9}$' }
               name: { type: string }
+              projectIds:
+                type: array
+                items: { type: string }
+                description: >-
+                  The active projects whose chain holds this company other than as the client; empty
+                  when none.
+        projects:
+          type: array
+          description: Every project, active or archived, by label, so a check can name one.
+          items:
+            type: object
+            required: [id, label, active]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              active: { type: boolean }
         staleAfterDays: { type: integer, minimum: 1, maximum: 365 }
         settingsVersion: { type: integer, description: 0 until first saved. }
     WithholdingCheckSettings:

@@ -13,10 +13,12 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatCompanyNumber } from './chain';
 import {
+  adviseProject,
   CHECK_OUTCOMES,
   counterpartyLines,
   localInputValue,
   readCompanyNumber,
+  suggestedProject,
   type CheckOutcome,
   type CounterpartyLine,
   type Freshness,
@@ -32,6 +34,7 @@ export const WITHHOLDING_SERVICE =
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'companyNumber:company-number': 'withholding.badCompanyNumber',
   'checkedAt:future': 'withholding.future',
+  'projectId:unknown': 'withholding.unknownProject',
 };
 
 const STATUS: Readonly<Record<Freshness, string>> = {
@@ -92,6 +95,15 @@ const STATUS: Readonly<Record<Freshness, string>> = {
                       number: formatNumber(line.companyNumber),
                     })
                   }}</span>
+                  @if (line.projectIds.length > 0) {
+                    <span class="row-meta" data-project-link>{{
+                      i18n.t('withholding.linkedProjects', { projects: projectNames(line) })
+                    }}</span>
+                  } @else {
+                    <span class="row-meta" data-no-project-link>{{
+                      i18n.t('withholding.noProjectLink')
+                    }}</span>
+                  }
                   @if (line.latest; as latest) {
                     <span class="row-meta">
                       {{ i18n.t(outcomeKey(latest.outcome)) }} ·
@@ -121,7 +133,12 @@ const STATUS: Readonly<Record<Freshness, string>> = {
                       @for (check of history().checks; track check.id) {
                         <li>
                           {{ when(check.checkedAt) }} · {{ i18n.t(outcomeKey(check.outcome)) }} ·
-                          {{ check.evidenceReference ?? '–' }} · {{ check.checkedByName }} ·
+                          {{ check.evidenceReference ?? '–' }} ·
+                          @if (check.projectId !== null) {
+                            {{ i18n.t('withholding.forProject', { project: projectLabel(check) }) }}
+                            ·
+                          }
+                          {{ check.checkedByName }} ·
                           {{ i18n.t('withholding.recordedAt', { when: when(check.recordedAt) }) }}
                         </li>
                       }
@@ -199,7 +216,7 @@ const STATUS: Readonly<Record<Freshness, string>> = {
                 autocomplete="off"
                 maxlength="20"
                 [value]="companyNumber()"
-                (input)="companyNumber.set($any($event.target).value)"
+                (input)="typeNumber($any($event.target).value)"
               />
             </div>
             <div class="field grow">
@@ -213,6 +230,28 @@ const STATUS: Readonly<Record<Freshness, string>> = {
                 (input)="counterpartyName.set($any($event.target).value)"
               />
             </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="check-project">{{
+              i18n.t('withholding.projectField')
+            }}</label>
+            <select
+              id="check-project"
+              aria-describedby="check-project-hint"
+              (change)="projectId.set($any($event.target).value)"
+            >
+              <option value="" [selected]="projectId() === ''">
+                {{ i18n.t('withholding.noProjectOption') }}
+              </option>
+              @for (project of activeProjects(); track project.id) {
+                <option [value]="project.id" [selected]="project.id === projectId()">
+                  {{ project.label }}
+                </option>
+              }
+            </select>
+            <span id="check-project-hint" class="muted small">{{
+              i18n.t('withholding.projectHint')
+            }}</span>
           </div>
           <div class="form-row">
             <div class="field grow">
@@ -257,6 +296,11 @@ const STATUS: Readonly<Record<Freshness, string>> = {
               i18n.t('withholding.evidenceHint')
             }}</span>
           </div>
+          @if (advice()) {
+            <p class="small notice" role="note" data-project-advice>
+              {{ i18n.t('withholding.projectAdvice') }}
+            </p>
+          }
           @if (companyNumber().trim() !== '' && typedNumber() === null) {
             <p class="small notice-error" role="status">
               {{ i18n.t('withholding.badCompanyNumber') }}
@@ -325,6 +369,8 @@ export class WithholdingChecks implements OnInit {
    */
   readonly number = input<string | undefined>(undefined);
   readonly name = input<string | undefined>(undefined);
+  /** The project the check is for, from the dossier's or the chain's link. */
+  readonly project = input<string | undefined>(undefined);
 
   protected readonly listing = signal<WithholdingListing | null>(null);
   protected readonly error = signal<string | null>(null);
@@ -342,6 +388,8 @@ export class WithholdingChecks implements OnInit {
   protected readonly checkedAt = signal(localInputValue(new Date()));
   protected readonly outcome = signal<CheckOutcome>('no-obligation');
   protected readonly evidence = signal('');
+  /** The project the check is for; '' for none. */
+  protected readonly projectId = signal('');
   protected readonly staleDays = signal(1);
   /** Today's last minute here; the server refuses a check in its future. */
   protected readonly maxAt = `${localInputValue(new Date()).slice(0, 10)}T23:59`;
@@ -356,6 +404,20 @@ export class WithholdingChecks implements OnInit {
     () => this.lines().filter((line) => line.freshness === 'unknown').length,
   );
   protected readonly typedNumber = computed(() => readCompanyNumber(this.companyNumber()));
+  /** The projects a check can name: the active ones, by label. */
+  protected readonly activeProjects = computed(() =>
+    (this.listing()?.projects ?? []).filter((project) => project.active),
+  );
+  /**
+   * From 1 January 2027 a consultation must be justifiable, so a check without a project gets
+   * one line of advice; it is saved all the same (ADR 0041 update of 5 December 2026).
+   */
+  protected readonly advice = computed(() => {
+    const at = new Date(this.checkedAt());
+    return !Number.isNaN(at.getTime()) && adviseProject(at, this.projectId() || null);
+  });
+  /** Whether the link's company and project have been filled in once the listing arrived. */
+  private prefilled = false;
   /** Evidence is optional for every outcome (ADR 0041 amendment of 4 December 2026). */
   protected readonly complete = computed(
     () => this.typedNumber() !== null && this.checkedAt() !== '',
@@ -375,6 +437,15 @@ export class WithholdingChecks implements OnInit {
       this.now.set(new Date());
       this.listing.set(listing);
       this.staleDays.set(listing.staleAfterDays);
+      if (!this.prefilled) {
+        this.prefilled = true;
+        const number = this.typedNumber();
+        const asked = this.project() ?? null;
+        if (number !== null || asked !== null)
+          this.projectId.set(
+            suggestedProject(asked, this.linkedProjects(number), listing.projects) ?? '',
+          );
+      }
       this.error.set(null);
     } catch (error: unknown) {
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
@@ -387,6 +458,40 @@ export class WithholdingChecks implements OnInit {
 
   protected label(line: CounterpartyLine): string {
     return line.name ?? formatCompanyNumber(line.companyNumber);
+  }
+
+  /** The active projects whose chain holds the company with this number. */
+  private linkedProjects(number: string | null): readonly string[] {
+    return this.listing()?.counterparties.find((c) => c.companyNumber === number)?.projectIds ?? [];
+  }
+
+  private suggestion(number: string | null): string | null {
+    const listing = this.listing();
+    return listing === null
+      ? null
+      : suggestedProject(null, this.linkedProjects(number), listing.projects);
+  }
+
+  protected projectNames(line: CounterpartyLine): string {
+    const projects = this.listing()?.projects ?? [];
+    return line.projectIds
+      .map((id) => projects.find((project) => project.id === id)?.label ?? id)
+      .join(', ');
+  }
+
+  protected projectLabel(check: WithholdingCheck): string {
+    return (
+      this.listing()?.projects.find((project) => project.id === check.projectId)?.label ??
+      check.projectId ??
+      ''
+    );
+  }
+
+  /** A typed number that a single project links fills in that project, when none is chosen. */
+  protected typeNumber(value: string): void {
+    this.companyNumber.set(value);
+    const suggested = this.suggestion(readCompanyNumber(value));
+    if (suggested !== null && this.projectId() === '') this.projectId.set(suggested);
   }
 
   protected status(line: CounterpartyLine): string {
@@ -425,6 +530,7 @@ export class WithholdingChecks implements OnInit {
     this.checkedAt.set(localInputValue(new Date()));
     this.outcome.set('no-obligation');
     this.evidence.set('');
+    this.projectId.set(this.suggestion(line.companyNumber) ?? '');
     this.message.set(null);
     document.getElementById('check-at')?.focus();
   }
@@ -433,18 +539,25 @@ export class WithholdingChecks implements OnInit {
   protected async quick(line: CounterpartyLine, outcome: CheckOutcome): Promise<void> {
     this.busy.set(true);
     this.quickMessage.set(null);
+    const at = new Date();
+    // The only active project linking the company, as the form would fill in; else none.
+    const projectId = this.suggestion(line.companyNumber);
     try {
       await this.api.send('POST', '/withholding-checks', {
         id: crypto.randomUUID(),
         companyNumber: line.companyNumber,
         counterpartyName: line.name,
-        checkedAt: new Date().toISOString(),
+        checkedAt: at.toISOString(),
         outcome,
         evidenceReference: null,
+        projectId,
       });
       this.history.set({ number: null, checks: [] });
+      const saved = this.i18n.t('withholding.quickSaved', { name: this.label(line) });
       this.quickMessage.set({
-        text: this.i18n.t('withholding.quickSaved', { name: this.label(line) }),
+        text: adviseProject(at, projectId)
+          ? `${saved} ${this.i18n.t('withholding.projectAdvice')}`
+          : saved,
         error: false,
       });
       await this.load();
@@ -490,8 +603,10 @@ export class WithholdingChecks implements OnInit {
         checkedAt: new Date(this.checkedAt()).toISOString(),
         outcome: this.outcome(),
         evidenceReference: evidence === '' ? null : evidence,
+        projectId: this.projectId() === '' ? null : this.projectId(),
       });
       this.companyNumber.set('');
+      this.projectId.set('');
       this.counterpartyName.set('');
       this.evidence.set('');
       this.checkedAt.set(localInputValue(new Date()));

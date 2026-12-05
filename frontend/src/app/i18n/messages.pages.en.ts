@@ -760,13 +760,13 @@ export const pagesEn = {
   'calendar.back': 'Plan',
   'calendar.title': 'Days off',
   'calendar.intro':
-    "Public holidays, the sector's collective rest days and the building holiday. Flie suggests Belgium's ten public holidays; enter the other days from your own calendar or a published source. The plan marks these days and asks for a reason before a shift is planned on one.",
+    "Public holidays, the sector's collective rest days and the building holiday. Flie suggests Belgium's ten public holidays, their replacement days and the construction sector's published rest days; enter the other days from your own calendar or a published source. The plan marks these days and warns before a shift is planned on one.",
   'calendar.year': 'Days off in {year}',
   'calendar.none': 'No days off entered for {year}.',
   'calendar.originShown': 'Source: {origin}',
   'calendar.holidaysOffer': "Belgium's public holidays not yet in {year}: {names}.",
   'calendar.holidaysSourceHint':
-    'From the royal decree of 18 April 1974 on public holidays. When one falls on a Sunday or another usual day off, add the replacement day you choose yourself.',
+    'From the royal decree of 18 April 1974 on public holidays. When one falls on a Sunday or another usual day off, Flie suggests a replacement day below.',
   'calendar.holidaysAdd': 'Add the {n} public holidays of {year}',
   'calendar.holidaysAdded': 'Public holidays added: {n}.',
   'calendar.holidaysSource':
@@ -781,6 +781,68 @@ export const pagesEn = {
   'calendar.holiday.all-saints': "All Saints' Day",
   'calendar.holiday.armistice': 'Armistice Day',
   'calendar.holiday.christmas': 'Christmas Day',
+  'calendar.restDays.decree.offer':
+    'Rest days of the construction sector in {year} under royal decree no. 213, not yet entered: {dates}.',
+  'calendar.restDays.decree.hint':
+    'For blue-collar workers of joint committee 124 (construction), set by the royal decree of 4 October 2026. Check that it applies to your company before adding them.',
+  'calendar.restDays.decree.add': 'Add the {n} rest days of {year} (royal decree)',
+  'calendar.restDays.decree.source':
+    'Royal decree of 4 October 2026 setting the rest days of blue-collar workers of joint committee 124 under royal decree no. 213 (Gazette 13 October 2026), arts. 2 and 3',
+  'calendar.restDays.decree.name': 'Rest day (royal decree no. 213)',
+  'calendar.restDays.agreement.offer':
+    "Further rest days of {year} in the sector's collective agreement of 2 July 2026, not yet entered: {dates}.",
+  'calendar.restDays.agreement.hint':
+    'Not shown to be binding: no royal decree making the agreement of 2 July 2026 binding was found. Add them if your company applies the agreement.',
+  'calendar.restDays.agreement.add': 'Add the {n} agreement rest days of {year}',
+  'calendar.restDays.agreement.source':
+    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; not shown to be binding',
+  'calendar.restDays.agreement.name': 'Rest day (agreement of 2 July 2026)',
+  'calendar.restDaysAdded': 'Rest days added: {n}.',
+  'replacement.jointCommittee':
+    'A joint committee may set other replacement days; they take effect only once a royal decree makes them binding (art. 7). Flie has no such royal decree for any sector.',
+  'replacement.unofficial':
+    "Unofficial and not binding: a payroll office's web page names {date} for the construction sector; no official text confirms it.",
+  'replacement.title': 'Holidays that need a replacement day in {year}',
+  'replacement.intro':
+    'A public holiday on a Sunday or on a usual day off is replaced by a usual working day. Unless the joint committee, the works council or the workers decided another day, it is the first usual working day after the holiday (Act of 4 January 1974 on public holidays, arts. 6 to 9). Flie suggests that day; you add it, or another day, and the plan treats it as a day off.',
+  'replacement.usualDaysOff': 'Usual days off besides Sunday',
+  'replacement.onSunday': '{date}, a Sunday',
+  'replacement.onUsualDayOff': '{date}, a usual day off',
+  'replacement.replacedBy': 'Replaced by {date}',
+  'replacement.day': 'Replacement day for {name}',
+  'replacement.add': 'Add replacement day',
+  'replacement.none': 'No public holiday of {year} falls on a Sunday or a usual day off.',
+  'replacement.suggested': 'The first usual working day after the holiday.',
+  'replacement.otherDay':
+    'Another day than the first usual working day after the holiday: keep the decision that sets it.',
+  'replacement.notWorkingDay':
+    'This day is a Sunday, a usual day off or already a day off. You can still add it.',
+  'replacement.beforeHoliday': 'This day is not after the holiday. You can still add it.',
+  'replacement.noSuggestion': 'No free working day found in the month after; choose a day.',
+  'replacement.name': 'Replacement day for {name}',
+  'replacement.origin':
+    'Replaces the public holiday of {date} (Act of 4 January 1974 on public holidays, arts. 6 to 9)',
+  'replacement.added':
+    'Replacement day for {name} added on {date}. The plan shows it as a day off.',
+  'replacement.noticeTitle': 'Notice of replacement days',
+  'replacement.deadline':
+    'Sign, date and post the notice in the workplace by {date}, before 15 December (Act of 4 January 1974, art. 13), and attach a copy to the work rules.',
+  'replacement.deadlinePassed':
+    'The notice was due by {date} (before 15 December, art. 13). You can still print and post it.',
+  'replacement.noticeOpen':
+    'Holidays without a replacement day yet: {n}. The notice leaves their line blank.',
+  'replacement.print': 'Print the notice',
+  'replacement.noticeHeading': 'Public holidays and replacement days {year}',
+  'replacement.noticeLaw': 'Notice under art. 13 of the Act of 4 January 1974 on public holidays.',
+  'replacement.noticeHoliday': 'Public holiday',
+  'replacement.noticeDate': 'Date',
+  'replacement.noticeReplacement': 'Replacement day',
+  'replacement.noticeNotChosen': '……………………',
+  'replacement.noticeCatchUp':
+    'Catch-up rest for work on a public holiday (art. 11): ……………………………………………………',
+  'replacement.noticeSignedOn': 'Date: ……………………',
+  'replacement.noticeSignature': 'Signature: ……………………',
+  'replacement.noticePost': 'Posted before 15 December, by {date}.',
   'calendar.remove': 'Remove',
   'calendar.removeOne': 'Remove {name}, {period}',
   'calendar.removed': '{name} removed. Shifts already planned on it keep their reason.',
@@ -840,9 +902,16 @@ export const pagesEn = {
   'settings.records': 'Record retention',
   'settings.recordYears': 'Keep time records for',
   'settings.recordNotSet': 'Not set: keep everything',
+  'settings.receiptYears': 'Keep decided expense receipts for',
+  'settings.receiptHint':
+    'Counted from the year it was decided, to 31 December: with seven years, a receipt decided in 2026 is kept until 31 December 2033. Receipts waiting for a decision are never deleted. Photos have their own period under Photo storage.',
+  'settings.receiptLaw':
+    'Belgian tax and bookkeeping texts keep invoices, contracts, delivery and payment documents and other supporting documents seven years, counted to the end of a year: a document of 2026 until 31 December 2033 at least. Documents about a building of your own on which you deducted VAT are kept fifteen or twenty-five years, counted from the year after the document or from the year the building was taken into use. Flie does not know which of its records are such documents. Ask your accountant, and keep those documents in your own accounts before Flie deletes them. This is a reading of the texts, not legal advice.',
+  'settings.receiptReference':
+    'Flie keeps a working copy of a receipt. It is not your invoice archive: keep the paper or the original with your accounts as before. If your financial year is not the calendar year, set eight years. Receipts for a building of your own may need fifteen or twenty-five years; give those to your accountant before Flie deletes them.',
   'settings.recordYearsOption': '{years} year(s)',
   'settings.recordUnsetHint':
-    'Nothing is deleted until you choose a period. Choose each from your legal duties and your own needs; records are deleted each night once their whole period has passed.',
+    'Apart from expense receipts, nothing is deleted until you choose a period. Choose each from your legal duties and your own needs; records are deleted each night once their whole period has passed.',
   'settings.recordHint':
     'Approved weeks that ended more than this long ago are deleted with their corrections and approvals. A week that is not approved is never deleted. Choose this from your legal duty to keep working-time records.',
   'settings.planYears': 'Keep past plans for',
@@ -1165,6 +1234,22 @@ export const pagesEn = {
   'payroll.monthWithoutCode':
     'Lines without a code, in the weeks starting {weeks}, have an empty code: fill it in your payroll tool.',
   'payroll.monthReady': 'File built with {n} lines.',
+  'payroll.periodTitle': 'Pay period',
+  'payroll.periodPresets': 'Presets',
+  'payroll.periodFirst': '1st to 15th of the month',
+  'payroll.periodSecond': '16th to the end of the month',
+  'payroll.periodFrom': 'First day of the period',
+  'payroll.periodTo': 'Last day of the period',
+  'payroll.periodRange': 'From {from} to {to}: {n} days.',
+  'payroll.periodInvalid': 'Choose a first day and a last day on or after it.',
+  'payroll.periodGap':
+    "This period is longer than {max} days; the file still builds. Payments to workers other than white-collar employees are at most sixteen days apart (Act of 12 April 1965, art. 9). An advance with a monthly settlement is one way to meet this. The pay day comes from a collective agreement or, as the PC 124 agreements read here leave it, from the company's work rules, for which the Act sets a ceiling of the seventh working day after the period. Flie records no payment dates, so it does not check the gap or the pay day.",
+  'payroll.periodDownload': 'Download the file for the pay period',
+  'payroll.periodHint':
+    "Built on this device from each week that overlaps the period, every week checked as above; a week that crosses the period's edge gives only its days inside the period.",
+  'payroll.periodCatchUp':
+    'Minutes stay on the day they were worked. Hours a worker takes as catch-up rest are paid when the rest is granted (royal decree no. 213, art. 7); your payroll office applies this.',
+  'payroll.periodEmpty': 'No approved hours or leave in this period yet.',
   'payroll.agencyLink':
     'Agency invoices: compare the hours agencies invoice with the approved hours',
   'agency.title': 'Agency invoices',
@@ -1796,9 +1881,51 @@ export const pagesEn = {
   'safety.obtainedOn': 'Obtained on',
   'safety.exemptFrom': 'Exempt from',
   'safety.validUntil': 'Valid until (optional)',
+  'safety.noFixedValidity':
+    'No fixed date in the royal decree; repeat regularly unless the employer can show knowledge stays current. Leave the last day empty unless the certificate gives one.',
+  'safety.exemptionChoice': 'Ground (optional)',
+  'safety.exemptionChoice.own': 'Own wording',
+  'safety.exemptionChoice.other-training':
+    'Certificate of another training with the same content (art. 50bis § 2), needs proof',
+  'safety.exemptionChoice.experience':
+    'Five years of site experience in the last ten (art. 50bis § 2), needs proof',
+  'safety.exemptionChoice.established-abroad':
+    'Employer or self-employed established in another EU member state with comparable conditions (art. 50septies), needs proof',
+  'safety.law.citation':
+    'Royal decree of 25 January 2001, arts. 50bis to 50septies, inserted by the royal decree of 7 April 2023, in force 15 April 2023',
   'safety.lack.none': '{kind}: not recorded',
   'safety.lack.ended': '{kind}: ended on {date}',
   'safety.lack.future': '{kind}: valid only from {date}',
+  'safety.lack.due':
+    '{kind}: training due by {date}, within a month of the first day on a construction site',
+  'safety.lack.dueFirst':
+    '{kind}: site information needed before the first day; training due within one month of the first day on a construction site, before the start if possible',
+  'siteSafety.decreeAsks':
+    'The royal decree asks for this on a temporary or mobile construction site: {kind} ({citation}). AI reading of the saved text, not legal advice. A warning never blocks.',
+  'safety.refresher.source':
+    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026; whether it is made generally binding is not recorded; AI reading, not legal advice.',
+  'safety.refresher.past': 'PC 124 refresher due since {date}.',
+  'safety.refresher.soon': 'PC 124 refresher due within 30 days, by {date}.',
+  'safety.refresher.later': 'PC 124 refresher due by {date}.',
+  'safety.refresher.unknown-entry':
+    'First PC 124 refresher due: unknown, depends on when the worker entered the sector.',
+  'safety.refresher.not-known': 'PC 124 refresher: not known to apply.',
+  'safety.sectorEntry': 'Entered the construction sector on (optional)',
+  'safety.pc124': 'PC 124 blue-collar worker',
+  'safety.profileHint':
+    'Mark a PC 124 blue-collar worker to see when the sector’s refresher is due. Your company’s record; Flie does not check it.',
+  'safety.profile': 'PC 124 refresher',
+  'safety.exemptionChoice.sector-experience':
+    'Five years in the sector in the last ten (PC 124 agreement, art. 6), needs proof',
+  'safety.exemptionChoice.constructiv':
+    'Constructiv attestation or validated training (PC 124 agreement, art. 6), needs proof',
+  'safety.exemptionChoice.vca-certificate':
+    'VCA certificate (PC 124 agreement, art. 6), needs proof',
+  'safety.attestationDate': 'Enter the date on the attestation as the day obtained.',
+  'safety.noFixedDate':
+    'no fixed date in the royal decree; repeat regularly unless the employer can show knowledge stays current',
+  'safety.lack.infoFirst': '{kind}: exempt, but site information needed before the first day',
+  'safety.lack.info': '{kind}: exempt, but site information needed before the first day ({date})',
   'safety.refused.too-many':
     'This worker already has 30 current safety records. Withdraw one first.',
   'safety.refused.label': 'Give the course a name.',
@@ -1806,7 +1933,7 @@ export const pagesEn = {
   'safety.refused.exemptionReason': 'Give the reason for the exemption.',
   'siteSafety.title': 'Safety qualifications on this site',
   'siteSafety.hint':
-    'Choose which qualifications your company requires here. This is your company’s choice: Flie does not know which training the law requires for this work. The plan warns when a planned worker lacks one; hours can always be recorded.',
+    'Choose which qualifications your company requires here. This is your company’s choice: Apart from basic safety training shown below, Flie does not say which training the law requires for this work. The plan warns when a planned worker lacks one; hours can always be recorded.',
   'siteSafety.readHint':
     'What your company requires on this site, and how the crew stands today. Ask the office to record what is missing.',
   'siteSafety.required': 'Required here by your company',
@@ -1819,6 +1946,14 @@ export const pagesEn = {
   'siteSafety.lacks': 'Missing',
   'siteSafety.noCrew': 'Nobody is assigned to this site.',
   'siteSafety.record': 'Record qualifications in the dossier',
+  'siteSafety.temporaryMobile': 'Temporary or mobile construction site?',
+  'siteSafety.temporaryMobile.yes': 'Yes',
+  'siteSafety.temporaryMobile.no': 'No',
+  'siteSafety.temporaryMobile.unknown': 'Unknown',
+  'siteSafety.temporaryMobileHint': 'A fact about this site. One tap saves it.',
+  'siteSafety.lawUnknown':
+    'Record whether this is a temporary or mobile construction site, to see whether the royal decree asks for basic safety training.',
+  'siteSafety.due': 'Due',
   'siteDossier.title': 'Papers on file',
   'siteDossier.hint':
     'The office keeps the dossier. References and copies are not shown here. Ask the office to record or correct a paper.',
@@ -2125,6 +2260,16 @@ export const pagesEn = {
   'withholding.staleHint':
     'From 1 to 365 days. The law looks at the day of each payment, so 1 day fits most offices.',
   'withholding.settingSaved': 'Saved.',
+  'withholding.linkedProjects': 'Project: {projects}',
+  'withholding.noProjectLink':
+    'No project links this company. A check is only allowed for a company you have or are considering a contract with.',
+  'withholding.forProject': 'for {project}',
+  'withholding.projectField': 'Project (optional)',
+  'withholding.noProjectOption': 'No project',
+  'withholding.projectHint': 'The contract this check is for, or one you are considering.',
+  'withholding.projectAdvice':
+    'From 1 January 2027 you must be able to justify each consultation: name the project.',
+  'withholding.unknownProject': 'This project no longer exists. Choose another one.',
   'scope.chain.none': 'no subcontractors (from the chain)',
   'scope.chain.one': 'one subcontractor (from the chain)',
   'scope.chain.several': 'two or more subcontractors (from the chain)',

@@ -1,6 +1,6 @@
 # ADR 0039 — Safety qualifications, and what the company requires on a site
 
-Status: accepted by the project owner on 3 December 2026, and implemented locally as the first slice of ticket [BC8](../belgian-construction-plan.md#ticket-bc8), with synthetic data only. Register entry: [D-6e09472f-9290-49a9-b070-bdc1341b5ff8](../decisions-details.md#d-6e09472f-9290-49a9-b070-bdc1341b5ff8). The amendment of 4 December 2026 was accepted by the owner on 5 December 2026.
+Status: accepted by the project owner on 3 December 2026, and implemented locally as the first slice of ticket [BC8](../belgian-construction-plan.md#ticket-bc8), with synthetic data only. Register entry: [D-6e09472f-9290-49a9-b070-bdc1341b5ff8](../decisions-details.md#d-6e09472f-9290-49a9-b070-bdc1341b5ff8). The amendment of 4 December 2026 was accepted by the owner on 5 December 2026. The amendment *sourced kinds, advice only* was accepted by the owner on 5 December 2026, and its points 1 to 5 are built locally with synthetic data; see its [implementation note](#implementation-note-5-december-2026).
 
 ## Context
 
@@ -40,7 +40,7 @@ The Plan page listed one warning per worker, site and day, so a worker planned a
 
 ## Proposed amendment: sourced kinds, advice only (5 December 2026)
 
-Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day; corrected on 5 December 2026 after an AI second reading. Nothing is built yet, and the decision above applies until it is. Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day; corrected on 5 December 2026 after an AI second reading. Points 1 to 5 and the wording of point 6 are built locally with synthetic data (see the [implementation note](#implementation-note-5-december-2026)); points 7 and 8 and the information lines for the other kinds are not built yet. Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
 
 This section is an AI reading of the saved texts, not legal validation. The project owner has no human legal adviser. Under [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) everything below is advice: it never blocks planning, publishing or recording hours, and it adds no field a person must fill in. Flie never says that a training is valid or that nothing is required. It says what is recorded, what a text says, and what is unknown.
 
@@ -111,6 +111,19 @@ Scaffolding, self-propelled mobile equipment, first aid and asbestos keep the co
 ### What the second reading changed
 
 The first proposal gave a month of grace for everything, derived no date at all, and read "no end date" as if nothing followed. The AI second reading of 5 December 2026 corrected the following, and each correction makes Flie advise more: site information is due before the first day (art. 50bis, § 4); the training is repeated regularly (§ 3); the reasons of § 2 are presumptions that need proof, art. 50septies covers EU member states only, and art. 50sexies brings in self-employed people and employers on site. The three PC 124 agreements were saved and read the same day. They give the content, the recognised routes and a ten-year refresher for blue-collar workers of PC 124 employers, which is why point 5 now derives a date for them and for nobody else ([AI second reading](../legal-sources.md#ai-second-reading-5-december-2026)).
+
+### Implementation note (5 December 2026)
+
+Built locally with synthetic data, following the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681): every line is advice, nothing blocks planning or hours, and an unknown fact is asked once with its next step.
+
+- **Migration 0064** (`database/migrations/0064_basic_safety_training.sql`) adds three things: the table `worksite_temporary_mobile` (one row per site answered *yes* or *no*; *unknown* is no row), the optional column `safety_qualifications.exemption_ground`, and the table `worker_safety_profiles` (whether the company marked a worker as a PC 124 blue-collar worker, and the optional day of entry into the sector). Retention, erasure and the personal data export cover both tables.
+- **Point 1.** `PUT /api/v1/worksites/{id}/temporary-mobile` takes `yes`, `no` or `unknown`. An administrator or the site's own supervisor may set it, in one tap on the site page; another site's supervisor and a worker get 403, an archived site 409. The same answer again changes nothing and is not audited.
+- **Point 2.** On a *yes* site the site card says *the royal decree asks for this on a temporary or mobile construction site*, with the citation and *AI reading of the saved text, not legal advice*. Basic safety training is added to the kinds the plan, the site card and the ready-to-start check read, next to the company's choice. An *unknown* site derives nothing and asks for the fact.
+- **Point 3.** The server returns each worker's first day on a construction site: the earliest planned shift or recorded start at a *yes* site or a site where the company requires basic safety training. Without a record the worker is shown *site information needed before the first day; training due within one month of the first day, before the start if possible*, or *due by* the day a month after it; the day after, it is a gap. Neither blocks.
+- **Point 4.** The exemption form offers the decree's three grounds, and for a worker marked as a PC 124 blue-collar worker the agreement's three, each with its article and *needs proof*. The ground picked is stored as `exemptionGround` next to the reason's words, which the office may still change. A worker exempt only under art. 50septies is still shown *site information needed before the first day* up to that day.
+- **Point 5.** `PUT /api/v1/workers/{id}/safety-profile` (administrators only) records the PC 124 mark and the optional day of entry. The browser works out the refresher-due date from the records and the profile, with the source line and the 30-day window; *PC 124 refresher: not known to apply* for everyone else. Ten years after 29 February falls on 28 February.
+- **Point 6.** The form and each basic safety training record without a last day say *no fixed date in the royal decree; repeat regularly unless the employer can show knowledge stays current*. Flie suggests no end date for this kind.
+- Not built: point 7's note on self-employed people and employers, point 8's wording on recognised courses, and the Codex information lines and first-aid refresher of the other kinds.
 
 ### Update, 5 December 2026 (second reading): whom the agreements bind
 

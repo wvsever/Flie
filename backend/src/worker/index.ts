@@ -666,6 +666,12 @@ const SITE_HANDLERS = {
   'worksite.safetyRequirements.set': siteMutation((c, b) =>
     safety.setSiteRequirements(c.sites, c.actor, id(c), b),
   ),
+  'worksite.temporaryMobile.set': siteMutation((c, b) =>
+    safety.setTemporaryMobile(c.sites, c.actor, id(c), b),
+  ),
+  'worker.safetyProfile.set': siteMutation((c, b) =>
+    safety.setSafetyProfile(c.sites, c.actor, id(c), b),
+  ),
   'me.safety': siteRead(
     (c) => safety.readMySafety(c.sites, c.actor),
     (qualifications) => ({ qualifications }),
@@ -2509,7 +2515,7 @@ export default {
     console.log(
       JSON.stringify({ level: 'info', message: 'photo maintenance', ...result, snagPhotos }),
     );
-    // Expense receipts (BC14, ADR 0037): the photo retention period, counted from the decision.
+    // Expense receipts (BC14, ADR 0037): their own period in whole years under Record retention.
     const receipts = await expenseReceipts.receiptMaintenance(siteDeps(env, deps), now);
     console.log(JSON.stringify({ level: 'info', message: 'receipt maintenance', ...receipts }));
     const refusals = await deleteOldRefusals({

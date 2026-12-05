@@ -356,6 +356,34 @@ export class D1SiteStore implements SiteStore {
           );
     return rows.map(toEngagement);
   }
+  async crewRecords(workerIds: readonly string[]): Promise<{
+    workers: Worker[];
+    engagements: Engagement[];
+    employers: Employer[];
+  }> {
+    if (workerIds.length === 0) return { workers: [], engagements: [], employers: [] };
+    const ids = JSON.stringify(workerIds);
+    const [workers, engagements, employers] = await Promise.all([
+      this.many<WorkerRow>(
+        'SELECT * FROM workers WHERE id IN (SELECT value FROM json_each(?))',
+        ids,
+      ),
+      this.many<EngagementRow>(
+        'SELECT * FROM engagements WHERE worker_id IN (SELECT value FROM json_each(?)) ORDER BY starts_on',
+        ids,
+      ),
+      this.many<EmployerRow>(
+        `SELECT * FROM employers WHERE id IN
+           (SELECT employer_id FROM engagements WHERE worker_id IN (SELECT value FROM json_each(?)))`,
+        ids,
+      ),
+    ]);
+    return {
+      workers: workers.map(toWorker),
+      engagements: engagements.map(toEngagement),
+      employers: employers.map(toEmployer),
+    };
+  }
   async getEngagement(id: string): Promise<Engagement | null> {
     const row = await this.one<EngagementRow>('SELECT * FROM engagements WHERE id = ?', id);
     return row === null ? null : toEngagement(row);

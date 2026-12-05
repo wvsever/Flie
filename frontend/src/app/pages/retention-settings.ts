@@ -12,7 +12,11 @@ type Period =
   | 'officialSubmissionYears'
   | 'mileageYears';
 
-type RetentionPolicy = Readonly<Record<Period, number | null>> & { readonly version: number };
+type RetentionPolicy = Readonly<Record<Period, number | null>> & {
+  /** Decided expense receipts: always set, seven years until changed (ADR 0037 amendment). */
+  readonly receiptYears: number;
+  readonly version: number;
+};
 
 interface PeriodField {
   readonly period: Period;
@@ -63,7 +67,11 @@ const FIELDS: readonly PeriodField[] = [
   },
 ];
 
-/** How long each kind of record is kept. Each is unset until the company chooses. */
+/**
+ * How long each kind of record is kept. Each is unset until the company chooses, except decided
+ * expense receipts, which have a period of seven years until it is changed, shown with the
+ * periods read in the law (ADR 0037 amendment of 5 December 2026).
+ */
 @Component({
   selector: 'flie-retention-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -78,7 +86,8 @@ const FIELDS: readonly PeriodField[] = [
         column-gap: 1.5rem;
         align-items: start;
       }
-      .form > :not(.field) {
+      .form > :not(.field),
+      .form > .receipt-field {
         grid-column: 1 / -1;
       }
     }
@@ -112,6 +121,27 @@ const FIELDS: readonly PeriodField[] = [
           <span [id]="field.id + '-hint'" class="muted small">{{ i18n.t(field.hint) }}</span>
         </div>
       }
+      <div class="field receipt-field">
+        <label class="field-label" for="receipt-years">{{ i18n.t('settings.receiptYears') }}</label>
+        <select
+          id="receipt-years"
+          aria-describedby="receipt-years-hint receipt-years-reference"
+          [disabled]="policy() === null"
+          (change)="receiptYears.set(+$any($event.target).value)"
+        >
+          @for (option of options; track option) {
+            <option [value]="option" [selected]="option === receiptYears()">
+              {{ i18n.t('settings.recordYearsOption', { years: option }) }}
+            </option>
+          }
+        </select>
+        <span id="receipt-years-hint" class="muted small">{{
+          i18n.t('settings.receiptHint')
+        }}</span>
+        <span id="receipt-years-reference" class="muted small">
+          {{ i18n.t('settings.receiptReference') }} {{ i18n.t('settings.receiptLaw') }}
+        </span>
+      </div>
       @if (message(); as message) {
         <p
           class="notice"
@@ -142,6 +172,7 @@ export class RetentionSettings implements OnInit {
     officialSubmissionYears: null,
     mileageYears: null,
   });
+  protected readonly receiptYears = signal(7);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
 
@@ -164,6 +195,7 @@ export class RetentionSettings implements OnInit {
       officialSubmissionYears: policy.officialSubmissionYears,
       mileageYears: policy.mileageYears,
     });
+    this.receiptYears.set(policy.receiptYears);
   }
 
   private fail(error: unknown): void {
@@ -189,6 +221,7 @@ export class RetentionSettings implements OnInit {
       this.show(
         await this.api.send<RetentionPolicy>('PUT', '/retention-policy', {
           ...this.years(),
+          receiptYears: this.receiptYears(),
           version: current.version,
         }),
       );

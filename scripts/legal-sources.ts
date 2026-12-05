@@ -1453,6 +1453,195 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: 'd4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9',
   },
+  {
+    id: 'bad-weather-wages-royal-decree-1981',
+    title:
+      'Royal decree of 16 December 1981 on the wages of construction workers for working hours lost to bad weather, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1981/12/16/1982000051/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '473086ffb9e1b656d7bdf38fc9be0799525eefdf9aa10d23db3376f0a3d6e87c',
+  },
+  {
+    id: 'pc124-basic-safety-cao-binding-2023-02-17',
+    title:
+      'Royal decree of 17 February 2023 making binding the PC 124 CAO of 12 May 2022 on basic safety training, Official Gazette of 24 April 2023',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2023200455&pd_search=2023-04-24&lg_txt=N&caller=list&page=1',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '564143a6d4b26700ee790a84c46ecd68de022f4a2af9d1d16cc88ec61c6ef2f8',
+  },
+  {
+    id: 'pc124-basic-safety-cao-binding-2024-02-21',
+    title:
+      'Royal decree of 21 February 2024 making binding the PC 124 CAO of 14 September 2023 amending the basic safety training CAO, Official Gazette of 6 March 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2024200697&pd_search=2024-03-06&lg_txt=N&caller=list&page=1',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '4b98f16bc9b29fff35f41aa9c0fddf462283aa3ddf965204153a8263130682b5',
+  },
+  {
+    id: 'pc124-safety-cao-binding-2026-09-03',
+    title:
+      'Royal decree of 3 September 2026 making binding the PC 124 CAO of 19 March 2026 amending the basic safety training CAO, Official Gazette of 28 September 2026',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2026202192&pd_search=2026-09-28&lg_txt=N&caller=list&page=1',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '087771c8ff6ee0ccce0c88aaccbb480ce2f203dcd69e126d32dfd10ff5771b31',
+  },
+  {
+    id: 'pc124-wage-scales-cao-binding-2026-09-15',
+    title:
+      'Royal decree of 15 September 2026 making binding the PC 124 CAO of 19 March 2026 amending the wage scales CAO of 12 June 2014, Official Gazette of 7 October 2026',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2026202196&pd_search=2026-10-07&lg_txt=N&caller=list&page=1',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '4ac75f5cb4c106d565aabb8e068d9ac28aec45f2fffa9766a77938cd8984e025',
+  },
+  {
+    id: 'pc200-royal-decree-1974',
+    title:
+      'Royal decree of 4 November 1974 setting up the auxiliary joint committee for white-collar workers (PC 200), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1974/11/04/1974110440/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '7ad5d5719da1f27608d1ef6cc9db16fae94aa0a2a66dd59c229626a9422c3c78',
+  },
+  {
+    id: 'fedris-accident-form-standard',
+    title:
+      'Fedris accident at work declaration form, private sector, standard version of 1 July 2022 (form, not law)',
+    url: 'https://www.fedris.be/sites/default/files/media/documents/Aangifteformulier%20arbeidsongevallen%20privesector%20%28Standaard%20-%2001-07-2022%29.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '03f719bb9e384eeae1afbd8042919d5d9901951f814eaac2c1f8fb86298ae2ba',
+  },
+  {
+    id: 'fedris-accident-form-a4',
+    title:
+      'Fedris accident at work declaration form, private sector, readable 4xA4 version (form, not law)',
+    url: 'https://www.fedris.be/sites/default/files/media/documents/Aangifte%20AO%20NL%204xA4.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '9965f71e077384c14fc91dc3570b507fa82be2598d5a14c2e1139374d464b15a',
+  },
+  {
+    id: 'labour-act-2026-05-18',
+    title:
+      'Act of 18 May 2026 on miscellaneous labour provisions, arts. 19 to 21 amending the Act of 6 April 1960 and the royal decree of 30 May 1960',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/05/18/2026201467/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303',
+  },
+  {
+    id: 'construction-works-royal-decree-1960-05-30',
+    title:
+      'Royal decree of 30 May 1960 implementing the Act of 6 April 1960 on the execution of construction works, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1960/05/30/1960053001/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '7108fd94784d4cd08839826327aea660304539cf1677856a06ecb64874281eb8',
+  },
+  {
+    id: 'pc124-working-day-limits-royal-decree-2002',
+    title:
+      'Royal decree of 17 January 2002 making binding the PC 124 CAO of 18 September 1997 extending the start and end limits of the working day in construction',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2002/01/17/2002012029/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'afbd1c5c2351730bdbb89e25c12c018fd2b4124dd0504d83705d68876b152a15',
+  },
+  {
+    id: 'flemish-foreign-workers-amendment-2024-04-26',
+    title:
+      'Flemish government decree of 26 April 2024 amending the decree of 7 December 2018 on foreign workers, data to be supplied by subcontractors (inserts arts. 79/1 to 79/3) (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1039762/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'f0668d4c492707c287cb71409a3895435d8cd95ebc3f6415e1d8ab62b838d0ae',
+  },
+  {
+    id: 'flemish-foreign-workers-amendment-2025-11-28',
+    title:
+      'Flemish government decree of 28 November 2025 amending the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041572/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '2d4c07ff1da629f954b60e49274fd056a16bd5502d7ad77770b7ecaeb37c9afe',
+  },
+  {
+    id: 'flemish-foreign-workers-amendment-2026-09-04',
+    title:
+      'Flemish government decree of 4 September 2026 amending arts. 79/1 and 79/3 of the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042375/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '50b5cc2066aaeb724aa5310174f01e68a3b4fb5bac20ab7a569dc4b385d68c4d',
+  },
+  {
+    id: 'flemish-chain-liability-page',
+    title:
+      'Flemish government page on chain liability for illegal employment: documents to request, reminder, report to the Flemish Social Inspection via the reporting desk (guidance, not law)',
+    url: 'https://www.vlaanderen.be/werken/in-vlaanderen-komen-werken/ketenaansprakelijkheid-bij-illegale-tewerkstelling',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '5f26b31bf961a39fda165566f5a3096f840d70bbb81a73261c89e5f4b22f3711',
+  },
+  {
+    id: 'pipelines-works-royal-decree-1988',
+    title:
+      'Royal decree of 21 September 1988 on consultation and information duties for works near transport installations for gaseous and other products by pipeline, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1988/09/21/1988011271/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3',
+  },
+  {
+    id: 'road-code-1975',
+    title:
+      'Royal decree of 1 December 1975, general regulation on road traffic (Road Code), consolidated, incl. art. 78.1.1 on signalling permits for works',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1975/12/01/1975120109/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d',
+  },
+  {
+    id: 'road-works-signalling-ministerial-decree-1999',
+    title:
+      'Ministerial decree of 7 May 1999 on signalling works and obstacles on the public road, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999014134/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c',
+  },
+  {
+    id: 'mvp-technical-ministerial-decree-2022',
+    title:
+      'Flemish ministerial decree of 28 June 2022 on the rules and technical requirements for works under art. 5.189, par. 2 of the Besluit Vlaamse Codex Wonen van 2021, Mijn VerbouwPremie (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1037222/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '56ee681ec58175c619899311146847e83375ed4829bd5e6a12f5950d042ec51c',
+  },
+  {
+    id: 'mvp-technical-ministerial-decree-2026',
+    title:
+      'Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit and art. 5.189 of the Besluit Vlaamse Codex Wonen van 2021, Mijn VerbouwPremie (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041800/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436',
+  },
+  {
+    id: 'adaptation-premium-ministerial-decree-2019',
+    title:
+      'Flemish ministerial decree of 26 February 2019 on the conditions of the adaptation premium, arts. 5.196 to 5.207 of the Besluit Vlaamse Codex Wonen van 2021 (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1030359/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'd12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');

@@ -284,20 +284,17 @@ export async function readSiteDossier(
     if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
   }
 
-  const [assignments, workers, engagements, employers] = await Promise.all([
-    deps.store.listAssignmentsForWorksite(worksiteId),
-    deps.store.listWorkers(),
-    deps.store.listEngagements(),
-    deps.store.listEmployers(),
+  const assignments = (await deps.store.listAssignmentsForWorksite(worksiteId)).filter(
+    (assignment) => assignment.endsOn === null || assignment.endsOn >= date,
+  );
+  // Read by id, so that no list limit can leave a crew member's engagements out.
+  const { workers, engagements, employers } = await deps.store.crewRecords([
+    ...new Set(assignments.map((assignment) => assignment.workerId)),
   ]);
   const active = new Set(workers.filter((worker) => worker.active).map((worker) => worker.id));
   const names = new Map<string, string>();
   for (const assignment of assignments)
-    if (
-      (assignment.endsOn === null || assignment.endsOn >= date) &&
-      active.has(assignment.workerId)
-    )
-      names.set(assignment.workerId, assignment.workerName);
+    if (active.has(assignment.workerId)) names.set(assignment.workerId, assignment.workerName);
   const employerById = new Map(employers.map((employer) => [employer.id, employer]));
 
   const crew = [...names].map(([workerId, workerName]) => {
