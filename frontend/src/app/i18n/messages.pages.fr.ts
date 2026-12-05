@@ -812,10 +812,10 @@ export const pagesFr: PageMessages = {
   'calendar.restDays.agreement.offer':
     'Jours de repos supplémentaires de {year} dans la CCT du 2 juillet 2026 du secteur, pas encore encodés : {dates}.',
   'calendar.restDays.agreement.hint':
-    'Caractère obligatoire non établi : aucun arrêté royal rendant obligatoire la CCT du 2 juillet 2026 n’a été trouvé. Ajoutez-les si votre entreprise applique la CCT.',
+    'Une CCT conclue au sein de la commission paritaire 124 lie les employeurs de la CP 124 quinze jours après sa publication au Moniteur belge, sauf si un contrat individuel écrit y déroge (loi du 5 décembre 1968, art. 25 et 26). La date de publication de la CCT du 2 juillet 2026 n’est pas enregistrée, et aucun arrêté royal la rendant obligatoire n’est conservé.',
   'calendar.restDays.agreement.add': 'Ajouter les {n} jours de repos de la CCT en {year}',
   'calendar.restDays.agreement.source':
-    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6 ; caractère obligatoire non établi',
+    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6 ; lie 15 jours après sa publication au Moniteur, date non enregistrée',
   'calendar.restDays.agreement.name': 'Jour de repos (CCT du 2 juillet 2026)',
   'calendar.restDaysAdded': 'Jours de repos ajoutés : {n}.',
   'replacement.jointCommittee':
@@ -2007,7 +2007,7 @@ export const pagesFr: PageMessages = {
   'siteSafety.decreeAsks':
     'L’arrêté royal le demande sur un chantier temporaire ou mobile : {kind} ({citation}). Lecture par IA du texte enregistré, pas un avis juridique. Un avertissement ne bloque jamais.',
   'safety.refresher.source':
-    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 ; son extension par arrêté royal n’est pas enregistrée ; lecture par IA, pas un avis juridique.',
+    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 ; elle lie les employeurs de la CP 124 quinze jours après sa publication au Moniteur belge (loi du 5 décembre 1968, art. 26) ; date de publication non enregistrée ; son extension par arrêté royal n’est pas enregistrée ; lecture par IA, pas un avis juridique.',
   'safety.refresher.past': 'Recyclage CP 124 à suivre depuis le {date}.',
   'safety.refresher.soon': 'Recyclage CP 124 à suivre dans les 30 jours, au plus tard le {date}.',
   'safety.refresher.later': 'Recyclage CP 124 à suivre au plus tard le {date}.',
