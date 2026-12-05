@@ -1038,7 +1038,7 @@ const SITE_HANDLERS = {
   ),
   'me.absenceRequests': siteRead(
     (c) => absenceRequests.myAbsenceRequests(c.sites, c.actor),
-    (requests) => ({ requests }),
+    (mine) => mine,
   ),
   'me.absenceRequests.create': (c) =>
     withJson(c, async (body) => {
@@ -1048,7 +1048,7 @@ const SITE_HANDLERS = {
     }),
   'absenceRequests.list': siteRead(
     (c) => absenceRequests.openAbsenceRequests(c.sites, c.actor),
-    (requests) => ({ requests }),
+    (open) => open,
   ),
   'absenceRequest.get': siteRead(
     (c) => absenceRequests.getAbsenceRequest(c.sites, c.actor, id(c)),

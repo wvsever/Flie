@@ -1080,6 +1080,16 @@ export const pagesNl: PageMessages = {
   'absence.reason.worker-asked': 'Op vraag van de werknemer',
   'absence.reason.entered-in-error': 'Per vergissing ingevoerd',
   'absence.reason.other': 'Andere reden',
+  'absence.notHolidayDays':
+    'Feestdagen, de dagen die ze vervangen, de rustdagen van de sector, zondagen en je gewone inactiviteitsdagen binnen de periode tellen niet als vakantiedagen. Flie telt geen vakantiedagen; dat doen het bedrijf en zijn sociaal secretariaat.',
+  'absence.namedDays':
+    'In de bedrijfskalender binnen deze periode, niet geteld als vakantiedagen: {days}.',
+  'absence.namedDay.public-holiday': '{date}: {name} (feestdag)',
+  'absence.namedDay.rest-day': '{date}: {name} (collectieve rustdag)',
+  'absence.halfDays':
+    'Vakantie wordt in hele dagen genomen, behalve een halve dag samen met een halve gewone inactiviteitsdag of een halve dag aanvullende vakantie, en drie dagen van de vierde week die je in halve dagen mag vragen, wat het bedrijf mag weigeren als het de werking stoort (koninklijk besluit van 30 maart 1967, art. 64, 6°). De tekst kent alleen halve dagen. Flie kan niet zien of een van deze uitzonderingen voor deze aanvraag geldt.',
+  'absence.illnessDuringHoliday':
+    'Een ziektedag tijdens een vakantie is geen vakantiedag. Meld het meteen aan het kantoor en bezorg een medisch attest, met het adres waar je verblijft als je niet thuis bent, zoals het arbeidsreglement van het bedrijf beschrijft. Flie registreert niets over ziekte.',
   'absenceReview.title': 'Verlofaanvragen',
   'absenceReview.pending': 'Wachten op antwoord',
   'absenceReview.none': 'Er wachten geen aanvragen.',
@@ -1105,6 +1115,18 @@ export const pagesNl: PageMessages = {
     'Goedgekeurd. De dagen staan in de planning en de overlappende shifts zijn verwijderd; publiceer de planning zodat de werknemers het zien.',
   'absenceReview.refused': 'Geweigerd.',
   'absenceReview.cancelledDone': 'Goedkeuring geannuleerd. De dagen zijn uit de planning.',
+  'absenceReview.namedDays': 'In de bedrijfskalender, niet geteld als vakantiedagen: {days}.',
+  'absenceReview.rowTitle': 'Aaneengesloten vakantie, {year}',
+  'absenceReview.noWeek':
+    'Flie ziet geen goedgekeurde vakantie van 7 kalenderdagen na elkaar in {year} voor: {names}.',
+  'absenceReview.noSummer':
+    'Flie ziet geen goedgekeurde vakantie van 14 kalenderdagen na elkaar tussen 1 mei en 31 oktober {year} voor: {names}.',
+  'absenceReview.rowAll':
+    'Flie ziet een goedgekeurde vakantie van 7 kalenderdagen na elkaar in {year}, en een van 14 tussen 1 mei en 31 oktober, voor iedereen in de planning.',
+  'absenceReview.rowHint':
+    'Een ononderbroken vakantie van een week is gewaarborgd, en tussen 1 mei en 31 oktober een van twee weken, of drie voor een werknemer die op het einde van vorig jaar jonger was dan 18, behalve op andersluidend verzoek van de werknemer (koninklijk besluit van 30 maart 1967, art. 64). Flie registreert geen geboortedatum en noemt dus beide lengtes. Een week als 7 kalenderdagen tellen is een keuze van Flie, niet van het besluit: zaterdagen, zondagen en vrije dagen van het bedrijf tussen vakantiedagen onderbreken de reeks niet, het bouwverlof telt als vakantie en delen van dagen tellen niet. Vakantie die buiten Flie is afgesproken, een eigen wens van de werknemer en een werknemer met minder dagen zien er hier hetzelfde uit. Een AI-lezing van de teksten, geen juridisch advies.',
+  'absenceReview.yearEnd':
+    'De vakantie van het jaar wordt genomen tegen 31 december. Dagen die niet genomen zijn door ziekte, een ongeval, moederschapsrust of een andere oorzaak uit art. 64, 1°/1 kunnen binnen 24 maanden na het einde van het vakantiejaar worden genomen.',
   'error.overlapping-request': 'Je hebt al verlof aangevraagd dat met deze dagen overlapt.',
   'error.from-request':
     'Deze afwezigheid komt uit een goedgekeurde aanvraag. Annuleer de aanvraag.',
@@ -1239,6 +1261,10 @@ export const pagesNl: PageMessages = {
   'payroll.download': 'Loonbestand downloaden',
   'payroll.downloadHint':
     'Eén regel per persoon, dag en soort uren, in exacte uren en minuten, met de versie van de koppeling op elke regel.',
+  'payroll.daysOffHint':
+    'Een dag van een goedgekeurde vakantie die de bedrijfskalender als feestdag aanduidt, krijgt een feestdaglijn, en een collectieve rustdag krijgt een rustdaglijn voor een werknemer die als arbeider van een PC 124-werkgever is aangeduid, met dezelfde minuten; de kolom day_off noemt de dag. Een dag bouwverlof blijft een vakantielijn. De minuten zijn de aangevraagde tijd, geen getelde vakantiedagen.',
+  'payroll.restDaysKept':
+    'Collectieve rustdagen in de goedgekeurde vakantie van een werknemer die niet als arbeider van een PC 124-werkgever is aangeduid, blijven vakantielijnen, genoemd in de kolom day_off, zodat je sociaal secretariaat kan beslissen: {days}.',
   'payroll.monthTitle': 'Hele maand',
   'payroll.monthField': 'Maand',
   'payroll.monthDownload': 'Het bestand voor de maand downloaden',
@@ -1324,6 +1350,8 @@ export const pagesNl: PageMessages = {
   'agency.refused.withdrawn': 'Deze lijn is ingetrokken.',
   'agency.refused.own-company': 'Je eigen bedrijf kan geen uitzendkantoor zijn.',
   'payroll.kind.worked': 'Gewerkte uren',
+  'payroll.kind.public-holiday': 'Feestdag in een vakantie',
+  'payroll.kind.rest-day': 'Rustdag in een vakantie (PC 124)',
   'payroll.mappingTitle': 'Loonkoppeling',
   'payroll.mappingIntro':
     'Vul per soort uren de code in die je loonverwerker gebruikt; Flie kent de codes van geen enkele verwerker. Een bewaarde versie verandert nooit: om een code te wijzigen bewaar je een nieuwe versie vanaf een latere maandag.',

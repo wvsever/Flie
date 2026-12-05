@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   inject,
+  input,
   output,
   signal,
   type OnInit,
@@ -19,7 +20,16 @@ import {
   type DecisionReason,
   type ShiftConflict,
 } from '../shared/absences';
+import type { CalendarEntry, DayOff } from '../shared/calendar';
+import { CompanyProfile } from '../company/company.service';
 import { holdFocus } from '../shared/focus';
+import {
+  continuityNote,
+  namedDaysOfRequest,
+  readingRanges,
+  yearEndNear,
+} from '../shared/holiday-days';
+import { localToday } from '../shared/today';
 
 type Decision = 'approve' | 'refuse' | 'cancel';
 
@@ -112,6 +122,9 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
                 {{ category(request.category) }} · {{ dates(request) }} · {{ detail(request) }}
               </span>
             </div>
+            @if (namedText(request); as named) {
+              <p class="notice">{{ i18n.t('absenceReview.namedDays', { days: named }) }}</p>
+            }
             @if (planned(request).length > 0) {
               <div class="notice">
                 <p>{{ i18n.t('absenceReview.conflicts') }}</p>
@@ -198,6 +211,9 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
                   {{ category(request.category) }} · {{ dates(request) }} · {{ detail(request) }}
                 </span>
               </div>
+              @if (namedText(request); as named) {
+                <p class="notice">{{ i18n.t('absenceReview.namedDays', { days: named }) }}</p>
+              }
               <div class="decide">
                 <div class="field">
                   <label class="field-label" [attr.for]="'review-reason-' + request.id">{{
@@ -231,14 +247,55 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
           }
         </ul>
       }
+
+      @if (holidayYear(); as year) {
+        <!-- Advice only (ADR 0024, amendment of 5 December 2026): "Flie sees no…", never "has none". -->
+        <h3 class="small" id="review-row-heading">
+          {{ i18n.t('absenceReview.rowTitle', { year }) }}
+        </h3>
+        @if (continuity().noWeek.length > 0) {
+          <p class="notice">
+            {{ i18n.t('absenceReview.noWeek', { year, names: continuity().noWeek.join(', ') }) }}
+          </p>
+        }
+        @if (continuity().noSummer.length > 0) {
+          <p class="notice">
+            {{
+              i18n.t('absenceReview.noSummer', { year, names: continuity().noSummer.join(', ') })
+            }}
+          </p>
+        }
+        @if (continuity().noWeek.length === 0 && continuity().noSummer.length === 0) {
+          <p class="small">{{ i18n.t('absenceReview.rowAll', { year }) }}</p>
+        }
+        <p class="muted small">{{ i18n.t('absenceReview.rowHint') }}</p>
+        @if (yearEnd()) {
+          <p class="notice">{{ i18n.t('absenceReview.yearEnd') }}</p>
+        }
+      }
     </section>
   `,
 })
 export class AbsenceReview implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
+  private readonly today = localToday(inject(CompanyProfile).timeZone());
   /** Approving or cancelling changes the plan's absences. */
   readonly changed = output();
+  /** The active workers the plan lists; the continuous-holiday note covers them. */
+  readonly workers = input<readonly { readonly id: string; readonly displayName: string }[]>([]);
+  /** The year the server counted today in, and its approved holidays, past ones included. */
+  protected readonly holidayYear = signal<number | null>(null);
+  private readonly holidays = signal<readonly AbsenceRequest[]>([]);
+  /** The company calendar from the year's start to the last day of a listed request. */
+  private readonly daysOff = signal<readonly DayOff[]>([]);
+  protected readonly continuity = computed(() => {
+    const year = this.holidayYear();
+    return year === null
+      ? { noWeek: [], noSummer: [] }
+      : continuityNote(year, this.workers(), this.holidays(), this.daysOff());
+  });
+  protected readonly yearEnd = computed(() => yearEndNear(this.today));
   protected readonly decisionReasons = DECISION_REASONS;
   protected readonly requests = signal<AbsenceRequest[]>([]);
   protected readonly pending = computed(() =>
@@ -257,11 +314,57 @@ export class AbsenceReview implements OnInit {
 
   private async load(): Promise<void> {
     try {
-      const { requests } = await this.api.get<{ requests: AbsenceRequest[] }>('/absence-requests');
+      const { requests, holidayYear, holidays } = await this.api.get<{
+        requests: AbsenceRequest[];
+        holidayYear?: number;
+        holidays?: AbsenceRequest[];
+      }>('/absence-requests');
       this.requests.set(requests);
+      this.holidays.set(holidays ?? []);
+      this.holidayYear.set(holidayYear ?? null);
+      await this.loadCalendar(holidayYear ?? Number(this.today.slice(0, 4)), requests);
     } catch (error: unknown) {
       this.fail(error);
     }
+  }
+
+  /**
+   * The company calendar from 1 January of the year to the last day of a listed request, in reads
+   * of a year and a bit, for the notes only. A calendar that cannot be read leaves the notes out
+   * rather than show a row Flie cannot count.
+   */
+  private async loadCalendar(year: number, requests: readonly AbsenceRequest[]): Promise<void> {
+    const end = requests.reduce(
+      (last, r) => (r.lastDate > last ? r.lastDate : last),
+      `${year}-12-31`,
+    );
+    try {
+      const reads = await Promise.all(
+        readingRanges(`${year}-01-01`, end).map((range) =>
+          this.api.get<{ entries: CalendarEntry[] }>(`/calendar?from=${range.from}&to=${range.to}`),
+        ),
+      );
+      const byId = new Map(reads.flatMap((read) => read.entries).map((e) => [e.id, e]));
+      this.daysOff.set([...byId.values()]);
+    } catch {
+      this.daysOff.set([]);
+      this.holidayYear.set(null);
+    }
+  }
+
+  /** The public holidays and collective rest days inside a holiday request, or null. */
+  protected namedText(request: AbsenceRequest): string | null {
+    const named = namedDaysOfRequest(request, this.daysOff());
+    return named.length === 0
+      ? null
+      : named
+          .map((day) =>
+            this.i18n.t(`absence.namedDay.${day.kind}`, {
+              date: this.i18n.formatLocalDate(day.date),
+              name: day.name,
+            }),
+          )
+          .join('; ');
   }
 
   protected planned(request: AbsenceRequest): ShiftConflict[] {

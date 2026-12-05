@@ -135,6 +135,15 @@ export class D1PayrollStore implements PayrollStore {
     }
   }
 
+  async pc124Workers(): Promise<string[]> {
+    const rows = await this.db
+      .prepare(
+        'SELECT worker_id FROM worker_safety_profiles WHERE pc124_blue_collar = 1 ORDER BY worker_id LIMIT 2000',
+      )
+      .all<{ worker_id: string }>();
+    return rows.results.map((r) => r.worker_id);
+  }
+
   async approvedAbsenceDays(from: string, to: string): Promise<ApprovedAbsenceDay[]> {
     const rows = await this.db
       .prepare(

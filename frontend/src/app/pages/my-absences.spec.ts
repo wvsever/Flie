@@ -5,6 +5,7 @@ import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
 import { Session } from '../session/session.service';
 import type { AbsenceRequest } from '../shared/absences';
+import type { DayOff } from '../shared/calendar';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { MyAbsences } from './my-absences';
@@ -46,7 +47,7 @@ describe('MyAbsences', () => {
   let root: HTMLElement;
   let online = true;
 
-  async function render(requests: AbsenceRequest[]): Promise<void> {
+  async function render(requests: AbsenceRequest[], daysOff: DayOff[] = []): Promise<void> {
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -58,7 +59,7 @@ describe('MyAbsences', () => {
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(MyAbsences);
     fixture.detectChanges();
-    http.expectOne('/api/v1/me/absence-requests').flush({ requests });
+    http.expectOne('/api/v1/me/absence-requests').flush({ requests, daysOff });
     await settle(fixture);
     root = fixture.nativeElement as HTMLElement;
   }
@@ -192,6 +193,57 @@ describe('MyAbsences', () => {
     expect(button('Send request')?.disabled).toBe(true);
     expect(button('Cancel request')?.disabled).toBe(true);
     http.expectNone({ method: 'POST' });
+  });
+
+  it('names a public holiday and a rest day inside a holiday, with notes that never block sending', async () => {
+    const holidayDate = shiftDays(today, 20);
+    await render(
+      [],
+      [
+        {
+          id: 'd1',
+          kind: 'public-holiday',
+          name: 'Example holiday',
+          startsOn: holidayDate,
+          endsOn: holidayDate,
+        },
+        {
+          id: 'd2',
+          kind: 'rest-day',
+          name: 'Example rest day',
+          startsOn: shiftDays(today, 21),
+          endsOn: shiftDays(today, 21),
+        },
+        {
+          id: 'd3',
+          kind: 'building-holiday',
+          name: 'Example closure',
+          startsOn: shiftDays(today, 19),
+          endsOn: shiftDays(today, 22),
+        },
+      ],
+    );
+    await open();
+    type('absence-from', shiftDays(today, 19));
+    type('absence-to', shiftDays(today, 22));
+    await settle(fixture);
+    const notes = root.querySelector('#absence-holiday-notes')?.textContent ?? '';
+    expect(notes).toContain('not counted as holiday days');
+    expect(notes).toContain('Example holiday (public holiday)');
+    expect(notes).toContain('Example rest day (collective rest day)');
+    // The building holiday is annual holiday: never named as a day that is not one.
+    expect(notes).not.toContain('Example closure');
+    expect(notes).toContain('Flie does not count holiday days');
+    expect(notes).toContain('A day of illness during a holiday is not a holiday day');
+    expect(notes).not.toContain('half day');
+    root.querySelector<HTMLInputElement>('input[value="part"]')?.click();
+    await settle(fixture);
+    expect(root.querySelector('#absence-holiday-notes')?.textContent).toContain('art. 64, 6°');
+    expect(button('Send request')?.disabled).toBe(false);
+    // Another reason shows none of these notes.
+    type('absence-category', 'training');
+    await settle(fixture);
+    expect(root.querySelector('#absence-holiday-notes')).toBeNull();
   });
 
   it('refuses a backwards range before sending', async () => {

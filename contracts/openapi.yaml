@@ -4796,9 +4796,16 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [requests]
+                required: [requests, daysOff]
                 properties:
                   requests: { type: array, items: { $ref: '#/components/schemas/AbsenceRequest' } }
+                  daysOff:
+                    type: array
+                    description: >-
+                      The company's days off from today to the last day a request can reach (430 days), without their
+                      origin, so the form can name a public holiday or a collective rest day inside a holiday (ADR 0024,
+                      amendment "days that are not holiday days"). Advice only: no request is refused for them.
+                    items: { $ref: '#/components/schemas/DayOff' }
         '401': { $ref: '#/components/responses/Problem' }
     post:
       operationId: requestAbsence
@@ -4850,9 +4857,17 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [requests]
+                required: [requests, holidayYear, holidays]
                 properties:
                   requests: { type: array, items: { $ref: '#/components/schemas/AbsenceRequest' } }
+                  holidayYear:
+                    { type: integer, description: "Today's year in the company's time zone." }
+                  holidays:
+                    type: array
+                    description: >-
+                      Approved holiday requests that touch that year, past ones included (at most 1000), so the list can
+                      say when it sees no continuous holiday week (ADR 0024 amendment). Advice only.
+                    items: { $ref: '#/components/schemas/AbsenceRequest' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /absence-requests/{id}:
@@ -6936,6 +6951,16 @@ components:
             Why the shift is on a company day off; null when no reason was given or the day was not off when planned.
         workerName: { type: string }
         worksiteLabel: { type: string }
+    DayOff:
+      type: object
+      description: A company day off without its origin (ADR 0033).
+      required: [id, kind, name, startsOn, endsOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [public-holiday, rest-day, building-holiday] }
+        name: { type: string }
+        startsOn: { type: string, format: date }
+        endsOn: { type: string, format: date }
     CalendarEntry:
       type: object
       required: [id, kind, name, startsOn, endsOn, origin]
@@ -7055,6 +7080,16 @@ components:
         family-event: { type: [string, 'null'], maxLength: 20 }
         training: { type: [string, 'null'], maxLength: 20 }
         other-leave: { type: [string, 'null'], maxLength: 20 }
+        public-holiday:
+          type: [string, 'null']
+          maxLength: 20
+          description: A day of an approved holiday that the company calendar marks as a public holiday (ADR 0024 amendment).
+        rest-day:
+          type: [string, 'null']
+          maxLength: 20
+          description: >-
+            A day of an approved holiday that the company calendar marks as a collective rest day, for a worker marked
+            as a blue-collar worker of a PC 124 employer (ADR 0024 amendment).
     PayrollMapping:
       type: object
       required: [version, effectiveFrom, formatName, codes, createdAt]
@@ -7072,7 +7107,7 @@ components:
         replayed: { type: boolean }
     PayrollWeek:
       type: object
-      required: [week, timeZone, mapping, agencyWorkers, workers]
+      required: [week, timeZone, mapping, agencyWorkers, workers, daysOff]
       properties:
         week: { type: string, format: date }
         timeZone: { type: string }
@@ -7095,6 +7130,7 @@ components:
                 totalMs,
                 absences,
                 engagements,
+                pc124BlueCollar,
               ]
             properties:
               workerId: { type: string, format: uuid }
@@ -7134,6 +7170,15 @@ components:
                     temporaryAgency: { type: boolean }
                     startsOn: { type: string, format: date }
                     endsOn: { type: [string, 'null'], format: date }
+              pc124BlueCollar:
+                type: boolean
+                description: >-
+                  Whether the company marked the worker as a blue-collar worker of a PC 124 employer (ADR 0039), as
+                  recorded now. The browser gives a collective rest day inside their approved holiday a rest-day line.
+        daysOff:
+          type: array
+          description: The company's days off that touch the week, without their origin (ADR 0033).
+          items: { $ref: '#/components/schemas/DayOff' }
     RevisionSummary:
       type: object
       required: [number, publishedAt]

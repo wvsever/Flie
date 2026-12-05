@@ -6,6 +6,7 @@ import {
   isDecisionReason,
   isRequestAction,
   MAX_DAYS_AHEAD,
+  MAX_REQUEST_DAYS,
   overlapsAny,
   readDays,
   type RequestAction,
@@ -20,6 +21,7 @@ import type {
   AbsenceRequestStore,
 } from './absence-request-ports';
 import type { Actor } from './identity-ports';
+import type { DayOff } from './planning';
 import type { PlanningStore } from './planning-ports';
 import { fail, ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
@@ -161,14 +163,35 @@ export async function requestAbsence(
   return stored === null ? fail({ kind: 'not-found' }) : ok({ request: stored, replayed: false });
 }
 
+/** The company's days off without their origin: a person needs the days, not the source. */
+const withoutOrigin = (entries: readonly DayOff[]): DayOff[] =>
+  entries.map(({ id, kind, name, startsOn, endsOn }) => ({ id, kind, name, startsOn, endsOn }));
+
+export interface MyAbsenceRequests {
+  readonly requests: AbsenceRequest[];
+  /**
+   * The company's days off from today to the last day a request can reach, so the form can name
+   * a public holiday or a collective rest day inside the period asked for (ADR 0024, amendment
+   * "days that are not holiday days"). Advice only; the server never refuses a request for it.
+   */
+  readonly daysOff: DayOff[];
+}
+
 /** The signed-in worker's own requests. A member without a worker record has none. */
 export async function myAbsenceRequests(
   deps: AbsenceRequestDeps,
   actor: Actor | null,
-): Promise<Result<AbsenceRequest[]>> {
+): Promise<Result<MyAbsenceRequests>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
-  const worker = await ownWorker(deps, actor);
-  return ok(worker === null ? [] : await deps.absenceRequests.listForWorker(worker.id));
+  const date = await today(deps);
+  const [worker, calendar] = await Promise.all([
+    ownWorker(deps, actor),
+    deps.planning.calendarBetween(date, addDays(date, MAX_DAYS_AHEAD + MAX_REQUEST_DAYS - 1)),
+  ]);
+  return ok({
+    requests: worker === null ? [] : await deps.absenceRequests.listForWorker(worker.id),
+    daysOff: withoutOrigin(calendar),
+  });
 }
 
 /** Planned and still-published shifts that overlap each request's days. */
@@ -211,15 +234,35 @@ async function conflictsFor(
   });
 }
 
+export interface OpenAbsenceRequests {
+  readonly requests: ReviewedRequest[];
+  /** The calendar year of today in the company's time zone. */
+  readonly holidayYear: number;
+  /**
+   * Approved holiday requests that touch that year, past ones included, so the list can say when
+   * it sees no continuous holiday week (ADR 0024 amendment). Advice only.
+   */
+  readonly holidays: AbsenceRequest[];
+}
+
 /** Pending requests with their conflicts, and approved ones not yet over (administrators). */
 export async function openAbsenceRequests(
   deps: AbsenceRequestDeps,
   actor: Actor | null,
-): Promise<Result<ReviewedRequest[]>> {
+): Promise<Result<OpenAbsenceRequests>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   if (!isAdmin(actor)) return fail({ kind: 'forbidden' });
-  const requests = await deps.absenceRequests.listOpen(await today(deps));
-  return ok(await conflictsFor(deps, requests));
+  const date = await today(deps);
+  const year = date.slice(0, 4);
+  const [requests, holidays] = await Promise.all([
+    deps.absenceRequests.listOpen(date),
+    deps.absenceRequests.approvedHolidaysBetween(`${year}-01-01`, `${year}-12-31`),
+  ]);
+  return ok({
+    requests: await conflictsFor(deps, requests),
+    holidayYear: Number(year),
+    holidays,
+  });
 }
 
 /** The request if the actor may see it: its worker or an administrator; otherwise not-found. */
