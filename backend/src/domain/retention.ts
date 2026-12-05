@@ -185,9 +185,10 @@ export const AUDIT_RECORD_TYPES = [
   'visit',
   'visit-flag',
   // Low-emission zones (BC21): a zone is never deleted, so its events stay; a kept exception's
-  // events go once the exception does.
+  // and a day pass's events go once the record does.
   'low-emission-zone',
   'low-emission-exception',
+  'low-emission-day-pass',
   // Crew messages (BC20): their events go with the message under plan retention.
   'crew-message',
   'calendar-entry',

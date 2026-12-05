@@ -104,6 +104,10 @@ async function keep(body: Record<string, unknown>, cookie = admin) {
   return call('/api/v1/low-emission-exceptions', { method: 'POST', cookie, body });
 }
 
+async function pass(body: Record<string, unknown>, cookie = admin) {
+  return call('/api/v1/low-emission-day-passes', { method: 'POST', cookie, body });
+}
+
 const reason = async (response: Response): Promise<string | undefined> =>
   (await json<{ reason?: string }>(response)).reason;
 
@@ -232,6 +236,207 @@ describe('vehicle emission facts', () => {
   });
 });
 
+describe('the amendment of 5 December 2026: region, passes per year and vehicle facts', () => {
+  it('records a zone region, changes and clears it', async () => {
+    const created = await call('/api/v1/low-emission-zones', {
+      method: 'POST',
+      cookie: admin,
+      body: { name: 'Region town (synthetic)', region: 'brussels' },
+    });
+    expect(created.status).toBe(201);
+    const zoneCreated = await json<Zone & { region: string | null }>(created);
+    expect(zoneCreated.region).toBe('brussels');
+    const changed = await call(`/api/v1/low-emission-zones/${zoneCreated.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { region: null, version: zoneCreated.version },
+    });
+    expect(changed.status).toBe(200);
+    expect(await json(changed)).toMatchObject({ region: null, version: 2 });
+    const refused = await call('/api/v1/low-emission-zones', {
+      method: 'POST',
+      cookie: admin,
+      body: { name: 'Nowhere (synthetic)', region: 'atlantis' },
+    });
+    expect(refused.status).toBe(422);
+    expect(await json(refused)).toMatchObject({ field: 'region', reason: 'unknown-value' });
+  });
+
+  it('keeps the number of day passes per year and weight classes in a rule version', async () => {
+    const created = await zone();
+    const recorded = await addRule(created.id, {
+      dayPassesPerYear: 12,
+      criteria: [
+        {
+          fuel: 'diesel',
+          categories: ['n1'],
+          access: 'minimum',
+          minimumEuro: 'euro-6',
+          n1Classes: ['i'],
+        },
+        {
+          fuel: 'diesel',
+          categories: ['n1'],
+          access: 'minimum',
+          minimumEuro: 'euro-5',
+          n1Classes: ['ii', 'iii'],
+        },
+      ],
+    });
+    expect(recorded.status).toBe(201);
+    const [listed] = await zones();
+    expect(listed?.rules[0]).toMatchObject({
+      dayPassesPerYear: 12,
+      criteria: [{ n1Classes: ['i'] }, { n1Classes: ['ii', 'iii'] }],
+    });
+    // Without a number the limit is unknown, never a built-in one.
+    await rule(created.id, { effectiveFrom: '2027-01-01' });
+    expect((await zones())[0]?.rules[1]).toMatchObject({ dayPassesPerYear: null });
+    expect(await reason(await addRule(created.id, { dayPassesPerYear: 400 }))).toBe('range');
+    expect(
+      await reason(
+        await addRule(created.id, {
+          criteria: [
+            { fuel: 'diesel', categories: ['m1', 'n1'], access: 'banned', n1Classes: ['i'] },
+          ],
+        }),
+      ),
+    ).toBe('only-for-n1');
+  });
+
+  it('records the N1 class and the first registration date of a vehicle', async () => {
+    const response = await call('/api/v1/vehicles', {
+      method: 'POST',
+      cookie: admin,
+      body: {
+        label: 'Heavy van (demo)',
+        unit: 'km',
+        fuel: 'diesel',
+        category: 'n1',
+        n1Class: 'iii',
+        firstRegisteredOn: '2014-05-12',
+      },
+    });
+    expect(response.status).toBe(201);
+    const created = await json<{ id: string; version: number }>(response);
+    expect(created).toMatchObject({
+      n1Class: 'iii',
+      firstRegisteredOn: '2014-05-12',
+      euroStandard: null,
+    });
+    const future = await call(`/api/v1/vehicles/${created.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { firstRegisteredOn: '2999-01-01', version: created.version },
+    });
+    expect(future.status).toBe(422);
+    expect(await json(future)).toMatchObject({
+      field: 'firstRegisteredOn',
+      reason: 'in-the-future',
+    });
+    const unknownClass = await call(`/api/v1/vehicles/${created.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { n1Class: 'iv', version: created.version },
+    });
+    expect(await json(unknownClass)).toMatchObject({ field: 'n1Class', reason: 'unknown-value' });
+    const cleared = await call(`/api/v1/vehicles/${created.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { n1Class: null, firstRegisteredOn: null, version: created.version },
+    });
+    expect(await json(cleared)).toMatchObject({ n1Class: null, firstRegisteredOn: null });
+  });
+});
+
+describe('day passes', () => {
+  async function setup() {
+    const created = await zone();
+    const vehicleId = await van();
+    const body = {
+      id: crypto.randomUUID(),
+      vehicleId,
+      zoneId: created.id,
+      date: '2026-12-08',
+      reference: 'DP-0001 (synthetic)',
+    };
+    return { created, vehicleId, body };
+  }
+
+  it('is recorded once; a replay answers 200, a reused id 409, a second pass that day 409', async () => {
+    const { body } = await setup();
+    const first = await pass(body);
+    expect(first.status).toBe(201);
+    expect(await json(first)).toMatchObject({
+      dayPass: { id: body.id, reference: body.reference, date: body.date },
+      replayed: false,
+    });
+
+    const replay = await pass(body);
+    expect(replay.status).toBe(200);
+    expect(await json(replay)).toMatchObject({ replayed: true });
+
+    const reused = await pass({ ...body, date: '2026-12-09' });
+    expect(reused.status).toBe(409);
+    expect(await reason(reused)).toBe('mutation-reused');
+
+    const again = await pass({ ...body, id: crypto.randomUUID() });
+    expect(again.status).toBe(409);
+    expect(await reason(again)).toBe('day-pass-exists');
+
+    const list = await call('/api/v1/low-emission-day-passes?from=2026-01-01&to=2027-12-31', {
+      cookie: admin,
+    });
+    expect(list.status).toBe(200);
+    const { dayPasses } = await json<{ dayPasses: { id: string }[] }>(list);
+    expect(dayPasses.map((p) => p.id)).toEqual([body.id]);
+    expect(dayPasses[0]).not.toHaveProperty('recordedBy');
+
+    // The audit trail names the records, never the reference.
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'low-emission-day-pass.recorded'",
+    ).all<{ metadata: string }>();
+    expect(audit.results).toHaveLength(1);
+    expect(audit.results[0]?.metadata).not.toContain('DP-0001');
+  });
+
+  it('is never refused for a limit: more passes than the version allows are still recorded', async () => {
+    const { created, vehicleId } = await setup();
+    await rule(created.id, { dayPassesPerYear: 1 });
+    for (const date of ['2026-12-08', '2026-12-09']) {
+      const response = await pass({ id: crypto.randomUUID(), vehicleId, zoneId: created.id, date });
+      expect(response.status).toBe(201);
+    }
+  });
+
+  it('is refused for an unknown vehicle or zone, an archived zone and a long reference', async () => {
+    const { created, body } = await setup();
+    const unknownVehicle = await pass({ ...body, vehicleId: UNKNOWN });
+    expect(unknownVehicle.status).toBe(422);
+    expect(await json(unknownVehicle)).toMatchObject({ field: 'vehicleId', reason: 'unknown' });
+    expect(await json(await pass({ ...body, zoneId: UNKNOWN }))).toMatchObject({
+      field: 'zoneId',
+      reason: 'unknown',
+    });
+    expect(await reason(await pass({ ...body, reference: 'x'.repeat(101) }))).toBe('length');
+    expect(await reason(await pass({ ...body, date: '08/12/2026' }))).toBe('date');
+    await call(`/api/v1/low-emission-zones/${created.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { state: 'archived', version: created.version },
+    });
+    expect(await reason(await pass(body))).toBe('zone-archived');
+  });
+
+  it('limits the list period to two years', async () => {
+    const response = await call('/api/v1/low-emission-day-passes?from=2026-01-01&to=2028-01-02', {
+      cookie: admin,
+    });
+    expect(response.status).toBe(422);
+    expect(await reason(response)).toBe('too-long');
+  });
+});
+
 describe('keeping a plan against a warning', () => {
   async function setup() {
     const created = await zone();
@@ -340,15 +545,20 @@ describe('who may use it', () => {
           },
           cookie,
         ),
+        call('/api/v1/low-emission-day-passes?from=2026-01-01&to=2026-12-31', { cookie }),
+        pass(
+          { id: crypto.randomUUID(), vehicleId, zoneId: created.id, date: '2026-12-08' },
+          cookie,
+        ),
       ]);
-      expect(responses.map((r) => r.status)).toEqual([403, 403, 403, 403, 403, 403, 403]);
+      expect(responses.map((r) => r.status)).toEqual([403, 403, 403, 403, 403, 403, 403, 403, 403]);
     }
     expect((await call('/api/v1/low-emission-zones')).status).toBe(401);
   });
 });
 
 describe('retention', () => {
-  it('deletes kept plans dated before the ended-record cutoff, then lets their site and vehicle go', async () => {
+  it('deletes kept plans and day passes dated before the ended-record cutoff, then lets their site and vehicle go', async () => {
     const created = await zone();
     const current = await rule(created.id);
     const vehicleId = await van();
@@ -362,6 +572,13 @@ describe('retention', () => {
       reason: 'An old kept plan (synthetic)',
     });
     expect(kept.status).toBe(201);
+    const dayPass = await pass({
+      id: crypto.randomUUID(),
+      vehicleId,
+      zoneId: created.id,
+      date: '2026-01-07',
+    });
+    expect(dayPass.status).toBe(201);
     // The depot is archived in the seed; age it and the vehicle past the cutoff.
     await env.DB.batch([
       env.DB.prepare("UPDATE worksites SET updated_at = '2020-01-01T00:00:00Z' WHERE id = ?").bind(
@@ -371,6 +588,7 @@ describe('retention', () => {
         "UPDATE vehicles SET state = 'archived', updated_at = '2020-01-01T00:00:00Z' WHERE id = ?",
       ).bind(vehicleId),
       env.DB.prepare("UPDATE low_emission_exceptions SET day = '2020-01-06' WHERE id IS NOT NULL"),
+      env.DB.prepare("UPDATE low_emission_day_passes SET day = '2020-01-07' WHERE id IS NOT NULL"),
     ]);
     const { D1RetentionStore } = await import('../../src/worker/adapters/d1-retention-store');
     const store = new D1RetentionStore(env.DB);
@@ -378,11 +596,12 @@ describe('retention', () => {
     await store.deleteEndedRecords('2026-06-01', '2026-06-01T00:00:00Z', 100);
     const left = await env.DB.prepare(
       `SELECT (SELECT count(*) FROM low_emission_exceptions) AS exceptions,
+              (SELECT count(*) FROM low_emission_day_passes) AS passes,
               (SELECT count(*) FROM worksites WHERE id = ?1) AS sites,
               (SELECT count(*) FROM vehicles WHERE id = ?2) AS vehicles`,
     )
       .bind(DEPOT, vehicleId)
-      .first<{ exceptions: number; sites: number; vehicles: number }>();
-    expect(left).toEqual({ exceptions: 0, sites: 0, vehicles: 0 });
+      .first<{ exceptions: number; passes: number; sites: number; vehicles: number }>();
+    expect(left).toEqual({ exceptions: 0, passes: 0, sites: 0, vehicles: 0 });
   });
 });

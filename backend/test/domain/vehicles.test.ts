@@ -25,6 +25,8 @@ const van: Vehicle = {
   fuel: null,
   category: null,
   euroStandard: null,
+  n1Class: null,
+  firstRegisteredOn: null,
 };
 
 const assignment = (

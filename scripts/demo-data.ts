@@ -1374,8 +1374,10 @@ interface TripOutcome {
 
 /**
  * Three vehicles: two vans with drivers who logged last week's trips, and one in the pool. The
- * vans' emission facts are recorded (BC21): an older diesel and a newer one; the pick-up's are
- * not, so the zone check says it was not checked.
+ * vans' emission facts are recorded (BC21): an older diesel and a newer one. The pick-up's papers
+ * give its weight class and first registration but no Euro standard, so once it is planned in
+ * the zone the check warns on a standard estimated from that date (ADR 0035 amendment of
+ * 5 December 2026).
  */
 async function vehicles(): Promise<number> {
   const drivers: [PersonKey, string, number, string][] = [
@@ -1429,19 +1431,28 @@ async function vehicles(): Promise<number> {
       trips += 1;
     }
   }
-  await api('admin', 'POST', '/vehicles', { label: text.vehicles.pickup, unit: 'km' });
+  await api('admin', 'POST', '/vehicles', {
+    label: text.vehicles.pickup,
+    unit: 'km',
+    fuel: 'diesel',
+    category: 'n1',
+    n1Class: 'iii',
+    firstRegisteredOn: '2013-03-04',
+  });
   return trips;
 }
 
 /**
  * An invented low-emission zone (BC21, ADR 0035) around the Brugge site, with a rule that keeps
  * diesel cars and vans below Euro 6 out. Its name and source say it is made up: the demo claims
- * nothing about a real city. Van 1's driver works there, so the Plan page warns; the first of
- * those days is kept with a reason.
+ * nothing about a real city. The zone follows the Flemish table for estimates and its rule holds
+ * an invented number of day passes per year. Van 1's driver works there, so the Plan page warns;
+ * the first of those days is kept with a reason and the second has a day pass.
  */
 async function lowEmissionZone(): Promise<number> {
   const zone = await api<{ id: string }>('admin', 'POST', '/low-emission-zones', {
     name: text.zone.name,
+    region: 'flanders',
   });
   const rule = await api<{ id: string }>('admin', 'POST', `/low-emission-zones/${zone.id}/rules`, {
     effectiveFrom: setupDate,
@@ -1453,6 +1464,7 @@ async function lowEmissionZone(): Promise<number> {
       { fuel: 'petrol', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-2' },
       { fuel: 'electric', categories: ['m1', 'n1', 'n2', 'n3'], access: 'allowed' },
     ],
+    dayPassesPerYear: 12,
   });
   await api('admin', 'PUT', `/worksites/${siteIds.bruges}/low-emission-zone`, { zoneId: zone.id });
   const { vehicles: list } = await api<{ vehicles: { id: string; label: string }[] }>(
@@ -1468,11 +1480,15 @@ async function lowEmissionZone(): Promise<number> {
     'GET',
     `/plan?from=${today}&to=${addDays(today, 13)}`,
   );
-  const day = planned.shifts
-    .filter((shift) => shift.workerId === workerOf('e1') && shift.worksiteId === siteIds.bruges)
-    .map((shift) => shift.date)
-    .sort()[0];
-  if (day === undefined) throw new Error('Dries has no shift in Brugge in the next two weeks.');
+  const [day, second] = [
+    ...new Set(
+      planned.shifts
+        .filter((shift) => shift.workerId === workerOf('e1') && shift.worksiteId === siteIds.bruges)
+        .map((shift) => shift.date),
+    ),
+  ].sort();
+  if (day === undefined || second === undefined)
+    throw new Error('Dries has fewer than two days in Brugge in the next two weeks.');
   await api('admin', 'POST', '/low-emission-exceptions', {
     id: randomUUID(),
     vehicleId: van.id,
@@ -1480,6 +1496,14 @@ async function lowEmissionZone(): Promise<number> {
     date: day,
     ruleId: rule.id,
     reason: text.zone.kept,
+  });
+  // A day pass the office bought for the second day; Flie only records it.
+  await api('admin', 'POST', '/low-emission-day-passes', {
+    id: randomUUID(),
+    vehicleId: van.id,
+    zoneId: zone.id,
+    date: second,
+    reference: text.zone.passReference,
   });
   return 1;
 }
@@ -2505,6 +2529,9 @@ const DATE_COLUMNS = new Set([
   'obtained_on',
   // The day a PC 124 blue-collar worker entered the construction sector (ADR 0039 amendment).
   'sector_entry_on',
+  // A vehicle's first registration (ADR 0035 amendment): moved with the rest, years from any
+  // date in the estimate tables.
+  'first_registered_on',
   // Customer visits (BC18) and their history.
   'visit_date',
   // Read-only snag links (BC19): the last day a link works.

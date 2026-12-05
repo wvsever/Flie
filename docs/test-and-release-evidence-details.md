@@ -736,6 +736,25 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
+**Results: day passes, van weight classes and estimated standards (BC21, second slice), 5 December 2026** — [ADR 0035 amendment](adr/0035-low-emission-zones.md#proposed-amendment-day-passes-weight-classes-and-estimated-standards-5-december-2026), accepted by the owner on 5 December 2026, migration `0065`. Local only, an invented zone, rule and pass reference on `example.invalid`; Flie buys no pass and claims no city's rule. Linux container shared with four other checks at the same time (load average 20 to 35), Node 22.23.5, after merging `a94633d` from main.
+
+`CHECK_PORT_OFFSET=400 npm run check` was run five times and never exited 0: each run failed in the backend suite on 5-second test timeouts only, and the steps after it (Node host, smoke, bundle and the full browser suite) were then not run, so they were run on their own. Every timed-out test passed when its file was run alone.
+
+| Check | Actual result |
+| --- | --- |
+| Backend unit (Node) | 413/413 in every run |
+| Backend in workerd | 799 of 800 in the last two runs; the failures were timeouts in `customer-privacy-api` (erasing a customer, 1.5 s alone), `erasure-api`, `demo-snapshot`, `chain-api`, `payroll-api`, `planning-api`, `retention-records-api` and `ciao-client-assertion`, and once a worker that could not start because the frontend was being rebuilt; all passed alone (5 files 41/41, 4 files 43/43, 1 file 5/5). The low-emission API tests pass: 19/19 with the domain tests 28/28 |
+| Angular | 641/641 in 98 files |
+| Lint, type checks, format, docs, secrets, licences, release notes, workload | ok |
+| Backup rehearsal | 18/18 over 84 tables |
+| Bootstrap rehearsal | 10/10 |
+| Node host rehearsal | 15/15 (run alone) |
+| Smoke | 14/14 (run alone) |
+| First download | 298.95 kB raw of 300 kB, unchanged by this ticket; 80.84 kB with Brotli |
+| Demo browser tests | 19 passed, 2 skipped |
+| Browser tests | 218 passed and 4 failed in `work-orders.spec.ts` on a phone, each at sign-in waiting 5 s for the first page; that file alone passed 8/8. The low-emission browser test (two days, one kept with a reason, one with a day pass, the estimate shown, Axe on each step) passed 4/4 alone |
+| Demo snapshot | regenerated, 4,026 rows in 77 tables |
+
 **Results: low-emission zones checked against planned vehicles (BC21, first slice), 3 December 2026** — [ADR 0035](adr/0035-low-emission-zones.md), accepted by the owner on 3 December 2026, migration `0045`. Local only, an invented zone and source on `example.invalid`; no city's rule is shipped or claimed.
 
 After merging into main, with BC4's dossier, BC11's ready-to-start check, BC12's company calendar and BC18's progress photos, and with the owner's acceptance recorded, `npm run check` passed with exit 0 in 10 minutes 0 seconds. Main then changed how tests run; after merging that too, the first run failed in this ticket's browser test on a phone: the site's zone list could be changed before it had loaded, the load reset the choice and **Save zone** stayed disabled. The list is now disabled until the zones are loaded. BC20 then reached main as ADR 0034 and migration 0044, so this ticket moved to ADR 0035 and migration `0045`. On the final merge `npm run check` passed with exit 0 in 8 minutes 4 seconds: 325 backend unit tests and 665 in workerd, 21 on Node.js, 445 Angular tests, workload 2, a first download of 300.00 kB raw (at its limit; this ticket adds nothing to it) and 81.01 kB with Brotli, smoke 14/14, backup 18/18 over 67 tables, bootstrap 10/10, Node host 15/15, 14 demo browser tests and 186 Playwright tests. The demo's kept plan is now placed on Dries's first shift in Brugge from the published plan, since the company calendar can take days out.

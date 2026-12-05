@@ -55,6 +55,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'visit-flag': 'SELECT 1 FROM visit_flags r WHERE r.id = a.resource_id',
   'low-emission-zone': 'SELECT 1 FROM low_emission_zones r WHERE r.id = a.resource_id',
   'low-emission-exception': 'SELECT 1 FROM low_emission_exceptions r WHERE r.id = a.resource_id',
+  'low-emission-day-pass': 'SELECT 1 FROM low_emission_day_passes r WHERE r.id = a.resource_id',
   'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
   snag: 'SELECT 1 FROM snags r WHERE r.id = a.resource_id',
@@ -176,6 +177,12 @@ const ENDED_DELETES: readonly EndedDelete[] = [
   {
     sql: `DELETE FROM low_emission_exceptions WHERE id IN (
      SELECT id FROM low_emission_exceptions WHERE day < ?1 ORDER BY day LIMIT ?3 * 5)`,
+  },
+  // Day passes recorded for a vehicle (ADR 0035 amendment of 5 December 2026) dated before the
+  // cutoff day, so they no longer keep their vehicle.
+  {
+    sql: `DELETE FROM low_emission_day_passes WHERE id IN (
+     SELECT id FROM low_emission_day_passes WHERE day < ?1 ORDER BY day LIMIT ?3 * 5)`,
   },
   {
     count: 'assignments',
@@ -381,6 +388,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_day_passes t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
   },
 ];

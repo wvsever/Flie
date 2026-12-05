@@ -1,13 +1,18 @@
 /**
  * The low-emission zone check (BC21, ADR 0035), worked out in the browser for the Plan page.
  * Flie ships no zone rule: it checks planned vehicles against the versions the company recorded.
- * Unknown never counts as allowed and never warns; it is shown as not checked, with why.
+ * Unknown never counts as allowed and never warns; it is shown as not checked, with why. A Euro
+ * standard estimated from the first registration date may warn but never counts as allowed
+ * (ADR 0035 amendment of 5 December 2026).
  */
 import type {
+  DayPass,
   EmissionFacts,
   EuroStandard,
   Fuel,
+  LezRegion,
   LowEmissionZone,
+  N1Class,
   VehicleCategory,
   VehicleView,
   ZoneCriterion,
@@ -17,6 +22,8 @@ import type {
 
 export const FUELS: readonly Fuel[] = ['diesel', 'petrol', 'gas', 'electric', 'hydrogen'];
 export const VEHICLE_CATEGORIES: readonly VehicleCategory[] = ['m1', 'n1', 'n2', 'n3'];
+export const N1_CLASSES: readonly N1Class[] = ['i', 'ii', 'iii'];
+export const REGIONS: readonly LezRegion[] = ['flanders', 'brussels', 'wallonia'];
 /** In order, least clean first. */
 export const EURO_STANDARDS: readonly EuroStandard[] = [
   'euro-0',
@@ -51,31 +58,203 @@ export function ruleInForce(rules: readonly ZoneRule[], day: string): ZoneRule |
 
 /**
  * Why a vehicle at a site in a zone could not be checked. A site in no recorded zone has nothing
- * to check and is not listed (ADR 0035 amendment of 4 December 2026).
+ * to check and is not listed (ADR 0035 amendment of 4 December 2026). 'estimated' is a standard
+ * estimated from the first registration date that would let the vehicle in: it never counts as
+ * allowed, so the office reads the standard from the registration certificate.
  */
-export type NotChecked = 'no-rule' | 'vehicle-facts' | 'not-covered';
+export type NotChecked =
+  'no-rule' | 'vehicle-facts' | 'not-covered' | 'n1-class' | 'no-estimate' | 'estimated';
+
+/** A Euro standard estimated from the first registration date. */
+export interface Estimate {
+  readonly standard: EuroStandard;
+  /** The region whose table it was read from; null where the three regions' tables agree. */
+  readonly region: LezRegion | null;
+}
 
 export type ZoneOutcome =
   | { readonly kind: 'allowed'; readonly rule: ZoneRule }
-  | { readonly kind: 'not-allowed'; readonly rule: ZoneRule; readonly criterion: ZoneCriterion }
-  | { readonly kind: 'unknown'; readonly why: NotChecked; readonly rule: ZoneRule | null };
+  | {
+      readonly kind: 'not-allowed';
+      readonly rule: ZoneRule;
+      readonly criterion: ZoneCriterion;
+      /** Set when the warning rests on an estimated standard. */
+      readonly estimate: Estimate | null;
+    }
+  | {
+      readonly kind: 'unknown';
+      readonly why: NotChecked;
+      readonly rule: ZoneRule | null;
+      readonly estimate?: Estimate;
+    };
 
-/** Whether a version of a zone's criteria lets a vehicle with these facts in. */
-export function zoneAccess(facts: EmissionFacts, rule: ZoneRule): ZoneOutcome {
-  if (facts.fuel === null || facts.category === null)
-    return { kind: 'unknown', why: 'vehicle-facts', rule };
-  const criterion = rule.criteria.find(
+/** The facts the check reads; the amendment's facts are optional for older callers. */
+export type CheckedFacts = Pick<EmissionFacts, 'fuel' | 'category' | 'euroStandard'> &
+  Partial<Pick<EmissionFacts, 'n1Class' | 'firstRegisteredOn'>>;
+
+/**
+ * One table of first registration dates: from each day on, the standard a new vehicle had to
+ * meet; null where the saved texts leave the cell in doubt or name a step the vehicle's Euro fact
+ * cannot hold. Before the first row there is no estimate.
+ */
+type Table = readonly (readonly [from: string, standard: EuroStandard | null])[];
+
+/*
+ * The dates read from the regional texts (ADR 0035 amendment of 5 December 2026): an AI reading
+ * of the saved copies, not validated figures (D-f7c4af95-289d-4999-aaf3-792c8f543e82). The
+ * Flemish tables (government decree of 26 February 2016, art. 2, § 3), Brussels annex 1 (decree
+ * of 25 January 2018, tables 1 to 5) and the Walloon annex (decree of 17 January 2019) agree for
+ * cars (M1) and vans of class I from Euro 1 on.
+ */
+const LIGHT_FROM_EURO_4: Table = [
+  ['2006-01-01', 'euro-4'],
+  ['2011-01-01', 'euro-5'],
+  ['2015-09-01', 'euro-6'],
+  ['2019-09-01', 'euro-6d-temp'],
+  ['2021-01-01', 'euro-6d'],
+];
+const M1: Table = [
+  ['1992-07-01', 'euro-1'],
+  ['1997-01-01', 'euro-2'],
+  ['2001-01-01', 'euro-3'],
+  ...LIGHT_FROM_EURO_4,
+];
+const N1_CLASS_I: Table = [
+  ['1994-10-01', 'euro-1'],
+  ['1998-01-01', 'euro-2'],
+  ['2001-01-01', 'euro-3'],
+  ...LIGHT_FROM_EURO_4,
+];
+/** N1 class II or III (and M2), Flanders and Brussels. */
+const N1_CLASS_II_III: Table = [
+  ['1994-10-01', 'euro-1'],
+  ['1998-01-01', 'euro-2'],
+  ['2002-01-01', 'euro-3'],
+  ['2007-01-01', 'euro-4'],
+  ['2012-01-01', 'euro-5'],
+  ['2016-09-01', 'euro-6'],
+  ['2020-09-01', 'euro-6d-temp'],
+  ['2022-01-01', 'euro-6d'],
+];
+/** The Walloon copy dates Euro 6d from 1 January 2021, against its own 6d-TEMP row: in doubt. */
+const N1_CLASS_II_III_WALLONIA: Table = [...N1_CLASS_II_III.slice(0, 7), ['2021-01-01', null]];
+/** N3 lorries (and N2 above 2,610 kg, which Flie does not record), Flanders and Wallonia. */
+const HEAVY: Table = [
+  ['1993-10-01', 'euro-1'],
+  ['1996-10-01', 'euro-2'],
+  ['2001-10-01', 'euro-3'],
+  ['2006-10-01', 'euro-4'],
+  ['2009-10-01', 'euro-5'],
+  ['2014-01-01', 'euro-6'],
+];
+/**
+ * Brussels table 5: no Euro standard before the first row; its Dutch Euro II row is misprinted,
+ * and from 1 September 2019 it names Euro VId and VIe, which the vehicle's fact cannot hold yet.
+ */
+const HEAVY_BRUSSELS: Table = [
+  ['0000-01-01', 'euro-0'],
+  ['1993-10-01', 'euro-1'],
+  ['1996-10-01', null],
+  ['2001-10-01', 'euro-3'],
+  ['2006-10-01', 'euro-4'],
+  ['2009-10-01', 'euro-5'],
+  ['2014-01-01', 'euro-6'],
+  ['2019-09-01', null],
+];
+/** Only Brussels has rows for vehicles older than the first Euro standard. */
+const withoutStandard = (table: Table): Table => [['0000-01-01', 'euro-0'], ...table];
+
+function read(table: Table, day: string): EuroStandard | null {
+  let found: EuroStandard | null = null;
+  for (const [from, standard] of table) if (from <= day) found = standard;
+  return found;
+}
+
+function tableFor(
+  category: VehicleCategory,
+  n1Class: N1Class | null,
+  region: LezRegion | null,
+): { readonly table: Table; readonly region: LezRegion | null } | null {
+  // Lorries of category N2 split at a reference mass of 2,610 kg, which Flie does not record.
+  if (category === 'n2') return null;
+  if (category === 'n1' && n1Class === null) return null;
+  const light = category === 'm1' ? M1 : n1Class === 'i' && category === 'n1' ? N1_CLASS_I : null;
+  // Without a region, only where the three regions agree: cars and class I vans from Euro 1.
+  if (region === null) return light === null ? null : { table: light, region: null };
+  if (category === 'n3') return { table: region === 'brussels' ? HEAVY_BRUSSELS : HEAVY, region };
+  const table = light ?? (region === 'wallonia' ? N1_CLASS_II_III_WALLONIA : N1_CLASS_II_III);
+  return { table: region === 'brussels' ? withoutStandard(table) : table, region };
+}
+
+/**
+ * A Euro standard estimated from the first registration date, with the table of the zone's
+ * region. Null when the vehicle has a standard recorded, has no date, or lacks the class the
+ * tables need; when the tables differ and the zone has no region; or when the cell is in doubt.
+ */
+export function estimateEuro(facts: CheckedFacts, region: LezRegion | null): Estimate | null {
+  const day = facts.firstRegisteredOn ?? null;
+  if (facts.euroStandard !== null || day === null || facts.category === null) return null;
+  const found = tableFor(facts.category, facts.n1Class ?? null, region);
+  if (found === null) return null;
+  const standard = read(found.table, day);
+  return standard === null ? null : { standard, region: found.region };
+}
+
+/** The criterion for a fuel and category; for a van, the one for its weight class. */
+function criterionFor(
+  facts: CheckedFacts,
+  rule: ZoneRule,
+): ZoneCriterion | 'n1-class' | 'not-covered' {
+  const matches = rule.criteria.filter(
     (item) =>
       item.fuel === facts.fuel && item.categories.includes(facts.category as VehicleCategory),
   );
-  if (criterion === undefined) return { kind: 'unknown', why: 'not-covered', rule };
-  if (criterion.access === 'allowed') return { kind: 'allowed', rule };
-  if (criterion.access === 'banned') return { kind: 'not-allowed', rule, criterion };
-  if (facts.euroStandard === null || criterion.minimumEuro === null)
+  if (facts.category !== 'n1') return matches[0] ?? 'not-covered';
+  const n1Class = facts.n1Class ?? null;
+  const found = matches.find(
+    (item) =>
+      item.n1Classes === undefined || (n1Class !== null && item.n1Classes.includes(n1Class)),
+  );
+  if (found !== undefined) return found;
+  // The version splits vans by class and the vehicle's class is not recorded.
+  return n1Class === null && matches.length > 0 ? 'n1-class' : 'not-covered';
+}
+
+const atLeast = (standard: EuroStandard, minimum: EuroStandard): boolean =>
+  EURO_STANDARDS.indexOf(standard) >= EURO_STANDARDS.indexOf(minimum);
+
+/**
+ * Whether a version of a zone's criteria lets a vehicle with these facts in. Without a recorded
+ * standard, one estimated from the first registration date with the zone region's table may warn,
+ * but never counts as allowed.
+ */
+export function zoneAccess(
+  facts: CheckedFacts,
+  rule: ZoneRule,
+  region: LezRegion | null = null,
+): ZoneOutcome {
+  if (facts.fuel === null || facts.category === null)
     return { kind: 'unknown', why: 'vehicle-facts', rule };
-  return EURO_STANDARDS.indexOf(facts.euroStandard) >= EURO_STANDARDS.indexOf(criterion.minimumEuro)
-    ? { kind: 'allowed', rule }
-    : { kind: 'not-allowed', rule, criterion };
+  const criterion = criterionFor(facts, rule);
+  if (typeof criterion === 'string') return { kind: 'unknown', why: criterion, rule };
+  if (criterion.access === 'allowed') return { kind: 'allowed', rule };
+  if (criterion.access === 'banned')
+    return { kind: 'not-allowed', rule, criterion, estimate: null };
+  if (criterion.minimumEuro === null) return { kind: 'unknown', why: 'vehicle-facts', rule };
+  if (facts.euroStandard !== null)
+    return atLeast(facts.euroStandard, criterion.minimumEuro)
+      ? { kind: 'allowed', rule }
+      : { kind: 'not-allowed', rule, criterion, estimate: null };
+  const estimate = estimateEuro(facts, region);
+  if (estimate === null)
+    return {
+      kind: 'unknown',
+      why: (facts.firstRegisteredOn ?? null) === null ? 'vehicle-facts' : 'no-estimate',
+      rule,
+    };
+  return atLeast(estimate.standard, criterion.minimumEuro)
+    ? { kind: 'unknown', why: 'estimated', rule, estimate }
+    : { kind: 'not-allowed', rule, criterion, estimate };
 }
 
 /** The part of a planned shift the check reads. */
@@ -99,6 +278,13 @@ export interface ZoneCheck {
   readonly outcome: ZoneOutcome;
   /** A plan kept against this warning under the same rule version; null otherwise. */
   readonly kept: ZoneException | null;
+  /** A day pass recorded for this vehicle, zone and day, for a warning; null otherwise. */
+  readonly dayPass: DayPass | null;
+  /**
+   * For a warning: the passes recorded for this vehicle in this zone in that calendar year, and
+   * the number per year the version in force holds, null when it holds none (unknown).
+   */
+  readonly passes: { readonly used: number; readonly limit: number | null } | null;
 }
 
 const holds = (
@@ -116,14 +302,17 @@ const holds = (
 
 /**
  * For every planned shift at a site in a recorded zone whose worker holds a vehicle that day, the
- * vehicle at that site on that day: allowed, not allowed or unknown. A kept exception counts only for the rule version
- * it answered, so a newer version warns again. Sorted by day, site and vehicle.
+ * vehicle at that site on that day: allowed, not allowed or unknown. A kept exception counts only
+ * for the rule version it answered, so a newer version warns again. A recorded day pass answers a
+ * warning for its vehicle, zone and day, and is counted per calendar year. Sorted by day, site and
+ * vehicle.
  */
 export function planChecks(
   shifts: readonly PlannedVisit[],
   vehicles: readonly VehicleView[],
   zones: readonly LowEmissionZone[],
   exceptions: readonly ZoneException[],
+  dayPasses: readonly DayPass[] = [],
 ): ZoneCheck[] {
   const zoneOfSite = new Map<string, LowEmissionZone>();
   for (const zone of zones) for (const site of zone.worksiteIds) zoneOfSite.set(site, zone);
@@ -146,17 +335,25 @@ export function planChecks(
       if (zone === null) continue;
       const rule = ruleInForce(zone.rules, shift.date);
       const outcome: ZoneOutcome =
-        rule === null ? { kind: 'unknown', why: 'no-rule', rule: null } : zoneAccess(vehicle, rule);
+        rule === null
+          ? { kind: 'unknown', why: 'no-rule', rule: null }
+          : zoneAccess(vehicle, rule, zone.region);
+      const warned = outcome.kind === 'not-allowed' ? outcome : null;
       const kept =
-        outcome.kind === 'not-allowed'
-          ? (exceptions.find(
+        warned === null
+          ? null
+          : (exceptions.find(
               (e) =>
                 e.vehicleId === vehicle.id &&
                 e.worksiteId === shift.worksiteId &&
                 e.date === shift.date &&
-                e.ruleId === outcome.rule.id,
-            ) ?? null)
-          : null;
+                e.ruleId === warned.rule.id,
+            ) ?? null);
+      const passes =
+        warned === null
+          ? []
+          : dayPasses.filter((pass) => pass.vehicleId === vehicle.id && pass.zoneId === zone.id);
+      const year = shift.date.slice(0, 4);
       checks.set(key, {
         key,
         vehicle,
@@ -167,6 +364,14 @@ export function planChecks(
         zone,
         outcome,
         kept,
+        dayPass: passes.find((pass) => pass.date === shift.date) ?? null,
+        passes:
+          warned === null
+            ? null
+            : {
+                used: passes.filter((pass) => pass.date.startsWith(year)).length,
+                limit: warned.rule.dayPassesPerYear,
+              },
       });
     }
   }

@@ -277,7 +277,13 @@ export interface DemoText {
   };
   readonly vehicles: { readonly van1: string; readonly van2: string; readonly pickup: string };
   /** An invented low-emission zone and rule (BC21): never a real city's rule. */
-  readonly zone: { readonly name: string; readonly source: string; readonly kept: string };
+  readonly zone: {
+    readonly name: string;
+    readonly source: string;
+    readonly kept: string;
+    /** The reference of an invented day pass (ADR 0035 amendment of 5 December 2026). */
+    readonly passReference: string;
+  };
   readonly tripTypo: string;
   readonly payrollFormat: string;
   /**
@@ -452,6 +458,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       name: 'Voorbeeldzone (demo, verzonnen regel)',
       source: 'Verzonnen regel voor de demo, niet de regel van een stad',
       kept: 'Dagpas aangevraagd voor de levering (demo).',
+      passReference: 'DP-0001 (demo, verzonnen)',
     },
     tripTypo: 'Eindstand met een cijfer te veel ingetikt.',
     payrollFormat: 'Voorbeeld loonbestand (demo)',
@@ -616,6 +623,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       name: 'Zone exemple (démo, règle inventée)',
       source: 'Règle inventée pour la démo, pas la règle d’une ville',
       kept: 'Pass journalier demandé pour la livraison (démo).',
+      passReference: 'DP-0001 (démo, inventé)',
     },
     tripTypo: 'Relevé de fin tapé avec un chiffre de trop.',
     payrollFormat: 'Fichier de paie exemple (démo)',
