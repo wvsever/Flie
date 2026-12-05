@@ -176,6 +176,12 @@ The checklist calls the code "Sociaal Strafwetboek van 2 juni 2010". Justel's li
 | `flemish-energy-decree-2010` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1019755/VolledigDocument), JSON | fetch | 4,599,495 | `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a` |
 | `vat-code-art-60` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/a3bb9145-231a-407d-9502-b1a50db14299), article HTML from the JSON answer | fetch | 119,177 | `85a090d24d55868484f38f9645e0fd298d19ee8565b33e97e4caabcb70ed32d2` |
 | `income-tax-code-art-315` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e1db746b-7884-46ca-b1a3-4554d2617568), article HTML from the JSON answer | fetch | 2,512 | `98aab22e9847d6f77a9540d97655d88a9ee02b1f92a74a43d7fa09f934099f08` |
+| `vat-rates-table-a-xxxi` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8f627871-6578-4c8c-b940-90254775d040), article HTML from the JSON answer | fetch | 206,583 | `b9d3c3f658302d04692c7abd9d536d51bcc528fea49047e8d24ff19ed7af32c0` |
+| `vat-rates-table-a-xxxvii` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/7fbae3da-acd4-441f-abdf-1f5d0a2e50ea), article HTML from the JSON answer | fetch | 388,418 | `a6155bf1d627b571e1fc52f771605d5ac1ad367ef2eaa5364a3c585e8c40d74b` |
+| `brussels-renovation-premiums-decree-2022` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022031617/justel), Justel consolidated text, saved from Chrome | browser | 52,266 | `6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3` |
+| `brussels-renovation-premiums-ministerial-decree-2022` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022032301/justel), Justel consolidated text, saved from Chrome, text updated to 20 January 2023 | browser | 16,555 | `1bc4d0d318af55935c9c3db11f31dc09e6440daab1bc724b15211a64920bcd28` |
+| `walloon-road-works-decree-2009` | [Wallex](https://wallex.wallonie.be/eli/loi-decret/2009/04/30/2009202577), consolidated text, French, HTML page | fetch | 181,989 | `95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b` |
+| `walloon-housing-premiums-decree-2019` | [Wallex](https://wallex.wallonie.be/eli/arrete/2019/04/04/2019203007), consolidated text, French, HTML page | fetch | 119,350 | `8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e` |
 
 ## What the texts say
 

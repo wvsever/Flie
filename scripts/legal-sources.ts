@@ -781,6 +781,52 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'fisconet',
     sha256: '98aab22e9847d6f77a9540d97655d88a9ee02b1f92a74a43d7fa09f934099f08',
   },
+  {
+    id: 'vat-rates-table-a-xxxi',
+    title: 'RD no. 20 on VAT rates, annex table A, rubric XXXI (6% for work on private homes at least ten years old), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8f627871-6578-4c8c-b940-90254775d040',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'b9d3c3f658302d04692c7abd9d536d51bcc528fea49047e8d24ff19ed7af32c0',
+  },
+  {
+    id: 'vat-rates-table-a-xxxvii',
+    title: 'RD no. 20 on VAT rates, annex table A, rubric XXXVII (demolition and rebuilding of homes), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/7fbae3da-acd4-441f-abdf-1f5d0a2e50ea',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'a6155bf1d627b571e1fc52f771605d5ac1ad367ef2eaa5364a3c585e8c40d74b',
+  },
+  {
+    id: 'brussels-renovation-premiums-decree-2022',
+    title: 'Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION premiums), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022031617/justel',
+    how: 'browser',
+    sha256: '6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3',
+  },
+  {
+    id: 'brussels-renovation-premiums-ministerial-decree-2022',
+    title: 'Ministerial decree of 31 March 2022 implementing the Brussels decree on premiums for improving the housing environment, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022032301/justel',
+    how: 'browser',
+    sha256: '1bc4d0d318af55935c9c3db11f31dc09e6440daab1bc724b15211a64920bcd28',
+  },
+  {
+    id: 'walloon-road-works-decree-2009',
+    title: 'Walloon decree of 30 April 2009 on information, coordination and organisation of works under, on or above roads and watercourses, Wallex consolidated text (French)',
+    url: 'https://wallex.wallonie.be/eli/loi-decret/2009/04/30/2009202577',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b',
+  },
+  {
+    id: 'walloon-housing-premiums-decree-2019',
+    title: 'Walloon government decree of 4 April 2019 on premiums for an energy audit, follow-up reports and energy-saving and renovation investments in a home, Wallex consolidated text (French)',
+    url: 'https://wallex.wallonie.be/eli/arrete/2019/04/04/2019203007',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
