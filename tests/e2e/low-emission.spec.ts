@@ -3,7 +3,8 @@ import { collectProblems, expectNoAxeViolations, signInAs } from './support';
 
 // BC21, ADR 0035: an administrator records a low-emission zone and its rule from a (synthetic)
 // published source, puts a site in it, plans an old van there on two days, keeps the plan with a
-// reason on one and records a day pass on the other. The van has no Euro standard recorded, so
+// reason on one and records a day pass on the other, withdraws that pass as a mistake and records
+// it again. The van has no Euro standard recorded, so
 // the warning rests on one estimated from its first registration date (amendment of
 // 5 December 2026).
 
@@ -136,6 +137,24 @@ test('an old van planned for a site in a zone warns; one day is kept with a reas
   await passed.getByRole('button', { name: 'Record the day pass' }).click();
   await expect(card.getByRole('status')).toContainText('Day pass recorded.');
   await expect(passed).toContainText('Day pass recorded: DP-0002 (synthetic)');
+  await expect(passed).toContainText('this calendar year: 1 of the 12 in the source.');
+  await expectNoAxeViolations(page);
+
+  // The pass was recorded by mistake: it is withdrawn, stops counting and the warning is back;
+  // the same van, zone and day can then have a new pass (ADR 0035 note of 5 December 2026).
+  await passed.getByRole('button', { name: 'Withdraw the day pass' }).click();
+  await passed.getByLabel('Reason (optional)').fill('Typed for the wrong van (synthetic)');
+  await expectNoAxeViolations(page);
+  await passed.getByRole('button', { name: 'Withdraw', exact: true }).click();
+  await expect(card.getByRole('status')).toContainText('Day pass withdrawn.');
+  await expect(passed).not.toContainText('Day pass recorded');
+  await expect(passed).toContainText('this calendar year: 0 of the 12 in the source.');
+  await expect(passed.getByRole('button', { name: 'Record a day pass' })).toBeVisible();
+  await passed.getByRole('button', { name: 'Record a day pass' }).click();
+  await passed.getByLabel('Reference (optional)').fill('DP-0003 (synthetic)');
+  await passed.getByRole('button', { name: 'Record the day pass' }).click();
+  await expect(card.getByRole('status')).toContainText('Day pass recorded.');
+  await expect(passed).toContainText('Day pass recorded: DP-0003 (synthetic)');
   await expect(passed).toContainText('this calendar year: 1 of the 12 in the source.');
   await expectNoAxeViolations(page);
 

@@ -365,6 +365,20 @@ describe('day passes on the plan', () => {
     expect(check?.passes).toEqual({ used: 2, limit: 12 });
   });
 
+  it('leaves a withdrawn pass out of the count and does not let it answer the warning', () => {
+    const zone = { ...ZONE, rules: [{ ...RULE, dayPassesPerYear: 12 }] };
+    const withdrawn = { ...pass('p1', '2026-12-08'), withdrawnAt: '2026-12-05T10:00:00.000Z' };
+    const [check] = planChecks(
+      [shift()],
+      [vehicle('old')],
+      [zone],
+      [],
+      [withdrawn, pass('p2', '2026-03-02')],
+    );
+    expect(check?.dayPass).toBeNull();
+    expect(check?.passes).toEqual({ used: 1, limit: 12 });
+  });
+
   it('shows no count for a vehicle that is let in', () => {
     const [check] = planChecks([shift()], [vehicle('new', { euroStandard: 'euro-6' })], [ZONE], []);
     expect(check?.passes).toBeNull();

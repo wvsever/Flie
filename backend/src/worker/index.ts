@@ -1283,6 +1283,9 @@ const SITE_HANDLERS = {
       // A replay answers 200 with the stored pass, so a retried request is safe.
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
+  'lowEmissionDayPass.withdraw': siteMutation((c, b) =>
+    zones.withdrawDayPass(zoneDeps(c), c.actor, id(c), b),
+  ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 /** Low-emission zones (BC21, ADR 0035). */

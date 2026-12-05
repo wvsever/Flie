@@ -736,6 +736,26 @@ The initial bundle is 294.62 kB (79.57 kB with Brotli); the vehicle and trip scr
 
 **Not yet evidenced** — A browser test of refused storage. A backup and restore rehearsal in an authorised staging account. Retention for time records and erasure. Screen-reader testing by a person. Physical iOS and Android devices, including scanning a printed site code, location accuracy outdoors, photo orientation and memory with large camera photos. Planning cost at scale (snapshot size with many future shifts). The cron trigger in a deployed staging environment. Files, dashboards and exports, including archived records in approved exports. A real identity provider in staging. Rate limiting. Log redaction review. Backup restore.
 
+**Results: withdrawing a low-emission day pass (BC21), 5 December 2026** — [ADR 0035 implementation note](adr/0035-low-emission-zones.md#implementation-note-withdrawing-a-day-pass-5-december-2026), migration `0070`. Local only, an invented zone, van and pass reference on `example.invalid`. Linux container shared with another check at the same time, Node 22.23.5, after merging `55f83ed` from main.
+
+`CHECK_PORT_OFFSET=100 npm run check` passed with exit 0 in 744 seconds on the first run. Before it, the browser tests could not start: applying 64 migrations makes wrangler print about 1 MiB, past the default output buffer of `scripts/local-d1.ts`, so the local database build failed; it now has the 64 MiB buffer the other wrangler scripts use.
+
+| Check | Actual result |
+| --- | --- |
+| Backend unit (Node) | 418/418, among them the optional withdrawal reason (at most 200 characters) |
+| Backend in workerd | 813/813; the low-emission API file 23/23, with withdrawal by an administrator, the count after withdrawal, a replay (200, the stored pass, one audit event), another reason (409 `withdrawn`), re-recording the same vehicle, zone and day, 404 for an unknown or malformed id, 403 for supervisors and workers and 401 without a session |
+| Node host tests | 21/21 |
+| Angular | 669/669 in 101 files, with a withdrawn pass left out of the count and the warning, and the withdraw form on the Plan page |
+| Lint, type checks, format, docs, secrets, licences, release notes, workload | ok |
+| Backup rehearsal | 18/18 over 84 tables |
+| Bootstrap rehearsal | 10/10 |
+| Node host rehearsal | 15/15 |
+| Smoke | 14/14 |
+| First download | 298.95 kB raw of 300 kB, unchanged by this ticket; 80.86 kB with Brotli |
+| Demo browser tests | 19 passed, 2 skipped |
+| Browser tests | 230/230; the low-emission test now withdraws the recorded pass with a reason, sees the count fall from 1 to 0 and the warning's actions return, records a new pass for the same day, with Axe on the open form and after |
+| Demo snapshot | not regenerated: the demo data is unchanged and the existing pass can be withdrawn in the demo |
+
 **Results: day passes, van weight classes and estimated standards (BC21, second slice), 5 December 2026** — [ADR 0035 amendment](adr/0035-low-emission-zones.md#proposed-amendment-day-passes-weight-classes-and-estimated-standards-5-december-2026), accepted by the owner on 5 December 2026, migration `0065`. Local only, an invented zone, rule and pass reference on `example.invalid`; Flie buys no pass and claims no city's rule. Linux container shared with four other checks at the same time (load average 20 to 35), Node 22.23.5, after merging `a94633d` from main.
 
 `CHECK_PORT_OFFSET=400 npm run check` was run five times and never exited 0: each run failed in the backend suite on 5-second test timeouts only, and the steps after it (Node host, smoke, bundle and the full browser suite) were then not run, so they were run on their own. Every timed-out test passed when its file was run alone.

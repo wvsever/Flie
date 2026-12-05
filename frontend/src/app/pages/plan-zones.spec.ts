@@ -241,6 +241,40 @@ describe('PlanZones', () => {
     expect(warning).toContain('this calendar year: 2. The 2 in the source are reached.');
   });
 
+  // ADR 0035 implementation note of 5 December 2026: a pass recorded by mistake is withdrawn.
+  it('withdraws a day pass with an optional reason, and the warning shows again', async () => {
+    await render([ZONE], [], [{ ...pass('p2', '2026-12-08'), reference: 'DP-0002' }]);
+    expect(root.querySelector('.warning.kept')?.textContent).toContain(
+      'Day pass recorded: DP-0002',
+    );
+    [...root.querySelectorAll<HTMLButtonElement>('.warning button')]
+      .find((button) => button.textContent.trim() === 'Withdraw the day pass')
+      ?.click();
+    await settle(fixture);
+    const input = root.querySelector<HTMLInputElement>('#withdraw-p2');
+    if (input === null) throw new Error('no reason field');
+    expect(input.required).toBe(false);
+    input.value = ' Typed for the wrong van ';
+    input.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    root.querySelector<HTMLButtonElement>('.warning button[type="submit"]')?.click();
+    const request = http.expectOne({ method: 'PATCH', url: '/api/v1/low-emission-day-passes/p2' });
+    expect(request.request.body).toEqual({ withdrawn: true, reason: 'Typed for the wrong van' });
+    request.flush({ ...pass('p2', '2026-12-08'), withdrawnAt: '2026-12-05T10:00:00.000Z' });
+    await settle(fixture);
+    http.expectOne('/api/v1/low-emission-zones').flush({ zones: [ZONE] });
+    await settle(fixture);
+    http.expectOne('/api/v1/vehicles').flush({ vehicles: [van('old', 'euro-4')] });
+    http
+      .expectOne('/api/v1/low-emission-exceptions?from=2026-12-07&to=2026-12-13')
+      .flush({ exceptions: [] });
+    http.expectOne(PASSES).flush({ dayPasses: [] });
+    await settle(fixture);
+    expect(root.textContent).toContain('Day pass withdrawn.');
+    expect(root.querySelector('.warning.kept')).toBeNull();
+    expect(root.querySelector('.warning')?.textContent).toContain('Record a day pass');
+  });
+
   it('shows the limit as unknown when the version records no number', async () => {
     await render([ZONE]);
     expect(root.querySelector('.warning')?.textContent).toContain(

@@ -52,6 +52,9 @@ function wrangler(args: readonly string[], target: string): void {
     cwd: backend,
     env: { ...process.env, WRANGLER_SEND_METRICS: 'false', NO_COLOR: '1' },
     encoding: 'utf8',
+    // Applying every migration prints a table per step, about 1 MiB from 64 migrations on: the
+    // default buffer would cut wrangler off and fail the build.
+    maxBuffer: 64 * 1024 * 1024,
   });
   if (run.status !== 0) {
     throw new Error(`wrangler ${args.join(' ')} failed:\n${run.stdout}${run.stderr}`);

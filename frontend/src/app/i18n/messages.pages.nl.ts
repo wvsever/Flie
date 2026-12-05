@@ -1772,6 +1772,14 @@ export const pagesNl: PageMessages = {
   'planZones.error.dayPassExists':
     'Voor dit voertuig, deze zone en deze dag is al een dagpas ingevuld.',
   'planZones.error.reference': 'Houd de referentie op hoogstens 100 tekens.',
+  'planZones.withdraw': 'Dagpas intrekken',
+  'planZones.withdrawHint':
+    'Trek een dagpas in die per vergissing is ingevuld. Hij telt dit jaar niet meer mee en de waarschuwing verschijnt opnieuw. Flie bewaart hem in de auditgeschiedenis.',
+  'planZones.withdrawReason': 'Reden (optioneel)',
+  'planZones.withdrawSave': 'Intrekken',
+  'planZones.withdrawDone': 'Dagpas ingetrokken.',
+  'planZones.error.withdrawn': 'Deze dagpas is al ingetrokken.',
+  'planZones.error.withdrawReason': 'Houd de reden op hoogstens 200 tekens.',
   'crewMessages.title': 'Berichten voor de ploeg',
   'crewMessages.waiting': '{count} te bevestigen',
   'crewMessages.offline': 'Geen verbinding: dit zijn de berichten van je vorige bezoek.',

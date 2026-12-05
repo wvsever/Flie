@@ -2959,7 +2959,7 @@ paths:
   /low-emission-day-passes:
     get:
       operationId: listLowEmissionDayPasses
-      summary: Day passes the company recorded, dated in a period of at most 731 days (administrators).
+      summary: Day passes the company recorded and did not withdraw, dated in a period of at most 731 days (administrators).
       parameters:
         - {
             name: from,
@@ -2991,8 +2991,9 @@ paths:
       summary: Record a day pass the company bought for a vehicle in a zone on a day (administrators).
       description: >-
         Flie buys nothing and does not confirm that the pass is valid, and never refuses a pass for a yearly limit. A
-        second pass for the same vehicle, zone and day is 409 day-pass-exists; an archived zone 409 zone-archived. The
-        client chooses the id: the same request again answers 200, the same id with other content 409 mutation-reused.
+        second pass not withdrawn for the same vehicle, zone and day is 409 day-pass-exists; an archived zone 409
+        zone-archived. The client chooses the id: the same request again answers 200, the same id with other content
+        409 mutation-reused, and the same request for a pass withdrawn since 409 withdrawn.
       requestBody:
         required: true
         content:
@@ -3028,6 +3029,36 @@ paths:
                   dayPass: { $ref: '#/components/schemas/DayPass' }
                   replayed: { type: boolean }
         '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /low-emission-day-passes/{id}:
+    patch:
+      operationId: withdrawLowEmissionDayPass
+      summary: Withdraw a day pass recorded by mistake, with an optional reason (administrators).
+      description: >-
+        The pass stays for the audit trail but no longer counts or answers a warning, and the same vehicle, zone and
+        day can have a new pass. The same request again answers 200 with the stored pass; another reason after the
+        withdrawal is 409 withdrawn. An unknown id is 404.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [withdrawn]
+              properties:
+                withdrawn: { type: boolean, enum: [true] }
+                reason: { type: [string, 'null'], maxLength: 200 }
+      responses:
+        '200':
+          description: Withdrawn, or a replay of the withdrawal.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DayPass' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /me/vehicles:
@@ -7540,6 +7571,8 @@ components:
         date: { $ref: '#/components/schemas/LocalDate' }
         reference: { type: [string, 'null'], maxLength: 100 }
         recordedAt: { type: string, format: date-time }
+        withdrawnAt: { type: [string, 'null'], format: date-time }
+        withdrawalReason: { type: [string, 'null'], maxLength: 200 }
     ZoneException:
       type: object
       description: A plan kept against a "not allowed" warning, with the rule version it answered.
