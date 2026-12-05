@@ -1,6 +1,6 @@
 # ADR 0035 — Low-emission zones checked against planned vehicles, from rules the company records
 
-Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC21](../belgian-construction-plan.md#ticket-bc21). Implemented locally with synthetic data. Register entry: [D-dbb2d08a-d0ad-4634-85b0-1f17fde30a50](../decisions-details.md#d-dbb2d08a-d0ad-4634-85b0-1f17fde30a50).
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC21](../belgian-construction-plan.md#ticket-bc21). Implemented locally with synthetic data. Register entry: [D-dbb2d08a-d0ad-4634-85b0-1f17fde30a50](../decisions-details.md#d-dbb2d08a-d0ad-4634-85b0-1f17fde30a50). The amendment of 4 December 2026 is proposed, awaiting the owner's acceptance.
 
 ## Context
 
@@ -23,3 +23,15 @@ BC21 asks for zone rules "versioned by city and date from the city's published r
 ## Consequences
 
 One migration (`0045`, after the numbers other open tickets have taken) adds three columns to `vehicles` and the tables `low_emission_zones`, `low_emission_zone_rules`, `low_emission_zone_sites` and `low_emission_exceptions`. Which site lies in which zone is its own table rather than a column on `worksites`, because a restore recreates tables in their original order and a reference from `worksites` to a later table cannot be restored. Seven routes serve it; the check costs the Plan page three reads, and one when no zone is recorded. Zones are managed in a section of the Vehicles page rather than a page of their own: a new route would have added 0.11 kB to a first download already within 0.15 kB of its 300 kB limit. A company that records nothing sees nothing new. The check is only as good as the facts and criteria people type. Not in this slice: exemptions and day permits as their own records, vehicles from outside the company, a site partly inside a zone, warnings when a vehicle is assigned on the Vehicles page rather than on the Plan page, and criteria shipped with the release once the register records each city's instrument and date.
+
+## Amendment: sites in no zone are not listed (4 December 2026)
+
+Status: proposed, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It follows the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that Flie must not add to the administrative burden.
+
+The decision says that a site with no zone recorded is not checked, but the Plan page listed every such vehicle, site and day under **Not checked** with the reason *the site is in no recorded zone*. For a company with one zone that was nearly every shift every week, a list nobody can act on. Such shifts are now left out of the check entirely; **Not checked** lists only shifts at a site in a recorded zone where the version in force, a vehicle fact or a criterion is missing, each of which the office can fix. Nothing else changes.
+
+## Proposed amendment: day passes, weight classes and estimated standards (5 December 2026)
+
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance. Nothing is built. The decision above stays in force; nothing here has been validated by a specialist.
+
+The instruments of all three regions are now recorded in the [register](../regulations-details.md#reg-a369e077-a654-4e3f-b307-d2831aaaa87f) ([legal sources](../legal-sources.md#low-emission-zones-flemish-brussels-and-walloon-decrees)). Proposal: day passes as records with a yearly count per vehicle (Flanders at most 12, Brussels at most 24); an Euro standard estimated from the first registration date, marked as estimated; an optional N1 weight class (I, II or III) and an "N2 above 2,610 kg" fact, which Brussels' table needs; "mobile crane" as a vehicle kind; and an optional hybrid CO₂ below 50 g/km for Wallonia. Criteria still ship only after a specialist validates them; the remaining blockers are each Flemish municipality's regulation and whether any Walloon zone is in force.

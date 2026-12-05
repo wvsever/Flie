@@ -203,7 +203,7 @@ import { localToday } from '../shared/today';
             </section>
             <flie-site-region [site]="site" (saved)="replaceSite($event)" />
             <flie-site-zone [site]="site" />
-            <flie-site-declarations [siteId]="site.id" />
+            <flie-site-declarations [siteId]="site.id" [projectId]="site.projectId" />
             <flie-official-link [site]="site" (saved)="replaceSite($event)" />
             <flie-site-qr [siteId]="site.id" [siteLabel]="site.label" />
           </div>

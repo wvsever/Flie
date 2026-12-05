@@ -372,7 +372,9 @@ export class ReceiptReview implements OnInit {
   protected download(): void {
     const list = this.list();
     if (list === null) return;
-    const blob = new Blob([receiptsCsv(list.receipts)], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob([receiptsCsv(list.receipts, location.origin)], {
+      type: 'text/csv;charset=utf-8',
+    });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;

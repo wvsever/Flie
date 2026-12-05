@@ -4,6 +4,7 @@ import {
   changedFactKeys,
   countStates,
   groupByProject,
+  installationLines,
   lines,
   scopeFacts,
 } from './compliance-summary';
@@ -150,6 +151,26 @@ describe('compliance summary', () => {
     });
   });
 
+  it('names the role and subcontractors from the chain where it marks the company', () => {
+    // ADR 0042 amendment of 4 December 2026: the chain decides; the project's levels are not read.
+    const facts = scopeFacts(
+      {
+        ...base,
+        contractRole: null,
+        projectSubcontractingLevels: 0,
+        chainRole: 'main-contractor',
+        subcontractors: 'several',
+      },
+      t,
+      money,
+    );
+    expect(facts.project).toEqual([
+      'scope.noValue',
+      'scope.role.main-contractor',
+      'scope.chain.several',
+    ]);
+  });
+
   it('lists what changed since a record was kept, skipping facts it never read', () => {
     expect(changedFactKeys(base, base)).toEqual([]);
     expect(
@@ -187,5 +208,40 @@ describe('compliance summary', () => {
     ]);
     // A record kept before ADR 0042 did not read them and is not compared on them.
     expect(changedFactKeys(base, { ...read, priorNotice: true })).toEqual([]);
+  });
+});
+
+describe('installation-wide unknowns (amendment of 4 December 2026)', () => {
+  const wide = (
+    obligation: ComplianceEvaluation['obligation'],
+    reason: string,
+    nextAction: ComplianceEvaluation['nextAction'],
+  ): ComplianceEvaluation => ({ ...evaluation(obligation, 'unknown'), reason, nextAction });
+
+  it('says each once for every site, and counts a site only for its own facts', () => {
+    const own = { ...evaluation('declaration-of-works', 'unknown'), reason: 'activity-unknown' };
+    const sites = [
+      site('s1', 'Harbour', 'p', [
+        wide('attendance-ciaw', 'start-date-unknown', 'configure-ciao-start'),
+        wide('attendance-ciao-construction', 'start-date-unknown', 'configure-ciao-start'),
+        wide('attendance-ciao-cleaning', 'rule-not-validated', 'ask-adviser'),
+        own,
+      ]),
+      site('s2', 'Yard', 'p', [
+        wide('attendance-ciaw', 'start-date-unknown', 'configure-ciao-start'),
+        wide('attendance-ciao-cleaning', 'rule-not-validated', 'ask-adviser'),
+      ]),
+    ];
+    expect(
+      installationLines(sites).map((line) => [line.reason, line.nextAction, line.obligations]),
+    ).toEqual([
+      [
+        'start-date-unknown',
+        'configure-ciao-start',
+        ['attendance-ciaw', 'attendance-ciao-construction'],
+      ],
+      ['rule-not-validated', 'ask-adviser', ['attendance-ciao-cleaning']],
+    ]);
+    expect(countStates(sites)).toEqual({ required: 0, unknown: 1, 'not-applicable': 0 });
   });
 });

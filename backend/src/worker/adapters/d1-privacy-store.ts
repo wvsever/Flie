@@ -239,7 +239,7 @@ const SECTIONS: readonly {
     sql: `SELECT t.id, v.label AS vehicle, v.plate, v.odometer_unit AS unit, t.trip_date AS tripDate,
             t.recorded_start_reading AS recordedStartReading, t.recorded_end_reading AS recordedEndReading,
             t.start_reading AS startReading, t.end_reading AS endReading, t.purpose, s.label AS worksite,
-            t.recorded_at AS recordedAt
+            t.recorded_at AS recordedAt, t.late_reason AS lateReason
           FROM vehicle_trips t JOIN vehicles v ON v.id = t.vehicle_id LEFT JOIN worksites s ON s.id = t.worksite_id
           WHERE t.worker_id = ?1 ORDER BY t.trip_date, t.start_reading`,
   },

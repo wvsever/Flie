@@ -100,11 +100,21 @@ describe('expense receipts on the device', () => {
   });
 
   it('lists approved receipts only in the accountant’s file, with the worker reference', () => {
-    const csv = receiptsCsv([
-      { ...BASE, id: 'r2', spentOn: '2026-12-01', note: '=SUM(A1)', category: 'fuel' },
-      BASE,
-      { ...BASE, id: 'r3', state: 'rejected', decisionReason: 'Private (demo)' },
-    ]);
+    const csv = receiptsCsv(
+      [
+        {
+          ...BASE,
+          id: 'r2',
+          spentOn: '2026-12-01',
+          note: '=SUM(A1)',
+          category: 'fuel',
+          hasImage: false,
+        },
+        { ...BASE, hasImage: true },
+        { ...BASE, id: 'r3', state: 'rejected', decisionReason: 'Private (demo)' },
+      ],
+      'https://flie.example.invalid',
+    );
     const lines = csv.split('\r\n');
     expect(lines[0]).toBe(RECEIPT_CSV_COLUMNS.map((column) => `"${column}"`).join(','));
     expect(lines).toHaveLength(4);
@@ -112,6 +122,11 @@ describe('expense receipts on the device', () => {
     expect(lines[1]).toContain('"w1","Robin Worker (demo)"');
     // A note that looks like a formula is neutralised.
     expect(lines[2]).toContain(`"'=SUM(A1)"`);
+    // A link to the photo in Flie, which opens only when signed in; none once it is deleted.
+    expect(lines[1]).toContain(
+      `"https://flie.example.invalid/api/v1/expense-receipts/${BASE.id}/image"`,
+    );
+    expect(lines[2]?.endsWith(',""')).toBe(true);
     expect(csv).not.toContain('r3');
   });
 });

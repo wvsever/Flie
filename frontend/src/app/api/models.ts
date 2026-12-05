@@ -822,6 +822,8 @@ export interface Trip {
   readonly recordedBy: string;
   readonly recordedAt: string;
   readonly version: number;
+  /** Why an administrator recorded the trip for the worker late; null when the worker did. */
+  readonly lateReason?: string | null;
   readonly corrections: readonly TripCorrection[];
 }
 
@@ -1090,7 +1092,7 @@ export interface CrewMessageVersion {
   readonly language: string;
   readonly body: string;
   /**
-   * Suggested by the sender's browser translator and checked by the sender (ADR 0034
+   * Suggested by the sender's browser translator and sent by the sender (ADR 0034
    * amendment). Absent in lists cached before it.
    */
   readonly suggested?: boolean;

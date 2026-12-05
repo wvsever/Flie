@@ -28,3 +28,15 @@ Migration 0046 adds the `site_permits` table and a one-row `site_permit_settings
 Every request stays within Cloudflare's free tier: the site page makes one more read, the Overview two for administrators, and the Plan one per visit.
 
 Not in this slice: uploading the document, reminders by e-mail or push, a worker's view of the conditions on Today, permit requests to an authority, regional or municipal rules on when a permit is needed (BC9), and BC9's handover file.
+
+## Amendment: who issued a permit is optional (4 December 2026)
+
+Status: proposed on 4 December 2026, accepted by the project owner on 5 December 2026. Built locally with synthetic data. It applies the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) that legal features advise, never block, and ask only what a duty or the job needs.
+
+**Issued by** is no longer required: the office records the permit's kind and days, and adds the municipality or road authority when it helps. Migration 0060 makes `site_permits.authority` nullable by rebuilding the small table with the same checks and index; existing permits keep their authority. A permit without one shows none.
+
+## Proposed amendment: the crew reads the site's permits on Today (5 December 2026)
+
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance. Nothing is built. The decision above stays in force; nothing here has been validated by a specialist.
+
+Brussels and Wallonia want the permit and its file kept at the place of works (COBAT art. 194/2; CoDT art. D.IV.70), and a Brussels road-works permit must be shown on site at the police's first request (ordinance of 3 May 2018, art. 61) ([legal sources](../legal-sources.md#regional-permits-and-road-works-flanders-brussels-and-wallonia)). Proposal: "a worker's view of the conditions on Today" moves from *Not in this slice* to the next slice: the crew assigned to the site that day reads each permit's kind, reference, dates and conditions. Optional dates per permit for "notice posted", "start letter sent" and "must start by", with lead-time advice per region, are proposed in [BC16](../belgian-construction-plan.md#ticket-bc16). Storing the document stays with the upload slice.

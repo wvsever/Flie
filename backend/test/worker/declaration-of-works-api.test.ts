@@ -179,7 +179,9 @@ describe('the declaration of works, version 2', () => {
     expect(await declaration()).toMatchObject({ reason: 'several-subcontractors' });
   });
 
-  it('stays unknown when the chain and the project disagree on the role', async () => {
+  it('reads the role from the chain when it records the company, not the project field', async () => {
+    // ADR 0042 amendment of 4 December 2026: the project's role is hidden once the chain records
+    // the company, so a value left in it is no conflict to reconcile.
     await patchProject({ contractRole: 'subcontractor', contractValueExclVatEur: 50_000 });
     const client = await addParty({ role: 'client', name: 'Owner (synthetic)' });
     await addParty({
@@ -188,6 +190,15 @@ describe('the declaration of works, version 2', () => {
       name: 'Synthetic Builders',
       ownCompany: true,
     });
+    expect(await declaration()).toMatchObject({
+      state: 'required',
+      reason: 'threshold-reached',
+    });
+  });
+
+  it('stays unknown when the chain records the company as the client', async () => {
+    await patchProject({ contractRole: 'main-contractor', contractValueExclVatEur: 50_000 });
+    await addParty({ role: 'client', name: 'Synthetic Builders', ownCompany: true });
     expect(await declaration()).toMatchObject({
       state: 'unknown',
       reason: 'contract-role-conflict',

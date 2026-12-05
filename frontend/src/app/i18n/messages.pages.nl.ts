@@ -92,14 +92,16 @@ export const pagesNl: PageMessages = {
   'official.arrival': 'Aankomst registreren',
   'official.departure': 'Vertrek registreren',
   'official.offline':
-    'Een officiële registratie heeft verbinding nodig. Zonder verbinding wordt niets geregistreerd en later ook niets verstuurd.',
+    'Een officiële registratie vraagt een verbinding, en er wordt later niets verstuurd. Registreer met verbinding hier of met de officiële link of QR-code van de werf.',
   'official.noAnswer':
     'Er kwam geen antwoord, dus het is misschien wel of niet geregistreerd. Probeer nu opnieuw: dezelfde registratie wordt verstuurd, nooit een tweede.',
   'official.retry': 'Opnieuw proberen',
   'official.tooOld':
-    'Te laat: een officiële registratie moet de dienst binnen 10 minuten bereiken. Er is niets geregistreerd.',
-  'official.notPlanned': 'Je bent vandaag niet op deze werf ingepland. Er is niets geregistreerd.',
-  'official.notEnabled': 'Er is geen officiële dienst gekoppeld. Er is niets geregistreerd.',
+    'Te laat: een officiële registratie moet de dienst binnen 10 minuten bereiken, dus er is niets geregistreerd. Registreer met de officiële link of QR-code van de werf en verwittig je verantwoordelijke.',
+  'official.notPlanned':
+    'Je bent vandaag niet op deze werf ingepland, dus Flie registreerde niets. Registreer met de officiële link of QR-code van de werf en verwittig je verantwoordelijke.',
+  'official.notEnabled':
+    'Er is geen officiële dienst aan Flie gekoppeld, dus er is niets geregistreerd. Registreer met de officiële link of QR-code van de werf.',
   'official.todayList': 'Je officiële registraties vandaag',
   'official.state.prepared': 'Voorbereid, nog niet verstuurd',
   'official.state.dispatching': 'Wordt verstuurd',
@@ -144,7 +146,7 @@ export const pagesNl: PageMessages = {
   'officialIds.workersHint':
     'Versleuteld bewaard en nooit meer getoond, alleen de laatste vier cijfers. Neem het over uit de eigen documenten van de werknemer.',
   'officialIds.noKey':
-    'Deze installatie heeft geen sleutel voor rijksregisternummers (OFFICIAL_ID_KEY), dus ze kunnen niet worden bewaard.',
+    'Flie kan nog geen rijksregisternummers bewaren: vraag wie Flie beheert om de sleutel ervoor toe te voegen.',
   'officialIds.notSet': 'Niet ingevuld',
   'officialIds.setEnding': 'Ingevuld, eindigend op {last4}',
   'officialIds.removeNumberOf': 'Het rijksregisternummer van {name} verwijderen',
@@ -272,6 +274,10 @@ export const pagesNl: PageMessages = {
   'timesheets.hoursFor': 'Gewerkte uren van {name} per dag',
   'timesheets.total': 'Totaal',
   'timesheets.approve': 'Week goedkeuren',
+  'timesheets.approveAll': 'Alle klare weken goedkeuren ({n})',
+  'timesheets.approvedAll': 'Weken goedgekeurd: {n}.',
+  'timesheets.approvedSome':
+    'Weken goedgekeurd: {n} van {total}. De andere zijn intussen gewijzigd; bekijk ze hieronder.',
   'timesheets.reopen': 'Heropenen',
   'timesheets.reopenReason': 'Waarom de week van {name} heropenen? (minstens 3 tekens)',
   'timesheets.state.draft': 'Niet ingediend',
@@ -411,7 +417,7 @@ export const pagesNl: PageMessages = {
   'compliance.todayTitle': 'Verplichtingen vandaag',
   'compliance.openPage': 'Redenen, volgende stappen en bewijs',
   'compliance.intro':
-    'Wat de vastgelegde regels per werf zeggen. “Nog niet bepaald” betekent dat er een gegeven of een nagekeken regel ontbreekt, zodat Flie niet kan zeggen of de verplichting geldt. Ga ervan uit dat ze mogelijk verplicht is tot het is uitgeklaard.',
+    'Wat de vastgelegde regels per werf zeggen. “Nog niet bepaald” betekent dat Flie het nog niet kan zeggen, omdat een gegeven of een nagekeken regel ontbreekt; de regel zegt wat je moet invullen of wie je het vraagt.',
   'compliance.date': 'Voor {date}, voor het bedrijf.',
   'compliance.dayNav': 'Getoonde dag',
   'compliance.previousDay': 'Vorige dag',
@@ -422,6 +428,9 @@ export const pagesNl: PageMessages = {
   'compliance.noSites': 'Geen actieve werven om na te kijken.',
   'compliance.next': 'Volgende stap:',
   'compliance.toDecide': 'Om te bepalen:',
+  'compliance.installation': 'Voor de hele installatie',
+  'compliance.installationLine':
+    'Nog niet bepaald voor de hele installatie: {obligations}. Om te bepalen: {next}.',
   'compliance.why': 'Waarom:',
   'compliance.notApplicable': 'Niet van toepassing ({count})',
   'compliance.sources': 'Regels en bronnen',
@@ -461,7 +470,7 @@ export const pagesNl: PageMessages = {
   'compliance.reason.contract-role-unknown':
     'Het project legt niet vast of het bedrijf hoofdaannemer of onderaannemer is.',
   'compliance.reason.contract-role-conflict':
-    'Het project legt het bedrijf vast als hoofdaannemer of onderaannemer, en de keten van bedrijven zegt iets anders.',
+    'De keten van bedrijven duidt het bedrijf aan als opdrachtgever; de aangifte van werken is een plicht van een aannemer. Pas de keten aan als dat niet klopt.',
   'compliance.reason.contract-value-unknown':
     'Het project heeft geen contractwaarde zonder btw vastgelegd.',
   'compliance.reason.subcontractors-unknown':
@@ -519,8 +528,6 @@ export const pagesNl: PageMessages = {
     'Registreer zelf elke aankomst en elk vertrek in Check In and Out at Work (CIaO), op het moment zelf.',
   'myDuties.action.register-start-end-breaks':
     'Registreer zelf je begin, einde en pauzes in Check In and Out at Work (CIaO).',
-  'myDuties.unknown': 'Nog niet bekend: {obligations}. Vraag het aan je ploegbaas.',
-  'myDuties.none': 'De vastgelegde regels vragen hier vandaag geen registratie van jou.',
   'myDuties.notAdvice':
     'Volgens de regels en feiten die Flie heeft vastgelegd. Flie registreert niet voor jou.',
   'myDuties.offline': 'Je plichten voor vandaag verschijnen als je online bent.',
@@ -627,12 +634,10 @@ export const pagesNl: PageMessages = {
   'chain.title': 'Keten van bedrijven ({count})',
   'chain.empty': 'Nog geen bedrijven vastgelegd. Begin met de opdrachtgever.',
   'chain.own': 'ons bedrijf',
-  'chain.levelsDiffer':
-    'De keten toont {chain} niveau(s) onderaannemers onder het bedrijf, maar het project vermeldt {recorded}. Pas er een aan.',
   'chain.declaration': 'Aangifte van werken',
   'chain.reference': 'Referentie van de aangifte',
   'chain.declaredOn': 'Aangegeven op',
-  'chain.note': 'Waarom niet verplicht (adviseur)',
+  'chain.note': 'Waarom niet verplicht (optioneel)',
   'chain.save': 'Bewaren',
   'chain.cancel': 'Annuleren',
   'chain.recordDeclaration': 'Aangifte vastleggen',
@@ -650,6 +655,7 @@ export const pagesNl: PageMessages = {
   'chain.valueInvalid': 'Geef een bedrag in euro, met hoogstens twee decimalen.',
   'chain.declaredText': 'Aangegeven: referentie {reference}, op {date}.',
   'chain.notRequiredText': 'Niet verplicht, volgens de adviseur: {note}',
+  'chain.notRequiredPlain': 'Niet verplicht.',
   'chain.role.client': 'Opdrachtgever',
   'chain.role.main-contractor': 'Hoofdaannemer',
   'chain.role.subcontractor': 'Onderaannemer',
@@ -751,21 +757,36 @@ export const pagesNl: PageMessages = {
   'plan.calendarLink': 'Vrije dagen: feestdagen, rustdagen en bouwverlof',
   'plan.off': 'Vrij',
   'plan.dayOffWarnings':
-    'Shifts deze week op een vrije dag van het bedrijf zonder reden: {n}. Verwijder ze, of plan ze opnieuw met een reden.',
+    'Shifts deze week op een vrije dag van het bedrijf: {n}. Ze blijven gepland; kijk na of elk ervan zo bedoeld is.',
   'plan.dayOffWarning':
-    '{date} is een vrije dag van het bedrijf ({names}). Je kunt toch een shift plannen; zeg waarom.',
-  'plan.dayOffReason': 'Reden om op de vrije dag te werken',
+    '{date} is een vrije dag van het bedrijf ({names}). Je kunt toch een shift plannen.',
+  'plan.dayOffReason': 'Reden om op de vrije dag te werken (niet verplicht)',
   'plan.dayOffShift': 'Vrije dag: {reason}',
-  'plan.dayOffNoReason': 'Op een vrije dag ({names}), geen reden gegeven',
-  'plan.dayOffRequired':
-    'Die dag is een vrije dag van het bedrijf. Geef een reden om er een shift op te plannen.',
+  'plan.dayOffNoReason': 'Op een vrije dag ({names})',
   'calendar.back': 'Planning',
   'calendar.title': 'Vrije dagen',
   'calendar.intro':
-    'Feestdagen, de collectieve rustdagen van de sector en het bouwverlof. Flie bevat geen datums: voer de dagen van elk jaar in uit je eigen kalender of een gepubliceerde bron, en zeg waar ze vandaan komen. De planning toont deze dagen en vraagt een reden voor je er een shift op plant.',
+    'Feestdagen, de collectieve rustdagen van de sector en het bouwverlof. Flie stelt de tien Belgische feestdagen voor; vul de andere dagen in uit je eigen kalender of een gepubliceerde bron. De planning toont deze dagen en vraagt een reden voor je er een shift op plant.',
   'calendar.year': 'Vrije dagen in {year}',
   'calendar.none': 'Geen vrije dagen ingevoerd voor {year}.',
   'calendar.originShown': 'Bron: {origin}',
+  'calendar.holidaysOffer': 'Belgische feestdagen die nog niet in {year} staan: {names}.',
+  'calendar.holidaysSourceHint':
+    'Uit het koninklijk besluit van 18 april 1974 over de feestdagen. Valt er een op een zondag of een andere gewone rustdag, voeg dan zelf de vervangingsdag toe die je kiest.',
+  'calendar.holidaysAdd': 'De {n} feestdagen van {year} toevoegen',
+  'calendar.holidaysAdded': 'Feestdagen toegevoegd: {n}.',
+  'calendar.holidaysSource':
+    'Koninklijk besluit van 18 april 1974, art. 1, tot uitvoering van de wet van 4 januari 1974 betreffende de feestdagen',
+  'calendar.holiday.new-year': 'Nieuwjaar',
+  'calendar.holiday.easter-monday': 'Paasmaandag',
+  'calendar.holiday.labour-day': 'Dag van de Arbeid',
+  'calendar.holiday.ascension': 'Onze-Lieve-Heer-Hemelvaart',
+  'calendar.holiday.whit-monday': 'Pinkstermaandag',
+  'calendar.holiday.national-day': 'Nationale feestdag',
+  'calendar.holiday.assumption': 'Onze-Lieve-Vrouw-Hemelvaart',
+  'calendar.holiday.all-saints': 'Allerheiligen',
+  'calendar.holiday.armistice': 'Wapenstilstand',
+  'calendar.holiday.christmas': 'Kerstmis',
   'calendar.remove': 'Verwijderen',
   'calendar.removeOne': '{name} verwijderen, {period}',
   'calendar.removed': '{name} verwijderd. Shifts die er al op gepland zijn, behouden hun reden.',
@@ -778,7 +799,7 @@ export const pagesNl: PageMessages = {
   'calendar.from': 'Van',
   'calendar.until': 'Tot (optioneel)',
   'calendar.untilHint': 'Leeg laten voor één dag. Hoogstens {days} dagen.',
-  'calendar.origin': 'Waar de datums vandaan komen',
+  'calendar.origin': 'Waar de data vandaan komen (optioneel)',
   'calendar.originHint':
     'Bijvoorbeeld een beslissing van het bedrijf zelf, of de titel en datum van de gepubliceerde sectorkalender.',
   'calendar.addButton': 'Toevoegen',
@@ -994,7 +1015,7 @@ export const pagesNl: PageMessages = {
   'absenceReview.none': 'Er wachten geen aanvragen.',
   'absenceReview.approvedUpcoming': 'Goedgekeurd en nog niet voorbij',
   'absenceReview.conflicts':
-    'Overlapt met geplande shifts. Verplaats of verwijder ze hieronder voor je goedkeurt:',
+    'Overlapt met geplande shifts. Goedkeuren verwijdert ze uit de planning; wil je ze houden, verplaats ze dan eerst in de planning:',
   'absenceReview.published':
     'Een shift die uit het ontwerp verwijderd is, staat nog in de gepubliceerde planning. Publiceer na het goedkeuren zodat de werknemer ziet dat ze weg is.',
   'absenceReview.refuseReason': 'Reden van weigering (optioneel)',
@@ -1004,9 +1025,14 @@ export const pagesNl: PageMessages = {
   'absenceReview.refuse': 'Weigeren',
   'absenceReview.cancel': 'Goedkeuring annuleren',
   'absenceReview.approveFor': 'De aanvraag van {name} goedkeuren',
+  'absenceReview.approveRemove': 'Goedkeuren en de shifts verwijderen',
+  'absenceReview.approveRemoveFor':
+    'De aanvraag van {name} goedkeuren en de overlappende shifts verwijderen',
   'absenceReview.refuseFor': 'De aanvraag van {name} weigeren',
   'absenceReview.cancelFor': 'De goedgekeurde aanvraag van {name} annuleren',
   'absenceReview.approved': 'Goedgekeurd. De dagen staan nu in de planning.',
+  'absenceReview.approvedRemoved':
+    'Goedgekeurd. De dagen staan in de planning en de overlappende shifts zijn verwijderd; publiceer de planning zodat de werknemers het zien.',
   'absenceReview.refused': 'Geweigerd.',
   'absenceReview.cancelledDone': 'Goedkeuring geannuleerd. De dagen zijn uit de planning.',
   'error.overlapping-request': 'Je hebt al verlof aangevraagd dat met deze dagen overlapt.',
@@ -1100,7 +1126,15 @@ export const pagesNl: PageMessages = {
   'trips.error.too-many-trips': 'Te veel ritten voor één export. Kies een kortere periode.',
   'trips.error.in-the-future': 'Een rit kan niet voor een latere dag geregistreerd worden.',
   'trips.error.too-old':
-    'Ritten kunnen tot 7 dagen terug geregistreerd worden. Vraag het een beheerder.',
+    'Ritten kunnen tot 7 dagen terug geregistreerd worden. Een beheerder kan deze rit nog voor je registreren, bij Ritten.',
+  'trips.error.not-held': 'Die werknemer had dit voertuig niet op die dag.',
+  'trips.missedTitle': 'Een gemiste rit registreren',
+  'trips.missedIntro':
+    'Voor een rit die een werknemer niet op tijd kon registreren. Jij blijft bewaard als wie hem registreerde, met je reden.',
+  'trips.worker': 'Werknemer',
+  'trips.missedReason': 'Waarom hij nu geregistreerd wordt',
+  'trips.missedSaved': 'Rit geregistreerd voor {name}.',
+  'trips.recordedLate': 'Later geregistreerd door een beheerder: {reason}',
   'trips.error.no-worker': 'Je account is niet aan een werknemer gekoppeld.',
   'trips.error.before-start': 'De eindstand is lager dan de beginstand.',
   'trips.error.too-long': 'Meer dan 2.000 in één rit. Controleer de standen.',
@@ -1117,10 +1151,10 @@ export const pagesNl: PageMessages = {
   'payroll.versionOption': 'Versie {version}, vanaf {date}',
   'payroll.inForce': 'Koppeling versie {version} ({format}), geldig vanaf {date}.',
   'payroll.noMapping':
-    'Voor deze week geldt geen loonkoppeling. Bewaar er hieronder een voor je exporteert.',
+    'Voor deze week geldt geen loonkoppeling, dus het bestand heeft geen codes. Je kunt het toch downloaden en de codes in je loonsoftware invullen, of hieronder een versie bewaren.',
   'payroll.heldBack': 'Niet in het bestand omdat hun uren nog niet goedgekeurd zijn: {names}.',
   'payroll.missing':
-    'Deze soorten uren hebben geen code in koppeling versie {version}: {kinds}. Bewaar een nieuwe versie met een code voor je exporteert.',
+    'Deze soorten uren hebben geen code in koppeling versie {version}: {kinds}. Hun lijnen staan in het bestand met een lege code; vul die in je loonsoftware in.',
   'payroll.nothing': 'Niets goedgekeurd om deze week te exporteren.',
   'payroll.reconciliation': 'Controle',
   'payroll.person': 'Persoon',
@@ -1131,10 +1165,21 @@ export const pagesNl: PageMessages = {
   'payroll.rowMatches': 'klopt',
   'payroll.matches': 'Het bestand klopt tot op de minuut met de goedgekeurde uren en het verlof.',
   'payroll.differs':
-    'Totalen die afwijken van de goedgekeurde cijfers: {count}. Het bestand kan niet gedownload worden.',
+    'Totalen die verschillen van de goedgekeurde cijfers: {count}. Het bestand kan nog niet gedownload worden. Laad de pagina opnieuw; verschilt een totaal nog, open dan de week in Uren en bekijk de vetgedrukte rijen.',
   'payroll.download': 'Loonbestand downloaden',
   'payroll.downloadHint':
     'Eén regel per persoon, dag en soort uren, in exacte uren en minuten, met de versie van de koppeling op elke regel.',
+  'payroll.monthTitle': 'Hele maand',
+  'payroll.monthField': 'Maand',
+  'payroll.monthDownload': 'Het bestand voor de maand downloaden',
+  'payroll.monthHint':
+    'Op dit toestel gemaakt uit elke week van de maand, elke week nagekeken zoals hierboven. Een week die doorloopt in de vorige of volgende maand wordt aan de rand van de maand afgeknipt.',
+  'payroll.monthNotReady':
+    'Nog niet klaar: de weken vanaf {weeks}. Open elk van die weken hierboven om te zien wat ontbreekt.',
+  'payroll.monthEmpty': 'Nog geen goedgekeurde uren of verlof in deze maand.',
+  'payroll.monthWithoutCode':
+    'Regels zonder code, in de weken vanaf {weeks}, hebben een lege code: vul die in je loonprogramma in.',
+  'payroll.monthReady': 'Bestand gemaakt met {n} regels.',
   'payroll.agencyLink': 'Facturen van uitzendkantoren: de gefactureerde uren naast de goedgekeurde',
   'agency.title': 'Facturen van uitzendkantoren',
   'agency.hint':
@@ -1259,7 +1304,7 @@ export const pagesNl: PageMessages = {
   'projectScope.valueHint':
     'Het totaal van al je contracten voor de werken op deze werf, zonder btw; voor doorlopende werken zonder vast einde het jaarbedrag. Splits één opdracht niet over meerdere projecten.',
   'projectScope.priorNoticeHint':
-    'Ja als de werf langer dan 30 werkdagen duurt met meer dan 20 werknemers tegelijk, of meer dan 500 mandagen telt, of meer dan vijf werkdagen werken met verhoogd risico heeft (zoals sleuven dieper dan 1,20 m, valgevaar van 5 m of meer, springstoffen), of asbest verwijdert. Niet zeker: laat het niet vastgelegd.',
+    'Ja voor een werf van meer dan 30 werkdagen met meer dan 20 werknemers tegelijk, of meer dan 500 mandagen, voor werken met verhoogd risico gedurende meer dan vijf werkdagen, of voor asbestverwijdering. Niet zeker: laat het niet vastgelegd.',
   'projectScope.role': 'Je bedrijf is',
   'projectScope.levels': 'Onderaanneming onder je bedrijf',
   'projectScope.priorNotice':
@@ -1554,7 +1599,6 @@ export const pagesNl: PageMessages = {
   'planZones.keptDone': 'Planning behouden met je reden.',
   'planZones.notChecked': 'Niet gecontroleerd ({count})',
   'planZones.notCheckedItem': '{vehicle} bij {site} op {date}: {why}',
-  'planZones.why.no-zone': 'de werf ligt in geen ingevulde zone',
   'planZones.why.no-rule': 'op die dag geldt geen regel van {zone}',
   'planZones.why.vehicle-facts': 'de uitstoot van het voertuig is niet ingevuld',
   'planZones.why.not-covered': 'de regel van {zone} zegt niets over deze brandstof en categorie',
@@ -1701,12 +1745,13 @@ export const pagesNl: PageMessages = {
   'dossier.posting.domestic': 'In België tewerkgesteld',
   'dossier.posting.posted': 'Gedetacheerd naar België',
   'dossier.posting.exempt': 'Vrijgesteld, volgens de adviseur',
-  'dossier.postingNote': 'Waarom vrijgesteld (adviseur)',
+  'dossier.postingNote': 'Waarom vrijgesteld (optioneel)',
   'dossier.save': 'Opslaan',
   'dossier.cancel': 'Annuleren',
   'dossier.askAdviser':
     'Gedetacheerd naar België, zonder geldige {kinds} ingevuld. Vraag je adviseur of die nodig is.',
-  'dossier.noWorkers': 'Vandaag werkt niemand voor dit bedrijf.',
+  'dossier.noWorkers':
+    'Vandaag werkt niemand voor dit bedrijf en binnen 30 dagen begint er niemand.',
   'dossier.noRule':
     'Met de hand ingevuld. Flie verstuurt niets en controleert geen referentie bij een overheidsdienst.',
   'dossier.limosaService': 'Limosa openen',
@@ -1750,7 +1795,6 @@ export const pagesNl: PageMessages = {
   'dossier.refused.validFrom': 'Vul de eerste geldige dag in.',
   'dossier.refused.validUntil': 'De laatste dag kan niet voor de eerste liggen.',
   'dossier.refused.field': 'Controleer de velden en probeer opnieuw.',
-  'dossier.refused.postingNote': 'Geef de reden van de adviseur voor de vrijstelling.',
   'safety.title': 'Veiligheidskwalificaties',
   'safety.none': 'Geen veiligheidskwalificaties ingevuld.',
   'safety.add': 'Een veiligheidskwalificatie toevoegen',
@@ -1803,7 +1847,8 @@ export const pagesNl: PageMessages = {
   'planSafety.allClear':
     'Iedereen die deze week gepland is, heeft wat je bedrijf op hun werven vraagt.',
   'planSafety.item': '{name} op {site} op {date}',
-  'planSafety.record': 'Vul het in in het dossier',
+  'planSafety.itemDays': '{name} op {site}: {days} geplande dagen, van {from} tot {to}',
+  'planSafety.open': 'Vul het in voor {name} in het dossier',
   'mySafety.title': 'Mijn veiligheidskwalificaties',
   'mySafety.hint':
     'Zoals je bedrijf ze invulde. Vraag het kantoor als er iets niet klopt of ontbreekt.',
@@ -1873,7 +1918,7 @@ export const pagesNl: PageMessages = {
   'sitePermits.referenceShown': 'referentie {reference}',
   'sitePermits.kindField': 'Soort vergunning',
   'sitePermits.label': 'Naam van de vergunning',
-  'sitePermits.authority': 'Afgeleverd door',
+  'sitePermits.authority': 'Afgeleverd door (optioneel)',
   'sitePermits.authorityHint': 'De gemeente of wegbeheerder, zoals op de vergunning.',
   'sitePermits.reference': 'Referentie',
   'sitePermits.validFrom': 'Eerste dag',
@@ -2033,25 +2078,23 @@ export const pagesNl: PageMessages = {
   'crewMessages.suggest': 'Vertaling voorstellen',
   'crewMessages.suggesting': 'Vertalen op dit toestel…',
   'crewMessages.suggestedNote':
-    'Voorgesteld door de vertaler van deze browser, op dit toestel. Lees en verbeter ze voor je verstuurt.',
+    'Voorgesteld door de vertaler van deze browser, op dit toestel. Lees en verbeter ze voor je verstuurt; de ploeg ziet dat ze voorgesteld is.',
   'crewMessages.suggestFailed':
     'Deze browser kon geen vertaling voorstellen. Schrijf de versie zelf.',
-  'crewMessages.checkSuggested':
-    'Ik heb de voorgestelde versies gelezen en ze zeggen wat ik bedoel.',
-  'crewMessages.checkSuggestedFirst':
-    'Lees de voorgestelde versies en bevestig dat ze zeggen wat je bedoelt.',
   'crewMessages.suggestedShown':
-    'Vertaling voorgesteld door een vertaler en nagekeken door {name}.',
+    'Vertaling voorgesteld door een vertaler en verstuurd door {name}.',
   // Controles van de inhoudingsplicht (BC3, ADR 0041).
   'withholding.title': 'Controles inhoudingsplicht',
   'withholding.hint':
-    'Leg vast wat de officiële dienst voor de inhoudingsplicht meldde voor een bedrijf dat je betaalt, met het bewijs. Controles worden nooit gewijzigd: leg een nieuwe vast om een fout recht te zetten.',
+    'Leg vast wat de officiële dienst voor de inhoudingsplicht meldde voor een bedrijf dat je betaalt. Controles worden nooit gewijzigd: leg een nieuwe vast om een fout recht te zetten.',
   'withholding.never':
     'Flie raadpleegt de dienst niet, berekent geen in te houden bedrag en zegt niet dat een betaling mag gebeuren. Het toont wat hier werd vastgelegd en hoe oud het is.',
   'withholding.service': 'Open de officiële dienst voor de inhoudingsplicht',
   'withholding.counterparties': 'Bedrijven die je betaalt',
   'withholding.staleRule':
-    'Een controle ouder dan {days} dagen is verouderd. Dat is een instelling van je bedrijf, geen wettelijke termijn.',
+    'De wet kijkt naar de schulden van het bedrijf op de dag van elke betaling, dus controleer op de dag dat je betaalt. Een controle ouder dan {days} dagen is verouderd; dat kun je hieronder wijzigen.',
+  'withholding.unknownLine':
+    'Bedrijven zonder controle: {count}. Flie weet niet of je voor hen moet inhouden; raadpleeg de officiële dienst op de dag dat je betaalt.',
   'withholding.companyNumber': 'Ondernemingsnummer {number}',
   'withholding.freshness.unknown': 'Onbekend',
   'withholding.freshness.fresh': 'Gecontroleerd',
@@ -2064,32 +2107,57 @@ export const pagesNl: PageMessages = {
   'withholding.age.one': '1 dag geleden',
   'withholding.age.many': '{count} dagen geleden',
   'withholding.evidenceShown': 'Bewijs: {evidence}',
-  'withholding.noneRecorded': 'Geen controle vastgelegd: of je moet inhouden, is onbekend.',
+  'withholding.noneRecorded': 'Geen controle vastgelegd.',
   'withholding.noCounterparties':
     'Nog geen bedrijf. Bedrijven die je in de keten van een project inschakelde, verschijnen hier, net als elk bedrijf waarvoor je een controle vastlegt.',
   'withholding.record': 'Controle vastleggen',
   'withholding.recordFor': 'Controle vastleggen voor {name}',
+  'withholding.noObligationToday': 'Vandaag geen inhoudingsplicht',
+  'withholding.noObligationTodayFor': 'De dienst meldde vandaag geen inhoudingsplicht voor {name}',
+  'withholding.obligationToday': 'Vandaag inhoudingsplicht',
+  'withholding.obligationTodayFor': 'De dienst meldde vandaag een inhoudingsplicht voor {name}',
+  'withholding.quickSaved': 'Controle vastgelegd voor {name}, nu.',
   'withholding.history': 'Eerdere controles',
   'withholding.historyOf': 'Eerdere controles van {name}',
   'withholding.recordedAt': 'vastgelegd op {when}',
   'withholding.recordTitle': 'Controle vastleggen',
   'withholding.recordHint':
-    'Vul in wat de officiële dienst toonde toen je hem raadpleegde, zoals hij het toonde. Jij wordt vastgelegd als wie controleerde.',
+    'Vul in wat de officiële dienst toonde toen je hem raadpleegde. Jij wordt vastgelegd als wie controleerde.',
   'withholding.numberField': 'Ondernemingsnummer',
   'withholding.nameField': 'Naam van het bedrijf (optioneel)',
   'withholding.checkedAt': 'Gecontroleerd op',
   'withholding.outcome': 'Wat de dienst meldde',
-  'withholding.evidence': 'Officieel bewijs',
+  'withholding.evidence': 'Officieel bewijs (optioneel)',
   'withholding.evidenceHint':
-    'De referentie of tekst die de dienst gaf. Verplicht, tenzij de dienst niet beschikbaar was.',
+    'De referentie of tekst die de dienst gaf, als je die hier wilt bewaren.',
   'withholding.save': 'Controle opslaan',
   'withholding.saved': 'Controle vastgelegd.',
   'withholding.badCompanyNumber': 'Dit is geen geldig Belgisch ondernemingsnummer.',
   'withholding.future': 'Een controle kan niet in de toekomst liggen.',
-  'withholding.evidenceNeeded': 'Neem het bewijs over dat de dienst gaf.',
   'withholding.settingTitle': 'Wanneer een controle verouderd is',
   'withholding.staleDays': 'Verouderd na (dagen)',
   'withholding.staleHint':
-    'Van 1 tot 365 dagen. Een keuze voor je kantoor: Flie weet niet hoe recent een controle volgens de wet moet zijn.',
+    'Van 1 tot 365 dagen. De wet kijkt naar de dag van elke betaling, dus 1 dag past voor de meeste kantoren.',
   'withholding.settingSaved': 'Opgeslagen.',
+  'scope.chain.none': 'geen onderaannemers (uit de keten)',
+  'scope.chain.one': 'één onderaannemer (uit de keten)',
+  'scope.chain.several': 'twee of meer onderaannemers (uit de keten)',
+  'scope.chain.unclear': 'een onderaannemer met eigen onderaannemers (uit de keten)',
+  'projectScope.fromChain':
+    'Uit de keten van bedrijven hieronder: je bedrijf is {role}, met {levels}. Pas de keten aan om dat te wijzigen.',
+  'projectScope.chainWithoutOwn':
+    'De keten van bedrijven hieronder duidt je bedrijf nog niet aan, dus de onderaannemers eronder zijn niet bekend. Voeg je bedrijf eraan toe met “Dit is ons bedrijf”.',
+  'projectScope.chainClient':
+    'De keten van bedrijven hieronder duidt je bedrijf aan als opdrachtgever. De aangifte van werken is een plicht van een aannemer, dus ze blijft onbeslist; pas de keten aan als dat niet klopt.',
+  'chain.refused.reference': 'Een aangiftereferentie heeft 13 cijfers of letters, zonder I of O.',
+  'declarations.prefilled':
+    'Ingevuld uit het contract van het project en de keten van bedrijven. Controleer voor je opslaat.',
+  'officialIds.placePrefilled':
+    'Ingevuld uit het adres en de positie van de werf. Controleer voor je opslaat.',
+  'officialIds.numberFromChain': 'Ingevuld uit de keten van bedrijven. Controleer voor je opslaat.',
+  'workers.numberFromChain':
+    'Ook ondernemingsnummer {number} uit de keten van bedrijven vastleggen',
+  'dossier.startsOn': 'begint {date}',
+  'dossier.withholdingLatest': 'Controle inhoudingsplicht: {outcome}, {date}.',
+  'dossier.withholdingNone': 'Geen controle inhoudingsplicht vastgelegd.',
 };

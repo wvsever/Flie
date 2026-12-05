@@ -95,14 +95,16 @@ export const pagesEn = {
   'official.arrival': 'Register arrival',
   'official.departure': 'Register departure',
   'official.offline':
-    'An official registration needs a connection. Without one nothing is registered, and nothing is sent later.',
+    'An official registration needs a connection, and nothing is sent later. When you are connected, register here or with the site’s official link or QR code.',
   'official.noAnswer':
     'No answer arrived, so it may or may not be registered. Try again now: the same registration is sent, never a second one.',
   'official.retry': 'Try again',
   'official.tooOld':
-    'Too late: an official registration must reach the service within 10 minutes. Nothing was registered.',
-  'official.notPlanned': 'You are not planned on this site today. Nothing was registered.',
-  'official.notEnabled': 'No official service is connected. Nothing was registered.',
+    'Too late: an official registration must reach the service within 10 minutes, so nothing was registered. Register with the site’s official link or QR code, and tell your supervisor.',
+  'official.notPlanned':
+    'You are not planned on this site today, so Flie registered nothing. Register with the site’s official link or QR code, and tell your supervisor.',
+  'official.notEnabled':
+    'No official service is connected to Flie, so nothing was registered. Register with the site’s official link or QR code.',
   'official.todayList': 'Your official registrations today',
   'official.state.prepared': 'Prepared, not sent yet',
   'official.state.dispatching': 'Being sent',
@@ -147,7 +149,7 @@ export const pagesEn = {
   'officialIds.workersHint':
     'Stored encrypted and never shown again, only its last four digits. Enter it from the worker’s own documents.',
   'officialIds.noKey':
-    'This installation has no key for national numbers (OFFICIAL_ID_KEY), so they cannot be stored.',
+    'Flie cannot store national numbers yet: ask whoever runs Flie to add the key for them.',
   'officialIds.notSet': 'Not set',
   'officialIds.setEnding': 'Set, ending in {last4}',
   'officialIds.removeNumberOf': 'Remove the national number of {name}',
@@ -270,6 +272,10 @@ export const pagesEn = {
   'timesheets.hoursFor': 'Hours worked by {name} per day',
   'timesheets.total': 'Total',
   'timesheets.approve': 'Approve week',
+  'timesheets.approveAll': 'Approve all ready weeks ({n})',
+  'timesheets.approvedAll': 'Weeks approved: {n}.',
+  'timesheets.approvedSome':
+    'Weeks approved: {n} of {total}. The others changed meanwhile; check them below.',
   'timesheets.reopen': 'Reopen',
   'timesheets.reopenReason': 'Why reopen the week of {name}? (at least 3 characters)',
   'timesheets.state.draft': 'Not handed in',
@@ -408,7 +414,7 @@ export const pagesEn = {
   'compliance.todayTitle': 'Obligations today',
   'compliance.openPage': 'Reasons, next steps and evidence',
   'compliance.intro':
-    'What the recorded rules say for each site. “Not decided yet” means a fact or a checked rule is missing, so Flie cannot say whether the obligation applies. Treat it as possibly required until it is settled.',
+    'What the recorded rules say for each site. “Not decided yet” means Flie can’t tell yet, because a fact or a checked rule is missing; the line says what to fill in or whom to ask.',
   'compliance.date': 'For {date}, for the company.',
   'compliance.dayNav': 'Day shown',
   'compliance.previousDay': 'Previous day',
@@ -419,6 +425,9 @@ export const pagesEn = {
   'compliance.noSites': 'No active sites to check.',
   'compliance.next': 'Next:',
   'compliance.toDecide': 'To decide:',
+  'compliance.installation': 'For the whole installation',
+  'compliance.installationLine':
+    'Not decided yet for the whole installation: {obligations}. To decide: {next}.',
   'compliance.why': 'Why:',
   'compliance.notApplicable': 'Not applicable ({count})',
   'compliance.sources': 'Rules and sources',
@@ -457,7 +466,7 @@ export const pagesEn = {
   'compliance.reason.contract-role-unknown':
     'The project does not record whether the company is main contractor or subcontractor.',
   'compliance.reason.contract-role-conflict':
-    'The project records the company as main contractor or subcontractor, and its chain of companies says otherwise.',
+    'The chain of companies marks the company as the client; the declaration of works is a contractor’s duty. Correct the chain if that is wrong.',
   'compliance.reason.contract-value-unknown':
     'The project has no contract value excluding VAT recorded.',
   'compliance.reason.subcontractors-unknown':
@@ -515,8 +524,6 @@ export const pagesEn = {
     'Register every arrival and departure yourself in Check In and Out at Work (CIaO), when it happens.',
   'myDuties.action.register-start-end-breaks':
     'Register your start, end and breaks yourself in Check In and Out at Work (CIaO).',
-  'myDuties.unknown': 'Not known yet: {obligations}. Ask your supervisor.',
-  'myDuties.none': 'The recorded rules ask no registration of you here today.',
   'myDuties.notAdvice':
     'From the rules and facts Flie has recorded. Flie does not register for you.',
   'myDuties.offline': 'Your duties for today are shown when you are online.',
@@ -623,12 +630,10 @@ export const pagesEn = {
   'chain.title': 'Chain of companies ({count})',
   'chain.empty': 'No companies recorded yet. Start with the client.',
   'chain.own': 'our company',
-  'chain.levelsDiffer':
-    'The chain shows {chain} level(s) of subcontractors below the company, but the project records {recorded}. Correct one of them.',
   'chain.declaration': 'Declaration of works',
   'chain.reference': 'Declaration reference',
   'chain.declaredOn': 'Declared on',
-  'chain.note': 'Why not required (adviser)',
+  'chain.note': 'Why not required (optional)',
   'chain.save': 'Save',
   'chain.cancel': 'Cancel',
   'chain.recordDeclaration': 'Record the declaration',
@@ -646,6 +651,7 @@ export const pagesEn = {
   'chain.valueInvalid': 'Enter an amount in euro, with at most two decimals.',
   'chain.declaredText': 'Declared: reference {reference}, on {date}.',
   'chain.notRequiredText': 'Not required, according to the adviser: {note}',
+  'chain.notRequiredPlain': 'Not required.',
   'chain.role.client': 'Client',
   'chain.role.main-contractor': 'Main contractor',
   'chain.role.subcontractor': 'Subcontractor',
@@ -746,20 +752,35 @@ export const pagesEn = {
   'plan.calendarLink': 'Days off: public holidays, rest days and building holiday',
   'plan.off': 'Day off',
   'plan.dayOffWarnings':
-    'Shifts this week on a company day off without a reason: {n}. Remove them, or plan them again with a reason.',
-  'plan.dayOffWarning':
-    '{date} is a company day off ({names}). You can still plan a shift; say why.',
-  'plan.dayOffReason': 'Reason for working on the day off',
+    'Shifts this week on a company day off: {n}. They stay planned; check that each one is meant.',
+  'plan.dayOffWarning': '{date} is a company day off ({names}). You can still plan a shift.',
+  'plan.dayOffReason': 'Reason for working on the day off (optional)',
   'plan.dayOffShift': 'Day off: {reason}',
-  'plan.dayOffNoReason': 'On a day off ({names}), no reason given',
-  'plan.dayOffRequired': 'That day is a company day off. Give a reason to plan a shift on it.',
+  'plan.dayOffNoReason': 'On a day off ({names})',
   'calendar.back': 'Plan',
   'calendar.title': 'Days off',
   'calendar.intro':
-    "Public holidays, the sector's collective rest days and the building holiday. Flie comes with no dates: enter each year's days from your own calendar or a published source, and say where they come from. The plan marks these days and asks for a reason before a shift is planned on one.",
+    "Public holidays, the sector's collective rest days and the building holiday. Flie suggests Belgium's ten public holidays; enter the other days from your own calendar or a published source. The plan marks these days and asks for a reason before a shift is planned on one.",
   'calendar.year': 'Days off in {year}',
   'calendar.none': 'No days off entered for {year}.',
   'calendar.originShown': 'Source: {origin}',
+  'calendar.holidaysOffer': "Belgium's public holidays not yet in {year}: {names}.",
+  'calendar.holidaysSourceHint':
+    'From the royal decree of 18 April 1974 on public holidays. When one falls on a Sunday or another usual day off, add the replacement day you choose yourself.',
+  'calendar.holidaysAdd': 'Add the {n} public holidays of {year}',
+  'calendar.holidaysAdded': 'Public holidays added: {n}.',
+  'calendar.holidaysSource':
+    'Royal decree of 18 April 1974, art. 1, executing the Act of 4 January 1974 on public holidays',
+  'calendar.holiday.new-year': "New Year's Day",
+  'calendar.holiday.easter-monday': 'Easter Monday',
+  'calendar.holiday.labour-day': 'Labour Day',
+  'calendar.holiday.ascension': 'Ascension Day',
+  'calendar.holiday.whit-monday': 'Whit Monday',
+  'calendar.holiday.national-day': 'National Day',
+  'calendar.holiday.assumption': 'Assumption Day',
+  'calendar.holiday.all-saints': "All Saints' Day",
+  'calendar.holiday.armistice': 'Armistice Day',
+  'calendar.holiday.christmas': 'Christmas Day',
   'calendar.remove': 'Remove',
   'calendar.removeOne': 'Remove {name}, {period}',
   'calendar.removed': '{name} removed. Shifts already planned on it keep their reason.',
@@ -772,7 +793,7 @@ export const pagesEn = {
   'calendar.from': 'From',
   'calendar.until': 'Until (optional)',
   'calendar.untilHint': 'Leave empty for one day. At most {days} days.',
-  'calendar.origin': 'Where the dates come from',
+  'calendar.origin': 'Where the dates come from (optional)',
   'calendar.originHint':
     "For example the company's own decision, or the title and date of the published sector calendar.",
   'calendar.addButton': 'Add',
@@ -980,7 +1001,8 @@ export const pagesEn = {
   'absenceReview.pending': 'Waiting for an answer',
   'absenceReview.none': 'No requests are waiting.',
   'absenceReview.approvedUpcoming': 'Approved and not yet over',
-  'absenceReview.conflicts': 'Overlaps planned shifts. Move or remove them below before approving:',
+  'absenceReview.conflicts':
+    'Overlaps planned shifts. Approving removes them from the plan; to keep them, move them on the plan first:',
   'absenceReview.published':
     'A shift removed from the draft is still in the published plan. Publish after approving so the worker sees it gone.',
   'absenceReview.refuseReason': 'Reason for refusing (optional)',
@@ -990,9 +1012,14 @@ export const pagesEn = {
   'absenceReview.refuse': 'Refuse',
   'absenceReview.cancel': 'Cancel approval',
   'absenceReview.approveFor': 'Approve the request of {name}',
+  'absenceReview.approveRemove': 'Approve and remove the shifts',
+  'absenceReview.approveRemoveFor':
+    'Approve the request of {name} and remove the overlapping shifts',
   'absenceReview.refuseFor': 'Refuse the request of {name}',
   'absenceReview.cancelFor': 'Cancel the approved request of {name}',
   'absenceReview.approved': 'Approved. The days are now on the plan.',
+  'absenceReview.approvedRemoved':
+    'Approved. The days are on the plan and the overlapping shifts are removed; publish the plan to update what workers see.',
   'absenceReview.refused': 'Refused.',
   'absenceReview.cancelledDone': 'Approval cancelled. The days are off the plan.',
   'error.overlapping-request': 'You already asked for time off that overlaps these days.',
@@ -1083,7 +1110,16 @@ export const pagesEn = {
   'trips.error.nothing-to-correct': 'The readings are unchanged.',
   'trips.error.too-many-trips': 'Too many trips for one export. Choose a shorter period.',
   'trips.error.in-the-future': 'A trip cannot be recorded for a later day.',
-  'trips.error.too-old': 'Trips can be recorded up to 7 days back. Ask an administrator.',
+  'trips.error.too-old':
+    'Trips can be recorded up to 7 days back. An administrator can still record this one for you, on Trips.',
+  'trips.error.not-held': 'That worker did not hold this vehicle on that day.',
+  'trips.missedTitle': 'Record a missed trip',
+  'trips.missedIntro':
+    'For a trip a worker could not record in time. You are kept as who recorded it, with your reason.',
+  'trips.worker': 'Worker',
+  'trips.missedReason': 'Why it is recorded now',
+  'trips.missedSaved': 'Trip recorded for {name}.',
+  'trips.recordedLate': 'Recorded later by an administrator: {reason}',
   'trips.error.no-worker': 'Your account is not linked to a worker record.',
   'trips.error.before-start': 'The end reading is below the start reading.',
   'trips.error.too-long': 'More than 2,000 in one trip. Check the readings.',
@@ -1100,10 +1136,10 @@ export const pagesEn = {
   'payroll.versionOption': 'Version {version}, from {date}',
   'payroll.inForce': 'Mapping version {version} ({format}), in force from {date}.',
   'payroll.noMapping':
-    'No payroll mapping is in force for this week. Save one below before exporting.',
+    'No payroll mapping is in force for this week, so the file has no codes. You can still download it and fill the codes in your payroll software, or save a version below.',
   'payroll.heldBack': 'Not in the file because their hours are not approved yet: {names}.',
   'payroll.missing':
-    'These kinds of hours have no code in mapping version {version}: {kinds}. Save a new version with a code before exporting.',
+    'These kinds of hours have no code in mapping version {version}: {kinds}. Their lines are in the file with an empty code; fill it in your payroll software.',
   'payroll.nothing': 'Nothing approved to export for this week.',
   'payroll.reconciliation': 'Reconciliation',
   'payroll.person': 'Person',
@@ -1114,10 +1150,21 @@ export const pagesEn = {
   'payroll.rowMatches': 'matches',
   'payroll.matches': 'The file matches the approved hours and leave to the minute.',
   'payroll.differs':
-    'Totals that differ from the approved figures: {count}. The file cannot be downloaded.',
+    'Totals that differ from the approved figures: {count}. The file cannot be downloaded yet. Reload the page; if a total still differs, open the week in Hours and check the rows in bold.',
   'payroll.download': 'Download payroll file',
   'payroll.downloadHint':
     'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line.',
+  'payroll.monthTitle': 'Whole month',
+  'payroll.monthField': 'Month',
+  'payroll.monthDownload': 'Download the file for the month',
+  'payroll.monthHint':
+    "Built on this device from each week of the month, every week checked as above. A week that runs into the next or previous month is cut at the month's edge.",
+  'payroll.monthNotReady':
+    'Not ready yet: the weeks starting {weeks}. Open each of those weeks above to see what is missing.',
+  'payroll.monthEmpty': 'No approved hours or leave in this month yet.',
+  'payroll.monthWithoutCode':
+    'Lines without a code, in the weeks starting {weeks}, have an empty code: fill it in your payroll tool.',
+  'payroll.monthReady': 'File built with {n} lines.',
   'payroll.agencyLink':
     'Agency invoices: compare the hours agencies invoice with the approved hours',
   'agency.title': 'Agency invoices',
@@ -1241,7 +1288,7 @@ export const pagesEn = {
   'projectScope.valueHint':
     'The total of every contract you have for the works on this site, excluding VAT; for ongoing work without a fixed end, the yearly amount. Do not split one job into several projects.',
   'projectScope.priorNoticeHint':
-    'Yes if the site lasts more than 30 working days with more than 20 workers at once, or more than 500 man-days, or has high-risk work (such as trenches over 1.20 m, falls of 5 m or more, demolition with explosives) for more than five working days, or removes asbestos. Not sure: leave it not recorded.',
+    'Yes for a site of more than 30 working days with more than 20 workers at once, or more than 500 man-days, for high-risk work over more than five working days, or for asbestos removal. Not sure: leave it not recorded.',
   'projectScope.role': 'Your company is',
   'projectScope.levels': 'Subcontracting below your company',
   'projectScope.priorNotice': 'The works need a prior notice under the Welfare Act',
@@ -1531,7 +1578,6 @@ export const pagesEn = {
   'planZones.keptDone': 'Plan kept with your reason.',
   'planZones.notChecked': 'Not checked ({count})',
   'planZones.notCheckedItem': '{vehicle} at {site} on {date}: {why}',
-  'planZones.why.no-zone': 'the site is in no recorded zone',
   'planZones.why.no-rule': 'no rule of {zone} applies on that day',
   'planZones.why.vehicle-facts': 'the vehicle’s emissions are not recorded',
   'planZones.why.not-covered': 'the rule of {zone} does not cover this fuel and category',
@@ -1678,12 +1724,12 @@ export const pagesEn = {
   'dossier.posting.domestic': 'Employed in Belgium',
   'dossier.posting.posted': 'Posted to Belgium',
   'dossier.posting.exempt': 'Exempt, according to the adviser',
-  'dossier.postingNote': 'Why exempt (adviser)',
+  'dossier.postingNote': 'Why exempt (optional)',
   'dossier.save': 'Save',
   'dossier.cancel': 'Cancel',
   'dossier.askAdviser':
     'Posted to Belgium, with no current {kinds} recorded. Ask your adviser whether one is needed.',
-  'dossier.noWorkers': 'Nobody works for this company today.',
+  'dossier.noWorkers': 'No one works for this company today or starts within 30 days.',
   'dossier.noRule':
     'Recorded by hand. Flie sends nothing and checks no reference with a government service.',
   'dossier.limosaService': 'Open Limosa',
@@ -1727,7 +1773,6 @@ export const pagesEn = {
   'dossier.refused.validFrom': 'Enter the first day it is valid.',
   'dossier.refused.validUntil': 'The last day cannot come before the first.',
   'dossier.refused.field': 'Check the fields and try again.',
-  'dossier.refused.postingNote': 'Give the adviser’s reason for the exemption.',
   'safety.title': 'Safety qualifications',
   'safety.none': 'No safety qualifications recorded.',
   'safety.add': 'Add a safety qualification',
@@ -1780,7 +1825,8 @@ export const pagesEn = {
   'planSafety.allClear':
     'Everyone planned this week holds what your company requires on their sites.',
   'planSafety.item': '{name} at {site} on {date}',
-  'planSafety.record': 'Record it in the dossier',
+  'planSafety.itemDays': '{name} at {site}: {days} planned days, {from} to {to}',
+  'planSafety.open': 'Record it for {name} in the dossier',
   'mySafety.title': 'My safety qualifications',
   'mySafety.hint':
     'As your company recorded them. Ask the office if something is wrong or missing.',
@@ -1848,7 +1894,7 @@ export const pagesEn = {
   'sitePermits.referenceShown': 'reference {reference}',
   'sitePermits.kindField': 'Kind of permit',
   'sitePermits.label': 'Name of the permit',
-  'sitePermits.authority': 'Issued by',
+  'sitePermits.authority': 'Issued by (optional)',
   'sitePermits.authorityHint': 'The municipality or road authority, as on the permit.',
   'sitePermits.reference': 'Reference',
   'sitePermits.validFrom': 'First day',
@@ -2006,23 +2052,22 @@ export const pagesEn = {
   'crewMessages.suggest': 'Suggest a translation',
   'crewMessages.suggesting': 'Translating on this device…',
   'crewMessages.suggestedNote':
-    "Suggested by this browser's translator, on this device. Read it and correct it before sending.",
+    "Suggested by this browser's translator, on this device. Read it and correct it before sending; the crew sees that it was suggested.",
   'crewMessages.suggestFailed':
     'This browser could not suggest a translation. Write the version yourself.',
-  'crewMessages.checkSuggested': 'I read the suggested versions and they say what I mean.',
-  'crewMessages.checkSuggestedFirst':
-    'Read the suggested versions and confirm that they say what you mean.',
-  'crewMessages.suggestedShown': 'Translation suggested by a translator and checked by {name}.',
+  'crewMessages.suggestedShown': 'Translation suggested by a translator and sent by {name}.',
   // Counterparty withholding checks (BC3, ADR 0041).
   'withholding.title': 'Withholding checks',
   'withholding.hint':
-    'Record what the official withholding-obligation service reported for a company you pay, with its evidence. Checks are never changed: record a new one to correct a mistake.',
+    'Record what the official withholding-obligation service reported for a company you pay. Checks are never changed: record a new one to correct a mistake.',
   'withholding.never':
     'Flie does not consult the service, compute an amount to withhold or say that a payment may be made. It shows what was recorded here and how old it is.',
   'withholding.service': 'Open the official withholding service',
   'withholding.counterparties': 'Companies you pay',
   'withholding.staleRule':
-    'A check older than {days} days shows as stale. This is your company’s own setting, not a legal period.',
+    'The law looks at the company’s debts on the day of each payment, so check on the day you pay. A check older than {days} days shows as stale; you can change that below.',
+  'withholding.unknownLine':
+    'Companies without a check: {count}. Flie can’t tell whether you must withhold for them; check the official service on the day you pay.',
   'withholding.companyNumber': 'Company number {number}',
   'withholding.freshness.unknown': 'Unknown',
   'withholding.freshness.fresh': 'Checked',
@@ -2035,32 +2080,56 @@ export const pagesEn = {
   'withholding.age.one': '1 day ago',
   'withholding.age.many': '{count} days ago',
   'withholding.evidenceShown': 'Evidence: {evidence}',
-  'withholding.noneRecorded': 'No check recorded: whether you must withhold is unknown.',
+  'withholding.noneRecorded': 'No check recorded.',
   'withholding.noCounterparties':
     'No company yet. Companies you hired in a project’s chain appear here, and so does any company you record a check for.',
   'withholding.record': 'Record a check',
   'withholding.recordFor': 'Record a check for {name}',
+  'withholding.noObligationToday': 'No obligation today',
+  'withholding.noObligationTodayFor': 'The service reported no obligation today for {name}',
+  'withholding.obligationToday': 'Obligation today',
+  'withholding.obligationTodayFor': 'The service reported an obligation today for {name}',
+  'withholding.quickSaved': 'Check recorded for {name}, now.',
   'withholding.history': 'Earlier checks',
   'withholding.historyOf': 'Earlier checks of {name}',
   'withholding.recordedAt': 'recorded {when}',
   'withholding.recordTitle': 'Record a check',
   'withholding.recordHint':
-    'Enter what the official service showed when you consulted it, as it showed it. You are recorded as the person who checked.',
+    'Enter what the official service showed when you consulted it. You are recorded as the person who checked.',
   'withholding.numberField': 'Company number',
   'withholding.nameField': 'Company name (optional)',
   'withholding.checkedAt': 'Checked at',
   'withholding.outcome': 'What the service reported',
-  'withholding.evidence': 'Official evidence',
+  'withholding.evidence': 'Official evidence (optional)',
   'withholding.evidenceHint':
-    'The reference or text the service gave. Required unless the service was unavailable.',
+    'The reference or text the service gave, if you want to keep it here.',
   'withholding.save': 'Save the check',
   'withholding.saved': 'Check recorded.',
   'withholding.badCompanyNumber': 'This is not a valid Belgian company number.',
   'withholding.future': 'A check cannot be in the future.',
-  'withholding.evidenceNeeded': 'Copy the evidence the service gave.',
   'withholding.settingTitle': 'When a check is stale',
   'withholding.staleDays': 'Stale after (days)',
   'withholding.staleHint':
-    'From 1 to 365 days. An operating choice for your office: Flie does not know how recent a check the law requires.',
+    'From 1 to 365 days. The law looks at the day of each payment, so 1 day fits most offices.',
   'withholding.settingSaved': 'Saved.',
+  'scope.chain.none': 'no subcontractors (from the chain)',
+  'scope.chain.one': 'one subcontractor (from the chain)',
+  'scope.chain.several': 'two or more subcontractors (from the chain)',
+  'scope.chain.unclear': 'a subcontractor with its own subcontractors (from the chain)',
+  'projectScope.fromChain':
+    'From the chain of companies below: your company is {role}, with {levels}. Change the chain to change them.',
+  'projectScope.chainWithoutOwn':
+    'The chain of companies below does not mark your company yet, so the subcontractors below it are not known. Add your company to it with “This is our company”.',
+  'projectScope.chainClient':
+    'The chain of companies below marks your company as the client. The declaration of works is a contractor’s duty, so it stays not decided; correct the chain if that is wrong.',
+  'chain.refused.reference': 'A declaration reference has 13 digits or letters, without I or O.',
+  'declarations.prefilled':
+    'Filled in from the project’s contract and its chain of companies. Check before saving.',
+  'officialIds.placePrefilled':
+    'Filled in from the site’s address and position. Check before saving.',
+  'officialIds.numberFromChain': 'Filled in from the chain of companies. Check before saving.',
+  'workers.numberFromChain': 'Also record company number {number} from the chain of companies',
+  'dossier.startsOn': 'starts {date}',
+  'dossier.withholdingLatest': 'Withholding check: {outcome}, {date}.',
+  'dossier.withholdingNone': 'No withholding check recorded.',
 } as const;

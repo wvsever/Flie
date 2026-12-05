@@ -268,6 +268,17 @@ import { WeekCorrections } from './week-corrections';
         <p class="notice notice-error" role="alert">{{ error }}</p>
       }
 
+      @if (ready().length > 1) {
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="approveAll()">
+            {{ i18n.t('timesheets.approveAll', { n: ready().length }) }}
+          </button>
+        </div>
+      }
+      @if (notice(); as notice) {
+        <p class="notice" role="status">{{ notice }}</p>
+      }
+
       @if (loaded() && rows().length === 0) {
         <p class="card muted">{{ i18n.t('timesheets.empty') }}</p>
       }
@@ -406,6 +417,7 @@ export class Timesheets implements OnInit {
   protected readonly loaded = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
+  protected readonly notice = signal<string | null>(null);
   /** The worker whose corrections panel is open. */
   protected readonly open = signal<string | null>(null);
 
@@ -449,6 +461,7 @@ export class Timesheets implements OnInit {
 
   protected async move(days: number): Promise<void> {
     this.open.set(null);
+    this.notice.set(null);
     this.week.set(shiftDays(this.week(), days));
     await this.load();
   }
@@ -476,6 +489,43 @@ export class Timesheets implements OnInit {
 
   protected stateLabel(state: TimesheetRow['state']): string {
     return this.i18n.t(`timesheets.state.${state}`);
+  }
+
+  /** The weeks that can be approved as they are: nothing open, pending or missing. */
+  protected readonly ready = computed(() =>
+    this.rows().filter((row) => row.state !== 'approved' && this.canApprove(row)),
+  );
+
+  /**
+   * Approves every ready week with the same request as each row's button, one after the other,
+   * so the server checks each week and its revision as always; a refused week stays as it was.
+   */
+  protected async approveAll(): Promise<void> {
+    const weeks = this.ready();
+    const week = this.week();
+    this.busy.set(true);
+    this.error.set(null);
+    this.notice.set(null);
+    let approved = 0;
+    for (const row of weeks) {
+      try {
+        await this.api.send('POST', '/timesheets/approve', {
+          workerId: row.workerId,
+          week,
+          revision: row.revision,
+        });
+        approved++;
+      } catch {
+        // Counted below; the row keeps its state and says why after the reload.
+      }
+    }
+    this.notice.set(
+      approved === weeks.length
+        ? this.i18n.t('timesheets.approvedAll', { n: approved })
+        : this.i18n.t('timesheets.approvedSome', { n: approved, total: weeks.length }),
+    );
+    this.busy.set(false);
+    await this.load();
   }
 
   protected canApprove(row: TimesheetRow): boolean {

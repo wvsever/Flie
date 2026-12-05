@@ -42,12 +42,18 @@ describe('WithholdingChecks', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  async function render(listing: WithholdingListing = LISTING): Promise<void> {
+  async function render(
+    listing: WithholdingListing = LISTING,
+    query: { number?: string; name?: string } = {},
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(WithholdingChecks);
+    // Bound from the query parameters by the router, as the dossier's link sends them.
+    if (query.number !== undefined) fixture.componentRef.setInput('number', query.number);
+    if (query.name !== undefined) fixture.componentRef.setInput('name', query.name);
     fixture.detectChanges();
     http.expectOne('/api/v1/withholding-checks').flush(listing);
     await settle(fixture);
@@ -78,7 +84,11 @@ describe('WithholdingChecks', () => {
     await render();
     const [electrics, facades, roofer] = rows();
     expect(electrics).toContain('Electrics Example (synthetic) Unknown');
-    expect(electrics).toContain('No check recorded: whether you must withhold is unknown.');
+    expect(electrics).toContain('No check recorded.');
+    // The unknown is said once, above the list, not on every row.
+    expect(text()).toContain(
+      'Companies without a check: 1. Flie can’t tell whether you must withhold for them',
+    );
     expect(facades).toContain('Facades Example (synthetic) Stale');
     expect(facades).toContain('Reported: obligation to withhold');
     expect(facades).toContain('20 days ago');
@@ -87,7 +97,8 @@ describe('WithholdingChecks', () => {
     expect(roofer).toContain('2 days ago');
     expect(roofer).toContain('by Alex Admin (demo)');
     expect(roofer).toContain('Evidence: SYNTH-CHECK-0001');
-    expect(text()).toContain('A check older than 7 days shows as stale.');
+    expect(text()).toContain('The law looks at the company’s debts on the day of each payment');
+    expect(text()).toContain('A check older than 7 days shows as stale');
   });
 
   it('never claims a cleared payment, an amount or a call to the service, and takes no file', async () => {
@@ -129,7 +140,7 @@ describe('WithholdingChecks', () => {
     expect(text()).toContain('Check recorded.');
   });
 
-  it('asks for evidence unless the service was unavailable, and for a valid company number', async () => {
+  it('asks for a valid company number and never for evidence', async () => {
     await render();
     type('#check-number', '0876.543.271');
     await settle(fixture);
@@ -137,10 +148,57 @@ describe('WithholdingChecks', () => {
     expect(submit()?.disabled).toBe(true);
     type('#check-number', '0876543270');
     await settle(fixture);
-    expect(submit()?.disabled).toBe(true);
-    type('#check-outcome', 'unavailable');
-    await settle(fixture);
     expect(submit()?.disabled).toBe(false);
+    expect(root.querySelector<HTMLInputElement>('#check-evidence')?.required).toBe(false);
+    submit()?.click();
+    const request = http.expectOne({ method: 'POST', url: '/api/v1/withholding-checks' });
+    expect(request.request.body).toMatchObject({
+      outcome: 'no-obligation',
+      evidenceReference: null,
+    });
+    request.flush({ check: ROOFER, replayed: false }, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    http.expectOne('/api/v1/withholding-checks').flush(LISTING);
+    await settle(fixture);
+  });
+
+  it('records what the service reported today in one tap from a row', async () => {
+    await render();
+    const before = Date.now();
+    root
+      .querySelector<HTMLButtonElement>(
+        'button[aria-label="The service reported an obligation today for Electrics Example (synthetic)"]',
+      )
+      ?.click();
+    const request = http.expectOne({ method: 'POST', url: '/api/v1/withholding-checks' });
+    const body = request.request.body as Record<string, string | null>;
+    expect(body).toMatchObject({
+      companyNumber: '0102030439',
+      counterpartyName: 'Electrics Example (synthetic)',
+      outcome: 'obligation',
+      evidenceReference: null,
+    });
+    expect(Date.parse(body['checkedAt'] ?? '')).toBeGreaterThanOrEqual(before - 1000);
+    request.flush({ check: ROOFER, replayed: false }, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    http.expectOne('/api/v1/withholding-checks').flush(LISTING);
+    await settle(fixture);
+    expect(text()).toContain('Check recorded for Electrics Example (synthetic), now.');
+  });
+
+  it('resets the outcome and the evidence when a row prefills the form', async () => {
+    await render();
+    type('#check-outcome', 'unavailable');
+    type('#check-evidence', 'SYNTH-LEFTOVER');
+    await settle(fixture);
+    root
+      .querySelector<HTMLButtonElement>(
+        'button[aria-label="Record a check for Roofing Example (synthetic)"]',
+      )
+      ?.click();
+    await settle(fixture);
+    expect(root.querySelector<HTMLInputElement>('#check-evidence')?.value).toBe('');
+    expect(root.querySelector<HTMLSelectElement>('#check-outcome')?.value).toBe('no-obligation');
   });
 
   it('shows earlier checks of a counterparty on request', async () => {
@@ -175,7 +233,20 @@ describe('WithholdingChecks', () => {
       .expectOne('/api/v1/withholding-checks')
       .flush({ ...LISTING, staleAfterDays: 30, settingsVersion: 1 });
     await settle(fixture);
-    expect(text()).toContain('A check older than 30 days shows as stale.');
+    expect(text()).toContain('A check older than 30 days shows as stale');
     expect(rows()[1]).toContain('Facades Example (synthetic) Checked');
+  });
+
+  it('fills in the company from the dossier’s link, and ignores a number it cannot read', async () => {
+    await render(LISTING, { number: '0102030439', name: 'Electrics Example (synthetic)' });
+    expect(root.querySelector<HTMLInputElement>('#check-number')?.value).toBe('0102.030.439');
+    expect(root.querySelector<HTMLInputElement>('#check-name')?.value).toBe(
+      'Electrics Example (synthetic)',
+    );
+    fixture.destroy();
+    http.verify();
+    TestBed.resetTestingModule();
+    await render(LISTING, { number: '12345' });
+    expect(root.querySelector<HTMLInputElement>('#check-number')?.value).toBe('');
   });
 });

@@ -24,7 +24,10 @@ export interface WithholdingCheckSettings {
   readonly version: number;
 }
 
-/** A company the company itself hired in a project's chain, by company number. */
+/**
+ * A company the company itself hired in a project's chain, or another employer with a Belgian
+ * enterprise number recorded, by company number.
+ */
 export interface Counterparty {
   readonly companyNumber: string;
   readonly name: string;
@@ -39,7 +42,7 @@ export interface WithholdingCheckStore {
   /** One counterparty's checks, newest first, at most `limit`. */
   history(companyNumber: string, limit: number): Promise<WithholdingCheck[]>;
   get(id: string): Promise<WithholdingCheck | null>;
-  /** Companies hired by the company itself in any project's chain, with a company number. */
+  /** Companies hired by the company itself in any chain, and other employers with a number. */
   counterparties(): Promise<Counterparty[]>;
   /** 'duplicate' when the id exists. Writes the record and its audit event together. */
   create(check: WithholdingCheck): Promise<'created' | 'duplicate'>;

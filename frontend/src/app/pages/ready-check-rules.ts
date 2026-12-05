@@ -14,6 +14,7 @@ import type {
   SafetyValidity,
   Worksite,
 } from '../api/models';
+import { installationWide } from './compliance-summary';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
 import { lacking, requiredAt, type SafetyLack } from './safety-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
@@ -71,7 +72,10 @@ export interface ReadyCheck {
 export interface ReadyWorker {
   readonly id: string;
   readonly active: boolean;
-  readonly engagements: readonly Pick<Engagement, 'startsOn' | 'endsOn' | 'postingStatus'>[];
+  readonly engagements: readonly (Pick<Engagement, 'startsOn' | 'endsOn' | 'postingStatus'> & {
+    /** The company's own employees raise no posting question (amendment of 4 December 2026). */
+    readonly ownCompany?: boolean;
+  })[];
 }
 
 /** A dossier entry as the check reads it: never its reference (ADR 0032 amendment). */
@@ -144,7 +148,7 @@ function workerItems(workerId: string, name: string, inputs: ReadyInputs): Ready
       label: document.label ?? '',
       endedOn: document.validUntil ?? '',
     });
-  if (engagement.postingStatus === 'unknown')
+  if (engagement.postingStatus === 'unknown' && engagement.ownCompany !== true)
     items.push({ ...base, kind: 'unknown', code: 'posting-unknown' });
   const questions = adviserQuestions(engagement.postingStatus, own, date);
   if (questions.length > 0)
@@ -177,6 +181,9 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
   const reasons = new Set<string>();
   for (const evaluation of company) {
     if (evaluation.state !== 'unknown') continue;
+    // An unknown that comes from the installation, such as a rule not validated yet, is the same
+    // on every site and day: the Obligations page says it once (amendment of 4 December 2026).
+    if (installationWide(evaluation)) continue;
     // A missing declaration is its own gap; the declaration of works is noted once on the page.
     // Where none is expected, what still needs one is passed on.
     if (

@@ -7,8 +7,8 @@ import {
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Api } from '../api/api';
-import type { Trip, TripList } from '../api/models';
+import { Api, ApiError } from '../api/api';
+import type { Trip, TripList, VehicleView } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
@@ -22,7 +22,8 @@ import { tripErrorKey } from '../shared/trip-errors';
  * Trips over a period, as far as the reader may see them (E3, ADR 0021): every trip for
  * administrators, their own and their sites' for supervisors, their own for workers. Totals and
  * the CSV file are made here, on the device, from what the server returned. Administrators
- * correct readings with a reason; what was recorded stays visible.
+ * correct readings with a reason; what was recorded stays visible. They also record a trip a
+ * worker missed, for that worker, with a reason (ADR 0021, amendment of 4 December 2026).
  */
 @Component({
   selector: 'flie-trips',
@@ -88,6 +89,109 @@ import { tripErrorKey } from '../shared/trip-errors';
             </p>
           }
         </section>
+        @if (session.isAdmin()) {
+          <section class="card" aria-labelledby="trips-missed-heading">
+            <h2 id="trips-missed-heading">{{ i18n.t('trips.missedTitle') }}</h2>
+            <p class="muted small">{{ i18n.t('trips.missedIntro') }}</p>
+            <form class="form" (submit)="recordMissed($event)">
+              <div class="field">
+                <label class="field-label" for="missed-vehicle">{{
+                  i18n.t('trips.vehicle')
+                }}</label>
+                <select
+                  id="missed-vehicle"
+                  required
+                  (change)="missedVehicle.set($any($event.target).value); missedWorker.set('')"
+                >
+                  <option value="" [selected]="missedVehicle() === ''">—</option>
+                  @for (vehicle of vehicles(); track vehicle.id) {
+                    <option [value]="vehicle.id" [selected]="missedVehicle() === vehicle.id">
+                      {{ vehicle.label }}
+                    </option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="missed-worker">{{ i18n.t('trips.worker') }}</label>
+                <select
+                  id="missed-worker"
+                  required
+                  (change)="missedWorker.set($any($event.target).value)"
+                >
+                  <option value="" [selected]="missedWorker() === ''">—</option>
+                  @for (holder of holders(); track holder.id) {
+                    <option [value]="holder.id" [selected]="missedWorker() === holder.id">
+                      {{ holder.name }}
+                    </option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="missed-date">{{ i18n.t('trips.date') }}</label>
+                <input
+                  id="missed-date"
+                  type="date"
+                  required
+                  [max]="today"
+                  [value]="missedDate()"
+                  (input)="missedDate.set($any($event.target).value)"
+                />
+              </div>
+              <div class="form-row">
+                <div class="field grow">
+                  <label class="field-label" for="missed-start">{{
+                    i18n.t('trips.startReading')
+                  }}</label>
+                  <input
+                    id="missed-start"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="1"
+                    required
+                    [value]="missedStart()"
+                    (input)="missedStart.set($any($event.target).value)"
+                  />
+                </div>
+                <div class="field grow">
+                  <label class="field-label" for="missed-end">{{
+                    i18n.t('trips.endReading')
+                  }}</label>
+                  <input
+                    id="missed-end"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="1"
+                    required
+                    [value]="missedEnd()"
+                    (input)="missedEnd.set($any($event.target).value)"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="missed-reason">{{
+                  i18n.t('trips.missedReason')
+                }}</label>
+                <input
+                  id="missed-reason"
+                  required
+                  minlength="3"
+                  maxlength="500"
+                  [value]="missedReason()"
+                  (input)="missedReason.set($any($event.target).value)"
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="busy() || !canRecordMissed()"
+              >
+                {{ i18n.t('trips.record') }}
+              </button>
+            </form>
+          </section>
+        }
       </div>
 
       <div class="col col-main">
@@ -127,6 +231,11 @@ import { tripErrorKey } from '../shared/trip-errors';
                       · {{ trip.worksiteLabel }}
                     }
                   </span>
+                  @if (trip.lateReason) {
+                    <span class="row-meta small">
+                      {{ i18n.t('trips.recordedLate', { reason: trip.lateReason }) }}
+                    </span>
+                  }
                   @if (trip.corrections.length > 0) {
                     <span class="row-meta">
                       <span class="badge">{{ i18n.t('trips.corrected') }}</span>
@@ -249,7 +358,7 @@ export class Trips implements OnInit {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
 
-  private readonly today = localToday(this.company.timeZone());
+  protected readonly today = localToday(this.company.timeZone());
   protected readonly from = signal(`${this.today.slice(0, 8)}01`);
   protected readonly to = signal(this.today);
   protected readonly trips = signal<readonly Trip[]>([]);
@@ -260,6 +369,29 @@ export class Trips implements OnInit {
   protected readonly fixStart = signal('');
   protected readonly fixEnd = signal('');
   protected readonly fixReason = signal('');
+  protected readonly vehicles = signal<readonly VehicleView[]>([]);
+  protected readonly missedVehicle = signal('');
+  protected readonly missedWorker = signal('');
+  protected readonly missedDate = signal('');
+  protected readonly missedStart = signal('');
+  protected readonly missedEnd = signal('');
+  protected readonly missedReason = signal('');
+  /** Everyone who ever held the chosen vehicle; the server checks they held it on the day. */
+  protected readonly holders = computed(() => {
+    const vehicle = this.vehicles().find((v) => v.id === this.missedVehicle());
+    const seen = new Map<string, string>();
+    for (const a of vehicle?.assignments ?? []) seen.set(a.workerId, a.workerName);
+    return [...seen].map(([id, name]) => ({ id, name }));
+  });
+  protected readonly canRecordMissed = computed(
+    () =>
+      this.missedVehicle() !== '' &&
+      this.missedWorker() !== '' &&
+      this.missedDate() !== '' &&
+      this.missedStart() !== '' &&
+      this.missedEnd() !== '' &&
+      this.missedReason().trim().length >= 3,
+  );
 
   protected readonly totals = computed(() => totalsByUnit(this.trips()));
   protected readonly scopeHint = computed<MessageKey>(() => {
@@ -273,6 +405,54 @@ export class Trips implements OnInit {
 
   ngOnInit(): void {
     void this.fetch();
+    if (this.session.isAdmin()) void this.loadVehicles();
+  }
+
+  private async loadVehicles(): Promise<void> {
+    try {
+      this.vehicles.set(
+        (await this.api.get<{ vehicles: VehicleView[] }>('/vehicles')).vehicles.filter(
+          (vehicle) => vehicle.state === 'active',
+        ),
+      );
+    } catch {
+      // The form stays empty; the trips list works on its own.
+    }
+  }
+
+  /** Records a trip a worker missed, for that worker; the server keeps who and why. */
+  protected async recordMissed(event: Event): Promise<void> {
+    event.preventDefault();
+    if (!this.canRecordMissed()) return;
+    const restore = holdFocus();
+    this.busy.set(true);
+    this.message.set(null);
+    const name = this.holders().find((h) => h.id === this.missedWorker())?.name ?? '';
+    try {
+      await this.api.send('POST', '/trips', {
+        id: crypto.randomUUID(),
+        vehicleId: this.missedVehicle(),
+        workerId: this.missedWorker(),
+        tripDate: this.missedDate(),
+        startReading: Number(this.missedStart()),
+        endReading: Number(this.missedEnd()),
+        reason: this.missedReason().trim(),
+      });
+      this.missedStart.set('');
+      this.missedEnd.set('');
+      this.missedReason.set('');
+      await this.fetch();
+      this.message.set({ text: this.i18n.t('trips.missedSaved', { name }), error: false });
+    } catch (error: unknown) {
+      const notHeld = error instanceof ApiError && error.reason === 'vehicle-not-assigned';
+      this.message.set({
+        text: this.i18n.t(notHeld ? 'trips.error.not-held' : tripErrorKey(error)),
+        error: true,
+      });
+    } finally {
+      this.busy.set(false);
+      restore();
+    }
   }
 
   protected async load(event: Event): Promise<void> {

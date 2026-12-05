@@ -197,6 +197,11 @@ export interface DemoText {
   readonly endedQualification: string;
   readonly exemptNote: string;
   /**
+   * A roofer who starts with the roofing subcontractor within a fortnight, so the dossier lists
+   * him before his first day (ADR 0031 amendment of 4 December 2026); an invented pairing.
+   */
+  readonly upcomingWorker: string;
+  /**
    * Safety qualifications (BC8, ADR 0039): who issued the demo's training and why one roofer is
    * exempt from basic safety training; invented, like the references.
    */
@@ -398,6 +403,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     qualification: 'Basisveiligheid (demo)',
     endedQualification: 'Hoogwerker (demo)',
     exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
+    upcomingWorker: 'Dries Hermans',
     safety: {
       issuer: 'Opleidingscentrum Voorbeeld (demo)',
       exemption: 'Gelijkwaardige opleiding in het buitenland, volgens de adviseur (demo)',
@@ -556,6 +562,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     qualification: 'Sécurité de base (démo)',
     endedQualification: 'Nacelle élévatrice (démo)',
     exemptNote: 'Conseiller : montage court, voir dossier (démo)',
+    upcomingWorker: 'Quentin Lemaire',
     safety: {
       issuer: 'Centre de formation Exemple (démo)',
       exemption: 'Formation équivalente à l’étranger, selon le conseiller (démo)',

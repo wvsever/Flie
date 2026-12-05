@@ -48,11 +48,15 @@ describe('reading a site permit', () => {
     });
   });
 
-  it('refuses an unknown kind, a missing authority and text that is too long', () => {
+  it('refuses an unknown kind and text that is too long; who issued it is optional', () => {
     expect(readSitePermit({ ...container, kind: 'bridge' })).toMatchObject({ field: 'kind' });
     expect(readSitePermit({ ...container, authority: '  ' })).toMatchObject({
+      ok: true,
+      fields: { authority: null },
+    });
+    expect(readSitePermit({ ...container, authority: 'x'.repeat(81) })).toMatchObject({
       field: 'authority',
-      reason: 'required',
+      reason: 'length',
     });
     expect(readSitePermit({ ...container, reference: 'x'.repeat(41) })).toMatchObject({
       field: 'reference',

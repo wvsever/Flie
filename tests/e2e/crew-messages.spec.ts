@@ -19,7 +19,11 @@ test('a supervisor sends a translated safety note, and a worker reads it in Fren
   await signInAs(sam, /Sam Supervisor/);
   await sam.goto(`/sites/${HARBOUR_SITE}`);
   const section = sam.getByRole('region', { name: 'Crew messages' });
+  // Only a safety note asks each person to confirm by default.
+  const ask = section.getByLabel('Ask each person to confirm they read it');
+  await expect(ask).not.toBeChecked();
   await section.getByLabel('Kind').selectOption('safety');
+  await expect(ask).toBeChecked();
   await section.getByLabel('Written in').selectOption('nl');
   await section.getByLabel('Message', { exact: true }).fill(dutch);
   await section.getByRole('button', { name: 'Add a version in another language' }).click();

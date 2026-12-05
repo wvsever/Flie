@@ -3021,6 +3021,48 @@ paths:
                   trips: { type: array, items: { $ref: '#/components/schemas/Trip' } }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: recordMissedTrip
+      summary: Record a trip a worker missed, for that worker, with a reason (administrators; ADR 0021 amendment).
+      description: >-
+        For a trip the worker could not record within their 7 days. Any day up to today (409 in-the-future); the
+        integrity checks of POST /me/trips apply to the named worker: the vehicle must be theirs on tripDate (409
+        vehicle-not-assigned), worksiteId a site they are assigned to that day (422 not-assigned-to-site), and the
+        readings may overlap no other trip of the vehicle (409 overlapping-trip, reading-out-of-order). reason (3 to 500
+        characters) is kept on the trip as lateReason and in its audit event trip.recorded-for-worker; the
+        administrator is recordedBy. id is the client's mutation id: a replay returns the stored trip with 200, the same
+        id with other values is 409 mutation-reused. Supervisors and workers are 403.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, vehicleId, workerId, tripDate, startReading, endReading, reason]
+              properties:
+                id: { type: string, format: uuid }
+                vehicleId: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                tripDate: { $ref: '#/components/schemas/LocalDate' }
+                startReading: { type: integer, minimum: 0, maximum: 9999999 }
+                endReading: { type: integer, minimum: 0, maximum: 9999999 }
+                purpose: { oneOf: [{ $ref: '#/components/schemas/TripPurpose' }, { type: 'null' }] }
+                worksiteId: { type: [string, 'null'], format: uuid }
+                reason: { type: string, minLength: 3, maxLength: 500 }
+      responses:
+        '200':
+          description: A replay; the stored trip.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TripOutcome' }
+        '201':
+          description: Recorded
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TripOutcome' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /trips/{id}:
     get:
       operationId: getTrip
@@ -4171,9 +4213,10 @@ paths:
       summary: Plan a shift (administrators).
       description: >-
         The worker must be active, engaged and assigned to the site on that date. 409 reasons are overlapping-shift,
-        worker-absent, no-engagement, worker-inactive, site-archived, company-day-off and mutation-reused; the same id
-        and fields replay. On a day of the company calendar (BC12, ADR 0033) a dayOffReason is required and kept with
-        the shift; on any other day it is ignored.
+        worker-absent, no-engagement, worker-inactive, site-archived and mutation-reused; the same id and fields
+        replay. On a day of the company calendar (BC12, ADR 0033 amendment of 4 December 2026) a dayOffReason is
+        optional: it is kept with the shift when given, and a shift without one is planned with dayOffReason null. On
+        any other day it is ignored.
       requestBody:
         required: true
         content:
@@ -4594,8 +4637,11 @@ paths:
       summary: Approve, refuse or cancel a request from the version the person saw.
       description: >-
         Administrators approve or refuse a pending request, never their own (409 self-approval); a refusal may carry a
-        reason from the list. Approval is refused with 409 overlapping-shift, listing the shift ids as blockers, while a
-        draft shift overlaps the requested time; once approved, each day becomes an absence on the plan. The worker
+        reason from the list. While draft shifts of the worker overlap the requested time, approval is refused with 409
+        overlapping-shift, listing their ids as blockers, unless removeShifts names every one of them: then the same
+        transition removes those shifts from the draft plan, each audited as shift.delete (ADR 0024, amendment of 4
+        December 2026); ids that are not the worker's overlapping draft shifts are ignored. Once approved, each day
+        becomes an absence on the plan. The worker
         cancels a pending request, or an approved one before its first day (409 already-started); an administrator
         cancels someone else's approved request until its last day has passed (409 absence-over), with a required
         reason. A repeated mutationId replays; a stale version is 409 stale-version. Someone else's request is 404.
@@ -4611,6 +4657,13 @@ paths:
                 mutationId: { type: string, format: uuid }
                 version: { type: integer, minimum: 1 }
                 reason: { $ref: '#/components/schemas/AbsenceDecisionReason' }
+                removeShifts:
+                  type: array
+                  maxItems: 200
+                  items: { type: string, format: uuid }
+                  description: >-
+                    Approval only (422 not-allowed otherwise): the overlapping draft shifts the administrator saw, to remove
+                    in the same transition.
       responses:
         '200':
           description: Changed, or a replay.
@@ -5133,12 +5186,17 @@ paths:
                           type: array
                           items:
                             type: object
-                            required: [startsOn, endsOn, postingStatus]
+                            required: [startsOn, endsOn, postingStatus, ownCompany]
                             properties:
                               startsOn: { type: string, format: date }
                               endsOn: { type: [string, 'null'], format: date }
                               postingStatus:
                                 { type: string, enum: [unknown, domestic, posted, exempt] }
+                              ownCompany:
+                                description: >-
+                                  Whether the employer is the company itself; its own employees
+                                  raise no posting question (ADR 0032, amendment of 4 December 2026).
+                                type: boolean
                   documents:
                     type: array
                     items:
@@ -5555,7 +5613,10 @@ components:
         startsOn: { $ref: '#/components/schemas/LocalDate' }
         endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         postingStatus:
-          description: Recorded by a person for the dossier (BC4, ADR 0031); Flie infers none.
+          description: >-
+            Recorded by a person for the dossier (BC4, ADR 0031). A new engagement with the
+            company itself starts as domestic, any other as unknown (ADR 0031, amendment of
+            4 December 2026); Flie infers nothing else.
           type: string
           enum: [unknown, domestic, posted, exempt]
         postingNote:
@@ -6169,7 +6230,13 @@ components:
         startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         declarationStatus: { type: string, enum: [not-declared, declared, not-required] }
-        declarationReference: { type: [string, 'null'], maxLength: 40 }
+        declarationReference:
+          type: [string, 'null']
+          description: >-
+            Checked only when declarationStatus is declared: RSZ's 13 characters, digits or
+            letters without I and O, the same rule as a site's declaration. Spaces are removed and
+            letters stored in capitals. Refused with reason format otherwise (ADR 0030 amendment
+            of 4 December 2026).
         declaredOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         declarationNote: { type: [string, 'null'], maxLength: 160 }
     DossierDocumentInput:
@@ -6531,7 +6598,8 @@ components:
         note: { type: string }
         dayOffReason:
           type: [string, 'null']
-          description: Why the shift is on a company day off; null when the day was not off when planned.
+          description: >-
+            Why the shift is on a company day off; null when no reason was given or the day was not off when planned.
         workerName: { type: string }
         worksiteLabel: { type: string }
     CalendarEntry:
@@ -6624,7 +6692,7 @@ components:
         updatedAt: { type: string, format: date-time }
         conflicts:
           type: array
-          description: Only on the administrator's list and a single read. Planned shifts block approval (409 overlapping-shift); published ones were removed from the draft but are still in the plan workers see until the next publish.
+          description: Only on the administrator's list and a single read. Planned shifts block approval (409 overlapping-shift) unless the approval names them in removeShifts; published ones were removed from the draft but are still in the plan workers see until the next publish.
           items:
             type: object
             required: [shiftId, date, startsAt, endsAt, worksiteLabel, kind]
@@ -7136,6 +7204,7 @@ components:
           recordedBy,
           recordedAt,
           version,
+          lateReason,
           corrections,
         ]
       properties:
@@ -7157,6 +7226,10 @@ components:
         recordedBy: { type: string, format: uuid }
         recordedAt: { type: string, format: date-time }
         version: { type: integer }
+        lateReason:
+          type: [string, 'null']
+          description: >-
+            Why an administrator recorded the trip for the worker (POST /trips); null for a trip the worker recorded.
         corrections: { type: array, items: { $ref: '#/components/schemas/TripCorrection' } }
     TripOutcome:
       type: object
@@ -7700,6 +7773,10 @@ components:
         checks: { type: array, items: { $ref: '#/components/schemas/WithholdingCheck' } }
         counterparties:
           type: array
+          description: >-
+            Companies the company hired in any project's chain, and every other active employer
+            with a Belgian enterprise number recorded for official attendance (ADR 0041
+            amendment of 4 December 2026).
           items:
             type: object
             required: [companyNumber, name]

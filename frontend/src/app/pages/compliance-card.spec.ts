@@ -130,6 +130,15 @@ const OVERVIEW: ComplianceOverview = {
           reason: 'some-future-reason',
           nextAction: 'ask-adviser',
         },
+        // From the installation, not the site: said once above the sites, not counted here.
+        {
+          obligation: 'attendance-ciao-construction',
+          ruleVersion: null,
+          party: 'company',
+          state: 'unknown',
+          reason: 'start-date-unknown',
+          nextAction: 'configure-ciao-start',
+        },
       ],
     },
   ],
@@ -199,6 +208,17 @@ describe('ComplianceCard', () => {
     // Not decided comes before required on a site.
     const yard = root.querySelectorAll('.site')[1];
     expect(yard?.querySelector('.badge')?.textContent.trim()).toBe('Not decided yet');
+  });
+
+  it('says an unknown that comes from the installation once, above the sites, with its next step', async () => {
+    const { root } = await render('admin');
+    const once = root.querySelector('.installation')?.textContent.replace(/\s+/g, ' ') ?? '';
+    expect(once).toContain('For the whole installation');
+    expect(once).toContain('Arrival and departure in Check In and Out at Work');
+    expect(once).toContain('The date CIaO starts for construction is not set in this installation');
+    expect(once).toContain('ask whoever runs the installation to set the CIaO start date');
+    const yard = root.querySelectorAll('.site')[1]?.textContent ?? '';
+    expect(yard).not.toContain('The date CIaO starts');
   });
 
   it('lists the people on each site with their own duties, unknown kept visible', async () => {

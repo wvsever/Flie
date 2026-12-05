@@ -113,7 +113,7 @@ test('Tom Wouters sees his sites’ facts without the contract value', async ({ 
   await expect(
     obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }).locator('.facts'),
   ).toHaveText(
-    'Gewest: Vlaanderen · Project: contractwaarde niet zichtbaar voor ploegleiders, hoofdaannemer, één niveau onderaannemers, werken met voorafgaande kennisgeving',
+    'Gewest: Vlaanderen · Project: contractwaarde niet zichtbaar voor ploegleiders, hoofdaannemer, twee of meer onderaannemers (uit de keten), werken met voorafgaande kennisgeving',
   );
   await expect(obligations).not.toContainText('1.650.000');
 });
@@ -255,6 +255,10 @@ test('Kevin Vermeulen sees the obligations per site on their own page', async ({
   await expect(page.getByRole('region', { name: 'Verplichtingen vandaag' })).toContainText(
     'Basisschool Leuven · 1 verplicht',
   );
+  // The missing CIaO start date is said once for the installation, with its next step.
+  await expect(page.getByRole('region', { name: 'Verplichtingen vandaag' })).toContainText(
+    'Nog niet bepaald voor de hele installatie',
+  );
   await page.goto('/obligations');
   const obligations = page.getByRole('region', { name: 'Verplichtingen', exact: true });
   // Covered cleaning at the school: CIaO is required.
@@ -275,12 +279,16 @@ test('Kevin Vermeulen sees the obligations per site on their own page', async ({
       .getByText('Verouderd', { exact: true }),
   ).toBeVisible();
   await obligations.getByRole('button', { name: 'Vandaag' }).click();
-  // Gent waits for the installation's CIaO start date; Mechelen has no declaration.
-  await expect(
-    obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }),
-  ).toContainText(
+  // Gent waits for the installation's CIaO start date, said once above the sites with its next
+  // step (ADR 0025 amendment of 4 December 2026); Mechelen has no declaration.
+  const installation = obligations.locator('.installation');
+  await expect(installation).toContainText('Voor de hele installatie');
+  await expect(installation).toContainText(
     'De startdatum van CIaO voor de bouw is in deze installatie niet ingesteld, dus Flie',
   );
+  await expect(
+    obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }),
+  ).not.toContainText('De startdatum van CIaO');
   await expect(
     obligations.locator('.site').filter({ hasText: 'Appartementen Mechelen' }),
   ).toContainText('Voor deze werf is op deze dag geen aangifte van werken vastgelegd, en');
@@ -312,7 +320,9 @@ test('Kevin Vermeulen finds a project’s contract and chain and a site’s regi
   const flats = projects.getByRole('listitem').filter({ hasText: 'Nieuwbouw appartementen' });
   await flats.getByText('Contract en keten').click();
   await expect(flats.getByLabel('Contractwaarde zonder btw (€)')).toHaveValue('1650000.00');
-  await expect(flats.getByLabel('Je bedrijf is')).toHaveValue('main-contractor');
+  // The chain marks the company, so its role and levels come from there (ADR 0030 amendment).
+  await expect(flats.locator('[data-scope="from-chain"]')).toContainText('hoofdaannemer');
+  await expect(flats.getByLabel('Je bedrijf is')).toHaveCount(0);
   await expect(
     flats.getByLabel('De werken hebben een voorafgaande kennisgeving volgens de Welzijnswet nodig'),
   ).toHaveValue('yes');

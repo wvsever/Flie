@@ -4,6 +4,7 @@
  * server, so the same week and mapping always give the same file.
  */
 import { ABSENCE_CATEGORIES, type AbsenceCategory } from './absences';
+import { mondayOf, shiftDays } from './today';
 
 export const PAYROLL_KINDS = ['worked', ...ABSENCE_CATEGORIES] as const;
 export type PayrollKind = (typeof PAYROLL_KINDS)[number];
@@ -73,6 +74,7 @@ export interface PayrollLine {
   readonly workerName: string;
   readonly date: string;
   readonly kind: PayrollKind;
+  /** The mapping's code; empty when the mapping has none for the kind (listed as missing). */
   readonly code: string;
   readonly minutes: number;
   /** True for an absence that covers the whole day (00:00 to 24:00). */
@@ -87,7 +89,10 @@ export interface PayrollTotal {
   readonly minutes: number;
 }
 
-/** A kind used this week without a code in the mapping: its minutes cannot be exported. */
+/**
+ * A kind used this week without a code in the mapping: its lines are in the file with an empty
+ * code, for the payroll office to fill in (ADR 0023, amendment of 4 December 2026).
+ */
 export interface MissingKind {
   readonly kind: PayrollKind;
   readonly minutes: number;
@@ -243,9 +248,10 @@ function minutesByDay(week: PayrollWeek): DayEntry[] {
 }
 
 /**
- * The payroll lines of a week under its mapping. A kind used this week without a code is listed
- * as missing and its minutes stay out of the lines, so the reconciliation shows them as a
- * difference: they are never silently dropped. Days a temporary work agency pays follow the
+ * The payroll lines of a week under its mapping. A kind used this week without a code, or every
+ * kind when no mapping is in force, keeps its lines with an empty code and is listed as missing,
+ * so the file still adds up to the approved figures and the office sees once which codes to fill
+ * in; a missing code never holds the file back (ADR 0023, amendment of 4 December 2026). Days a temporary work agency pays follow the
  * company's choice: left out and listed, marked and listed, or included as before.
  */
 export function buildPayrollFile(week: PayrollWeek): PayrollFile {
@@ -264,14 +270,13 @@ export function buildPayrollFile(week: PayrollWeek): PayrollFile {
       seen.minutes += entry.minutes;
       seen.workers.add(entry.worker.workerId);
       missing.set(entry.kind, seen);
-      continue;
     }
     lines.push({
       workerId: entry.worker.workerId,
       workerName: entry.worker.workerName,
       date: entry.date,
       kind: entry.kind,
-      code,
+      code: code ?? '',
       minutes: entry.minutes,
       wholeDay: entry.wholeDay,
       agency: week.agencyWorkers === 'mark' ? (entry.agency?.employerName ?? null) : null,
@@ -414,13 +419,13 @@ export const PAYROLL_CSV_HEADER = [
 ] as const;
 
 /**
- * The payroll file as CSV, with the mapping version on every line so it can be built again.
- * When the company chose to mark agency days, an `agency` column at the end names the agency
+ * The payroll file as CSV, with the mapping version on every line so it can be built again; with
+ * no mapping in force the version and format columns are empty, like the codes. When the company chose to mark agency days, an `agency` column at the end names the agency
  * that pays the line's day, empty for every other line.
  */
 export function payrollCsv(
   week: string,
-  mapping: PayrollMapping,
+  mapping: PayrollMapping | null,
   lines: readonly PayrollLine[],
   choice: AgencyPayrollChoice = 'leave-out',
 ): string {
@@ -439,12 +444,67 @@ export function payrollCsv(
         line.minutes,
         hoursAndMinutes(line.minutes),
         line.wholeDay ? 'yes' : 'no',
-        mapping.version,
-        mapping.formatName,
+        mapping?.version ?? '',
+        mapping?.formatName ?? '',
         ...(marked ? [line.agency ?? ''] : []),
       ]
         .map(csvField)
         .join(','),
     );
   return `${rows.join('\r\n')}\r\n`;
+}
+
+/** The Mondays of the weeks that overlap a month (`YYYY-MM`), in order. */
+export function weeksOfMonth(month: string): string[] {
+  const first = `${month}-01`;
+  const [year, number] = month.split('-').map(Number);
+  const last = new Date(Date.UTC(year ?? 1970, number ?? 1, 0)).toISOString().slice(0, 10);
+  const weeks: string[] = [];
+  for (let monday = mondayOf(first); monday <= last; monday = shiftDays(monday, 7))
+    weeks.push(monday);
+  return weeks;
+}
+
+export interface MonthFile {
+  /** The CSV of the month's lines, or null when a week is not ready or nothing is approved. */
+  readonly csv: string | null;
+  /** Weeks whose totals differ from the approved figures; the month waits for them. */
+  readonly notReady: readonly string[];
+  /** Weeks with a kind without a code, or no mapping in force: in the file with empty codes. */
+  readonly withoutCode: readonly string[];
+  readonly lines: number;
+}
+
+/**
+ * The payroll file of a month, built from its weeks with the weekly builder: each week is
+ * checked as on its own (totals that match to the minute; a missing code leaves its lines with an
+ * empty code, ADR 0023 amendment of 4 December 2026), and only the days inside the month are kept, so a week that straddles two months is cut at the
+ * edge and each of its lines keeps its week's mapping version.
+ */
+export function monthPayrollFile(month: string, weeks: readonly PayrollWeek[]): MonthFile {
+  const notReady: string[] = [];
+  const withoutCode: string[] = [];
+  const parts: string[] = [];
+  let header: string | null = null;
+  let count = 0;
+  for (const week of weeks) {
+    const file = buildPayrollFile(week);
+    if (!reconcile(file.lines, expectedTotals(week)).matches) {
+      notReady.push(week.week);
+      continue;
+    }
+    const lines = file.lines.filter((line) => line.date.startsWith(`${month}-`));
+    if (lines.length === 0) continue;
+    if (week.mapping === null || lines.some((line) => line.code === ''))
+      withoutCode.push(week.week);
+    count += lines.length;
+    const [head, ...rows] = payrollCsv(week.week, week.mapping, lines, week.agencyWorkers)
+      .trimEnd()
+      .split('\r\n');
+    header ??= head ?? null;
+    parts.push(...rows);
+  }
+  const csv =
+    notReady.length > 0 || header === null ? null : `${[header, ...parts].join('\r\n')}\r\n`;
+  return { csv, notReady, withoutCode, lines: count };
 }

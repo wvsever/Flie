@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
-import type { Project } from '../api/models';
+import type { ChainParty, Project } from '../api/models';
 import { settle } from '../testing/settle';
 import { ProjectScope, readEuro } from './project-scope';
 
@@ -169,5 +169,64 @@ describe('ProjectScope', () => {
     await settle(fixture);
     expect(saved).toEqual([]);
     expect(root.querySelector('.notice-error')).not.toBeNull();
+  });
+
+  const party = (over: Partial<ChainParty>): ChainParty => ({
+    id: 'c',
+    projectId: 'p1',
+    parentId: null,
+    role: 'client',
+    name: 'Owner',
+    companyNumber: null,
+    ownCompany: false,
+    contractValueExclVatCents: null,
+    startsOn: null,
+    endsOn: null,
+    declarationStatus: null,
+    declarationReference: null,
+    declaredOn: null,
+    declarationNote: null,
+    version: 1,
+    ...over,
+  });
+  const CHAIN = [
+    party({}),
+    party({ id: 'm', parentId: 'c', role: 'main-contractor', ownCompany: true }),
+    party({ id: 's', parentId: 'm', role: 'subcontractor' }),
+  ];
+
+  it('reads the chain when opened and shows its role and levels instead of asking them', async () => {
+    await render({ ...PROJECT, contractRole: 'subcontractor', subcontractingLevels: 0 });
+    const details = root.querySelector('details');
+    if (details === null) throw new Error('no details');
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+    await settle(fixture);
+    http.expectOne('/api/v1/projects/p1/chain').flush({ parties: CHAIN });
+    await settle(fixture);
+    expect(root.querySelector('[data-scope="role"]')).toBeNull();
+    expect(root.querySelector('[data-scope="levels"]')).toBeNull();
+    expect(root.querySelector('[data-scope="from-chain"]')?.textContent).toContain(
+      'your company is main contractor, with one level of subcontractors',
+    );
+    // What the chain gives is not sent, so a value left in the project is not changed.
+    set('value', '1000');
+    await save();
+    expect(http.expectOne('/api/v1/projects/p1').request.body).toEqual({
+      contractValueExclVatEur: 1000,
+      priorNotice: null,
+      version: 2,
+    });
+  });
+
+  it('still asks the role when the chain does not mark the company', async () => {
+    await render(PROJECT);
+    fixture.componentInstance.useChain([party({})]);
+    await settle(fixture);
+    expect(root.querySelector('[data-scope="role"]')).not.toBeNull();
+    expect(root.querySelector('[data-scope="levels"]')).toBeNull();
+    expect(root.querySelector('[data-scope="from-chain"]')?.textContent).toContain(
+      'does not mark your company yet',
+    );
   });
 });

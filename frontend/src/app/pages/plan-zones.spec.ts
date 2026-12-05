@@ -119,7 +119,7 @@ describe('PlanZones', () => {
     expect(root.textContent.trim()).toBe('');
   });
 
-  it('warns for the older van at the site in the zone, and says what was not checked', async () => {
+  it('warns for the older van at the site in the zone, and leaves out a site in no zone', async () => {
     await render([ZONE]);
     const warnings = [...root.querySelectorAll('.warning')].map((li) => li.textContent);
     expect(warnings).toHaveLength(1);
@@ -127,8 +127,9 @@ describe('PlanZones', () => {
     expect(warnings[0]).toContain('asks for Euro 6 or cleaner; this vehicle is Euro 4.');
     expect(warnings[0]).toContain('Planned with: Robin (demo)');
     expect(root.querySelector('a[href="https://exampletown.example.invalid/lez"]')).not.toBeNull();
-    expect(root.querySelector('details')?.textContent).toContain('Not checked (1)');
-    expect(root.querySelector('details')?.textContent).toContain('the site is in no recorded zone');
+    // The yard is in no recorded zone: nothing to check, and not listed as not checked.
+    expect(root.textContent).not.toContain('Not checked');
+    expect(root.textContent).not.toContain('Yard (demo)');
   });
 
   it('keeps the plan with a reason, for the rule version the warning came from', async () => {

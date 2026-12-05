@@ -187,7 +187,7 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
                 <label class="field-label" for="crew-message-kind">{{
                   i18n.t('crewMessages.kind')
                 }}</label>
-                <select id="crew-message-kind" (change)="kind.set($any($event.target).value)">
+                <select id="crew-message-kind" (change)="setKind($any($event.target).value)">
                   @for (option of kinds; track option) {
                     <option [value]="option" [selected]="option === kind()">
                       {{ i18n.t(kindKey(option)) }}
@@ -302,17 +302,6 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
                 </button>
               </div>
             }
-            @if (hasSuggestions()) {
-              <label class="choice">
-                <input
-                  type="checkbox"
-                  name="checkedSuggestions"
-                  [checked]="checked()"
-                  (change)="checked.set($any($event.target).checked)"
-                />
-                {{ i18n.t('crewMessages.checkSuggested') }}
-              </label>
-            }
             <label class="choice">
               <input
                 type="checkbox"
@@ -362,17 +351,19 @@ export class SiteCrewMessages {
   protected readonly original = signal<MessageLanguage>(this.appLanguage());
   protected readonly body = signal('');
   protected readonly translations = signal<Draft[]>([]);
-  protected readonly requiresConfirmation = signal(true);
+  /** On for a safety note, off for an instruction, until the sender changes it (ADR 0034 amendment). */
+  protected readonly requiresConfirmation = signal(false);
   private nextKey = 1;
   private readonly translator = browserTranslator();
   /** The languages this browser can suggest a translation into, from the original's language. */
   protected readonly suggestable = signal<readonly MessageLanguage[]>([]);
   /** The draft being translated on the device. */
   protected readonly suggesting = signal<number | null>(null);
-  /** The sender read the suggested versions; asked again after any change to a text. */
-  protected readonly checked = signal(false);
-  protected readonly hasSuggestions = computed(() =>
-    this.translations().some((draft) => draft.suggested),
+  /** The languages of the latest message on this site, offered first for a new version. */
+  private readonly lastLanguages = computed<readonly MessageLanguage[]>(() =>
+    (this.messages()[0]?.versions ?? [])
+      .map((version) => version.language)
+      .filter((language): language is MessageLanguage => isMessageLanguage(language)),
   );
   private sendId: string = crypto.randomUUID();
 
@@ -456,9 +447,15 @@ export class SiteCrewMessages {
     if (isMessageLanguage(value)) this.original.set(value);
   }
 
+  protected setKind(value: string): void {
+    if (value !== 'instruction' && value !== 'safety') return;
+    this.kind.set(value);
+    // Only a safety note asks each person to confirm by default; the sender can still change it.
+    this.requiresConfirmation.set(value === 'safety');
+  }
+
   protected setBody(value: string): void {
     this.body.set(value);
-    this.checked.set(false);
   }
 
   /** Fills in a translation suggested by the browser, on the device, from the sender's tap. */
@@ -483,7 +480,10 @@ export class SiteCrewMessages {
 
   protected addDraft(): void {
     const used = new Set([this.original(), ...this.translations().map((d) => d.language)]);
-    const language = MESSAGE_LANGUAGES.find((candidate) => !used.has(candidate)) ?? 'en';
+    // The languages used last on this site first, so the usual crew's languages come up at once.
+    const language =
+      [...this.lastLanguages(), ...MESSAGE_LANGUAGES].find((candidate) => !used.has(candidate)) ??
+      'en';
     this.translations.update((list) => [
       ...list,
       { key: this.nextKey++, language, body: '', suggested: false },
@@ -503,7 +503,6 @@ export class SiteCrewMessages {
         return { ...next, suggested: keep };
       }),
     );
-    this.checked.set(false);
   }
 
   protected removeDraft(key: number): void {
@@ -513,10 +512,6 @@ export class SiteCrewMessages {
   protected async send(event: Event): Promise<void> {
     event.preventDefault();
     if (this.problem() !== null) return;
-    if (this.hasSuggestions() && !this.checked()) {
-      this.error.set(this.i18n.t('crewMessages.checkSuggestedFirst'));
-      return;
-    }
     this.busy.set(true);
     this.error.set(null);
     this.notice.set(null);
@@ -542,7 +537,6 @@ export class SiteCrewMessages {
       this.sendId = crypto.randomUUID();
       this.body.set('');
       this.translations.set([]);
-      this.checked.set(false);
       this.notice.set(this.i18n.t('crewMessages.sentNotice', { count: sent.recipients.length }));
       await this.load();
     } catch (error: unknown) {

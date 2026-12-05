@@ -193,10 +193,13 @@ export async function addShift(
     return fail({ kind: 'conflict', reason: 'overlapping-shift' });
   if (absences.some((absence) => rangesOverlap(absence, shift)))
     return fail({ kind: 'conflict', reason: 'worker-absent' });
-  // A shift may go on a day off, but only with a reason: the record says why it was planned.
+  // A shift may go on a day off; a reason is optional and kept when given (D-935cac80: the
+  // calendar advises, it never blocks planning).
   const dayOff = entriesOn(calendar, shift.date).length > 0;
-  if (dayOff && reason.value === '') return fail({ kind: 'conflict', reason: 'company-day-off' });
-  const recorded: PlannedShift = { ...shift, dayOffReason: dayOff ? reason.value : null };
+  const recorded: PlannedShift = {
+    ...shift,
+    dayOffReason: dayOff && reason.value !== '' ? reason.value : null,
+  };
 
   const now = new Date(deps.clock.now()).toISOString();
   if ((await deps.planning.addShift(recorded, allowed.value.userId, now)) === 'duplicate-id')

@@ -80,23 +80,26 @@ describe('Payroll', () => {
     expect(csv).not.toContain('Dee Example');
   });
 
-  it('refuses the download and names a used kind that has no code', async () => {
+  it('names a used kind that has no code once, and still lets the file be downloaded', async () => {
     await render({
       ...REFERENCE_WEEK,
       mapping: EARLIER,
     });
-    expect(root.querySelector('[role="alert"]')?.textContent).toContain(
+    expect(root.textContent).toContain(
       'These kinds of hours have no code in mapping version 2: Training (4:00).',
     );
-    expect(root.textContent).toContain('Totals that differ from the approved figures: 1.');
-    expect(root.textContent).toContain('-4:00');
-    expect(download()?.disabled).toBe(true);
+    // Advice, not an error: the file matches and can be downloaded (D-935cac80).
+    expect(root.querySelector('.notice-error')).toBeNull();
+    expect(root.textContent).toContain(
+      'The file matches the approved hours and leave to the minute.',
+    );
+    expect(download()?.disabled).toBe(false);
   });
 
   it('says when no mapping is in force, and builds an earlier file with a chosen version', async () => {
     await render({ ...REFERENCE_WEEK, mapping: null });
-    expect(root.textContent).toContain('No payroll mapping is in force for this week.');
-    expect(download()?.disabled).toBe(true);
+    expect(root.textContent).toContain('No payroll mapping is in force for this week');
+    expect(download()?.disabled).toBe(false);
 
     const select = root.querySelector<HTMLSelectElement>('#payroll-version');
     if (select === null) throw new Error('no version select');
@@ -215,6 +218,62 @@ describe('Payroll', () => {
         'The file matches the approved hours and leave to the minute.',
       );
     });
+  });
+
+  it('builds the whole month from its weeks on this device, with empty codes where none is set', async () => {
+    await render(REFERENCE_WEEK);
+    const month = root.querySelector<HTMLInputElement>('#payroll-month');
+    if (month === null) throw new Error('no month field');
+    month.value = '2026-06';
+    month.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    let written: Blob | null = null;
+    vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+      written = blob as Blob;
+      return 'blob:payroll';
+    });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    const button = [...root.querySelectorAll<HTMLButtonElement>('button')].find((b) =>
+      b.textContent.includes('Download the file for the month'),
+    );
+    button?.click();
+    await settle(fixture);
+    const asked = http.match((req) => req.url.startsWith('/api/v1/payroll/week?week='));
+    expect(asked.map((req) => req.request.url)).toEqual([
+      '/api/v1/payroll/week?week=2026-06-01',
+      '/api/v1/payroll/week?week=2026-06-08',
+      '/api/v1/payroll/week?week=2026-06-15',
+      '/api/v1/payroll/week?week=2026-06-22',
+      '/api/v1/payroll/week?week=2026-06-29',
+    ]);
+    asked.forEach((req, index) => {
+      req.flush(
+        index === 0
+          ? REFERENCE_WEEK
+          : { ...REFERENCE_WEEK, week: req.request.url.slice(-10), workers: [] },
+      );
+    });
+    await settle(fixture);
+    expect(root.textContent).toContain('File built with');
+    const csv = await (written as Blob | null)?.text();
+    expect(csv).toContain('"Ana Example","2026-06-04","holiday","EX-200"');
+
+    button?.click();
+    await settle(fixture);
+    http
+      .match((req) => req.url.startsWith('/api/v1/payroll/week?week='))
+      .forEach((req, index) => {
+        req.flush({
+          ...REFERENCE_WEEK,
+          week: req.request.url.slice(-10),
+          mapping: index === 1 ? null : REFERENCE_MAPPING,
+          workers: index === 1 ? REFERENCE_WEEK.workers : [],
+        });
+      });
+    await settle(fixture);
+    // A week without a mapping is in the file with empty codes, named once (ADR 0023).
+    expect(root.textContent).toContain('File built with');
+    expect(root.textContent).toContain('have an empty code');
   });
 });
 

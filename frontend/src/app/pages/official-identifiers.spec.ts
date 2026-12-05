@@ -34,7 +34,14 @@ describe('OfficialIdentifiers', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  async function render(summary: Identifiers = SUMMARY): Promise<void> {
+  async function render(
+    summary: Identifiers = SUMMARY,
+    data: {
+      employers?: unknown[];
+      worksites?: unknown[];
+      counterparties?: { companyNumber: string; name: string }[];
+    } = {},
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -47,8 +54,14 @@ describe('OfficialIdentifiers', () => {
         { id: 'w2', displayName: 'Robin Worker', active: true },
       ],
     });
-    http.expectOne('/api/v1/employers').flush({ employers: [] });
-    http.expectOne('/api/v1/worksites').flush({ worksites: [] });
+    http.expectOne('/api/v1/employers').flush({ employers: data.employers ?? [] });
+    http.expectOne('/api/v1/worksites').flush({ worksites: data.worksites ?? [] });
+    http.expectOne('/api/v1/withholding-checks').flush({
+      checks: [],
+      counterparties: data.counterparties ?? [],
+      staleAfterDays: 7,
+      settingsVersion: 0,
+    });
     await settle(fixture);
     http.expectOne('/api/v1/official-identifiers').flush(summary);
     await settle(fixture);
@@ -98,6 +111,71 @@ describe('OfficialIdentifiers', () => {
 
   it('says plainly when the installation cannot store national numbers', async () => {
     await render({ ...SUMMARY, workers: [], canStoreNationalNumbers: false });
-    expect(root.textContent).toContain('This installation has no key for national numbers');
+    expect(root.textContent).toContain('ask whoever runs Flie to add the key');
+    expect(root.textContent).not.toContain('OFFICIAL_ID_KEY');
+  });
+
+  const site = (over: Record<string, unknown>) => ({
+    id: 's1',
+    projectId: null,
+    label: 'Harbour Lane',
+    address: 'Voorbeeldstraat 12 bus 3, 9000 Gent',
+    timezone: 'Europe/Brussels',
+    latitude: 51.05,
+    longitude: 3.72,
+    officialAttendanceUrl: null,
+    region: null,
+    state: 'active',
+    version: 1,
+    ...over,
+  });
+
+  it('fills in a site’s place from its address and position', async () => {
+    await render(SUMMARY, { worksites: [site({})] });
+    type('#ids-site', 's1');
+    await settle(fixture);
+    const value = (selector: string): string =>
+      root.querySelector<HTMLInputElement>(selector)?.value ?? '';
+    expect(value('#ids-post')).toBe('9000');
+    expect(value('#ids-municipality')).toBe('Gent');
+    expect(value('#ids-street')).toBe('Voorbeeldstraat');
+    expect(value('#ids-house')).toBe('12');
+    expect(value('#ids-box')).toBe('3');
+    expect(root.querySelector('[data-prefilled="place"]')).not.toBeNull();
+    // Its position too, when coordinates are chosen instead.
+    type('#ids-place-kind', 'coordinates');
+    await settle(fixture);
+    expect(value('#ids-lat')).toBe('51.05');
+    expect(value('#ids-lon')).toBe('3.72');
+  });
+
+  it('falls back to the position when the address cannot be read', async () => {
+    await render(SUMMARY, { worksites: [site({ address: 'Behind the depot' })] });
+    type('#ids-site', 's1');
+    await settle(fixture);
+    expect(root.querySelector<HTMLSelectElement>('#ids-place-kind')?.value).toBe('coordinates');
+    expect(root.querySelector<HTMLInputElement>('#ids-lat')?.value).toBe('51.05');
+  });
+
+  it('offers an employer the company number its chain line records', async () => {
+    await render(SUMMARY, {
+      employers: [
+        {
+          id: 'e1',
+          displayName: 'Roofing Example (synthetic)',
+          ownCompany: false,
+          temporaryAgency: false,
+          state: 'active',
+          version: 1,
+        },
+      ],
+      counterparties: [{ companyNumber: '0876543270', name: 'roofing example  (synthetic)' }],
+    });
+    type('#ids-employer', 'e1');
+    await settle(fixture);
+    expect(root.querySelector<HTMLInputElement>('#ids-employer-number')?.value).toBe(
+      '0876.543.270',
+    );
+    expect(root.querySelector('[data-prefilled="employer"]')).not.toBeNull();
   });
 });

@@ -75,12 +75,17 @@ export interface AbsenceRequestStore {
   /**
    * Moves the request to its new state when the stored version still equals `expectedVersion`,
    * and in the same batch records the change, adds `absences` (approval) or removes the
-   * request's absences (cancellation). 'stale' when the request moved on.
+   * request's absences (cancellation), and removes the worker's draft shifts named in
+   * `removeShifts` with one audit event each (approval). 'stale' when the request moved on.
    */
   transition(
     request: AbsenceRequestUpdate,
     expectedVersion: number,
     change: AbsenceRequestChange,
-    effect: { readonly add: readonly ApprovedAbsence[]; readonly removeAbsences: boolean },
+    effect: {
+      readonly add: readonly ApprovedAbsence[];
+      readonly removeAbsences: boolean;
+      readonly removeShifts?: readonly string[];
+    },
   ): Promise<'updated' | 'stale' | 'duplicate-id'>;
 }

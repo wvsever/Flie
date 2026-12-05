@@ -346,6 +346,108 @@ describe('reading trips', () => {
   });
 });
 
+describe('a missed trip recorded by an administrator', () => {
+  const missed = (vehicleId: string, overrides: Record<string, unknown> = {}) =>
+    tripBody(vehicleId, {
+      workerId: ROBIN,
+      tripDate: addDays(today(), -30),
+      reason: 'Forgot to record it before leave',
+      ...overrides,
+    });
+  const post = (body: unknown, cookie = admin) =>
+    call('/api/v1/trips', { method: 'POST', cookie, body });
+
+  it('records it for the worker past the seven days, keeps who and why, audits it and replays', async () => {
+    const id = await van();
+    expect((await assign(id, ROBIN, addDays(today(), -60))).status).toBe(201);
+    // The worker's own window is closed for that day.
+    expect(await reason(await record(tripBody(id, { tripDate: addDays(today(), -30) })))).toBe(
+      'too-old',
+    );
+    const body = missed(id);
+    const created = await post(body);
+    expect(created.status).toBe(201);
+    const trip = (await json<{ trip: Trip & { lateReason: string; recordedBy: string } }>(created))
+      .trip;
+    expect(trip).toMatchObject({
+      workerId: ROBIN,
+      startReading: 1000,
+      endReading: 1050,
+      lateReason: 'Forgot to record it before leave',
+    });
+    // The administrator is kept as who recorded it, not the worker.
+    const robinUser = await env.DB.prepare('SELECT user_id AS id FROM workers WHERE id = ?')
+      .bind(ROBIN)
+      .first<{ id: string }>();
+    expect(trip.recordedBy).not.toBe(robinUser?.id);
+    const audit = await env.DB.prepare(
+      `SELECT action, json_extract(metadata, '$.reason') AS reason, json_extract(metadata, '$.workerId') AS worker
+       FROM audit_events WHERE resource_type = 'trip' AND resource_id = ?`,
+    )
+      .bind(body.id)
+      .all<{ action: string; reason: string; worker: string }>();
+    expect(audit.results).toEqual([
+      {
+        action: 'trip.recorded-for-worker',
+        reason: 'Forgot to record it before leave',
+        worker: ROBIN,
+      },
+    ]);
+    // Replayed once; a reused id with other content is refused.
+    const again = await post(body);
+    expect(again.status).toBe(200);
+    expect(await json<Outcome>(again)).toMatchObject({ replayed: true });
+    expect(await reason(await post({ ...body, endReading: 1060 }))).toBe('mutation-reused');
+    // The worker sees it among their own trips, with the reason.
+    const list = await call(`/api/v1/trips?from=${addDays(today(), -31)}&to=${today()}`, {
+      cookie: robin,
+    });
+    expect(
+      (await json<{ trips: { id: string; lateReason: string | null }[] }>(list)).trips,
+    ).toEqual([
+      expect.objectContaining({ id: body.id, lateReason: 'Forgot to record it before leave' }),
+    ]);
+  });
+
+  it('keeps the integrity checks and is refused to everyone but administrators', async () => {
+    const id = await van();
+    expect((await assign(id, ROBIN, addDays(today(), -60))).status).toBe(201);
+    expect((await post(missed(id))).status).toBe(201);
+    // Overlapping readings, a later day, a vehicle the worker did not hold, no reason.
+    expect(await reason(await post(missed(id, { startReading: 1040, endReading: 1100 })))).toBe(
+      'overlapping-trip',
+    );
+    expect(await reason(await post(missed(id, { tripDate: addDays(today(), 1) })))).toBe(
+      'in-the-future',
+    );
+    expect(await reason(await post(missed(id, { workerId: SAM })))).toBe('vehicle-not-assigned');
+    expect(await reason(await post(missed(id, { tripDate: addDays(today(), -90) })))).toBe(
+      'vehicle-not-assigned',
+    );
+    expect(await json(await post(missed(id, { reason: ' ' })))).toMatchObject({
+      field: 'reason',
+    });
+    expect(await json(await post(missed(id, { workerId: UNKNOWN })))).toMatchObject({
+      field: 'workerId',
+      reason: 'unknown',
+    });
+    expect(
+      await json(
+        await post(missed(id, { worksiteId: YARD, startReading: 2000, endReading: 2010 })),
+      ),
+    ).toMatchObject({
+      field: 'worksiteId',
+      reason: 'not-assigned-to-site',
+    });
+    // Workers and supervisors cannot record trips for anyone, themselves included.
+    for (const cookie of [robin, supervisor])
+      expect(
+        (await post(missed(id, { startReading: 3000, endReading: 3010 }), cookie)).status,
+      ).toBe(403);
+    expect((await post(missed(id), '')).status).toBe(401);
+  });
+});
+
 describe('correcting a trip', () => {
   let id = '';
   let trip: Trip;
@@ -432,6 +534,7 @@ describe('the trip store', () => {
       recordedBy: DEMO.employee,
       recordedAt: new Date().toISOString(),
       version: 1,
+      lateReason: null,
     });
     const first = trip(100, 200);
     expect(await store.addTrip(first)).toBe('added');

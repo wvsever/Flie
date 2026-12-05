@@ -31,6 +31,17 @@ export const DECLARED_ACTIVITIES: readonly OfficialActivity[] = [
 /** 13 characters, digits or letters without I and O, as the CIaO contract requires. */
 export const DECLARATION_REFERENCE = /^[A-HJ-NP-Z0-9]{13}$/;
 
+/**
+ * A declaration-of-works reference as typed, in capitals without spaces, or null when it is not
+ * one. The one rule for a site's declaration and a chain party's (ADR 0030 amendment of
+ * 4 December 2026): RSZ's 13 characters, as the CIaO contract records them. The check digit
+ * that CIaO verifies since release 1.4 is not recorded, so it is not checked here.
+ */
+export function readDeclarationReference(raw: string): string | null {
+  const reference = raw.replace(/\s+/g, '').toUpperCase();
+  return DECLARATION_REFERENCE.test(reference) ? reference : null;
+}
+
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** Large enough for any works; stays an exact integer in cents. */
 export const MAX_AMOUNT_EUR = 10_000_000_000;
@@ -49,9 +60,8 @@ export function readDeclaration(
     return { problem: { field: 'activity', reason: 'unknown-activity' } };
   if (typeof declarationReference !== 'string')
     return { problem: { field: 'declarationReference', reason: 'required' } };
-  const reference = declarationReference.trim().toUpperCase();
-  if (!DECLARATION_REFERENCE.test(reference))
-    return { problem: { field: 'declarationReference', reason: 'format' } };
+  const reference = readDeclarationReference(declarationReference);
+  if (reference === null) return { problem: { field: 'declarationReference', reason: 'format' } };
   if (
     typeof amountExclVatEur !== 'number' ||
     !Number.isFinite(amountExclVatEur) ||

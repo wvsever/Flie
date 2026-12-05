@@ -10,6 +10,8 @@
 
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#catena-legal-transition-and-migration)): the published contract was read: REST `enterpriseWorkContractChain` v1, OpenAPI 1.2.0 and manual 1.1 of 27 August 2026, in simulation since 8 September 2026 and in production on 1 April 2027, with declarations, contracts, subcontracting relationships, remarks and reference data, the scope `scope:rsz-onss:management:catena:enterprise` and a token from production also for simulation. Only the declaring contractor writes. Hashes are in the [source manifest](belgium-sources.md#sources-added-on-3-december-2026). Nothing was sent; no adapter exists.
 
+**Progress** — 5 December 2026: [ADR 0043](adr/0043-catena-adapter.md), accepted by the owner the same day, designs a Catena adapter in the shape of the CIaO adapter: reading first, then explicit declarations by the declaring contractor, off unless configured, never resending an unknown answer, qualified by a company in simulation. The archive and YAML hashes were checked again that day and match. Nothing is built or sent.
+
 ## INT-e5219857-d0bf-443b-bdf0-2e45158c27b1
 
 **CIAW and CIaO**
