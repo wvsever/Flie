@@ -1818,6 +1818,6 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Browser:** `tests/e2e/timesheets.spec.ts` finds the notes beside the corrections with the week still approvable and passes Axe; `tests/e2e/demo-guide.demo.ts` finds, in Dutch, the Gent worker's 11-hour ceiling and night-work notes for last week.
 - **Demo:** `npm run demo:snapshot` passed every self-check: 4,024 rows in 76 tables as 66 statements.
 - **First download:** 298.95 of 300.00 kB, unchanged; the code is in the lazily loaded timesheets page.
-- **Full check:** the first `CHECK_PORT_OFFSET=820 npm run check` stopped at the repository checks because the feature's Status line did not start with *Partly* and the release notes did not list it; fixed in this change, then run again (results below).
+- **Full check:** the first `CHECK_PORT_OFFSET=820 npm run check` stopped at the repository checks because the feature's Status line did not start with *Partly* and the release notes did not list it; fixed, then run again: passed every step in 345 s with 4 jobs: format, lint, type checks, repository checks, backend 408 unit tests, 793 in workerd and 21 on Node.js, Angular 643 in 100 files, workloads 2, build, bundle, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal, Node.js host rehearsal, demo browser tests 19 and browser tests 222.
 - **Not proven:** the company's derogations, the catch-up rest ledger, the yearly counts, a specialist's reading, physical phones and a deployed installation.
 
