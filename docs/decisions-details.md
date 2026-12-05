@@ -1082,3 +1082,19 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC21, BC11, BC8.
 
 **Owning detail** — the ADRs linked above.
+
+## D-d61894fa-dda4-4bf3-9634-c68298e78de4
+
+**Payroll kinds named after the royal decree of 10 June 2001, filled only from recorded weather stops; BC5 columns keep factual names**
+
+**Status** — Decided by the project owner on 5 December 2026, accepting the [ADR 0023 proposal](adr/0023-payroll-mappings.md#proposed-amendment-kinds-named-after-the-royal-decree-of-10-june-2001-5-december-2026-second-reading) with the changes of an AI check against the saved texts (not legal validation). Not built.
+
+**Decision and reason** — The decree of 10 June 2001 defines social-security terms and holds no declaration code, so Flie ships none. Once BC6 records a weather stop, the payroll file offers three optional kinds the company maps to its own codes: a bad-weather stop after work started in construction (art. 23, 3°; the royal decree of 16 December 1981 lets the employer pay half the wage for lost hours if the sector fund pays the rest, art. 2, and leaves the decision to the employer, art. 3), temporary unemployment for bad weather (art. 54), and a public holiday or replacement day during temporary unemployment (art. 22), distinct from the option-C public-holiday kind of [D-77d4c828-59f9-4b07-99e7-8f5228b28db8](#d-77d4c828-59f9-4b07-99e7-8f5228b28db8). The BC5 extra-minute columns keep their factual names: the decree's names for extra work (arts. 13 to 15) depend on the Labour Act regime and on overtime pay, which Flie does not know.
+
+**Conditions** — Filled only from what a person recorded; Flie decides no kind and shows no amount; a kind without a code never holds the file back.
+
+**Alternatives considered** — The proposal as first written, which described the first weather day as simply employer-paid and renamed the BC5 columns.
+
+**Affected tickets** — BC5, BC6, E2.
+
+**Owning detail** — [ADR 0023](adr/0023-payroll-mappings.md#proposed-amendment-kinds-named-after-the-royal-decree-of-10-june-2001-5-december-2026-second-reading)

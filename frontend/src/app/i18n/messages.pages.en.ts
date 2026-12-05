@@ -792,10 +792,10 @@ export const pagesEn = {
   'calendar.restDays.agreement.offer':
     "Further rest days of {year} in the sector's collective agreement of 2 July 2026, not yet entered: {dates}.",
   'calendar.restDays.agreement.hint':
-    'Not shown to be binding: no royal decree making the agreement of 2 July 2026 binding was found. Add them if your company applies the agreement.',
+    'An agreement made in joint committee 124 binds PC 124 employers fifteen days after its notice in the Belgian Gazette, unless a written individual contract departs from it (Act of 5 December 1968, arts. 25 and 26). The notice date of the agreement of 2 July 2026 is not recorded, and no royal decree making it generally binding is saved.',
   'calendar.restDays.agreement.add': 'Add the {n} agreement rest days of {year}',
   'calendar.restDays.agreement.source':
-    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; not shown to be binding',
+    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; binds 15 days after its Gazette notice, date not recorded',
   'calendar.restDays.agreement.name': 'Rest day (agreement of 2 July 2026)',
   'calendar.restDaysAdded': 'Rest days added: {n}.',
   'replacement.jointCommittee':
@@ -1931,7 +1931,7 @@ export const pagesEn = {
   'siteSafety.decreeAsks':
     'The royal decree asks for this on a temporary or mobile construction site: {kind} ({citation}). AI reading of the saved text, not legal advice. A warning never blocks.',
   'safety.refresher.source':
-    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026; whether it is made generally binding is not recorded; AI reading, not legal advice.',
+    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026; it binds PC 124 employers fifteen days after its notice in the Belgian Gazette (Act of 5 December 1968, art. 26); notice date not recorded; whether a royal decree made it generally binding is not recorded; AI reading, not legal advice.',
   'safety.refresher.past': 'PC 124 refresher due since {date}.',
   'safety.refresher.soon': 'PC 124 refresher due within 30 days, by {date}.',
   'safety.refresher.later': 'PC 124 refresher due by {date}.',

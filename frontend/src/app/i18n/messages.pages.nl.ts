@@ -798,10 +798,10 @@ export const pagesNl: PageMessages = {
   'calendar.restDays.agreement.offer':
     'Bijkomende rustdagen van {year} in de cao van 2 juli 2026 van de sector die nog niet zijn ingevoerd: {dates}.',
   'calendar.restDays.agreement.hint':
-    'Niet aangetoond dat ze bindend zijn: er is geen koninklijk besluit gevonden dat de cao van 2 juli 2026 algemeen verbindend verklaart. Voeg ze toe als je bedrijf de cao toepast.',
+    'Een cao gesloten in paritair comité 124 bindt de werkgevers van PC 124 vijftien dagen na de bekendmaking in het Belgisch Staatsblad, tenzij een schriftelijke individuele overeenkomst ervan afwijkt (wet van 5 december 1968, art. 25 en 26). De datum van bekendmaking van de cao van 2 juli 2026 is niet vastgelegd, en er is geen koninklijk besluit bewaard dat ze algemeen verbindend verklaart.',
   'calendar.restDays.agreement.add': 'De {n} rustdagen van de cao in {year} toevoegen',
   'calendar.restDays.agreement.source':
-    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6; niet aangetoond dat ze bindend is',
+    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6; bindend 15 dagen na de bekendmaking in het Staatsblad, datum niet vastgelegd',
   'calendar.restDays.agreement.name': 'Rustdag (cao van 2 juli 2026)',
   'calendar.restDaysAdded': 'Rustdagen toegevoegd: {n}.',
   'replacement.jointCommittee':
@@ -1954,7 +1954,7 @@ export const pagesNl: PageMessages = {
   'siteSafety.decreeAsks':
     'Het koninklijk besluit vraagt dit op een tijdelijke of mobiele bouwplaats: {kind} ({citation}). AI-lezing van de bewaarde tekst, geen juridisch advies. Een waarschuwing blokkeert nooit.',
   'safety.refresher.source':
-    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026; of ze algemeen verbindend is verklaard, is niet vastgelegd; AI-lezing, geen juridisch advies.',
+    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026; ze bindt de werkgevers van PC 124 vijftien dagen na de bekendmaking in het Belgisch Staatsblad (wet van 5 december 1968, art. 26); datum van bekendmaking niet vastgelegd; of een koninklijk besluit ze algemeen verbindend verklaarde, is niet vastgelegd; AI-lezing, geen juridisch advies.',
   'safety.refresher.past': 'Opfrissing PC 124 te volgen sinds {date}.',
   'safety.refresher.soon': 'Opfrissing PC 124 te volgen binnen 30 dagen, tegen {date}.',
   'safety.refresher.later': 'Opfrissing PC 124 te volgen tegen {date}.',
