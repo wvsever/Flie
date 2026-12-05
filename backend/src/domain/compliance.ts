@@ -182,8 +182,8 @@ const PROGRAMME_ACT_2026: LegalSource = {
   url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel',
 };
 const PROGRAMME_ACT_2022: LegalSource = {
-  citation: 'Programme Act of 26 December 2022 (cleaning)',
-  url: 'https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/index.htm',
+  citation: 'Programme Act of 26 December 2022, arts. 22 to 48 (cleaning)',
+  url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/12/26/2022043127/justel',
 };
 
 const SOCIAL_SECURITY_ACT_30BIS: LegalSource = {

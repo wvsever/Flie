@@ -266,7 +266,7 @@ describe('WithholdingChecks', () => {
     const [electrics, facades, roofer] = rows();
     expect(roofer).toContain('Project: Flats (synthetic)');
     const note =
-      'No project links this company. A check is only allowed for a company you have or are considering a contract with.';
+      'No project links this company. From 1 January 2027, RSZ’s data may be consulted only about a company you have or are considering a contract with (Act of 27 June 1969, art. 12, § 4).';
     expect(electrics).toContain(note);
     // Known only from its checks: still listed, with the note.
     expect(facades).toContain(note);

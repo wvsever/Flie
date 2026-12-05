@@ -91,7 +91,7 @@ test('a check names the project it is for, filled in from the link, and is advis
   const row = page.getByRole('listitem').filter({ hasText: name });
   // No chain holds this company: listed all the same, with the note.
   await expect(row).toContainText(
-    'No project links this company. A check is only allowed for a company you have or are considering a contract with.',
+    'No project links this company. From 1 January 2027, RSZ’s data may be consulted only about a company you have or are considering a contract with (Act of 27 June 1969, art. 12, § 4).',
   );
   await row.getByRole('button', { name: `Earlier checks of ${name}` }).click();
   await expect(row.getByRole('list', { name: `Earlier checks of ${name}` })).toContainText(

@@ -1,9 +1,10 @@
 /**
  * Replacement days for public holidays (BC12 extension, ADR 0033 update of 5 December 2026).
  * The Act of 4 January 1974 on public holidays replaces a holiday that falls on a Sunday or a
- * usual day off by a usual working day (art. 6); without a decision of the joint committee, the
- * works council or the workers (arts. 7 and 8), it is the first usual working day of the company
- * after the holiday (art. 9). Employers post a signed and dated notice of the replacement days
+ * usual day off by a usual working day (art. 6); without a decision of the joint committee made
+ * binding by royal decree, the works council, the union delegation or the workers, or an
+ * individual agreement (arts. 7 and 8), it is the first usual working day of the company after
+ * the holiday (art. 9). Employers post a signed and dated notice of the replacement days
  * before 15 December of the year before (art. 13). Flie points out which holidays need one and
  * suggests that default; the administrator adds a replacement day as a public-holiday entry of
  * the company calendar, so it behaves as every other day off. Nothing is added on its own and

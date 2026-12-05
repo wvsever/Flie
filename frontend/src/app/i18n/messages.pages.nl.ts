@@ -97,7 +97,7 @@ export const pagesNl: PageMessages = {
     'Er kwam geen antwoord, dus het is misschien wel of niet geregistreerd. Probeer nu opnieuw: dezelfde registratie wordt verstuurd, nooit een tweede.',
   'official.retry': 'Opnieuw proberen',
   'official.tooOld':
-    'Te laat: een officiële registratie moet de dienst binnen 10 minuten bereiken, dus er is niets geregistreerd. Registreer met de officiële link of QR-code van de werf en verwittig je verantwoordelijke.',
+    'Te laat: Flie verstuurt een officiële registratie alleen tot 10 minuten na de tik, dus er is niets geregistreerd. Registreer met de officiële link of QR-code van de werf en verwittig je verantwoordelijke.',
   'official.notPlanned':
     'Je bent vandaag niet op deze werf ingepland, dus Flie registreerde niets. Registreer met de officiële link of QR-code van de werf en verwittig je verantwoordelijke.',
   'official.notEnabled':
@@ -462,7 +462,7 @@ export const pagesNl: PageMessages = {
   'compliance.reason.several-subcontractors':
     'Het bedrijf deed op dit project een beroep op twee of meer onderaannemers: geen enkel bedrag is vrijgesteld.',
   'compliance.reason.prior-notice-works':
-    'Voor de werken is een voorafgaande kennisgeving volgens de Welzijnswet nodig, dus geldt de vrijstelling onder de drempels niet.',
+    'Voor de werken is een voorafgaande kennisgeving volgens de Welzijnswet nodig. Flie past de vrijstelling onder de drempels dan niet toe (art. 30bis, § 9); de gelezen teksten beslechten dit niet.',
   'compliance.reason.engaged-subcontractor':
     'Het bedrijf deed als onderaannemer zelf een beroep op een onderaannemer op dit project.',
   'compliance.reason.no-subcontractor':
@@ -476,7 +476,7 @@ export const pagesNl: PageMessages = {
   'compliance.reason.subcontractors-unknown':
     'Noch de keten van bedrijven noch de onderaannemingsniveaus van het project zijn vastgelegd.',
   'compliance.reason.subcontractor-count-unclear':
-    'Onder € 5.000 hangt het ervan af of de onderaannemers van een onderaannemer meetellen, wat de wet niet regelt.',
+    'Onder € 5.000 hangt het ervan af of de onderaannemers van een onderaannemer meetellen, wat de gelezen teksten niet regelen (koninklijk besluit van 27 december 2007, art. 31).',
   'compliance.reason.prior-notice-unknown':
     'Onder de drempels hangt het ervan af of de werken een voorafgaande kennisgeving volgens de Welzijnswet nodig hebben, wat niet vastgelegd is.',
   'compliance.reason.activity-unknown':
@@ -602,11 +602,11 @@ export const pagesNl: PageMessages = {
   'signature.refused.other': 'De handtekening is geweigerd.',
   'compliance.timing.before-work-each-day': 'Uiterlijk: elke werkdag, voor het werk begint.',
   'compliance.timing.in-real-time':
-    'Uiterlijk: op het moment zelf; de dienst weigert een registratie die meer dan 10 minuten te laat is.',
+    'Uiterlijk: op het moment zelf. Flie verstuurt een registratie alleen tot 10 minuten na de tik.',
   'compliance.timing.fifteen-days-before-works-start':
-    'Uiterlijk: minstens 15 kalenderdagen voor de werken op een bouwplaats beginnen, zoals de RSZ vraagt.',
+    'Uiterlijk: voor de werken beginnen (wet van 27 juni 1969, art. 30bis, § 7). De pagina van de RSZ vraagt minstens 15 kalenderdagen vooraf op een bouwplaats; niet nagekeken in een bewaarde tekst.',
   'myDuties.realTime':
-    'Registreer op het moment zelf: een registratie die meer dan 10 minuten te laat is, wordt geweigerd en kan niet meer verbeterd worden.',
+    'Registreer op het moment zelf. Flie verstuurt een registratie alleen tot 10 minuten na de tik; een latere wordt niet verstuurd.',
   'copy.show': 'Kopie voor de klant',
   'copy.hide': 'Kopie verbergen',
   'copy.title': 'Afgewerkt werk, getekend door de klant',
@@ -810,7 +810,7 @@ export const pagesNl: PageMessages = {
     'Niet officieel en niet bindend: de webpagina van een sociaal secretariaat noemt {date} voor de bouwsector; geen officiële tekst bevestigt dat.',
   'replacement.title': 'Feestdagen die een vervangingsdag nodig hebben in {year}',
   'replacement.intro':
-    'Een feestdag op een zondag of een gewone inactiviteitsdag wordt vervangen door een gewone activiteitsdag. Tenzij het paritair comité, de ondernemingsraad of de werknemers een andere dag kozen, is dat de eerste gewone activiteitsdag na de feestdag (wet van 4 januari 1974 betreffende de feestdagen, art. 6 tot 9). Flie stelt die dag voor; je voegt hem toe, of een andere dag, en de planning behandelt hem als vrije dag.',
+    'Een feestdag op een zondag of een gewone inactiviteitsdag wordt vervangen door een gewone activiteitsdag. Tenzij een andere dag werd vastgesteld door het paritair comité (pas zodra een koninklijk besluit dat algemeen verbindend verklaart), de ondernemingsraad, de vakbondsafvaardiging of de werknemers, of bij individueel akkoord, is dat de eerste gewone activiteitsdag na de feestdag (wet van 4 januari 1974 betreffende de feestdagen, art. 6 tot 9). Flie stelt die dag voor; je voegt hem toe, of een andere dag, en de planning behandelt hem als vrije dag.',
   'replacement.usualDaysOff': 'Gewone inactiviteitsdagen naast zondag',
   'replacement.onSunday': '{date}, een zondag',
   'replacement.onUsualDayOff': '{date}, een gewone inactiviteitsdag',
@@ -1909,7 +1909,7 @@ export const pagesNl: PageMessages = {
   'safety.exemptionChoice': 'Grond (optioneel)',
   'safety.exemptionChoice.own': 'Eigen woorden',
   'safety.exemptionChoice.other-training':
-    'Attest van een andere opleiding met dezelfde inhoud (art. 50bis § 2), bewijs nodig',
+    'Attest dat de kennis via een andere opleiding werd verworven (art. 50bis § 2), bewijs nodig',
   'safety.exemptionChoice.experience':
     'Vijf jaar ervaring op bouwplaatsen in de laatste tien jaar (art. 50bis § 2), bewijs nodig',
   'safety.exemptionChoice.established-abroad':
@@ -1926,7 +1926,7 @@ export const pagesNl: PageMessages = {
   'siteSafety.decreeAsks':
     'Het koninklijk besluit vraagt dit op een tijdelijke of mobiele bouwplaats: {kind} ({citation}). AI-lezing van de bewaarde tekst, geen juridisch advies. Een waarschuwing blokkeert nooit.',
   'safety.refresher.source':
-    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026; algemeen verbindend verklaard bij koninklijk besluit van 3 september 2026, vanaf 1 april 2026; AI-lezing, geen juridisch advies.',
+    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026, in werking op 1 april 2026; algemeen verbindend verklaard bij koninklijk besluit van 3 september 2026 (Staatsblad 28 september 2026); AI-lezing, geen juridisch advies.',
   'safety.refresher.past': 'Opfrissing PC 124 te volgen sinds {date}.',
   'safety.refresher.soon': 'Opfrissing PC 124 te volgen binnen 30 dagen, tegen {date}.',
   'safety.refresher.later': 'Opfrissing PC 124 te volgen tegen {date}.',
@@ -1939,10 +1939,11 @@ export const pagesNl: PageMessages = {
     'Duid een arbeider onder PC 124 aan om te zien wanneer de opfrissing van de sector te volgen is. Een gegeven van uw bedrijf; Flie controleert het niet.',
   'safety.profile': 'Opfrissing PC 124',
   'safety.exemptionChoice.sector-experience':
-    'Vijf jaar in de sector in de laatste tien jaar (cao PC 124, art. 6), bewijs nodig',
+    'Vijf jaar in de sector in de laatste tien jaar (cao PC 124, art. 6, gewijzigd op 14 september 2023), bewijs nodig',
   'safety.exemptionChoice.constructiv':
     'Attest van Constructiv of gevalideerde opleiding (cao PC 124, art. 6), bewijs nodig',
-  'safety.exemptionChoice.vca-certificate': 'VCA-certificaat (cao PC 124, art. 6), bewijs nodig',
+  'safety.exemptionChoice.vca-certificate':
+    'Geldig VCA-certificaat (cao PC 124, art. 6), bewijs nodig',
   'safety.attestationDate': 'Vul de datum van het attest in als dag behaald.',
   'safety.noFixedDate':
     'geen vaste datum in het koninklijk besluit; regelmatig herhalen, tenzij de werkgever kan aantonen dat de kennis actueel blijft',
@@ -2290,7 +2291,7 @@ export const pagesNl: PageMessages = {
   'withholding.settingSaved': 'Opgeslagen.',
   'withholding.linkedProjects': 'Project: {projects}',
   'withholding.noProjectLink':
-    'Geen project verbindt dit bedrijf. Een controle mag alleen voor een bedrijf waarmee je een contract hebt of overweegt.',
+    'Geen project verbindt dit bedrijf. Vanaf 1 januari 2027 mogen de gegevens van de RSZ alleen geraadpleegd worden over een bedrijf waarmee je een contract hebt of overweegt (wet van 27 juni 1969, art. 12, § 4).',
   'withholding.forProject': 'voor {project}',
   'withholding.projectField': 'Project (optioneel)',
   'withholding.noProjectOption': 'Geen project',

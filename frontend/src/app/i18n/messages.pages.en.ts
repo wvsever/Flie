@@ -100,7 +100,7 @@ export const pagesEn = {
     'No answer arrived, so it may or may not be registered. Try again now: the same registration is sent, never a second one.',
   'official.retry': 'Try again',
   'official.tooOld':
-    'Too late: an official registration must reach the service within 10 minutes, so nothing was registered. Register with the site’s official link or QR code, and tell your supervisor.',
+    'Too late: Flie sends an official registration only up to 10 minutes after the tap, so nothing was registered. Register with the site’s official link or QR code, and tell your supervisor.',
   'official.notPlanned':
     'You are not planned on this site today, so Flie registered nothing. Register with the site’s official link or QR code, and tell your supervisor.',
   'official.notEnabled':
@@ -458,7 +458,7 @@ export const pagesEn = {
   'compliance.reason.several-subcontractors':
     'The company engaged two or more subcontractors on this project: no amount is exempt.',
   'compliance.reason.prior-notice-works':
-    'The works need a prior notice under the Welfare Act, so the exemption below the thresholds does not apply.',
+    'The works need a prior notice under the Welfare Act. Flie then treats the exemption below the thresholds as not applying (art. 30bis, § 9); the texts read do not settle this.',
   'compliance.reason.engaged-subcontractor':
     'The company, as a subcontractor, engaged a subcontractor of its own on this project.',
   'compliance.reason.no-subcontractor':
@@ -472,7 +472,7 @@ export const pagesEn = {
   'compliance.reason.subcontractors-unknown':
     'Neither the chain of companies nor the subcontracting levels of the project are recorded.',
   'compliance.reason.subcontractor-count-unclear':
-    'Below €5,000 it depends on whether a subcontractor’s own subcontractors count, which the law does not settle.',
+    'Below €5,000 it depends on whether a subcontractor’s own subcontractors count, which the texts read do not settle (royal decree of 27 December 2007, art. 31).',
   'compliance.reason.prior-notice-unknown':
     'Below the thresholds it depends on whether the works need a prior notice under the Welfare Act, which is not recorded.',
   'compliance.reason.activity-unknown':
@@ -598,11 +598,11 @@ export const pagesEn = {
   'signature.refused.other': 'The signature was refused.',
   'compliance.timing.before-work-each-day': 'Due: each working day, before work begins.',
   'compliance.timing.in-real-time':
-    'Due: when it happens; the service refuses a registration more than 10 minutes late.',
+    'Due: when it happens. Flie sends a registration only up to 10 minutes after the tap.',
   'compliance.timing.fifteen-days-before-works-start':
-    'Due: at least 15 calendar days before the works start on a construction site, as RSZ asks.',
+    'Due: before the works start (Act of 27 June 1969, art. 30bis, § 7). RSZ’s page asks for at least 15 calendar days before on a construction site; not verified in a saved text.',
   'myDuties.realTime':
-    'Register at the moment itself: a registration more than 10 minutes late is refused and cannot be corrected.',
+    'Register at the moment itself. Flie sends a registration only up to 10 minutes after the tap; a later one is not sent.',
   'copy.show': 'Copy for the customer',
   'copy.hide': 'Hide the copy',
   'copy.title': 'Completed work, signed by the customer',
@@ -804,7 +804,7 @@ export const pagesEn = {
     "Unofficial and not binding: a payroll office's web page names {date} for the construction sector; no official text confirms it.",
   'replacement.title': 'Holidays that need a replacement day in {year}',
   'replacement.intro':
-    'A public holiday on a Sunday or on a usual day off is replaced by a usual working day. Unless the joint committee, the works council or the workers decided another day, it is the first usual working day after the holiday (Act of 4 January 1974 on public holidays, arts. 6 to 9). Flie suggests that day; you add it, or another day, and the plan treats it as a day off.',
+    'A public holiday on a Sunday or on a usual day off is replaced by a usual working day. Unless another day was set by the joint committee (only once a royal decree makes it binding), the works council, the union delegation or the workers, or by individual agreement, it is the first usual working day after the holiday (Act of 4 January 1974 on public holidays, arts. 6 to 9). Flie suggests that day; you add it, or another day, and the plan treats it as a day off.',
   'replacement.usualDaysOff': 'Usual days off besides Sunday',
   'replacement.onSunday': '{date}, a Sunday',
   'replacement.onUsualDayOff': '{date}, a usual day off',
@@ -1886,7 +1886,7 @@ export const pagesEn = {
   'safety.exemptionChoice': 'Ground (optional)',
   'safety.exemptionChoice.own': 'Own wording',
   'safety.exemptionChoice.other-training':
-    'Certificate of another training with the same content (art. 50bis § 2), needs proof',
+    'Certificate showing the knowledge was gained through another training (art. 50bis § 2), needs proof',
   'safety.exemptionChoice.experience':
     'Five years of site experience in the last ten (art. 50bis § 2), needs proof',
   'safety.exemptionChoice.established-abroad':
@@ -1903,7 +1903,7 @@ export const pagesEn = {
   'siteSafety.decreeAsks':
     'The royal decree asks for this on a temporary or mobile construction site: {kind} ({citation}). AI reading of the saved text, not legal advice. A warning never blocks.',
   'safety.refresher.source':
-    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026; made generally binding by royal decree of 3 September 2026, from 1 April 2026; AI reading, not legal advice.',
+    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026, in force 1 April 2026; made generally binding by royal decree of 3 September 2026 (Gazette 28 September 2026); AI reading, not legal advice.',
   'safety.refresher.past': 'PC 124 refresher due since {date}.',
   'safety.refresher.soon': 'PC 124 refresher due within 30 days, by {date}.',
   'safety.refresher.later': 'PC 124 refresher due by {date}.',
@@ -1916,11 +1916,11 @@ export const pagesEn = {
     'Mark a PC 124 blue-collar worker to see when the sector’s refresher is due. Your company’s record; Flie does not check it.',
   'safety.profile': 'PC 124 refresher',
   'safety.exemptionChoice.sector-experience':
-    'Five years in the sector in the last ten (PC 124 agreement, art. 6), needs proof',
+    'Five years in the sector in the last ten (PC 124 agreement, art. 6, as amended on 14 September 2023), needs proof',
   'safety.exemptionChoice.constructiv':
     'Constructiv attestation or validated training (PC 124 agreement, art. 6), needs proof',
   'safety.exemptionChoice.vca-certificate':
-    'VCA certificate (PC 124 agreement, art. 6), needs proof',
+    'Valid VCA certificate (PC 124 agreement, art. 6), needs proof',
   'safety.attestationDate': 'Enter the date on the attestation as the day obtained.',
   'safety.noFixedDate':
     'no fixed date in the royal decree; repeat regularly unless the employer can show knowledge stays current',
@@ -2262,7 +2262,7 @@ export const pagesEn = {
   'withholding.settingSaved': 'Saved.',
   'withholding.linkedProjects': 'Project: {projects}',
   'withholding.noProjectLink':
-    'No project links this company. A check is only allowed for a company you have or are considering a contract with.',
+    'No project links this company. From 1 January 2027, RSZ’s data may be consulted only about a company you have or are considering a contract with (Act of 27 June 1969, art. 12, § 4).',
   'withholding.forProject': 'for {project}',
   'withholding.projectField': 'Project (optional)',
   'withholding.noProjectOption': 'No project',

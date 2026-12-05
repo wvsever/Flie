@@ -99,7 +99,7 @@ export const pagesFr: PageMessages = {
     'Aucune réponse n’est arrivée : l’enregistrement a peut-être eu lieu, peut-être pas. Réessayez maintenant : le même enregistrement est envoyé, jamais un second.',
   'official.retry': 'Réessayer',
   'official.tooOld':
-    'Trop tard : un enregistrement officiel doit parvenir au service dans les 10 minutes, donc rien n’a été enregistré. Enregistrez-vous avec le lien officiel ou le code QR du chantier et prévenez votre responsable.',
+    'Trop tard : Flie n’envoie un enregistrement officiel que jusqu’à 10 minutes après le geste, donc rien n’a été enregistré. Enregistrez-vous avec le lien officiel ou le code QR du chantier et prévenez votre responsable.',
   'official.notPlanned':
     'Vous n’êtes pas planifié sur ce chantier aujourd’hui, donc Flie n’a rien enregistré. Enregistrez-vous avec le lien officiel ou le code QR du chantier et prévenez votre responsable.',
   'official.notEnabled':
@@ -471,7 +471,7 @@ export const pagesFr: PageMessages = {
   'compliance.reason.several-subcontractors':
     'L’entreprise a fait appel à deux sous-traitants ou plus sur ce projet : aucun montant n’est exempté.',
   'compliance.reason.prior-notice-works':
-    'Les travaux exigent une notification préalable selon la loi sur le bien-être, donc l’exemption sous les seuils ne s’applique pas.',
+    'Les travaux exigent une notification préalable selon la loi sur le bien-être. Flie n’applique alors pas l’exemption sous les seuils (art. 30bis, § 9) ; les textes lus ne le tranchent pas.',
   'compliance.reason.engaged-subcontractor':
     'L’entreprise, comme sous-traitant, a fait appel à son propre sous-traitant sur ce projet.',
   'compliance.reason.no-subcontractor':
@@ -485,7 +485,7 @@ export const pagesFr: PageMessages = {
   'compliance.reason.subcontractors-unknown':
     'Ni la chaîne d’entreprises ni les niveaux de sous-traitance du projet ne sont enregistrés.',
   'compliance.reason.subcontractor-count-unclear':
-    'Sous 5 000 €, cela dépend de savoir si les sous-traitants d’un sous-traitant comptent, ce que la loi ne tranche pas.',
+    'Sous 5 000 €, cela dépend de savoir si les sous-traitants d’un sous-traitant comptent, ce que les textes lus ne tranchent pas (arrêté royal du 27 décembre 2007, art. 31).',
   'compliance.reason.prior-notice-unknown':
     'Sous les seuils, cela dépend de savoir si les travaux exigent une notification préalable selon la loi sur le bien-être, ce qui n’est pas enregistré.',
   'compliance.reason.activity-unknown':
@@ -614,11 +614,11 @@ export const pagesFr: PageMessages = {
   'compliance.timing.before-work-each-day':
     'Échéance : chaque jour de travail, avant le début du travail.',
   'compliance.timing.in-real-time':
-    'Échéance : au moment même ; le service refuse un enregistrement de plus de 10 minutes de retard.',
+    'Échéance : au moment même. Flie n’envoie un enregistrement que jusqu’à 10 minutes après le geste.',
   'compliance.timing.fifteen-days-before-works-start':
-    'Échéance : au moins 15 jours calendrier avant le début des travaux sur un chantier, comme le demande l’ONSS.',
+    'Échéance : avant le début des travaux (loi du 27 juin 1969, art. 30bis, § 7). La page de l’ONSS demande au moins 15 jours calendrier avant sur un chantier ; non vérifié dans un texte conservé.',
   'myDuties.realTime':
-    'Enregistrez au moment même : un enregistrement de plus de 10 minutes de retard est refusé et ne peut plus être corrigé.',
+    'Enregistrez au moment même. Flie n’envoie un enregistrement que jusqu’à 10 minutes après le geste ; un enregistrement plus tardif n’est pas envoyé.',
   'copy.show': 'Copie pour le client',
   'copy.hide': 'Masquer la copie',
   'copy.title': 'Travail terminé, signé par le client',
@@ -824,7 +824,7 @@ export const pagesFr: PageMessages = {
     'Non officiel et non contraignant : la page web d’un secrétariat social cite le {date} pour la construction ; aucun texte officiel ne le confirme.',
   'replacement.title': 'Jours fériés à remplacer en {year}',
   'replacement.intro':
-    'Un jour férié qui tombe un dimanche ou un jour habituel d’inactivité est remplacé par un jour habituel d’activité. Sauf si la commission paritaire, le conseil d’entreprise ou les travailleurs ont choisi un autre jour, c’est le premier jour habituel d’activité qui suit le jour férié (loi du 4 janvier 1974 relative aux jours fériés, art. 6 à 9). Flie propose ce jour ; vous l’ajoutez, ou un autre jour, et le planning le traite comme un jour de congé.',
+    'Un jour férié qui tombe un dimanche ou un jour habituel d’inactivité est remplacé par un jour habituel d’activité. Sauf si un autre jour a été fixé par la commission paritaire (seulement une fois rendu obligatoire par arrêté royal), le conseil d’entreprise, la délégation syndicale ou les travailleurs, ou par accord individuel, c’est le premier jour habituel d’activité qui suit le jour férié (loi du 4 janvier 1974 relative aux jours fériés, art. 6 à 9). Flie propose ce jour ; vous l’ajoutez, ou un autre jour, et le planning le traite comme un jour de congé.',
   'replacement.usualDaysOff': 'Jours habituels d’inactivité en plus du dimanche',
   'replacement.onSunday': '{date}, un dimanche',
   'replacement.onUsualDayOff': '{date}, un jour habituel d’inactivité',
@@ -1936,7 +1936,7 @@ export const pagesFr: PageMessages = {
   'safety.exemptionChoice': 'Motif (facultatif)',
   'safety.exemptionChoice.own': 'Mes propres mots',
   'safety.exemptionChoice.other-training':
-    'Attestation d’une autre formation au contenu identique (art. 50bis, § 2), preuve nécessaire',
+    'Attestation que les connaissances ont été acquises par une autre formation (art. 50bis, § 2), preuve nécessaire',
   'safety.exemptionChoice.experience':
     'Cinq ans d’expérience sur chantier au cours des dix dernières années (art. 50bis, § 2), preuve nécessaire',
   'safety.exemptionChoice.established-abroad':
@@ -1953,7 +1953,7 @@ export const pagesFr: PageMessages = {
   'siteSafety.decreeAsks':
     'L’arrêté royal le demande sur un chantier temporaire ou mobile : {kind} ({citation}). Lecture par IA du texte enregistré, pas un avis juridique. Un avertissement ne bloque jamais.',
   'safety.refresher.source':
-    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 ; rendue obligatoire par arrêté royal du 3 septembre 2026, à partir du 1er avril 2026 ; lecture par IA, pas un avis juridique.',
+    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026, en vigueur le 1er avril 2026 ; rendue obligatoire par arrêté royal du 3 septembre 2026 (Moniteur 28 septembre 2026) ; lecture par IA, pas un avis juridique.',
   'safety.refresher.past': 'Recyclage CP 124 à suivre depuis le {date}.',
   'safety.refresher.soon': 'Recyclage CP 124 à suivre dans les 30 jours, au plus tard le {date}.',
   'safety.refresher.later': 'Recyclage CP 124 à suivre au plus tard le {date}.',
@@ -1966,11 +1966,11 @@ export const pagesFr: PageMessages = {
     'Indiquez un ouvrier relevant de la CP 124 pour voir quand le recyclage du secteur est à suivre. Une donnée de votre entreprise ; Flie ne la vérifie pas.',
   'safety.profile': 'Recyclage CP 124',
   'safety.exemptionChoice.sector-experience':
-    'Cinq ans dans le secteur au cours des dix dernières années (CCT CP 124, art. 6), preuve nécessaire',
+    'Cinq ans dans le secteur au cours des dix dernières années (CCT CP 124, art. 6, modifié le 14 septembre 2023), preuve nécessaire',
   'safety.exemptionChoice.constructiv':
     'Attestation de Constructiv ou formation validée (CCT CP 124, art. 6), preuve nécessaire',
   'safety.exemptionChoice.vca-certificate':
-    'Certificat VCA (CCT CP 124, art. 6), preuve nécessaire',
+    'Certificat VCA en cours de validité (CCT CP 124, art. 6), preuve nécessaire',
   'safety.attestationDate': 'Indiquez la date de l’attestation comme jour d’obtention.',
   'safety.noFixedDate':
     'pas de date fixe dans l’arrêté royal ; à répéter régulièrement, sauf si l’employeur peut montrer que les connaissances restent à jour',
@@ -2323,7 +2323,7 @@ export const pagesFr: PageMessages = {
   'withholding.settingSaved': 'Enregistré.',
   'withholding.linkedProjects': 'Projet : {projects}',
   'withholding.noProjectLink':
-    'Aucun projet ne relie cette entreprise. Un contrôle n’est permis que pour une entreprise avec laquelle vous avez ou envisagez un contrat.',
+    'Aucun projet ne relie cette entreprise. À partir du 1er janvier 2027, les données de l’ONSS ne peuvent être consultées que pour une entreprise avec laquelle vous avez ou envisagez un contrat (loi du 27 juin 1969, art. 12, § 4).',
   'withholding.forProject': 'pour {project}',
   'withholding.projectField': 'Projet (facultatif)',
   'withholding.noProjectOption': 'Aucun projet',

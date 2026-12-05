@@ -73,7 +73,7 @@ describe('MyDuties', () => {
     const text = await render(DUTIES);
     expect(text).toContain('My duties today');
     expect(text).toContain('Register every arrival and departure yourself');
-    expect(text).toContain('a registration more than 10 minutes late is refused');
+    expect(text).toContain('Flie sends a registration only up to 10 minutes after the tap');
     // The unknown at the yard is the office's to settle, never a daily question to the worker
     // (ADR 0025 amendment of 4 December 2026); with one site left, its name is not repeated.
     expect(text).not.toContain('Not known yet');

@@ -26,9 +26,17 @@ export type RegistrationModel =
 export const CONSTRUCTION_THRESHOLD_EUR = 500_000;
 /** Cleaning follows the declaration-of-works thresholds, by subcontracting level. */
 export const CLEANING_THRESHOLD_EUR = { none: 30_000, one: 5_000 } as const;
-/** CIaO has applied to covered cleaning since this day. */
+/**
+ * CIaO has applied to covered cleaning since this day: the royal decree of 15 May 2024 executing
+ * the Programme Act of 26 December 2022 is in force from 1 September 2024 (art. 13). Not
+ * verified: the Act's own start, which art. 48 puts at a royal-decree date and at the latest
+ * 1 January 2024.
+ */
 export const CIAO_CLEANING_SINCE: LocalDate = '2024-09-01';
-/** CIaO refuses a registration whose time is more than this old when it arrives (release 1.7). */
+/**
+ * CIaO refuses a registration whose time is more than this old when it arrives, as the CIaO
+ * contract release 1.7 reads (ADR 0018); that contract is not among the saved legal texts.
+ */
 export const CIAO_MAX_AGE_MS = 10 * 60_000;
 
 export interface ApplicabilityInput {
