@@ -78,4 +78,5 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Belgian market evidence and pilot hypotheses | [docs/market-research.md](market-research.md) |
 | Competitor review and discovery | [docs/competitors.md](competitors.md) |
 | Belgian regulatory applicability and research | [docs/regulations.md](regulations.md) |
+| Regulatory dates: legal effect versus service availability | [docs/regulatory-dates.md](regulatory-dates.md) |
 | Government and external integration research | [docs/government-integrations.md](government-integrations.md) |
