@@ -23,6 +23,8 @@ interface PeriodField {
   readonly id: string;
   readonly label: MessageKey;
   readonly hint: MessageKey;
+  /** The periods read in the law, shown under the hint (ADR 0012 amendment of 5 December 2026). */
+  readonly reference?: MessageKey;
 }
 
 const YEARS = Array.from({ length: 30 }, (_, index) => index + 1);
@@ -40,6 +42,7 @@ const FIELDS: readonly PeriodField[] = [
     id: 'work-order-years',
     label: 'settings.workOrderYears',
     hint: 'settings.workOrderHint',
+    reference: 'settings.retentionLaw',
   },
   {
     period: 'endedRecordYears',
@@ -69,8 +72,9 @@ const FIELDS: readonly PeriodField[] = [
 
 /**
  * How long each kind of record is kept. Each is unset until the company chooses, except decided
- * expense receipts, which have a period of seven years until it is changed, shown with the
- * periods read in the law (ADR 0037 amendment of 5 December 2026).
+ * expense receipts, which have a period of seven years until it is changed (ADR 0037 amendment of
+ * 5 December 2026). Accepted work orders and receipts show the periods read in the law next to
+ * the setting; the text advises and never limits the choice (ADR 0012 amendment of 5 December 2026).
  */
 @Component({
   selector: 'flie-retention-settings',
@@ -105,7 +109,9 @@ const FIELDS: readonly PeriodField[] = [
           <label class="field-label" [for]="field.id">{{ i18n.t(field.label) }}</label>
           <select
             [id]="field.id"
-            [attr.aria-describedby]="field.id + '-hint'"
+            [attr.aria-describedby]="
+              field.id + '-hint' + (field.reference ? ' ' + field.id + '-reference' : '')
+            "
             [disabled]="policy() === null"
             (change)="set(field.period, $any($event.target).value)"
           >
@@ -119,6 +125,9 @@ const FIELDS: readonly PeriodField[] = [
             }
           </select>
           <span [id]="field.id + '-hint'" class="muted small">{{ i18n.t(field.hint) }}</span>
+          @if (field.reference; as reference) {
+            <span [id]="field.id + '-reference'" class="muted small">{{ i18n.t(reference) }}</span>
+          }
         </div>
       }
       <div class="field receipt-field">
@@ -139,7 +148,7 @@ const FIELDS: readonly PeriodField[] = [
           i18n.t('settings.receiptHint')
         }}</span>
         <span id="receipt-years-reference" class="muted small">
-          {{ i18n.t('settings.receiptReference') }} {{ i18n.t('settings.receiptLaw') }}
+          {{ i18n.t('settings.receiptReference') }} {{ i18n.t('settings.retentionLaw') }}
         </span>
       </div>
       @if (message(); as message) {
