@@ -993,3 +993,19 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC2, and BE3 for qualification.
 
 **Owning detail** — [ADR 0043](adr/0043-catena-adapter.md)
+
+## D-e93d06d7-c357-412e-bac6-2054e437c246
+
+**The BC tickets are built to their full depth, not stopped at the manual step**
+
+**Status** — Decided by the project owner on 5 December 2026.
+
+**Decision and reason** — The owner declined D-P of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner), which would have stopped each Belgian ticket at its manual step until a company installs Flie. The BC tickets go as deep as their scope allows: rules once their instruments are recorded, adapters for official and provider services built from published contracts with invented test data, and the office features around them. Flie is open source and each company installs and runs it with its own AI agent, so a company can qualify, fix and extend what the project could not prove alone, as for the CIaO and Catena adapters ([ADR 0018](adr/0018-ciao-adapter.md), [ADR 0043](adr/0043-catena-adapter.md)).
+
+**What stays** — Depth does not lift the project's non-negotiable constraints in AGENTS.md: a rule is built only once its legal instrument, effective date and official contract are recorded, and unknowns are shown as unknown; legal features advise and never block ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)); an adapter is off until a company configures it and is called not qualified until a company records a simulation run; nothing is sent to a live government service, filed, paid or deployed without explicit human authorisation; each ticket's design is an ADR the owner accepts before it is built.
+
+**Alternatives considered** — D-P, the manual step until an installed company asks, which would keep the project small but leave each company typing what Flie could exchange for it.
+
+**Affected tickets** — BC1 to BC28 and BE1 to BE3. D-A and D-C of the same analysis, which applied D-P to official attendance and to agency and posted workers, are to be read against this decision.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#implementation-gates)

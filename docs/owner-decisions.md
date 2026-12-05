@@ -43,7 +43,7 @@ Extensions proposed in the [construction plan](belgian-construction-plan.md#deli
 
 Full texts in the [analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner). D-B is accepted as [ADR 0043](adr/0043-catena-adapter.md).
 
-- [ ] **49.** D-P: General rule: Belgian tickets stop at the manual step (typed facts, advice, a link) until a company installs a release; pre-launch effort goes to install, upgrade and restore from the docs alone. Catena is the exception you chose. *Sets the depth of every BC.*
+- [x] **49.** D-P: declined on 5 December 2026; the BC tickets are built to their full depth ([D-e93d06d7-c357-412e-bac6-2054e437c246](decisions-details.md#d-e93d06d7-c357-412e-bac6-2054e437c246)). This changes how items 50, 51, 54 and 55 read: D-H and D-I (no withholding or pay amount) and D-A and D-C (providers off, official route until a simulation run) were written under D-P and can now be decided on their own merits.
 - [ ] **50.** D-H: Flie never computes a withholding amount. *Shapes BC3 and BC10.*
 - [ ] **51.** D-I: Flie never ships a statutory pay amount; the payroll office does. *Shapes BC5 and BC22.*
 - [ ] **52.** D-F: Count subcontractors at every level for the "one single subcontractor" exemption; a new rule version where some unknowns become required. *Before the declaration-of-works rule is released.*
