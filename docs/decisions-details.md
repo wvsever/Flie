@@ -964,3 +964,18 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [construction plan gates](belgian-construction-plan.md#implementation-gates)
 
+## D-0359eb14-84ab-4728-8281-2b058bb3f0fe
+
+**BC22 to BC28 join the Belgian construction scope**
+
+**Status** — Decided by the project owner on 5 December 2026.
+
+**Decision and reason** — The seven tickets proposed from the 5 December 2026 reading of the texts in `legal-sources/` are part of the delivery queue: working-time advice and catch-up rest (BC22), prior notice and safety coordination per site (BC23), private-customer quotation and contract checks (BC24), public works claims, deadlines and acceptances (BC25), working with another company's crew (BC26), ground works and utility plans (BC27) and Belgian crews working abroad (BC28). Each rests on articles read and recorded in [legal sources](legal-sources.md#what-the-texts-say) and saves the office work it does today by hand.
+
+**Conditions** — Acceptance adds the tickets to the scope; it accepts no design. Each needs its own ADR, accepted by the owner, before it is built, and follows the [implementation gates](belgian-construction-plan.md#implementation-gates) and [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): advice, never a block. Nothing in them is validated by a specialist. The extensions proposed in earlier BC rows and the proposed ADR amendments from the same reading are not covered by this decision.
+
+**Alternatives considered** — Folding them into existing tickets as slices, which would hide new legal sources and acceptance scenarios inside unrelated tickets.
+
+**Affected tickets** — BC22 to BC28.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#delivery-queue)

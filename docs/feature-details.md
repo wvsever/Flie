@@ -692,7 +692,7 @@ Record each vehicle's emission class and each site's low-emission zone, if any. 
 
 **Working-time advice and catch-up rest**
 
-**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
 
 From recorded and approved time and the plan, show each worker's hours against the Labour Act limits (11 hours a day and 50 a week, 11 hours' rest, a break after six hours, Sunday, public-holiday and night work) and the sector's yearly counts of extra and Saturday hours, with the article each note comes from. Keep a ledger of catch-up rest owed with its due day, marked granted when a rest day is planned, which each worker sees for themselves on Today. The derogations the company relies on are company choices that change the wording. Warnings only: nothing is refused, no pay is computed and nothing is filed.
 
@@ -704,7 +704,7 @@ From recorded and approved time and the plan, show each worker's hours against t
 
 **Prior notice and safety coordination per site**
 
-**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
 
 Per site, record the facts that decide a prior notice and a safety coordinator (surface, risk activities, the notice sent, the coordinator appointed), count planned days, peak crew, man-days and companies on site from the plan and the chain, and advise when a prior notice is likely needed and by which day to send and post it, whether a coordinator is needed before work starts and who appoints one, and which safety records the company keeps. Advice only; missing facts show unknown.
 
@@ -716,7 +716,7 @@ Per site, record the facts that decide a prior notice and a safety coordinator (
 
 **Private-customer quotation and contract checks**
 
-**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
 
 For a private customer's quotation, show the ten-year liability insurance mention filled in from company settings, the Breyne Act checklist with each item present or missing, a warning when a deposit or a claim exceeds what the Act allows, the doorstep withdrawal information where it applies and the earliest final acceptance. Three optional project facts, each yes, no or ask the adviser, drive what is shown. Advice only; the quotation can always be sent.
 
@@ -728,7 +728,7 @@ For a private customer's quotation, show the ten-year liability insurance mentio
 
 **Public works claims, deadlines and acceptances**
 
-**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
 
 For a public contract, record the claim, the authority's record, the invoice and the payment with their days, and show the invoice and processing deadlines, days late with the interest rule cited, the acceptance windows, the end of the warranty and which half of the guarantee is due back. Flie files nothing on a government portal and moves no money.
 
@@ -740,7 +740,7 @@ For a public contract, record the claim, the authority's record, the invoice and
 
 **Working with another company's crew**
 
-**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
 
 Point out, from what Flie holds, when the company gives instructions to another employer's workers without a written contract listing them, and when an own worker is planned on another company's project, which may be lending. One note or question each, with the article; nothing is blocked or filed.
 
@@ -752,7 +752,7 @@ Point out, from what Flie holds, when the company gives instructions to another 
 
 **Ground works and utility plans**
 
-**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
 
 Record per work order whether mechanical ground works are planned, the KLIP plan request and the day the plans arrived, and let a worker record offline a cable or pipe the plans did not show, with photos and whom the office told. Flanders first. The ready-to-start gap and regional deadlines are added only when a pilot company asks and a specialist validates them; until then these are records without a rule.
 
@@ -764,7 +764,7 @@ Record per work order whether mechanical ground works are planned, the KLIP plan
 
 **Belgian crews working abroad**
 
-**Status** — Planned: proposed on 5 December 2026 from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`, awaiting the owner's acceptance; nothing built and nothing validated by a specialist.
 
 Mark a site as outside Belgium with its country, and show on the plan and the ready-to-start check when an own worker planned there has no A1 recorded, how many months they have been planned and worked in that country against the 24-month limit, and when a posting would replace another posted worker. Questions only; Flie requests no A1.
 

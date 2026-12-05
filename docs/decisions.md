@@ -72,3 +72,4 @@
 | [D-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad](decisions-details.md#d-6234bc5a-0fa5-4e48-970f-f9cd7a6c1fad) | Counterparty withholding checks recorded by hand, append-only, with no clearance |
 | [D-74173963-02d4-4a0b-adfe-f83b3eda837c](decisions-details.md#d-74173963-02d4-4a0b-adfe-f83b3eda837c) | Declaration of works as a validated rule from art. 30bis and art. 31 of the royal decree of 27 December 2007 |
 | [D-935cac80-74d5-4432-a859-66e6421db681](decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681) | Legal and regulatory rules advise and never block, and lighten the administrative burden instead of adding to it |
+| [D-0359eb14-84ab-4728-8281-2b058bb3f0fe](decisions-details.md#d-0359eb14-84ab-4728-8281-2b058bb3f0fe) | BC22 to BC28 join the Belgian construction scope |
