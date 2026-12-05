@@ -28,6 +28,25 @@ Extensions proposed in the [construction plan](belgian-construction-plan.md#deli
 - [ ] **47.** [BC19](belgian-construction-plan.md#ticket-bc19): the handover list as the record of defects known at provisional acceptance
 - [ ] **48.** [BC21](belgian-construction-plan.md#ticket-bc21): day passes, weight classes and an estimated Euro standard
 
+Proposed later on 5 December 2026 from a second AI reading of further texts ([legal sources](legal-sources.md#what-the-texts-say)); marked *From the 5 December 2026 second reading (proposed)* in the plan rows, or as a proposed amendment or update in the ADR:
+
+- [ ] **91.** [BC4](belgian-construction-plan.md#ticket-bc4): the Flemish due-diligence checklist per direct subcontractor (dates only), and a recognition document kind
+- [ ] **92.** [BC5](belgian-construction-plan.md#ticket-bc5): joint committee and agreement source from BC29 and BC30; a weather day the worker could not start marked for the payroll office
+- [ ] **93.** [BC6](belgian-construction-plan.md#ticket-bc6): the corrected first weather day (half the normal wage described for PC 124 workers, no pay figure), a month sheet for the employer's certificate, and a Today note on the electronic control duties
+- [ ] **94.** [BC8](belgian-construction-plan.md#ticket-bc8): the insurer's declaration within eight days, the light-accident choice and "worsened on"
+- [ ] **95.** [BC12](belgian-construction-plan.md#ticket-bc12): replace the accepted "not shown to be binding" wording for the 2028 agreement days with when an agreement binds
+- [ ] **96.** [BC16](belgian-construction-plan.md#ticket-bc16): an optional GIPOD reference per Flemish permit, with the terms as help text
+- [ ] **97.** [BC17](belgian-construction-plan.md#ticket-bc17): Brussels annex codes and Flemish Mijn VerbouwPremie categories per invoice line, with warnings
+- [ ] **98.** [BC22](belgian-construction-plan.md#ticket-bc22): construction catch-up rest as its own kind; the Act of 6 April 1960 on Saturday, Sunday and public-holiday work, with "work rules available on site" and "notified on"
+- [ ] **99.** [BC24](belgian-construction-plan.md#ticket-bc24): the Breyne renovation help text, the guarantee due within 30 days, the acceptance deed and the deposit release
+- [ ] **100.** [BC25](belgian-construction-plan.md#ticket-bc25): estimated value and date, and "e-invoice in EN 16931 expected" above €3,000
+- [ ] **101.** [BC27](belgian-construction-plan.md#ticket-bc27): a help line on the suspension of a professional KLIP registration
+- [ ] **102.** [ADR 0023](adr/0023-payroll-mappings.md#proposed-amendment-kinds-named-after-the-royal-decree-of-10-june-2001-5-december-2026-second-reading) and [ADR 0024](adr/0024-absence-requests.md#proposed-amendment-construction-catch-up-rest-as-its-own-reason-5-december-2026-second-reading): payroll kinds named after the royal decree of 10 June 2001; construction catch-up rest as its own reason
+- [ ] **103.** [ADR 0039](adr/0039-safety-qualifications.md#update-5-december-2026-second-reading-whom-the-agreements-bind): the refresher line's source note says when the agreement binds
+- [ ] **104.** Accept [BC29](belgian-construction-plan.md#ticket-bc29) (joint committee and worker category), [BC30](belgian-construction-plan.md#ticket-bc30) (collective-agreement sources) and [BC31](belgian-construction-plan.md#ticket-bc31) (public contract recognition and chain advice) into the queue
+
+The updates to ADRs 0030, 0031, 0032 and 0036 from the same reading are research notes and change no decision.
+
 ## 3. Decisions from the open questions analysis
 
 Full texts in the [analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner). D-B is accepted as [ADR 0043](adr/0043-catena-adapter.md).
@@ -81,3 +100,16 @@ Texts still missing after the second readings of 5 December 2026 (the readings a
 - [ ] **88.** Permits (ADR 0036): the Vlaamse Codex Ruimtelijke Ordening; the Kaderdecreet Vlaamse Handhaving of 14 July 2023; municipal rules on occupying the public road (*inname openbaar domein*) of a pilot municipality; the ministerial decree of 7 May 1999 on signalling road works (*from memory*); the Brussels implementing decrees of COBAT art. 194/2 and of the road-works ordinance; the authentic French CoDT with its regulatory part. *Saved 5 December 2026:* the Kaderdecreet. Still missing: the rest.
 - [ ] **89.** Safety training (ADR 0039): the royal decrees making the PC 124 agreements of 2022, 2023 and 2026 binding, if any; the PC 124 agency-work agreement of 4 December 2014 (125614/CO/124); the agreement of 16 December 2021 (170940/CO/124); Constructiv's list of recognised basic safety trainings.
 - [x] **90.** General: the Act of 5 December 1968 on collective agreements; the Act of 6 April 1960 on construction works; the royal decree of 10 June 2001 on working-time definitions; a current Public Holidays Act of 4 January 1974; guidance of the National Office for Annual Holidays on counting a holiday week. *Saved 5 December 2026:* the Acts of 1968 and 1960 and the 2001 decree; the saved Public Holidays Act is already Justel's latest. The holiday office page on days per week was saved later; it does not say how a continuous week is counted.
+
+Texts still missing after the second reading of the work and contract texts on 5 December 2026, each with the ticket it unlocks:
+
+- [ ] **105.** BC6, BC5: the royal decree of 16 December 1981 on the wage of construction workers for hours lost through bad weather (*betreffende het loon van de werklieden uit het bouwbedrijf voor de ingevolge slecht weder verloren arbeidsuren*); the royal decree of 14 November 2011 implementing arts. 49, 50 and 51 of the Act of 3 July 1978 as regards communications to the RVA; the Minister's rules for the control card under art. 71, second paragraph, of the royal decree of 25 November 1991 (*from memory*: a ministerial decree of 26 November 1991) and the RVA's instructions for the construction electronic application. Justel and the RVA site.
+- [ ] **106.** BC12, BC30, ADR 0039: the Gazette notices (Act of 5 December 1968, art. 25) of the PC 124 agreements of 2 July 2026, 12 May 2022, 14 September 2023 and 19 March 2026 and of the 2026 travel agreement, with any royal decree making them generally binding. The Gazette and the FOD WASO agreement search.
+- [ ] **107.** BC29: the royal decree setting up the joint committee that covers a construction company's white-collar staff (*from memory*: the auxiliary joint committee for employees). Justel.
+- [ ] **108.** BC8: Fedris's accident declaration form and electronic model under art. 3 of the royal decree of 12 March 2003. The Fedris site; not law, needed before any prefill.
+- [ ] **109.** BC22: the Act of 18 May 2026 (Gazette 1 June 2026), arts. 19 and 20, which repealed art. 4, 1°, and art. 4bis of the Act of 6 April 1960, and the royal decrees executing art. 5 of that Act (notifying derogations). Justel.
+- [ ] **110.** BC24: the royal decree of 21 October 1971 in any version after 28 September 2012, to check the €18,600. Justel.
+- [ ] **111.** BC4: the Flemish government decree that inserted arts. 79/1 to 79/3 in the decree of 7 December 2018, and the Flemish Social Inspection's instructions for its electronic reporting desk. Codex Vlaanderen and the inspection's site.
+- [ ] **112.** BC27: any other Flemish government decree executing the KLIP decree of 14 March 2008 (plan-request terms, plan validity), and the royal decree of 21 September 1988 on works near transport pipelines. Codex Vlaanderen and Justel.
+- [ ] **113.** BC16: the royal decree of 1 December 1975 (Road Code), art. 78.1.1, on signalling permits for works. Justel.
+- [ ] **114.** BC17: the ministerial decree on Mijn VerbouwPremie technical requirements and evidence (Besluit Vlaamse Codex Wonen art. 5.189, § 2) and the *aanpassingspremie* works list (art. 5.200), from Codex Vlaanderen; any replacement of Brussels annex I after 20 January 2023 and the annex with the Z supplementary premiums (ministerial decree executing the government decree of 31 March 2022), from Justel and the Gazette; the current Walloon renovation premium decree after 30 September 2026, from Wallex.

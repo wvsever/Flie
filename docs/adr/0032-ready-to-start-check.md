@@ -123,3 +123,9 @@ A self-employed person has no joint committee, so the test is whether the activi
 **Not read, so still unknown.** The four joint-committee decrees and the cleaning decree named above; the official RSZ and RSVZ instructions on how the company makes its own report and what the receipt looks like; any change to the decree after 10 November 2022 or to the Act after 4 June 2024. The wording above names no screen, form or document number of the official service for that reason.
 
 **New in this correction, for the owner to confirm.** The separate wording where the company itself is the employer, and the three notes shown once under the list. The owner accepted the earlier, shorter wording.
+
+## Update, 5 December 2026 (second reading): the joint-committee decrees
+
+A research note. It records facts and changes no decision; nothing here has been validated by a specialist.
+
+The four joint-committee decrees and the cleaning decree named above, recorded as not saved, are now saved and read (`joint-committee-pc124-royal-decree-1975`, `joint-committee-royal-decree-1973-05-18`, `joint-committees-royal-decree-1978-07-05`, `joint-subcommittees-royal-decree-1985-03-13`, `joint-committees-royal-decree-1971-02-09`; [legal sources](../legal-sources.md#joint-committee-scopes-royal-decrees-of-4-march-1975-18-may-1973-5-july-1978-13-march-1985-and-9-february-1971)). Their scope articles list trades: building, converting, finishing, maintaining, repairing and demolishing structures, among them heating, sanitary, roofing, insulation, painting, scaffolding and ground works (1975); placing wooden building items (1973, art. 1, 3°); making and placing metal joinery (1978, art. 1, § 1, 1); electrical installation (1985, art. 1, 1); cleaning, which excludes construction work (1971). The note stays as it is: Flie cannot decide whether an activity falls in a scope and never says *not required*. The saved copy of the 1975 decree does not show the number 124.

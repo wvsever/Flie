@@ -246,6 +246,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#withholding-and-payroll-rule-qualification): the withholding texts are now read (arts. 53 to 59 of the Recovery Code replaced arts. 402 to 408 of the Income Tax Code from 1 January 2020); advances and credit notes are addressed nowhere. The analysis proposes that Flie computes no withholding amount and ships no statutory pay amount; the proposal awaits the owner.
 
+**Progress, 5 December 2026, second reading** — [legal sources](legal-sources.md#collective-agreements-and-joint-committees-act-of-5-december-1968): two parts of the resolution are now read. CBA effective dates: an agreement made in the joint committee binds every employer in its scope fifteen days after its Gazette notice, unless a written individual contract departs from it, and a royal decree making it generally binding reaches back at most one year (Act of 5 December 1968, arts. 26 and 32). Non-PC 124 scope: the construction committee covers manual workers in the listed trades, and electricians, metal joinery, woodworking and cleaning have their own committees ([joint committee scopes](legal-sources.md#joint-committee-scopes-royal-decrees-of-4-march-1975-18-may-1973-5-july-1978-13-march-1985-and-9-february-1971)). The Gazette notice dates and the committee for white-collar staff are not recorded; [BC29](belgian-construction-plan.md#ticket-bc29) and [BC30](belgian-construction-plan.md#ticket-bc30) are proposed. Status unchanged.
+
 ## Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d
 
 **Regional scope, permits and inspection evidence**
@@ -259,6 +261,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 **Progress** — 5 December 2026 ([legal sources](legal-sources.md#regional-permits-and-road-works-flanders-brussels-and-wallonia)). The Flemish KLIP, GIPOD, permit and waste texts and the Brussels and Walloon permit codes, road works rules, low-emission zone texts and premium decrees were read from the copies and recorded in [REG-21d350fa-36ce-433c-9ee8-9e67afa27362](regulations-details.md#reg-21d350fa-36ce-433c-9ee8-9e67afa27362), [REG-a369e077-a654-4e3f-b307-d2831aaaa87f](regulations-details.md#reg-a369e077-a654-4e3f-b307-d2831aaaa87f) and [REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b](regulations-details.md#reg-4a1509f9-2516-49f2-b35a-2d54b5d1a01b). The Flemish implementing decrees and the *Energiedecreet* were not copied. Specialist validation and the evidence that closes this question are still missing.
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#regional-scope-permits-and-inspection-evidence): the analysis proposes closing the question on the owner's decision of 3 December 2026 (records, no rule) and opening a narrow question only when a pilot asks for one rule; the proposal awaits the owner.
+
+**Progress, 5 December 2026, second reading** — [legal sources](legal-sources.md#gipod-terms-flemish-government-decree-of-9-december-2016): the Flemish implementing decrees now read answer part of the regional evidence: the GIPOD terms (four weeks before category 2 ground works and works on the road with hindrance, the working day before category 3, the first working day after urgent ones), the KLIP implementing decree (registration only; plan validity and keeping plans on site still unread), the Flemish due-diligence data list and Mijn VerbouwPremie, and the Brussels premium annex from the Gazette images. Specialist validation is still missing. Status unchanged.
 
 ## Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879
 
@@ -412,6 +416,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 **Evidence that closes it** — The copy and its hash in the [legal sources](legal-sources.md), with the changed articles and their effective dates recorded.
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#what-the-law-of-22-july-2026-changes): read in the parliamentary text (Chamber DOC 56 0743/009; the Gazette text was not compared): the law repeals Civil Code arts. 1787 to 1799 and 2270 and replaces them with Book 7 from 1 September 2027, and earlier contracts stay under the old articles. The analysis proposes citing by contract date once the text is saved; the proposal awaits the owner.
+
+**Progress, 5 December 2026, second reading** — [legal sources](legal-sources.md#breyne-guarantees-and-acceptance-royal-decree-of-21-october-1971): the royal decree under the Breyne Act named in the question is now read (text to 28 September 2012): renovation is covered only in a contract that transfers ownership, with works of at least 80% of the sale price and above €18,600 (art. 1, § 5); the 5% deposit and the completion guarantee are proved within 30 days (arts. 3 and 4). The Law of 22 July 2026 and any later version of the decree are still not saved. Status unchanged.
 
 ## Q-89d39355-56ff-4e16-8cec-2414df53de89
 

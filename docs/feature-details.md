@@ -772,6 +772,42 @@ Mark a site as outside Belgium with its country, and show on the plan and the re
 
 **Acceptance scenario** — Two workers planned tomorrow on a site in a Dutch town, one with a Belgian A1 valid that day: the office sees one open question, and recording the second A1 clears it. Nothing blocks planning.
 
+## FEAT-2d6e445e-65e1-4c11-9b9b-6788f1c30d52
+
+**Joint committee and worker category per engagement**
+
+**Status** — Planned: proposed on 5 December 2026 from a second reading of the texts in `legal-sources/`, awaiting the owner; nothing built and nothing validated by a specialist.
+
+Record, with a "from" date, the joint committee the company's social secretariat uses for manual workers and for other staff, and per engagement whether the worker is a manual worker. The PC 124 notes elsewhere in Flie (mobility, the first weather day, rest days, decree-213 counts, the safety refresher, construction catch-up rest) then show only for PC 124 manual workers, and with "if this worker is under PC 124" when nothing is recorded. A helper lists the trades in each joint committee's scope article. Flie decides no committee and blocks nothing.
+
+**Delivery tickets** [BC29](belgian-construction-plan.md#ticket-bc29).
+
+**Acceptance scenario** — A synthetic company records PC 124 for manual workers from 1 January 2026; a Sunday shift for a manual worker and an office worker shows the decree-213 counts and the 2027 rest-day warning for the manual worker only. Clearing the company value shows that worker's notes with "if this worker is under PC 124". Nothing blocks planning.
+
+## FEAT-85091cbf-513c-4ffd-acc7-4ddcec016715
+
+**Collective-agreement sources for rates and dates**
+
+**Status** — Planned: proposed on 5 December 2026 from a second reading of the texts in `legal-sources/`, awaiting the owner; nothing built and nothing validated by a specialist.
+
+Keep one list of the collective agreements behind Flie's suggested amounts and dates, with registration number, dates, Gazette notice and any royal decree making it generally binding. Each rate or date table points to its agreement; the browser shows from when it binds, flags ended agreements and lists exported periods a later decree or version covers, without changing kept suggestions. Flie computes no pay and fetches nothing.
+
+**Delivery tickets** [BC30](belgian-construction-plan.md#ticket-bc30).
+
+**Acceptance scenario** — A synthetic agreement with a notice date of 1 September 2026 shows "binds from 16 September 2026"; recording a royal decree with effect from 1 November 2026 lists the payroll months it covers for checking, and a suggestion kept earlier keeps its value. With no notice date the line says "notice date unknown" and the suggestion still shows.
+
+## FEAT-8b5da61b-3ee3-45d4-abfb-a47706cf4a50
+
+**Public contract recognition and subcontracting chain advice**
+
+**Status** — Planned: proposed on 5 December 2026 from a second reading of the texts in `legal-sources/`, awaiting the owner; nothing built and nothing validated by a specialist.
+
+Record the company's contractor recognitions, and on a public project show the class the contract value needs, each subcontractor's recorded recognition, the chain's depth against the allowed levels, and a printable list of subcontractors for the office to send to the authority. Advice only: Flie queries no official list, sends nothing and blocks no subcontractor.
+
+**Delivery tickets** [BC31](belgian-construction-plan.md#ticket-bc31).
+
+**Acceptance scenario** — A synthetic €400,000 contract in category D with a class 2 recognition recorded shows "class 3 or higher needed"; recording class 3 clears it. A third-level sub-subcontractor under a subcategory shows the chain as deeper than allowed without the authority's consent. A worker gets 404.
+
 ## FEAT-ef99d59c-91d3-4194-8db8-c0dd48dcf426
 
 **Authenticated demo reviewer and persona switching**

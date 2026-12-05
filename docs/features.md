@@ -70,4 +70,7 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-457e4686-f17b-42f7-88e3-576eefad0a45](feature-details.md#feat-457e4686-f17b-42f7-88e3-576eefad0a45) | Working with another company's crew |
 | [FEAT-66a7f551-9e76-4549-9673-01c9322f1074](feature-details.md#feat-66a7f551-9e76-4549-9673-01c9322f1074) | Ground works and utility plans |
 | [FEAT-3a312cde-7c7c-4aca-852e-51a884673801](feature-details.md#feat-3a312cde-7c7c-4aca-852e-51a884673801) | Belgian crews working abroad |
+| [FEAT-2d6e445e-65e1-4c11-9b9b-6788f1c30d52](feature-details.md#feat-2d6e445e-65e1-4c11-9b9b-6788f1c30d52) | Joint committee and worker category per engagement |
+| [FEAT-85091cbf-513c-4ffd-acc7-4ddcec016715](feature-details.md#feat-85091cbf-513c-4ffd-acc7-4ddcec016715) | Collective-agreement sources for rates and dates |
+| [FEAT-8b5da61b-3ee3-45d4-abfb-a47706cf4a50](feature-details.md#feat-8b5da61b-3ee3-45d4-abfb-a47706cf4a50) | Public contract recognition and subcontracting chain advice |
 | [FEAT-ef99d59c-91d3-4194-8db8-c0dd48dcf426](feature-details.md#feat-ef99d59c-91d3-4194-8db8-c0dd48dcf426) | Authenticated demo reviewer and persona switching |

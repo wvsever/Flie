@@ -72,3 +72,9 @@ The project owner has no human legal adviser. Everything below is an AI reading 
 - Everything is advice. Nothing here stops planning, publishing a shift, starting work or recording time ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)). An empty date shows no warning.
 
 **Still unknown.** The municipal rules for permits on the public road. For Flanders: the Flemish planning code, the enforcement framework decree of 14 July 2023 and the terms set under the GIPOD decree. For Brussels and Wallonia: the government decrees that set the form of the notice. Wallonia's implantation marking and the start letters stay with the BC16 advice ([legal sources](../legal-sources.md#regional-permits-and-road-works-flanders-brussels-and-wallonia)).
+
+## Update, 5 December 2026 (second reading): GIPOD terms
+
+A research note. It records facts and changes no decision; nothing here has been validated by a specialist.
+
+The terms set under the GIPOD decree, named above as still unknown, are now read in its implementing decree of 9 December 2016 ([legal sources](../legal-sources.md#gipod-terms-flemish-government-decree-of-9-december-2016)). Ground works on the road go into GIPOD at the latest four weeks before for category 2 (more than 3 m² or 10 m), the working day before for category 3, two or six months before for category 1, and by the first working day after an urgent start (arts. 3/1 and 3/7). Other works on the road that last more than a day, need a signalling permit and take a lane or close a street go in four weeks before (art. 3/4). There is no fine where the permits allow an earlier start. An optional GIPOD reference per Flemish permit is proposed in [BC16](../belgian-construction-plan.md#ticket-bc16) and awaits the owner.
