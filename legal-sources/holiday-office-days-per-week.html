@@ -1,0 +1,3289 @@
+<!DOCTYPE html>
+<html lang="nl-be" dir="ltr" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8" />
+<script>var _paq = _paq || [];(function(){function getCookie(cookieName) {
+    let cookie = {};
+    document.cookie.split(';').forEach(function(el) {
+      let [key,value] = el.split('=');
+      cookie[key.trim()] = value;
+    })
+    return cookie[cookieName];
+  }var cookie_agreed_categories = getCookie('cookie-agreed-categories');
+    var categories = [];
+    var agreed = false;
+
+    if (cookie_agreed_categories && cookie_agreed_categories.length) {
+      agreed = true;
+      categories.forEach(function(category) {
+        // Make sure all categories are agreed.
+        if (!cookie_agreed_categories.includes(category)) {
+          agreed = false;
+        }
+      });
+    }
+
+    if (!agreed) {
+      _paq.push(['requireConsent']);  _paq.push(['disableCookies']);}})();</script>
+<link rel="canonical" href="https://www.onva-rjv.fgov.be/nl/arbeiders/vakantieduur/berekening-vakantiedagen" />
+<meta property="og:url" content="https://www.onva-rjv.fgov.be/nl/berekening-vakantiedagen" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" type="text/javascript"></script>
+
+<script type="text/javascript"> 
+//1.7.1
+    // https://github.com/arhs/iban.js
+
+    (function (root, factory) {
+      if (typeof define === 'function' && define.amd) {
+        // AMD. Register as an anonymous module.
+        define(['exports'], factory);
+      }
+      else if (typeof exports === 'object' && typeof exports.nodeName !== 'string') {
+        // CommonJS
+        factory(exports);
+      }
+      else {
+        // Browser globals
+        factory(root.IBAN = {});
+      }
+    }(this, function (exports) {
+
+      // Array.prototype.map polyfill
+      // code from https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Array/map
+      if (!Array.prototype.map) {
+        Array.prototype.map = function (fun /*, thisArg */) {
+          "use strict";
+
+          if (this === void 0 || this === null) {
+            throw new TypeError();
+          }
+
+          var t = Object(this);
+          var len = t.length >>> 0;
+          if (typeof fun !== "function") {
+            throw new TypeError();
+          }
+
+          var res = new Array(len);
+          var thisArg = arguments.length >= 2 ? arguments[1] : void 0;
+          for (var i = 0; i < len; i++) {
+            // NOTE: Absolute correctness would demand Object.defineProperty
+            //       be used.  But this method is fairly new, and failure is
+            //       possible only if Object.prototype or Array.prototype
+            //       has a property |i| (very unlikely), so use a less-correct
+            //       but more portable alternative.
+            if (i in t)
+              res[i] = fun.call(thisArg, t[i], i, t);
+          }
+
+          return res;
+        };
+      }
+
+      var A = 'A'.charCodeAt(0),
+        Z = 'Z'.charCodeAt(0);
+
+      /**
+       * Prepare an IBAN for mod 97 computation by moving the first 4 chars to the end and transforming the letters to
+       * numbers (A = 10, B = 11, ..., Z = 35), as specified in ISO13616.
+       *
+       * @param {string} iban the IBAN
+       * @returns {string} the prepared IBAN
+       */
+      function iso13616Prepare(iban) {
+        iban = iban.toUpperCase();
+        iban = iban.substr(4) + iban.substr(0, 4);
+
+        return iban.split('').map(function (n) {
+          var code = n.charCodeAt(0);
+          if (code >= A && code <= Z) {
+            // A = 10, B = 11, ... Z = 35
+            return code - A + 10;
+          }
+          else {
+            return n;
+          }
+        }).join('');
+      }
+
+      /**
+       * Calculates the MOD 97 10 of the passed IBAN as specified in ISO7064.
+       *
+       * @param iban
+       * @returns {number}
+       */
+      function iso7064Mod97_10(iban) {
+        var remainder = iban,
+          block;
+
+        while (remainder.length > 2) {
+          block = remainder.slice(0, 9);
+          remainder = parseInt(block, 10) % 97 + remainder.slice(block.length);
+        }
+
+        return parseInt(remainder, 10) % 97;
+      }
+
+      /**
+       * Parse the BBAN structure used to configure each IBAN Specification and returns a matching regular expression.
+       * A structure is composed of blocks of 3 characters (one letter and 2 digits). Each block represents
+       * a logical group in the typical representation of the BBAN. For each group, the letter indicates which characters
+       * are allowed in this group and the following 2-digits number tells the length of the group.
+       *
+       * @param {string} structure the structure to parse
+       * @returns {RegExp}
+       */
+      function parseStructure(structure) {
+        // split in blocks of 3 chars
+        var regex = structure.match(/(.{3})/g).map(function (block) {
+
+          // parse each structure block (1-char + 2-digits)
+          var format,
+            pattern = block.slice(0, 1),
+            repeats = parseInt(block.slice(1), 10);
+
+          switch (pattern) {
+            case "A":
+              format = "0-9A-Za-z";
+              break;
+            case "B":
+              format = "0-9A-Z";
+              break;
+            case "C":
+              format = "A-Za-z";
+              break;
+            case "F":
+              format = "0-9";
+              break;
+            case "L":
+              format = "a-z";
+              break;
+            case "U":
+              format = "A-Z";
+              break;
+            case "W":
+              format = "0-9a-z";
+              break;
+          }
+
+          return '([' + format + ']{' + repeats + '})';
+        });
+
+        return new RegExp('^' + regex.join('') + '$');
+      }
+
+      /**
+       *
+       * @param iban
+       * @returns {string}
+       */
+      function electronicFormat(iban) {
+        return iban.replace(NON_ALPHANUM, '').toUpperCase();
+      }
+
+
+      /**
+       * Create a new Specification for a valid IBAN number.
+       *
+       * @param countryCode the code of the country
+       * @param length the length of the IBAN
+       * @param structure the structure of the underlying BBAN (for validation and formatting)
+       * @param example an example valid IBAN
+       * @constructor
+       */
+      function Specification(countryCode, length, structure, example) {
+
+        this.countryCode = countryCode;
+        this.length = length;
+        this.structure = structure;
+        this.example = example;
+      }
+
+      /**
+       * Lazy-loaded regex (parse the structure and construct the regular expression the first time we need it for validation)
+       */
+      Specification.prototype._regex = function () {
+        return this._cachedRegex || (this._cachedRegex = parseStructure(this.structure))
+      };
+
+      /**
+       * Check if the passed iban is valid according to this specification.
+       *
+       * @param {String} iban the iban to validate
+       * @returns {boolean} true if valid, false otherwise
+       */
+      Specification.prototype.isValid = function (iban) {
+        return this.length == iban.length
+          && this.countryCode === iban.slice(0, 2)
+          && this._regex().test(iban.slice(4))
+          && iso7064Mod97_10(iso13616Prepare(iban)) == 1;
+      };
+
+      /**
+       * Convert the passed IBAN to a country-specific BBAN.
+       *
+       * @param iban the IBAN to convert
+       * @param separator the separator to use between BBAN blocks
+       * @returns {string} the BBAN
+       */
+      Specification.prototype.toBBAN = function (iban, separator) {
+        return this._regex().exec(iban.slice(4)).slice(1).join(separator);
+      };
+
+      /**
+       * Convert the passed BBAN to an IBAN for this country specification.
+       * Please note that <i>"generation of the IBAN shall be the exclusive responsibility of the bank/branch servicing the account"</i>.
+       * This method implements the preferred algorithm described in http://en.wikipedia.org/wiki/International_Bank_Account_Number#Generating_IBAN_check_digits
+       *
+       * @param bban the BBAN to convert to IBAN
+       * @returns {string} the IBAN
+       */
+      Specification.prototype.fromBBAN = function (bban) {
+        if (!this.isValidBBAN(bban)) {
+          throw new Error('Invalid BBAN');
+        }
+
+        var remainder = iso7064Mod97_10(iso13616Prepare(this.countryCode + '00' + bban)),
+          checkDigit = ('0' + (98 - remainder)).slice(-2);
+
+        return this.countryCode + checkDigit + bban;
+      };
+
+      /**
+       * Check of the passed BBAN is valid.
+       * This function only checks the format of the BBAN (length and matching the letetr/number specs) but does not
+       * verify the check digit.
+       *
+       * @param bban the BBAN to validate
+       * @returns {boolean} true if the passed bban is a valid BBAN according to this specification, false otherwise
+       */
+      Specification.prototype.isValidBBAN = function (bban) {
+        return this.length - 4 == bban.length
+          && this._regex().test(bban);
+      };
+
+      var countries = {};
+
+      function addSpecification(IBAN) {
+        countries[IBAN.countryCode] = IBAN;
+
+
+
+
+
+
+
+
+      }
+
+      /*
+	  addSpecification(new Specification("AD", 24, "F04F04A12", "AD1200012030200359100100"));
+      addSpecification(new Specification("AE", 23, "F03F16", "AE070331234567890123456"));
+      addSpecification(new Specification("AL", 28, "F08A16", "AL47212110090000000235698741"));
+      addSpecification(new Specification("AT", 20, "F05F11", "AT611904300234573201"));
+      addSpecification(new Specification("AZ", 28, "U04A20", "AZ21NABZ00000000137010001944"));
+      addSpecification(new Specification("BA", 20, "F03F03F08F02", "BA391290079401028494"));
+	  */
+      addSpecification(new Specification("BE", 16, "F03F07F02", "BE68539007547034"));
+      /*
+	  addSpecification(new Specification("BG", 22, "U04F04F02A08", "BG80BNBG96611020345678"));
+      addSpecification(new Specification("BH", 22, "U04A14", "BH67BMAG00001299123456"));
+      addSpecification(new Specification("BR", 29, "F08F05F10U01A01", "BR9700360305000010009795493P1"));
+      addSpecification(new Specification("CH", 21, "F05A12", "CH9300762011623852957"));
+      addSpecification(new Specification("CR", 22, "F04F14", "CR72012300000171549015"));
+      addSpecification(new Specification("CY", 28, "F03F05A16", "CY17002001280000001200527600"));
+      addSpecification(new Specification("CZ", 24, "F04F06F10", "CZ6508000000192000145399"));
+      addSpecification(new Specification("DE", 22, "F08F10", "DE89370400440532013000"));
+      addSpecification(new Specification("DK", 18, "F04F09F01", "DK5000400440116243"));
+      addSpecification(new Specification("DO", 28, "U04F20", "DO28BAGR00000001212453611324"));
+      addSpecification(new Specification("EE", 20, "F02F02F11F01", "EE382200221020145685"));
+      addSpecification(new Specification("ES", 24, "F04F04F01F01F10", "ES9121000418450200051332"));
+      addSpecification(new Specification("FI", 18, "F06F07F01", "FI2112345600000785"));
+      addSpecification(new Specification("FO", 18, "F04F09F01", "FO6264600001631634"));
+      addSpecification(new Specification("FR", 27, "F05F05A11F02", "FR1420041010050500013M02606"));
+      addSpecification(new Specification("GB", 22, "U04F06F08", "GB29NWBK60161331926819"));
+      addSpecification(new Specification("GE", 22, "U02F16", "GE29NB0000000101904917"));
+      addSpecification(new Specification("GI", 23, "U04A15", "GI75NWBK000000007099453"));
+      addSpecification(new Specification("GL", 18, "F04F09F01", "GL8964710001000206"));
+      addSpecification(new Specification("GR", 27, "F03F04A16", "GR1601101250000000012300695"));
+      addSpecification(new Specification("GT", 28, "A04A20", "GT82TRAJ01020000001210029690"));
+      addSpecification(new Specification("HR", 21, "F07F10", "HR1210010051863000160"));
+      addSpecification(new Specification("HU", 28, "F03F04F01F15F01", "HU42117730161111101800000000"));
+      addSpecification(new Specification("IE", 22, "U04F06F08", "IE29AIBK93115212345678"));
+      addSpecification(new Specification("IL", 23, "F03F03F13", "IL620108000000099999999"));
+      addSpecification(new Specification("IS", 26, "F04F02F06F10", "IS140159260076545510730339"));
+      addSpecification(new Specification("IT", 27, "U01F05F05A12", "IT60X0542811101000000123456"));
+      addSpecification(new Specification("KW", 30, "U04A22", "KW81CBKU0000000000001234560101"));
+      addSpecification(new Specification("KZ", 20, "F03A13", "KZ86125KZT5004100100"));
+      addSpecification(new Specification("LB", 28, "F04A20", "LB62099900000001001901229114"));
+      addSpecification(new Specification("LC", 32, "U04F24", "LC07HEMM000100010012001200013015"));
+      addSpecification(new Specification("LI", 21, "F05A12", "LI21088100002324013AA"));
+      addSpecification(new Specification("LT", 20, "F05F11", "LT121000011101001000"));
+      addSpecification(new Specification("LU", 20, "F03A13", "LU280019400644750000"));
+      addSpecification(new Specification("LV", 21, "U04A13", "LV80BANK0000435195001"));
+      addSpecification(new Specification("MC", 27, "F05F05A11F02", "MC5811222000010123456789030"));
+      addSpecification(new Specification("MD", 24, "U02A18", "MD24AG000225100013104168"));
+      addSpecification(new Specification("ME", 22, "F03F13F02", "ME25505000012345678951"));
+      addSpecification(new Specification("MK", 19, "F03A10F02", "MK07250120000058984"));
+      addSpecification(new Specification("MR", 27, "F05F05F11F02", "MR1300020001010000123456753"));
+      addSpecification(new Specification("MT", 31, "U04F05A18", "MT84MALT011000012345MTLCAST001S"));
+      addSpecification(new Specification("MU", 30, "U04F02F02F12F03U03", "MU17BOMM0101101030300200000MUR"));
+      addSpecification(new Specification("NL", 18, "U04F10", "NL91ABNA0417164300"));
+      addSpecification(new Specification("NO", 15, "F04F06F01", "NO9386011117947"));
+      addSpecification(new Specification("PK", 24, "U04A16", "PK36SCBL0000001123456702"));
+      addSpecification(new Specification("PL", 28, "F08F16", "PL61109010140000071219812874"));
+      addSpecification(new Specification("PS", 29, "U04A21", "PS92PALS000000000400123456702"));
+      addSpecification(new Specification("PT", 25, "F04F04F11F02", "PT50000201231234567890154"));
+      addSpecification(new Specification("RO", 24, "U04A16", "RO49AAAA1B31007593840000"));
+      addSpecification(new Specification("RS", 22, "F03F13F02", "RS35260005601001611379"));
+      addSpecification(new Specification("SA", 24, "F02A18", "SA0380000000608010167519"));
+      addSpecification(new Specification("SE", 24, "F03F16F01", "SE4550000000058398257466"));
+      addSpecification(new Specification("SI", 19, "F05F08F02", "SI56263300012039086"));
+      addSpecification(new Specification("SK", 24, "F04F06F10", "SK3112000000198742637541"));
+      addSpecification(new Specification("SM", 27, "U01F05F05A12", "SM86U0322509800000000270100"));
+      addSpecification(new Specification("ST", 25, "F08F11F02", "ST68000100010051845310112"));
+      addSpecification(new Specification("TL", 23, "F03F14F02", "TL380080012345678910157"));
+      addSpecification(new Specification("TN", 24, "F02F03F13F02", "TN5910006035183598478831"));
+      addSpecification(new Specification("TR", 26, "F05F01A16", "TR330006100519786457841326"));
+      addSpecification(new Specification("VG", 24, "U04F16", "VG96VPVG0000012345678901"));
+      addSpecification(new Specification("XK", 20, "F04F10F02", "XK051212012345678906"));
+	  */
+
+	  /*
+      // Angola
+      addSpecification(new Specification("AO", 25, "F21", "AO69123456789012345678901"));
+      // Burkina
+      addSpecification(new Specification("BF", 27, "F23", "BF2312345678901234567890123"));
+      // Burundi
+      addSpecification(new Specification("BI", 16, "F12", "BI41123456789012"));
+      // Benin
+      addSpecification(new Specification("BJ", 28, "F24", "BJ39123456789012345678901234"));
+      // Ivory
+      addSpecification(new Specification("CI", 28, "U01F23", "CI17A12345678901234567890123"));
+      // Cameron
+      addSpecification(new Specification("CM", 27, "F23", "CM9012345678901234567890123"));
+      // Cape Verde
+      addSpecification(new Specification("CV", 25, "F21", "CV30123456789012345678901"));
+      // Algeria
+      addSpecification(new Specification("DZ", 24, "F20", "DZ8612345678901234567890"));
+      // Iran
+      addSpecification(new Specification("IR", 26, "F22", "IR861234568790123456789012"));
+      // Jordan
+      addSpecification(new Specification("JO", 30, "A04F22", "JO15AAAA1234567890123456789012"));
+      // Madagascar
+      addSpecification(new Specification("MG", 27, "F23", "MG1812345678901234567890123"));
+      // Mali
+      addSpecification(new Specification("ML", 28, "U01F23", "ML15A12345678901234567890123"));
+      // Mozambique
+      addSpecification(new Specification("MZ", 25, "F21", "MZ25123456789012345678901"));
+      // Quatar
+      addSpecification(new Specification("QA", 29, "U04A21", "QA30AAAA123456789012345678901"));
+      // Senegal
+      addSpecification(new Specification("SN", 28, "U01F23", "SN52A12345678901234567890123"));
+      // Ukraine
+      addSpecification(new Specification("UA", 29, "F25", "UA511234567890123456789012345"));
+*/
+      var NON_ALPHANUM = /[^a-zA-Z0-9]/g,
+        EVERY_FOUR_CHARS = /(.{4})(?!$)/g;
+
+      /**
+       * Utility function to check if a variable is a String.
+       *
+       * @param v
+       * @returns {boolean} true if the passed variable is a String, false otherwise.
+       */
+      function isString(v) {
+        return (typeof v == 'string' || v instanceof String);
+      }
+
+      /**
+       * Check if an IBAN is valid.
+       *
+       * @param {String} iban the IBAN to validate.
+       * @returns {boolean} true if the passed IBAN is valid, false otherwise
+       */
+      exports.isValid = function (iban) {
+        if (!isString(iban)) {
+          return false;
+        }
+        iban = electronicFormat(iban);
+        var countryStructure = countries[iban.slice(0, 2)];
+        return !!countryStructure && countryStructure.isValid(iban);
+      };
+
+      /**
+       * Convert an IBAN to a BBAN.
+       *
+       * @param iban
+       * @param {String} [separator] the separator to use between the blocks of the BBAN, defaults to ' '
+       * @returns {string|*}
+       */
+      exports.toBBAN = function (iban, separator) {
+        if (typeof separator == 'undefined') {
+          separator = ' ';
+        }
+        iban = electronicFormat(iban);
+        var countryStructure = countries[iban.slice(0, 2)];
+        if (!countryStructure) {
+          throw new Error('No country with code ' + iban.slice(0, 2));
+        }
+        return countryStructure.toBBAN(iban, separator);
+      };
+
+      /**
+       * Convert the passed BBAN to an IBAN for this country specification.
+       * Please note that <i>"generation of the IBAN shall be the exclusive responsibility of the bank/branch servicing the account"</i>.
+       * This method implements the preferred algorithm described in http://en.wikipedia.org/wiki/International_Bank_Account_Number#Generating_IBAN_check_digits
+       *
+       * @param countryCode the country of the BBAN
+       * @param bban the BBAN to convert to IBAN
+       * @returns {string} the IBAN
+       */
+      exports.fromBBAN = function (countryCode, bban) {
+        var countryStructure = countries[countryCode];
+        if (!countryStructure) {
+          throw new Error('No country with code ' + countryCode);
+        }
+        return countryStructure.fromBBAN(electronicFormat(bban));
+      };
+
+      /**
+       * Check the validity of the passed BBAN.
+       *
+       * @param countryCode the country of the BBAN
+       * @param bban the BBAN to check the validity of
+       */
+      exports.isValidBBAN = function (countryCode, bban) {
+        if (!isString(bban)) {
+          return false;
+        }
+        var countryStructure = countries[countryCode];
+        return countryStructure && countryStructure.isValidBBAN(electronicFormat(bban));
+      };
+
+      /**
+       *
+       * @param iban
+       * @param separator
+       * @returns {string}
+       */
+      exports.printFormat = function (iban, separator) {
+        if (typeof separator == 'undefined') {
+          separator = ' ';
+        }
+        return electronicFormat(iban).replace(EVERY_FOUR_CHARS, "$1" + separator);
+      };
+
+      exports.electronicFormat = electronicFormat;
+      /**
+       * An object containing all the known IBAN specifications.
+       */
+      exports.countries = countries;
+
+    }));
+  </script>
+
+  <script type="text/javascript">
+  jQuery(document).ready(function () {
+      var helper = {
+        isRijksregisternummerValid: function (n) {
+          // RR numbers need to be 11 chars long.
+          if (n.length != 11) {
+            return false;
+          }
+
+          var checkDigit = n.substr(n.length - 2, 2);
+          var modFunction = function (nr) {
+            return 97 - (nr % 97);
+          };
+          var nrToCheck = parseInt(n.substr(0, 9));
+
+          // First check without 2.
+          if (modFunction(nrToCheck) == checkDigit) {
+            return true;
+          }
+
+          // Then check with 2 appended for y2k+ births.
+          nrToCheck = parseInt('2' + n.substr(0, 9));
+
+          return (modFunction(nrToCheck) == checkDigit);
+        },
+
+        isKBOnummerValid: function (n) {
+          // RR numbers need to be 10 chars long.
+          if (n.length != 10) {
+            return false;
+          }
+
+          var checkDigit = n.substr(n.length - 2, 2);
+          var modFunction = function (nr) {
+            return 97 - (nr % 97);
+          };
+          var nrToCheck = parseInt(n.substr(0, 8));
+
+          // First check without 2.
+          if (modFunction(nrToCheck) == checkDigit) {
+            return true;
+          }
+
+          return (modFunction(nrToCheck) == checkDigit);
+        },
+
+        isIbanValid: function (n) {
+          return IBAN.isValid(n);
+        },
+
+isBICValid: function (bic) {
+// Si le champ est vide, on le considère comme valide
+    if (bic === "") {
+        return true;
+    }
+    // A BIC must be 8 or 11 alphanumeric characters
+    var bicPattern = /^[A-Za-z]{4}[A-Za-z]{2}[A-Za-z0-9]{2}([A-Za-z0-9]{3})?$/;
+    return bicPattern.test(bic) && (bic.length === 8 || bic.length === 11);
+},
+isIBANAutresPaysValid: function (iban_autres_pays) {
+    // Si le champ est vide, on le considère comme valide
+    if (iban_autres_pays === "") {
+        return true;
+    }
+
+    // Retirer les espaces, tirets ou autres caractères non valides
+    iban_autres_pays = iban_autres_pays.replace(/[^A-Za-z0-9]/g, '');
+
+    // Vérifier la longueur (entre 14 et 34 caractères)
+    if (iban_autres_pays.length < 14 || iban_autres_pays.length > 34) {
+        return false;
+    }
+
+    // Vérifier que les deux premiers caractères sont des lettres (code pays)
+    var countryCodePattern = /^[A-Za-z]{2}/;
+    if (!countryCodePattern.test(iban_autres_pays)) {
+        return false;
+    }
+
+    // Vérifier que le reste est composé uniquement de chiffres
+    var numericPattern = /^[A-Za-z]{2}[0-9]+$/;
+    return numericPattern.test(iban_autres_pays);
+},
+        validate: function (webform) {
+          var language = $("html").attr("lang");
+
+          if (!language.length) {
+            language = "en";
+          }
+/*if(language == "nl-be") {language = "nl";}*/
+var language = ($("html").attr("lang") || "fr").toLowerCase().split("-")[0];
+
+          var errorRijksregisternummer = {
+            en: "Please use a valid national number (without . and -). You can find this on the back of your identity card.",
+            fr: "Entrez un numéro de registre valable (sans . et -). Vous le trouverez au dos de votre carte d'identité.",
+            nl: "Geef een geldig rijksregisternummer in (zonder . en -). U vindt het op de keerzijde van uw identiteitskaart.",
+            Nl: "Geef een geldig rijksregisternummer in (zonder . en -). U vindt het op de keerzijde van uw identiteitskaart.",
+            de: "Führen Sie eine gültige Nationalregisternummer ein (ohne . und -). Sie finden diese Nummer auf der Rückseite Ihres Personalausweises."
+          };
+
+          var errorIban = {
+            en: "Please use a valid belgian IBAN number. You can find this at the bottom of your payment card or on your bank account statements (BE** **** **** ****).",
+            fr: "Entrez un IBAN belge correct. Vous le trouverez en bas de votre carte bancaire ou sur vos relevés de compte (BE** **** **** ****).",
+            nl: "Geef een geldig Belgisch IBAN in. U vindt het onderaan uw bankkaart of op uw rekeninguittreksels (BE** **** **** ****).",
+            de: "Führen Sie eine gültige belgische IBAN-Kontonummer ein. Sie finden diese Nummer unten auf Ihrer Bankkarte oder auf Ihren Kontoauszug (BE** **** **** ****)."
+          };
+
+		 var errorKBOnummer = {
+            en: "Please use a valid CBE/KBO number. ",
+            fr: "Entrez un numéro de numéro CBE valable (sans . et -). ",
+            nl: "Geef een geldig KBO-nummer in (zonder . en -). ",
+            de: "Führen Sie eine gültige CBE-nummer ein (ohne . und -). "
+          };
+
+//Dan 13-11-2024
+ var errorBIC = {
+                en: "Please enter a valid BIC.",
+                fr: "Veuillez entrer un BIC valide.",
+                nl: "Voer een geldige BIC in."
+            };
+
+  // Messages d'erreur pour les IBAN des autres pays
+var errorIBANAutresPays = {
+    en: "Please enter a valid IBAN.",
+    fr: "Veuillez entrer un IBAN valide.",
+    nl: "Voer een geldig IBAN in."
+};              
+
+// fin 13-11-2024
+          var error = "";
+
+          webform.find(".js-error").remove();
+
+//Dan 13-11-2024
+
+// Application de la validation sur le champ "edit-rekeningnummer"
+webform.find("#edit-rekeningnummer").each(function () {
+    var input = $(this);
+    var iban_autres_pays = input.val();
+
+    // Nettoyer le champ des caractères inutiles (espaces, tirets, etc.)
+    iban_autres_pays = iban_autres_pays.replace(/[^A-Za-z0-9]/g, '');
+    $(this).val(iban_autres_pays);
+
+    // Vérifier le numéro
+    if (!helper.isIBANAutresPaysValid(iban_autres_pays)) {
+        error += "<li>";
+        error += errorIBANAutresPays[language];
+        error += "</li>";
+    }
+});
+
+ webform.find("#edit-code-bic").each(function () {
+            var input = $(this);
+            var value = input.val();
+
+   
+
+            // Strip dashes, dots and spaces.
+            value = value.replace(/-|\.| /g, '');
+            $(this).val(value);
+            
+            // Check number.
+            if (!helper.isBICValid(value)) {
+              error += "<li>";
+              error += errorBIC[language];
+              error += "</li>";
+            }
+          });         
+
+
+		  webform.find(".check_name").each(function () {
+            var input = $(this);
+            var value = input.val();
+
+            // Strip dashes, dots and spaces. .replace(''', "'");
+             value = encodeURI(value).replace("%20",' ')
+            $(this).val(value);
+ 
+		  });
+
+          webform.find(".check-rijksregisternummer").each(function () {
+            var input = $(this);
+            var value = input.val();
+
+  // Get value of ik_ben field
+  /*var ikBenValue = document.getElementById('edit-ik-ben').value;               webform.find('select[name="ik_ben"]').val();*/
+var ikBenEl = document.getElementById('edit-ik-ben');
+var ikBenValue = ikBenEl ? ikBenEl.value : '';
+
+
+ console.log("Valeur sélectionnée :",ikBenValue );
+
+  // If value is empty or "Student of andere", skip validation
+  if ( ikBenValue === "Student of andere" || ikBenValue === "Studentofandere") {
+    return;
+  }
+
+            // Strip dashes, dots and spaces.
+            value = value.replace(/-|\.| /g, '');
+           $(this).val(value);
+
+            // Check number.
+            if (!helper.isRijksregisternummerValid(value)) {
+              error += "<li>";
+              error += errorRijksregisternummer[language];
+              error += "</li>";
+            }
+          });
+		
+		 webform.find(".check-KBOnummer").each(function () {
+            var input = $(this);
+            var value = input.val();
+
+            // Strip dashes, dots and spaces.
+            value = value.replace(/-|\.| /g, '');
+           $(this).val(value);
+
+            // Check number.
+            if (!helper.isKBOnummerValid(value)) {
+              error += "<li>";
+              error += errorKBOnummer[language];
+              error += "</li>";
+            }
+          });
+
+          webform.find(".check-iban").each(function () {
+            var input = $(this);
+            var value = input.val();
+
+            // Strip dashes, dots and spaces.
+            value = value.replace(/-|\.| /g, '');
+            $(this).val(value);
+            
+            // Check number.
+            if (!helper.isIbanValid(value)) {
+              error += "<li>";
+              error += errorIban[language];
+              error += "</li>";
+            }
+          });
+
+          if (error.length) {
+            var errorDiv = "<div class='js-error' style='margin: 20px 0; border: 1px solid rgba(255, 0, 0, 0.32); background: rgba(255, 0, 0, 0.11);'><ul style='margin: 15px 40px 15px;'>";
+            errorDiv += error;
+            errorDiv += "</ul></div>";
+
+            webform.find(".form-actions").prepend(errorDiv);
+
+            return false;
+          }
+          else {
+            return true;
+          }
+        }
+      };
+
+      // Webform validation. This cannot be done through a simple event.preventDefault()
+      // on the form, because the file upload callbacks will then be removed and
+      // never applied again. Work around catching the click on the submit button
+      // or pressing enter in the form.
+
+          if ($(".check-rijksregisternummer").length || $(".check-iban").length || $(".check-KBOnummer").length) {
+            var webform = $(".webform-submission-form");
+
+            // On clicking the submit button.
+            webform.find(".form-actions .form-submit").click(function (e) {
+              var validated = helper.validate(webform);
+              if (!validated) {
+                e.preventDefault();
+              }
+            });
+
+            webform.find("input").keypress(function (e) {
+              var key = e.which;
+              // On pressing enter.
+              if (key == 13) {
+                if (!helper.validate(webform)) {
+                  e.preventDefault();
+                }
+              }
+            });
+          }
+  });
+  </script>
+
+<script type="text/javascript">
+
+/* Dan le 15-03-2022 */
+(function (factory) {
+	if (typeof define === 'function' && define.amd) {
+		// AMD (Register as an anonymous module)
+		define(['jquery'], factory);
+	} else if (typeof exports === 'object') {
+		// Node/CommonJS
+		module.exports = factory(require('jquery'));
+	} else {
+		// Browser globals
+		factory(jQuery);
+	}
+}(function ($) {
+
+	var pluses = /\+/g;
+
+	function encode(s) {
+		return config.raw ? s : encodeURIComponent(s);
+	}
+
+	function decode(s) {
+		return config.raw ? s : decodeURIComponent(s);
+	}
+
+	function stringifyCookieValue(value) {
+		return encode(config.json ? JSON.stringify(value) : String(value));
+	}
+
+	function parseCookieValue(s) {
+		if (s.indexOf('"') === 0) {
+			// This is a quoted cookie as according to RFC2068, unescape...
+			s = s.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+		}
+
+		try {
+			// Replace server-side written pluses with spaces.
+			// If we can't decode the cookie, ignore it, it's unusable.
+			// If we can't parse the cookie, ignore it, it's unusable.
+			s = decodeURIComponent(s.replace(pluses, ' '));
+			return config.json ? JSON.parse(s) : s;
+		} catch(e) {}
+	}
+
+	function read(s, converter) {
+		var value = config.raw ? s : parseCookieValue(s);
+		return $.isFunction(converter) ? converter(value) : value;
+	}
+
+	var config = $.cookie = function (key, value, options) {
+
+		// Write
+
+		if (arguments.length > 1 && !$.isFunction(value)) {
+			options = $.extend({}, config.defaults, options);
+
+			if (typeof options.expires === 'number') {
+				var days = options.expires, t = options.expires = new Date();
+				t.setMilliseconds(t.getMilliseconds() + days * 864e+5);
+			}
+
+			return (document.cookie = [
+				encode(key), '=', stringifyCookieValue(value),
+				options.expires ? '; expires=' + options.expires.toUTCString() : '', // use expires attribute, max-age is not supported by IE
+				options.path    ? '; path=' + options.path : '',
+				options.domain  ? '; domain=' + options.domain : '',
+				options.secure  ? '; secure' : ''
+			].join(''));
+		}
+
+		// Read
+
+		var result = key ? undefined : {},
+			// To prevent the for loop in the first place assign an empty array
+			// in case there are no cookies at all. Also prevents odd result when
+			// calling $.cookie().
+			cookies = document.cookie ? document.cookie.split('; ') : [],
+			i = 0,
+			l = cookies.length;
+
+		for (; i < l; i++) {
+			var parts = cookies[i].split('='),
+				name = decode(parts.shift()),
+				cookie = parts.join('=');
+
+			if (key === name) {
+				// If second argument (value) is a function it's a converter...
+				result = read(cookie, value);
+				break;
+			}
+
+			// Prevent storing a cookie that we couldn't decode.
+			if (!key && (cookie = read(cookie)) !== undefined) {
+				result[name] = cookie;
+			}
+		}
+
+		return result;
+	};
+
+	config.defaults = {};
+
+	$.removeCookie = function (key, options) {
+		// Must not alter options, thus extending a fresh object...
+		$.cookie(key, '', $.extend({}, options, { expires: -1 }));
+		return !$.cookie(key);
+	};
+
+}));
+
+/* ********** pour le Campagne QRcode param correction ************* */
+
+(function(){
+  // Lire la query string
+  const params = new URLSearchParams(window.location.search);
+
+  // Vérifier si les paramètres pk sont présents
+  const hasPk =
+    params.has('pk_campaign') ||
+    params.has('pk_source') ||
+    params.has('pk_medium') ||
+    params.has('pk_term') ||
+    params.has('pk_content');
+
+  if (!hasPk) return;
+
+  // Détection de la langue dans l'URL
+  const path = window.location.pathname;
+  let lang = '';
+
+  if (path.startsWith('/fr/')) lang = 'FR';
+  else if (path.startsWith('/nl/')) lang = 'NL';
+  else if (path.startsWith('/de/')) lang = 'DE';
+
+  // Construire la nouvelle query avec les paramètres mtm_
+  const newParams = new URLSearchParams(window.location.search);
+
+  if (params.has('pk_campaign')) {
+    newParams.set('mtm_campaign', params.get('pk_campaign'));
+    newParams.delete('pk_campaign');
+  }
+
+  if (params.has('pk_source')) {
+    let source = params.get('pk_source');
+    // Ajout du suffixe _FR/_NL/_DE
+    if (lang) source = source + '_' + lang;
+    newParams.set('mtm_source', source);
+    newParams.delete('pk_source');
+  }
+
+  if (params.has('pk_medium')) {
+    newParams.set('mtm_medium', params.get('pk_medium'));
+    newParams.delete('pk_medium');
+  }
+
+  if (params.has('pk_term')) {
+    newParams.set('mtm_keyword', params.get('pk_term'));
+    newParams.delete('pk_term');
+  }
+
+  if (params.has('pk_content')) {
+    newParams.set('mtm_content', params.get('pk_content'));
+    newParams.delete('pk_content');
+  }
+
+  // Construire la nouvelle URL
+  const newUrl = window.location.pathname + '?' + newParams.toString();
+
+  // Remplacer l'URL sans rechargement
+  history.replaceState(null, '', newUrl);
+})();
+/* *********************** */
+</script>
+
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  
+  // Consentement requis avant tracking
+/*  Déjà présent là https://cdn.gcloud.belgium.be
+_paq.push(['requireConsent']);
+  _paq.push(['disableCookies']);*/
+  _paq.push(['enableLinkTracking']);
+  
+  (function() {
+    var u="https://matomo.bosa.be/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '496']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (!document.querySelector('meta[name="google-site-verification"]')) {
+    const meta = document.createElement('meta');
+    meta.setAttribute('name', 'google-site-verification');
+    meta.setAttribute('content', 'nsg6qXWGtVfiIp4NtDC4aJyLuo8mDtTY0NXd0IXzQZY');
+    document.head.appendChild(meta);
+  }
+});
+</script>
+
+<meta property="og:image" content="/sites/default/files/Schermafbeelding%202022-01-14%20om%2010.12.38.png" />
+<meta name="image_src" content="/sites/default/files/Schermafbeelding%202022-01-14%20om%2010.12.38.png" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://www.onva-rjv.fgov.be/nl/arbeiders/vakantieduur/berekening-vakantiedagen",
+            "breadcrumb": {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://www.onva-rjv.fgov.be/nl"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Arbeiders",
+                        "item": "https://www.onva-rjv.fgov.be/nl"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "Vakantieduur",
+                        "item": "https://www.onva-rjv.fgov.be/nl/vakantieduur"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 4,
+                        "name": "Berekening vakantiedagen",
+                        "item": "https://www.onva-rjv.fgov.be/nl/berekening-vakantiedagen"
+                    }
+                ]
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "RJV - Rijksdienst voor Jaarlijkse Vakantie"
+            },
+            "isAccessibleForFree": "True",
+            "inLanguage": "Nederlands"
+        }
+    ]
+}</script>
+<link rel="icon" href="/sites/default/files/favicon-2_1.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="nl" href="https://www.onva-rjv.fgov.be/nl/berekening-vakantiedagen" />
+<link rel="alternate" hreflang="fr" href="https://www.onva-rjv.fgov.be/fr/ouvriers/duree-de-vacances/calcul-des-jours-de-vacances" />
+<link rel="alternate" hreflang="de" href="https://www.onva-rjv.fgov.be/de/arbeiter/urlaubsdauer/berechnung-urlaubstage" />
+
+  <title>Berekening vakantiedagen</title>
+  <link rel="stylesheet" media="all" href="/sites/default/files/css/css_C5t0v0vtAbbG4vTdjYkFohgnuWhIiYA1CREnfUpsJxc.css?delta=0&amp;language=nl&amp;theme=ocelot_paddle&amp;include=eJx9kuFyhCAMhF8I5ZGYAFGZC8QJ0NY-feN53s30av_BfuuSyQrJQnIzsQcy4YYxNRYHIbDExMU-T-MkXBqWaALzLaEL92tznli_E3vIw0MeHrK6BW2UvgKNUXj1vTUuBr8apXI7yeNqCDbumtkTRc2cuEtgchVD0xlOHFMN_IGyWS6o3HBA4uZWiJFQJ8mrgtJGT_C9_UN1xKEiSFiuTYIQg_TsLy0TSx4yFJgxDlMivHQukH2XWddy5UhZUy4pQZm7Gob6mVpY3nN6bZxdbZtuc_4FV0la18kO0T2z6-uZ-ge8z3WU-qJ7s1AXzyDRrEx01rmfh73Qao71OliTg954jyRsaC90UzkkIJf1TwR3j7Dv0tgWzOrdasNsPVT8AW6KGJA" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_3jHdgKbPPPzl71cWMmwG0-La2-hkRrsxkwj-fvYOG1c.css?delta=1&amp;language=nl&amp;theme=ocelot_paddle&amp;include=eJx9kuFyhCAMhF8I5ZGYAFGZC8QJ0NY-feN53s30av_BfuuSyQrJQnIzsQcy4YYxNRYHIbDExMU-T-MkXBqWaALzLaEL92tznli_E3vIw0MeHrK6BW2UvgKNUXj1vTUuBr8apXI7yeNqCDbumtkTRc2cuEtgchVD0xlOHFMN_IGyWS6o3HBA4uZWiJFQJ8mrgtJGT_C9_UN1xKEiSFiuTYIQg_TsLy0TSx4yFJgxDlMivHQukH2XWddy5UhZUy4pQZm7Gob6mVpY3nN6bZxdbZtuc_4FV0la18kO0T2z6-uZ-ge8z3WU-qJ7s1AXzyDRrEx01rmfh73Qao71OliTg954jyRsaC90UzkkIJf1TwR3j7Dv0tgWzOrdasNsPVT8AW6KGJA" />
+<link rel="stylesheet" media="print" href="/sites/default/files/css/css_jem6IxzeQ_H16o-ekDwqW3hZyOj6HwJGyUUc6_x0nvU.css?delta=2&amp;language=nl&amp;theme=ocelot_paddle&amp;include=eJx9kuFyhCAMhF8I5ZGYAFGZC8QJ0NY-feN53s30av_BfuuSyQrJQnIzsQcy4YYxNRYHIbDExMU-T-MkXBqWaALzLaEL92tznli_E3vIw0MeHrK6BW2UvgKNUXj1vTUuBr8apXI7yeNqCDbumtkTRc2cuEtgchVD0xlOHFMN_IGyWS6o3HBA4uZWiJFQJ8mrgtJGT_C9_UN1xKEiSFiuTYIQg_TsLy0TSx4yFJgxDlMivHQukH2XWddy5UhZUy4pQZm7Gob6mVpY3nN6bZxdbZtuc_4FV0la18kO0T2z6-uZ-ge8z3WU-qJ7s1AXzyDRrEx01rmfh73Qao71OliTg954jyRsaC90UzkkIJf1TwR3j7Dv0tgWzOrdasNsPVT8AW6KGJA" />
+
+  
+</head>
+<body  class="node-89 path-node page-node-type-page">
+    <a href="#region-content" class="visually-hidden focusable">
+    Naar de inhoud
+  </a>
+  
+    <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div class="page-wrapper-container">  <div class="page-wrapper">
+
+    
+
+    <header class="header">
+  <div class="header-content">
+    <div class="container-max-xxl">
+              <div class="header__top">
+          <div class="navbar navbar-light navbar-expand-lg">
+            <div class="collapse navbar-collapse">
+                <div id="region-header_top" class="region region--header-top">
+    <div  id="block-topnavigation" class="system-menu-blocktop-navigation">
+  
+        
+            <ul class="navbar-nav menu--main">
+                      <li class="nav-item menu__item">
+                                <a href="/nl" class="nav-link" data-drupal-link-system-path="&lt;front&gt;">Arbeiders</a>
+                  </li>
+                      <li class="nav-item menu-item--collapsed menu__item">
+                                <a href="/nl/professionals" title="Gaat naar een Landingspagina met een overzicht van alle informatie voor Werkgevers en vakbonden." class="nav-link" data-drupal-link-system-path="node/70">Professionals</a>
+                  </li>
+                      <li class="nav-item menu__item">
+                                <a href="/nl/over-de-rjv" title="Opent een Landingspagina met een overzicht van alle informatie over de RJV." class="nav-link" data-drupal-link-system-path="node/31">Over de RJV</a>
+                  </li>
+                      <li class="nav-item menu__item">
+                                <a href="/nl/bij-ons-werken" title="" class="nav-link" data-drupal-link-system-path="node/196">Bij ons werken</a>
+                  </li>
+                      <li class="nav-item menu-item--collapsed menu__item">
+                                <a href="/nl/contact" title="" class="nav-link" data-drupal-link-system-path="node/82">Contact</a>
+                  </li>
+                      <li class="nav-item menu__item">
+                                <a href="/nl/opgelet-voor-pogingen-tot-phishing-via-smsen-en-mails-die-in-naam-van-de-rjv-circuleren" class="nav-link" data-drupal-link-system-path="node/19">Verdacht bericht ?</a>
+                  </li>
+          </ul>
+  
+
+
+
+  </div>
+
+  </div>
+
+            </div>
+          </div>
+        </div>
+      
+      <div class="header__wrapper">
+        <a href="/nl" title="Ga naar de homepage" class="logo">
+          <img fetchpriority="high" src="/sites/default/files/2022-02/logorjv_0.png" alt="RJV - Rijksdienst voor Jaarlijkse Vakantie homepagina" class="img-fluid" />
+
+        </a>
+
+        <button class="navbar-toggler hamburger" type="button" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Menu">
+  <span class="hamburger-text">Menu</span>
+  <span class="hamburger-box">
+    <span class="hamburger-inner"></span>
+  </span>
+</button>
+
+        <div class="navbar navbar-light navbar-expand-lg">
+          <div class="collapse navbar-collapse" id="main-navbar">
+                          <div class="d-lg-none">
+                  <div id="region-header_bottom_mobile" class="region region--header-bottom-mobile">
+    <div role="navigation"  id="block-main-navigation-below-logo-mobile" class="system-menu-blockmain">
+  
+        
+            <ul class="navbar-nav menu--main">
+                      <li class="nav-item menu-item--expanded dropdown menu__item">
+                                              <a href="/nl/mijn-vakantierekening" class="dropdown-toggle nav-link  " role="button"  aria-expanded="false" data-menu="clickable">
+
+                Mijn vakantierekening
+              </a>
+                                    <ul class="dropdown-menu">
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/mijn-rekeningnummer-meedelen" data-drupal-link-system-path="node/138">Mijn rekeningnummer meedelen</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/mijn-vakantierekening/attesten-aanvragen" title="Aanvragen van vakantie-attest, voorlopig attest, fiscale fiche 281.10, rekeninguitreksel." data-drupal-link-system-path="node/140">Attesten aanvragen</a>
+                  </li>
+          </ul>
+  
+                  </li>
+                      <li class="nav-item menu__item">
+                                <a href="/nl/mijn-rekeningnummer-meedelen" class="nav-link" data-drupal-link-system-path="node/138">Mijn rekeningnummer meedelen</a>
+                  </li>
+                      <li class="nav-item menu__item">
+                                <a href="/nl/mijn-vakantierekening/attesten-aanvragen" class="nav-link" data-drupal-link-system-path="node/140">Attesten aanvragen</a>
+                  </li>
+                      <li class="nav-item menu-item--expanded dropdown menu__item">
+                                              <a href="/nl/arbeiders/vakantiegeld" class="dropdown-toggle nav-link  " role="button"  aria-expanded="false" data-menu="clickable">
+
+                Vakantiegeld
+              </a>
+                                    <ul class="dropdown-menu">
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/vakantiegeld/berekening-vakantiegeld" data-drupal-link-system-path="node/88">Berekening vakantiegeld</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/vakantiegeld/bepaling-van-het-fictief-dagloon" data-drupal-link-system-path="node/186">Bepaling van het fictief dagloon</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/vakantiegeld/heb-ik-recht-op-vakantiegeld" data-drupal-link-system-path="node/248">Heb ik recht op vakantiegeld?</a>
+                  </li>
+          </ul>
+  
+                  </li>
+                      <li class="nav-item menu-item--expanded dropdown menu__item">
+                                              <a href="/nl/vakantieduur" class="dropdown-toggle nav-link  " role="button"  aria-expanded="false" data-menu="clickable">
+
+                Vakantieduur
+              </a>
+                                    <ul class="dropdown-menu">
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/berekening-vakantiedagen" data-drupal-link-system-path="node/89" class="is-active" aria-current="page">Berekening vakantiedagen</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/ik-werk-parttime-zet-mijn-vakantiedagen-om-naar-mijn-huidige-werkregeling-vakantiedagen-converter" title="" data-drupal-link-system-path="node/3">Ik werk parttime: zet mijn vakantiedagen om naar mijn huidige werkregeling (vakantiedagen converter)</a>
+                  </li>
+          </ul>
+  
+                  </li>
+                      <li class="nav-item menu-item--expanded dropdown menu__item">
+                                              <a href="/nl/arbeiders/wat-in-geval-van" class="dropdown-toggle nav-link  " role="button"  aria-expanded="false" data-menu="clickable">
+
+                Wat in geval van ...
+              </a>
+                                    <ul class="dropdown-menu dropdown-menu-lg-right">
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/inactiviteit-ziekte-zwangerschap" data-drupal-link-system-path="node/67">Inactiviteit (ziekte, zwangerschap, ...)</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/loonbeslag" title="Gedetailleerde uitleg voor werknemers waarvan het loon in beslag is genomen." data-drupal-link-system-path="node/64">Loonbeslag</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/verandering-van-statuut" data-drupal-link-system-path="node/66">Verandering van statuut</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/pensioen" data-drupal-link-system-path="node/65">Pensioen</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/ontslag" data-drupal-link-system-path="node/62">Ontslag</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/overlijden" data-drupal-link-system-path="node/63">Overlijden</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/grensarbeider" title="Gedetailleerde beschrijving voor werknemers die werken in België, maar wonen in het buitenland, of wonen en België en werken in het buitenland." data-drupal-link-system-path="node/68">Grensarbeider</a>
+                  </li>
+                      <li class="dropdown-item menu-item--collapsed menu__item">
+                                <a href="/nl/wat-in-geval-van/herbeginnen-of-aanvullende-vakantie" title="Gedetailleerde beschrijving voor werknemers die aanvullende vakantie willen aanvragen." data-drupal-link-system-path="node/69">(Her)beginnen of aanvullende vakantie</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/beroep-aantekenen" data-drupal-link-system-path="node/84">Hoe beroep aantekenen?</a>
+                  </li>
+          </ul>
+  
+                  </li>
+          </ul>
+  
+
+
+
+  </div>
+
+  </div>
+
+              </div>
+                        
+  <div class="paddle-search-form-1 paddle-search-form" id="block-searchform" data-drupal-selector="paddle-search-form-1" novalidate="novalidate">
+    
+    
+        
+          <form action="/nl/arbeiders/vakantieduur/berekening-vakantiedagen" method="post" id="paddle-search-form-1" accept-charset="UTF-8">
+      <div class="search-wrapper js-form-wrapper form-group" data-drupal-selector="edit-search-wrapper" id="edit-search-wrapper">
+<div class="js-form-item form-item js-form-type-search-api-autocomplete form-type-search-api-autocomplete js-form-item-search form-item-search form-no-label form-group">
+      
+<label for="edit-search" class="sr-only">
+    Zoeken
+      </label>
+        <input autocomplete="off" data-drupal-selector="edit-search" data-search-api-autocomplete-search="search" class="form-autocomplete form-text form-control" data-autocomplete-path="/nl/search_api_autocomplete/search?display=search_overview&amp;arguments%5B0%5D=faq%2Bfaq_list%2Bpage&amp;tid%5B0%5D=all&amp;nid=1" type="text" id="edit-search" name="search" value="" size="60" maxlength="128" placeholder="Zoeken" />
+
+        </div>
+<input class="btn-secondary button js-form-submit form-submit btn" data-drupal-selector="edit-submit" type="submit" id="edit-submit" name="op" value="Zoeken" />
+</div>
+  <input autocomplete="off" data-drupal-selector="form-4opneoxgjvjmpmowei5ryptabbci2ckvhbfo-b9kdu" type="hidden" name="form_build_id" value="form-4opNeoXGJVjMpMOwEi5RYptaBBCI2ckvhBfO--b9KdU" class="form-control" />
+<input data-drupal-selector="edit-paddle-search-form-1" type="hidden" name="form_id" value="paddle_search_form_1" class="form-control" />
+
+</form>
+
+      </div>
+
+
+          </div>
+
+                      
+          
+                      
+  <div id="block-language-dropdown">
+    
+    
+        
+            <div class="dropbutton-wrapper">
+    <div class="dropbutton-widget">
+      <ul class="dropdown-language-item dropbutton"><li><span class="language-link active-language">NL</span></li><li><a href="/fr/ouvriers/duree-de-vacances/calcul-des-jours-de-vacances" class="language-link" hreflang="fr">FR</a></li><li><a href="/de/arbeiter/urlaubsdauer/berechnung-urlaubstage" class="language-link" hreflang="de">DE</a></li></ul>
+    </div>
+  </div>
+
+      </div>
+
+                  </div>
+      </div>
+
+              <div class="header__bottom">
+          <div class="navbar navbar-light navbar-expand-lg">
+            <div class="collapse navbar-collapse">
+                <div id="region-header_bottom" class="region region--header-bottom">
+    <div role="navigation"  id="block-main-navigation-below-logo" class="system-menu-blockmain">
+  
+        
+            <ul class="navbar-nav menu--main">
+                      <li class="nav-item menu-item--expanded dropdown menu__item">
+                                              <a href="/nl/mijn-vakantierekening" class="dropdown-toggle nav-link  " role="button"  aria-expanded="false" data-menu="clickable">
+
+                Mijn vakantierekening
+              </a>
+                                    <ul class="dropdown-menu">
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/mijn-rekeningnummer-meedelen" data-drupal-link-system-path="node/138">Mijn rekeningnummer meedelen</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/mijn-vakantierekening/attesten-aanvragen" title="Aanvragen van vakantie-attest, voorlopig attest, fiscale fiche 281.10, rekeninguitreksel." data-drupal-link-system-path="node/140">Attesten aanvragen</a>
+                  </li>
+          </ul>
+  
+                  </li>
+                      <li class="nav-item menu__item">
+                                <a href="/nl/mijn-rekeningnummer-meedelen" class="nav-link" data-drupal-link-system-path="node/138">Mijn rekeningnummer meedelen</a>
+                  </li>
+                      <li class="nav-item menu__item">
+                                <a href="/nl/mijn-vakantierekening/attesten-aanvragen" class="nav-link" data-drupal-link-system-path="node/140">Attesten aanvragen</a>
+                  </li>
+                      <li class="nav-item menu-item--expanded dropdown menu__item">
+                                              <a href="/nl/arbeiders/vakantiegeld" class="dropdown-toggle nav-link  " role="button"  aria-expanded="false" data-menu="clickable">
+
+                Vakantiegeld
+              </a>
+                                    <ul class="dropdown-menu">
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/vakantiegeld/berekening-vakantiegeld" data-drupal-link-system-path="node/88">Berekening vakantiegeld</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/vakantiegeld/bepaling-van-het-fictief-dagloon" data-drupal-link-system-path="node/186">Bepaling van het fictief dagloon</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/vakantiegeld/heb-ik-recht-op-vakantiegeld" data-drupal-link-system-path="node/248">Heb ik recht op vakantiegeld?</a>
+                  </li>
+          </ul>
+  
+                  </li>
+                      <li class="nav-item menu-item--expanded dropdown menu__item">
+                                              <a href="/nl/vakantieduur" class="dropdown-toggle nav-link  " role="button"  aria-expanded="false" data-menu="clickable">
+
+                Vakantieduur
+              </a>
+                                    <ul class="dropdown-menu">
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/berekening-vakantiedagen" data-drupal-link-system-path="node/89" class="is-active" aria-current="page">Berekening vakantiedagen</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/ik-werk-parttime-zet-mijn-vakantiedagen-om-naar-mijn-huidige-werkregeling-vakantiedagen-converter" title="" data-drupal-link-system-path="node/3">Ik werk parttime: zet mijn vakantiedagen om naar mijn huidige werkregeling (vakantiedagen converter)</a>
+                  </li>
+          </ul>
+  
+                  </li>
+                      <li class="nav-item menu-item--expanded dropdown menu__item">
+                                              <a href="/nl/arbeiders/wat-in-geval-van" class="dropdown-toggle nav-link  " role="button"  aria-expanded="false" data-menu="clickable">
+
+                Wat in geval van ...
+              </a>
+                                    <ul class="dropdown-menu dropdown-menu-lg-right">
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/inactiviteit-ziekte-zwangerschap" data-drupal-link-system-path="node/67">Inactiviteit (ziekte, zwangerschap, ...)</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/loonbeslag" title="Gedetailleerde uitleg voor werknemers waarvan het loon in beslag is genomen." data-drupal-link-system-path="node/64">Loonbeslag</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/verandering-van-statuut" data-drupal-link-system-path="node/66">Verandering van statuut</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/pensioen" data-drupal-link-system-path="node/65">Pensioen</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/ontslag" data-drupal-link-system-path="node/62">Ontslag</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/overlijden" data-drupal-link-system-path="node/63">Overlijden</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/grensarbeider" title="Gedetailleerde beschrijving voor werknemers die werken in België, maar wonen in het buitenland, of wonen en België en werken in het buitenland." data-drupal-link-system-path="node/68">Grensarbeider</a>
+                  </li>
+                      <li class="dropdown-item menu-item--collapsed menu__item">
+                                <a href="/nl/wat-in-geval-van/herbeginnen-of-aanvullende-vakantie" title="Gedetailleerde beschrijving voor werknemers die aanvullende vakantie willen aanvragen." data-drupal-link-system-path="node/69">(Her)beginnen of aanvullende vakantie</a>
+                  </li>
+                      <li class="dropdown-item menu__item">
+                                <a href="/nl/wat-in-geval-van/beroep-aantekenen" data-drupal-link-system-path="node/84">Hoe beroep aantekenen?</a>
+                  </li>
+          </ul>
+  
+                  </li>
+          </ul>
+  
+
+
+
+  </div>
+
+  </div>
+
+            </div>
+          </div>
+        </div>
+          </div>
+  </div>
+
+  <div class="amorphic">
+    <img src="/themes/custom/ocelot_paddle/assets/images/amorphic.svg" alt=""/>
+  </div>
+</header>
+
+    
+
+        
+
+    <main>
+      <a id="main-content" tabindex="-1"></a>
+        <div id="region-breadcrumb" class="region region--breadcrumb">
+    <div class="container-max-xxl">
+      
+  <div id="block-ocelot-paddle-breadcrumbs">
+    
+    
+        
+            <div>
+    <h2 id="system-breadcrumb" class="visually-hidden">U bent hier</h2>
+    <ol class="breadcrumb">
+                      <li class="breadcrumb-item  ">
+                                <a href="/nl"><i class="fas fa-home" aria-hidden="true"></i><span class="visually-hidden">Home</span></a>
+                  </li>
+                              <li class="breadcrumb-item  ">
+                                <a href="/nl">Arbeiders</a>
+                  </li>
+                              <li class="breadcrumb-item  ">
+                                <a href="/nl/vakantieduur">Vakantieduur</a>
+                  </li>
+                              <li class="breadcrumb-item  active">
+                                Berekening vakantiedagen
+                  </li>
+                  </ol>
+  </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+      <div class="region-wrapper--content">
+
+                  <div class="container-max-xxl">
+              <div id="region-content_top" class="region region--content-top">
+    
+  </div>
+
+          </div>
+        
+        <div class="container-max-xxl">
+                        <div id="region-content" class="region region--content">
+    
+  <div id="block-ocelot-paddle-page-title" class="node-page-title">
+    
+    
+        
+          
+      <h1>Berekening vakantiedagen</h1>
+  
+
+      </div>
+<div data-drupal-messages-fallback class="hidden"></div>
+
+  <div id="block-ocelot-paddle-content">
+    
+    
+        
+          <article data-history-node-id="89" class="no-image node node--page node--page--full view-mode--full" role="presentation">
+
+  
+    
+
+  
+  <div>
+      <div class="layout-builder layout layout--onecol" style="">
+    <div  class="layout__region layout__region--content">
+      
+  <div class="paddle-component-wrapper paddle-components-text-block-wrapper" id="paddle_components_text_block_b38e5968-a8f0-477d-8a7d-7ccb2af6ffec">
+    
+    
+        
+              <div class="paddle-component paddle-component--text-block">
+<div  class="paddle-component paddle-component--top-section text">
+                  Bepaling van de vakantieduur
+          </div>
+    <div class="paddle-component--body-section"><p>Het aantal wettelijke vakantiedagen wordt bepaald in functie van het aantal gepresteerde arbeidsdagen en gelijkgestelde inactiviteitsdagen. Onderstaande tabel geeft het resultaat weer. Arbeidsdagen zijn alle dagen waarop u gewerkt hebt of normaal zou gewerkt hebben, inclusief uw vakantiedagen en gelijkgestelde dagen zoals ziektedagen. Alle dagen zijn uitgedrukt in een voltijds vijfdagenstelsel.</p>
+
+<table>
+	<thead>
+		<tr>
+			<th>Arbeidsdagen</th>
+			<th>Vakantiedagen</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>231 en meer</td>
+			<td>20</td>
+		</tr>
+		<tr>
+			<td>221 tot 230</td>
+			<td>19</td>
+		</tr>
+		<tr>
+			<td>212 tot 220</td>
+			<td>18</td>
+		</tr>
+		<tr>
+			<td>202 tot 211</td>
+			<td>17</td>
+		</tr>
+		<tr>
+			<td>192 tot 201</td>
+			<td>16</td>
+		</tr>
+		<tr>
+			<td>182 tot 191</td>
+			<td>15</td>
+		</tr>
+		<tr>
+			<td>163 tot 181</td>
+			<td>14</td>
+		</tr>
+		<tr>
+			<td>154 tot 162</td>
+			<td>13</td>
+		</tr>
+		<tr>
+			<td>144 tot 153</td>
+			<td>12</td>
+		</tr>
+		<tr>
+			<td>135 tot 143</td>
+			<td>11</td>
+		</tr>
+		<tr>
+			<td>125 tot 134</td>
+			<td>10</td>
+		</tr>
+		<tr>
+			<td>106 tot 124</td>
+			<td>9</td>
+		</tr>
+		<tr>
+			<td>97 tot 105</td>
+			<td>8</td>
+		</tr>
+		<tr>
+			<td>87 tot 96</td>
+			<td>7</td>
+		</tr>
+		<tr>
+			<td>77 tot 86</td>
+			<td>6</td>
+		</tr>
+		<tr>
+			<td>64 tot 76</td>
+			<td>5</td>
+		</tr>
+		<tr>
+			<td>48 tot 63</td>
+			<td>4</td>
+		</tr>
+		<tr>
+			<td>39 tot 47</td>
+			<td>3</td>
+		</tr>
+		<tr>
+			<td>20 tot 38</td>
+			<td>2</td>
+		</tr>
+		<tr>
+			<td>10 tot 19</td>
+			<td>1</td>
+		</tr>
+		<tr>
+			<td>
+			<p>0 tot 9</p>
+			</td>
+			<td>
+			<p>0</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+  </div>
+  
+      </div>
+
+  <div class="paddle-component-wrapper paddle-components-text-block-wrapper" id="paddle_components_text_block_7492d943-65da-47d0-b769-dd5302f84bed">
+    
+    
+        
+              <div class="paddle-component paddle-component--text-block">
+<div  class="paddle-component paddle-component--top-section text">
+                  Maximale duur
+          </div>
+    <div class="paddle-component--body-section"><p>Het maximaal aantal wettelijke vakantiedagen waarop u recht kunt hebben, is vastgesteld op 24 werkdagen per jaar bij een tewerkstelling in het zesdagenweekstelsel of 4 weken vakantie per jaar in eender welk regime.</p>
+
+<table>
+	<thead>
+		<tr>
+			<th>
+			<p>Arbeidsstelsel</p>
+			</th>
+			<th>
+			<p>Maximum aantal dagen per jaar</p>
+			</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>
+			<p>6 dagen / week</p>
+			</td>
+			<td>
+			<p>24 dagen of vier weken vakantie</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>5 dagen / week</p>
+			</td>
+			<td>
+			<p>20</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>4 dagen / week</p>
+			</td>
+			<td>
+			<p>16</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>3 dagen / week</p>
+			</td>
+			<td>
+			<p>12</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>2 dagen / week</p>
+			</td>
+			<td>
+			<p>8</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>1 dag / week</p>
+			</td>
+			<td>
+			<p>4</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+  </div>
+  
+      </div>
+
+  <div class="color-palettes-3" id="25e6179e-7f47-48e3-a2f8-16a52de957f9">
+    
+    
+        
+          
+<div class="field field--html field--type--string-long">
+  
+  <div class="items">
+          <div class="item"><a href="https://covaworker.socialsecurity.be" target="_new"><div class="banner">
+  <div class="banner__inner">
+    <div class="banner__content_onva">
+      <div class="titre2">Wilt u de gegevens over uw vakantiegeld raadplegen?</div>
+      	<div class="lien"><u>Log in op</u> de onlinedienst 'Mijn vakantierekening' (voor de arbeiders en niet-zelfstandige kunstenaars) en klik op de knop ‘Burger’.
+		</div>
+    </div>
+  </div>
+</div></a></div>
+      </div>
+</div>
+  <style>.banner{
+background-image: url(/sites/default/files/2022-02/bandeau_PAGE_moncompte_NL.png);
+	background-size:cover;
+	}
+.banner__content_onva .titre2{
+	margin-top:30px;
+	margin-left:50%;
+	font-size:30px; 
+	width:auto; 
+	text-align:left; 
+	color:#005dab; 
+	font-weight:bold;
+	}
+.banner__content_onva .lien{
+	margin-top:25px;
+		margin-left:50%;
+			text-align:left; 
+	color:#333; 
+	font-weight:bolder;}
+	
+	@media only screen and (max-width: 800px) {
+.banner{
+
+	background-image: url(/sites/default/files/2022-02/bandeau_PAGE_moncompte_NL.png);
+	background-size:cover;
+	}
+	.banner__content_onva .titre2{
+	margin-top:10px;
+	margin-left:5px;
+	font-size:18px; 
+	width:auto; 
+	text-align:left; 
+	color:#005dab; 
+	font-weight:bold;
+	}
+	.banner__content_onva .lien{
+	margin-top:5px;
+		margin-left:5px;
+			text-align:left; 
+				font-size:12px;
+	color:#333; 
+	font-weight:bolder;}
+}</style>
+
+      </div>
+
+    </div>
+  </div>
+
+  </div>
+
+</article>
+
+      </div>
+
+  </div>
+
+                  </div>
+
+              </div>
+    </main>
+
+          <footer class="sticky-footer">
+        <div class="amorphic">
+          <img src="/themes/custom/ocelot_paddle/assets/images/amorphic180.svg" alt=""/>
+        </div>
+        <div class="sticky-footer-content">
+                      <div class="region-wrapper--footer">
+    <div class="container-max-xxl">
+        <div id="region-footer" class="region region--footer">
+    <div class="container-max-xxl">
+      
+  <div id="block-richfooter">
+    
+    
+        
+            <div class="layout-builder__custom container_region layout layout-builder layout--fourcol-section row" style="">
+    <div  style="--margin:0px;" class="layout__region layout__region--first col-md-6">
+      
+  <div class="paddle-component-wrapper paddle-components-image-block-wrapper" id="paddle_components_image_block_95df7193-8569-4137-91b7-3d1d2271824d">
+    
+    
+        
+              <div class="paddle-component paddle-component--image-block">    <div class="paddle-component--body-section"><div class="media-frame"><a href="/nl/homepage">  <picture>
+                  <source srcset="/sites/default/files/styles/original_ratio_xxxxl/public/2022-03/RJV_footers_blanc.webp?itok=dX9n-yKs 1x" media="(min-width: 4000px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_xxxl/public/2022-03/RJV_footers_blanc.webp?itok=fUThLan4 1x" media="(min-width: 2000px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_xl/public/2022-03/RJV_footers_blanc.webp?itok=qi-lLFgQ 1x" media="(min-width: 1200px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_lg/public/2022-03/RJV_footers_blanc.webp?itok=e0E18TUE 1x" media="(min-width: 992px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_md/public/2022-03/RJV_footers_blanc.webp?itok=DSOCeuKx 1x" media="(min-width: 768px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_sm/public/2022-03/RJV_footers_blanc.webp?itok=b3IA8xOP 1x" media="(min-width: 576px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_xxxxl/public/2022-03/RJV_footers_blanc.png?itok=dX9n-yKs 1x" media="(min-width: 4000px)" type="image/png" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_xxxl/public/2022-03/RJV_footers_blanc.png?itok=fUThLan4 1x" media="(min-width: 2000px)" type="image/png" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_xl/public/2022-03/RJV_footers_blanc.png?itok=qi-lLFgQ 1x" media="(min-width: 1200px)" type="image/png" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_lg/public/2022-03/RJV_footers_blanc.png?itok=e0E18TUE 1x" media="(min-width: 992px)" type="image/png" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_md/public/2022-03/RJV_footers_blanc.png?itok=DSOCeuKx 1x" media="(min-width: 768px)" type="image/png" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_sm/public/2022-03/RJV_footers_blanc.png?itok=b3IA8xOP 1x" media="(min-width: 576px)" type="image/png" width="368" height="151"/>
+                  <img loading="lazy" src="/sites/default/files/styles/original_ratio_zero/public/2022-03/RJV_footers_blanc.png?itok=9l0fTP6A" alt="Logo Rjv" class="img-fluid" />
+
+  </picture>
+</a></div>
+</div>
+  </div>
+  
+      </div>
+
+  <div class="paddle-component-wrapper paddle-components-text-block-wrapper footer_contact" id="paddle_components_text_block_d7ddc5d0-a949-47ce-967f-a47c2679fb8b">
+    
+    
+        
+              <div class="paddle-component paddle-component--text-block">    <div class="paddle-component--body-section"><p>Warmoesberg 48<br>
+1000 BRUSSEL<br>
+België</p>
+
+<p><a href="/nl/contact">Contact</a></p>
+
+<p><a href="/nl/bij-ons-werken">Bij ons werken</a></p>
+
+<p><a href="/nl/opgelet-voor-pogingen-tot-phishing-via-smsen-en-mails-die-in-naam-van-de-rjv-circuleren">Verdacht bericht</a></p>
+</div>
+  </div>
+  
+      </div>
+
+    </div>
+
+    <div  style="--margin:0px;" class="layout__region layout__region--second col-md-6">
+      
+  <div class="paddle-component-wrapper paddle-components-navigation-block-wrapper" id="paddle_components_navigation_block_c14859e4-15dd-422f-93d9-4bfbf34cbb7c">
+    
+    
+        
+              <div class="paddle-component paddle-component--navigation-block">
+<div  class="paddle-component paddle-component--top-section text">
+                  <a href="/nl/homepage">Arbeiders</a>
+          </div>
+    <div class="paddle-component--body-section">
+    
+    
+    <ul class="list-unstyled">
+          <li>
+                  <a href="/nl/mijn-vakantierekening">Mijn vakantierekening</a>
+                      </li>
+          <li>
+                  <a href="/nl/mijn-rekeningnummer-meedelen">Mijn rekeningnummer meedelen</a>
+                      </li>
+          <li>
+                  <a href="/nl/attesten-aanvragen">Attesten aanvragen</a>
+                      </li>
+          <li>
+                  <a href="/nl/vakantiegeld">Vakantiegeld</a>
+                      </li>
+          <li>
+                  <a href="/nl/vakantieduur">Vakantieduur</a>
+                      </li>
+          <li>
+                  <a href="/nl/wat-in-geval-van">Wat in geval van ...</a>
+                      </li>
+        </ul>
+  
+
+</div>
+  </div>
+  
+      </div>
+
+    </div>
+
+    <div  style="--margin:0px;" class="layout__region layout__region--third col-md-6">
+      
+  <div class="paddle-component-wrapper paddle-components-text-block-wrapper" id="paddle_components_text_block_cb017e34-ce84-43bc-892c-cfd15b4d50b6">
+    
+    
+        
+              <div class="paddle-component paddle-component--text-block">
+<div  class="paddle-component paddle-component--top-section text">
+                  <a href="/nl/professionals">Professionals</a>
+          </div>
+    <div class="paddle-component--body-section"><p><a data-entity-substitution="canonical" data-entity-type="node" data-entity-uuid="cef06f28-1eeb-4146-bee0-fe28742ffd39" href="/nl/professionals/vakantierekening-werkgever-vakantiebestand" title=" Vakantierekening - Werkgever (Vakantiebestand)">Vakantierekening - Werkgever (Vakantiebestand)</a></p>
+
+<p><a data-entity-substitution="canonical" data-entity-type="node" data-entity-uuid="8e62f8ea-9fbd-49da-bc06-a028f9c9f5be" href="/nl/professionals/aansluiting-werkgever" title="Aansluiting werkgever">Aansluiting werkgever</a></p>
+
+<p><a data-entity-substitution="canonical" data-entity-type="node" data-entity-uuid="c2574539-c1e0-4157-bbdd-88107e348c18" href="/nl/professionals/attesten-en-vakantiedata-doorgeven" title="Attesten en vakantiedata doorgeven">Attesten en vakantiedata doorgeven</a></p>
+
+<p><a data-entity-substitution="canonical" data-entity-type="node" data-entity-uuid="89bb90b2-91d7-4114-9f4b-39d26441dfe3" href="/nl/professionals/de-vakantiefondsen" title="De vakantiefondsen">Bijzondere vakantiefondsen</a></p>
+
+<p><a data-entity-substitution="canonical" data-entity-type="node" data-entity-uuid="55eb6c2c-b296-4930-8e95-306d07b141de" href="/nl/professionals/wetgeving-en-reglementering" title="Wetgeving en reglementering">Wetgeving en reglementering</a></p>
+
+<p><a data-entity-substitution="canonical" data-entity-type="node" data-entity-uuid="c47f4d06-ca40-42a2-80c9-3d745cefd1a4" href="/nl/professionals/vakantierekening-werkgever-faq" title="Vakantierekening – Werkgever – FAQ">Vakantierekening - Werkgever - FAQ</a></p>
+</div>
+  </div>
+  
+      </div>
+
+    </div>
+
+    <div  style="--margin:0px;" class="layout__region layout__region--fourth col-md-6">
+      
+  <div class="paddle-component-wrapper paddle-components-text-block-wrapper" id="paddle_components_text_block_647ed979-c132-4b78-8978-edbb7619ae7d">
+    
+    
+        
+              <div class="paddle-component paddle-component--text-block">
+<div  class="paddle-component paddle-component--top-section text">
+                  <a href="/nl/over-de-rjv">Over de RJV</a>
+          </div>
+    <div class="paddle-component--body-section"><p><a href="/nl/over-de-rjv/missie-visie-en-kernwaarden" data-entity-type="node" data-entity-uuid="64b08da3-deff-47e3-8568-9dcd43e5eaee" data-entity-substitution="canonical" title="Missie, visie en kernwaarden">Missie, visie en kernwaarden</a></p><p><a href="/nl/publicaties-en-cijfers" data-entity-type="node" data-entity-uuid="f53ec59f-d19e-4310-8c68-3a46eefd11c7" title="Publicaties en cijfers">Publicaties en cijfers</a></p><p><a href="/nl/over-de-rjv/persmededelingen" data-entity-type="node" data-entity-uuid="440753bd-9318-43e9-b513-4cdeaa93db44" title="Persmededelingen">Persmededelingen</a></p></div>
+  </div>
+  
+      </div>
+
+  <div class="paddle-component-wrapper paddle-components-text-block-wrapper" id="paddle_components_text_block_2cf6d6b7-2165-414b-b3a4-5a6f0a88044f">
+    
+    
+        
+              <div class="paddle-component paddle-component--text-block">
+<div  class="paddle-component paddle-component--top-section text">
+                  <a href="/nl/contact">Contact</a>
+          </div>
+    <div class="paddle-component--body-section"><p><a href="/nl/contactformulier-arbeiders-kunstenaars-studenten-en-andere">Contactformulier (arbeiders, kunstenaars, studenten en andere)</a></p><p><a href="/nl/node/202">Contactformulier (werkgever en mandaathouders)</a></p><p><a href="/nl/node/172">Klacht indienen</a></p><p><a href="/nl/over-de-rjv/klokkenluidersbeleid" data-entity-type="node" data-entity-uuid="bc895ccf-a59a-4d96-938e-d02fe454766f" data-entity-substitution="canonical" title="Klokkenluidersbeleid">Klokkenluidersbeleid</a></p></div>
+  </div>
+  
+      </div>
+
+    </div>
+  </div>
+  <div class="layout-builder__custom container_region layout-builder layout layout--onecol" style="">
+    <div  style="--margin:0px;" class="layout__region layout__region--content">
+      
+  <div class="paddle-component-wrapper paddle-components-navigation-block-wrapper consent_nl" id="paddle_components_navigation_block_727b054f-12dc-42a8-ad64-6510e357c97a">
+    
+    
+        
+              <div class="paddle-component paddle-component--navigation-block">    <div class="paddle-component--body-section">
+    
+    
+    <ul class="list-unstyled">
+          <li>
+                  <a href="/nl/toegankelijkheidsverklaring">Toegankelijkheidsverklaring</a>
+                      </li>
+          <li>
+                  <a href="/nl/beding-van-afwijzing-van-aansprakelijkheid">Beding van afwijzing van aansprakelijkheid</a>
+                      </li>
+          <li>
+                  <a href="/nl/verklaring-over-de-bescherming-van-persoonsgegevens-gdpr">Persoonsgegevens (GDPR)</a>
+                      </li>
+          <li>
+                  <a href="/nl/sitemap">Sitemap</a>
+                      </li>
+        </ul>
+  
+
+</div>
+  </div>
+  
+      </div>
+
+    </div>
+  </div>
+  <div class="layout-builder__custom container_region subsite_footer layout layout-builder layout--fourcol-section row" style="">
+    <div  style="--margin:0px;" class="layout__region layout__region--first col-md-6">
+      
+  <div class="paddle-component-wrapper paddle-components-image-block-wrapper" id="paddle_components_image_block_174c8c60-aa12-45f4-9e99-e00a6eb96101">
+    
+    
+        
+              <div class="paddle-component paddle-component--image-block">    <div class="paddle-component--body-section"><div class="media-frame">  <picture>
+                  <source srcset="/sites/default/files/styles/original_ratio_xxxxl/public/2022-03/RJV_footers_blanc.webp?itok=dX9n-yKs 1x" media="(min-width: 4000px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_xxxl/public/2022-03/RJV_footers_blanc.webp?itok=fUThLan4 1x" media="(min-width: 2000px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_xl/public/2022-03/RJV_footers_blanc.webp?itok=qi-lLFgQ 1x" media="(min-width: 1200px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_lg/public/2022-03/RJV_footers_blanc.webp?itok=e0E18TUE 1x" media="(min-width: 992px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_md/public/2022-03/RJV_footers_blanc.webp?itok=DSOCeuKx 1x" media="(min-width: 768px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_sm/public/2022-03/RJV_footers_blanc.webp?itok=b3IA8xOP 1x" media="(min-width: 576px)" type="image/webp" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_xxxxl/public/2022-03/RJV_footers_blanc.png?itok=dX9n-yKs 1x" media="(min-width: 4000px)" type="image/png" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_xxxl/public/2022-03/RJV_footers_blanc.png?itok=fUThLan4 1x" media="(min-width: 2000px)" type="image/png" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_xl/public/2022-03/RJV_footers_blanc.png?itok=qi-lLFgQ 1x" media="(min-width: 1200px)" type="image/png" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_lg/public/2022-03/RJV_footers_blanc.png?itok=e0E18TUE 1x" media="(min-width: 992px)" type="image/png" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_md/public/2022-03/RJV_footers_blanc.png?itok=DSOCeuKx 1x" media="(min-width: 768px)" type="image/png" width="368" height="151"/>
+              <source srcset="/sites/default/files/styles/original_ratio_sm/public/2022-03/RJV_footers_blanc.png?itok=b3IA8xOP 1x" media="(min-width: 576px)" type="image/png" width="368" height="151"/>
+                  <img loading="lazy" src="/sites/default/files/styles/original_ratio_zero/public/2022-03/RJV_footers_blanc.png?itok=9l0fTP6A" alt="Logo Rjv" class="img-fluid" />
+
+  </picture>
+</div>
+</div>
+  </div>
+  
+      </div>
+
+    </div>
+
+    <div  style="--margin:0px;" class="layout__region layout__region--second col-md-6">
+      
+  <div class="paddle-component-wrapper paddle-components-text-block-wrapper footer_sub_contact" id="paddle_components_text_block_85e55c6c-360e-4fd9-b74c-a6922a5d721c">
+    
+    
+        
+              <div class="paddle-component paddle-component--text-block">    <div class="paddle-component--body-section"><p>Warmoesberg 48<br>1000 BRUSSEL<br>België</p></div>
+  </div>
+  
+      </div>
+
+    </div>
+
+    <div  style="--margin:0px;" class="layout__region layout__region--third col-md-6">
+      
+  <div class="paddle-component-wrapper paddle-components-text-block-wrapper footer_sub_contact" id="paddle_components_text_block_055cadf3-e16c-46cc-8ca7-aacc1fd7d1dc">
+    
+    
+        
+              <div class="paddle-component paddle-component--text-block">    <div class="paddle-component--body-section"><p><a href="/nl/contact">Contact</a><br><a href="/nl/bij-ons-werken">Bij ons werken</a></p></div>
+  </div>
+  
+      </div>
+
+    </div>
+
+    <div >
+      
+    </div>
+  </div>
+
+      </div>
+
+    </div>
+  </div>
+
+    </div>
+  </div>
+          <div class="footer-copyright-wrapper">
+  <div class="container-max-xxl">
+    <div class="footer-copyright">
+      <a href="https://www.paddle.be" class="paddle-link" title="Paddle CMS Platform" target="_blank">
+        <img src="/themes/custom/ocelot_paddle/assets/images/logo.svg" alt="paddle.be"/>
+      </a>
+    </div>
+  </div>
+</div>
+        </div>
+      </footer>
+      </div>
+</div>
+
+  </div>
+
+  
+  <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"nl\/","currentPath":"node\/89","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"nl"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"ajaxPageState":{"libraries":"eJx9k2uSnDAMhC8E46pcyCXbGlCNbFGyvVly-gjmsSGz7B8K-mtkITVADshPLAF4iDdM1EQ9xCiaSIp73V2uKqVhSUMUuRH6uD82H1jsPXV3eXzI40M2t6JL2hfgS1JZQm9NyoDdv-rkhQlKRJ-hSRb3AxsYVul2aCdOduhVukZhXzE2a_KJE9UoH6irk4LGB4nI0vwCKTG6rayB0i6B4c_6A7VvGCuCxvncpAgpas_h1HIVzWOGAhOm8UqMp84Zcug62dzOHJStyillKFM3w1h_U4vze51ebYy-tpWpTP_BRcn2-WR30QeVGxZv0s1tl9Gq7ot98NfZ9auN-g3c-76n4osquvdNb4tTSlgPvgR1DgKaDip-tr0pypMN9vPA3mfxL63IlplfowUca6VATG09OBpl9IvwahvjI5HFF_igCbbQbWlbLHiDefkZ9e1-3Fqrwz0_Hhby0JvsX4pt6-BbfagSCdhn-xdhn3t179KlzZjNu9aG2QWo-BdHSn4S","theme":"ocelot_paddle","theme_token":null},"ajaxTrustedUrl":{"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true},"display_top_navigation_mobile":1,"paddle_core":{"release_notifcation":{"class":""}},"data":{"extlink":{"extTarget":true,"extTargetAppendNewWindowDisplay":true,"extTargetAppendNewWindowLabel":"(opens in a new window)","extTargetNoOverride":true,"extNofollow":true,"extTitleNoOverride":false,"extNoreferrer":false,"extFollowNoOverride":true,"extClass":"ext","extLabel":"(dit is een externe link)","extImgClass":false,"extSubdomains":true,"extExclude":"support\\.paddle\\.be","extInclude":"\/sites\/default\/files","extCssExclude":".no-extlink","extCssInclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","extHideIcons":true,"mailtoClass":"0","telClass":"0","mailtoLabel":"(link sends email)","telLabel":"(link is een telefoonnummer)","extUseFontAwesome":true,"extIconPlacement":"append","extPreventOrphan":false,"extFaLinkClasses":"fa fa-external-link-alt","extFaMailtoClasses":"fa fa-envelope-o","extAdditionalLinkClasses":"","extAdditionalMailtoClasses":"","extAdditionalTelClasses":"","extFaTelClasses":"fa fa-phone","allowedDomains":[],"extExcludeNoreferrer":""}},"cookieContentBlocker":{"consentAwareness":{"accepted":{"event":{"name":"click","selector":".agree-button"},"cookie":{"operator":"===","name":"cookie-agreed","value":"2"}},"declined":{"event":{"name":"click","selector":".decline-button"},"cookie":{"operator":"===","name":"cookie-agreed","value":"0"}},"change":{"event":{"name":"click","selector":".eu-cookie-withdraw-tab"}}},"categories":[]},"ckeditorAccordion":{"accordionStyle":{"collapseAll":1,"keepRowsOpen":0,"animateAccordionOpenAndClose":1,"openTabsWithHash":0,"allowHtmlInTitles":1}},"eu_cookie_compliance_matomo":{"matomo_tracking_script":false,"categories":[]},"eu_cookie_compliance":{"popup_enabled":false,"unverified_scripts":[]},"paddle_font_resize":{"font_size_small":"14","font_size_normal":"18","font_size_large":"22","font_size_cookie_allowed":false},"user":{"uid":0,"permissionsHash":"931bfea7fb9d4abb3900bcdc62b6deae60148a8a55fe38555e465400c160b0a6"}}</script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0" data-cookieconsent="ignore"></script>
+<script src="/sites/default/files/js/js_GylsHt99VGZgrxMvVleNHYHl8gbE3aMHqq4SBmy-JAo.js?scope=footer&amp;delta=1&amp;language=nl&amp;theme=ocelot_paddle&amp;include=eJx9kWuOwzAIhC9k19JeCBGbpijEWJh029tvHlWraFf7x7LnA2aEkRMyjKIDSsgTFXY1wJzVCmtN79vlalqdaglZdWKCvD8dBtG1z9Ihx5ccX_JabZSKLQ3lUkzbsLhrDbTAe87chLFmghldZ03_sKCZRB0aliKUNq51tbvsdrETWr6Fg8JgOlEF4Tql7Yj5RnumF39398-g_oFG6XcMvZMZFzrX0cN3A57HeOXHiQnWccGRYv9mXxPYiXYSyv4V1z1T7zywsD9PFc4zQVN5XlnkTLRBxTuP6OsHQeHeBJ_hWAJgY8DFdQ9Pvln9qf8AZY3Ktg" data-cookieconsent="ignore"></script>
+<script src="/modules/contrib/ckeditor_accordion/js/accordion.frontend.min.js?tp0qp4"></script>
+<script src="/sites/default/files/js/js_wk-tauBdU9N_KUk87Z9mytyASMBSOeKOyeFAwtdSoYE.js?scope=footer&amp;delta=3&amp;language=nl&amp;theme=ocelot_paddle&amp;include=eJx9kWuOwzAIhC9k19JeCBGbpijEWJh029tvHlWraFf7x7LnA2aEkRMyjKIDSsgTFXY1wJzVCmtN79vlalqdaglZdWKCvD8dBtG1z9Ihx5ccX_JabZSKLQ3lUkzbsLhrDbTAe87chLFmghldZ03_sKCZRB0aliKUNq51tbvsdrETWr6Fg8JgOlEF4Tql7Yj5RnumF39398-g_oFG6XcMvZMZFzrX0cN3A57HeOXHiQnWccGRYv9mXxPYiXYSyv4V1z1T7zywsD9PFc4zQVN5XlnkTLRBxTuP6OsHQeHeBJ_hWAJgY8DFdQ9Pvln9qf8AZY3Ktg" data-cookieconsent="ignore"></script>
+<script src="/themes/custom/ocelot_paddle/assets/js/ocelot_paddle.base.min.js?v=1" defer></script>
+<script src="/sites/default/files/js/js_TZLmBX6HlynsaN5Remvd0W7A6CJT4CnhkeAyFKgoRMY.js?scope=footer&amp;delta=5&amp;language=nl&amp;theme=ocelot_paddle&amp;include=eJx9kWuOwzAIhC9k19JeCBGbpijEWJh029tvHlWraFf7x7LnA2aEkRMyjKIDSsgTFXY1wJzVCmtN79vlalqdaglZdWKCvD8dBtG1z9Ihx5ccX_JabZSKLQ3lUkzbsLhrDbTAe87chLFmghldZ03_sKCZRB0aliKUNq51tbvsdrETWr6Fg8JgOlEF4Tql7Yj5RnumF39398-g_oFG6XcMvZMZFzrX0cN3A57HeOXHiQnWccGRYv9mXxPYiXYSyv4V1z1T7zywsD9PFc4zQVN5XlnkTLRBxTuP6OsHQeHeBJ_hWAJgY8DFdQ9Pvln9qf8AZY3Ktg" data-cookieconsent="ignore"></script>
+<script src="/modules/custom/paddle_broken_link/js/link-checker.js?tp0qp4" defer></script>
+<script src="/sites/default/files/js/js_ejRV1ulcjm7IFcS1vrI36MF9VpkJqBbdplKmTPuCzPo.js?scope=footer&amp;delta=7&amp;language=nl&amp;theme=ocelot_paddle&amp;include=eJx9kWuOwzAIhC9k19JeCBGbpijEWJh029tvHlWraFf7x7LnA2aEkRMyjKIDSsgTFXY1wJzVCmtN79vlalqdaglZdWKCvD8dBtG1z9Ihx5ccX_JabZSKLQ3lUkzbsLhrDbTAe87chLFmghldZ03_sKCZRB0aliKUNq51tbvsdrETWr6Fg8JgOlEF4Tql7Yj5RnumF39398-g_oFG6XcMvZMZFzrX0cN3A57HeOXHiQnWccGRYv9mXxPYiXYSyv4V1z1T7zywsD9PFc4zQVN5XlnkTLRBxTuP6OsHQeHeBJ_hWAJgY8DFdQ9Pvln9qf8AZY3Ktg" data-cookieconsent="ignore"></script>
+
+      <script>
+  jQuery(document).ready(function () {
+    if (!jQuery("body").hasClass("subsite")) {
+      var federalLangLink = "Andere informatie en diensten: <a href='http://www.belgium.be/nl'>www.belgium.be</a>";
+
+      if (jQuery("html[lang='en']").length) {
+        federalLangLink = "Other information and services: <a href='http://www.belgium.be/en'>www.belgium.be</a>";
+      } else if (jQuery("html[lang='fr']").length) {
+        federalLangLink = "Autres informations et services officiels: <a href='http://www.belgium.be/fr'>www.belgium.be</a>";
+      } else if (jQuery("html[lang='de']").length) {
+        federalLangLink = "Andere offizielle Informationen und Dienste: <a href='http://www.belgium.be/de'>www.belgium.be</a>";
+      }
+
+      var federalHeader =
+        '<div class="federal-header-wrapper" role="banner" aria-label="global-header"><div class="federal-header"><div class="federal-header-more-info"><div class="more-info-text">' +
+        federalLangLink +
+        '</div><div class="more-info-image"><img src="/sites/default/files/2022-03/blgm_beLogo.gif" alt="Logo.be"></div></div></div></div>';
+
+      jQuery(".header").prepend(federalHeader);
+      jQuery("#block-language-dropdown").prependTo(jQuery(".federal-header"));
+    }
+
+
+    /*if (jQuery("html[lang='fr']").length) {
+      jQuery("a.logo[href='/fr'] img").attr("src", jQuery("a.logo[href='/fr'] img").attr("src").replace("logorjv_0", "logo-onva"));
+    }*/
+
+if (jQuery("html[lang='fr']").length) {
+  var $img = jQuery("a.logo[href='/fr'] img");
+  var src = $img.attr("src");
+
+  if (src) {
+    $img.attr("src", src.replace("logorjv_0", "logo-onva"));
+  }
+}
+
+
+    if (jQuery("html[lang='de']").length) {
+      jQuery("a.logo[href='/de'] img").attr("src", jQuery("a.logo[href='/de'] img").attr("src").replace("logorjv_0", "logo-lju"));
+    }
+
+    let page_lang = jQuery("html").attr("lang");
+    switch (page_lang) {
+      case "nl":
+        jQuery(".header .paddle-search-form .form-item input").attr("placeholder", "Wat zoekt u?");
+        break;
+      case "fr":
+        jQuery(".header .paddle-search-form .form-item input").attr("placeholder", "Que cherchez-vous?");
+        break;
+      case "de":
+        jQuery(".header .paddle-search-form .form-item input").attr("placeholder", "Was suchen Sie?");
+        break;
+    }
+  });
+</script>
+
+<script type="text/javascript">
+
+  jQuery(document).ready(function () {
+    // Polyfill for jQuery.isArray (removed in jQuery 3.6+)
+    if (typeof jQuery.isArray === "undefined") {
+      jQuery.isArray =
+        Array.isArray ||
+        function (obj) {
+          return Object.prototype.toString.call(obj) === "[object Array]";
+        };
+    }
+
+    // Append CDN urls to head tag, if we are on a form url, add setTimeout for recaptcha module
+    let regex =
+      /demander-des-attestations|bescheinigungen-anfragen|attesten-aanvragen|klacht-indienen-formulier|beschwerde-mitteilen-formular|formulaire-de-contact|contactformulier|kontaktformular|communiquer-mon-n°-compte|mijn-rekeningnummer-meedelen|formulaire-de-plainte-0|communiquer-mon-n|meine-kontonummer-mitteilen|communiquer-mon-numero-de-compte|formulaire-de-plainte/;
+    let lang = document.getElementsByTagName("html")[0].getAttribute("lang");
+    let headTag = document.getElementsByTagName("head")[0];
+    let cssTag = document.createElement("link");
+    let linkTitle;
+    cssTag.rel = "stylesheet";
+    cssTag.type = "text/css";
+   cssTag.href = "https://cdn.gcloud.belgium.be/" + lang + "/AXep1dOJvW0kGNWZcm6F/style.css";
+    let jsTag = document.createElement("script");
+    jsTag.src = "https://cdn.gcloud.belgium.be/" + lang + "/AXep1dOJvW0kGNWZcm6F/app.js";
+
+    if (window.location.href.match(regex) === null) {
+      headTag.appendChild(cssTag);
+      headTag.appendChild(jsTag);
+    } else {
+      setTimeout(function () {
+        headTag.appendChild(cssTag);
+        headTag.appendChild(jsTag);
+      }, 6000);
+    }
+
+    // Append menu link to admin cookies parameter
+    switch (lang) {
+      case "de":
+        linkTitle = "Cookie - Einstellungen anpassen";
+        break;
+      case "nl":
+        linkTitle = "Cookie - instellingen aanpassen";
+        break;
+      default:
+        linkTitle = "Paramètres des cookies";
+        break;
+    }
+
+    var link = document.createElement("a");
+    link.href = "#";
+    link.innerHTML = linkTitle;
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (window.orejime && typeof window.orejime.show === "function") {
+        window.orejime.show();
+      }
+    });
+
+    jQuery("#menu-display-disclaimer-menu").find("ul.menu").append(jQuery('<li class="menu-item last"></li>').append(link));
+  });  
+  /*.append('<li class="menu-item last"><a href="#" onclick="event.preventDefault(); window.orejime.show(); return false;">' + linkTitle + "</a></li>");*/
+
+
+</script>
+
+<script type="text/javascript">
+  /* v01 */
+  jQuery(document).ready(function () {
+    // --- Styles pour les iframes (plein largeur + petit blanc latéral) ---
+    (function injectMapStyles() {
+      if (document.getElementById("onva-maps-style")) return;
+      var style = document.createElement("style");
+      style.id = "onva-maps-style";
+      style.textContent = `
+      [id^="iframe-"] { padding: 0 10px; box-sizing: border-box; }
+      iframe[data-name="googlemap"] {
+        width: 100%;
+        height: 400px;
+        border: 0;
+        display: block;
+      }
+      @media (min-width: 1200px) {
+        iframe[data-name="googlemap"] { height: 540px; }
+      }
+    `;
+      document.head.appendChild(style);
+    })();
+
+    // Normaliser la langue (ex: "fr-BE" -> "fr")
+    var lang = (document.documentElement.lang || "fr").split("-")[0].toLowerCase();
+
+    // Ne pas continuer si pas de conteneur iframe sur la page
+    if (jQuery("#iframe-0").length === 0 && jQuery("#iframe-1").length === 0) {
+      console.log("[ONVA Maps] Pas de conteneur #iframe-* trouvé — arrêt.");
+      return;
+    }
+
+    // URLs par langue
+    var maps = {
+      fr: [
+        "https://www.google.com/maps/d/embed?mid=1-gjZhy7qqcHxJPqyXJH0AnmUl_s&hl=fr&z=18",
+        "https://www.google.com/maps/d/embed?mid=1hcsQ-ILXCV7OdQKBjrf1jVFf_-A&msa=0&hl=fr&ie=UTF8&t=m&ll=50.81981800000001%2C4.5428469999999965&spn=1.665806%2C3.729858&z=8&output=embed",
+      ],
+      nl: [
+        "https://www.google.com/maps/d/embed?mid=1bqj5ahzEJZP2c76HreFJjKvbQIY&hl=nl&z=18",
+        "https://www.google.com/maps/d/embed?mid=1hcsQ-ILXCV7OdQKBjrf1jVFf_-A&msa=0&hl=nl&ie=UTF8&t=m&ll=50.81981800000001%2C4.5428469999999965&spn=1.665806%2C3.729858&z=8&output=embed",
+      ],
+      de: [
+        "https://www.google.com/maps/d/embed?mid=1vGpcDDwempIOTLgnMcQMyTxRPgg&hl=de&z=18",
+        "https://www.google.com/maps/d/embed?mid=1hcsQ-ILXCV7OdQKBjrf1jVFf_-A&hl=de",
+      ],
+    };
+
+    if (!maps[lang]) {
+      console.warn("[ONVA Maps] Langue inconnue (" + lang + "), fallback FR");
+      lang = "fr";
+    }
+
+    // Création des iframes : on met data-src (pas src) pour respecter opt-in
+    var created = 0;
+    jQuery.each(maps[lang], function (index, url) {
+      var $container = jQuery("#iframe-" + index);
+      if ($container.length === 0) {
+        console.warn("[ONVA Maps] conteneur #iframe-" + index + " introuvable");
+        return;
+      }
+
+      // Nettoyage
+      $container.find("iframe[data-name='googlemap']").remove();
+
+      var ifrm = document.createElement("iframe");
+      // attributes visuels / techniques
+      ifrm.setAttribute("data-name", "googlemap");
+      ifrm.setAttribute("data-type", "opt-in");
+      ifrm.setAttribute("data-src", url); // <-- NOTER : data-src ici, on n'applique pas src tant que pas de consentement
+      ifrm.setAttribute("frameborder", "0");
+      ifrm.setAttribute("scrolling", "no");
+      ifrm.setAttribute("title", "Google Maps - Plan d'accès");
+      // styles via CSS injecté
+      $container.append(ifrm);
+      created++;
+      console.log("[ONVA Maps] iframe préparée (data-src) dans #iframe-" + index + " :", url);
+    });
+
+    console.log("[ONVA Maps] Ifames préparées (en attente de consentement) :", created);
+
+    // Fonction qui applique src depuis data-src (appelée au consentement)
+    function afficherCartesGoogle() {
+      // masquer messages strong éventuels
+      jQuery('[id*="iframe-"]').find("strong").hide();
+
+      var compteur = 0;
+      jQuery('iframe[data-name="googlemap"]').each(function () {
+        var $if = jQuery(this);
+        var ds = $if.attr("data-src");
+        var cur = $if.attr("src");
+
+        if (!ds) {
+          console.warn("[ONVA Maps] iframe sans data-src détectée", this);
+          return;
+        }
+
+        // si src déjà présent on ne recharge pas inutilement
+        if (!cur) {
+          $if.attr("src", ds);
+          compteur++;
+          console.log("[ONVA Maps] Chargement iframe :", ds.substring(0, 80) + (ds.length > 80 ? "..." : ""));
+        } else {
+          console.log("[ONVA Maps] src déjà présent pour :", ds.substring(0, 60));
+        }
+      });
+
+      console.log("[ONVA Maps] Total cartess chargées:", compteur);
+      return compteur;
+    }
+
+    // Lecture du cookie orejime (fonction simple)
+    function getCookie(cname) {
+      var name = cname + "=";
+      var decoded = decodeURIComponent(document.cookie || "");
+      var parts = decoded.split(";");
+      for (var i = 0; i < parts.length; i++) {
+        var c = parts[i].trim();
+        if (c.indexOf(name) === 0) return c.substring(name.length);
+      }
+      return null;
+    }
+
+    // Vérifie cookie initial et applique si accord
+    (function checkInitialConsent() {
+      var orejime = getCookie("orejime");
+      if (!orejime) {
+        console.log("[ONVA Maps] Pas de cookie orejime — cartes en attente du consentement");
+        return;
+      }
+      try {
+        var consent = JSON.parse(orejime);
+        if (consent && consent.googlemap === true) {
+          console.log("[ONVA Maps] Consentement détecté via cookie — chargement des cartes");
+          afficherCartesGoogle();
+        } else {
+          console.log("[ONVA Maps] Consentement googlemap absent ou false dans cookie");
+        }
+      } catch (e) {
+        console.warn("[ONVA Maps] Cookie orejime non-json :", e);
+      }
+    })();
+
+    // Écoute le changement de consentement (orejimeConsent)
+    window.addEventListener("orejimeConsent", function (e) {
+      try {
+        if (e && e.detail && e.detail.services && e.detail.services.googlemap === true) {
+          console.log("[ONVA Maps] Event orejimeConsent: googlemap = true → chargement");
+          afficherCartesGoogle();
+        } else {
+          console.log("[ONVA Maps] Event orejimeConsent reçu mais googlemap ≠ true", e && e.detail);
+        }
+      } catch (err) {
+        console.error("[ONVA Maps] erreur traitement orejimeConsent:", err);
+      }
+    });
+  });
+</script>
+
+<script> /* ****************************************************** le 18/02 */
+  (function() {
+    window._paq = window._paq || [];
+
+    function activerMatomoApresConsent() {
+      window._paq = window._paq || [];
+      _paq.push(['setConsentGiven']);
+      _paq.push(['trackPageView']); // maintenant seulement, on envoie le pageview
+     console.log("Matomo : consentement donné, pageview déjà géré par le CDN");
+    }
+
+    function getCookie(cname) {
+      var name = cname + "=";
+      var decoded = decodeURIComponent(document.cookie || "");
+      var parts = decoded.split(";");
+      for (var i = 0; i < parts.length; i++) {
+        var c = parts[i].trim();
+        if (c.indexOf(name) === 0) return c.substring(name.length);
+      }
+      return null;
+    }
+
+    // 1) Cas où l'utilisateur avait déjà accepté Matomo précédemment (cookie orejime)
+    (function checkInitialMatomoConsent() {
+      var orejime = getCookie("orejime");
+      if (!orejime) {
+        console.log("[Matomo/Orejime] Pas de cookie orejime — Matomo en attente du consentement");
+        return;
+      }
+      try {
+        var consent = JSON.parse(orejime);
+
+        // À adapter selon ta config Orejime : on teste plusieurs noms possibles
+        var matomoAccepted =
+          (consent.matomo === true) ||
+          (consent.analytics === true) ||
+          (consent.statistics === true);
+
+        if (matomoAccepted) {
+          console.log("[Matomo/Orejime] Consentement Matomo via cookie — activation");
+          activerMatomoApresConsent();
+        } else {
+          console.log("[Matomo/Orejime] Matomo non accepté dans le cookie orejime");
+        }
+      } catch (e) {
+        console.warn("[Matomo/Orejime] Cookie orejime non-json ou invalide :", e);
+      }
+    })();
+
+    // 2) Cas où l'utilisateur change son consentement sur cette page (event orejimeConsent)
+    window.addEventListener("orejimeConsent", function (e) {
+      try {
+        if (!e || !e.detail || !e.detail.services) {
+          return;
+        }
+
+        var services = e.detail.services;
+
+        // Idem : adapter selon le nom réel du service Orejime
+        var matomoAccepted =
+          (services.matomo === true) ||
+          (services.analytics === true) ||
+          (services.statistics === true);
+
+        if (matomoAccepted) {
+          console.log("[Matomo/Orejime] Event orejimeConsent : Matomo accepté → activation");
+          activerMatomoApresConsent();
+        } else {
+          console.log("[Matomo/Orejime] Event orejimeConsent : Matomo non accepté ou retiré");
+          // Si tu veux, tu peux ajouter :
+          // _paq.push(['forgetConsentGiven']);
+        }
+      } catch (err) {
+        console.error("[Matomo/Orejime] Erreur traitement orejimeConsent :", err);
+      }
+    });
+  })();
+</script>
+
+
+<script>
+  /* ************************************************************************************** */
+  console.log(`Rapport **********************************************************************`);
+  (async function () {
+    const validUrls = [
+      "https://onva.be/fr/professionnels/legislation-et-reglementation?rap=ok",
+      "https://onva.be/nl/professionals/wetgeving-en-reglementering?rap=ok",
+    ];
+
+    if (!validUrls.includes(window.location.href.split("#")[0])) {
+      console.warn("Ce script ne s'exécute que sur les pages ONVA FR ou NL avec ?rap=ok");
+      return;
+    }
+
+    // Charger PDF.js depuis le CDN si pas déjà présent
+    if (!window.pdfjsLib) {
+      const script = document.createElement("script");
+      script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+      document.head.appendChild(script);
+      await new Promise((res) => (script.onload = res));
+    }
+
+    const tables = Array.from(document.querySelectorAll("table"));
+    const allLinks = Array.from(document.querySelectorAll("a[href$='.pdf']"));
+
+    let docs = [];
+
+    for (let link of allLinks) {
+      const url = link.href;
+      const fileName = url.split("/").pop();
+      const displayName = link.textContent.trim();
+
+      // Déterminer la section
+      let section = "Avant tableaux";
+      const parentTable = tables.findIndex((t) => t.contains(link));
+      if (parentTable >= 0) {
+        section = `Tableau ${parentTable + 1}`;
+      } else {
+        const lastTable = tables[tables.length - 1];
+        if (lastTable && lastTable.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          section = "Après tableaux";
+        }
+      }
+
+      let versionDate = null;
+      let fallback = false;
+
+      // Approche 1: Requête HEAD pour l'en-tête Last-Modified
+      try {
+        const response = await fetch(url, {
+          method: "HEAD",
+        });
+        if (response.ok && response.headers.has("Last-Modified")) {
+          versionDate = new Date(response.headers.get("Last-Modified"));
+        } else {
+          fallback = true;
+        }
+      } catch (e) {
+        console.warn("Impossible de faire une requête HEAD :", fileName, e);
+        fallback = true;
+      }
+
+      // Approche 2 (fallback): Utiliser PDF.js si la requête HEAD a échoué
+      if (fallback) {
+        try {
+          const loadingTask = window.pdfjsLib.getDocument(url);
+          const pdf = await loadingTask.promise;
+          const meta = await pdf.getMetadata();
+
+          if (meta.info.ModDate) {
+            versionDate = parsePdfDate(meta.info.ModDate);
+          } else if (meta.info.CreationDate) {
+            versionDate = parsePdfDate(meta.info.CreationDate);
+          }
+        } catch (e) {
+          console.warn("Impossible de lire les métadonnées du PDF :", fileName, e);
+        }
+      }
+
+      docs.push({
+        section,
+        displayName,
+        fileName,
+        url,
+        date: versionDate,
+      });
+    }
+
+    // Trier du plus récent au plus ancien
+    docs.sort((a, b) => (b.date ? b.date.getTime() : 0) - (a.date ? a.date.getTime() : 0));
+
+    // Générer CSV
+    let csv = "Section;Nom affiché;Nom fichier;Date version;URL\n";
+    docs.forEach((d) => {
+      csv += `${d.section};"${d.displayName}";${d.fileName};${d.date ? d.date.toISOString().split("T")[0] : ""};${d.url}\n`;
+    });
+
+    // Télécharger le CSV
+    const blob = new Blob([csv], {
+      type: "text/csv;charset=utf-8;",
+    });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "liste_pdfs_onva.csv";
+    link.click();
+
+    console.log("CSV généré et téléchargé : liste_pdfs_onva.csv");
+
+    function parsePdfDate(str) {
+      // Format PDF : D:YYYYMMDDHHmmSSOHH'mm'
+      const match = str.match(/D:(\d{4})(\d{2})(\d{2})?/);
+      if (match) {
+        const year = match[1];
+        const month = match[2] || "01";
+        const day = match[3] || "01";
+        return new Date(`${year}-${month}-${day}`);
+      }
+      return null;
+    }
+  })();
+  /* ************************************************************************************** */
+  document.addEventListener("DOMContentLoaded", function () {
+    // Fonction pour corriger textarea et iframe
+    function fixAccessibilityIssues(root) {
+      // Corrige les textarea reCAPTCHA
+      var recaptchaFields = root.querySelectorAll("textarea.g-recaptcha-response:not([aria-hidden])");
+      recaptchaFields.forEach(function (field) {
+        field.setAttribute("aria-hidden", "true");
+      });
+
+      // Corrige les iframes cachés sans title
+      var iframes = root.querySelectorAll("iframe[style*='display: none']:not([title])");
+      iframes.forEach(function (iframe) {
+        iframe.setAttribute("title", "Iframe technique - non visible");
+        iframe.setAttribute("aria-hidden", "true");
+      });
+    }
+
+    // 1. Corrige ceux déjà présents au chargement
+    fixAccessibilityIssues(document);
+
+    // 2. Observe pour les ajouts dynamiques
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes.forEach(function (node) {
+          if (node.nodeType === 1) {
+            if (node.matches && (node.matches("textarea.g-recaptcha-response") || node.matches("iframe"))) {
+              fixAccessibilityIssues(node.parentNode || document);
+            } else if (node.querySelectorAll) {
+              fixAccessibilityIssues(node);
+            }
+          }
+        });
+      });
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+</script>
+
+<script>
+  /* ***************************************************************************************************** reCAPTCHA************************************************ */
+  document.addEventListener("DOMContentLoaded", function () {
+    // Fonction pour corriger textarea et iframe
+    function fixAccessibilityIssues(root) {
+      // Corrige les textarea reCAPTCHA
+      var recaptchaFields = root.querySelectorAll("textarea.g-recaptcha-response:not([aria-hidden])");
+      recaptchaFields.forEach(function (field) {
+        field.setAttribute("aria-hidden", "true");
+      });
+
+      // Corrige les iframes cachés sans title
+      var iframes = root.querySelectorAll("iframe[style*='display: none']:not([title])");
+      iframes.forEach(function (iframe) {
+        iframe.setAttribute("title", "Iframe technique - non visible");
+        iframe.setAttribute("aria-hidden", "true");
+      });
+    }
+
+    // 1. Corrige ceux déjà présents au chargement
+    fixAccessibilityIssues(document);
+
+    // 2. Observe pour les ajouts dynamiques
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes.forEach(function (node) {
+          if (node.nodeType === 1) {
+            if (node.matches && (node.matches("textarea.g-recaptcha-response") || node.matches("iframe"))) {
+              fixAccessibilityIssues(node.parentNode || document);
+            } else if (node.querySelectorAll) {
+              fixAccessibilityIssues(node);
+            }
+          }
+        });
+      });
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+</script>
+
+<script>
+  /* ******************************************************************************* Correction ROLE ***************************************** */
+  document.addEventListener("DOMContentLoaded", function () {
+    const semanticTags = [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5",
+      "H6",
+      "P",
+      "UL",
+      "OL",
+      "LI",
+      "A",
+      "TABLE",
+      "BUTTON",
+      "FORM",
+      "LABEL",
+      "SECTION",
+      "ARTICLE",
+      "ASIDE",
+      "NAV",
+    ];
+
+    document.querySelectorAll('[role="presentation"]').forEach((el) => {
+      let newRole = null;
+      let ariaLabel = null;
+
+      // Vérifie enfants sémantiques
+      const semanticChildren = Array.from(el.querySelectorAll("*")).filter((child) => semanticTags.includes(child.tagName));
+
+      // Vérifie image informative
+      const informativeImage = Array.from(el.querySelectorAll("img")).find((img) => img.hasAttribute("alt") && img.getAttribute("alt").trim() !== "");
+
+      // Vérifie SVG informatif
+      const informativeSVG = Array.from(el.querySelectorAll("svg")).find((svg) => svg.querySelector("title, desc, text") !== null);
+
+      if (informativeImage) {
+        newRole = "img";
+        ariaLabel = informativeImage.getAttribute("alt").trim();
+      } else if (informativeSVG) {
+        newRole = "img";
+        const title = informativeSVG.querySelector("title");
+        const desc = informativeSVG.querySelector("desc");
+        if (title && title.textContent.trim()) {
+          ariaLabel = title.textContent.trim();
+        } else if (desc && desc.textContent.trim()) {
+          ariaLabel = desc.textContent.trim();
+        }
+      } else if (semanticChildren.length > 0) {
+        // Si bloc assez large, utiliser role="region", sinon "group"
+        const textLength = el.innerText.trim().length;
+        newRole = textLength > 100 ? "region" : "group";
+
+        // Crée un aria-label automatique en concaténant le texte des enfants
+        const texts = semanticChildren.map((child) => child.innerText.trim()).filter((t) => t);
+        if (texts.length > 0) {
+          ariaLabel = texts.join(" | "); // sépare par barre verticale pour clarifier la lecture
+        }
+      }
+
+      if (newRole) {
+        console.warn(`Correction role="presentation" → role="${newRole}" sur :`, el);
+        el.setAttribute("role", newRole);
+        if (ariaLabel) {
+          el.setAttribute("aria-label", ariaLabel);
+        }
+      } else {
+        // vrai décoratif, on supprime le role
+        console.warn("Suppression du role='presentation' sur :", el);
+        el.removeAttribute("role");
+      }
+    });
+  });
+
+  /* ******************************************************************************* Fin Correction ROLE ***************************************** */
+
+  document.addEventListener("DOMContentLoaded", function () {
+    /**
+     * 1) Les liens doivent avoir un texte perceptible
+     * Cas : logo ou image sans alt / aria-label
+     */
+    document.querySelectorAll("a[href]").forEach(function (link) {
+      const href = link.getAttribute("href");
+
+      // Vérifie si le lien est une homepage
+      if (/\/(homepage|page-daccueil)$/.test(href)) {
+        const img = link.querySelector("img");
+
+        // Détection langue via le segment du href
+        let lang = "fr"; // valeur par défaut
+        if (href.startsWith("/nl/")) lang = "nl";
+        if (href.startsWith("/de/")) lang = "de";
+        if (href.startsWith("/en/")) lang = "en";
+
+        // Traductions
+        const labels = {
+          fr: "Aller à la page d’accueil",
+          nl: "Ga naar de startpagina",
+          de: "Zur Startseite",
+          en: "Go to the homepage",
+        };
+
+        const text = labels[lang] || labels["en"]; // fallback anglais si langue inconnue
+
+        // Ajout alt sur image vide
+        if (img && (!img.alt || img.alt.trim() === "")) {
+          img.alt = text;
+        }
+
+        // Ajout aria-label si pas de texte visible
+        if (!link.hasAttribute("aria-label") && !link.textContent.trim()) {
+          link.setAttribute("aria-label", text);
+        }
+      }
+    });
+
+    /**
+     * 2) Corriger les éléments interactifs imbriqués dans des <article role="img">
+     * → Les articles avec role="img" ne doivent PAS contenir de <a> cliquable directement.
+     * Solution : enlever le role="img" et aria-label si l'article contient des liens,
+     * ou déplacer le texte alternatif.
+     */
+    document.querySelectorAll("article[role='img']").forEach(function (article) {
+      if (article.querySelector("a")) {
+        // On enlève role="img" pour éviter le conflit
+        article.removeAttribute("role");
+        article.removeAttribute("aria-label");
+
+        // (optionnel) On ajoute aria-label sur le premier lien si besoin
+        const firstLink = article.querySelector("a");
+        if (firstLink && !firstLink.hasAttribute("aria-label")) {
+          firstLink.setAttribute("aria-label", "Lien associé au contenu visuel");
+        }
+      }
+    });
+  });
+  /* ************************************************************************************************ */
+</script>
+
+<script>
+  /*
+jQuery(document).ready(function () {
+    var lang = jQuery("html").attr("lang"); // détection de la langue
+    var linkTitle;
+
+    // Texte du lien selon la langue
+    switch (lang) {
+        case "de":
+            linkTitle = "Cookie - Einstellungen anpassen";
+            break;
+        case "nl":
+            linkTitle = "Cookie - instellingen aanpassen";
+            break;
+        default:
+            linkTitle = "Paramètres des cookies";
+            break;
+    }
+
+    // Ajout du lien dans le menu footer
+    jQuery(".consent .list-unstyled")
+        .append('<li class="menu-item last"><a href="#" onclick="window.orejime.show();">' + linkTitle + '</a></li>');
+});
+*/
+
+  /*
+jQuery(document).ready(function () {
+  // Détection de la langue
+  var lang = document.getElementsByTagName("html")[0].getAttribute("lang");
+  var linkTitle;
+
+  switch (lang) {
+    case "de":
+      linkTitle = "Cookie - Einstellungen anpassen";
+      break;
+    case "nl":
+      linkTitle = "Cookie - instellingen aanpassen";
+      break;
+    default:
+      linkTitle = "Paramètres des cookies";
+      break;
+  }
+
+  // Création du lien
+  var link = document.createElement('a');
+  link.href = '#';
+  link.innerText = linkTitle;
+  link.addEventListener('click', function(e) {
+    e.preventDefault(); // empêche le saut en haut de page
+    if (window.orejime && typeof window.orejime.show === "function") {
+      window.orejime.show(); // déclenche le bandeau de consentement
+    } else {
+      console.warn("window.orejime.show() n'est pas disponible");
+    }
+  });
+
+  // Ajout dans le menu footer
+  jQuery(".consent .list-unstyled").append(
+    jQuery('<li class="menu-item last"></li>').append(link)
+  );
+});
+ v1 */
+  /* v2
+jQuery(document).ready(function () {
+  var lang = document.getElementsByTagName("html")[0].getAttribute("lang");
+  var linkTitle = lang === "de" ? "Cookie - Einstellungen anpassen" :
+                  lang === "nl" ? "Cookie - instellingen aanpassen" :
+                                  "Paramètres des cookies";
+
+  var link = document.createElement('a');
+  link.href = '#';
+  link.innerText = linkTitle;
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    var checkOre = setInterval(function() {
+      if (window.orejime && typeof window.orejime.show === "function") {
+        window.orejime.show();
+        clearInterval(checkOre);
+      }
+    }, 200);
+  });
+
+  jQuery(".consent .list-unstyled").append(
+    jQuery('<li class="menu-item last"></li>').append(link)
+  );
+});
+ */
+
+  jQuery(document).ready(function () {
+    var lang = document.documentElement.getAttribute("lang");
+    var linkTitle = lang === "de" ? "Cookie - Einstellungen anpassen" : lang === "nl" ? "Cookie - instellingen aanpassen" : "Paramètres des cookies";
+
+    // Crée le lien
+    var link = document.createElement("a");
+    link.href = "#";
+    link.innerText = linkTitle;
+
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      // Vérifie que window.orejime existe et contient la fonction show()
+      if (window.orejime && typeof window.orejime.show === "function") {
+        window.orejime.show();
+      } else {
+        console.warn("⚠️ Orejime n'est pas encore disponible, nouvelle tentative...");
+        var retry = setInterval(function () {
+          if (window.orejime && typeof window.orejime.show === "function") {
+            window.orejime.show();
+            clearInterval(retry);
+          }
+        }, 300);
+      }
+    });
+
+    // Ajoute le lien dans le menu cookies du footer
+    jQuery(".consent .list-unstyled").append(jQuery('<li class="menu-item last"></li>').append(link));
+  });
+
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const lightbox = document.createElement("div");
+  lightbox.id = "lightbox";
+  lightbox.innerHTML = `
+    <div class="lightbox-overlay"></div>
+    <img class="lightbox-img" src="" alt="">
+  `;
+  document.body.appendChild(lightbox);
+
+  const lightboxImg = lightbox.querySelector(".lightbox-img");
+
+  lightbox.addEventListener("click", () => {
+    lightbox.classList.remove("open");
+    lightboxImg.src = "";
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
+  });
+
+  document.querySelectorAll("article picture").forEach(picture => {
+
+    // ❌ si l’image est dans un lien → pas de lightbox
+    if (picture.closest("a")) return;
+
+    const sourceHD = [...picture.querySelectorAll("source")]
+      .find(source => source.srcset.includes("/original_ratio_xxxxl"));
+
+    if (!sourceHD) return;
+
+    const hdSrc = sourceHD.srcset.split(" ")[0];
+
+    const img = picture.querySelector("img");
+    if (!img) return;
+
+    img.style.cursor = "zoom-in";
+
+    // ✅ clic sur le picture (pas sur img)
+    picture.addEventListener("click", e => {
+      e.preventDefault();
+      lightboxImg.src = hdSrc;
+      lightbox.classList.add("open");
+    });
+  });
+});
+/* v15 */
+</script>
+<script>
+/* rapport-flap.js */
+
+/* rapport-flap.js v3 */
+
+(function () {
+  'use strict';
+
+ /* var ALLOWED_HOSTS = ['onva-rjv.paddlecms.net', 'onva.be', 'www.onva.be'];
+  if (ALLOWED_HOSTS.indexOf(window.location.hostname) === -1) return;*/
+
+  // ✅ GUARD 1 : bloquer tous les subsites (jaarverslag, rapport annuel, etc.)
+  if (document.body && document.body.classList.contains('subsite')) return;
+
+  // ✅ GUARD 2 : liste noire explicite (filet de sécurité supplémentaire)
+  var path = window.location.pathname.replace(/\/$/, '');
+  if ([
+    '/fr/rapport-annuel-2025',
+    '/rapport-annuel-2025',
+    '/nl/jaarverslag-2025',
+    '/jaarverslag-2025'
+  ].indexOf(path) !== -1) {
+    return;
+  }
+
+  var BREAKPOINT = 1330;
+
+  var CONFIG = {
+    fr: {
+      title:     'Rapport annuel 2025',
+      body:      "Découvrez comment l'ONVA a assuré le paiement correct et à temps du pécule de vacances à plus d'1,6 million d'ouvriers et d'artistes non indépendants.",
+      linkHref:  '/fr/rapport-annuel-2025',
+      linkText:  'Consultez le rapport annuel 2025 complet.',
+      bgDesktop: '/sites/default/files/2026-05/Banner2025_Format01_rapportannuel_FR.png',
+      bgTablet:  '/sites/default/files/2025-12/Banner2025_01_1.png',
+      bgMobile:  '/sites/default/files/2026-05/2026_05_26-aankondiging-homepage_portrait_FR.png'
+    },
+    nl: {
+      title:     'Jaarverslag 2025',
+      body:      'Ontdek hoe de RJV zorgde voor een correcte en tijdige uitbetaling van vakantiegeld aan ruim 1,6 miljoen arbeiders en niet-zelfstandige kunstenaars.',
+      linkHref:  '/nl/jaarverslag-2025',
+      linkText:  'Bekijk het volledige jaarverslag 2025.',
+      bgDesktop: '/sites/default/files/2026-05/Banner2025_Format01_rapportannuel_NL_0.png',
+      bgTablet:  '/sites/default/files/2025-12/Banner2025_01_1.png',
+      bgMobile:  '/sites/default/files/2026-05/2026_05_26-aankondiging-homepage_portrait_NL_0.png'
+    }
+  };
+
+  if (!document.getElementById('rapport-flap-style')) {
+    var style = document.createElement('style');
+    style.id = 'rapport-flap-style';
+    style.innerHTML = `
+      /* Scoped au banner actif uniquement */
+      .page_wide.transparent.rapport-flap--host {
+        background-position: left center !important;
+        background-size: cover !important;
+      }
+
+      .rapport-flap {
+        position: absolute;
+        top: 0; right: 0;
+        width: min(520px, 42vw);
+        height: 100%;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: flex-end;
+        pointer-events: none;
+      }
+
+      .rapport-flap__content {
+        width: 100%;
+        padding: 2rem;
+        box-sizing: border-box;
+        pointer-events: auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ── TITRE : visible sur tous les breakpoints ── */
+      .rapport-flap__title {
+        display: block;
+        color: #fff;
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 1.25;
+        margin: 0; /* 0 0 0.6rem 0*/
+        padding: 0;
+        text-align: center;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      }
+
+      /* ── Bloc mobile (below) ── */
+      .rapport-flap--below {
+        overflow: visible;
+        background-repeat: no-repeat !important;
+      }
+
+      /* Desktop/tablette : image en fond, texte en bas */
+      .rapport-flap--below .layout__region {
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .rapport-flap--below .paddle-component--text-block {
+        background: rgba(0, 0, 0, .62);
+        color: #fff;
+        padding: 1.5rem;
+        border-radius: 6px;
+        text-align: center;
+        transform: translateY(60px);
+        margin: 0 auto;
+      }
+
+      .rapport-flap--below .paddle-component--bottom-section {
+        text-align: center;
+      }
+
+      .rapport-flap--below a {
+        color: #fff;
+        font-weight: 600;
+        text-decoration: underline;
+      }
+
+      /* ── TABLETTE & MOBILE (≤1330px) : padding ajouté au titre ── */
+      @media (max-width: 1330px) {
+        .rapport-flap__title {
+          padding: 1.5rem 1rem 0.75rem;
+        }
+      }
+
+      /* ── MOBILE (≤768px) ── */
+      @media (max-width: 768px) {
+
+        .body_home:not(.subsite) main .page_wide .layout__region .paddle-component-wrapper {
+          padding-top: 0px !important;
+        }
+
+        .rapport-flap--below {
+          background-size: 180% auto !important;
+          background-position: top center !important;
+          min-height: calc(63vw + 280px) !important;
+          overflow: visible !important;
+        }
+
+        .rapport-flap--below .layout__region {
+          padding-top: 33vw;
+          height: auto;
+          align-items: stretch;
+        }
+
+        .rapport-flap--below .paddle-component-wrapper,
+        .rapport-flap--below .layout__region {
+          width: 100%;
+          max-width: 100%;
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+        }
+
+        .rapport-flap--below .paddle-component--text-block {
+          transform: none !important;
+          margin: 0 !important;
+          background: rgba(30, 10, 2, .75) !important;
+          border-radius: 8px;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function isAllowedPage() {
+    var body = document.body;
+    if (!body) return false;
+    if (body.classList.contains('body_home') ||
+        body.classList.contains('path-frontpage')) {
+      return true;
+    }
+    var p = window.location.pathname.replace(/\/$/, '');
+    return [
+      '/fr/page-daccueil-cloned-0',
+      '/nl/homepage-cloned-0',
+      '/home-cloned',
+      '/nl/home-cloned'
+    ].indexOf(p) !== -1;
+  }
+
+  function cleanupFlap() {
+    document.querySelectorAll('.rapport-flap, .rapport-flap--below')
+      .forEach(function (el) { el.remove(); });
+    document.querySelectorAll('.rapport-flap--host')
+      .forEach(function (el) { el.classList.remove('rapport-flap--host'); });
+  }
+
+  function watchUrlChange(callback) {
+    var lastUrl = location.href;
+    new MutationObserver(function () {
+      var url = location.href;
+      if (url !== lastUrl) {
+        lastUrl = url;
+        callback();
+      }
+    }).observe(document, { subtree: true, childList: true });
+  }
+
+  function buildPaddleHTML(cfg) {
+    return (
+      '<div class="rapport-flap__title">' + cfg.title + '</div>' +
+      '<div class="layout__region layout__region--content">' +
+        '<div class="paddle-component-wrapper paddle-components-text-block-wrapper">' +
+          '<div class="paddle-component paddle-component--text-block">' +
+            '<div class="paddle-component--body-section"><p>' + cfg.body + '</p></div>' +
+            '<div class="paddle-component paddle-component--bottom-section">' +
+              '<a href="' + cfg.linkHref + '" target="_blank">' +
+                cfg.linkText +
+              '</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function init() {
+    if (!isAllowedPage()) {
+      cleanupFlap();
+      return;
+    }
+
+    cleanupFlap();
+
+    var lang = document.documentElement.lang.toLowerCase().startsWith('fr') ? 'fr' : 'nl';
+    var cfg  = CONFIG[lang];
+
+    var banner = document.querySelector('.page_wide.transparent');
+    if (!banner) return;
+
+    banner.classList.add('rapport-flap--host');
+    banner.style.position = 'relative';
+    banner.style.overflow = 'hidden';
+
+    var flap    = document.createElement('div');
+    flap.className = 'rapport-flap';
+
+    var content = document.createElement('div');
+    content.className = 'rapport-flap__content';
+    content.innerHTML = buildPaddleHTML(cfg);
+
+    flap.appendChild(content);
+    banner.appendChild(flap);
+
+    var belowBlock = null;
+
+    function apply() {
+      var w        = window.innerWidth;
+      var isMobile = w < BREAKPOINT;
+      var isPhone  = w <= 768;
+
+      if (w > 768 && w < BREAKPOINT) {
+        banner.style.backgroundImage = 'url(' + cfg.bgTablet + ')';
+      } else if (w >= BREAKPOINT) {
+        banner.style.backgroundImage = 'url(' + cfg.bgDesktop + ')';
+      }
+
+      if (isMobile) {
+        flap.style.display = 'none';
+
+        if (!belowBlock) {
+          belowBlock = document.createElement('div');
+          belowBlock.className =
+            'layout-builder__custom page_wide transparent layout layout--onecol rapport-flap--below';
+          belowBlock.innerHTML = buildPaddleHTML(cfg);
+          banner.parentElement.insertBefore(belowBlock, banner.nextSibling);
+        }
+
+        belowBlock.style.backgroundImage  = 'url(' + cfg.bgMobile + ')';
+        belowBlock.style.backgroundRepeat = 'no-repeat';
+
+        if (isPhone) {
+          belowBlock.style.setProperty('background-size',     '140% auto',   'important');
+          belowBlock.style.setProperty('background-position', 'center top',  'important');
+          belowBlock.style.minHeight = '';
+        } else {
+          belowBlock.style.setProperty('background-size',     'cover',         'important');
+          belowBlock.style.setProperty('background-position', 'center center', 'important');
+          belowBlock.style.minHeight = banner.offsetHeight + 'px';
+        }
+
+      } else {
+        flap.style.display = 'flex';
+
+        if (belowBlock) {
+          belowBlock.remove();
+          belowBlock = null;
+        }
+      }
+    }
+
+    apply();
+    window.addEventListener('resize', apply);
+  }
+
+  document.readyState === 'loading'
+    ? document.addEventListener('DOMContentLoaded', init)
+    : init();
+
+  watchUrlChange(function () {
+    cleanupFlap();
+    setTimeout(init, 120);
+  });
+
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var NOTICES = [
+    {
+      selector: '.ncavb-fr',
+      intro: '<strong>Attention</strong>, pour les n° de compte en banque en ligne, envoyez les documents suivants :',
+      items: [
+        'Un relevé d’identité bancaire (RIB)',
+        'Une copie recto-verso de votre carte d’identité',
+        'Et votre numéro de registre national belge (NISS).'
+      ],
+      before: 'Soit via le ',
+      linkText: 'formulaire de contact',
+      url: 'https://www.onva.fgov.be/fr/contact/formulaire-de-contact-ouvriers-artistes-etudiants-ou-autres#webform_block',
+      after: ' (sujet : N° de compte en banque – Documents), soit par courrier (ONVA - Rue Montagne aux Herbes Potagères, 48 - 1000 Bruxelles – Belgique)'
+    },
+    {
+      selector: '.ncavb-nl',
+      intro: '<strong>Opgelet</strong> voor de online bankrekeningnummers: stuur de volgende documenten op:',
+      items: [
+        'een bankidentiteit (RIB)',
+        'een kopie recto-verso van jouw identiteitskaart',
+        'en jouw Belgisch rijksregisternummer (INSZ).'
+      ],
+      before: 'Ofwel via het ',
+      linkText: 'contactformulier',
+      url: 'https://www.onva.fgov.be/nl/contact/contactformulier-arbeiders-kunstenaars-studenten-en-andere',
+      after: ' (onderwerp: Online bankrekeningnummer – Documenten), ofwel via de post (RJV - Warmoesberg 48 - 1000 Brussel - België)'
+    },
+    {
+      selector: '.ncavb-de',
+      intro: '<strong>Achtung</strong>, für die Onlinebankkontonummer, schicken Sie die folgenden Dokumente zu:',
+      items: [
+        'eine Bescheinigung der Identität des Kontoinhabers (RIB)',
+        'eine doppelseitige Kopie Ihres Personalausweises',
+        'und Ihre Nationalregisternummer (INSS)'
+      ],
+      before: 'Entweder über das ',
+      linkText: 'Kontaktformular',
+      url: 'https://www.onva.fgov.be/de/kontaktformular-arbeiter-kuenstler-studenten-und-andere',
+      after: ' (Betreff: Kontonummer – Dokumente), oder per Post (LJU - Rue Montagne aux Herbes Potagères 48 - 1000 Brüssel - Belgien)'
+    }
+  ];
+
+  function buildHtml(cfg) {
+    var lis = '';
+    for (var i = 0; i < cfg.items.length; i++) {
+      lis += '<li>' + cfg.items[i] + '</li>';
+    }
+    return '<div class="ncavb-notice-compte">' +
+             '<p>' + cfg.intro + '</p>' +
+             '<ul>' + lis + '</ul>' +
+             '<p>' + cfg.before +
+               '<a href="' + cfg.url + '">' + cfg.linkText + '</a>' +
+               cfg.after +
+             '</p>' +
+           '</div>';
+  }
+
+  function insertNoticeCompteBancaire() {
+    for (var i = 0; i < NOTICES.length; i++) {
+      var cfg = NOTICES[i];
+      var wrapper = document.querySelector(cfg.selector);
+      if (!wrapper) { continue; }
+
+      var h2 = wrapper.querySelector('h2');
+      if (!h2) { continue; }
+
+      // Garde-fou : évite une double insertion si le script est rejoué
+      if (wrapper.querySelector('.ncavb-notice-compte')) { continue; }
+
+      h2.insertAdjacentHTML('afterend', buildHtml(cfg));
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', insertNoticeCompteBancaire);
+  } else {
+    insertNoticeCompteBancaire();
+  }
+})();
+</script>
+    </body>
+</html>
