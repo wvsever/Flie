@@ -79,7 +79,7 @@ Serves [Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d3
 
 | # | Question | What is known today | Asked | Answer |
 |---|---|---|---|---|
-| 15 | Which royal decree set the start of the presence registration for cleaning and maintenance, and from which date did it apply? Is a royal decree bringing art. 49 of the same act (no declaration thresholds for cleaning) into force planned? | Art. 48 of the Programme Act of 26 December 2022: "op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024". Flie's rule uses 1 September 2024, for which no instrument is recorded. Art. 49 has no date on Justel ([legal sources](legal-sources.md#cleaning-presence-registration-programme-act-of-26-december-2022)). | — | — |
+| 15 | Which royal decree set the start of the presence registration for cleaning and maintenance, and from which date did it apply? Is a royal decree bringing art. 49 of the same act (no declaration thresholds for cleaning) into force planned? | Art. 48 of the Programme Act of 26 December 2022: "op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024". Flie's rule uses 1 September 2024; an official deliberation names the royal decree of 15 May 2024 executing arts. 24, 25, 31 and 37 of the act, which is not read yet ([analysis](open-questions-analysis-2026-12-05.md#the-start-of-the-cleaning-registration)). Art. 49 has no date on Justel ([legal sources](legal-sources.md#cleaning-presence-registration-programme-act-of-26-december-2022)). | — | — |
 
 ## Posted workers
 

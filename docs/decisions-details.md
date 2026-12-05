@@ -995,3 +995,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — A3, BE2, BE3, BC1, BC2, BC3, BC4, BC8, BC11, BC12, BC14, BC16, BC20, BC21, E2, E3, T3.
 
 **Owning detail** — the status line of each ADR listed above
+
+## D-a3ed2802-fc60-4789-a6de-92a02ebc42f4
+
+**A Catena adapter, off by default, reading first, qualified by a company**
+
+**Status** — Decided by the project owner on 5 December 2026, for BC2. Nothing is built.
+
+**Decision and reason** — Flie builds a Catena adapter from RSZ's published contract (REST `enterpriseWorkContractChain` v1, OpenAPI 1.2.0), with invented test data, off unless a company configures it. It first reads the company's declarations, contracts, subcontracting relationships and remarks and shows them beside the chain typed in Flie, copying only what the administrator chooses; then it lets the declaring contractor declare on an explicit action. An unknown answer is never sent again and is found by search. Flie is open source and each company runs its own installation with its own AI agent, so a company can qualify the adapter in RSZ's simulation with its own access and fix or improve it.
+
+**Alternatives considered** — No integration, with the reference typed by hand (the first wording of D-B in the [5 December analysis](open-questions-analysis-2026-12-05.md#catena-transition-and-migration)); writing before reading.
+
+**Affected tickets** — BC2, and BE3 for qualification.
+
+**Owning detail** — [ADR 0043](adr/0043-catena-adapter.md)

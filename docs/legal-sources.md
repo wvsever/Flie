@@ -194,7 +194,14 @@ The checklist calls the code "Sociaal Strafwetboek van 2 juni 2010". Justel's li
 | `brussels-renovation-premiums-ministerial-decree-2022` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022032301/justel), Justel consolidated text, saved from Chrome, text updated to 20 January 2023 | browser | 16,555 | `1bc4d0d318af55935c9c3db11f31dc09e6440daab1bc724b15211a64920bcd28` |
 | `walloon-road-works-decree-2009` | [Wallex](https://wallex.wallonie.be/eli/loi-decret/2009/04/30/2009202577), consolidated text, French, HTML page | fetch | 181,989 | `95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b` |
 | `walloon-housing-premiums-decree-2019` | [Wallex](https://wallex.wallonie.be/eli/arrete/2019/04/04/2019203007), consolidated text, French, HTML page | fetch | 119,350 | `8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e` |
-
+| `civil-code-book-7-act-2026` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2026/07/22/2026005775/justel), act as published, HTML page | fetch | 206,344 | `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66` |
+| `civil-code-book-7-2026` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2026/07/22/2026A05775/justel), consolidated text, HTML page | fetch | 172,380 | `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e` |
+| `vat-rates-royal-decree-20-coordinated` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/52d3e79e-132b-4ac6-8ce6-fb79b9634d59), coordinated text HTML from the JSON answer | fetch | 655,207 | `dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc` |
+| `flemish-energy-decree-2009` | [Codex open data, full document](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1018092/VolledigDocument), JSON | fetch | 2,026,288 | `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c` |
+| `pc124-minimum-wages-2026` | [minimumlonen.be](https://www.minimumlonen.be/document.html?jcId=c206d961982d4ec6b997c7a485e0bf32&date=05%2F12%2F2026), wage scales on 5 December 2026, HTML page | fetch | 110,922 | `bf2f82f9346a3bb599aca5fa63af440b07eb5a3a49d2872a672ca2a763f1de16` |
+| `cleaning-attendance-royal-decree-2024` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/2024/05/15/2024200512/justel), consolidated text, HTML page | fetch | 30,607 | `d728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0` |
+| `threshold-royal-decree-2016-02-15` | [Justel](https://www.ejustice.just.fgov.be/eli/besluit/2016/02/15/2016022061/justel), consolidated text, HTML page | fetch | 14,325 | `47b5d4b99062bd676e21d1b3267ced76d2c631df6f1a1e2abe2f36fb28b5a7d6` |
+| `vat-code-art-53` | [FisconetPlus](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/773cb22d-053e-4d4d-ae1f-7ddadab87d78), article HTML from the JSON answer | fetch | 232,109 | `d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca` |
 ## What the texts say
 
 Read on 3 December 2026 from the copies above; sections added later give their own reading date. This records wording for the register; it is not legal advice, nothing here has been validated by a specialist, and it builds no rule.
@@ -407,7 +414,7 @@ Read on 5 December 2026 from `contractor-recognition-act-1991` (text to 6 Octobe
 Read on 5 December 2026 from `programme-act-2022-12-26` (text to 1 April 2026).
 
 - **What is covered** (art. 22, 2°): cleaning and maintenance that is work in immovable property and subject to the declaration of works, whatever the company's joint committee.
-- **Start** (art. 48): "Dit hoofdstuk treedt in werking op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024." The decree setting the date was not read. Flie's cleaning rule uses 1 September 2024, a date for which no instrument is recorded ([Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89)).
+- **Start** (art. 48): "Dit hoofdstuk treedt in werking op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024." The decree setting the date was not read. Flie's cleaning rule uses 1 September 2024. An official deliberation of the Information Security Committee (no. 14/056, as amended on 5 November 2024) names the royal decree of 15 May 2024 executing arts. 24, 25, 31 and 37 of this Act, and a secondary source puts it in the Gazette of 3 June 2024; the decree itself is not read, so the instrument is identified but not yet recorded ([analysis](open-questions-analysis-2026-12-05.md#the-start-of-the-cleaning-registration), [Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89)).
 - **Who registers what** (art. 38): each worker the start, end and breaks; since 11 April 2026 (Act of 16 March 2026, art. 60), employers and contractors working on site themselves register their arrival and departure.
 - **Agency workers** (art. 39): the user bears the employer's duties.
 
