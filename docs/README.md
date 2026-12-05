@@ -74,7 +74,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Contribution workflow | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | Branch rules and required reviews | [docs/repository-protection.md](repository-protection.md) |
 | Pull request checklist | [.github/pull_request_template.md](../.github/pull_request_template.md) |
-| Belgian construction expansion (BC1–BC31) | [docs/belgian-construction-plan.md](belgian-construction-plan.md) |
+| Belgian construction expansion (BC1–BC40) | [docs/belgian-construction-plan.md](belgian-construction-plan.md) |
 | Belgian market evidence and pilot hypotheses | [docs/market-research.md](market-research.md) |
 | Competitor review and discovery | [docs/competitors.md](competitors.md) |
 | Belgian regulatory applicability and research | [docs/regulations.md](regulations.md) |
