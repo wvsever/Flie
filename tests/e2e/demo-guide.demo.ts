@@ -384,10 +384,13 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
   await expect(section).toContainText('Klaar:');
   // From Tuesday to Thursday the posted roofer, with no Limosa recorded, is a question.
   const checked = weekday(day ?? 0);
-  if (checked >= 2 && checked <= 4)
-    await expect(
-      section.getByRole('listitem').filter({ hasText: 'gedetacheerd naar België' }),
-    ).toContainText('Niet beslist');
+  if (checked >= 2 && checked <= 4) {
+    const roofer = section.getByRole('listitem').filter({ hasText: 'gedetacheerd naar België' });
+    await expect(roofer).toContainText('Niet beslist');
+    // ADR 0032 amendment of 5 December 2026: ask for the receipt, and the notes once below.
+    await expect(roofer).toContainText('Limosa-ontvangstbewijs');
+    await expect(section).toContainText('geldt niet voor bouwwerk');
+  }
 });
 
 test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)', async ({

@@ -33,6 +33,8 @@ export interface PlannedShift {
 export type ReadyCode =
   | 'no-engagement'
   | 'posting-unknown'
+  // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  | 'limosa-missing'
   | 'posted-without'
   | 'qualification-ended'
   | 'safety-missing'
@@ -60,6 +62,8 @@ export interface ReadyItem {
   readonly lacks?: readonly SafetyLack[];
   /** The kind of permit that ended; its name, for another kind, is in `label`. */
   readonly permitKind?: SitePermitKind;
+  /** For limosa-missing: the company itself is the employer, so it declares. */
+  readonly ownCompany?: boolean;
 }
 
 export interface ReadyCheck {
@@ -156,9 +160,18 @@ function workerItems(workerId: string, name: string, inputs: ReadyInputs): Ready
     });
   if (engagement.postingStatus === 'unknown' && engagement.ownCompany !== true)
     items.push({ ...base, kind: 'unknown', code: 'posting-unknown' });
-  const questions = adviserQuestions(engagement.postingStatus, own, date);
-  if (questions.length > 0)
-    items.push({ ...base, kind: 'unknown', code: 'posted-without', kinds: questions });
+  // Each missing document is its own question: an A1 certificate never clears the Limosa one.
+  for (const missing of adviserQuestions(engagement.postingStatus, own, date))
+    items.push(
+      missing === 'limosa'
+        ? {
+            ...base,
+            kind: 'unknown',
+            code: 'limosa-missing',
+            ownCompany: engagement.ownCompany === true,
+          }
+        : { ...base, kind: 'unknown', code: 'posted-without', kinds: [missing] },
+    );
   return items;
 }
 

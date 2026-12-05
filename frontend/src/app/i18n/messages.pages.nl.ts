@@ -2038,6 +2038,18 @@ export const pagesNl: PageMessages = {
     'hoe deze persoon tewerkgesteld is, is niet ingevuld. Vul het in het dossier in.',
   'ready.code.posted-without':
     'gedetacheerd naar België, zonder geldige {kinds} ingevuld. Vraag je adviseur of die nodig is, en vul de referentie in het dossier in.',
+  // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.limosa-missing':
+    'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Vraag vóór de eerste dag het Limosa-ontvangstbewijs van deze persoon, en vul de referentie in het dossier in. Wordt er vóór de start van het werk geen ontvangstbewijs voorgelegd, dan meldt je bedrijf zelf de identiteitsgegevens van deze persoon.',
+  'ready.code.limosa-own':
+    'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Je bedrijf is de werkgever van deze persoon. Doe de Limosa-melding vóór het werk begint, en vul de referentie in het dossier in.',
+  'ready.limosa.notes': 'Over Limosa:',
+  'ready.limosa.employee':
+    'Voor een werknemer geldt dit ook voor werknemers van onderaannemers verder in de keten. Jouw melding vervangt de melding van de werkgever niet.',
+  'ready.limosa.selfEmployed':
+    'Een zelfstandige, of zijn lasthebber, doet de melding. Bouw- en schoonmaakwerk zijn risicosectoren, dus hetzelfde geldt, met het RSVZ in plaats van de RSZ. Voor ander werk is Limosa misschien niet van toepassing: controleer het voor je erop rekent.',
+  'ready.limosa.exemptions':
+    'De vrijstelling van 8 dagen voor het installeren van geleverde goederen geldt niet voor bouwwerk. Andere vrijstellingen zijn beperkt, bijvoorbeeld een technicus van een buitenlandse leverancier die een dringende herstelling doet aan een machine die die leverancier leverde, met een verblijf van hoogstens 5 dagen per kalendermaand: controleer de voorwaarden, en zet de tewerkstelling dan op vrijgesteld in het dossier.',
   'ready.code.qualification-ended':
     'de kwalificatie {label} liep af op {date}. Vul de nieuwe in, of vraag het na bij de werknemer.',
   'ready.code.safety-missing':
