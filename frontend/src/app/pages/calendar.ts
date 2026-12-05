@@ -26,8 +26,10 @@ import {
 } from '../shared/calendar';
 import { belgianPublicHolidays, type PublicHoliday } from '../shared/belgian-holidays';
 import { holdFocus } from '../shared/focus';
-import { missingSectorRestDays } from '../shared/replacement-days';
+import { missingAgreementRestDays, missingDecreeRestDays } from '../shared/replacement-days';
 import { localToday } from '../shared/today';
+
+type RestDaySource = 'decree' | 'agreement';
 
 /**
  * The company's days off for planning (BC12, ADR 0033), for administrators. Flie ships no dates:
@@ -165,24 +167,24 @@ import { localToday } from '../shared/today';
             </button>
           </div>
         }
-        @if (missingRestDays().length > 0) {
-          <div class="suggestion">
+        @for (offer of restDayOffers(); track offer.source) {
+          <div class="suggestion" [attr.data-rest-days]="offer.source">
             <p class="small">
               {{
-                i18n.t('calendar.restDaysOffer', {
+                i18n.t(restKey(offer.source, 'offer'), {
                   year: year(),
-                  dates: restDayDates(missingRestDays()),
+                  dates: restDayDates(offer.dates),
                 })
               }}
             </p>
-            <p class="small muted">{{ i18n.t('calendar.restDaysSourceHint') }}</p>
+            <p class="small muted">{{ i18n.t(restKey(offer.source, 'hint')) }}</p>
             <button
               type="button"
               class="btn btn-secondary"
               [disabled]="busy()"
-              (click)="addRestDays()"
+              (click)="addRestDays(offer.source, offer.dates)"
             >
-              {{ i18n.t('calendar.restDaysAdd', { n: missingRestDays().length, year: year() }) }}
+              {{ i18n.t(restKey(offer.source, 'add'), { n: offer.dates.length, year: year() }) }}
             </button>
           </div>
         }
@@ -389,9 +391,18 @@ export class CalendarPage implements OnInit {
     ),
   );
 
-  /** The sector's collective rest days of the year shown (PC 124) that no rest-day entry covers. */
-  protected readonly missingRestDays = computed(() =>
-    missingSectorRestDays(this.year(), this.entries()),
+  /**
+   * PC 124 rest days of the year shown that no rest-day entry covers: those of the royal decree of
+   * 4 October 2026, then those of the agreement of 2 July 2026 not shown to be binding, a day both
+   * lists contain offered once.
+   */
+  protected readonly restDayOffers = computed(() =>
+    (
+      [
+        { source: 'decree', dates: missingDecreeRestDays(this.year(), this.entries()) },
+        { source: 'agreement', dates: missingAgreementRestDays(this.year(), this.entries()) },
+      ] as const
+    ).filter((offer) => offer.dates.length > 0),
   );
 
   ngOnInit(): void {
@@ -428,11 +439,18 @@ export class CalendarPage implements OnInit {
     return dates.map((date) => this.i18n.formatLocalDate(date)).join(', ');
   }
 
-  /** One tap: the sector's rest days of the year shown, with their collective agreement. */
-  protected async addRestDays(): Promise<void> {
-    const origin = this.i18n.t('calendar.restDaysSource');
-    const name = this.i18n.t('calendar.restDayName');
-    const entries = this.missingRestDays().map((date) => ({
+  protected restKey(
+    source: RestDaySource,
+    part: 'offer' | 'hint' | 'add' | 'source' | 'name',
+  ): MessageKey {
+    return `calendar.restDays.${source}.${part}`;
+  }
+
+  /** One tap: the offered rest days of the year shown, with the text they come from. */
+  protected async addRestDays(source: RestDaySource, dates: readonly string[]): Promise<void> {
+    const origin = this.i18n.t(this.restKey(source, 'source'));
+    const name = this.i18n.t(this.restKey(source, 'name'));
+    const entries = dates.map((date) => ({
       id: crypto.randomUUID(),
       kind: 'rest-day' as const,
       name,

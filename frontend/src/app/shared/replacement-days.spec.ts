@@ -2,7 +2,8 @@ import type { CalendarEntry } from './calendar';
 import {
   holidayReplacements,
   isOffDay,
-  missingSectorRestDays,
+  missingAgreementRestDays,
+  missingDecreeRestDays,
   noticeDeadline,
   replacesHoliday,
   storeUsualDaysOff,
@@ -83,8 +84,33 @@ describe('replacement days', () => {
     expect(noticeDeadline(2027)).toBe('2026-12-14');
   });
 
-  it("suggests the sector's 2028 rest days until rest-day entries cover them", () => {
-    expect(missingSectorRestDays(2028, [])).toEqual([
+  it('suggests the rest days of the royal decree of 4 October 2026 for 2027 and 2028', () => {
+    expect(missingDecreeRestDays(2027, [])).toEqual([
+      '2027-11-02',
+      '2027-11-03',
+      '2027-11-04',
+      '2027-11-05',
+      '2027-11-12',
+      '2027-12-24',
+    ]);
+    expect(missingDecreeRestDays(2028, [])).toEqual([
+      '2028-01-04',
+      '2028-01-05',
+      '2028-01-06',
+      '2028-01-07',
+      '2028-05-26',
+      '2028-10-30',
+    ]);
+    const week = entry({ kind: 'rest-day', startsOn: '2027-11-01', endsOn: '2027-11-05' });
+    expect(missingDecreeRestDays(2027, [week])).toEqual(['2027-11-12', '2027-12-24']);
+    // A public holiday on the day does not count as the rest day.
+    const holiday = entry({ kind: 'public-holiday', startsOn: '2027-12-24', endsOn: '2027-12-24' });
+    expect(missingDecreeRestDays(2027, [holiday])).toContain('2027-12-24');
+    expect(missingDecreeRestDays(2026, [])).toEqual([]);
+  });
+
+  it("suggests the agreement's 2028 rest days apart, without a day the decree also lists", () => {
+    expect(missingAgreementRestDays(2028, [])).toEqual([
       '2028-10-31',
       '2028-11-02',
       '2028-11-03',
@@ -92,15 +118,25 @@ describe('replacement days', () => {
       '2028-12-28',
       '2028-12-29',
     ]);
+    const decreeDays = new Set(missingDecreeRestDays(2028, []));
+    expect(missingAgreementRestDays(2028, []).some((d) => decreeDays.has(d))).toBe(false);
     const closure = entry({ kind: 'rest-day', startsOn: '2028-12-27', endsOn: '2028-12-29' });
-    expect(missingSectorRestDays(2028, [closure])).toEqual([
+    expect(missingAgreementRestDays(2028, [closure])).toEqual([
       '2028-10-31',
       '2028-11-02',
       '2028-11-03',
     ]);
-    const holiday = entry({ kind: 'public-holiday', startsOn: '2028-10-31', endsOn: '2028-10-31' });
-    expect(missingSectorRestDays(2028, [holiday])).toContain('2028-10-31');
-    expect(missingSectorRestDays(2027, [])).toEqual([]);
+    expect(missingAgreementRestDays(2027, [])).toEqual([]);
+  });
+
+  it('shows the unofficial 2027 sector days as information, never as the suggestion', () => {
+    const rows = holidayReplacements(2027, [6], []);
+    expect(rows.map((r) => [r.date, r.suggested, r.unofficial])).toEqual([
+      ['2027-05-01', '2027-05-03', '2027-05-07'],
+      ['2027-08-15', '2027-08-16', '2027-08-13'],
+      ['2027-12-25', '2027-12-27', '2027-12-27'],
+    ]);
+    expect(holidayReplacements(2028, [6], []).every((r) => r.unofficial === null)).toBe(true);
   });
 
   it('remembers the usual days off in this browser, Saturday by default', () => {

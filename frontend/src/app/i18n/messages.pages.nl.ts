@@ -787,15 +787,27 @@ export const pagesNl: PageMessages = {
   'calendar.holiday.all-saints': 'Allerheiligen',
   'calendar.holiday.armistice': 'Wapenstilstand',
   'calendar.holiday.christmas': 'Kerstmis',
-  'calendar.restDaysOffer':
-    'Collectieve rustdagen van de bouwsector in {year} die nog niet zijn ingevoerd: {dates}.',
-  'calendar.restDaysSourceHint':
-    'Voor arbeiders van paritair comité 124 (bouw), uit de cao van 2 juli 2026 over de rustdagen, art. 6. Ga na of ze voor je bedrijf gelden voor je ze toevoegt.',
-  'calendar.restDaysAdd': 'De {n} rustdagen van de sector in {year} toevoegen',
-  'calendar.restDaysAdded': 'Rustdagen van de sector toegevoegd: {n}.',
-  'calendar.restDaysSource':
-    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6',
-  'calendar.restDayName': 'Collectieve rustdag (bouw)',
+  'calendar.restDays.decree.offer':
+    'Rustdagen van de bouwsector in {year} volgens koninklijk besluit nr. 213 die nog niet zijn ingevoerd: {dates}.',
+  'calendar.restDays.decree.hint':
+    'Voor arbeiders van paritair comité 124 (bouw), vastgesteld bij koninklijk besluit van 4 oktober 2026. Ga na of ze voor je bedrijf gelden voor je ze toevoegt.',
+  'calendar.restDays.decree.add': 'De {n} rustdagen van {year} toevoegen (koninklijk besluit)',
+  'calendar.restDays.decree.source':
+    'Koninklijk besluit van 4 oktober 2026 tot vaststelling van de rustdagen van de werklieden van paritair comité 124 volgens koninklijk besluit nr. 213 (BS 13 oktober 2026), art. 2 en 3',
+  'calendar.restDays.decree.name': 'Rustdag (koninklijk besluit nr. 213)',
+  'calendar.restDays.agreement.offer':
+    'Bijkomende rustdagen van {year} in de cao van 2 juli 2026 van de sector die nog niet zijn ingevoerd: {dates}.',
+  'calendar.restDays.agreement.hint':
+    'Niet aangetoond dat ze bindend zijn: er is geen koninklijk besluit gevonden dat de cao van 2 juli 2026 algemeen verbindend verklaart. Voeg ze toe als je bedrijf de cao toepast.',
+  'calendar.restDays.agreement.add': 'De {n} rustdagen van de cao in {year} toevoegen',
+  'calendar.restDays.agreement.source':
+    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6; niet aangetoond dat ze bindend is',
+  'calendar.restDays.agreement.name': 'Rustdag (cao van 2 juli 2026)',
+  'calendar.restDaysAdded': 'Rustdagen toegevoegd: {n}.',
+  'replacement.jointCommittee':
+    'Een paritair comité kan andere vervangingsdagen vastleggen; die gelden pas als een koninklijk besluit ze algemeen verbindend verklaart (art. 7). Flie kent zo’n koninklijk besluit voor geen enkele sector.',
+  'replacement.unofficial':
+    'Niet officieel en niet bindend: de webpagina van een sociaal secretariaat noemt {date} voor de bouwsector; geen officiële tekst bevestigt dat.',
   'replacement.title': 'Feestdagen die een vervangingsdag nodig hebben in {year}',
   'replacement.intro':
     'Een feestdag op een zondag of een gewone inactiviteitsdag wordt vervangen door een gewone activiteitsdag. Tenzij het paritair comité, de ondernemingsraad of de werknemers een andere dag kozen, is dat de eerste gewone activiteitsdag na de feestdag (wet van 4 januari 1974 betreffende de feestdagen, art. 6 tot 9). Flie stelt die dag voor; je voegt hem toe, of een andere dag, en de planning behandelt hem als vrije dag.',

@@ -124,6 +124,7 @@ export interface ReplacementToAdd {
     <section class="card replacement-days" aria-labelledby="replacement-title">
       <h2 id="replacement-title">{{ i18n.t('replacement.title', { year: year() }) }}</h2>
       <p class="muted small">{{ i18n.t('replacement.intro') }}</p>
+      <p class="muted small">{{ i18n.t('replacement.jointCommittee') }}</p>
       <fieldset>
         <legend class="field-label">{{ i18n.t('replacement.usualDaysOff') }}</legend>
         @for (day of weekdays; track day) {
@@ -177,6 +178,11 @@ export interface ReplacementToAdd {
                   </button>
                 </div>
                 <span class="row-meta" [id]="'replacement-hint-' + row.date">{{ hint(row) }}</span>
+              }
+              @if (row.unofficial; as day) {
+                <span class="row-meta unofficial">{{
+                  i18n.t('replacement.unofficial', { date: longDate(day) })
+                }}</span>
               }
             </div>
           </li>

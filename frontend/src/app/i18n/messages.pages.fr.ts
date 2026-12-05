@@ -801,15 +801,27 @@ export const pagesFr: PageMessages = {
   'calendar.holiday.all-saints': 'Toussaint',
   'calendar.holiday.armistice': 'Armistice',
   'calendar.holiday.christmas': 'Noël',
-  'calendar.restDaysOffer':
-    'Jours de repos collectifs de la construction en {year} pas encore encodés : {dates}.',
-  'calendar.restDaysSourceHint':
-    'Pour les ouvriers de la commission paritaire 124 (construction), selon sa CCT du 2 juillet 2026 sur les jours de repos, art. 6. Vérifiez qu’ils s’appliquent à votre entreprise avant de les ajouter.',
-  'calendar.restDaysAdd': 'Ajouter les {n} jours de repos du secteur en {year}',
-  'calendar.restDaysAdded': 'Jours de repos du secteur ajoutés : {n}.',
-  'calendar.restDaysSource':
-    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6',
-  'calendar.restDayName': 'Jour de repos collectif (construction)',
+  'calendar.restDays.decree.offer':
+    'Jours de repos de la construction en {year} selon l’arrêté royal n° 213, pas encore encodés : {dates}.',
+  'calendar.restDays.decree.hint':
+    'Pour les ouvriers de la commission paritaire 124 (construction), fixés par l’arrêté royal du 4 octobre 2026. Vérifiez qu’ils s’appliquent à votre entreprise avant de les ajouter.',
+  'calendar.restDays.decree.add': 'Ajouter les {n} jours de repos de {year} (arrêté royal)',
+  'calendar.restDays.decree.source':
+    'Arrêté royal du 4 octobre 2026 fixant les jours de repos des ouvriers de la commission paritaire 124 en vertu de l’arrêté royal n° 213 (Moniteur belge 13 octobre 2026), art. 2 et 3',
+  'calendar.restDays.decree.name': 'Jour de repos (arrêté royal n° 213)',
+  'calendar.restDays.agreement.offer':
+    'Jours de repos supplémentaires de {year} dans la CCT du 2 juillet 2026 du secteur, pas encore encodés : {dates}.',
+  'calendar.restDays.agreement.hint':
+    'Caractère obligatoire non établi : aucun arrêté royal rendant obligatoire la CCT du 2 juillet 2026 n’a été trouvé. Ajoutez-les si votre entreprise applique la CCT.',
+  'calendar.restDays.agreement.add': 'Ajouter les {n} jours de repos de la CCT en {year}',
+  'calendar.restDays.agreement.source':
+    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6 ; caractère obligatoire non établi',
+  'calendar.restDays.agreement.name': 'Jour de repos (CCT du 2 juillet 2026)',
+  'calendar.restDaysAdded': 'Jours de repos ajoutés : {n}.',
+  'replacement.jointCommittee':
+    'Une commission paritaire peut fixer d’autres jours de remplacement ; ils ne produisent leurs effets qu’une fois rendus obligatoires par arrêté royal (art. 7). Flie ne connaît un tel arrêté royal pour aucun secteur.',
+  'replacement.unofficial':
+    'Non officiel et non contraignant : la page web d’un secrétariat social cite le {date} pour la construction ; aucun texte officiel ne le confirme.',
   'replacement.title': 'Jours fériés à remplacer en {year}',
   'replacement.intro':
     'Un jour férié qui tombe un dimanche ou un jour habituel d’inactivité est remplacé par un jour habituel d’activité. Sauf si la commission paritaire, le conseil d’entreprise ou les travailleurs ont choisi un autre jour, c’est le premier jour habituel d’activité qui suit le jour férié (loi du 4 janvier 1974 relative aux jours fériés, art. 6 à 9). Flie propose ce jour ; vous l’ajoutez, ou un autre jour, et le planning le traite comme un jour de congé.',

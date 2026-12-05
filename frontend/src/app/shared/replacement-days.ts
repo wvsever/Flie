@@ -37,7 +37,23 @@ export interface HolidayReplacement {
   readonly replacedBy: CalendarEntry | null;
   /** The first usual working day after the holiday that is not already off; null if none found. */
   readonly suggested: string | null;
+  /** A day an unofficial page names for the sector, shown as information only; never picked. */
+  readonly unofficial: string | null;
 }
+
+/**
+ * Replacement days for PC 124 that an unofficial payroll page names for 2027
+ * (`securex-construction-calendar-2027` in legal-sources/, news page of 28 October 2026): 1 May by
+ * Friday 7 May, 15 August by Friday 13 August, Christmas by Monday 27 December. No official text
+ * for them is saved; a joint committee's replacement day takes effect only once a royal decree
+ * makes it binding (Act of 4 January 1974, art. 7). Shown as information, marked unofficial and
+ * not binding; Flie never suggests or adds them.
+ */
+export const UNOFFICIAL_REPLACEMENTS: Readonly<Record<string, string>> = {
+  '2027-05-01': '2027-05-07',
+  '2027-08-15': '2027-08-13',
+  '2027-12-25': '2027-12-27',
+};
 
 /**
  * The marker a replacement entry carries in its source: the replaced holiday's date as
@@ -95,6 +111,7 @@ export function holidayReplacements(
       falls: weekday(date) === SUNDAY ? 'sunday' : 'usual-day-off',
       replacedBy,
       suggested,
+      unofficial: UNOFFICIAL_REPLACEMENTS[date] ?? null,
     };
   });
 }
@@ -118,22 +135,52 @@ export function noticeDeadline(year: number): string {
 }
 
 /**
- * Collective rest days the sector's agreements set, offered as a suggestion with their source.
- * PC 124 (construction) blue-collar workers, collective agreement of 2 July 2026 on rest days,
- * no. 200903/CO/124, art. 6: one list for 2028 (read in docs/legal-sources.md). The 2027 days
- * depend on the company's regime (art. 3) and are not suggested.
+ * Rest days of blue-collar workers of PC 124 (construction) under royal decree no. 213, set by the
+ * royal decree of 4 October 2026 (Gazette 13 October 2026, in force 23 October 2026), arts. 2 and
+ * 3, saved as `pc124-rest-days-royal-decree-2026-10-04` in legal-sources/. Offered as a suggestion
+ * with that decree as source.
  */
-export const SECTOR_REST_DAYS: Readonly<Record<number, readonly string[]>> = {
+export const DECREE_REST_DAYS: Readonly<Record<number, readonly string[]>> = {
+  2027: ['2027-11-02', '2027-11-03', '2027-11-04', '2027-11-05', '2027-11-12', '2027-12-24'],
+  2028: ['2028-01-04', '2028-01-05', '2028-01-06', '2028-01-07', '2028-05-26', '2028-10-30'],
+};
+
+/**
+ * Further rest days of the PC 124 collective agreement of 2 July 2026 on rest days
+ * (no. 200903/CO/124), art. 6: one list for 2028. No royal decree making this agreement binding
+ * was found, so they are offered as not shown to be binding. The 2027 days depend on the
+ * company's regime (art. 3) and are not suggested.
+ */
+export const AGREEMENT_REST_DAYS: Readonly<Record<number, readonly string[]>> = {
   2028: ['2028-10-31', '2028-11-02', '2028-11-03', '2028-12-27', '2028-12-28', '2028-12-29'],
 };
 
-/** The sector rest days of `year` that no rest-day entry covers yet. */
-export function missingSectorRestDays(
+function uncovered(dates: readonly string[], entries: readonly CalendarEntry[]): string[] {
+  return dates.filter(
+    (date) => !entriesOn(entries, date).some((entry) => entry.kind === 'rest-day'),
+  );
+}
+
+/** The royal decree's rest days of `year` that no rest-day entry covers yet. */
+export function missingDecreeRestDays(
   year: number,
   entries: readonly CalendarEntry[],
 ): readonly string[] {
-  return (SECTOR_REST_DAYS[year] ?? []).filter(
-    (date) => !entriesOn(entries, date).some((entry) => entry.kind === 'rest-day'),
+  return uncovered(DECREE_REST_DAYS[year] ?? [], entries);
+}
+
+/**
+ * The agreement's rest days of `year` that no rest-day entry covers yet, leaving out any day the
+ * royal decree also lists, so a day both lists contain is offered once.
+ */
+export function missingAgreementRestDays(
+  year: number,
+  entries: readonly CalendarEntry[],
+): readonly string[] {
+  const decree = DECREE_REST_DAYS[year] ?? [];
+  return uncovered(
+    (AGREEMENT_REST_DAYS[year] ?? []).filter((date) => !decree.includes(date)),
+    entries,
   );
 }
 

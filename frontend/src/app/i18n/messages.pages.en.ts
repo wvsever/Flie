@@ -781,15 +781,27 @@ export const pagesEn = {
   'calendar.holiday.all-saints': "All Saints' Day",
   'calendar.holiday.armistice': 'Armistice Day',
   'calendar.holiday.christmas': 'Christmas Day',
-  'calendar.restDaysOffer':
-    "The construction sector's collective rest days of {year} not yet entered: {dates}.",
-  'calendar.restDaysSourceHint':
-    'For blue-collar workers of joint committee 124 (construction), from its collective agreement of 2 July 2026 on rest days, art. 6. Check that it applies to your company before adding them.',
-  'calendar.restDaysAdd': 'Add the {n} sector rest days of {year}',
-  'calendar.restDaysAdded': 'Sector rest days added: {n}.',
-  'calendar.restDaysSource':
-    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6',
-  'calendar.restDayName': 'Collective rest day (construction)',
+  'calendar.restDays.decree.offer':
+    'Rest days of the construction sector in {year} under royal decree no. 213, not yet entered: {dates}.',
+  'calendar.restDays.decree.hint':
+    'For blue-collar workers of joint committee 124 (construction), set by the royal decree of 4 October 2026. Check that it applies to your company before adding them.',
+  'calendar.restDays.decree.add': 'Add the {n} rest days of {year} (royal decree)',
+  'calendar.restDays.decree.source':
+    'Royal decree of 4 October 2026 setting the rest days of blue-collar workers of joint committee 124 under royal decree no. 213 (Gazette 13 October 2026), arts. 2 and 3',
+  'calendar.restDays.decree.name': 'Rest day (royal decree no. 213)',
+  'calendar.restDays.agreement.offer':
+    "Further rest days of {year} in the sector's collective agreement of 2 July 2026, not yet entered: {dates}.",
+  'calendar.restDays.agreement.hint':
+    'Not shown to be binding: no royal decree making the agreement of 2 July 2026 binding was found. Add them if your company applies the agreement.',
+  'calendar.restDays.agreement.add': 'Add the {n} agreement rest days of {year}',
+  'calendar.restDays.agreement.source':
+    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; not shown to be binding',
+  'calendar.restDays.agreement.name': 'Rest day (agreement of 2 July 2026)',
+  'calendar.restDaysAdded': 'Rest days added: {n}.',
+  'replacement.jointCommittee':
+    'A joint committee may set other replacement days; they take effect only once a royal decree makes them binding (art. 7). Flie has no such royal decree for any sector.',
+  'replacement.unofficial':
+    "Unofficial and not binding: a payroll office's web page names {date} for the construction sector; no official text confirms it.",
   'replacement.title': 'Holidays that need a replacement day in {year}',
   'replacement.intro':
     'A public holiday on a Sunday or on a usual day off is replaced by a usual working day. Unless the joint committee, the works council or the workers decided another day, it is the first usual working day after the holiday (Act of 4 January 1974 on public holidays, arts. 6 to 9). Flie suggests that day; you add it, or another day, and the plan treats it as a day off.',
