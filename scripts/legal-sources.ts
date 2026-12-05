@@ -1864,6 +1864,15 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670',
   },
+  {
+    id: 'synergrid-g6-02-gas-non-conformity-2005',
+    title:
+      'Synergrid G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the gas installation of the end user (network operator rule, not law)',
+    url: 'https://www.synergrid.be/images/downloads/g6-02-nl-procedure-niet-conformiteit-gasinstallatie-eindafnemer-v200504.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: 'b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
