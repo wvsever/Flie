@@ -1630,6 +1630,65 @@ async function lowEmissionZone(): Promise<number> {
 }
 
 /**
+ * Vehicle papers (BC45, ADR 0049): van 1's inspection certificate ends on the first day its
+ * driver is planned from today, so the Overview reminds the office and the Plan notes the later
+ * planned days; van 2's certificate runs for months; the pick-up carries an invented category 3
+ * exceptional-transport authorisation. Invented references only; nothing is checked with an
+ * inspection station or road authority. Returns how many papers were recorded and how many
+ * planned days fall after van 1's certificate ended.
+ */
+async function vehiclePapers(): Promise<{ papers: number; after: number }> {
+  const { vehicles: list } = await api<{ vehicles: { id: string; label: string }[] }>(
+    'admin',
+    'GET',
+    '/vehicles',
+  );
+  const idOf = (label: string): string => {
+    const found = list.find((vehicle) => vehicle.label === label);
+    if (found === undefined) throw new Error(`${label} is missing.`);
+    return found.id;
+  };
+  const planned = await api<{ shifts: { workerId: string; date: string }[] }>(
+    'admin',
+    'GET',
+    `/plan?from=${today}&to=${addDays(today, 13)}`,
+  );
+  const days = [
+    ...new Set(
+      planned.shifts
+        .filter((shift) => shift.workerId === workerOf('e1'))
+        .map((shift) => shift.date),
+    ),
+  ].sort();
+  const [ends] = days;
+  if (ends === undefined) throw new Error('Dries has no shift in the next two weeks.');
+  const papers: Record<string, unknown>[] = [
+    {
+      vehicleId: idOf(text.vehicles.van1),
+      kind: 'inspection-certificate',
+      reference: 'SYNTH-CERT-0001',
+      validUntil: ends,
+    },
+    {
+      vehicleId: idOf(text.vehicles.van2),
+      kind: 'inspection-certificate',
+      reference: 'SYNTH-CERT-0002',
+      validUntil: addDays(today, 200),
+    },
+    {
+      vehicleId: idOf(text.vehicles.pickup),
+      kind: 'exceptional-transport',
+      reference: 'SYNTH-AUTH-0003',
+      category: 3,
+      validUntil: addDays(today, 120),
+    },
+  ];
+  for (const paper of papers)
+    await api('admin', 'POST', '/vehicle-papers', { id: randomUUID(), ...paper });
+  return { papers: papers.length, after: days.filter((day) => day > ends).length };
+}
+
+/**
  * Expense receipts (BC14, ADR 0037): approved, rejected with a reason and waiting, and one
  * rejected for its amount and sent again corrected, waiting with its history (ADR 0037
  * amendment). The approved ones get an invented supplier and invoice number from the office at
@@ -3014,6 +3073,7 @@ async function main(): Promise<void> {
     await workingTimeArrangements();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
+    const papers = await vehiclePapers();
     const receipts = await expenseReceipts();
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
@@ -3222,6 +3282,10 @@ async function main(): Promise<void> {
       [
         'site permits, one ending this Friday before planned work, and a signalling authorisation',
         permits === 5,
+      ],
+      [
+        'vehicle papers, with a van planned after its inspection certificate ended',
+        papers.papers === 3 && papers.after > 0,
       ],
       [
         'the own crew employed in Belgium, for the ready-to-start check',

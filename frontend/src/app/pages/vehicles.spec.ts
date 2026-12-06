@@ -4,6 +4,7 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { VehicleView, Worker } from '../api/models';
 import { settle } from '../testing/settle';
+import type { VehiclePaper } from './vehicle-paper-rules';
 import { Vehicles } from './vehicles';
 
 const ROBIN: Worker = {
@@ -47,19 +48,20 @@ describe('Vehicles', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  function flushLoad(vehicles: VehicleView[]): void {
+  function flushLoad(vehicles: VehicleView[], papers: VehiclePaper[] = []): void {
     http.expectOne('/api/v1/vehicles').flush({ vehicles });
     http.expectOne('/api/v1/workers').flush({ workers: [ROBIN, KIM] });
+    http.expectOne('/api/v1/vehicle-papers').flush({ papers, reminderDays: 14 });
   }
 
-  async function render(vehicles: VehicleView[]): Promise<void> {
+  async function render(vehicles: VehicleView[], papers: VehiclePaper[] = []): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Vehicles);
     fixture.detectChanges();
-    flushLoad(vehicles);
+    flushLoad(vehicles, papers);
     await settle(fixture);
     root = fixture.nativeElement as HTMLElement;
   }
@@ -107,6 +109,45 @@ describe('Vehicles', () => {
     request.flush({});
     await settle(fixture);
     expect(root.textContent).toContain('Emissions saved.');
+  });
+
+  // BC45, ADR 0049: the papers' end dates, typed; never a copy.
+  it('shows when the inspection certificate ended, and records an authorisation', async () => {
+    await render(
+      [VAN],
+      [
+        {
+          id: 'p1',
+          vehicleId: 'v1',
+          kind: 'inspection-certificate',
+          reference: 'SYNTH-CERT-0001',
+          category: null,
+          validUntil: '2020-03-15',
+          version: 1,
+        },
+      ],
+    );
+    expect(root.textContent).toContain('Papers: inspection certificate ended on');
+    expect(root.textContent).toContain('Inspection certificate SYNTH-CERT-0001, until');
+    type('#paper-kind-v1', 'exceptional-transport');
+    await settle(fixture);
+    type('#paper-until-v1', '2027-04-05');
+    type('#paper-category-v1', '3');
+    await settle(fixture);
+    root
+      .querySelector<HTMLButtonElement>('button[aria-label="Record a paper for Van 1 (demo)"]')
+      ?.click();
+    const request = http.expectOne({ method: 'POST', url: '/api/v1/vehicle-papers' });
+    expect(request.request.body).toMatchObject({
+      vehicleId: 'v1',
+      kind: 'exceptional-transport',
+      category: 3,
+      reference: null,
+      validUntil: '2027-04-05',
+    });
+    request.flush({});
+    await settle(fixture);
+    expect(root.textContent).toContain('Paper saved.');
   });
 
   it('adds a vehicle with a fixed unit', async () => {

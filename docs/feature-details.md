@@ -892,7 +892,7 @@ When a worker's first shift is planned, the ready-to-start check shows "welcome 
 
 **Vehicle papers: inspection certificate and transport authorisation end dates**
 
-**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
+**Status** — Partly implemented in BC45's first slice, locally ([ADR 0049](adr/0049-vehicle-papers.md)): proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)). The typed end dates, the Overview's reminder and the Plan's note are built with synthetic data; the driver's note is not built. Nothing validated by a specialist.
 
 On each vehicle the office types the end date of the periodic inspection certificate and, where needed, of an exceptional-transport authorisation (royal decrees of 15 March 1968, arts. 23 and 23ter, and 2 June 2010, arts. 5 and 7). Flie reminds the office before either ends and notes it on the plan when such a vehicle is planned. Flie computes no interval; nothing blocks a trip; a driver's note is off by default.
 
