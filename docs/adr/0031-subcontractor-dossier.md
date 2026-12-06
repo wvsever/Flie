@@ -65,7 +65,7 @@ A research note from the texts read on 5 December 2026. It records facts and cha
 
 - **Limosa.** Programme Act (I) of 27 December 2006, arts. 137 to 141, in force 1 April 2007. If a posted worker cannot show the Limosa receipt before starting, the company where or for which the work is done reports the worker's identity to RSZ itself (art. 141; for posted self-employed persons in risk sectors, to RSVZ, art. 155). A declaration is renewed before its declared end (art. 139). Exemptions (art. 138) are now read (royal decree of 20 March 2007; see [ADR 0032](0032-ready-to-start-check.md#proposed-amendment-next-action-for-a-posted-worker-without-a-limosa-reference-5-december-2026)); Flie still says *not recorded*, never *missing* or *required*.
 - **A1.** The statement of art. 19(2) of Regulation (EC) No 987/2009 binds other states' institutions while it is not withdrawn (art. 5), for a foreseen posting of up to 24 months that does not replace another posted person (Regulation (EC) No 883/2004, art. 12).
-- **Flemish Region.** A contractor needs a written statement from each direct subcontractor that it employs no illegally staying third-country nationals (Act of 30 April 1999, Flemish art. 12/4, from 1 January 2025); the data list the Flemish Government sets is not read.
+- **Flemish Region.** A contractor needs a written statement from each direct subcontractor that it employs no illegally staying third-country nationals (Act of 30 April 1999, Flemish art. 12/4, from 1 January 2025); the data list the Flemish Government sets is not read. Corrected on 6 December 2026: that date covers contractors only, and the principal is liable too from 1 January 2026; see [the update of 6 December 2026](#update-6-december-2026-the-principal-and-the-due-diligence-check).
 
 The optional "receipt seen on" day, the company's own report, the subcontractor's statement and a ten-year insurance document kind are proposed in [BC4](../belgian-construction-plan.md#ticket-bc4) and need the owner's acceptance ([legal sources](../legal-sources.md#limosa-programme-act-i-of-27-december-2006)).
 
@@ -74,6 +74,18 @@ The optional "receipt seen on" day, the company's own report, the subcontractor'
 A research note. It records facts and changes no decision; nothing here has been validated by a specialist.
 
 The Flemish government decree of 7 December 2018, arts. 79/1 to 79/3 (art. 79/2 from 1 January 2026, arts. 79/1 and 79/3 from 16 October 2026), lists the data that the update above recorded as not read ([legal sources](../legal-sources.md#flemish-due-diligence-in-the-chain-flemish-government-decree-of-7-december-2018)). The principal is named alongside the contractor and the intermediate contractor; the evidence concerns third-country nationals only; construction is a risk sector only for works under the declaration of works (art. 30bis, § 7, within § 9). How a contractor learns which workers are third-country nationals without asking anyone's nationality, which this ADR does not record, is unknown. A checklist recorded as dates, never documents, is proposed in [BC4](../belgian-construction-plan.md#ticket-bc4) and awaits the owner.
+
+## Update, 6 December 2026: the principal and the due-diligence check
+
+A correction to the two updates above, from the saved copies ([analysis](../legal-analysis-2026-12-05.md#flemish-foreign-workers-in-the-chain), [legal sources](../legal-sources.md#third-country-nationals-in-the-chain-act-of-30-april-1999-flemish-version)). It is an AI reading, records facts and changes no decision. Nothing here is built.
+
+- **Who is liable, and from when.** Contractors and intermediate contractors are liable for their direct subcontractor from 1 January 2025. From 1 January 2026 the principal (*opdrachtgever*) is liable like a contractor for its direct contractor (Flemish art. 12/4, § 1, of the Act of 30 April 1999, as amended by the decree of 27 June 2025). A natural person who orders works for private purposes only is outside § 1.
+- **The written statement.** Every principal, contractor and intermediate contractor needs a written statement from each direct contractor or subcontractor, whatever the sector.
+- **Due diligence.** The check applies only where the direct contractor or subcontractor is in a risk sector, and at its appointment (government decree of 7 December 2018, arts. 79/1 to 79/3). Since 16 October 2026 the evidence list has no passport, and risk sector 1° is limited to works subject to the declaration of works (art. 79/3, 1°, citing art. 30bis, § 7).
+- **A missing answer.** When the data is still missing after a request, the principal, contractor or intermediate contractor reports it immediately through the electronic desk of the Flemish Social Inspection (art. 12/4, § 1; art. 79/2).
+- **Penalty and retention.** Six months to three years and a fine of €600 to €6,000, or one of the two, multiplied per foreign national up to a hundred times. The data may be kept at most ten years after the appointment ends.
+
+**What the ticket should do.** Per direct contract on a Flemish project, [BC4](../belgian-construction-plan.md#ticket-bc4) would hold a date for "statement received" and, where the risk-sector test applies, dates for "asked", "complete" and "reported". They show as open questions, never as a block. There is no passport field and no document. This is proposed and awaits the owner.
 
 ## Amendment: a supervisor's view of validity on the site page (4 December 2026)
 
