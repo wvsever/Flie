@@ -1100,7 +1100,7 @@ export const pagesFr: PageMessages = {
   'absence.reason.entered-in-error': 'Saisi par erreur',
   'absence.reason.other': 'Autre motif',
   'absence.notHolidayDays':
-    'Les jours fériés, les jours qui les remplacent, les jours de repos du secteur, les dimanches et vos jours habituels d’inactivité compris dans la période ne comptent pas comme jours de vacances. Flie ne compte pas les jours de vacances ; l’entreprise et son secrétariat social le font.',
+    'Les jours fériés, les jours qui les remplacent, les jours de repos du secteur, les dimanches et vos jours habituels d’inactivité compris dans la période ne comptent pas comme jours de vacances ; un jour habituel d’inactivité peut toutefois compter comme jour de vacances par tranche de six jours de vacances, sauf décision contraire de la commission paritaire (arrêté royal du 30 mars 1967, art. 68). Flie ne compte pas les jours de vacances ; l’entreprise et son secrétariat social le font.',
   'absence.namedDays':
     'Dans le calendrier de l’entreprise pendant cette période, non comptés comme jours de vacances : {days}.',
   'absence.namedDay.public-holiday': '{date} : {name} (jour férié)',

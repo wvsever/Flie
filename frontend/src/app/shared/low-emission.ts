@@ -102,7 +102,7 @@ type Table = readonly (readonly [from: string, standard: EuroStandard | null])[]
 /*
  * The dates read from the regional texts (ADR 0035 amendment of 5 December 2026): an AI reading
  * of the saved copies, not validated figures (D-f7c4af95-289d-4999-aaf3-792c8f543e82). The
- * Flemish tables (government decree of 26 February 2016, art. 2, § 3), Brussels annex 1 (decree
+ * Flemish tables (government decree of 26 February 2016, art. 4, § 3), Brussels annex 1 (decree
  * of 25 January 2018, tables 1 to 5) and the Walloon annex (decree of 17 January 2019) agree for
  * cars (M1) and vans of class I from Euro 1 on.
  */

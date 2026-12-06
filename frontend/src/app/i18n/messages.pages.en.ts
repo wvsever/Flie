@@ -1067,7 +1067,7 @@ export const pagesEn = {
   'absence.reason.entered-in-error': 'Entered in error',
   'absence.reason.other': 'Other reason',
   'absence.notHolidayDays':
-    "Public holidays, the days that replace them, the sector's rest days, Sundays and your usual days off inside the period are not counted as holiday days. Flie does not count holiday days; the company and its payroll office do.",
+    "Public holidays, the days that replace them, the sector's rest days, Sundays and your usual days off inside the period are not counted as holiday days, although one usual day off may still be counted for every six holiday days unless the joint committee decides otherwise (royal decree of 30 March 1967, art. 68). Flie does not count holiday days; the company and its payroll office do.",
   'absence.namedDays':
     'In the company calendar inside this period, not counted as holiday days: {days}.',
   'absence.namedDay.public-holiday': '{date}: {name} (public holiday)',

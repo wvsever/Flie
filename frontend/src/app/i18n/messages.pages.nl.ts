@@ -1081,7 +1081,7 @@ export const pagesNl: PageMessages = {
   'absence.reason.entered-in-error': 'Per vergissing ingevoerd',
   'absence.reason.other': 'Andere reden',
   'absence.notHolidayDays':
-    'Feestdagen, de dagen die ze vervangen, de rustdagen van de sector, zondagen en je gewone inactiviteitsdagen binnen de periode tellen niet als vakantiedagen. Flie telt geen vakantiedagen; dat doen het bedrijf en zijn sociaal secretariaat.',
+    'Feestdagen, de dagen die ze vervangen, de rustdagen van de sector, zondagen en je gewone inactiviteitsdagen binnen de periode tellen niet als vakantiedagen, al mag per schijf van zes vakantiedagen één gewone inactiviteitsdag toch als vakantiedag tellen, tenzij het paritair comité anders beslist (koninklijk besluit van 30 maart 1967, art. 68). Flie telt geen vakantiedagen; dat doen het bedrijf en zijn sociaal secretariaat.',
   'absence.namedDays':
     'In de bedrijfskalender binnen deze periode, niet geteld als vakantiedagen: {days}.',
   'absence.namedDay.public-holiday': '{date}: {name} (feestdag)',

@@ -268,6 +268,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Progress, 5 December 2026, third reading** — [legal sources](legal-sources.md#works-near-transport-pipelines-royal-decree-of-21-september-1988): the federal pipelines decree of 21 September 1988 applies in all regions; the Road Code's signalling article and the 1999 signalling decree are read but repealed for Brussels and Wallonia (from 1 September 2026 and 1 March 2021), whose replacements are not saved; the Flemish chain-liability decisions and guidance are read, with the start date of the written-statement duty unresolved ([Q-f3643870-6cd7-4451-992a-17dfcad015cf](#q-f3643870-6cd7-4451-992a-17dfcad015cf)); Fedris's accident form is read. The question stays open.
 
+**Progress, 6 December 2026** — [legal sources](legal-sources.md#road-codes-and-works-signalling-by-region-read-6-december-2026): **Correction** of the third-reading note above: the Road Code is not repealed for Brussels from 1 September 2026. The Brussels code of 29 August 2024 (arts. 25 and 26, date set on 18 June 2026) and the federal Code of the public road of 3 June 2024 (arts. 84 and 86, date set on 30 June 2026) repeal it from 1 June 2027, and neither has an article on signalling works, so art. 78 applies on Brussels and Flemish sites until 31 May 2027. In Wallonia, art. 78 is marked repealed from 1 January 2019, and the Walloon government decree of 16 December 2020, now read, sets the signalling rules from 1 March 2021. The Act of 12 April 1965 on pipelines is read: art. 16, 8° is the basis of the 1988 decree, and arts. 17/2 (administrative fine of €50 to €20,000) and 19 (criminal penalty) cover breaches of the Act and its decrees ([legal sources](legal-sources.md#transport-pipelines-act-of-12-april-1965-read-6-december-2026)). The question stays open.
+
 ## Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879
 
 **Pilot demand and integration economics**
@@ -473,6 +475,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#works-covered-by-the-welfare-acts-prior-declaration): the explanatory memorandum of the Act of 8 December 2013 (Chamber DOC 53 3053/001) is said to name the notices meant (law check, 5 December 2026: not verified: the memorandum is not in a saved text): hyperbaric work, ionising radiation in a controlled zone, hydrogen cyanide and asbestos, and listed biological agents. No decree titled as executing art. 6ter was found. The analysis proposes closing on that reading; the proposal awaits the owner.
 
+**Progress, 6 December 2026** — [legal sources](legal-sources.md#presence-registration-act-of-8-december-2013-and-chamber-doc-53-3053001-read-6-december-2026): Chamber DOC 53 3053/001 is now saved and read, so the note "not verified" above is settled, with two corrections of detail. On art. 3 (pp. 11 and 12) the memorandum names as the welfare declarations brought under art. 30bis both the notice before a site opens under art. 45 of the royal decree of 25 January 2001 and, "bijvoorbeeld", notices under other welfare decrees: diving under the royal decree of 23 December 2003 on hyperbaric work, outside workers in a controlled zone with ionising radiation (royal decree of 25 April 1997), chemicals "zoals waterstofcyanide en asbest" (royal decrees of 11 March 2002 and 16 March 2006) and certain biological agents (royal decree of 4 August 1996). On art. 2 (pp. 9 and 10) it counts the art. 45 notice works among the works in immovable property of the VAT decree. The list is given as examples, a memorandum is not law, the decrees it names are not saved, and it names no decree under art. 6ter. The question stays open.
+
 ## Q-f3643870-6cd7-4451-992a-17dfcad015cf
 
 **The start date of the Flemish written-statement duty in the chain**
@@ -485,6 +489,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Evidence that closes it** — The text that fixes the date, recorded in [REG-780d9ef1-f339-41fe-8732-1c158757b304](regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304). Both dates are past, so only contracts of 2025 are affected.
 
+**Progress, 6 December 2026** — [legal sources](legal-sources.md#flemish-due-diligence-decision-of-24-october-2025-read-6-december-2026): the Flemish government decision of 24 October 2025 is saved and read. It amends art. 79/1, replaces art. 79/2 and adds art. 79/3 from 1 January 2026 (arts. 3 to 6); its preamble says the decree of 27 October 2023 introduced the due-diligence duty and the decree of 27 June 2025 limits it to risk sectors and extends it to the professional principal. It gives no date for the written-statement duty of art. 12/4, so the question stays open; the decree of 27 October 2023 as published is still the text needed.
+
 ## Q-a22aa6df-29c0-48ee-ac27-cb830168ff0c
 
 **The construction bad-weather day: once per stop, and how the fund pays its half**
@@ -493,6 +499,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Status** — Open, recorded on 5 December 2026. **Owner** — Payroll lead with the social secretariat. **Milestone** — Before [BC6](belgian-construction-plan.md#ticket-bc6)'s payroll label is built.
 
-**Next step** — Save the fund's statutes and rules and the PC 124 agreement on the bad-weather allowance (FOD WASO agreement search, Constructiv), and the implementing decree Justel lists for the 1981 decree.
+**Next step** — Save the particular PC 124 agreements that set the fund's bad-weather benefits (statutes, art. 5), the stamps agreement of 12 September 2013 (117345/CO/124000) and the implementing decree Justel lists for the 1981 decree. The statutes themselves were saved and read on 6 December 2026.
 
 **Evidence that closes it** — Those texts read and recorded in [REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd](regulations-details.md#reg-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd), or a payroll office's written practice. Until then Flie labels the day for the payroll office and shows no amount.
+
+**Progress, 6 December 2026** — [legal sources](legal-sources.md#construction-workers-fund-statutes-and-stamps-read-6-december-2026): the fund's statutes (agreement of 30 June 2016, amended on 19 March 2026) and the stamps agreement of 14 February 2019 are saved and read. The statutes list the benefits, among them a special allowance for workers made unemployed by frost or lasting snow and the bad-weather and loyalty stamps (art. 4, § 1, 2° and 9°), and leave who gets them and how to particular agreements made binding by royal decree (art. 5). They do not mention the complement of art. 2 of the 1981 decree. The 2019 agreement only amends, for foreign employers, the stamps agreement of 12 September 2013 (117345/CO/124000), which is not saved. None of the three parts of the question is answered; the next step is now those particular agreements, the 2013 stamps agreement and the implementing decree of the 1981 decree.
