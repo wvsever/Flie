@@ -2685,6 +2685,158 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586',
   },
+  {
+    id: 'normal-wage-bad-weather-royal-decree-1999-05-03',
+    title:
+      'Royal decree of 3 May 1999 determining the normal wage for art. 50, last paragraph, of the Employment Contracts Act (bad weather)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1999/05/03/1999012344/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'b544e1c6aaef146267d7200022002300be5ada4358d273c6521b477db5eaad6b',
+  },
+  {
+    id: 'pc124-economic-unemployment-notice-royal-decree-2011-03-13',
+    title:
+      'Royal decree of 13 March 2011 obliging PC 124 employers to notify the RVA of the first day of an art. 51 suspension, original Gazette text (repealed from 1 October 2012)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2011-03-28&numac=2011200610',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '9e873e07b3e8d5d759a960de589e8f3ba5ae31675a6cbf8efc6bb16d43a4de96',
+  },
+  {
+    id: 'gas-safety-royal-decree-1971-archived',
+    title:
+      'Royal decree of 28 June 1971 on safety measures for the distribution of gas through pipes, Justel archived version 001 (text before the Flemish repeal of 2026)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arch=001&lg_txt=n&type=&sort=&numac_search=1971062803&cn_search=1971062830&caller=eli&&view_numac=1971062830nl',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '32143480cce50135a2155727ffc1124eff472b2e985a4e0a38fc3480dfbdca96',
+  },
+  {
+    id: 'flemish-natural-gas-distribution-safety-decree-2026-05-29',
+    title:
+      'Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and works near them, in force 26 July 2026',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/05/29/2026005281/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53',
+  },
+  {
+    id: 'vat-royal-decree-1-art-5',
+    title: 'VAT royal decree no. 1, art. 5, what an invoice must state, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/6caaf396-a760-4faa-8046-bb6940e67b91',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'b5fc15cc27c766cc9daea9f97bd2851c92b2f4c441166f8f30f447fce42f8d48',
+  },
+  {
+    id: 'vat-royal-decree-44-annex-section-2-rubric-1',
+    title:
+      'VAT royal decree no. 44, annex, section 2, rubric I, fines for invoices (points A, B and C), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/7c905590-ec02-43a4-bdf0-8400033a43e9',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '39e796049dfa3b918e5cb57cc970fd5f88c39eeaf711248dae3d3af55f248853',
+  },
+  {
+    id: 'vat-royal-decree-8-art-1',
+    title:
+      'VAT royal decree no. 8, art. 1, rounding of VAT, with the paragraph for structured electronic invoices, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/3c0f78ce-b3cb-45dd-a402-ddf0f21ac2a5',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '5a6f0df34a1faaa68fb7b564c9f029bd9eaa4e6fffa0b868eba710b504c5194c',
+  },
+  {
+    id: 'vat-royal-decree-2025-12-17',
+    title:
+      'Royal decree of 17 December 2025 amending VAT royal decrees nos. 1, 2, 3, 4, 8, 10, 18, 19, 22, 27, 41, 44, 53 and 59',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/17/2025009888/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32',
+  },
+  {
+    id: 'vat-circular-2026-c-65',
+    title:
+      'Circular 2026/C/65 on the royal decree of 17 December 2025 amending VAT royal decrees (not law)',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/31214cc6-26d3-4c84-b617-f9e4664c82ea',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230',
+  },
+  {
+    id: 'nar-cao-81-online-communication-monitoring',
+    title:
+      'National Labour Council collective agreement no. 81 of 26 April 2002 on monitoring electronic online communication data, coordinated text',
+    url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-081.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '12f78b1def1d03ba11c20c262b4617b2b182cbd8228aa79bcc912c35d07a55ad',
+  },
+  {
+    id: 'nar-cao-68-camera-surveillance',
+    title:
+      'National Labour Council collective agreement no. 68 of 16 June 1998 on camera surveillance at the workplace, coordinated text',
+    url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-068.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'fc91e6246d0ae7c656a9fdb4683792a3d4e110dec2b805ea4cd98af428016a9e',
+  },
+  {
+    id: 'crossroads-bank-act-1990',
+    title:
+      'Act of 15 January 1990 on the Crossroads Bank for Social Security, Justel consolidated text (art. 8: national register and BIS numbers)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1990/01/15/1990022014/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '1455511700a7970f48596cac48cc82b9cdd816289dacb924184e63fc37b6b253',
+  },
+  {
+    id: 'pc124-public-holidays-replacement-2027-2028-gazette',
+    title:
+      'Royal decree of 7 September 2026 making binding the PC 124 decision of 2 July 2026 on replacing public holidays in 2027-2028, Gazette text with the annex',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-09-14&numac=2026202043',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'fd13caed849f7f646c6c1fad44180a7f3987d71e79729a172ac7f920ab332df7',
+  },
+  {
+    id: 'pc124-deposit-notice-2026-04-01',
+    title:
+      'Gazette notice of 1 April 2026 on deposited collective agreements, incl. PC 124 travel agreement 198496 (notice, not law in itself)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-04-01&numac=2026200879',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '971325367c733e0212cfa26f91719f9650ee479a0fa32346a0f16e9c925e5e22',
+  },
+  {
+    id: 'pc124-extension-cao-2025-07-03-binding-2026-01-11',
+    title:
+      'Royal decree of 11 January 2026 making binding the PC 124 agreement of 3 July 2025 extending agreements of the 2023-2024 sector deal to end 2025, incl. training agreement 181689',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-01-23&numac=2025202474',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '101f0a452e1fd7354e086ef59932fc476b5b7d244ac4dea7ea35b348e9d04723',
+  },
+  {
+    id: 'pc124-extension-cao-2025-12-11-binding-2026-03-30',
+    title:
+      'Royal decree of 30 March 2026 making binding the PC 124 agreement of 11 December 2025 extending agreements of the 2023-2024 sector deal to 31 March 2026, incl. training agreement 181689',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-04-20&numac=2026200825',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'af8c17d369ce9a0bbf9697e3fabc85f593794c4b134a2e954007b6f992d3f9eb',
+  },
+  {
+    id: 'pc124-training-extension-cao-2026-02-05-binding-2026-08-27',
+    title:
+      'Royal decree of 27 August 2026 making binding the PC 124 agreement of 5 February 2026 amending and extending the training and employment agreements to 31 December 2026',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-09-21&numac=2026201855',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '3e53597a502caa627de9ba6a4e763945bdd237f76057f24909e2020b3bf1edbd',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
