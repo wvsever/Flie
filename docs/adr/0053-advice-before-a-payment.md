@@ -1,6 +1,6 @@
 # ADR 0053 — Advice before a payment to a counterparty
 
-Status: accepted by the agent on 2026-12-06 for a slice of ticket [BC3](../belgian-construction-plan.md#ticket-bc3) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed. Register entry: [D-77a52e53-4be0-414a-bfd6-ca6cc01406c1](../decisions-details.md#d-77a52e53-4be0-414a-bfd6-ca6cc01406c1). The [proposed amendment](#proposed-amendment-payments-recorded-by-hand) at the end is not accepted and not built: it waits for the owner (item 171 on [decisions awaiting the owner](../owner-decisions.md)).
+Status: accepted by the agent on 2026-12-06 for a slice of ticket [BC3](../belgian-construction-plan.md#ticket-bc3) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed. Register entry: [D-77a52e53-4be0-414a-bfd6-ca6cc01406c1](../decisions-details.md#d-77a52e53-4be0-414a-bfd6-ca6cc01406c1). The [proposed amendment](#proposed-amendment-payments-recorded-by-hand) at the end is not accepted and not built: it waits for the owner (item 177 on [decisions awaiting the owner](../owner-decisions.md)).
 
 ## Context
 
@@ -42,7 +42,7 @@ Not in this slice: payments or invoices to counterparties, a warning inside an a
 
 ## Proposed amendment: payments recorded by hand
 
-Status: proposed by the agent on 6 December 2026; not accepted and not built. It changes personal-data handling, so it waits for the owner (item 171 on [decisions awaiting the owner](../owner-decisions.md)).
+Status: proposed by the agent on 6 December 2026; not accepted and not built. It changes personal-data handling, so it waits for the owner (item 177 on [decisions awaiting the owner](../owner-decisions.md)).
 
 - **What.** An administrator records a payment to a counterparty by hand: company number, day paid, amount in euro cents and an optional invoice reference, with the recording member from the session and the server's time as when it was stored. Append-only and audited like the checks; a mistake is answered by a correcting entry. The browser chooses the id, so a repeated request answers with the stored record and a different one under the same id is refused.
 - **The advice beside it.** Each payment shows the advice above for its day, worked out in the browser, and keeps the id of the check that counted on that day, so the evidence for a payment survives a later check (BC34's acceptance). Never a block; no amount withheld is computed.

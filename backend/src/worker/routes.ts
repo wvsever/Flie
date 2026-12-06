@@ -237,6 +237,10 @@ export type RouteId =
   | 'sitePermitSettings.update'
   | 'sitePermitReminders.list'
   | 'me.sitePermits'
+  | 'lendingNotes.list'
+  | 'lendingNotes.create'
+  | 'lendingNote.update'
+  | 'lendingNote.remove'
   | 'vehiclePapers.list'
   | 'vehiclePapers.create'
   | 'vehiclePaper.update'
@@ -437,6 +441,12 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/vehicles/:id/assignments', methods: { POST: 'vehicle.assignments.create' } },
   { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
   { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
+  // Lending notes (BC26, ADR 0047 amendment): administrators only.
+  { path: '/lending-notes', methods: { GET: 'lendingNotes.list', POST: 'lendingNotes.create' } },
+  {
+    path: '/lending-notes/:id',
+    methods: { PATCH: 'lendingNote.update', DELETE: 'lendingNote.remove' },
+  },
   // A vehicle's papers (BC45, ADR 0049): typed end dates, never copies.
   {
     path: '/vehicle-papers',

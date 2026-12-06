@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
+import type { Member, Worker } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import {
@@ -36,6 +37,14 @@ interface Draft {
   noticeReference: string;
   coordinatorAppointedOn: string;
   coordinatorCompany: string;
+  /** '' nobody, 'worker:<id>' or 'member:<id>'. */
+  person: string;
+}
+
+/** A person the coordinator may be linked to, as the select offers them. */
+interface PersonOption {
+  readonly value: string;
+  readonly name: string;
 }
 
 const COUNT_FIELDS = ['workingDays', 'peakWorkers', 'manDays', 'contractors'] as const;
@@ -56,6 +65,12 @@ function draftOf(facts: SiteCoordination): Draft {
     noticeReference: facts.noticeReference ?? '',
     coordinatorAppointedOn: facts.coordinatorAppointedOn ?? '',
     coordinatorCompany: facts.coordinatorCompany ?? '',
+    person:
+      facts.coordinatorWorkerId !== null
+        ? `worker:${facts.coordinatorWorkerId}`
+        : facts.coordinatorMemberId !== null
+          ? `member:${facts.coordinatorMemberId}`
+          : '',
   };
 }
 
@@ -65,6 +80,8 @@ function draftOf(facts: SiteCoordination): Draft {
  * out in the browser whether a prior notice and an execution coordinator appear to be needed,
  * by when and who appoints, each with its article. A missing fact shows as unknown. Advice
  * only: nothing is filed, decided or refused. The site's supervisor reads it; workers see none.
+ * The coordinator may be linked to a worker or member already in Flie (ADR 0046 amendment of
+ * 6 December 2026); the supervisor then sees that person's name, to know whom to contact.
  */
 @Component({
   selector: 'flie-site-coordination',
@@ -117,6 +134,9 @@ function draftOf(facts: SiteCoordination): Draft {
         }
         @if (coordinator().state === 'not-indicated') {
           <p class="small muted">{{ i18n.t('coordination.coordinator.oneMore') }}</p>
+        }
+        @if (facts.coordinatorName; as name) {
+          <p data-advice="contact">{{ i18n.t('coordination.person.contact', { name }) }}</p>
         }
         @if (coordinator().state === 'needed' || coordinator().state === 'recorded') {
           <p class="small muted">{{ i18n.t('coordination.records') }}</p>
@@ -289,6 +309,35 @@ function draftOf(facts: SiteCoordination): Draft {
                 />
               </div>
             </div>
+            <div class="field">
+              <label class="field-label" for="coord-person">{{
+                i18n.t('coordination.person')
+              }}</label>
+              <select id="coord-person" (change)="set('person', $any($event.target).value)">
+                <option value="" [selected]="draft().person === ''">
+                  {{ i18n.t('coordination.person.none') }}
+                </option>
+                @if (people().workers.length > 0) {
+                  <optgroup [label]="i18n.t('coordination.person.workers')">
+                    @for (option of people().workers; track option.value) {
+                      <option [value]="option.value" [selected]="draft().person === option.value">
+                        {{ option.name }}
+                      </option>
+                    }
+                  </optgroup>
+                }
+                @if (people().members.length > 0) {
+                  <optgroup [label]="i18n.t('coordination.person.members')">
+                    @for (option of people().members; track option.value) {
+                      <option [value]="option.value" [selected]="draft().person === option.value">
+                        {{ option.name }}
+                      </option>
+                    }
+                  </optgroup>
+                }
+              </select>
+            </div>
+            <p class="small muted">{{ i18n.t('coordination.person.hint') }}</p>
             <div class="row-actions">
               <button type="submit" class="btn btn-primary" [disabled]="busy() || !changed()">
                 {{ i18n.t('coordination.save') }}
@@ -325,6 +374,36 @@ export class SiteCoordinationCard {
   protected readonly draft = signal<Draft>(draftOf(emptyFacts('')));
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
+  private readonly workers = signal<readonly Worker[]>([]);
+  private readonly members = signal<readonly Member[]>([]);
+
+  /**
+   * Who the coordinator may be linked to: workers and members not erased, a member who is also a
+   * worker once, and the person linked now even if they no longer show in either list.
+   */
+  protected readonly people = computed(() => {
+    const workers = this.workers().filter((worker) => !worker.erased);
+    const asWorker = new Set(workers.map((worker) => worker.userId));
+    const option = (kind: 'worker' | 'member', id: string, name: string): PersonOption => ({
+      value: `${kind}:${id}`,
+      name,
+    });
+    const result = {
+      workers: workers.map((worker) => option('worker', worker.id, worker.displayName)),
+      members: this.members()
+        .filter((member) => member.status === 'active' && !asWorker.has(member.id))
+        .map((member) => option('member', member.id, member.displayName)),
+    };
+    const facts = this.facts();
+    const linked = facts === null ? '' : draftOf(facts).person;
+    const listed = [...result.workers, ...result.members].some((o) => o.value === linked);
+    if (linked !== '' && !listed && facts?.coordinatorName) {
+      const entry = { value: linked, name: facts.coordinatorName };
+      if (linked.startsWith('worker:')) result.workers.push(entry);
+      else result.members.push(entry);
+    }
+    return result;
+  });
 
   /** The advice follows what is stored, not the unsaved form. */
   protected readonly notice = computed(() => noticeAdvice(this.facts() ?? emptyFacts('')));
@@ -451,6 +530,23 @@ export class SiteCoordinationCard {
     effect(() => {
       void this.load(this.siteId());
     });
+    effect(() => {
+      if (this.canManage()) void this.loadPeople();
+    });
+  }
+
+  /** The people an administrator may link the coordinator to; only loaded for the form. */
+  private async loadPeople(): Promise<void> {
+    try {
+      const [workers, members] = await Promise.all([
+        this.api.get<{ workers: Worker[] }>('/workers'),
+        this.api.get<{ members: Member[] }>('/members'),
+      ]);
+      this.workers.set(workers.workers);
+      this.members.set(members.members);
+    } catch {
+      // Without the lists the form still keeps and clears the stored link.
+    }
   }
 
   private async load(siteId: string): Promise<void> {
@@ -536,6 +632,9 @@ function emptyFacts(worksiteId: string): SiteCoordination {
     noticeReference: null,
     coordinatorAppointedOn: null,
     coordinatorCompany: null,
+    coordinatorWorkerId: null,
+    coordinatorMemberId: null,
+    coordinatorName: null,
     version: 0,
   };
 }
@@ -568,5 +667,7 @@ function bodyOf(draft: Draft): Record<string, unknown> {
     noticeReference: text(draft.noticeReference),
     coordinatorAppointedOn: text(draft.coordinatorAppointedOn),
     coordinatorCompany: text(draft.coordinatorCompany),
+    coordinatorWorkerId: draft.person.startsWith('worker:') ? draft.person.slice(7) : null,
+    coordinatorMemberId: draft.person.startsWith('member:') ? draft.person.slice(7) : null,
   };
 }

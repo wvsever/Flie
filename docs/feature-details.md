@@ -728,13 +728,13 @@ From recorded and approved time and the plan, show each worker's hours against t
 
 **Prior notice and safety coordination per site**
 
-**Status** — Partly implemented: first slice done locally, 6 December 2026 ([ADR 0046](adr/0046-site-coordination.md), accepted by the agent): administrators record the facts per site and the site page advises the notice days and whether a coordinator is needed, with the article, as advice; supervisors read it, workers see nothing. Not yet: counting days, crew and companies from the plan and the chain, annex II prefill, and gaps in the ready-to-start check. Accepted by the project owner on 5 December 2026; nothing validated by a specialist.
+**Status** — Partly implemented: first slice done locally, 6 December 2026 ([ADR 0046](adr/0046-site-coordination.md), accepted by the agent): administrators record the facts per site and the site page advises the notice days and whether a coordinator is needed, with the article, as advice; supervisors read it, workers see nothing. Second slice done locally, 6 December 2026 ([ADR 0046 amendment](adr/0046-site-coordination.md#amendment-the-coordinator-as-a-person-already-in-flie-6-december-2026), accepted by the project owner): the coordinator may be linked to a worker or member already in Flie, and the site's supervisor sees that person's name. Not yet: counting days, crew and companies from the plan and the chain, annex II prefill, and gaps in the ready-to-start check. Accepted by the project owner on 5 December 2026; nothing validated by a specialist.
 
 Per site, record the facts that decide a prior notice and a safety coordinator (surface, risk activities, the notice sent, the coordinator appointed), count planned days, peak crew, man-days and companies on site from the plan and the chain, and advise when a prior notice is likely needed and by which day to send and post it (royal decree of 25 January 2001, arts. 45 and 46: sent at least 15 calendar days and posted at least 10 calendar days before the works start), whether a coordinator is needed before work starts and who appoints one (art. 4decies), and which safety records the company keeps. Advice only; missing facts show unknown.
 
 **Delivery tickets** [BC23](belgian-construction-plan.md#ticket-bc23).
 
-**Acceptance scenario** — A 180 m² site with roof work over a 6 m fall for 8 days, one subcontractor and a first shift on 20 January shows on 3 January "send the prior notice by 5 January, post it by 10 January" and "coordinator needed before 20 January"; recording both clears them.
+**Acceptance scenario** — A 180 m² site with roof work over a 6 m fall for 8 days, one subcontractor and a first shift on 20 January shows on 3 January "send the prior notice by 5 January, post it by 10 January" and "coordinator needed before 20 January"; recording both clears them. Linking the coordinator to a worker already in Flie shows the site's supervisor "Coordinator to contact on site: <name>"; erasing that worker removes the link and keeps the company.
 
 ## FEAT-ddc05538-49b8-4f64-9f32-c2fb45ed9a5c
 
@@ -764,13 +764,13 @@ For a public contract, record the claim, the authority's record, the invoice and
 
 **Working with another company's crew**
 
-**Status** — Partly built: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`. The lending question on the Plan page is built locally ([ADR 0047](adr/0047-another-companys-crew.md), accepted by the agent on 6 December 2026); the clause tick on the chain and the note on crew messages are planned. Nothing validated by a specialist.
+**Status** — Partly built: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`. The lending question on the Plan page is built locally ([ADR 0047](adr/0047-another-companys-crew.md), accepted by the agent on 6 December 2026), and so are lending notes that answer it ([amendment](adr/0047-another-companys-crew.md#amendment-lending-notes-6-december-2026), accepted by the owner on 6 December 2026); the clause tick on the chain and the note on crew messages are planned. Nothing validated by a specialist.
 
 Point out, from what Flie holds, when the company gives instructions to another employer's workers without a written contract listing them, and when an own worker is planned on another company's project, which may be lending. One note or question each, with the article; nothing is blocked or filed.
 
 **Delivery tickets** [BC26](belgian-construction-plan.md#ticket-bc26).
 
-**Acceptance scenario** — A crew message to a subcontractor's two workers on a shared site shows the note once; ticking the clause on the chain removes it. Planning an own employee on a project without the own company in its chain shows the lending question, and the plan still publishes.
+**Acceptance scenario** — A crew message to a subcontractor's two workers on a shared site shows the note once; ticking the clause on the chain removes it. Planning an own employee on a project without the own company in its chain shows the lending question, and the plan still publishes. Recording a lending note for the planned days answers it.
 
 ## FEAT-66a7f551-9e76-4549-9673-01c9322f1074
 

@@ -1523,7 +1523,7 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Advice before a payment to a counterparty, worked out in the browser from the recorded checks; nothing stored or blocked**
 
-**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. Its proposed amendment, payments recorded by hand, waits for the owner (item 171 on [decisions awaiting the owner](owner-decisions.md)).
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. Its proposed amendment, payments recorded by hand, waits for the owner (item 177 on [decisions awaiting the owner](owner-decisions.md)).
 
 **Decision and reason** — An administrator chooses a counterparty and the day of a payment; the browser takes the latest withholding check on or before that day, in the company's time zone, and shows it with advice: no check, stale after the company's period counted in calendar days, from an earlier day (the law looks at the debts on the day of each payment), an obligation reported (no amount computed), or no answer from the service; a no-obligation check that day is stated as what was recorded, not a clearance. It reads only the existing listing and stores nothing, so it changes no personal-data handling, no server rule and no access.
 
@@ -1537,7 +1537,7 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **BC29's company setting is accepted by the agent; the per-engagement worker category stays with the owner**
 
-**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6) for [ADR 0050](adr/0050-joint-committee-per-staff-group.md); its amendment is proposed and waits for the owner ([owner checklist item 172](owner-decisions.md#4-older-designs-still-marked-proposed)).
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6) for [ADR 0050](adr/0050-joint-committee-per-staff-group.md); its amendment is proposed and waits for the owner ([owner checklist item 178](owner-decisions.md#4-older-designs-still-marked-proposed)).
 
 **Decision and reason** — [BC29](belgian-construction-plan.md#ticket-bc29) has two parts. The joint committee the social secretariat uses for manual workers and for other staff, each from a date, describes the company, names no person and blocks nothing, so the agent accepted and built it as the first slice: **Settings → Joint committee**, administrators only, with a helper that quotes the scope decrees and names no committee for other staff. Marking each engagement as manual or not records a new fact about a named worker, which point 3 of the rule and the precedent of [D-3387ca1a-0698-488e-9ad2-d585cd0c9594](#d-3387ca1a-0698-488e-9ad2-d585cd0c9594) keep for the owner; it is written as a proposed amendment and not built.
 
@@ -1577,3 +1577,24 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — BC23; later BC11 (gaps in the ready-to-start check) and ADR 0042's prior-notice fact.
 
 **Owning detail** — [ADR 0046](adr/0046-site-coordination.md), [construction plan](belgian-construction-plan.md#ticket-bc23)
+
+## D-a7dc4e58-4870-44b3-b4a6-34c460e02b19
+
+**BC26 lending notes and BC23's coordinator may point at a person already in Flie, under the GDPR rules**
+
+**Status** — Decided by the project owner on 6 December 2026, in conversation with the agent. Not validated by a specialist.
+
+**Decision and reason** — A BC26 lending note may point at the lent worker's existing Flie record, and BC23's coordinator may optionally point at a person already in Flie, besides the coordinator's company. The link uses Flie's own internal record identifier. A pseudonymous identifier is still personal data (GDPR recital 26), so the owner decided this explicitly, on condition that the GDPR rules are followed:
+
+- **Purpose and legal basis** (arts. 5(1)(b) and 6(1)(c)): recorded in the [privacy inventory](privacy-inventory.md) for each field. For lending, the documentation of the art. 31–32 rules of the Act of 24 July 1987. For the coordinator, the appointment the royal decree of 25 January 2001 asks for.
+- **Minimisation** (art. 5(1)(c)): only the link, the company, the dates and a reference. No free text about the person, no document copies, no new contact record for outside coordinators, and no sign-in identifier (an Entra `oid` or OIDC `sub`) used as a business key.
+- **Access**: administrators record. Others read only where a duty needs it, and the server enforces this.
+- **Storage limitation** (art. 5(1)(e)): a retention period with a default, deleted by the nightly run.
+- **Data subject rights** (arts. 15–17): included in the person's privacy export. On erasure of the person, the link is removed and the company-level facts stay.
+- **Accountability**: audit events record that a change happened, never its content.
+
+**Alternatives considered** — Using the sign-in provider's object identifier, refused: it is tied to one provider, missing for people who never sign in, and a change to sign-in data handling. A new contact record for outside coordinators, not chosen for now.
+
+**Affected tickets** — BC26 ([ADR 0047](adr/0047-another-companys-crew.md)), BC23 ([ADR 0046](adr/0046-site-coordination.md)).
+
+**Owning detail** — the ADR amendments to ADRs 0046 and 0047.

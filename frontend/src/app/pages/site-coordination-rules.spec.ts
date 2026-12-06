@@ -14,6 +14,9 @@ const UNKNOWN: SiteCoordination = {
   noticeReference: null,
   coordinatorAppointedOn: null,
   coordinatorCompany: null,
+  coordinatorWorkerId: null,
+  coordinatorMemberId: null,
+  coordinatorName: null,
   version: 0,
 };
 

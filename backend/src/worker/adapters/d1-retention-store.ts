@@ -13,6 +13,7 @@ import type {
   DeletedEndedRecords,
   DeletedSubmissions,
   DeletedTrips,
+  DeletedLendingNotes,
   DeletedWithholdingChecks,
   DeletedPlans,
   DeletedTime,
@@ -70,6 +71,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
   'vehicle-paper': 'SELECT 1 FROM vehicle_papers r WHERE r.id = a.resource_id',
+  'lending-note': 'SELECT 1 FROM lending_notes r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -238,15 +240,40 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
   },
+  // Their lending notes (BC26, ADR 0047 amendment) lose the link and keep the company facts,
+  // which go under their own period (deleteOldLendingNotes).
+  {
+    sql: `UPDATE lending_notes SET worker_id = NULL WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
+  // A former worker deleted next takes a site coordinator's link to them along (BC23); the
+  // company and the dates stay.
+  {
+    sql: `UPDATE site_coordination SET coordinator_worker_id = NULL, version = version + 1
+     WHERE coordinator_worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+       AND NOT EXISTS (SELECT 1 FROM lending_notes t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
+       AND EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
+     LIMIT ?3)`,
+  },
   {
     count: 'workers',
     sql: `DELETE FROM workers WHERE id IN (
      SELECT w.id FROM workers w
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+       AND NOT EXISTS (SELECT 1 FROM lending_notes t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },
   // Customer visits go before their site: flags and history first, then the visit.
@@ -595,6 +622,22 @@ export class D1RetentionStore implements RetentionStore {
            LIMIT ?3)`,
       )
       .bind(beforeIso, beforeDate, limit)
+      .run();
+    return changes(result);
+  }
+
+  async clearSpentCoordinatorLinks(beforeIso: string, now: string, limit: number): Promise<number> {
+    const result = await this.db
+      .prepare(
+        `UPDATE site_coordination SET coordinator_worker_id = NULL, coordinator_user_id = NULL,
+           version = version + 1, updated_at = ?3
+         WHERE worksite_id IN (
+           SELECT c.worksite_id FROM site_coordination c JOIN worksites s ON s.id = c.worksite_id
+           WHERE s.state = 'archived' AND s.updated_at < ?1
+             AND (c.coordinator_worker_id IS NOT NULL OR c.coordinator_user_id IS NOT NULL)
+           LIMIT ?2)`,
+      )
+      .bind(beforeIso, limit, now)
       .run();
     return changes(result);
   }
@@ -1162,6 +1205,21 @@ export class D1RetentionStore implements RetentionStore {
       this.db.prepare(`DELETE FROM withholding_checks WHERE id IN (${old})`).bind(beforeIso, limit),
     ]);
     return { checks: changes(checks), auditEvents: changes(auditEvents) };
+  }
+
+  async deleteOldLendingNotes(beforeDay: string, limit: number): Promise<DeletedLendingNotes> {
+    // Nothing refers to a note but its audit events, which go with it.
+    const old = `SELECT n.id FROM lending_notes n
+      WHERE n.ends_on < ?1 ORDER BY n.ends_on, n.id LIMIT ?2`;
+    const [auditEvents, notes] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'lending-note' AND resource_id IN (${old})`,
+        )
+        .bind(beforeDay, limit),
+      this.db.prepare(`DELETE FROM lending_notes WHERE id IN (${old})`).bind(beforeDay, limit),
+    ]);
+    return { notes: changes(notes), auditEvents: changes(auditEvents) };
   }
 
   async recordRecordsSweep(record: RecordsSweepRecord, at: string): Promise<void> {

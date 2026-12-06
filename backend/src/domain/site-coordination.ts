@@ -40,10 +40,18 @@ export interface SiteCoordinationFacts {
   readonly noticeReference: string | null;
   readonly coordinatorAppointedOn: LocalDate | null;
   readonly coordinatorCompany: string | null;
+  /**
+   * Optionally, the coordinator as a person already in Flie (ADR 0046 amendment of 6 December
+   * 2026): one worker record or one member record, by Flie's own identifier, never both.
+   */
+  readonly coordinatorWorkerId: string | null;
+  readonly coordinatorMemberId: string | null;
 }
 
 export interface SiteCoordination extends SiteCoordinationFacts {
   readonly worksiteId: string;
+  /** The linked person's display name, so the site knows whom to contact; null without a link. */
+  readonly coordinatorName: string | null;
   /** 0 until an administrator first saves the facts. */
   readonly version: number;
 }
@@ -61,7 +69,11 @@ export const EMPTY_FACTS: SiteCoordinationFacts = {
   noticeReference: null,
   coordinatorAppointedOn: null,
   coordinatorCompany: null,
+  coordinatorWorkerId: null,
+  coordinatorMemberId: null,
 };
+
+const RECORD_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 const COUNTS = {
   workingDays: 3650,
@@ -161,6 +173,24 @@ export function readCoordinationFacts(
     ? line(body['coordinatorCompany'], 120)
     : current.coordinatorCompany;
   if (coordinatorCompany === undefined) return bad('coordinatorCompany', 'length');
+  const person = (
+    key: 'coordinatorWorkerId' | 'coordinatorMemberId',
+  ): string | null | undefined => {
+    if (!has(key)) return current[key];
+    const raw = body[key];
+    return raw === null ? null : typeof raw === 'string' && RECORD_ID.test(raw) ? raw : undefined;
+  };
+  let coordinatorWorkerId = person('coordinatorWorkerId');
+  if (coordinatorWorkerId === undefined) return bad('coordinatorWorkerId', 'record-id');
+  let coordinatorMemberId = person('coordinatorMemberId');
+  if (coordinatorMemberId === undefined) return bad('coordinatorMemberId', 'record-id');
+  // One person at most: a link of one kind sent alone replaces a stored link of the other kind.
+  if (coordinatorWorkerId !== null && coordinatorMemberId !== null) {
+    if (has('coordinatorWorkerId') && has('coordinatorMemberId'))
+      return bad('coordinatorMemberId', 'one-person');
+    if (has('coordinatorWorkerId')) coordinatorMemberId = null;
+    else coordinatorWorkerId = null;
+  }
   return {
     ok: true,
     facts: {
@@ -176,6 +206,8 @@ export function readCoordinationFacts(
       noticeReference,
       coordinatorAppointedOn,
       coordinatorCompany,
+      coordinatorWorkerId,
+      coordinatorMemberId,
     },
   };
 }

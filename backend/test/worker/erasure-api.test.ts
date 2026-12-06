@@ -257,6 +257,53 @@ describe('erasing a person', () => {
     });
   });
 
+  it("clears a site coordinator's link to them and keeps the company (BC23)", async () => {
+    const person = await formerWorker();
+    const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+    const at = '2026-03-03T07:00:00.000Z';
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO site_coordination (worksite_id, coordinator_company, coordinator_appointed_on, coordinator_worker_id, updated_at) VALUES (?, 'Example Safety Coordination (demo)', '2026-03-01', ?, ?)",
+      ).bind(HARBOUR, person.workerId, at),
+      env.DB.prepare(
+        "INSERT INTO site_coordination (worksite_id, coordinator_company, coordinator_user_id, updated_at) VALUES (?, 'Example Safety Coordination (demo)', ?, ?)",
+      ).bind(YARD, person.userId, at),
+    ]);
+    expect((await erase(admin, { workerId: person.workerId, confirmName: NAME })).status).toBe(200);
+    const rows = await env.DB.prepare(
+      'SELECT worksite_id, coordinator_company, coordinator_appointed_on, coordinator_worker_id, coordinator_user_id, version FROM site_coordination ORDER BY worksite_id',
+    ).all();
+    expect(rows.results).toEqual([
+      {
+        worksite_id: HARBOUR,
+        coordinator_company: 'Example Safety Coordination (demo)',
+        coordinator_appointed_on: '2026-03-01',
+        coordinator_worker_id: null,
+        coordinator_user_id: null,
+        version: 2,
+      },
+      {
+        worksite_id: YARD,
+        coordinator_company: 'Example Safety Coordination (demo)',
+        coordinator_appointed_on: null,
+        coordinator_worker_id: null,
+        coordinator_user_id: null,
+        version: 2,
+      },
+    ]);
+    // An erased person cannot be linked again.
+    const relink = await call(`/api/v1/worksites/${HARBOUR}/coordination`, {
+      method: 'PUT',
+      cookie: admin,
+      body: { version: 2, coordinatorWorkerId: person.workerId },
+    });
+    expect(relink.status).toBe(422);
+    expect(await json(relink)).toMatchObject({
+      field: 'coordinatorWorkerId',
+      reason: 'unknown-person',
+    });
+  });
+
   it('keeps an erased worker and member read-only', async () => {
     const person = await formerWorker();
     await erase(admin, { workerId: person.workerId, confirmName: NAME });

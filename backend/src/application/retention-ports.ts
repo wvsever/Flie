@@ -108,6 +108,12 @@ export interface DeletedWithholdingChecks {
   readonly auditEvents: number;
 }
 
+/** Lending notes past their period (BC26, ADR 0012 amendment), with their audit events. */
+export interface DeletedLendingNotes {
+  readonly notes: number;
+  readonly auditEvents: number;
+}
+
 /** Counts only, recorded once per nightly run with any of these periods set or a check deleted. */
 export interface RecordsSweepRecord {
   readonly ended: DeletedEndedRecords | null;
@@ -120,6 +126,8 @@ export interface RecordsSweepRecord {
   readonly audit: AuditSweep | null;
   /** Withholding checks past the years chosen on Company choices (ADR 0045); always looked at. */
   readonly withholdingChecks: DeletedWithholdingChecks;
+  /** Lending notes past the ended-record period, or five years without one; always looked at. */
+  readonly lendingNotes: DeletedLendingNotes;
   readonly years: RecordYears & { readonly withholdingCheckYears: number };
 }
 
@@ -169,6 +177,11 @@ export interface RetentionStore {
    * `beforeDate`, or of a project archived before `beforeIso`.
    */
   deleteSpentProjectLinks(beforeIso: string, beforeDate: LocalDate, limit: number): Promise<number>;
+  /**
+   * Clears the link from a site's coordinator to a person in Flie (BC23) on sites archived before
+   * `beforeIso`, keeping the company and the dates.
+   */
+  clearSpentCoordinatorLinks(beforeIso: string, now: string, limit: number): Promise<number>;
   /**
    * Deletes read-only snag links (BC19) revoked before `beforeIso`, expired before `beforeDate`,
    * or of a site archived before `beforeIso`.
@@ -239,6 +252,11 @@ export interface RetentionStore {
    * events; the latest check of a company that names a project still active is kept.
    */
   deleteOldWithholdingChecks(beforeIso: string, limit: number): Promise<DeletedWithholdingChecks>;
+  /**
+   * Deletes lending notes whose last day is before `beforeDay`, oldest first, with their audit
+   * events (BC26, ADR 0012 amendment of 6 December 2026).
+   */
+  deleteOldLendingNotes(beforeDay: string, limit: number): Promise<DeletedLendingNotes>;
   /**
    * Deletes, up to `limit` of each kind, ended engagements and assignments, former workers
    * without a login, archived worksites and archived projects whose end or archive is before

@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { D1RetentionStore } from '../../src/worker/adapters/d1-retention-store';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 // BC23, ADR 0046: prior notice and safety coordination facts per site. Administrators record
@@ -28,6 +29,9 @@ interface Coordination {
   noticeReference: string | null;
   coordinatorAppointedOn: string | null;
   coordinatorCompany: string | null;
+  coordinatorWorkerId: string | null;
+  coordinatorMemberId: string | null;
+  coordinatorName: string | null;
   version: number;
 }
 
@@ -80,6 +84,9 @@ describe('site coordination facts', () => {
       noticeReference: null,
       coordinatorAppointedOn: null,
       coordinatorCompany: null,
+      coordinatorWorkerId: null,
+      coordinatorMemberId: null,
+      coordinatorName: null,
       version: 0,
     });
     const saved = await save(SITE.harbour, { ...roof, version: 0 });
@@ -141,6 +148,7 @@ describe('site coordination facts', () => {
       version: 2,
       noticeRecorded: true,
       coordinatorRecorded: false,
+      personLinked: false,
     });
     const metadata = audit.results.map((row) => row.metadata).join();
     for (const value of ['SYNTH-NOTICE-0001', 'Example Safety', '2027-01-04', '2027-01-20'])
@@ -223,5 +231,196 @@ describe('who sees site coordination facts', () => {
     );
     const stored = await json<Coordination>(await read(SITE.harbour));
     expect(stored).toMatchObject({ workingDays: 8, version: 1 });
+  });
+});
+
+// ADR 0046 amendment of 6 December 2026 (owner decision D-a7dc4e58): the coordinator may be
+// linked to a worker or member already in Flie, by record identifier only.
+const KIM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03';
+const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+
+describe("the coordinator's link to a person in Flie", () => {
+  it('links a worker, shows the name, and replaces it with a member', async () => {
+    const saved = await save(SITE.harbour, {
+      ...roof,
+      coordinatorCompany: 'Example Safety Coordination (demo)',
+      coordinatorWorkerId: KIM,
+      version: 0,
+    });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+    expect(await json<Coordination>(saved)).toMatchObject({
+      coordinatorCompany: 'Example Safety Coordination (demo)',
+      coordinatorWorkerId: KIM,
+      coordinatorMemberId: null,
+      coordinatorName: 'Kim Roofer (demo, no login)',
+      version: 1,
+    });
+    // A member link sent alone replaces the worker link; the company stays.
+    const member = await json<Coordination>(
+      await save(SITE.harbour, { coordinatorMemberId: DEMO.supervisor, version: 1 }),
+    );
+    expect(member).toMatchObject({
+      coordinatorCompany: 'Example Safety Coordination (demo)',
+      coordinatorWorkerId: null,
+      coordinatorMemberId: DEMO.supervisor,
+      version: 2,
+    });
+    expect(member.coordinatorName).toBe(
+      (
+        await env.DB.prepare('SELECT display_name FROM users WHERE id = ?')
+          .bind(DEMO.supervisor)
+          .first<{ display_name: string }>()
+      )?.display_name,
+    );
+    const cleared = await json<Coordination>(
+      await save(SITE.harbour, { coordinatorMemberId: null, version: 2 }),
+    );
+    expect(cleared).toMatchObject({
+      coordinatorWorkerId: null,
+      coordinatorMemberId: null,
+      coordinatorName: null,
+      coordinatorCompany: 'Example Safety Coordination (demo)',
+    });
+  });
+
+  it('refuses an unknown, erased or malformed person, and both kinds at once', async () => {
+    await env.DB.prepare(
+      "UPDATE workers SET display_name = 'Former worker 1', erased_at = '2026-11-01T00:00:00.000Z', active = 0 WHERE id = ?",
+    )
+      .bind(KIM)
+      .run();
+    const cases: [Record<string, unknown>, string, string][] = [
+      [{ coordinatorWorkerId: UNKNOWN }, 'coordinatorWorkerId', 'unknown-person'],
+      [{ coordinatorWorkerId: KIM }, 'coordinatorWorkerId', 'unknown-person'],
+      [{ coordinatorMemberId: UNKNOWN }, 'coordinatorMemberId', 'unknown-person'],
+      // A worker's identifier is not a member's.
+      [{ coordinatorMemberId: ROBIN }, 'coordinatorMemberId', 'unknown-person'],
+      [{ coordinatorWorkerId: 'Kim Roofer' }, 'coordinatorWorkerId', 'record-id'],
+      [{ coordinatorMemberId: 42 }, 'coordinatorMemberId', 'record-id'],
+      [
+        { coordinatorWorkerId: ROBIN, coordinatorMemberId: DEMO.employee },
+        'coordinatorMemberId',
+        'one-person',
+      ],
+    ];
+    for (const [body, field, why] of cases) {
+      const response = await save(SITE.harbour, { version: 0, ...body });
+      expect(response.status, JSON.stringify(body)).toBe(422);
+      expect(await json<{ field?: string; reason?: string }>(response)).toMatchObject({
+        field,
+        reason: why,
+      });
+    }
+    expect((await read(SITE.harbour)).status).toBe(200);
+    expect((await json<Coordination>(await read(SITE.harbour))).version).toBe(0);
+  });
+
+  it("gives the site's supervisor the name only, another site 404 and a worker 403", async () => {
+    await save(SITE.harbour, { coordinatorWorkerId: ROBIN, version: 0 });
+    await save(SITE.yard, { coordinatorWorkerId: KIM, version: 0 });
+    const own = await json<Coordination>(await read(SITE.harbour, supervisor));
+    expect(own).toMatchObject({
+      coordinatorWorkerId: null,
+      coordinatorMemberId: null,
+      coordinatorName: 'Robin Worker (demo)',
+    });
+    expect(JSON.stringify(own)).not.toContain(ROBIN);
+    expect((await read(SITE.yard, supervisor)).status).toBe(404);
+    // Robin, the linked worker, reads nothing either.
+    expect((await read(SITE.harbour, employee)).status).toBe(403);
+    for (const cookie of [supervisor, employee]) {
+      const refused = await save(SITE.harbour, { coordinatorWorkerId: KIM, version: 1 }, cookie);
+      expect(refused.status).toBe(403);
+    }
+    expect((await json<Coordination>(await read(SITE.harbour))).coordinatorWorkerId).toBe(ROBIN);
+  });
+
+  it('replays the same link without a change, refuses a stale one, and audits without the person', async () => {
+    const first = await json<Coordination>(
+      await save(SITE.harbour, { coordinatorWorkerId: KIM, version: 0 }),
+    );
+    const replay = await save(SITE.harbour, { coordinatorWorkerId: KIM, version: 0 });
+    expect(replay.status).toBe(200);
+    expect(await json<Coordination>(replay)).toEqual(first);
+    const stale = await save(SITE.harbour, { coordinatorWorkerId: ROBIN, version: 0 });
+    expect(stale.status).toBe(409);
+    expect(await reason(stale)).toBe('stale-version');
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'site-coordination.set'",
+    ).all<{ metadata: string }>();
+    expect(audit.results).toHaveLength(1);
+    expect(JSON.parse(audit.results[0]?.metadata ?? '{}')).toEqual({
+      version: 1,
+      noticeRecorded: false,
+      coordinatorRecorded: false,
+      personLinked: true,
+    });
+    expect(audit.results[0]?.metadata).not.toContain(KIM);
+    expect(audit.results[0]?.metadata).not.toContain('Kim');
+  });
+
+  it('clears the link a year after the site was archived, keeping the company', async () => {
+    const at = '2025-01-01T00:00:00.000Z';
+    await env.DB.batch([
+      env.DB.prepare(
+        "UPDATE worksites SET updated_at = '2025-06-01T00:00:00.000Z' WHERE id = ?",
+      ).bind(SITE.archived),
+      env.DB.prepare(
+        "INSERT INTO site_coordination (worksite_id, coordinator_company, coordinator_worker_id, updated_at) VALUES (?, 'Example Safety Coordination (demo)', ?, ?), (?, 'Example Safety Coordination (demo)', ?, ?)",
+      ).bind(SITE.archived, KIM, at, SITE.harbour, KIM, at),
+    ]);
+    const store = new D1RetentionStore(env.DB);
+    const now = '2026-12-06T02:00:00.000Z';
+    // Archived on 1 June 2025: kept on 31 May 2026, cleared on 2 June 2026.
+    expect(await store.clearSpentCoordinatorLinks('2025-05-31T00:00:00.000Z', now, 500)).toBe(0);
+    expect(await store.clearSpentCoordinatorLinks('2025-06-02T00:00:00.000Z', now, 500)).toBe(1);
+    const rows = await env.DB.prepare(
+      'SELECT worksite_id, coordinator_company, coordinator_worker_id, version FROM site_coordination ORDER BY worksite_id',
+    ).all();
+    expect(rows.results).toEqual([
+      {
+        worksite_id: SITE.harbour,
+        coordinator_company: 'Example Safety Coordination (demo)',
+        coordinator_worker_id: KIM,
+        version: 1,
+      },
+      {
+        worksite_id: SITE.archived,
+        coordinator_company: 'Example Safety Coordination (demo)',
+        coordinator_worker_id: null,
+        version: 2,
+      },
+    ]);
+  });
+
+  it('lets ended-record retention delete a linked former worker, clearing the link first', async () => {
+    const formerId = crypto.randomUUID();
+    const old = '2020-01-01T00:00:00.000Z';
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO workers (id, display_name, user_id, active, created_at, updated_at) VALUES (?, 'Alex Former (demo)', NULL, 0, ?, ?)",
+      ).bind(formerId, old, old),
+      env.DB.prepare(
+        "INSERT INTO site_coordination (worksite_id, coordinator_company, coordinator_worker_id, updated_at) VALUES (?, 'Example Safety Coordination (demo)', ?, ?)",
+      ).bind(SITE.harbour, formerId, old),
+    ]);
+    const store = new D1RetentionStore(env.DB);
+    const deleted = await store.deleteEndedRecords('2024-01-01', '2024-01-01T00:00:00.000Z', 50);
+    expect(deleted.workers).toBeGreaterThanOrEqual(1);
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM workers WHERE id = ?')
+        .bind(formerId)
+        .first<{ n: number }>(),
+    ).toEqual({ n: 0 });
+    expect(
+      await env.DB.prepare(
+        'SELECT coordinator_company, coordinator_worker_id FROM site_coordination WHERE worksite_id = ?',
+      )
+        .bind(SITE.harbour)
+        .first(),
+    ).toEqual({
+      coordinator_company: 'Example Safety Coordination (demo)',
+      coordinator_worker_id: null,
+    });
   });
 });

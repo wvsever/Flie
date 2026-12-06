@@ -1,5 +1,11 @@
 import type { Engagement } from '../api/models';
-import { lendingQuestions, projectsToRead, type LendingShift } from './lending-rules';
+import {
+  lendingQuestions,
+  lentOn,
+  notesFor,
+  projectsToRead,
+  type LendingShift,
+} from './lending-rules';
 
 // BC26, ADR 0047: worked out in the browser from the plan, engagements and project chains.
 const engagement = (employerId: string, startsOn = '2026-01-01', endsOn: string | null = null) =>
@@ -70,8 +76,45 @@ describe('lending rules', () => {
         from: '2026-12-07',
         to: '2026-12-10',
         days: 3,
+        openDays: 3,
       },
     ]);
+  });
+
+  it('counts the planned days no lending note for that worker covers (ADR 0047 amendment)', () => {
+    const shifts = ['2026-12-07', '2026-12-08', '2026-12-10'].map((date) =>
+      shift('w1', 's1', date),
+    );
+    const chains = new Map([['p1', withoutOwn]]);
+    const note = (workerId: string | null, startsOn: string, endsOn: string) => ({
+      workerId,
+      startsOn,
+      endsOn,
+    });
+    const open = (notes: ReturnType<typeof note>[]) =>
+      lendingQuestions(shifts, workers, employers, sites, chains, notes)[0]?.openDays;
+    expect(open([])).toBe(3);
+    expect(open([note('w1', '2026-12-07', '2026-12-08')])).toBe(1);
+    expect(
+      open([note('w1', '2026-12-07', '2026-12-08'), note('w1', '2026-12-10', '2026-12-10')]),
+    ).toBe(0);
+    // Another worker's note, or one whose link was removed on erasure, answers nothing.
+    expect(
+      open([note('w2', '2026-12-01', '2026-12-31'), note(null, '2026-12-01', '2026-12-31')]),
+    ).toBe(3);
+    expect(lentOn([note('w1', '2026-12-07', '2026-12-08')], 'w1', '2026-12-09')).toBe(false);
+    expect(
+      notesFor(
+        [
+          note('w1', '2026-12-10', '2026-12-12'),
+          note('w1', '2026-11-01', '2026-11-30'),
+          note('w1', '2026-12-01', '2026-12-07'),
+        ],
+        'w1',
+        '2026-12-07',
+        '2026-12-10',
+      ).map((n) => n.startsOn),
+    ).toEqual(['2026-12-01', '2026-12-10']);
   });
 
   it('says nothing once the own company is in the chain, or when no chain is recorded or read', () => {
