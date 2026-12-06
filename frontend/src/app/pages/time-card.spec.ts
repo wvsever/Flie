@@ -571,6 +571,24 @@ describe('TimeCard', () => {
       http.expectNone({ method: 'POST' });
     });
 
+    it('puts the action straight under the status, before the site, Change site and the link', async () => {
+      // Owner decision of 6 December 2026: nothing whose height varies sits above Start or Stop.
+      const follows = (first: Element | null, second: Element | null): boolean =>
+        first !== null &&
+        second !== null &&
+        (first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+      await render(day(LINKED));
+      expect(follows(root.querySelector('.time-status'), button('Start work'))).toBe(true);
+      expect(follows(button('Start work'), root.querySelector('.time-site'))).toBe(true);
+      expect(follows(button('Start work'), button('Change site'))).toBe(true);
+      expect(follows(root.querySelector('.time-address'), official())).toBe(true);
+      fixture.destroy();
+      TestBed.resetTestingModule();
+      await render(day(LINKED), WORKING);
+      expect(follows(root.querySelector('.time-status'), button('Take a break'))).toBe(true);
+      expect(follows(button('Stop work'), root.querySelector('.time-site'))).toBe(true);
+    });
+
     it('shows nothing for a site without a link, or before a site is chosen', async () => {
       await render(day(HARBOUR));
       expect(official()).toBeNull();
