@@ -97,7 +97,7 @@ Health data is a special category under GDPR art. 9, which needs its own legal g
 
 ## What a record of processing also needs
 
-Read on 6 December 2026 in the saved GDPR text (`gdpr-2016-679`); an AI reading, not legal advice ([reading](legal-analysis-2026-12-06.md), [REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd](regulations-details.md#reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd)).
+Read on 6 December 2026 in the saved GDPR text (`gdpr-2016-679`) and, in a third reading the same day, in the Belgian Act of 30 July 2018, the National Register Act and the Data Protection Authority's list; an AI reading, not legal advice ([reading](legal-analysis-2026-12-06.md), [REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd](regulations-details.md#reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd)).
 
 Art. 30(1) asks each controller for a record of its processing. Art. 30(5) exempts organisations with fewer than 250 people, but not where the processing is not occasional. Recording working time every working day is not occasional, so the exemption does not apply to a company that uses Flie for it. The tables above give three parts of the record: the categories of data, the purposes and the periods. The company completes the rest:
 
@@ -114,7 +114,25 @@ Also the company's to write, and not supplied by Flie:
 
 - **A notice to workers** (art. 13) and, for people whose data the company did not get from them, such as a subcontractor's workers and sole traders, a notice within a month at the latest (art. 14(3)(a)).
 - **The legal basis per kind of record.** This page names none; the company decides it. Consent is not assumed to be a valid basis between an employer and its workers ([SEC-c221d54e-74e3-420c-9803-f6f2eb6e9b2d](security-details.md#sec-c221d54e-74e3-420c-9803-f6f2eb6e9b2d)).
-- **Whether a data protection impact assessment is needed** (art. 35) for recording workers' time, presence on sites, trips and photos. The Belgian authority's list of processing that needs one is not among the saved texts.
+- **Whether a data protection impact assessment is needed** (art. 35) for recording workers' time, presence on sites, trips and photos. An earlier version of this line said the Belgian authority's list was not among the saved texts. It is now saved and read (6 December 2026, [third reading](legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved)): the Data Protection Authority's decision no. 01/2019 of 16 January 2019, in force 1 April 2019. It is an authority decision under art. 35(4), not legislation. It names eight kinds of processing, listed below, and Flie's processing is not named among them. A processing that is not on the list may still need an assessment under art. 35(1) and (3), so the company still screens its own use against the eight items and records its reasons.
+- **A list of who has access to health or criminal data.** The Belgian Act of 30 July 2018 asks a controller that processes health, genetic or biometric data to designate the categories of people who have access, with their role, to keep that list available to the Authority, and to bind those people to confidentiality by law, by statute or by an equivalent contract clause (art. 9). The same list and duty apply to data on criminal convictions and offences (art. 10, § 2). Flie asks for neither kind of data ([free text](#free-text-that-could-carry-health-details)); a company that holds some keeps the list. Flie's roles can be its starting point.
+- **Whether a data protection officer is needed.** The GDPR asks for one only in the cases of its art. 37. The Belgian Act adds one case: a private body to which a federal authority passes personal data, or that processes for one, where the processing may carry a high risk (art. 21). Whether the answers of an official attendance service fall under it is a question for the company's adviser.
+- **The national number for required registrations only.** Flie holds a worker's national number for an official attendance registration and nothing else ([ADR 0019](adr/0019-official-identifiers.md)). The National Register Act of 8 August 1983 needs no authorisation where a law expressly provides for the use, forbids other purposes (art. 8, §§ 1 and 8) and punishes them (art. 13). The company does not copy the number into other fields, files or tools.
+
+The eight kinds of processing on the Belgian list, in short (an AI summary of the Dutch text; read the decision itself before relying on it):
+
+1. Biometric data used to identify people in public places or in private places open to the public.
+2. Data collected from third parties and used to refuse or end a service contract with a person.
+3. Health data collected automatically by an active implantable medical device.
+4. Large-scale collection from third parties to analyse or predict people's economic situation, health, preferences, reliability, behaviour, location or movements.
+5. Systematic exchange between several controllers of special categories of data or of highly personal data, of which location data is one of the decision's examples.
+6. Large-scale processing of data from connected sensor devices, used to analyse or predict the same things as item 4.
+7. Large-scale or systematic processing of telephony, internet or other communication data, metadata or location data, where it is not strictly necessary for a service the person asked for.
+8. Large-scale processing in which people's behaviour is systematically observed, collected, recorded or influenced by automated means.
+
+As installed, Flie stores no location, identifies nobody by biometric data and does not track workers. Those are facts about the software, not the company's assessment. "Large-scale" has no threshold in the decision.
+
+The Belgian Act also carries criminal sanctions, as worded from 1 September 2026: a fine of at most €120,000 for, among other cases, processing without a legal basis (art. 222), and of at most €160,000 for, among other cases, using force, threats, gifts or promises to make a person agree to the processing of their data (art. 227, 3°).
 
 **Retention by default.** Art. 25(2) asks that by default only necessary data is processed, including how long it is stored. In Flie the periods for time records, plans, accepted work orders, ended records, mileage, official registrations and audit history are unset until an administrator sets them, and nothing of that kind is deleted while a period is unset. That was chosen because the legal periods differ per company and were not known ([ADR 0012](adr/0012-record-retention.md)). It leaves a tension with art. 25(2) until the company has chosen: do it at installation ([deployment guide, record retention](company-deployment.md#operator-checklist-from-a-fresh-account-to-a-pilot-crew)). Proposed, not built: a standing warning to administrators on the Overview while any period is unset.
 

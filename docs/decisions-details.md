@@ -424,6 +424,15 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Progress, 6 December 2026** — Correction to the wording, not to the decision ([reading](legal-analysis-2026-12-06.md)). "A national identification number under Article 87 of the GDPR" says more than that article does. Art. 87, read in the saved text (`gdpr-2016-679`), only lets member states set the specific conditions for processing a national identification number, and says that the number is then used only with appropriate safeguards for the person's rights and freedoms. It sets no purpose limit of its own. The limit to a defined purpose comes from art. 5(1)(b) of the GDPR and from the Belgian rules on the use of the national register number, which are not among the saved texts and are recorded as not read. The decision stands on data minimisation: Flie holds the number only for an official registration that needs it, sealed and apart from every other record.
 
+**Progress, 6 December 2026, third reading** — The note above says the Belgian rules on the national register number "are not among the saved texts". They now are (`national-register-act-1983`, text to 3 April 2026), and the basis of the decision holds ([third reading](legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved), [REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd](regulations-details.md#reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd)). An AI reading, not legal advice.
+
+- **The registration asks for the number.** Each presence registration gives the national register number, or the number of art. 4, § 2, third paragraph, of the Crossroads Bank for Social Security Act of 15 January 1990 (royal decree of 11 February 2014, art. 7, 1°).
+- **No authorisation is needed for that use.** "Er is geen machtiging vereist om het Rijksregisternummer te gebruiken wanneer dit gebruik uitdrukkelijk voorzien is door of krachtens een wet, een decreet of een ordonnantie" (National Register Act art. 8, § 1, third paragraph).
+- **Other purposes are forbidden.** The number may not be used without authorisation, or for other purposes than the authorised ones (art. 8, § 8).
+- **Sanction.** Using the number for other purposes is punished with prison of six months to ten years, a fine of €2,000 to €40,000, or one of the two (art. 13). Whether the Criminal Code reform changed these amounts is not in the copy.
+
+So the purpose limit comes from the National Register Act itself, next to GDPR art. 5(1)(b). The number stays what the decision made it: sealed, apart, and used for the official registration only. It is never a sign-in key, a search key, an export column or a payroll field. Not saved: the Act of 15 January 1990, which a company's adviser needs for the number of workers who have no national register number.
+
 **Owning detail** — [ADR 0019](adr/0019-official-identifiers.md)
 
 ## D-79544ca0-6f91-4515-acf6-3f96215f2bbf
@@ -482,6 +491,15 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 - **To government.** The Public Procurement Act requires the European standard EN 16931 and does not name Peppol either.
 
 Read the decision as: Peppol is the default network named by the federal guidance, and the route Flie plans. Flie does not tell a company that the law requires Peppol. What Flie shows or refuses when an invoice to a business customer is not structured is to be decided before B4 is built; the B4 acceptance line that said such an invoice "cannot be sent as a PDF alone" is withdrawn.
+
+**Progress, 6 December 2026, third reading** — The correction above went too far on one point and is corrected here; it stays as written for the record ([third reading](legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved), [REG-019a5498-2f02-43db-8529-6529811af2ee](regulations-details.md#reg-019a5498-2f02-43db-8529-6529811af2ee)). The royal decree that sets the standards is now saved and read: royal decree of 8 July 2025, in force 1 January 2026 (`e-invoicing-royal-decree-2025-07-08`). An AI reading, not legal advice.
+
+- **Peppol is the default, in binding text.** Art. 13ter of royal decree no. 1 asks for the structured invoice in Peppol BIS, UBL version, sent over the Peppol network. "Where Peppol comes from" above no longer holds: it comes from the royal decree, not only from guidance.
+- **Another format only by agreement.** The parties may agree on another format that meets the European e-invoicing standard, and then on another digital way of sending. A company that does so must still have the means to issue and receive under the default rule (art. 13quater).
+- **A fine for lacking the means.** €1,500 for the first infringement, €3,000 for the second and €5,000 for the following ones (royal decree no. 44). A repeat counts only when it is established at least three months after the previous one. No tolerance period is in the decree.
+- **Unchanged.** No structured invoice is due where the recipient cannot receive one for technical reasons. For public authorities the Public Procurement Act still names the European standard only.
+
+Read the decision now as: "Peppol is required for invoices to Belgian businesses" is right as the default rule, with the agreed alternative and the technical exception as its limits. "And to government" is still not shown by the law that was read. Flie may tell a company that royal decree no. 1 makes Peppol the default for invoices to business customers. The B4 line "cannot be sent as a PDF alone" stays withdrawn, and what Flie shows or refuses for a business customer is still the owner's to decide before B4 is built; Flie blocks nothing on legal grounds until then. Step 1, handing work to the company's own invoicing tool, does not give a company the technical means: it needs its own access point either way. Proposed, not built: say so, with the fine and its source, in the deployment guide and in Settings when B4 is built.
 
 **Owning detail** — [Commercial workflows](commercial-and-hosting-options.md#ticket-b4)
 

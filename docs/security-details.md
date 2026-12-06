@@ -30,6 +30,12 @@ Protect employee identities, location/work patterns, timesheets, photos, access 
 - Local device drafts need bounded retention, account isolation and secure logout; browser storage is not a secure vault. Do not cache government identifiers or secrets offline.
 - Backups require access controls, independent restore testing, recovery targets that each company sets for itself, documented deletion lifecycle and incident recovery. Free quotas and service outages are operational risks.
 
+**Progress** — 6 December 2026, third reading ([third reading](legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved), [REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd](regulations-details.md#reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd)). The Belgian texts behind three controls above are now saved and read. An AI reading, not legal advice; no control changes.
+
+- **Consent.** Using force, threats, gifts or promises to make a person agree to the processing of their data is an offence, with a fine of at most €160,000 as worded from 1 September 2026 (Act of 30 July 2018, art. 227, 3°). This supports the control above: Flie's design does not rely on a worker's consent, and a company should not press workers to give one.
+- **National numbers.** The use a law expressly provides for needs no authorisation; other purposes are forbidden and punished (National Register Act of 8 August 1983, arts. 8 and 13). The number stays sealed and is used for the official registration only ([D-8733233b-d639-40c4-bf70-1748586c6856](decisions-details.md#d-8733233b-d639-40c4-bf70-1748586c6856)).
+- **Impact assessment and access.** The Belgian list of processing that needs an impact assessment does not name Flie's processing; the company still screens and records its reasons. A company that holds health or criminal data keeps a list of who has access (Act of 30 July 2018, arts. 9 and 10, § 2). Both are in the [privacy inventory](privacy-inventory.md#what-a-record-of-processing-also-needs).
+
 ## SEC-1a43a5c8-b56d-4ab5-a63d-5e71326b186e
 
 **Production gate**
