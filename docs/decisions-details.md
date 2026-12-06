@@ -422,6 +422,8 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Affected tickets** — BE2 (this slice), BE3.
 
+**Progress, 6 December 2026** — Correction to the wording, not to the decision ([reading](legal-analysis-2026-12-06.md)). "A national identification number under Article 87 of the GDPR" says more than that article does. Art. 87, read in the saved text (`gdpr-2016-679`), only lets member states set the specific conditions for processing a national identification number, and says that the number is then used only with appropriate safeguards for the person's rights and freedoms. It sets no purpose limit of its own. The limit to a defined purpose comes from art. 5(1)(b) of the GDPR and from the Belgian rules on the use of the national register number, which are not among the saved texts and are recorded as not read. The decision stands on data minimisation: Flie holds the number only for an official registration that needs it, sealed and apart from every other record.
+
 **Owning detail** — [ADR 0019](adr/0019-official-identifiers.md)
 
 ## D-79544ca0-6f91-4515-acf6-3f96215f2bbf
@@ -471,6 +473,15 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Alternatives considered** — Keeping Peppol optional, which no longer matches Belgian law for business customers; Flie running its own access point, which needs certification and a hosted service the project does not offer; sending first, which duplicates what a company's accounting package already does.
 
 **Affected tickets** — B3, B4 and BC10. The provider's key is a secret and stays on the server; previews, allocation screens and file formatting stay in the frontend.
+
+**Progress, 6 December 2026** — Correction to the reason, not to the decision ([reading](legal-analysis-2026-12-06.md), [legal sources](legal-sources.md#e-invoicing), [REG-019a5498-2f02-43db-8529-6529811af2ee](regulations-details.md#reg-019a5498-2f02-43db-8529-6529811af2ee)). "Peppol is required" and "a PDF alone no longer suffices" say more than the law that was read:
+
+- **What the law requires.** Art. 53, § 2bis, of the VAT Code asks a taxable person established in Belgium for a structured electronic invoice that meets the standards the King sets for semantics, syntax and transmission. The parties may agree on another format that respects the European e-invoicing standard. The Acts read do not name Peppol.
+- **Where Peppol comes from.** From the federal e-invoicing page, which is guidance and not law, and from the royal decree that sets the standards, which is **not saved** and was not read.
+- **An exception since 20 February 2026.** No structured invoice is due where the recipient cannot receive one for technical reasons; an ordinary invoice is still due (Act of 10 February 2026).
+- **To government.** The Public Procurement Act requires the European standard EN 16931 and does not name Peppol either.
+
+Read the decision as: Peppol is the default network named by the federal guidance, and the route Flie plans. Flie does not tell a company that the law requires Peppol. What Flie shows or refuses when an invoice to a business customer is not structured is to be decided before B4 is built; the B4 acceptance line that said such an invoice "cannot be sent as a PDF alone" is withdrawn.
 
 **Owning detail** — [Commercial workflows](commercial-and-hosting-options.md#ticket-b4)
 

@@ -52,6 +52,15 @@ Human review of the privacy documents is still needed.
 
 Report through the private channel above. The maintainers identify the affected versions, verify the fix with synthetic tests and publish a sanitised advisory and fixed version when appropriate. The maintainers have no access to any company installation. Each company, as operator of its own deployment, restricts the affected capability, preserves access-controlled evidence, rotates exposed credentials, upgrades and assesses its own notification obligations. Record public release evidence in the [test and release guide](test-and-release-evidence.md).
 
+**Personal data breaches** — added 6 December 2026 from the saved GDPR text (`gdpr-2016-679`); an AI reading, not legal advice ([reading](legal-analysis-2026-12-06.md)). The company is the controller of its installation, so these duties are the company's, not the maintainers':
+
+- **The supervisory authority, within 72 hours.** The company notifies a personal data breach to the supervisory authority without undue delay and, where feasible, at the latest 72 hours after it became aware of it, unless the breach is unlikely to result in a risk to people's rights and freedoms; a later notice gives the reasons for the delay (art. 33(1)). In Belgium that authority is the [Data Protection Authority](https://www.dataprotectionauthority.be/).
+- **The people concerned.** Where the breach is likely to result in a high risk to them, the company tells them without undue delay (art. 34(1)). This is not required where the data was made unintelligible to anyone not authorised to read it, for example by encryption (art. 34(3)(a)). Flie seals national numbers at rest ([SEC-a812b1a4-1f0e-47cd-86ba-7949090b05a3](#sec-a812b1a4-1f0e-47cd-86ba-7949090b05a3)); names, working times and photos are not sealed in that way.
+- **Processors.** The hosting provider and the company's other processors tell the company of a breach without undue delay (art. 33(2)); the company's contracts with them should say how ([deployment guide](company-deployment.md#privacy-before-real-data)).
+- **A breach log.** The company documents every breach, with its facts, effects and the remedial action, whether or not it was notified (art. 33(5)). Flie's audit trail helps establish what happened; it is not that log.
+
+Decide before going live who assesses a suspected breach and who sends the notice, so the 72 hours are not spent finding out.
+
 ## SEC-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23
 
 **Reviewed changes only on main**
