@@ -1259,6 +1259,10 @@ export const pagesFr: PageMessages = {
   'absenceReview.approvedUpcoming': 'Approuvées et pas encore terminées',
   'absenceReview.conflicts':
     'Chevauche des prestations planifiées. Approuver les retire du planning ; pour les garder, déplacez-les d’abord dans le planning :',
+  'absenceReview.partTimeHint':
+    'Pour un travailleur à temps partiel, l’inspection sociale attend qu’une dérogation à l’horaire figure dans le document de dérogation, signé chaque fois par le travailleur. Flie ne fournit pas ce document.',
+  'absenceReview.constructionCatchUp':
+    'Repos compensatoire construction (ouvrier CP 124 : repos en vertu de l’arrêté royal n° 213 ou d’une convention sectorielle sur la durée du travail). Laissez décoché pour un repos en vertu de la loi sur le travail ou de la loi sur les jours fériés. Le fichier de paie en nomme le type.',
   'absenceReview.published':
     'Une prestation retirée du brouillon figure encore dans le planning publié. Publiez après l’approbation pour que le travailleur voie qu’elle a disparu.',
   'absenceReview.refuseReason': 'Motif du refus (facultatif)',
@@ -1520,6 +1524,7 @@ export const pagesFr: PageMessages = {
   'payroll.kind.worked': 'Heures travaillées',
   'payroll.kind.public-holiday': 'Jour férié pendant des vacances',
   'payroll.kind.rest-day': 'Jour de repos pendant des vacances (CP 124)',
+  'payroll.kind.construction-catch-up-rest': 'Repos compensatoire construction (CP 124)',
   'payroll.mappingTitle': 'Correspondance de paie',
   'payroll.mappingIntro':
     'Saisissez le code que votre prestataire de paie utilise pour chaque type d’heures ; Flie ne connaît les codes d’aucun prestataire. Une version enregistrée ne change jamais : pour modifier un code, enregistrez une nouvelle version à partir d’un lundi ultérieur.',
@@ -2306,9 +2311,11 @@ export const pagesFr: PageMessages = {
     'détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un, et renseignez la référence dans le dossier.',
   // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
   'ready.code.limosa-missing':
-    'détaché en Belgique, sans déclaration Limosa valable renseignée. Demandez le récépissé Limosa de cette personne avant le premier jour, et renseignez sa référence dans le dossier. Si aucun récépissé n’est présenté avant le début du travail, votre entreprise déclare elle-même les données d’identification de cette personne.',
+    'détaché en Belgique, sans déclaration Limosa valable renseignée. Demandez le récépissé Limosa de cette personne, le document L-1, avant le premier jour, et renseignez sa référence dans le dossier. Si aucun n’est présenté avant le début du travail, votre entreprise déclare elle-même les données d’identification de cette personne : sur le portail de la sécurité sociale, rubrique Limosa, la déclaration que les instructions de l’ONSS appellent « ontbreken van formulier L-1 » (absence du formulaire L-1).',
   'ready.code.limosa-own':
-    'détaché en Belgique, sans déclaration Limosa valable renseignée. Votre entreprise est l’employeur de cette personne. Faites la déclaration Limosa avant le début du travail, et renseignez sa référence dans le dossier.',
+    'renseigné comme détaché en Belgique avec votre entreprise comme employeur, sans déclaration Limosa valable. Limosa concerne les travailleurs qui restent assurés à l’étranger. Vérifiez d’abord que cette personne est vraiment détachée en Belgique et reste assurée à l’étranger ; si c’est le cas, faites la déclaration Limosa avant le début du travail, et renseignez sa référence dans le dossier.',
+  'ready.limosa.today':
+    'Le travail est prévu aujourd’hui : s’il a déjà commencé sans récépissé, faites la déclaration sans délai.',
   'ready.limosa.notes': 'À propos de Limosa :',
   'ready.limosa.employee':
     'Pour un salarié, cela vaut aussi pour les travailleurs des sous-traitants plus loin dans la chaîne. Votre déclaration ne remplace pas celle de l’employeur.',
@@ -2336,6 +2343,7 @@ export const pagesFr: PageMessages = {
   'sitePermits.kind.crane': 'Grue ou élévateur sur la voie publique',
   'sitePermits.kind.parking-ban': 'Interdiction de stationner',
   'sitePermits.kind.road-closure': 'Fermeture de voirie',
+  'sitePermits.kind.signalling': 'Autorisation de signalisation',
   'sitePermits.kind.other': 'Autre autorisation',
   'sitePermits.state.not-yet': 'Pas encore valable',
   'sitePermits.state.valid': 'Valable',
@@ -2404,6 +2412,18 @@ export const pagesFr: PageMessages = {
   'sitePermits.editDatesOne': 'Dates de suivi de « {name} »',
   'sitePermits.saveDates': 'Enregistrer les dates',
   'sitePermits.datesSaved': 'Dates enregistrées.',
+  'sitePermits.signalling.flanders-brussels-until':
+    'Flandre et Bruxelles, jusqu’au 31 mai 2027 : celui qui exécute les travaux les signale. Les signaux de priorité, d’interdiction, d’obligation et de stationnement et les marquages temporaires demandent une autorisation du bourgmestre ou de son délégué, ou pour une autoroute du ministre ou de son délégué. Gardez-la sur le chantier et montrez-la à chaque demande de l’autorité compétente, et retirez les signaux à la fin des travaux (Code de la route du 1er décembre 1975, art. 78 ; arrêté ministériel du 7 mai 1999, art. 1.2.1).',
+  'sitePermits.signalling.flanders-from':
+    'Flandre, à partir du 1er juin 2027 : celui qui exécute les travaux les signale. Les signaux de priorité, d’interdiction, d’obligation et de stationnement et les marquages temporaires demandent une autorisation du bourgmestre ou de son délégué, ou pour une autoroute du ministre flamand ou de son délégué. L’autorisation fixe les signaux utilisés ; retirez-les dès la fin des travaux (règlement flamand de la circulation du 19 juillet 2024, art. 55).',
+  'sitePermits.signalling.brussels-from':
+    'Bruxelles, à partir du 1er juin 2027 : règle non enregistrée. Le code bruxellois qui remplace le Code de la route de 1975 n’a pas d’article sur la signalisation des travaux dans la version lue.',
+  'sitePermits.signalling.wallonia':
+    'Wallonie : montrez l’autorisation à chaque demande de l’autorité compétente, et contrôlez la signalisation chaque jour et après des intempéries qui peuvent la perturber, comme une tempête ou la neige (arrêté du Gouvernement wallon du 16 décembre 2020).',
+  'sitePermits.signalling.wallonia-from':
+    'Wallonie, à partir du 1er juin 2027 : le nouveau code de la route dit aussi que l’autorisation est montrée à chaque demande d’une personne compétente (arrêté du Gouvernement wallon du 17 juillet 2025, art. 4, § 4).',
+  'sitePermits.signalling.about':
+    'Une lecture par IA des textes régionaux, pas un avis juridique. Cet enregistrement n’est pas l’autorisation elle-même.',
   'crewPermits.title': 'Autorisations pour ce chantier',
   'crewPermits.notThePermit':
     'Recopiées par le bureau pour que vous connaissiez les conditions. Cet écran n’est ni l’autorisation, ni son dossier, ni une copie certifiée conforme ; demandez l’autorisation elle-même au bureau.',

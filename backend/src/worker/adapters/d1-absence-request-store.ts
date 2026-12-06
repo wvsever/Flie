@@ -25,6 +25,7 @@ interface RequestRow {
   days: string;
   state: RequestState;
   decision_reason: DecisionReason | null;
+  construction_catch_up: number;
   decided_at: string | null;
   version: number;
   created_at: string;
@@ -54,7 +55,7 @@ interface ShiftRow {
 
 /** Every read carries the days, in date order, so a request is one row and one query. */
 const SELECT = `SELECT r.id, r.worker_id, w.display_name AS worker_name, r.category, r.first_date,
-    r.last_date, r.minutes, r.state, r.decision_reason, r.decided_at, r.version, r.created_at,
+    r.last_date, r.minutes, r.state, r.decision_reason, r.construction_catch_up, r.decided_at, r.version, r.created_at,
     r.updated_at,
     (SELECT json_group_array(json_object('date', d.day_date, 'startsAt', d.starts_at,
         'endsAt', d.ends_at, 'minutes', d.minutes))
@@ -72,6 +73,7 @@ const toRequest = (r: RequestRow): AbsenceRequest => ({
   days: JSON.parse(r.days) as CountedDay[],
   state: r.state,
   decisionReason: r.decision_reason,
+  constructionCatchUp: r.construction_catch_up === 1,
   decidedAt: r.decided_at,
   version: r.version,
   createdAt: r.created_at,
@@ -276,7 +278,7 @@ export class D1AbsenceRequestStore implements AbsenceRequestStore {
         this.db
           .prepare(
             // A null decider keeps the one on record: a worker's cancellation is not a decision.
-            `UPDATE absence_requests SET state = ?, decision_reason = ?,
+            `UPDATE absence_requests SET state = ?, decision_reason = ?, construction_catch_up = ?,
                decided_by = coalesce(?, decided_by), decided_at = coalesce(?, decided_at),
                version = ?, updated_at = ?
              WHERE id = ? AND version = ?`,
@@ -284,6 +286,7 @@ export class D1AbsenceRequestStore implements AbsenceRequestStore {
           .bind(
             r.state,
             r.decisionReason,
+            r.constructionCatchUp ? 1 : 0,
             r.decidedBy,
             r.decidedAt,
             r.version,

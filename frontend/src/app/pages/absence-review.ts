@@ -51,6 +51,11 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
     .card {
       container-type: inline-size;
     }
+    .check {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+    }
     .request {
       display: grid;
       gap: 0.5rem;
@@ -142,6 +147,21 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
             }
             @if (published(request).length > 0) {
               <p class="notice">{{ i18n.t('absenceReview.published') }}</p>
+            }
+            @if (request.category === 'unpaid-leave') {
+              <!-- ADR 0024 update of 6 December 2026: wording only; Flie does not know who works part-time. -->
+              <p class="muted small">{{ i18n.t('absenceReview.partTimeHint') }}</p>
+            }
+            @if (request.category === 'compensatory-rest') {
+              <!-- ADR 0024 amendment of 5 December 2026: the payroll kind, chosen at approval. -->
+              <label class="check small">
+                <input
+                  type="checkbox"
+                  [checked]="catchUp()[request.id] === true"
+                  (change)="markCatchUp(request.id, $any($event.target).checked)"
+                />
+                {{ i18n.t('absenceReview.constructionCatchUp') }}
+              </label>
             }
             <div class="decide">
               <div class="field">
@@ -375,6 +395,13 @@ export class AbsenceReview implements OnInit {
     return (request.conflicts ?? []).filter((conflict) => conflict.kind === 'published');
   }
 
+  /** Compensatory-rest requests the administrator marks as construction catch-up rest. */
+  protected readonly catchUp = signal<Readonly<Record<string, boolean>>>({});
+
+  protected markCatchUp(id: string, checked: boolean): void {
+    this.catchUp.set({ ...this.catchUp(), [id]: checked });
+  }
+
   protected choose(id: string, value: string): void {
     const reason = DECISION_REASONS.find((known) => known === value);
     this.reasons.set({ ...this.reasons(), [id]: reason });
@@ -401,6 +428,10 @@ export class AbsenceReview implements OnInit {
     // Approving removes the draft shifts the administrator saw listed, in the same server step.
     const removeShifts =
       action === 'approve' ? this.planned(request).map((conflict) => conflict.shiftId) : [];
+    const constructionCatchUp =
+      action === 'approve' &&
+      request.category === 'compensatory-rest' &&
+      this.catchUp()[request.id] === true;
     const restore = holdFocus(() => document.getElementById('review-notice'));
     this.busy.set(true);
     try {
@@ -410,6 +441,7 @@ export class AbsenceReview implements OnInit {
         version: request.version,
         ...(reason === undefined ? {} : { reason }),
         ...(removeShifts.length > 0 ? { removeShifts } : {}),
+        ...(constructionCatchUp ? { constructionCatchUp } : {}),
       });
       this.notice.set({
         text: this.i18n.t(removeShifts.length > 0 ? 'absenceReview.approvedRemoved' : DONE[action]),

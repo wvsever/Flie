@@ -26,6 +26,7 @@ interface AbsenceDayRow {
   worker_id: string;
   worker_name: string;
   category: AbsenceCategory;
+  construction_catch_up: number;
   day_date: string;
   starts_at: string;
   ends_at: string;
@@ -147,8 +148,8 @@ export class D1PayrollStore implements PayrollStore {
   async approvedAbsenceDays(from: string, to: string): Promise<ApprovedAbsenceDay[]> {
     const rows = await this.db
       .prepare(
-        `SELECT d.request_id, r.worker_id, w.display_name AS worker_name, r.category, d.day_date,
-           d.starts_at, d.ends_at, d.minutes
+        `SELECT d.request_id, r.worker_id, w.display_name AS worker_name, r.category, r.construction_catch_up,
+           d.day_date, d.starts_at, d.ends_at, d.minutes
          FROM absence_request_days d
          JOIN absence_requests r ON r.id = d.request_id
          JOIN workers w ON w.id = r.worker_id
@@ -162,6 +163,7 @@ export class D1PayrollStore implements PayrollStore {
       workerId: r.worker_id,
       workerName: r.worker_name,
       category: r.category,
+      constructionCatchUp: r.construction_catch_up === 1,
       date: r.day_date,
       startsAt: r.starts_at,
       endsAt: r.ends_at,

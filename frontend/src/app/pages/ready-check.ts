@@ -233,9 +233,12 @@ export class ReadyCheckSection {
       case 'posted-without':
         return this.i18n.t('ready.code.posted-without', { kinds: this.kindList(item.kinds ?? []) });
       case 'limosa-missing':
-        return this.i18n.t(
-          item.ownCompany === true ? 'ready.code.limosa-own' : 'ready.code.limosa-missing',
-        );
+        // ADR 0032 update of 6 December 2026: on today's check, work may already have started, so
+        // the company's own report is due without delay; the company as employer checks first.
+        if (item.ownCompany === true) return this.i18n.t('ready.code.limosa-own');
+        return this.tomorrow()
+          ? this.i18n.t('ready.code.limosa-missing')
+          : `${this.i18n.t('ready.code.limosa-missing')} ${this.i18n.t('ready.limosa.today')}`;
       case 'qualification-ended':
         return this.i18n.t('ready.code.qualification-ended', {
           label: item.label ?? '',

@@ -2,6 +2,7 @@ import {
   endingSoon,
   permitGaps,
   permitState,
+  signallingNotes,
   type PermitShift,
   type SitePermit,
 } from './site-permit-rules';
@@ -95,5 +96,44 @@ describe('site permit rules', () => {
     expect(permitGaps([], [shift('2026-12-07')])).toEqual([]);
     expect(permitGaps([friday], [shift('2026-12-07', 's2')])).toEqual([]);
     expect(permitGaps([friday], [shift('2026-11-16')])).toEqual([]);
+  });
+});
+
+describe('signalling notes (ADR 0036 update of 6 December 2026)', () => {
+  const signalling = (validFrom: string, validUntil: string): SitePermit =>
+    permit({ kind: 'signalling', validFrom, validUntil });
+
+  it('says nothing for another kind', () => {
+    expect(signallingNotes(permit({}), 'flanders')).toEqual([]);
+  });
+
+  it('picks the rule for the days of the permit, switching on 1 June 2027', () => {
+    expect(signallingNotes(signalling('2027-05-01', '2027-05-31'), 'flanders')).toEqual([
+      'flanders-brussels-until',
+    ]);
+    expect(signallingNotes(signalling('2027-06-01', '2027-06-30'), 'flanders')).toEqual([
+      'flanders-from',
+    ]);
+    expect(signallingNotes(signalling('2027-05-20', '2027-06-10'), 'brussels')).toEqual([
+      'flanders-brussels-until',
+      'brussels-from',
+    ]);
+    expect(signallingNotes(signalling('2026-12-01', '2026-12-31'), 'wallonia')).toEqual([
+      'wallonia',
+    ]);
+    expect(signallingNotes(signalling('2027-06-01', '2027-06-30'), 'wallonia')).toEqual([
+      'wallonia',
+      'wallonia-from',
+    ]);
+  });
+
+  it("shows every region's line once when the site has no region recorded", () => {
+    expect(signallingNotes(signalling('2027-05-20', '2027-06-10'), null)).toEqual([
+      'flanders-brussels-until',
+      'flanders-from',
+      'brussels-from',
+      'wallonia',
+      'wallonia-from',
+    ]);
   });
 });

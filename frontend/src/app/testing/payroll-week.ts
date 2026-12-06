@@ -19,6 +19,7 @@ export const REFERENCE_MAPPING: PayrollMapping = {
     'other-leave': null,
     'public-holiday': null,
     'rest-day': null,
+    'construction-catch-up-rest': null,
   },
   createdAt: '2026-05-20T09:00:00.000Z',
 };

@@ -130,6 +130,27 @@ describe('a mismatch', () => {
     expect(payrollCsv(week.week, week.mapping, file.lines)).toContain('"training","","240"');
   });
 
+  it('gives compensatory rest approved as construction catch-up rest its own kind (ADR 0024)', () => {
+    const week: PayrollWeek = {
+      ...REFERENCE_WEEK,
+      mapping: {
+        ...REFERENCE_MAPPING,
+        codes: { ...REFERENCE_MAPPING.codes, 'construction-catch-up-rest': 'EX-310' },
+      },
+      workers: REFERENCE_WEEK.workers.map((worker) => ({
+        ...worker,
+        absences: worker.absences.map((day) =>
+          day.category === 'compensatory-rest' ? { ...day, constructionCatchUp: true } : day,
+        ),
+      })),
+    };
+    const file = buildPayrollFile(week);
+    expect(file.lines.some((line) => line.kind === 'compensatory-rest')).toBe(false);
+    const rest = file.lines.filter((line) => line.kind === 'construction-catch-up-rest');
+    expect(rest.map((line) => [line.code, line.minutes])).toEqual([['EX-310', 1440]]);
+    expect(file.missing).toEqual([]);
+  });
+
   it('keeps every line with an empty code when no mapping is in force', () => {
     const file = buildPayrollFile({ ...REFERENCE_WEEK, mapping: null });
     expect(file.lines.every((line) => line.code === '')).toBe(true);

@@ -276,6 +276,7 @@ describe('a payroll week', () => {
           requestId: robinHoliday,
           date: '2026-06-05',
           category: 'holiday',
+          constructionCatchUp: false,
           startsAt: '00:00',
           endsAt: '24:00',
           minutes: 1440,

@@ -9,12 +9,14 @@ import {
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
+import type { SiteRegion } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import {
   SITE_PERMIT_KINDS,
   permitState,
+  signallingNotes,
   type PermitState,
   type SitePermit,
   type SitePermitAnswer,
@@ -90,6 +92,10 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
     .conditions {
       white-space: pre-line;
     }
+    .signalling {
+      margin: 0.25rem 0 0;
+      padding-left: 1.1rem;
+    }
     fieldset {
       display: grid;
       gap: 0.75rem;
@@ -135,6 +141,14 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
                 }
                 @if (followUp(permit); as followUp) {
                   <span class="row-meta">{{ followUp }}</span>
+                }
+                @if (signalling(permit); as notes) {
+                  <ul class="small signalling">
+                    @for (note of notes; track note) {
+                      <li>{{ i18n.t(note) }}</li>
+                    }
+                    <li class="muted">{{ i18n.t('sitePermits.signalling.about') }}</li>
+                  </ul>
                 }
               </div>
               @if (canManage()) {
@@ -379,6 +393,8 @@ export class SitePermits implements OnInit {
   /** Administrators record, extend and remove; a supervisor only reads. */
   readonly canManage = input(false);
   readonly siteActive = input(true);
+  /** The site's recorded region; it picks the signalling notes (null: every region's). */
+  readonly region = input<SiteRegion | null>(null);
 
   protected readonly kinds = SITE_PERMIT_KINDS;
   protected readonly answer = signal<SitePermitAnswer | null>(null);
@@ -444,6 +460,14 @@ export class SitePermits implements OnInit {
   }
 
   /** The office dates recorded for a permit, on one line; null when there are none. */
+  /** The dated, regional notes for a signalling authorisation; null for any other kind. */
+  protected signalling(permit: SitePermit): MessageKey[] | null {
+    const notes = signallingNotes(permit, this.region());
+    return notes.length === 0
+      ? null
+      : notes.map((note): MessageKey => `sitePermits.signalling.${note}`);
+  }
+
   protected followUp(permit: SitePermit): string | null {
     const parts = DATE_FIELDS.flatMap((field) => {
       const date = permit[field.key];

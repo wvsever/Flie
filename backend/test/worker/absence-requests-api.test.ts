@@ -232,6 +232,45 @@ describe('who sees and decides', () => {
   });
 });
 
+describe('construction catch-up rest (ADR 0024 amendment of 5 December 2026)', () => {
+  it('marks only an approved compensatory-rest request, and keeps the mark on later changes', async () => {
+    const rest = await created(
+      robin,
+      holiday({ category: 'compensatory-rest', days: [{ date: inDays(40) }] }),
+    );
+    expect(rest).toMatchObject({ constructionCatchUp: false });
+    // Only true or absent; only on an approval.
+    expect(
+      await problem(await act(admin, rest, { action: 'approve', constructionCatchUp: 'yes' })),
+    ).toMatchObject({ status: 422, field: 'constructionCatchUp', reason: 'boolean' });
+    expect(
+      await problem(await act(admin, rest, { action: 'refuse', constructionCatchUp: true })),
+    ).toMatchObject({ status: 422, field: 'constructionCatchUp', reason: 'not-allowed' });
+    const approved = await act(admin, rest, { action: 'approve', constructionCatchUp: true });
+    expect(approved.status).toBe(200);
+    expect((await json<{ request: Request }>(approved)).request).toMatchObject({
+      state: 'approved',
+      constructionCatchUp: true,
+      version: 2,
+    });
+    const cancelled = await act(
+      admin,
+      { ...rest, version: 2 },
+      { action: 'cancel', reason: 'staffing' },
+    );
+    expect((await json<{ request: Request }>(cancelled)).request).toMatchObject({
+      state: 'cancelled',
+      constructionCatchUp: true,
+    });
+
+    // Another category never carries it.
+    const leave = await created(robin, holiday({ days: [{ date: inDays(45) }] }));
+    expect(
+      await problem(await act(admin, leave, { action: 'approve', constructionCatchUp: true })),
+    ).toMatchObject({ status: 422, field: 'constructionCatchUp', reason: 'not-allowed' });
+  });
+});
+
 describe('approval and the plan', () => {
   it('shows conflicting shifts, refuses approval until they move, then puts the days on the plan', async () => {
     const date = inDays(10);

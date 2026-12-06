@@ -5,6 +5,7 @@
  * Flie decides no permit duty: a site with no permit recorded, or a kind never recorded for it,
  * gives nothing here. The server keeps the records; it works out none of this.
  */
+import type { SiteRegion } from '../api/models';
 import { shiftDays } from '../shared/today';
 
 export const SITE_PERMIT_KINDS = [
@@ -13,6 +14,8 @@ export const SITE_PERMIT_KINDS = [
   'crane',
   'parking-ban',
   'road-closure',
+  // A signalling authorisation for works on the public road (ADR 0036 update of 6 December 2026).
+  'signalling',
   'other',
 ] as const;
 export type SitePermitKind = (typeof SITE_PERMIT_KINDS)[number];
@@ -160,4 +163,41 @@ export function permitGaps(
         (a.dates[0] ?? '').localeCompare(b.dates[0] ?? '') ||
         a.worksiteLabel.localeCompare(b.worksiteLabel),
     );
+}
+
+/** The day the federal, Brussels, Flemish and Walloon road codes of 2024–2025 enter into force. */
+export const ROAD_CODES_IN_FORCE = '2027-06-01';
+
+export type SignallingNote =
+  'flanders-brussels-until' | 'flanders-from' | 'brussels-from' | 'wallonia' | 'wallonia-from';
+
+/**
+ * The notes shown with a signalling authorisation (ADR 0036 update of 6 December 2026): which
+ * rule the regional texts give for the permit's days, before 1 June 2027, from then, or both.
+ * The site's recorded region picks the lines; with no region recorded, every region's line is
+ * shown as text. Advice only: Flie decides no region, counts no term and blocks nothing.
+ */
+export function signallingNotes(
+  permit: Pick<SitePermit, 'kind' | 'validFrom' | 'validUntil'>,
+  region: SiteRegion | null,
+): SignallingNote[] {
+  if (permit.kind !== 'signalling') return [];
+  const before = permit.validFrom < ROAD_CODES_IN_FORCE;
+  const after = permit.validUntil >= ROAD_CODES_IN_FORCE;
+  const regions: readonly SiteRegion[] =
+    region === null ? ['flanders', 'brussels', 'wallonia'] : [region];
+  const notes: SignallingNote[] = [];
+  const add = (note: SignallingNote): void => {
+    if (!notes.includes(note)) notes.push(note);
+  };
+  for (const place of regions) {
+    if (place === 'wallonia') {
+      add('wallonia');
+      if (after) add('wallonia-from');
+      continue;
+    }
+    if (before) add('flanders-brussels-until');
+    if (after) add(place === 'flanders' ? 'flanders-from' : 'brussels-from');
+  }
+  return notes;
 }

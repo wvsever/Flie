@@ -18,6 +18,11 @@ export interface AbsenceRequest {
   readonly days: readonly CountedDay[];
   readonly state: RequestState;
   readonly decisionReason: DecisionReason | null;
+  /**
+   * An approved compensatory-rest request the administrator marked as construction catch-up rest
+   * (royal decree of 10 June 2001, art. 16, 2°); the payroll file gives it its own kind.
+   */
+  readonly constructionCatchUp: boolean;
   readonly decidedAt: string | null;
   readonly version: number;
   readonly createdAt: string;
@@ -44,7 +49,14 @@ export interface AbsenceRequestChange {
 /** The fields a decision or cancellation changes. */
 export type AbsenceRequestUpdate = Pick<
   AbsenceRequestFields,
-  'id' | 'state' | 'decisionReason' | 'decidedBy' | 'decidedAt' | 'version' | 'updatedAt'
+  | 'id'
+  | 'state'
+  | 'decisionReason'
+  | 'constructionCatchUp'
+  | 'decidedBy'
+  | 'decidedAt'
+  | 'version'
+  | 'updatedAt'
 >;
 
 /** Planning absences written when a request is approved, one per day. */

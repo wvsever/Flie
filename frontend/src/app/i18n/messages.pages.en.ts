@@ -1218,6 +1218,10 @@ export const pagesEn = {
   'absenceReview.approvedUpcoming': 'Approved and not yet over',
   'absenceReview.conflicts':
     'Overlaps planned shifts. Approving removes them from the plan; to keep them, move them on the plan first:',
+  'absenceReview.partTimeHint':
+    'For a part-time worker, the social inspection expects a deviation from the work schedule to be in the deviation document, signed by the worker each time. Flie does not provide that document.',
+  'absenceReview.constructionCatchUp':
+    'Construction catch-up rest (PC 124 manual worker: rest under royal decree no. 213 or a sector working-time agreement). Leave it off for rest under the Labour Act or the Public Holidays Act. The payroll file names the kind.',
   'absenceReview.published':
     'A shift removed from the draft is still in the published plan. Publish after approving so the worker sees it gone.',
   'absenceReview.refuseReason': 'Reason for refusing (optional)',
@@ -1471,6 +1475,7 @@ export const pagesEn = {
   'payroll.kind.worked': 'Hours worked',
   'payroll.kind.public-holiday': 'Public holiday inside a holiday',
   'payroll.kind.rest-day': 'Rest day inside a holiday (PC 124)',
+  'payroll.kind.construction-catch-up-rest': 'Construction catch-up rest (PC 124)',
   'payroll.mappingTitle': 'Payroll mapping',
   'payroll.mappingIntro':
     "Enter the code your payroll provider uses for each kind of hours; Flie knows no provider's codes. A saved version never changes: to change a code, save a new version from a later Monday.",
@@ -2241,9 +2246,11 @@ export const pagesEn = {
     'posted to Belgium, with no current {kinds} recorded. Ask your adviser whether one applies, and record the reference in the dossier.',
   // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
   'ready.code.limosa-missing':
-    'posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt before the first day, and record its reference in the dossier. If no receipt is shown before work starts, your company reports this person’s identity data itself.',
+    'posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt, the L-1 document, before the first day, and record its reference in the dossier. If none is shown before work starts, your company reports this person’s identity data itself: in the social security portal, under Limosa, the report the RSZ instructions name “ontbreken van formulier L-1” (missing L-1 form).',
   'ready.code.limosa-own':
-    'posted to Belgium, with no current Limosa declaration recorded. Your company is this person’s employer. Make the Limosa declaration before the work starts, and record its reference in the dossier.',
+    'recorded as posted to Belgium with your company as employer, with no current Limosa declaration recorded. Limosa is for workers who stay insured abroad. First check that this person really is posted to Belgium and stays insured abroad; if so, make the Limosa declaration before the work starts, and record its reference in the dossier.',
+  'ready.limosa.today':
+    'The work is planned today: if it has already started without a receipt, make the report without delay.',
   'ready.limosa.notes': 'About Limosa:',
   'ready.limosa.employee':
     'For an employee, this also covers workers of subcontractors further down. Your report does not replace the employer’s declaration.',
@@ -2270,6 +2277,7 @@ export const pagesEn = {
   'sitePermits.kind.crane': 'Crane or lift on the public road',
   'sitePermits.kind.parking-ban': 'Parking ban',
   'sitePermits.kind.road-closure': 'Road closure',
+  'sitePermits.kind.signalling': 'Signalling authorisation',
   'sitePermits.kind.other': 'Other permit',
   'sitePermits.state.not-yet': 'Not yet valid',
   'sitePermits.state.valid': 'Valid',
@@ -2336,6 +2344,18 @@ export const pagesEn = {
   'sitePermits.editDatesOne': 'Follow-up dates of “{name}”',
   'sitePermits.saveDates': 'Save the dates',
   'sitePermits.datesSaved': 'Dates saved.',
+  'sitePermits.signalling.flanders-brussels-until':
+    'Flanders and Brussels, until 31 May 2027: whoever carries out the works signals them. Priority, prohibition, mandatory and parking signs and temporary lane markings need an authorisation from the mayor or a delegate, or for a motorway from the minister or a delegate. Keep it at the works and show it on every request of the competent authority, and remove the signs when the works end (Road Code of 1 December 1975, art. 78; ministerial decree of 7 May 1999, art. 1.2.1).',
+  'sitePermits.signalling.flanders-from':
+    'Flanders, from 1 June 2027: whoever carries out the works signals them. Priority, prohibition, mandatory and parking signs and temporary lane markings need an authorisation from the mayor or the mayor’s delegate, or for a motorway from the Flemish minister or a delegate. The authorisation lists the signs to be used; remove them as soon as the works end (Flemish traffic regulation of 19 July 2024, art. 55).',
+  'sitePermits.signalling.brussels-from':
+    'Brussels, from 1 June 2027: rule not recorded. The Brussels code that replaces the 1975 Road Code has no article on works signalling in the copy read.',
+  'sitePermits.signalling.wallonia':
+    'Wallonia: show the authorisation on every request of the competent authority, and check the signalling every day and after weather that can disturb it, such as a storm or snow (Walloon government decree of 16 December 2020).',
+  'sitePermits.signalling.wallonia-from':
+    'Wallonia, from 1 June 2027: the new road code also says the authorisation is shown on every request of a competent person (Walloon government decree of 17 July 2025, art. 4, § 4).',
+  'sitePermits.signalling.about':
+    'An AI reading of the regional texts, not legal advice. This record is not the authorisation itself.',
   'crewPermits.title': 'Permits for this site',
   'crewPermits.notThePermit':
     'Copied by the office so you know the conditions. This screen is not the permit, its file or a certified copy; ask the office for the permit itself.',

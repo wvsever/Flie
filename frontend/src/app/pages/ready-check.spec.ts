@@ -99,7 +99,7 @@ describe('ReadyCheckSection', () => {
     );
     expect(items).toEqual([
       'Gap Mill Road: no declaration of works recorded for this day, so its obligations cannot be decided. Record the declaration on the site page. Open the site',
-      'Not decided Piotr (synthetic): posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt before the first day, and record its reference in the dossier. If no receipt is shown before work starts, your company reports this person’s identity data itself. Open the dossier',
+      'Not decided Piotr (synthetic): posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt, the L-1 document, before the first day, and record its reference in the dossier. If none is shown before work starts, your company reports this person’s identity data itself: in the social security portal, under Limosa, the report the RSZ instructions name “ontbreken van formulier L-1” (missing L-1 form). Open the dossier',
     ]);
     // The rest is said once under the list (ADR 0032 amendment of 5 December 2026).
     const notes = [...root.querySelectorAll('.notes li')].map((note) => note.textContent.trim());
@@ -130,6 +130,24 @@ describe('ReadyCheckSection', () => {
     expect(text()).toContain('1 gaps and 0 open questions.');
     expect(root.querySelector('.notes')).toBeNull();
     expect(text()).toContain('Ready: Ana (synthetic), Piotr (synthetic), Ben (synthetic).');
+    http.verify();
+  });
+
+  it('asks for the report without delay when the Limosa item is for today (ADR 0032, 6 December 2026)', async () => {
+    const { fixture, http, text, answer, open } = await render();
+    await open();
+    answer(TOMORROW, [a1]);
+    await settle(fixture);
+    expect(text()).not.toContain('make the report without delay');
+    (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('.days button')
+      ?.click();
+    await settle(fixture);
+    answer(TODAY, [a1]);
+    await settle(fixture);
+    expect(text()).toContain(
+      'The work is planned today: if it has already started without a receipt, make the report without delay.',
+    );
     http.verify();
   });
 
@@ -248,7 +266,7 @@ describe('ReadyCheckSection', () => {
       item.textContent.replace(/\s+/g, ' ').trim(),
     );
     expect(items).toEqual([
-      'Not decided Piotr (synthetic): posted to Belgium, with no current Limosa declaration recorded. Your company is this person’s employer. Make the Limosa declaration before the work starts, and record its reference in the dossier. Open the dossier',
+      'Not decided Piotr (synthetic): recorded as posted to Belgium with your company as employer, with no current Limosa declaration recorded. Limosa is for workers who stay insured abroad. First check that this person really is posted to Belgium and stays insured abroad; if so, make the Limosa declaration before the work starts, and record its reference in the dossier. Open the dossier',
       'Not decided Piotr (synthetic): posted to Belgium, with no current A1 certificate recorded. Ask your adviser whether one applies, and record the reference in the dossier. Open the dossier',
     ]);
     // Only the exemptions note: the others concern another employer's worker.

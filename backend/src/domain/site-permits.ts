@@ -12,6 +12,8 @@ export const SITE_PERMIT_KINDS = [
   'crane',
   'parking-ban',
   'road-closure',
+  // A signalling authorisation for works on the public road (ADR 0036 update of 6 December 2026).
+  'signalling',
   'other',
 ] as const;
 export type SitePermitKind = (typeof SITE_PERMIT_KINDS)[number];

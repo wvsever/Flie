@@ -98,6 +98,13 @@ describe('site permits', () => {
       expect(metadata).not.toContain(value);
   });
 
+  it('stores a signalling authorisation in the database (migration 0077)', async () => {
+    const created = await permit(await add({ ...container, kind: 'signalling' }));
+    expect(created).toMatchObject({ kind: 'signalling', label: null, version: 1 });
+    const listing = await json<Listing>(await list(admin));
+    expect(listing.permits.map((p) => p.kind)).toEqual(['signalling']);
+  });
+
   it('extends a permit by changing its last day, and audits it as an extension', async () => {
     const created = await permit(await add(container));
     const extended = await call(`/api/v1/site-permits/${created.id}`, {

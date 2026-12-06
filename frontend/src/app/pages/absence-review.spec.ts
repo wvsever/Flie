@@ -111,6 +111,41 @@ describe('AbsenceReview', () => {
     expect(changed).toBe(1);
   });
 
+  it('reminds of the part-time deviation document only on unpaid leave (ADR 0024, 6 December 2026)', async () => {
+    await render([PENDING, { ...PENDING, id: 'r2', category: 'unpaid-leave', version: 1 }]);
+    const items = [...root.querySelectorAll('li.request')];
+    expect(items[0]?.textContent).not.toContain('deviation document');
+    expect(items[1]?.textContent).toContain(
+      'For a part-time worker, the social inspection expects a deviation from the work schedule to be in the deviation document, signed by the worker each time. Flie does not provide that document.',
+    );
+  });
+
+  it('approves compensatory rest as construction catch-up rest only when ticked (ADR 0024)', async () => {
+    const rest: AbsenceRequest = {
+      ...PENDING,
+      id: 'r2',
+      workerName: 'Kim Worker',
+      category: 'compensatory-rest',
+    };
+    await render([PENDING, rest]);
+    const boxes = root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    // Only the compensatory-rest request offers the choice.
+    expect(boxes).toHaveLength(1);
+    expect(root.textContent).toContain('Construction catch-up rest (PC 124 manual worker');
+    boxes[0]?.click();
+    await settle(fixture);
+    button('Approve the request of Kim Worker')?.click();
+    const sent = await answer({ request: { ...rest, state: 'approved' }, replayed: false }, []);
+    expect(sent).toMatchObject({ action: 'approve', constructionCatchUp: true });
+  });
+
+  it('sends no catch-up mark when the box is left empty', async () => {
+    await render([{ ...PENDING, category: 'compensatory-rest' }]);
+    button('Approve the request of Robin Worker')?.click();
+    const sent = await answer({ request: { ...PENDING, state: 'approved' }, replayed: false }, []);
+    expect(sent).not.toHaveProperty('constructionCatchUp');
+  });
+
   it('refuses with an optional reason from the list', async () => {
     await render([PENDING]);
     const select = root.querySelector<HTMLSelectElement>('#review-reason-r1');

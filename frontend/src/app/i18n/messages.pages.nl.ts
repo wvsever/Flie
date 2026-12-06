@@ -1236,6 +1236,10 @@ export const pagesNl: PageMessages = {
   'absenceReview.approvedUpcoming': 'Goedgekeurd en nog niet voorbij',
   'absenceReview.conflicts':
     'Overlapt met geplande shifts. Goedkeuren verwijdert ze uit de planning; wil je ze houden, verplaats ze dan eerst in de planning:',
+  'absenceReview.partTimeHint':
+    'Voor een deeltijdse werknemer verwacht de sociale inspectie dat een afwijking van het werkrooster in het afwijkingsdocument staat, telkens door de werknemer ondertekend. Flie levert dat document niet.',
+  'absenceReview.constructionCatchUp':
+    'Inhaalrust bouw (arbeider PC 124: rust op grond van koninklijk besluit nr. 213 of een sectorale arbeidsduurovereenkomst). Laat dit uit voor rust op grond van de Arbeidswet of de Feestdagenwet. Het payrollbestand noemt de soort.',
   'absenceReview.published':
     'Een shift die uit het ontwerp verwijderd is, staat nog in de gepubliceerde planning. Publiceer na het goedkeuren zodat de werknemer ziet dat ze weg is.',
   'absenceReview.refuseReason': 'Reden van weigering (optioneel)',
@@ -1492,6 +1496,7 @@ export const pagesNl: PageMessages = {
   'payroll.kind.worked': 'Gewerkte uren',
   'payroll.kind.public-holiday': 'Feestdag in een vakantie',
   'payroll.kind.rest-day': 'Rustdag in een vakantie (PC 124)',
+  'payroll.kind.construction-catch-up-rest': 'Inhaalrust bouw (PC 124)',
   'payroll.mappingTitle': 'Loonkoppeling',
   'payroll.mappingIntro':
     'Vul per soort uren de code in die je loonverwerker gebruikt; Flie kent de codes van geen enkele verwerker. Een bewaarde versie verandert nooit: om een code te wijzigen bewaar je een nieuwe versie vanaf een latere maandag.',
@@ -2271,9 +2276,11 @@ export const pagesNl: PageMessages = {
     'gedetacheerd naar België, zonder geldige {kinds} ingevuld. Vraag je adviseur of die nodig is, en vul de referentie in het dossier in.',
   // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
   'ready.code.limosa-missing':
-    'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Vraag vóór de eerste dag het Limosa-ontvangstbewijs van deze persoon, en vul de referentie in het dossier in. Wordt er vóór de start van het werk geen ontvangstbewijs voorgelegd, dan meldt je bedrijf zelf de identiteitsgegevens van deze persoon.',
+    'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Vraag vóór de eerste dag het Limosa-ontvangstbewijs van deze persoon, het L-1-document, en vul de referentie in het dossier in. Wordt er vóór de start van het werk geen voorgelegd, dan meldt je bedrijf zelf de identiteitsgegevens van deze persoon: in het portaal van de sociale zekerheid, onder Limosa, de melding die de RSZ-instructies „ontbreken van formulier L-1” noemen.',
   'ready.code.limosa-own':
-    'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Je bedrijf is de werkgever van deze persoon. Doe de Limosa-melding vóór het werk begint, en vul de referentie in het dossier in.',
+    'ingevuld als gedetacheerd naar België met je bedrijf als werkgever, zonder geldige Limosa-melding. Limosa is voor werknemers die in het buitenland verzekerd blijven. Controleer eerst of deze persoon echt naar België gedetacheerd is en in het buitenland verzekerd blijft; is dat zo, doe dan de Limosa-melding vóór het werk begint, en vul de referentie in het dossier in.',
+  'ready.limosa.today':
+    'Het werk staat vandaag gepland: is het al begonnen zonder ontvangstbewijs, doe de melding dan zonder uitstel.',
   'ready.limosa.notes': 'Over Limosa:',
   'ready.limosa.employee':
     'Voor een werknemer geldt dit ook voor werknemers van onderaannemers verder in de keten. Jouw melding vervangt de melding van de werkgever niet.',
@@ -2301,6 +2308,7 @@ export const pagesNl: PageMessages = {
   'sitePermits.kind.crane': 'Kraan of lift op de openbare weg',
   'sitePermits.kind.parking-ban': 'Parkeerverbod',
   'sitePermits.kind.road-closure': 'Afsluiting van de weg',
+  'sitePermits.kind.signalling': 'Signalisatievergunning',
   'sitePermits.kind.other': 'Andere vergunning',
   'sitePermits.state.not-yet': 'Nog niet geldig',
   'sitePermits.state.valid': 'Geldig',
@@ -2368,6 +2376,18 @@ export const pagesNl: PageMessages = {
   'sitePermits.editDatesOne': 'Opvolgdata van “{name}”',
   'sitePermits.saveDates': 'Data opslaan',
   'sitePermits.datesSaved': 'Data opgeslagen.',
+  'sitePermits.signalling.flanders-brussels-until':
+    'Vlaanderen en Brussel, tot 31 mei 2027: wie de werken uitvoert, signaleert ze. Voorrangs-, verbods-, gebods- en parkeerborden en tijdelijke markeringen vragen een toelating van de burgemeester of zijn gemachtigde, of voor een autosnelweg van de minister of zijn gemachtigde. Bewaar ze bij de werken en toon ze op elk verzoek van de bevoegde overheid, en haal de borden weg als de werken klaar zijn (Wegcode van 1 december 1975, art. 78; ministerieel besluit van 7 mei 1999, art. 1.2.1).',
+  'sitePermits.signalling.flanders-from':
+    'Vlaanderen, vanaf 1 juni 2027: wie de werken uitvoert, signaleert ze. Voorrangs-, verbods-, gebods- en parkeerborden en tijdelijke markeringen vragen een toelating van de burgemeester of zijn gemachtigde, of voor een autosnelweg van de Vlaamse minister of zijn gemachtigde. De toelating bepaalt welke verkeerstekens gebruikt worden; haal ze weg zodra de werken beëindigd zijn (Vlaams verkeersreglement van 19 juli 2024, art. 55).',
+  'sitePermits.signalling.brussels-from':
+    'Brussel, vanaf 1 juni 2027: regel niet vastgelegd. De Brusselse code die de Wegcode van 1975 vervangt, heeft in de gelezen versie geen artikel over de signalisatie van werken.',
+  'sitePermits.signalling.wallonia':
+    'Wallonië: toon de toelating op elk verzoek van de bevoegde overheid, en controleer de signalisatie elke dag en na weer dat ze kan verstoren, zoals storm of sneeuw (besluit van de Waalse regering van 16 december 2020).',
+  'sitePermits.signalling.wallonia-from':
+    'Wallonië, vanaf 1 juni 2027: de nieuwe wegcode zegt ook dat de toelating getoond wordt op elk verzoek van een bevoegd persoon (besluit van de Waalse regering van 17 juli 2025, art. 4, § 4).',
+  'sitePermits.signalling.about':
+    'Een AI-lezing van de gewestelijke teksten, geen juridisch advies. Dit gegeven is niet de toelating zelf.',
   'crewPermits.title': 'Vergunningen voor deze werf',
   'crewPermits.notThePermit':
     'Overgenomen door het kantoor zodat je de voorwaarden kent. Dit scherm is niet de vergunning, het dossier of een gewaarmerkt afschrift; vraag de vergunning zelf aan het kantoor.',

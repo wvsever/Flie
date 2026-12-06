@@ -205,7 +205,8 @@ const SECTIONS: readonly {
             (SELECT json_group_array(json_object('date', d.day_date, 'startsAt', d.starts_at,
                 'endsAt', d.ends_at, 'minutes', d.minutes))
                FROM (SELECT * FROM absence_request_days WHERE request_id = r.id ORDER BY day_date) d) AS days,
-            r.state, r.decision_reason AS decisionReason, u.display_name AS decidedBy,
+            r.state, r.decision_reason AS decisionReason,
+            r.construction_catch_up AS constructionCatchUp, u.display_name AS decidedBy,
             r.decided_at AS decidedAt, r.created_at AS createdAt, r.updated_at AS updatedAt
           FROM absence_requests r LEFT JOIN users u ON u.id = r.decided_by
           WHERE r.worker_id = ?1 ORDER BY r.first_date`,

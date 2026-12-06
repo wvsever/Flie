@@ -149,6 +149,7 @@ import { localToday } from '../shared/today';
             [siteId]="site.id"
             [canManage]="admin()"
             [siteActive]="site.state === 'active'"
+            [region]="site.region"
           />
         </div>
 

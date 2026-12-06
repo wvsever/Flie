@@ -141,6 +141,7 @@ export async function requestAbsence(
     days,
     state: 'pending',
     decisionReason: null,
+    constructionCatchUp: false,
     decidedAt: null,
     decidedBy: null,
     version: 1,
@@ -329,6 +330,8 @@ export async function actOnAbsenceRequest(
   if (!reason.ok) return reason;
   const removeShifts = readShiftIds(body['removeShifts'], action);
   if (!removeShifts.ok) return removeShifts;
+  const catchUp = readConstructionCatchUp(body['constructionCatchUp'], action, request);
+  if (!catchUp.ok) return catchUp;
   const decision = decide(action, {
     state: request.state,
     owner,
@@ -379,6 +382,8 @@ export async function actOnAbsenceRequest(
       id: request.id,
       state: decision.state,
       decisionReason: reason.value,
+      // Set by an approval; a refusal or cancellation keeps what is on record.
+      constructionCatchUp: action === 'approve' ? catchUp.value : request.constructionCatchUp,
       decidedBy: decided ? by.userId : null,
       decidedAt: decided ? now : null,
       version: request.version + 1,
@@ -404,6 +409,24 @@ export async function actOnAbsenceRequest(
   if (result === 'duplicate-id') return fail({ kind: 'conflict', reason: 'mutation-reused' });
   const stored = await deps.absenceRequests.get(request.id);
   return stored === null ? fail({ kind: 'not-found' }) : ok({ request: stored, replayed: false });
+}
+
+/**
+ * Whether an approval marks a compensatory-rest request as construction catch-up rest (ADR 0024
+ * amendment of 5 December 2026). Only an approval of that category may carry it; the browser
+ * offers it for a worker marked as a PC 124 manual worker, and the server keeps the record valid.
+ */
+function readConstructionCatchUp(
+  value: unknown,
+  action: RequestAction,
+  request: AbsenceRequest,
+): Result<boolean> {
+  if (value === undefined || value === null || value === false) return ok(false);
+  if (value !== true)
+    return fail({ kind: 'invalid', field: 'constructionCatchUp', reason: 'boolean' });
+  return action === 'approve' && request.category === 'compensatory-rest'
+    ? ok(true)
+    : fail({ kind: 'invalid', field: 'constructionCatchUp', reason: 'not-allowed' });
 }
 
 /** The draft shifts an approval may remove: unique ids, only when approving, at most 200. */

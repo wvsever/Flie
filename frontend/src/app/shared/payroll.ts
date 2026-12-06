@@ -18,6 +18,9 @@ export const PAYROLL_KINDS = [
   ...ABSENCE_CATEGORIES,
   'public-holiday',
   'rest-day',
+  // Compensatory rest approved as construction catch-up rest: royal decree of 10 June 2001,
+  // art. 16, 2° (ADR 0024 amendment of 5 December 2026).
+  'construction-catch-up-rest',
 ] as const;
 export type PayrollKind = (typeof PAYROLL_KINDS)[number];
 export type PayrollCodes = Readonly<Record<PayrollKind, string | null>>;
@@ -29,8 +32,12 @@ export function payrollKindLabel(
   | 'payroll.kind.worked'
   | 'payroll.kind.public-holiday'
   | 'payroll.kind.rest-day'
+  | 'payroll.kind.construction-catch-up-rest'
   | `absence.category.${AbsenceCategory}` {
-  return kind === 'worked' || kind === 'public-holiday' || kind === 'rest-day'
+  return kind === 'worked' ||
+    kind === 'public-holiday' ||
+    kind === 'rest-day' ||
+    kind === 'construction-catch-up-rest'
     ? `payroll.kind.${kind}`
     : `absence.category.${kind}`;
 }
@@ -47,6 +54,8 @@ export interface PayrollAbsenceDay {
   readonly requestId: string;
   readonly date: string;
   readonly category: AbsenceCategory;
+  /** Approved as construction catch-up rest (ADR 0024); absent from older answers means no. */
+  readonly constructionCatchUp?: boolean;
   readonly startsAt: string;
   readonly endsAt: string;
   readonly minutes: number;
@@ -251,15 +260,19 @@ export function holidayLine(
   return { kind: worker.pc124BlueCollar === true ? 'rest-day' : 'holiday', dayOff };
 }
 
-/** The line kind of one approved absence day: its category, or for holiday as above. */
+/**
+ * The line kind of one approved absence day: its category, for holiday as above, and for
+ * compensatory rest approved as construction catch-up rest its own kind (ADR 0024).
+ */
 function absenceLine(
   week: PayrollWeek,
   worker: PayrollWorker,
-  day: Pick<PayrollAbsenceDay, 'category' | 'date'>,
+  day: Pick<PayrollAbsenceDay, 'category' | 'date' | 'constructionCatchUp'>,
 ): { readonly kind: PayrollKind; readonly dayOff: NamedDay | null } {
-  return day.category === 'holiday'
-    ? holidayLine(week, worker, day.date)
-    : { kind: day.category, dayOff: null };
+  if (day.category === 'holiday') return holidayLine(week, worker, day.date);
+  if (day.category === 'compensatory-rest' && day.constructionCatchUp === true)
+    return { kind: 'construction-catch-up-rest', dayOff: null };
+  return { kind: day.category, dayOff: null };
 }
 
 const exportable = (week: PayrollWeek): PayrollWorker[] =>

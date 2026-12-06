@@ -2327,6 +2327,7 @@ async function sitePermits(): Promise<number> {
     parkingConditions,
     planningLabel,
     planningConditions,
+    signallingConditions,
   } = text.sitePermits;
   const permits: Record<string, unknown>[] = [
     {
@@ -2352,6 +2353,16 @@ async function sitePermits(): Promise<number> {
       validFrom: addDays(thisMonday, -7),
       validUntil: addDays(thisMonday, 20),
       conditions: parkingConditions,
+    },
+    // The signs on the same street need their own authorisation (ADR 0036 update of
+    // 6 December 2026); the site page shows the regional note for its days.
+    {
+      worksiteId: siteIds.leuven,
+      kind: 'signalling',
+      reference: 'SYNTH-PERMIT-0005',
+      validFrom: addDays(thisMonday, -7),
+      validUntil: addDays(thisMonday, 20),
+      conditions: signallingConditions,
     },
     // A planning permit recorded as another kind, with the office's follow-up dates (ADR 0036
     // amendment of 5 December 2026); its crew reads it on Today with the note on keeping one.
@@ -3124,7 +3135,10 @@ async function main(): Promise<void> {
         'a holiday over the rest day, kept as a holiday line with the day named for a worker not marked PC 124',
         restDayHoliday,
       ],
-      ['site permits, one ending this Friday before planned work', permits === 4],
+      [
+        'site permits, one ending this Friday before planned work, and a signalling authorisation',
+        permits === 5,
+      ],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         domestic ===

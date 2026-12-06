@@ -13,6 +13,8 @@ export interface ApprovedAbsenceDay {
   readonly workerId: string;
   readonly workerName: string;
   readonly category: AbsenceCategory;
+  /** A compensatory-rest day approved as construction catch-up rest (ADR 0024). */
+  readonly constructionCatchUp: boolean;
   readonly date: string;
   readonly startsAt: string;
   readonly endsAt: string;

@@ -77,7 +77,7 @@ The Flemish government decree of 7 December 2018, arts. 79/1 to 79/3 (art. 79/2 
 
 ## Update, 5 December 2026 (third reading): who is liable, from when, and what to keep
 
-A research note. It records facts and changes no decision; nothing here has been validated by a specialist.
+A research note. It records facts and changes no decision; nothing here has been validated by a specialist. Accepted as a note by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the five-year keeping default below sets how long documents about people are kept, so it stays the owner's decision when the checklist is built.
 
 The Flemish government decisions of 26 April 2024, 28 November 2025 and 4 September 2026 and the vlaanderen.be guidance page are read ([legal sources](../legal-sources.md#flemish-chain-liability-read-5-december-2026-third-reading)).
 

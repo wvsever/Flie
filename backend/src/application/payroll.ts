@@ -108,6 +108,7 @@ export interface PayrollAbsenceDay {
   readonly requestId: string;
   readonly date: string;
   readonly category: AbsenceCategory;
+  readonly constructionCatchUp: boolean;
   readonly startsAt: string;
   readonly endsAt: string;
   readonly minutes: number;
@@ -226,10 +227,11 @@ export async function payrollWeek(
   const absent = (workerId: string): PayrollAbsenceDay[] =>
     absenceDays
       .filter((day) => day.workerId === workerId)
-      .map(({ requestId, date, category, startsAt, endsAt, minutes }) => ({
+      .map(({ requestId, date, category, constructionCatchUp, startsAt, endsAt, minutes }) => ({
         requestId,
         date,
         category,
+        constructionCatchUp,
         startsAt,
         endsAt,
         minutes,

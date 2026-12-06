@@ -19,6 +19,9 @@ export const PAYROLL_KINDS = [
   ...ABSENCE_CATEGORIES,
   'public-holiday',
   'rest-day',
+  // Compensatory rest approved as construction catch-up rest: royal decree of 10 June 2001,
+  // art. 16, 2° (ADR 0024 amendment of 5 December 2026). Last, so earlier kinds keep their order.
+  'construction-catch-up-rest',
 ] as const;
 export type PayrollKind = (typeof PAYROLL_KINDS)[number];
 

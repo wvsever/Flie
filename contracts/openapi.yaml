@@ -5071,6 +5071,13 @@ paths:
                   description: >-
                     Approval only (422 not-allowed otherwise): the overlapping draft shifts the administrator saw, to remove
                     in the same transition.
+                constructionCatchUp:
+                  type: boolean
+                  description: >-
+                    Approval of a compensatory-rest request only (422 not-allowed otherwise): the rest is construction
+                    catch-up rest (royal decree of 10 June 2001, art. 16, 2°), so the payroll file gives its days their own
+                    kind (ADR 0024 amendment of 5 December 2026). Absent or false: rest under the Labour Act or the Public
+                    Holidays Act.
       responses:
         '200':
           description: Changed, or a replay.
@@ -7401,6 +7408,7 @@ components:
           days,
           state,
           decisionReason,
+          constructionCatchUp,
           decidedAt,
           version,
           createdAt,
@@ -7429,6 +7437,9 @@ components:
         state: { type: string, enum: [pending, approved, refused, cancelled] }
         decisionReason:
           oneOf: [{ $ref: '#/components/schemas/AbsenceDecisionReason' }, { type: 'null' }]
+        constructionCatchUp:
+          type: boolean
+          description: Approved as construction catch-up rest (ADR 0024); always false for other categories.
         decidedAt: { type: [string, 'null'], format: date-time }
         version: { type: integer, minimum: 1 }
         createdAt: { type: string, format: date-time }
@@ -7474,6 +7485,12 @@ components:
           description: >-
             A day of an approved holiday that the company calendar marks as a collective rest day, for a worker marked
             as a blue-collar worker of a PC 124 employer (ADR 0024 amendment).
+        construction-catch-up-rest:
+          type: [string, 'null']
+          maxLength: 20
+          description: >-
+            A day of compensatory rest approved as construction catch-up rest, royal decree of 10 June 2001, art. 16, 2°
+            (ADR 0024 amendment of 5 December 2026).
     PayrollMapping:
       type: object
       required: [version, effectiveFrom, formatName, codes, createdAt]
@@ -7531,11 +7548,13 @@ components:
                 type: array
                 items:
                   type: object
-                  required: [requestId, date, category, startsAt, endsAt, minutes]
+                  required:
+                    [requestId, date, category, constructionCatchUp, startsAt, endsAt, minutes]
                   properties:
                     requestId: { type: string, format: uuid }
                     date: { type: string, format: date }
                     category: { $ref: '#/components/schemas/AbsenceCategory' }
+                    constructionCatchUp: { type: boolean }
                     startsAt: { type: string }
                     endsAt: { type: string }
                     minutes: { type: integer }
@@ -8517,7 +8536,7 @@ components:
           format: uuid
     SitePermitKind:
       type: string
-      enum: [container, scaffold, crane, parking-ban, road-closure, other]
+      enum: [container, scaffold, crane, parking-ban, road-closure, signalling, other]
     SitePermit:
       type: object
       required:

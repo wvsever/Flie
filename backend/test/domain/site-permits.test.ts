@@ -53,6 +53,14 @@ describe('reading a site permit', () => {
     });
   });
 
+  it('reads a signalling authorisation as a listed kind, with no name (ADR 0036, 6 December 2026)', () => {
+    expect(readSitePermit({ ...container, kind: 'signalling' })).toMatchObject({ ok: true });
+    expect(readSitePermit({ ...container, kind: 'signalling', label: 'Signs' })).toMatchObject({
+      field: 'label',
+      reason: 'not-allowed',
+    });
+  });
+
   it('refuses an unknown kind and text that is too long; who issued it is optional', () => {
     expect(readSitePermit({ ...container, kind: 'bridge' })).toMatchObject({ field: 'kind' });
     expect(readSitePermit({ ...container, authority: '  ' })).toMatchObject({

@@ -32,6 +32,7 @@ describe('reading a payroll mapping', () => {
           'other-leave': null,
           'public-holiday': null,
           'rest-day': null,
+          'construction-catch-up-rest': null,
         },
       },
     });
@@ -45,6 +46,7 @@ describe('reading a payroll mapping', () => {
       'other-leave',
       'public-holiday',
       'rest-day',
+      'construction-catch-up-rest',
     ]);
   });
 

@@ -312,6 +312,8 @@ export interface DemoText {
     /** A planning permit recorded as another kind, with the office's follow-up dates. */
     readonly planningLabel: string;
     readonly planningConditions: string;
+    /** A signalling authorisation for the parking-ban street (ADR 0036 update of 6 December 2026). */
+    readonly signallingConditions: string;
   };
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
@@ -492,6 +494,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         'Borden 48 uur vooraf plaatsen. Alleen laden en lossen tussen 7 en 16 uur.',
       planningLabel: 'Omgevingsvergunning (demo)',
       planningConditions: 'Werfafsluiting langs de straatkant. Geen werken op zon- en feestdagen.',
+      signallingConditions: 'Borden C3 en F45 aan beide kanten van de werf (demo).',
     },
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     receipts: {
@@ -665,6 +668,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       planningLabel: 'Permis d’urbanisme (démo)',
       planningConditions:
         'Clôture de chantier côté rue. Pas de travaux les dimanches et jours fériés.',
+      signallingConditions: 'Panneaux C3 et F45 des deux côtés du chantier (démo).',
     },
     withholdingFacades: 'Façades Exemple (démo)',
     receipts: {

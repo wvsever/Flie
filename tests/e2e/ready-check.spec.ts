@@ -170,10 +170,10 @@ test('an administrator reads the next step for a posted worker without a Limosa 
   await expect(section.getByRole('status')).toContainText('0 gaps and 2 open questions');
   const items = section.locator('.items li');
   await expect(items.filter({ hasText: 'Piotr (synthetic)' })).toContainText(
-    'Ask for this person’s Limosa receipt before the first day',
+    'Ask for this person’s Limosa receipt, the L-1 document, before the first day',
   );
   await expect(items.filter({ hasText: 'Ana (synthetic)' })).toContainText(
-    'Your company is this person’s employer. Make the Limosa declaration before the work starts',
+    'First check that this person really is posted to Belgium and stays insured abroad',
   );
   await expect(section.getByRole('link', { name: 'Open the dossier' })).toHaveCount(2);
   await expect(section.locator('.notes li')).toHaveCount(3);

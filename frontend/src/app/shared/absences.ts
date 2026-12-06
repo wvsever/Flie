@@ -51,6 +51,8 @@ export interface AbsenceRequest {
   readonly days: readonly RequestDay[];
   readonly state: RequestState;
   readonly decisionReason: DecisionReason | null;
+  /** Approved as construction catch-up rest (ADR 0024); absent from older answers means no. */
+  readonly constructionCatchUp?: boolean;
   readonly version: number;
   readonly conflicts?: readonly ShiftConflict[];
 }

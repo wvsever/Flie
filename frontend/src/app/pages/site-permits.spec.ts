@@ -30,7 +30,11 @@ describe('SitePermits', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  async function render(canManage: boolean, permits: readonly SitePermit[]): Promise<void> {
+  async function render(
+    canManage: boolean,
+    permits: readonly SitePermit[],
+    region: 'flanders' | 'brussels' | 'wallonia' | null = null,
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -38,6 +42,7 @@ describe('SitePermits', () => {
     fixture = TestBed.createComponent(SitePermits);
     fixture.componentRef.setInput('siteId', 's1');
     fixture.componentRef.setInput('canManage', canManage);
+    fixture.componentRef.setInput('region', region);
     fixture.detectChanges();
     http.expectOne('/api/v1/site-permits?worksiteId=s1').flush({ permits, reminderDays: 14 });
     await settle(fixture);
@@ -67,6 +72,24 @@ describe('SitePermits', () => {
     expect(text()).toContain('Keep the footpath free.');
     expect(root.querySelector('form')).toBeNull();
     expect(root.querySelectorAll('button')).toHaveLength(0);
+  });
+
+  it("shows a signalling authorisation with the site's regional note, as advice (ADR 0036)", async () => {
+    await render(
+      false,
+      [{ ...CONTAINER, kind: 'signalling', validFrom: '2027-06-01', validUntil: '2027-06-30' }],
+      'flanders',
+    );
+    expect(text()).toContain('Signalling authorisation');
+    expect(text()).toContain('Flemish traffic regulation of 19 July 2024, art. 55');
+    expect(text()).not.toContain('Wallonia');
+    expect(text()).toContain('This record is not the authorisation itself.');
+    expect(text()).not.toContain('Keep it at the works');
+  });
+
+  it('shows no signalling note on another kind', async () => {
+    await render(false, [CONTAINER], 'flanders');
+    expect(root.querySelector('.signalling')).toBeNull();
   });
 
   it('says only that no permit is recorded when there is none', async () => {
