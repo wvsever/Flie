@@ -37,3 +37,16 @@ A worker records a trip up to seven days back, and the message for an older day 
 A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
 
 E3's odometer trips measure a vehicle. The PC 124 travel agreement counts each worker's total daily distance by the company's own method, with different rates for passengers, drivers alone and drivers carrying staff ([legal sources](../legal-sources.md#pc-124-travel-and-mobility-amounts-collective-agreements-of-2019-2023-and-2026)). [BC5](../belgian-construction-plan.md#ticket-bc5) therefore needs a separate mobility record per worker and day; E3's trips could prefill the driver's kilometres on days the driver drives an assigned vehicle. This decision is unchanged.
+
+## Note: trips on the phone are a company choice; no CSV for a worker (6 December 2026)
+
+Off by default ([ADR 0045 amendment of 6 December 2026](0045-company-choices.md#amendment-what-a-workers-phone-shows-6-december-2026)): no mileage card and no link to the trips page on a worker's Today, even with a vehicle assigned. The worker's Trips page no longer offers the CSV download; their personal data export holds their trips. Supervisors and administrators keep the CSV. The server accepts a trip whatever the choice.
+
+## Note, 6 December 2026 (fourth reading): facts for the office
+
+A research note from an AI reading of the saved copies ([fourth reading](../legal-analysis-2026-12-06.md#fourth-reading-texts-the-owner-saved)). It is not legal advice. It changes no decision and no code; nothing here is built.
+
+- **Drivers' costs under PC 124.** The 2011 conditions agreement, made generally binding by the royal decree of 20 September 2012 (Gazette 11 October 2012), puts on the employer the cost of the medical selection and supervision of drivers (art. 33) and of the driver's personal tachograph card (art. 34). The worker repays part of these costs when leaving or being dismissed for serious cause within a set time. These are facts the office may want next to a vehicle; Flie computes no cost.
+- **Mobility is per worker, not per vehicle.** The binding decree of the 2019 travel agreement is now saved (royal decree of 6 September 2020, Gazette 7 October 2020). It confirms the update above: trips measure a vehicle, and the mobility record of [BC5](../belgian-construction-plan.md#ticket-bc5) stays per worker and day.
+- **Heavy vehicles parked in Wallonia from 1 June 2027.** Inside built-up areas, a vehicle with a maximum authorised mass above 7.5 tonnes parked on the public road uses a parking disc, for at most 8 consecutive hours unless local rules say otherwise (Walloon government decree of 17 July 2025, art. 20, § 3). Proposed, not built: an optional help line on the vehicle page, advice only.
+- **Euro standard and exceptional transport.** See the [ADR 0035 update](0035-low-emission-zones.md#update-6-december-2026-fourth-reading-euro-codes-and-exceptional-vehicles): the Euro sub-stage on the papers is a two-letter code, Flie's list has no Euro 6e or 6e-bis, and the royal decree of 2 June 2010 on exceptional vehicles is repealed in Wallonia, not Brussels.

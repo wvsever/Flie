@@ -58,6 +58,9 @@ async function fixture(): Promise<void> {
       "INSERT INTO absences (id, worker_id, absence_date, starts_at, ends_at, reason, created_by, created_at) VALUES (?, ?, '2026-06-03', '13:00', '15:00', 'Doctor (demo)', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, DEMO.admin, at),
     env.DB.prepare(
+      "INSERT INTO working_time_arrangements (id, kind, worker_id, starts_on, created_at) VALUES (?, 'overtime-agreement', ?, '2026-01-01', ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at),
+    env.DB.prepare(
       "INSERT INTO absence_requests (id, worker_id, category, first_date, last_date, minutes, state, version, requested_by, created_at, updated_at) VALUES (?, ?, 'holiday', '2026-06-04', '2026-06-04', 1440, 'pending', 1, ?, ?, ?)",
     ).bind(ROBIN, ROBIN, DEMO.employee, at, at),
     env.DB.prepare(
@@ -227,6 +230,7 @@ describe('personal data export', () => {
         'timesheets',
         'worker',
         'workOrders',
+        'workingTimeAgreements',
         'vehicleAssignments',
         'trips',
         'tripCorrections',

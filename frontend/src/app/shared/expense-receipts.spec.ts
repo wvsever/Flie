@@ -22,6 +22,8 @@ const BASE: ExpenseReceipt = {
   amountCents: 1250,
   category: 'parking',
   note: null,
+  supplierName: null,
+  invoiceNumber: null,
   hasImage: true,
   state: 'approved',
   decisionReason: null,
@@ -110,7 +112,7 @@ describe('expense receipts on the device', () => {
           category: 'fuel',
           hasImage: false,
         },
-        { ...BASE, hasImage: true },
+        { ...BASE, hasImage: true, supplierName: 'Quayside Parking (demo)', invoiceNumber: 'QP-7' },
         { ...BASE, id: 'r3', state: 'rejected', decisionReason: 'Private (demo)' },
       ],
       'https://flie.example.invalid',
@@ -126,7 +128,10 @@ describe('expense receipts on the device', () => {
     expect(lines[1]).toContain(
       `"https://flie.example.invalid/api/v1/expense-receipts/${BASE.id}/image"`,
     );
-    expect(lines[2]?.endsWith(',""')).toBe(true);
+    expect(lines[2]?.endsWith(',"","",""')).toBe(true);
+    // Supplier and invoice number come last, so the earlier columns keep their place.
+    expect(RECEIPT_CSV_COLUMNS.slice(-2)).toEqual(['supplierName', 'invoiceNumber']);
+    expect(lines[1]?.endsWith('/image","Quayside Parking (demo)","QP-7"')).toBe(true);
     expect(csv).not.toContain('r3');
   });
 });

@@ -8,6 +8,7 @@ import {
   TIME_RECORD_YEARS_RANGE,
 } from '../domain/retention';
 import { isReceiptYears } from '../domain/expense-receipts';
+import { checkCutoffDay } from '../domain/withholding-checks';
 import { hasPermission } from '../domain/roles';
 import { weekStart } from '../domain/timesheets';
 import type { Actor, Clock } from './identity-ports';
@@ -196,11 +197,16 @@ export const ENDED_RECORDS_PER_SWEEP = 10;
 export const SUBMISSIONS_PER_SWEEP = 100;
 /** Trips deleted per run, with their few corrections and audit events. */
 export const TRIPS_PER_SWEEP = 100;
+/** Withholding checks deleted per run, each with its one audit event (ADR 0045). */
+export const WITHHOLDING_CHECKS_PER_SWEEP = 100;
 
 /**
  * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
  * does nothing until its period is set, and records are deleted only once their whole period
- * has passed. Bounded per run and safe to repeat; a backlog drains over several nights.
+ * has passed. Withholding checks always have a period, chosen on Company choices (7 years by
+ * default, ADR 0045), counted to the end of a year. Bounded per run and safe to repeat; a
+ * backlog drains over several nights. Records nothing on a night with no period set and no
+ * check deleted.
  */
 export async function sweepOldRecords(
   deps: RetentionDeps,
@@ -215,9 +221,13 @@ export async function sweepOldRecords(
     officialSubmissionYears: policy.officialSubmissionYears,
     mileageYears: policy.mileageYears,
   };
-  if (Object.values(years).every((value) => value === null)) return null;
-  const timeZone = await deps.companyTimeZone();
-  const cutoffs = recordCutoffs(localDateIn(new Date(now), timeZone), years);
+  const noPeriods = Object.values(years).every((value) => value === null);
+  const [timeZone, withholdingCheckYears] = await Promise.all([
+    deps.companyTimeZone(),
+    deps.retention.withholdingCheckYears(),
+  ]);
+  const today = localDateIn(new Date(now), timeZone);
+  const cutoffs = recordCutoffs(today, years);
 
   // Plans and work orders first, so records they held on to can go in the same run.
 
@@ -305,6 +315,30 @@ export async function sweepOldRecords(
       ? null
       : await deps.retention.deleteOldTrips(cutoffs.mileage, TRIPS_PER_SWEEP);
 
+  // Withholding checks consulted before 1 January of the year that many years back. A project
+  // archived before the ended-record cutoff that only a deleted check still named goes on a later
+  // night, like everything else the ended records wait for.
+  const withholdingChecks = await deps.retention.deleteOldWithholdingChecks(
+    startOfLocalDay(checkCutoffDay(today, withholdingCheckYears), timeZone),
+    WITHHOLDING_CHECKS_PER_SWEEP,
+  );
+  if (noPeriods) {
+    if (withholdingChecks.checks === 0) return null;
+    const record: RecordsSweepRecord = {
+      ended: null,
+      officialSubmissions: null,
+      mileage: null,
+      plans: null,
+      workOrders: null,
+      snags: null,
+      audit: null,
+      withholdingChecks,
+      years: { ...years, withholdingCheckYears },
+    };
+    await deps.retention.recordRecordsSweep(record, now);
+    return record;
+  }
+
   // Ended records wait for a night when plans, work orders and submissions deleted nothing:
   // those may still refer to them, and one run never does all of it at full size.
   const plansDeleted =
@@ -319,7 +353,8 @@ export async function sweepOldRecords(
     (snags?.snags ?? 0) > 0 ||
     (officialSubmissions?.submissions ?? 0) > 0 ||
     (officialSubmissions?.complianceEvidence ?? 0) > 0 ||
-    (mileage?.trips ?? 0) > 0;
+    (mileage?.trips ?? 0) > 0 ||
+    withholdingChecks.checks > 0;
   const ended =
     cutoffs.ended === null || plansDeleted
       ? null
@@ -346,7 +381,8 @@ export async function sweepOldRecords(
     workOrders,
     snags,
     audit,
-    years,
+    withholdingChecks,
+    years: { ...years, withholdingCheckYears },
   };
   await deps.retention.recordRecordsSweep(record, now);
   return record;

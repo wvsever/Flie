@@ -422,6 +422,17 @@ The source locations are listed in [Q-58284772-1c24-441d-8336-c26728adadce](open
 
 **Affected tickets** — BE2 (this slice), BE3.
 
+**Progress, 6 December 2026** — Correction to the wording, not to the decision ([reading](legal-analysis-2026-12-06.md)). "A national identification number under Article 87 of the GDPR" says more than that article does. Art. 87, read in the saved text (`gdpr-2016-679`), only lets member states set the specific conditions for processing a national identification number, and says that the number is then used only with appropriate safeguards for the person's rights and freedoms. It sets no purpose limit of its own. The limit to a defined purpose comes from art. 5(1)(b) of the GDPR and from the Belgian rules on the use of the national register number, which are not among the saved texts and are recorded as not read. The decision stands on data minimisation: Flie holds the number only for an official registration that needs it, sealed and apart from every other record.
+
+**Progress, 6 December 2026, third reading** — The note above says the Belgian rules on the national register number "are not among the saved texts". They now are (`national-register-act-1983`, text to 3 April 2026), and the basis of the decision holds ([third reading](legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved), [REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd](regulations-details.md#reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd)). An AI reading, not legal advice.
+
+- **The registration asks for the number.** Each presence registration gives the national register number, or the number of art. 4, § 2, third paragraph, of the Crossroads Bank for Social Security Act of 15 January 1990 (royal decree of 11 February 2014, art. 7, 1°).
+- **No authorisation is needed for that use.** "Er is geen machtiging vereist om het Rijksregisternummer te gebruiken wanneer dit gebruik uitdrukkelijk voorzien is door of krachtens een wet, een decreet of een ordonnantie" (National Register Act art. 8, § 1, third paragraph).
+- **Other purposes are forbidden.** The number may not be used without authorisation, or for other purposes than the authorised ones (art. 8, § 8).
+- **Sanction.** Using the number for other purposes is punished with prison of six months to ten years, a fine of €2,000 to €40,000, or one of the two (art. 13). Whether the Criminal Code reform changed these amounts is not in the copy.
+
+So the purpose limit comes from the National Register Act itself, next to GDPR art. 5(1)(b). The number stays what the decision made it: sealed, apart, and used for the official registration only. It is never a sign-in key, a search key, an export column or a payroll field. Not saved: the Act of 15 January 1990, which a company's adviser needs for the number of workers who have no national register number.
+
 **Owning detail** — [ADR 0019](adr/0019-official-identifiers.md)
 
 ## D-79544ca0-6f91-4515-acf6-3f96215f2bbf
@@ -471,6 +482,24 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Alternatives considered** — Keeping Peppol optional, which no longer matches Belgian law for business customers; Flie running its own access point, which needs certification and a hosted service the project does not offer; sending first, which duplicates what a company's accounting package already does.
 
 **Affected tickets** — B3, B4 and BC10. The provider's key is a secret and stays on the server; previews, allocation screens and file formatting stay in the frontend.
+
+**Progress, 6 December 2026** — Correction to the reason, not to the decision ([reading](legal-analysis-2026-12-06.md), [legal sources](legal-sources.md#e-invoicing), [REG-019a5498-2f02-43db-8529-6529811af2ee](regulations-details.md#reg-019a5498-2f02-43db-8529-6529811af2ee)). "Peppol is required" and "a PDF alone no longer suffices" say more than the law that was read:
+
+- **What the law requires.** Art. 53, § 2bis, of the VAT Code asks a taxable person established in Belgium for a structured electronic invoice that meets the standards the King sets for semantics, syntax and transmission. The parties may agree on another format that respects the European e-invoicing standard. The Acts read do not name Peppol.
+- **Where Peppol comes from.** From the federal e-invoicing page, which is guidance and not law, and from the royal decree that sets the standards, which is **not saved** and was not read.
+- **An exception since 20 February 2026.** No structured invoice is due where the recipient cannot receive one for technical reasons; an ordinary invoice is still due (Act of 10 February 2026).
+- **To government.** The Public Procurement Act requires the European standard EN 16931 and does not name Peppol either.
+
+Read the decision as: Peppol is the default network named by the federal guidance, and the route Flie plans. Flie does not tell a company that the law requires Peppol. What Flie shows or refuses when an invoice to a business customer is not structured is to be decided before B4 is built; the B4 acceptance line that said such an invoice "cannot be sent as a PDF alone" is withdrawn.
+
+**Progress, 6 December 2026, third reading** — The correction above went too far on one point and is corrected here; it stays as written for the record ([third reading](legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved), [REG-019a5498-2f02-43db-8529-6529811af2ee](regulations-details.md#reg-019a5498-2f02-43db-8529-6529811af2ee)). The royal decree that sets the standards is now saved and read: royal decree of 8 July 2025, in force 1 January 2026 (`e-invoicing-royal-decree-2025-07-08`). An AI reading, not legal advice.
+
+- **Peppol is the default, in binding text.** Art. 13ter of royal decree no. 1 asks for the structured invoice in Peppol BIS, UBL version, sent over the Peppol network. "Where Peppol comes from" above no longer holds: it comes from the royal decree, not only from guidance.
+- **Another format only by agreement.** The parties may agree on another format that meets the European e-invoicing standard, and then on another digital way of sending. A company that does so must still have the means to issue and receive under the default rule (art. 13quater).
+- **A fine for lacking the means.** €1,500 for the first infringement, €3,000 for the second and €5,000 for the following ones (royal decree no. 44). A repeat counts only when it is established at least three months after the previous one. No tolerance period is in the decree.
+- **Unchanged.** No structured invoice is due where the recipient cannot receive one for technical reasons. For public authorities the Public Procurement Act still names the European standard only.
+
+Read the decision now as: "Peppol is required for invoices to Belgian businesses" is right as the default rule, with the agreed alternative and the technical exception as its limits. "And to government" is still not shown by the law that was read. Flie may tell a company that royal decree no. 1 makes Peppol the default for invoices to business customers. The B4 line "cannot be sent as a PDF alone" stays withdrawn, and what Flie shows or refuses for a business customer is still the owner's to decide before B4 is built; Flie blocks nothing on legal grounds until then. Step 1, handing work to the company's own invoicing tool, does not give a company the technical means: it needs its own access point either way. Proposed, not built: say so, with the fine and its source, in the deployment guide and in Settings when B4 is built.
 
 **Owning detail** — [Commercial workflows](commercial-and-hosting-options.md#ticket-b4)
 
@@ -934,6 +963,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BE2, BE3, and every BC ticket that reads Belgian rules.
 
+**Refined** — 6 December 2026 by [D-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc](#d-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc): the new rules apply in law from 1 January 2027; 1 April 2027 is the date of RSZ's service, in no legal text.
+
 **Owning detail** — [ADR 0017 amendment](adr/0017-official-attendance-ports.md#amendment-no-anticipatory-ciaw-registration-3-december-2026)
 
 ## D-74173963-02d4-4a0b-adfe-f83b3eda837c
@@ -1038,10 +1069,12 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Decision and reason** — Flie may work out and show a suggested amount where the law gives one, so the office does not compute it by hand:
 
-- **Withholding (BC3, BC10):** a suggested amount to withhold on an invoice or payment, from the outcome of the official service recorded for the counterparty (by hand or, later, by an adapter) and the rates, caps and certificates of the texts read (art. 30bis of the Act of 27 June 1969, arts. 53 to 59 of the Recovery Code, art. 15/1 of royal decree no. 38; [legal sources](legal-sources.md#what-the-texts-say)), with the 50% total and the regimes' exclusions.
+- **Withholding (BC3, BC10):** a suggested amount to withhold on an invoice or payment, from the outcome of the official service recorded for the counterparty (by hand or, later, by an adapter) and the rates, caps and certificates of the texts read (art. 30bis of the Act of 27 June 1969, arts. 53 to 59 of the Recovery Code, art. 15/1 of royal decree no. 38; [legal sources](legal-sources.md#what-the-texts-say)), with the regimes' exclusions; the 50% cap on the total is stated on RSZ's and RSVZ's pages but in no law read, so it is shown as not verified (law check, 5 December 2026).
 - **Pay (BC5, BC22):** suggested statutory amounts and rates, such as PC 124 travel and mobility allowances or overtime counts, from versioned tables that each carry their source (the collective agreement, its registration number and effective dates) for the payroll export.
 
 **Conditions** — A suggestion is shown as a suggestion, with the rule version, inputs and source it came from, and the office confirms or changes it; the confirmed figure is what is kept. Flie never moves money, makes a payment, files a declaration or sends pay to anyone. A rate or amount ships only when its instrument and effective date are recorded; where a table is missing (for example PC 124 hourly wages or the A and B travel scales, not yet saved), the suggestion says unknown and the company may enter its own value with its date. Nothing is validated by a specialist; the payroll office and the company's accountant remain responsible for what is paid. A kept suggestion never changes when a rule version changes later.
+
+*Note added on 6 December 2026:* "not yet saved" no longer holds. The PC 124 wage scales were saved as FOD WASO's minimum-wage database page (`pc124-minimum-wages-2026`), and travel scales A and B from 1 February 2026 as a signatory union's copies (`pc124-barema-a-2026-02-01`, `pc124-barema-b-2026-02-01`) ([legal sources](legal-sources.md#pc-124-travel-and-mobility-amounts-collective-agreements-of-2019-2023-and-2026)). Neither is a recorded instrument with its effective date, so the condition above is still not met and the suggestion still says unknown ([reading of 6 December 2026](open-questions-analysis-2026-12-06.md#withholding-and-payroll-rule-qualification)).
 
 **Alternatives considered** — D-H and D-I: no amount at all, leaving every figure to the official service and the payroll office.
 
@@ -1056,6 +1089,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Status** — Decided by the project owner on 5 December 2026 (option C). Settles the open question in the [ADR 0024 amendment](adr/0024-absence-requests.md#proposed-amendment-days-that-are-not-holiday-days-5-december-2026) and accepts the optional worker field proposed in the [ADR 0039 amendment](adr/0039-safety-qualifications.md). Not built.
 
 **Decision and reason** — Payroll tells these days apart by code: the PC 124 rest-day agreements declare rest days under code 12 and holiday days under codes 2 and 3 (agreement of 10 February 2022, art. 10, 2°; agreement of 28 October 2025, art. 14, 2°), and a public holiday or rest day may not be counted as a holiday day (royal decree of 30 March 1967, art. 68). A payroll file that keeps such a day as a holiday line would, once mapped, give it the holiday code. So, in the payroll file of [ADR 0023](adr/0023-payroll-mappings.md), a day of an approved holiday that is a public holiday in the company calendar, or a collective rest day there for a worker the company has marked as a blue-collar worker of a PC 124 employer, is exported as a public-holiday or rest-day line with the same approved minutes, and the version's mapping gives its code. A building-holiday day stays a holiday line, since it is annual holiday. For a worker not so marked, a rest day stays a holiday line, with the column naming the day and the screen pointing it out.
+
+**Correction, 5 December 2026 (law check)** — The second agreement cited above is the PC 124 agreement of 2 July 2026 on rest days (`pc124-cao-2026-07-02-rest-days`), art. 14, 2°, not an agreement of 28 October 2025. Art. 68 of the royal decree of 30 March 1967 (`annual-holidays-royal-decree-1967`) lists the days that may not be counted as holiday days: the paid public holidays (1°), rest days imposed by the laws and decrees on working time and Sunday rest (3°) and the usual day of inactivity (4°), of which one per six holiday days may still be counted. Royal decree no. 213 of 26 September 1983 is a decree on working time ("betreffende de arbeidsduur", `royal-decree-213-1983`), so its rest days fit 3°. The further rest days of the agreements are set by collective agreement, not by a law or decree, and art. 68 does not say whether 3° covers them: not verified. The decision itself is unchanged.
 
 **Conditions** — Flie decides no coverage: the mark is the company's, optional and editable, and the company calendar holds the company's own regime. Flie counts no holiday balance and computes no amount. The minutes move between kinds only, so the file still reconciles to the minute. A kind without a code in the version in force keeps an empty code, as for every other kind. AI reading of the texts, not legal validation.
 
@@ -1114,3 +1149,248 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC32 to BC40; their remaining slices come from BC1–BC10, BC13, BC15, BC16, BC18, BC19, BC21–BC31, BE1–BE3, B3 and B4.
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#ticket-bc32)
+
+## D-12e7a390-6c44-4374-8d12-bb8707892302
+
+**Flie minimises the office's administrative burden; every BC is judged by the work it removes**
+
+**Status** — Decided by the project owner on 5 December 2026.
+
+**Decision and reason** — Small construction companies have no staff to spare for paperwork. Each BC ticket, ADR and register proposal states the administrative work it removes and any it adds, and is designed to remove as much as it can:
+
+- **Enter once, reuse everywhere:** a fact already recorded (a worker, a site, a contract, a time entry, a vehicle, a qualification) fills every list, form, export and notice that needs it; nobody retypes it.
+- **At the moment it happens:** a fact is captured where it arises, on the phone on site, in one tap where possible, rather than collected later by the office.
+- **Prepared, not filed:** Flie pre-fills forms, registers, notices and exports for a person to check, print, sign or upload, and reminds before a deadline; it never files or pays (with [D-bf59c872-9df9-4bde-b484-8a3a0a404375](#d-bf59c872-9df9-4bde-b484-8a3a0a404375)).
+- **No burden of its own:** no new mandatory field, register or approval step unless a text requires it; sensible defaults, optional fields and one confirmation instead of forms. A proposal that adds data entry says so and why it is worth it.
+
+**Conditions** — Within the existing rules: advice never blocks ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)), only proportionate personal data, no live filing without authorisation. Proposals say which steps, documents and retyping they remove, as read in the text; they carry no time or money estimate ([D-9250cb00-9bef-487c-ad5d-1c6dd9ae7621](#d-9250cb00-9bef-487c-ad5d-1c6dd9ae7621)).
+
+**Alternatives considered** — Ranking BC work by legal coverage alone, which can add registers a small company never keeps up.
+
+**Affected tickets** — All BC tickets, from the third reading of 5 December 2026 on.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#cross-cutting-user-experience)
+
+## D-dd972594-b1a3-4bd2-a663-0ae1940626e5
+
+**Flie also uses the law to the company's advantage: entitlements, protections and client proofs**
+
+**Status** — Decided by the project owner on 5 December 2026. Complements [D-12e7a390-6c44-4374-8d12-bb8707892302](#d-12e7a390-6c44-4374-8d12-bb8707892302) (administrative burden).
+
+**Decision and reason** — The texts Flie reads impose duties, and they also give the company rights that small companies often miss. Where a text read gives such a right, Flie surfaces it at the moment it applies, from data it already holds:
+
+- **Money to claim or keep:** compensations, fund refunds, reduced rates and premiums, with who claims from whom and the deadline.
+- **Protections:** payment terms and late-payment interest, price revision, limits on liability, exemptions and lighter regimes the company qualifies for, and time limits that run against the other side.
+- **Proofs that win work:** documents a client needs for a premium, a tax rate or a permit, prepared from the job's records so the company can hand them over.
+
+**Conditions** — Within the same rules as every legal feature: a right is shown only when its instrument, article and effective date are recorded; Flie shows a suggestion or a reminder with its source and never claims, files, invoices or pays on the company's behalf ([D-bf59c872-9df9-4bde-b484-8a3a0a404375](#d-bf59c872-9df9-4bde-b484-8a3a0a404375)); nothing is validated by a specialist, and the company or its advisers decide. Proposals name the right, its article and its deadline as read in the text, with no estimated value ([D-9250cb00-9bef-487c-ad5d-1c6dd9ae7621](#d-9250cb00-9bef-487c-ad5d-1c6dd9ae7621)).
+
+**Alternatives considered** — Treating legal texts only as duties to comply with.
+
+**Affected tickets** — All BC tickets, from the third reading of 5 December 2026 on.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#cross-cutting-user-experience)
+
+## D-9250cb00-9bef-487c-ad5d-1c6dd9ae7621
+
+**Every legal statement is checked in a saved text; no assumptions**
+
+**Status** — Decided by the project owner on 5 December 2026. Applies to [D-12e7a390-6c44-4374-8d12-bb8707892302](#d-12e7a390-6c44-4374-8d12-bb8707892302) and [D-dd972594-b1a3-4bd2-a663-0ae1940626e5](#d-dd972594-b1a3-4bd2-a663-0ae1940626e5), whose estimates it removes.
+
+**Decision and reason** — A statement in the documentation or the application about what a law, decree, collective agreement, code or official contract says (a duty, scope, threshold, amount, rate, deadline, date, exemption, penalty or binding status) stands only when it is found in a copy saved under `legal-sources/` and cites its article and source. A statement that cannot be found there is removed or shown as *not verified*, with the text that would settle it. Nothing is stated from memory, from a secondary source or by inference beyond the text; a guidance page is cited as the authority's page, never as the law. Office-time and money estimates built on assumptions are not used to rank or justify work.
+
+**Conditions** — Checking a statement against the saved text is not a legal validation by a specialist, and the documents keep saying so. A saved copy can be out of date; its consolidation date is recorded with it.
+
+**Alternatives considered** — Keeping unverified statements marked as AI readings, and ranking work by estimated time saved.
+
+**Affected tickets** — All legal statements in `docs/` and the application's legal texts; checked in full on 5 December 2026 (law check).
+
+**Owning detail** — [legal sources](legal-sources.md)
+
+## D-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc
+
+**Official attendance providers off in the 2027 release; 1 January 2027 is the legal start, 1 April 2027 only RSZ's service date**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 54, D-A of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner)), with the refinement of the [reading of 6 December 2026](open-questions-analysis-2026-12-06.md#belgian-adapter-onboarding). Refines the dates in [D-b6a9d062-9586-458b-bd64-046363bdbd2a](#d-b6a9d062-9586-458b-bd64-046363bdbd2a).
+
+**Decision and reason** — The 2027 release ships with every official attendance provider disabled. Where CIaO or Checkinatwork applies, Flie shows the duty and a link to RSZ's own free service and records no official registration. The CIAW items of [Q-a3193671-d875-40d7-b64e-74d1e3040143](open-questions-details.md#q-a3193671-d875-40d7-b64e-74d1e3040143) (the cancellation boundary, the X.509 profile, the exportable key) are dropped: there is no CIAW adapter ([ADR 0020](adr/0020-ciaw-signing.md)). The simulation items wait for a company's own access.
+
+The saved texts fix the legal start of the new presence registration for construction at **1 January 2027**: the Programme Act of 30 May 2026, arts. 129 and 131 ("uiterlijk op 1 januari 2027"), the royal decree of 16 September 2026, art. 8, and Justel's entry-into-force notes on the Welfare Act and the Social Penal Code. From that day registration in advance ends (art. 10 of the royal decree of 11 February 2014 is repealed) and RSZ's receipt timestamp is the time of registration. No saved text names 1 April 2027 or any tolerance: 1 April 2027 is at most an administrative date, that of RSZ's CIaO service for construction and of Catena.
+
+**Conditions** — `CIAO_START_DATE` stays a value the company sets; the documentation states both dates with their sources and never presents 1 April 2027 as the legal start. Flie states no tolerance for January to March 2027; what RSZ expects then stays [question 5 for RSZ](questions-for-rsz.md#the-start-date-of-check-in-and-out-at-work). Not legal advice and not validated by a specialist.
+
+**Alternatives considered** — Recommending `2027-04-01` as the date to configure, as D-A first read; building the providers before a company's simulation run.
+
+**Affected tickets** — BE2, BE3, BC1 (the CIaO construction rule's start stays configured), BC33.
+
+**Owning detail** — [Belgian attendance](belgium.md), [regulatory dates](regulatory-dates.md#ciao-1-january-or-1-april-2027)
+
+## D-7939d0ee-060e-4b35-89c6-fbf92a18659d
+
+**Email-code sign-in for customers is an optional recipe whose cost is the company's**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 65, D-R of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner), changed): "this is a cost for the company." Closes [Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1).
+
+**Decision and reason** — Customer sign-in defaults stay as in [D-17374edc-ec2e-496e-ad5b-818fef495b34](#d-17374edc-ec2e-496e-ad5b-818fef495b34): Google or Microsoft and the read-only link, with email codes as an optional recipe each company chooses at installation. Any cost of that recipe (an identity provider plan beyond its free tier, a production mail service, a domain) is the company's, like its other provider costs. The project runs no staging test of its own; a company that chooses the recipe tests it in its own staging installation.
+
+**Conditions** — The [company deployment guide](company-deployment.md#email-codes-for-customers) records the figures read on 5 December 2026 as the company's cost, to check against current prices, and the recipe's status: it works on the hosted demo, where the operator received an Auth0 code in a Gmail inbox on 2 December 2026 from Auth0's built-in sender; it is not tested with a production mail service or with other inboxes. The guide advises turning off self sign-up at the provider, since Flie's invitation decides who gets in.
+
+**Alternatives considered** — D-R as written: defer a staging run by the project until someone has a domain and a mail account.
+
+**Affected tickets** — BC18, DEMO-AUTH.
+
+**Owning detail** — [Company deployment](company-deployment.md#email-codes-for-customers)
+
+## D-1280a6d2-3267-4bf0-b9cc-3b4bf6bccf97
+
+**The paid R2 subscription goes in the deployment guide; the README names Cloudflare and other cloud providers only**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 66, D-S of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner), changed): "add to the deployment guide. README.md should only contain that Flie can be installed on CloudFlare, but also on other cloud providers like AWS and Azure."
+
+**Decision and reason** — Keeps [D-617450fd-c57e-4347-8a6c-b8f609c3e3a5](#d-617450fd-c57e-4347-8a6c-b8f609c3e3a5). The [company deployment guide](company-deployment.md#photo-and-file-storage-costs) states the provider facts read on 5 December 2026: R2, which holds photos and files, is added through Cloudflare's checkout as a subscription even within its free 10 GB-month allowance, then costs $0.015 per GB-month; Cloudflare names no spending cap for R2, so the company sets a billing alert where its account offers one and relies on Flie's storage budget, which refuses new uploads at the company's chosen limit. Prices are marked "check current prices". The root README carries no cost detail: it says only that Flie installs on Cloudflare and can also run with other cloud providers such as AWS or Azure through the experimental [Node.js host](node-host.md).
+
+**Conditions** — The README makes no claim that AWS or Azure is tested; the Node.js host is proven only locally ([EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4](test-and-release-evidence-details.md#ev-375f15d6-baf4-49d1-8a2b-e7484855f9b4)).
+
+**Alternatives considered** — D-S as written: also a clause on the R2 subscription in the root README.
+
+**Affected tickets** — REL1, REL2, F2.
+
+**Owning detail** — [Company deployment](company-deployment.md#photo-and-file-storage-costs)
+
+## D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed
+
+**The Welfare Act's "other works" are the prior notices of the safety rules; asbestos and biological agents confirmed**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 53, D-E of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner)), with the refinements of the [reading of 6 December 2026](open-questions-analysis-2026-12-06.md#works-covered-by-the-welfare-acts-prior-declaration). Closes [Q-98f06965-9fd5-424c-9d6c-6769fd087803](open-questions-details.md#q-98f06965-9fd5-424c-9d6c-6769fd087803).
+
+**Decision and reason** — The "other works" of art. 30bis, § 1, 1°, b), of the Act of 27 June 1969, which never get a declaration threshold (§ 9), are read as the works that need a prior notice under other safety rules, not as a list under art. 6ter of the Welfare Act, which only enables the King and has no known implementing decree. For them the person who owes the notice is treated as the contractor (§ 7, fifth paragraph, c)). The saved Welfare at Work Code confirms two current notice duties: asbestos (art. VI.3-27, on the FOD's form since 22 December 2025) and first use of biological agents of groups 2 to 4 (art. VII.1-77). The five cases of the explanatory memorandum (Chamber DOC 53 3053/001) are examples ("bijvoorbeeld"), not a list. Flie's fact "the works need a prior notice" also covers, on the careful side, a site that needs the notice of art. 45 of the royal decree of 25 January 2001.
+
+**Conditions** — Hyperbaric work, ionising radiation in a controlled zone and hydrogen cyanide (for which the Code has only a register) are shown once as unknown, with the next step: no current notice duty was found in the saved Code; ask FOD WASO or read the decrees the memorandum names. This reading is not validated by a specialist.
+
+**Alternatives considered** — The memorandum's five cases as a closed list; waiting for a specialist's reading.
+
+**Affected tickets** — BC2 and the declaration-of-works rule of [ADR 0042](adr/0042-declaration-of-works-rule.md).
+
+**Owning detail** — [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819), [legal sources](legal-sources.md#the-prior-notice-for-construction-sites)
+
+## D-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2
+
+**Cleaning registration: chapter in force on 1 January 2024, registration from 1 September 2024**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 56, D-D of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner)), with the refinement of the [reading of 6 December 2026](open-questions-analysis-2026-12-06.md#the-start-of-the-cleaning-registration). Closes [Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89).
+
+**Decision and reason** — The cleaning rule keeps 1 September 2024. The chapter on presence registration for cleaning and maintenance entered into force **on** 1 January 2024: art. 48 of the Programme Act of 26 December 2022 sets that latest date, no royal decree set another, and Justel's notes under Social Penal Code arts. 137/3 and 137/4 give "Inwerkingtreding : 01-01-2024". The registration could be made as specified from 1 September 2024, when the royal decree of 15 May 2024 entered into force (art. 13; Gazette of 3 June 2024, p. 69792). Art. 49 (no declaration thresholds for cleaning) has no date, so Flie keeps the general thresholds and rechecks at each release.
+
+**Conditions** — The documentation says "on 1 January 2024", not "at the latest". No rule version changes. Not validated by a specialist; whether a day between 1 January and 31 August 2024 could be punished is not a question for Flie.
+
+**Alternatives considered** — Leaving the start marked unverified until RSZ answers question 15.
+
+**Affected tickets** — BE2 (cleaning), BC1.
+
+**Owning detail** — [REG-2c4bad74-a7af-4510-89b3-81d0c6065a48](regulations-details.md#reg-2c4bad74-a7af-4510-89b3-81d0c6065a48), [legal sources](legal-sources.md#cleaning-presence-registration-programme-act-of-26-december-2022)
+
+## D-3d147970-9957-4d08-84c1-506cae6512f2
+
+**Building-contract law is cited by the date the contract was concluded: Book 7 from 1 September 2027**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 62, D-N of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner)), with the refinements of the [reading of 6 December 2026](open-questions-analysis-2026-12-06.md#what-the-law-of-22-july-2026-changes). Closes [Q-ffecc6f5-561d-4cf0-9a89-9155f2253d13](open-questions-details.md#q-ffecc6f5-561d-4cf0-9a89-9155f2253d13).
+
+**Decision and reason** — The Law of 22 July 2026 (Gazette of 23 September 2026) inserts Book 7 into the Civil Code from 1 September 2027 (art. 50) and repeals old arts. 1787 to 1799 and 2270 (art. 45). Under its transitional rule (art. 49), Flie's documentation cites Book 7 for contracts concluded from 1 September 2027 and the old articles for contracts concluded before. Both texts are saved in `legal-sources/`.
+
+**Conditions** — The parties may agree that Book 7 applies earlier (art. 49: "Tenzij partijen anders zijn overeengekomen"). Which regime governs amendments, later orders and subcontracts that straddle the date is unknown, and the documentation says so. Old art. 1793's written consent with an agreed price for changes to a fixed-price job has no counterpart found in Book 7 (art. 7.4.8). Arts. 7.4.9 and 7.4.56 give acceptance and the handovers named legal effects, so no product text states a legal effect of a signature, acceptance or handover. Not validated by a specialist.
+
+**Alternatives considered** — Citing by the date of the works; waiting for a specialist's reading.
+
+**Affected tickets** — BC9, BC10, BC24.
+
+**Owning detail** — [REG-600e2dda-9c52-4d23-9743-554e20fddcca](regulations-details.md#reg-600e2dda-9c52-4d23-9743-554e20fddcca), [legal sources](legal-sources.md#housing-contracts-and-ten-year-insurance-breyne-act-civil-code-act-of-31-may-2017)
+
+## D-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f
+
+**Working-time notes on the weekly review, worked out in the browser, advice only**
+
+**Status** — Proposed, 5 December 2026, for BC22's first slice; implemented locally with synthetic data at the project owner's request; accepted by the project owner on 6 December 2026.
+
+**Decision and reason** — When a reviewer opens a worker's week on **Hours**, the browser works out notes from the week's entries and the week before against the Labour Act of 16 March 1971 (arts. 11, 16, 19, 27, 35, 38ter and 38quater) and the Public Holidays Act (art. 11), each with its article and a next step; each row counts the notes its daily totals give. Derogations are unknown to Flie and said once. Nothing is refused, computed into pay, stored or filed, and no API, migration or permission changes, so the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681) holds.
+
+**Alternatives considered** — A server-side evaluation in BC1's engine, which would need stored derogations first and adds nothing a phone cannot be trusted with; one request per worker to show every note on the list, which multiplies requests on a page reviewers open each week; blocking approval above the ceilings, which the owner's rule excludes.
+
+**Affected tickets** — BC22; later BC6 (catch-up rest before a weather stop), BC35.
+
+**Owning detail** — [ADR 0044](adr/0044-working-time-advice.md)
+
+## D-9ba4e45b-8fba-48c1-b259-b890187c1eac
+
+**Microsoft work or school sign-in is not guaranteed; the sign-in page and demo guide say so, and the demo question closes on recorded evidence (D-Q)**
+
+**Status** — Decided by the project owner on 6 December 2026, accepting D-Q of the [open questions analysis of 5 December 2026](open-questions-analysis-2026-12-05.md#google-and-microsoft-demo-registration) (owner item 64). The sign-in hint is built; the evidence that closes [Q-25cbe11b-9196-4fe0-9682-7219160e7f52](open-questions-details.md#q-25cbe11b-9196-4fe0-9682-7219160e7f52) is not yet recorded.
+
+**Decision and reason** — Sign-in with a Microsoft work or school account depends on that organisation's consent settings and is not guaranteed: an administrator can restrict or switch off user consent, and a locked-down organisation refuses its users whatever Flie does, so one successful test would prove little. Where the sign-in page offers Microsoft next to Google or a code by email, it shows under the Microsoft button: "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email." The demo guide says the same. The project does not pursue Microsoft publisher verification or Google brand verification, which need an organisation and a domain and are not proportionate for a demo.
+
+**Conditions** — Q-25cbe11b closes once the evidence entry records one refused sign-in on the hosted demo, the published privacy notice with the operator's contact, and the registration facts. A work or school sign-in is recorded if one becomes available and is not a condition. No evidence is assumed before the operator records it.
+
+**Change, 6 December 2026** — After a work or school Microsoft account signed in on the hosted demo, the project owner dropped the refused sign-in as a condition. Q-25cbe11b now closes once the evidence entry records the published privacy notice with the operator's contact and the registration facts.
+
+**Alternatives considered** — One try with a borrowed work or school account (option 2), which proves little for other organisations; publisher and brand verification (option 3), which needs an organisation and a domain.
+
+**Affected tickets** — DEMO-AUTH (DEMO-AUTH6 cutover gate).
+
+**Owning detail** — [open questions analysis](open-questions-analysis-2026-12-05.md#google-and-microsoft-demo-registration)
+
+## D-b0225e02-f75a-4b79-926b-7bbb27b191fe
+
+**Questions the law leaves open are company choices, defaulting to the careful reading**
+
+**Status** — Decided by the project owner on 6 December 2026 and built locally with synthetic data ([ADR 0045](adr/0045-company-choices.md)).
+
+**Decision and reason** — The owner wrote: "I cannot decide for the construction company. Can we add a configuration page where the administrator can configure these questions", and for invoices: "Flie can be the invoice archive if the company wants this." Items 52, 55, 58, 59, 60 and 61 of [decisions awaiting the owner](owner-decisions.md#3-decisions-from-the-open-questions-analysis) depend on the company's own situation and advisers, and the law reading of 6 December 2026 found no saved text that settles them. They move to the company's administrator on **Settings → Company choices**. Each starts on the careful reading, marked as the default; each card says the question, what the law says with its article, who can answer it (accountant, social secretariat, RSZ, a lawyer) and when it last changed and by whom. A choice changes advice, wording and defaults only and never blocks a user action ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)); the invoice archive, switched on by the company itself, keeps the invoice files Flie stores for the legal period.
+
+**What stays with the owner** — Questions about Flie's own wording, rule catalogue or installation guide: items 53, 54, 56, 62, 64, 65 and 66, and the storage-location part of 60, which is set when the installation is created.
+
+**Alternatives considered** — The owner deciding each item for every company, as the analysis proposed (D-F, D-C, D-J, D-K, D-L, D-M); rejected because the answer differs per company and needs its own advisers.
+
+**Affected tickets** — BC1 and BC2 (declaration of works, version 3), BC3 (withholding checks), BC14 (receipts), BC15 (agency workers), BE2 (official attendance). Items 57 and 63 are follow-ups: the regional permit fields need a site-permit change, and the shared phone needs foreman crew entry (C1), which does not exist yet.
+
+## D-202fa24b-790d-4354-9839-317ad5d5c98f
+
+**A worker's screens stay simple; extra fields or features for workers are off by default**
+
+**Status** — Decided by the project owner on 6 December 2026.
+
+**Decision and reason** — The owner wrote: "Make sure the page for the worker stays simple and the administrator can add more functionality if required. The important feature for the worker is the check in and checkout." The rule: the worker's screens stay simple; check-in and check-out are the worker's main task. Extra fields or features for workers are off by default and switched on by the company's administrator on **Settings → Company choices** (or the relevant setting) when the company needs them. The office's screens may show more.
+
+**First application** — The supplier's name and invoice number on an expense receipt ([ADR 0037 amendment of 6 December 2026](adr/0037-expense-receipts.md#proposed-amendment-supplier-and-invoice-number-on-a-receipt-6-december-2026)): the worker's receipt form does not ask for them unless the administrator switches on **Receipts: supplier and invoice number from workers** on Company choices ([ADR 0045](adr/0045-company-choices.md#implementation-note-supplier-and-invoice-number-6-december-2026)); the office fills them in at approval either way. Today and the check-in and check-out flow are unchanged.
+
+**Alternatives considered** — Showing the two optional fields on every worker's form, as first proposed; rejected because every extra field on the phone distracts from the worker's main task.
+
+**Affected tickets** — BC14 (receipts) and any later ticket that adds a field or feature to a worker's screen.
+
+## D-04c1984a-dd08-4bad-bc78-7ce523cd99e0
+
+**A worker's Today shows the day and the time card by default; extra worker cards are company choices**
+
+**Status** — Accepted by the project owner on 6 December 2026, from a review of the worker's screens. Built locally with synthetic data.
+
+**Decision and reason** — Today was about four phone screens long for a worker and no setting switched a worker card off. The owner accepted the review's recommendations: (A) six company choices on **Settings → Company choices**, each off by default: workers hand in expense receipts, ask for time off in Flie, see and record snags, record trips on the phone (drivers), book material on work orders, and have the customer sign on their phone; (B) cards show only when there is something to show (work orders, safety qualifications ending or ended, **Hand in this week** from the last planned day, the crew-message language picker, one line per permit, a shorter plan); (C) **My duties today** and the official registration directly under the working-time card; (D) three fixes: the Connection row follows going offline and shows only when there is a problem, the development footer shows only in development and the demo, and the offline time card no longer names the queued start's site as planned elsewhere. Check-in and check-out stay one tap, without scrolling, at the same place. Hiding a card never refuses work: the server accepts a receipt, trip, time-off request or snag queued while a choice was on. The goal is about two screens for a typical worker. It applies [D-202fa24b-790d-4354-9839-317ad5d5c98f](#d-202fa24b-790d-4354-9839-317ad5d5c98f).
+
+**Note of 6 December 2026: the buttons stay in one place** — The bare worker's browser test found **Stop work** 48 px higher than **Start work** on a phone, because **Change site** wrapped onto its own line under the site name only while not working. The owner decided that the working-time card keeps **Start work** and **Stop work** in exactly the same place before and after checking in: the main buttons (with **Take a break** or **Resume work** beside **Stop work**) now sit directly under the status line, above the site, its address, **Change site** and the CIaO link. The browser test now requires the same top (within 1 px) at 390×844 and 360×640, also on a break and after checking out.
+
+**Where** — [ADR 0045 amendment of 6 December 2026](adr/0045-company-choices.md#amendment-what-a-workers-phone-shows-6-december-2026), with notes in ADRs 0009, 0021, 0024, 0034, 0036, 0037, 0039 and 0040; migration 0074. Evidence: [EV-f3b374f7-a18e-45e9-a0f0-f0606c670f43](test-and-release-evidence-details.md#ev-f3b374f7-a18e-45e9-a0f0-f0606c670f43).
+
+**Alternatives considered** — Refusing on the server what a choice hides; rejected because a phone that queued work while the choice was on would lose it. Reading the company choices on the phone; rejected because workers are refused them, so the flags come with the worker's own day.
+
+**Affected tickets** — BC14, E2, BC19, E3, F1, BC20, BC16, BC8 and any later ticket that adds a card to a worker's Today.
+
+## D-d3b6d2dc-7048-4b82-8e42-d690892dc5eb
+
+**Every legal source records an authority class and an acquisition status**
+
+**Status** — Proposed by the project owner on 6 December 2026 and built the same day in `scripts/legal-sources.ts` and [legal sources](legal-sources.md#authority-and-status).
+
+**Decision and reason** — A source was either found or missing, so agents kept searching for texts that do not exist yet, and nothing recorded how much legal weight a saved document carries. Each source now records an **authority** (LEGISLATION, CAO, TECHNICAL_SPEC, INSTRUCTION, FORM, SECONDARY, CASE_LAW or PARLIAMENTARY) and a **status** (VERIFIED, SECONDARY_SOURCE, RELATED_DOCUMENT_FOUND, PENDING_PUBLICATION, NOT_PUBLICLY_AVAILABLE, EXISTENCE_UNCONFIRMED, FUTURE_EFFECTIVE or SUPERSEDED), with optional `effectiveFrom`, `effectiveTo`, `pendingEvent` and `recheckAfter`. A status with a copy needs its hash; one without a copy may not have one. `list` keeps PENDING_PUBLICATION and EXISTENCE_UNCONFIRMED sources out of the texts to get until their recheck day, and `verify` checks the fields, the local copies and that the tables on the legal-sources page show the same authority and status. The owner's proposal named six classes; CASE_LAW and PARLIAMENTARY were added because two Constitutional Court rulings and four Chamber documents are saved and fit none of them. A CAO's registration, entry into force and binding royal decree stay separate sources: the binding decree is LEGISLATION.
+
+**Alternatives considered** — Keeping status only in the page's prose; rejected because nothing could check it or keep searches from repeating. Treating every unsaved text as missing; rejected because "pending" and "does not exist" need different follow-up.
+
+**Later** — Monitoring the Official Gazette, the CAO register, Codex Vlaanderen, Wallex, RSVZ and the regional road rules for new or pending items is not built.
+
+**Affected tickets** — Any ticket that adds or reads a legal source.

@@ -327,12 +327,12 @@ describe('duties per person on site (fourth amendment)', () => {
       state: 'required',
       nextAction: 'register-arrival-departure',
     });
-    // Neither CIAW nor the declaration of works (version 2, ADR 0042) gives the person a duty.
+    // Neither CIAW nor the declaration of works (version 3, ADR 0045) gives the person a duty.
     expect(duties.find((row) => row.obligation === 'attendance-ciaw')).toMatchObject({
       state: 'not-applicable',
     });
     expect(duties.find((row) => row.obligation === 'declaration-of-works')).toMatchObject({
-      ruleVersion: 2,
+      ruleVersion: 3,
       state: 'not-applicable',
       reason: 'no-duty-for-party',
     });

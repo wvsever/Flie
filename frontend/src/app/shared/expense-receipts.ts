@@ -86,6 +86,9 @@ export const RECEIPT_CSV_COLUMNS = [
   'approvedAt',
   'receiptId',
   'receiptImage',
+  // Added at the end so the columns before them keep their place (ADR 0037 amendment).
+  'supplierName',
+  'invoiceNumber',
 ] as const;
 
 /**
@@ -116,6 +119,8 @@ export function receiptsCsv(receipts: readonly ExpenseReceipt[], origin = ''): s
         receipt.decidedAt ?? '',
         receipt.id,
         receipt.hasImage ? `${origin}/api/v1/expense-receipts/${receipt.id}/image` : '',
+        receipt.supplierName ?? '',
+        receipt.invoiceNumber ?? '',
       ]
         .map(csvField)
         .join(','),

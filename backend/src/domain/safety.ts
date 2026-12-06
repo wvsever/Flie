@@ -24,8 +24,9 @@ export type SafetyKind = (typeof SAFETY_KINDS)[number];
 /**
  * The grounds a company may pick for an exemption from basic safety training (ADR 0039,
  * amendment of 5 December 2026): from the royal decree of 25 January 2001 (art. 50bis, § 2, and
- * art. 50septies) and from the PC 124 agreement of 12 May 2022 (art. 6). Each needs proof the
- * company keeps; Flie records the choice and does not judge it.
+ * art. 50septies) and from the PC 124 agreement of 12 May 2022 (art. 6, as amended on
+ * 14 September 2023). Each needs proof the company keeps; Flie records the choice and does not
+ * judge it.
  */
 export const EXEMPTION_GROUNDS = [
   'other-training',

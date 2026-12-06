@@ -111,4 +111,18 @@ describe('CrewPermits on Today', () => {
     http.expectNone('/api/v1/me/site-permits');
     expect(root.querySelector('section')).toBeNull();
   });
+
+  it('shows one line per permit, kind, until when and its first condition, with the rest on tap', async () => {
+    const root = await render(DAY, [CONTAINER]);
+    const summary = root.querySelector('summary');
+    expect(summary?.textContent.replace(/\s+/g, ' ').trim()).toMatch(
+      /^Container on the public road · until .+ · Weekdays only\.$/,
+    );
+    const details = root.querySelector('details');
+    expect(details?.open).toBe(false);
+    expect(details?.textContent).toContain('reference SYNTH-PERMIT-0001');
+    // The note that this screen is not the permit stays outside the folded part.
+    expect(details?.textContent).not.toContain('This screen is not the permit');
+    expect(root.textContent).toContain('This screen is not the permit');
+  });
 });

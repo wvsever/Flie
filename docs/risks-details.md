@@ -62,6 +62,8 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Progress** — 30 November 2026 (BE1): the contract versions now in use are pinned by SHA-256 in the [source manifest](belgium-sources.md): CIaO OpenAPI 1.4.1 with release note 1.7 and manual 1.4, and CIAW PresenceRegistration 1.11 with STS v2. The CIaO manual of 3 September 2026 already refers to a release 2.0.0 whose OpenAPI and release note are not published, so a contract change before 1 April 2027 is likely. The 1 April 2027 instrument is still not found; the RSZ notice of 30 July 2026 cites only the Programme Act. Compare the manifest hashes on every BE2 and BE3 run and before activation.
 
+**Law check** — 5 December 2026: the saved royal decree of 16 September 2026, art. 8, brings arts. 124 to 131 of the Programme Act of 30 May 2026 into force on 1 January 2027. No saved text sets 1 April 2027; that date is RSZ's announcement only. "The date already moved once" is not verified: no saved text moves it.
+
 **Owner / gate** — Integration · BE3
 
 ## K-91c281f1-b7c1-4c39-88b4-cdf0065bca2e
@@ -108,13 +110,13 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Statutory adapters later than the legal change**
 
-**Failure and consequence** — The Belgian construction rules change on 1 April 2027 before an adapter is qualified, and a company assumes Flie covers the obligation
+**Failure and consequence** — The Belgian construction rules change (legally on 1 January 2027 under the royal decree of 16 September 2026, art. 8; RSZ announces 1 April 2027) before an adapter is qualified, and a company assumes Flie covers the obligation
 
 **Mitigation and verification** — Start authority onboarding early under BE1. Until BE3 evidence exists, label the product as internal timekeeping only in the app, README and release notes and point to the official channel.
 
-**Progress** — 29 November 2026: the review in [belgium.md](belgium.md) proposes internal hours only until an adapter passes BE3, with the official CIaO link on each site. The CIAW adapter is useful only until the CIaO start date, so its BE3 evidence must arrive well before then. A forgotten official registration cannot be corrected, so the app must not let a Flie start look like one.
+**Progress** — 29 November 2026: the review in [belgium.md](belgium.md) proposes internal hours only until an adapter passes BE3, with the official CIaO link on each site. The CIAW adapter is useful only until the CIaO start date, so its BE3 evidence must arrive well before then. The app must not let a Flie start look like an official registration. (Law check, 5 December 2026: the earlier claim that a forgotten official registration cannot be corrected is not verified: no saved text says so.)
 
-**Progress** — 30 November 2026 (BE1): no runtime blocker. Both signing profiles run in a Worker locally, with no library and well under the free CPU limit, so BE2 needs no separate backend unless the CIAW key is bound to a hardware token. The remaining lead time is authority onboarding. Each company needs a registration on the portal, Chaman accounts and certificates; CIAW also needs a GlobalSign certificate that takes several days to issue. Simulation identities are still unknown. CIAW serves construction only until the CIaO start date, four months from now, so its BE3 evidence may not arrive in time to be useful.
+**Progress** — 30 November 2026 (BE1): no runtime blocker. Both signing profiles run in a Worker locally, with no library and well under the free CPU limit, so BE2 needs no separate backend unless the CIAW key is bound to a hardware token. The remaining lead time is authority onboarding. Each company needs a registration on the portal, Chaman accounts and certificates; CIAW also needs a GlobalSign certificate that takes several days to issue. Simulation identities are still unknown. CIAW serves construction only until the CIaO start date, four months from now, so its BE3 evidence may not arrive in time to be useful. (Law check, 5 December 2026: not verified: that CIAW stops serving construction on a given date is RSZ's announcement and is not in a saved text.)
 
 **Owner / gate** — Integration · BE1/BE3
 
@@ -143,6 +145,10 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Misclassified regulatory obligation or stale rule**
 
 **Risk** — False compliance, penalties or payroll errors. **Mitigation** — Version, provenance, effective dates, unknown state, review, boundary tests and release gates; recheck sources before activation. **Residual** — Legal interpretation and authority changes. **Owner** — Compliance lead.
+
+**Progress, 5 December 2026, third reading** — The third reading found three ways a consolidated copy can mislead: Justel's date for the Flemish written-statement duty (1 January 2025) conflicts with the Flemish decision that sets 1 January 2026 ([Q-f3643870-6cd7-4451-992a-17dfcad015cf](open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf)); the Road Code is repealed for Brussels and Wallonia from 1 September 2026, so a national reading would be stale there; and a source description named an amending Act as the consolidated Labour Act ([legal sources](legal-sources.md#act-of-18-may-2026-on-various-labour-provisions)). Mitigation applied: each reading records the version and date of the copy, shows conflicting dates side by side, and limits a note to the regions whose text is in force and saved.
+
+**Progress, 6 December 2026** — The texts saved on 5 December 2026 show the second example above was itself stale. The Road Code copy, updated to 16 October 2026, still marks the code repealed for Brussels on 1 September 2026, but the Brussels code's own art. 26, changed on 18 June 2026, and the federal code's art. 86, changed on 30 June 2026, put the repeal at 1 June 2027 ([legal sources](legal-sources.md#road-codes-and-works-signalling-by-region-read-6-december-2026)). Two source descriptions also gave binding decrees for PC 124 agreements that are not in the saved copies ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)). Mitigation applied: a repeal or binding date is taken from the repealing or binding text itself, not from a note in the repealed text or a download page, and is marked not verified otherwise.
 
 ## K-e4388a39-6011-44fc-a3f5-0c915df7d8ae
 

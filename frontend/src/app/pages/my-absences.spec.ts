@@ -47,7 +47,11 @@ describe('MyAbsences', () => {
   let root: HTMLElement;
   let online = true;
 
-  async function render(requests: AbsenceRequest[], daysOff: DayOff[] = []): Promise<void> {
+  async function render(
+    requests: AbsenceRequest[],
+    daysOff: DayOff[] = [],
+    canAsk = true,
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -58,6 +62,7 @@ describe('MyAbsences', () => {
     TestBed.inject(Session).user.set({ id: 'robin', displayName: 'Robin', role: 'employee' });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(MyAbsences);
+    fixture.componentRef.setInput('canAsk', canAsk);
     fixture.detectChanges();
     http.expectOne('/api/v1/me/absence-requests').flush({ requests, daysOff });
     await settle(fixture);
@@ -259,5 +264,28 @@ describe('MyAbsences', () => {
     await settle(fixture);
     expect(root.querySelector('form')).toBeNull();
     http.expectNone({ method: 'POST' });
+  });
+
+  describe('with asking for time off switched off (company choice, off by default)', () => {
+    const OLD: AbsenceRequest = {
+      ...REFUSED,
+      id: 'r3',
+      firstDate: shiftDays(today, -90),
+      lastDate: shiftDays(today, -90),
+      days: [{ date: shiftDays(today, -90), startsAt: '08:00', endsAt: '12:00', minutes: 240 }],
+    };
+
+    it('hides the card while there is nothing to follow', async () => {
+      await render([OLD], [], false);
+      expect(root.querySelector('#absence-heading')).toBeNull();
+    });
+
+    it('keeps open requests and those decided in the last 60 days, without the ask form', async () => {
+      await render([PENDING, REFUSED, OLD], [], false);
+      expect(root.querySelectorAll('li.row')).toHaveLength(2);
+      expect(button('Ask for time off')).toBeUndefined();
+      // A pending request can still be cancelled.
+      expect(button('Cancel')).toBeDefined();
+    });
   });
 });

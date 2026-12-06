@@ -1,0 +1,195 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api, ApiError } from '../api/api';
+import type { TimesheetRow } from '../api/models';
+import { CompanyProfile } from '../company/company.service';
+import { I18n } from '../i18n/i18n.service';
+import { localToday, mondayOf, shiftDays } from '../shared/today';
+import {
+  EXTRA_YEAR_MS,
+  SATURDAY_YEAR_MS,
+  UNION_AGREEMENT_MS,
+  yearlyCounts,
+  type Arrangement,
+  type WeekTotals,
+  type YearlyCount,
+} from '../shared/working-time';
+
+/** Weekly reads in flight at once, so a year of weeks does not flood the server. */
+const PARALLEL_READS = 4;
+
+/**
+ * The yearly counts of royal decree no. 213, art. 7 for administrators (BC22, ADR 0044): per
+ * worker, the Saturday hours against 96, the hours above the art. 19 limits against 180 and 130,
+ * and the days more than 1h30 above the day limit, from the recorded time of the chosen year.
+ * Worked out in the browser; advice only, nothing is refused, paid or filed.
+ */
+@Component({
+  selector: 'flie-yearly-hours',
+  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="page">
+      <header class="page-header">
+        <p class="small">
+          <a routerLink="/timesheets">← {{ i18n.t('yearly.back') }}</a>
+        </p>
+        <h1>{{ i18n.t('yearly.title') }}</h1>
+        <p class="muted">{{ i18n.t('yearly.intro') }}</p>
+      </header>
+      <div class="field">
+        <label class="field-label" for="yearly-year">{{ i18n.t('yearly.year') }}</label>
+        <select id="yearly-year" (change)="choose($any($event.target).value)">
+          @for (option of years; track option) {
+            <option [value]="option" [selected]="option === year()">{{ option }}</option>
+          }
+        </select>
+      </div>
+      @if (error(); as error) {
+        <p class="notice notice-error" role="alert">{{ error }}</p>
+      } @else if (counts(); as counts) {
+        @if (summary(); as summary) {
+          <p class="notice" role="status">{{ i18n.t('yearly.summary', summary) }}</p>
+        }
+        <ul class="rows">
+          @for (count of counts; track count.workerId) {
+            <li class="row" [attr.data-worker]="count.workerId">
+              <div class="row-main">
+                <span class="row-title">{{ count.workerName }}</span>
+                <span class="row-meta">{{
+                  i18n.t('yearly.saturday', { hours: hours(count.saturdayMs) })
+                }}</span>
+                <span class="row-meta">{{
+                  i18n.t('yearly.counted', { hours: hours(count.countedMs) })
+                }}</span>
+                @if (count.saturdayMs > saturdayLimit) {
+                  <span class="row-meta">{{ i18n.t('yearly.aboveSaturday') }}</span>
+                }
+                @if (count.countedMs > extraLimit) {
+                  <span class="row-meta">{{ i18n.t('yearly.aboveExtra') }}</span>
+                } @else if (count.countedMs > unionLimit) {
+                  <span class="row-meta">{{ i18n.t('yearly.aboveUnion') }}</span>
+                }
+                @if (count.longDays.length > 0) {
+                  <span class="row-meta">{{
+                    i18n.t('yearly.longDays', { dates: dates(count.longDays) })
+                  }}</span>
+                }
+              </div>
+            </li>
+          } @empty {
+            <li class="muted">{{ i18n.t('yearly.none') }}</li>
+          }
+        </ul>
+        <p class="muted small">{{ i18n.t('yearly.source') }}</p>
+      } @else {
+        <p class="muted">{{ i18n.t('yearly.loading') }}</p>
+      }
+    </div>
+  `,
+})
+export class YearlyHoursPage implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly company = inject(CompanyProfile);
+  private readonly today = localToday(this.company.timeZone());
+  /** This year and the year before. */
+  protected readonly years = [Number(this.today.slice(0, 4)), Number(this.today.slice(0, 4)) - 1];
+  protected readonly year = signal(this.years[0] ?? 0);
+  protected readonly counts = signal<YearlyCount[] | null>(null);
+  protected readonly error = signal<string | null>(null);
+  protected readonly saturdayLimit = SATURDAY_YEAR_MS;
+  protected readonly extraLimit = EXTRA_YEAR_MS;
+  protected readonly unionLimit = UNION_AGREEMENT_MS;
+  protected readonly summary = computed(() => {
+    const counts = this.counts() ?? [];
+    return counts.length === 0
+      ? null
+      : {
+          workers: counts.length,
+          saturday: counts.filter((c) => c.saturdayMs > SATURDAY_YEAR_MS).length,
+          extra: counts.filter((c) => c.countedMs > EXTRA_YEAR_MS).length,
+          union: counts.filter((c) => c.countedMs > UNION_AGREEMENT_MS).length,
+        };
+  });
+  /** Guards against an earlier year's reads finishing after a later choice. */
+  private loads = 0;
+
+  ngOnInit(): void {
+    void this.load();
+  }
+
+  protected choose(value: string): void {
+    this.year.set(Number(value));
+    void this.load();
+  }
+
+  /** The Mondays of the weeks counted in a year: those whose Thursday is in it, up to this week. */
+  private mondays(year: number): string[] {
+    const first = mondayOf(`${String(year)}-01-01`);
+    let last = mondayOf(`${String(year)}-12-31`);
+    if (shiftDays(last, 3).slice(0, 4) !== String(year)) last = shiftDays(last, -7);
+    const thisMonday = mondayOf(this.today);
+    if (thisMonday < last) last = thisMonday;
+    const mondays: string[] = [];
+    for (let monday = first; monday <= last; monday = shiftDays(monday, 7)) mondays.push(monday);
+    return mondays;
+  }
+
+  private async load(): Promise<void> {
+    const load = ++this.loads;
+    const year = this.year();
+    this.counts.set(null);
+    this.error.set(null);
+    const mondays = this.mondays(year);
+    const weeks: WeekTotals[] = [];
+    let next = 0;
+    let failed = false;
+    // Stops after a failed read, or once a later choice of year started its own reads.
+    const read = async (): Promise<void> => {
+      while (next < mondays.length && !failed && load === this.loads) {
+        const monday = mondays[next++] ?? '';
+        try {
+          const { timesheets } = await this.api.get<{ timesheets: TimesheetRow[] }>(
+            `/timesheets?week=${monday}`,
+          );
+          weeks.push({ monday, rows: timesheets });
+        } catch (error: unknown) {
+          failed = true;
+          throw error;
+        }
+      }
+    };
+    try {
+      const [, arrangements] = await Promise.all([
+        Promise.all(Array.from({ length: Math.min(PARALLEL_READS, mondays.length) }, read)),
+        this.api
+          .get<{ arrangements: Arrangement[] }>('/working-time/arrangements')
+          .then((body) => body.arrangements)
+          .catch((): Arrangement[] => []),
+      ]);
+      if (load !== this.loads) return;
+      weeks.sort((a, b) => a.monday.localeCompare(b.monday));
+      this.counts.set(yearlyCounts({ year, weeks, arrangements }));
+    } catch (error: unknown) {
+      if (load !== this.loads) return;
+      this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
+    }
+  }
+
+  protected hours(ms: number): string {
+    const minutes = Math.round(ms / 60_000);
+    return `${String(Math.floor(minutes / 60))}:${String(minutes % 60).padStart(2, '0')}`;
+  }
+
+  protected dates(dates: readonly string[]): string {
+    return dates.map((date) => this.i18n.formatLocalDate(date)).join(', ');
+  }
+}

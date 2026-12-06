@@ -84,6 +84,7 @@ export const nl: CoreMessages = {
   'health.available': 'Flie-dienst beschikbaar',
   'health.unavailable':
     'Flie-dienst niet beschikbaar. Controleer je verbinding en probeer opnieuw.',
+  'health.offline': 'Deze telefoon is offline.',
   'health.recheck': 'Opnieuw controleren',
   'account.signOut': 'Afmelden',
   'account.signOutOffline':

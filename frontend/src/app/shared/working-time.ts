@@ -1,0 +1,558 @@
+/**
+ * Working-time advice (BC22, ADR 0044): notes on one worker's week against the Labour Act of
+ * 16 March 1971, worked out in the browser from the week's time entries and the company's public
+ * holidays. Advice only: nothing here refuses a time record, an approval or an export, computes
+ * pay or files anything. A limit that a derogation can lift reads "check whether a derogation
+ * applies", unless the company recorded the arrangement it relies on (ADR 0044 amendment of
+ * 6 December 2026): those change the wording and the 8-hour threshold of a 9-hour day, never the
+ * hours counted.
+ */
+import type { EventType } from '../api/models';
+import { shiftDays } from './today';
+
+export interface TimeEntry {
+  readonly type: EventType;
+  readonly occurredAt: string;
+}
+
+const HOUR = 3_600_000;
+/** Art. 19: normal limits. */
+export const NORMAL_DAY_MS = 8 * HOUR;
+export const NORMAL_WEEK_MS = 40 * HOUR;
+/** Art. 27, § 1: the ceilings, outside accidents and urgent work. */
+export const CEILING_DAY_MS = 11 * HOUR;
+export const CEILING_WEEK_MS = 50 * HOUR;
+/** Art. 38ter: eleven consecutive hours of rest. */
+export const DAILY_REST_MS = 11 * HOUR;
+/** Art. 38quater: no more than six hours without a break. */
+export const NO_BREAK_MS = 6 * HOUR;
+/** Art. 16: Sunday work of more than four hours gives a full day of catch-up rest. */
+const SUNDAY_HALF_DAY_MS = 4 * HOUR;
+/** Art. 20, § 1: a 9-hour day where the week has a rest day besides Sunday. */
+export const NINE_HOUR_DAY_MS = 9 * HOUR;
+
+export type ArrangementKind =
+  'normal-week' | 'nine-hour-day' | 'overtime-agreement' | 'saturday-agreement';
+
+/** A working-time arrangement the company recorded (`GET /working-time/arrangements`). */
+export interface Arrangement {
+  readonly id: string;
+  readonly kind: ArrangementKind;
+  /** The worker an agreement belongs to; null for the company's choices. */
+  readonly workerId: string | null;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+  readonly weeklyMinutes: number | null;
+  readonly reference: string | null;
+}
+
+/** Whether an arrangement runs on a local date. */
+export const covers = (arrangement: Arrangement, date: string): boolean =>
+  arrangement.startsOn <= date && (arrangement.endsOn === null || date <= arrangement.endsOn);
+
+/** The company's choices and the worker's own agreements. */
+export const arrangementsFor = (
+  arrangements: readonly Arrangement[],
+  workerId: string,
+): Arrangement[] => arrangements.filter((a) => a.workerId === null || a.workerId === workerId);
+
+/** The latest-starting arrangement of a kind that runs on every one of the dates. */
+function covering(
+  arrangements: readonly Arrangement[],
+  kind: ArrangementKind,
+  dates: readonly string[],
+): Arrangement | undefined {
+  return arrangements
+    .filter((a) => a.kind === kind && dates.every((date) => covers(a, date)))
+    .sort((a, b) => b.startsOn.localeCompare(a.startsOn))[0];
+}
+
+/** One worked session: a start, its stretches of work between breaks, and its stop. */
+export interface Shift {
+  /** The local date of the start; a shift across midnight is one day. */
+  readonly day: string;
+  readonly start: number;
+  /** Null while the session is still open. */
+  readonly end: number | null;
+  readonly stretches: readonly (readonly [number, number])[];
+}
+
+export type WorkingTimeNote =
+  | { readonly kind: 'day-ceiling'; readonly date: string; readonly ms: number }
+  | { readonly kind: 'week-ceiling'; readonly ms: number }
+  | {
+      readonly kind: 'day-normal';
+      readonly dates: readonly string[];
+      /** Set when a recorded 9-hour day raises the threshold on these dates. */
+      readonly limitMs?: number;
+      /** The start of a voluntary overtime agreement running on these dates (art. 25bis). */
+      readonly overtimeFrom?: string;
+    }
+  | { readonly kind: 'week-normal'; readonly ms: number; readonly overtimeFrom?: string }
+  /** Above the company's recorded normal week, but within the Act's 40 hours. */
+  | { readonly kind: 'company-week'; readonly ms: number; readonly normalMs: number }
+  /** Saturday work, with the start of the worker's Saturday agreement when one runs. */
+  | {
+      readonly kind: 'saturday';
+      readonly date: string;
+      readonly ms: number;
+      readonly agreementFrom?: string;
+    }
+  | { readonly kind: 'short-rest'; readonly date: string; readonly restMs: number }
+  | { readonly kind: 'no-break'; readonly date: string; readonly ms: number }
+  | {
+      readonly kind: 'sunday';
+      readonly date: string;
+      readonly ms: number;
+      readonly fullDay: boolean;
+      readonly restBy: string;
+    }
+  | {
+      readonly kind: 'public-holiday';
+      readonly date: string;
+      readonly name: string;
+      readonly ms: number;
+      readonly restBy: string;
+    }
+  | { readonly kind: 'night'; readonly dates: readonly string[] }
+  | { readonly kind: 'open-session'; readonly date: string };
+
+export type NoteKind = WorkingTimeNote['kind'];
+
+/** A local date and minute of the day of an instant in a time zone. */
+export function localMoment(ms: number, timeZone: string): { date: string; minute: number } {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date(ms));
+  const part = (type: Intl.DateTimeFormatPartTypes): string =>
+    parts.find((p) => p.type === type)?.value ?? '00';
+  return {
+    date: `${part('year')}-${part('month')}-${part('day')}`,
+    minute: Number(part('hour')) * 60 + Number(part('minute')),
+  };
+}
+
+/** Sessions from entries in any order; a start while a session is open leaves that one open. */
+export function shiftsOf(entries: readonly TimeEntry[], timeZone: string): Shift[] {
+  const sorted = [...entries].sort((a, b) => a.occurredAt.localeCompare(b.occurredAt));
+  const shifts: Shift[] = [];
+  let current: { start: number; stretches: [number, number][] } | null = null;
+  let working: number | null = null;
+  const close = (end: number | null): void => {
+    if (current === null) return;
+    shifts.push({
+      day: localMoment(current.start, timeZone).date,
+      start: current.start,
+      end,
+      stretches: current.stretches,
+    });
+    current = null;
+    working = null;
+  };
+  for (const entry of sorted) {
+    const at = Date.parse(entry.occurredAt);
+    if (Number.isNaN(at)) continue;
+    if (entry.type === 'start') {
+      close(null);
+      current = { start: at, stretches: [] };
+      working = at;
+    } else if (current === null) {
+      continue;
+    } else if (entry.type === 'break' || entry.type === 'stop') {
+      if (working !== null && at > working) current.stretches.push([working, at]);
+      working = null;
+      if (entry.type === 'stop') close(at);
+    } else if (working === null) {
+      working = at;
+    }
+  }
+  close(null);
+  return shifts;
+}
+
+const worked = (shift: Shift): number =>
+  shift.stretches.reduce((sum, [from, to]) => sum + (to - from), 0);
+
+/** Whether a stretch has any minute between 20:00 and 06:00 local time (art. 35). */
+function touchesNight(from: number, to: number, timeZone: string): boolean {
+  for (let at = from; at < to; at += 60_000) {
+    const { minute } = localMoment(at, timeZone);
+    if (minute < 6 * 60 || minute >= 20 * 60) return true;
+  }
+  return false;
+}
+
+/** The daily and weekly limits of arts. 19 and 27, from worked time per local date. */
+function limitNotes(
+  days: readonly (readonly [string, number])[],
+  monday: string,
+  arrangements: readonly Arrangement[],
+): WorkingTimeNote[] {
+  const notes: WorkingTimeNote[] = [];
+  const total = days.reduce((sum, [, ms]) => sum + ms, 0);
+  for (const [date, ms] of days)
+    if (ms > CEILING_DAY_MS) notes.push({ kind: 'day-ceiling', date, ms });
+  if (total > CEILING_WEEK_MS) notes.push({ kind: 'week-ceiling', ms: total });
+  // A recorded 9-hour day raises the day's threshold; days of each threshold are one note.
+  const limitOn = (date: string): number =>
+    covering(arrangements, 'nine-hour-day', [date]) === undefined
+      ? NORMAL_DAY_MS
+      : NINE_HOUR_DAY_MS;
+  for (const limit of [NORMAL_DAY_MS, NINE_HOUR_DAY_MS]) {
+    const longDays = days
+      .filter(([date, ms]) => limitOn(date) === limit && ms > limit && ms <= CEILING_DAY_MS)
+      .map(([d]) => d);
+    if (longDays.length === 0) continue;
+    const overtime = covering(arrangements, 'overtime-agreement', longDays);
+    notes.push({
+      kind: 'day-normal',
+      dates: longDays,
+      ...(limit === NORMAL_DAY_MS ? {} : { limitMs: limit }),
+      ...(overtime === undefined ? {} : { overtimeFrom: overtime.startsOn }),
+    });
+  }
+  const week = [monday, shiftDays(monday, 6)];
+  if (total > NORMAL_WEEK_MS && total <= CEILING_WEEK_MS) {
+    const overtime = covering(arrangements, 'overtime-agreement', week);
+    notes.push({
+      kind: 'week-normal',
+      ms: total,
+      ...(overtime === undefined ? {} : { overtimeFrom: overtime.startsOn }),
+    });
+  }
+  const normalWeek = covering(arrangements, 'normal-week', week);
+  if (normalWeek !== undefined && normalWeek.weeklyMinutes !== null) {
+    const normalMs = normalWeek.weeklyMinutes * 60_000;
+    if (total > normalMs && total <= NORMAL_WEEK_MS)
+      notes.push({ kind: 'company-week', ms: total, normalMs });
+  }
+  return notes;
+}
+
+/**
+ * Saturday work. Nothing in the Labour Act forbids it, but in construction (PC 124) Saturday
+ * hours need a written, voluntary agreement (royal decree no. 213, art. 7, § 2).
+ */
+function saturdayNote(
+  days: readonly (readonly [string, number])[],
+  monday: string,
+  arrangements: readonly Arrangement[],
+): WorkingTimeNote[] {
+  const date = shiftDays(monday, 5);
+  const ms = days.find(([day]) => day === date)?.[1] ?? 0;
+  if (ms === 0) return [];
+  const agreement = covering(arrangements, 'saturday-agreement', [date]);
+  return [
+    {
+      kind: 'saturday',
+      date,
+      ms,
+      ...(agreement === undefined ? {} : { agreementFrom: agreement.startsOn }),
+    },
+  ];
+}
+
+/** Sunday work (arts. 11 and 16) and work on a public holiday (Public Holidays Act, art. 11). */
+function dayNotes(
+  days: readonly (readonly [string, number])[],
+  sunday: string,
+  holidays: ReadonlyMap<string, string>,
+): WorkingTimeNote[] {
+  const notes: WorkingTimeNote[] = [];
+  for (const [date, ms] of days) {
+    if (ms === 0) continue;
+    if (date === sunday) {
+      notes.push({
+        kind: 'sunday',
+        date,
+        ms,
+        fullDay: ms > SUNDAY_HALF_DAY_MS,
+        restBy: shiftDays(date, 6),
+      });
+    }
+    const name = holidays.get(date);
+    if (name !== undefined)
+      notes.push({ kind: 'public-holiday', date, name, ms, restBy: shiftDays(date, 42) });
+  }
+  return notes;
+}
+
+/**
+ * The notes that the week's daily totals alone give (limits, Sunday and holiday work), for a
+ * summary before the week's entries are read. `dailyMs` runs Monday to Sunday.
+ */
+export function totalsNotes(
+  monday: string,
+  dailyMs: readonly number[],
+  holidays: ReadonlyMap<string, string> = new Map(),
+  arrangements: readonly Arrangement[] = [],
+): WorkingTimeNote[] {
+  const days = dailyMs
+    .map((ms, offset) => [shiftDays(monday, offset), ms] as const)
+    .filter(([, ms]) => ms > 0);
+  return [
+    ...limitNotes(days, monday, arrangements),
+    ...dayNotes(days, shiftDays(monday, 6), holidays),
+  ];
+}
+
+/**
+ * The notes for the week starting `monday`. `before` holds the entries of the week before, so the
+ * rest before Monday's first shift is checked; leave it empty when they cannot be read.
+ * `holidays` maps a date to the name of the public holiday or replacement day on it.
+ */
+export function weekNotes(input: {
+  readonly monday: string;
+  readonly entries: readonly TimeEntry[];
+  readonly before: readonly TimeEntry[];
+  readonly timeZone: string;
+  readonly holidays: ReadonlyMap<string, string>;
+  /** The company's choices and this worker's agreements; none when not given. */
+  readonly arrangements?: readonly Arrangement[];
+}): WorkingTimeNote[] {
+  const { monday, timeZone, holidays } = input;
+  const arrangements = input.arrangements ?? [];
+  const sunday = shiftDays(monday, 6);
+  const all = shiftsOf([...input.before, ...input.entries], timeZone);
+  const week = all.filter((shift) => shift.day >= monday && shift.day <= sunday);
+  const notes: WorkingTimeNote[] = [];
+
+  const perDay = new Map<string, number>();
+  for (const shift of week) perDay.set(shift.day, (perDay.get(shift.day) ?? 0) + worked(shift));
+  const days = [...perDay.entries()].sort(([a], [b]) => a.localeCompare(b));
+  notes.push(...limitNotes(days, monday, arrangements));
+
+  // Rest between two working days (art. 38ter): from the end of a day's last shift to the start
+  // of the next day's first shift. Shifts on the same day are split work, not daily rest.
+  const ended = all.filter((shift) => shift.end !== null);
+  for (const shift of week) {
+    const previous = ended
+      .filter((other) => other.day < shift.day && (other.end ?? 0) <= shift.start)
+      .sort((a, b) => (b.end ?? 0) - (a.end ?? 0))[0];
+    if (previous === undefined || previous.end === null) continue;
+    const firstOfDay = week.find((other) => other.day === shift.day);
+    if (firstOfDay !== shift) continue;
+    const restMs = shift.start - previous.end;
+    if (restMs < DAILY_REST_MS) notes.push({ kind: 'short-rest', date: shift.day, restMs });
+  }
+
+  for (const shift of week) {
+    const longest = Math.max(0, ...shift.stretches.map(([from, to]) => to - from));
+    if (longest > NO_BREAK_MS) notes.push({ kind: 'no-break', date: shift.day, ms: longest });
+  }
+
+  notes.push(...saturdayNote(days, monday, arrangements));
+  notes.push(...dayNotes(days, sunday, holidays));
+
+  const nights = [
+    ...new Set(
+      week
+        .filter((shift) => shift.stretches.some(([from, to]) => touchesNight(from, to, timeZone)))
+        .map((shift) => shift.day),
+    ),
+  ].sort();
+  if (nights.length > 0) notes.push({ kind: 'night', dates: nights });
+
+  for (const shift of week)
+    if (shift.end === null) notes.push({ kind: 'open-session', date: shift.day });
+
+  return notes;
+}
+
+/** One worker's recorded time per day for a week, as the weekly review lists it. */
+export interface WeekTotals {
+  readonly monday: string;
+  readonly rows: readonly {
+    readonly workerId: string;
+    readonly workerName: string;
+    /** Monday to Sunday. */
+    readonly dailyMs: readonly number[];
+  }[];
+}
+
+/** A day the company gave as catch-up rest: a marked planned absence or approved request. */
+export interface RestDay {
+  readonly workerId: string;
+  readonly date: string;
+}
+
+export type RestState = 'granted' | 'open' | 'overdue';
+
+/** Catch-up rest owed for one day of Sunday or public-holiday work. */
+export interface RestOwed {
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly kind: 'sunday' | 'public-holiday';
+  /** The day worked. */
+  readonly date: string;
+  readonly holidayName: string | null;
+  readonly ms: number;
+  /** A full day for more than four hours of work, otherwise at least half a day. */
+  readonly fullDay: boolean;
+  readonly dueBy: string;
+  /** The rest day counted for it, or null. */
+  readonly grantedOn: string | null;
+  readonly state: RestState;
+}
+
+/**
+ * The catch-up rest ledger (BC22, ADR 0044 amendment of 6 December 2026): per day of Sunday
+ * work, a rest day within the six days after (Labour Act, art. 16); per day of work on a public
+ * holiday, a rest day within the six weeks after (Public Holidays Act, art. 11); in both, a full
+ * day for more than four hours and at least half a day otherwise. Each rest day of the worker
+ * after the day worked and by the due day counts once, the earliest due first. Whether the Sunday
+ * work was allowed at all, and any other rule a derogation sets, is not known to Flie.
+ */
+export function catchUpLedger(input: {
+  readonly weeks: readonly WeekTotals[];
+  readonly holidays: ReadonlyMap<string, string>;
+  readonly restDays: readonly RestDay[];
+  readonly today: string;
+}): RestOwed[] {
+  const owed: Omit<RestOwed, 'grantedOn' | 'state'>[] = [];
+  for (const week of input.weeks) {
+    for (const row of week.rows) {
+      row.dailyMs.forEach((ms, offset) => {
+        if (ms <= 0) return;
+        const date = shiftDays(week.monday, offset);
+        const base = {
+          workerId: row.workerId,
+          workerName: row.workerName,
+          date,
+          ms,
+          fullDay: ms > SUNDAY_HALF_DAY_MS,
+        };
+        if (offset === 6)
+          owed.push({ ...base, kind: 'sunday', holidayName: null, dueBy: shiftDays(date, 6) });
+        const name = input.holidays.get(date);
+        if (name !== undefined)
+          owed.push({
+            ...base,
+            kind: 'public-holiday',
+            holidayName: name,
+            dueBy: shiftDays(date, 42),
+          });
+      });
+    }
+  }
+  const used = new Set<RestDay>();
+  const rest = [...input.restDays].sort((a, b) => a.date.localeCompare(b.date));
+  const byDue = [...owed].sort(
+    (a, b) => a.dueBy.localeCompare(b.dueBy) || a.date.localeCompare(b.date),
+  );
+  const granted = new Map<(typeof owed)[number], string>();
+  for (const item of byDue) {
+    const day = rest.find(
+      (r) =>
+        !used.has(r) && r.workerId === item.workerId && r.date > item.date && r.date <= item.dueBy,
+    );
+    if (day === undefined) continue;
+    used.add(day);
+    granted.set(item, day.date);
+  }
+  return owed
+    .map((item) => {
+      const grantedOn = granted.get(item) ?? null;
+      const state: RestState =
+        grantedOn !== null ? 'granted' : item.dueBy < input.today ? 'overdue' : 'open';
+      return { ...item, grantedOn, state };
+    })
+    .sort(
+      (a, b) =>
+        Number(a.state === 'granted') - Number(b.state === 'granted') ||
+        a.dueBy.localeCompare(b.dueBy) ||
+        a.workerName.localeCompare(b.workerName),
+    );
+}
+
+/** Royal decree no. 213, art. 7: yearly limits for construction (PC 124). */
+export const EXTRA_YEAR_MS = 180 * HOUR;
+export const SATURDAY_YEAR_MS = 96 * HOUR;
+export const UNION_AGREEMENT_MS = 130 * HOUR;
+export const DAILY_EXTRA_MS = 1.5 * HOUR; // 1h30
+
+/** One worker's counts for a calendar year against royal decree no. 213, art. 7. */
+export interface YearlyCount {
+  readonly workerId: string;
+  readonly workerName: string;
+  /** Time worked on Saturdays in the year (art. 7, § 2: at most 96 hours). */
+  readonly saturdayMs: number;
+  /** Time above the art. 19 limits on the other days (art. 7, § 1). */
+  readonly extraMs: number;
+  /** extraMs + saturdayMs, counted against the 180 hours (art. 7, § 2: Saturday hours are deducted). */
+  readonly countedMs: number;
+  /** Local dates (not Saturdays) more than 1h30 above that day's limit, ascending. */
+  readonly longDays: readonly string[];
+}
+
+/**
+ * The yearly counts of royal decree no. 213, art. 7 (construction, PC 124), from weekly totals.
+ * § 1 lets the Labour Act's art. 19 limits be exceeded by 180 hours a calendar year, at most 1h30
+ * a day; the first 130 hours need the union delegation's prior agreement. § 2 allows up to 96
+ * hours of Saturday work a year, deducted from the 180. Per week, the time above art. 19 on the
+ * days other than Saturday is the larger of the hours above each day's limit (9 hours where a
+ * recorded 9-hour day covers the date) and the hours above 40 in the week; a company's shorter
+ * normal week does not lower the 40. Advice only: nothing is refused.
+ */
+export function yearlyCounts(input: {
+  readonly year: number;
+  readonly weeks: readonly WeekTotals[];
+  /** All arrangements; filtered per worker with arrangementsFor. */
+  readonly arrangements: readonly Arrangement[];
+}): YearlyCount[] {
+  const prefix = `${String(input.year).padStart(4, '0')}-`;
+  const inYear = (date: string): boolean => date.startsWith(prefix);
+  const counts = new Map<
+    string,
+    { workerName: string; saturdayMs: number; extraMs: number; longDays: Set<string> }
+  >();
+  for (const week of input.weeks) {
+    // A week counts in the year of its Thursday (the ISO convention), so a week across New Year
+    // counts once; its Saturday and long days still count by their own dates.
+    const weekInYear = inYear(shiftDays(week.monday, 3));
+    for (const row of week.rows) {
+      const own = arrangementsFor(input.arrangements, row.workerId);
+      const limitOn = (date: string): number =>
+        covering(own, 'nine-hour-day', [date]) === undefined ? NORMAL_DAY_MS : NINE_HOUR_DAY_MS;
+      const count = counts.get(row.workerId) ?? {
+        workerName: row.workerName,
+        saturdayMs: 0,
+        extraMs: 0,
+        longDays: new Set<string>(),
+      };
+      if (row.workerName !== '') count.workerName = row.workerName;
+      let dayExcess = 0;
+      let total = 0;
+      row.dailyMs.forEach((ms, offset) => {
+        const date = shiftDays(week.monday, offset);
+        if (offset === 5) {
+          if (inYear(date) && ms > 0) count.saturdayMs += ms;
+          return;
+        }
+        const limit = limitOn(date);
+        total += ms;
+        dayExcess += Math.max(0, ms - limit);
+        if (inYear(date) && ms > limit + DAILY_EXTRA_MS) count.longDays.add(date);
+      });
+      if (weekInYear) count.extraMs += Math.max(dayExcess, total - NORMAL_WEEK_MS, 0);
+      counts.set(row.workerId, count);
+    }
+  }
+  return [...counts.entries()]
+    .filter(([, c]) => c.saturdayMs > 0 || c.extraMs > 0 || c.longDays.size > 0)
+    .map(([workerId, c]) => ({
+      workerId,
+      workerName: c.workerName,
+      saturdayMs: c.saturdayMs,
+      extraMs: c.extraMs,
+      countedMs: c.extraMs + c.saturdayMs,
+      longDays: [...c.longDays].sort(),
+    }))
+    .sort((a, b) => b.countedMs - a.countedMs || a.workerName.localeCompare(b.workerName));
+}

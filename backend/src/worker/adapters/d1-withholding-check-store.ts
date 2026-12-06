@@ -37,6 +37,21 @@ const SELECT = `SELECT c.*, u.display_name AS checked_by_name
 const NEWEST_FIRST = 'c.checked_at DESC, c.recorded_at DESC, c.id DESC';
 
 /**
+ * True for a check the retention run keeps past its period (ADR 0045): the latest check of its
+ * company, by the same order the page reads it, while it names a project that is still active,
+ * a contract still running with that company. The page's latest check never changes otherwise:
+ * every earlier check of the company is older, so past its period too.
+ */
+export const CHECK_HELD = `(
+  c.project_id IS NOT NULL
+  AND EXISTS (SELECT 1 FROM projects p WHERE p.id = c.project_id AND p.state = 'active')
+  AND c.id = (SELECT l.id FROM withholding_checks l WHERE l.company_number = c.company_number
+    ORDER BY l.checked_at DESC, l.recorded_at DESC, l.id DESC LIMIT 1))`;
+
+/** At most this many cutoffs are counted in one query: one per choosable number of years. */
+export const MAX_PREVIEW_CUTOFFS = 30;
+
+/**
  * Counterparty withholding checks (BC3, ADR 0041). Append-only: there is no update or delete,
  * and each record is written with its audit event in one batch.
  */
@@ -198,6 +213,25 @@ export class D1WithholdingCheckStore implements WithholdingCheckStore {
         .bind(this.newId(), actorId, now, staleAfterDays),
     ]);
     return (result?.meta.changes ?? 0) === 1;
+  }
+
+  async countPastPeriod(cutoffs: readonly string[]): Promise<number[]> {
+    if (cutoffs.length === 0 || cutoffs.length > MAX_PREVIEW_CUTOFFS)
+      throw new RangeError('cutoffs');
+    // One read of the checks before the latest cutoff, by the index on checked_at, however many
+    // cutoffs: a SUM per cutoff.
+    const sums = cutoffs
+      .map((_, index) => `COALESCE(SUM(c.checked_at < ?${index + 1}), 0) AS n${index}`)
+      .join(', ');
+    const latest = cutoffs.reduce((a, b) => (a > b ? a : b));
+    const row = await this.db
+      .prepare(
+        `SELECT ${sums} FROM withholding_checks c
+         WHERE c.checked_at < ?${cutoffs.length + 1} AND NOT ${CHECK_HELD}`,
+      )
+      .bind(...cutoffs, latest)
+      .first<Record<string, number>>();
+    return cutoffs.map((_, index) => row?.[`n${index}`] ?? 0);
   }
 
   async memberName(userId: string): Promise<string | null> {

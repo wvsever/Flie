@@ -221,8 +221,8 @@ export function chainProblem(
  * The subcontractors the company engaged on a project, from its chain (ADR 0042), or null when
  * the chain does not record the company itself. Every subcontractor below the company's party
  * counts, whether its contract has started, is running or has ended: art. 30bis, § 9, speaks of
- * works for which a subcontractor "is gedaan", and RSZ asks a contractor to declare after all
- * once an exemption condition no longer holds. Several direct subcontractors are several; one
+ * works for which a subcontractor "is gedaan"; RSZ's page asks a contractor to declare after all
+ * once an exemption condition no longer holds (guidance, not verified in a saved text). Several direct subcontractors are several; one
  * direct subcontractor with subcontractors of its own is unclear, because art. 31 of the royal
  * decree of 27 December 2007 does not say whether that is one or two (Q-411eada9).
  */

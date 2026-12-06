@@ -6,7 +6,7 @@ import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
 import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
-import { TimeCard } from './time-card';
+import { TimeCard, handInDue } from './time-card';
 
 const OFF: MyTime = {
   date: '2026-11-30',
@@ -257,6 +257,16 @@ describe('TimeCard', () => {
     await render(day(HARBOUR), WORKING);
     // Started with the site pending: the card still says where the worker is planned today.
     expect(root.textContent).toContain('Planned today: Harbour Lane 12, 12 Harbour Lane');
+  });
+
+  it('offline, names the queued start’s site once, without "Planned today" for the same site', async () => {
+    await render(day(HARBOUR));
+    button('Start work').click();
+    await settle(fixture);
+    http.expectOne('/api/v1/me/time-events').flush('', { status: 504, statusText: 'Offline' });
+    await answerRefresh(OFF);
+    expect(root.querySelector('.time-site')?.textContent).toContain('at Harbour Lane 12');
+    expect(root.textContent).not.toContain('Planned today');
   });
 
   it('starts with the site pending when several or no sites are planned', async () => {
@@ -561,6 +571,24 @@ describe('TimeCard', () => {
       http.expectNone({ method: 'POST' });
     });
 
+    it('puts the action straight under the status, before the site, Change site and the link', async () => {
+      // Owner decision of 6 December 2026: nothing whose height varies sits above Start or Stop.
+      const follows = (first: Element | null, second: Element | null): boolean =>
+        first !== null &&
+        second !== null &&
+        (first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+      await render(day(LINKED));
+      expect(follows(root.querySelector('.time-status'), button('Start work'))).toBe(true);
+      expect(follows(button('Start work'), root.querySelector('.time-site'))).toBe(true);
+      expect(follows(button('Start work'), button('Change site'))).toBe(true);
+      expect(follows(root.querySelector('.time-address'), official())).toBe(true);
+      fixture.destroy();
+      TestBed.resetTestingModule();
+      await render(day(LINKED), WORKING);
+      expect(follows(root.querySelector('.time-status'), button('Take a break'))).toBe(true);
+      expect(follows(button('Stop work'), root.querySelector('.time-site'))).toBe(true);
+    });
+
     it('shows nothing for a site without a link, or before a site is chosen', async () => {
       await render(day(HARBOUR));
       expect(official()).toBeNull();
@@ -585,6 +613,52 @@ describe('TimeCard', () => {
       await settle(fixture);
       expect(root.textContent).toContain('Registering official attendance needs a connection.');
       window.dispatchEvent(new Event('online'));
+    });
+  });
+
+  describe('hand in this week (decision of 6 December 2026)', () => {
+    // 2026-11-30 is a Monday; Friday is 2026-12-04.
+    const week = (
+      date: string,
+      lastPlannedDay: string | null,
+      state: 'draft' | 'submitted' | 'approved' = 'draft',
+    ) => ({ date, handIn: { weekStart: '2026-11-30', lastPlannedDay, state } });
+
+    it('waits for the last planned day of the week', () => {
+      expect(handInDue(week('2026-12-02', '2026-12-03'))).toBe(false);
+      expect(handInDue(week('2026-12-03', '2026-12-03'))).toBe(true);
+      expect(handInDue(week('2026-12-05', '2026-12-03'))).toBe(true);
+    });
+
+    it('waits for Friday without a plan', () => {
+      expect(handInDue(week('2026-12-03', null))).toBe(false);
+      expect(handInDue(week('2026-12-04', null))).toBe(true);
+    });
+
+    it('goes once the week is handed in or approved', () => {
+      expect(handInDue(week('2026-12-04', null, 'submitted'))).toBe(false);
+      expect(handInDue(week('2026-12-04', null, 'approved'))).toBe(false);
+    });
+
+    it('keeps the button for a copy saved before the server sent the week', () => {
+      expect(handInDue({ date: '2026-12-01' })).toBe(true);
+    });
+
+    it('shows the button after the day’s hours only when due', async () => {
+      const ended = {
+        ...WORKING,
+        state: 'off' as const,
+        sessions: WORKING.sessions.map((session) => ({
+          ...session,
+          endedAt: '2026-11-30T15:00:00.000Z',
+        })),
+      };
+      await render(day(HARBOUR), { ...ended, ...week('2026-11-30', '2026-12-04') });
+      expect(root.textContent).not.toContain('Hand in this week');
+      fixture.destroy();
+      TestBed.resetTestingModule();
+      await render(day(HARBOUR), { ...ended, ...week('2026-11-30', '2026-11-30') });
+      expect(root.textContent).toContain('Hand in this week');
     });
   });
 });

@@ -51,7 +51,8 @@ test.describe('as a worker, on a phone', () => {
     const sites = page.getByRole('region', { name: /Je werven? vandaag/ });
     await expect(page.getByText('Kapucijnenvoer 41, 8000 Brugge').first()).toBeVisible();
     await expect(sites.getByText('Stapelplaats Kortrijk')).toHaveCount(0);
-    await expect(page.getByText(/Planningsversie 2/)).toBeVisible();
+    // A worker's plan has no revision line (decision of 6 December 2026).
+    await expect(page.getByText(/Planningsversie/)).toHaveCount(0);
     // His two weeks vary: a Thursday in Gent and an early morning at the yard.
     const plan = page.getByRole('region', { name: 'Jouw planning' });
     // The preview shows the first few shifts; which ones depends on the weekday.
@@ -59,7 +60,9 @@ test.describe('as a worker, on a phone', () => {
     await expect(plan.getByText(/Appartementen Gent/).first()).toBeVisible();
     await expect(plan.getByText(/06:30–08:30 · Stapelplaats Kortrijk/)).toBeVisible();
     // The company's days off (BC12), invented for the demo.
-    await expect(plan.getByRole('heading', { name: 'Vrije dagen van het bedrijf' })).toBeVisible();
+    await expect(
+      plan.getByRole('heading', { name: 'Vrije dagen van het bedrijf, komende zes weken' }),
+    ).toBeVisible();
     await expect(plan.getByText('Collectieve rustdag (demo)')).toBeVisible();
     await expect(plan.getByText('Bouwverlof (demo)')).toBeVisible();
     await expect(page.getByText('Badkamer: leidingen plaatsen')).toBeVisible();
@@ -85,7 +88,19 @@ test('Tom Wouters reviews weeks, the approval history and work to accept', async
 
   await page.goto('/timesheets');
   await page.getByRole('button', { name: 'Vorige week' }).click();
-  await expect(card(page, 'Ruben François').getByText('Niet ingediend')).toBeVisible();
+  const ruben = card(page, 'Ruben François');
+  await expect(ruben.getByText('Niet ingediend')).toBeVisible();
+  // He stayed until 21:30 on Thursday: working-time notes, advice only (BC22, ADR 0044).
+  await expect(ruben.getByTestId('working-time-hint')).toBeVisible();
+  await ruben.getByRole('button', { name: 'Corrigeren' }).click();
+  const notes = ruben.getByRole('region', { name: 'Opmerkingen over arbeidstijd' });
+  await expect(notes).toContainText('boven de grens van 11 uur (art. 27)');
+  await expect(notes).toContainText('Arbeid tussen 20 en 6 uur');
+  // He also worked Saturday morning; a supervisor does not read his agreements, so the note
+  // keeps its general next step (BC22, ADR 0044 amendment).
+  await expect(notes).toContainText('zaterdagwerk');
+  await expect(notes).toContainText('vragen zaterdaguren een schriftelijk, vrijwillig akkoord');
+  await ruben.getByRole('button', { name: 'Corrigeren' }).click();
   await expect(card(page, 'Wim Hermans').getByText('Ingediend', { exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'Vorige week' }).click();
@@ -363,6 +378,50 @@ test('Kevin Vermeulen finds a project’s contract and chain and a site’s regi
   await expect(page.getByLabel('Gewest van deze werf')).toHaveValue('');
 });
 
+test('Kevin Vermeulen reads the catch-up rest owed for Sunday work (BC22)', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/plan');
+  await page.getByRole('link', { name: 'Inhaalrust voor zondags- en feestdagwerk' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Inhaalrust');
+  // Bruges: a Sunday two weeks ago with the Tuesday after planned as catch-up rest.
+  await expect(page.locator('li[data-state="granted"]')).toHaveCount(1);
+  await expect(page.locator('li[data-state="granted"]')).toContainText('Gegeven op');
+  // Mechelen: last Sunday, with no rest day yet.
+  await expect(page.locator('li[data-state="open"], li[data-state="overdue"]')).toHaveCount(1);
+});
+
+test('Kevin Vermeulen reads the working-time arrangements and the notes they word (BC22)', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/settings');
+  await page.getByRole('link', { name: 'Arbeidstijdregelingen' }).click();
+  const list = page.getByRole('region', { name: 'Vastgelegde regelingen' });
+  await expect(list.locator('li[data-kind="saturday-agreement"]')).toContainText('Ruben François');
+  await expect(list.locator('li[data-kind="overtime-agreement"]')).toContainText(
+    'Personeelsdossier, map op kantoor',
+  );
+
+  await page.goto('/timesheets');
+  await page.getByRole('button', { name: 'Vorige week' }).click();
+  const ruben = card(page, 'Ruben François');
+  await ruben.getByRole('button', { name: 'Corrigeren' }).click();
+  const notes = ruben.getByRole('region', { name: 'Opmerkingen over arbeidstijd' });
+  await expect(notes).toContainText('Het zaterdagakkoord van de werknemer vanaf');
+});
+
+test('Kevin Vermeulen reads the yearly hours of royal decree no. 213 (BC22)', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/timesheets');
+  await page.getByRole('link', { name: /^Uren per jaar \(bouw\)/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Uren per jaar (bouw)');
+  // Gent: last Saturday worked and a 13-hour Thursday last week.
+  const ruben = page.locator('li[data-worker]').filter({ hasText: 'Ruben François' });
+  await expect(ruben).toContainText('Zaterdaguren');
+  await expect(ruben).toContainText('van 96');
+  await expect(page.getByText('Koninklijk besluit nr. 213 van 26 september 1983')).toBeVisible();
+});
+
 test('Kevin Vermeulen sees who and what is not ready to start', async ({ page }) => {
   await signInAs(page, 'Kevin Vermeulen');
   await page.goto('/plan');
@@ -420,9 +479,13 @@ test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)
   await expect(section.getByRole('status')).toContainText('gepubliceerde planning');
   // Appartementen Mechelen, which he supervises: no declaration of works, and a worker whose
   // work-platform qualification ended last week, which the office fills in.
+  // From Sunday, the permit ending on Friday is a gap at the same site too, so pick the line.
   await expect(
-    section.getByRole('listitem').filter({ hasText: 'Appartementen Mechelen' }),
-  ).toContainText('aangifte van werken');
+    section
+      .getByRole('listitem')
+      .filter({ hasText: 'Appartementen Mechelen' })
+      .filter({ hasText: 'aangifte van werken' }),
+  ).toBeVisible();
   await expect(
     section.getByRole('listitem').filter({ hasText: 'Hoogwerker (demo)' }),
   ).toContainText('Hiaat');
@@ -527,10 +590,41 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
   await expect(page.getByLabel('Project (optioneel)').locator('option:checked')).toContainText(
     'Nieuwbouw appartementen',
   );
+  // The company asks for evidence on every check (ADR 0045): a reminder, never a block.
+  await expect(
+    page.getByText('Uw bedrijf vraagt bij elke controle het bewijs van de dienst.'),
+  ).toBeVisible();
+  await expect(page.getByText('Uw bedrijf bewaart controles 10 jaar')).toBeVisible();
 
   const tom = await browser.newPage();
   await signInAs(tom, 'Tom Wouters');
   await tom.goto('/withholding-checks');
   await expect(tom.getByRole('heading', { name: 'Controles inhoudingsplicht' })).toHaveCount(0);
   await tom.close();
+});
+
+test('Kevin Vermeulen finds the company choices under Settings, one changed from its default', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/settings');
+  await page.getByRole('link', { name: 'Keuzes van het bedrijf' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Keuzes van het bedrijf' }),
+  ).toBeVisible();
+  const withholding = page.getByRole('region', { name: /Controles inhoudingsplicht/ });
+  await expect(withholding.getByRole('radio', { name: /Bij elke controle vragen/ })).toBeChecked();
+  await expect(withholding.getByLabel('Elke controle bewaren (jaar)')).toHaveValue('10');
+  await expect(withholding).toContainText(/Laatst gewijzigd .* door Kevin Vermeulen/);
+  // What the next nightly cleanup would delete, worked out as the years are typed (ADR 0045).
+  await expect(withholding).toContainText(
+    'Met 10 jaar verwijdert de volgende nachtelijke opruiming geen controles.',
+  );
+  await withholding.getByLabel('Elke controle bewaren (jaar)').fill('8');
+  await expect(withholding).toContainText(
+    'Met 8 jaar verwijdert de volgende nachtelijke opruiming 1 controle',
+  );
+  const counting = page.getByRole('region', { name: /één enkel onderaannemer/ });
+  await expect(counting.getByRole('radio', { name: /op elk niveau/ })).toBeChecked();
+  await expect(counting).toContainText('Nog niet gewijzigd');
 });

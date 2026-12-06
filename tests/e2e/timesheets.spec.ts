@@ -53,6 +53,11 @@ test('a worker hands in the week, an administrator approves and exports it, then
     .getAttribute('href');
   const kept = await page.evaluate(async (url) => (await fetch(url ?? '')).text(), earlier);
   expect(kept).toContain('"Robin Worker (demo)"');
+  // Working-time advice sits beside the corrections and blocks nothing (BC22, ADR 0044).
+  await expect(robin.getByRole('region', { name: 'Working-time notes' })).toContainText(
+    'Labour Act of 16 March 1971',
+  );
+  await expect(robin.getByRole('button', { name: 'Approve week' })).toBeVisible();
   await expectNoAxeViolations(page);
 });
 

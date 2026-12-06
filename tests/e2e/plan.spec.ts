@@ -63,6 +63,14 @@ test('an administrator publishes a plan, changes it, and the worker sees what ch
   // The Plan page opens on this week; the planned day falls in the next one later in the week.
   if (mondayOf(iso) !== mondayOf(new Date().toISOString().slice(0, 10))) {
     await admin.getByRole('button', { name: 'Next week →' }).click();
+    // A new week opens on its Monday; on a phone only that day's shifts are listed, so pick the day.
+    const longMonth = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' }).format(
+      new Date(`${iso}T12:00:00Z`),
+    );
+    if (testInfo.project.name === 'mobile-chromium')
+      await admin
+        .getByRole('button', { name: new RegExp(` ${String(day)} ${longMonth}$`) })
+        .click();
   }
   await admin
     .getByRole('button', {
@@ -89,4 +97,30 @@ test('settings moved to the account menu for administrators', async ({ page }) =
   await page.getByRole('button', { name: 'Account' }).or(page.locator('summary')).first().click();
   await page.locator('.account-panel').getByRole('link', { name: 'Settings' }).click();
   await expect(page).toHaveURL(/\/settings$/);
+});
+
+test('an administrator plans a catch-up rest day and opens the catch-up rest ledger', async ({
+  page,
+}) => {
+  // BC22, ADR 0044 amendment: the mark is kept with the absence; the ledger is advice only.
+  await signInAs(page, /Alex Admin/);
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Plan' }).click();
+  const form = page.getByRole('region', { name: 'Add to the plan' });
+  await form.getByLabel('What').selectOption('absence');
+  await form.getByLabel('Worker').selectOption({ label: 'Kim Roofer (demo, no login)' });
+  await form
+    .getByLabel('Date')
+    .fill(new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10));
+  await form.getByLabel('From').fill('13:00');
+  await form.getByLabel('Until').fill('14:00');
+  await form.getByLabel(/Catch-up rest day/).check();
+  await form.getByRole('button', { name: 'Add' }).click();
+  await expect(page.getByRole('status').first()).toContainText('Absence added');
+
+  await page
+    .getByRole('link', { name: 'Catch-up rest owed for Sunday and public-holiday work' })
+    .click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Catch-up rest');
+  await expect(page.getByText('Labour Act of 16 March 1971, art. 16')).toBeVisible();
+  await expectNoAxeViolations(page);
 });

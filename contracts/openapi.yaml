@@ -4129,8 +4129,10 @@ paths:
                   type: string
                   description: >-
                     JSON with id (uuid), worksiteId (uuid), workOrderId (uuid or null), spentOn (date, not later
-                    than today and at most 366 days ago), amountCents (1 to 10,000,000), category and an optional
-                    note (at most 200 characters).
+                    than today and at most 366 days ago), amountCents (1 to 10,000,000), category, an optional
+                    note (at most 200 characters) and, optionally, supplierName (at most 120 characters) and
+                    invoiceNumber (at most 60 characters), each trimmed, one line without control characters, blank
+                    as null (ADR 0037 amendment of 6 December 2026). A submission without them is accepted as before.
                 image: { type: string, format: binary }
       responses:
         '200':
@@ -4176,7 +4178,8 @@ paths:
         The reader's own assignment periods within the days a receipt may cover (from today minus 366 days to
         today), each cut to the days an engagement also ran, so the phone offers the sites of the day the person
         paid, also offline. Empty without an active worker record. The server checks the chosen day again when the
-        receipt arrives.
+        receipt arrives. askInvoiceFields says whether the form asks for the supplier and the invoice number
+        (company choice workerInvoiceFields, off by default).
       responses:
         '200':
           description: The periods, latest first.
@@ -4184,10 +4187,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [from, to, periods]
+                required: [from, to, askInvoiceFields, periods]
                 properties:
                   from: { type: string, format: date }
                   to: { type: string, format: date }
+                  askInvoiceFields: { type: boolean }
                   periods:
                     type: array
                     items:
@@ -4199,6 +4203,49 @@ paths:
                         from: { type: string, format: date }
                         to: { type: string, format: date }
         '401': { $ref: '#/components/responses/Problem' }
+  /expense-receipts/invoices:
+    get:
+      operationId: listInvoicesForPeriod
+      summary: The invoices Flie holds for a period, for an inspector's request (administrators; ADR 0045 amendment).
+      description: >-
+        Approved expense receipts paid between from and to (at most 366 days), by day and id, 200 a page; pass the
+        previous page's next as afterDay and afterId for the next one. Each carries the SHA-256 recorded when its
+        file was sent and the day the company's invoice archive keeps it until, so the browser can fetch each file
+        through the receipt's image route, check it and build the zip. Available whether the archive is on or off.
+        Administrators only: supervisors and employees get 403. The first page (without a cursor) records one audit
+        event invoices.export with the period and the count.
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: to, in: query, required: true, schema: { type: string, format: date } }
+        - { name: afterDay, in: query, required: false, schema: { type: string, format: date } }
+        - { name: afterId, in: query, required: false, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: One page of the invoices, with the period's totals.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [from, to, count, bytes, invoices, next]
+                properties:
+                  from: { type: string, format: date }
+                  to: { type: string, format: date }
+                  count: { type: integer, minimum: 0 }
+                  bytes: { type: integer, minimum: 0 }
+                  invoices:
+                    type: array
+                    items: { $ref: '#/components/schemas/InvoiceFile' }
+                  next:
+                    oneOf:
+                      - { type: 'null' }
+                      - type: object
+                        required: [afterDay, afterId]
+                        properties:
+                          afterDay: { type: string, format: date }
+                          afterId: { type: string, format: uuid }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /expense-receipts/{id}/image:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -4227,8 +4274,11 @@ paths:
         A supervisor of the receipt's site today, or an administrator. A rejection needs a reason, which the worker
         sees; a rejected receipt adds no cost. Nobody but an administrator decides their own receipt (403). The same
         decision sent again answers 200 with replayed true; a decided receipt is 409 already-decided, another version
-        409 version-mismatch. Anyone who may not see the receipt gets 404. Audited (expense-receipt.approved or
-        expense-receipt.rejected).
+        409 version-mismatch. Anyone who may not see the receipt gets 404. An approval may fill in or correct
+        supplierName and invoiceNumber, and nothing else (ADR 0037 amendment of 6 December 2026): a field left out
+        keeps the worker's value, null or blank clears it; with a rejection either field is 422 approve-only.
+        Audited (expense-receipt.approved or expense-receipt.rejected); an approval that changed a field records it
+        under corrected with its value before and after.
       requestBody:
         required: true
         content:
@@ -4240,6 +4290,14 @@ paths:
                 decision: { type: string, enum: [approve, reject] }
                 reason: { type: string, maxLength: 300 }
                 version: { type: integer, minimum: 1 }
+                supplierName:
+                  type: [string, 'null']
+                  maxLength: 120
+                  description: Approvals only. The supplier's name as on the receipt.
+                invoiceNumber:
+                  type: [string, 'null']
+                  maxLength: 60
+                  description: Approvals only. The invoice or receipt number as printed.
       responses:
         '200':
           description: The decided receipt.
@@ -4391,6 +4449,9 @@ paths:
                 startsAt: { type: string }
                 endsAt: { type: string }
                 reason: { type: string, maxLength: 200 }
+                catchUpRest:
+                  type: boolean
+                  description: Marks the absence as a catch-up rest day for the working-time ledger (BC22, ADR 0044); it changes no payroll kind. Part of the replay comparison.
       responses:
         '201': { description: Recorded, or a replay. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -4492,6 +4553,66 @@ paths:
     delete:
       operationId: removeCalendarEntry
       summary: Remove a day off (administrators). Shifts planned on it keep their reason.
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /working-time/arrangements:
+    get:
+      operationId: listWorkingTimeArrangements
+      summary: The company's working-time arrangements (administrators and supervisors, BC22).
+      description: >-
+        Administrators read every arrangement; supervisors read the company's own choices
+        (normal-week, nine-hour-day) and no worker's agreement. The browser uses them to word the
+        working-time notes; they never change the hours counted, an approval or an export.
+      responses:
+        '200':
+          description: The arrangements, by start date.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [arrangements]
+                properties:
+                  arrangements:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkingTimeArrangement' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkingTimeArrangement
+      summary: Add a working-time arrangement (administrators, BC22).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. workerId is required for the two agreements and
+        refused for the company's choices; weeklyMinutes is required for normal-week only. To end
+        an arrangement, remove it and add it again with its end date.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, kind, startsOn]
+              properties:
+                id: { type: string, format: uuid }
+                kind: { $ref: '#/components/schemas/WorkingTimeArrangementKind' }
+                workerId: { type: [string, 'null'], format: uuid }
+                startsOn: { type: string, format: date }
+                endsOn: { type: [string, 'null'], format: date }
+                weeklyMinutes: { type: [integer, 'null'], minimum: 60, maximum: 2399 }
+                reference: { type: [string, 'null'], maxLength: 160 }
+      responses:
+        '200': { description: A replay of the same arrangement. }
+        '201': { description: Added. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /working-time/arrangements/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeWorkingTimeArrangement
+      summary: Remove a working-time arrangement (administrators, BC22).
       responses:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -5071,6 +5192,71 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /company-choices:
+    get:
+      operationId: getCompanyChoices
+      summary: The company's answers to questions the law leaves open (administrators and supervisors, ADR 0045).
+      description: >-
+        Each choice has the careful reading as its default and changes advice, wording and defaults only; the
+        invoice archive, once switched on, also keeps the invoice files Flie stores for the legal period. A
+        supervisor reads every change without who made it (byName null).
+      responses:
+        '200':
+          description: The choices; every default and version 0 until an administrator saves them.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompanyChoices' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: updateCompanyChoices
+      summary: Change the company's choices (administrators).
+      description: >-
+        version is the one read (0 before the first save); otherwise 409 stale-version. Sending the values already
+        stored changes nothing and answers the stored choices, so a retried save is safe. Each save is audited
+        (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
+        of approved receipts already stored; turning it off changes no period already set. A body without
+        workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
+        holds for each worker-screen choice (workerExpenseReceipts and the five after it).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                [
+                  subcontractorCounting,
+                  agencyAttendance,
+                  withholdingYears,
+                  withholdingEvidence,
+                  invoiceArchive,
+                  version,
+                ]
+              properties:
+                subcontractorCounting: { type: string, enum: [every-level, direct-only] }
+                agencyAttendance: { type: string, enum: [rsz-service, flie] }
+                withholdingYears: { type: integer, minimum: 1, maximum: 30 }
+                withholdingEvidence: { type: string, enum: [optional, every-check] }
+                invoiceArchive: { type: boolean }
+                workerInvoiceFields: { type: boolean }
+                workerExpenseReceipts: { type: boolean }
+                workerTimeOff: { type: boolean }
+                workerSnags: { type: boolean }
+                workerTrips: { type: boolean }
+                workerMaterials: { type: boolean }
+                workerSignature: { type: boolean }
+                version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: Saved, or already stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompanyChoices' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /payroll-policy:
     get:
       operationId: getPayrollPolicy
@@ -5641,6 +5827,28 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /withholding-check-retention:
+    get:
+      operationId: previewWithholdingCheckRetention
+      summary: How many withholding checks the nightly retention run would delete with each number of years kept (administrators). Advice for Company choices; nothing is written.
+      responses:
+        '200':
+          description: The company's day, the years chosen now, and one count per number of years from 1 to 30.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [today, years, deletable]
+                properties:
+                  today: { type: string, format: date }
+                  years: { type: integer, minimum: 1, maximum: 30 }
+                  deletable:
+                    type: array
+                    minItems: 30
+                    maxItems: 30
+                    items: { type: integer, minimum: 0 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /withholding-check-settings:
     get:
       operationId: getWithholdingCheckSettings
@@ -6126,8 +6334,35 @@ components:
         endsOn: { $ref: '#/components/schemas/LocalDate' }
     MyDay:
       type: object
-      required: [date, worker, assignments]
+      required: [date, worker, assignments, workerScreens, receiptsToFollow, openSnags]
       properties:
+        workerScreens:
+          description: >-
+            Which extra cards a worker's Today shows, from the company choices (ADR 0045 amendment of 6 December 2026),
+            all off by default. The phone keeps this answer offline. A choice shapes the screens only: no route refuses
+            work because one is off.
+          type: object
+          required: [expenseReceipts, timeOff, snags, trips, materials, signature]
+          properties:
+            expenseReceipts: { type: boolean }
+            timeOff: { type: boolean }
+            snags: { type: boolean }
+            trips: { type: boolean }
+            materials: { type: boolean }
+            signature: { type: boolean }
+        receiptsToFollow:
+          type: integer
+          minimum: 0
+          description: The reader's own receipts waiting for a decision or rejected.
+        openSnags:
+          description: Open snags per site of today's sites; empty unless the snags choice is on.
+          type: array
+          items:
+            type: object
+            required: [worksiteId, count]
+            properties:
+              worksiteId: { type: string, format: uuid }
+              count: { type: integer, minimum: 1 }
         date: { $ref: '#/components/schemas/LocalDate' }
         worker:
           oneOf:
@@ -6183,8 +6418,21 @@ components:
         replayed: { type: boolean }
     MyTime:
       type: object
-      required: [date, state, sessions, workedTodayMs, events]
+      required: [date, state, sessions, workedTodayMs, events, handIn]
       properties:
+        handIn:
+          description: >-
+            This week as Today needs it to offer "Hand in this week": from the last day the published plan has the
+            worker working this week (Friday without one) until the week is submitted or approved.
+          type: object
+          required: [weekStart, lastPlannedDay, state]
+          properties:
+            weekStart: { $ref: '#/components/schemas/LocalDate' }
+            lastPlannedDay:
+              oneOf:
+                - { $ref: '#/components/schemas/LocalDate' }
+                - { type: 'null' }
+            state: { type: string, enum: [draft, submitted, approved] }
         date: { $ref: '#/components/schemas/LocalDate' }
         state: { type: string, enum: ['off', working, on-break] }
         workedTodayMs: { type: integer }
@@ -6822,6 +7070,83 @@ components:
         What the payroll file does with a day whose engagement is with a temporary work agency: leave-out (the
         default) leaves it out and lists it as paid by the agency, mark includes it with the agency named in an
         extra agency column and lists it, include includes it like any other day.
+    CompanyChoiceChange:
+      type: [object, 'null']
+      required: [at, byName]
+      properties:
+        at: { type: string, format: date-time }
+        byName:
+          type: [string, 'null']
+          description: The member who changed it, as named now; null for a supervisor.
+    CompanyChoices:
+      type: object
+      required:
+        [
+          subcontractorCounting,
+          agencyAttendance,
+          withholdingYears,
+          withholdingEvidence,
+          invoiceArchive,
+          workerInvoiceFields,
+          workerExpenseReceipts,
+          workerTimeOff,
+          workerSnags,
+          workerTrips,
+          workerMaterials,
+          workerSignature,
+          changes,
+          version,
+        ]
+      properties:
+        subcontractorCounting:
+          type: string
+          enum: [every-level, direct-only]
+          description: >-
+            Who counts for the "one single subcontractor" exemption of the declaration of works; version 3 of the rule
+            reads it.
+        agencyAttendance:
+          type: string
+          enum: [rsz-service, flie]
+          description: How agency and posted workers' official attendance is registered; advice only.
+        withholdingYears: { type: integer, minimum: 1, maximum: 30 }
+        withholdingEvidence: { type: string, enum: [optional, every-check] }
+        invoiceArchive:
+          type: boolean
+          description: Whether Flie keeps the invoice files it stores as the company's archive (VAT Code art. 60).
+        workerInvoiceFields:
+          type: boolean
+          description: >-
+            Whether the worker's receipt form asks for the supplier and the invoice number. Off by default: the office
+            fills them in at review. The server accepts them from a phone either way.
+        workerExpenseReceipts:
+          type: boolean
+          description: >-
+            Workers hand in expense receipts. This and the five choices after it decide which extra cards a worker's
+            phone shows, all off by default; they are UI only and no route refuses work because one is off.
+        workerTimeOff: { type: boolean, description: Workers ask for time off in Flie. }
+        workerSnags: { type: boolean, description: Workers see and record snags. }
+        workerTrips: { type: boolean, description: Drivers record trips on the phone. }
+        workerMaterials: { type: boolean, description: Workers book material on work orders. }
+        workerSignature: { type: boolean, description: The customer signs on the worker's phone. }
+        changes:
+          type: object
+          required:
+            [
+              subcontractorCounting,
+              agencyAttendance,
+              withholding,
+              invoiceArchive,
+              workerInvoiceFields,
+              workerScreens,
+            ]
+          properties:
+            subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            agencyAttendance: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            withholding: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            invoiceArchive: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            workerInvoiceFields: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            workerScreens: { $ref: '#/components/schemas/CompanyChoiceChange' }
+        version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object
       required: [agencyWorkers, version]
@@ -6880,6 +7205,10 @@ components:
           type: [string, 'null']
           enum: [client, main-contractor, subcontractor, null]
           description: The company's own role in the project's chain; null when the chain does not record it.
+        subcontractorCounting:
+          type: string
+          enum: [every-level, direct-only]
+          description: The company's counting choice (ADR 0045); absent from a record kept before it was read.
     KeptEvaluation:
       type: object
       required:
@@ -7002,6 +7331,27 @@ components:
         startsOn: { type: string, format: date }
         endsOn: { type: string, format: date }
         origin: { type: string, description: Where the dates come from. }
+    WorkingTimeArrangementKind:
+      type: string
+      enum: [normal-week, nine-hour-day, overtime-agreement, saturday-agreement]
+    WorkingTimeArrangement:
+      type: object
+      required: [id, kind, workerId, startsOn, endsOn, weeklyMinutes, reference]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/WorkingTimeArrangementKind' }
+        workerId:
+          type: [string, 'null']
+          format: uuid
+          description: The worker an overtime or Saturday agreement belongs to; null for the company's choices.
+        startsOn: { type: string, format: date }
+        endsOn: { type: [string, 'null'], format: date }
+        weeklyMinutes:
+          type: [integer, 'null']
+          description: The company's normal week in minutes, below 40 hours; only for normal-week.
+        reference:
+          type: [string, 'null']
+          description: Where the signed document or the work rules are kept.
     Absence:
       type: object
       required: [id, workerId, date, startsAt, endsAt, reason]
@@ -7019,6 +7369,9 @@ components:
           description: The approved absence request this day comes from; such a day is removed by cancelling the request (409 from-request otherwise).
         category:
           oneOf: [{ $ref: '#/components/schemas/AbsenceCategory' }, { type: 'null' }]
+        catchUpRest:
+          type: boolean
+          description: Marked by an administrator as a catch-up rest day (BC22, ADR 0044); false for days of a request.
     AbsenceCategory:
       type: string
       description: A fixed list with no free text. Sickness is not a category (ADR 0024).
@@ -8314,6 +8667,47 @@ components:
       properties:
         staleAfterDays: { type: integer, minimum: 1, maximum: 365 }
         version: { type: integer, description: 0 until first saved. }
+    InvoiceFile:
+      type: object
+      description: >-
+        An approved expense receipt as an export of the invoices for a period lists it (ADR 0045 amendment): the
+        SHA-256 recorded when its file was sent and the day the invoice archive keeps it until.
+      required:
+        [
+          id,
+          spentOn,
+          submitterName,
+          workerId,
+          category,
+          amountCents,
+          worksiteLabel,
+          projectLabel,
+          supplierName,
+          invoiceNumber,
+          hasFile,
+          contentType,
+          sizeBytes,
+          sha256,
+          archiveUntil,
+          decidedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        spentOn: { type: string, format: date }
+        submitterName: { type: string }
+        workerId: { type: [string, 'null'], format: uuid }
+        category: { type: string }
+        amountCents: { type: integer }
+        worksiteLabel: { type: string }
+        projectLabel: { type: [string, 'null'] }
+        supplierName: { type: [string, 'null'], maxLength: 120 }
+        invoiceNumber: { type: [string, 'null'], maxLength: 60 }
+        hasFile: { type: boolean }
+        contentType: { type: [string, 'null'], enum: [image/webp, image/jpeg, image/png, null] }
+        sizeBytes: { type: [integer, 'null'] }
+        sha256: { type: [string, 'null'], pattern: '^[0-9a-f]{64}$' }
+        archiveUntil: { type: [string, 'null'], format: date }
+        decidedAt: { type: [string, 'null'], format: date-time }
     ExpenseReceipt:
       type: object
       description: An expense receipt (BC14, ADR 0037). Amounts are whole euro cents; the category is a label only.
@@ -8330,6 +8724,8 @@ components:
           amountCents,
           category,
           note,
+          supplierName,
+          invoiceNumber,
           hasImage,
           state,
           decisionReason,
@@ -8356,6 +8752,14 @@ components:
           type: string
           enum: [parking, fuel, toll, public-transport, small-material, tools, meal, other]
         note: { type: [string, 'null'] }
+        supplierName:
+          type: [string, 'null']
+          maxLength: 120
+          description: The supplier on the receipt, typed by the worker or the approver; optional.
+        invoiceNumber:
+          type: [string, 'null']
+          maxLength: 60
+          description: The invoice or receipt number printed on it; optional.
         hasImage: { type: boolean }
         state: { type: string, enum: [submitted, approved, rejected] }
         decisionReason: { type: [string, 'null'] }
@@ -8416,6 +8820,8 @@ components:
           type: string
           enum: [parking, fuel, toll, public-transport, small-material, tools, meal, other]
         note: { type: [string, 'null'], maxLength: 200 }
+        supplierName: { type: [string, 'null'], maxLength: 120 }
+        invoiceNumber: { type: [string, 'null'], maxLength: 60 }
     ExpenseReceiptResult:
       type: object
       required: [receipt, replayed]

@@ -127,4 +127,17 @@ describe('CrewMessagesCard', () => {
     expect(button(root, 'I have read this').disabled).toBe(true);
     expect(root.textContent).toContain('Connect to confirm');
   });
+
+  it('offers the language choice only when a message has another language version', async () => {
+    const single: ReceivedCrewMessage = {
+      ...NOTE,
+      versions: [{ language: 'nl', body: 'Draag een harnas vanaf niveau 3.' }],
+    };
+    const { root } = await render([single]);
+    expect(root.textContent).toContain('Draag een harnas vanaf niveau 3.');
+    expect(root.querySelector('#crew-message-language')).toBeNull();
+    TestBed.resetTestingModule();
+    const both = await render([NOTE]);
+    expect(both.root.querySelector('#crew-message-language')).not.toBeNull();
+  });
 });

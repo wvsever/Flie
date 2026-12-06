@@ -4,6 +4,7 @@ import { PhotoSettings } from './photo-settings';
 import { RetentionSettings } from './retention-settings';
 import { SitePermitSettings } from './site-permit-settings';
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { Company } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
@@ -13,6 +14,7 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
 @Component({
   selector: 'flie-settings',
   imports: [
+    RouterLink,
     ComplianceSettings,
     PayrollSettings,
     PhotoSettings,
@@ -24,6 +26,14 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
     <div class="page page-split page-split-form">
       <header class="page-header">
         <h1>{{ i18n.t('settings.title') }}</h1>
+        <p>
+          <a routerLink="/settings/choices">{{ i18n.t('choices.title') }}</a>
+          <span class="muted"> · {{ i18n.t('choices.linkHint') }}</span>
+        </p>
+        <p>
+          <a routerLink="/settings/working-time">{{ i18n.t('arrangements.title') }}</a>
+          <span class="muted"> · {{ i18n.t('arrangements.linkHint') }}</span>
+        </p>
       </header>
       <!-- Laptops: the short company settings on the left, the record periods beside them. -->
       <div class="col col-side">

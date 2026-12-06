@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   inject,
+  input,
   signal,
   type OnDestroy,
   type OnInit,
@@ -28,6 +29,9 @@ import { afterPaint, holdFocus } from '../shared/focus';
 import { notHolidayDays, type NamedDay } from '../shared/holiday-days';
 import { localToday, shiftDays } from '../shared/today';
 import { CARD_HEAD_STYLES } from '../shared/card-styles';
+
+/** With asking switched off, decided requests stay listed while their last day is this recent. */
+export const DECIDED_SHOWN_DAYS = 60;
 
 /** Reasons the server gives for days it cannot accept, with their own wording. */
 const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
@@ -83,186 +87,192 @@ const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
     `,
   ],
   template: `
-    <section class="card" aria-labelledby="absence-heading">
-      <div class="card-head">
-        <span class="card-icon"><flie-icon name="leave" /></span>
-        <h2 id="absence-heading">{{ i18n.t('absence.title') }}</h2>
-      </div>
-
-      @if (notice(); as notice) {
-        <p
-          id="absence-notice"
-          tabindex="-1"
-          class="notice"
-          [class.notice-error]="notice.error"
-          [attr.role]="notice.error ? 'alert' : 'status'"
-        >
-          {{ notice.text }}
-        </p>
-      }
-
-      <ul class="rows">
-        @for (request of requests(); track request.id) {
-          <li class="row">
-            <div class="row-main">
-              <span class="row-title">
-                {{ category(request.category) }} · {{ dates(request) }}
-              </span>
-              <span class="row-meta">
-                <span class="badge" [attr.data-status]="request.state">{{
-                  state(request.state)
-                }}</span>
-                {{ detail(request) }}
-                @if (request.decisionReason; as reason) {
-                  · {{ reasonLabel(reason) }}
-                }
-              </span>
-            </div>
-            @if (mayCancel(request)) {
-              <button
-                type="button"
-                class="btn btn-secondary"
-                [disabled]="busy() || !online()"
-                [attr.aria-label]="i18n.t('absence.cancelFor', { dates: dates(request) })"
-                (click)="cancel(request)"
-              >
-                {{ i18n.t('absence.cancel') }}
-              </button>
-            }
-          </li>
-        } @empty {
-          <li class="muted small">{{ i18n.t('absence.none') }}</li>
-        }
-      </ul>
-
-      @if (!asking()) {
-        <div>
-          <button id="absence-open" type="button" class="btn btn-secondary" (click)="open()">
-            {{ i18n.t('absence.ask') }}
-          </button>
+    @if (canAsk() || shown().length > 0) {
+      <section class="card" aria-labelledby="absence-heading">
+        <div class="card-head">
+          <span class="card-icon"><flie-icon name="leave" /></span>
+          <h2 id="absence-heading">{{ i18n.t('absence.title') }}</h2>
         </div>
-      } @else {
-        <form id="absence-form" class="form ask" (submit)="$event.preventDefault(); send()">
-          <h3 class="small">{{ i18n.t('absence.ask') }}</h3>
-          <p class="muted small">{{ i18n.t('absence.intro') }}</p>
-          <div class="field">
-            <label class="field-label" for="absence-category">{{
-              i18n.t('absence.category')
-            }}</label>
-            <select id="absence-category" (change)="chosen.set($any($event.target).value)">
-              @for (option of categories; track option) {
-                <option [value]="option" [selected]="option === chosen()">
-                  {{ category(option) }}
-                </option>
+
+        @if (notice(); as notice) {
+          <p
+            id="absence-notice"
+            tabindex="-1"
+            class="notice"
+            [class.notice-error]="notice.error"
+            [attr.role]="notice.error ? 'alert' : 'status'"
+          >
+            {{ notice.text }}
+          </p>
+        }
+
+        <ul class="rows">
+          @for (request of shown(); track request.id) {
+            <li class="row">
+              <div class="row-main">
+                <span class="row-title">
+                  {{ category(request.category) }} · {{ dates(request) }}
+                </span>
+                <span class="row-meta">
+                  <span class="badge" [attr.data-status]="request.state">{{
+                    state(request.state)
+                  }}</span>
+                  {{ detail(request) }}
+                  @if (request.decisionReason; as reason) {
+                    · {{ reasonLabel(reason) }}
+                  }
+                </span>
+              </div>
+              @if (mayCancel(request)) {
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [disabled]="busy() || !online()"
+                  [attr.aria-label]="i18n.t('absence.cancelFor', { dates: dates(request) })"
+                  (click)="cancel(request)"
+                >
+                  {{ i18n.t('absence.cancel') }}
+                </button>
               }
-            </select>
-            <p class="muted small">{{ i18n.t('absence.noSickness') }}</p>
+            </li>
+          } @empty {
+            <li class="muted small">{{ i18n.t('absence.none') }}</li>
+          }
+        </ul>
+
+        @if (!canAsk()) {
+          <!-- The company does not take time-off requests in Flie: nothing to ask here. -->
+        } @else if (!asking()) {
+          <div>
+            <button id="absence-open" type="button" class="btn btn-secondary" (click)="open()">
+              {{ i18n.t('absence.ask') }}
+            </button>
           </div>
-          <div class="form-row">
+        } @else {
+          <form id="absence-form" class="form ask" (submit)="$event.preventDefault(); send()">
+            <h3 class="small">{{ i18n.t('absence.ask') }}</h3>
+            <p class="muted small">{{ i18n.t('absence.intro') }}</p>
             <div class="field">
-              <label class="field-label" for="absence-from">{{ i18n.t('absence.from') }}</label>
-              <input
-                id="absence-from"
-                type="date"
-                required
-                [min]="today"
-                [value]="from()"
-                (input)="setFrom($any($event.target).value)"
-              />
+              <label class="field-label" for="absence-category">{{
+                i18n.t('absence.category')
+              }}</label>
+              <select id="absence-category" (change)="chosen.set($any($event.target).value)">
+                @for (option of categories; track option) {
+                  <option [value]="option" [selected]="option === chosen()">
+                    {{ category(option) }}
+                  </option>
+                }
+              </select>
+              <p class="muted small">{{ i18n.t('absence.noSickness') }}</p>
             </div>
-            <div class="field">
-              <label class="field-label" for="absence-to">{{ i18n.t('absence.to') }}</label>
-              <input
-                id="absence-to"
-                type="date"
-                required
-                [min]="from()"
-                [value]="to()"
-                (input)="to.set($any($event.target).value)"
-              />
-            </div>
-          </div>
-          <fieldset class="length">
-            <legend>{{ i18n.t('absence.length') }}</legend>
-            <div class="choices">
-              <label class="choice">
-                <input
-                  type="radio"
-                  name="absence-length"
-                  value="whole"
-                  [checked]="!partDay()"
-                  (change)="partDay.set(false)"
-                />
-                {{ i18n.t('absence.wholeDays') }}
-              </label>
-              <label class="choice">
-                <input
-                  type="radio"
-                  name="absence-length"
-                  value="part"
-                  [checked]="partDay()"
-                  (change)="partDay.set(true)"
-                />
-                {{ i18n.t('absence.partDay') }}
-              </label>
-            </div>
-          </fieldset>
-          @if (partDay()) {
             <div class="form-row">
               <div class="field">
-                <label class="field-label" for="absence-start">{{
-                  i18n.t('absence.startsAt')
-                }}</label>
+                <label class="field-label" for="absence-from">{{ i18n.t('absence.from') }}</label>
                 <input
-                  id="absence-start"
-                  type="time"
+                  id="absence-from"
+                  type="date"
                   required
-                  [value]="startsAt()"
-                  (input)="startsAt.set($any($event.target).value)"
+                  [min]="today"
+                  [value]="from()"
+                  (input)="setFrom($any($event.target).value)"
                 />
               </div>
               <div class="field">
-                <label class="field-label" for="absence-end">{{ i18n.t('absence.endsAt') }}</label>
+                <label class="field-label" for="absence-to">{{ i18n.t('absence.to') }}</label>
                 <input
-                  id="absence-end"
-                  type="time"
+                  id="absence-to"
+                  type="date"
                   required
-                  [value]="endsAt()"
-                  (input)="endsAt.set($any($event.target).value)"
+                  [min]="from()"
+                  [value]="to()"
+                  (input)="to.set($any($event.target).value)"
                 />
               </div>
             </div>
-          }
-          @if (days().length === 0) {
-            <p class="small muted">{{ i18n.t('absence.tooLong') }}</p>
-          }
-          @if (chosen() === 'holiday') {
-            <!-- Advice only (ADR 0024, amendment of 5 December 2026): nothing here holds the request back. -->
-            <div id="absence-holiday-notes" class="holiday-notes">
-              @if (named().length > 0) {
-                <p class="notice">{{ i18n.t('absence.namedDays', { days: namedText() }) }}</p>
-              }
-              <p class="muted small">{{ i18n.t('absence.notHolidayDays') }}</p>
-              @if (partDay()) {
-                <p class="notice">{{ i18n.t('absence.halfDays') }}</p>
-              }
-              <p class="muted small">{{ i18n.t('absence.illnessDuringHoliday') }}</p>
+            <fieldset class="length">
+              <legend>{{ i18n.t('absence.length') }}</legend>
+              <div class="choices">
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="absence-length"
+                    value="whole"
+                    [checked]="!partDay()"
+                    (change)="partDay.set(false)"
+                  />
+                  {{ i18n.t('absence.wholeDays') }}
+                </label>
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="absence-length"
+                    value="part"
+                    [checked]="partDay()"
+                    (change)="partDay.set(true)"
+                  />
+                  {{ i18n.t('absence.partDay') }}
+                </label>
+              </div>
+            </fieldset>
+            @if (partDay()) {
+              <div class="form-row">
+                <div class="field">
+                  <label class="field-label" for="absence-start">{{
+                    i18n.t('absence.startsAt')
+                  }}</label>
+                  <input
+                    id="absence-start"
+                    type="time"
+                    required
+                    [value]="startsAt()"
+                    (input)="startsAt.set($any($event.target).value)"
+                  />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="absence-end">{{
+                    i18n.t('absence.endsAt')
+                  }}</label>
+                  <input
+                    id="absence-end"
+                    type="time"
+                    required
+                    [value]="endsAt()"
+                    (input)="endsAt.set($any($event.target).value)"
+                  />
+                </div>
+              </div>
+            }
+            @if (days().length === 0) {
+              <p class="small muted">{{ i18n.t('absence.tooLong') }}</p>
+            }
+            @if (chosen() === 'holiday') {
+              <!-- Advice only (ADR 0024, amendment of 5 December 2026): nothing here holds the request back. -->
+              <div id="absence-holiday-notes" class="holiday-notes">
+                @if (named().length > 0) {
+                  <p class="notice">{{ i18n.t('absence.namedDays', { days: namedText() }) }}</p>
+                }
+                <p class="muted small">{{ i18n.t('absence.notHolidayDays') }}</p>
+                @if (partDay()) {
+                  <p class="notice">{{ i18n.t('absence.halfDays') }}</p>
+                }
+                <p class="muted small">{{ i18n.t('absence.illnessDuringHoliday') }}</p>
+              </div>
+            }
+            @if (!online()) {
+              <p class="notice notice-error" role="status">{{ i18n.t('absence.offline') }}</p>
+            }
+            <div class="row-actions">
+              <button type="submit" class="btn btn-primary" [disabled]="busy() || !canSend()">
+                {{ i18n.t('absence.send') }}
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="close()">
+                {{ i18n.t('common.cancel') }}
+              </button>
             </div>
-          }
-          @if (!online()) {
-            <p class="notice notice-error" role="status">{{ i18n.t('absence.offline') }}</p>
-          }
-          <div class="row-actions">
-            <button type="submit" class="btn btn-primary" [disabled]="busy() || !canSend()">
-              {{ i18n.t('absence.send') }}
-            </button>
-            <button type="button" class="btn btn-secondary" (click)="close()">
-              {{ i18n.t('common.cancel') }}
-            </button>
-          </div>
-        </form>
-      }
-    </section>
+          </form>
+        }
+      </section>
+    }
   `,
 })
 export class MyAbsences implements OnInit, OnDestroy {
@@ -274,6 +284,22 @@ export class MyAbsences implements OnInit, OnDestroy {
   protected readonly today = localToday(this.company.timeZone());
 
   protected readonly requests = signal<AbsenceRequest[]>([]);
+  /**
+   * Whether the worker may ask for time off here: the company's choice for workers (off by
+   * default), always for supervisors and administrators.
+   */
+  readonly canAsk = input(true);
+  /**
+   * The requests shown: all of them while asking is on; with it off, open requests and those
+   * decided for days in the last 60 days, so a worker still sees what happened to theirs.
+   */
+  protected readonly shown = computed(() => {
+    if (this.canAsk()) return this.requests();
+    const since = shiftDays(this.today, -DECIDED_SHOWN_DAYS);
+    return this.requests().filter(
+      (request) => request.state === 'pending' || request.lastDate >= since,
+    );
+  });
   /** The company's days off from today to the last day a request can reach. */
   protected readonly daysOff = signal<readonly DayOff[]>([]);
   protected readonly busy = signal(false);

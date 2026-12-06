@@ -1,12 +1,18 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
 
 /** A day well ahead, different per browser project and from the time-off test's days. */
 function holidayFor(project: string): string {
   const offset = project === 'mobile-chromium' ? 70 : 80;
   return new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
 }
+
+// A worker's phone shows these only when the company switches them on (ADR 0045, 6 December
+// 2026); a new installation has them off.
+test.beforeEach(async ({ baseURL }) => {
+  await setWorkerScreens(baseURL, true);
+});
 
 test('an administrator maps payroll codes, and approved leave exports as a reconciled file', async ({
   browser,

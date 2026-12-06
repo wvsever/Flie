@@ -109,6 +109,10 @@ export type RouteId =
   | 'calendar.list'
   | 'calendar.entries.add'
   | 'calendar.entry.delete'
+  // Working-time arrangements (BC22, ADR 0044 amendment of 6 December 2026).
+  | 'workingTimeArrangements.list'
+  | 'workingTimeArrangements.add'
+  | 'workingTimeArrangement.remove'
   | 'me.schedule'
   | 'photoPolicy.get'
   | 'photoPolicy.update'
@@ -155,6 +159,9 @@ export type RouteId =
   | 'payrollMappings.create'
   | 'payrollWeek.get'
   | 'payrollPolicy.get'
+  // Company choices (ADR 0045).
+  | 'companyChoices.get'
+  | 'companyChoices.update'
   | 'payrollPolicy.update'
   | 'officialIdentifiers.get'
   | 'worker.nationalNumber.set'
@@ -223,6 +230,7 @@ export type RouteId =
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
+  | 'withholdingCheckRetention.preview'
   | 'withholdingCheckSettings.get'
   | 'withholdingCheckSettings.update'
   // Expense receipts by photo (BC14, ADR 0037).
@@ -230,6 +238,7 @@ export type RouteId =
   | 'expenseReceipts.submit'
   | 'expenseReceipts.mine'
   | 'expenseReceipts.sites'
+  | 'expenseReceipts.invoices'
   | 'expenseReceipt.resubmit'
   | 'expenseReceipt.image'
   | 'expenseReceipt.decide'
@@ -479,6 +488,14 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/calendar', methods: { GET: 'calendar.list' } },
   { path: '/calendar/entries', methods: { POST: 'calendar.entries.add' } },
   { path: '/calendar/entries/:id', methods: { DELETE: 'calendar.entry.delete' } },
+  {
+    path: '/working-time/arrangements',
+    methods: { GET: 'workingTimeArrangements.list', POST: 'workingTimeArrangements.add' },
+  },
+  {
+    path: '/working-time/arrangements/:id',
+    methods: { DELETE: 'workingTimeArrangement.remove' },
+  },
   { path: '/me/schedule', methods: { GET: 'me.schedule' } },
   {
     path: '/me/absence-requests',
@@ -492,6 +509,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'payrollMappings.list', POST: 'payrollMappings.create' },
   },
   { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
+  {
+    path: '/company-choices',
+    methods: { GET: 'companyChoices.get', PUT: 'companyChoices.update' },
+  },
   {
     path: '/payroll-policy',
     methods: { GET: 'payrollPolicy.get', PUT: 'payrollPolicy.update' },
@@ -526,6 +547,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/withholding-checks',
     methods: { GET: 'withholdingChecks.list', POST: 'withholdingChecks.record' },
   },
+  // What the nightly run would delete with each number of years kept (ADR 0045): advice only.
+  { path: '/withholding-check-retention', methods: { GET: 'withholdingCheckRetention.preview' } },
   {
     path: '/withholding-check-settings',
     methods: { GET: 'withholdingCheckSettings.get', PUT: 'withholdingCheckSettings.update' },
@@ -537,6 +560,8 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
   { path: '/expense-receipts/sites', methods: { GET: 'expenseReceipts.sites' } },
+  // The invoices Flie holds for a period, for an inspector's request (ADR 0045 amendment).
+  { path: '/expense-receipts/invoices', methods: { GET: 'expenseReceipts.invoices' } },
   { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
   { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
   {

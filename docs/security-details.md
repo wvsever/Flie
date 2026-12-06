@@ -30,6 +30,12 @@ Protect employee identities, location/work patterns, timesheets, photos, access 
 - Local device drafts need bounded retention, account isolation and secure logout; browser storage is not a secure vault. Do not cache government identifiers or secrets offline.
 - Backups require access controls, independent restore testing, recovery targets that each company sets for itself, documented deletion lifecycle and incident recovery. Free quotas and service outages are operational risks.
 
+**Progress** — 6 December 2026, third reading ([third reading](legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved), [REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd](regulations-details.md#reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd)). The Belgian texts behind three controls above are now saved and read. An AI reading, not legal advice; no control changes.
+
+- **Consent.** Using force, threats, gifts or promises to make a person agree to the processing of their data is an offence, with a fine of at most €160,000 as worded from 1 September 2026 (Act of 30 July 2018, art. 227, 3°). This supports the control above: Flie's design does not rely on a worker's consent, and a company should not press workers to give one.
+- **National numbers.** The use a law expressly provides for needs no authorisation; other purposes are forbidden and punished (National Register Act of 8 August 1983, arts. 8 and 13). The number stays sealed and is used for the official registration only ([D-8733233b-d639-40c4-bf70-1748586c6856](decisions-details.md#d-8733233b-d639-40c4-bf70-1748586c6856)).
+- **Impact assessment and access.** The Belgian list of processing that needs an impact assessment does not name Flie's processing; the company still screens and records its reasons. A company that holds health or criminal data keeps a list of who has access (Act of 30 July 2018, arts. 9 and 10, § 2). Both are in the [privacy inventory](privacy-inventory.md#what-a-record-of-processing-also-needs).
+
 ## SEC-1a43a5c8-b56d-4ab5-a63d-5e71326b186e
 
 **Production gate**
@@ -51,6 +57,15 @@ Human review of the privacy documents is still needed.
 **Responding to a suspected incident**
 
 Report through the private channel above. The maintainers identify the affected versions, verify the fix with synthetic tests and publish a sanitised advisory and fixed version when appropriate. The maintainers have no access to any company installation. Each company, as operator of its own deployment, restricts the affected capability, preserves access-controlled evidence, rotates exposed credentials, upgrades and assesses its own notification obligations. Record public release evidence in the [test and release guide](test-and-release-evidence.md).
+
+**Personal data breaches** — added 6 December 2026 from the saved GDPR text (`gdpr-2016-679`); an AI reading, not legal advice ([reading](legal-analysis-2026-12-06.md)). The company is the controller of its installation, so these duties are the company's, not the maintainers':
+
+- **The supervisory authority, within 72 hours.** The company notifies a personal data breach to the supervisory authority without undue delay and, where feasible, at the latest 72 hours after it became aware of it, unless the breach is unlikely to result in a risk to people's rights and freedoms; a later notice gives the reasons for the delay (art. 33(1)). In Belgium that authority is the [Data Protection Authority](https://www.dataprotectionauthority.be/).
+- **The people concerned.** Where the breach is likely to result in a high risk to them, the company tells them without undue delay (art. 34(1)). This is not required where the data was made unintelligible to anyone not authorised to read it, for example by encryption (art. 34(3)(a)). Flie seals national numbers at rest ([SEC-a812b1a4-1f0e-47cd-86ba-7949090b05a3](#sec-a812b1a4-1f0e-47cd-86ba-7949090b05a3)); names, working times and photos are not sealed in that way.
+- **Processors.** The hosting provider and the company's other processors tell the company of a breach without undue delay (art. 33(2)); the company's contracts with them should say how ([deployment guide](company-deployment.md#privacy-before-real-data)).
+- **A breach log.** The company documents every breach, with its facts, effects and the remedial action, whether or not it was notified (art. 33(5)). Flie's audit trail helps establish what happened; it is not that log.
+
+Decide before going live who assesses a suspected breach and who sends the notice, so the 72 hours are not spent finding out.
 
 ## SEC-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23
 

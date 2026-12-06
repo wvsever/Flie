@@ -87,6 +87,7 @@ const en = {
   'health.checking': 'Checking the Flie service',
   'health.available': 'Flie service available',
   'health.unavailable': 'Flie service unavailable. Check your connection and try again.',
+  'health.offline': 'This phone is offline.',
   'health.recheck': 'Check again',
   'account.signOut': 'Sign out',
   'account.signOutOffline': 'Signing out needs a connection. Try again when you are online.',

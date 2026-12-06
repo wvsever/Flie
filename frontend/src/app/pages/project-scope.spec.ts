@@ -93,6 +93,17 @@ describe('ProjectScope', () => {
     );
   });
 
+  it('names the two confirmed prior notices and says once that other cases are unknown', async () => {
+    await render(PROJECT);
+    const notice = field('prior-notice');
+    const hintId = notice.getAttribute('aria-describedby') ?? '';
+    const hint = root.querySelector(`[id="${hintId}"]`)?.textContent ?? '';
+    expect(hint).toContain('asbestos removal');
+    expect(hint).toContain('first use of biological agents of groups 2 to 4');
+    expect(hint.match(/unknown/g)).toHaveLength(1);
+    expect(hint).toContain('ask FOD WASO');
+  });
+
   it('saves the facts with the version read and hands back the project', async () => {
     await render(PROJECT);
     set('value', '900000,50');

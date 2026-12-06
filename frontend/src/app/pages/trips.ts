@@ -73,14 +73,18 @@ import { tripErrorKey } from '../shared/trip-errors';
               <button type="submit" class="btn btn-primary" [disabled]="busy()">
                 {{ i18n.t('trips.show') }}
               </button>
-              <button
-                type="button"
-                class="btn btn-secondary"
-                [disabled]="busy() || trips().length === 0"
-                (click)="download()"
-              >
-                {{ i18n.t('trips.download') }}
-              </button>
+              <!-- The office downloads the file; a worker's own trips are in their personal data
+                   export, so their page stays simple (decision of 6 December 2026). -->
+              @if (session.user()?.role !== 'employee') {
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [disabled]="busy() || trips().length === 0"
+                  (click)="download()"
+                >
+                  {{ i18n.t('trips.download') }}
+                </button>
+              }
             </div>
           </form>
           @if (message(); as message) {

@@ -8,6 +8,7 @@
  * The attendance rules reuse the official attendance resolver (ADR 0017), so the two never
  * disagree. Pure functions, no I/O.
  */
+import type { SubcontractorCounting } from './company-choices';
 import type { LocalDate } from './dates';
 import type { ContractRole } from './sites';
 import {
@@ -56,6 +57,7 @@ export type ComplianceReason =
   | 'several-subcontractors'
   | 'prior-notice-works'
   | 'engaged-subcontractor'
+  | 'subcontractors-every-level'
   // not applicable
   | 'activity-not-covered'
   | 'below-threshold'
@@ -66,6 +68,7 @@ export type ComplianceReason =
   | 'other-region'
   | 'no-duty-for-party'
   | 'no-subcontractor'
+  | 'below-threshold-direct-only'
   // unknown
   | 'activity-unknown'
   | 'activity-not-modelled'
@@ -120,6 +123,11 @@ export interface SiteFacts {
   readonly priorNotice: boolean | null;
   /** The company's own role in the project's chain; null when the chain does not record it. */
   readonly chainRole: ContractRole | 'client' | null;
+  /**
+   * The company's choice for the "one single subcontractor" exemption (ADR 0045); every level,
+   * the careful reading, when absent. Read from version 3 of the declaration of works.
+   */
+  readonly subcontractorCounting?: SubcontractorCounting;
 }
 
 export type Decision =
@@ -182,8 +190,8 @@ const PROGRAMME_ACT_2026: LegalSource = {
   url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel',
 };
 const PROGRAMME_ACT_2022: LegalSource = {
-  citation: 'Programme Act of 26 December 2022 (cleaning)',
-  url: 'https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/index.htm',
+  citation: 'Programme Act of 26 December 2022, arts. 22 to 48 (cleaning)',
+  url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/12/26/2022043127/justel',
 };
 
 const SOCIAL_SECURITY_ACT_30BIS: LegalSource = {
@@ -203,6 +211,8 @@ const ATTENDANCE_CHECKED_ON: LocalDate = '2026-11-29';
 const CIAO_CLEANING_FROM: LocalDate = '2024-09-01';
 /** The day version 2 of the declaration of works shipped (ADR 0042); it does not reach back. */
 const DECLARATION_V2_FROM: LocalDate = '2026-12-03';
+/** The day version 3, which follows the company's counting choice, shipped (ADR 0045). */
+const DECLARATION_V3_FROM: LocalDate = '2026-12-06';
 /** Art. 31 of the royal decree of 27 December 2007: "lager dan" these amounts is exempt. */
 const DECLARATION_WITHOUT_SUBCONTRACTOR_EUR = 30_000;
 const DECLARATION_ONE_SUBCONTRACTOR_EUR = 5_000;
@@ -284,6 +294,35 @@ function declarationOfWorks(facts: SiteFacts): Decision {
   return notApplicable('below-threshold');
 }
 
+/**
+ * Version 3 of the declaration of works (ADR 0045): as version 2, but one direct subcontractor
+ * with subcontractors of its own is decided by the company's choice instead of staying unknown.
+ * Counting every level, as art. 30bis, § 1, 4°, defines a subcontractor (the default), it is two
+ * or more and the declaration is required. Counting direct subcontractors only, as art. 31 of the
+ * royal decree of 27 December 2007 can be read, it is one; where that leaves the works exempt,
+ * the reason says the careful reading would require the declaration. With only the project's
+ * levels recorded, two levels are at least two subcontractors at every level; one level stays
+ * unknown under either reading, as it may hold one subcontractor or several.
+ */
+function declarationOfWorksByChoice(facts: SiteFacts): Decision {
+  const decided = declarationOfWorks(facts);
+  if (decided.state !== 'unknown' || decided.reason !== 'subcontractor-count-unclear')
+    return decided;
+  const everyLevel = (facts.subcontractorCounting ?? 'every-level') === 'every-level';
+  if (facts.chainRole === null) {
+    // Only the project's levels speak: two or more are two subcontractors at every level.
+    return everyLevel && (facts.projectSubcontractingLevels ?? 0) >= 2
+      ? { state: 'required', reason: 'subcontractors-every-level' }
+      : decided;
+  }
+  if (everyLevel) return { state: 'required', reason: 'subcontractors-every-level' };
+  // Direct subcontractors only: one subcontractor below €5,000, as the version 2 tail decides.
+  const asOne = declarationOfWorks({ ...facts, subcontractors: 'one' });
+  return asOne.state === 'not-applicable' && asOne.reason === 'below-threshold'
+    ? notApplicable('below-threshold-direct-only')
+    : asOne;
+}
+
 /** The rules of this slice. Each obligation keeps every version, oldest first. */
 export const RULES: readonly RuleVersion[] = [
   {
@@ -353,11 +392,25 @@ export const RULES: readonly RuleVersion[] = [
     instruments: [SOCIAL_SECURITY_ACT_30BIS, ROYAL_DECREE_2007_ART_31],
     register: DECLARATION_REGISTER,
     validFrom: DECLARATION_V2_FROM,
-    validUntil: null,
+    validUntil: DECLARATION_V3_FROM,
     validated: true,
     duties: { company: 'declare-works-before-start' },
     timing: { company: 'fifteen-days-before-works-start' },
     decide: declarationOfWorks,
+  },
+  {
+    // ADR 0045: version 2, with the company's choice for counting subcontractors.
+    obligation: 'declaration-of-works',
+    version: 3,
+    jurisdiction: 'federal',
+    instruments: [SOCIAL_SECURITY_ACT_30BIS, ROYAL_DECREE_2007_ART_31],
+    register: DECLARATION_REGISTER,
+    validFrom: DECLARATION_V3_FROM,
+    validUntil: null,
+    validated: true,
+    duties: { company: 'declare-works-before-start' },
+    timing: { company: 'fifteen-days-before-works-start' },
+    decide: declarationOfWorksByChoice,
   },
 ];
 
@@ -525,6 +578,8 @@ export interface EvaluationInputs {
   readonly subcontractors?: Subcontractors | null;
   readonly priorNotice?: boolean | null;
   readonly chainRole?: ContractRole | 'client' | null;
+  /** The company's counting choice since ADR 0045; absent from older records. */
+  readonly subcontractorCounting?: SubcontractorCounting;
 }
 
 /** The facts compared for staleness, in the order a person would read them. */
@@ -543,6 +598,7 @@ const COMPARED: readonly (keyof EvaluationInputs)[] = [
   'subcontractors',
   'priorNotice',
   'chainRole',
+  'subcontractorCounting',
 ];
 
 /** The facts that differ between a kept evaluation and today's; absent kept facts are skipped. */

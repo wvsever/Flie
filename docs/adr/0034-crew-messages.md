@@ -41,3 +41,7 @@ Status: proposed on 4 December 2026 and accepted by the project owner on 5 Decem
 - **Confirmation by default only for safety notes.** **Ask each person to confirm they read it** starts off for an instruction and on for a safety note, and follows the kind when the sender changes it; the sender can still tick or untick it. The server is unchanged: it records what the sender chose.
 - **No checkbox for suggested versions.** The form no longer asks the sender to tick **I read the suggested versions and they say what I mean** before sending. The version keeps its `suggested` mark, which the crew sees with the text, and a plain note under the version says it was suggested and asks the sender to read it. The worker's card now says the translation was suggested and *sent* by the sender, not *checked*, since Flie no longer records a separate check.
 - **The site's usual languages first.** **Add a version in another language** offers first the languages of the latest message sent on the site, then the others, so the usual crew's languages come up without choosing. Nothing is stored for this: the browser reads the site's messages it already shows.
+
+## Note: the language picker only when there is a choice (6 December 2026)
+
+[ADR 0045 amendment of 6 December 2026](0045-company-choices.md#amendment-what-a-workers-phone-shows-6-december-2026): the crew card shows **Show messages in** only when a message has a version in another language. Messages themselves always show (safety; Welfare Act art. 5, royal decree of 25 January 2001).

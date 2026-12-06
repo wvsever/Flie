@@ -1,7 +1,11 @@
+import { INVOICE_ARCHIVE_YEARS } from '../../domain/company-choices';
 import type {
   ExpenseReceipt,
   ExpenseReceiptRow,
   ExpenseReceiptStore,
+  InvoiceCursor,
+  InvoiceFieldCorrection,
+  InvoiceFile,
   ReceiptRejection,
   ResubmissionChange,
 } from '../../application/expense-receipts';
@@ -18,6 +22,8 @@ interface Row {
   amount_cents: number;
   category: ExpenseCategory;
   note: string | null;
+  supplier_name: string | null;
+  invoice_number: string | null;
   object_key: string | null;
   content_type: PhotoType | null;
   size_bytes: number | null;
@@ -51,6 +57,8 @@ const toReceipt = (r: Row): ExpenseReceipt => ({
   amountCents: r.amount_cents,
   category: r.category,
   note: r.note,
+  supplierName: r.supplier_name,
+  invoiceNumber: r.invoice_number,
   objectKey: r.object_key,
   contentType: r.content_type,
   sizeBytes: r.size_bytes,
@@ -140,10 +148,110 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
     return rows.results.map(toRow);
   }
 
+  async listInvoices(
+    from: LocalDate,
+    to: LocalDate,
+    after: InvoiceCursor | null,
+    limit: number,
+  ): Promise<InvoiceFile[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT e.id, e.spent_on, u.display_name AS submitter_name, w.id AS worker_id, e.category,
+           e.amount_cents, s.label AS worksite_label, p.label AS project_label, e.supplier_name,
+           e.invoice_number, e.object_key,
+           e.content_type, e.size_bytes, e.sha256, e.archive_until, e.decided_at
+         FROM expense_receipts e
+         JOIN users u ON u.id = e.submitted_by
+         LEFT JOIN workers w ON w.user_id = e.submitted_by
+         JOIN worksites s ON s.id = e.worksite_id
+         LEFT JOIN projects p ON p.id = s.project_id
+         WHERE e.state = 'approved' AND e.spent_on BETWEEN ?1 AND ?2
+           AND (?3 IS NULL OR e.spent_on > ?3 OR (e.spent_on = ?3 AND e.id > ?4))
+         ORDER BY e.spent_on, e.id LIMIT ?5`,
+      )
+      .bind(from, to, after?.afterDay ?? null, after?.afterId ?? '', limit)
+      .all<{
+        id: string;
+        spent_on: string;
+        submitter_name: string;
+        worker_id: string | null;
+        category: ExpenseCategory;
+        amount_cents: number;
+        worksite_label: string;
+        project_label: string | null;
+        supplier_name: string | null;
+        invoice_number: string | null;
+        object_key: string | null;
+        content_type: PhotoType | null;
+        size_bytes: number | null;
+        sha256: string | null;
+        archive_until: string | null;
+        decided_at: string | null;
+      }>();
+    return rows.results.map((r) => ({
+      id: r.id,
+      spentOn: r.spent_on,
+      submitterName: r.submitter_name,
+      workerId: r.worker_id,
+      category: r.category,
+      amountCents: r.amount_cents,
+      worksiteLabel: r.worksite_label,
+      projectLabel: r.project_label,
+      supplierName: r.supplier_name,
+      invoiceNumber: r.invoice_number,
+      hasFile: r.object_key !== null,
+      contentType: r.object_key === null ? null : r.content_type,
+      sizeBytes: r.object_key === null ? null : r.size_bytes,
+      sha256: r.sha256,
+      archiveUntil: r.archive_until,
+      decidedAt: r.decided_at,
+    }));
+  }
+
+  async invoiceTotals(from: LocalDate, to: LocalDate): Promise<{ count: number; bytes: number }> {
+    const row = await this.db
+      .prepare(
+        `SELECT count(*) AS n,
+           coalesce(sum(CASE WHEN object_key IS NULL THEN 0 ELSE size_bytes END), 0) AS bytes
+         FROM expense_receipts WHERE state = 'approved' AND spent_on BETWEEN ? AND ?`,
+      )
+      .bind(from, to)
+      .first<{ n: number; bytes: number }>();
+    return { count: row?.n ?? 0, bytes: row?.bytes ?? 0 };
+  }
+
+  async recordInvoiceExport(
+    actorId: string,
+    at: string,
+    from: LocalDate,
+    to: LocalDate,
+    count: number,
+  ): Promise<void> {
+    // A company event, kept like other exports: the period and how many invoices it listed.
+    await this.db
+      .prepare(
+        `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+         VALUES (?, ?, 'invoices.export', 'invoice-export', ?, ?,
+           json_object('from', ?, 'to', ?, 'count', ?))`,
+      )
+      .bind(this.newId(), actorId, `${from}/${to}`, at, from, to, count)
+      .run();
+  }
+
   async countOpen(userId: string): Promise<number> {
     const row = await this.db
       .prepare(
         "SELECT count(*) AS n FROM expense_receipts WHERE submitted_by = ? AND state IN ('reserved', 'submitted')",
+      )
+      .bind(userId)
+      .first<{ n: number }>();
+    return row?.n ?? 0;
+  }
+
+  async countToFollow(userId: string): Promise<number> {
+    const row = await this.db
+      .prepare(
+        "SELECT count(*) AS n FROM expense_receipts WHERE submitted_by = ? AND state IN ('submitted', 'rejected')",
       )
       .bind(userId)
       .first<{ n: number }>();
@@ -155,9 +263,9 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
       await this.db
         .prepare(
           `INSERT INTO expense_receipts (id, submitted_by, worksite_id, work_order_id, spent_on,
-             amount_cents, category, note, object_key, content_type, size_bytes, sha256, state,
-             version, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'reserved', 1, ?)`,
+             amount_cents, category, note, supplier_name, invoice_number, object_key, content_type,
+             size_bytes, sha256, state, version, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'reserved', 1, ?)`,
         )
         .bind(
           receipt.id,
@@ -168,6 +276,8 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
           receipt.amountCents,
           receipt.category,
           receipt.note,
+          receipt.supplierName,
+          receipt.invoiceNumber,
           receipt.objectKey,
           receipt.contentType,
           receipt.sizeBytes,
@@ -208,13 +318,30 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
     reason: string | null,
     actorId: string,
     at: string,
+    corrections: readonly InvoiceFieldCorrection[],
   ): Promise<boolean> {
+    const set = (field: InvoiceFieldCorrection['field']): boolean =>
+      corrections.some((change) => change.field === field);
+    const value = (field: InvoiceFieldCorrection['field']): string | null =>
+      corrections.find((change) => change.field === field)?.to ?? null;
+    // The approver's corrections of the invoice fields, each with its value before and after
+    // (ADR 0037 amendment of 6 December 2026); absent when nothing was corrected.
+    const corrected =
+      corrections.length === 0
+        ? null
+        : JSON.stringify(
+            Object.fromEntries(
+              corrections.map((change) => [change.field, { from: change.from, to: change.to }]),
+            ),
+          );
     const [, updated] = await this.db.batch([
       this.db
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
-           SELECT ?, ?, ?, 'expense-receipt', id, ?, json_object('version', version + 1)
-           FROM expense_receipts WHERE id = ? AND state = 'submitted' AND version = ?`,
+           SELECT ?, ?, ?, 'expense-receipt', id, ?,
+             CASE WHEN ?7 IS NULL THEN json_object('version', version + 1)
+               ELSE json_object('version', version + 1, 'corrected', json(?7)) END
+           FROM expense_receipts WHERE id = ?5 AND state = 'submitted' AND version = ?6`,
         )
         .bind(
           this.newId(),
@@ -223,14 +350,36 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
           at,
           id,
           expectedVersion,
+          corrected,
         ),
       this.db
         .prepare(
           `UPDATE expense_receipts SET state = ?, decision_reason = ?, decided_by = ?, decided_at = ?,
-             version = version + 1
-           WHERE id = ? AND state = 'submitted' AND version = ?`,
+             version = version + 1,
+             supplier_name = CASE WHEN ?8 THEN ?9 ELSE supplier_name END,
+             invoice_number = CASE WHEN ?10 THEN ?11 ELSE invoice_number END,
+             -- Approved while the company keeps its invoice archive in Flie (ADR 0045): kept until
+             -- 31 December of the seventh year after the year it was spent.
+             archive_until = CASE
+               WHEN ?1 = 'approved' AND object_key IS NOT NULL
+                 AND EXISTS (SELECT 1 FROM company_choices WHERE id = 1 AND invoice_archive = 1)
+               THEN printf('%04d-12-31', CAST(substr(spent_on, 1, 4) AS INTEGER) + ?7)
+               ELSE archive_until END
+           WHERE id = ?5 AND state = 'submitted' AND version = ?6`,
         )
-        .bind(state, reason, actorId, at, id, expectedVersion),
+        .bind(
+          state,
+          reason,
+          actorId,
+          at,
+          id,
+          expectedVersion,
+          INVOICE_ARCHIVE_YEARS,
+          set('supplierName') ? 1 : 0,
+          value('supplierName'),
+          set('invoiceNumber') ? 1 : 0,
+          value('invoiceNumber'),
+        ),
     ]);
     return (updated?.meta.changes ?? 0) === 1;
   }
@@ -285,7 +434,8 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
         this.db
           .prepare(
             `UPDATE expense_receipts SET worksite_id = ?1, work_order_id = ?2, spent_on = ?3,
-               amount_cents = ?4, category = ?5, note = ?6,
+               amount_cents = ?4, category = ?5, note = ?6, supplier_name = ?15,
+               invoice_number = ?16,
                object_key = CASE WHEN ?7 IS NULL THEN object_key ELSE ?7 END,
                content_type = CASE WHEN ?7 IS NULL THEN content_type ELSE ?8 END,
                size_bytes = CASE WHEN ?7 IS NULL THEN size_bytes ELSE ?9 END,
@@ -307,6 +457,8 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
             image?.sha256 ?? null,
             change.at,
             ...guardValues,
+            details.supplierName,
+            details.invoiceNumber,
           ),
       ]);
       return (updated?.meta.changes ?? 0) === 1;
@@ -334,13 +486,15 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
       .run();
   }
 
-  async expired(before: string, limit: number): Promise<ExpenseReceipt[]> {
+  async expired(before: string, today: string, limit: number): Promise<ExpenseReceipt[]> {
     const rows = await this.db
       .prepare(
         `SELECT * FROM expense_receipts WHERE state IN ('approved', 'rejected') AND decided_at < ?
+           -- The company's invoice archive keeps it until its last day (ADR 0045).
+           AND (archive_until IS NULL OR archive_until < ?)
          ORDER BY decided_at LIMIT ?`,
       )
-      .bind(before, limit)
+      .bind(before, today, limit)
       .all<Row>();
     return rows.results.map(toReceipt);
   }

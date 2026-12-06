@@ -231,7 +231,7 @@ describe('MyWorkOrders', () => {
     http.expectOne('/api/v1/me/work-orders').flush({ workOrders: [] });
     await settle(fixture);
     // The order left the worker's list; its refusal is still shown, by title, until discarded.
-    expect(root.textContent).toContain('No work orders for today.');
+    expect(root.textContent).not.toContain('No work orders for today.');
     const alert = root.querySelector('[role="alert"]')?.textContent ?? '';
     expect(alert).toContain('“Someone else’s job” is no longer in your work orders.');
     expect(alert).toContain('Start was not accepted: You do not have permission to do this.');
@@ -294,9 +294,10 @@ describe('MyWorkOrders', () => {
     expect(() => button(root, 'Mark complete')).toThrow();
   });
 
-  it('says when there is nothing for today', async () => {
+  it('shows no card when there is nothing for today', async () => {
     await render([]);
-    expect(root.textContent).toContain('No work orders for today.');
+    expect(root.querySelector('#my-wo-heading')).toBeNull();
+    expect(root.textContent).not.toContain('No work orders for today.');
   });
 });
 

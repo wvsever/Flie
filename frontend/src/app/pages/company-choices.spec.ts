@@ -1,0 +1,251 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { settle } from '../testing/settle';
+import { CompanyChoicesPage, type CompanyChoices } from './company-choices';
+
+const DEFAULTS: CompanyChoices = {
+  subcontractorCounting: 'every-level',
+  agencyAttendance: 'rsz-service',
+  withholdingYears: 7,
+  withholdingEvidence: 'optional',
+  invoiceArchive: false,
+  workerInvoiceFields: false,
+  workerExpenseReceipts: false,
+  workerTimeOff: false,
+  workerSnags: false,
+  workerTrips: false,
+  workerMaterials: false,
+  workerSignature: false,
+  changes: {
+    subcontractorCounting: null,
+    agencyAttendance: null,
+    withholding: null,
+    invoiceArchive: null,
+    workerInvoiceFields: null,
+    workerScreens: null,
+  },
+  version: 0,
+};
+
+describe('CompanyChoicesPage', () => {
+  let fixture: ComponentFixture<CompanyChoicesPage>;
+  let http: HttpTestingController;
+  let root: HTMLElement;
+
+  /** Checks the next run would delete: 5 with 1 to 3 years, 1 with 4 to 7, none with more. */
+  const PREVIEW = {
+    today: '2026-12-06',
+    years: 7,
+    deletable: Array.from({ length: 30 }, (_, index) => (index < 3 ? 5 : index < 7 ? 1 : 0)),
+  };
+
+  async function render(
+    choices: CompanyChoices = DEFAULTS,
+    preview: typeof PREVIEW | null = PREVIEW,
+  ): Promise<void> {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(CompanyChoicesPage);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/company-choices').flush(choices);
+    http.expectOne('/api/v1/retention-policy').flush({ receiptYears: 7 });
+    const retention = http.expectOne('/api/v1/withholding-check-retention');
+    if (preview === null)
+      retention.flush(
+        { type: 'about:blank', status: 403 },
+        { status: 403, statusText: 'Forbidden' },
+      );
+    else retention.flush(preview);
+    http.expectOne('/api/v1/payroll-policy').flush({ agencyWorkers: 'leave-out', version: 0 });
+    await settle(fixture);
+    root = fixture.nativeElement as HTMLElement;
+  }
+
+  const radio = (name: string, value: string): HTMLInputElement => {
+    const input = root.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
+    if (input === null) throw new Error(`no ${name}=${value}`);
+    return input;
+  };
+
+  afterEach(() => {
+    http.verify();
+    fixture.destroy();
+  });
+
+  it('shows each question with the law, the default marked and who can answer it', async () => {
+    await render();
+    const headings = [...root.querySelectorAll('h2')].map((h) => h.textContent.trim());
+    expect(headings).toEqual([
+      'Declaration of works: “one single subcontractor”',
+      'Official attendance of agency and posted workers',
+      'Withholding checks: how long, and evidence',
+      'Invoices: Flie as the company’s archive',
+      'Receipts: supplier and invoice number from workers',
+      'What a worker’s phone shows',
+      'How long decided expense receipts are kept',
+      'Agency workers in the payroll file',
+    ]);
+    expect(radio('subcontractorCounting', 'every-level').checked).toBe(true);
+    expect(radio('subcontractorCounting', 'every-level').closest('label')?.textContent).toContain(
+      'default',
+    );
+    expect(
+      radio('subcontractorCounting', 'direct-only').closest('label')?.textContent,
+    ).not.toContain('default');
+    expect(root.textContent).toContain('Art. 30bis, § 1, 4°');
+    expect(root.textContent).toContain('Who can answer this for your company');
+    expect(root.textContent).toContain('Not changed yet: Flie uses the default.');
+    expect(root.textContent).toContain('Now: 7 years after the year of the decision.');
+    expect(root.textContent).toContain('Now: Leave them out and list them as paid by the agency');
+    // A worker's form stays short by default (decision of 6 December 2026).
+    expect(radio('workerInvoiceFields', 'false').checked).toBe(true);
+    expect(radio('workerInvoiceFields', 'false').closest('label')?.textContent).toContain(
+      'default',
+    );
+    // Every extra card on a worker's phone is off by default (decision of 6 December 2026).
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+    expect(boxes.map((box) => box.name)).toEqual([
+      'workerExpenseReceipts',
+      'workerTimeOff',
+      'workerSnags',
+      'workerTrips',
+      'workerMaterials',
+      'workerSignature',
+    ]);
+    expect(boxes.every((box) => !box.checked)).toBe(true);
+    expect(boxes.map((box) => box.closest('label')?.textContent.trim())).toEqual([
+      'Workers hand in expense receipts',
+      'Workers ask for time off in Flie',
+      'Workers see and record snags',
+      'Drivers record trips on the phone',
+      'Workers book material on work orders',
+      'Customer signs on the worker’s phone',
+    ]);
+    // The invoices for a period, on or off (ADR 0045 amendment).
+    expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
+      '/settings/invoices',
+    );
+  });
+
+  it('saves every choice against the version read and shows who changed it', async () => {
+    await render();
+    radio('subcontractorCounting', 'direct-only').click();
+    radio('invoiceArchive', 'true').click();
+    radio('workerInvoiceFields', 'true').click();
+    for (const name of ['workerTimeOff', 'workerSignature'])
+      root.querySelector<HTMLInputElement>(`input[type="checkbox"][name="${name}"]`)?.click();
+    fixture.detectChanges();
+    expect(root.querySelector('[data-archive-note]')?.textContent).toContain(
+      'Keep paper originals',
+    );
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toEqual({
+      subcontractorCounting: 'direct-only',
+      agencyAttendance: 'rsz-service',
+      withholdingYears: 7,
+      withholdingEvidence: 'optional',
+      invoiceArchive: true,
+      workerInvoiceFields: true,
+      workerExpenseReceipts: false,
+      workerTimeOff: true,
+      workerSnags: false,
+      workerTrips: false,
+      workerMaterials: false,
+      workerSignature: true,
+      version: 0,
+    });
+    request.flush({
+      ...DEFAULTS,
+      subcontractorCounting: 'direct-only',
+      invoiceArchive: true,
+      changes: {
+        ...DEFAULTS.changes,
+        subcontractorCounting: { at: '2026-12-06T09:00:00Z', byName: 'Alex Admin' },
+      },
+      version: 1,
+    });
+    await settle(fixture);
+    expect(root.textContent).toContain('Choices saved.');
+    expect(root.textContent).toContain('by Alex Admin.');
+    expect(root.textContent).toContain('Switching this off later deletes nothing');
+  });
+
+  it('does not save a period outside 1 to 30 years', async () => {
+    await render();
+    const years = root.querySelector<HTMLInputElement>('#withholding-years');
+    if (years === null) throw new Error('no years');
+    years.value = '31';
+    years.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(true);
+  });
+
+  it('shows the stored choices again after someone else saved in between', async () => {
+    await render();
+    radio('agencyAttendance', 'flie').click();
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    http
+      .expectOne({ method: 'PUT', url: '/api/v1/company-choices' })
+      .flush(
+        { type: 'about:blank', status: 409, reason: 'stale-version' },
+        { status: 409, statusText: 'Conflict' },
+      );
+    await settle(fixture);
+    http.expectOne('/api/v1/company-choices').flush({ ...DEFAULTS, version: 2 });
+    await settle(fixture);
+    expect(radio('agencyAttendance', 'rsz-service').checked).toBe(true);
+    expect(root.querySelector('[role="alert"]')).not.toBeNull();
+  });
+
+  describe('withholding check retention', () => {
+    const typeYears = (value: string): void => {
+      const years = root.querySelector<HTMLInputElement>('#withholding-years');
+      if (years === null) throw new Error('no years');
+      years.value = value;
+      years.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    const effect = (): string | undefined =>
+      root.querySelector('[data-withholding-effect]')?.textContent.trim();
+
+    it('says how the years are counted and what the next run deletes with the years stored', async () => {
+      await render();
+      expect(root.querySelector('[data-withholding-rule]')?.textContent).toContain(
+        'kept until 31 December, 7 years after the year it was consulted',
+      );
+      expect(effect()).toBe(
+        'With 7 years, the next nightly cleanup deletes 1 check consulted before 1 January 2019. Saving deletes nothing by itself.',
+      );
+      expect(root.querySelector('#withholding-years')?.getAttribute('aria-describedby')).toContain(
+        'withholding-years-effect',
+      );
+    });
+
+    it('updates the count as the years are lowered or raised, before anything is saved', async () => {
+      await render();
+      typeYears('2');
+      expect(effect()).toBe(
+        'With 2 years, the nightly cleanup deletes 5 checks consulted before 1 January 2024, from the next night on and at most 100 a night. Saving deletes nothing by itself.',
+      );
+      typeYears('10');
+      expect(effect()).toBe('With 10 years, the next nightly cleanup deletes no checks.');
+      typeYears('31');
+      expect(effect()).toBeUndefined();
+      // Nothing was sent: the count is worked out in the browser from the one preview.
+      http.expectNone({ method: 'PUT', url: '/api/v1/company-choices' });
+    });
+
+    it('shows the card without a count when the preview is refused', async () => {
+      await render(DEFAULTS, null);
+      expect(effect()).toBeUndefined();
+      expect(root.querySelector('[data-withholding-rule]')?.textContent).toContain('31 December');
+    });
+  });
+});

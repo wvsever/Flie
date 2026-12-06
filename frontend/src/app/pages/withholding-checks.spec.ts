@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { settle } from '../testing/settle';
 import type { WithholdingCheck, WithholdingListing } from './withholding-check-rules';
 import { WithholdingChecks } from './withholding-checks';
@@ -52,9 +53,10 @@ describe('WithholdingChecks', () => {
   async function render(
     listing: WithholdingListing = LISTING,
     query: { number?: string; name?: string; project?: string } = {},
+    evidence: 'optional' | 'every-check' = 'optional',
   ): Promise<void> {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(WithholdingChecks);
@@ -64,6 +66,10 @@ describe('WithholdingChecks', () => {
     if (query.project !== undefined) fixture.componentRef.setInput('project', query.project);
     fixture.detectChanges();
     http.expectOne('/api/v1/withholding-checks').flush(listing);
+    // The company's choices (ADR 0045): advice only.
+    http
+      .expectOne('/api/v1/company-choices')
+      .flush({ withholdingYears: 7, withholdingEvidence: evidence });
     await settle(fixture);
     root = fixture.nativeElement as HTMLElement;
   }
@@ -266,7 +272,7 @@ describe('WithholdingChecks', () => {
     const [electrics, facades, roofer] = rows();
     expect(roofer).toContain('Project: Flats (synthetic)');
     const note =
-      'No project links this company. A check is only allowed for a company you have or are considering a contract with.';
+      'No project links this company. From 1 January 2027, RSZ’s data may be consulted only about a company you have or are considering a contract with (Act of 27 June 1969, art. 12, § 4).';
     expect(electrics).toContain(note);
     // Known only from its checks: still listed, with the note.
     expect(facades).toContain(note);
@@ -353,5 +359,21 @@ describe('WithholdingChecks', () => {
       );
     await settle(fixture);
     expect(text()).toContain('This project no longer exists. Choose another one.');
+  });
+
+  it('reminds of evidence when the company asks for it on every check, and still saves', async () => {
+    await render(LISTING, {}, 'every-check');
+    expect(root.querySelector('[data-evidence-reminder]')?.textContent).toContain(
+      'You can still save without it.',
+    );
+    expect(root.querySelector('[data-kept-years]')?.textContent).toContain('7 years');
+    type('#check-evidence', 'SYNTH-CHECK-0009');
+    fixture.detectChanges();
+    expect(root.querySelector('[data-evidence-reminder]')).toBeNull();
+  });
+
+  it('says nothing about evidence by default', async () => {
+    await render();
+    expect(root.querySelector('[data-evidence-reminder]')).toBeNull();
   });
 });

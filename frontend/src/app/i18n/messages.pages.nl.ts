@@ -97,7 +97,7 @@ export const pagesNl: PageMessages = {
     'Er kwam geen antwoord, dus het is misschien wel of niet geregistreerd. Probeer nu opnieuw: dezelfde registratie wordt verstuurd, nooit een tweede.',
   'official.retry': 'Opnieuw proberen',
   'official.tooOld':
-    'Te laat: een officiële registratie moet de dienst binnen 10 minuten bereiken, dus er is niets geregistreerd. Registreer met de officiële link of QR-code van de werf en verwittig je verantwoordelijke.',
+    'Te laat: Flie verstuurt een officiële registratie alleen tot 10 minuten na de tik, dus er is niets geregistreerd. Registreer met de officiële link of QR-code van de werf en verwittig je verantwoordelijke.',
   'official.notPlanned':
     'Je bent vandaag niet op deze werf ingepland, dus Flie registreerde niets. Registreer met de officiële link of QR-code van de werf en verwittig je verantwoordelijke.',
   'official.notEnabled':
@@ -288,6 +288,146 @@ export const pagesNl: PageMessages = {
     'Een deel van deze week is op werven waar je geen ploegleider bent; een beheerder keurt die goed.',
   'time.handIn': 'Deze week indienen',
   'time.handedIn': 'Week ingediend om na te kijken.',
+  'plan.catchUpRestLink': 'Inhaalrust voor zondags- en feestdagwerk',
+  'plan.catchUpRest': 'Inhaalrustdag (telt als rust gegeven voor zondags- of feestdagwerk)',
+  'plan.catchUpRestShort': 'Inhaalrust',
+  'catchUp.back': 'Planning',
+  'catchUp.title': 'Inhaalrust',
+  'catchUp.intro':
+    'Rust verschuldigd voor zondags- en feestdagwerk in de geregistreerde tijd van de laatste zes weken, met de dag waartegen ze gegeven moet zijn. Een geplande afwezigheid gemarkeerd als inhaalrustdag, of een goedgekeurde aanvraag voor inhaalrust, telt als gegeven. Alleen advies: niets wordt geweigerd, betaald of aangegeven.',
+  'catchUp.summary': 'Te laat: {overdue} · Open: {open} · Gegeven: {granted}',
+  'catchUp.none': 'Geen zondags- of feestdagwerk geregistreerd in de laatste zes weken.',
+  'catchUp.loading': 'De geregistreerde tijd wordt gelezen…',
+  'catchUp.workedSunday': '{day}: {hours} zondagsarbeid',
+  'catchUp.workedHoliday': '{day}: {hours} gewerkt op {name}',
+  'catchUp.owedSundayFull':
+    'Als de zondagsarbeid toegestaan was, een volle dag inhaalrust tegen {date} (Arbeidswet, art. 16).',
+  'catchUp.owedSundayHalf':
+    'Als de zondagsarbeid toegestaan was, minstens een halve dag inhaalrust tegen {date} (Arbeidswet, art. 16).',
+  'catchUp.owedHolidayFull': 'Een volle dag inhaalrust tegen {date} (Feestdagenwet, art. 11).',
+  'catchUp.owedHolidayHalf':
+    'Minstens een halve dag inhaalrust tegen {date} (Feestdagenwet, art. 11).',
+  'catchUp.next':
+    'Plan een afwezigheid op de planning en vink Inhaalrustdag aan, of keur de aanvraag voor inhaalrust van de werknemer goed.',
+  'catchUp.open': 'Open',
+  'catchUp.overdue': 'Te laat',
+  'catchUp.granted': 'Gegeven op {date}',
+  'catchUp.source':
+    'Arbeidswet van 16 maart 1971, art. 16, en Feestdagenwet van 4 januari 1974, art. 11, zoals het project ze las; niet nagekeken door een specialist. Flie weet niet of een afwijking of een sectorakkoord een andere regel oplegt, en telt geen bouwinhaalrust onder koninklijk besluit nr. 213.',
+  'timesheets.yearlyLink': 'Uren per jaar (bouw): zaterdaguren en uren boven de grenzen',
+  'arrangements.yearlyLink':
+    'Uren per jaar (bouw): de tellingen van koninklijk besluit nr. 213 voor dit jaar',
+  'yearly.back': 'Uren',
+  'yearly.title': 'Uren per jaar (bouw)',
+  'yearly.intro':
+    'Alleen advies, voor een bedrijf onder paritair comité 124 (bouw). Geteld uit de geregistreerde tijd, goedgekeurd of niet, zoals bij Uren. Flie kan niet weten welke uren bijkomende uren waren onder art. 7 § 1 en niet een andere afwijking zoals vrijwillige overuren (Arbeidswet, art. 25bis), dus telt het alle tijd boven de grenzen van art. 19. Een geregistreerde 9-urendag verhoogt de daggrens. Niets wordt betaald, geweigerd of aangegeven.',
+  'yearly.year': 'Jaar',
+  'yearly.loading': 'De geregistreerde tijd van het jaar wordt gelezen…',
+  'yearly.summary':
+    'Medewerkers: {workers} · Boven 96 zaterdaguren: {saturday} · Boven 130 uur: {union} · Boven 180 uur: {extra}',
+  'yearly.none': 'Dit jaar geen geregistreerde tijd boven de grenzen of op zaterdag.',
+  'yearly.saturday': 'Zaterdaguren: {hours} van 96',
+  'yearly.counted': 'Uren boven de grenzen, zaterdagen inbegrepen: {hours} van 180',
+  'yearly.aboveSaturday': 'Boven de 96 zaterdaguren per jaar.',
+  'yearly.aboveExtra': 'Boven de 180 uur per jaar.',
+  'yearly.aboveUnion':
+    'Boven 130 uur: voor de eerste 130 uur is het voorafgaand akkoord van de vakbondsafvaardiging nodig, of, waar er geen is, wordt de voorzitter van het paritair comité ingelicht; boven 130 uur gelden de voorwaarden van § 2.',
+  'yearly.longDays': 'Meer dan 1:30 boven de daggrens op: {dates}',
+  'yearly.source':
+    'Koninklijk besluit nr. 213 van 26 september 1983, art. 7, zoals het project het las; niet nagekeken door een specialist.',
+  'workingTime.hint': 'Opmerkingen over arbeidstijd uit de dagtotalen: {count}',
+  'workingTime.title': 'Opmerkingen over arbeidstijd',
+  'workingTime.intro':
+    'Advies uit de geregistreerde tijd, getoetst aan de Arbeidswet. Niets wordt geweigerd, betaald of aangegeven. Flie kent alleen de afwijkingen die het bedrijf als arbeidstijdregeling vastlegde.',
+  'workingTime.none': 'Geen opmerkingen voor deze week.',
+  'workingTime.source':
+    'Arbeidswet van 16 maart 1971 en Feestdagenwet van 4 januari 1974, zoals het project ze las; niet nagekeken door een specialist.',
+  'workingTime.dayCeiling': '{day}: {hours}, boven de grens van 11 uur (art. 27)',
+  'workingTime.weekCeiling': '{hours} deze week, boven de grens van 50 uur (art. 27)',
+  'workingTime.dayNormal': 'Meer dan 8 uur op {count} dagen: {days} (art. 19)',
+  'workingTime.weekNormal': '{hours} deze week, meer dan 40 uur (art. 19)',
+  'workingTime.shortRest':
+    '{day}: {hours} rust voor de eerste start, minder dan 11 uur (art. 38ter)',
+  'workingTime.noBreak': '{day}: {hours} zonder pauze (art. 38quater)',
+  'workingTime.sunday': '{day}: {hours} zondagsarbeid (art. 11)',
+  'workingTime.holiday': '{day}: {hours} gewerkt op {name}',
+  'workingTime.night': 'Arbeid tussen 20 en 6 uur op {days} (art. 35)',
+  'workingTime.open': '{day}: een registratie staat nog open, dus die tijd telt niet mee',
+  'workingTime.next.ceiling':
+    'Alleen toegestaan bij een ongeval of dringende arbeid. Controleer de registraties.',
+  'workingTime.next.derogation':
+    'Ga na of een afwijking geldt, zoals een sectorakkoord of het arbeidsreglement.',
+  'workingTime.next.break':
+    'Een pauze is verplicht zodra het werk langer dan zes uur duurt. Controleer de registraties.',
+  'workingTime.next.sundayFull':
+    'Zondagsarbeid mag alleen in de gevallen die de wet noemt; geldt er een, dan is een volle dag inhaalrust verschuldigd tegen {date} (art. 16).',
+  'workingTime.next.sundayHalf':
+    'Zondagsarbeid mag alleen in de gevallen die de wet noemt; geldt er een, dan is minstens een halve dag inhaalrust verschuldigd tegen {date} (art. 16).',
+  'workingTime.next.holiday':
+    'Inhaalrust is verschuldigd binnen zes weken, tegen {date} (Feestdagenwet, art. 11).',
+  'workingTime.next.night':
+    'Nachtarbeid mag alleen in de gevallen die de wet noemt. Ga na of er een geldt.',
+  'workingTime.next.open':
+    'Voeg hieronder de ontbrekende stop toe, of vraag de werknemer de registratie te stoppen.',
+  'workingTime.arrangementsLink': 'Arbeidstijdregelingen',
+  'workingTime.dayNine':
+    'Meer dan 9 uur op {count} dagen: {days} (de dag van 9 uur van het bedrijf, art. 20)',
+  'workingTime.companyWeek':
+    '{hours} deze week, meer dan de normale week van het bedrijf van {normal}',
+  'workingTime.saturday': '{day}: {hours} zaterdagwerk',
+  'workingTime.next.overtime':
+    'Het akkoord vrijwillige overuren van de werknemer vanaf {date} geldt als de extra uren op vraag van de werknemer waren (art. 25bis): hoogstens 360 uur per jaar, die Flie niet telt.',
+  'workingTime.next.companyWeek':
+    'Binnen de 40 uur van de wet. Ga na hoe het arbeidsreglement of het sectorakkoord deze uren compenseert; Flie berekent geen loon.',
+  'workingTime.next.saturday':
+    'In de bouw (PC 124) vragen zaterdaguren een schriftelijk, vrijwillig akkoord van de werknemer dat op de werf ligt, hoogstens 96 uur per jaar (koninklijk besluit nr. 213, art. 7 § 2). Leg een getekend akkoord vast als arbeidstijdregeling.',
+  'workingTime.next.saturdayAgreement':
+    'Het zaterdagakkoord van de werknemer vanaf {date} geldt (koninklijk besluit nr. 213, art. 7 § 2): hoogstens 96 uur per jaar, die Flie niet telt.',
+  'arrangements.back': 'Instellingen',
+  'arrangements.title': 'Arbeidstijdregelingen',
+  'arrangements.linkHint':
+    'de afwijkingen waarop het bedrijf zich beroept, voor de arbeidstijdopmerkingen',
+  'arrangements.intro':
+    'De afwijkingen waarop het bedrijf zich beroept, met hun data. Ze veranderen de woorden van de arbeidstijdopmerkingen bij Uren, nooit de getelde uren, een goedkeuring of een export. Flie controleert er geen: bewaar de getekende documenten en het arbeidsreglement waar de wet het vraagt.',
+  'arrangements.listTitle': 'Vastgelegde regelingen',
+  'arrangements.none':
+    'Geen regelingen vastgelegd: de opmerkingen zeggen "ga na of een afwijking geldt".',
+  'arrangements.referenceShown': 'Bewaard: {reference}',
+  'arrangements.remove': 'Verwijderen',
+  'arrangements.removeOne': '{name} verwijderen, {period}',
+  'arrangements.addTitle': 'Een regeling toevoegen',
+  'arrangements.kind': 'Regeling',
+  'arrangements.kind.normal-week': 'Normale week van het bedrijf',
+  'arrangements.kind.nine-hour-day': 'Dag van 9 uur',
+  'arrangements.kind.overtime-agreement': 'Akkoord vrijwillige overuren',
+  'arrangements.kind.saturday-agreement': 'Zaterdagakkoord',
+  'arrangements.hint.normal-week':
+    'Een normale week van minder dan 40 uur, zoals het arbeidsreglement of een sectorakkoord die vastlegt. Een week daarboven, maar binnen 40 uur, krijgt een opmerking.',
+  'arrangements.hint.nine-hour-day':
+    'Dagen tot 9 uur, als de week naast zondag een halve of een hele rustdag heeft (Arbeidswet, art. 20 § 1). Opmerkingen beginnen boven 9 uur.',
+  'arrangements.hint.overtime-agreement':
+    'Het schriftelijk akkoord van de werknemer om vrijwillige overuren te presteren, hoogstens 360 uur per jaar (Arbeidswet, art. 25bis). De opmerkingen boven 8 en 40 uur noemen het.',
+  'arrangements.hint.saturday-agreement':
+    'Het schriftelijk, vrijwillig akkoord van de werknemer om op zaterdag te werken, bewaard op de werf, hoogstens 96 uur per jaar (koninklijk besluit nr. 213, art. 7 § 2, bouw).',
+  'arrangements.worker': 'Werknemer',
+  'arrangements.workerChoose': 'Kies een werknemer',
+  'arrangements.unknownWorker': 'een voormalige werknemer',
+  'arrangements.hours': 'Uren per week',
+  'arrangements.weekHours': '{hours} per week',
+  'arrangements.from': 'Vanaf',
+  'arrangements.until': 'Tot en met',
+  'arrangements.untilHint':
+    'Laat leeg zolang ze loopt. Om ze te beëindigen, verwijder ze en voeg ze opnieuw toe met haar laatste dag.',
+  'arrangements.reference': 'Waar het document bewaard wordt (optioneel)',
+  'arrangements.referenceHint': 'Bijvoorbeeld de map op kantoor. Er wordt geen bestand opgeladen.',
+  'arrangements.add': 'Toevoegen',
+  'arrangements.added': '{name} toegevoegd.',
+  'arrangements.removed': '{name} verwijderd.',
+  'arrangements.since': 'Vanaf {from}',
+  'arrangements.period': '{from} tot {until}, afgelopen',
+  'arrangements.periodRunning': '{from} tot {until}',
+  'arrangements.source':
+    'Arbeidswet van 16 maart 1971, art. 19, 20 en 25bis, en koninklijk besluit nr. 213, art. 7, zoals het project ze las; niet nagekeken door een specialist.',
   'corrections.open': 'Corrigeren',
   'corrections.entries': 'Registraties deze week',
   'corrections.added': 'toegevoegd door een nakijker',
@@ -462,7 +602,7 @@ export const pagesNl: PageMessages = {
   'compliance.reason.several-subcontractors':
     'Het bedrijf deed op dit project een beroep op twee of meer onderaannemers: geen enkel bedrag is vrijgesteld.',
   'compliance.reason.prior-notice-works':
-    'Voor de werken is een voorafgaande kennisgeving volgens de Welzijnswet nodig, dus geldt de vrijstelling onder de drempels niet.',
+    'Voor de werken is een voorafgaande kennisgeving volgens de Welzijnswet nodig. Flie past de vrijstelling onder de drempels dan niet toe (art. 30bis, § 9); de gelezen teksten beslechten dit niet.',
   'compliance.reason.engaged-subcontractor':
     'Het bedrijf deed als onderaannemer zelf een beroep op een onderaannemer op dit project.',
   'compliance.reason.no-subcontractor':
@@ -476,7 +616,7 @@ export const pagesNl: PageMessages = {
   'compliance.reason.subcontractors-unknown':
     'Noch de keten van bedrijven noch de onderaannemingsniveaus van het project zijn vastgelegd.',
   'compliance.reason.subcontractor-count-unclear':
-    'Onder € 5.000 hangt het ervan af of de onderaannemers van een onderaannemer meetellen, wat de wet niet regelt.',
+    'Onder € 5.000 hangt het ervan af of de onderaannemers van een onderaannemer meetellen, wat de gelezen teksten niet regelen (koninklijk besluit van 27 december 2007, art. 31).',
   'compliance.reason.prior-notice-unknown':
     'Onder de drempels hangt het ervan af of de werken een voorafgaande kennisgeving volgens de Welzijnswet nodig hebben, wat niet vastgelegd is.',
   'compliance.reason.activity-unknown':
@@ -602,11 +742,11 @@ export const pagesNl: PageMessages = {
   'signature.refused.other': 'De handtekening is geweigerd.',
   'compliance.timing.before-work-each-day': 'Uiterlijk: elke werkdag, voor het werk begint.',
   'compliance.timing.in-real-time':
-    'Uiterlijk: op het moment zelf; de dienst weigert een registratie die meer dan 10 minuten te laat is.',
+    'Uiterlijk: op het moment zelf. Flie verstuurt een registratie alleen tot 10 minuten na de tik.',
   'compliance.timing.fifteen-days-before-works-start':
-    'Uiterlijk: minstens 15 kalenderdagen voor de werken op een bouwplaats beginnen, zoals de RSZ vraagt.',
+    'Uiterlijk: voor de werken beginnen (wet van 27 juni 1969, art. 30bis, § 7). De pagina van de RSZ vraagt minstens 15 kalenderdagen vooraf op een bouwplaats; niet nagekeken in een bewaarde tekst.',
   'myDuties.realTime':
-    'Registreer op het moment zelf: een registratie die meer dan 10 minuten te laat is, wordt geweigerd en kan niet meer verbeterd worden.',
+    'Registreer op het moment zelf. Flie verstuurt een registratie alleen tot 10 minuten na de tik; een latere wordt niet verstuurd.',
   'copy.show': 'Kopie voor de klant',
   'copy.hide': 'Kopie verbergen',
   'copy.title': 'Afgewerkt werk, getekend door de klant',
@@ -810,7 +950,7 @@ export const pagesNl: PageMessages = {
     'Niet officieel en niet bindend: de webpagina van een sociaal secretariaat noemt {date} voor de bouwsector; geen officiële tekst bevestigt dat.',
   'replacement.title': 'Feestdagen die een vervangingsdag nodig hebben in {year}',
   'replacement.intro':
-    'Een feestdag op een zondag of een gewone inactiviteitsdag wordt vervangen door een gewone activiteitsdag. Tenzij het paritair comité, de ondernemingsraad of de werknemers een andere dag kozen, is dat de eerste gewone activiteitsdag na de feestdag (wet van 4 januari 1974 betreffende de feestdagen, art. 6 tot 9). Flie stelt die dag voor; je voegt hem toe, of een andere dag, en de planning behandelt hem als vrije dag.',
+    'Een feestdag op een zondag of een gewone inactiviteitsdag wordt vervangen door een gewone activiteitsdag. Tenzij een andere dag werd vastgesteld door het paritair comité (pas zodra een koninklijk besluit dat algemeen verbindend verklaart), de ondernemingsraad, de vakbondsafvaardiging of de werknemers, of bij individueel akkoord, is dat de eerste gewone activiteitsdag na de feestdag (wet van 4 januari 1974 betreffende de feestdagen, art. 6 tot 9). Flie stelt die dag voor; je voegt hem toe, of een andere dag, en de planning behandelt hem als vrije dag.',
   'replacement.usualDaysOff': 'Gewone inactiviteitsdagen naast zondag',
   'replacement.onSunday': '{date}, een zondag',
   'replacement.onUsualDayOff': '{date}, een gewone inactiviteitsdag',
@@ -1081,7 +1221,7 @@ export const pagesNl: PageMessages = {
   'absence.reason.entered-in-error': 'Per vergissing ingevoerd',
   'absence.reason.other': 'Andere reden',
   'absence.notHolidayDays':
-    'Feestdagen, de dagen die ze vervangen, de rustdagen van de sector, zondagen en je gewone inactiviteitsdagen binnen de periode tellen niet als vakantiedagen. Flie telt geen vakantiedagen; dat doen het bedrijf en zijn sociaal secretariaat.',
+    'Feestdagen, de dagen die ze vervangen, de rustdagen van de sector, zondagen en je gewone inactiviteitsdagen binnen de periode tellen niet als vakantiedagen, al mag per schijf van zes vakantiedagen één gewone inactiviteitsdag toch als vakantiedag tellen, tenzij het paritair comité anders beslist (koninklijk besluit van 30 maart 1967, art. 68). Flie telt geen vakantiedagen; dat doen het bedrijf en zijn sociaal secretariaat.',
   'absence.namedDays':
     'In de bedrijfskalender binnen deze periode, niet geteld als vakantiedagen: {days}.',
   'absence.namedDay.public-holiday': '{date}: {name} (feestdag)',
@@ -1418,7 +1558,7 @@ export const pagesNl: PageMessages = {
   'projectScope.valueHint':
     'Het totaal van al je contracten voor de werken op deze werf, zonder btw; voor doorlopende werken zonder vast einde het jaarbedrag. Splits één opdracht niet over meerdere projecten.',
   'projectScope.priorNoticeHint':
-    'Ja voor een werf van meer dan 30 werkdagen met meer dan 20 werknemers tegelijk, of meer dan 500 mandagen, voor werken met verhoogd risico gedurende meer dan vijf werkdagen, of voor asbestverwijdering. Niet zeker: laat het niet vastgelegd.',
+    'Ja voor een werf van meer dan 30 werkdagen met meer dan 20 werknemers tegelijk, of meer dan 500 mandagen, voor werken met verhoogd risico gedurende meer dan vijf werkdagen, voor asbestverwijdering, of voor het eerste gebruik van biologische agentia van groep 2 tot 4. Of ander werk, zoals werk onder overdruk of met ioniserende straling, een kennisgeving vraagt, is onbekend: vraag het aan de FOD WASO. Niet zeker: laat het niet vastgelegd.',
   'projectScope.role': 'Je bedrijf is',
   'projectScope.levels': 'Onderaanneming onder je bedrijf',
   'projectScope.priorNotice':
@@ -1999,7 +2139,7 @@ export const pagesNl: PageMessages = {
   'safety.exemptionChoice': 'Grond (optioneel)',
   'safety.exemptionChoice.own': 'Eigen woorden',
   'safety.exemptionChoice.other-training':
-    'Attest van een andere opleiding met dezelfde inhoud (art. 50bis § 2), bewijs nodig',
+    'Attest dat de kennis via een andere opleiding werd verworven (art. 50bis § 2), bewijs nodig',
   'safety.exemptionChoice.experience':
     'Vijf jaar ervaring op bouwplaatsen in de laatste tien jaar (art. 50bis § 2), bewijs nodig',
   'safety.exemptionChoice.established-abroad':
@@ -2016,7 +2156,7 @@ export const pagesNl: PageMessages = {
   'siteSafety.decreeAsks':
     'Het koninklijk besluit vraagt dit op een tijdelijke of mobiele bouwplaats: {kind} ({citation}). AI-lezing van de bewaarde tekst, geen juridisch advies. Een waarschuwing blokkeert nooit.',
   'safety.refresher.source':
-    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026; ze bindt de werkgevers van PC 124 vijftien dagen na de bekendmaking in het Belgisch Staatsblad (wet van 5 december 1968, art. 26); datum van bekendmaking niet vastgelegd; of een koninklijk besluit ze algemeen verbindend verklaarde, is niet vastgelegd; AI-lezing, geen juridisch advies.',
+    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026 en algemeen verbindend verklaard bij koninklijk besluit van 3 september 2026 (Belgisch Staatsblad van 28 september 2026); voor arbeiders van werkgevers van PC 124; de cao treedt in werking op 1 april 2026 (art. 5) en het besluit vermeldt zelf geen datum van inwerkingtreding; AI-lezing, geen juridisch advies.',
   'safety.refresher.past': 'Opfrissing PC 124 te volgen sinds {date}.',
   'safety.refresher.soon': 'Opfrissing PC 124 te volgen binnen 30 dagen, tegen {date}.',
   'safety.refresher.later': 'Opfrissing PC 124 te volgen tegen {date}.',
@@ -2029,10 +2169,11 @@ export const pagesNl: PageMessages = {
     'Duid een arbeider onder PC 124 aan om te zien wanneer de opfrissing van de sector te volgen is. Een gegeven van uw bedrijf; Flie controleert het niet.',
   'safety.profile': 'Opfrissing PC 124',
   'safety.exemptionChoice.sector-experience':
-    'Vijf jaar in de sector in de laatste tien jaar (cao PC 124, art. 6), bewijs nodig',
+    'Vijf jaar in de sector in de laatste tien jaar (cao PC 124, art. 6, gewijzigd op 14 september 2023), bewijs nodig',
   'safety.exemptionChoice.constructiv':
     'Attest van Constructiv of gevalideerde opleiding (cao PC 124, art. 6), bewijs nodig',
-  'safety.exemptionChoice.vca-certificate': 'VCA-certificaat (cao PC 124, art. 6), bewijs nodig',
+  'safety.exemptionChoice.vca-certificate':
+    'Geldig VCA-certificaat (cao PC 124, art. 6), bewijs nodig',
   'safety.attestationDate': 'Vul de datum van het attest in als dag behaald.',
   'safety.noFixedDate':
     'geen vaste datum in het koninklijk besluit; regelmatig herhalen, tenzij de werkgever kan aantonen dat de kennis actueel blijft',
@@ -2256,6 +2397,8 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.site': 'Werf',
   'expenseReceipts.workOrder': 'Werkbon (optioneel)',
   'expenseReceipts.noWorkOrder': 'Geen werkbon',
+  'expenseReceipts.supplier': 'Leverancier (optioneel)',
+  'expenseReceipts.invoiceNumber': 'Factuurnummer (optioneel)',
   'expenseReceipts.note': 'Opmerking (optioneel)',
   'expenseReceipts.submit': 'Bonnetje indienen',
   'expenseReceipts.noSite':
@@ -2310,6 +2453,8 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.to': 'Betaald tot',
   'expenseReceipts.show': 'Tonen',
   'expenseReceipts.download': 'Downloaden voor de boekhouder (CSV)',
+  'expenseReceipts.invoiceExport':
+    'Facturen van een periode, voor een controleur (zip met de bestanden)',
   'expenseReceipts.costs': 'Goedgekeurde kosten per project in deze periode',
   'expenseReceipts.noCosts': 'Geen goedgekeurde bonnetjes in deze periode.',
   'expenseReceipts.noProject': 'Geen project',
@@ -2417,7 +2562,7 @@ export const pagesNl: PageMessages = {
   'withholding.settingSaved': 'Opgeslagen.',
   'withholding.linkedProjects': 'Project: {projects}',
   'withholding.noProjectLink':
-    'Geen project verbindt dit bedrijf. Een controle mag alleen voor een bedrijf waarmee je een contract hebt of overweegt.',
+    'Geen project verbindt dit bedrijf. Vanaf 1 januari 2027 mogen de gegevens van de RSZ alleen geraadpleegd worden over een bedrijf waarmee je een contract hebt of overweegt (wet van 27 juni 1969, art. 12, § 4).',
   'withholding.forProject': 'voor {project}',
   'withholding.projectField': 'Project (optioneel)',
   'withholding.noProjectOption': 'Geen project',
@@ -2447,4 +2592,167 @@ export const pagesNl: PageMessages = {
   'dossier.startsOn': 'begint {date}',
   'dossier.withholdingLatest': 'Controle inhoudingsplicht: {outcome}, {date}.',
   'dossier.withholdingNone': 'Geen controle inhoudingsplicht vastgelegd.',
+  'choices.title': 'Keuzes van het bedrijf',
+  'choices.linkHint': 'vragen die de wet openlaat, beantwoord voor uw bedrijf',
+  'choices.intro':
+    'De wet laat enkele vragen open, en alleen uw bedrijf kan ze beantwoorden, met de mensen die op elke kaart staan. Flie vertrekt van de voorzichtige lezing, aangeduid als standaard. Een keuze verandert het advies, de woorden en de standaarden van Flie; ze houdt nooit iemand tegen in zijn werk. Niets op deze pagina is juridisch advies.',
+  'choices.back': 'Terug naar Instellingen',
+  'choices.law': 'Wat de wet zegt',
+  'choices.who': 'Wie dit voor uw bedrijf kan beantwoorden',
+  'choices.default': 'standaard',
+  'choices.changed': 'Laatst gewijzigd {when} door {name}.',
+  'choices.changedNoName': 'Laatst gewijzigd {when}.',
+  'choices.neverChanged': 'Nog niet gewijzigd: Flie gebruikt de standaard.',
+  'choices.save': 'Keuzes bewaren',
+  'choices.saved': 'Keuzes bewaard.',
+  'choices.counting.title': 'Aangifte van werken: “één enkel onderaannemer”',
+  'choices.counting.question':
+    'Onder € 5.000 hoeft een hoofdaannemer met één enkel onderaannemer de werken niet aan te geven. Als uw rechtstreekse onderaannemer zelf iemand inschakelt, hoeveel onderaannemers zijn er dan?',
+  'choices.counting.law':
+    'Art. 31 van het koninklijk besluit van 27 december 2007 stelt aannemers vrij die “een beroep doen op één enkel onderaannemer” voor werken onder € 5.000. Art. 30bis, § 1, 4°, van de wet van 27 juni 1969 noemt onderaannemer eenieder die “rechtstreeks of onrechtstreeks, in welk stadium ook” aan de opdracht werkt, en een besluit kan niet meer vrijstellen dan de wet toelaat. Geen tekst of RSZ-instructie zegt welke lezing geldt.',
+  'choices.counting.every-level':
+    'Onderaannemers op elk niveau tellen: één rechtstreekse onderaannemer met een eigen onderaannemer maakt er twee, en de werken worden aangegeven (de lezing van de wet)',
+  'choices.counting.direct-only':
+    'Alleen rechtstreekse onderaannemers tellen (een mogelijke lezing van het koninklijk besluit)',
+  'choices.counting.who': 'De RSZ, uw sociaal secretariaat of een arbeidsrechtadvocaat.',
+  'choices.agency.title': 'Officiële aanwezigheid van uitzendkrachten en gedetacheerde werknemers',
+  'choices.agency.question':
+    'Waar registreert uw bedrijf de officiële aanwezigheid van uitzendkrachten en van werknemers die vanuit het buitenland gedetacheerd zijn?',
+  'choices.agency.law':
+    'Art. 31octies van de welzijnswet legt de registratieplichten bij het bedrijf waar ze werken, niet bij het uitzendbureau. Welk ondernemingsnummer op de registratie komt, ligt niet vast: de RSZ noemt dat van het uitzendbureau, en het koninklijk besluit kan op twee manieren gelezen worden. Niemand heeft het al getest in de simulatie van de RSZ.',
+  'choices.agency.rsz-service':
+    'In de eigen gratis dienst van de RSZ, buiten Flie, tot een test het beslecht',
+  'choices.agency.flie': 'Via Flie, zoals andere werknemers',
+  'choices.agency.who': 'De RSZ, het uitzendbureau of uw sociaal secretariaat.',
+  'choices.agencyAdvice.rsz-service':
+    'Uitzendkrachten en gedetacheerde werknemers: uw bedrijf registreert hun officiële aanwezigheid in de eigen gratis dienst van de RSZ, buiten Flie.',
+  'choices.agencyAdvice.flie':
+    'Uitzendkrachten en gedetacheerde werknemers: uw bedrijf registreert hen via Flie zoals andere werknemers. Welk ondernemingsnummer de RSZ op hun registratie aanvaardt, is nog niet getest.',
+  'choices.withholding.title': 'Controles inhoudingsplicht: hoe lang, en bewijs',
+  'choices.withholding.question':
+    'Hoeveel jaar bewaart uw bedrijf een controle van de inhoudingsplicht, en moet elke controle het bewijs van de dienst bevatten?',
+  'choices.withholding.law':
+    'Geen wet legt een bewaartermijn voor een controle vast. Ter vergelijking: de vorderingen van de RSZ verjaren na 3 jaar (10 bij fraude), de boete van het RSVZ na 5 jaar, en boekhoudstukken worden 7 jaar bewaard. Een groen resultaat blijft geldig tot de volgende maandelijkse bijwerking van de RSZ. De RSZ en het RSVZ kunnen later stukken vragen die tonen dat de inhouding juist werd toegepast.',
+  'choices.withholding.years': 'Elke controle bewaren (jaar)',
+  'choices.withholding.yearsHint':
+    '1 tot 30. Geldt vanaf de eerstvolgende nachtelijke opruiming na het bewaren.',
+  'choices.withholding.rule':
+    'Elke controle wordt bewaard tot 31 december, {years} jaar na het jaar waarin ze werd geraadpleegd, en daarna door de nachtelijke opruiming verwijderd. De laatste controle van een bedrijf blijft bewaard zolang ze een project noemt dat nog actief is.',
+  'choices.withholding.deletesNone':
+    'Met {years} jaar verwijdert de volgende nachtelijke opruiming geen controles.',
+  'choices.withholding.deletesOne':
+    'Met {years} jaar verwijdert de volgende nachtelijke opruiming 1 controle geraadpleegd vóór 1 januari {year}. Bewaren alleen verwijdert niets.',
+  'choices.withholding.deletesMany':
+    'Met {years} jaar verwijdert de nachtelijke opruiming {count} controles geraadpleegd vóór 1 januari {year}, vanaf de volgende nacht en hoogstens 100 per nacht. Bewaren alleen verwijdert niets.',
+  'choices.withholding.evidence': 'Bewijs bij elke controle',
+  'choices.withholding.optional': 'Optioneel',
+  'choices.withholding.every-check':
+    'Bij elke controle vragen (een herinnering, nooit een blokkering)',
+  'choices.withholding.who': 'Uw boekhouder.',
+  'choices.archive.title': 'Facturen: Flie als archief van het bedrijf',
+  'choices.archive.question':
+    'Moet Flie de factuurbestanden die het bewaart, gedurende de wettelijke termijn bijhouden als archief van uw bedrijf?',
+  'choices.archive.law':
+    'Facturen worden 7 jaar bewaard vanaf 1 januari na de factuurdatum (Btw-wetboek art. 60, sinds de wet van 18 december 2025). De plaats is vrij als ze op verzoek zonder onnodige vertraging getoond kunnen worden; buiten België alleen elektronisch, met volledige online toegang vanuit België. Oorsprong, inhoud en leesbaarheid moeten de hele termijn gewaarborgd blijven. Een scan van een papieren factuur geldt alleen als getrouwe kopie als een gekwalificeerde elektronische archiveringsdienst hem maakt (Wetboek van economisch recht art. XII.25), en Flie is er geen.',
+  'choices.archive.where':
+    'Waar de bestanden staan, werd gekozen toen de Cloudflare-account van de installatie werd aangemaakt; de EU-jurisdictie wordt aangeraden wegens de AVG, niet wegens de btw-wet. Zie de installatiegids voor bedrijven (docs/company-deployment.md).',
+  'choices.archive.off': 'Nee: Flie houdt werkkopieën bij; het bedrijf bewaart zijn archief elders',
+  'choices.archive.on': 'Ja: de factuurbestanden in Flie bewaren gedurende de wettelijke termijn',
+  'choices.archive.onNote':
+    'Goedgekeurde onkostenbonnen worden dan bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden, met de SHA-256-vingerafdruk die bij het verzenden werd genomen; noch de bewaarronde noch het wissen van een persoon verwijdert ze eerder. Bewaar ook de papieren originelen: de foto van een papieren factuur in Flie is geen wettelijke kopie. Een factuur die als pdf- of xml-bestand werd ontvangen, is zelf het origineel.',
+  'choices.archive.offNote':
+    'Dit later uitzetten verwijdert niets wat al bewaard wordt; het houdt alleen nieuwe bestanden niet langer bij.',
+  'choices.archive.who': 'Uw boekhouder.',
+  'choices.archive.export':
+    'Voor een vraag van een controleur exporteert u de facturen van een periode: elk bestand zoals bewaard, met een index van de SHA-256 die bij het verzenden werd vastgelegd en die van nu. De export bevat wat Flie heeft, of dit nu aan of uit staat; alleen als het aan staat, worden goedgekeurde bonnen de wettelijke termijn bewaard.',
+  'choices.workerFields.title': 'Bonnetjes: leverancier en factuurnummer door werknemers',
+  'choices.workerFields.question':
+    'Vraagt het bonnetjesformulier op de telefoon van een werknemer naar de leverancier en het factuurnummer?',
+  'choices.workerFields.off':
+    'Nee: het formulier blijft kort; het kantoor vult ze in bij de controle',
+  'choices.workerFields.on': 'Ja: werknemers mogen ze invullen, nooit verplicht',
+  'choices.workerFields.note':
+    'Hoe dan ook kan het kantoor beide invullen of verbeteren bij de goedkeuring, en ze staan in het bestand voor de boekhouder en in de facturen van een periode. De schermen van een werknemer blijven eenvoudig, tenzij het bedrijf meer nodig heeft.',
+  'choices.workerScreens.title': 'Wat de telefoon van een werknemer toont',
+  'choices.workerScreens.question':
+    'In- en uitchecken is de hoofdtaak van een werknemer, dus Vandaag toont alleen dat en de plichten van de dag. Zet aan wat uw werknemers ook op de telefoon doen.',
+  'choices.workerScreens.expenseReceipts': 'Werknemers dienen onkostenbonnetjes in',
+  'choices.workerScreens.timeOff': 'Werknemers vragen verlof aan in Flie',
+  'choices.workerScreens.snags': 'Werknemers zien en noteren opleverpunten',
+  'choices.workerScreens.trips': 'Bestuurders noteren ritten op de telefoon',
+  'choices.workerScreens.materials': 'Werknemers boeken materiaal op werkbonnen',
+  'choices.workerScreens.signature': 'De klant tekent op de telefoon van de werknemer',
+  'choices.workerScreens.note':
+    'Elke keuze staat standaard uit. Uitzetten verbergt ze op de telefoon en weigert niets: een bonnetje, rit, aanvraag of opleverpunt dat al op een telefoon staat, wordt nog aanvaard, en de bonnetjes van een werknemer die op een beslissing wachten of geweigerd zijn en zijn recente verlofaanvragen blijven zichtbaar. Ploegbazen en beheerders houden alle kaarten.',
+  'crewPermits.until': 'tot {date}',
+  'schedule.daysOffSoon': 'Vrije dagen van het bedrijf, komende zes weken',
+  'choices.archive.exportLink': 'Facturen van een periode',
+  'choices.receipts.title': 'Hoe lang besliste onkostenbonnen bewaard worden',
+  'choices.receipts.question': 'Hoeveel jaar worden besliste bonnen en hun foto’s bewaard?',
+  'choices.receipts.law':
+    'Zeven jaar, zoals het Btw-wetboek art. 60 en het Wetboek van economisch recht art. III.86 sinds de wet van 18 december 2025 bepalen. 15 of 25 jaar gelden alleen voor de btw op de eigen gebouwen van het bedrijf, niet voor bonnen.',
+  'choices.receipts.current': 'Nu: {years} jaar na het jaar van de beslissing.',
+  'choices.receipts.link': 'Wijzig het in Instellingen, onder Bewaartermijnen',
+  'choices.receipts.who': 'Uw boekhouder.',
+  'choices.payroll.title': 'Uitzendkrachten in het loonbestand',
+  'choices.payroll.question':
+    'Moeten de dagen die een uitzendbureau betaalt in uw loonbestand staan?',
+  'choices.payroll.law':
+    'Het uitzendbureau is de werkgever: het betaalt het loon en bewaart de loondocumenten (wet van 24 juli 1987, art. 7, 8 en 10). Deze dagen uit uw loonbestand laten betekent niet dat u ze niet meldt: uw bedrijf geeft de gewerkte uren nog altijd door aan het uitzendbureau (art. 17 en 19).',
+  'choices.payroll.current': 'Nu: {choice}',
+  'choices.payroll.link': 'Wijzig het in Instellingen, onder Loonbestand',
+  'choices.payroll.who': 'Uw loonkantoor of sociaal secretariaat.',
+  'compliance.reason.subcontractors-every-level':
+    'Uw bedrijf telt onderaannemers op elk niveau: met de eigen onderaannemer van een onderaannemer zijn er twee of meer, en geen enkel bedrag is vrijgesteld.',
+  'compliance.reason.below-threshold-direct-only':
+    'Onder € 5.000 met één rechtstreekse onderaannemer: uw bedrijf telt alleen rechtstreekse onderaannemers. Op elk niveau geteld, zoals de wet leest, zijn er twee en zouden de werken aangegeven worden.',
+  'scope.changed.counting': 'keuze van het bedrijf over het tellen van onderaannemers',
+  'withholding.evidenceReminder':
+    'Uw bedrijf vraagt bij elke controle het bewijs van de dienst. U kunt ook zonder bewijs bewaren.',
+  'withholding.keptYears':
+    'Uw bedrijf bewaart controles {years} jaar (Keuzes van het bedrijf): tot 31 december van het jaar zoveel jaar na de controle, daarna verwijdert de nachtelijke opruiming ze.',
+  'signIn.microsoftHint':
+    'Voor een Microsoft-werk- of schoolaccount kan toestemming van je organisatie nodig zijn. Wordt de aanmelding geweigerd, gebruik dan Google of een code per e-mail.',
+  'invoiceExport.title': 'Facturen van een periode',
+  'invoiceExport.intro':
+    'Voor een vraag van een controleur (Btw-wetboek art. 60: “op ieder verzoek en zonder onnodig uitstel”). De zip bevat elke goedgekeurde onkostenbon die in de periode betaald werd, elk bestand precies zoals bewaard, en index.csv: betaaldatum, wie betaalde, categorie, bedrag, project en werf, bon-id, bestandsnaam, de SHA-256 die bij het verzenden werd vastgelegd, die van nu en of ze overeenkomen. Hij wordt op dit toestel gemaakt.',
+  'invoiceExport.back': 'Terug naar bedrijfskeuzes',
+  'invoiceExport.archiveTitle': 'Het factuurarchief',
+  'invoiceExport.archiveOn':
+    'Flie is het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden.',
+  'invoiceExport.archiveOff':
+    'Flie is niet het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard zolang Bewaring van gegevens bepaalt, en het bedrijf bewaart zijn archief elders.',
+  'invoiceExport.archiveNote':
+    'De export bevat in beide gevallen wat Flie heeft. Onkostenbonnen zijn de enige factuurbestanden die Flie bewaart; bewaar ook de papieren originelen.',
+  'invoiceExport.periodTitle': 'Periode',
+  'invoiceExport.from': 'Betaald vanaf',
+  'invoiceExport.to': 'Betaald tot en met',
+  'invoiceExport.periodHint':
+    'Hoogstens 366 dagen per export. Elke export wordt met zijn periode en aantal in het auditlogboek vastgelegd.',
+  'invoiceExport.build': 'Export maken',
+  'invoiceExport.working': 'Bestand {done} van {total} controleren…',
+  'invoiceExport.empty': 'In deze periode werden geen goedgekeurde bonnen betaald.',
+  'invoiceExport.tooLarge':
+    'De bestanden van deze periode zijn {size} MB, meer dan dit toestel in één keer maakt ({max} MB). Kies een kortere periode.',
+  'invoiceExport.done':
+    '{name} gedownload. Facturen in de lijst: {count}; bestanden in de zip: {files}.',
+  'invoiceExport.allMatch':
+    'Elk bestand komt overeen met de SHA-256 die bij het verzenden werd vastgelegd.',
+  'invoiceExport.problemsTitle': 'Facturen die niet bevestigd konden worden: {count}',
+  'invoiceExport.problemsIntro':
+    'Ze staan in index.csv met match “no” en de reden. Bewaar deze lijst bij de export en meld het de controleur.',
+  'invoiceExport.problem.hash-mismatch':
+    'het bestand verschilt van het verzonden bestand: de SHA-256 komt niet overeen',
+  'invoiceExport.problem.file-missing': 'het bestand ontbreekt in de opslag',
+  'invoiceExport.problem.no-file-kept': 'voor deze bon wordt geen bestand bewaard',
+  'invoiceExport.listTitle': 'De facturen in deze export, zoals in index.csv',
+  'invoiceExport.paidOn': 'Betaald op',
+  'invoiceExport.paidBy': 'Betaald door',
+  'invoiceExport.amount': 'Bedrag',
+  'invoiceExport.supplier': 'Leverancier',
+  'invoiceExport.invoiceNumber': 'Factuurnummer',
+  'invoiceExport.problem.no-hash-recorded': 'bij het verzenden werd geen SHA-256 vastgelegd',
+  'invoiceExport.offline':
+    'De export is gestopt: geen verbinding. Probeer opnieuw als u online bent.',
+  'invoiceExport.failed': 'De export is gestopt voor hij klaar was. Probeer opnieuw.',
 };

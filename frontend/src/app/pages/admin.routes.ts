@@ -19,6 +19,30 @@ export const ADMIN_ROUTES: Routes = [
   },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   { path: 'settings', loadComponent: () => import('./settings').then((m) => m.Settings) },
+  // Questions the law leaves open, answered by the company (ADR 0045), linked from Settings.
+  {
+    path: 'settings/choices',
+    loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
+  },
+  // The company's working-time arrangements (BC22, ADR 0044 amendment), linked from Settings
+  // and from the working-time notes on Hours.
+  {
+    path: 'settings/working-time',
+    loadComponent: () =>
+      import('./working-time-arrangements').then((m) => m.WorkingTimeArrangements),
+  },
+  // The yearly counts of royal decree no. 213, art. 7 for construction (BC22, ADR 0044), linked
+  // from Hours and from the working-time arrangements.
+  {
+    path: 'yearly-hours',
+    loadComponent: () => import('./yearly-hours').then((m) => m.YearlyHoursPage),
+  },
+  // The invoices for a period, for an inspector's request (ADR 0045 amendment), linked from the
+  // invoice archive card and from the receipts page.
+  {
+    path: 'settings/invoices',
+    loadComponent: () => import('./invoice-export').then((m) => m.InvoiceExportPage),
+  },
   // The payroll export and agency invoices (BC15, ADR 0038).
   { path: 'payroll', loadChildren: () => import('./payroll.routes') },
   {

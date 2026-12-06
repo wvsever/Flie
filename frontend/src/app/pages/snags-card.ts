@@ -48,8 +48,17 @@ import { SiteSnags } from './site-snags';
                 [attr.aria-expanded]="opened().has(site.id)"
                 (click)="toggle(site.id)"
               >
-                {{ opened().has(site.id) ? i18n.t('snags.hide') : i18n.t('snags.show') }} ·
-                {{ site.label }}
+                @if (opened().has(site.id)) {
+                  {{ i18n.t('snags.hide') }}
+                } @else if (openOnly() && site.open === 0) {
+                  {{ i18n.t('snags.record') }}
+                } @else {
+                  {{ i18n.t('snags.show') }}
+                }
+                · {{ site.label }}
+                @if (openOnly() && site.open > 0) {
+                  · {{ i18n.t('snags.openCount', { count: site.open }) }}
+                }
               </button>
             </li>
           }
@@ -68,13 +77,22 @@ import { SiteSnags } from './site-snags';
 export class SnagsCard {
   protected readonly i18n = inject(I18n);
   readonly day = input<MyDay | null>(null);
+  /**
+   * A worker's card (company choice on, decision of 6 December 2026): each site says how many
+   * snags are open, from today's plan, and offers to record one where none is open.
+   */
+  readonly openOnly = input(false);
 
   protected readonly sites = computed(() => {
-    const seen = new Map<string, { id: string; label: string }>();
+    const open = new Map(
+      (this.day()?.openSnags ?? []).map((entry) => [entry.worksiteId, entry.count]),
+    );
+    const seen = new Map<string, { id: string; label: string; open: number }>();
     for (const assignment of this.day()?.assignments ?? [])
       seen.set(assignment.worksite.id, {
         id: assignment.worksite.id,
         label: assignment.worksite.label,
+        open: open.get(assignment.worksite.id) ?? 0,
       });
     return [...seen.values()];
   });

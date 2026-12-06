@@ -6,6 +6,8 @@ Status: proposed on 5 December 2026 for ticket [BC2](../belgian-construction-pla
 
 From 1 April 2027 RSZ's Catena replaces the declaration of works service for works in immovable property and ready-mixed concrete; the legal duty is unchanged (art. 30bis, § 7, of the Act of 27 June 1969 and art. 31 of the royal decree of 27 December 2007, [legal sources](../legal-sources.md#the-declaration-threshold)). ADR 0030 lets an administrator record the chain of companies and, per contract, what is known of its declaration, typed by hand.
 
+Correction, 5 December 2026 (law check): 1 April 2027 is RSZ's announced date for Catena; no saved text sets it. The Catena service is not named in a saved legal text.
+
 RSZ publishes the Catena web service: REST `enterpriseWorkContractChain` v1, OpenAPI 1.2.0 (archive SHA-256 `d70c72e2…fcde`, YAML `c9ca5891…5e33`, both checked again on 5 December 2026) and the user manual 1.1 of 27 August 2026 ([source manifest](../belgium-sources.md#sources-added-on-3-december-2026)). Its operations, read from the OpenAPI file:
 
 - declarations: create (with a first contract and its subcontracting relationship), update, delete, search;

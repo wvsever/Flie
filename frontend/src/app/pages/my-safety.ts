@@ -20,7 +20,9 @@ import { safetyKindKey } from './safety-text';
 /**
  * The signed-in person's own safety qualifications on Today (BC8, ADR 0039), as the company
  * recorded them, with how each stands today. Only their own; the server reads nothing from the
- * request but the session. Hidden while there are none, and offline.
+ * request but the session. Only those that need attention are shown: ending within 30 days or
+ * ended (decision of 6 December 2026); the full list is in the person's data export. Hidden
+ * while none needs attention, and offline.
  */
 @Component({
   selector: 'flie-my-safety',
@@ -72,8 +74,17 @@ export class MySafety implements OnInit {
 
   protected readonly lines = computed(() => {
     const today = localToday(this.company.timeZone());
-    return this.records().map((record) => {
+    const records = this.records();
+    // An ended record that a newer one of the same kind replaced needs no attention.
+    const held = new Set(
+      records
+        .filter((record) => ['valid', 'ending'].includes(safetyValidity(record, today)))
+        .map((record) => `${record.kind}|${record.label ?? ''}`),
+    );
+    return records.flatMap((record) => {
       const state = safetyValidity(record, today);
+      if (state !== 'ending' && state !== 'ended') return [];
+      if (state === 'ended' && held.has(`${record.kind}|${record.label ?? ''}`)) return [];
       const kind = this.i18n.t(safetyKindKey(record.kind));
       const from = this.i18n.formatLocalDate(record.obtainedOn);
       const parts = [

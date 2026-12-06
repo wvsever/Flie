@@ -185,12 +185,56 @@ describe('SignIn', () => {
     expect(or[0]?.nextElementSibling?.classList.contains('btn-email')).toBe(true);
     expect(branded[0]?.classList.contains('btn-brand-google')).toBe(true);
     expect(branded[1]?.classList.contains('btn-brand-microsoft')).toBe(true);
+    // A work or school Microsoft account may be refused by its organisation (D-Q): the hint sits
+    // under the Microsoft button, which it describes, and names the other ways in.
+    const hint = page.querySelector('#microsoft-hint');
+    expect(hint?.textContent.trim()).toBe(
+      "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
+    );
+    expect(branded[1]?.nextElementSibling).toBe(hint);
+    expect(branded[1]?.getAttribute('aria-describedby')).toBe('microsoft-hint');
+    expect(branded[0]?.hasAttribute('aria-describedby')).toBe(false);
     for (const button of branded)
       expect(button.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
     // An email-code provider is named by how it signs people in, in the page's own language.
     expect(buttons().map((button) => button.textContent.trim())).toEqual([
       'Sign in with Example ID',
     ]);
+  });
+
+  it('gives no Microsoft hint where there is no Google or email code to turn to', async () => {
+    const { fixture } = await render({
+      oidc: true,
+      providers: [
+        { id: 'microsoft', name: 'Microsoft', brand: 'microsoft', kind: null },
+        { id: 'other', name: 'Example ID', brand: null, kind: null },
+      ],
+      development: false,
+      demo: false,
+      demoSignIn: null,
+      developmentReviewer: false,
+    });
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('button.btn-brand-microsoft')).not.toBeNull();
+    expect(page.querySelector('#microsoft-hint')).toBeNull();
+    expect(page.querySelector('button.btn-brand-microsoft')?.hasAttribute('aria-describedby')).toBe(
+      false,
+    );
+  });
+
+  it('gives no Microsoft hint when Microsoft is not offered', async () => {
+    const { fixture } = await render({
+      oidc: true,
+      providers: [
+        { id: 'google', name: 'Google', brand: 'google', kind: null },
+        { id: 'code', name: 'Example code', brand: null, kind: 'email-code' },
+      ],
+      development: false,
+      demo: true,
+      demoSignIn: 'reviewer',
+      developmentReviewer: false,
+    });
+    expect((fixture.nativeElement as HTMLElement).querySelector('#microsoft-hint')).toBeNull();
   });
 
   it('offers a local reviewer on loopback development of the authenticated demo', async () => {
