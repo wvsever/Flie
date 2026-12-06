@@ -500,7 +500,7 @@ Foreman records interruption, affected crew, reason and actual intervals. Update
 
 **Inspection mode and site diary**
 
-**Status** — Planned (P1); no implementation evidence.
+**Status** — Partly done. The site diary's first slice works locally with synthetic data ([ADR 0051](adr/0051-site-diary.md), accepted by the agent 6 December 2026): from a site's page, administrators and the site's supervisors that day open **Site diary** for any past day and see hours per person and employer, open sessions, who was assigned without time recorded, the day's work orders with their photos and the snags recorded, assembled in the browser, with what was not recorded or could not be read said plainly; they record the day's weather from a fixed list and a short note for today and the six days before. Not built: the inspection dossier and its scoped export, quantities and deliveries, the cold and heat tick list. Evidence: [EV-e30601db-be86-441d-8749-c28343d3425c](test-and-release-evidence-details.md#ev-e30601db-be86-441d-8749-c28343d3425c).
 
 Daily worksite summary of hours, crew, work, weather, quantities/deliveries and photos with missing-data labels. Generate scoped inspection dossier against current SIOD checklist, evidence manifest, recipient and audit; export only authorised scope.
 

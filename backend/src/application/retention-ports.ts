@@ -45,6 +45,8 @@ export interface DeletedPlans {
   readonly absenceRequests: number;
   /** Crew messages dated before the cutoff, with their versions and recipients (ADR 0034). */
   readonly crewMessages: number;
+  /** Site diary entries dated before the cutoff (ADR 0051). */
+  readonly siteDiaryEntries: number;
   readonly auditEvents: number;
 }
 
@@ -189,8 +191,8 @@ export interface RetentionStore {
   ): Promise<DeletedTime>;
   recordSweep(record: SweepRecord, at: string): Promise<void>;
   /**
-   * Deletes, in one batch, shifts, absences, absence requests and crew messages (a quarter as
-   * many, since each holds its recipients) dated before `beforeDate`, schedule revisions
+   * Deletes, in one batch, shifts, absences, absence requests, crew messages (a quarter as
+   * many, since each holds its recipients) and site diary entries dated before `beforeDate`, schedule revisions
    * published before `beforeIso` except the newest `keptRevisions`, and their audit events.
    * At most `limit` of each.
    */

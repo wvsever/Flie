@@ -152,6 +152,33 @@ test('Tom Wouters finds the handover snags at Rijwoning Brugge, one to accept', 
   await expect(snags.locator('.snag-handover tbody tr')).toHaveCount(3);
 });
 
+test('Tom Wouters reads the site diary of the last working day at Appartementen Mechelen', async ({
+  page,
+}) => {
+  await signInAs(page, 'Tom Wouters');
+  await page.goto('/sites');
+  await page.getByRole('link', { name: /Appartementen Mechelen/ }).click();
+  await page.getByRole('link', { name: 'Werfdagboek' }).click();
+  await expect(page.getByRole('heading', { name: 'Werfdagboek', level: 1 })).toBeVisible();
+  const dayField = page.locator('#diary-date');
+  const before = page.getByRole('button', { name: /Dag ervoor/ });
+  const note = page.getByLabel('Notitie voor de dag');
+  // Step back to the last working day, at most a long weekend away.
+  for (let step = 0; step < 5; step += 1) {
+    const shown = await dayField.inputValue();
+    await before.click();
+    await expect(dayField).not.toHaveValue(shown);
+    await expect(before).toBeEnabled();
+    if ((await note.inputValue()) !== '') break;
+  }
+  await expect(note).toHaveValue(/Bekisting van de oostgevel/);
+  await expect(page.getByLabel('Weer', { exact: true })).toHaveValue('rain');
+  await expect(page.getByRole('region', { name: 'Ploeg en uren' })).toContainText('gewerkte uren');
+  await expect(page.getByRole('region', { name: 'Werk' })).toContainText(
+    'Hoeveelheden en leveringen: niet geregistreerd in Flie.',
+  );
+});
+
 test('Tom Wouters reads the validity of the papers on file at Rijwoning Brugge', async ({
   page,
 }) => {

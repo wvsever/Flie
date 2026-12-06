@@ -29,6 +29,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   CREW_MESSAGES,
+  DIARY_NOTES,
   SNAG_LINK_LABEL,
   SNAGS,
   FIRST_NAMES,
@@ -2579,6 +2580,30 @@ async function crewMessages(): Promise<number> {
 }
 
 /**
+ * The site diary (BC7, ADR 0051): the Mechelen flats' supervisor writes the weather and a note
+ * for the two last working days before today, where the crew recorded time. The rest of each
+ * day's diary is assembled in the browser from what the generator already recorded. Returns the
+ * number of entries written.
+ */
+async function siteDiary(): Promise<number> {
+  const days: string[] = [];
+  for (let day = addDays(today, -1); days.length < 2; day = addDays(day, -1)) {
+    if (isWorkday(day)) days.push(day);
+  }
+  for (const [index, date] of days.entries()) {
+    const entry = DIARY_NOTES[language][index];
+    if (entry === undefined) throw new Error('Two demo diary notes expected.');
+    await api('sup1', 'PUT', `/worksites/${siteIds.mechelen}/diary`, {
+      date,
+      version: 0,
+      weather: entry.weather,
+      note: entry.note,
+    });
+  }
+  return days.length;
+}
+
+/**
  * Snags at the Bruges house's handover (BC19): one open for the roofer, one fixed and waiting
  * for acceptance, one accepted. Recorded by the administrator, who may act on every site, so the
  * list does not depend on who works there today. No photos: the public demo has no storage.
@@ -2725,6 +2750,8 @@ const DATE_COLUMNS = new Set([
   'declared_on',
   // Crew messages (BC20).
   'message_date',
+  // Site diary entries (BC7).
+  'diary_date',
   'valid_from',
   'valid_until',
   'checked_on',
@@ -2959,6 +2986,7 @@ async function main(): Promise<void> {
     const messaged = await crewMessages();
     const snagged = await snags();
     const linkedSnags = await snagLink();
+    const diaryEntries = await siteDiary();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -3149,6 +3177,7 @@ async function main(): Promise<void> {
       ['a completed order signed by the customer', signatures >= 1],
       ['three snags at the Bruges house, open, fixed and accepted', snagged === 3],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
+      ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,

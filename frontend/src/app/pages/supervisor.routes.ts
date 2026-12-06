@@ -9,6 +9,11 @@ export const SUPERVISOR_ROUTES: Routes = [
   { path: 'timesheets', loadComponent: () => import('./timesheets').then((m) => m.Timesheets) },
   { path: 'sites', loadComponent: () => import('./sites').then((m) => m.Sites) },
   { path: 'sites/:id', loadComponent: () => import('./site-detail').then((m) => m.SiteDetail) },
+  // The site diary (BC7, ADR 0051), opened from the site page.
+  {
+    path: 'sites/:id/diary',
+    loadComponent: () => import('./site-diary').then((m) => m.SiteDiary),
+  },
   {
     path: 'obligations',
     loadComponent: () => import('./obligations').then((m) => m.Obligations),

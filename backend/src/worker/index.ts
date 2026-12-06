@@ -63,6 +63,9 @@ import { D1VisitStore } from './adapters/d1-visit-store';
 import * as crewMessages from '../application/crew-messages';
 import type { CrewMessageDeps } from '../application/crew-messages';
 import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
+import * as siteDiary from '../application/site-diary';
+import type { SiteDiaryDeps } from '../application/site-diary';
+import { D1SiteDiaryStore } from './adapters/d1-site-diary-store';
 import * as snags from '../application/snags';
 import type { SnagDeps } from '../application/snags';
 import { D1SnagStore } from './adapters/d1-snag-store';
@@ -233,6 +236,7 @@ interface Context {
     WorkOrderDeps &
     VisitDeps &
     CrewMessageDeps &
+    SiteDiaryDeps &
     SnagDeps &
     PhotoDeps &
     MaterialDeps &
@@ -845,6 +849,16 @@ const SITE_HANDLERS = {
   'me.crewMessage.confirm': siteMutation((c, b) =>
     crewMessages.confirmMessage(c.sites, c.actor, id(c), b),
   ),
+  // The site diary (BC7 first slice, ADR 0051).
+  'worksite.diary.get': siteRead(
+    (c) => siteDiary.readDiaryDay(c.sites, c.actor, id(c), c.url.searchParams.get('date')),
+    (value) => value,
+  ),
+  'worksite.diary.write': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteDiary.writeDiaryEntry(c.sites, c.actor, id(c), body);
+      return respond(c, result, (value) => value);
+    }),
   'worksite.snags.list': siteRead(
     (c) => snags.listSiteSnags(c.sites, c.actor, id(c)),
     (value) => value,
@@ -2444,6 +2458,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     workOrders: new D1WorkOrderStore(env.DB),
     visits: new D1VisitStore(env.DB),
     crewMessages: new D1CrewMessageStore(env.DB),
+    siteDiary: new D1SiteDiaryStore(env.DB),
     snags: new D1SnagStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),

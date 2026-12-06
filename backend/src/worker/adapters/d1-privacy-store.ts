@@ -67,6 +67,15 @@ const SECTIONS: readonly {
           WHERE m.sent_by = ?1 ORDER BY m.message_date, m.sent_at`,
   },
   {
+    // Site diary entries the person last changed (BC7, ADR 0051): the site, day, weather and note.
+    name: 'siteDiaryEntries',
+    by: 'user',
+    sql: `SELECT d.id, s.label AS worksite, d.diary_date AS date, d.weather, d.note,
+            d.updated_at AS updatedAt
+          FROM site_diary_entries d JOIN worksites s ON s.id = d.worksite_id
+          WHERE d.updated_by = ?1 ORDER BY d.diary_date, d.updated_at`,
+  },
+  {
     name: 'rateLimitRefusals',
     by: 'user',
     sql: `SELECT minute FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1 ORDER BY minute`,

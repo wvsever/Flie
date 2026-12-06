@@ -176,6 +176,8 @@ export type RouteId =
   | 'visitFlag.resolve'
   | 'worksite.crewMessages.list'
   | 'worksite.crewMessages.create'
+  | 'worksite.diary.get'
+  | 'worksite.diary.write'
   | 'me.crewMessages'
   | 'me.crewMessage.confirm'
   | 'worksite.snags.list'
@@ -359,6 +361,11 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/worksites/:id/crew-messages',
     methods: { GET: 'worksite.crewMessages.list', POST: 'worksite.crewMessages.create' },
+  },
+  // The site diary (BC7 first slice, ADR 0051): one entry per site and day.
+  {
+    path: '/worksites/:id/diary',
+    methods: { GET: 'worksite.diary.get', PUT: 'worksite.diary.write' },
   },
   {
     path: '/worksites/:id/snags',
