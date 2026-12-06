@@ -25,7 +25,17 @@ describe('CompanyChoicesPage', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  async function render(choices: CompanyChoices = DEFAULTS): Promise<void> {
+  /** Checks the next run would delete: 5 with 1 to 3 years, 1 with 4 to 7, none with more. */
+  const PREVIEW = {
+    today: '2026-12-06',
+    years: 7,
+    deletable: Array.from({ length: 30 }, (_, index) => (index < 3 ? 5 : index < 7 ? 1 : 0)),
+  };
+
+  async function render(
+    choices: CompanyChoices = DEFAULTS,
+    preview: typeof PREVIEW | null = PREVIEW,
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -34,6 +44,13 @@ describe('CompanyChoicesPage', () => {
     fixture.detectChanges();
     http.expectOne('/api/v1/company-choices').flush(choices);
     http.expectOne('/api/v1/retention-policy').flush({ receiptYears: 7 });
+    const retention = http.expectOne('/api/v1/withholding-check-retention');
+    if (preview === null)
+      retention.flush(
+        { type: 'about:blank', status: 403 },
+        { status: 403, statusText: 'Forbidden' },
+      );
+    else retention.flush(preview);
     http.expectOne('/api/v1/payroll-policy').flush({ agencyWorkers: 'leave-out', version: 0 });
     await settle(fixture);
     root = fixture.nativeElement as HTMLElement;
@@ -140,5 +157,50 @@ describe('CompanyChoicesPage', () => {
     await settle(fixture);
     expect(radio('agencyAttendance', 'rsz-service').checked).toBe(true);
     expect(root.querySelector('[role="alert"]')).not.toBeNull();
+  });
+
+  describe('withholding check retention', () => {
+    const typeYears = (value: string): void => {
+      const years = root.querySelector<HTMLInputElement>('#withholding-years');
+      if (years === null) throw new Error('no years');
+      years.value = value;
+      years.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    const effect = (): string | undefined =>
+      root.querySelector('[data-withholding-effect]')?.textContent.trim();
+
+    it('says how the years are counted and what the next run deletes with the years stored', async () => {
+      await render();
+      expect(root.querySelector('[data-withholding-rule]')?.textContent).toContain(
+        'kept until 31 December, 7 years after the year it was consulted',
+      );
+      expect(effect()).toBe(
+        'With 7 years, the next nightly cleanup deletes 1 check consulted before 1 January 2019. Saving deletes nothing by itself.',
+      );
+      expect(root.querySelector('#withholding-years')?.getAttribute('aria-describedby')).toContain(
+        'withholding-years-effect',
+      );
+    });
+
+    it('updates the count as the years are lowered or raised, before anything is saved', async () => {
+      await render();
+      typeYears('2');
+      expect(effect()).toBe(
+        'With 2 years, the nightly cleanup deletes 5 checks consulted before 1 January 2024, from the next night on and at most 100 a night. Saving deletes nothing by itself.',
+      );
+      typeYears('10');
+      expect(effect()).toBe('With 10 years, the next nightly cleanup deletes no checks.');
+      typeYears('31');
+      expect(effect()).toBeUndefined();
+      // Nothing was sent: the count is worked out in the browser from the one preview.
+      http.expectNone({ method: 'PUT', url: '/api/v1/company-choices' });
+    });
+
+    it('shows the card without a count when the preview is refused', async () => {
+      await render(DEFAULTS, null);
+      expect(effect()).toBeUndefined();
+      expect(root.querySelector('[data-withholding-rule]')?.textContent).toContain('31 December');
+    });
   });
 });

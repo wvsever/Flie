@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   CHECK_OUTCOMES,
+  checkCutoffDay,
+  checkKeptUntil,
+  checkPastPeriod,
   readCheck,
   readInstant,
   readStaleAfterDays,
@@ -128,5 +131,36 @@ describe('withholding checks', () => {
     expect(sameCheck(read.fields, read.fields)).toBe(true);
     expect(sameCheck(read.fields, { ...read.fields, outcome: 'obligation' })).toBe(false);
     expect(sameCheck(read.fields, { ...read.fields, projectId: 'another-project' })).toBe(false);
+  });
+});
+
+// ADR 0045 follow-up: checks are kept the chosen years, counted to the end of a year.
+describe('withholding check retention', () => {
+  it('keeps a check until 31 December of the year that many years after its consultation', () => {
+    expect(checkKeptUntil('2026-01-01', 7)).toBe('2033-12-31');
+    expect(checkKeptUntil('2026-12-31', 7)).toBe('2033-12-31');
+    expect(checkKeptUntil('2026-06-15', 1)).toBe('2027-12-31');
+    expect(checkKeptUntil('2026-06-15', 30)).toBe('2056-12-31');
+  });
+
+  it('deletes from 1 January after, never on 31 December itself', () => {
+    expect(checkPastPeriod('2026-06-15', '2033-12-31', 7)).toBe(false);
+    expect(checkPastPeriod('2026-06-15', '2034-01-01', 7)).toBe(true);
+    expect(checkPastPeriod('2026-12-31', '2034-01-01', 7)).toBe(true);
+    expect(checkPastPeriod('2027-01-01', '2034-01-01', 7)).toBe(false);
+  });
+
+  it('gives the first day still kept, the same on every day of a year', () => {
+    expect(checkCutoffDay('2034-01-01', 7)).toBe('2027-01-01');
+    expect(checkCutoffDay('2034-12-31', 7)).toBe('2027-01-01');
+    expect(checkCutoffDay('2026-12-06', 30)).toBe('1996-01-01');
+    // The cutoff agrees with the kept-until day for every consultation day around it.
+    for (const day of ['2026-12-31', '2027-01-01'])
+      expect(checkPastPeriod(day, '2034-03-01', 7)).toBe(day < checkCutoffDay('2034-03-01', 7));
+  });
+
+  it('keeps more when the years go up and less when they go down', () => {
+    expect(checkPastPeriod('2020-05-05', '2026-12-06', 7)).toBe(false);
+    expect(checkPastPeriod('2020-05-05', '2026-12-06', 5)).toBe(true);
   });
 });

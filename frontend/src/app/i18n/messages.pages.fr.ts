@@ -2562,7 +2562,15 @@ export const pagesFr: PageMessages = {
     'Aucune loi ne fixe de durée de conservation d’un contrôle. À titre de repère : les créances de l’ONSS se prescrivent après 3 ans (10 en cas de fraude), l’amende de l’INASTI après 5 ans, et les pièces comptables se conservent 7 ans. Un résultat vert reste valable jusqu’à la prochaine mise à jour mensuelle de l’ONSS. L’ONSS et l’INASTI peuvent demander ensuite des documents montrant que la retenue a été correctement appliquée.',
   'choices.withholding.years': 'Conserver chaque contrôle (années)',
   'choices.withholding.yearsHint':
-    'De 1 à 30. Flie affiche cette durée ; il ne supprime pas encore de contrôles.',
+    'De 1 à 30. S’applique dès le prochain nettoyage de nuit après l’enregistrement.',
+  'choices.withholding.rule':
+    'Chaque contrôle est conservé jusqu’au 31 décembre, {years} ans après l’année de sa consultation, puis supprimé par le nettoyage de nuit. Le dernier contrôle d’une entreprise est conservé tant qu’il nomme un projet encore actif.',
+  'choices.withholding.deletesNone':
+    'Avec {years} ans, le prochain nettoyage de nuit ne supprime aucun contrôle.',
+  'choices.withholding.deletesOne':
+    'Avec {years} ans, le prochain nettoyage de nuit supprime 1 contrôle consulté avant le 1er janvier {year}. L’enregistrement seul ne supprime rien.',
+  'choices.withholding.deletesMany':
+    'Avec {years} ans, le nettoyage de nuit supprime {count} contrôles consultés avant le 1er janvier {year}, dès la nuit prochaine et au plus 100 par nuit. L’enregistrement seul ne supprime rien.',
   'choices.withholding.evidence': 'Preuve pour chaque contrôle',
   'choices.withholding.optional': 'Facultative',
   'choices.withholding.every-check': 'La demander à chaque contrôle (un rappel, jamais un blocage)',
@@ -2610,7 +2618,7 @@ export const pagesFr: PageMessages = {
   'withholding.evidenceReminder':
     'Votre entreprise demande la preuve du service à chaque contrôle. Vous pouvez quand même enregistrer sans elle.',
   'withholding.keptYears':
-    'Votre entreprise conserve les contrôles {years} ans (Choix de l’entreprise).',
+    'Votre entreprise conserve les contrôles {years} ans (Choix de l’entreprise) : jusqu’au 31 décembre de l’année située autant d’années après le contrôle, puis le nettoyage de nuit les supprime.',
   'signIn.microsoftHint':
     "Un compte Microsoft professionnel ou scolaire peut nécessiter l'accord de votre organisation. Si la connexion est refusée, utilisez Google ou un code par e-mail.",
   'invoiceExport.title': 'Factures d’une période',

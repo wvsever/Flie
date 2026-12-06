@@ -14,6 +14,12 @@ test('an administrator answers a company choice with the keyboard, and the page 
   const counting = page.getByRole('region', { name: /one single subcontractor/ });
   await expect(counting).toContainText('Who can answer this for your company');
   await expect(counting).toContainText(/Not changed yet|Last changed/);
+  // How long withholding checks are kept, and what the next nightly cleanup would delete.
+  const withholding = page.getByRole('region', { name: /Withholding checks/ });
+  await expect(withholding).toContainText('kept until 31 December');
+  await expect(withholding.getByLabel('Keep each check (years)')).toHaveAccessibleDescription(
+    /next nightly cleanup/,
+  );
   await page.waitForLoadState('networkidle');
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,

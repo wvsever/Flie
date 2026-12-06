@@ -15,6 +15,12 @@ import type { AgencyPayrollChoice } from '../shared/payroll';
 export type SubcontractorCounting = 'every-level' | 'direct-only';
 export type AgencyAttendance = 'rsz-service' | 'flie';
 export type WithholdingEvidence = 'optional' | 'every-check';
+/** GET /withholding-check-retention: `deletable[n - 1]` checks go with n years kept. */
+export interface WithholdingRetentionPreview {
+  readonly today: string;
+  readonly years: number;
+  readonly deletable: readonly number[];
+}
 export type ChoiceCard =
   'subcontractorCounting' | 'agencyAttendance' | 'withholding' | 'invoiceArchive';
 
@@ -206,7 +212,7 @@ const ARCHIVE: readonly Option<boolean>[] = [
                 min="1"
                 max="30"
                 required
-                aria-describedby="withholding-years-hint"
+                aria-describedby="withholding-years-hint withholding-years-effect"
                 [value]="draftYears()"
                 (input)="draftYears.set(+$any($event.target).value)"
               />
@@ -214,6 +220,14 @@ const ARCHIVE: readonly Option<boolean>[] = [
                 i18n.t('choices.withholding.yearsHint')
               }}</span>
             </div>
+            <p id="withholding-years-effect" class="muted small" data-withholding-rule>
+              @if (valid()) {
+                {{ i18n.t('choices.withholding.rule', { years: draftYears() }) }}
+              }
+              @if (retentionEffect(); as effect) {
+                <strong data-withholding-effect>{{ effect }}</strong>
+              }
+            </p>
             <fieldset>
               <legend class="field-label">{{ i18n.t('choices.withholding.evidence') }}</legend>
               @for (option of evidence; track option.value) {
@@ -360,6 +374,21 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftArchive = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
+  /** What the next nightly run would delete with each number of years (administrators only). */
+  protected readonly retention = signal<WithholdingRetentionPreview | null>(null);
+  /** Advice under the years: how many checks the next run would delete with the years typed. */
+  protected readonly retentionEffect = computed<string | null>(() => {
+    const preview = this.retention();
+    if (preview === null || !this.valid()) return null;
+    const years = this.draftYears();
+    const count = preview.deletable[years - 1];
+    if (count === undefined) return null;
+    const year = Number(preview.today.slice(0, 4)) - years;
+    if (count === 0) return this.i18n.t('choices.withholding.deletesNone', { years });
+    return count === 1
+      ? this.i18n.t('choices.withholding.deletesOne', { years, year })
+      : this.i18n.t('choices.withholding.deletesMany', { years, year, count });
+  });
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -375,6 +404,13 @@ export class CompanyChoicesPage implements OnInit {
       .get<{ receiptYears: number }>('/retention-policy')
       .then((policy) => {
         this.receiptYears.set(policy.receiptYears);
+      })
+      .catch(() => undefined);
+    // Administrators only: a supervisor is refused and sees the card without the count.
+    void this.api
+      .get<WithholdingRetentionPreview>('/withholding-check-retention')
+      .then((preview) => {
+        this.retention.set(preview);
       })
       .catch(() => undefined);
     void this.api

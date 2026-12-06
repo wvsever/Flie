@@ -337,6 +337,8 @@ Which legal instrument, in which version and from which effective date, sets the
 
 **Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#withholding-checks-freshness-evidence-and-retention): partly settled. The test is the moment of payment and each database has probative force; no text requires a kept copy, but RSZ and RSVZ may ask for documents afterwards (royal decree of 27 December 2007, art. 23; art. 53bis/2). No text sets a retention period; the tax fine's period (art. 354) is not saved. Status unchanged.
 
+**Progress, 6 December 2026 (later)** — Built locally, not a legal answer: the company chooses the years on Company choices (7 by default, owner item 58), and the nightly retention run deletes checks after them, counted to 31 December ([ADR 0045 implementation note](adr/0045-company-choices.md#implementation-note-withholding-checks-deleted-after-the-chosen-years-6-december-2026)). The legal period stays unknown. Status unchanged.
+
 ## Q-98da0e39-f7df-4816-8979-129e392d5f4f
 
 **The agency's company number on an agency worker's official registrations**

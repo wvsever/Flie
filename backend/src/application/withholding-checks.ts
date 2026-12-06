@@ -8,7 +8,10 @@
  */
 import { readCompanyNumber } from '../domain/chain';
 import { hasPermission } from '../domain/roles';
+import { localDateIn, startOfLocalDay } from '../domain/dates';
+import { WITHHOLDING_YEARS_MAX, WITHHOLDING_YEARS_MIN } from '../domain/company-choices';
 import {
+  checkCutoffDay,
   DEFAULT_STALE_AFTER_DAYS,
   readCheck,
   readStaleAfterDays,
@@ -72,11 +75,23 @@ export interface WithholdingCheckStore {
   ): Promise<boolean>;
   /** The member's display name, as shown beside the checks they record. */
   memberName(userId: string): Promise<string | null>;
+  /**
+   * For each instant, how many checks consulted before it the retention run would delete: every
+   * check but the latest of a company that names a still-active project (ADR 0045).
+   */
+  countPastPeriod(cutoffs: readonly string[]): Promise<number[]>;
+}
+
+/** The withholding years chosen on Company choices (ADR 0045). */
+export interface WithholdingYearsSource {
+  withholdingCheckYears(): Promise<number>;
 }
 
 export interface WithholdingCheckDeps {
   readonly checks: WithholdingCheckStore;
   readonly clock: { now(): string };
+  readonly companyTimeZone: () => Promise<string>;
+  readonly years: WithholdingYearsSource;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -215,4 +230,36 @@ export async function updateWithholdingCheckSettings(
   )
     return fail({ kind: 'conflict', reason: 'stale-version' });
   return ok({ staleAfterDays, version: version + 1 });
+}
+
+/** What the next nightly run would delete, for each number of years the company can choose. */
+export interface WithholdingRetentionPreview {
+  /** The company's day the counts are for. */
+  readonly today: string;
+  /** The years chosen now on Company choices. */
+  readonly years: number;
+  /** `deletable[n - 1]` checks would be deleted with n years, for n from 1 to 30. */
+  readonly deletable: readonly number[];
+}
+
+/**
+ * Advice for the Company choices card (ADR 0045): how many checks the next nightly run would
+ * delete with each number of years, so lowering the years is never a surprise. Administrators
+ * only; one read of the checks, nothing written.
+ */
+export async function previewWithholdingRetention(
+  deps: WithholdingCheckDeps,
+  actor: Actor | null,
+): Promise<Result<WithholdingRetentionPreview>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const [timeZone, years] = await Promise.all([
+    deps.companyTimeZone(),
+    deps.years.withholdingCheckYears(),
+  ]);
+  const today = localDateIn(new Date(deps.clock.now()), timeZone);
+  const cutoffs: string[] = [];
+  for (let n = WITHHOLDING_YEARS_MIN; n <= WITHHOLDING_YEARS_MAX; n += 1)
+    cutoffs.push(startOfLocalDay(checkCutoffDay(today, n), timeZone));
+  return ok({ today, years, deletable: await deps.checks.countPastPeriod(cutoffs) });
 }

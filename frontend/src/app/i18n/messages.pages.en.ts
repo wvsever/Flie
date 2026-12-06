@@ -2490,7 +2490,15 @@ export const pagesEn = {
     'No law sets a period for keeping a check. For reference: RSZ’s claims lapse after 3 years (10 after fraud), RSVZ’s fine after 5 years, and bookkeeping documents are kept 7 years. A green result stays valid until RSZ’s next monthly update. RSZ and RSVZ may later ask for documents that show the withholding was applied correctly.',
   'choices.withholding.years': 'Keep each check (years)',
   'choices.withholding.yearsHint':
-    '1 to 30. Flie shows this period; it does not delete checks yet.',
+    '1 to 30. Takes effect at the next nightly cleanup after you save.',
+  'choices.withholding.rule':
+    'Each check is kept until 31 December, {years} years after the year it was consulted, and deleted by the nightly cleanup after that. The latest check of a company is kept while it names a project that is still active.',
+  'choices.withholding.deletesNone':
+    'With {years} years, the next nightly cleanup deletes no checks.',
+  'choices.withholding.deletesOne':
+    'With {years} years, the next nightly cleanup deletes 1 check consulted before 1 January {year}. Saving deletes nothing by itself.',
+  'choices.withholding.deletesMany':
+    'With {years} years, the nightly cleanup deletes {count} checks consulted before 1 January {year}, from the next night on and at most 100 a night. Saving deletes nothing by itself.',
   'choices.withholding.evidence': 'Evidence on each check',
   'choices.withholding.optional': 'Optional',
   'choices.withholding.every-check': 'Ask for it on every check (a reminder, never a block)',
@@ -2534,7 +2542,8 @@ export const pagesEn = {
   'scope.changed.counting': 'company choice on counting subcontractors',
   'withholding.evidenceReminder':
     'Your company asks for the service’s evidence on every check. You can still save without it.',
-  'withholding.keptYears': 'Your company keeps checks {years} years (Company choices).',
+  'withholding.keptYears':
+    'Your company keeps checks {years} years (Company choices): until 31 December of the year that many years after the check, then the nightly cleanup deletes them.',
   'signIn.microsoftHint':
     "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
   'invoiceExport.title': 'Invoices for a period',

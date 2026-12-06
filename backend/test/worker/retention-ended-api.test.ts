@@ -385,7 +385,7 @@ describe('retention of ended and archived records', () => {
   });
 
   it('keeps an archived project that a kept withholding check names as its purpose', async () => {
-    // ADR 0041 update of 5 December 2026: checks are kept, and so is the project they justify.
+    // ADR 0041 update of 5 December 2026: a kept check keeps the project it justifies.
     await setEndedYears(admin, 1);
     const old = await former(addDays(cutoff(), -10));
     await env.DB.prepare(

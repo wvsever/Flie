@@ -565,6 +565,14 @@ test('Kevin Vermeulen finds the company choices under Settings, one changed from
   await expect(withholding.getByRole('radio', { name: /Bij elke controle vragen/ })).toBeChecked();
   await expect(withholding.getByLabel('Elke controle bewaren (jaar)')).toHaveValue('10');
   await expect(withholding).toContainText(/Laatst gewijzigd .* door Kevin Vermeulen/);
+  // What the next nightly cleanup would delete, worked out as the years are typed (ADR 0045).
+  await expect(withholding).toContainText(
+    'Met 10 jaar verwijdert de volgende nachtelijke opruiming geen controles.',
+  );
+  await withholding.getByLabel('Elke controle bewaren (jaar)').fill('8');
+  await expect(withholding).toContainText(
+    'Met 8 jaar verwijdert de volgende nachtelijke opruiming 1 controle',
+  );
   const counting = page.getByRole('region', { name: /één enkel onderaannemer/ });
   await expect(counting.getByRole('radio', { name: /op elk niveau/ })).toBeChecked();
   await expect(counting).toContainText('Nog niet gewijzigd');
