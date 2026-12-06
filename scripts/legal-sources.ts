@@ -2493,7 +2493,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'pc124-conditions-cao-2011-binding-2012-09-20-b',
     title:
-      'Royal decree of 20 September 2012 making binding the PC 124 agreement of 13 October 2011 on working conditions 2009-2010',
+      'Royal decree of 20 September 2012 making binding the PC 124 agreement of 13 October 2011 on working conditions for 2009-2010 (expired 31 December 2010; not the 2011 agreement in force)',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2012-10-16&numac=2012012039',
     how: 'fetch',
     ext: 'html',
@@ -2589,7 +2589,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'walloon-exceptional-vehicles-decree-2024',
     title:
-      'Walloon government decree of 21 March 2024 on exceptional vehicles and transport authorisations, in force 1 March 2024, Wallex',
+      'Walloon government decree of 21 March 2024 on exceptional vehicles and transport authorisations, in force 1 March 2024, repealing most of the 2010 royal decree in Wallonia only, Wallex',
     url: 'https://wallex.wallonie.be/contents/acts/106/106334.html',
     how: 'fetch',
     ext: 'html',
@@ -2598,7 +2598,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'walloon-premiums-amendment-decree-2026-09-24',
     title:
-      'Walloon government decree of 24 September 2026 amending the 2019 premium regime for audits and energy-saving and renovation investments',
+      'Walloon government decree of 24 September 2026 repairing the transitional rules of the premium decree of 31 March 2025, with effect from 14 February 2025 (not the new premium regime)',
     url: 'https://wallex.wallonie.be/eli/arrete/2026/09/24/2026007080',
     how: 'fetch',
     ext: 'html',
@@ -2607,7 +2607,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'walloon-premiums-ministerial-decree-2026-09-24',
     title:
-      'Walloon ministerial decree of 24 September 2026 amending the ministerial decree of 27 May 2019 executing the 2019 premium regime',
+      'Walloon ministerial decree of 24 September 2026 amending the ministerial premium decree of 31 March 2025, with effect from 14 February 2025',
     url: 'https://wallex.wallonie.be/eli/arrete/2026/09/24/2026007079',
     how: 'fetch',
     ext: 'html',
@@ -2634,7 +2634,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'ghent-parking-annual-permit-regulation-2018',
     title:
-      'Ghent regulation of 19 November 2018 on annual permits for temporary occupation of parking places',
+      'Ghent regulation of 19 November 2018 on annual authorisations to reserve parking places for containers and removal lifts',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/ad694056-f1a7-4346-ad45-5567f317dfec',
     how: 'fetch',
     ext: 'pdf',
@@ -2661,7 +2661,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'ores-gas-connection-regulation-2014',
     title:
-      'ORES gas connection regulation below 250 m3 per hour, approved by CWaPE on 24 April 2014 with erratum of 16 May 2014',
+      'ORES gas connection regulation below 250 m3 per hour, approved by CWaPE on 24 April 2014 with erratum of 16 May 2014 (operator conditions, not law)',
     url: 'https://media.ores.be/ores-cms/jxdngylp/r%C3%A8glement-de-raccordement-gaz-basse-pression-24042014-erratum-16052014.pdf',
     how: 'fetch',
     ext: 'pdf',
@@ -2670,7 +2670,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'sibelga-gas-technical-regulation-proposal-2024',
     title:
-      'Sibelga proposal of 2024 to amend the Brussels gas distribution technical regulation, published by Brugel (proposal, not the text in force)',
+      'Sibelga proposal of 2024 to amend the Brussels gas distribution technical regulation, published by Brugel (proposal, not the text in force; no installer rules)',
     url: 'https://odoo-brubox.acsone.eu/publication/document/notype/2024/fr/Reglement-technique-Gaz.pdf',
     how: 'fetch',
     ext: 'pdf',
@@ -2679,7 +2679,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'eu-regulation-2017-1151',
     title:
-      'Regulation (EU) 2017/1151 on light vehicle emissions type approval (Euro 6d-TEMP and 6d), consolidated Dutch text of 13 August 2026',
+      'Regulation (EU) 2017/1151 on light vehicle emissions type approval (Euro 6b to 6e-bis-FCM), consolidated Dutch text of 13 August 2026',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02017R1151-20260813',
     how: 'browser',
     ext: 'html',
