@@ -226,7 +226,7 @@ The entries below come from a review of the register that listed areas still wit
 
 **Chemicals: REACH and CLP (P1)**
 
-**Scope:** safety data sheets from suppliers, labelling, and the employer's inventory and risk assessment of hazardous substances on site. **Possible Flie function:** a company list of products with their current safety data sheet, linked to the sites where they are used, and shown to the crew in their language where the supplier provides one. **Instruments to read:** Regulation (EC) No 1907/2006 (REACH), Regulation (EC) No 1272/2008 (CLP) and Code of well-being at work, Book VI (chemical agents). **Tests:** product without a sheet, superseded sheet, site list for an inspector. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `eu-reach-regulation-1907-2006`; CLP not saved because of its size.
+**Scope:** safety data sheets from suppliers, labelling, and the employer's inventory and risk assessment of hazardous substances on site. **Possible Flie function:** a company list of products with their current safety data sheet, linked to the sites where they are used, and shown to the crew in their language where the supplier provides one. **Instruments to read:** Regulation (EC) No 1907/2006 (REACH), Regulation (EC) No 1272/2008 (CLP) and Code of well-being at work, Book VI (chemical agents). **Tests:** product without a sheet, superseded sheet, site list for an inspector. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `eu-reach-regulation-1907-2006`, and on 6 December 2026 `eu-clp-regulation-1272-2008` as plain text.
 
 ## REG-1cc2f949-a294-424f-92f2-1da01744e317
 
@@ -304,7 +304,7 @@ The entries below come from a review of the register that listed areas still wit
 
 **Water management and groundwater extraction (P2)**
 
-**Scope:** permits or notifications for dewatering (*bemaling*, *rabattement de nappe*) and discharge of pumped water, by region and volume. **Possible Flie function:** per site, the dewatering permit or notification and its conditions, recorded like other permits. **Instruments to read:** the regional environmental permit classifications for groundwater extraction and discharge (in Flanders, VLAREM) and Brussels and Walloon equivalents. **Tests:** each region, volume under and above the threshold. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): none; VLAREM II not saved because of its size.
+**Scope:** permits or notifications for dewatering (*bemaling*, *rabattement de nappe*) and discharge of pumped water, by region and volume. **Possible Flie function:** per site, the dewatering permit or notification and its conditions, recorded like other permits. **Instruments to read:** the regional environmental permit classifications for groundwater extraction and discharge (in Flanders, VLAREM) and Brussels and Walloon equivalents. **Tests:** each region, volume under and above the threshold. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): on 6 December 2026, `flemish-vlarem-ii-1995` as plain text (Flanders; rubric 53 of the classification list).
 
 ## REG-8e5fec06-2c21-4866-a437-72607cea98c9
 
