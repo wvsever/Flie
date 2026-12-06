@@ -26,11 +26,8 @@ import {
   type Freshness,
   type WithholdingCheck,
   type WithholdingListing,
+  WITHHOLDING_SERVICE,
 } from './withholding-check-rules';
-
-/** The official service a person consults; Flie fetches nothing from it. */
-export const WITHHOLDING_SERVICE =
-  'https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm';
 
 /** Refusals the server explains; its check is the one that counts. */
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
@@ -60,6 +57,11 @@ const STATUS: Readonly<Record<Freshness, string>> = {
       <header class="page-header">
         <h1>{{ i18n.t('withholding.title') }}</h1>
         <p class="muted">{{ i18n.t('withholding.hint') }}</p>
+        <p>
+          <a routerLink="/withholding-checks/before-payment">{{
+            i18n.t('withholding.beforePayment')
+          }}</a>
+        </p>
       </header>
       <p class="notice" role="note">
         {{ i18n.t('withholding.never') }}

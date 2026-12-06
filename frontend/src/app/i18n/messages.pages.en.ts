@@ -2704,6 +2704,41 @@ export const pagesEn = {
     'Your company asks for the service’s evidence on every check. You can still save without it.',
   'withholding.keptYears':
     'Your company keeps checks {years} years (Company choices): until 31 December of the year that many years after the check, then the nightly cleanup deletes them.',
+  // Advice before a payment to a counterparty (BC3, ADR 0053).
+  'withholding.beforePayment': 'Before a payment: what your checks say on the day you pay',
+  'paymentAdvice.title': 'Before a payment',
+  'paymentAdvice.hint':
+    'Choose the company you are about to pay, or paid, and the day of the payment. Flie shows what your recorded withholding checks say about that day. Nothing is saved here.',
+  'paymentAdvice.never':
+    'Advice only. Flie does not block or make a payment, never says a payment is cleared and computes no amount to withhold.',
+  'paymentAdvice.paymentTitle': 'The payment',
+  'paymentAdvice.company': 'Company you pay',
+  'paymentAdvice.chooseCompany': 'Choose a company',
+  'paymentAdvice.day': 'Day of payment',
+  'paymentAdvice.badDay': 'Choose the day of the payment.',
+  'paymentAdvice.adviceFor': 'Paying {name}',
+  'paymentAdvice.beforePaying': 'Before you pay',
+  'paymentAdvice.line.none':
+    'No withholding check is recorded for this company on or before this day, so Flie can’t tell whether you must withhold. Consult the official service and record what it shows.',
+  'paymentAdvice.line.stale':
+    'The latest check is older than your company’s stale period of {days} days on this day. Check again on the day you pay.',
+  'paymentAdvice.line.other-day':
+    'The latest check is from an earlier day. The law looks at the company’s debts on the day of each payment, so a check on the day you pay is the careful choice.',
+  'paymentAdvice.line.obligation':
+    'The latest check reported an obligation to withhold. Flie computes no amount: agree the withholding with your accountant.',
+  'paymentAdvice.line.unavailable':
+    'At the latest check the service gave no answer. That is not “no obligation”: check again.',
+  'paymentAdvice.line.same-day':
+    'A check on this day reported no obligation to withhold. This is what was recorded, not a clearance.',
+  'paymentAdvice.line.later':
+    'Checks recorded after this day: {count}. They do not show the debts on this day.',
+  'paymentAdvice.age.same': 'the day of payment',
+  'paymentAdvice.age.one': '1 day before the payment',
+  'paymentAdvice.age.many': '{count} days before the payment',
+  'paymentAdvice.record': 'Record a check for {name}',
+  'paymentAdvice.staleSetting':
+    'Your company treats a check as stale after {days} days. Change it on Withholding checks; it is your choice, not a legal period.',
+  'paymentAdvice.back': 'Back to withholding checks',
   'signIn.microsoftHint':
     "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
   'invoiceExport.title': 'Invoices for a period',

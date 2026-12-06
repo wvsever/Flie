@@ -2744,6 +2744,42 @@ export const pagesNl: PageMessages = {
     'Uw bedrijf vraagt bij elke controle het bewijs van de dienst. U kunt ook zonder bewijs bewaren.',
   'withholding.keptYears':
     'Uw bedrijf bewaart controles {years} jaar (Keuzes van het bedrijf): tot 31 december van het jaar zoveel jaar na de controle, daarna verwijdert de nachtelijke opruiming ze.',
+  // Advice before a payment to a counterparty (BC3, ADR 0053).
+  'withholding.beforePayment':
+    'Vóór een betaling: wat je controles zeggen op de dag dat je betaalt',
+  'paymentAdvice.title': 'Vóór een betaling',
+  'paymentAdvice.hint':
+    'Kies het bedrijf dat je gaat betalen of betaalde, en de dag van de betaling. Flie toont wat je vastgelegde controles inhoudingsplicht over die dag zeggen. Hier wordt niets opgeslagen.',
+  'paymentAdvice.never':
+    'Alleen advies. Flie blokkeert of doet geen betaling, zegt nooit dat een betaling vrijgegeven is en berekent geen in te houden bedrag.',
+  'paymentAdvice.paymentTitle': 'De betaling',
+  'paymentAdvice.company': 'Bedrijf dat je betaalt',
+  'paymentAdvice.chooseCompany': 'Kies een bedrijf',
+  'paymentAdvice.day': 'Dag van de betaling',
+  'paymentAdvice.badDay': 'Kies de dag van de betaling.',
+  'paymentAdvice.adviceFor': '{name} betalen',
+  'paymentAdvice.beforePaying': 'Vóór je betaalt',
+  'paymentAdvice.line.none':
+    'Voor dit bedrijf is op of vóór deze dag geen controle inhoudingsplicht vastgelegd, dus Flie kan niet zeggen of je moet inhouden. Raadpleeg de officiële dienst en leg vast wat die toont.',
+  'paymentAdvice.line.stale':
+    'De laatste controle is op deze dag ouder dan de periode van {days} dagen die je bedrijf koos. Controleer opnieuw op de dag dat je betaalt.',
+  'paymentAdvice.line.other-day':
+    'De laatste controle is van een eerdere dag. De wet kijkt naar de schulden van het bedrijf op de dag van elke betaling, dus een controle op de dag dat je betaalt is de voorzichtige keuze.',
+  'paymentAdvice.line.obligation':
+    'De laatste controle meldde een inhoudingsplicht. Flie berekent geen bedrag: spreek de inhouding af met je boekhouder.',
+  'paymentAdvice.line.unavailable':
+    'Bij de laatste controle gaf de dienst geen antwoord. Dat is geen “geen inhoudingsplicht”: controleer opnieuw.',
+  'paymentAdvice.line.same-day':
+    'Een controle op deze dag meldde geen inhoudingsplicht. Dat is wat werd vastgelegd, geen vrijgave.',
+  'paymentAdvice.line.later':
+    'Controles vastgelegd na deze dag: {count}. Ze tonen de schulden op deze dag niet.',
+  'paymentAdvice.age.same': 'de dag van de betaling',
+  'paymentAdvice.age.one': '1 dag vóór de betaling',
+  'paymentAdvice.age.many': '{count} dagen vóór de betaling',
+  'paymentAdvice.record': 'Controle vastleggen voor {name}',
+  'paymentAdvice.staleSetting':
+    'Je bedrijf vindt een controle verouderd na {days} dagen. Wijzig dat bij Controles inhoudingsplicht; het is je eigen keuze, geen wettelijke termijn.',
+  'paymentAdvice.back': 'Terug naar de controles inhoudingsplicht',
   'signIn.microsoftHint':
     'Voor een Microsoft-werk- of schoolaccount kan toestemming van je organisatie nodig zijn. Wordt de aanmelding geweigerd, gebruik dan Google of een code per e-mail.',
   'invoiceExport.title': 'Facturen van een periode',

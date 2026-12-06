@@ -596,8 +596,20 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
   ).toBeVisible();
   await expect(page.getByText('Uw bedrijf bewaart controles 10 jaar')).toBeVisible();
 
+  // Before a payment (ADR 0053): advice from the recorded checks, worked out in the browser.
+  await page.getByRole('link', { name: /^Vóór een betaling/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Vóór een betaling' })).toBeVisible();
+  const payment = page.getByRole('form', { name: 'De betaling' });
+  await payment.getByLabel('Bedrijf dat je betaalt').selectOption('0203040596');
+  await expect(page.locator('[data-advice]')).toHaveText([
+    /ouder dan de periode van 1 dagen/,
+    /De laatste controle meldde een inhoudingsplicht\. Flie berekent geen bedrag/,
+  ]);
+
   const tom = await browser.newPage();
   await signInAs(tom, 'Tom Wouters');
+  await tom.goto('/withholding-checks/before-payment');
+  await expect(tom.getByRole('heading', { name: 'Vóór een betaling' })).toHaveCount(0);
   await tom.goto('/withholding-checks');
   await expect(tom.getByRole('heading', { name: 'Controles inhoudingsplicht' })).toHaveCount(0);
   await tom.close();

@@ -2781,6 +2781,42 @@ export const pagesFr: PageMessages = {
     'Votre entreprise demande la preuve du service à chaque contrôle. Vous pouvez quand même enregistrer sans elle.',
   'withholding.keptYears':
     'Votre entreprise conserve les contrôles {years} ans (Choix de l’entreprise) : jusqu’au 31 décembre de l’année située autant d’années après le contrôle, puis le nettoyage de nuit les supprime.',
+  // Advice before a payment to a counterparty (BC3, ADR 0053).
+  'withholding.beforePayment':
+    'Avant un paiement : ce que disent vos contrôles le jour où vous payez',
+  'paymentAdvice.title': 'Avant un paiement',
+  'paymentAdvice.hint':
+    'Choisissez l’entreprise que vous allez payer, ou que vous avez payée, et le jour du paiement. Flie montre ce que vos contrôles de retenue enregistrés disent de ce jour. Rien n’est enregistré ici.',
+  'paymentAdvice.never':
+    'Un conseil seulement. Flie ne bloque ni n’effectue aucun paiement, ne dit jamais qu’un paiement est autorisé et ne calcule aucun montant à retenir.',
+  'paymentAdvice.paymentTitle': 'Le paiement',
+  'paymentAdvice.company': 'Entreprise que vous payez',
+  'paymentAdvice.chooseCompany': 'Choisissez une entreprise',
+  'paymentAdvice.day': 'Jour du paiement',
+  'paymentAdvice.badDay': 'Choisissez le jour du paiement.',
+  'paymentAdvice.adviceFor': 'Payer {name}',
+  'paymentAdvice.beforePaying': 'Avant de payer',
+  'paymentAdvice.line.none':
+    'Aucun contrôle de retenue n’est enregistré pour cette entreprise à cette date ou avant, donc Flie ne peut pas dire si vous devez retenir. Consultez le service officiel et enregistrez ce qu’il indique.',
+  'paymentAdvice.line.stale':
+    'Le dernier contrôle est, à cette date, plus ancien que la période de {days} jours choisie par votre entreprise. Contrôlez à nouveau le jour où vous payez.',
+  'paymentAdvice.line.other-day':
+    'Le dernier contrôle date d’un jour antérieur. La loi regarde les dettes de l’entreprise le jour de chaque paiement : un contrôle le jour où vous payez est le choix prudent.',
+  'paymentAdvice.line.obligation':
+    'Le dernier contrôle indiquait une obligation de retenue. Flie ne calcule aucun montant : convenez de la retenue avec votre comptable.',
+  'paymentAdvice.line.unavailable':
+    'Lors du dernier contrôle, le service n’a pas répondu. Ce n’est pas « pas d’obligation » : contrôlez à nouveau.',
+  'paymentAdvice.line.same-day':
+    'Un contrôle ce jour-là indiquait pas d’obligation de retenue. C’est ce qui a été enregistré, pas une autorisation.',
+  'paymentAdvice.line.later':
+    'Contrôles enregistrés après ce jour : {count}. Ils ne montrent pas les dettes de ce jour.',
+  'paymentAdvice.age.same': 'le jour du paiement',
+  'paymentAdvice.age.one': '1 jour avant le paiement',
+  'paymentAdvice.age.many': '{count} jours avant le paiement',
+  'paymentAdvice.record': 'Enregistrer un contrôle pour {name}',
+  'paymentAdvice.staleSetting':
+    'Votre entreprise considère un contrôle comme périmé après {days} jours. Modifiez-le sous Contrôles de retenue ; c’est votre choix, pas un délai légal.',
+  'paymentAdvice.back': 'Retour aux contrôles de retenue',
   'signIn.microsoftHint':
     "Un compte Microsoft professionnel ou scolaire peut nécessiter l'accord de votre organisation. Si la connexion est refusée, utilisez Google ou un code par e-mail.",
   'invoiceExport.title': 'Factures d’une période',

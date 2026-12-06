@@ -63,6 +63,10 @@ The updates to ADRs 0030, 0031, 0032 and 0036 from the same reading are research
 
 Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), and so removed from this list: item 102 (construction catch-up rest, built with the approval's choice in place of a second reason on the worker's form; the payroll kinds of ADR 0023 were already accepted).
 
+Proposed on 6 December 2026 with BC3's advice before a payment ([ADR 0053](adr/0053-advice-before-a-payment.md), accepted by the agent and built):
+
+- [ ] **160.** [BC3](belgian-construction-plan.md#ticket-bc3): [payments recorded by hand](adr/0053-advice-before-a-payment.md#proposed-amendment-payments-recorded-by-hand) per counterparty (day, amount, optional invoice reference), append-only and audited, each keeping the check that counted on its day as evidence. Waits for you because a payment to a sole trader is personal data: decide how long payments are kept (proposed: the company's years for withholding checks), whether they appear in any export, and what happens when a sole trader asks for erasure. Nothing is blocked and no amount is computed either way.
+
 ## 3. Decisions from the open questions analysis
 
 Full texts in the [analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner). D-B is accepted as [ADR 0043](adr/0043-catena-adapter.md). For the reading of the saved law texts behind items 52 to 62, see the [analysis of 6 December 2026](open-questions-analysis-2026-12-06.md).

@@ -1508,3 +1508,17 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — BC2, BC4, BC6, BC9, BC10, BC15, BC16, BC17, BC19, BC21, BC22, BC24, BC25 and BC27.
 
 **Owning detail** — [owner checklist](owner-decisions.md), [construction plan](belgian-construction-plan.md#delivery-queue)
+
+## D-77a52e53-4be0-414a-bfd6-ca6cc01406c1
+
+**Advice before a payment to a counterparty, worked out in the browser from the recorded checks; nothing stored or blocked**
+
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. Its proposed amendment, payments recorded by hand, waits for the owner (item 160 on [decisions awaiting the owner](owner-decisions.md)).
+
+**Decision and reason** — An administrator chooses a counterparty and the day of a payment; the browser takes the latest withholding check on or before that day, in the company's time zone, and shows it with advice: no check, stale after the company's period counted in calendar days, from an earlier day (the law looks at the debts on the day of each payment), an obligation reported (no amount computed), or no answer from the service; a no-obligation check that day is stated as what was recorded, not a clearance. It reads only the existing listing and stores nothing, so it changes no personal-data handling, no server rule and no access.
+
+**Alternatives considered** — Recording payments by hand in this slice, which would store income data about sole traders and need retention, export and erasure rules that are the owner's to decide; a warning that blocks a payment or a *cleared* state, which [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681) and ADR 0041 rule out; a legal freshness period, which no text sets.
+
+**Affected tickets** — BC3, BC34.
+
+**Owning detail** — [ADR 0053](adr/0053-advice-before-a-payment.md)

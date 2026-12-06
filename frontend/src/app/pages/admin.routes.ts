@@ -17,6 +17,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks',
     loadComponent: () => import('./withholding-checks').then((m) => m.WithholdingChecks),
   },
+  // Advice before a payment to a counterparty (BC3, ADR 0053), linked from the withholding checks.
+  {
+    path: 'withholding-checks/before-payment',
+    loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
+  },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   { path: 'settings', loadComponent: () => import('./settings').then((m) => m.Settings) },
   // Questions the law leaves open, answered by the company (ADR 0045), linked from Settings.
