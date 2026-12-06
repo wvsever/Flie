@@ -104,7 +104,9 @@ type Table = readonly (readonly [from: string, standard: EuroStandard | null])[]
  * of the saved copies, not validated figures (D-f7c4af95-289d-4999-aaf3-792c8f543e82). The
  * Flemish tables (government decree of 26 February 2016, art. 4, § 3), Brussels annex 1 (decree
  * of 25 January 2018, tables 1 to 5) and the Walloon annex (decree of 17 January 2019) agree for
- * cars (M1) and vans of class I from Euro 1 on.
+ * cars (M1) and vans of class I from Euro 1 on. Law check, 5 December 2026: the Flemish and Walloon
+ * rows match the saved texts; Brussels annex 1 is an image in the saved copy, so its rows are not
+ * verified in a saved text.
  */
 const LIGHT_FROM_EURO_4: Table = [
   ['2006-01-01', 'euro-4'],

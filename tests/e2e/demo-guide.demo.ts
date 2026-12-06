@@ -420,9 +420,13 @@ test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)
   await expect(section.getByRole('status')).toContainText('gepubliceerde planning');
   // Appartementen Mechelen, which he supervises: no declaration of works, and a worker whose
   // work-platform qualification ended last week, which the office fills in.
+  // On some days the site's container permit is also a gap, so pick the declaration's line.
   await expect(
-    section.getByRole('listitem').filter({ hasText: 'Appartementen Mechelen' }),
-  ).toContainText('aangifte van werken');
+    section
+      .getByRole('listitem')
+      .filter({ hasText: 'Appartementen Mechelen' })
+      .filter({ hasText: 'aangifte van werken' }),
+  ).toHaveCount(1);
   await expect(
     section.getByRole('listitem').filter({ hasText: 'Hoogwerker (demo)' }),
   ).toContainText('Hiaat');

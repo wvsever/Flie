@@ -63,6 +63,14 @@ test('an administrator publishes a plan, changes it, and the worker sees what ch
   // The Plan page opens on this week; the planned day falls in the next one later in the week.
   if (mondayOf(iso) !== mondayOf(new Date().toISOString().slice(0, 10))) {
     await admin.getByRole('button', { name: 'Next week →' }).click();
+    // On a phone the week shows one day at a time and opens on Monday, so pick the planned day.
+    const longMonth = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' }).format(
+      new Date(Date.UTC(2026, (month ?? 1) - 1, 1)),
+    );
+    const dayButton = admin.getByRole('button', {
+      name: new RegExp(`^[A-Za-z]+ ${String(day)} ${longMonth}$`),
+    });
+    if (testInfo.project.name === 'mobile-chromium') await dayButton.click();
   }
   await admin
     .getByRole('button', {
