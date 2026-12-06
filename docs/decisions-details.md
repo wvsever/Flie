@@ -1007,7 +1007,7 @@ Read the decision now as: "Peppol is required for invoices to Belgian businesses
 
 **Decision and reason** — The seven tickets proposed from the 5 December 2026 reading of the texts in `legal-sources/` are part of the delivery queue: working-time advice and catch-up rest (BC22), prior notice and safety coordination per site (BC23), private-customer quotation and contract checks (BC24), public works claims, deadlines and acceptances (BC25), working with another company's crew (BC26), ground works and utility plans (BC27) and Belgian crews working abroad (BC28). Each rests on articles read and recorded in [legal sources](legal-sources.md#what-the-texts-say) and saves the office work it does today by hand.
 
-**Conditions** — Acceptance adds the tickets to the scope; it accepts no design. Each needs its own ADR, accepted by the owner, before it is built, and follows the [implementation gates](belgian-construction-plan.md#implementation-gates) and [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): advice, never a block. Nothing in them is validated by a specialist. The extensions proposed in earlier BC rows and the proposed ADR amendments from the same reading are not covered by this decision.
+**Conditions** — Acceptance adds the tickets to the scope; it accepts no design. Each needs its own ADR, accepted before it is built (by the agent or the owner, under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6)), and follows the [implementation gates](belgian-construction-plan.md#implementation-gates) and [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): advice, never a block. Nothing in them is validated by a specialist. The extensions proposed in earlier BC rows and the proposed ADR amendments from the same reading are not covered by this decision.
 
 **Alternatives considered** — Folding them into existing tickets as slices, which would hide new legal sources and acceptance scenarios inside unrelated tickets.
 
@@ -1142,7 +1142,7 @@ Read the decision now as: "Peppol is required for invoices to Belgian businesses
 
 **Decision and reason** — The owner asked for one ticket per priority in their list of recommended development priorities: P0 the obligation inventory and coverage matrix (BC32), Catena and CIaO qualification (BC33) and the pre-payment withholding workflow (BC34); P1 PC 124 employment, mobility and payroll rules (BC35), subcontractor and foreign-worker obligations (BC36), safety administration and inspection dossiers (BC37) and Peppol and Belgian invoicing (BC38); P2 regional environmental and permit obligations (BC39) and technical certificates and handover dossiers (BC40). Most priorities are already partly covered by earlier tickets, so each new ticket gathers their remaining slices in dependency order and adds only what they do not hold, which keeps the owner's priority visible without moving scope out of the tickets that own it.
 
-**Conditions** — Adding the tickets accepts no design. Each needs its own ADR, accepted by the owner, before it is built, and follows the [implementation gates](belgian-construction-plan.md#implementation-gates) and [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): advice, never a block. What the tickets add comes from knowledge of how contractors work, not from a reading of the law; a rule is built only after its instrument and dates are recorded. Earlier tickets keep their scope and status.
+**Conditions** — Adding the tickets accepts no design. Each needs its own ADR, accepted before it is built (by the agent or the owner, under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6)), and follows the [implementation gates](belgian-construction-plan.md#implementation-gates) and [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): advice, never a block. What the tickets add comes from knowledge of how contractors work, not from a reading of the law; a rule is built only after its instrument and dates are recorded. Earlier tickets keep their scope and status.
 
 **Alternatives considered** — Renaming or re-prioritising the earlier tickets, which would lose their history and acceptance scenarios; or keeping the priorities only as a list, which gives no acceptance scenario to build against.
 
@@ -1394,3 +1394,24 @@ The saved texts fix the legal start of the new presence registration for constru
 **Later** — Monitoring the Official Gazette, the CAO register, Codex Vlaanderen, Wallex, RSVZ and the regional road rules for new or pending items is not built.
 
 **Affected tickets** — Any ticket that adds or reads a legal source.
+
+## D-5976a360-08f0-45f3-8a76-b0a6ea58eac6
+
+**The agent accepts routine ADRs itself**
+
+**Status** — Decided by the project owner on 6 December 2026.
+
+**Decision and reason** — Every new ticket waited for the owner to accept its ADR, and the owner was accepting them in batches without changing them ([D-f0be888f-bab7-47b0-828a-bc6b86b3f780](#d-f0be888f-bab7-47b0-828a-bc6b86b3f780)). From now on the agent that writes an ADR or an amendment accepts it itself, writes "accepted by the agent on <date>" in its status line, builds it and names it in its report, so the owner can still read and reverse it. The agent writes the ADR as *proposed* and asks the owner before building only when the ADR:
+
+1. deploys to production, creates a paid service or spends money;
+2. sends a real government filing or payment, or uses real or production credentials;
+3. changes sign-in, sessions, the security model, or how personal data is collected, kept, exported or erased;
+4. turns a legal reading into a rule that blocks work instead of advising ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)), or reverses a decision the owner recorded in this register.
+
+**Conditions** — Nothing else changes: the [implementation gates](belgian-construction-plan.md#implementation-gates), the constraints in `AGENTS.md` and the separate human approval for production credentials, charges, deployment and real submissions still apply. An ADR accepted by the agent is reversed by the owner with a later amendment, never by rewriting history.
+
+**Alternatives considered** — Keeping owner acceptance for every ADR, which stopped every ticket on a click the owner gave unchanged. Removing owner acceptance entirely, which would let an agent decide on cost, live filings, security or personal data alone.
+
+**Affected tickets** — Every ticket that needs an ADR, including BC22 to BC40 ([D-0359eb14-84ab-4728-8281-2b058bb3f0fe](#d-0359eb14-84ab-4728-8281-2b058bb3f0fe), [D-1205e871-1967-4cdf-8be0-ba8a820e740e](#d-1205e871-1967-4cdf-8be0-ba8a820e740e)).
+
+**Owning detail** — [implementation gates](belgian-construction-plan.md#implementation-gates) and `AGENTS.md`
