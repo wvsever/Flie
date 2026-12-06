@@ -191,6 +191,12 @@ export interface DemoText {
   readonly customer: string;
   /** The client of the flats project, at the head of its chain (BC2, ADR 0030); invented. */
   readonly flatsClient: string;
+  /**
+   * The school's chain, recorded without the company yet, so the Plan page asks whether its
+   * workers there are lent (BC26, ADR 0047); invented.
+   */
+  readonly schoolClient: string;
+  readonly schoolBuilder: string;
   /** A qualification in the dossier and why one engagement is exempt (BC4, ADR 0031); invented. */
   readonly qualification: string;
   /** A qualification that ended last week, for the ready-to-start check (BC11); invented. */
@@ -426,6 +432,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     customer: 'Els Maes (klant, demo)',
     flatsClient: 'Woonproject Voorbeeld nv (demo, opdrachtgever)',
+    schoolClient: 'Schoolbestuur Voorbeeld vzw (demo, opdrachtgever)',
+    schoolBuilder: 'Bouwbedrijf Voorbeeld nv (demo, hoofdaannemer)',
     qualification: 'Basisveiligheid (demo)',
     endedQualification: 'Hoogwerker (demo)',
     exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
@@ -598,6 +606,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     customer: 'Claire Dubois (cliente, démo)',
     flatsClient: 'Projet Résidentiel Exemple sa (démo, maître d’ouvrage)',
+    schoolClient: 'Pouvoir organisateur Exemple asbl (démo, maître d’ouvrage)',
+    schoolBuilder: 'Construction Exemple sa (démo, entrepreneur principal)',
     qualification: 'Sécurité de base (démo)',
     endedQualification: 'Nacelle élévatrice (démo)',
     exemptNote: 'Conseiller : montage court, voir dossier (démo)',

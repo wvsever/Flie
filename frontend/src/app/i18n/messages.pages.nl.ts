@@ -2246,6 +2246,15 @@ export const pagesNl: PageMessages = {
   'planSafety.item': '{name} op {site} op {date}',
   'planSafety.itemDays': '{name} op {site}: {days} geplande dagen, van {from} tot {to}',
   'planSafety.open': 'Vul het in voor {name} in het dossier',
+  'planLending.title': 'Eigen werknemers op het project van een ander bedrijf',
+  'planLending.question': 'Wordt {name} ter beschikking gesteld van een ander bedrijf?',
+  'planLending.item':
+    'Gepland op {site} op {date}; de keten van bedrijven die voor het project is ingevuld, bevat uw bedrijf niet.',
+  'planLending.itemDays':
+    'Gepland op {site}: {days} dagen, van {from} tot {to}; de keten van bedrijven die voor het project is ingevuld, bevat uw bedrijf niet.',
+  'planLending.hint':
+    'Eigen werknemers ter beschikking stellen van een ander bedrijf vraagt vooraf de toestemming van de door de Koning aangewezen ambtenaar of, in twee beperkte gevallen, een verwittiging door de gebruiker minstens 24 uur vooraf, en een geschrift dat vóór de terbeschikkingstelling is ondertekend (wet van 24 juli 1987, art. 32). Werkt uw bedrijf op dit project, voeg het dan toe aan de keten. Flie beslist niets, meldt niets en blokkeert de planning nooit; dit is niet door een specialist nagekeken.',
+  'planLending.openChain': 'Open de ketens van de projecten bij Werven',
   'mySafety.title': 'Mijn veiligheidskwalificaties',
   'mySafety.hint':
     'Zoals je bedrijf ze invulde. Vraag het kantoor als er iets niet klopt of ontbreekt.',

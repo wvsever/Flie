@@ -744,7 +744,7 @@ For a public contract, record the claim, the authority's record, the invoice and
 
 **Working with another company's crew**
 
-**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
+**Status** — Partly built: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`. The lending question on the Plan page is built locally ([ADR 0047](adr/0047-another-companys-crew.md), accepted by the agent on 6 December 2026); the clause tick on the chain and the note on crew messages are planned. Nothing validated by a specialist.
 
 Point out, from what Flie holds, when the company gives instructions to another employer's workers without a written contract listing them, and when an own worker is planned on another company's project, which may be lending. One note or question each, with the article; nothing is blocked or filed.
 

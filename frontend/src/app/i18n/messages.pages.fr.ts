@@ -2278,6 +2278,15 @@ export const pagesFr: PageMessages = {
   'planSafety.item': '{name} à {site} le {date}',
   'planSafety.itemDays': '{name} à {site} : {days} jours planifiés, du {from} au {to}',
   'planSafety.open': 'Enregistrez-la pour {name} dans le dossier',
+  'planLending.title': "Vos travailleurs sur le projet d'une autre entreprise",
+  'planLending.question': "{name} est-il mis à disposition d'une autre entreprise ?",
+  'planLending.item':
+    "Planifié à {site} le {date} ; la chaîne d'entreprises enregistrée pour son projet ne comprend pas votre entreprise.",
+  'planLending.itemDays':
+    "Planifié à {site} : {days} jours, du {from} au {to} ; la chaîne d'entreprises enregistrée pour son projet ne comprend pas votre entreprise.",
+  'planLending.hint':
+    "Mettre vos propres travailleurs à la disposition d'une autre entreprise demande l'autorisation préalable du fonctionnaire désigné par le Roi ou, dans deux cas limités, un avertissement de l'utilisateur au moins 24 heures à l'avance, et un écrit signé avant le début de la mise à disposition (loi du 24 juillet 1987, art. 32). Si votre entreprise travaille sur ce projet, ajoutez-la à la chaîne. Flie ne décide rien, ne déclare rien et ne bloque jamais le planning ; ceci n'a pas été vérifié par un spécialiste.",
+  'planLending.openChain': 'Ouvrir les chaînes des projets dans Chantiers',
   'mySafety.title': 'Mes qualifications de sécurité',
   'mySafety.hint':
     'Telles que votre entreprise les a enregistrées. Demandez au bureau si quelque chose est faux ou manque.',

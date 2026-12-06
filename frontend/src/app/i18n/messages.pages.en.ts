@@ -2218,6 +2218,15 @@ export const pagesEn = {
   'planSafety.item': '{name} at {site} on {date}',
   'planSafety.itemDays': '{name} at {site}: {days} planned days, {from} to {to}',
   'planSafety.open': 'Record it for {name} in the dossier',
+  'planLending.title': "Own workers on another company's project",
+  'planLending.question': 'Is {name} lent to another company?',
+  'planLending.item':
+    'Planned at {site} on {date}; the chain of companies recorded for its project does not include your company.',
+  'planLending.itemDays':
+    'Planned at {site}: {days} days, {from} to {to}; the chain of companies recorded for its project does not include your company.',
+  'planLending.hint':
+    'Lending your own workers to another company needs prior permission from the official the King designates or, in two narrow cases, a notice by the user company at least 24 hours before, and a writing signed before the lending starts (Act of 24 July 1987, art. 32). If your company works on this project, add it to the chain. Flie decides nothing, files nothing and never blocks the plan; this has not been checked by a specialist.',
+  'planLending.openChain': 'Open the project chains on Sites',
   'mySafety.title': 'My safety qualifications',
   'mySafety.hint':
     'As your company recorded them. Ask the office if something is wrong or missing.',

@@ -1928,6 +1928,28 @@ async function projectChain(): Promise<number> {
 }
 
 /**
+ * The school's chain (BC26, ADR 0047): the client and the main contractor that hired the
+ * company for the cleaning, recorded before the office added the company itself. The Plan page
+ * asks whether the workers planned in Leuven are lent to another company; adding the company to
+ * this chain answers it. Synthetic names only; nothing is sent anywhere.
+ */
+async function lendingChain(): Promise<number> {
+  const path = `/projects/${projectIds.school}/chain`;
+  const client = await api<{ party: { id: string } }>('admin', 'POST', path, {
+    id: randomUUID(),
+    role: 'client',
+    name: text.schoolClient,
+  });
+  await api('admin', 'POST', path, {
+    id: randomUUID(),
+    role: 'main-contractor',
+    parentId: client.party.id,
+    name: text.schoolBuilder,
+  });
+  return 2;
+}
+
+/**
  * Company choices (ADR 0045): the office asks for the service's evidence on every withholding
  * check and keeps checks ten years, two answers that differ from the defaults, so the choices
  * page shows who changed them and the withholding form shows its reminder. Every other choice
@@ -2942,6 +2964,7 @@ async function main(): Promise<void> {
     const declared = await declarations();
     const scoped = await regionsAndScope();
     const chained = await projectChain();
+    const lending = await lendingChain();
     const withholding = await withholdingChecks();
     const choices = await companyChoices();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
@@ -3109,6 +3132,7 @@ async function main(): Promise<void> {
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
+      ['the school chain without the company, so the plan asks about lending', lending === 2],
       [
         'withholding checks: one fresh for the flats project, one stale and a hired company never checked, both hired companies linked by a project',
         withholding.checks === 2 &&

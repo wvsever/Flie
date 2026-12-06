@@ -2027,6 +2027,26 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Positions and page height** (both projects alike; page height before checking in, with the development footer): 390 × 844: Start work top 281 px, bottom 345 px, Stop work top 281 px, page 980 px. 360 × 640: Start work top 281 px, bottom 345 px, Stop work top 281 px, page 1,077 px. Before: Start 399 px, Stop 351 px; the page height is unchanged.
 - **Full check:** `CHECK_PORT_OFFSET=1500 npm run check` passed every step in 396 s at `origin/main` `3bc8fbe` with this change: format, lint, type checks, repository checks, backend 436 unit tests, 849 in workerd and 21 on Node.js, the workload, backup rehearsal (18/18), bootstrap (10/10), Node.js host (15/15), smoke (14/14), the demo walk (23), 740 frontend tests, the bundle (299.07 kB, 80.84 kB with Brotli, unchanged) and 252 browser tests.
 
+## EV-e98d312a-70d7-4041-b144-86db7efcf012
+
+**Working with another company's crew**
+
+**Gate** — Ticket [BC26](belgian-construction-plan.md#ticket-bc26), accepted by the owner on 5 December 2026; [ADR 0047](adr/0047-another-companys-crew.md), accepted by the agent on 6 December 2026
+
+**Required evidence** — An own employee planned on a site whose project has a chain recorded without the own company raises one question per worker and site on the Plan page, with art. 32 of the Act of 24 July 1987; another employer's or an agency's worker, a site without a project and a project without a recorded chain raise nothing; adding the company to the chain removes the question; the plan still publishes; nothing is stored and no permission changes.
+
+**Owner** — Engineering
+
+**Results: first slice, 6 December 2026** — No migration; [ADR 0047](adr/0047-another-companys-crew.md). Local only, synthetic data. Linux container, Node 22.
+
+- **Rules:** `frontend/src/app/pages/lending-rules.spec.ts`, 4 tests: one question per own employee and site with first and last day and the count; nothing once the own company is in the chain, or with an empty or unread chain; the engagement in force each day decides (a worker moved to the plasterer the next day raises one day only); only the chains of projects where an own employee is planned are read.
+- **Screen:** `frontend/src/app/pages/plan-lending.spec.ts`, 3 tests: the question with the days and art. 32 and no button; nothing once the own company is in the chain; nothing while no chain is recorded.
+- **Browser:** `tests/e2e/lending.spec.ts` on desktop and mobile Chromium, 2 passed: the question shows on **Plan** for a new own worker on a new project whose chain holds only the client, with no Axe violations and no button; after the company is added to the chain and the page reads the chain again, the question is gone.
+- **Demo:** `npm run demo:snapshot` passed every self-check, including *the school chain without the company, so the plan asks about lending*: 4,033 rows in 79 tables.
+- **First download:** 299.07 of 300.00 kB (80.80 kB with Brotli); the section is in the lazily loaded Plan route.
+- **Full check:** `CHECK_PORT_OFFSET=200 npm run check` passed every step in 963 s with 4 jobs: format, lint, type checks, repository checks, backend 438 unit tests, 855 in workerd and 21 on Node.js, Angular 772, workloads 2, build, bundle, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo browser tests 25 and browser tests 258.
+- **Not proven:** a specialist's reading of art. 32 and of the wording; whether a company that subcontracts reads the question as noise; physical phones and a deployed installation.
+
 ## EV-195b5a6c-691a-4727-9054-635d1ec264db
 
 **Open ADRs accepted by the agent**
