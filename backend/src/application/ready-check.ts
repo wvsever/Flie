@@ -10,7 +10,8 @@
  * the check needs, for the people planned at those sites: the kind, the name of a qualification
  * and the first and last day; never a reference, a country, a note or who checked it. Of the
  * safety records (BC8, ADR 0039) only the kind and its days, with the planned sites' required
- * kinds; never the issuer, reference or reason for an exemption.
+ * kinds; never the issuer, reference or reason for an exemption. An administrator, who reads the
+ * whole dossier anyway, also gets an A1 entry's issuing country (BC28, ADR 0048).
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import { isActiveOn, isLocalDate } from '../domain/dates';
@@ -69,6 +70,11 @@ export interface ReadyDocument {
   readonly label: string | null;
   readonly validFrom: string;
   readonly validUntil: string | null;
+  /**
+   * For an A1 entry, to administrators only (BC28, ADR 0048): the issuing country, so the check
+   * can ask whether an own worker planned on a site outside Belgium has a Belgian A1 that day.
+   */
+  readonly issuingCountry?: string | null;
 }
 
 /** A safety record as the check reads it (BC8, ADR 0039): the kind and its days only. */
@@ -202,6 +208,9 @@ export async function readyCheckInputs(
               label: document.label,
               validFrom: document.validFrom,
               validUntil: document.validUntil,
+              ...(admin && document.kind === 'a1'
+                ? { issuingCountry: document.issuingCountry }
+                : {}),
             },
           ]
         : [],

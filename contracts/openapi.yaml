@@ -4967,6 +4967,68 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/coordination:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getWorksiteCoordination
+      summary: A site's prior notice and safety coordination facts (BC23, ADR 0046).
+      description: >-
+        Administrators, or a supervisor of the site today; another site answers 404 and a worker 403. Without saved
+        facts every field is null and the version 0. The browser works out from them whether a prior notice and an
+        execution coordinator appear to be needed (royal decree of 25 January 2001), as advice only.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteCoordination' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: setWorksiteCoordination
+      summary: Saves a site's prior notice and safety coordination facts (BC23, ADR 0046).
+      description: >-
+        Administrators only (403 otherwise); an unknown site 404. Every fact is optional and null clears it; a
+        field left out keeps its value. Sent against the version read (0 before the first save); another version
+        answers 409 stale-version, an archived site 409 site-archived. The same facts again change nothing. Flie
+        decides nothing from these facts on the server and refuses nothing because of them. The audit event says
+        whether a notice and a coordinator are recorded, never the reference, the company or the dates.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 0 }
+                startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                surface: { $ref: '#/components/schemas/SiteSurface' }
+                annexV: { type: [boolean, 'null'] }
+                riskActivities:
+                  type: [array, 'null']
+                  items: { $ref: '#/components/schemas/RiskActivity' }
+                workingDays: { type: [integer, 'null'], minimum: 1, maximum: 3650 }
+                peakWorkers: { type: [integer, 'null'], minimum: 1, maximum: 10000 }
+                manDays: { type: [integer, 'null'], minimum: 1, maximum: 1000000 }
+                contractors: { type: [integer, 'null'], minimum: 1, maximum: 999 }
+                noticeSentOn:
+                  { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                noticeReference: { type: [string, 'null'], maxLength: 60 }
+                coordinatorAppointedOn:
+                  oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+                coordinatorCompany: { type: [string, 'null'], maxLength: 120 }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteCoordination' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /workers/{id}/safety-profile:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -5715,6 +5777,105 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /vehicle-papers:
+    get:
+      operationId: listVehiclePapers
+      summary: Every vehicle's papers, with the reminder period (BC45, ADR 0049; administrators).
+      description: >-
+        The inspection certificate's and exceptional-transport authorisations' end dates the office typed, by vehicle and
+        last day, and the company's reminder period, which is the site permits' setting. Supervisors and workers get 403.
+        A reference and dates only, never a copy; Flie computes no interval and asks no inspection station or authority.
+      responses:
+        '200':
+          description: The papers, and how many days before a last day the Overview reminds.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [papers, reminderDays]
+                properties:
+                  papers: { type: array, items: { $ref: '#/components/schemas/VehiclePaper' } }
+                  reminderDays: { type: integer, minimum: 1, maximum: 90 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addVehiclePaper
+      summary: Record a paper for an active vehicle (administrators).
+      description: >-
+        The browser chooses the id; the same id for the same vehicle and kind answers 200 with the stored paper, and an id
+        reused for another paper is 409 mutation-reused. An unknown vehicle is 404, an archived one 409 vehicle-archived,
+        and more than 50 papers on one vehicle 409 too-many-papers. A category is accepted for an exceptional-transport
+        authorisation only. Audited without the reference, category or date.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, vehicleId, kind, validUntil]
+              properties:
+                id: { type: string, format: uuid }
+                vehicleId: { type: string, format: uuid }
+                kind: { $ref: '#/components/schemas/VehiclePaperKind' }
+                reference: { type: [string, 'null'], maxLength: 40 }
+                category: { type: [integer, 'null'], minimum: 1, maximum: 4 }
+                validUntil: { type: string, format: date }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehiclePaperAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehiclePaperAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicle-papers/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateVehiclePaper
+      summary: Correct or renew a paper against its version (administrators).
+      description: >-
+        Fields left out keep their value. A later validUntil is audited as an extension. The vehicle and kind cannot
+        change; another kind is another paper.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer }
+                reference: { type: [string, 'null'], maxLength: 40 }
+                category: { type: [integer, 'null'], minimum: 1, maximum: 4 }
+                validUntil: { type: string, format: date }
+      responses:
+        '200':
+          description: The paper as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehiclePaper' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeVehiclePaper
+      summary: Remove a paper against its version (administrators). The audit trail keeps that it existed.
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /me/site-permits:
     get:
       operationId: listMySitePermits
@@ -5877,6 +6038,12 @@ paths:
                         label: { type: [string, 'null'] }
                         validFrom: { type: string, format: date }
                         validUntil: { type: [string, 'null'], format: date }
+                        issuingCountry:
+                          type: [string, 'null']
+                          description: >-
+                            For an A1 entry, to administrators only: the issuing country, so the check can ask
+                            whether an own worker planned on a site outside Belgium has a Belgian A1 that day (BC28,
+                            ADR 0048). Absent for a supervisor and for other kinds.
                   worksites: { type: array, items: { $ref: '#/components/schemas/Worksite' } }
                   permits: { type: array, items: { $ref: '#/components/schemas/SitePermit' } }
                   safety:
@@ -6419,6 +6586,7 @@ components:
           longitude,
           officialAttendanceUrl,
           region,
+          country,
           state,
           version,
         ]
@@ -6441,6 +6609,12 @@ components:
           description: >-
             The site's region; null until an administrator records it, and regional rules stay unknown until then
             (ADR 0025, second amendment).
+        country:
+          type: string
+          pattern: '^[A-Z]{2}$'
+          description: >-
+            The country the site lies in, as an ISO 3166 code; BE unless recorded otherwise (BC28, ADR 0048). A
+            site outside Belgium has no region.
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     WorksiteWrite:
@@ -6462,7 +6636,15 @@ components:
         region:
           type: [string, 'null']
           enum: [flanders, brussels, wallonia, null]
-          description: null clears it; else 422 with field region and reason unknown-region.
+          description: >-
+            null clears it; else 422 with field region and reason unknown-region, or reason outside-belgium for a
+            site whose country is not BE.
+        country:
+          type: string
+          pattern: '^[A-Z]{2}$'
+          description: >-
+            BE by default. A country of the EU, the EEA, Switzerland or the United Kingdom; else 422 with field
+            country and reason unknown-country. Recording another country than BE clears the region (ADR 0048).
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     SiteRole:
@@ -7007,6 +7189,72 @@ components:
       description: Whether a site is a temporary or mobile construction site; unknown until recorded.
       type: string
       enum: ['yes', 'no', unknown]
+    SiteSurface:
+      description: The construction's total surface, below 500 m² or not (BC23); null when not recorded.
+      type: [string, 'null']
+      enum: [under-500, 500-or-more, null]
+    RiskActivity:
+      description: One of the ten activities of art. 26, § 1, of the royal decree of 25 January 2001, in its order.
+      type: string
+      enum:
+        [
+          burial-sinking-falling,
+          chemical-biological,
+          ionising-radiation,
+          high-voltage-or-pressure,
+          drowning,
+          underground-tunnel,
+          diving,
+          overpressure,
+          explosives,
+          heavy-prefabricated,
+        ]
+    SiteCoordination:
+      description: >-
+        A site's prior notice and safety coordination facts as recorded (BC23, ADR 0046). Null means not recorded;
+        riskActivities [] means none of them.
+      type: object
+      required:
+        [
+          worksiteId,
+          startsOn,
+          surface,
+          annexV,
+          riskActivities,
+          workingDays,
+          peakWorkers,
+          manDays,
+          contractors,
+          noticeSentOn,
+          noticeReference,
+          coordinatorAppointedOn,
+          coordinatorCompany,
+          version,
+        ]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        surface: { $ref: '#/components/schemas/SiteSurface' }
+        annexV: { type: [boolean, 'null'] }
+        riskActivities:
+          { type: [array, 'null'], items: { $ref: '#/components/schemas/RiskActivity' } }
+        workingDays: { type: [integer, 'null'] }
+        peakWorkers: { type: [integer, 'null'] }
+        manDays: { type: [integer, 'null'] }
+        contractors:
+          description: Contractors expected on the site, the company included.
+          type: [integer, 'null']
+        noticeSentOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        noticeReference: { type: [string, 'null'] }
+        coordinatorAppointedOn:
+          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        coordinatorCompany:
+          description: The execution coordinator's company, never a person's name.
+          type: [string, 'null']
+        version:
+          description: 0 until the facts are first saved.
+          type: integer
+          minimum: 0
     SiteTemporaryMobile:
       type: object
       required: [worksiteId, answer]
@@ -8783,6 +9031,36 @@ components:
         startLetterSentOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
         mustStartBy: { $ref: '#/components/schemas/SitePermitOfficeDate' }
         version: { type: integer }
+    VehiclePaperKind:
+      type: string
+      enum: [inspection-certificate, exceptional-transport]
+    VehiclePaper:
+      type: object
+      required: [id, vehicleId, kind, reference, category, validUntil, version]
+      properties:
+        id: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/VehiclePaperKind' }
+        reference: { type: [string, 'null'] }
+        category:
+          {
+            type: [integer, 'null'],
+            description: The category an exceptional-transport authorisation states; never read by Flie.,
+          }
+        validUntil:
+          {
+            type: string,
+            format: date,
+            description: The last day it is valid,
+            as typed from the paper.,
+          }
+        version: { type: integer }
+    VehiclePaperAnswer:
+      type: object
+      required: [paper, replayed]
+      properties:
+        paper: { $ref: '#/components/schemas/VehiclePaper' }
+        replayed: { type: boolean }
     SitePermitOfficeDate:
       type: [string, 'null']
       format: date

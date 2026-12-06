@@ -435,6 +435,8 @@ So the purpose limit comes from the National Register Act itself, next to GDPR a
 
 **Owning detail** — [ADR 0019](adr/0019-official-identifiers.md)
 
+**Progress, 6 December 2026, fifth reading** — The Crossroads Bank Act of 15 January 1990 is saved and read (Justel text to 8 July 2026); the decision is unchanged ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved), [REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd](regulations-details.md#reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd)). The number of art. 4, § 2, third paragraph, the BIS number, may be used freely (art. 8, § 2), so the purpose ban and penalties recorded above concern the national register number only. Flie keeps one purpose lock for both numbers by choice. The Act leaves the number's format to the King, so any statement that a BIS number follows the same check rule as a national number is not verified by a saved text.
+
 ## D-79544ca0-6f91-4515-acf6-3f96215f2bbf
 
 **No CIAW adapter; official Checkinatwork route until the CIaO start date**
@@ -502,6 +504,13 @@ Read the decision as: Peppol is the default network named by the federal guidanc
 Read the decision now as: "Peppol is required for invoices to Belgian businesses" is right as the default rule, with the agreed alternative and the technical exception as its limits. "And to government" is still not shown by the law that was read. Flie may tell a company that royal decree no. 1 makes Peppol the default for invoices to business customers. The B4 line "cannot be sent as a PDF alone" stays withdrawn, and what Flie shows or refuses for a business customer is still the owner's to decide before B4 is built; Flie blocks nothing on legal grounds until then. Step 1, handing work to the company's own invoicing tool, does not give a company the technical means: it needs its own access point either way. Proposed, not built: say so, with the fine and its source, in the deployment guide and in Settings when B4 is built.
 
 **Owning detail** — [Commercial workflows](commercial-and-hosting-options.md#ticket-b4)
+
+**Progress, 6 December 2026, fifth reading** — New facts for the planned Settings and deployment-guide text; the decision is unchanged ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved), [REG-019a5498-2f02-43db-8529-6529811af2ee](regulations-details.md#reg-019a5498-2f02-43db-8529-6529811af2ee)). An AI reading, not legal advice.
+
+- **The other two fines are read.** Royal decree no. 44, annex, section 2, rubric I: point A, an invoice not issued in time, costs €50, €125 and €250 per invoice for a first, second and following infringement, with maxima of €500, €1,250 and €5,000; point B, an invoice that fails another obligation, costs €25 for a first, purely accidental infringement (minimum €50, maximum €250) and otherwise the same steps as point A. Point C, lacking the technical means, is as recorded above. Flie may show the three points as sourced information and predicts no fine.
+- **Rounding on a structured invoice is now a legal rule.** Since 1 January 2026 the rounding rules of the standards of art. 13ter apply (royal decree no. 8, art. 1, fourth paragraph). The standards' own rules are not saved; read them in the Peppol specification before B4 states them.
+- **Invoice particulars.** Art. 5 of royal decree no. 1 is read; it lists no payment reference, due date or bank account. A reverse-charge invoice carries the words "Btw verlegd" (§ 1, 9°bis).
+- **A date.** Art. 4 of the royal decree of 8 July 2025 was repealed on 31 December 2025, the day the royal decree of 17 December 2025 was published, not "from 1 January 2026".
 
 ## D-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9
 
@@ -874,6 +883,7 @@ Read the decision now as: "Peppol is required for invoices to Belgian businesses
 
 **Owning detail** — [analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence)
 
+**Progress, 6 December 2026, fifth reading** — The decision stands ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved), [REG-21d350fa-36ce-433c-9ee8-9e67afa27362](regulations-details.md#reg-21d350fa-36ce-433c-9ee8-9e67afa27362), [REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46](regulations-details.md#reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46)). The texts read since add sources for records and help text, not rules: the Brussels notice eight days before the site opens, the Walloon planning code in French, the Flemish limits on permit-free renovation since 1 March and 5 September 2026, Ghent's works regulation and occupation tax, and chapter 8 of the Flemish gas safety decree of 29 May 2026 on works near gas pipes. One reason not to ship rules is new: the Walloon list of permit-free works is an image missing from the saved copy, and the Flemish list changed twice in 2026.
 
 ## D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00
 
@@ -1513,7 +1523,7 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Advice before a payment to a counterparty, worked out in the browser from the recorded checks; nothing stored or blocked**
 
-**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. Its proposed amendment, payments recorded by hand, waits for the owner (item 160 on [decisions awaiting the owner](owner-decisions.md)).
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. Its proposed amendment, payments recorded by hand, waits for the owner (item 171 on [decisions awaiting the owner](owner-decisions.md)).
 
 **Decision and reason** — An administrator chooses a counterparty and the day of a payment; the browser takes the latest withholding check on or before that day, in the company's time zone, and shows it with advice: no check, stale after the company's period counted in calendar days, from an earlier day (the law looks at the debts on the day of each payment), an obligation reported (no amount computed), or no answer from the service; a no-obligation check that day is stated as what was recorded, not a clearance. It reads only the existing listing and stores nothing, so it changes no personal-data handling, no server rule and no access.
 
@@ -1527,7 +1537,7 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **BC29's company setting is accepted by the agent; the per-engagement worker category stays with the owner**
 
-**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6) for [ADR 0050](adr/0050-joint-committee-per-staff-group.md); its amendment is proposed and waits for the owner ([owner checklist item 161](owner-decisions.md#4-older-designs-still-marked-proposed)).
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6) for [ADR 0050](adr/0050-joint-committee-per-staff-group.md); its amendment is proposed and waits for the owner ([owner checklist item 172](owner-decisions.md#4-older-designs-still-marked-proposed)).
 
 **Decision and reason** — [BC29](belgian-construction-plan.md#ticket-bc29) has two parts. The joint committee the social secretariat uses for manual workers and for other staff, each from a date, describes the company, names no person and blocks nothing, so the agent accepted and built it as the first slice: **Settings → Joint committee**, administrators only, with a helper that quotes the scope decrees and names no committee for other staff. Marking each engagement as manual or not records a new fact about a named worker, which point 3 of the rule and the precedent of [D-3387ca1a-0698-488e-9ad2-d585cd0c9594](#d-3387ca1a-0698-488e-9ad2-d585cd0c9594) keep for the owner; it is written as a proposed amendment and not built.
 
@@ -1552,3 +1562,18 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — BC16.
 
 **Owning detail** — [ADR 0052](adr/0052-permit-reminders-by-email.md)
+
+
+## D-ac12cbf8-9919-4d87-a227-52458de63124
+
+**BC23 first slice: prior notice and coordination facts per site, advice in the browser**
+
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6) and built locally with synthetic data ([ADR 0046](adr/0046-site-coordination.md)). Not validated by a specialist.
+
+**Decision and reason** — Administrators record per site the facts the royal decree of 25 January 2001 turns on (expected start, surface, annex V works, the risk activities of art. 26, § 1, expected working days, peak crew, man-days, number of contractors) and what the company did (the prior notice sent with its reference, the coordinator appointed with the coordinator's company). The site page works out in the browser whether a prior notice appears to be needed and by which days to send and post it (arts. 45 and 46), and whether an execution coordinator appears to be needed before the start and who appoints (arts. 4decies, 4undecies, 15 and 16), each with its article; a missing fact reads unknown. The server keeps the facts, their version and their audit and decides nothing from them. The slice qualifies for the agent's acceptance because it keeps no person's name, changes no sign-in, session or security rule, spends nothing, sends nothing and blocks nothing.
+
+**Alternatives considered** — Counting the days, crew and companies from the plan and the chain in this slice; deferred to keep the slice small. Recording the coordinator's name and contact details as annex II lists them; left to the owner, as personal data.
+
+**Affected tickets** — BC23; later BC11 (gaps in the ready-to-start check) and ADR 0042's prior-notice fact.
+
+**Owning detail** — [ADR 0046](adr/0046-site-coordination.md), [construction plan](belgian-construction-plan.md#ticket-bc23)

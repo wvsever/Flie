@@ -949,6 +949,16 @@ On the branch before the merge, `npm run check` passed with exit 0 in 5 minutes 
 - **First download:** 298.95 of 300.00 kB uncompressed, 80.83 kB with Brotli, unchanged; the card is in Today's lazily loaded page (109.38 kB) and its text in the page messages.
 - **Full check:** `CHECK_PORT_OFFSET=600 npm run check` passed format, lint, type checks, repository checks, the build, the workload and the backup rehearsal, and failed only on 5-second timeouts in tests this change does not touch: 18 backend tests in 8 files (erasure, retention, shared photos, dossier, materials, customer privacy, OIDC, CIAW security) and 3 demo-walk tests waiting for the first screen. Each step was then run alone: backend 412 unit, 797 in workerd in 72 files and 21 on Node.js; Angular 633 in 99 files; bundle; smoke 14/14; bootstrap rehearsal 10/10; Node.js host rehearsal 15/15; demo walk 19/19; browser tests 208 of 221 at full parallelism, the 13 failures all waiting for the first screen, then the 8 files with failures 61 of 62 on one worker and the remaining file 6 of 6 alone.
 
+**Results: vehicle papers with expiry reminders (BC45, first slice), 6 December 2026** — [ADR 0049](adr/0049-vehicle-papers.md), accepted by the agent, migration `0082`. Local only, synthetic vehicles and invented references; nothing validated by a specialist.
+
+- **Rules:** `backend/test/domain/vehicle-papers.test.ts`, 4 tests: kinds, a category only on an authorisation and only 1 to 4, a trimmed reference of at most 40 characters, a calendar date, stored values kept and cleared, and a later end date audited as an extension.
+- **API:** `backend/test/worker/vehicle-papers-api.test.ts`, 9 tests: recorded, listed with the permit reminder period (14, or 30 once changed), renewed, corrected and removed against their versions with audit events holding no reference, category or date; a stale version 409, a changed kind 422, a replay 200 and a reused id 409; an unknown vehicle 404 and an archived one 409; supervisors and workers 403 on every route and no session 401; the nightly run deletes papers ended before the ended-record cutoff and lets an archived vehicle go with a paper still valid.
+- **Screens:** `vehicle-paper-rules.spec.ts`, 6 tests (the reminder from fourteen days before the last day, a renewal or another category, the plan note only on days after the latest certificate and only while the worker holds the vehicle), and one more in `vehicles.spec.ts` (the ended certificate in the summary, an authorisation recorded with category 3).
+- **Browser:** `tests/e2e/vehicle-papers.spec.ts`, 2 tests on mobile and desktop Chromium: the acceptance scenario (a certificate ending tomorrow, the Overview's reminder, a shift the day after shown on the Plan with **Publish** still enabled, the note gone after renewing, Axe clean) and a worker refused with 403.
+- **Demo:** `npm run demo:snapshot` passed every self-check, including *vehicle papers, with a van planned after its inspection certificate ended*: 4,035 rows in 80 tables as 70 statements.
+- **First download:** 299.07 of 300.00 kB uncompressed and 80.83 kB with Brotli; the sections load with the Vehicles, Today and Plan pages.
+- **Full check:** `CHECK_PORT_OFFSET=400 npm run check` passed every step in 1,134 s with 4 jobs: format, lint, type checks, repository checks, backend 442 unit tests, 864 in workerd and 21 on Node.js, the workload, backup rehearsal (18/18), bootstrap (10/10), Node.js host (15/15), smoke (14/14), the demo walk (25), 772 Angular tests, the bundle and 260 browser tests. The first run failed on one lint rule in the new browser test and on the feature's status wording for the release notes; both were fixed.
+
 `npm run check` passed with exit 0 in 5 minutes 54 seconds on the first run: 798 backend tests in workerd and 21 on Node.js, 304 Angular tests, workload 2, a first download of 299.36 kB raw and 80.92 kB with Brotli, smoke 14/14, backup 18/18 over 49 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 144 Playwright tests.
 
 | Check | Actual result |
@@ -2057,6 +2067,46 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `CHECK_PORT_OFFSET=600 CHECK_JOBS=3 npm run check` on a machine shared with three other agents (load average 40 to 58 on 4 cores) passed every step but the browser tests in 1,839 s: format, lint, type checks, repository checks, backend 444 unit tests, 863 in workerd and 21 on Node.js, the workload, backup rehearsal (18/18), bootstrap (10/10), Node.js host (15/15), smoke (14/14), the demo walk (26), 772 frontend tests and the bundle (299.07 kB, 80.92 kB with Brotli, unchanged). The browser tests took 22.6 minutes: 161 passed, including the site diary's 4, and 67 failed on timeouts (a heading not visible in 5 s, tests at the 30 s limit) across unrelated files, with 32 not run. `npx playwright test --last-failed` with two workers, once the load fell to about 25, then passed all 99. Two earlier runs under the same load stopped on timeouts in unrelated backend, frontend and demo tests, and on a lint error in `site-diary.spec.ts`, since fixed.
 - **Not proven:** an inspector's or a specialist's view of what a diary should hold, the inspection dossier, physical phones and a deployed installation.
 
+## EV-e98d312a-70d7-4041-b144-86db7efcf012
+
+**Working with another company's crew**
+
+**Gate** — Ticket [BC26](belgian-construction-plan.md#ticket-bc26), accepted by the owner on 5 December 2026; [ADR 0047](adr/0047-another-companys-crew.md), accepted by the agent on 6 December 2026
+
+**Required evidence** — An own employee planned on a site whose project has a chain recorded without the own company raises one question per worker and site on the Plan page, with art. 32 of the Act of 24 July 1987; another employer's or an agency's worker, a site without a project and a project without a recorded chain raise nothing; adding the company to the chain removes the question; the plan still publishes; nothing is stored and no permission changes.
+
+**Owner** — Engineering
+
+**Results: first slice, 6 December 2026** — No migration; [ADR 0047](adr/0047-another-companys-crew.md). Local only, synthetic data. Linux container, Node 22.
+
+- **Rules:** `frontend/src/app/pages/lending-rules.spec.ts`, 4 tests: one question per own employee and site with first and last day and the count; nothing once the own company is in the chain, or with an empty or unread chain; the engagement in force each day decides (a worker moved to the plasterer the next day raises one day only); only the chains of projects where an own employee is planned are read.
+- **Screen:** `frontend/src/app/pages/plan-lending.spec.ts`, 3 tests: the question with the days and art. 32 and no button; nothing once the own company is in the chain; nothing while no chain is recorded.
+- **Browser:** `tests/e2e/lending.spec.ts` on desktop and mobile Chromium, 2 passed: the question shows on **Plan** for a new own worker on a new project whose chain holds only the client, with no Axe violations and no button; after the company is added to the chain and the page reads the chain again, the question is gone.
+- **Demo:** `npm run demo:snapshot` passed every self-check, including *the school chain without the company, so the plan asks about lending*: 4,033 rows in 79 tables.
+- **First download:** 299.07 of 300.00 kB (80.80 kB with Brotli); the section is in the lazily loaded Plan route.
+- **Full check:** `CHECK_PORT_OFFSET=200 npm run check` passed every step in 963 s with 4 jobs: format, lint, type checks, repository checks, backend 438 unit tests, 855 in workerd and 21 on Node.js, Angular 772, workloads 2, build, bundle, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo browser tests 25 and browser tests 258.
+- **Not proven:** a specialist's reading of art. 32 and of the wording; whether a company that subcontracts reads the question as noise; physical phones and a deployed installation.
+
+## EV-e28486dc-ee38-47f8-a479-e5399065b5a4
+
+**Belgian crews working abroad**
+
+**Gate** — [BC28](belgian-construction-plan.md#ticket-bc28), first slice ([ADR 0048](adr/0048-crews-abroad.md), accepted by the agent on 6 December 2026)
+
+**Required evidence** — A site's country, Belgium by default and recorded by administrators only; no Belgian region for a site abroad; one open question per own worker planned on a site outside Belgium without an A1 issued by Belgium valid that day, cleared by recording it; an A1's issuer reaching administrators only; nothing blocks planning.
+
+**Owner** — Engineering
+
+**Results: first slice, 6 December 2026** — Migration `0081_site_country.sql`. Local only, synthetic data. Linux container, Node 22.
+
+- **API:** `site-scope-api.test.ts`, 3 new tests (Belgium by default; the A1 countries accepted and others refused with `unknown-country`; a region refused abroad with `outside-belgium` and cleared when the country moves abroad; supervisors and workers refused), and `ready-check-api.test.ts`, 1 new test (an A1's `issuingCountry` and the site's country for an administrator; no issuer and no reference for a supervisor).
+- **Rules and screens:** `ready-check-rules.spec.ts`, 4 new tests (one question for the worker without a Belgian A1 and none for the site; cleared by a Belgian A1 valid that day; an ended, foreign or issuer-less A1 does not clear it; nothing for another employer's worker, a Belgian site or a supervisor's answer without issuers); `ready-check.spec.ts`, 1 new test (the item's text, its dossier link and the note under the list); `site-region.spec.ts`, 1 new test (choosing the Netherlands hides the region and sends `country` with `region: null`).
+- **Browser:** `tests/e2e/ready-check.spec.ts`, 1 new test of the acceptance scenario: the administrator records the Netherlands on the site page, plans an own worker tomorrow, sees one open question with no Axe violations, records a Belgian A1 and the question clears on the next read. With `shell.spec.ts`, 38 passed.
+- **Demo:** `npm run demo:snapshot` passed every self-check, including *a site in a Dutch town with two own workers planned, one with a Belgian A1 (BC28)*: 4,063 rows in 79 tables.
+- **First download:** 299.07 of 300.00 kB (80.84 kB with Brotli); the country select loads with the site page and the rule with the Plan, Obligations and Today pages.
+- **Full check:** the first `CHECK_PORT_OFFSET=300 npm run check` failed only on the release notes not listing the feature; listed as partly done. The second passed every step in 1,086 s with 4 jobs: format, lint, type checks, repository checks, backend 438 unit tests, 859 in workerd and 21 on Node.js, Angular 771, workloads 2, build, bundle, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo browser tests 25 and browser tests 258.
+- **Not proven:** the 24-month count, the replacement note and the link to the official A1 request (not built); whether an A1 covers the site's country (Flie records no destination); a specialist's reading; a deployed installation.
+
 ## EV-195b5a6c-691a-4727-9054-635d1ec264db
 
 **Open ADRs accepted by the agent**
@@ -2129,3 +2179,23 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **First download:** 299.07 of 300.00 kB (80.89 kB with Brotli); the page is a lazily loaded administrator route and its words are in the page catalogues.
 - **Full check:** two runs of `CHECK_PORT_OFFSET=700 npm run check` with 4 jobs failed only on timeouts while the machine's load average was 27 to 37 (a frontend working-time test the first time; 37 workerd tests in files this change does not touch, and the workload, the second time); `npm run test:backend` alone then passed (448, 864 and 21). `CHECK_JOBS=1 CHECK_PORT_OFFSET=700 npm run check` passed every step in 791 s: format, lint, type checks, repository checks, backend 448 unit tests, 864 in workerd and 21 on Node.js, workloads 2, Angular 768 in 112 files, build, bundle, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo browser tests 25 and browser tests 258.
 - **Not proven:** delivery through Resend or any real provider, the e-mail landing in an inbox rather than spam, a deployed installation's cron, and a backlog of more than 20 due permits measured over several nights.
+
+
+## EV-922f6cb7-1b8d-4169-a303-07955bbf5f13
+
+**Prior notice and safety coordination**
+
+**Gate** — BC23 ([ADR 0046](adr/0046-site-coordination.md), accepted by the agent on 6 December 2026)
+
+**Required evidence** — Facts per site recorded only by administrators against a version and audited without the reference, company or dates; read by the site's supervisor, refused to workers and other supervisors; the advice on the prior notice (arts. 45 to 47) and the coordinator (arts. 4decies, 4undecies, 15 and 16) worked out in the browser, with unknown for a missing fact; nothing refused or filed.
+
+**Owner** — Engineering
+
+**Results: first slice, 6 December 2026** — Local only, synthetic data, migration 0079. Linux container, Node 22.
+
+- **Rules:** `frontend/src/app/pages/site-coordination-rules.spec.ts`, 13 tests: the ticket's 180 m² roof site with a first day on 20 January 2027 gives "send by 5 January, post by 10 January" on ground 1° and a coordinator before 20 January appointed by the execution management; five working days or fewer, no risk activity and a small size give no notice; risk activities not recorded give unknown and name the fact; more than 30 days with more than 20 workers, or more than 500 man-days, give ground 2°; man-days are asked only when days times crew could pass 500; from 500 m² or annex V the principal appoints; one contractor gives no coordinator; recorded notices and appointments clear the advice, and late ones are marked.
+- **Screen:** `frontend/src/app/pages/site-coordination.spec.ts`, 4 tests: the advice with its articles, unknown with the missing fact, both cleared once recorded, and the form sending the facts with the version read.
+- **API:** `backend/test/worker/site-coordination-api.test.ts`, 8 tests: unknown before the first save, save with version 1, fields kept or cleared, risk activities in the decree's order, audit without reference, company or dates, stale version 409, replay without a change, 16 invalid bodies with the field named, unknown site 404, archived site 409 for a change, supervisor reads own site and gets 404 for another, workers 403, supervisors and workers refused every change, anonymous 401. `backend/test/domain/site-coordination.test.ts`, 5 tests. `backend/test/worker/retention-ended-api.test.ts`: the facts go with an archived site.
+- **Browser:** `tests/e2e/site-coordination.spec.ts`, 2 tests on mobile and desktop Chromium: the office records the ticket's example, sees the two days and the coordinator, passes Axe, and recording the notice and the appointment clears both; the supervisor reads without a form; a worker's request answers 403.
+- **Demo:** `npm run demo:snapshot` passes "prior notice and coordination facts at three sites: advice due, done, and unknown".
+- **Full check:** `CHECK_PORT_OFFSET=100 npm run check` on 6 December 2026: every step passed (backend 863 and 21 tests, frontend 782 tests, workload, rehearsals, smoke, bundle 299.07 kB of 300 kB on the build of the demo snapshot) except the browser tests, where the supervisor's site page overflowed by 73 px on desktop because of the new card's fact list (`tests/e2e/site-dossier.spec.ts`), and `tests/e2e/photos.spec.ts` failed once offline. After the list was made to wrap, `npm run e2e` passed 260 of 260, the photo test included.

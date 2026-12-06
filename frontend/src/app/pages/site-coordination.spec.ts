@@ -1,0 +1,120 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { settle } from '../testing/settle';
+import { SiteCoordinationCard } from './site-coordination';
+import type { SiteCoordination } from './site-coordination-rules';
+
+const UNKNOWN: SiteCoordination = {
+  worksiteId: 's1',
+  startsOn: null,
+  surface: null,
+  annexV: null,
+  riskActivities: null,
+  workingDays: null,
+  peakWorkers: null,
+  manDays: null,
+  contractors: null,
+  noticeSentOn: null,
+  noticeReference: null,
+  coordinatorAppointedOn: null,
+  coordinatorCompany: null,
+  version: 0,
+};
+
+/** The ticket's example: 180 m², roof work over a 6 m fall for 8 days, one subcontractor. */
+const ROOF: SiteCoordination = {
+  ...UNKNOWN,
+  startsOn: '2027-01-20',
+  surface: 'under-500',
+  annexV: false,
+  riskActivities: ['burial-sinking-falling'],
+  workingDays: 8,
+  peakWorkers: 4,
+  contractors: 2,
+  version: 1,
+};
+
+async function render(facts: SiteCoordination, canManage: boolean) {
+  TestBed.configureTestingModule({
+    imports: [SiteCoordinationCard],
+    providers: [provideHttpClient(), provideHttpClientTesting()],
+  });
+  const http = TestBed.inject(HttpTestingController);
+  const fixture = TestBed.createComponent(SiteCoordinationCard);
+  fixture.componentRef.setInput('siteId', 's1');
+  fixture.componentRef.setInput('canManage', canManage);
+  fixture.detectChanges();
+  await settle(fixture);
+  http.expectOne('/api/v1/worksites/s1/coordination').flush(facts);
+  await settle(fixture);
+  return { http, fixture, root: fixture.nativeElement as HTMLElement };
+}
+
+const advice = (root: HTMLElement, kind: string): string =>
+  root.querySelector(`[data-advice="${kind}"]`)?.textContent.trim() ?? '';
+
+describe('SiteCoordinationCard', () => {
+  it('advises the notice days and a coordinator before the start, with their articles', async () => {
+    const { root } = await render(ROOF, false);
+    expect(advice(root, 'notice')).toContain('art. 45, 1°');
+    expect(advice(root, 'notice')).toMatch(/Send it by .*5.*2027 and post a copy on site by .*10/);
+    expect(advice(root, 'coordinator')).toContain('two or more contractors');
+    expect(advice(root, 'coordinator')).toMatch(/before .*20.*2027/);
+    expect(advice(root, 'coordinator')).toContain('art. 4decies');
+    expect(root.querySelector('[data-advice="missing"]')).toBeNull();
+    // A supervisor reads the facts and gets no form.
+    expect(root.querySelector('form')).toBeNull();
+    expect(root.textContent).toContain('Expected working days');
+  });
+
+  it('shows unknown and names the facts that are not recorded', async () => {
+    const { root } = await render({ ...ROOF, riskActivities: null }, false);
+    expect(advice(root, 'notice')).toContain('Unknown whether a prior notice is needed');
+    expect(advice(root, 'missing')).toContain('risk activities');
+  });
+
+  it('clears both once the notice and the coordinator are recorded', async () => {
+    const { root } = await render(
+      {
+        ...ROOF,
+        noticeSentOn: '2027-01-04',
+        noticeReference: 'SYNTH-NOTICE-0001',
+        coordinatorAppointedOn: '2027-01-12',
+        coordinatorCompany: 'Example Safety (demo)',
+      },
+      false,
+    );
+    expect(advice(root, 'notice')).toContain('reference SYNTH-NOTICE-0001');
+    expect(advice(root, 'coordinator')).toContain('Example Safety (demo)');
+    expect(root.textContent).not.toContain('appears to be needed');
+  });
+
+  it('sends the facts with the version read, and shows the saved advice', async () => {
+    const { root, http, fixture } = await render(UNKNOWN, true);
+    const contractors = root.querySelector<HTMLInputElement>('#coord-contractors');
+    if (contractors === null) throw new Error('missing contractors');
+    contractors.value = '2';
+    contractors.dispatchEvent(new Event('input'));
+    const risk = root.querySelector<HTMLSelectElement>('#coord-risk');
+    if (risk === null) throw new Error('missing risk');
+    risk.value = 'yes';
+    risk.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    root.querySelector<HTMLInputElement>('input[name="risk-diving"]')?.click();
+    await settle(fixture);
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/worksites/s1/coordination' });
+    expect(request.request.body).toMatchObject({
+      version: 0,
+      contractors: 2,
+      riskActivities: ['diving'],
+      surface: null,
+      workingDays: null,
+    });
+    request.flush({ ...UNKNOWN, contractors: 2, riskActivities: ['diving'], version: 1 });
+    await settle(fixture);
+    expect(root.textContent).toContain('Saved.');
+    expect(advice(root, 'coordinator')).toContain('two or more contractors');
+  });
+});

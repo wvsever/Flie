@@ -162,11 +162,20 @@ describe('retention of ended and archived records', () => {
       env.DB.prepare(
         "INSERT INTO worksite_temporary_mobile (worksite_id, answer, updated_at) VALUES (?, 'yes', ?)",
       ).bind(old.site, at),
+      // Its prior notice and coordination facts (BC23, ADR 0046) go with it.
+      env.DB.prepare(
+        "INSERT INTO site_coordination (worksite_id, surface, contractors, updated_at) VALUES (?, 'under-500', 2, ?)",
+      ).bind(old.site, at),
       env.DB.prepare(
         'INSERT INTO worker_safety_profiles (worker_id, pc124_blue_collar, sector_entry_on, updated_at) VALUES (?, 1, NULL, ?)',
       ).bind(old.worker, at),
     ]);
     await runMaintenance();
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM site_coordination WHERE worksite_id = ?')
+        .bind(old.site)
+        .first('n'),
+    ).toBe(0);
     expect(
       await env.DB.prepare('SELECT count(*) AS n FROM worker_official_ids WHERE worker_id = ?')
         .bind(old.worker)

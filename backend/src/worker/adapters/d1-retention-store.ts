@@ -69,6 +69,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
+  'vehicle-paper': 'SELECT 1 FROM vehicle_papers r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -304,6 +305,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
   },
+  // Its prior notice and coordination facts (BC23, ADR 0046) go with it.
+  {
+    sql: `DELETE FROM site_coordination WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  },
   {
     count: 'worksites',
     sql: `DELETE FROM worksites WHERE id IN (
@@ -315,6 +323,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM worksite_safety_requirements t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM worksite_temporary_mobile t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_permits t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM site_coordination t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   },
   // A customer deactivated before the cutoff goes with everything held about them: their
@@ -396,6 +405,22 @@ const ENDED_DELETES: readonly EndedDelete[] = [
          AND t.worker_id = a.worker_id AND t.trip_date BETWEEN a.starts_on AND a.ends_on)
      LIMIT ?3)`,
   },
+  // A vehicle's papers (BC45, ADR 0049) whose last day is before the cutoff day, and every
+  // paper of an archived vehicle that goes next: they describe the vehicle, not a person.
+  {
+    sql: `DELETE FROM vehicle_papers WHERE id IN (
+     SELECT p.id FROM vehicle_papers p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM vehicle_papers WHERE vehicle_id IN (
+     SELECT v.id FROM vehicles v
+     WHERE v.state = 'archived' AND v.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_day_passes t WHERE t.vehicle_id = v.id)
+     LIMIT ?3)`,
+  },
   {
     count: 'vehicles',
     sql: `DELETE FROM vehicles WHERE id IN (
@@ -405,6 +430,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_day_passes t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM vehicle_papers t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
   },
 ];

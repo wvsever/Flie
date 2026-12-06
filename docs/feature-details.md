@@ -214,6 +214,8 @@ Book quantities and units against a work order with auditable reversals.
 
 Bind acceptance to a specific completed work-order revision.
 
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — Belgian evidence law is now read in Civil Code Book 8, in a copy to 29 March 2024 that lacks the changes of the Act of 22 July 2026 to arts. 8.11 and 8.35 ([REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d](regulations-details.md#reg-50f8ba6a-1828-4cd3-b829-393a2fc28e1d)). A signature may be made "met de hand, elektronisch of via ieder ander procedé" (art. 8.1, 2°), and a legal act of €3,500 or more is proven by a signed writing (art. 8.9). Flie still claims no legal effect for the customer's signature, and its timestamps give no fixed date against third parties (art. 8.22).
+
 **Delivery tickets** [E1](implementation-plan.md#ticket-e1). [Specification](implementation-plan.md).
 
 **Acceptance scenario** — Amend a signed order and verify that the new revision needs fresh acceptance.
@@ -364,6 +366,8 @@ Draft fixed-price, time-and-materials and progress invoices. Link a signed work-
 
 Exchange invoices over Peppol through an access-point provider the company chooses ([D-3a9722da-0993-46f9-ab21-ba75ac04c46b](decisions-details.md#d-3a9722da-0993-46f9-ab21-ba75ac04c46b)). A structured electronic invoice is required for most invoices between Belgian VAT-liable businesses and for invoices to government; For invoices between businesses, royal decree no. 1, art. 13ter, makes Peppol BIS in UBL over the Peppol network the default since 1 January 2026; another format needs the parties' agreement and must meet the European standard, and no structured invoice is due where the recipient cannot receive one for technical reasons. An earlier 6 December note here said Peppol was not named in the law that was read; the decree is now saved and read (corrected again on 6 December 2026, third reading, [REG-019a5498-2f02-43db-8529-6529811af2ee](regulations-details.md#reg-019a5498-2f02-43db-8529-6529811af2ee)). It is optional for private customers. Build it in three steps: hand approved hours and completed work orders to the company's own invoicing tool; receive supplier invoices and credit notes and allocate them to project costs; send invoices and credit notes once Flie issues them under B3. Add an optional payment link or QR on a signed order or invoice. Separate invoice issuance, delivery, payment and reconciliation. Show provider fees before activation. The provider's key stays on the server.
 
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — The invoice particulars, the rounding rule and the fines for a late or defective invoice are now read ([REG-019a5498-2f02-43db-8529-6529811af2ee](regulations-details.md#reg-019a5498-2f02-43db-8529-6529811af2ee)). For a structured invoice the rounding rules of the format's standards are the legal rule since 1 January 2026 (royal decree no. 8, art. 1, fourth paragraph); those rules themselves are not saved and must be read in the Peppol specification first. A correction to a structured invoice is, by inference from the royal decree of 17 December 2025, itself structured. Proposed, not built: Settings may show fines A, B and C of royal decree no. 44 as sourced information, never as a prediction.
+
 **Delivery tickets** [B4](commercial-and-hosting-options.md#ticket-b4). [Specification](commercial-and-hosting-options.md).
 
 **Acceptance scenario** — Use provider sandboxes, synthetic parties and duplicate callbacks. A supplier invoice received twice is booked once and stays unallocated until a person confirms its project. An invoice to a private customer can be sent as a PDF. The earlier line "an invoice to a Belgian business cannot be sent as a PDF alone" is withdrawn, as in [B4](commercial-and-hosting-options.md#ticket-b4): for business customers the default is Peppol, an ordinary invoice is still due where the recipient cannot receive a structured one for technical reasons, and what Flie shows or refuses is the owner's to decide before B4 is built. A scanned payment QR never marks an invoice paid by itself. Test failed delivery, rejected document, partial payment and refund. No payment card data in Flie.
@@ -466,6 +470,8 @@ Counterparty checks with timestamp and official evidence; fresh check before app
 
 Record company and engagement, contract scope and actual work, necessary Limosa/A1/permit/insurance/qualification evidence, expiry, review and reminders. Add KBO working partners/helpers and Dimona references where applicable. Optional worker languages after pilot discovery.
 
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — Proposed, not built, from two RSZ portal pages (not law) and the Flemish decree of 27 October 2023 ([REG-780d9ef1-f339-41fe-8732-1c158757b304](regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304)): a line "a declaration covers at most 24 months" when a recorded L-1 runs longer, marked as guidance and kept apart from the A1 limit; and an office hint when the engagement of a worker with a recorded work permit ends. Flie still does not say that reporting a missing L-1 frees the client.
+
 **Delivery tickets** [BC4](belgian-construction-plan.md#ticket-bc4).
 
 **Acceptance scenario** — Domestic, posted and exempt engagements; unknown applicability, expiry and onward subcontracting flag; no data exposed to unrelated crew.
@@ -491,6 +497,8 @@ Effective-dated joint committee, CBA and provider mappings; approved hours, over
 **Status** — Planned (P1); no implementation evidence.
 
 Foreman records interruption, affected crew, reason and actual intervals. Update internal plan, identify conflicts, show worker/employer official actions and links. No automatic unemployment filing.
+
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — The King's definition of normal wage after a missed bad-weather notice is saved and read: seven days at the normal wage from the first day of actual suspension, then the normal wage capped at the ceiling used for unemployment benefit (royal decree of 3 May 1999, art. 1). Proposed, not built: one advice line with those words and no amount. The stamps agreement of 12 September 2013 is read too: the bad-weather stamp contribution is owed only by employers classed under construction codes 024 or 054; Flie shows no amount ([REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd](regulations-details.md#reg-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd)).
 
 **Delivery tickets** [BC6](belgian-construction-plan.md#ticket-bc6).
 
@@ -528,6 +536,8 @@ Record applicable basic safety training, exemptions, qualifications, toolbox tal
 
 Track applicable contract/insurance/permit conditions, defects and acceptance, PID documents, utility plans, asbestos and waste evidence, EPB/PEB by region. Export structured dossier and revision history.
 
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — The gas references in the handover dossier ([BC40](belgian-construction-plan.md#ticket-bc40)) now have a legal source in two regions ([REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46](regulations-details.md#reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46)). Flanders, from 26 July 2026: the network user submits a conformity certificate before a new or partly new installation is put into use (decree of 29 May 2026, art. 72). Wallonia: the installer's attestation with a diagram, validated by an accredited body unless a habilitated installer made the installation (technical regulation of 12 July 2007, art. 98, § 3). Proposed, not built: the checklist cites these two articles. Brussels stays unknown.
+
 **Delivery tickets** [BC9](belgian-construction-plan.md#ticket-bc9).
 
 **Acceptance scenario** — Flemish, Brussels and Walloon examples, unknown scope, phased handover, expired permit and file authorisation.
@@ -539,6 +549,8 @@ Track applicable contract/insurance/permit conditions, defects and acceptance, P
 **Status** — Planned (P1); no implementation evidence.
 
 Extend existing quotations/costs/progress invoices/Peppol with signed additional works, actual purchase allocation, estimate variance, applicable VAT/reverse charge, price revisions, payment ageing, reminders and disputes. Receive structured invoices via approved provider.
+
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — Proposed, not built, from art. 5 of royal decree no. 1 and art. 1 of royal decree no. 8, now read ([REG-019a5498-2f02-43db-8529-6529811af2ee](regulations-details.md#reg-019a5498-2f02-43db-8529-6529811af2ee)): the browser's "ready to send" check lists the legal particulars with their article numbers and shows the missing ones, blocking nothing on legal grounds; a reverse-charge invoice carries the words "Btw verlegd" (art. 5, § 1, 9°bis) as well as the sentence of art. 20; a final or progress invoice refers to the earlier invoices for the same job (11°), a link the server keeps intact; a company under the small-business exemption gets its own statement (10°quater); totals are in whole cents with VAT per rate. Art. 5 lists no payment reference, due date or bank account. A price-revision calculator could follow the FPS Economy note on index I-2021, which is guidance and names no legal basis; Flie would hold no index values.
 
 **Delivery tickets** [BC10](belgian-construction-plan.md#ticket-bc10).
 
@@ -626,6 +638,8 @@ Record a temporary agency worker under the agency as employer, with the dated en
 
 Record per site the permits a municipality or road authority issued, such as occupying the public road with a container, scaffold or crane: reference, dates, conditions and the document. Remind the office before a permit ends and show the site as uncovered when work is planned beyond its end date. Flie requests no permit and decides no permit duty.
 
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — Corrections and proposals from the texts now read; none is built by this note ([REG-21d350fa-36ce-433c-9ee8-9e67afa27362](regulations-details.md#reg-21d350fa-36ce-433c-9ee8-9e67afa27362), [ADR 0036](adr/0036-site-permits.md)). The built help text for "notice posted" says, for Brussels and Wallonia, "before the works start". For Brussels that is too short: the notice goes up at least eight days before the site opens (decree of 8 September 2011, art. 4). For Wallonia the copy on site is certified by the municipality or the delegated official, not by the Government. Proposed: correct both lines; an optional date "setting-out validated by the college on" for a Walloon permit that covers new building (CoDT art. D.IV.72); a dated help line that Flemish permit-free renovation with stability works needs an appointed architect since 5 September 2026; a dated help line that Ghent's occupation tax is owed by the permit applicant from 1 January 2027; and office-typed dates such as "14-day notice to the mayor sent on" for a Ghent site. The optional date "notification acknowledged on" has almost no use left, because the Flemish list of notifiable acts was repealed from 1 March 2026. Flie still requests no permit, decides no permit duty and computes no tax.
+
 **Delivery tickets** [BC16](belgian-construction-plan.md#ticket-bc16).
 
 **Acceptance scenario** — A permit ends on Friday and a shift is planned for the following Monday. The office gets a reminder a configured number of days before and the plan shows the gap. Extending the permit clears it. The document is visible to the office and the site's supervisor only.
@@ -639,6 +653,8 @@ Record per site the permits a municipality or road authority issued, such as occ
 For a private customer who applies for a regional renovation premium, produce the invoice details and the contractor's statement that the region asks for, from the approved quotation, work and invoice. Rules and forms are versioned by region and date and come from the region's own published requirements, recorded with their source.
 
 **Note, 6 December 2026** ([fourth reading](legal-analysis-2026-12-06.md#fourth-reading-texts-the-owner-saved)) — Wallonia stays "not supported". The two Walloon decrees of 24 September 2026 repair the transitional rules of the temporary regime; the regime planned from 1 October 2026 is not saved. A customer who ordered before 14 February 2025 applies by 30 September 2027 with the contractor's dated and signed quotation, a fact to show once a Walloon rule source exists (proposed, not built; [REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b](regulations-details.md#reg-4a1509f9-2516-49f2-b35a-2d54b5d1a01b)).
+
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — The Flemish forms are now read: nine contractor certificates for Mijn VerbouwPremie and the information sheet of 1 June 2026 (forms and guidance, not law), with their legal basis in the single-desk decree of 4 February 2022, art. 3 ([REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b](regulations-details.md#reg-4a1509f9-2516-49f2-b35a-2d54b5d1a01b)). Proposed, not built: the evidence sheet follows the order of the form; it takes the final invoice (date, number, amount including VAT); it asks whether the customer applied before 1 March 2026, because the technical rules differ by application date; it warns and never ticks a declaration, signs or produces the official form as if signed; and for subcontracted work it says the certificate comes from the subcontractor who did the work. Wallonia stays "not supported": the ministerial decree of 10 November 2026 only corrects a material error and is not the new regime.
 
 **Delivery tickets** [BC17](belgian-construction-plan.md#ticket-bc17).
 
@@ -688,6 +704,8 @@ Send a site instruction or safety note to a crew and show it to each worker in t
 
 Record each vehicle's emission class and each site's low-emission zone, if any. Warn when a vehicle that may not enter a zone is planned for a site inside it. Zone rules are versioned by city and date from the city's published rules, recorded with their source.
 
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — Regulation (EU) No 582/2011 is now read ([REG-a369e077-a654-4e3f-b307-d2831aaaa87f](regulations-details.md#reg-a369e077-a654-4e3f-b307-d2831aaaa87f)). It has no "Euro VId" or "Euro VIe": heavy vehicles carry a letter, with D for all vehicles from 1 September 2019 and E from 1 January 2022. A first registration date cannot tell D from E, so Flie keeps giving no estimate for a Brussels heavy vehicle. Proposed, not built: the hint beside the Euro field cites field 47 of the certificate of conformity (Regulation (EU) 2020/683, Annex VIII).
+
 **Delivery tickets** [BC21](belgian-construction-plan.md#ticket-bc21).
 
 **Acceptance scenario** — Plan an older van for a site marked as inside a zone. The planner sees a warning and can choose another vehicle or keep the plan with a reason. A site with no zone or a zone without a validated rule gives no warning and says the rule is unknown.
@@ -700,6 +718,8 @@ Record each vehicle's emission class and each site's low-emission zone, if any. 
 
 From recorded and approved time and the plan, show each worker's hours against the Labour Act limits (11 hours a day and 50 a week, art. 27, § 1; 11 hours' rest, art. 38ter; a break after six hours, art. 38quater; catch-up rest within the six days after a Sunday, art. 16; Sunday, public-holiday and night work) and the sector's yearly counts of extra and Saturday hours, with the article each note comes from. Keep a ledger of catch-up rest owed with its due day, marked granted when a rest day is planned, which each worker sees for themselves on Today. The derogations the company relies on are company choices that change the wording. Warnings only: nothing is refused, no pay is computed and nothing is filed.
 
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — Read and not yet in the advice ([REG-f8914123-76ae-408a-ad42-755998d8c635](regulations-details.md#reg-f8914123-76ae-408a-ad42-755998d8c635)): the PC 124 overtime recovery year runs from 1 April to 31 March, or 1 July to 30 June for heating, ventilation, air-conditioning and sanitary installers (agreement of 12 June 2014, art. 6), which is not the calendar year of royal decree no. 213; and the royal decree of 16 April 1998 does not count as a night-work regime a schedule whose workers work only between 6:00 and 24:00 or usually start from 5:00. Proposed, not built: keep the two yearly counts apart in the wording; an optional company choice for an approved accession act and for road works ordered by the authorities (internal limit 280 hours, agreement of 30 September 2019); and the labour inspection's regional directorate as a suggested address for the weekend-work letter, with the page's fetch date, never as the legally competent addressee. Advice only; no count changes.
+
 **Delivery tickets** [BC22](belgian-construction-plan.md#ticket-bc22).
 
 **Acceptance scenario** — A worker with approved 10 h Monday to Thursday and 6 h Friday sees "above 40 h" and "above 9 h on 4 days"; an extra Saturday of 6 h shows "above the 50-hour ceiling"; a Sunday shift adds a catch-up rest line due within six days, and planning a rest day marks it granted. The export still downloads.
@@ -708,7 +728,7 @@ From recorded and approved time and the plan, show each worker's hours against t
 
 **Prior notice and safety coordination per site**
 
-**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
+**Status** — Partly implemented: first slice done locally, 6 December 2026 ([ADR 0046](adr/0046-site-coordination.md), accepted by the agent): administrators record the facts per site and the site page advises the notice days and whether a coordinator is needed, with the article, as advice; supervisors read it, workers see nothing. Not yet: counting days, crew and companies from the plan and the chain, annex II prefill, and gaps in the ready-to-start check. Accepted by the project owner on 5 December 2026; nothing validated by a specialist.
 
 Per site, record the facts that decide a prior notice and a safety coordinator (surface, risk activities, the notice sent, the coordinator appointed), count planned days, peak crew, man-days and companies on site from the plan and the chain, and advise when a prior notice is likely needed and by which day to send and post it (royal decree of 25 January 2001, arts. 45 and 46: sent at least 15 calendar days and posted at least 10 calendar days before the works start), whether a coordinator is needed before work starts and who appoints one (art. 4decies), and which safety records the company keeps. Advice only; missing facts show unknown.
 
@@ -744,7 +764,7 @@ For a public contract, record the claim, the authority's record, the invoice and
 
 **Working with another company's crew**
 
-**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
+**Status** — Partly built: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`. The lending question on the Plan page is built locally ([ADR 0047](adr/0047-another-companys-crew.md), accepted by the agent on 6 December 2026); the clause tick on the chain and the note on crew messages are planned. Nothing validated by a specialist.
 
 Point out, from what Flie holds, when the company gives instructions to another employer's workers without a written contract listing them, and when an own worker is planned on another company's project, which may be lending. One note or question each, with the article; nothing is blocked or filed.
 
@@ -762,6 +782,8 @@ Record per work order whether mechanical ground works are planned, the KLIP plan
 
 **Note, 6 December 2026** ([fourth reading](legal-analysis-2026-12-06.md#fourth-reading-texts-the-owner-saved)) — Starting ground works before the plans arrive was already an offence before 8 September 2026; that day only the penalty changed and the Flemish enforcement framework started to apply. The agency can suspend a professional plan requester's registration for not requesting plans or requesting late, not for starting before they arrive, so no help text should link the two. No saved text obliges a crew to keep the plans on site; inspectors may demand documents and accept a digital form. Sources are in [REG-21d350fa-36ce-433c-9ee8-9e67afa27362](regulations-details.md#reg-21d350fa-36ce-433c-9ee8-9e67afa27362).
 
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — A new source for the records, not a rule ([REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46](regulations-details.md#reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46), [D-659ee5a9-aba1-4633-b78f-e4f390e8a727](decisions-details.md#d-659ee5a9-aba1-4633-b78f-e4f390e8a727)): chapter 8 of the Flemish gas safety decree of 29 May 2026 (start given as 26 July 2026) puts duties on whoever works near gas distribution pipes. Works do not start before the KLIP plans have arrived (art. 42), the plans are on site for the duration of the works (art. 46), and a mismatch with the plans or any damage is reported to the operator at once (arts. 43, 50 and 53). Proposed, not built: an optional on-site checklist for a mechanical ground-works order near gas, with these lines and their source.
+
 **Delivery tickets** [BC27](belgian-construction-plan.md#ticket-bc27).
 
 **Acceptance scenario** — A Flemish work order flagged as ground works for tomorrow with no plans received appears on the ready-to-start check once the rule is validated, and typing the receipt day clears it. A worker records an unmapped water pipe offline with two photos; back online the administrator sees it and records whom they told, and a replay creates no duplicate.
@@ -770,7 +792,7 @@ Record per work order whether mechanical ground works are planned, the KLIP plan
 
 **Belgian crews working abroad**
 
-**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
+**Status** — Partly done: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`. First slice built locally with synthetic data ([ADR 0048](adr/0048-crews-abroad.md)): a site's country and the open question for an own worker without a Belgian A1 that day. The 24-month count, the replacement note and the link to the official A1 request are not built. Nothing validated by a specialist.
 
 Mark a site as outside Belgium with its country, and show on the plan and the ready-to-start check when an own worker planned there has no A1 recorded, how many months they have been planned and worked in that country against the 24-month limit on the expected duration, and when a posting would replace another posted worker (Regulation 883/2004, art. 12, § 1). Questions only; Flie requests no A1.
 
@@ -786,6 +808,8 @@ Mark a site as outside Belgium with its country, and show on the plan and the re
 
 Record, with a "from" date, the joint committee the company's social secretariat uses for manual workers and for other staff, and per engagement whether the worker is a manual worker. The PC 124 notes elsewhere in Flie (mobility, the first weather day, rest days, decree-213 counts, the safety refresher, construction catch-up rest) then show only for PC 124 manual workers, and with "if this worker is under PC 124" when nothing is recorded. A helper lists the trades in each joint committee's scope article. Flie decides no committee and blocks nothing.
 
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — The worker-categories agreement of 12 June 2014 and its amendment of 30 September 2019 are now read ([REG-f8914123-76ae-408a-ad42-755998d8c635](regulations-details.md#reg-f8914123-76ae-408a-ad42-755998d8c635)); both are deposited texts with no binding decree in the copies. Proposed, not built: the category list I, IA, II, IIA, III and IV with team leader and foreman, and reminder dates the browser works out from the hiring date, never a decision: evaluation due by 9 months for a category I starter; the category II wage from 6 months and category IIA by 24 months for a category IA starter and for a worker hired after an IBO, FPI-E or PFI. That last fact is optional and visible to the office only. The text says only the employer judges the grade.
+
 **Delivery tickets** [BC29](belgian-construction-plan.md#ticket-bc29).
 
 **Acceptance scenario** — A synthetic company records PC 124 for manual workers from 1 January 2026; a Sunday shift for a manual worker and an office worker shows the decree-213 counts and the 2027 rest-day warning for the manual worker only. Clearing the company value shows that worker's notes with "if this worker is under PC 124". Nothing blocks planning.
@@ -799,6 +823,8 @@ Record, with a "from" date, the joint committee the company's social secretariat
 Keep one list of the collective agreements behind Flie's suggested amounts and dates, with registration number, dates, Gazette notice and any royal decree making it generally binding. Each rate or date table points to its agreement; the browser shows from when it binds (15 days after the Gazette notice: Act of 5 December 1968, arts. 25 and 26), flags ended agreements and lists exported periods a later decree or version covers, without changing kept suggestions. Flie computes no pay and fetches nothing.
 
 **Note, 6 December 2026** ([fourth reading](legal-analysis-2026-12-06.md#fourth-reading-texts-the-owner-saved)) — The binding decrees for the PC 124 wage-scales agreement of 2014 and its amendments to 2023, the working-conditions agreement in force from 2011 and the travel agreement of 2019 are now saved, so those entries can carry their decree and Gazette date. Copy `pc124-conditions-cao-2011-binding-2012-09-20-b` binds an agreement that ended on 31 December 2010 and should not be an entry. The 2023 and 2026 travel agreements keep "binding decree not saved".
+
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — A dated fact for the source list ([REG-f8914123-76ae-408a-ad42-755998d8c635](regulations-details.md#reg-f8914123-76ae-408a-ad42-755998d8c635)): the PC 124 training and employment agreement of 26 June 2023 (181689/CO/124) and the related training and outplacement agreements run to 31 December 2026 under the agreement of 5 February 2026, made binding by the royal decree of 27 August 2026. No successor is saved. Proposed, not built: show "ends 31 December 2026, successor not known" and carry no date into 2027. The allowances agreements of 5 February 2026 (199118 and 199120/CO/124) run from 1 October 2025 to 30 September 2027 and show no binding decree in the copies.
 
 **Delivery tickets** [BC30](belgian-construction-plan.md#ticket-bc30).
 
@@ -860,6 +886,8 @@ An administrator opens **Settings → Company choices** and answers, per card: w
 
 On the Plan page the office marks days as "no work, economic reasons". The browser shows the last day the written notice can be given, the count against the four-week or three-month limit, the full work week needed before a new period, a printable notice and, on the first actual day each month, the message to the RVA with a field for its receipt number (royal decrees of 30 July 2010, arts. 2 to 5, and 13 March 2011, arts. 2 and 3; Employment Contracts Act, art. 51). Advice only: a late notice is shown, never refused; Flie sends nothing; workers see only "no work" as today.
 
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — Three additions proposed, not built, from the texts now read ([REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd](regulations-details.md#reg-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd)). The RVA message may also be sent on the ordinary activity day before, when the employer knows for certain that work will stop (royal decree of 13 March 2011, art. 3); the help text should name all three moments. The message needs the postcode of the worker's home, which the office types if Flie does not hold it. And the plan's count may show economic and bad-weather days per service year (1 October to 30 September) against 24, 36, 45 and 60, labelled "days planned in Flie", because Constructiv may reclaim allowances from the employer above 24 days (PC 124 agreement of 5 February 2026, 199120/CO/124, art. 12; a deposited text with no binding decree in the copy). The copy of the 2011 decree is the original text; which text governs today is not in it. Browser only; Flie sends nothing.
+
 **Delivery tickets** [BC42](belgian-construction-plan.md#ticket-bc42).
 
 **Acceptance scenario** — A synthetic PC 124 crew gets a full suspension planned from a Monday: the plan shows the last notice day, a printable notice with the start date, end date and unemployed days, and on the first actual day the RVA message with an empty receipt field. A fifth week in a row shows "above the four-week limit" and the plan still publishes. A worker sees "no work" and nothing else.
@@ -892,9 +920,11 @@ When a worker's first shift is planned, the ready-to-start check shows "welcome 
 
 **Vehicle papers: inspection certificate and transport authorisation end dates**
 
-**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
+**Status** — Partly implemented in BC45's first slice, locally ([ADR 0049](adr/0049-vehicle-papers.md)): proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)). The typed end dates, the Overview's reminder and the Plan's note are built with synthetic data; the driver's note is not built. Nothing validated by a specialist.
 
 On each vehicle the office types the end date of the periodic inspection certificate and, where needed, of an exceptional-transport authorisation (royal decrees of 15 March 1968, arts. 23 and 23ter, and 2 June 2010, arts. 5 and 7). Flie reminds the office before either ends and notes it on the plan when such a vehicle is planned. Flie computes no interval; nothing blocks a trip; a driver's note is off by default.
+
+**Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — From the Walloon texts now read ([REG-a369e077-a654-4e3f-b307-d2831aaaa87f](regulations-details.md#reg-a369e077-a654-4e3f-b307-d2831aaaa87f)): the validity of a Walloon exceptional-transport permit is a maximum per category and each permit states its own period (decree of 21 March 2024, art. 2, § 8), and the permit is on board the vehicle (decree of 4 April 2019, art. 8, § 2). Proposed, not built: say so in the help text of the authorisation. The category stays typed by the office and unread by Flie.
 
 **Delivery tickets** [BC45](belgian-construction-plan.md#ticket-bc45).
 

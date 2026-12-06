@@ -173,7 +173,7 @@ An AI reading of the saved copy `pc124-cao-2023-06-26-training-employment` (1816
 
 - **Arts. 25 and 26 are entitlements, not duties.** Workers with less than 5 years in the sector "kunnen een veiligheidsopleiding van minimaal 16 uur volgen" (may follow), and "een specifieke collectieve arbeidsovereenkomst regelt de toepassing en de eventuele vrijstelling" (art. 25). New entrants without construction training "dienen een veiligheidsopleiding te kunnen volgen" (must be able to follow one, art. 26). Both point to the separate basic-safety agreement.
 - **So the duty, the one-month deadline, the art. 6 equivalents and the ten-year refresher stay as recorded above**, from the agreement of 12 May 2022 as changed in 2023 and 2026. The refresher calculation does not change.
-- **Mostly expired.** Art. 82: the agreement is for a fixed term, from 1 January 2023 to 31 December 2024, except art. 1 and Title III, chapter 1. Its successor from 2025 is not saved.
+- **Mostly expired.** Art. 82: the agreement is for a fixed term, from 1 January 2023 to 31 December 2024, except art. 1 and Title III, chapter 1. Its successor from 2025 is not saved. *Corrected 6 December 2026 (fifth reading; [fifth reading](../legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* it did not expire. Its term was extended to 31 December 2025 (agreement of 3 July 2025, 194542/CO/124, royal decree of 11 January 2026), to 31 March 2026 (agreement of 11 December 2025, 197114/CO/124, royal decree of 30 March 2026) and to **31 December 2026** (agreement of 5 February 2026, 198497/CO/124, royal decree of 27 August 2026, Gazette 21 September 2026), which also adds art. 42/1 on monitoring winter training. No agreement for 2027 is saved, so a source entry for it ends on 31 December 2026 with "successor not known". The conclusion of this note stands: arts. 25 and 26 are entitlements, and the basic-safety duty comes from the separate agreement.
 
 ## Note: only what needs attention on a worker's Today (6 December 2026)
 
@@ -182,3 +182,8 @@ An AI reading of the saved copy `pc124-cao-2023-06-26-training-employment` (1816
 ## Amendment, 6 December 2026: exemptions and the PC 124 refresher (Fable review)
 
 Accepted by the agent on 6 December 2026. Art. 50bis § 4 applies whatever the ground, so the site-information advice before the first day now shows for every exemption ground, not only for an employer established abroad. A PC 124 refresher whose ten years ended before the duty started on 1 April 2026 shows "ask Constructiv" rather than a past date. BeSaCC is no longer named. See the [Fable review](../legal-sources.md#older-readings-6-december-2026).
+
+## Note, 6 December 2026 (fifth reading): a Saturday student's basic safety training
+
+An AI reading of `pc124-cao-2023-06-26-working-time-organisation` (181723/CO/124, in force 1 July 2023), not legal advice ([fifth reading](../legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)). It changes no decision and no code. Art. 7: a student who works on Saturday completes basic safety training within 5 working days of their own work pattern, without prejudice to the royal decree of 7 April 2023. Proposed, not built: an advice line on the office's qualification view for a worker marked as a Saturday student, "basic safety training due within 5 working days", only if [BC29](../belgian-construction-plan.md#ticket-bc29) or BC8 records such a marker. The Saturday-student agreement of 11 September 2014 (123592/CO/124) is not saved.
+

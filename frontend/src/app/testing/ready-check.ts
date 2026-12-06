@@ -67,6 +67,7 @@ export const worksite = (id: string, label: string, over: Partial<Worksite> = {}
   longitude: null,
   officialAttendanceUrl: null,
   region: 'flanders',
+  country: 'BE',
   state: 'active',
   version: 1,
   ...over,

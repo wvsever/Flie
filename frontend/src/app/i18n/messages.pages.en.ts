@@ -1594,14 +1594,18 @@ export const pagesEn = {
   'scope.changed.priorNotice': 'prior notice',
   'compliance.changed': 'Changed since it was kept: {facts}.',
   'compliance.changedRule': 'The rule or its result changed since it was kept.',
-  'region.title': 'Region',
+  'region.title': 'Country and region',
   'region.hint':
     'A regional rule applies only once the site’s region is recorded. Until then it shows as unknown.',
   'region.label': 'Region of this site',
   'region.unknown': 'Not recorded',
-  'region.save': 'Save region',
+  'region.save': 'Save',
   'region.saved': 'Region saved.',
   'region.cleared': 'Region removed.',
+  'region.country': 'Country of this site',
+  'region.abroad':
+    'A site outside Belgium has no Belgian region. Flie’s obligations are written for sites in Belgium, so none are shown for it; the ready-to-start check asks whether your own workers planned here have a Belgian A1 certificate recorded.',
+  'region.savedAbroad': 'Country saved.',
   'projectScope.title': 'Contract and chain',
   'projectScope.hint':
     'The declaration of works reads these facts, with the chain of companies below when it is recorded. Until one is recorded, a rule that needs it stays unknown.',
@@ -2255,6 +2259,88 @@ export const pagesEn = {
   'siteSafety.lawUnknown':
     'Record whether this is a temporary or mobile construction site, to see whether the royal decree asks for basic safety training.',
   'siteSafety.due': 'Due',
+  // Prior notice and safety coordination per site (BC23, ADR 0046).
+  'coordination.title': 'Prior notice and safety coordination',
+  'coordination.hint':
+    'Advice from the royal decree of 25 January 2001 on temporary or mobile construction sites, worked out from the facts recorded here. Days are calendar days. Flie files nothing, decides nothing and blocks nothing, and no specialist has checked this reading.',
+  'coordination.notice.title': 'Prior notice to the labour inspection',
+  'coordination.notice.likelyRisk':
+    'A prior notice appears to be needed: a risk activity on a site of more than five working days (art. 45, 1°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
+  'coordination.notice.likelySize':
+    'A prior notice appears to be needed: the expected size of art. 26, § 2 (art. 45, 2°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
+  'coordination.notice.notIndicated':
+    'From the facts recorded, the site meets neither ground of art. 45 for a prior notice.',
+  'coordination.notice.unknown':
+    'Unknown whether a prior notice is needed (art. 45): a fact that decides it is not recorded.',
+  'coordination.notice.recorded': 'Prior notice recorded as sent on {date}.',
+  'coordination.notice.recordedWithReference':
+    'Prior notice recorded as sent on {date}, reference {reference}.',
+  'coordination.notice.late':
+    'Recorded as sent fewer than 15 days before the expected start. Art. 47 allows a communication with the same data, at the latest on the first day, only for unforeseen and urgent works or when the time between the order and the start does not allow 15 days.',
+  'coordination.notice.urgent':
+    'For unforeseen and urgent works, or when the order leaves less than 15 days, a communication with the same data at the latest on the first day replaces it, posted on site the same day (art. 47).',
+  'coordination.coordinator.title': 'Safety coordinator for the execution',
+  'coordination.coordinator.needed':
+    'A coordinator appears to be needed: two or more contractors (arts. 4 and 4septiesdecies). Works may start only after the appointment, so before {date} (arts. 4undecies and 16). {appointer}',
+  'coordination.coordinator.neededNoDate':
+    'A coordinator appears to be needed: two or more contractors (arts. 4 and 4septiesdecies). Works may start only after the appointment (arts. 4undecies and 16). {appointer}',
+  'coordination.coordinator.notIndicated':
+    'With one contractor recorded, the decree asks for no coordinator.',
+  'coordination.coordinator.oneMore':
+    'As soon as another contractor is called in, a coordinator has to be appointed (arts. 4nonies and 14).',
+  'coordination.coordinator.unknown':
+    'Unknown whether a coordinator is needed: the number of contractors is not recorded (arts. 4 and 4septiesdecies). {appointer}',
+  'coordination.coordinator.recorded': 'Coordinator recorded as appointed on {date}.',
+  'coordination.coordinator.recordedWithCompany':
+    'Coordinator recorded as appointed on {date} ({company}).',
+  'coordination.coordinator.late':
+    'Recorded as appointed after the expected start: works may start only after the appointment, save force majeure (arts. 4undecies and 16, § 2).',
+  'coordination.appointer.principal':
+    'The principal appoints, from 500 m² or for annex V works (art. 15).',
+  'coordination.appointer.execution-management':
+    'Below 500 m², the management in charge of controlling the execution appoints, such as an architect who controls it, or failing one the management in charge of execution, such as the contractor (art. 4decies).',
+  'coordination.appointer.unknown':
+    'Who appoints is unknown until the surface and annex V are recorded (arts. 4decies and 15).',
+  'coordination.records':
+    'With a coordinator, the safety and health plan or, on smaller sites, a written agreement (arts. 26 to 29), the coordination journal (arts. 31 to 33) and the post-intervention file (arts. 34 and 43) are records the company keeps or contributes to.',
+  'coordination.missing': 'Not recorded, so shown as unknown: {facts}.',
+  'coordination.unknownDay': 'an unknown day',
+  'coordination.unknown': 'Unknown',
+  'coordination.yes': 'Yes',
+  'coordination.no': 'No',
+  'coordination.fact.startsOn': 'Expected first working day',
+  'coordination.fact.surface': 'Surface of the construction',
+  'coordination.fact.annexV': 'Annex V works',
+  'coordination.fact.riskActivities': 'Risk activities (art. 26, § 1)',
+  'coordination.fact.workingDays': 'Expected working days',
+  'coordination.fact.peakWorkers': 'Most workers at the same time',
+  'coordination.fact.manDays': 'Expected man-days',
+  'coordination.fact.contractors': 'Contractors on the site, yours included',
+  'coordination.fact.noticeSentOn': 'Prior notice sent on',
+  'coordination.fact.noticeReference': 'Notice reference',
+  'coordination.fact.coordinatorAppointedOn': 'Coordinator appointed on',
+  'coordination.fact.coordinatorCompany': 'Coordinator’s company',
+  'coordination.surface.under-500': 'Below 500 m²',
+  'coordination.surface.500-or-more': '500 m² or more',
+  'coordination.annexVHint':
+    'Annex V: building or demolishing bridges, tunnels, viaducts, aqueducts, water towers, towers, pylons or factory chimneys.',
+  'coordination.risk.none': 'None of them',
+  'coordination.risk.some': 'One or more',
+  'coordination.risk.which': 'Which activities',
+  'coordination.risk.burial-sinking-falling':
+    'Risk of burial, sinking or falling, such as trenches deeper than 1.20 m, work near quicksand or silt, or a fall of 5 m or more',
+  'coordination.risk.chemical-biological': 'Chemical or biological agents with a particular risk',
+  'coordination.risk.ionising-radiation': 'Ionising radiation with controlled or supervised zones',
+  'coordination.risk.high-voltage-or-pressure':
+    'Near high-voltage lines or cables, or pipes at 15 bar or more',
+  'coordination.risk.drowning': 'Risk of drowning',
+  'coordination.risk.underground-tunnel': 'Underground and tunnel works',
+  'coordination.risk.diving': 'Diving',
+  'coordination.risk.overpressure': 'Work under overpressure',
+  'coordination.risk.explosives': 'Use of explosives',
+  'coordination.risk.heavy-prefabricated': 'Assembling or dismantling heavy prefabricated elements',
+  'coordination.save': 'Save',
+  'coordination.saved': 'Saved.',
   'siteDossier.title': 'Papers on file',
   'siteDossier.hint':
     'The office keeps the dossier. References and copies are not shown here. Ask the office to record or correct a paper.',
@@ -2277,6 +2363,15 @@ export const pagesEn = {
   'planSafety.item': '{name} at {site} on {date}',
   'planSafety.itemDays': '{name} at {site}: {days} planned days, {from} to {to}',
   'planSafety.open': 'Record it for {name} in the dossier',
+  'planLending.title': "Own workers on another company's project",
+  'planLending.question': 'Is {name} lent to another company?',
+  'planLending.item':
+    'Planned at {site} on {date}; the chain of companies recorded for its project does not include your company.',
+  'planLending.itemDays':
+    'Planned at {site}: {days} days, {from} to {to}; the chain of companies recorded for its project does not include your company.',
+  'planLending.hint':
+    'Lending your own workers to another company needs prior permission from the official the King designates or, in two narrow cases, a notice by the user company at least 24 hours before, and a writing signed before the lending starts (Act of 24 July 1987, art. 32). If your company works on this project, add it to the chain. Flie decides nothing, files nothing and never blocks the plan; this has not been checked by a specialist.',
+  'planLending.openChain': 'Open the project chains on Sites',
   'mySafety.title': 'My safety qualifications',
   'mySafety.hint':
     'As your company recorded them. Ask the office if something is wrong or missing.',
@@ -2393,7 +2488,51 @@ export const pagesEn = {
   'sitePermits.openSite': 'Open the site',
   'sitePermits.settingsTitle': 'Permit reminders',
   'sitePermits.settingsHint':
-    'How many days before a permit’s last day the Overview reminds the office.',
+    'How many days before the last day of a permit or a vehicle paper the Overview reminds the office.',
+  // A vehicle's papers (BC45, ADR 0049).
+  'vehiclePapers.summary': 'Papers: {status}',
+  'vehiclePapers.noCertificate': 'no inspection certificate recorded',
+  'vehiclePapers.certificateUntil': 'inspection certificate until {date}',
+  'vehiclePapers.certificateEnded': 'inspection certificate ended on {date}',
+  'vehiclePapers.hint':
+    'Type the dates printed on the papers. Flie keeps a reference and dates, never a copy, and works out no inspection interval or validity: the regions have changed the rules and the texts read mix their versions. The Overview reminds you before a paper ends and the Plan notes a vehicle planned after its certificate ended; nothing blocks a trip. Not checked by a specialist.',
+  'vehiclePapers.kind': 'Paper',
+  'vehiclePapers.kind.inspection-certificate': 'Inspection certificate',
+  'vehiclePapers.kind.exceptional-transport': 'Exceptional-transport authorisation',
+  'vehiclePapers.withCategory': '{kind}, category {category}',
+  'vehiclePapers.validUntil': 'Valid until',
+  'vehiclePapers.reference': 'Reference (optional)',
+  'vehiclePapers.category': 'Category (optional)',
+  'vehiclePapers.noCategory': 'Not given',
+  'vehiclePapers.categoryOption': 'Category {category}',
+  'vehiclePapers.categoryHint':
+    'As the authorisation states it. Flie works out no validity from the category: type the end date printed on the authorisation.',
+  'vehiclePapers.item': '{name}, until {date}',
+  'vehiclePapers.itemRef': '{name} {reference}, until {date}',
+  'vehiclePapers.state.valid': 'Valid',
+  'vehiclePapers.state.ending': 'Ends soon',
+  'vehiclePapers.state.ended': 'Ended',
+  'vehiclePapers.add': 'Record paper',
+  'vehiclePapers.addFor': 'Record a paper for {vehicle}',
+  'vehiclePapers.save': 'Save paper',
+  'vehiclePapers.saveFor': 'Save the paper of {vehicle}',
+  'vehiclePapers.change': 'Change',
+  'vehiclePapers.changeFor': 'Change the {name} of {vehicle}',
+  'vehiclePapers.remove': 'Remove',
+  'vehiclePapers.removeFor': 'Remove the {name} of {vehicle}',
+  'vehiclePapers.confirmRemove': 'Remove “{name}”? Only do this for a paper recorded by mistake.',
+  'vehiclePapers.saved': 'Paper saved.',
+  'vehiclePapers.removed': 'Paper removed.',
+  'vehiclePapers.archived': 'This vehicle is archived; record no new paper for it.',
+  'vehiclePapers.tooMany': 'This vehicle already has 50 papers recorded. Remove old ones first.',
+  'vehiclePapers.reminder': 'Vehicle papers ending within {days} days: {count}.',
+  'vehiclePapers.reminderItem': '{name} of {vehicle} ends on {date}.',
+  'vehiclePapers.openVehicles': 'Open Vehicles',
+  'vehiclePapers.notesTitle': 'Vehicles planned after their inspection certificate ended',
+  'vehiclePapers.note':
+    '{vehicle}: inspection certificate ended on {date}, and the vehicle is planned on {dates} with {names}. Record the new certificate on Vehicles, or plan another vehicle.',
+  'vehiclePapers.notesHint':
+    'Worked out from the end dates typed on Vehicles for the week on screen. Advice only: the plan still publishes and no trip is blocked.',
   'sitePermits.reminderDays': 'Days before the last day',
   'sitePermits.settingsSaved': 'Reminder saved.',
   // Permit reminders by e-mail (BC16, ADR 0052).
@@ -2431,7 +2570,7 @@ export const pagesEn = {
     'Useful for a planning or environmental permit, recorded as another permit. The notes below are an AI reading of the regional texts, not legal advice. Flie counts no term from these dates, never says a permit may be used, and an empty date warns of nothing.',
   'sitePermits.noticePostedOn': 'Notice posted on',
   'sitePermits.noticePostedHint':
-    'Brussels and Wallonia: on site before the works start, for their whole duration. Flanders: within ten days of receiving the decision, for thirty days, and the date goes into the omgevingsloket; the permit may normally be used only once thirty-five days have passed after the first day of posting without notice of a suspending appeal. Keep a dated photo of the poster.',
+    'Brussels: on site at least eight days before the site opens, for the whole works (government decree of 8 September 2011, art. 4). Wallonia: on site before the site opens, for its whole duration. Flanders: within ten days of receiving the decision, for thirty days, and the date goes into the omgevingsloket; the permit may normally be used only once thirty-five days have passed after the first day of posting without notice of a suspending appeal. Keep a dated photo of the poster.',
   'sitePermits.startLetterSentOn': 'Start letter sent on',
   'sitePermits.startLetterHint':
     'Brussels: at least eight days before the start, by registered letter. Wallonia: fifteen days before the start. Flanders: none found in the texts read.',
@@ -2464,6 +2603,11 @@ export const pagesEn = {
     'For a planning permit: in Brussels and Wallonia the permit and its whole file, or a certified copy, must be at the place of works. A Brussels road-works permit is shown on request with its changes, special conditions and start notice. For Flanders no such duty was found in the texts read; the permit’s conditions or other rules may still ask for it.',
   'ready.code.permit-ended':
     'the permit “{name}” recorded for this site ended on {date} and no later one is recorded. Extend the permit on the site page, or move the shift.',
+  // Sites outside Belgium (BC28, ADR 0048).
+  'ready.code.a1-abroad':
+    'planned on a site outside Belgium ({country}), with no A1 certificate issued by Belgium recorded as valid on this day. Ask your social secretariat or adviser whether one is needed, and record it in the dossier with Belgium as the issuing country.',
+  'ready.abroad':
+    'Outside Belgium: {names}. Flie’s obligations are written for sites in Belgium, so none are shown for these sites, and Flie checks no rule of the country where the work is done.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',

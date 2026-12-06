@@ -208,6 +208,8 @@ export const AUDIT_RECORD_TYPES = [
   // Working-time arrangements (BC22, ADR 0044): their events go once the arrangement is removed
   // and the audit period has passed.
   'working-time-arrangement',
+  // A vehicle's papers (BC45, ADR 0049): their events go once the paper itself is deleted.
+  'vehicle-paper',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

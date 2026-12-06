@@ -1642,14 +1642,18 @@ export const pagesFr: PageMessages = {
   'scope.changed.priorNotice': 'notification préalable',
   'compliance.changed': 'Modifié depuis sa conservation : {facts}.',
   'compliance.changedRule': 'La règle ou son résultat a changé depuis sa conservation.',
-  'region.title': 'Région',
+  'region.title': 'Pays et région',
   'region.hint':
     'Une règle régionale ne s’applique qu’une fois la région du chantier enregistrée. D’ici là, elle reste inconnue.',
   'region.label': 'Région de ce chantier',
   'region.unknown': 'Non enregistrée',
-  'region.save': 'Enregistrer la région',
+  'region.save': 'Enregistrer',
   'region.saved': 'Région enregistrée.',
   'region.cleared': 'Région supprimée.',
+  'region.country': 'Pays de ce chantier',
+  'region.abroad':
+    'Un chantier hors de Belgique n’a pas de région belge. Les obligations de Flie sont écrites pour des chantiers en Belgique, aucune n’est donc affichée ; le contrôle prêt à démarrer demande si un certificat A1 belge est renseigné pour vos propres travailleurs planifiés ici.',
+  'region.savedAbroad': 'Pays enregistré.',
   'projectScope.title': 'Contrat et chaîne',
   'projectScope.hint':
     'La déclaration de travaux lit ces données, ainsi que la chaîne d’entreprises ci-dessous si elle est enregistrée. Tant qu’une donnée n’est pas enregistrée, une règle qui en a besoin reste inconnue.',
@@ -2316,6 +2320,90 @@ export const pagesFr: PageMessages = {
   'siteSafety.lawUnknown':
     'Indiquez s’il s’agit d’un chantier temporaire ou mobile, pour savoir si l’arrêté royal demande la formation de base en sécurité.',
   'siteSafety.due': 'À suivre',
+  // Avis préalable et coordination de sécurité par chantier (BC23, ADR 0046).
+  'coordination.title': 'Avis préalable et coordination de sécurité',
+  'coordination.hint':
+    'Conseil tiré de l’arrêté royal du 25 janvier 2001 concernant les chantiers temporaires ou mobiles, calculé à partir des faits enregistrés ici. Les jours sont des jours calendrier. Flie ne dépose rien, ne décide rien et ne bloque rien, et aucun spécialiste n’a vérifié cette lecture.',
+  'coordination.notice.title': 'Avis préalable à l’inspection du travail',
+  'coordination.notice.likelyRisk':
+    'Un avis préalable semble nécessaire : une activité à risque sur un chantier de plus de cinq jours ouvrables (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+  'coordination.notice.likelySize':
+    'Un avis préalable semble nécessaire : l’importance présumée de l’art. 26, § 2 (art. 45, 2°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+  'coordination.notice.notIndicated':
+    'D’après les faits enregistrés, le chantier ne remplit aucun des deux motifs de l’art. 45 pour un avis préalable.',
+  'coordination.notice.unknown':
+    'On ne sait pas si un avis préalable est nécessaire (art. 45) : un fait qui le décide n’est pas enregistré.',
+  'coordination.notice.recorded': 'Avis préalable enregistré comme envoyé le {date}.',
+  'coordination.notice.recordedWithReference':
+    'Avis préalable enregistré comme envoyé le {date}, référence {reference}.',
+  'coordination.notice.late':
+    'Enregistré comme envoyé moins de 15 jours avant le début prévu. L’art. 47 n’admet une communication avec les mêmes données, au plus tard le premier jour, que pour des travaux imprévus et urgents ou quand le délai entre la commande et le début ne permet pas 15 jours.',
+  'coordination.notice.urgent':
+    'Pour des travaux imprévus et urgents, ou si la commande laisse moins de 15 jours, une communication avec les mêmes données au plus tard le premier jour le remplace, affichée sur le chantier le même jour (art. 47).',
+  'coordination.coordinator.title': 'Coordinateur-réalisation',
+  'coordination.coordinator.needed':
+    'Un coordinateur semble nécessaire : deux entrepreneurs ou plus (art. 4 et 4septiesdecies). Les travaux ne peuvent commencer qu’après la désignation, donc avant le {date} (art. 4undecies et 16). {appointer}',
+  'coordination.coordinator.neededNoDate':
+    'Un coordinateur semble nécessaire : deux entrepreneurs ou plus (art. 4 et 4septiesdecies). Les travaux ne peuvent commencer qu’après la désignation (art. 4undecies et 16). {appointer}',
+  'coordination.coordinator.notIndicated':
+    'Avec un seul entrepreneur enregistré, l’arrêté ne demande pas de coordinateur.',
+  'coordination.coordinator.oneMore':
+    'Dès qu’un entrepreneur supplémentaire intervient, un coordinateur doit être désigné (art. 4nonies et 14).',
+  'coordination.coordinator.unknown':
+    'On ne sait pas si un coordinateur est nécessaire : le nombre d’entrepreneurs n’est pas enregistré (art. 4 et 4septiesdecies). {appointer}',
+  'coordination.coordinator.recorded': 'Coordinateur enregistré comme désigné le {date}.',
+  'coordination.coordinator.recordedWithCompany':
+    'Coordinateur enregistré comme désigné le {date} ({company}).',
+  'coordination.coordinator.late':
+    'Enregistré comme désigné après le début prévu : les travaux ne peuvent commencer qu’après la désignation, sauf force majeure (art. 4undecies et 16, § 2).',
+  'coordination.appointer.principal':
+    'Le maître d’ouvrage désigne, à partir de 500 m² ou pour les ouvrages de l’annexe V (art. 15).',
+  'coordination.appointer.execution-management':
+    'Sous 500 m², le maître d’œuvre chargé du contrôle de l’exécution désigne, comme un architecte qui la contrôle, ou à défaut le maître d’œuvre chargé de l’exécution, comme l’entrepreneur (art. 4decies).',
+  'coordination.appointer.unknown':
+    'On ne sait pas qui désigne tant que la superficie et l’annexe V ne sont pas enregistrées (art. 4decies et 15).',
+  'coordination.records':
+    'Avec un coordinateur, le plan de sécurité et de santé ou, sur les plus petits chantiers, un accord écrit (art. 26 à 29), le journal de coordination (art. 31 à 33) et le dossier d’intervention ultérieure (art. 34 et 43) sont des documents que l’entreprise tient ou auxquels elle contribue.',
+  'coordination.missing': 'Non enregistré, donc affiché comme inconnu : {facts}.',
+  'coordination.unknownDay': 'un jour inconnu',
+  'coordination.unknown': 'Inconnu',
+  'coordination.yes': 'Oui',
+  'coordination.no': 'Non',
+  'coordination.fact.startsOn': 'Premier jour de travail prévu',
+  'coordination.fact.surface': 'Superficie de l’ouvrage',
+  'coordination.fact.annexV': 'Ouvrages de l’annexe V',
+  'coordination.fact.riskActivities': 'Activités à risque (art. 26, § 1)',
+  'coordination.fact.workingDays': 'Jours ouvrables prévus',
+  'coordination.fact.peakWorkers': 'Le plus de travailleurs en même temps',
+  'coordination.fact.manDays': 'Hommes-jours prévus',
+  'coordination.fact.contractors': 'Entrepreneurs sur le chantier, le vôtre compris',
+  'coordination.fact.noticeSentOn': 'Avis préalable envoyé le',
+  'coordination.fact.noticeReference': 'Référence de l’avis',
+  'coordination.fact.coordinatorAppointedOn': 'Coordinateur désigné le',
+  'coordination.fact.coordinatorCompany': 'Entreprise du coordinateur',
+  'coordination.surface.under-500': 'Moins de 500 m²',
+  'coordination.surface.500-or-more': '500 m² ou plus',
+  'coordination.annexVHint':
+    'Annexe V : construire ou démolir des ponts, tunnels, viaducs, aqueducs, châteaux d’eau, tours, pylônes ou cheminées d’usine.',
+  'coordination.risk.none': 'Aucune',
+  'coordination.risk.some': 'Une ou plusieurs',
+  'coordination.risk.which': 'Quelles activités',
+  'coordination.risk.burial-sinking-falling':
+    'Risque d’ensevelissement, d’enlisement ou de chute, comme des tranchées de plus de 1,20 m, un travail près de sables mouvants ou de vase, ou une chute de 5 m ou plus',
+  'coordination.risk.chemical-biological':
+    'Agents chimiques ou biologiques présentant un risque particulier',
+  'coordination.risk.ionising-radiation':
+    'Rayonnements ionisants avec zones contrôlées ou surveillées',
+  'coordination.risk.high-voltage-or-pressure':
+    'À proximité de lignes ou câbles à haute tension, ou de conduites de 15 bar ou plus',
+  'coordination.risk.drowning': 'Risque de noyade',
+  'coordination.risk.underground-tunnel': 'Travaux souterrains et de tunnels',
+  'coordination.risk.diving': 'Travaux en plongée',
+  'coordination.risk.overpressure': 'Travaux en surpression',
+  'coordination.risk.explosives': 'Utilisation d’explosifs',
+  'coordination.risk.heavy-prefabricated': 'Montage ou démontage d’éléments préfabriqués lourds',
+  'coordination.save': 'Enregistrer',
+  'coordination.saved': 'Enregistré.',
   'siteDossier.title': 'Documents au dossier',
   'siteDossier.hint':
     'Le bureau tient le dossier. Les références et les copies ne sont pas affichées ici. Demandez au bureau d’enregistrer ou de corriger un document.',
@@ -2338,6 +2426,15 @@ export const pagesFr: PageMessages = {
   'planSafety.item': '{name} à {site} le {date}',
   'planSafety.itemDays': '{name} à {site} : {days} jours planifiés, du {from} au {to}',
   'planSafety.open': 'Enregistrez-la pour {name} dans le dossier',
+  'planLending.title': "Vos travailleurs sur le projet d'une autre entreprise",
+  'planLending.question': "{name} est-il mis à disposition d'une autre entreprise ?",
+  'planLending.item':
+    "Planifié à {site} le {date} ; la chaîne d'entreprises enregistrée pour son projet ne comprend pas votre entreprise.",
+  'planLending.itemDays':
+    "Planifié à {site} : {days} jours, du {from} au {to} ; la chaîne d'entreprises enregistrée pour son projet ne comprend pas votre entreprise.",
+  'planLending.hint':
+    "Mettre vos propres travailleurs à la disposition d'une autre entreprise demande l'autorisation préalable du fonctionnaire désigné par le Roi ou, dans deux cas limités, un avertissement de l'utilisateur au moins 24 heures à l'avance, et un écrit signé avant le début de la mise à disposition (loi du 24 juillet 1987, art. 32). Si votre entreprise travaille sur ce projet, ajoutez-la à la chaîne. Flie ne décide rien, ne déclare rien et ne bloque jamais le planning ; ceci n'a pas été vérifié par un spécialiste.",
+  'planLending.openChain': 'Ouvrir les chaînes des projets dans Chantiers',
   'mySafety.title': 'Mes qualifications de sécurité',
   'mySafety.hint':
     'Telles que votre entreprise les a enregistrées. Demandez au bureau si quelque chose est faux ou manque.',
@@ -2458,7 +2555,54 @@ export const pagesFr: PageMessages = {
   'sitePermits.openSite': 'Ouvrir le chantier',
   'sitePermits.settingsTitle': 'Rappels d’autorisations',
   'sitePermits.settingsHint':
-    'Combien de jours avant le dernier jour d’une autorisation la Vue d’ensemble le rappelle au bureau.',
+    'Combien de jours avant le dernier jour d’une autorisation ou d’un document de véhicule la Vue d’ensemble le rappelle au bureau.',
+  // A vehicle's papers (BC45, ADR 0049).
+  'vehiclePapers.summary': 'Documents : {status}',
+  'vehiclePapers.noCertificate': 'aucun certificat de contrôle technique enregistré',
+  'vehiclePapers.certificateUntil': 'certificat de contrôle technique jusqu’au {date}',
+  'vehiclePapers.certificateEnded': 'certificat de contrôle technique expiré le {date}',
+  'vehiclePapers.hint':
+    'Saisissez les dates imprimées sur les documents. Flie garde une référence et des dates, jamais une copie, et ne calcule aucun délai de contrôle ni aucune validité : les régions ont modifié les règles et les textes lus mélangent leurs versions. La Vue d’ensemble vous le rappelle avant qu’un document expire et le Planning signale un véhicule planifié après l’expiration de son certificat ; rien ne bloque un trajet. Non vérifié par un spécialiste.',
+  'vehiclePapers.kind': 'Document',
+  'vehiclePapers.kind.inspection-certificate': 'Certificat de contrôle technique',
+  'vehiclePapers.kind.exceptional-transport': 'Autorisation de transport exceptionnel',
+  'vehiclePapers.withCategory': '{kind}, catégorie {category}',
+  'vehiclePapers.validUntil': 'Valable jusqu’au',
+  'vehiclePapers.reference': 'Référence (facultatif)',
+  'vehiclePapers.category': 'Catégorie (facultatif)',
+  'vehiclePapers.noCategory': 'Non indiquée',
+  'vehiclePapers.categoryOption': 'Catégorie {category}',
+  'vehiclePapers.categoryHint':
+    'Telle que l’autorisation l’indique. Flie ne déduit aucune validité de la catégorie : saisissez la date de fin imprimée sur l’autorisation.',
+  'vehiclePapers.item': '{name}, jusqu’au {date}',
+  'vehiclePapers.itemRef': '{name} {reference}, jusqu’au {date}',
+  'vehiclePapers.state.valid': 'Valable',
+  'vehiclePapers.state.ending': 'Expire bientôt',
+  'vehiclePapers.state.ended': 'Expiré',
+  'vehiclePapers.add': 'Enregistrer le document',
+  'vehiclePapers.addFor': 'Enregistrer un document pour {vehicle}',
+  'vehiclePapers.save': 'Enregistrer le document',
+  'vehiclePapers.saveFor': 'Enregistrer le document de {vehicle}',
+  'vehiclePapers.change': 'Modifier',
+  'vehiclePapers.changeFor': 'Modifier {name} de {vehicle}',
+  'vehiclePapers.remove': 'Supprimer',
+  'vehiclePapers.removeFor': 'Supprimer {name} de {vehicle}',
+  'vehiclePapers.confirmRemove':
+    'Supprimer « {name} » ? À faire seulement pour un document enregistré par erreur.',
+  'vehiclePapers.saved': 'Document enregistré.',
+  'vehiclePapers.removed': 'Document supprimé.',
+  'vehiclePapers.archived': 'Ce véhicule est archivé ; n’y enregistrez pas de nouveau document.',
+  'vehiclePapers.tooMany':
+    'Ce véhicule a déjà 50 documents enregistrés. Supprimez d’abord les anciens.',
+  'vehiclePapers.reminder': 'Documents de véhicules qui expirent dans les {days} jours : {count}.',
+  'vehiclePapers.reminderItem': '{name} de {vehicle} expire le {date}.',
+  'vehiclePapers.openVehicles': 'Ouvrir Véhicules',
+  'vehiclePapers.notesTitle':
+    'Véhicules planifiés après l’expiration de leur certificat de contrôle',
+  'vehiclePapers.note':
+    '{vehicle} : certificat de contrôle technique expiré le {date}, et le véhicule est planifié le {dates} avec {names}. Enregistrez le nouveau certificat dans Véhicules, ou planifiez un autre véhicule.',
+  'vehiclePapers.notesHint':
+    'Calculé à partir des dates de fin saisies dans Véhicules, pour la semaine affichée. Simple conseil : le planning est tout de même publié et aucun trajet n’est bloqué.',
   'sitePermits.reminderDays': 'Jours avant le dernier jour',
   'sitePermits.settingsSaved': 'Rappel enregistré.',
   // Permit reminders by e-mail (BC16, ADR 0052).
@@ -2497,7 +2641,7 @@ export const pagesFr: PageMessages = {
     'Utile pour un permis d’urbanisme ou d’environnement, renseigné comme autre autorisation. Les explications ci-dessous sont une lecture par IA des textes régionaux, pas un avis juridique. Flie ne calcule aucun délai à partir de ces dates, ne dit jamais qu’un permis peut être utilisé, et une date vide ne donne aucun avertissement.',
   'sitePermits.noticePostedOn': 'Avis affiché le',
   'sitePermits.noticePostedHint':
-    'Bruxelles et Wallonie : sur le chantier avant le début des travaux et pendant toute leur durée. Flandre : dans les dix jours de la réception de la décision, pendant trente jours, et la date est encodée dans l’omgevingsloket ; le permis ne peut normalement être utilisé qu’après trente-cinq jours à compter du premier jour d’affichage sans notification d’un recours suspensif. Gardez une photo datée de l’affiche.',
+    'Bruxelles : sur le chantier au moins huit jours avant l’ouverture du chantier et pendant toute la durée des travaux (arrêté du Gouvernement du 8 septembre 2011, art. 4). Wallonie : sur le chantier avant l’ouverture du chantier et pendant toute sa durée. Flandre : dans les dix jours de la réception de la décision, pendant trente jours, et la date est encodée dans l’omgevingsloket ; le permis ne peut normalement être utilisé qu’après trente-cinq jours à compter du premier jour d’affichage sans notification d’un recours suspensif. Gardez une photo datée de l’affiche.',
   'sitePermits.startLetterSentOn': 'Lettre de début envoyée le',
   'sitePermits.startLetterHint':
     'Bruxelles : au moins huit jours avant le début, par lettre recommandée. Wallonie : quinze jours avant le début. Flandre : rien trouvé dans les textes lus.',
@@ -2530,6 +2674,11 @@ export const pagesFr: PageMessages = {
     'Pour un permis d’urbanisme : à Bruxelles et en Wallonie, le permis et tout son dossier, ou une copie certifiée conforme, doivent se trouver sur le lieu des travaux. Un permis bruxellois de chantier sur la voie publique est présenté sur demande avec ses modifications, ses conditions particulières et l’avis de démarrage. Pour la Flandre, aucune obligation de ce type n’a été trouvée dans les textes lus ; les conditions du permis ou d’autres règles peuvent tout de même l’exiger.',
   'ready.code.permit-ended':
     'l’autorisation « {name} » renseignée pour ce chantier a expiré le {date} et aucune autorisation ultérieure n’est renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez le poste.',
+  // Sites outside Belgium (BC28, ADR 0048).
+  'ready.code.a1-abroad':
+    'planifié sur un chantier hors de Belgique ({country}), sans certificat A1 délivré par la Belgique renseigné comme valable ce jour-là. Demandez à votre secrétariat social ou à votre conseiller s’il en faut un, et renseignez-le dans le dossier avec la Belgique comme pays de délivrance.',
+  'ready.abroad':
+    'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; aucune n’est donc affichée pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',

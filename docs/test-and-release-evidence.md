@@ -16,6 +16,9 @@
 | [EV-18787110-b1a9-4b9c-a51b-b0c50902b5cd](test-and-release-evidence-details.md#ev-18787110-b1a9-4b9c-a51b-b0c50902b5cd) | Working-time advice |
 | [EV-f3b374f7-a18e-45e9-a0f0-f0606c670f43](test-and-release-evidence-details.md#ev-f3b374f7-a18e-45e9-a0f0-f0606c670f43) | Company choices |
 | [EV-e30601db-be86-441d-8749-c28343d3425c](test-and-release-evidence-details.md#ev-e30601db-be86-441d-8749-c28343d3425c) | Site diary |
+| [EV-e98d312a-70d7-4041-b144-86db7efcf012](test-and-release-evidence-details.md#ev-e98d312a-70d7-4041-b144-86db7efcf012) | Working with another company's crew |
+| [EV-e28486dc-ee38-47f8-a479-e5399065b5a4](test-and-release-evidence-details.md#ev-e28486dc-ee38-47f8-a479-e5399065b5a4) | Belgian crews working abroad |
+| [EV-922f6cb7-1b8d-4169-a303-07955bbf5f13](test-and-release-evidence-details.md#ev-922f6cb7-1b8d-4169-a303-07955bbf5f13) | Prior notice and safety coordination |
 | [EV-195b5a6c-691a-4727-9054-635d1ec264db](test-and-release-evidence-details.md#ev-195b5a6c-691a-4727-9054-635d1ec264db) | Open ADRs accepted by the agent |
 | [EV-9e4825ea-c177-467e-a9a0-e2dd715c9347](test-and-release-evidence-details.md#ev-9e4825ea-c177-467e-a9a0-e2dd715c9347) | Fable review of the older legal wording |
 | [EV-45f9f156-15b4-400f-87aa-cd176fd8d870](test-and-release-evidence-details.md#ev-45f9f156-15b4-400f-87aa-cd176fd8d870) | Joint committee per staff group (BC29, first slice) |

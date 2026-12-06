@@ -1645,6 +1645,65 @@ async function lowEmissionZone(): Promise<number> {
 }
 
 /**
+ * Vehicle papers (BC45, ADR 0049): van 1's inspection certificate ends on the first day its
+ * driver is planned from today, so the Overview reminds the office and the Plan notes the later
+ * planned days; van 2's certificate runs for months; the pick-up carries an invented category 3
+ * exceptional-transport authorisation. Invented references only; nothing is checked with an
+ * inspection station or road authority. Returns how many papers were recorded and how many
+ * planned days fall after van 1's certificate ended.
+ */
+async function vehiclePapers(): Promise<{ papers: number; after: number }> {
+  const { vehicles: list } = await api<{ vehicles: { id: string; label: string }[] }>(
+    'admin',
+    'GET',
+    '/vehicles',
+  );
+  const idOf = (label: string): string => {
+    const found = list.find((vehicle) => vehicle.label === label);
+    if (found === undefined) throw new Error(`${label} is missing.`);
+    return found.id;
+  };
+  const planned = await api<{ shifts: { workerId: string; date: string }[] }>(
+    'admin',
+    'GET',
+    `/plan?from=${today}&to=${addDays(today, 13)}`,
+  );
+  const days = [
+    ...new Set(
+      planned.shifts
+        .filter((shift) => shift.workerId === workerOf('e1'))
+        .map((shift) => shift.date),
+    ),
+  ].sort();
+  const [ends] = days;
+  if (ends === undefined) throw new Error('Dries has no shift in the next two weeks.');
+  const papers: Record<string, unknown>[] = [
+    {
+      vehicleId: idOf(text.vehicles.van1),
+      kind: 'inspection-certificate',
+      reference: 'SYNTH-CERT-0001',
+      validUntil: ends,
+    },
+    {
+      vehicleId: idOf(text.vehicles.van2),
+      kind: 'inspection-certificate',
+      reference: 'SYNTH-CERT-0002',
+      validUntil: addDays(today, 200),
+    },
+    {
+      vehicleId: idOf(text.vehicles.pickup),
+      kind: 'exceptional-transport',
+      reference: 'SYNTH-AUTH-0003',
+      category: 3,
+      validUntil: addDays(today, 120),
+    },
+  ];
+  for (const paper of papers)
+    await api('admin', 'POST', '/vehicle-papers', { id: randomUUID(), ...paper });
+  return { papers: papers.length, after: days.filter((day) => day > ends).length };
+}
+
+/**
  * Expense receipts (BC14, ADR 0037): approved, rejected with a reason and waiting, and one
  * rejected for its amount and sent again corrected, waiting with its history (ADR 0037
  * amendment). The approved ones get an invented supplier and invoice number from the office at
@@ -1943,6 +2002,28 @@ async function projectChain(): Promise<number> {
 }
 
 /**
+ * The school's chain (BC26, ADR 0047): the client and the main contractor that hired the
+ * company for the cleaning, recorded before the office added the company itself. The Plan page
+ * asks whether the workers planned in Leuven are lent to another company; adding the company to
+ * this chain answers it. Synthetic names only; nothing is sent anywhere.
+ */
+async function lendingChain(): Promise<number> {
+  const path = `/projects/${projectIds.school}/chain`;
+  const client = await api<{ party: { id: string } }>('admin', 'POST', path, {
+    id: randomUUID(),
+    role: 'client',
+    name: text.schoolClient,
+  });
+  await api('admin', 'POST', path, {
+    id: randomUUID(),
+    role: 'main-contractor',
+    parentId: client.party.id,
+    name: text.schoolBuilder,
+  });
+  return 2;
+}
+
+/**
  * Company choices (ADR 0045): the office asks for the service's evidence on every withholding
  * check and keeps checks ten years, two answers that differ from the defaults, so the choices
  * page shows who changed them and the withholding form shows its reminder. Every other choice
@@ -2158,6 +2239,62 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
  * the agency's invoice lines and accepts the one that matches. Last week's invoice lists two
  * hours more than were approved and waits for a decision, for the visitor to accept or dispute.
  */
+/**
+ * Belgian crews working abroad (BC28, ADR 0048): a site in a Dutch town and two of the company's
+ * own workers planned there on each working day of the fortnight, in the draft the office
+ * checks. One has an A1 certificate issued by Belgium recorded in the dossier, the other none,
+ * so the ready-to-start check on the Plan page asks one question. Nothing is requested from any
+ * service; the reference is synthetic.
+ */
+async function crewAbroad(): Promise<{ readonly site: string; readonly shifts: number }> {
+  const site = await api<{ id: string }>('admin', 'POST', '/worksites', {
+    label: text.abroad.site,
+    address: text.abroad.address,
+    timezone: 'Europe/Amsterdam',
+    country: 'NL',
+  });
+  const workers: string[] = [];
+  for (const displayName of text.abroad.workers) {
+    const worker = await api<{ id: string }>('admin', 'POST', '/workers', {
+      displayName,
+      employerId: employerIds.own,
+      startsOn: setupDate,
+    });
+    await api('admin', 'POST', `/worksites/${site.id}/assignments`, {
+      workerId: worker.id,
+      siteRole: 'crew',
+      startsOn: today,
+    });
+    workers.push(worker.id);
+  }
+  await api('admin', 'POST', '/dossier-documents', {
+    id: randomUUID(),
+    workerId: workers[0],
+    kind: 'a1',
+    reference: 'SYNTH-A1-BE-0001',
+    issuingCountry: 'BE',
+    validFrom: today,
+    validUntil: addDays(today, 180),
+    checkedOn: today,
+  });
+  let shifts = 0;
+  for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
+    if (!isWorkday(date)) continue;
+    for (const workerId of workers) {
+      await api('admin', 'POST', '/plan/shifts', {
+        id: randomUUID(),
+        workerId,
+        worksiteId: site.id,
+        date,
+        startsAt: '07:30',
+        endsAt: '16:00',
+      });
+      shifts += 1;
+    }
+  }
+  return { site: site.id, shifts };
+}
+
 async function agencyInvoices(): Promise<{ readonly lines: number; readonly open: number }> {
   let open = 0;
   for (const week of [twoWeeksAgo, lastWeek]) {
@@ -2420,6 +2557,60 @@ async function permitReminders(container: string): Promise<number> {
   ]);
   const log = await api<{ reminders: unknown[] }>('admin', 'GET', '/site-permit-reminders');
   return log.reminders.length;
+}
+
+/**
+ * Prior notice and safety coordination per site (BC23, ADR 0046): the Bruges house, under
+ * 500 m², gets roof work with a fall of 5 m or more over eight working days and one
+ * subcontractor, starting in three weeks, with nothing done yet, so its page advises the notice
+ * days and a coordinator before the start. The Ghent flats, from 500 m², have a notice and a
+ * coordinator recorded, so both read as done. Leuven records the crew and duration but not the
+ * risk activities, so its prior notice reads unknown. Invented references only; nothing is sent.
+ */
+async function siteCoordination(): Promise<string[]> {
+  const sites: [SiteKey, Record<string, unknown>][] = [
+    [
+      'bruges',
+      {
+        startsOn: addDays(today, 21),
+        surface: 'under-500',
+        annexV: false,
+        riskActivities: ['burial-sinking-falling'],
+        workingDays: 8,
+        peakWorkers: 4,
+        contractors: 2,
+      },
+    ],
+    [
+      'ghent',
+      {
+        startsOn: addDays(thisMonday, -21),
+        surface: '500-or-more',
+        annexV: false,
+        riskActivities: ['heavy-prefabricated'],
+        workingDays: 120,
+        peakWorkers: 12,
+        manDays: 900,
+        contractors: 4,
+        noticeSentOn: addDays(thisMonday, -40),
+        noticeReference: 'SYNTH-NOTICE-0001',
+        coordinatorAppointedOn: addDays(thisMonday, -60),
+        coordinatorCompany: text.coordinatorCompany,
+      },
+    ],
+    ['leuven', { workingDays: 12, peakWorkers: 3, contractors: 1 }],
+  ];
+  const states: string[] = [];
+  for (const [site, facts] of sites) {
+    const saved = await api<{ version: number }>(
+      'admin',
+      'PUT',
+      `/worksites/${siteIds[site]}/coordination`,
+      { ...facts, version: 0 },
+    );
+    states.push(`${site}:${String(saved.version)}`);
+  }
+  return states;
 }
 
 async function regionsAndScope(): Promise<number> {
@@ -2810,6 +3001,9 @@ const DATE_COLUMNS = new Set([
   'notice_posted_on',
   'start_letter_sent_on',
   'must_start_by',
+  // Prior notice and coordination per site (BC23, ADR 0046).
+  'notice_sent_on',
+  'coordinator_appointed_on',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -3000,12 +3194,14 @@ async function main(): Promise<void> {
     await jointCommittee();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
+    const papers = await vehiclePapers();
     const receipts = await expenseReceipts();
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
     const declared = await declarations();
     const scoped = await regionsAndScope();
     const chained = await projectChain();
+    const lending = await lendingChain();
     const withholding = await withholdingChecks();
     const choices = await companyChoices();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
@@ -3015,10 +3211,15 @@ async function main(): Promise<void> {
       '/withholding-check-retention',
     );
     const { documents: dossierDocuments, domestic } = await dossier();
+    const abroad = await crewAbroad();
+    const abroadCountry = (
+      await api<{ country: string }>('admin', 'GET', `/worksites/${abroad.site}`)
+    ).country;
     const agency = await agencyInvoices();
     const safe = await safety();
     const { recorded: permits, container } = await sitePermits();
     const reminded = await permitReminders(container);
+    const coordinated = await siteCoordination();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -3187,6 +3388,7 @@ async function main(): Promise<void> {
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
+      ['the school chain without the company, so the plan asks about lending', lending === 2],
       [
         'withholding checks: one fresh for the flats project, one stale and a hired company never checked, both hired companies linked by a project',
         withholding.checks === 2 &&
@@ -3219,11 +3421,23 @@ async function main(): Promise<void> {
       ],
       ['permit reminders by e-mail turned on, with one reminder in the log', reminded === 1],
       [
+        'vehicle papers, with a van planned after its inspection certificate ended',
+        papers.papers === 3 && papers.after > 0,
+      ],
+      [
+        'prior notice and coordination facts at three sites: advice due, done, and unknown',
+        coordinated.join() === 'bruges:1,ghent:1,leuven:1',
+      ],
+      [
         'the own crew employed in Belgium, for the ready-to-start check',
         domestic ===
           [...people.values()].filter(
             (p) => p.employer === 'own' && p.workerId !== null && !p.deactivated,
           ).length,
+      ],
+      [
+        'a site in a Dutch town with two own workers planned, one with a Belgian A1 (BC28)',
+        abroad.shifts > 0 && abroadCountry === 'NL',
       ],
       ['a completed order signed by the customer', signatures >= 1],
       ['three snags at the Bruges house, open, fixed and accepted', snagged === 3],

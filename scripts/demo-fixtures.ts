@@ -191,6 +191,12 @@ export interface DemoText {
   readonly customer: string;
   /** The client of the flats project, at the head of its chain (BC2, ADR 0030); invented. */
   readonly flatsClient: string;
+  /**
+   * The school's chain, recorded without the company yet, so the Plan page asks whether its
+   * workers there are lent (BC26, ADR 0047); invented.
+   */
+  readonly schoolClient: string;
+  readonly schoolBuilder: string;
   /** A qualification in the dossier and why one engagement is exempt (BC4, ADR 0031); invented. */
   readonly qualification: string;
   /** A qualification that ended last week, for the ready-to-start check (BC11); invented. */
@@ -201,6 +207,15 @@ export interface DemoText {
    * him before his first day (ADR 0031 amendment of 4 December 2026); an invented pairing.
    */
   readonly upcomingWorker: string;
+  /**
+   * A site in a Dutch town and two of the company's own workers planned there (BC28, ADR 0048);
+   * an invented street with an example postcode, and invented names.
+   */
+  readonly abroad: {
+    readonly site: string;
+    readonly address: string;
+    readonly workers: readonly [string, string];
+  };
   /**
    * Safety qualifications (BC8, ADR 0039): who issued the demo's training and why one roofer is
    * exempt from basic safety training, one of the decree's reasons (art. 50bis, § 2); invented,
@@ -315,6 +330,8 @@ export interface DemoText {
     /** A signalling authorisation for the parking-ban street (ADR 0036 update of 6 December 2026). */
     readonly signallingConditions: string;
   };
+  /** The execution coordinator's company at a site with a recorded appointment (BC23, ADR 0046). */
+  readonly coordinatorCompany: string;
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
@@ -426,10 +443,17 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     customer: 'Els Maes (klant, demo)',
     flatsClient: 'Woonproject Voorbeeld nv (demo, opdrachtgever)',
+    schoolClient: 'Schoolbestuur Voorbeeld vzw (demo, opdrachtgever)',
+    schoolBuilder: 'Bouwbedrijf Voorbeeld nv (demo, hoofdaannemer)',
     qualification: 'Basisveiligheid (demo)',
     endedQualification: 'Hoogwerker (demo)',
     exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
     upcomingWorker: 'Dries Hermans',
+    abroad: {
+      site: 'Werf Breda (demo, Nederland)',
+      address: 'Voorbeeldstraat 1, 4811 Breda, Nederland',
+      workers: ['Jens Verhoeven', 'Wout De Smet'],
+    },
     safety: {
       issuer: 'Opleidingscentrum Voorbeeld (demo)',
       exemption:
@@ -496,6 +520,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       planningConditions: 'Werfafsluiting langs de straatkant. Geen werken op zon- en feestdagen.',
       signallingConditions: 'Borden C3 en F45 aan beide kanten van de werf (demo).',
     },
+    coordinatorCompany: 'Veiligheidscoördinatie Voorbeeld (demo)',
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
@@ -598,10 +623,17 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     customer: 'Claire Dubois (cliente, démo)',
     flatsClient: 'Projet Résidentiel Exemple sa (démo, maître d’ouvrage)',
+    schoolClient: 'Pouvoir organisateur Exemple asbl (démo, maître d’ouvrage)',
+    schoolBuilder: 'Construction Exemple sa (démo, entrepreneur principal)',
     qualification: 'Sécurité de base (démo)',
     endedQualification: 'Nacelle élévatrice (démo)',
     exemptNote: 'Conseiller : montage court, voir dossier (démo)',
     upcomingWorker: 'Quentin Lemaire',
+    abroad: {
+      site: 'Chantier Breda (démo, Pays-Bas)',
+      address: 'Voorbeeldstraat 1, 4811 Breda, Pays-Bas',
+      workers: ['Julien Lambert', 'Arnaud Simon'],
+    },
     safety: {
       issuer: 'Centre de formation Exemple (démo)',
       exemption:
@@ -670,6 +702,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         'Clôture de chantier côté rue. Pas de travaux les dimanches et jours fériés.',
       signallingConditions: 'Panneaux C3 et F45 des deux côtés du chantier (démo).',
     },
+    coordinatorCompany: 'Coordination Sécurité Exemple (démo)',
     withholdingFacades: 'Façades Exemple (démo)',
     receipts: {
       parking: 'Parking près du chantier (démo)',

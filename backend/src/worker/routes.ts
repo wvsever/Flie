@@ -55,6 +55,9 @@ export type RouteId =
   | 'worksite.safety.get'
   | 'worksite.safetyRequirements.set'
   | 'worksite.temporaryMobile.set'
+  // Prior notice and safety coordination facts per site (BC23, ADR 0046).
+  | 'worksite.coordination.get'
+  | 'worksite.coordination.set'
   | 'worker.safetyProfile.set'
   | 'me.safety'
   | 'project.update'
@@ -234,6 +237,10 @@ export type RouteId =
   | 'sitePermitSettings.update'
   | 'sitePermitReminders.list'
   | 'me.sitePermits'
+  | 'vehiclePapers.list'
+  | 'vehiclePapers.create'
+  | 'vehiclePaper.update'
+  | 'vehiclePaper.remove'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
@@ -341,6 +348,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PUT: 'worksite.safetyRequirements.set' },
   },
   { path: '/worksites/:id/temporary-mobile', methods: { PUT: 'worksite.temporaryMobile.set' } },
+  {
+    path: '/worksites/:id/coordination',
+    methods: { GET: 'worksite.coordination.get', PUT: 'worksite.coordination.set' },
+  },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },
   { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
@@ -426,6 +437,15 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/vehicles/:id/assignments', methods: { POST: 'vehicle.assignments.create' } },
   { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
   { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
+  // A vehicle's papers (BC45, ADR 0049): typed end dates, never copies.
+  {
+    path: '/vehicle-papers',
+    methods: { GET: 'vehiclePapers.list', POST: 'vehiclePapers.create' },
+  },
+  {
+    path: '/vehicle-papers/:id',
+    methods: { PATCH: 'vehiclePaper.update', DELETE: 'vehiclePaper.remove' },
+  },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },
   { path: '/trips', methods: { GET: 'trips.list', POST: 'trips.create' } },
   { path: '/trips/:id', methods: { GET: 'trip.get' } },

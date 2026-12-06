@@ -145,6 +145,10 @@ import * as sitePermits from '../application/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import { sendPermitReminders } from '../application/site-permit-reminders';
+import * as vehiclePapers from '../application/vehicle-papers';
+import { D1VehiclePaperStore } from './adapters/d1-vehicle-paper-store';
+import * as siteCoordination from '../application/site-coordination';
+import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
@@ -1389,6 +1393,50 @@ const SITE_PERMIT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** A vehicle's papers (BC45, ADR 0049); the reminder period is the site permits' (ADR 0036). */
+function vehiclePaperDeps(c: Context): vehiclePapers.VehiclePaperDeps {
+  const permits = new D1SitePermitStore(c.env.DB);
+  return {
+    papers: new D1VehiclePaperStore(c.env.DB),
+    vehicles: new D1VehicleStore(c.env.DB),
+    reminderDays: async () => (await permits.settings())?.reminderDays ?? null,
+    clock: c.sites.clock,
+  };
+}
+
+const VEHICLE_PAPER_HANDLERS = {
+  'vehiclePapers.list': siteRead(
+    (c) => vehiclePapers.listVehiclePapers(vehiclePaperDeps(c), c.actor),
+    (value) => value,
+  ),
+  'vehiclePapers.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await vehiclePapers.addVehiclePaper(vehiclePaperDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'vehiclePaper.update': siteMutation((c, b) =>
+    vehiclePapers.updateVehiclePaper(vehiclePaperDeps(c), c.actor, id(c), b),
+  ),
+  'vehiclePaper.remove': siteMutation((c, b) =>
+    vehiclePapers.removeVehiclePaper(vehiclePaperDeps(c), c.actor, id(c), b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Prior notice and safety coordination facts per site (BC23, ADR 0046). */
+function siteCoordinationDeps(c: Context): siteCoordination.SiteCoordinationDeps {
+  return { ...c.sites, coordination: new D1SiteCoordinationStore(c.env.DB) };
+}
+
+const SITE_COORDINATION_HANDLERS = {
+  'worksite.coordination.get': siteRead(
+    (c) => siteCoordination.readSiteCoordination(siteCoordinationDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.coordination.set': siteMutation((c, b) =>
+    siteCoordination.saveSiteCoordination(siteCoordinationDeps(c), c.actor, id(c), b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Counterparty withholding checks (BC3, ADR 0041). */
 function withholdingCheckDeps(c: Context): withholdingChecks.WithholdingCheckDeps {
   return {
@@ -2398,6 +2446,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
 
   ...SITE_HANDLERS,
   ...SITE_PERMIT_HANDLERS,
+  ...VEHICLE_PAPER_HANDLERS,
+  ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
