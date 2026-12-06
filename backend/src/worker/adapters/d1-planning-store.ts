@@ -22,6 +22,7 @@ interface AbsenceRow {
   reason: string;
   request_id: string | null;
   category: AbsenceCategory | null;
+  catch_up_rest: number;
 }
 interface RevisionRow {
   number: number;
@@ -51,6 +52,7 @@ const toAbsence = (r: AbsenceRow): Absence => ({
   reason: r.reason,
   requestId: r.request_id,
   category: r.category,
+  catchUpRest: r.catch_up_rest === 1,
 });
 const toRevision = (r: RevisionRow): ScheduleRevision => ({
   number: r.number,
@@ -199,9 +201,19 @@ export class D1PlanningStore implements PlanningStore {
       await this.db.batch([
         this.db
           .prepare(
-            'INSERT INTO absences (id, worker_id, absence_date, starts_at, ends_at, reason, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            'INSERT INTO absences (id, worker_id, absence_date, starts_at, ends_at, reason, catch_up_rest, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
           )
-          .bind(a.id, a.workerId, a.date, a.startsAt, a.endsAt, a.reason, actorId, at),
+          .bind(
+            a.id,
+            a.workerId,
+            a.date,
+            a.startsAt,
+            a.endsAt,
+            a.reason,
+            a.catchUpRest ? 1 : 0,
+            actorId,
+            at,
+          ),
         this.audit(actorId, 'absence.add', 'absence', a.id, at),
       ]);
       return 'added';

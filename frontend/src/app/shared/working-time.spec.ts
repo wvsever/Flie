@@ -1,4 +1,11 @@
-import { localMoment, shiftsOf, totalsNotes, weekNotes, type TimeEntry } from './working-time';
+import {
+  catchUpLedger,
+  localMoment,
+  shiftsOf,
+  totalsNotes,
+  weekNotes,
+  type TimeEntry,
+} from './working-time';
 
 // BC22, ADR 0044: Labour Act of 16 March 1971, arts. 11, 16, 19, 27, 35, 38ter and 38quater;
 // Public Holidays Act of 4 January 1974, art. 11. Synthetic week of 4 January 2027 in Brussels.
@@ -160,5 +167,66 @@ describe('working-time notes from daily totals', () => {
     );
     expect(kinds).toEqual(['day-normal', 'week-normal', 'sunday']);
     expect(totalsNotes(monday, [8 * h, 8 * h, 0, 0, 0, 0, 0])).toEqual([]);
+  });
+});
+
+describe('catch-up rest ledger', () => {
+  const h = 3_600_000;
+  const week = (monday: string, workerId: string, dailyMs: number[]) => ({
+    monday,
+    rows: [{ workerId, workerName: workerId === 'w-a' ? 'Ann' : 'Bo', dailyMs }],
+  });
+
+  it('owes a day within six days for Sunday work, granted by a rest day in that window', () => {
+    const weeks = [week(monday, 'w-a', [0, 0, 0, 0, 0, 0, 5 * h])];
+    const open = catchUpLedger({ weeks, holidays: new Map(), restDays: [], today: '2027-01-12' });
+    expect(open).toEqual([
+      expect.objectContaining({
+        kind: 'sunday',
+        date: '2027-01-10',
+        fullDay: true,
+        dueBy: '2027-01-16',
+        grantedOn: null,
+        state: 'open',
+      }),
+    ]);
+    const done = catchUpLedger({
+      weeks,
+      holidays: new Map(),
+      restDays: [{ workerId: 'w-a', date: '2027-01-13' }],
+      today: '2027-01-20',
+    });
+    expect(done[0]).toMatchObject({ grantedOn: '2027-01-13', state: 'granted' });
+  });
+
+  it('is overdue after the due day, and a rest day of another worker or too late does not count', () => {
+    const result = catchUpLedger({
+      weeks: [week(monday, 'w-a', [0, 0, 0, 0, 0, 0, 3 * h])],
+      holidays: new Map(),
+      restDays: [
+        { workerId: 'w-b', date: '2027-01-12' },
+        { workerId: 'w-a', date: '2027-01-17' },
+        { workerId: 'w-a', date: '2027-01-10' },
+      ],
+      today: '2027-01-17',
+    });
+    expect(result[0]).toMatchObject({ fullDay: false, grantedOn: null, state: 'overdue' });
+  });
+
+  it('owes rest within six weeks for a public holiday, and each rest day counts once', () => {
+    const holidays = new Map([
+      ['2027-01-05', 'Synthetic holiday'],
+      ['2027-01-06', 'Second holiday'],
+    ]);
+    const result = catchUpLedger({
+      weeks: [week(monday, 'w-a', [0, 8 * h, 8 * h, 0, 0, 0, 0])],
+      holidays,
+      restDays: [{ workerId: 'w-a', date: '2027-02-01' }],
+      today: '2027-01-20',
+    });
+    expect(result.map((r) => [r.date, r.dueBy, r.state, r.grantedOn])).toEqual([
+      ['2027-01-06', '2027-02-17', 'open', null],
+      ['2027-01-05', '2027-02-16', 'granted', '2027-02-01'],
+    ]);
   });
 });

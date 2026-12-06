@@ -286,6 +286,33 @@ export const pagesEn = {
     'Part of this week is at sites you do not supervise; an administrator approves it.',
   'time.handIn': 'Hand in this week',
   'time.handedIn': 'Week handed in for review.',
+  'plan.catchUpRestLink': 'Catch-up rest owed for Sunday and public-holiday work',
+  'plan.catchUpRest': 'Catch-up rest day (counts as rest given for Sunday or public-holiday work)',
+  'plan.catchUpRestShort': 'Catch-up rest',
+  'catchUp.back': 'Plan',
+  'catchUp.title': 'Catch-up rest',
+  'catchUp.intro':
+    'Rest owed for Sunday and public-holiday work in the recorded time of the last six weeks, with the day it is due by. A planned absence marked as a catch-up rest day, or an approved request for compensatory rest, counts as given. Advice only: nothing is refused, paid or filed.',
+  'catchUp.summary': 'Overdue: {overdue} · Open: {open} · Given: {granted}',
+  'catchUp.none': 'No Sunday or public-holiday work recorded in the last six weeks.',
+  'catchUp.loading': 'Reading the recorded time…',
+  'catchUp.workedSunday': '{day}: {hours} of Sunday work',
+  'catchUp.workedHoliday': '{day}: {hours} of work on {name}',
+  'catchUp.owedSundayFull':
+    'If the Sunday work was allowed, a full day of catch-up rest by {date} (Labour Act, art. 16).',
+  'catchUp.owedSundayHalf':
+    'If the Sunday work was allowed, at least half a day of catch-up rest by {date} (Labour Act, art. 16).',
+  'catchUp.owedHolidayFull':
+    'A full day of catch-up rest by {date} (Public Holidays Act, art. 11).',
+  'catchUp.owedHolidayHalf':
+    'At least half a day of catch-up rest by {date} (Public Holidays Act, art. 11).',
+  'catchUp.next':
+    'Plan an absence on the Plan page and tick Catch-up rest day, or approve the worker’s request for compensatory rest.',
+  'catchUp.open': 'Open',
+  'catchUp.overdue': 'Overdue',
+  'catchUp.granted': 'Given on {date}',
+  'catchUp.source':
+    'Labour Act of 16 March 1971, art. 16, and Public Holidays Act of 4 January 1974, art. 11, as read by the project; not checked by a specialist. Flie does not know whether a derogation or a sector agreement sets another rule, and does not count construction catch-up rest under royal decree no. 213.',
   'workingTime.hint': 'Working-time notes from the daily totals: {count}',
   'workingTime.title': 'Working-time notes',
   'workingTime.intro':

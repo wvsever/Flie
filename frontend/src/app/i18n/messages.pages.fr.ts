@@ -292,6 +292,35 @@ export const pagesFr: PageMessages = {
     "Une partie de cette semaine concerne des chantiers dont vous n'êtes pas chef d'équipe ; un administrateur l'approuve.",
   'time.handIn': 'Remettre cette semaine',
   'time.handedIn': 'Semaine remise pour vérification.',
+  'plan.catchUpRestLink': 'Repos compensatoire dû pour le travail du dimanche et des jours fériés',
+  'plan.catchUpRest':
+    'Jour de repos compensatoire (compte comme repos accordé pour le travail du dimanche ou d’un jour férié)',
+  'plan.catchUpRestShort': 'Repos compensatoire',
+  'catchUp.back': 'Planning',
+  'catchUp.title': 'Repos compensatoire',
+  'catchUp.intro':
+    'Repos dû pour le travail du dimanche et des jours fériés dans le temps enregistré des six dernières semaines, avec le jour où il doit être accordé au plus tard. Une absence planifiée marquée comme jour de repos compensatoire, ou une demande de repos compensatoire approuvée, compte comme accordée. Conseil uniquement : rien n’est refusé, payé ni déclaré.',
+  'catchUp.summary': 'En retard : {overdue} · Ouvert : {open} · Accordé : {granted}',
+  'catchUp.none':
+    'Aucun travail du dimanche ou d’un jour férié enregistré ces six dernières semaines.',
+  'catchUp.loading': 'Lecture du temps enregistré…',
+  'catchUp.workedSunday': '{day} : {hours} de travail du dimanche',
+  'catchUp.workedHoliday': '{day} : {hours} de travail le jour de {name}',
+  'catchUp.owedSundayFull':
+    'Si le travail du dimanche était permis, une journée entière de repos compensatoire au plus tard le {date} (loi sur le travail, art. 16).',
+  'catchUp.owedSundayHalf':
+    'Si le travail du dimanche était permis, au moins une demi-journée de repos compensatoire au plus tard le {date} (loi sur le travail, art. 16).',
+  'catchUp.owedHolidayFull':
+    'Une journée entière de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
+  'catchUp.owedHolidayHalf':
+    'Au moins une demi-journée de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
+  'catchUp.next':
+    'Planifiez une absence sur la page Planning et cochez Jour de repos compensatoire, ou approuvez la demande de repos compensatoire du travailleur.',
+  'catchUp.open': 'Ouvert',
+  'catchUp.overdue': 'En retard',
+  'catchUp.granted': 'Accordé le {date}',
+  'catchUp.source':
+    'Loi sur le travail du 16 mars 1971, art. 16, et loi sur les jours fériés du 4 janvier 1974, art. 11, telles que le projet les a lues ; non vérifié par un spécialiste. Flie ne sait pas si une dérogation ou un accord sectoriel fixe une autre règle, et ne compte pas le repos compensatoire de la construction de l’arrêté royal n° 213.',
   'workingTime.hint': 'Remarques sur le temps de travail selon les totaux du jour : {count}',
   'workingTime.title': 'Remarques sur le temps de travail',
   'workingTime.intro':

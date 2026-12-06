@@ -640,17 +640,34 @@ let forgottenBreakDay: string | null = null;
 /** That Friday the same worker also tapped stop hours late; the supervisor moves it (T4). */
 let lateStop: { readonly id: string; readonly actual: string } | null = null;
 
+/*
+ * Sunday work for the catch-up rest ledger (BC22, ADR 0044 amendment): two weeks ago one worker
+ * secured the Bruges roof on Sunday morning and took the Tuesday after off as catch-up rest,
+ * planned by the office; last Sunday another worked three hours in Mechelen and has no rest
+ * day yet, so the ledger shows it overdue.
+ */
+const SUNDAY_WORK = [
+  { key: 'e2', sunday: addDays(twoWeeksAgo, 6), start: 8 * 60, stop: 13 * 60 },
+  { key: 'e3', sunday: addDays(lastWeek, 6), start: 8 * 60, stop: 11 * 60 },
+] as const;
+const catchUpRestDay = addDays(twoWeeksAgo, 8);
+
 function historyStatements(): string[] {
   const events: string[] = [];
   const adjustments: string[] = [];
   const audits: string[] = [];
   const workers = [...people.values()].filter((p) => p.workerId !== null);
   for (let date = weeks[0] ?? thisMonday; date < today; date = addDays(date, 1)) {
-    if (!isWorkday(date)) continue;
+    const workday = isWorkday(date);
+    if (!workday && !SUNDAY_WORK.some((s) => s.sunday === date)) continue;
     const friday = isoWeekday(date) === 5;
     for (const p of workers) {
       const site = siteFor(p.key, date);
       if (site === null) continue;
+      const sunday = SUNDAY_WORK.find((s) => s.key === p.key && s.sunday === date);
+      if (!workday && sunday === undefined) continue;
+      // The planned catch-up rest day: no work.
+      if (p.key === 'e2' && date === catchUpRestDay) continue;
       // Last Thursday, one worker who has not handed in the week yet stayed until 21:30 to close
       // a roof before rain: the timesheet shows working-time notes (BC22, ADR 0044).
       const lateEvening = p.key === 'e5' && mondayOf(date) === lastWeek && isoWeekday(date) === 4;
@@ -663,22 +680,28 @@ function historyStatements(): string[] {
       const stop = lateEvening ? 21 * 60 + 30 : usualStop;
       // Two weeks ago on Friday, one worker forgot to clock their lunch break.
       const noBreak = p.key === 'e1' && friday && mondayOf(date) === twoWeeksAgo;
-      const day: HistoryEvent[] = [
-        { id: randomUUID(), type: 'start', at: instant(date, start), site },
-        ...(noBreak
-          ? []
-          : ([
-              { id: randomUUID(), type: 'break', at: instant(date, pause), site: null },
-              { id: randomUUID(), type: 'resume', at: instant(date, resume), site: null },
-            ] as const)),
-        // The same Friday, the stop was tapped at 21:47 instead of when the work ended.
-        {
-          id: randomUUID(),
-          type: 'stop',
-          at: instant(date, noBreak ? 21 * 60 + 47 : stop),
-          site: null,
-        },
-      ];
+      const day: HistoryEvent[] =
+        sunday !== undefined
+          ? [
+              { id: randomUUID(), type: 'start', at: instant(date, sunday.start), site },
+              { id: randomUUID(), type: 'stop', at: instant(date, sunday.stop), site: null },
+            ]
+          : [
+              { id: randomUUID(), type: 'start', at: instant(date, start), site },
+              ...(noBreak
+                ? []
+                : ([
+                    { id: randomUUID(), type: 'break', at: instant(date, pause), site: null },
+                    { id: randomUUID(), type: 'resume', at: instant(date, resume), site: null },
+                  ] as const)),
+              // The same Friday, the stop was tapped at 21:47 instead of when the work ended.
+              {
+                id: randomUUID(),
+                type: 'stop',
+                at: instant(date, noBreak ? 21 * 60 + 47 : stop),
+                site: null,
+              },
+            ];
       if (noBreak) {
         forgottenBreakDay = date;
         lateStop = { id: day.at(-1)?.id ?? '', actual: instant(date, stop) };
@@ -1314,6 +1337,19 @@ async function companyCalendar(): Promise<number> {
     ],
   });
   return entries.length;
+}
+
+/** The office plans the catch-up rest day for the Sunday two weeks ago, marked as such (BC22). */
+async function catchUpRest(): Promise<void> {
+  await api('admin', 'POST', '/plan/absences', {
+    id: randomUUID(),
+    workerId: workerOf('e2'),
+    date: catchUpRestDay,
+    startsAt: '07:30',
+    endsAt: '16:00',
+    reason: text.catchUpRest,
+    catchUpRest: true,
+  });
 }
 
 async function plan(): Promise<number> {
@@ -2822,6 +2858,7 @@ async function main(): Promise<void> {
     const orders = await workOrders();
     const daysOff = await companyCalendar();
     const shifts = await plan();
+    await catchUpRest();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
     const receipts = await expenseReceipts();
@@ -2943,7 +2980,31 @@ async function main(): Promise<void> {
           worker.absences.some((day) => day.date === restDay && day.category === 'holiday'),
       );
 
+    // The catch-up rest ledger's facts: two Sundays worked, one rest day planned and marked.
+    const sundayTimes = await Promise.all(
+      SUNDAY_WORK.map(async (s) => {
+        const sheet = await api<{ timesheets: { workerId: string; dailyMs: number[] }[] }>(
+          'admin',
+          'GET',
+          `/timesheets?week=${mondayOf(s.sunday)}`,
+        );
+        return (sheet.timesheets.find((r) => r.workerId === workerOf(s.key))?.dailyMs[6] ?? 0) > 0;
+      }),
+    );
+    const restPlan = await api<{ absences: { workerId: string; catchUpRest: boolean }[] }>(
+      'admin',
+      'GET',
+      `/plan?from=${catchUpRestDay}&to=${catchUpRestDay}`,
+    );
+    const catchUpPlanned = restPlan.absences.some(
+      (a) => a.workerId === workerOf('e2') && a.catchUpRest,
+    );
+
     const checks: [string, boolean][] = [
+      [
+        'catch-up rest: two Sundays worked, one with a planned catch-up rest day',
+        sundayTimes.every(Boolean) && catchUpPlanned,
+      ],
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],

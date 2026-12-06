@@ -4449,6 +4449,9 @@ paths:
                 startsAt: { type: string }
                 endsAt: { type: string }
                 reason: { type: string, maxLength: 200 }
+                catchUpRest:
+                  type: boolean
+                  description: Marks the absence as a catch-up rest day for the working-time ledger (BC22, ADR 0044); it changes no payroll kind. Part of the replay comparison.
       responses:
         '201': { description: Recorded, or a replay. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -7285,6 +7288,9 @@ components:
           description: The approved absence request this day comes from; such a day is removed by cancelling the request (409 from-request otherwise).
         category:
           oneOf: [{ $ref: '#/components/schemas/AbsenceCategory' }, { type: 'null' }]
+        catchUpRest:
+          type: boolean
+          description: Marked by an administrator as a catch-up rest day (BC22, ADR 0044); false for days of a request.
     AbsenceCategory:
       type: string
       description: A fixed list with no free text. Sickness is not a category (ADR 0024).

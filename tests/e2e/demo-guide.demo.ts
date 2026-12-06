@@ -374,6 +374,18 @@ test('Kevin Vermeulen finds a project’s contract and chain and a site’s regi
   await expect(page.getByLabel('Gewest van deze werf')).toHaveValue('');
 });
 
+test('Kevin Vermeulen reads the catch-up rest owed for Sunday work (BC22)', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/plan');
+  await page.getByRole('link', { name: 'Inhaalrust voor zondags- en feestdagwerk' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Inhaalrust');
+  // Bruges: a Sunday two weeks ago with the Tuesday after planned as catch-up rest.
+  await expect(page.locator('li[data-state="granted"]')).toHaveCount(1);
+  await expect(page.locator('li[data-state="granted"]')).toContainText('Gegeven op');
+  // Mechelen: last Sunday, with no rest day yet.
+  await expect(page.locator('li[data-state="open"], li[data-state="overdue"]')).toHaveCount(1);
+});
+
 test('Kevin Vermeulen sees who and what is not ready to start', async ({ page }) => {
   await signInAs(page, 'Kevin Vermeulen');
   await page.goto('/plan');
