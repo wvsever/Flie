@@ -2481,4 +2481,6 @@ export const pagesNl: PageMessages = {
   'dossier.startsOn': 'begint {date}',
   'dossier.withholdingLatest': 'Controle inhoudingsplicht: {outcome}, {date}.',
   'dossier.withholdingNone': 'Geen controle inhoudingsplicht vastgelegd.',
+  'signIn.microsoftHint':
+    'Voor een Microsoft-werk- of schoolaccount kan toestemming van je organisatie nodig zijn. Wordt de aanmelding geweigerd, gebruik dan Google of een code per e-mail.',
 };

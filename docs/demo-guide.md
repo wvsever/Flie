@@ -1,6 +1,6 @@
 # Try Flie with the demo company
 
-> **Planned hosted demo update (not live yet):** Google/Microsoft login followed by choosing an active fictional employee, supervisor or administrator. Switch personas from the application menu without signing in again. All reviewers share one synthetic company and nightly reset. Do not enter real company information. Until [DEMO-AUTH](implementation-plan.md#ticket-demo-auth) is implemented and deployed, the one-click instructions below describe the current hosted demo. Local development is unchanged.
+> **Planned hosted demo update (not live yet):** Google/Microsoft login (a work or school Microsoft account may need your organisation's approval; if it is refused, use Google or a code by email) followed by choosing an active fictional employee, supervisor or administrator. Switch personas from the application menu without signing in again. All reviewers share one synthetic company and nightly reset. Do not enter real company information. Until [DEMO-AUTH](implementation-plan.md#ticket-demo-auth) is implemented and deployed, the one-click instructions below describe the current hosted demo. Local development is unchanged.
 
 A guided tour for construction companies evaluating Flie. It takes about 30 minutes and uses only the synthetic demo company; never enter real names, hours or photos.
 

@@ -1128,3 +1128,19 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC22; later BC6 (catch-up rest before a weather stop), BC35.
 
 **Owning detail** — [ADR 0044](adr/0044-working-time-advice.md)
+
+## D-9ba4e45b-8fba-48c1-b259-b890187c1eac
+
+**Microsoft work or school sign-in is not guaranteed; the sign-in page and demo guide say so, and the demo question closes on recorded evidence (D-Q)**
+
+**Status** — Decided by the project owner on 6 December 2026, accepting D-Q of the [open questions analysis of 5 December 2026](open-questions-analysis-2026-12-05.md#google-and-microsoft-demo-registration) (owner item 64). The sign-in hint is built; the evidence that closes [Q-25cbe11b-9196-4fe0-9682-7219160e7f52](open-questions-details.md#q-25cbe11b-9196-4fe0-9682-7219160e7f52) is not yet recorded.
+
+**Decision and reason** — Sign-in with a Microsoft work or school account depends on that organisation's consent settings and is not guaranteed: an administrator can restrict or switch off user consent, and a locked-down organisation refuses its users whatever Flie does, so one successful test would prove little. Where the sign-in page offers Microsoft next to Google or a code by email, it shows under the Microsoft button: "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email." The demo guide says the same. The project does not pursue Microsoft publisher verification or Google brand verification, which need an organisation and a domain and are not proportionate for a demo.
+
+**Conditions** — Q-25cbe11b closes once the evidence entry records one refused sign-in on the hosted demo, the published privacy notice with the operator's contact, and the registration facts. A work or school sign-in is recorded if one becomes available and is not a condition. No evidence is assumed before the operator records it.
+
+**Alternatives considered** — One try with a borrowed work or school account (option 2), which proves little for other organisations; publisher and brand verification (option 3), which needs an organisation and a domain.
+
+**Affected tickets** — DEMO-AUTH (DEMO-AUTH6 cutover gate).
+
+**Owning detail** — [open questions analysis](open-questions-analysis-2026-12-05.md#google-and-microsoft-demo-registration)

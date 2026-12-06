@@ -2447,4 +2447,6 @@ export const pagesEn = {
   'dossier.startsOn': 'starts {date}',
   'dossier.withholdingLatest': 'Withholding check: {outcome}, {date}.',
   'dossier.withholdingNone': 'No withholding check recorded.',
+  'signIn.microsoftHint':
+    "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
 } as const;

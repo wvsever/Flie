@@ -82,3 +82,4 @@
 | [D-d61894fa-dda4-4bf3-9634-c68298e78de4](decisions-details.md#d-d61894fa-dda4-4bf3-9634-c68298e78de4) | Payroll kinds named after the royal decree of 10 June 2001, filled only from recorded weather stops; BC5 columns keep factual names |
 | [D-1205e871-1967-4cdf-8be0-ba8a820e740e](decisions-details.md#d-1205e871-1967-4cdf-8be0-ba8a820e740e) | BC32 to BC40 turn the owner's development priorities into tickets |
 | [D-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f](decisions-details.md#d-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f) | Working-time notes on the weekly review, worked out in the browser, advice only |
+| [D-9ba4e45b-8fba-48c1-b259-b890187c1eac](decisions-details.md#d-9ba4e45b-8fba-48c1-b259-b890187c1eac) | Microsoft work or school sign-in is not guaranteed; the sign-in page and demo guide say so, and the demo question closes on recorded evidence (D-Q) |

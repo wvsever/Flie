@@ -67,7 +67,7 @@ Full texts in the [analysis](open-questions-analysis-2026-12-05.md#decisions-rea
 - [ ] **61.** D-M: Agency workers in the payroll file: the existing company setting answers it.
 - [ ] **62.** D-N: Cite building-contract law by the contract's date (new Book 7 from 1 September 2027), after saving the Law of 22 July 2026.
 - [ ] **63.** D-O: Before launch, a shared phone works only through the foreman's entry; badges wait for a company's request.
-- [ ] **64.** D-Q: Close the demo sign-in question, stating the Microsoft work-account limit.
+- [x] **64.** D-Q: accepted on 6 December 2026; the sign-in page says a work or school Microsoft account may need the organisation's approval, and the demo question closes once its evidence is recorded ([D-9ba4e45b-8fba-48c1-b259-b890187c1eac](decisions-details.md#d-9ba4e45b-8fba-48c1-b259-b890187c1eac)).
 - [ ] **65.** D-R: Email codes for customers: record the cost, defer the staging run.
 - [ ] **66.** D-S: Add the paid R2 subscription and its cap to the deployment guide and the root README. *Before the first company installs.*
 

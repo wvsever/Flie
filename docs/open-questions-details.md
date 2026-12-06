@@ -292,6 +292,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#google-and-microsoft-demo-registration): Microsoft's documentation shows that a work or school sign-in depends on the reviewer's organisation's consent settings, so one test would prove little. The analysis proposes closing with that limit stated after one refused case and the privacy notice are recorded; the proposal awaits the owner.
 
+**Owner direction, 6 December 2026** — The project owner accepted D-Q ([D-9ba4e45b-8fba-48c1-b259-b890187c1eac](decisions-details.md#d-9ba4e45b-8fba-48c1-b259-b890187c1eac)). Where Microsoft is offered next to Google or a code by email, the sign-in page now says under the Microsoft button: "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email." The demo guide says the same. A work or school sign-in is no longer a condition. The question stays open until the operator records in the evidence entry one refused sign-in on the hosted demo, the published privacy notice with the operator's contact, and the registration facts; none of these is recorded yet.
+
 ## Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1
 
 **Email-code sign-in for customers in production**
