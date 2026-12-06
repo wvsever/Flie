@@ -1329,6 +1329,8 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Conditions** — Q-25cbe11b closes once the evidence entry records one refused sign-in on the hosted demo, the published privacy notice with the operator's contact, and the registration facts. A work or school sign-in is recorded if one becomes available and is not a condition. No evidence is assumed before the operator records it.
 
+**Change, 6 December 2026** — After a work or school Microsoft account signed in on the hosted demo, the project owner dropped the refused sign-in as a condition. Q-25cbe11b now closes once the evidence entry records the published privacy notice with the operator's contact and the registration facts.
+
 **Alternatives considered** — One try with a borrowed work or school account (option 2), which proves little for other organisations; publisher and brand verification (option 3), which needs an organisation and a domain.
 
 **Affected tickets** — DEMO-AUTH (DEMO-AUTH6 cutover gate).
