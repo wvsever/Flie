@@ -3166,6 +3166,140 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb',
   },
+  {
+    id: 'flemish-traffic-regulation-government-decree-2024-07-19',
+    title:
+      'Flemish government decree of 19 July 2024 establishing the Flemish traffic regulation, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/07/19/2024008489/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45',
+  },
+  {
+    id: 'public-road-code-amendment-royal-decree-2026-06-30',
+    title:
+      'Royal decree of 30 June 2026 amending the royal decree of 3 June 2024 on the Code of the public road and annexes',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/06/30/2026004490/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf',
+  },
+  {
+    id: 'walloon-exceptional-vehicles-decree-2024-03-21',
+    title:
+      'Walloon government decree of 21 March 2024 on the movement of exceptional vehicles and the conditions for exceptional transport permits, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/03/21/2024007525/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '9fd7dd8057e9d97ad07d81d15d6355072a06b106443a2dd545ab4ef21ed6417f',
+  },
+  {
+    id: 'brussels-exceptional-vehicles-amendment-decree-2019-10-03',
+    title:
+      'Brussels government decree of 3 October 2019 amending art. 32bis of the royal decree of 15 March 1968 and the royal decree of 2 June 2010 on exceptional vehicles',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2019/10/03/2019042183/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'e92cf727f330a1d51d23c293401792b93a87eacf878b843339eca09eb2fd7f3a',
+  },
+  {
+    id: 'walloon-site-coordination-exemptions-decree-2015-07-16',
+    title:
+      'Walloon government decree of 16 July 2015 approving the technical regulation of 20 March 2015 of the site coordination commission on exemptions under arts. 10, 12 and 19 of the decree of 30 April 2009',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2015/07/16/2015203920/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '9a4b5faf5c8135e11a39a1c6ff9c0d10619300f7840cbfa9afc585a31f717df7',
+  },
+  {
+    id: 'mvp-contractor-certificate-asbestos-roof-removal',
+    title:
+      'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for asbestos removal from a roof, form MVP-03-150926 (official form, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1792567924/repositories-prd/Attest_asbestverwijdering_2025_p7hc6m.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '29ac4230649f92378577ca821f3ef3acd1c72f3d735215b179906a544c0d0705',
+  },
+  {
+    id: 'mvp-contractor-certificate-roof-insulation',
+    title:
+      'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for roof or attic insulation, form MVP-03-010326 (official form, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1792568344/repositories-prd/Attest__dak_2026_Invulbaar_ccjcfy.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '74c1cb306f75db21bfbd67549d51743ecdce2b80a9b5ac67d0a7755ffe8f954d',
+  },
+  {
+    id: 'mvp-contractor-certificate-outer-wall-insulation',
+    title:
+      'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for outer wall insulation, form MVP-03-010326 (official form, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1792568164/repositories-prd/Attest_buitenmuurisolatie_juli_2025_klgntd.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '3c86dcec1a3f8a97e605365581917d647936af54b19521a885425ad700fa902b',
+  },
+  {
+    id: 'mvp-contractor-certificate-floor-insulation',
+    title:
+      'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for cellar or floor insulation, form MVP-01-220523 (official form, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1792568584/repositories-prd/Attest__vloerisolatie_2026_Invulbaar_phjjdu.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'b3605bb9655cc05f7aa080c3f56519b2beb9a89a3a09f02cc32f0f24e3d2992b',
+  },
+  {
+    id: 'mvp-contractor-certificate-windows-doors',
+    title:
+      'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for windows and doors, form MVP-03-010326 (official form, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1792568464/repositories-prd/Attest__ramen-deuren_2026_Invulbaar_hq50rk.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'd181dcc041a615385d0c73854e0f6efa9bafa79ccfcd9ecf1f8dd82a67b05f45',
+  },
+  {
+    id: 'mvp-contractor-certificate-heat-pump-boiler',
+    title:
+      'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for a heat pump boiler, form MVP-03-260301 (official form, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1772528163/Attest_warmtepompboiler_bn4bu8.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '9b5996365a1cd328855d151a7d8d1a2d8ff4ee55c87021258f9d915da05106f0',
+  },
+  {
+    id: 'mvp-contractor-certificate-heat-pump-residential',
+    title:
+      'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for a heat pump in a residential building, form MVP-03-260501 (official form, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1792568707/repositories-prd/Attest_warmtepomp_woongebouw_08_2025_k4xzwg.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '0ed5f10145c0caf4056628b128c103a950623d3cf99c07bce8f8d66bbffe7cef',
+  },
+  {
+    id: 'mvp-contractor-certificate-heat-pump-non-residential',
+    title:
+      'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for a heat pump in a non-residential building, form MVP-01-220630 (official form, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1757931612/repositories-prd/Attest_warmtepomp_niet-woongebouw_08_2025_cedt2k.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'dc16bc17e75b1c2724b65ef9d9912aaf0c229e75e1b90bceeff059a2454f5b0f',
+  },
+  {
+    id: 'mvp-contractor-certificate-solar-water-heater',
+    title:
+      'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for a solar water heater, form MVP-01-221219 (official form, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1671528126/Attest_zonneboiler_II_q2et4n.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '38594bc98f0067c224f4643eb678a6a38b2221d11611cabb788c39a0b49ae2c8',
+  },
+  {
+    id: 'mvp-contractor-information-sheet',
+    title: 'Mijn VerbouwPremie information sheet for contractors (guidance, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1780304523/SSK17_aannemers-informatiedocument_veyorf.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
