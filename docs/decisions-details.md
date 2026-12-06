@@ -1522,3 +1522,24 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — BC23; later BC11 (gaps in the ready-to-start check) and ADR 0042's prior-notice fact.
 
 **Owning detail** — [ADR 0046](adr/0046-site-coordination.md), [construction plan](belgian-construction-plan.md#ticket-bc23)
+
+## D-a7dc4e58-4870-44b3-b4a6-34c460e02b19
+
+**BC26 lending notes and BC23's coordinator may point at a person already in Flie, under the GDPR rules**
+
+**Status** — Decided by the project owner on 6 December 2026, in conversation with the agent. Not validated by a specialist.
+
+**Decision and reason** — A BC26 lending note may point at the lent worker's existing Flie record, and BC23's coordinator may optionally point at a person already in Flie, besides the coordinator's company. The link uses Flie's own internal record identifier. A pseudonymous identifier is still personal data (GDPR recital 26), so the owner decided this explicitly, on condition that the GDPR rules are followed:
+
+- **Purpose and legal basis** (arts. 5(1)(b) and 6(1)(c)): recorded in the [privacy inventory](privacy-inventory.md) for each field. For lending, the documentation of the art. 31–32 rules of the Act of 24 July 1987. For the coordinator, the appointment the royal decree of 25 January 2001 asks for.
+- **Minimisation** (art. 5(1)(c)): only the link, the company, the dates and a reference. No free text about the person, no document copies, no new contact record for outside coordinators, and no sign-in identifier (an Entra `oid` or OIDC `sub`) used as a business key.
+- **Access**: administrators record. Others read only where a duty needs it, and the server enforces this.
+- **Storage limitation** (art. 5(1)(e)): a retention period with a default, deleted by the nightly run.
+- **Data subject rights** (arts. 15–17): included in the person's privacy export. On erasure of the person, the link is removed and the company-level facts stay.
+- **Accountability**: audit events record that a change happened, never its content.
+
+**Alternatives considered** — Using the sign-in provider's object identifier, refused: it is tied to one provider, missing for people who never sign in, and a change to sign-in data handling. A new contact record for outside coordinators, not chosen for now.
+
+**Affected tickets** — BC26 ([ADR 0047](adr/0047-another-companys-crew.md)), BC23 ([ADR 0046](adr/0046-site-coordination.md)).
+
+**Owning detail** — the ADR amendments to ADRs 0046 and 0047.
