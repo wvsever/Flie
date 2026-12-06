@@ -1476,7 +1476,7 @@ export const pagesFr: PageMessages = {
   'projectScope.valueHint':
     'Le total de tous vos contrats pour les travaux de ce chantier, hors TVA ; pour des travaux continus sans fin fixée, le montant annuel. Ne divisez pas une même commande en plusieurs projets.',
   'projectScope.priorNoticeHint':
-    'Oui pour un chantier de plus de 30 jours ouvrables avec plus de 20 travailleurs en même temps, ou de plus de 500 hommes-jours, pour des travaux à risque accru pendant plus de cinq jours ouvrables, ou pour un enlèvement d’amiante. En cas de doute : laissez-le non enregistré.',
+    'Oui pour un chantier de plus de 30 jours ouvrables avec plus de 20 travailleurs en même temps, ou de plus de 500 hommes-jours, pour des travaux à risque accru pendant plus de cinq jours ouvrables, pour un enlèvement d’amiante, ou pour la première utilisation d’agents biologiques des groupes 2 à 4. On ne sait pas si d’autres travaux, comme le travail en milieu hyperbare ou sous rayonnements ionisants, demandent une notification : demandez-le au SPF Emploi. En cas de doute : laissez-le non enregistré.',
   'projectScope.role': 'Votre entreprise est',
   'projectScope.levels': 'Sous-traitance sous votre entreprise',
   'projectScope.priorNotice':

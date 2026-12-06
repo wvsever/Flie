@@ -432,7 +432,7 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **What the Law of 22 July 2026 changes in building contracts**
 
-**Question** — Justel lists a Law of 22 July 2026 (Gazette 23 September 2026) that amends Civil Code arts. 1787 to 1799, arts. 5 and 6 of the Breyne Act and arts. 3 and 7 of the Act of 31 May 2017 on ten-year liability insurance. The copies in `legal-sources/` predate it ([legal sources](legal-sources.md#housing-contracts-and-ten-year-insurance-breyne-act-civil-code-act-of-31-may-2017)). What does it change, and from when? The royal decrees under the Breyne Act (the renovation threshold, price revision and security amounts) were not read either.
+**Question** — Justel lists a Law of 22 July 2026 (Gazette 23 September 2026) that amends Civil Code arts. 1787 to 1799, arts. 5 and 6 of the Breyne Act and arts. 3 and 7 of the Act of 31 May 2017 on ten-year liability insurance. The copies in `legal-sources/` predate it ([legal sources](legal-sources.md#housing-contracts-and-ten-year-insurance-breyne-act-civil-code-act-of-31-may-2017)). What does it change, and from when? The royal decrees under the Breyne Act (the renovation threshold, price revision and security amounts) were not read either. *Note added on 6 December 2026:* the published text shows the law repeals old arts. 1787 to 1799 and 2270 and replaces them with Civil Code Book 7 (art. 45), so "amends" above is too weak; the question is kept as it was asked.
 
 **Status** — Closed on 6 December 2026 (recorded on 5 December 2026). **Owner** — Product lead. **Milestone** — Before any contract, acceptance or quotation feature cites these articles.
 
